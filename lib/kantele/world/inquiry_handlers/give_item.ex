@@ -176,6 +176,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         conn = broadcast(conn, data, config, item, item_id)
         conn = record_cooldown(conn, config)
         consume(data, config)
+        replenish_npc(data, config)
         mark_npc_busy(data, config)
         conn
 
@@ -273,6 +274,19 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
   defp consume(_data, _config), do: :ok
 
+  # #875 黑白子 ask_qipan：LPC 发放后 `new(qipan); move(this_object()); wield()`——
+  # NPC 自己补一把（否则交还棋盘被 accept_object destruct 后永远缺货）。
+  defp replenish_npc(%{npc_pid: pid}, %{"replenish_item" => item_id})
+       when is_pid(pid) and is_binary(item_id) do
+    send(pid, %Kalevala.Event{
+      from_pid: self(),
+      topic: "npc/replenish",
+      data: %{item_id: item_id}
+    })
+  end
+
+  defp replenish_npc(_data, _config), do: :ok
+
   # #814 LPC ding.c ask_xiangliao：发放 random(50)+100 份香料，即
   # amount_base + random(amount_random) ∈ [amount_base, amount_base + amount_random - 1]。
   defp give_amount(config) do
@@ -357,6 +371,48 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       _ ->
         false
     end
+  end
+
+  # #875 NPC 是否持有配置的物品（`present(<name>, this_object())` 的 ex 等价：
+  # 按房间快照取 NPC 角色，查其 inventory 的 item_id 或别名匹配）。
+  defp npc_missing_item?(config, data) do
+    case Map.get(config, "require_npc_item") do
+      item when is_binary(item) and item != "" ->
+        case npc_character(data) do
+          nil -> false
+          npc -> not npc_carries?(npc, item)
+        end
+
+      _ ->
+        false
+    end
+  end
+
+  defp npc_character(%{npc_room_id: room_id, npc_pid: pid})
+       when is_binary(room_id) and is_pid(pid) do
+    case Kantele.World.Room.npc_characters_by_id(room_id) do
+      list when is_list(list) -> Enum.find(list, fn c -> Map.get(c, :pid) == pid end)
+      _ -> nil
+    end
+  end
+
+  defp npc_character(_), do: nil
+
+  defp npc_carries?(npc, item) do
+    inventory = Map.get(npc, :inventory) || []
+
+    Enum.any?(inventory, fn inst ->
+      item_id = Map.get(inst, :item_id) || Map.get(inst, "item_id")
+
+      cond do
+        not is_binary(item_id) -> false
+        item_id == item -> true
+        String.ends_with?(item_id, ":" <> item) -> true
+        true ->
+          defn = Kantele.World.Item.instance_item(inst)
+          is_map(defn) and Kantele.World.Item.matches?(defn, item)
+      end
+    end)
   end
 
   defp unique?(config) do
@@ -474,6 +530,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
       below_min_weiwang?(stats, config) ->
         Map.get(config, "min_weiwang_deny") || "你在我这里碌碌无为，这东西暂时还不能给你。"
+
+      # #875 黑白子 ask_qipan：`ob = present("xuantie qipan", this_object())`
+      # 为空 → 「现在玄铁棋盘已经不在我这里了。」（NPC 手上没货，含被交还 destruct 后）。
+      npc_missing_item?(config, data) ->
+        Map.get(config, "npc_missing_item_deny") || "现在玄铁棋盘已经不在我这里了。"
 
       # #820 LPC masterd.c:474-509：sk1..sk3 之后、gongxian 之前遍历持有者。
       denial = owner_denial(character, config, data) ->

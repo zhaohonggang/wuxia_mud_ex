@@ -31647,7 +31647,27 @@ chats = [
   say_close = "下去好好练习吧。"
   learned = "你学会了风雷盘法！"
 } },
-    { key = "玄铁棋盘" value = " inquire about qipan (unimplemented: GAP #875)" },
+    # LPC heibai.c:300-336 ask_qipan：family→师父→风雷盘法150→棋艺100→已持有→NPC 有货。
+    # 发放后 LPC 自己 new 一把铁棋盘并 wield（replenish_item）。
+    { key = "玄铁棋盘" value = {
+      kind = "give_item"
+      item = "clone_lib:qipan"
+      family = "梅庄"
+      master_id = true
+      family_deny = "你和本庄素无渊源，打听它干什么？"
+      master_deny = "只有我的弟子才配使用这玄铁棋盘。"
+      min_skill_levels = { fenglei_panfa = 150 chess = 100 }
+      min_skill_deny = {
+        fenglei_panfa = "你还是下去将你的风雷盘法练练再来吧。"
+        chess = "你连奕棋都不会，用我这宝贝干嘛？"
+      }
+      unique = true
+      already = "现在玄铁棋盘不就在你身上吗，怎么老是跟我纠缠不休？"
+      require_npc_item = "clone_lib:qipan"
+      npc_missing_item_deny = "现在玄铁棋盘已经不在我这里了。"
+      replenish_item = "meizhuang:qipan"
+      success = "很好，既然这样，我这玄铁棋盘你就暂时拿去用吧。"
+    } },
     { key = "绝技" value = "你要问什么绝技？" },
     { key = "绝招" value = "你要问什么绝招？" },
     { key = "风雷四击" value = {
@@ -31748,9 +31768,13 @@ chats = [
   ]
 
 
+  # LPC heibai.c:104-118 全服单件持有者遍历：玄铁棋盘无人持有 → 拿并 wield；
+  # 已有持有者 → fallback 铁棋盘。set_temp("handing", qizi) → handing。
   carry = [
+    { id = clone_lib.items.qipan.id singleton = true fallback = meizhuang.items.qipan.id },
     { id = items.cloth.id }
   ]
+  handing = meizhuang.items.qizi.id
 
 
   accept = [

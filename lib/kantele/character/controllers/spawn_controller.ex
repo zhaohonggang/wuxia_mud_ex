@@ -89,6 +89,14 @@ defmodule Kantele.Character.SpawnController do
   # 语义对齐 kungfu/class/songshan/zuo.c create() 的持有者遍历：
   # environment(ob) 只在"从未被 move 过"时为空 → 发放后永不回池，
   # ETS 随重启清空 = LPC 重启后 find_object 重新 load 的回池语义。
+  @doc """
+  给已在运行的角色补一件物品（#875 黑白子 ask_qipan 发放后 LPC
+  `new("/d/meizhuang/obj/qipan"); ob->move(this_object()); ob->wield();`
+  的 NPC 自补侧）：与出生 carry 共用 put_one 的装备推断（兵器槽/衣物槽）。
+  由 `npc/replenish` 事件在 NPC 进程内调用。
+  """
+  def equip_item(conn, item_id) when is_binary(item_id), do: put_one(item_id, conn)
+
   defp put_one(%{singleton: true, id: item_id, fallback: fallback} = _entry, conn) do
     if Kantele.World.SingletonItems.taken?(item_id) do
       case fallback do

@@ -780,6 +780,15 @@ defmodule Kantele.Character.NpcAskEvent do
 
   def inquiry_consume(conn, _event), do: conn
 
+  # #875 黑白子 ask_qipan：LPC `ob = new("/d/meizhuang/obj/qipan");
+  # ob->move(this_object()); ob->wield();` —— NPC 发放后给自己补一把棋盘。
+  # 复用 SpawnController.equip_item/2（与出生 carry 同一装备推断）。
+  def replenish(conn, %{data: %{item_id: item_id}}) when is_binary(item_id) do
+    Kantele.Character.SpawnController.equip_item(conn, item_id)
+  end
+
+  def replenish(conn, _event), do: conn
+
   # #814 丁春秋 ask_xiangliao 的 `start_busy(2)`：玩家侧发放成功后回执 NPC
   # 进程写自身 meta.combat.busy，由战斗 tick 逐轮递减（与玩家 start_busy 同原语）。
   def inquiry_busy(conn, %{data: %{rounds: rounds}}) when is_integer(rounds) and rounds > 0 do

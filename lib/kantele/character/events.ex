@@ -431,6 +431,8 @@ defmodule Kantele.Character.NonPlayerEvents do
       event("quest/ask", :call)
       event("quest/cancel", :call)
       event("npc/inquiry_consume", :inquiry_consume)
+      # #875 黑白子 ask_qipan 发放后 NPC 自补一把棋盘（LPC new + move + wield）。
+      event("npc/replenish", :replenish)
     end
 
     # A-5-c C4：NPC 侧瞬移（康熙 ask_reward 门 1 的 move("/d/beijing/hg")，
