@@ -595,6 +595,15 @@ defmodule Kantele.World.Loader do
         |> build_brain(brains),
       meta: %Kantele.Character.NonPlayerMeta{
         zone_id: zone.id,
+        # #898/#974：LPC `set("shen_type", N)`（1 侠义/0 中立/-1 阴毒，顶层 UCL 键，
+        # 全库 1,079 条）。绝招 is_good()/is_bad() 判定消费端见 wanshi.ex。
+        shen_type: numeric_or_nil(Map.get(character_data, :shen_type)) || 0,
+        gender: string_or_nil(Map.get(character_data, :gender)),
+        age: numeric_or_nil(Map.get(character_data, :age)),
+        # #974：LPC `set("title"/"nickname", ...)`（顶层 UCL 键，582/443 条）。
+        # Kalevala.Character struct 无这些字段，挂 meta 数据层（P7）。
+        title: string_or_nil(Map.get(character_data, :title)),
+        nickname: string_or_nil(Map.get(character_data, :nickname)),
         initial_events: parse_initial_events(character_data),
         vitals: npc_vitals(combat_data),
         # #1040: LPC `set_skill()` / `map_skill()` 被转换器写成角色块顶层

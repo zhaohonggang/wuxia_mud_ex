@@ -5354,6 +5354,7 @@ behavior_config = {
 
     characters "hehongyao" {
       name = "何红药"
+  shen_type = -1
       aliases = ["he hongyao", "he"]
       description = "这女人就象个老乞婆，蓬头垢面，头发乱得象鸡窝，十指尤如 鸡爪。满脸都是奇怪的伤痕，好象是被虫蛇撕咬所致，伤痕青 黑不堪入目。"
   gender = "女性"

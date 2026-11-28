@@ -2029,6 +2029,7 @@ direction = "down"
 
     characters "ada" {
       name = "阿大"
+  shen_type = -1
       aliases = ["a da", "a", "da"]
       description = "八臂神剑方东白是丐帮四大长老之首，剑术 之精，名动江湖，只因他出剑奇快，有如生 了七八条手臂一般，因此上得了这个外号。 十多年前听说他身染重病身亡，当时人人都 感惋惜，不觉他竟尚在人世。"
   title = "丐帮四大长老之首"
@@ -2093,6 +2094,7 @@ direction = "down"
 
     characters "ada2" {
       name = "阿大"
+  shen_type = -1
       aliases = ["a da", "a", "da"]
       description = "八臂神剑方东白本是丐帮四大长老之首，剑术 之精，名动江湖，只因他出剑奇快，有如生了 七八条手臂一般，因此上得了这个外号。十多 年前听说他身染重病身亡，当时人人都感惋惜， 不觉他竟尚在人世。"
   title = "丐帮四大长老之首"
@@ -2359,6 +2361,7 @@ direction = "down"
 
     characters "he" {
       name = "何太冲"
+  shen_type = 0
       aliases = ["he taichong", "he", "taichong"]
       description = "一个五十多岁的中年男子，眉头紧锁，原来 这就是昆仑派的掌门，人称“铁琴先生”的 何太冲，至六大门派围攻光明顶之后，被赵 用计擒拿，关押在这里。"
   title = "昆仑派第三代掌门"
@@ -2435,6 +2438,7 @@ direction = "down"
 
     characters "hebiweng" {
       name = "鹤笔翁"
+  shen_type = -1
       aliases = ["he biweng", "he", "biweng"]
       description = "一个六十多岁的老者，头发花白，满面红光， 身材魁梧高大，这便是汝阳王用重金聘请的 高手，玄冥二老中的鹤笔翁，一双玄冥毒掌 使得出神入化，武艺超群，很得汝阳王的赏 识。"
   title = "玄冥二老"
@@ -2531,6 +2535,7 @@ direction = "down"
 
     characters "luzhangke" {
       name = "鹿杖客"
+  shen_type = -1
       aliases = ["lu zhangke", "lu", "zhangke"]
       description = "一个六十多岁的老者，头发花白，满面红光， 身材魁梧高大，这便是汝阳王用重金聘请的 高手，玄冥二老中的鹿杖客，一双玄冥毒掌 使得出神入化，武艺超群，很得汝阳王的赏 识。"
   title = "玄冥二老"

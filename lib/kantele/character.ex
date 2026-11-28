@@ -339,6 +339,19 @@ defmodule Kantele.Character.NonPlayerMeta do
     :stats,
     :combat_config,
     :combat,
+    # #898/#974：LPC `set("shen_type", N)`：1=侠义 0=中立 -1=阴毒；
+    # 全库 1,079 条。消费端：绝招 is_good()/is_bad() 判定
+    # （`shen > 500 || shen_type == 1`，如灵蛇杖法万世、六阳掌）、
+    # 历练问询（quest_lilian）——此前这些判定只看 shen 数值（NPC 恒 0），
+    # shen_type 未建模导致全体 NPC 走中立分支。
+    {:shen_type, 0},
+    # LPC `set("gender"/"age"/"title"/"nickname", ...)`（顶层 UCL 键；
+    # gender 1,875 / age 2,774 / title 582 / nickname 443 条）。
+    # 数据层先落位（P7 约定），展示类消费端（say/look 文案插槽）后续接入。
+    :gender,
+    :age,
+    :title,
+    :nickname,
     # `temp` 会话态（如 guarded 列表）：room.ex `guard/cancel` 遍历
     # context.characters 时读 `meta.temp["guarded"]`，NPC 也可能是守护目标，
     # 故 NonPlayerMeta 也需此字段（默认 %{}，避免 KeyError）。

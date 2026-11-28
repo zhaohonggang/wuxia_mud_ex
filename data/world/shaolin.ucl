@@ -5261,6 +5261,7 @@ chats = [
 
     characters "miao" {
       name = "苗人凤"
+  shen_type = 1
       aliases = ["miao renfeng", "miao"]
       description = "他看上去脸色透黄，似乎蒙了一层淡淡的金纸。身材高大魁梧，确 是全然不修篇幅，令人称奇。"
   nickname = "金面佛"

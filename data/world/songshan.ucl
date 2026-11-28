@@ -714,6 +714,7 @@ valid_leave = [
 
     characters "di" {
       name = "狄修"
+  shen_type = 1
       aliases = ["di xiu", "xiu", "di"]
       description = ""
   # LPC: C:/files/git/mud/kungfu/class/songshan/di.c
@@ -909,6 +910,7 @@ valid_leave = [
 
     characters "fei" {
       name = "费彬"
+  shen_type = 1
       aliases = ["fei bing", "bing", "fei"]
       description = ""
   # LPC: C:/files/git/mud/kungfu/class/songshan/fei.c
@@ -1575,6 +1577,7 @@ valid_leave = [
 
     characters "zuo" {
       name = "左冷禅"
+  shen_type = -1
       aliases = ["zuo lengchan", "zuo"]
       description = ""
   # LPC: C:/files/git/mud/kungfu/class/songshan/zuo.c

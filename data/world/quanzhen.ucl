@@ -2656,6 +2656,7 @@ item_desc = {
 
     characters "daotong" {
       name = "道童"
+  shen_type = 1
       aliases = ["dao tong", "dao", "tong"]
       description = "这是一位小道童，看来年纪不大，脸上稚气 犹存，整天笑嘻嘻的无忧无虑。"
   gender = "男性"

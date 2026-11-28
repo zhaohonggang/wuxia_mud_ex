@@ -2296,6 +2296,7 @@ item_desc = {
 
     characters "huang" {
       name = "黄伯流"
+  shen_type = -1
       aliases = ["huang boliu", "huang", "boliu"]
       description = "这便是日月神教黄河帮帮主黄伯流，他看上去 已经甚为苍老了，但是双目精光四射，银髯飘 飘，模样威武之极。"
   title = "黄河帮帮主"
@@ -3336,6 +3337,7 @@ item_desc = {
 
     characters "dongfang" {
       name = "东方不败"
+  shen_type = -1
       aliases = ["dongfang bubai", "dongfang", "bubai"]
       description = "她就是东方不败，看起来不男不女，样子却甚为妖媚。"
   gender = "无性"

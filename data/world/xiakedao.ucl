@@ -2672,6 +2672,7 @@ item_desc = {
 
     characters "shipotian" {
       name = "石破天"
+  shen_type = 1
       aliases = ["shi potian", "shi", "potian"]
       description = "他大约二十多岁，穿着一身破烂的衣服，却也挡不住他一身的英气。"
   title = "长乐帮帮主"

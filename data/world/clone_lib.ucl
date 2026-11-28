@@ -12619,6 +12619,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/duan/duanyq.c
     characters "duan_duanyq" {
       name = "段延庆"
+  shen_type = -1
       aliases = ["duan_duanyq", "duan yanqing", "duan", "yanqing", "qing"]
       description = "他就是四大恶人之首，人称恶贯满盈的段延庆。只 见他身高五尺有余，脸上常年戴一张人皮面具，喜 怒一丝不露。体格瘦长，双腿齐膝而断，只能用腋 下的两根镔铁拐杖代步。"
   title = "四大恶人之首"
@@ -23331,6 +23332,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/huashan/cheng-buyou.c
     characters "huashan_cheng_buyou" {
       name = "成不忧"
+  shen_type = -1
       aliases = ["huashan_cheng_buyou", "cheng buyou", "cheng"]
       description = "一个白净面皮的矮子，眼神却异常锐利。"
   title = "华山剑宗第十三代弟子"
@@ -23518,6 +23520,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/huashan/cong-buqi.c
     characters "huashan_cong_buqi" {
       name = "丛不弃"
+  shen_type = -1
       aliases = ["huashan_cong_buqi", "cong buqi", "cong"]
       description = "丛不弃是华山剑宗高手。"
   title = "华山剑宗第十三代弟子"
@@ -23860,6 +23863,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/huashan/feng-buping.c
     characters "huashan_feng_buping" {
       name = "封不平"
+  shen_type = -1
       aliases = ["huashan_feng_buping", "feng buping", "feng"]
       description = "封不平是华山剑宗第一高手，满脸戾气一张黄焦焦的面皮。"
   title = "华山剑宗第十三代弟子"
@@ -24024,6 +24028,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/huashan/lao.c
     characters "huashan_lao" {
       name = "劳德诺"
+  shen_type = -1
       aliases = ["huashan_lao", "lao denuo", "lao", "denuo"]
       description = "劳德诺是岳不群的二弟子，武艺也是不凡。"
   nickname = "老好人"
@@ -33704,6 +33709,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/murong/murongbo.c
     characters "murong_murongbo" {
       name = "慕容博"
+  shen_type = -1
       aliases = ["murong_murongbo", "murong bo", "murong", "bo"]
       description = "他是姑苏慕容的传人，可以说是自慕容龙城以下武功最为杰出 之人。不仅能贯通天下百家之长，更是深为精通慕容家绝技。"
   nickname = "以彼之道 还施彼身"
@@ -34047,6 +34053,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/murong/murongfu.c
     characters "murong_murongfu" {
       name = "慕容复"
+  shen_type = -1
       aliases = ["murong_murongfu", "murong fu", "murong", "fu"]
       description = "他是姑苏慕容的传人，是慕容博之子，所谓南慕容、北乔峰。 此人正是和乔峰齐名的慕容家高手。他容貌俊雅，风度过人， 的确非寻常人可比。"
   gender = "男性"
@@ -34203,6 +34210,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/ouyang/ouyangfeng.c
     characters "ouyang_ouyangfeng" {
       name = "欧阳锋"
+  shen_type = -1
       aliases = ["ouyang_ouyangfeng", "ouyang feng", "ouyang", "feng"]
       description = "他就是白驼山庄主，号称“西毒”的欧阳锋。脸型瘦削， 身形剽悍，虽然受到郭靖欺骗误学习了「九阴真经」而走 火入魔，一度变得精神错乱，但是现在已然恢复，功力犹 胜往昔。"
   title = "白驼山庄主"
@@ -34454,6 +34462,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/ouyang/ouyangke.c
     characters "ouyang_ouyangke" {
       name = "欧阳克"
+  shen_type = -1
       aliases = ["ouyang_ouyangke", "ouyang ke", "ouyang", "ke"]
       description = "他一身飘逸的白色长衫，手摇折扇，风流儒雅。"
   title = "白驼山少庄主"
@@ -37745,6 +37754,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/fan.c
     characters "riyue_fan" {
       name = "范松"
+  shen_type = -1
       aliases = ["riyue_fan", "fan song", "fan", "song"]
       description = "大力神魔范松乃是日月神教的前辈长老，武功 高强，位尊无比。曾一度扫除五岳剑派联盟。"
   title = "日月神教前辈长老"
@@ -37867,6 +37877,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/feng.c
     characters "riyue_feng" {
       name = "张乘风"
+  shen_type = -1
       aliases = ["riyue_feng", "zhang chengfeng", "zhang", "chengfeng", "feng"]
       description = "金猴神魔张乘风是日月神教的前辈长老，武功 高强，位尊无比。曾一度扫除五岳剑派联盟。"
   title = "日月神教前辈长老"
@@ -37993,6 +38004,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/jia.c
     characters "riyue_jia" {
       name = "贾布"
+  shen_type = -1
       aliases = ["riyue_jia", "jia bu", "jia", "bu"]
       description = "这是日月神教青龙堂长老贾布。只见他蜡黄瘦 脸，两边太阳穴高高鼓起，变如藏了一枚枚核 桃似的，表情甚是严肃。"
   title = "日月神教青龙堂长老"
@@ -38119,6 +38131,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/qin.c
     characters "riyue_qin" {
       name = "秦伟邦"
+  shen_type = -1
       aliases = ["riyue_qin", "qin weibang", "qin", "weibang"]
       description = "这是日月神教青旗旗主秦伟邦，三十多岁年纪 便已被提拔为旗主，可谓功劳不小。"
   title = "日月神教青旗旗主"
@@ -38287,6 +38300,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/sang.c
     characters "riyue_sang" {
       name = "桑三娘"
+  shen_type = -1
       aliases = ["riyue_sang", "sang sanniang", "sang", "sanniang"]
       description = "这是日月神教天香堂香主桑三娘。只见她神情 古怪，面无丝毫微笑，面容却相当清秀。"
   title = "日月神教天香堂长老"
@@ -38529,6 +38543,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/shangguan.c
     characters "riyue_shangguan" {
       name = "上官云"
+  shen_type = -1
       aliases = ["riyue_shangguan", "shangguan yun", "shangguan", "yun"]
       description = "这是日月神教白虎堂长老上官云。在教中人称 雕侠，为人极其耿直，武功又高强。"
   title = "日月神教白虎堂长老"
@@ -38710,6 +38725,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/tong.c
     characters "riyue_tong" {
       name = "童百熊"
+  shen_type = -1
       aliases = ["riyue_tong", "tong baixiong", "tong", "baixiong"]
       description = "这就是日月神教风雷堂长老童百熊，他在教中 立位已久，只见他白发披散，银髯戟张，脸上 的肌肉不停牵动。"
   title = "日月神教风雷堂长老"
@@ -38767,6 +38783,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/wang.c
     characters "riyue_wang" {
       name = "王诚"
+  shen_type = -1
       aliases = ["riyue_wang", "wang cheng", "wang", "cheng"]
       description = "这是日月神教风雷旗主王诚，此人身材矮胖， 满脸堆笑，其实为人十分狠毒。"
   title = "日月神教风雷旗主"
@@ -38824,6 +38841,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/xiang.c
     characters "riyue_xiang" {
       name = "向问天"
+  shen_type = -1
       aliases = ["riyue_xiang", "xiang wentian", "xiang", "wentian"]
       description = "他就是日月神教的光明右使向问天，为人极为 豪爽。只见他白发苍苍，双目精光四射，内功 甚是精纯。"
   title = "日月神教光明右使"
@@ -38976,6 +38994,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/ying.c
     characters "riyue_ying" {
       name = "任盈盈"
+  shen_type = -1
       aliases = ["riyue_ying", "ren yingying", "ren", "yingying", "ying"]
       description = "这就是日月神教教主任我行之女，教中被人称 作「圣姑」的任盈盈。只见她青衫小袖，明艳 不可方物，却是颦眉微皱，似乎不高兴。"
   title = "日月神教"
@@ -39055,6 +39074,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/yun.c
     characters "riyue_yun" {
       name = "张乘云"
+  shen_type = -1
       aliases = ["riyue_yun", "zhang chengyun", "zhang", "chengyun", "yun"]
       description = "白猿神魔张乘云是日月神教的前辈长老，武功 高强，位尊无比。曾一度扫除五岳剑派联盟。"
   title = "日月神教前辈长老"
@@ -39116,6 +39136,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/riyue/zhao.c
     characters "riyue_zhao" {
       name = "赵鹤"
+  shen_type = -1
       aliases = ["riyue_zhao", "zhao he", "zhao", "he"]
       description = "飞天神魔赵鹤乃是日月神教的前辈长老，武功 高强，位尊无比。曾一度扫除五岳剑派联盟。"
   title = "日月神教前辈长老"
@@ -39177,6 +39198,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shang/ming.c
     characters "shang_ming" {
       name = "商剑鸣"
+  shen_type = -1
       aliases = ["shang_ming", "shang jianming", "shang", "jianming"]
       description = "这人身着长衫，身材高大魁梧，留着短须，神 情严肃，模样甚为威严。他就是山东大豪、商 家堡的现任堡主「八卦刀」商剑鸣，相传他刀 掌双绝，武功了得，在江湖上罕逢敌手。"
   title = "商家堡堡主"
@@ -39571,6 +39593,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shang/tai.c
     characters "shang_tai" {
       name = "商老太"
+  shen_type = -1
       aliases = ["shang_tai", "shang laotai", "shang", "laotai"]
       description = "这是一位身材高大的妇人，表情严肃，令人起 敬。她便是「八卦刀」商剑鸣的夫人，她少女 时便跟随丈夫走南闯北，不愧为女中豪杰。"
   title = "商家堡堡主夫人"
@@ -39852,6 +39875,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shang/zhen.c
     characters "shang_zhen" {
       name = "商宝震"
+  shen_type = -1
       aliases = ["shang_zhen", "shang baozhen", "shang", "baozhen"]
       description = "这便是商家堡的少主商宝震，只见他衣着华丽， 宛然一副富家公子的模样。"
   title = "商家堡少主"
@@ -46124,6 +46148,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/hong.c
     characters "shenlong_hong" {
       name = "洪安通"
+  shen_type = -1
       aliases = ["shenlong_hong", "hong antong", "hong"]
       description = "他就是武功盖世、令江湖人等谈之色变的神龙教教主洪安通。"
   title = "神龙教教主"
@@ -46268,6 +46293,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/lu.c
     characters "shenlong_lu" {
       name = "陆高轩"
+  shen_type = -1
       aliases = ["shenlong_lu", "lu gaoxuan", "lu", "gaoxuan"]
       description = "他天庭饱满，地阔方圆，容貌颇为英俊。 然而满面愁容，恰似顷刻间便有杀身之祸一般。"
   title = "神龙教军师"
@@ -46344,6 +46370,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/pang.c
     characters "shenlong_pang" {
       name = "胖头陀"
+  shen_type = -1
       aliases = ["shenlong_pang", "pang toutuo", "pang", "toutuo"]
       description = "这头陀身材奇高，而且瘦得出奇；脸上皮包骨头、双 目深陷，当真便如僵尸一般。"
   title = "神龙教左护法"
@@ -46407,6 +46434,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/su.c
     characters "shenlong_su" {
       name = "苏荃"
+  shen_type = -1
       aliases = ["shenlong_su", "su quan", "su"]
       description = "她就是神龙教教主洪安通的夫人。"
   title = "神龙教教主夫人"
@@ -46492,6 +46520,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/wugen.c
     characters "shenlong_wugen" {
       name = "无根道长"
+  shen_type = -1
       aliases = ["shenlong_wugen", "wugen daozhang", "wugen", "daozhang"]
       description = "这是个五十来岁的黑须道长，相貌威武，眼中略带杀气。"
   title = "神龙教赤龙使"
@@ -46553,6 +46582,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/xu.c
     characters "shenlong_xu" {
       name = "许雪亭"
+  shen_type = -1
       aliases = ["shenlong_xu", "xu xueting", "xu"]
       description = "这是个五十来岁的高瘦汉子，着一袭青衣，昂然挺立。"
   title = "神龙教青龙使"
@@ -46625,6 +46655,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/yin.c
     characters "shenlong_yin" {
       name = "殷锦"
+  shen_type = -1
       aliases = ["shenlong_yin", "yin jin", "yin"]
       description = "这是个汉子, 一脸奸相, 明显是个小人."
   title = "神龙教黄龙使"
@@ -46705,6 +46736,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/zhang.c
     characters "shenlong_zhang" {
       name = "张淡月"
+  shen_type = -1
       aliases = ["shenlong_zhang", "zhang danyue", "zhang"]
       description = "这是一个黑衣大汉，身躯笔挺，容貌威严。"
   title = "神龙教黑龙使"
@@ -46768,6 +46800,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/shenlong/shou.c
     characters "shenlong_shou" {
       name = "瘦头陀"
+  shen_type = -1
       aliases = ["shenlong_shou", "shou toutuo", "shou", "toutuo"]
       description = "这头陀身材奇矮，而且胖得出奇，整个人就活脱脱是一个大冬瓜。 光溜溜的脑袋上瞪着一对铜铃大眼，样子非常滑稽。"
   title = "神龙教右护法"
@@ -47092,6 +47125,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/taohua/chen.c
     characters "taohua_chen" {
       name = "陈玄风"
+  shen_type = -1
       aliases = ["taohua_chen", "chen xuanfeng", "chen", "xuanfeng"]
       description = "此人是黄药师的二弟子，他浓眉大眼，背厚膀宽，躯体甚 是壮健，只是面色微微泛黄。"
 
@@ -48776,6 +48810,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/tiezhang/fen.c
     characters "tiezhang_fen" {
       name = "司徒焚"
+  shen_type = -1
       aliases = ["tiezhang_fen", "situ fen", "situ", "fen"]
       description = "一个四十来岁的中年男子，他便是铁掌帮二代人物 中的佼佼者，为人很是精明，深得帮助的喜爱。"
   gender = "男性"
@@ -49018,6 +49053,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/tiezhang/qiuqianren.c
     characters "tiezhang_qiuqianren" {
       name = "裘千仞"
+  shen_type = -1
       aliases = ["tiezhang_qiuqianren", "qiu qianren", "qiu", "qianren", "ren"]
       description = "他就是威震川湘的铁掌帮的帮主铁掌水上漂裘千仞。 他头须皆白，身穿黄葛短衫，右手挥着一把大蒲扇。"
   nickname = "铁掌水上漂"
@@ -49454,6 +49490,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/tiezhang/qiuqianzhang.c
     characters "tiezhang_qiuqianzhang" {
       name = "裘千丈"
+  shen_type = -1
       aliases = ["tiezhang_qiuqianzhang", "qiu qianzhang", "qiu", "qianzhang", "zhang"]
       description = "这是一个白须老头，身穿黄葛短衫，足穿麻鞋，右 手挥着一把大蒲扇。满脸的油滑无赖的表情。"
   gender = "男性"
@@ -50748,6 +50785,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/wudang/xiaosong.c
     characters "wudang_xiaosong" {
       name = "宋青书"
+  shen_type = -1
       aliases = ["wudang_xiaosong", "song qingshu", "song", "qingshu"]
       description = "他就是宋远桥的儿子宋青书。他今年二十 岁，乃是武当第三代中出类拔萃的人物。"
   gender = "男性"
@@ -51722,6 +51760,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/wudu/cenqisi.c
     characters "wudu_cenqisi" {
       name = "岑其斯"
+  shen_type = -1
       aliases = ["wudu_cenqisi", "cen qisi", "cen", "qisi"]
       description = "他就是五毒教的右护法，人称五毒秀士的岑其斯。 经常装扮成一个白衣秀士的模样，没事总爱附庸风 雅。"
   title = "五毒教护法"
@@ -51921,6 +51960,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/wudu/hetieshou.c
     characters "wudu_hetieshou" {
       name = "何铁手"
+  shen_type = -1
       aliases = ["wudu_hetieshou", "he tieshou", "he", "tieshou"]
       description = "你对面的是一个一身粉红纱裙，笑靥如花的少女。 她长得肌肤雪白，眉目如画，赤着一双白嫩的秀 足，手脚上都戴着闪闪的金镯。谁能想到她就是 五毒教的教主何铁手，武林人士提起她无不胆颤 心惊。"
   title = "五毒教教主"
@@ -52242,6 +52282,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/wudu/jiaotou.c
     characters "wudu_jiaotou" {
       name = "沙千里"
+  shen_type = -1
       aliases = ["wudu_jiaotou", "sha qianli", "sha", "qianli"]
       description = "他就是五毒教的护法弟子沙千里，身材魁梧，方 面大耳。在教中转管招募教众，教授弟子们的入 门功夫。"
   title = "五毒教护法弟子"
@@ -52330,6 +52371,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/wudu/panxiuda.c
     characters "wudu_panxiuda" {
       name = "潘秀达"
+  shen_type = -1
       aliases = ["wudu_panxiuda", "pan xiuda", "pan"]
       description = "他就是五毒教的左护法，人称笑面阎罗的潘秀 达。别看他一脸笑眯眯的，但是常常杀人于弹 指之间。"
   title = "五毒教护法"
@@ -52413,6 +52455,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/wudu/qiyunao.c
     characters "wudu_qiyunao" {
       name = "齐云敖"
+  shen_type = -1
       aliases = ["wudu_qiyunao", "qi yunao", "qi", "yunao"]
       description = "他就是五毒教的长老，人称锦衣毒丐的齐云 敖。乃是教主的同门师兄，在教中一向飞扬 跋扈，大权独揽。他长的身材魁梧，面目狰 狞，身穿一件五彩锦衣，太阳穴高高坟起。"
   title = "五毒教长老"
@@ -54048,6 +54091,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/azi.c
     characters "xingxiu_azi" {
       name = "阿紫"
+  shen_type = -1
       aliases = ["xingxiu_azi", "a zi", "a", "zi"]
       description = "她就是丁春秋弟子阿紫。 她容颜俏丽，可眼神中总是透出一股邪气。"
   nickname = "星宿派小师妹"
@@ -54165,6 +54209,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/chuchen.c
     characters "xingxiu_chuchen" {
       name = "出尘子"
+  shen_type = -1
       aliases = ["xingxiu_chuchen", "chuchen zi", "chuchen"]
       description = "他就是丁春秋的八弟子出尘子。 他身才矮胖，可手中握的钢杖又长又重。"
   nickname = "星宿派八师兄"
@@ -54242,6 +54287,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/ding.c
     characters "xingxiu_ding" {
       name = "丁春秋"
+  shen_type = -1
       aliases = ["xingxiu_ding", "ding chunqiu", "ding"]
       description = "他就是星宿派开山祖师、令正派人士深恶痛绝的星宿老怪丁春秋。 可是他看起来形貌清奇，仙风道骨。"
   nickname = "星宿老怪"
@@ -54620,6 +54666,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/dizi.c
     characters "xingxiu_dizi" {
       name = "星宿弟子"
+  shen_type = -1
       aliases = ["xingxiu_dizi", "xingxiu dizi", "dizi"]
       description = ""
   gender = "男性"
@@ -54705,6 +54752,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/shihou.c
     characters "xingxiu_shihou" {
       name = "狮吼子"
+  shen_type = -1
       aliases = ["xingxiu_shihou", "shihou zi", "shihou"]
       description = "他就是丁春秋的二弟子狮吼子。 他三十多岁，狮鼻阔口，一望而知不是中土人士。"
   nickname = "星宿派二师兄"
@@ -54777,6 +54825,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/tianlang.c
     characters "xingxiu_tianlang" {
       name = "天狼子"
+  shen_type = -1
       aliases = ["xingxiu_tianlang", "tianlang zi", "tianlang"]
       description = "他就是丁春秋的三弟子天狼子。"
   nickname = "星宿派三师兄"
@@ -54854,6 +54903,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/zhaixing.c
     characters "xingxiu_zhaixing" {
       name = "摘星子"
+  shen_type = -1
       aliases = ["xingxiu_zhaixing", "zhaixing zi", "zhaixing", "zi"]
       description = "他就是丁春秋的大弟子、星宿派大师兄摘星子。 他三十多岁，脸庞瘦削，眼光中透出一丝乖戾之气。"
   nickname = "星宿派大师兄"
@@ -55160,6 +55210,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xuanming/bai.c
     characters "xuanming_bai" {
       name = "百损道人"
+  shen_type = -1
       aliases = ["xuanming_bai", "baisun daoren", "baisun", "daoren"]
       description = "他就是玄冥谷开山祖师百损道人，只见他白发飘忽，双眼神光四射，令人敬畏。"
   gender = "男性"
@@ -55427,6 +55478,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xuanming/he.c
     characters "xuanming_he" {
       name = "鹤笔翁"
+  shen_type = -1
       aliases = ["xuanming_he", "hebi weng", "hebi", "weng"]
       description = ""
   gender = "男性"
@@ -55677,6 +55729,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xuanming/lu.c
     characters "xuanming_lu" {
       name = "鹿杖客"
+  shen_type = -1
       aliases = ["xuanming_lu", "luzhang ke", "luzhang", "ke"]
       description = ""
   gender = "男性"
@@ -55976,6 +56029,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xuedao/laozu.c
     characters "xuedao_laozu" {
       name = "血刀老祖"
+  shen_type = -1
       aliases = ["xuedao_laozu", "xuedao laozu", "xuedao", "laozu", "xue", "lao"]
       description = "这喇嘛身着黄袍，年纪极老，尖头削耳，脸上都是 皱纹。他就是血刀门第四代掌门。"
   gender = "男性"
@@ -56333,6 +56387,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xuedao/shanyong.c
     characters "xuedao_shanyong" {
       name = "善勇"
+  shen_type = -1
       aliases = ["xuedao_shanyong", "shan yong", "shan", "yong"]
       description = "一个胖胖的西藏僧人，面带笑容，却常干笑里藏刀的事。"
   gender = "男性"
@@ -56395,6 +56450,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xueshan/daerba.c
     characters "xueshan_daerba" {
       name = "达尔巴"
+  shen_type = -1
       aliases = ["xueshan_daerba", "da erba", "da", "erba"]
       description = "他是金轮法王座下的大弟子。深得法王的真传。 身穿一件黄色袈裟，头带僧帽。"
   nickname = "金刚佛"
@@ -56535,6 +56591,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xueshan/fawang.c
     characters "xueshan_fawang" {
       name = "金轮法王"
+  shen_type = -1
       aliases = ["xueshan_fawang", "jinlun fawang", "jinlun", "fawang"]
       description = "他便是大轮寺的护教法王。贵为蒙古国师，极 受成吉思汗重用，常年来随军队征战，扰乱中 原武林，地位显赫尊崇无比。金轮法王踏足中 原后罕逢敌手，藐视中原群雄。其武道之高深 当可谓西域第一人。"
   nickname = "蒙古国师"
@@ -56929,6 +56986,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xueshan/gelunbu.c
     characters "xueshan_gelunbu" {
       name = "葛伦布"
+  shen_type = -1
       aliases = ["xueshan_gelunbu", "ge lunbu", "ge", "lunbu"]
       description = "葛伦布是大轮寺护寺僧兵的头领。同时向本寺 第子传授武功。身穿一件黑色袈裟，头带僧帽。"
   title = "大轮寺僧兵头领"
@@ -56998,6 +57056,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xueshan/huodu.c
     characters "xueshan_huodu" {
       name = "霍都"
+  shen_type = -1
       aliases = ["xueshan_huodu", "huo du", "huo", "du"]
       description = "他是金轮法王座下的二弟子。深得法王的真传。 霍都贵为蒙古王子，地位极其尊贵。"
   nickname = "蒙古王子"
@@ -57116,6 +57175,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xueshan/jiamu.c
     characters "xueshan_jiamu" {
       name = "嘉木活佛"
+  shen_type = -1
       aliases = ["xueshan_jiamu", "jiamu huofo", "huofo", "jiamu"]
       description = "嘉木活佛是大轮寺有道的高僧，对佛法有精深 的研究。他身穿一件黄色袈裟，头带僧帽。目 光如电，似乎身怀绝技。"
   title = "大轮寺活佛"
@@ -57181,6 +57241,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xueshan/lazhang.c
     characters "xueshan_lazhang" {
       name = "拉章活佛"
+  shen_type = -1
       aliases = ["xueshan_lazhang", "lazhang huofo", "lazhang", "huofo"]
       description = "拉章活佛是大轮寺有道的高僧，对佛法有精深 的研究。他身穿一件黄色袈裟，头带僧帽。慈 眉善目，似乎手无缚鸡之力。"
   title = "大轮寺活佛"
@@ -57246,6 +57307,7 @@ chats = [
 # LPC: C:/files/git/mud/kungfu/class/xueshan/samu.c
     characters "xueshan_samu" {
       name = "萨木活佛"
+  shen_type = -1
       aliases = ["xueshan_samu", "samu huofo", "huofo", "samu"]
       description = "萨木活佛是大轮寺有道的高僧，对佛法有精深 的研究。只见他身穿一件黄色袈裟，头带僧帽。 便似一副若有所思的样子。"
   title = "大轮寺活佛"

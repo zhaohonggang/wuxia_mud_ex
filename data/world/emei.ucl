@@ -2423,6 +2423,7 @@ item_desc = {
 
     characters "songqingshu" {
       name = "宋青书"
+  shen_type = -1
       aliases = ["song qingshu", "song"]
       description = "他就是宋远桥的儿子宋青书。 他今年二十岁，乃是武当第三代中出类拔萃的人物。"
   gender = "男性"

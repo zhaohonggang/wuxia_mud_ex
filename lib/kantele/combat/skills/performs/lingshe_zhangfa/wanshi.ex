@@ -193,9 +193,12 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wanshi do
     dp = Stats.skill(stats, "parry")
 
     # LPC: if (target->is_good()) ap += ap / 10;
-    # is_good() = query("shen") > 500 || query("shen_type") == 1；框架仅建模 shen。
+    # is_good() = query("shen") > 500 || query("shen_type") == 1。
+    # #898/#974 起 shen_type 已建模（NPC meta，1,079 条）——此前只看 shen 数值
+    # （NPC 恒 0）导致全体 NPC 走非侠义分支。
     shen = Map.get(character.meta, :shen, 0) || 0
-    ap = if shen > 500, do: ap + div(ap, 10), else: ap
+    shen_type = Map.get(character.meta, :shen_type, 0) || 0
+    ap = if shen > 500 or shen_type == 1, do: ap + div(ap, 10), else: ap
 
     # LPC: me->start_busy(2 + random(4));
     #      if (ap / 3 + random(ap) > dp)

@@ -2319,6 +2319,7 @@ item_desc = {
 
     characters "lao_denuo" {
       name = "劳德诺"
+  shen_type = -1
       aliases = ["lao denuo", "lao", "denuo"]
       description = "劳德诺是岳不群的二弟子。"
   nickname = "老好人"
@@ -2492,6 +2493,7 @@ item_desc = {
 
     characters "ren_yingying" {
       name = "任盈盈"
+  shen_type = -1
       aliases = ["ren yingying", "yingying"]
       description = "任盈盈是魔教教主任我行的独生女儿。"
   title = "魔教圣姑"

@@ -936,6 +936,7 @@ item_desc = {
 
     characters "ren" {
       name = "任我行"
+  shen_type = -1
       aliases = ["ren woxing", "ren", "woxing"]
       description = "这便是日月神教上任教主任我行。只见 他一张长长的脸孔，脸色雪白，更无半 分血色。他眉目清秀，身材甚高，一头 黑发，穿的是一袭青衫。"
   title = "日月神教上任教主"
