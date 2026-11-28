@@ -52764,6 +52764,10 @@ chats = [
 
 # LPC: C:/files/git/mud/kungfu/class/xiakedao/zhangsan2.c
     characters "xiakedao_zhangsan2" {
+  # LPC zhangsan2.c reset() set("lingpai", 3)：赏善罚恶令全服 3 枚。
+  inquiry_state = {
+    lingpai = 3
+  }
       name = "张三"
       aliases = ["xiakedao_zhangsan2", "zhang san", "zhang", "san"]
       description = "这是个看起来三十来岁的汉子，身材肥胖，脸色红润。"
@@ -52795,7 +52799,16 @@ chats = [
       min_weiwang = 100000
       min_weiwang_deny = "阁下非江湖成名人士，还是请回吧！"
       min_skill_levels = { force = 200 martial_cognize = 200 }
-      min_skill_deny = "阁下内功不济，这腊八粥你还是喝不得！"
+      # LPC zhangsan2.c:78-100 逐条 return：force → weiwang → martial-cognize 交错，
+      # "@weiwang" 是插入点（skill_gate_order 见 give_item 门序实现）。
+      skill_gate_order = ["force", "@weiwang", "martial_cognize"]
+      min_skill_deny = {
+        force = "阁下内功不济，这腊八粥你还是喝不得！"
+        martial_cognize = "阁下武学修养实在有限，这腊八粥你还是不喝为好！"
+      }
+      # LPC reset() set("lingpai", 3)：全服共 3 枚，发完即拒（NPC 进程自减恢复）。
+      count = "lingpai"
+      exhausted = "我手头上的赏善罚恶令已经全送出去了。"
       success = "拿去吧，记得上侠客岛喝腊八粥！"
       already = "阁下也太贪心了吧！"
     } }

@@ -447,11 +447,18 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       below_min_int?(character, config) ->
         Map.get(config, "min_int_deny") || "资质不够，不能进入藏经楼。"
 
+      # #800 侠客岛张三 give_ling：LPC 门序是 force → weiwang → martial-cognize
+      # **交错**（zhangsan2.c:78-100 逐条 return），单一 below_min_skill 整组判定
+      # 无法表达 weiwang 夹在两个技能门之间。用 `skill_gate_order` 列表 +
+      # `"@weiwang"` 插入点表达；未配置该键的老 give_item 零影响。
+      ordered_gate = ordered_skill_denial(stats, config) ->
+        ordered_gate
+
       exceeds_max_shen?(stats, config) ->
         Map.get(config, "max_shen_deny") || "像你这样心慈手软，这东西给了你也干不了大事。"
 
       skill_first? and below_min_skill?(stats, config) ->
-        Map.get(config, "min_skill_deny") || "你这门功夫还练得不到家，自己下去练练再来吧！"
+        first_skill_deny_text(stats, config)
 
       below_min_shen?(stats, config) ->
         Map.get(config, "min_shen_deny") || "你目前所做的侠义正事不够，这东西暂时还不能交给你。"
@@ -463,7 +470,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         Map.get(config, "max_skill_deny") || "你这方面的造诣已经不浅了，这个不看也罢。"
 
       not skill_first? and below_min_skill?(stats, config) ->
-        Map.get(config, "min_skill_deny") || "你这门功夫还练得不到家，自己下去练练再来吧！"
+        first_skill_deny_text(stats, config)
 
       below_min_weiwang?(stats, config) ->
         Map.get(config, "min_weiwang_deny") || "你在我这里碌碌无为，这东西暂时还不能给你。"
@@ -652,21 +659,110 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   defp below_min_skill?(stats, config) do
     case Map.get(config, "min_skill_levels") do
       levels when is_map(levels) ->
-        skills = Map.get(stats, :skills) || %{}
-
-        Enum.any?(levels, fn {skill, min} ->
-          level = Map.get(skills, skill, 0) || 0
-
-          level =
-            if level == 0 and is_binary(skill),
-              do: Map.get(skills, String.replace(skill, "_", "-"), 0) || 0,
-              else: level
-
-          level < min
-        end)
+        Enum.any?(levels, fn {skill, min} -> skill_level(stats, skill) < min end)
 
       _ ->
         false
+    end
+  end
+
+  # #800 交错门序（LPC 逐条 return，weiwang 夹在两个技能门之间）：
+  #
+  #     skill_gate_order = ["force", "@weiwang", "martial_cognize"]
+  #
+  # `"@weiwang"` 是插入点占位符，其余元素是 min_skill_levels 的键（按序判定）。
+  # 未配置该键时返回 nil（老配置零影响）。
+  defp ordered_skill_denial(stats, config) do
+    case Map.get(config, "skill_gate_order") do
+      order when is_list(order) and order != [] ->
+        levels = Map.get(config, "min_skill_levels") || %{}
+
+        Enum.find_value(order, fn
+          "@weiwang" ->
+            if below_min_weiwang?(stats, config) do
+              Map.get(config, "min_weiwang_deny") || "你在我这里碌碌无为，这东西暂时还不能给你。"
+            end
+
+          skill ->
+            case level_for(levels, skill) do
+              min when is_integer(min) ->
+                if skill_level(stats, skill) < min, do: skill_deny_text(config, skill)
+
+              _ ->
+                nil
+            end
+        end)
+
+      _ ->
+        nil
+    end
+  end
+
+  # min_skill_levels 的键：UCL 下划线（atom 或 string）与连字符 skill id 双查。
+  defp level_for(levels, skill) when is_map(levels) do
+    candidates = [skill, String.replace(skill, "-", "_")]
+
+    Enum.find_value(candidates, fn key ->
+      value =
+        Map.get(levels, key) ||
+          (is_binary(key) && Map.get(levels, String.to_atom(key))) || nil
+
+      if is_integer(value), do: value
+    end)
+  end
+
+  # 单技能等级（Stats.skills 用连字符 id；UCL 键可能是下划线）。
+  defp skill_level(stats, skill) do
+    skills = Map.get(stats, :skills) || %{}
+    key = if is_binary(skill), do: skill, else: to_string(skill)
+
+    level = Map.get(skills, key, 0) || 0
+
+    if level == 0 do
+      Map.get(skills, String.replace(key, "_", "-"), 0) || 0
+    else
+      level
+    end
+  end
+
+  # min_skill_deny 支持单串（老配置）或逐技能 map（`{ force = "...", ... }`）。
+  defp skill_deny_text(config, skill) do
+    case Map.get(config, "min_skill_deny") do
+      denies when is_map(denies) ->
+        # 键形态三种都可能：连字符（skill id / loader 归一后）、下划线（UCL 原文）、atom。
+        key = if is_binary(skill), do: skill, else: to_string(skill)
+
+        Map.get(denies, key) ||
+          Map.get(denies, String.replace(key, "-", "_")) ||
+          Map.get(denies, String.replace(key, "_", "-")) ||
+          Map.get(denies, String.to_atom(String.replace(key, "-", "_"))) ||
+          Map.get(denies, String.to_atom(String.replace(key, "_", "-"))) ||
+          "你这门功夫还练得不到家，自己下去练练再来吧！"
+
+      text when is_binary(text) ->
+        text
+
+      _ ->
+        "你这门功夫还练得不到家，自己下去练练再来吧！"
+    end
+  end
+
+  # 老配置的 below_min_skill? 整组判定：取首个不达标技能的逐字文案
+  # （min_skill_deny 为字符串时各技能共用同一文案，行为与旧实现一致）。
+  defp first_skill_deny_text(stats, config) do
+    case Map.get(config, "min_skill_levels") do
+      levels when is_map(levels) ->
+        failing =
+          Enum.find_value(levels, fn {skill, min} ->
+            if skill_level(stats, skill) < min, do: skill
+          end)
+
+        if is_binary(failing) or is_atom(failing),
+          do: skill_deny_text(config, to_string(failing)),
+          else: "你这门功夫还练得不到家，自己下去练练再来吧！"
+
+      _ ->
+        "你这门功夫还练得不到家，自己下去练练再来吧！"
     end
   end
 
