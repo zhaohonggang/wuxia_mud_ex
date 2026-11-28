@@ -1845,6 +1845,10 @@ defmodule Kantele.World.Loader do
       # #940 欧阳世家 ouyang.h/ouyangke.c：姓名硬门 + 女性外姓专属拒绝文案。
       reject_student_names: reject_student_names,
       reject_student_name_deny: Map.get(apprentice, :reject_student_name_deny),
+      # #884 中原苗家 miao.c attempt_apprentice：permit_recruit 通过后的姓名门
+      # 4 分支（苗人凤/苗若兰/苗鬼凤·苗人龙，三组文案不同）。UCL：
+      # `reject_name_groups = [ { names = ["苗人凤"] msg = "..." } ... ]`
+      reject_name_groups: parse_reject_name_groups(Map.get(apprentice, :reject_name_groups)),
       female_born_family_deny: Map.get(apprentice, :female_born_family_deny),
       # 侠客岛 shi.c：attempt_apprentice 无条件拒绝（连 ah + say）。
       # 只有显式 deny_all = true 的 NPC 才走该分支，老配置零影响。
@@ -2082,6 +2086,33 @@ defmodule Kantele.World.Loader do
   # 齐云敖 -1000/-15000、何铁手 -1000/-50000，各配不同 deny 文案）。
   # UCL 数组对象 `[{ max = -1000 deny = "..." }, { max = -8000 deny = "..." }]`
   # 解析为 list-of-map；`max` 经 int_value（负整数合法），deny 原样透传。
+  # #884 `reject_name_groups`：[{ names = [...], msg = "..." }] → list of
+  # %{names: [String.t()], msg: String.t()}。空/缺失返回 []（零回归）。
+  defp parse_reject_name_groups(nil), do: []
+
+  defp parse_reject_name_groups(groups) when is_list(groups) do
+    groups
+    |> Enum.flat_map(fn
+      group when is_map(group) ->
+        names =
+          case Map.get(group, :names) do
+            list when is_list(list) -> Enum.map(list, &to_string/1)
+            name when is_binary(name) -> [name]
+            _ -> []
+          end
+
+        case {names, Map.get(group, :msg)} do
+          {[_ | _] = names, msg} when is_binary(msg) -> [%{names: names, msg: msg}]
+          _ -> []
+        end
+
+      _ ->
+        []
+    end)
+  end
+
+  defp parse_reject_name_groups(_), do: []
+
   defp parse_shen_ladder(ladder) when is_list(ladder) do
     Enum.map(ladder, fn rung when is_map(rung) ->
       %{

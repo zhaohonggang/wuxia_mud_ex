@@ -406,6 +406,10 @@ defmodule Kantele.SectMaster do
     # 读取 meta.env.born_family（setup_controller.ex:174）；缺 key/空 → 恒不命中。
     required_born_family = Map.get(config, :required_born_family)
 
+    # #884 中原苗家 miao.c attempt_apprentice：permit_recruit 通过后的姓名门
+    # （苗人凤/苗若兰/苗鬼凤·苗人龙 三组文案）；缺省 [] 恒不命中。
+    reject_name_groups = Map.get(config, :reject_name_groups, []) || []
+
     # 绝情谷只要求负神上界，LPC 无「侠义下限」；缺省 0 会误拒全部负神玩家，
     # 故用 UCL 显式 no_min_shen 关闭下界，老配置不变。
     no_min_shen = Map.get(config, :no_min_shen) == true
@@ -521,6 +525,11 @@ defmodule Kantele.SectMaster do
              :born_family_deny,
              "我苗家向来便不收容外人。"
            )}
+
+        # #884 LPC miao.c:172-191：permit_recruit 通过后的姓名硬门，4 分支 3 组文案。
+        # 名字取玩家显示名（LPC `ob->name(1)`）；组序与 UCL 数组一致。
+        (name_deny = reject_name_group_denial(reject_name_groups, student)) != nil ->
+          {:error, name_deny}
 
         permit_recruit and other_family?(student, family_name) and
             not other_family_allowed?(student, allow_families, allow_master_name) ->
@@ -855,6 +864,19 @@ defmodule Kantele.SectMaster do
     Enum.all?(["dodge", "force", "parry", "buddhism"], fn skill ->
       skill_level(student, skill) >= min_level
     end)
+  end
+
+  # #884 姓名组门：返回命中组的逐字文案（nil = 不命中）。
+  defp reject_name_group_denial([], _student), do: nil
+
+  defp reject_name_group_denial(groups, student) do
+    name = student_name(student)
+
+    if is_binary(name) do
+      Enum.find_value(groups, fn %{names: names, msg: msg} ->
+        if name in names, do: msg
+      end)
+    end
   end
 
   defp student_name(character) when is_map(character), do: Map.get(character, :name)

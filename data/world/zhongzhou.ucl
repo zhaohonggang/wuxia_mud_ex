@@ -3104,6 +3104,12 @@ chats = [
         permit_recruit = true
         betray_sect_deny = "你反复无常，我不能收你为徒！"
         other_family_deny = "你既已在外面投师学艺，就应有所作为，又跑回来作甚？"
+        # #884 LPC miao.c:172-191 permit_recruit 通过后的姓名门 4 分支 3 组文案。
+        reject_name_groups = [
+          { names = ["苗人凤"] msg = "你怎么也取这个名字？" },
+          { names = ["苗若兰"] msg = "你就不能换个别的名字？" },
+          { names = ["苗鬼凤", "苗人龙"] msg = "你安心要和我作对是不是？" }
+        ]
         accept_msg = "我本已打算不收徒弟，让我田家与胡、苗、范三家的纷争得以平息。可是这祖传三十七势苗家剑就在我处失传，未免太过不孝。"
       }
 
