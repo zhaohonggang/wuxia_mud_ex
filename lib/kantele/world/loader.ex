@@ -612,7 +612,11 @@ defmodule Kantele.World.Loader do
           npc_stats(
             combat_data,
             Map.get(character_data, :score),
-            Map.get(character_data, :skills)
+            Map.get(character_data, :skills),
+            # #899：LPC `prepare_skill("<usage>", "<skill>")` 的初始技能准备
+            # （339 个 class 真身文件）——NPC 恒空会让绝招判定
+            # `Stats.prepared_perform(stats, "cuff")` 永远为 nil。
+            Map.get(character_data, :prepared)
           ),
         combat_config: npc_combat_config(combat_data),
         # #1032: LPC `set("jiali", N)`（UCL `combat.jiali`）此前被 loader 丢弃，
@@ -2314,7 +2318,7 @@ defmodule Kantele.World.Loader do
   # #1040: 顶层 `skills = [...]` 是 LPC `set_skill` / `map_skill` 的转换器输出。
   # 与 combat.skills / combat.map_skill 同时兼容；同名时以顶层列表为准（后者
   # 更贴近 LPC 原始调用顺序，且实际数据中两种写法不重叠）。
-  defp npc_stats(combat, top_score, top_skills) do
+  defp npc_stats(combat, top_score, top_skills, prepared \\ nil) do
     {list_skills, list_mapped} = parse_npc_skills(top_skills)
 
     base =
@@ -2346,9 +2350,25 @@ defmodule Kantele.World.Loader do
     %Stats{
       base
       | skills: Map.merge(base.skills || %{}, list_skills),
-        mapped: Map.merge(base.mapped || %{}, list_mapped)
+        mapped: Map.merge(base.mapped || %{}, list_mapped),
+        prepared: parse_prepared(prepared)
     }
   end
+
+  # #899 LPC `prepare_skill("<usage>", "<skill>")`：UCL 顶层
+  # `prepared = { hand = "boyun-suowu" }` → Stats.prepared（usage → skill id）。
+  # 空/缺失返回 %{}（绝招判定按「未准备」处理，与旧行为一致）。
+  defp parse_prepared(nil), do: %{}
+
+  defp parse_prepared(prepared) when is_map(prepared) do
+    Enum.reduce(prepared, %{}, fn {usage, skill}, acc ->
+      usage = if is_binary(usage), do: usage, else: to_string(usage)
+      skill = if is_binary(skill), do: skill, else: to_string(skill)
+      Map.put(acc, usage, skill)
+    end)
+  end
+
+  defp parse_prepared(_), do: %{}
 
   # LPC 转换器输出两种条目：
   #   { skill = "hunyuan-yiqi" level = 50 }  ← set_skill("hunyuan-yiqi", 50)

@@ -1531,6 +1531,10 @@ item_desc = {
       { key = "九花玉露丸" value = "这个东西难制得紧，你好好学学桃花药理，以后自己制吧。" },
       { key = "无常丹" value = "…嗯…等你学通了桃花药理的奥妙，自己慢慢制吧。" }
     ]
+  prepared = {
+    finger = "tanzhi-shentong"
+  }
+
     }
 
     characters "dushe" {

@@ -11940,6 +11940,10 @@ chats = [
         { id = clone_lib.items.spin.id },
         { id = items.cloth.id }
       ]
+  prepared = {
+    finger = "kuihua-mogong"
+  }
+
     }
 
   room_characters "shanlu3" {

@@ -12398,6 +12398,11 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/duan/chu.c
@@ -12482,6 +12487,11 @@ chats = [
     { id = items.junfu.id },
     { id = items.diaogan.id }
   ]
+
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
 
     }
 
@@ -12614,6 +12624,11 @@ chats = [
     { id = items.fuchen.id }
   ]
 
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/duan/duanyq.c
@@ -12694,6 +12709,10 @@ chats = [
     { id = items.gangzhang.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    finger = "yiyang-zhi"
+  }
 
     }
 
@@ -12780,6 +12799,10 @@ chats = [
     hit = { accept = true msg = "你这人怎么回事？怎么突然就动手打人呢？。" }
     kill = { accept = true msg = "反了反了，这年头还有王法没有？" }
   }
+  prepared = {
+    finger = "liumai-shenjian"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/duan/duanzc.c
@@ -12986,6 +13009,10 @@ chats = [
     { id = items.cloth.id },
     { id = items.changjian.id }
   ]
+
+  prepared = {
+    finger = "yiyang-zhi"
+  }
 
     }
 
@@ -13274,6 +13301,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    finger = "yiyang-zhi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/duan/fan.c
@@ -13357,6 +13388,11 @@ chats = [
   carry = [
     { id = items.junfu.id }
   ]
+
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
 
     }
 
@@ -13442,6 +13478,11 @@ chats = [
     { id = items.shutonggun.id }
   ]
 
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/duan/gao.c
@@ -13526,6 +13567,11 @@ chats = [
     { id = items.magcloth.id },
     { id = items.tiedi.id }
   ]
+
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
 
     }
 
@@ -13641,6 +13687,11 @@ chats = [
     { id = items.dafu.id }
   ]
 
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/duan/hua.c
@@ -13753,6 +13804,10 @@ chats = [
   carry = [
     { id = items.junfu.id }
   ]
+
+  prepared = {
+    claw = "yuezhao-gong"
+  }
 
     }
 
@@ -13929,6 +13984,10 @@ chats = [
   init = {
     greet_delay = 1
   }
+  prepared = {
+    finger = "yiyang-zhi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/duan/zhu.c
@@ -14043,6 +14102,11 @@ chats = [
     { id = items.panguanbi.id }
   ]
 
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/bei.c
@@ -14127,6 +14191,10 @@ teach = {
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    strike = "sixiang-zhang"
+  }
 
     }
 
@@ -14214,6 +14282,11 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/fang.c
@@ -14295,6 +14368,10 @@ teach = {
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    strike = "jinding-zhang"
+  }
 
     }
 
@@ -14416,6 +14493,11 @@ teach = {
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
 
     }
 
@@ -14601,6 +14683,10 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "piaoxue-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/he.c
@@ -14709,6 +14795,11 @@ teach = {
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
 
     }
 
@@ -14825,6 +14916,11 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/jia.c
@@ -14940,6 +15036,11 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    finger = "tiangang-zhi"
+    strike = "jinding-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/kong.c
@@ -15054,6 +15155,11 @@ teach = {
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
 
     }
 
@@ -15176,6 +15282,10 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "sixiang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/ding.c
@@ -15259,6 +15369,10 @@ teach = {
       { id = items.changjian.id },
       { id = items.cloth.id }
     ]
+  prepared = {
+    strike = "sixiang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/guoxiang.c
@@ -15357,6 +15471,10 @@ teach = {
     carry = [
       { id = items.cloth.id }
     ]
+  prepared = {
+    strike = "piaoxue-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/ji.c
@@ -15434,6 +15552,10 @@ teach = {
       { id = items.changjian.id },
       { id = items.cloth.id }
     ]
+  prepared = {
+    strike = "sixiang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/ling.c
@@ -15518,6 +15640,10 @@ teach = {
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    strike = "sixiang-zhang"
+  }
 
     }
 
@@ -15900,6 +16026,11 @@ teach = {
   # mahayana>=100，emei-xinfa>=100。无性别/班门限制。改名 "静"+name[1..1]。
 
 
+  prepared = {
+    hand = "jieshou-jiushi"
+    strike = "jinding-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/su.c
@@ -15984,6 +16115,10 @@ teach = {
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    strike = "sixiang-zhang"
+  }
 
     }
 
@@ -16288,6 +16423,11 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/xin.c
@@ -16404,6 +16544,11 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/xu.c
@@ -16518,6 +16663,11 @@ teach = {
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
 
     }
 
@@ -16634,6 +16784,11 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/zhao.c
@@ -16749,6 +16904,11 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/zhen.c
@@ -16863,6 +17023,11 @@ teach = {
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    finger = "tiangang-zhi"
+    hand = "jieshou-jiushi"
+  }
 
     }
 
@@ -16993,6 +17158,11 @@ teach = {
   carry = [
     { id = items.sha_dress.id }
   ]
+
+  prepared = {
+    claw = "jiuyin-baiguzhao"
+    strike = "cuixin-zhang"
+  }
 
     }
 
@@ -17148,6 +17318,10 @@ teach = {
   engage = {
     fight = { accept = false msg = "滚开。" }
   }
+  prepared = {
+    strike = "xianglong-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gaibang/bai.c
@@ -17272,6 +17446,10 @@ teach = {
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    hand = "chansi-shou"
+  }
 
     }
 
@@ -17682,6 +17860,10 @@ teach = {
   accept = [
     { kind = "any" accept = false msg = ["你给我这个干啥？", "这东西看上去也没啥特别的，你自个留着吧。", "可惜不知道是谁做的，有空可得给我引见引见。", "想不到你一个大老爷们手艺也不错。难得，难得。", "帮里有你这样的人真不错，以后就靠你多照顾了。", "又给老叫花解搀来了？多谢，多谢。", "老叫花没啥值钱的，就传你一套拳法作为报答吧。", "什么时候空了也叫你那位来，我也教他点东西。", "{npc}嗅了嗅，皱眉道：这东西你还是自个留着吧。", "{npc}嗅了嗅道：味道不错，可还是稍微欠那么点儿火候。", "{npc}嗅了嗅{name}递来的，尝了几口，直咂舌头，连声称赞。", "{npc}沉思良久，又道：想不到除了黄丫头，居然还有人能做出如此美味。", "stuff", "sigh"] }
   ]
+  prepared = {
+    strike = "xianglong-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gaibang/jian.c
@@ -17759,6 +17941,11 @@ teach = {
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "你这快破布是从哪里偷来的？", "你真的挑胜了么？我怎么就没听说？", "你已经是本帮长老了，还想当帮主？", "这个…你为本帮效力不够，暂时不能给你升袋。", "既然升袋，就当牢记帮规，为民除害！", "{npc}接过了破布，然后将其钉在{name}的破衣服上，俨然一个新口袋。", "nod"] }
   ]
+  prepared = {
+    strike = "tongchui-zhang"
+    unarmed = "jueming-tui"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gaibang/li.c
@@ -17914,6 +18101,10 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "shenlong-baiwei"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gaibang/liang.c
@@ -17980,6 +18171,11 @@ teach = {
     { id = items.cloth.id },
     { id = gaibang.items.staff.id }
   ]
+
+  prepared = {
+    strike = "tongchui-zhang"
+    unarmed = "jueming-tui"
+  }
 
     }
 
@@ -18096,6 +18292,11 @@ teach = {
     { id = items.cloth.id },
     { id = items.gangzhang.id }
   ]
+
+  prepared = {
+    strike = "tongchui-zhang"
+    unarmed = "jueming-tui"
+  }
 
     }
 
@@ -18232,6 +18433,10 @@ teach = {
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    claw = "suohou-gong"
+  }
 
     }
 
@@ -18371,6 +18576,11 @@ teach = {
     { id = items.gangzhang.id }
   ]
 
+  prepared = {
+    strike = "tongchui-zhang"
+    unarmed = "jueming-tui"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gaibang/quan.c
@@ -18452,6 +18662,11 @@ teach = {
     { id = items.cloth.id },
     { id = items.gangdao.id }
   ]
+
+  prepared = {
+    strike = "tongchui-zhang"
+    unarmed = "jueming-tui"
+  }
 
     }
 
@@ -18609,6 +18824,10 @@ teach = {
     { id = items.gangdao.id }
   ]
 
+  prepared = {
+    strike = "liuhe-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gaibang/xi.c
@@ -18739,6 +18958,11 @@ teach = {
     { id = items.cloth.id },
     { id = gaibang.items.staff.id }
   ]
+
+  prepared = {
+    strike = "tongchui-zhang"
+    unarmed = "jueming-tui"
+  }
 
     }
 
@@ -19079,6 +19303,11 @@ teach = {
     { id = wudang.items.greenrobe.id }
   ]
 
+  prepared = {
+    strike = "wudu-shenzhang"
+    unarmed = "meinv-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gumu/lin.c
@@ -19285,6 +19514,11 @@ teach = {
     { id = items.changjian.id },
     { id = items.qingyi.id }
   ]
+
+  prepared = {
+    strike = "tianluo-diwang"
+    unarmed = "meinv-quan"
+  }
 
     }
 
@@ -19584,6 +19818,11 @@ teach = {
     { id = items.baipao.id }
   ]
 
+  prepared = {
+    strike = "tianluo-diwang"
+    unarmed = "meinv-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gumu/yang.c
@@ -19856,6 +20095,10 @@ teach = {
     { id = items.qingyi.id }
   ]
 
+  prepared = {
+    unarmed = "sad-strike"
+  }
+
     }
 
 # LPC: C:/files/git/mud/d/hangzhou/honghua/huo.c
@@ -20098,6 +20341,10 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "liuyun-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/henshan/lu.c
@@ -20244,6 +20491,11 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "henshan-quan"
+    strike = "biluo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/henshan/mi.c
@@ -20359,6 +20611,11 @@ teach = {
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "henshan-quan"
+    strike = "biluo-zhang"
+  }
 
     }
 
@@ -20641,6 +20898,10 @@ teach = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "liuyun-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/henshan/xiang.c
@@ -20755,6 +21016,11 @@ teach = {
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "henshan-quan"
+    strike = "biluo-zhang"
+  }
 
     }
 
@@ -20914,6 +21180,10 @@ teach = {
     { id = wudang.items.greyrobe.id }
   ]
 
+  prepared = {
+    strike = "heisha-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/honghua/chang2.c
@@ -21041,6 +21311,10 @@ teach = {
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    strike = "heisha-zhang"
+  }
 
     }
 
@@ -21418,6 +21692,10 @@ teach = {
     { id = items.scarf.id }
   ]
 
+  prepared = {
+    unarmed = "baihua-cuoquan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/honghua/jiang.c
@@ -21537,6 +21815,10 @@ teach = {
   coagents = [
     { id = "chen jialuo" startroom = "kaifeng:hh_woshi" }
   ]
+
+  prepared = {
+    unarmed = "changquan"
+  }
 
     }
 
@@ -21790,6 +22072,10 @@ teach = {
     { id = wudang.items.greyrobe.id }
   ]
 
+  prepared = {
+    unarmed = "xuangong-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/honghua/luo.c
@@ -21935,6 +22221,10 @@ teach = {
     { id = items.gangdao.id }
   ]
 
+  prepared = {
+    unarmed = "changquan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/honghua/shi.c
@@ -22043,6 +22333,10 @@ teach = {
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    unarmed = "changquan"
+  }
 
     }
 
@@ -22206,6 +22500,10 @@ teach = {
     { id = "zhao banshan" startroom = "kaifeng:hh_houting" }
   ]
 
+  prepared = {
+    strike = "benlei-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/honghua/yang.c
@@ -22325,6 +22623,10 @@ teach = {
   coagents = [
     { id = "wuchen daozhang" startroom = "kaifeng:hh_jianlou1" }
   ]
+
+  prepared = {
+    unarmed = "changquan"
+  }
 
     }
 
@@ -22455,6 +22757,10 @@ teach = {
   coagents = [
     { id = "lu feiqing" startroom = "kaifeng:road4" }
   ]
+
+  prepared = {
+    unarmed = "xuangong-quan"
+  }
 
     }
 
@@ -23183,6 +23489,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "hujia-quan"
+    strike = "chuncan-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/hu/huyizhi.c
@@ -23326,6 +23637,11 @@ chats = [
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "hujia-quan"
+    strike = "chuncan-zhang"
+  }
 
     }
 
@@ -23514,6 +23830,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "poyu-quan"
+    strike = "hunyuan-zhang"
+  }
 
     }
 
@@ -23858,6 +24179,11 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    cuff = "poyu-quan"
+    strike = "hunyuan-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/huashan/feng-buping.c
@@ -24022,6 +24348,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "poyu-quan"
+    strike = "hunyuan-zhang"
+  }
 
     }
 
@@ -24237,6 +24568,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    claw = "huashan-quan"
+    strike = "huashan-zhang"
+  }
 
     }
 
@@ -24788,6 +25124,11 @@ chats = [
     { id = items.pin.id }
   ]
 
+  prepared = {
+    cuff = "poyu-quan"
+    strike = "hunyuan-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/huashan/yue-wife.c
@@ -25032,6 +25373,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "poyu-quan"
+    strike = "hunyuan-zhang"
+  }
 
     }
 
@@ -25395,6 +25741,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "tie-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/jueqing/fan.c
@@ -25747,6 +26097,10 @@ chats = [
   coagents = [
     { id = "gongsun zhi" startroom = "jueqing:zizhuxuan" }
   ]
+
+  prepared = {
+    strike = "jueqing-zhang"
+  }
 
     }
 
@@ -26219,6 +26573,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "jueqing-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/kunlun/banshuxian.c
@@ -26469,6 +26827,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "zhentian-quan"
+    strike = "kunlun-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/kunlun/gaozecheng.c
@@ -26602,6 +26965,11 @@ chats = [
     { id = items.sword.id },
     { id = items.pao3.id }
   ]
+
+  prepared = {
+    cuff = "zhentian-quan"
+    strike = "kunlun-zhang"
+  }
 
     }
 
@@ -26973,6 +27341,11 @@ chats = [
     { id = items.tieqin.id }
   ]
 
+  prepared = {
+    cuff = "zhentian-quan"
+    strike = "kunlun-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/kunlun/hezudao.c
@@ -27326,6 +27699,11 @@ chats = [
     { kind = "kunlun_liangji" id = "clone_lib:liangjijian" },
     { kind = "any" accept = false fail_msg = ["你给我这种东西干什么？"] }
   ]
+  prepared = {
+    hand = "sanyin-shou"
+    strike = "kunlun-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/kunlun/jiangtao.c
@@ -27459,6 +27837,11 @@ chats = [
     { id = items.sword.id },
     { id = items.pao3.id }
   ]
+
+  prepared = {
+    cuff = "zhentian-quan"
+    strike = "kunlun-zhang"
+  }
 
     }
 
@@ -27616,6 +27999,11 @@ chats = [
     { id = items.sword.id },
     { id = items.pao3.id }
   ]
+
+  prepared = {
+    cuff = "zhentian-quan"
+    strike = "kunlun-zhang"
+  }
 
     }
 
@@ -27791,6 +28179,11 @@ chats = [
     { id = items.pao3.id }
   ]
 
+  prepared = {
+    cuff = "zhentian-quan"
+    strike = "kunlun-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/kunlun/zhanchun.c
@@ -27925,6 +28318,11 @@ chats = [
     { id = items.pao3.id }
   ]
 
+  prepared = {
+    cuff = "zhentian-quan"
+    strike = "kunlun-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/cheng.c
@@ -28003,6 +28401,10 @@ chats = [
     { id = items.doupeng.id },
     { id = items.changjian.id }
   ]
+
+  prepared = {
+    strike = "piaomiao-zhang"
+  }
 
     }
 
@@ -28102,6 +28504,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    unarmed = "wudoumi-shengong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/fumingyi.c
@@ -28181,6 +28587,10 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    strike = "piaomiao-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/jujian.c
@@ -28259,6 +28669,10 @@ chats = [
     { id = "xuzhu zi" startroom = "lingjiu:dating" }
   ]
 
+  prepared = {
+    strike = "piaomiao-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/lanjian.c
@@ -28332,6 +28746,10 @@ chats = [
     { id = items.doupeng.id },
     { id = items.changjian.id }
   ]
+
+  prepared = {
+    strike = "piaomiao-zhang"
+  }
 
     }
 
@@ -28461,6 +28879,10 @@ chats = [
     { id = items.color_dress.id }
   ]
 
+  prepared = {
+    hand = "jieshou-jiushi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/meijian.c
@@ -28534,6 +28956,10 @@ chats = [
     { id = items.doupeng.id },
     { id = items.changjian.id }
   ]
+
+  prepared = {
+    strike = "piaomiao-zhang"
+  }
 
     }
 
@@ -28649,6 +29075,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    hand = "lansha-shou"
+    strike = "dusha-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/shisao.c
@@ -28727,6 +29158,10 @@ chats = [
     { id = items.doupeng.id },
     { id = items.changjian.id }
   ]
+
+  prepared = {
+    strike = "piaomiao-zhang"
+  }
 
     }
 
@@ -29050,6 +29485,11 @@ chats = [
     { id = items.changpao.id }
   ]
 
+  prepared = {
+    hand = "zhemei-shou"
+    strike = "liuyang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/yupopo.c
@@ -29129,6 +29569,10 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    strike = "piaomiao-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/zhujian.c
@@ -29202,6 +29646,10 @@ chats = [
     { id = items.doupeng.id },
     { id = items.changjian.id }
   ]
+
+  prepared = {
+    strike = "piaomiao-zhang"
+  }
 
     }
 
@@ -29312,6 +29760,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "liuyang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingjiu/zuo.c
@@ -29420,6 +29872,10 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    claw = "da-qinna"
+  }
 
     }
 
@@ -29658,6 +30114,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingxiao/baizizai.c
@@ -29828,6 +30289,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingxiao/gengwanzhong.c
@@ -29906,6 +30372,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
 
     }
 
@@ -29987,6 +30458,11 @@ chats = [
     { id = items.xian_cloth.id }
   ]
 
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingxiao/huyanwanshan.c
@@ -30066,6 +30542,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingxiao/kewanjun.c
@@ -30143,6 +30624,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
 
     }
 
@@ -30241,6 +30727,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
 
     }
 
@@ -30359,6 +30850,11 @@ chats = [
     { id = items.chaidao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
 
     }
 
@@ -30516,6 +31012,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "piaoxu-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingxiao/wangwanren.c
@@ -30599,6 +31099,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
 
     }
 
@@ -30689,6 +31194,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/lingxiao/zhangwanfeng.c
@@ -30766,6 +31276,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
 
     }
 
@@ -30909,6 +31424,10 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    unarmed = "zuiquan-sanda"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/meizhuang/ding.c
@@ -31021,6 +31540,10 @@ chats = [
   coagents = [
     { id = "hei baizi" startroom = "meizhuang:houting" }
   ]
+
+  prepared = {
+    strike = "qingmang-zhang"
+  }
 
     }
 
@@ -31215,6 +31738,10 @@ chats = [
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "很好，很好！"] }
   ]
+  prepared = {
+    finger = "xuantian-zhi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/meizhuang/huang.c
@@ -31425,6 +31952,10 @@ chats = [
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "很好，很好！"] }
   ]
+  prepared = {
+    unarmed = "qixian-wuxingjian"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/meizhuang/tubi.c
@@ -31578,6 +32109,10 @@ chats = [
     { id = items.cloth.id },
     { id = items.panguanbi.id }
   ]
+
+  prepared = {
+    strike = "qingmang-zhang"
+  }
 
     }
 
@@ -31738,6 +32273,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "cha-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/miao/wen.c
@@ -31856,6 +32395,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "liuhe-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/miao/ying.c
@@ -31954,6 +32497,10 @@ chats = [
     { id = items.kusang.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "yanqing-quan"
+  }
 
     }
 
@@ -32119,6 +32666,10 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["perform staff.lao", "perform cuff.jin"]
+  prepared = {
+    cuff = "pili-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/mingjiao/fanyao.c
@@ -32187,6 +32738,11 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["prepare finger.nianhua-zhi", "prepare strike.sanhua-zhang"]
+  prepared = {
+    finger = "nianhua-zhi"
+    strike = "sanhua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/mingjiao/lengqian.c
@@ -32302,6 +32858,10 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["perform cuff.jin"]
+  prepared = {
+    cuff = "pili-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/mingjiao/weiyixiao.c
@@ -32457,6 +33017,10 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["perform strike.jue"]
+  prepared = {
+    strike = "hanbing-mianzhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/mingjiao/xiaozhao.c
@@ -32726,6 +33290,10 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["perform cuff.shang", "perform cuff.fei"]
+  prepared = {
+    cuff = "qishang-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/mingjiao/yangxiao.c
@@ -32952,6 +33520,10 @@ chats = [
 
   chat_chance_combat = 20
   chat_msg_combat = ["perform sword.kuai", "perform sword.qi", "perform sword.fei", "perform cuff.jin"]
+  prepared = {
+    cuff = "pili-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/mingjiao/yintianzheng.c
@@ -33115,6 +33687,11 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["perform strike.jue", "perform finger.feng"]
+  prepared = {
+    finger = "tougu-zhen"
+    strike = "yinfeng-dao"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/mingjiao/zhangwuji.c
@@ -33496,6 +34073,10 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["perform sword.hua", "perform sword.xi", "perform sword.lian", "perform sword.can", "perform cuff.shang", "perform cuff.fei", "shield", "powerup", "recover"]
+  prepared = {
+    cuff = "qishang-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/misc/houwang.c
@@ -33536,6 +34117,10 @@ chats = [
     hit = { accept = true }
     kill = { accept = true }
   }
+  prepared = {
+    cuff = "mizong-houquan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/misc/xuxiake.c
@@ -33703,6 +34288,11 @@ chats = [
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "qixing-quan"
+    finger = "canhe-zhi"
+  }
 
     }
 
@@ -34048,6 +34638,10 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["powerup", "recover", "finger.canhe", "parry.yi", "finger.lian", "finger.zhi"]
 
+  prepared = {
+    finger = "canhe-zhi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/murong/murongfu.c
@@ -34204,6 +34798,10 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["recover", "parry.yi", "blade.feng", "cuff.zhai"]
+
+  prepared = {
+    cuff = "qixing-quan"
+  }
 
     }
 
@@ -34457,6 +35055,11 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["staff.chan", "staff.qianshe", "staff.wuji", "strike.zhen", "cuff.rou", "powerup", "recover"]
 
+  prepared = {
+    cuff = "lingshe-quan"
+    finger = "shedu-qiqiao"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/ouyang/ouyangke.c
@@ -34606,6 +35209,11 @@ chats = [
   engage = {
     fight = { accept = false }
   }
+  prepared = {
+    cuff = "lingshe-quan"
+    finger = "shedu-qiqiao"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/chen.c
@@ -34680,6 +35288,10 @@ chats = [
     { id = items.changjian.id },
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    finger = "zhongnan-zhi"
+  }
 
     }
 
@@ -34756,6 +35368,10 @@ chats = [
     { id = items.grayrobe.id }
   ]
 
+  prepared = {
+    finger = "zhongnan-zhi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/cui.c
@@ -34830,6 +35446,10 @@ chats = [
     { id = items.grayrobe.id }
   ]
 
+  prepared = {
+    strike = "chongyang-shenzhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/fang.c
@@ -34903,6 +35523,10 @@ chats = [
   carry = [
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    strike = "chongyang-shenzhang"
+  }
 
     }
 
@@ -35035,6 +35659,10 @@ chats = [
     { id = items.grayrobe.id }
   ]
 
+  prepared = {
+    hand = "qixing-shou"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/ji.c
@@ -35107,6 +35735,10 @@ chats = [
     { id = items.changjian.id },
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    finger = "zhongnan-zhi"
+  }
 
     }
 
@@ -35191,6 +35823,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    finger = "zhongnan-zhi"
+    strike = "chongyang-shenzhang"
+  }
 
     }
 
@@ -35367,6 +36004,11 @@ chats = [
     { id = items.grayrobe.id }
   ]
 
+  prepared = {
+    hand = "qixing-shou"
+    strike = "haotian-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/ma.c
@@ -35516,6 +36158,11 @@ chats = [
     { id = items.grayrobe.id }
   ]
 
+  prepared = {
+    hand = "qixing-shou"
+    strike = "haotian-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/pi.c
@@ -35588,6 +36235,10 @@ chats = [
     { id = items.changjian.id },
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    finger = "zhongnan-zhi"
+  }
 
     }
 
@@ -35670,6 +36321,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    finger = "zhongnan-zhi"
+    strike = "chongyang-shenzhang"
+  }
 
     }
 
@@ -35824,6 +36480,11 @@ chats = [
   init = {
     greet_delay = 1
   }
+  prepared = {
+    hand = "qixing-shou"
+    strike = "haotian-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/shen.c
@@ -35898,6 +36559,10 @@ chats = [
     { id = items.changjian.id },
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    finger = "zhongnan-zhi"
+  }
 
     }
 
@@ -36028,6 +36693,11 @@ chats = [
     { id = beijing.items.fuchen.id },
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    finger = "zhongnan-zhi"
+    strike = "chongyang-shenzhang"
+  }
 
     }
 
@@ -36168,6 +36838,11 @@ chats = [
   carry = [
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    hand = "qixing-shou"
+    strike = "haotian-zhang"
+  }
 
     }
 
@@ -36476,6 +37151,10 @@ chats = [
     { id = quanzhen.items.greenrobe.id }
   ]
 
+  prepared = {
+    unarmed = "xiantian-gong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/wangchuyi.c
@@ -36633,6 +37312,10 @@ chats = [
     accept_msg = "好吧，我就收下你了。"
   }
 
+  prepared = {
+    strike = "haotian-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/wangzhi.c
@@ -36707,6 +37390,10 @@ chats = [
     gate_order = "lpc_quanzhen"
     recruit_profile = "simple"
     accept_msg = "那你就跟着我吧。"
+  }
+
+  prepared = {
+    finger = "zhongnan-zhi"
   }
 
     }
@@ -36886,6 +37573,11 @@ chats = [
     accept_msg = "既然如此，我就收下你这个徒弟。"
   }
 
+  prepared = {
+    finger = "zhongnan-zhi"
+    strike = "chongyang-shenzhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/zhang.c
@@ -36959,6 +37651,10 @@ chats = [
     gate_order = "lpc_quanzhen"
     recruit_profile = "simple"
     accept_msg = "好吧，我就收下你这个徒弟。"
+  }
+
+  prepared = {
+    strike = "chongyang-shenzhang"
   }
 
     }
@@ -37035,6 +37731,10 @@ chats = [
     gate_order = "lpc_quanzhen"
     recruit_profile = "simple"
     accept_msg = "好吧，我就收下你这个徒弟。"
+  }
+
+  prepared = {
+    finger = "zhongnan-zhi"
   }
 
     }
@@ -37243,6 +37943,10 @@ chats = [
   engage = {
     fight = { accept = true }
   }
+  prepared = {
+    unarmed = "kongming-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/clone/quarry/diao.c
@@ -37872,6 +38576,11 @@ chats = [
     { id = items.jinpao.id }
   ]
 
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/feng.c
@@ -37999,6 +38708,11 @@ chats = [
     { id = items.jinpao.id }
   ]
 
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/jia.c
@@ -38125,6 +38839,10 @@ chats = [
     { id = items.gangdao.id }
   ]
 
+  prepared = {
+    claw = "xiao-qinna"
+  }
+
     }
 
 
@@ -38236,6 +38954,11 @@ chats = [
     { id = items.gangdao.id }
   ]
 
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/qu.c
@@ -38294,6 +39017,11 @@ chats = [
   coagents = [
     { id = "liu zhengfeng" startroom = "hengyang:furongfeng" }
   ]
+
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
 
     }
 
@@ -38538,6 +39266,10 @@ chats = [
     { id = items.jinpao.id }
   ]
 
+  prepared = {
+    hand = "lansha-shou"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/shangguan.c
@@ -38720,6 +39452,11 @@ chats = [
     { id = items.gangdao.id }
   ]
 
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/tong.c
@@ -38778,6 +39515,11 @@ chats = [
     { id = items.jinpao.id }
   ]
 
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/wang.c
@@ -38835,6 +39577,11 @@ chats = [
   coagents = [
     { id = "ren woxing" startroom = "heimuya:chengdedian" }
   ]
+
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
 
     }
 
@@ -38989,6 +39736,11 @@ chats = [
     { id = items.jinpao.id }
   ]
 
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/ying.c
@@ -39069,6 +39821,10 @@ chats = [
   init = {
     greet_delay = 1
   }
+  prepared = {
+    strike = "qingmang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/yun.c
@@ -39131,6 +39887,11 @@ chats = [
     { id = items.jinpao.id }
   ]
 
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/riyue/zhao.c
@@ -39192,6 +39953,11 @@ chats = [
     { id = items.leizhendang.id },
     { id = items.jinpao.id }
   ]
+
+  prepared = {
+    claw = "poyue-zhao"
+    cuff = "zhenyu-quan"
+  }
 
     }
 
@@ -39588,6 +40354,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "bagua-quan"
+    strike = "bagua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shang/tai.c
@@ -39870,6 +40641,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "bagua-quan"
+    strike = "bagua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shang/zhen.c
@@ -39971,6 +40747,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    cuff = "bagua-quan"
+    strike = "bagua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/cheng-guan.c
@@ -40046,6 +40827,10 @@ chats = [
   carry = [
     { id = items.cheng_cloth.id }
   ]
+
+  prepared = {
+    hand = "fengyun-shou"
+  }
 
     }
 
@@ -40284,6 +41069,10 @@ chats = [
     { id = items.cheng_cloth.id }
   ]
 
+  prepared = {
+    finger = "nianhua-zhi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/cheng-jing.c
@@ -40360,6 +41149,10 @@ chats = [
   carry = [
     { id = items.cheng_cloth.id }
   ]
+
+  prepared = {
+    claw = "longzhua-gong"
+  }
 
     }
 
@@ -40593,6 +41386,10 @@ chats = [
     { id = items.cheng_cloth.id }
   ]
 
+  prepared = {
+    strike = "banruo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/cheng-shang.c
@@ -40746,6 +41543,10 @@ chats = [
     { id = items.cheng_cloth.id }
   ]
 
+  prepared = {
+    claw = "yingzhua-gong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/cheng-si.c
@@ -40825,6 +41626,10 @@ chats = [
     { id = items.cheng_cloth.id }
   ]
 
+  prepared = {
+    strike = "sanhua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/cheng-xin.c
@@ -40900,6 +41705,10 @@ chats = [
   carry = [
     { id = items.cheng_cloth.id }
   ]
+
+  prepared = {
+    hand = "qianye-shou"
+  }
 
     }
 
@@ -41137,6 +41946,10 @@ chats = [
     { id = items.cheng_cloth.id }
   ]
 
+  prepared = {
+    cuff = "luohan-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/cheng-yu.c
@@ -41295,6 +42108,10 @@ chats = [
     { id = items.cheng_cloth.id }
   ]
 
+  prepared = {
+    cuff = "jingang-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/cheng-zhi2.c
@@ -41376,6 +42193,10 @@ chats = [
   carry = [
     { id = items.cheng_cloth.id }
   ]
+
+  prepared = {
+    finger = "yizhi-chan"
+  }
 
     }
 
@@ -41947,6 +42768,11 @@ chats = [
     rename_index = 1
   }
 
+  prepared = {
+    finger = "nianhua-zhi"
+    strike = "sanhua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/dao-chen.c
@@ -42101,6 +42927,10 @@ chats = [
     { id = items.dao_cloth.id }
   ]
 
+  prepared = {
+    strike = "banruo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/dao-cheng.c
@@ -42179,6 +43009,10 @@ chats = [
   carry = [
     { id = items.dao_cloth.id }
   ]
+
+  prepared = {
+    claw = "longzhua-gong"
+  }
 
     }
 
@@ -42266,6 +43100,10 @@ chats = [
     { id = items.dao_cloth.id }
   ]
 
+  prepared = {
+    strike = "banruo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/dao-jue.c
@@ -42344,6 +43182,10 @@ chats = [
   carry = [
     { id = items.dao_cloth.id }
   ]
+
+  prepared = {
+    cuff = "jingang-quan"
+  }
 
     }
 
@@ -42424,6 +43266,10 @@ chats = [
     { id = items.jiedao.id },
     { id = items.dao_cloth.id }
   ]
+
+  prepared = {
+    finger = "nianhua-zhi"
+  }
 
     }
 
@@ -42611,6 +43457,10 @@ chats = [
     { id = items.dao_cloth.id }
   ]
 
+  prepared = {
+    strike = "banruo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/dao-xiang2.c
@@ -42713,6 +43563,10 @@ chats = [
     { id = items.dao_cloth.id }
   ]
 
+  prepared = {
+    strike = "banruo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/dao-yi.c
@@ -42789,6 +43643,10 @@ chats = [
   carry = [
     { id = items.dao_cloth.id }
   ]
+
+  prepared = {
+    cuff = "jingang-quan"
+  }
 
     }
 
@@ -42996,6 +43854,11 @@ chats = [
     { kind = "shaolin_du" name = "黑索" },
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "甚好，甚好。", "nod"] }
   ]
+  prepared = {
+    finger = "nianhua-zhi"
+    strike = "sanhua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/du-jie.c
@@ -43117,6 +43980,11 @@ chats = [
     { kind = "shaolin_du" name = "黑索" },
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "甚好，甚好。", "nod"] }
   ]
+  prepared = {
+    finger = "nianhua-zhi"
+    strike = "sanhua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/du-nan.c
@@ -43243,6 +44111,11 @@ chats = [
     { kind = "shaolin_du" name = "黑索" },
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "甚好，甚好。", "nod"] }
   ]
+  prepared = {
+    finger = "nianhua-zhi"
+    strike = "sanhua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/du-yuan.c
@@ -43343,6 +44216,10 @@ chats = [
     { id = items.sword3.id }
   ]
 
+  prepared = {
+    unarmed = "pixie-jian"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/hui-he.c
@@ -43425,6 +44302,10 @@ chats = [
     { id = items.changjian.id },
     { id = items.hui_cloth.id }
   ]
+
+  prepared = {
+    finger = "nianhua-zhi"
+  }
 
     }
 
@@ -43659,6 +44540,10 @@ chats = [
     { id = items.hui_cloth.id }
   ]
 
+  prepared = {
+    claw = "yingzhua-gong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/hui-ru.c
@@ -43813,6 +44698,10 @@ chats = [
     { id = items.hui_cloth.id }
   ]
 
+  prepared = {
+    strike = "sanhua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/hui-xiu.c
@@ -43892,6 +44781,10 @@ chats = [
     { id = items.hui_cloth.id }
   ]
 
+  prepared = {
+    cuff = "jingang-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/hui-xu.c
@@ -43970,6 +44863,10 @@ chats = [
     { id = items.qimeigun.id },
     { id = items.hui_cloth.id }
   ]
+
+  prepared = {
+    hand = "fengyun-shou"
+  }
 
     }
 
@@ -44052,6 +44949,11 @@ chats = [
     { id = items.changjian.id },
     { id = items.hui_cloth.id }
   ]
+
+  prepared = {
+    finger = "yizhi-chan"
+    strike = "banruo-zhang"
+  }
 
     }
 
@@ -44175,6 +45077,10 @@ chats = [
     deny_all = true
     deny_msg = "贫僧乃戴罪之身，岂能收徒。"
   }
+  prepared = {
+    unarmed = "jiuyang-shengong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/kong-jian.c
@@ -44286,6 +45192,11 @@ chats = [
   carry = [
     { id = items.cheng_cloth.id }
   ]
+
+  prepared = {
+    finger = "nianhua-zhi"
+    strike = "sanhua-zhang"
+  }
 
     }
 
@@ -44424,6 +45335,10 @@ chats = [
     greet_delay = 0
     add_actions = ["kneel"]
   }
+  prepared = {
+    cuff = "jingang-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/qing-guan.c
@@ -44492,6 +45407,10 @@ chats = [
   carry = [
     { id = items.qing_cloth.id }
   ]
+
+  prepared = {
+    strike = "sanhua-zhang"
+  }
 
     }
 
@@ -44636,6 +45555,10 @@ chats = [
     { id = items.qing_cloth.id }
   ]
 
+  prepared = {
+    claw = "yingzhua-gong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/qing-shan.c
@@ -44704,6 +45627,10 @@ chats = [
   carry = [
     { id = items.qing_cloth.id }
   ]
+
+  prepared = {
+    finger = "nianhua-zhi"
+  }
 
     }
 
@@ -44820,6 +45747,10 @@ chats = [
     { id = items.qing_cloth.id }
   ]
 
+  prepared = {
+    strike = "banruo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/qing-wen.c
@@ -44888,6 +45819,10 @@ chats = [
   carry = [
     { id = items.qing_cloth.id }
   ]
+
+  prepared = {
+    hand = "fengyun-shou"
+  }
 
     }
 
@@ -45076,6 +46011,10 @@ chats = [
     { id = items.qing_cloth.id }
   ]
 
+  prepared = {
+    claw = "longzhua-gong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/qing-yuan.c
@@ -45144,6 +46083,10 @@ chats = [
   carry = [
     { id = items.qing_cloth.id }
   ]
+
+  prepared = {
+    strike = "qianye-shou"
+  }
 
     }
 
@@ -45439,6 +46382,10 @@ chats = [
     { id = items.cheng_cloth.id }
   ]
 
+  prepared = {
+    strike = "rulai-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/xingzhe.c
@@ -45575,6 +46522,11 @@ chats = [
   carry = [
     { id = items.xuan_cloth.id }
   ]
+
+  prepared = {
+    claw = "longzhua-gong"
+    hand = "qianye-shou"
+  }
 
     }
 
@@ -45816,6 +46768,11 @@ chats = [
     { id = items.xuan_cloth.id }
   ]
 
+  prepared = {
+    finger = "nianhua-zhi"
+    strike = "sanhua-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/xuan-ji.c
@@ -45889,6 +46846,10 @@ chats = [
   carry = [
     { id = items.xuan_cloth.id }
   ]
+
+  prepared = {
+    strike = "yipai-liangsan"
+  }
 
     }
 
@@ -45986,6 +46947,10 @@ chats = [
     { id = items.xuan_cloth.id }
   ]
 
+  prepared = {
+    cuff = "luohan-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/xuan-nan.c
@@ -46067,6 +47032,11 @@ chats = [
     { id = items.xuan_cloth.id }
   ]
 
+  prepared = {
+    finger = "yizhi-chan"
+    strike = "banruo-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shaolin/xuan-tong.c
@@ -46142,6 +47112,10 @@ chats = [
   carry = [
     { id = items.xuan_cloth.id }
   ]
+
+  prepared = {
+    finger = "nianhua-zhi"
+  }
 
     }
 
@@ -46288,6 +47262,11 @@ chats = [
     greet_delay = 4
     add_actions = ["flatter", "join"]
   }
+  prepared = {
+    hand = "shenlong-bashi"
+    strike = "huagu-mianzhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shenlong/lu.c
@@ -46365,6 +47344,10 @@ chats = [
   init = {
     greet_delay = 2
   }
+  prepared = {
+    hand = "shenlong-bashi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shenlong/pang.c
@@ -46429,6 +47412,11 @@ chats = [
     greet_delay = 0
     add_actions = ["join"]
   }
+  prepared = {
+    hand = "shenlong-bashi"
+    strike = "huagu-mianzhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shenlong/su.c
@@ -46515,6 +47503,11 @@ chats = [
     greet_delay = 2
     add_actions = ["join"]
   }
+  prepared = {
+    hand = "shenlong-bashi"
+    strike = "huagu-mianzhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shenlong/wugen.c
@@ -46577,6 +47570,10 @@ chats = [
   init = {
     greet_delay = 3
   }
+  prepared = {
+    strike = "huashan-zhangfa"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shenlong/xu.c
@@ -46731,6 +47728,11 @@ chats = [
   init = {
     greet_delay = 2
   }
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/shenlong/zhang.c
@@ -46872,6 +47874,11 @@ chats = [
   init = {
     greet_delay = 2
   }
+  prepared = {
+    hand = "shenlong-bashi"
+    strike = "huagu-mianzhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/songshan/yue.c
@@ -47199,6 +48206,11 @@ chats = [
     fight = { accept = false msg = "给我滚开！" }
     hit = { accept = true msg = "找死！" retaliate = true }
   }
+  prepared = {
+    claw = "jiuyin-baiguzhao"
+    strike = "cuixin-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/taohua/feng.c
@@ -47871,6 +48883,10 @@ chats = [
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "好吧，既然这样，我就传你九阴神功绝招，你可以随时来问我！", "heihei"] }
   ]
+  prepared = {
+    finger = "tanzhi-shentong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/taohua/lu.c
@@ -48144,6 +49160,11 @@ chats = [
     fight = { accept = false msg = "给我滚开！" }
     hit = { accept = true msg = "找死！" retaliate = true }
   }
+  prepared = {
+    claw = "jiuyin-baiguzhao"
+    strike = "cuixin-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/taohua/qu.c
@@ -48272,6 +49293,10 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    finger = "canglang-zhi"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/taohua/rong.c
@@ -48387,6 +49412,11 @@ chats = [
     { id = items.shudai.id }
   ]
 
+  prepared = {
+    hand = "lanhua-shou"
+    strike = "luoying-shenzhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tianlongsi/bencan.c
@@ -48438,6 +49468,10 @@ chats = [
   carry = [
     { id = items.b_jiasha.id }
   ]
+
+  prepared = {
+    finger = "sun-finger"
+  }
 
     }
 
@@ -48491,6 +49525,10 @@ chats = [
     { id = items.b_jiasha.id }
   ]
 
+  prepared = {
+    finger = "sun-finger"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tianlongsi/benxiang.c
@@ -48543,6 +49581,10 @@ chats = [
     { id = items.b_jiasha.id }
   ]
 
+  prepared = {
+    finger = "sun-finger"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tianlongsi/benyin.c
@@ -48594,6 +49636,10 @@ chats = [
   carry = [
     { id = items.b_jiasha.id }
   ]
+
+  prepared = {
+    finger = "sun-finger"
+  }
 
     }
 
@@ -48694,6 +49740,10 @@ chats = [
     hit = { accept = true }
     kill = { accept = true msg = "来的好！咱们就较量一番！" }
   }
+  prepared = {
+    finger = "sun-finger"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tianlongsi/jiumozhi.c
@@ -48805,6 +49855,11 @@ chats = [
     { id = xueshan.items.r_jiasha.id },
     { id = xueshan.items.sengmao.id }
   ]
+  prepared = {
+    cuff = "yujiamu-quan"
+    strike = "huoyan-dao"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tiezhang/fen.c
@@ -49047,6 +50102,11 @@ chats = [
   coagents = [
     { id = "qiu qianren" startroom = "tiezhang:wztang" }
   ]
+
+  prepared = {
+    cuff = "tiexian-quan"
+    strike = "chuanxin-zhang"
+  }
 
     }
 
@@ -49485,6 +50545,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "tie-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tiezhang/qiuqianzhang.c
@@ -49721,6 +50785,10 @@ chats = [
   engage = {
     fight = { accept = false msg = "大侠怕是活腻了，来来来，让爷爷教训教训你！啊哟，糟糕，糟糕，这会儿当真不凑巧！你等一会，我肚子痛，要出恭！" }
   }
+  prepared = {
+    strike = "tongbi-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/clone/worm/changaoxie.c
@@ -49898,6 +50966,10 @@ chats = [
     { id = items.gangdao.id }
   ]
 
+  prepared = {
+    strike = "wudang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudang/guxu.c
@@ -49952,6 +51024,10 @@ chats = [
     { id = items.changjian.id },
     { id = wudang.items.greenrobe.id }
   ]
+
+  prepared = {
+    strike = "wudang-zhang"
+  }
 
     }
 
@@ -50208,6 +51284,10 @@ chats = [
     { id = wudang.items.whiterobe.id }
   ]
 
+  prepared = {
+    unarmed = "taiji-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudang/qingfeng.c
@@ -50297,6 +51377,10 @@ chats = [
   carry = [
     { id = items.changjian.id }
   ]
+
+  prepared = {
+    strike = "wudang-zhang"
+  }
 
     }
 
@@ -50390,6 +51474,10 @@ chats = [
     { line = "张翠山脸现怒容：“邪魔外道，吃了豹子胆，敢乱闯武当！”" },
     { line = "张翠山居高临下，出手一招，{npc}只得硬接，身子晃了一下。 {expr}" }
   ]
+  prepared = {
+    strike = "yitian-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudang/shouyuan.c
@@ -50434,6 +51522,10 @@ chats = [
   carry = [
     { id = items.gangdao.id }
   ]
+
+  prepared = {
+    strike = "wudang-zhang"
+  }
 
     }
 
@@ -50658,6 +51750,11 @@ chats = [
     { id = wudang.items.greyrobe.id }
   ]
 
+  prepared = {
+    strike = "wudang-zhang"
+    unarmed = "taiji-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudang/wuxing.c
@@ -50780,6 +51877,11 @@ chats = [
     { id = wudang.items.whiterobe.id }
   ]
 
+  prepared = {
+    strike = "wudang-zhang"
+    unarmed = "taiji-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudang/xiaosong.c
@@ -50860,6 +51962,11 @@ chats = [
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    claw = "jiuyin-baiguzhao"
+    strike = "cuixin-zhang"
+  }
 
     }
 
@@ -51040,6 +52147,11 @@ chats = [
     { line = "俞岱岩脸现怒容，喝道：邪魔外道，也敢闯真武剑阵！" },
     { line = "只见俞岱岩居高临下，起手一掌把{npc}劈落高台。  {expr}" }
   ]
+  prepared = {
+    strike = "wudang-zhang"
+    unarmed = "taiji-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudang/yin.c
@@ -51124,6 +52236,11 @@ chats = [
     { id = items.changjian.id },
     { id = wudang.items.whiterobe.id }
   ]
+
+  prepared = {
+    strike = "wudang-zhang"
+    unarmed = "taiji-quan"
+  }
 
     }
 
@@ -51215,6 +52332,10 @@ chats = [
   carry = [
     { id = wudang.items.whiterobe.id }
   ]
+
+  prepared = {
+    claw = "huzhua-shou"
+  }
 
     }
 
@@ -51666,6 +52787,11 @@ chats = [
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "很好，很好！"] }
   ]
+  prepared = {
+    strike = "wudang-zhang"
+    unarmed = "taiji-quan"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudang/zhike.c
@@ -51711,6 +52837,10 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    strike = "wudang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudang/zhixiang.c
@@ -51754,6 +52884,10 @@ chats = [
   carry = [
     { id = items.changjian.id }
   ]
+
+  prepared = {
+    strike = "wudang-zhang"
+  }
 
     }
 
@@ -51837,6 +52971,11 @@ chats = [
       wudu_qishu = "我五毒教弟子以毒杀人，修习毒技是首要的。\n你是否还应该多多钻研本门的绝学？"
     }
     accept_msg = "不错，不错。"
+  }
+
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
   }
 
     }
@@ -51955,6 +53094,11 @@ chats = [
     { line = "游方道人点了点手道：这位{respect}请过这里坐，这是要去那啊？" },
     { line = "游方道人面现惊讶之色道：这位{respect}眉现黑气，近日会有大难。 游方道人继续说道：贫道有一些随身丹丸可以卖给你，或许可救你一命。" }
   ]
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudu/hetieshou.c
@@ -52277,6 +53421,11 @@ chats = [
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "很好，很好！"] }
   ]
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudu/jiaotou.c
@@ -52366,6 +53515,11 @@ chats = [
     accept_msg = ""
   }
 
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/wudu/panxiuda.c
@@ -52448,6 +53602,11 @@ chats = [
       wudu_qishu = "我五毒教弟子以毒杀人，修习毒技是首要的。\n你是否还应该多多钻研本门的绝学？"
     }
     accept_msg = "不错，不错。"
+  }
+
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
   }
 
     }
@@ -52537,6 +53696,11 @@ chats = [
   accept = [
     { kind = "any" accept = true msg = ["本来我该谢你点什么的，可手头实在拿不出东西来。", "本长老不能白收你的东西，这是一瓶金蛇毒液，送给你吧。", "齐云敖见是龙涎香，大喜道：这…这…就是龙涎香吗？真是太好了。", "{npc}拿出金蛇毒液\(jinshe duye\)给{name}。", "sigh"] fail_msg = ["你没有这件东西。", "齐云敖摇头道：这些破烂东西给我有什么用？"] }
   ]
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiakedao/long.c
@@ -52760,6 +53924,10 @@ chats = [
   greetings = [
     { line = "只见石破天盘膝坐在树上，白雾从体内冉冉升起，笼罩四方。" }
   ]
+  prepared = {
+    unarmed = "taixuan-gong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiakedao/zhangsan2.c
@@ -52920,6 +54088,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    hand = "qingyun-shou"
+    strike = "panyang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiaoyao/fengas.c
@@ -53045,6 +54218,11 @@ chats = [
     { id = items.blade.id }
   ]
 
+  prepared = {
+    hand = "qingyun-shou"
+    strike = "panyang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiaoyao/goudu.c
@@ -53161,6 +54339,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    hand = "qingyun-shou"
+    strike = "panyang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiaoyao/kanggl.c
@@ -53253,6 +54436,11 @@ chats = [
     { id = items.blade.id }
   ]
 
+  prepared = {
+    hand = "qingyun-shou"
+    strike = "panyang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiaoyao/shiqingl.c
@@ -53335,6 +54523,11 @@ chats = [
   carry = [
     { id = items.color_dress.id }
   ]
+
+  prepared = {
+    hand = "qingyun-shou"
+    strike = "panyang-zhang"
+  }
 
     }
 
@@ -53554,6 +54747,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    hand = "zhemei-shou"
+    strike = "liuyang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiaoyao/wulingj.c
@@ -53640,6 +54838,11 @@ chats = [
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    hand = "qingyun-shou"
+    strike = "panyang-zhang"
+  }
 
     }
 
@@ -54005,6 +55208,11 @@ chats = [
     { id = items.zhihuan.id }
   ]
 
+  prepared = {
+    hand = "zhemei-shou"
+    strike = "liuyang-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiaoyao/xuemuh.c
@@ -54098,6 +55306,11 @@ chats = [
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    hand = "qingyun-shou"
+    strike = "panyang-zhang"
+  }
 
     }
 
@@ -54217,6 +55430,11 @@ chats = [
     deny_msg = "阿紫说道：我不收徒弟！"
   }
 
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/chuchen.c
@@ -54293,6 +55511,11 @@ chats = [
     family = "星宿派"
     deny_all = true
     deny_msg = "出尘子说道：老仙还没允许我收徒呢。"
+  }
+
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
   }
 
     }
@@ -54674,6 +55897,11 @@ chats = [
     pending_recruit_no_arg = "你说老仙什么？"
   }
 
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/dizi.c
@@ -54760,6 +55988,11 @@ chats = [
     deny_msg = "星宿弟子摇了摇头：我不收徒。"
   }
 
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xingxiu/shihou.c
@@ -54831,6 +56064,11 @@ chats = [
     family = "星宿派"
     deny_all = true
     deny_msg = "狮吼子说道：我不收徒！"
+  }
+
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
   }
 
     }
@@ -54909,6 +56147,11 @@ chats = [
     family = "星宿派"
     deny_all = true
     deny_msg = "天狼子说道：我不收徒。"
+  }
+
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
   }
 
     }
@@ -55218,6 +56461,11 @@ chats = [
     other_family_deny = "呵呵，好啊！别的门派算什么！"
   }
 
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xuanming/bai.c
@@ -55486,6 +56734,10 @@ chats = [
     other_family_deny = "你既有了名师指点，就要勤下苦功，勿要三心二意！"
   }
 
+  prepared = {
+    strike = "xuanming-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xuanming/he.c
@@ -55737,6 +56989,10 @@ chats = [
     other_family_deny = "你既有了名师指点，就要勤下苦功，勿要三心二意！"
   }
 
+  prepared = {
+    strike = "xuanming-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xuanming/lu.c
@@ -55955,6 +57211,10 @@ chats = [
     other_family_deny = "你既有了名师指点，就要勤下苦功，勿要三心二意！"
   }
 
+  prepared = {
+    strike = "xuanming-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xuanming/wuwang.c
@@ -56035,6 +57295,11 @@ chats = [
     family = "玄冥谷"
     deny_all = true
     deny_msg = "乌旺阿普说道：要入玄冥谷，你还是找我师父或者师伯吧！"
+  }
+
+  prepared = {
+    cuff = "piaofeng-quan"
+    strike = "feihua-zhang"
   }
 
     }
@@ -56395,6 +57660,11 @@ chats = [
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "不错，不错！", "很好，很好！"] }
   ]
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xuedao/shanyong.c
@@ -56458,6 +57728,11 @@ chats = [
     greet_delay = 0
     add_actions = ["kneel"]
   }
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xueshan/daerba.c
@@ -56598,6 +57873,11 @@ chats = [
     { id = items.gangchu.id },
     { id = items.y_jiasha.id }
   ]
+
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
 
     }
 
@@ -56994,6 +58274,10 @@ chats = [
     min_skills = { mizong_neigong = 120 lamaism = 150 }
 }
 
+  prepared = {
+    unarmed = "longxiang-gong"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xueshan/gelunbu.c
@@ -57063,6 +58347,11 @@ chats = [
     { id = items.sengmao.id },
     { id = items.gangchu.id }
   ]
+
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
 
     }
 
@@ -57183,6 +58472,10 @@ chats = [
     { id = items.fu_cloth.id }
   ]
 
+  prepared = {
+    finger = "poxu-daxuefa"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xueshan/jiamu.c
@@ -57248,6 +58541,11 @@ chats = [
     { id = items.y_jiasha.id },
     { id = items.sengmao.id }
   ]
+
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
 
     }
 
@@ -57315,6 +58613,11 @@ chats = [
     { id = items.sengmao.id }
   ]
 
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xueshan/samu.c
@@ -57380,6 +58683,11 @@ chats = [
     { id = items.y_jiasha.id },
     { id = items.sengmao.id }
   ]
+
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
 
     }
 
@@ -57574,6 +58882,10 @@ chats = [
     greet_delay = 0
     add_actions = ["join"]
   }
+  prepared = {
+    claw = "ningxue-shenzhao"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/yunlong/ma.c
@@ -57757,6 +59069,11 @@ chats = [
     greet_delay = 0
     add_actions = ["join"]
   }
+  prepared = {
+    claw = "yunlong-zhua"
+    hand = "yunlong-shou"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/zhenyuan/daiyongming.c
@@ -57837,6 +59154,11 @@ chats = [
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "bagua-quan"
+    strike = "bagua-zhang"
+  }
 
     }
 
@@ -57934,6 +59256,11 @@ chats = [
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "bagua-quan"
+    strike = "bagua-zhang"
+  }
 
     }
 
@@ -58130,6 +59457,10 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "bazhen-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/zhenyuan/wangjianying.c
@@ -58303,6 +59634,11 @@ chats = [
     { id = items.gangdao.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    cuff = "bagua-quan"
+    strike = "bagua-zhang"
+  }
 
     }
 
@@ -58658,6 +59994,10 @@ chats = [
   engage = {
     fight = { accept = false }
   }
+  prepared = {
+    unarmed = "youshen-zhang"
+  }
+
     }
 
 # Source: C:/files/git/mud/clone/fam/item/haoyue.c

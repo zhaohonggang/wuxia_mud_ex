@@ -3648,6 +3648,10 @@ characters "wudang_guxu" {
   carry = [
     { id = items.greenrobe.id }
   ]
+  prepared = {
+    strike = "wudang-zhang"
+  }
+
 }
 
 # Generated from C:/files/git/mud/kungfu/class/wudang/qingxu.c by LPCConverter (manual backfill)
@@ -3732,6 +3736,10 @@ characters "wudang_qingxu" {
   # LPC qingxu.c:58-62 chat_chance_combat 120 + 2 actions
   chat_chance_combat = 120
   chat_msg_combat = ["sword.sheng", "recover"]
+
+  prepared = {
+    strike = "wudang-zhang"
+  }
 
 }
 
@@ -3861,6 +3869,10 @@ characters "wudang_shan" {
   carry = [
     { id = items.whiterobe.id }
   ]
+  prepared = {
+    strike = "yitian-zhang"
+  }
+
 }
 
 # Generated from C:/files/git/mud/kungfu/class/wudang/xi.c by LPCConverter (manual backfill)
@@ -3986,6 +3998,11 @@ characters "wudang_xi" {
   carry = [
     { id = items.whiterobe.id }
   ]
+  prepared = {
+    strike = "wudang-zhang"
+    unarmed = "taiji-quan"
+  }
+
 }
 
 # Generated from C:/files/git/mud/kungfu/class/wudang/yin.c by LPCConverter (manual backfill)
@@ -4107,6 +4124,11 @@ characters "wudang_yin" {
   carry = [
     { id = items.whiterobe.id }
   ]
+  prepared = {
+    strike = "wudang-zhang"
+    unarmed = "taiji-quan"
+  }
+
 }
 
 # Generated from C:/files/git/mud/kungfu/class/wudang/yu.c by LPCConverter (manual backfill)
@@ -4237,4 +4259,8 @@ characters "wudang_yu" {
   carry = [
     { id = items.whiterobe.id }
   ]
+  prepared = {
+    claw = "huzhua-shou"
+  }
+
 }

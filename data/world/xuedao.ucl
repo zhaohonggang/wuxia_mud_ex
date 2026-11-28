@@ -884,6 +884,11 @@ behavior_config = {
     { id = "xuedao laozu" startroom = "xuedao:shandong3" }
   ]
 
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
+
     }
 
     characters "shengdi" {
@@ -1049,6 +1054,11 @@ behavior_config = {
           msgs = {}
         }
       }
+  prepared = {
+    cuff = "yujiamu-quan"
+    hand = "dashou-yin"
+  }
+
     }
 
     characters "walker" {

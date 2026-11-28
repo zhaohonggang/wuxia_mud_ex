@@ -1261,6 +1261,10 @@ chats = [
       init = {
         greet_delay = 3
       }
+  prepared = {
+    strike = "huashan-zhangfa"
+  }
+
     }
 
     characters "zhangdanyue" {

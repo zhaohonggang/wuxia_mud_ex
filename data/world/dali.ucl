@@ -5368,6 +5368,11 @@ behavior_config = {
     int = 35
     str = 34
   }
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/dali/npc/huangmei.c by LPCConverter
@@ -7967,6 +7972,11 @@ chats = [
           msgs = {}
         }
       }
+  prepared = {
+    cuff = "jinyu-quan"
+    strike = "wuluo-zhang"
+  }
+
     }
 
     characters "zaohongma" {
@@ -8407,6 +8417,11 @@ chats = [
       carry = [
         { id = items.cloth.id }
       ]
+  prepared = {
+    claw = "jiuyin-shengong"
+    cuff = "jiuyin-shengong"
+  }
+
     }
 
   room_characters "lushui" {

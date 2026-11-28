@@ -2873,6 +2873,11 @@ chats = [
       #   create_family("凌霄城", 6, "弟子")
       #   carry_object("/clone/weapon/changjian")
       #   carry_object("/clone/cloth/cloth")
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
+
     }
 
     characters "xuanmang" {

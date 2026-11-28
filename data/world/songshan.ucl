@@ -857,6 +857,10 @@ valid_leave = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "songshan-quan"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/songshan/npc/ding.c by LPCConverter
@@ -1072,6 +1076,10 @@ valid_leave = [
     { id = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    strike = "songyang-zhang"
+  }
 
     }
 
@@ -1873,6 +1881,10 @@ valid_leave = [
     { id = clone_lib.items.canyang.id singleton = true fallback = items.changjian.id },
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    strike = "hanbing-zhang"
+  }
 
     }
 

@@ -2709,6 +2709,11 @@ chats = [
           msgs = {}
         }
       }
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
+  }
+
     }
 
     characters "chuchenzi" {
@@ -2757,6 +2762,11 @@ chats = [
           msgs = {}
         }
       }
+  prepared = {
+    claw = "sanyin-wugongzhao"
+    strike = "chousui-zhang"
+  }
+
     }
 
     characters "zaohongma" {

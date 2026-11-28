@@ -3248,6 +3248,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/quanzhen/npc/youke.c by LPCConverter
@@ -3625,6 +3630,10 @@ chats = [
     { id = items.changjian.id },
     { id = items.grayrobe.id }
   ]
+
+  prepared = {
+    strike = "wudang-zhang"
+  }
 
     }
 
@@ -4255,6 +4264,11 @@ chats = [
       #   create_family("全真教", 2, "弟子")
       #   carry_object("/clone/weapon/changjian")
       #   carry_object("/d/quanzhen/npc/obj/grayrobe")
+  prepared = {
+    hand = "qixing-shou"
+    strike = "haotian-zhang"
+  }
+
     }
 
     characters "zaohongma" {

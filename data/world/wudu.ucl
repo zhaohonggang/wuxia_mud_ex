@@ -4177,6 +4177,11 @@ chats = [
       #   carry_object("/d/wudu/npc/obj/jiandao")
       #   carry_object("/d/city/obj/cloth")
       #   carry_object("/d/wudu/obj/wuxing")
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
+  }
+
     }
 
   items "ganggou" {
@@ -4472,4 +4477,9 @@ characters "wudu_qiyunao" {
   carry = [
     { id = items.jinyi.id }
   ]
+  prepared = {
+    claw = "wusheng-zhao"
+    strike = "tianchan-zhang"
+  }
+
 }

@@ -5308,6 +5308,11 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    claw = "panlong-zhao"
+    strike = "chongtian-zhang"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/shaolin/npc/saodi-seng.c by LPCConverter
@@ -7467,6 +7472,10 @@ chats = [
       # LPC kungfu/class/shaolin/xu-ming.c
       #   create_family("少林派", 41, "弟子")
       #   carry_object("/d/shaolin/obj/xu-cloth") 等未落地
+  prepared = {
+    strike = "banruo-zhang"
+  }
+
     }
 
     characters "xu_tong" {
@@ -7517,6 +7526,10 @@ chats = [
       carry = [
         { id = items.xu_cloth.id }
       ]
+  prepared = {
+    strike = "banruo-zhang"
+  }
+
     }
 
     # 退役：此处原为商剑鸣的薄副本（inquiries 写成 list-of-maps，loader 的 inquiries 是 map，

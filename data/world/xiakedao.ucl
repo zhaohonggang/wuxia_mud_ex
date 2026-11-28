@@ -2665,6 +2665,11 @@ item_desc = {
     { id = items.gangdao.id }
   ]
 
+  prepared = {
+    cuff = "lingxiao-quan"
+    strike = "piaoxu-zhang"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/xiakedao/npc/shipotian.c by LPCConverter
@@ -2730,6 +2735,10 @@ chats = [
   carry = [
     { id = items.cloth.id }
   ]
+
+  prepared = {
+    unarmed = "taixuan-gong"
+  }
 
     }
 

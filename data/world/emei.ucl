@@ -2493,6 +2493,11 @@ item_desc = {
 
   chat_chance_combat = 120
   chat_msg_combat = ["claw.duo", "claw.jie", "strike.cuixin", "dodge.guiyuan", "recover", "powerup", "shield"]
+  prepared = {
+    claw = "jiuyin-baiguzhao"
+    strike = "cuixin-zhang"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/emei/npc/xiao-fan.c by LPCConverter

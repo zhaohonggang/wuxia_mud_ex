@@ -2384,6 +2384,11 @@ item_desc = {
     { id = "yue buqun" startroom = "huashan:qunxianguan" }
   ]
 
+  prepared = {
+    claw = "huashan-quan"
+    strike = "huashan-zhang"
+  }
+
     }
 # Generated from C:/files/git/mud/d/huashan/npc/liang-fa.c by LPCConverter
 # Zone: huashan
@@ -2548,6 +2553,10 @@ item_desc = {
   engage = {
     fight = { accept = false msg = "小女子怎会是你的对手?" }
   }
+  prepared = {
+    strike = "qingmang-zhang"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/huashan/npc/shi-daizi.c by LPCConverter
@@ -2913,6 +2922,11 @@ item_desc = {
       { key = "剑宗" value = "我就是剑宗传人！" },
       { key = "狂风快剑" value = "你想学的话还是找我成师弟吧！" }
     ]
+  prepared = {
+    cuff = "poyu-quan"
+    strike = "hunyuan-zhang"
+  }
+
     }
 
   items "zhujian" {

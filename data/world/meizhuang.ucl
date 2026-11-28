@@ -993,6 +993,10 @@ item_desc = {
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    strike = "guzhuo-zhang"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/meizhuang/npc/shi.c by LPCConverter

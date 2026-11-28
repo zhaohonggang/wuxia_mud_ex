@@ -1263,6 +1263,10 @@ item_desc = {
     { id = items.cloth.id }
   ]
 
+  prepared = {
+    strike = "tongbi-zhang"
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/guiyun/npc/quanjinfa.c by LPCConverter

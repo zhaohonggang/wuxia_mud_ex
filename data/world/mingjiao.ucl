@@ -5278,6 +5278,10 @@ chats = [
       # LPC: kungfu/class/mingjiao/lengqian.c
       #   create_family("明教", 37, "弟子")
       #   carry_object("/d/mingjiao/obj/baipao")
+  prepared = {
+    cuff = "pili-quan"
+  }
+
     }
 
     characters "walker" {
@@ -5394,6 +5398,10 @@ chats = [
       carry = [
         { id = items.cloth.id }
       ]
+  prepared = {
+    unarmed = "jiuyang-shengong"
+  }
+
     }
 
   room_characters "xuantianshi" {

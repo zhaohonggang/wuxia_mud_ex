@@ -3436,6 +3436,11 @@ chats = [
         胡家刀法 = "胡家刀法乃是我当年从胡世兄处习得，当真精妙无比。"
         胡一刀 = "当年我中了奸人毒计杀害了他，令我遗憾终生！"
       }
+  prepared = {
+    claw = "panlong-zhao"
+    strike = "chongtian-zhang"
+  }
+
     }
 
     characters "zaohongma" {
