@@ -15373,6 +15373,9 @@ teach = {
     strike = "sixiang-zhang"
   }
 
+  chat_chance_combat = 120
+  chat_msg_combat = ["sword.xian", "strike.xing", "recover", "powerup"]
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/guoxiang.c
@@ -15475,6 +15478,9 @@ teach = {
     strike = "piaoxue-zhang"
   }
 
+  chat_chance_combat = 120
+  chat_msg_combat = ["strike.yun", "strike.zhao", "recover", "shield", "powerup"]
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/emei/ji.c
@@ -15555,6 +15561,18 @@ teach = {
   prepared = {
     strike = "sixiang-zhang"
   }
+
+  # LPC ji.c:16-22 set("inquiry") 五条纯文本。
+  inquiries = [
+    { key = "倚天剑" value = "这是我们郭师祖传下来的镇派之宝，可听说被夺走了。" },
+    { key = "屠龙刀" value = "武林至尊，宝刀屠龙。" },
+    { key = "杨不悔" value = "我的女儿啊。她在哪里？你知道么？" },
+    { key = "杨逍" value = "我这辈子是不指望见到他了。" },
+    { key = "灭绝" value = "师父就是太偏心。" }
+  ]
+
+  chat_chance_combat = 120
+  chat_msg_combat = ["sword.xian", "strike.xing", "recover", "powerup"]
 
     }
 
