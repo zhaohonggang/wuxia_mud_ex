@@ -249,6 +249,16 @@ defmodule Kantele.World.LingxiaoTeachingTest do
     end
   end
 
+  test "gate 兵刃门配置（GAP #1028）", %{world: world} do
+    gate = Enum.find(world.rooms, &(&1.name == "凌霄内门"))
+
+    cfg = gate.behavior_config
+
+    assert gate.behavior == "guarded_exit"
+    assert cfg.weapon_gate.directions == ["north"]
+    assert "闻万夫" in cfg.weapon_gate.npc_names
+  end
+
   # ---------- 5. 闻万夫 rescue ----------
 
   describe "闻万夫 meta.rescue（#1027 数据侧）" do
@@ -344,8 +354,8 @@ defmodule Kantele.World.LingxiaoTeachingTest do
       at_179 = shiqing_student(stats: %{skills: %{"sword" => 179}})
 
       # 179 不撞第四门（> 179 才拦）→ 会落到「同门派非嫡传」门，说明第四门已放行
-      assert {:unlock, "哎……我亏欠你雪山派实在太多，传授你这套剑法也是应该的。\n",
-              "can_learn/shiqing"} = SectMaster.teachable?(sq, at_179, "sword")
+      assert {:unlock, "哎……我亏欠你雪山派实在太多，传授你这套剑法也是应该的。\n", "can_learn/shiqing"} =
+               SectMaster.teachable?(sq, at_179, "sword")
 
       at_180 = shiqing_student(stats: %{skills: %{"sword" => 180}})
       assert {:error, "这一门功夫你已不弱于在下，没什么可教的了。\n"} = SectMaster.teachable?(sq, at_180, "sword")
@@ -400,8 +410,8 @@ defmodule Kantele.World.LingxiaoTeachingTest do
           stats: %{shen: 50_000, skills: %{"sword" => 100}}
         )
 
-      assert {:unlock, "哎……我亏欠你雪山派实在太多，传授你这套剑法也是应该的。\n",
-              "can_learn/shiqing"} = SectMaster.teachable?(sq, student, "sword")
+      assert {:unlock, "哎……我亏欠你雪山派实在太多，传授你这套剑法也是应该的。\n", "can_learn/shiqing"} =
+               SectMaster.teachable?(sq, student, "sword")
     end
   end
 

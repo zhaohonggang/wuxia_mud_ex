@@ -480,6 +480,16 @@ direction = ~
 }
 
 ]
+  # GAP #1028 LPC gate.c valid_leave：非凌霄城玩家向北且装备兵器、闻万夫在场时拦。
+  behavior = "guarded_exit"
+  behavior_config = {
+    weapon_gate = {
+      directions = ["north"]
+      npc_names = ["闻万夫", "wen wanfu"]
+      family = "凌霄城"
+      deny = "闻万夫身形一展，挡住你道：凌霄城历年来的规矩，外人入城不得佩带兵刃。"
+    }
+  }
   actions = {
     close = "do_close"
     open = "do_open"

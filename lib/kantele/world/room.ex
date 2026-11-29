@@ -554,6 +554,7 @@ defmodule Kantele.World.Room do
           new_private = Map.put(private, :item_instances, [item_instance | item_instances])
           %{state | private: new_private}
         end)
+
         :ok
 
       _ ->
@@ -568,7 +569,8 @@ defmodule Kantele.World.Room do
 
   房间进程不存在时返回 `:error`；物品不存在时返回 `:ok`（幂等）。
   """
-  def remove_item(room_id, item_instance_id) when is_binary(room_id) and is_binary(item_instance_id) do
+  def remove_item(room_id, item_instance_id)
+      when is_binary(room_id) and is_binary(item_instance_id) do
     case :global.whereis_name({Kalevala.World.Room, room_id}) do
       pid when is_pid(pid) ->
         :sys.replace_state(pid, fn state ->
@@ -578,6 +580,7 @@ defmodule Kantele.World.Room do
           new_private = Map.put(private, :item_instances, new_items)
           %{state | private: new_private}
         end)
+
         :ok
 
       _ ->
@@ -623,11 +626,12 @@ defmodule Kantele.World.Room do
       when is_binary(room_id) and is_binary(item_instance_id) and is_function(fun, 1) do
     case :global.whereis_name({Kalevala.World.Room, room_id}) do
       pid when is_pid(pid) ->
-        found = :sys.get_state(pid)
-                |> Map.get(:private, %{})
-                |> Map.get(:item_instances, [])
-                |> List.wrap()
-                |> Enum.any?(&(&1.id == item_instance_id))
+        found =
+          :sys.get_state(pid)
+          |> Map.get(:private, %{})
+          |> Map.get(:item_instances, [])
+          |> List.wrap()
+          |> Enum.any?(&(&1.id == item_instance_id))
 
         if found do
           :sys.replace_state(pid, fn state ->
@@ -956,6 +960,46 @@ defmodule Kantele.World.Room do
     def exits(room), do: room.exits
 
     defp check_guarders(room, context, mover, room_exit) do
+      case weapon_gate(room, context, mover, room_exit) do
+        {:deny, _} = deny ->
+          deny
+
+        :allow ->
+          check_guarders_by_direction(room, context, mover, room_exit)
+      end
+    end
+
+    # GAP #1028 `d/lingxiao/gate.c::valid_leave`：非凌霄城玩家向北出内门时，
+    # 若身上装备兵器且闻万夫在场 → 拦下。UCL：
+    #   behavior_config = { weapon_gate = { directions=["north"] npc_names=["闻万夫"]
+    #                        family="凌霄城" deny="..." } }
+    defp weapon_gate(room, context, mover, room_exit) do
+      dir = Map.get(room_exit, :exit_name)
+      cfg = Map.get(room, :behavior_config) || %{}
+      gate = Map.get(cfg, :weapon_gate)
+
+      cond do
+        not is_map(gate) ->
+          :allow
+
+        dir not in (Map.get(gate, :directions) || []) ->
+          :allow
+
+        mover_family(mover) == Map.get(gate, :family) ->
+          :allow
+
+        not npc_present?(context, Map.get(gate, :npc_names) || []) ->
+          :allow
+
+        not equipped_weapon?(mover) ->
+          :allow
+
+        true ->
+          {:deny, Map.get(gate, :deny) || "外人入城不得佩带兵刃。"}
+      end
+    end
+
+    defp check_guarders_by_direction(room, context, mover, room_exit) do
       case guard_direction(room, room_exit) do
         # 该方向不设卡（LPC 的 valid_leave 对这个方向直接 return 1）
         :skip ->
@@ -988,6 +1032,33 @@ defmodule Kantele.World.Room do
       end
     end
 
+    defp mover_family(mover) do
+      case Map.get(mover.meta || %{}, :family) do
+        family when is_map(family) -> Map.get(family, :name)
+        family when is_binary(family) -> family
+        _ -> nil
+      end
+    end
+
+    defp npc_present?(context, names) do
+      Enum.any?(context.characters || [], fn c ->
+        Map.get(c, :name) in names or
+          Enum.any?(Map.get(c.meta || %{}, :aliases) || [], &(&1 in names))
+      end)
+    end
+
+    defp equipped_weapon?(mover) do
+      case Map.get(mover.meta || %{}, :combat) do
+        %{equipped: equipped} when is_map(equipped) ->
+          Enum.any?(equipped, fn {_slot, snap} ->
+            is_map(snap) and Map.get(snap, :skill_type) not in [nil, ""]
+          end)
+
+        _ ->
+          false
+      end
+    end
+
     defp check_guarders_for_dir(room, context, mover) do
       # 找房间里的守卫 NPC（有 guarder 配置且 is_guarder? 为 true）
       guarders =
@@ -1002,7 +1073,8 @@ defmodule Kantele.World.Room do
             opts = build_guarder_opts(guarder, mover, context)
 
             case Guarder.permit_pass(opts) do
-              {:allow} -> {:cont, :allow}
+              {:allow} ->
+                {:cont, :allow}
 
               # #810 LPC `command("sigh"); command("say 去吧，去吧！...")`：
               # 守卫放行时的动作/口白必须广播，不能只放行不说话。
@@ -1010,7 +1082,8 @@ defmodule Kantele.World.Room do
                 announce_guarder_pass(room, guarder, mover, pass_lines)
                 {:cont, :allow}
 
-              {:deny, msg} -> {:halt, {:deny, msg}}
+              {:deny, msg} ->
+                {:halt, {:deny, msg}}
             end
 
           {:deny, msg} ->
@@ -2407,8 +2480,7 @@ defmodule Kantele.World.Room.BegRequestEvent do
 
   # ---- vision 广播：按接收者替换 $N(行乞者) / $n(被乞者) ----
   defp broadcast_beg_vision(context, beggar, victim) do
-    broadcast(context, beggar, victim,
-      "$N可怜巴巴地向$n伸手说道：这位大侠，行行好，赏我点钱吧。\n")
+    broadcast(context, beggar, victim, "$N可怜巴巴地向$n伸手说道：这位大侠，行行好，赏我点钱吧。\n")
   end
 
   defp broadcast_result_vision(context, beggar, victim, kind) do
@@ -2424,7 +2496,15 @@ defmodule Kantele.World.Room.BegRequestEvent do
 
   defp broadcast(context, beggar, victim, template) do
     Enum.reduce(context.characters, context, fn char, acc ->
-      text = substitute(template, char.pid == beggar.pid, char.pid == victim.pid, beggar.name, victim.name)
+      text =
+        substitute(
+          template,
+          char.pid == beggar.pid,
+          char.pid == victim.pid,
+          beggar.name,
+          victim.name
+        )
+
       render(acc, char.pid, CommandView, "text", %{text: text})
     end)
   end
@@ -2723,15 +2803,14 @@ defmodule Kantele.World.Room.SearchRequestEvent do
           if qi < 30 || jing < 30 do
             render(context, requester.pid, CommandView, "text", %{text: "你的气或精不足，无法进行搜寻。\n"})
           else
-            updated_requester =
-              %{
-                requester
-                | attributes:
-                    Map.merge(requester.attributes, %{
-                      "qi" => qi - 30,
-                      "jing" => jing - 30
-                    })
-              }
+            updated_requester = %{
+              requester
+              | attributes:
+                  Map.merge(requester.attributes, %{
+                    "qi" => qi - 30,
+                    "jing" => jing - 30
+                  })
+            }
 
             context = update_char_in_ctx(context, requester.id, updated_requester)
 
@@ -2869,7 +2948,11 @@ defmodule Kantele.World.Room.BrothersBreakEvent do
 
   alias Kantele.Character.CommandView
 
-  def call(context, %{data: %{partner_name: partner_name, breaker_id: breaker_id, breaker_name: breaker_name}} = _event) do
+  def call(
+        context,
+        %{data: %{partner_name: partner_name, breaker_id: breaker_id, breaker_name: breaker_name}} =
+          _event
+      ) do
     breaker = Enum.find(context.characters, &(&1.pid == _event.from_pid))
 
     case breaker do
@@ -4509,7 +4592,7 @@ defmodule Kantele.World.Room.CombatEvent do
       Enum.reduce(guarded, context, fn guardian_id, acc ->
         guardian = Enum.find(acc.characters, &(&1.id == guardian_id))
 
-        if (guardian && not dead?(guardian)) and guardian.pid != attacker.pid do
+        if guardian && not dead?(guardian) and guardian.pid != attacker.pid do
           # 守护者加入战斗攻击攻击者
           engage(acc, guardian, attacker, "kill")
         else
@@ -4544,7 +4627,7 @@ defmodule Kantele.World.Room.CombatEvent do
       Enum.reduce(guarded, context, fn guardian_id, acc ->
         guardian = Enum.find(acc.characters, &(&1.id == guardian_id))
 
-        if (guardian && not dead?(guardian)) and guardian.pid != attacker.pid do
+        if guardian && not dead?(guardian) and guardian.pid != attacker.pid do
           # 守护者加入战斗攻击攻击者
           engage(acc, guardian, attacker, "kill")
         else
