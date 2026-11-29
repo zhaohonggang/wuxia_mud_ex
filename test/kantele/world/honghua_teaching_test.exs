@@ -32,6 +32,26 @@ defmodule Kantele.World.HonghuaTeachingTest do
     end)
   end
 
+  test "四件物品 owner/is_bad 配置（GAP #1013）", %{world: world} do
+    jiansuo = npc(world, "honghua_chen").meta.inquiries["剑盾珠索"]
+    assert jiansuo["owner_check"] in [true, "true"]
+    assert jiansuo["bad_family_deny"] =~ "行为如此不耻"
+
+    jinzhen = npc(world, "honghua_lu").meta.inquiries["芙蓉金针"]
+    assert jinzhen["bad_deny"] =~ "邪魔外道"
+
+    bailong = npc(world, "honghua_lu").meta.inquiries["白龙剑"]
+    assert bailong["owner_check"] in [true, "true"]
+    assert (bailong["bad_family_denies"]["武当派"] || bailong["bad_family_denies"][:武当派]) =~ "身在武当"
+
+    assert (bailong["owner_family_denies"]["武当派"] || bailong["owner_family_denies"][:武当派]) =~
+             "武当门人"
+
+    huilong = npc(world, "honghua_zhao").meta.inquiries["回龙璧"]
+    assert huilong["already"] =~ "不正是你拿着"
+    assert huilong["exhausted"] =~ "并不在我手中"
+  end
+
   test "文泰来 unconcious 覆写为 die（GAP #1019）", %{world: world} do
     assert npc(world, "honghua_wen").meta.unconcious == "die"
   end

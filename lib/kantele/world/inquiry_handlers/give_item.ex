@@ -563,7 +563,19 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
           do: "bad_family_deny",
           else: "bad_other_deny"
 
-      case {Map.get(config, key), Map.get(data, :npc_room_id)} do
+      text =
+        case Map.get(config, "bad_family_denies") do
+          denies when is_map(denies) ->
+            fam = family_name(character)
+
+            Map.get(denies, fam) || Map.get(denies, safe_existing_atom(fam)) ||
+              Map.get(config, key)
+
+          _ ->
+            Map.get(config, key)
+        end
+
+      case {text, Map.get(data, :npc_room_id)} do
         {text, room_id} when is_binary(text) and is_binary(room_id) ->
           Helpers.broadcast(conn, room_id, render_say_text(text, character))
 
@@ -648,6 +660,16 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   defp family_name(%{meta: %{family: family}}) when is_map(family), do: Family.name(family)
   defp family_name(_character), do: nil
 
+  defp safe_existing_atom(nil), do: nil
+
+  defp safe_existing_atom(value) when is_binary(value) do
+    String.to_existing_atom(value)
+  rescue
+    ArgumentError -> nil
+  end
+
+  defp safe_existing_atom(_), do: nil
+
   # LPC ask_me 的额外门槛：杀气上限 / 经验下限 / 技能上限（kungfu/class/wudu/qiyunao.c ask_me）。
   # #1045 新增：bonze_drug 条件 / guilty 戒律 / min_int 资质 / generation_skill 辈分动态门槛。
   defp gate_denial(conn, character, config, data) do
@@ -656,6 +678,10 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
     skill_first? = skill_before_shen?(config)
 
     cond do
+      # GAP #1013 陆菲青 ask_zhen：`is_bad()` 直接 return 一句私聊拒绝。
+      is_binary(Map.get(config, "bad_deny")) and is_bad_character?(character) ->
+        Map.get(config, "bad_deny")
+
       # #854 静风 ask_yao：`query("qi") >= query("max_qi")` → 未受伤拒，门序在
       # 「已持有」与「库存」之前；其它 give_item 未配置 require_wounded 时零影响。
       wounded_denied?(character, config) ->
@@ -758,7 +784,22 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
           owner_master_id = Map.get(owner, :master_id)
           npc_id = Map.get(data, :npc_id)
 
+          custom_owner_text =
+            case Map.get(config, "owner_family_denies") do
+              denies when is_map(denies) ->
+                Map.get(denies, owner_family) || Map.get(denies, safe_existing_atom(owner_family))
+
+              _ ->
+                nil
+            end
+
           cond do
+            # GAP #1013 陆菲青 ask_jian：owner 门派三分支（武当/红花/外人）。
+            is_binary(custom_owner_text) ->
+              custom_owner_text
+              |> String.replace("{item}", to_string(label || ""))
+              |> String.replace("{name}", to_string(name || ""))
+
             # #961 LPC ask_zhang：owner->query("family/master_id") == query("id")
             # 先于 owner 的门派关系判断；仅配置 owner_master_deny 时启用。
             is_binary(Map.get(config, "owner_master_deny")) and
