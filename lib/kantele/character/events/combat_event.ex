@@ -1778,11 +1778,26 @@ defmodule Kantele.Character.CombatEvent do
   defp record_combat_intent(
          %{meta: %Kantele.Character.NonPlayerMeta{} = meta} = character,
          enemy,
-         _initiator_id,
-         "duel"
+         initiator_id,
+         type
        ) do
-    combat = meta.combat || Combat.new()
-    put_combat(character, %{combat | competitor: enemy.id})
+    # GAP #1027 LPC wenwanfu.c::kill_ob `set_temp("my_killer", ob)`：
+    # 被 kill/aggressive 开战时记下凶手，供 die/死亡文案读取。
+    meta =
+      if type in ["kill", "aggressive"] and initiator_id != character.id do
+        %{meta | my_killer: enemy.id}
+      else
+        meta
+      end
+
+    character = %{character | meta: meta}
+
+    if type == "duel" do
+      combat = meta.combat || Combat.new()
+      put_combat(character, %{combat | competitor: enemy.id})
+    else
+      character
+    end
   end
 
   defp record_combat_intent(character, _enemy, _initiator_id, _type), do: character

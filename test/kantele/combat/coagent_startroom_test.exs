@@ -107,6 +107,16 @@ defmodule Kantele.Combat.CoagentStartroomTest do
     assert_receive %Event{topic: "coagent/help", data: ^expected}, @recv_timeout
   end
 
+  test "NPC 被 kill 开战记录 my_killer（GAP #1027）" do
+    conn =
+      CombatEvent.start(build_conn(mate([])), %{
+        topic: "combat/start",
+        data: %{enemy: enemy(), initiator_id: "attacker-1", type: "kill"}
+      })
+
+    assert conn.private.update_character.meta.my_killer == "attacker-1"
+  end
+
   test "notify_coagents: LPC alias id 经 startroom 快照解析 pid（#971）" do
     coagent_pid = self()
 

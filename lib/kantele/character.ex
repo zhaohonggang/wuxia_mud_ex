@@ -311,16 +311,16 @@ defmodule Kantele.Character.NonPlayerMeta do
   - `inquiries` 问答表 `%{关键词 => 回答}`（A10/N4；nil = 无问答）
   - `reset_interval`/`reset_inquiry_state` LPC `reset()` 定时恢复库存（#967）
   - `inquiry_state` 问询可消耗库存 `%{"huju_count" => 20, ...}`（LPC
-    `set("huju_count", N)`；问询发放时由 NPC 进程自减，重载/重生恢复初值）
+  `set("huju_count", N)`；问询发放时由 NPC 进程自减，重载/重生恢复初值）
   - `teach` 教学配置（A11/D4）：`%{family: 门派名, teach_skills: %{技能 => %{max: 上限,
-    gongxian: 价目}}, no_teach: [...]}`；本期只解析落位供展示，消费端等 b 期 learn 重构
+  gongxian: 价目}}, no_teach: [...]}`；本期只解析落位供展示，消费端等 b 期 learn 重构
   - `turn_in` 任务交付（A11/N6 v0）：`%{quest: id, item: item_id, prompt: 引导文案,
-    rumor: 播报文案, rewards: %{exp:, potential:, score:, weiwang:, coins:}}`
+  rumor: 播报文案, rewards: %{exp:, potential:, score:, weiwang:, coins:}}`
   - `loot` 击杀掉落 item id 列表（A11/N6：黑虎掉玉牌）
   - `quest` 任务发布规格（A11/N6 v1）：`%{file:, kill:[], item:[]}`
   - `coagents` 帮手列表（coagent.c）：`[coagent_id]`，受击时通知这些帮手前来助战
   - `parts` 可切割部位表（cutable.c）：`%{part_id => [level, unit, name, name_left,
-    id_left, ass_part, verb, clone]}`（8 字段数组对齐 cutable.c；nil = 不可切割）
+  id_left, ass_part, verb, clone]}`（8 字段数组对齐 cutable.c；nil = 不可切割）
   - `no_cut` 不可切割部位 `%{part_id => 提示串 | true}`（cutable.c no_cut）
   - `default_clone` 部位无独立 clone 时的默认产物 item id（cutable.c default_clone）
   - `been_cut` 已被割走的部位 id 列表（cutable.c been_cut；风纪运行时，重登还原）
@@ -328,15 +328,15 @@ defmodule Kantele.Character.NonPlayerMeta do
   - `greetings` 欢迎台词池 `[String.t]`（玩家进入房间触发；nil = 无）
   - `init` 入场配置 `%{greet_delay:, add_actions:, heartbeat:}`（nil = 无）
   - `accept` 收受规则表（accept_object）`[%{kind: "money"|"item_id"|"item_name"|"any",
-    min:, id:, name:, accept:}]`（nil = 无规则）
+  min:, id:, name:, accept:}]`（nil = 无规则）
   - `guarder` 守卫配置 `%{family: 门派名, msgs: %{refuse_other: 拒绝文案}}`（nil = 非守卫）
   - `engage` 开战接受规则（accept_fight/hit/kill）`%{fight: %{accept:, msg:,
-    retaliate:, spawn:}, hit: ..., kill: ...}`（nil = 无规则；accept=true 接受开战/
-    接受被杀，retaliate=true 反杀，spawn 被 kill 时召唤的帮手 id 列表）
-    - `ask_handler` AskHandler 模块名字符串（如 "Kantele.NPC.Dizangwang"）；有此字段的 NPC
-      收到 `ask <npc> <关键词>` 时会由 `AskCommand` 优先分发到对应 AskHandler 模块，
-      执行 `check`/`execute`/`effects`（对应 LPC `ask/1` 四前置链等复杂交互）
-    """
+  retaliate:, spawn:}, hit: ..., kill: ...}`（nil = 无规则；accept=true 接受开战/
+  接受被杀，retaliate=true 反杀，spawn 被 kill 时召唤的帮手 id 列表）
+  - `ask_handler` AskHandler 模块名字符串（如 "Kantele.NPC.Dizangwang"）；有此字段的 NPC
+    收到 `ask <npc> <关键词>` 时会由 `AskCommand` 优先分发到对应 AskHandler 模块，
+    执行 `check`/`execute`/`effects`（对应 LPC `ask/1` 四前置链等复杂交互）
+  """
 
   defstruct [
     :initial_events,
@@ -384,6 +384,9 @@ defmodule Kantele.Character.NonPlayerMeta do
     :default_clone,
     :been_cut,
     :defeated_by,
+    # GAP #1027 LPC `set_temp("my_killer", ob)`：NPC 被 kill 开战时记录凶手 id，
+    # 供 die/死亡文案读取；玩家侧仍走 PlayerMeta.attack_killer。
+    :my_killer,
     :greetings,
     :init,
 
@@ -489,10 +492,29 @@ defmodule Kantele.Character.NonPlayerMeta do
     #            （如榕城 rongcheng 的店小二，只有 accept 包含 kind="money"）；
     #            裁掉会导致这类小二无法被 pay/give 命令识别。
     def trim(meta) do
-      Map.take(meta, [:vitals, :stats, :guarder, :aliases, :init, :ask_handler,
-                      :ask_topics, :temp, :combat, :combat_config, :coins,
-                      :drop_a, :drop_b, :drop_c, :power, :goods, :accept,
-                      :family, :env, :handing, :ultra])
+      Map.take(meta, [
+        :vitals,
+        :stats,
+        :guarder,
+        :aliases,
+        :init,
+        :ask_handler,
+        :ask_topics,
+        :temp,
+        :combat,
+        :combat_config,
+        :coins,
+        :drop_a,
+        :drop_b,
+        :drop_c,
+        :power,
+        :goods,
+        :accept,
+        :family,
+        :env,
+        :handing,
+        :ultra
+      ])
     end
   end
 
