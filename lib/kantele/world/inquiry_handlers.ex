@@ -39,6 +39,8 @@ defmodule Kantele.World.InquiryHandlers do
     "emei_tonsure" => Kantele.World.InquiryHandlers.EmeiTonsure,
     # #857 灭绝师太「还俗」ask_for_quit：同门/未出家门 + pending/quit_bonze。
     "emei_quit_bonze" => Kantele.World.InquiryHandlers.EmeiQuitBonze,
+    # #877 任我行「比剑/剑法」ask_bijian 决斗：五门条件门 + 八路剑法叙事 + kill_ob。
+    "ask_bijian" => Kantele.World.InquiryHandlers.AskBijian,
     # #855 李明霞「上山/back」带人传送 + 回程定时器。
     "emei_li_back" => Kantele.World.InquiryHandlers.EmeiLiBack,
     "born_family_reply" => Kantele.World.InquiryHandlers.BornFamilyReply,

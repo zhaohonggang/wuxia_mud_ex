@@ -31776,6 +31776,12 @@ chats = [
   ]
   handing = meizhuang.items.qizi.id
 
+  chat_chance_combat = 100
+  chat_msg_combat = ["hammer.fenglei", "throwing.she", "finger.bing", "recover", "powerup"]
+
+  coagents = [
+    { id = "huang zhonggong" startroom = "meizhuang:xiaowu" }
+  ]
 
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "很好，很好！"] }
@@ -32023,6 +32029,12 @@ chats = [
     { id = quanzhen.items.greenrobe.id }
   ]
 
+  chat_chance_combat = 100
+  chat_msg_combat = ["sword.yin", "sword.shan", "sword.zhu", "recover", "powerup"]
+
+  coagents = [
+    { id = "heibai zi" startroom = "meizhuang:qishi" }
+  ]
 
   accept = [
     { kind = "any" accept = true msg = ["你给我这种东西干什么？", "很好，很好！"] }

@@ -957,8 +957,28 @@ item_desc = {
   }
 
   inquiries = [
-    { key = "剑法" value = " inquire about bijian (unimplemented)" },
-    { key = "比剑" value = " inquire about bijian (unimplemented)" },
+    { key = "剑法" value = {
+  kind = "ask_bijian"
+  min_combat_exp = 1500000
+  require_sword = true
+  want_bijian_msg = "他奶奶的，你把剑取了这算什么意思？"
+  already_fought_msg = "我们已经比试过了，没必要再战一场。"
+  already_fail_msg = "你已经输了，再比下去也没什么结果。"
+  not_worthy_msg = "你还不配和我比剑！"
+  no_sword_msg = "你不拿剑我还和你比什么？"
+}
+},
+    { key = "比剑" value = {
+  kind = "ask_bijian"
+  min_combat_exp = 1500000
+  require_sword = true
+  want_bijian_msg = "他奶奶的，你把剑取了这算什么意思？"
+  already_fought_msg = "我们已经比试过了，没必要再战一场。"
+  already_fail_msg = "你已经输了，再比下去也没什么结果。"
+  not_worthy_msg = "你还不配和我比剑！"
+  no_sword_msg = "你不拿剑我还和你比什么？"
+}
+},
     { key = "黑木令" value = "要拿黑木令？老夫想先看看你的剑法！" }
   ]
 
