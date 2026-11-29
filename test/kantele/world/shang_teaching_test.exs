@@ -318,6 +318,22 @@ defmodule Kantele.World.ShangTeachingTest do
     end
   end
 
+  # ---------- 6.5 紫金八卦刀 owner/is_good（#1034）----------
+
+  test "紫金八卦刀 owner/is_good 配置", %{world: world} do
+    cfg = npc(world, "shang jianming").meta.inquiries["紫金八卦刀"]
+
+    assert cfg["kind"] == "give_item"
+    assert cfg["owner_check"] in [true, "true"]
+    assert cfg["owner_item_label"] == "紫金八卦刀"
+    assert cfg["good_family_deny"] =~ "假仁假义"
+    assert cfg["good_other_deny"] =~ "放肆"
+  end
+
+  test "商剑鸣 unconcious 覆写为 die（#1035）", %{world: world} do
+    assert npc(world, "shang jianming").meta.unconcious == "die"
+  end
+
   # ---------- 7. 商剑鸣 combat.apply ----------
 
   describe "商剑鸣 combat.apply（LPC ming.c:122-124）" do

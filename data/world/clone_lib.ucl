@@ -40384,6 +40384,8 @@ chats = [
   gender = "男性"
   age = 45
   score = 10000
+  # LPC ming.c unconcious() { die(); }（GAP #1035）。
+  unconcious = "die"
   # brain = brains.quester  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -40688,6 +40690,15 @@ chats = [
         bagua_dao = 150
       }
       vision_name = "商剑鸣"
+      # GAP #1034 LPC is_good() 前置分支 + owner 状态机。
+      good_family_deny = "{npc}冷哼一声，对{name}道：“你身为我的弟子，反而学起假仁假义来了，居然还有脸问我要宝刀？”"
+      good_other_deny = "{npc}冷笑一声，对{name}说道：“什么东西，居然敢在我面前放肆！”"
+      owner_check = true
+      owner_item_label = "紫金八卦刀"
+      owner_self_deny = "嗯？我的八卦刀现在不是你拿着在用吗？"
+      owner_lost_deny = "你来晚了一步，我的八卦刀现在不在我手中。"
+      owner_sect_deny = "紫金八卦刀现在是你兄弟{name}在用，你要用就去找他吧。"
+      owner_outsider_deny = "我的紫金八卦刀现在落在{name}手中，你去把它抢回来吧！"
       success = "我这柄紫金八卦刀你就拿去，在江湖上多扬扬商家堡的威风！"
       already = "我的八卦刀现在不是你拿着在用吗？"
       family_deny = "哪里来的野种，居然敢窥视我的宝刀？"
