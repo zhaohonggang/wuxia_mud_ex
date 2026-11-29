@@ -48312,6 +48312,7 @@ chats = [
     max_neili = 16000
     max_qi = 35000
     str = 28
+    jiali = 420
   }
 
   inquiries = [
@@ -48359,6 +48360,10 @@ chats = [
     claw = "jiuyin-baiguzhao"
     strike = "cuixin-zhang"
   }
+
+  coagents = [
+    { id = "taohua_mei" }
+  ]
 
     }
 
@@ -48419,16 +48424,48 @@ chats = [
     max_neili = 4500
     max_qi = 4200
     str = 30
+    jiali = 100
   }
 
   inquiries = [
     { key = "东邪" value = "家师人称东邪！呵呵。" },
     { key = "北丐" value = "北丐洪七公是丐帮帮主，现在扬州城外。" },
     { key = "南帝" value = "听家师说段王爷现在出家当了和尚，法名一灯。" },
-    { key = "学艺" value = " inquire about learn (unimplemented: GAP #911)" },
-    { key = "带我过迷阵，否则弄死你，信不信？" value = " inquire about provoke (unimplemented: GAP #911)" },
-    { key = "投师" value = " inquire about me (unimplemented: GAP #911)" },
-    { key = "拜师" value = " inquire about me (unimplemented: GAP #911)" },
+    { key = "学艺" value = {
+      kind = "teleport_service"
+      target_room = "taohua:damen"
+      startroom = "taohua:tao_in"
+      vision_name = "冯默风"
+      success = "好，你随我去过桃花阵。"
+      family_deny = "你不是桃花岛的人，少来凑热闹。"
+      room_deny = "我现在不在这里，你自己找路过去吧。"
+      vision = "冯默风招手示意，带领{name}向桃花阵走去。"
+    } },
+    { key = "带我过迷阵，否则弄死你，信不信？" value = {
+      kind = "hostile"
+      message = "滚犊子，打死你我都不信！"
+      say = true
+    } },
+    { key = "投师" value = {
+      kind = "teleport_service"
+      target_room = "taohua:damen"
+      startroom = "taohua:tao_in"
+      vision_name = "冯默风"
+      success = "好，你随我去过桃花阵。"
+      family_deny = "你不是桃花岛的人，少来凑热闹。"
+      room_deny = "我现在不在这里，你自己找路过去吧。"
+      vision = "冯默风招手示意，带领{name}向桃花阵走去。"
+    } },
+    { key = "拜师" value = {
+      kind = "teleport_service"
+      target_room = "taohua:damen"
+      startroom = "taohua:tao_in"
+      vision_name = "冯默风"
+      success = "好，你随我去过桃花阵。"
+      family_deny = "你不是桃花岛的人，少来凑热闹。"
+      room_deny = "我现在不在这里，你自己找路过去吧。"
+      vision = "冯默风招手示意，带领{name}向桃花阵走去。"
+    } },
     { key = "桃花岛" value = "这儿就是桃花岛，你若不是本派弟子，要过桃花阵。" },
     { key = "桃花阵" value = "往南就是了。" },
     { key = "碧浪滔天" value = {
@@ -48498,6 +48535,11 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    unarmed = "xuanfeng-tui"
+    strike = "pikong-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/taohua/huang.c
@@ -48543,6 +48585,36 @@ chats = [
       medical = { max = 350 gongxian = 0 }
       taohua_yaoli = { max = 350 gongxian = 0 }
       martial_cognize = { max = 320 gongxian = 0 }
+    }
+    no_teach = {
+      bibo_shengong = {
+        unlock = {
+          min_skills = {
+            bihai_chaosheng = 119
+            chuixiao_jifa = 119
+          }
+          locked = "尔非性情中人，这碧波神功并不适合你。"
+        }
+      }
+      tanzhi_shentong = {
+        unlock = {
+          min_skills = {
+            qimen_wuxing = 119
+            jingluo_xue = 119
+            finger = 119
+            throwing = 119
+          }
+          locked = "你此时功力太浅，何以领会弹指神通？"
+        }
+      }
+      count = {
+        unlock = {
+          min_skills = {
+            mathematics = 99
+          }
+          locked = "阴阳八卦我不轻易传授。"
+        }
+      }
     }
     gongxian = 0
   }
@@ -48590,6 +48662,7 @@ chats = [
     max_neili = 7000
     max_qi = 7000
     str = 40
+    jiali = 200
   }
 
   inquiries = [
@@ -49030,7 +49103,16 @@ chats = [
       learned = "你学会了「碧海潮生按玉箫」。"
     }
     },
-    { key = "离岛" value = " inquire about leave (unimplemented: GAP #911)" },
+    { key = "离岛" value = {
+      kind = "teleport_service"
+      target_room = "taohua:qianyuan"
+      startroom = "taohua:dating"
+      vision_name = "黄药师"
+      success = "你要离开桃花岛，随你便。"
+      family_deny = "你不是桃花岛的人，何来离岛之说？"
+      room_deny = "老夫不在岛主厅，你自己找路出去吧。"
+      vision = "黄药师挥挥手，示意{name}离开桃花岛。"
+    } },
     { key = "箫谱" value = {
       kind = "give_item"
       item = "clone_lib:xiaopu"
@@ -49208,6 +49290,7 @@ chats = [
     max_neili = 5000
     max_qi = 4500
     str = 24
+    jiali = 120
   }
 
   inquiries = [
@@ -49303,6 +49386,11 @@ chats = [
     { id = items.changjian.id }
   ]
 
+  prepared = {
+    unarmed = "xuanfeng-tui"
+    strike = "pikong-zhang"
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/taohua/mei.c
@@ -49338,6 +49426,7 @@ chats = [
     max_neili = 5000
     max_qi = 4500
     str = 29
+    jiali = 200
   }
 
   inquiries = [
@@ -49425,6 +49514,10 @@ chats = [
     strike = "cuixin-zhang"
   }
 
+  coagents = [
+    { id = "taohua_chen" }
+  ]
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/taohua/qu.c
@@ -49484,6 +49577,7 @@ chats = [
     max_neili = 5000
     max_qi = 4500
     str = 30
+    jiali = 120
   }
 
   inquiries = [
@@ -49657,6 +49751,7 @@ chats = [
     max_neili = 5500
     max_qi = 4800
     str = 28
+    jiali = 200
   }
 
   skills = [
