@@ -5479,6 +5479,68 @@ zones "clone_lib" {
   ]
     }
 
+# 来自 LPC clone/lonely/book/hetu.c（GAP #908 桃花岛书籍授予链）
+# LPC: set_name("「河图」", ({ "he tu", "he", "tu" })), weight 500, unit "本", count max_skill 199/min_skill 100, need literate 300
+
+    items "hetu" {
+      name = "「河图」"
+      description = "这是一本用薄绢写成的书。上书二字古篆「河图」。书皮已然泛黄，看来已经保存很久了。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+  aliases = ["he tu", "he", "tu"]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "silk"
+        no_sell = "嗯？你拿的这是啥破玩意？"
+        book = {
+          skill = "count"
+          min_skill = 100
+          max_skill = 199
+          jing_cost = 80
+          difficulty = 80
+          need = {
+            literate = 300
+          }
+        }
+      }
+    }
+
+# 来自 LPC clone/lonely/book/luoshu.c（GAP #908 桃花岛书籍授予链）
+# LPC: set_name("「洛书」", ({ "luo shu", "luo", "shu" })), weight 500, unit "本", count max_skill 299/min_skill 200, need literate 300
+
+    items "luoshu" {
+      name = "「洛书」"
+      description = "这是一本用薄绢写成的书。上书二字古篆「洛书」。书皮已然泛黄，看来已经保存很久了。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+  aliases = ["luo shu", "luo", "shu"]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "silk"
+        no_sell = "嗯？你拿的这是啥破玩意？"
+        book = {
+          skill = "count"
+          min_skill = 200
+          max_skill = 299
+          jing_cost = 120
+          difficulty = 120
+          need = {
+            literate = 300
+          }
+        }
+      }
+    }
+
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
 
     items "xuedao_book" {
@@ -48808,13 +48870,103 @@ chats = [
     }
     },
     { key = "披星戴月" value = "这招你去让陆乘风教你吧。" },
-    { key = "旋风扫叶腿" value = " inquire about book3 (unimplemented: GAP #908)" },
+    { key = "旋风扫叶腿" value = {
+      kind = "give_item"
+      item = "clone_lib:xuanfeng_book"
+      match = "xuanfeng tui"
+      unique = true
+      family = "桃花岛"
+      family_deny = "给我滚开！"
+      min_combat_exp = 100000
+      max_skill_levels = {
+        xuanfeng_tui = 119
+      }
+      owner_check = true
+      owner_item_label = "那本旋风扫叶腿"
+      owner_self_deny = "{item}不就是你拿着在看吗？"
+      owner_lost_deny = "…嗯…旋风扫叶腿现在不在我手里。"
+      owner_sect_deny = "那书现在暂时是你同门{name}在看，你要用就去找他吧。"
+      owner_ally_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      owner_outsider_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      npc_say = "这本旋风扫叶腿秘籍你就拿去看吧，可要认真研读。"
+      silent_success = true
+      vision_name = "黄药师"
+    } },
     { key = "无常丹" value = "…嗯…等你学通了桃花药理的奥妙，自己慢慢制吧。" },
-    { key = "桃花药理" value = " inquire about book1 (unimplemented: GAP #908)" },
-    { key = "河图" value = " inquire about book4 (unimplemented: GAP #908)" },
-    { key = "洛书" value = " inquire about book4 (unimplemented: GAP #908)" },
+    { key = "桃花药理" value = {
+      kind = "give_item"
+      item = "clone_lib:taohua"
+      match = "taohua yaoli"
+      unique = true
+      family = "桃花岛"
+      family_deny = "给我滚开！"
+      master_id = true
+      min_skill_levels = {
+        taohua_yaoli = 60
+      }
+      owner_check = true
+      owner_item_label = "那本桃花药理"
+      owner_self_deny = "{item}不就是你拿着在看吗？"
+      owner_lost_deny = "…嗯…桃花药理现在不在我手里。"
+      owner_sect_deny = "那书现在暂时是你同门{name}在看，你要用就去找他吧。"
+      owner_ally_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      owner_outsider_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      npc_say = "这本桃花药理你就拿去看吧，可要认真研读。"
+      silent_success = true
+      vision_name = "黄药师"
+    } },
+    { key = "河图" value = {
+      kind = "give_item"
+      match = "hetu"
+      family = "桃花岛"
+      family_deny = "给我滚开！"
+      min_combat_exp = 1000000
+      min_skill_levels = {
+        count = 100
+      }
+      set_temp = "taohua/countbook"
+      npc_say = "你去找曲灵风吧，这书我让他在保管。"
+      silent_success = true
+      vision_name = "黄药师"
+    } },
+    { key = "洛书" value = {
+      kind = "give_item"
+      match = "luoshu"
+      family = "桃花岛"
+      family_deny = "给我滚开！"
+      min_combat_exp = 1000000
+      min_skill_levels = {
+        count = 100
+      }
+      set_temp = "taohua/countbook"
+      npc_say = "你去找曲灵风吧，这书我让他在保管。"
+      silent_success = true
+      vision_name = "黄药师"
+    } },
     { key = "狂风绝技" value = "这招你去让陆乘风教你吧。" },
-    { key = "玉箫" value = " inquire about yuxiao (unimplemented: GAP #908)" },
+    { key = "玉箫" value = {
+      kind = "give_item"
+      item = "clone_lib:yuxiao"
+      match = "yuxiao"
+      unique = true
+      family = "桃花岛"
+      family_deny = "给我滚开！"
+      master_id = true
+      min_skill_levels = {
+        yuxiao_jian = 150
+        chuixiao_jifa = 150
+      }
+      owner_check = true
+      owner_item_label = "那根玉箫"
+      owner_self_deny = "{item}不就是你拿着在看吗？"
+      owner_lost_deny = "…嗯…玉箫现在不在我手里。"
+      owner_sect_deny = "那东西现在暂时是你同门{name}在看，你要用就去找他吧。"
+      owner_ally_deny = "那东西现在落在了{name}手中，你去找他索回吧。"
+      owner_outsider_deny = "那东西现在落在了{name}手中，你去找他索回吧。"
+      npc_say = "这根玉箫你就拿去看吧，可要认真研读。"
+      silent_success = true
+      vision_name = "黄药师"
+    } },
     { key = "玉萧剑法" value = "不是性情中人，如何能够领会这剑法？" },
     { key = "破九域" value = {
       kind = "sect_master_grant"
@@ -48879,7 +49031,28 @@ chats = [
     }
     },
     { key = "离岛" value = " inquire about leave (unimplemented: GAP #911)" },
-    { key = "箫谱" value = " inquire about book2 (unimplemented: GAP #908)" },
+    { key = "箫谱" value = {
+      kind = "give_item"
+      item = "clone_lib:xiaopu"
+      match = "xiao pu"
+      unique = true
+      family = "桃花岛"
+      family_deny = "给我滚开！"
+      master_id = true
+      max_skill_levels = {
+        chuixiao_jifa = 149
+      }
+      owner_check = true
+      owner_item_label = "那本箫谱"
+      owner_self_deny = "{item}不就是你拿着在看吗？"
+      owner_lost_deny = "…嗯…箫谱现在不在我手里。"
+      owner_sect_deny = "那书现在暂时是你同门{name}在看，你要用就去找他吧。"
+      owner_ally_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      owner_outsider_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      npc_say = "这本箫谱你就拿去看吧，可要认真研读。"
+      silent_success = true
+      vision_name = "黄药师"
+    } },
     { key = "转乾坤" value = {
       kind = "sect_master_grant"
       perform_id = "tanzhi-shentong/zhuan"
@@ -49319,8 +49492,40 @@ chats = [
     { key = "南帝" value = "听家师说段王爷现在出家当了和尚，法名一灯。" },
     { key = "桃花岛" value = "这儿就是桃花岛，你若不是本派弟子，要过桃花阵。" },
     { key = "桃花阵" value = "往南就是了。" },
-    { key = "河图" value = " inquire about book1 (unimplemented: GAP #908)" },
-    { key = "洛书" value = " inquire about book2 (unimplemented: GAP #908)" },
+    { key = "河图" value = {
+      kind = "give_item"
+      item = "clone_lib:hetu"
+      match = "hetu"
+      unique = true
+      require_temp = "taohua/countbook"
+      owner_check = true
+      owner_item_label = "那本河图"
+      owner_self_deny = "{item}不就是你拿着在看吗？"
+      owner_lost_deny = "…嗯…河图现在不在我手里。"
+      owner_sect_deny = "那书现在暂时是你同门{name}在看，你要用就去找他吧。"
+      owner_ally_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      owner_outsider_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      npc_say = "这本河图你就拿去看吧，可要认真研读。"
+      silent_success = true
+      vision_name = "曲灵风"
+    } },
+    { key = "洛书" value = {
+      kind = "give_item"
+      item = "clone_lib:luoshu"
+      match = "luoshu"
+      unique = true
+      require_temp = "taohua/countbook"
+      owner_check = true
+      owner_item_label = "那本洛书"
+      owner_self_deny = "{item}不就是你拿着在看吗？"
+      owner_lost_deny = "…嗯…洛书现在不在我手里。"
+      owner_sect_deny = "那书现在暂时是你同门{name}在看，你要用就去找他吧。"
+      owner_ally_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      owner_outsider_deny = "那本书现在落在了{name}手中，你去找他索回吧。"
+      npc_say = "这本洛书你就拿去看吧，可要认真研读。"
+      silent_success = true
+      vision_name = "曲灵风"
+    } },
     { key = "西毒" value = "欧阳锋是与家师并世齐名的高手，人称老毒物。" },
     { key = "随波逐流" value = {
       kind = "sect_master_grant"

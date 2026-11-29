@@ -98,7 +98,9 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
     character = current(conn)
 
     cond do
-      not is_binary(Map.get(config, "item")) -> conn
+      # LPC huang.c ask_book4：不发物品，仅 set_temp + say（河图/洛书转介绍）。
+      # 此类配置无 item 但有 set_temp，仍需走 gate_denial。
+      not is_binary(Map.get(config, "item")) and not Map.get(config, "set_temp") -> conn
       Map.get(data, :asker_id) != character.id -> conn
       true -> run_for(conn, character, config, data)
     end
@@ -163,22 +165,37 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   defp give(conn, config, data) do
     item_id = config["item"]
 
-    case Items.get(item_id) do
-      {:ok, item} ->
-        amount = give_amount(config)
-        # LPC ask_maijing1/2：ob->move(this_object()) → command("say ...") → command("give ...")。
-        # npc_say 只在显式配置时广播，老配置零影响。
+    # LPC huang.c ask_book4：set_temp("taohua/countbook", 1) 仅写会话级临时标记，不发物品。
+    conn = maybe_set_temp(conn, config)
+
+    case item_id do
+      nil ->
+        # 无物品发放：仅 set_temp + npc_say + success 文案
         conn = maybe_npc_say(conn, data, config)
-        conn = Helpers.give_items(conn, item_id, amount)
-        conn = give_perform(conn, config)
-        conn = deduct_cost(conn, config)
         conn = maybe_success_reply(conn, config)
-        conn = broadcast(conn, data, config, item, item_id)
-        conn = record_cooldown(conn, config)
-        consume(data, config)
-        replenish_npc(data, config)
-        mark_npc_busy(data, config)
         conn
+
+      item_id when is_binary(item_id) ->
+        case Items.get(item_id) do
+          {:ok, item} ->
+            amount = give_amount(config)
+            # LPC ask_maijing1/2：ob->move(this_object()) → command("say ...") → command("give ...")。
+            # npc_say 只在显式配置时广播，老配置零影响。
+            conn = maybe_npc_say(conn, data, config)
+            conn = Helpers.give_items(conn, item_id, amount)
+            conn = give_perform(conn, config)
+            conn = deduct_cost(conn, config)
+            conn = maybe_success_reply(conn, config)
+            conn = broadcast(conn, data, config, item, item_id)
+            conn = record_cooldown(conn, config)
+            consume(data, config)
+            replenish_npc(data, config)
+            mark_npc_busy(data, config)
+            conn
+
+          _ ->
+            conn
+        end
 
       _ ->
         conn
@@ -250,6 +267,14 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   end
 
   defp maybe_npc_say(conn, _data, _config), do: conn
+
+  # LPC huang.c ask_book4：set_temp("taohua/countbook", 1) 仅写会话级临时标记，
+  # 不发物品，曲灵风据此决定是否外借河图/洛书。
+  defp maybe_set_temp(conn, %{"set_temp" => temp_key}) when is_binary(temp_key) do
+    Helpers.put_temp(conn, temp_key, 1)
+  end
+
+  defp maybe_set_temp(conn, _config), do: conn
 
   defp broadcast(conn, data, config, item, item_id) do
     case Map.get(data, :npc_room_id) do
@@ -552,6 +577,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
       require_fumoquan?(config) and not valid_in_fumoquan?(character) ->
         Map.get(config, "fumoquan_deny") || "你尚未在金刚伏魔圈中，无法领取此物。"
+
+      # LPC qu.c ask_book1/ask_book2：require_temp("taohua/countbook") →
+      # 「对不起，没师父的允许，书籍恕不外借。」
+      require_temp?(config) and not temp_requirement_met?(character, config) ->
+        Map.get(config, "require_temp_deny") || "对不起，没师父的允许，书籍恕不外借。"
 
       true ->
         nil
@@ -861,6 +891,17 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
     do: Map.get(temp, "valid_in_fumoquan") == 1 or Map.get(temp, :valid_in_fumoquan) == 1
 
   defp valid_in_fumoquan?(_character), do: false
+
+  # LPC qu.c ask_book1/ask_book2：query_temp("taohua/countbook") → 只有师父允许才能借书。
+  # UCL 配置为 require_temp = "taohua/countbook"（值含 / 需引号）。
+  defp require_temp?(config), do: is_binary(Map.get(config, "require_temp"))
+
+  defp temp_requirement_met?(%{meta: %{temp: temp}} = _character, config) when is_map(temp) do
+    key = Map.get(config, "require_temp")
+    Map.get(temp, key) == 1 or Map.get(temp, String.to_atom(key)) == 1
+  end
+
+  defp temp_requirement_met?(_character, _config), do: false
 
   # #1045 少林道象：query_condition("bonze_drug") > 0 → 吃药冷却中，拒发金创药。
   # conditions 存于 session（见 ConditionEvent），需经 get_session(conn, "conditions") 取出。
