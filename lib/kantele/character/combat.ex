@@ -31,7 +31,10 @@ defmodule Kantele.Character.Combat do
             equipped: %{},
             temp: %{},
             attacked_by: MapSet.new(),
-            helping: false
+            helping: false,
+            # #968 LPC F_ATTACK competitor：NPC 侧竞争对象 id（玩家侧仍用
+            # PlayerMeta.attack_competitor）。duel/competition_with 写入。
+            competitor: nil
 
   defimpl Jason.Encoder do
     # Encodes Kantele.Character.Combat for websocket transmission.
@@ -51,7 +54,8 @@ defmodule Kantele.Character.Combat do
         "equipped" => combat.equipped,
         "temp" => combat.temp,
         "attacked_by" => MapSet.to_list(combat.attacked_by) |> Enum.sort(),
-        "helping" => combat.helping
+        "helping" => combat.helping,
+        "competitor" => combat.competitor
       }
 
       Jason.Encode.map(encoded, opts)

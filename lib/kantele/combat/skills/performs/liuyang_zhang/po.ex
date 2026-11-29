@@ -225,8 +225,9 @@ defmodule Kantele.Combat.Skills.Performs.LiuyangZhang.Po do
     dp = Stats.skill(stats, "force") + Stats.skill(stats, "parry")
 
     # LPC: if (target->is_good()) ap += ap / 10;
-    # is_good() = shen > 500 || shen_type == 1；框架只存 shen，shen_type 未建模。
-    ap = if Map.get(stats, :shen, 0) > 500, do: ap + div(ap, 10), else: ap
+    # is_good() = shen > 500 || shen_type == 1。
+    shen_type = Map.get(character.meta, :shen_type, 0) || 0
+    ap = if Map.get(stats, :shen, 0) > 500 or shen_type == 1, do: ap + div(ap, 10), else: ap
 
     # LPC: if (ap / 2 + random(ap) > dp)
     hit? = div(ap, 2) + Engine.rand(rng, ap) > dp
@@ -238,8 +239,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuyangZhang.Po do
           # LPC: msg += HIR "顿时只听“噗”的一声，$N" HIR "一掌将$n" HIR "头骨拍得粉碎，
           #      脑浆四溅，当即瘫了下去。\n" NOR "( $n" RED "受伤过重，已经有如风中残烛，"
           #      "随时都可能断气。" NOR ")\n";（合并为单段）
-          msg =
-            "顿时只听“噗”的一声，$N一掌将$n头骨拍得粉碎，脑浆四溅，当即瘫了下去。\n( $n受伤过重，已经有如风中残烛，随时都可能断气。)\n"
+          msg = "顿时只听“噗”的一声，$N一掌将$n头骨拍得粉碎，脑浆四溅，当即瘫了下去。\n( $n受伤过重，已经有如风中残烛，随时都可能断气。)\n"
 
           # LPC: damage = -1; ... if (damage < 0) target->die(me);
           vitals = %{character.meta.vitals | qi: 0}
@@ -256,8 +256,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuyangZhang.Po do
 
           # LPC: HIR "$n" HIR "慌忙抵挡，可已然不及，$N" HIR "掌劲如洪水般涌入体内，
           #      接连震断数根" "肋骨。\n:内伤@?"（合并为单段）
-          {vitals, character.meta.combat,
-           "$n慌忙抵挡，可已然不及，$N掌劲如洪水般涌入体内，接连震断数根肋骨。\n:内伤@?"}
+          {vitals, character.meta.combat, "$n慌忙抵挡，可已然不及，$N掌劲如洪水般涌入体内，接连震断数根肋骨。\n:内伤@?"}
         end
 
       # LPC: me->start_busy(1 + random(3));（仅命中分支）
@@ -282,6 +281,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuyangZhang.Po do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

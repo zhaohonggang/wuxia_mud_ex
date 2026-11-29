@@ -6,6 +6,7 @@ defmodule Kantele.World.MingjiaoTeachingTest do
 
   use ExUnit.Case, async: true
 
+  alias Kantele.Character.Party
   alias Kantele.Character.Stats
   alias Kantele.SectMaster
   alias Kantele.World.Loader
@@ -80,6 +81,26 @@ defmodule Kantele.World.MingjiaoTeachingTest do
       assert npc(world, "小昭", "mingjiao:neishi").meta.teach == nil
     end
 
+    test "明教 9 位 set(\"jiali\") NPC 的加力档位与 LPC 逐值一致", %{world: world} do
+      cases = [
+        {"张无忌", "mingjiao:dadian", 200},
+        {"杨逍", "mingjiao:dadian", 150},
+        {"范遥", "mingjiao:dadian", 200},
+        {"谢逊", "mingjiao:dadian", 210},
+        {"殷天正", "mingjiao:dadian", 210},
+        {"黛绮丝", "mingjiao:dadian", 210},
+        {"韦一笑", "mingjiao:dadian", 160},
+        {"冷谦", "mingjiao:rjqyuan", 75},
+        {"小昭", "mingjiao:neishi", 50}
+      ]
+
+      for {name, room, jiali} <- cases do
+        ob = npc(world, name, room)
+        assert ob, "#{name} 应随世界加载（#{room}）"
+        assert ob.meta.combat.jiali == jiali, "#{name} 的 jiali 与 LPC 不符"
+      end
+    end
+
     test "23 条绝招 + 幻灵剑 give_item 的门控字段归一", %{world: world} do
       expected = [
         {"张无忌", "mingjiao:dadian", 9},
@@ -148,16 +169,58 @@ defmodule Kantele.World.MingjiaoTeachingTest do
       assert yx.meta.chat_chance_combat == 20
     end
 
-    test "小昭 10 条问询已从占位符替换为 LPC 逐字文案", %{world: world} do
+    test "小昭 10 条问询已切到 lpc_say 并保留 LPC 逐字载荷", %{world: world} do
       xz = npc(world, "小昭", "mingjiao:neishi")
       assert xz, "小昭应在 mingjiao:neishi"
-      assert inquiry(xz, "张无忌") == "小昭幽幽地说：天涯思君不可忘，东西永隔如参商。"
-      assert inquiry(xz, "wuji") == inquiry(xz, "张无忌")
-      assert inquiry(xz, "倚天剑") == "我不知道在哪里...别问我。"
-      assert inquiry(xz, "黄金") == "不行啊，这不能随便给人。"
-      assert String.contains?(inquiry(xz, "歌"), "世情推物理  人生贵适意")
-      assert String.contains?(inquiry(xz, "乾坤大挪移"), "后来张公子才在密道里面找了回来。")
+
+      wuji = inquiry(xz, "张无忌")
+      assert wuji["kind"] == "lpc_say"
+      assert wuji["say"] == ["小昭幽幽地说：天涯思君不可忘，东西永隔如参商。{nl}"]
+      assert inquiry(xz, "wuji") == wuji
+
+      assert inquiry(xz, "倚天剑")["say"] == ["我不知道在哪里...别问我。"]
+      assert inquiry(xz, "黄金")["say"] == ["不行啊，这不能随便给人。"]
+
+      assert Enum.any?(inquiry(xz, "歌")["say"], fn line ->
+               String.contains?(line, "世情推物理  人生贵适意")
+             end)
+
+      assert "后来张公子才在密道里面找了回来。" in inquiry(xz, "乾坤大挪移")["say"]
       refute String.contains?(inspect(xz.meta.inquiries), "unimplemented")
+    end
+
+    test "小昭 party/party_name/rank/level 与 LPC 逐值一致（#953）", %{world: world} do
+      xz = npc(world, "小昭", "mingjiao:neishi")
+      assert xz, "小昭应在 mingjiao:neishi"
+
+      green_name = "{color foreground=\"green\"}明教{/color}"
+      green_rank = "{color foreground=\"green\"}波斯圣教主{/color}"
+
+      # LPC xiaozhao.c:52-54 扁平键逐字落位（HIG→green，NOR→{/color}）。
+      assert xz.meta.env["party/party_name"] == green_name
+      assert xz.meta.env["party/rank"] == green_rank
+      assert xz.meta.env["party/level"] == 1
+
+      # #831 的兼容整体 mapping 同时回填，三个读取器均可消费。
+      assert is_map(xz.meta.env["party"])
+      assert Party.name(xz) == green_name
+      assert Party.rank(xz) == green_rank
+      assert Party.level(xz) == 1
+
+      # 兼容形态：仅整体 mapping（string / atom 子键）时也能读出。
+      string_form = %{
+        meta: %{env: %{"party" => %{"party_name" => "明教", "rank" => "圣教主", "level" => 2}}}
+      }
+
+      atom_form = %{
+        meta: %{env: %{party: %{party_name: "明教", rank: "圣教主", level: 2}}}
+      }
+
+      for character <- [string_form, atom_form] do
+        assert Party.name(character) == "明教"
+        assert Party.rank(character) == "圣教主"
+        assert Party.level(character) == 2
+      end
     end
   end
 

@@ -25,6 +25,8 @@ defmodule Kantele.Character.EmoteCommand do
 
   def frown(conn, _params), do: named(conn, "frown")
 
+  def haha(conn, _params), do: named(conn, "haha")
+
   defp named(conn, command) do
     case Emotes.get(command) do
       {:ok, emote} ->

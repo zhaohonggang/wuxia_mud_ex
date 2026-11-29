@@ -37,6 +37,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.Combat.Performs
   alias Kantele.Character.Combat
   alias Kantele.Character.Combat.StatusTracker
+  alias Kantele.Character.CombatChat
   alias Kantele.Character.CharacterView
   alias Kantele.Character.Precepts
   alias Kantele.Character.CommandView
@@ -151,7 +152,7 @@ defmodule Kantele.Character.CombatEvent do
   # ---- 心跳 ----
 
   def tick(conn, _event) do
-    character = conn.character
+    character = current_character(conn)
     combat = character.meta.combat
 
     cond do
@@ -162,9 +163,17 @@ defmodule Kantele.Character.CombatEvent do
         combat = clean_enemies(combat)
         combat = decrement_busy(combat)
 
-        # NPC 战斗闲聊（#144）：心跳进入战斗且未忙乱时，按 chat_chance_combat 概率
-        # 从 chat_msg_combat 随机挑一句说给房间（忠实移植 LPC inherit/char/npc.c#chat 战斗分支）
+        # NPC 战斗闲聊（#144/#954）：心跳进入战斗且未忙乱时，按 chat_chance_combat
+        # 概率从 chat_msg_combat 随机挑一条。字符串按 LPC say() 广播；闭包降级后的
+        # perform/exert/wield/prepare/emote 载荷由 CombatChat 还原为命令执行。
+        # 先把本 tick 清理/递减后的 combat 放回角色，命令里的 fighting?/busy? 才准。
+        character = put_combat(character, combat)
         conn = maybe_combat_chat(conn, character, combat)
+
+        # 命令可能经 put_character/2 改写角色（vitals/busy/combat/stats）。
+        # 继续战斗流程前必须取回最新快照，否则下面的 strike 会用旧状态覆盖。
+        character = current_character(conn)
+        combat = character.meta.combat
 
         case combat.enemies do
           [] ->
@@ -501,7 +510,11 @@ defmodule Kantele.Character.CombatEvent do
     conn =
       cond do
         vitals.qi <= 0 ->
-          die(conn, character, attacker)
+          if competition_lost?(character, attacker) do
+            competition_lost(conn, character, attacker)
+          else
+            die(conn, character, attacker)
+          end
 
         Map.get(config, :no_kill, false) and vitals.qi * 3 <= vitals.max_qi ->
           # 点到即止：双方各自脱离战斗（我只通知对方移除我，
@@ -563,7 +576,7 @@ defmodule Kantele.Character.CombatEvent do
               :ok
 
             id when is_binary(id) and id != "" ->
-              case coagent_pid(id) do
+              case coagent_pid(id, startroom) do
                 nil ->
                   :ok
 
@@ -602,14 +615,37 @@ defmodule Kantele.Character.CombatEvent do
   defp coagent_entry_id(entry) when is_binary(entry) and entry != "", do: [entry]
   defp coagent_entry_id(_), do: []
 
-  defp coagent_pid(coagent_id) when is_binary(coagent_id) do
+  # #971 LPC `coagents` 的 id 是 NPC 的 alias（"ma yu"/"wang chuyi"），ex 的
+  # 角色频道键是运行时短 id（characters:<uuid>）。先按旧式 alias 频道找；
+  # 找不到时用 startroom 快照按 id/name/aliases 反查 pid。
+  defp coagent_pid(coagent_id, startroom) when is_binary(coagent_id) do
     case Kantele.Communication.subscribers("characters:#{coagent_id}") do
       [{_channel, pid, _opts} | _] -> pid
-      _ -> nil
+      _ -> coagent_pid_from_startroom(coagent_id, startroom)
     end
   end
 
-  defp coagent_pid(_), do: nil
+  defp coagent_pid(_coagent_id, _startroom), do: nil
+
+  defp coagent_pid_from_startroom(coagent_id, startroom) when is_binary(startroom) do
+    (Room.npc_characters_by_id(startroom) || [])
+    |> Enum.find_value(fn character ->
+      if coagent_match?(character, coagent_id), do: Map.get(character, :pid)
+    end)
+  end
+
+  defp coagent_pid_from_startroom(_coagent_id, _startroom), do: nil
+
+  defp coagent_match?(character, coagent_id) do
+    Map.get(character, :id) == coagent_id or
+      Map.get(character, :name) == coagent_id or
+      coagent_id in character_aliases(character)
+  end
+
+  defp character_aliases(character) do
+    meta = Map.get(character, :meta) || %{}
+    Map.get(meta, :aliases) || Map.get(meta, "aliases") || []
+  end
 
   # startroom 门控：若 startroom 为 nil/""，则视为旧式无条件通知，返回 true。
   # 否则，仅当帮手 pid 出现在 startroom 的角色列表中时才返回 true。
@@ -686,6 +722,76 @@ defmodule Kantele.Character.CombatEvent do
   defp clean_duel_competitor(conn, _character, _killer), do: conn
 
   # ---- 死亡与重生 ----
+
+  # #968 LPC feature/damage.c:200-206：倒地时若对手是 competitor 且不是 killer，
+  # 先走 win()/lost() 竞争结算，不进入死亡/尸体流程。周伯通 lost() 在此发奖励。
+  defp competition_lost?(
+         %{meta: %Kantele.Character.NonPlayerMeta{combat: %Combat{competitor: id}}},
+         %{id: id}
+       )
+       when is_binary(id),
+       do: true
+
+  defp competition_lost?(_character, _attacker), do: false
+
+  @doc false
+  # 供定向测试与后续 NPC win/lost 钩子复用；生产路径由 apply_hit/4 调用。
+  def resolve_competition_lost(conn, character, attacker),
+    do: competition_lost(conn, character, attacker)
+
+  defp competition_lost(conn, character, attacker) do
+    exp = 20_000 + :rand.uniform(10_000) - 1
+    pot = 2_000 + :rand.uniform(1_000) - 1
+    sc = 800 + :rand.uniform(300) - 1
+    ww = 800 + :rand.uniform(300) - 1
+    respect = Kantele.World.NpcActions.Helpers.respect(attacker)
+
+    Room.tell_room(
+      %Room{id: character.room_id},
+      "\n#{character.name}哎呀一声，抹了抹头上的汗，喜道：这位#{respect}，你的武功真厉害！" <>
+        "这样吧，我拜你为师好了。你教我点功夫，我这里有一套可以让双手打架的小伎俩，" <>
+        "称之为左右互搏，你有兴趣也可以学学，以后咱们再来玩。\n"
+    )
+
+    if is_pid(Map.get(attacker, :pid)) do
+      send(attacker.pid, %Event{
+        from_pid: self(),
+        topic: "combat/enemy-died",
+        data: %{
+          id: character.id,
+          name: character.name,
+          exp: exp,
+          potential: pot,
+          score: sc,
+          weiwang: ww,
+          mark: "can_learn/zuoyou-hubo/zhou",
+          competition: true,
+          competition_text:
+            "\n#{character.name}同意传授你「左右互搏」。\n\n" <>
+              "通过这次的历练，你获得了#{exp}点经验、#{pot}点潜能、" <>
+              "#{sc}点江湖阅历及#{ww}点江湖威望。\n"
+        }
+      })
+    end
+
+    v = character.meta.vitals
+
+    vitals = %Vitals{
+      v
+      | qi: v.max_qi,
+        jing: v.max_jing,
+        neili: v.max_neili
+    }
+
+    character = %{
+      character
+      | meta: Map.put(character.meta, :combat, Combat.new()),
+        status: ""
+    }
+
+    character = put_vitals(character, vitals)
+    put_character(conn, character)
+  end
 
   # ultra 大宗师不可被击杀：LPC dugu/huang/huoshan/kuihua 的 die/unconcious
   # 都是「吐血闪逝 + chat 本座去也 + destruct」。ex 的 NPC 是世界静态对象，
@@ -780,6 +886,10 @@ defmodule Kantele.Character.CombatEvent do
         |> Map.put(:meta, Map.put(character.meta, :defeated_by, killer && killer.id))
         |> put_combat(%Combat{dead: true})
 
+      # LPC 自定义 `die(object killer)`（#913 kurong.c）：掉落秘籍 / rumor /
+      # 掉落后开门。必须在 Corpse.spawn **之前**跑，否则物品已随背包进尸体。
+      maybe_npc_custom_death(character, killer)
+
       # LPC chard.c make_corpse()：尸体容器在死亡房间生成，死者背包全部移入其中；
       # quarry.c/snake.c die() 的狩猎战利品则由 Corpse.spawn/2 通知击杀者进程结算。
       # 必须在清空背包**之前**调用，否则尸体里没有内容。
@@ -846,6 +956,89 @@ defmodule Kantele.Character.CombatEvent do
        do: true
 
   defp npc?(_), do: false
+
+  # #913 LPC kurong.c::die(object killer)：
+  #
+  #   ob = find_object(MIJI);
+  #   if (! environment(ob) && random(15) == 1)
+  #   {
+  #       ob->move(this_object(), 1);
+  #       CHANNEL_D->do_channel(this_object(), "rumor", "听说" +
+  #               (objectp(kob) ? kob->name(1) : "某人") +
+  #               "闯入天龙寺，力战众僧，夺走六脉神剑谱。");
+  #   } else
+  #       command("chat 天哪！想不到我枯荣饱遭凌辱，天龙威名尽丧我手！");
+  #   open_exit();
+  #   ::die(killer);
+  #
+  # 注：LPC 里 `object kob;` 声明后从未赋值，`objectp(kob)` 恒假，所以 rumor
+  # 文案永远是「听说某人……」。此处逐字保留该输出，不擅自替换成击杀者姓名。
+  defp maybe_npc_custom_death(%{meta: %{death: cfg}} = character, _killer)
+       when is_map(cfg) do
+    room_id = character.room_id
+    chance = cfg[:chance] || 1
+    item_id = cfg[:item]
+
+    # LPC `! environment(ob)`：单件秘籍还没被任何人拿走（SingletonItems 登记表）。
+    droppable = is_binary(item_id) and not Kantele.World.SingletonItems.taken?(item_id)
+
+    if droppable and chance > 0 and :rand.uniform(chance) == 1 do
+      case Kantele.World.Story.Gift.drop_to_room(room_id, item_id) do
+        :ok ->
+          Kantele.World.SingletonItems.register(item_id)
+
+          if is_binary(cfg[:rumor]) do
+            Communication.announce("rumor", cfg[:rumor])
+          end
+
+        _ ->
+          :ok
+      end
+    else
+      if is_binary(cfg[:chat]) do
+        Communication.announce("chat", "#{character.name}：#{cfg[:chat]}")
+      end
+    end
+
+    open_death_exit(character, cfg[:open_exit])
+    :ok
+  end
+
+  defp maybe_npc_custom_death(_character, _killer), do: :ok
+
+  # LPC open_exit()：`if (here->query("exits")) return;` 否则补回双向出口。
+  defp open_death_exit(_character, nil), do: :ok
+
+  defp open_death_exit(character, cfg) do
+    here = character.room_id
+    zone_id = here |> to_string() |> String.split(":") |> hd()
+
+    if Kantele.World.Room.has_exit_by_id?(here, cfg[:self_dir]) do
+      :ok
+    else
+      if is_binary(cfg[:vision]) do
+        Room.tell_room(%{id: here}, cfg[:vision])
+      end
+
+      if is_binary(cfg[:self_dir]) and is_binary(cfg[:self_target]) do
+        Room.set_exit(here, cfg[:self_dir], "#{zone_id}:#{cfg[:self_target]}")
+      end
+
+      if is_binary(cfg[:room]) do
+        other = "#{zone_id}:#{cfg[:room]}"
+
+        if is_binary(cfg[:room_vision]) do
+          Room.tell_room(%{id: other}, cfg[:room_vision])
+        end
+
+        if is_binary(cfg[:room_dir]) and is_binary(cfg[:room_target]) do
+          Room.set_exit(other, cfg[:room_dir], "#{zone_id}:#{cfg[:room_target]}")
+        end
+      end
+
+      :ok
+    end
+  end
 
   # Q3-stretch：登记者匹配不上时静默（热路径只做一次 cast，开销可忽略）
   defp notify_challenger_killed(character, killer) do
@@ -1207,16 +1400,22 @@ defmodule Kantele.Character.CombatEvent do
         _ -> 0
       end
 
+    score = Map.get(reward, :score, 0) || 0
+    weiwang = Map.get(reward, :weiwang, 0) || 0
+
     stats = %{
       character.meta.stats
       | combat_exp: character.meta.stats.combat_exp + (exp || 0),
         potential: character.meta.stats.potential + (potential || 0),
+        score: (character.meta.stats.score || 0) + score,
+        weiwang: (character.meta.stats.weiwang || 0) + weiwang,
         gongxian: (character.meta.stats.gongxian || 0) + gongxian_gain
     }
 
     coins = (Map.get(character.meta, :coins) || 0) + (Map.get(reward, :coins) || 0)
     character = Map.put(character, :meta, Map.put(character.meta, :coins, coins))
     character = put_stats(character, stats)
+    character = maybe_add_reward_mark(character, reward)
     character = apply_quest_kill(character, id)
 
     # 掉落物直接入包（v0 简化：不做尸体拾取）
@@ -1288,11 +1487,30 @@ defmodule Kantele.Character.CombatEvent do
     Kantele.Character.Records.save(character)
     share_team_reward(character, exp, potential)
 
+    conn =
+      case Map.get(reward, :competition_text) do
+        text when is_binary(text) and byte_size(text) > 0 ->
+          render(conn, CommandView, "text", %{text: text})
+
+        _ ->
+          conn
+      end
+
     conn
     |> finish_help(character, combat)
     |> render(CommandView, "kill-reward", %{exp: exp, potential: potential})
     |> prompt(CommandView, "prompt", %{})
   end
+
+  defp maybe_add_reward_mark(
+         %{meta: %Kantele.Character.PlayerMeta{} = meta} = character,
+         %{mark: mark}
+       )
+       when is_binary(mark) and byte_size(mark) > 0 do
+    %{character | meta: PlayerMeta.put_mark(meta, mark, 1)}
+  end
+
+  defp maybe_add_reward_mark(character, _reward), do: character
 
   @doc """
   狩猎战利品结算（`hunting/drops`，由死者进程发出、在**击杀者进程**执行）。
@@ -1483,10 +1701,11 @@ defmodule Kantele.Character.CombatEvent do
 
   defp decrement_busy(combat), do: combat
 
-  # NPC 战斗闲聊（#144）：忠实移植 LPC inherit/char/npc.c#chat 的战斗分支。
+  # NPC 战斗闲聊（#144/#954）：忠实移植 LPC inherit/char/npc.c#chat 的战斗分支。
   # 仅 NPC（NonPlayerMeta）在战斗中、且未忙乱（is_busy() 检查）时触发；
-  # 以 chat_chance_combat 概率从 chat_msg_combat 随机挑一句，以普通说话发到房间频道
-  # （与 Kantele.Character.ChatAction 同款 publish_message 渲染，玩家可见为 NPC 发言）。
+  # 以 chat_chance_combat 概率从 chat_msg_combat 随机挑一条。LPC 对 string 执行
+  # say()、对 function 执行 evaluate()；转换器把后者降级成字符串，这里交给
+  # CombatChat 按载荷形态还原命令，普通台词仍走 Room.tell_room/2。
   defp maybe_combat_chat(conn, %{meta: %Kantele.Character.NonPlayerMeta{}} = character, combat) do
     if Combat.fighting?(combat) and not Combat.busy?(combat) do
       chance = character.meta.chat_chance_combat
@@ -1495,7 +1714,7 @@ defmodule Kantele.Character.CombatEvent do
       if is_integer(chance) and chance > 0 and is_list(msgs) and msgs != [] and
            :rand.uniform(100) <= chance do
         line = Enum.random(msgs)
-        publish_combat_say(conn, character, line)
+        CombatChat.run(conn, character, line)
       else
         conn
       end
@@ -1505,13 +1724,6 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   defp maybe_combat_chat(conn, _character, _combat), do: conn
-
-  defp publish_combat_say(conn, character, line) do
-    # 与 MoveEvent.greet 同款房间广播原语（LPC say/tell_room）：把台词发给房间内所有人
-    room = %Kantele.World.Room{id: character.room_id}
-    Kantele.World.Room.tell_room(room, line)
-    conn
-  end
 
   defp notify_left(conn, character, enemy) do
     send(enemy.pid, %Event{
@@ -1561,6 +1773,18 @@ defmodule Kantele.Character.CombatEvent do
     end
   end
 
+  # #968 NPC 侧 competitor（LPC F_ATTACK competitor）：duel/competition_with 写入
+  # `meta.combat.competitor`；玩家侧仍走 PlayerMeta.attack_competitor。
+  defp record_combat_intent(
+         %{meta: %Kantele.Character.NonPlayerMeta{} = meta} = character,
+         enemy,
+         _initiator_id,
+         "duel"
+       ) do
+    combat = meta.combat || Combat.new()
+    put_combat(character, %{combat | competitor: enemy.id})
+  end
+
   defp record_combat_intent(character, _enemy, _initiator_id, _type), do: character
 
   # 角色害死（enemy-died）时已结算完结，双方意图都在攻击方侧移除对手；
@@ -1570,6 +1794,13 @@ defmodule Kantele.Character.CombatEvent do
     |> remove_attack(:killer, id)
     |> remove_attack(:want_kills, id)
     |> clear_competitor(id)
+  end
+
+  defp clear_kill_intent(
+         %{meta: %Kantele.Character.NonPlayerMeta{combat: %Combat{} = combat}} = character,
+         _id
+       ) do
+    put_combat(character, %{combat | competitor: nil})
   end
 
   defp clear_kill_intent(character, _id), do: character

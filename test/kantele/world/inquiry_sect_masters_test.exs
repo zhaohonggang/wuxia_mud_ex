@@ -4899,6 +4899,8 @@ alias Kantele.World.NpcInit
       assert {:error_with_mark, reason, "move_party/日月神教--梅庄"} =
                SectMaster.recruit_gate?(nil, dongfang_low, heibai)
 
+      # GAP #928：LPC 先说 defer 台词，再因内功不足被拒；两段都要回给玩家。
+      assert reason =~ "原来是东方教主的弟子，收你"
       assert reason =~ "内功火候太差"
     end
 
@@ -5713,6 +5715,7 @@ alias Kantele.World.NpcInit
 
       zhi = jiumozhi_definition()
       assert zhi.name == "鸠摩智"
+      assert zhi.meta.coins == 50
       assert zhi.meta.stats.combat_exp == 4_000_000
       assert zhi.meta.vitals.max_neili == 8_000
       assert zhi.meta.chat_chance_combat == 120
@@ -5889,6 +5892,11 @@ alias Kantele.World.NpcInit
   describe "铁掌帮 UCL 数据回填与门控（Task #921/#923）" do
     defp tz(world, name, room), do: npc(world, name, room)
 
+    defp tz_zone(world, key) do
+      zone = Enum.find(world.zones, &(&1.id == "tiezhang"))
+      Map.get(zone.characters || %{}, key)
+    end
+
     defp tz_student(opts) do
       family = if opts[:family], do: %{name: opts[:family]}, else: %{}
       family = if opts[:master_name], do: Map.put(family, :master_name, opts[:master_name]), else: family
@@ -5900,7 +5908,9 @@ alias Kantele.World.NpcInit
             shen: Keyword.get(opts, :shen, 0),
             combat_exp: Keyword.get(opts, :exp, 0),
             skills: Keyword.get(opts, :skills, %{})
-          }
+          },
+          # #925 顾炎武学费门：teachable? 从 meta.coins 读学生铜钱。
+          coins: Keyword.get(opts, :coins, 0)
         }
       }
     end
@@ -6037,6 +6047,79 @@ alias Kantele.World.NpcInit
 
       assert ren.delete_mark_on_accept == true
       assert zhang.delete_mark_on_accept != true
+    end
+
+    @tag tiezhang: true
+    test "GAP #928：defer_continue 被后续门槛拒绝时保留先行台词", %{world: world} do
+      ren = tz(world, "裘千仞", "tiezhang:wztang").meta.apprentice
+
+      qianchi_low_force =
+        tz_student(
+          family: "绝情谷",
+          master_name: "裘千尺",
+          shen: -100_000,
+          exp: 900_000,
+          skills: %{"force" => 219, "strike" => 160}
+        )
+
+      assert {:error_with_mark, reason, "绝情谷--铁掌帮"} =
+               SectMaster.recruit_gate?(nil, qianchi_low_force, ren)
+
+      assert reason =~ "原来是三妹的后裔"
+      assert reason =~ "要学我的铁掌绝技，内功非精纯不可"
+    end
+
+    @tag tiezhang: true
+    test "GAP #925：顾炎武 recognize 学费档按 literate 严格大于阈值", %{world: world} do
+      gu = tz_zone(world, :gu)
+      assert gu, "tiezhang:gu 应加载"
+      recognize = gu.meta.teach.recognize
+
+      assert recognize.tuition_skill == "literate"
+      assert recognize.tuition_mark == "mark/顾"
+      assert recognize.tuition_tiers == [{29, 100}, {59, 500}, {89, 1000}, {119, 5000}]
+
+      # literate == 29 仍落默认 50 文；== 30 才进 100 文档。
+      assert {:unlock, "", nil, effects29} =
+               SectMaster.teachable?(
+                 gu,
+                 tz_student(skills: %{"literate" => 29}, coins: 50),
+                 "literate"
+               )
+
+      assert effects29 == [
+               {:delete_temp, "mark/顾"},
+               {:pay_coins, 50},
+               {:set_temp, "mark/顾", 1}
+             ]
+
+      assert {:unlock, "", nil, effects120} =
+               SectMaster.teachable?(
+                 gu,
+                 tz_student(skills: %{"literate" => 120}, coins: 5_000),
+                 "literate"
+               )
+
+      assert effects120 == [
+               {:delete_temp, "mark/顾"},
+               {:pay_coins, 5_000},
+               {:set_temp, "mark/顾", 1}
+             ]
+    end
+
+    @tag tiezhang: true
+    test "GAP #925：学费不足只提示并删 temp 标记，不阻断授艺", %{world: world} do
+      gu = tz_zone(world, :gu)
+
+      assert {:unlock, fee, nil, effects} =
+               SectMaster.teachable?(
+                 gu,
+                 tz_student(skills: %{"literate" => 30}, coins: 99),
+                 "literate"
+               )
+
+      assert fee == "你现在的学费是每次一两白银，请备好零钱。\n"
+      assert effects == [{:delete_temp, "mark/顾"}]
     end
 
     @tag tiezhang: true

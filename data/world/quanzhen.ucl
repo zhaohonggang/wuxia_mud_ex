@@ -1231,8 +1231,7 @@ direction = "east"
 
   room_characters "jingxiushi" {
     room_id = rooms.jingxiushi.id
-    characters = [ { id = characters.liu_chuxuan.id },
-      { id = characters.quanzhen_liu.id } ]
+    characters = [ { id = characters.quanzhen_liu.id } ]
   }
 
   room_exits "jingxiushi" {
@@ -3039,11 +3038,29 @@ chats = [
   ]
 
 
-  inquiries = [
-    { key = "何首乌" value = " inquire about me (unimplemented)" },
-    { key = "药材" value = " inquire about me (unimplemented)" },
-    { key = "首乌" value = " inquire about me (unimplemented)" }
-  ]
+  inquiries = {
+    何首乌 = {
+      kind = "herb_seller"
+      initial_count = 3
+      ask = "我到极北森林中采药，还真遇到了一些好药材，要买得先交钱。"
+      repeat = "我走南闯北，没见过你这么罗嗦的人。"
+      exhausted = "实在对不住，现在我手里也没货了。"
+    }
+    药材 = {
+      kind = "herb_seller"
+      initial_count = 3
+      ask = "我到极北森林中采药，还真遇到了一些好药材，要买得先交钱。"
+      repeat = "我走南闯北，没见过你这么罗嗦的人。"
+      exhausted = "实在对不住，现在我手里也没货了。"
+    }
+    首乌 = {
+      kind = "herb_seller"
+      initial_count = 3
+      ask = "我到极北森林中采药，还真遇到了一些好药材，要买得先交钱。"
+      repeat = "我走南闯北，没见过你这么罗嗦的人。"
+      exhausted = "实在对不住，现在我手里也没货了。"
+    }
+  }
 
   carry = [
     { id = items.cloth.id }
@@ -3358,6 +3375,10 @@ chats = [
   shen_type = 1
   score = 15000
 
+  inquiry_state = {
+    book_count = 1
+  }
+
   combat = {
     attitude = "friendly"
     combat_exp = 20000
@@ -3370,10 +3391,21 @@ chats = [
     str = 18
   }
 
-  inquiries = [
-    { key = "全真教" value = "我全真教是天下道家玄门正宗。" },
-    { key = "道德经" value = " inquire about me (unimplemented)" }
-  ]
+  inquiries = {
+    全真教 = "我全真教是天下道家玄门正宗。"
+    道德经 = {
+      kind = "give_item"
+      item = "quanzhen:daodejing_i"
+      match = "daodejing_i"
+      unique = false
+      family = "全真教"
+      vision_name = "掌经道长"
+      count = "book_count"
+      success = "好吧，这本「道德经」你拿去好好研读，不懂的地方可以来问我。"
+      exhausted = "你来晚了，道德经已经被人取走了。"
+      family_deny = "阁下与本教毫无瓜葛，你这话可叫我弄不明白了。"
+    }
+  }
 
   skills = [
     { skill = "force" level = 40 },
@@ -3415,6 +3447,10 @@ chats = [
   shen_type = 1
   score = 20000
 
+  inquiry_state = {
+    book_count = 1
+  }
+
   combat = {
     attitude = "friendly"
     combat_exp = 30000
@@ -3427,10 +3463,21 @@ chats = [
     str = 22
   }
 
-  inquiries = [
-    { key = "全真教" value = "我全真教是天下道家玄门正宗。" },
-    { key = "道德经" value = " inquire about me (unimplemented)" }
-  ]
+  inquiries = {
+    全真教 = "我全真教是天下道家玄门正宗。"
+    道德经 = {
+      kind = "give_item"
+      item = "quanzhen:daodejing_ii"
+      match = "daodejing_ii"
+      unique = false
+      family = "全真教"
+      vision_name = "掌理道长"
+      count = "book_count"
+      success = "好吧，这本「道德经」你拿去好好研读，不懂的地方可以来问我。"
+      exhausted = "你来晚了，道德经已经被人取走了。"
+      family_deny = "阁下与本教毫无瓜葛，你这话可叫我弄不明白了。"
+    }
+  }
 
   skills = [
     { skill = "force" level = 60 },
@@ -4203,73 +4250,8 @@ chats = [
       }
     }
 
-    characters "liu_chuxuan" {
-      name = "刘处玄"
-      aliases = ["liu chuxuan", "liu", "chuxuan"]
-      description = "他就是全真三徒刘处玄刘真人，虽见他身材瘦 小，但顾盼间自有一种威严气概。"
-      nickname = "长生子"
-      title = "全真七子"
-      gender = "男性"
-      class = "taoist"
-      attitude = "peaceful"
-      age = 44
-      shen_type = 1
-
-      combat = {
-        attitude = "peaceful"
-        str = 30
-        int = 30
-        con = 28
-        dex = 30
-        max_qi = 4500
-        max_jing = 3200
-        neili = 5200
-        max_neili = 5200
-        jiali = 200
-        combat_exp = 2500000
-        skills = {
-          force = 240
-          quanzhen_xinfa = 240
-          xuanmen_neigong = 240
-          sword = 240
-          qixing_jian = 240
-          quanzhen_jian = 240
-          dodge = 220
-          tianshan_feidu = 220
-          jinyan_gong = 220
-          parry = 220
-          strike = 240
-          chongyang_shenzhang = 240
-          haotian_zhang = 240
-          hand = 240
-          qixing_shou = 240
-          finger = 240
-          zhongnan_zhi = 240
-          literate = 220
-          taoism = 220
-          martial_cognize = 240
-        }
-        map_skill = {
-          force = "xuanmen-neigong"
-          sword = "quanzhen-jian"
-          dodge = "jinyan-gong"
-          parry = "quanzhen-jian"
-          finger = "zhongnan-zhi"
-          hand = "qixing-shou"
-          strike = "haotian-zhang"
-        }
-      }
-
-      # LPC: kungfu/class/quanzhen/liu.c
-      #   create_family("全真教", 2, "弟子")
-      #   carry_object("/clone/weapon/changjian")
-      #   carry_object("/d/quanzhen/npc/obj/grayrobe")
-  prepared = {
-    hand = "qixing-shou"
-    strike = "haotian-zhang"
-  }
-
-    }
+    # 刘处玄只保留 clone_lib.ucl:quanzhen_liu（含 teach/apprentice/inquiries/carry）；
+    # 原 quanzhen.ucl:liu_chuxuan 为同身双定义，缺教学/问询/装备，已删除（GAP #976）。
 
     characters "zaohongma" {
       name = "枣红马"

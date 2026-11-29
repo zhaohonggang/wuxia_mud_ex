@@ -79,5 +79,33 @@ defmodule Kantele.Character.PerformCommandTest do
       {:ok, parsed} = Kantele.Character.Commands.parse("perform liuxin-jian.liu")
       assert parsed.module == PerformCommand
     end
+
+    test "左右互搏双招：无 zuoyou-hubo 时拒绝（and）" do
+      p = player()
+      conn = PerformCommand.run(build_conn(p), %{"action" => "sword.hua and sword.xi"})
+      text = output_text(conn)
+
+      assert text =~ "三头六臂"
+    end
+
+    test "左右互搏双招：twice 同样识别为双招" do
+      p = player()
+      conn = PerformCommand.run(build_conn(p), %{"action" => "strike.zhen twice"})
+      text = output_text(conn)
+
+      assert text =~ "三头六臂"
+    end
+
+    test "左右互搏双招：等级足够但不在战斗中时拒绝" do
+      p = player()
+
+      stats = %{p.meta.stats | skills: %{"zuoyou-hubo" => 101}}
+      p = %{p | meta: %{p.meta | stats: stats}}
+
+      conn = PerformCommand.run(build_conn(p), %{"action" => "sword.hua twice"})
+      text = output_text(conn)
+
+      assert text =~ "只有战斗中才能施展左右互搏"
+    end
   end
 end

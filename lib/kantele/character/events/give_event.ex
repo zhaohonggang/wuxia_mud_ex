@@ -68,6 +68,12 @@ defmodule Kantele.Character.GiveEvent do
       {:hunter} ->
         Kantele.World.HunterAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:wudu_jinshe} ->
+        Kantele.World.WuduJinsheAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:wudu_weapon} ->
+        Kantele.World.WuduWeaponAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:kunlun_liangji} ->
         Kantele.World.KunlunLiangjiAccept.handle(conn, npc, item_instance, data, from_name)
 
@@ -86,6 +92,9 @@ defmodule Kantele.Character.GiveEvent do
 
       {:shaolin_du} ->
         Kantele.World.ShaolinDuAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:jiumozhi_book, rule} ->
+        Kantele.World.JiumozhiBookAccept.handle(conn, npc, item_instance, data, from_name, rule)
 
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
@@ -164,55 +173,67 @@ defmodule Kantele.Character.GiveEvent do
     if is_nil(item) do
       {:error, from_drop_message()}
     else
-    Enum.reduce(rules, {:error, refuse_message(item)}, fn rule, acc ->
-      case acc do
-        {:ok, _} ->
-          acc
+      Enum.reduce(rules, {:error, refuse_message(item)}, fn rule, acc ->
+        case acc do
+          {:ok, _} ->
+            acc
 
-        {:forge} ->
-          acc
+          {:forge} ->
+            acc
 
-        {:wuxiuwen} ->
-          acc
+          {:wuxiuwen} ->
+            acc
 
-        {:hunter} ->
-          acc
+          {:hunter} ->
+            acc
 
-        {:kunlun_liangji} ->
-          acc
+          {:wudu_jinshe} ->
+            acc
 
-        {:xiakedao_rent} ->
-          acc
+          {:wudu_weapon} ->
+            acc
 
-        {:zhenyuan_wangweiyang, _rule} ->
-          acc
+          {:kunlun_liangji} ->
+            acc
 
-        {:shaolin_du} ->
-          acc
+          {:xiakedao_rent} ->
+            acc
 
-        {:shaolin_promotion, _rule} ->
-          acc
+          {:zhenyuan_wangweiyang, _rule} ->
+            acc
 
-        {:ultra, _rule} ->
-          acc
+          {:shaolin_du} ->
+            acc
 
-        _ ->
-          case rule_hit(rule, item) do
-            :hit -> {:ok, take_message(rule, item)}
-            :decline -> {:error, failure_message(rule, item)}
-            :forge -> {:forge}
-            :wuxiuwen -> {:wuxiuwen}
-            :suoyangdan -> {:suoyangdan}
-            :hunter -> {:hunter}
-            :kunlun_liangji -> {:kunlun_liangji}
-            :xiakedao_rent -> {:xiakedao_rent}
-            {:zhenyuan_wangweiyang, _rule} = match -> match
-            {:shaolin_promotion, _rule} = match -> match
-            {:ultra, _rule} = match -> match
-            :miss -> acc
-          end
-      end
-    end)
+          {:jiumozhi_book, _rule} ->
+            acc
+
+          {:shaolin_promotion, _rule} ->
+            acc
+
+          {:ultra, _rule} ->
+            acc
+
+          _ ->
+            case rule_hit(rule, item) do
+              :hit -> {:ok, take_message(rule, item)}
+              :decline -> {:error, failure_message(rule, item)}
+              :forge -> {:forge}
+              :wuxiuwen -> {:wuxiuwen}
+              :suoyangdan -> {:suoyangdan}
+              :hunter -> {:hunter}
+              :wudu_jinshe -> {:wudu_jinshe}
+              :wudu_weapon -> {:wudu_weapon}
+              :kunlun_liangji -> {:kunlun_liangji}
+              :xiakedao_rent -> {:xiakedao_rent}
+              {:zhenyuan_wangweiyang, _rule} = match -> match
+              {:shaolin_promotion, _rule} = match -> match
+              {:ultra, _rule} = match -> match
+              {:jiumozhi_book, _rule} = match -> match
+              :miss -> acc
+            end
+        end
+      end)
     end
   end
 
@@ -263,6 +284,18 @@ defmodule Kantele.Character.GiveEvent do
     end
   end
 
+  # GAP #979 齐云敖龙涎香：命中即交给 WuduJinsheAccept。
+  defp rule_hit(%{kind: "wudu_jinshe"}, item) do
+    if item.id == "wudu:xiang", do: :wudu_jinshe, else: :miss
+  end
+
+  # GAP #979 何铁手收回本门武器：命中即交给 WuduWeaponAccept。
+  defp rule_hit(%{kind: "wudu_weapon"}, item) do
+    if item.id in ["clone_lib:jinwugou", "clone_lib:zhusuo", "wudu:jinfenggou"],
+      do: :wudu_weapon,
+      else: :miss
+  end
+
   # #756 昆仑何足道还剑两极剑：命中即交给 KunlunLiangjiAccept 处理。
   defp rule_hit(%{kind: "kunlun_liangji"} = rule, item) do
     if rule.id == item.id, do: :kunlun_liangji, else: :miss
@@ -298,14 +331,23 @@ defmodule Kantele.Character.GiveEvent do
 
   defp rule_hit(%{kind: "shaolin_promotion"} = rule, item) do
     cond do
-      Map.get(rule, :id) && rule.id == item.id -> {:shaolin_promotion, rule}
-      Map.get(rule, :name) && Kantele.World.Item.matches?(item, rule.name) -> {:shaolin_promotion, rule}
-      true -> :miss
+      Map.get(rule, :id) && rule.id == item.id ->
+        {:shaolin_promotion, rule}
+
+      Map.get(rule, :name) && Kantele.World.Item.matches?(item, rule.name) ->
+        {:shaolin_promotion, rule}
+
+      true ->
+        :miss
     end
   end
 
-  defp rule_hit(_rule, _item), do: :miss
+  # #914 鸠摩智收六脉神剑谱：命中即交给 JiumozhiBookAccept（玩家侧计 skybook 并授火焰刀）。
+  defp rule_hit(%{kind: "jiumozhi_book"} = rule, item) do
+    if Map.get(rule, :id) && rule.id == item.id, do: {:jiumozhi_book, rule}, else: :miss
+  end
 
+  defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）
   defp take_item(npc, %{item_id: item_id} = item_instance) do
     case Items.get(item_id) do
@@ -564,7 +606,9 @@ defmodule Kantele.Character.GiveEvent do
   def forge_accept(conn, %{data: %{ok: true, instance_id: instance_id, message: message} = data}) do
     character = conn.character
 
-    inventory = Enum.reject(character.inventory, fn item_instance -> item_instance.id == instance_id end)
+    inventory =
+      Enum.reject(character.inventory, fn item_instance -> item_instance.id == instance_id end)
+
     character = %{character | inventory: inventory}
 
     # 乾坤袋：炼成给袋 / 已有背包则 +5 格
@@ -665,7 +709,9 @@ defmodule Kantele.Character.GiveEvent do
     end)
   end
 
-  def reborn_give_jingyuandan(conn, %{data: %{item_id: item_id, instance_id: instance_id, from_id: from_id}}) do
+  def reborn_give_jingyuandan(conn, %{
+        data: %{item_id: item_id, instance_id: instance_id, from_id: from_id}
+      }) do
     character = conn.character
 
     if from_id == character.id do
@@ -676,8 +722,7 @@ defmodule Kantele.Character.GiveEvent do
       cond do
         sky_pass and dizang_pass ->
           # 销毁精元丹（LPC destruct(ob)）
-          inventory =
-            Enum.reject(character.inventory, fn inst -> inst.id == instance_id end)
+          inventory = Enum.reject(character.inventory, fn inst -> inst.id == instance_id end)
           character = %{character | inventory: inventory}
           Records.save(character)
 
@@ -714,13 +759,19 @@ defmodule Kantele.Character.GiveEvent do
   @doc "锁阳丹四味药引 item_id 表（与 UCL 物品定义键一致）"
   def suoyangdan_items, do: @suoyangdan_items
 
-  def suoyangdan_give_ingredient(conn, %{data: %{item_id: item_id, instance_id: instance_id, from_id: from_id, from_name: from_name}}) do
+  def suoyangdan_give_ingredient(conn, %{
+        data: %{
+          item_id: item_id,
+          instance_id: instance_id,
+          from_id: from_id,
+          from_name: from_name
+        }
+      }) do
     character = conn.character
 
     if from_id == character.id and item_id in @suoyangdan_items do
       # 移除该药引实例（LPC destruct(ob)）
-      inventory =
-        Enum.reject(character.inventory, fn inst -> inst.id == instance_id end)
+      inventory = Enum.reject(character.inventory, fn inst -> inst.id == instance_id end)
 
       quests0 = PlayerMeta.quests(character.meta)
       spec = %{file: "hell_quest/锁阳丹", item: @suoyangdan_items}
@@ -738,25 +789,25 @@ defmodule Kantele.Character.GiveEvent do
             {quests2, rewards} = complete_suoyangdan(quests1, character.meta.stats)
 
             stats = character.meta.stats
-            stats =
-              %{
-                stats
-                | combat_exp: stats.combat_exp + (Map.get(rewards, :exp) || 0),
-                  potential: stats.potential + (Map.get(rewards, :potential) || 0),
-                  score: stats.score + (Map.get(rewards, :score) || 0),
-                  weiwang: stats.weiwang + (Map.get(rewards, :weiwang) || 0),
-                  gongxian: stats.gongxian + (Map.get(rewards, :gongxian) || 0)
-              }
+
+            stats = %{
+              stats
+              | combat_exp: stats.combat_exp + (Map.get(rewards, :exp) || 0),
+                potential: stats.potential + (Map.get(rewards, :potential) || 0),
+                score: stats.score + (Map.get(rewards, :score) || 0),
+                weiwang: stats.weiwang + (Map.get(rewards, :weiwang) || 0),
+                gongxian: stats.gongxian + (Map.get(rewards, :gongxian) || 0)
+            }
 
             coins = (character.meta.coins || 0) + (Map.get(rewards, :coins) || 0)
 
             # 赠予寰宇天晶
-            tianjing_instance =
-              %Kalevala.World.Item.Instance{
-                id: Kalevala.World.Item.Instance.generate_id(),
-                item_id: "tianjing",
-                created_at: DateTime.utc_now()
-              }
+            tianjing_instance = %Kalevala.World.Item.Instance{
+              id: Kalevala.World.Item.Instance.generate_id(),
+              item_id: "tianjing",
+              created_at: DateTime.utc_now()
+            }
+
             inventory = [tianjing_instance | inventory]
 
             character =
@@ -781,11 +832,12 @@ defmodule Kantele.Character.GiveEvent do
             |> render(
               CommandView,
               "text",
-              %{text:
-                "十殿阎罗大喜道：「这下四种原料都已备齐，终于可以开始炼制老大要的锁阳丹了！多亏有你的帮助啊，这个是以前我从蓬莱仙山得来的宝物，留着也没用，就当是酬劳好了。」\n" <>
-                  "你把东西交给了#{from_name || "十殿阎罗"}。\n" <>
-                  "任务完成！（实战经验+#{Map.get(rewards, :exp) || 0} 潜能+#{Map.get(rewards, :potential) || 0} 阅历+#{Map.get(rewards, :score) || 0} 威望+#{Map.get(rewards, :weiwang) || 0} 门派贡献+#{Map.get(rewards, :gongxian) || 0}）\n" <>
-                  "你获得了寰宇天晶。\n"
+              %{
+                text:
+                  "十殿阎罗大喜道：「这下四种原料都已备齐，终于可以开始炼制老大要的锁阳丹了！多亏有你的帮助啊，这个是以前我从蓬莱仙山得来的宝物，留着也没用，就当是酬劳好了。」\n" <>
+                    "你把东西交给了#{from_name || "十殿阎罗"}。\n" <>
+                    "任务完成！（实战经验+#{Map.get(rewards, :exp) || 0} 潜能+#{Map.get(rewards, :potential) || 0} 阅历+#{Map.get(rewards, :score) || 0} 威望+#{Map.get(rewards, :weiwang) || 0} 门派贡献+#{Map.get(rewards, :gongxian) || 0}）\n" <>
+                    "你获得了寰宇天晶。\n"
               }
             )
             |> prompt(CommandView, "prompt", %{})
@@ -803,9 +855,7 @@ defmodule Kantele.Character.GiveEvent do
             |> render(
               CommandView,
               "text",
-              %{text:
-                "十殿阎罗 nods：「这味药引可用，还差其他原料，你继续寻找。」\n"
-              }
+              %{text: "十殿阎罗 nods：「这味药引可用，还差其他原料，你继续寻找。」\n"}
             )
             |> prompt(CommandView, "prompt", %{})
           end
@@ -850,7 +900,9 @@ defmodule Kantele.Character.GiveEvent do
   #     me->set_temp("marks/hunter", 1);
   #     return 1;   // 物品随之移入猎人背包（玩家不再持有）
   #   }
-  def hunter_give_trap(conn, %{data: %{item_id: _item_id, instance_id: instance_id, from_id: from_id}}) do
+  def hunter_give_trap(conn, %{
+        data: %{item_id: _item_id, instance_id: instance_id, from_id: from_id}
+      }) do
     character = conn.character
 
     if from_id == character.id do
@@ -884,7 +936,9 @@ defmodule Kantele.Character.GiveEvent do
   # ---- 少林三老收黑索/赐物回执（NPC 进程 → 玩家进程）----
   # 三老收下黑索或赐物后，通过 `shaolin_du/destruct-item` 事件送达玩家：
   #   玩家侧移除该物品实例（LPC accept_object 返回 1 → destruct(ob)，不进入 NPC 背包）。
-  def shaolin_du_destruct_item(conn, %{data: %{item_id: _item_id, instance_id: instance_id, from_id: from_id}}) do
+  def shaolin_du_destruct_item(conn, %{
+        data: %{item_id: _item_id, instance_id: instance_id, from_id: from_id}
+      }) do
     character = conn.character
 
     if from_id == character.id do
@@ -944,6 +998,104 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   defp hezudao_disciple?(_character), do: false
+
+  # ---- #914 鸠摩智收六脉神剑谱回执（NPC 进程 → 玩家进程）----
+  # LPC jiumozhi.c:176-212 accept_object：
+  #   已会火焰刀 → 拒收「我已经没什么可教给你了，还来凑什么热闹？」（物品不销毁）
+  #   雪山派后辈 → skybook +8，说「原来是我雪山的后辈！」
+  #   skybook += 1+random(6)；<10 → 「谢谢施主送来的六脉剑谱。」+ heihei（销毁）
+  #   >=10 → haha + 学会「火焰刀」+ set_skill("huoyan-dao",10)（销毁）
+  def jiumozhi_book_accepted(
+        conn,
+        %{data: %{from_id: from_id, instance_id: instance_id} = data}
+      ) do
+    character = conn.character
+
+    if from_id == character.id do
+      stats = character.meta.stats
+      npc_name = Map.get(data, :npc_name) || "鸠摩智"
+      room_id = Map.get(data, :room_id)
+
+      cond do
+        Kantele.Character.Stats.skill(stats, "huoyan-dao") > 0 ->
+          conn
+          |> npc_say(room_id, npc_name, "我已经没什么可教给你了，还来凑什么热闹？")
+          |> finish_prompt()
+
+        true ->
+          {character, conn} =
+            if Kantele.World.NpcActions.Helpers.family_name(character) == "雪山派" do
+              {add_skybook(character, 8), npc_say(conn, room_id, npc_name, "原来是我雪山的后辈！")}
+            else
+              {character, conn}
+            end
+
+          character = add_skybook(character, 1 + :rand.uniform(6))
+          counter = get_skybook(character)
+
+          if counter < 10 do
+            character = remove_instance(character, instance_id)
+            Records.save(character)
+
+            conn
+            |> put_character(character)
+            |> npc_say(room_id, npc_name, "谢谢施主送来的六脉剑谱。")
+            |> npc_emote(room_id, npc_name, "嘿嘿一笑。")
+            |> finish_prompt()
+          else
+            stats = Kantele.Character.Stats.set_skill(character.meta.stats, "huoyan-dao", 10)
+            character = %{character | meta: %{character.meta | stats: stats}}
+            character = remove_instance(character, instance_id)
+            Records.save(character)
+
+            conn
+            |> put_character(character)
+            |> npc_emote(room_id, npc_name, "哈哈大笑。")
+            |> render(CommandView, "text", %{text: "\n鸠摩智同意传授你「火焰刀」。\n"})
+            |> finish_prompt()
+          end
+      end
+    else
+      conn
+    end
+  end
+
+  defp get_skybook(character) do
+    Map.get(character.meta.env || %{}, "skybook/tianlong/jiumozhi", 0)
+  end
+
+  defp add_skybook(character, delta) do
+    env =
+      Map.put(
+        character.meta.env || %{},
+        "skybook/tianlong/jiumozhi",
+        get_skybook(character) + delta
+      )
+
+    %{character | meta: %{character.meta | env: env}}
+  end
+
+  defp remove_instance(character, instance_id) do
+    %{character | inventory: Enum.reject(character.inventory, &(&1.id == instance_id))}
+  end
+
+  defp npc_say(conn, room_id, npc_name, text) do
+    if is_binary(room_id) do
+      Helpers.broadcast_vision(conn, room_id, "#{npc_name}说道：#{text}\n")
+    else
+      render(conn, CommandView, "text", %{text: "#{npc_name}说道：#{text}\n"})
+    end
+  end
+
+  defp npc_emote(conn, room_id, npc_name, action) do
+    if is_binary(room_id) do
+      Helpers.broadcast_vision(conn, room_id, "#{npc_name}#{action}")
+    else
+      conn
+    end
+  end
+
+  defp finish_prompt(conn), do: prompt(conn, CommandView, "prompt", %{})
 
   # ---- #801 侠客岛雇助回执（NPC 进程 → 玩家进程）----
   # LPC renter.c:205-245：销毁钱币、把 helper 移进房间、置 owner/leader、
@@ -1086,8 +1238,18 @@ defmodule Kantele.Character.GiveEvent do
         {env, stats, "你先天身法和根骨都不足，无法体会独孤九剑的精髓！\n"}
 
       true ->
-        names = ["sword", "sword", "sword", "dugu-jiujian", "dugu-jiujian", "dugu-jiujian",
-                 "martial-cognize", "martial-cognize", "martial-cognize"]
+        names = [
+          "sword",
+          "sword",
+          "sword",
+          "dugu-jiujian",
+          "dugu-jiujian",
+          "dugu-jiujian",
+          "martial-cognize",
+          "martial-cognize",
+          "martial-cognize"
+        ]
+
         skills =
           Enum.reduce(names, stats.skills, fn name, acc ->
             Map.put(acc, name, Map.get(acc, name, 0) + 1_500_000)

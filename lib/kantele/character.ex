@@ -210,6 +210,11 @@ defmodule Kantele.Character.PlayerMeta do
   def delete_temp(%__MODULE__{} = meta, key),
     do: %{meta | temp: Map.delete(meta.temp, key)}
 
+  # #977 NPC `unconcious() { die(); }` 会走 Damage.delete_sleep_flags/1；
+  # NonPlayerMeta 同样有 temp 字段，按通用 map 处理。
+  def delete_temp(meta, key) when is_map(meta),
+    do: %{meta | temp: Map.delete(Map.get(meta, :temp) || %{}, key)}
+
   # ---- quest 进度（运行态，Kantele.Quest 状态；nil 懒初始化）----
   @doc "任务进度状态（缺省按空 Kantele.Quest 兜底）"
   def quests(%__MODULE__{} = meta) do
@@ -304,6 +309,7 @@ defmodule Kantele.Character.NonPlayerMeta do
 
   - `goods` 出售商品 item id 列表（A10/N2 商店；nil = 非商人）
   - `inquiries` 问答表 `%{关键词 => 回答}`（A10/N4；nil = 无问答）
+  - `reset_interval`/`reset_inquiry_state` LPC `reset()` 定时恢复库存（#967）
   - `inquiry_state` 问询可消耗库存 `%{"huju_count" => 20, ...}`（LPC
     `set("huju_count", N)`；问询发放时由 NPC 进程自减，重载/重生恢复初值）
   - `teach` 教学配置（A11/D4）：`%{family: 门派名, teach_skills: %{技能 => %{max: 上限,
@@ -363,6 +369,10 @@ defmodule Kantele.Character.NonPlayerMeta do
     # 不把整份 inquiries 带进每个房间事件，避免事件负载膨胀。
     {:ask_topics, []},
     {:inquiry_state, %{}},
+    # #967 LPC `reset()`：仅显式配置的 NPC 启用。`reset_interval` 秒后把
+    # `reset_inquiry_state` 合并回 `inquiry_state`（恢复 music_book/shenshe_count）。
+    :reset_interval,
+    {:reset_inquiry_state, %{}},
     :teach,
     :apprentice,
     :turn_in,
@@ -378,8 +388,13 @@ defmodule Kantele.Character.NonPlayerMeta do
     :init,
 
     # `coins` 铜钱：room.ex `victim_meta.coins` 在乞讨时读取受访者身上钱数。
-    # 受访者可能是 NPC（NonPlayerMeta），NPC 没有铜钱，默认 nil 即可（|| 0 降级）。
+    # 受访者可能是 NPC（NonPlayerMeta），默认 nil 即可（|| 0 降级）。
     {:coins, nil},
+
+    # #929 LPC `add_money("silver"/"gold"/"coin", N)` 的面额枚数
+    # （`Money.normalize/1` 三键）；`coins` 是折算后的总铜钱值，
+    # 保留 money 供后续 bank/shop 按面额消费，避免面额信息丢失。
+    :money,
 
     # LPC `set_name(<名>, ({ "id1", ... }))` 的 id 表：present/ask/get 的匹配依据。
     # 转换早期整组丢失，由 scripts/migrate_aliases.py 从源 .c 回填。
@@ -425,7 +440,15 @@ defmodule Kantele.Character.NonPlayerMeta do
     {:ultra, nil},
     # LPC `startroom`：NPC 的初始/固定房间（如刘正风的 /d/hengyang/furongfeng）。
     # NPC init() 会据此决定是否执行 startroom 专属反应（如吹曲、叹息）。
-    {:startroom, nil}
+    {:startroom, nil},
+    # LPC 自定义 `die(object killer)` 的配置（#913 枯荣 `kurong.c::die`）：
+    # `%{item:, chance:, rumor:, chat:, open_exit:}`。由 `loader.parse_death/1`
+    # 解析，`Kantele.Character.Events.CombatEvent` 在 NPC 死亡分支消费。
+    {:death, nil},
+    # #977 LPC `unconcious()` 覆写：当前仅 `"die"`（马钰/王重阳
+    # `unconcious() { die(); }`）。`Feature.Damage.unconcious/1` 命中时
+    # 直接转 `die/2`，不进昏迷/自动复活路径。
+    {:unconcious, nil}
   ]
 
   defimpl Kalevala.Meta.Trim do

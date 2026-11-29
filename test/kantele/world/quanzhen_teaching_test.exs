@@ -9,6 +9,7 @@ defmodule Kantele.World.QuanzhenTeachingTest do
 
   alias Kantele.Character.Stats
   alias Kantele.SectMaster
+  alias Kantele.World.InquiryHandlers.SectMasterGrant
   alias Kantele.World.Loader
 
   @tag :quanzhen
@@ -166,6 +167,19 @@ defmodule Kantele.World.QuanzhenTeachingTest do
         assert apply.damage == damage, "#{name} apply.damage"
         assert apply.armor == armor, "#{name} apply.armor"
       end
+
+      qiu = npc!(world, "丘处机")
+      assert "check_body" in qiu.meta.chat_msg_combat
+      assert qiu.meta.apprentice.sword_deny == "你的剑法差成这样，如何能够杀敌？"
+
+      zhou = npc!(world, "周伯通")
+      assert zhou.meta.engage.fight.handler == "Kantele.NPC.ZhouBotong"
+      assert zhou.meta.engage.fight.competition == true
+
+      assert Enum.any?(zhou.meta.carry, fn
+               %{id: "clone_lib:zhenjing1", singleton: true} -> true
+               _ -> false
+             end)
     end
 
     test "18 条绝招全部走 lpc_quanzhen 且显示文案无字面 \\n", %{world: world} do
@@ -188,7 +202,31 @@ defmodule Kantele.World.QuanzhenTeachingTest do
         refute String.contains?(cfg["msg_one"], "\\n"), "#{name}/#{key} msg_one 字面 \\n"
         refute String.contains?(cfg["learned"], "\\n"), "#{name}/#{key} learned 字面 \\n"
         refute String.contains?(cfg["maxed"], "\\n"), "#{name}/#{key} maxed 字面 \\n"
+
+        assert is_binary(cfg["npc_say"]) and byte_size(cfg["npc_say"]) > 0,
+               "#{name}/#{key} 缺 npc_say"
+
+        assert Map.has_key?(cfg, "emotes") == key not in ["连环掌", "重阳连环掌", "三花聚顶"],
+               "#{name}/#{key} emotes 配置与 LPC 不一致"
       end
+    end
+
+    test "#978 未配 min_skills_deny 时优先用 sword_deny/taoism_deny" do
+      student = %{meta: %{family: %{}, stats: %{skills: %{}}}}
+
+      gate = %{min_skills: %{"sword" => 100}, sword_deny: "你的剑法差成这样，如何能够杀敌？"}
+
+      assert {:error, "你的剑法差成这样，如何能够杀敌？\n"} =
+               SectMaster.recruit_gate?(nil, student, gate)
+
+      gate2 = %{min_skills: %{"taoism" => 100}, taoism_deny: "你的道学心法还不够。"}
+      assert {:error, "你的道学心法还不够。\n"} = SectMaster.recruit_gate?(nil, student, gate2)
+    end
+
+    test "grant emote / npc_say 渲染" do
+      assert SectMasterGrant.render_emote("丘处机", "点了点头。") == "丘处机点了点头。"
+      assert SectMasterGrant.render_emote("丘处机", "nod") == "丘处机 nod"
+      assert SectMasterGrant.render_npc_say("甲{nl}乙") == "甲\n乙"
     end
   end
 

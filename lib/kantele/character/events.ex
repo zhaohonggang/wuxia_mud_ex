@@ -119,6 +119,8 @@ defmodule Kantele.Character.Events do
       event("ultra/give-item", :ultra_give_item)
       # #834 王维扬收引荐信/厚背紫金刀回执（信件 inline 授天刀八势）
       event("zhenyuan/wangweiyang_accept", :zhenyuan_wangweiyang_accept)
+      # #914 鸠摩智收六脉神剑谱回执（skybook 计数 → 满 10 授火焰刀）
+      event("jiumozhi/book_accepted", :jiumozhi_book_accepted)
     end
 
     module(EnterWorldEvent) do
@@ -407,6 +409,8 @@ defmodule Kantele.Character.NonPlayerEvents do
     module(NpcShopEvent) do
       event("shop/list", :list)
       event("shop/buy", :buy)
+      # #967 LPC reset()：NPC 进程定时恢复 inquiry_state 库存。
+      event("npc/reset", :reset)
     end
 
     module(GanjiangEvent) do

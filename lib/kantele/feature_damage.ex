@@ -1,7 +1,7 @@
 defmodule Kantele.Feature.Damage do
   @moduledoc """
   伤害/治疗/昏迷/死亡/复活/心跳回复系统（对应 LPC feature_damage.c / feature_damage.ex）
-
+  
   纯函数逻辑已在 `lpc_example/ex/feature_damage/feature_damage.ex` 移植并测试通过；
   本模块负责把纯逻辑接入真实框架：Character/Combat/World 循环。
   """
@@ -210,11 +210,18 @@ defmodule Kantele.Feature.Damage do
         # 忙乱中断
         character = if busy?(character), do: interrupt_me(character), else: character
 
-        # 运行 override（留钩子给特殊 NPC）
-        if run_override(character, "unconcious") do
-          {:ok, character}
-        else
-          handle_unconcious(character)
+        # #977 LPC `unconcious() { die(); }`：直接转死亡，不进昏迷/自动复活。
+        case unconcious_override(character) do
+          {:die, character} ->
+            die(character)
+
+          :none ->
+            # 运行 override（留钩子给特殊 NPC）
+            if run_override(character, "unconcious") do
+              {:ok, character}
+            else
+              handle_unconcious(character)
+            end
         end
     end
   end
@@ -349,6 +356,13 @@ defmodule Kantele.Feature.Damage do
     end
   end
 
+  # #977 NPC `unconcious() { die(); }`：NPC 死亡由 CombatEvent/World 处理，
+  # 此处只标记 dead，避免误走玩家向的 ghost/复活/尸体管线。
+  defp process_death(%{meta: %Kantele.Character.NonPlayerMeta{}} = character, _killer) do
+    combat = %{character.meta.combat | dead: true}
+    {:ok, %{character | meta: %{character.meta | combat: combat}}}
+  end
+
   defp process_death(character, killer) do
     character = delete_sleep_flags(character)
 
@@ -394,7 +408,7 @@ defmodule Kantele.Feature.Damage do
     Kantele.World.Corpse.spawn(character, killer)
 
     # 玩家背包已移入尸体容器，清空随身，避免重登/还阳时凭空恢复一份
-    #（与 LPC all_inventory(victim)->move(this_object()) 后死亡者背包为空一致；
+    # （与 LPC all_inventory(victim)->move(this_object()) 后死亡者背包为空一致；
     # 与 CombatEvent.die/3 玩家分支顺序一致：先生成尸体，再清背包）。
     character = if is_player?(character), do: Map.put(character, :inventory, []), else: character
 
@@ -497,7 +511,8 @@ defmodule Kantele.Feature.Damage do
     eff_jing = Map.get(vitals, :eff_jing) || vitals.max_jing
     vitals = %{vitals | jing: min(vitals.jing + jing_gain, eff_jing)}
 
-    if is_integer(Map.get(vitals, :eff_jing)) and vitals.jing >= eff_jing && eff_jing < vitals.max_jing do
+    if is_integer(Map.get(vitals, :eff_jing)) and vitals.jing >= eff_jing &&
+         eff_jing < vitals.max_jing do
       vitals = %{vitals | eff_jing: eff_jing + 1}
     end
 
@@ -584,6 +599,10 @@ defmodule Kantele.Feature.Damage do
 
     character
   end
+
+  # #977 马钰/王重阳 `unconcious() { die(); }`：只认显式 `unconcious = "die"`。
+  defp unconcious_override(%{meta: %{unconcious: "die"}} = character), do: {:die, character}
+  defp unconcious_override(_character), do: :none
 
   defp run_override(_character, _fname), do: false
 

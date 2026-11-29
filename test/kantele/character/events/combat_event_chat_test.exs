@@ -100,6 +100,20 @@ defmodule Kantele.Character.CombatEventChatTest do
     refute_receive {:room_message, _}, 100
   end
 
+  test "闭包降级后的 haha 按表情广播而不是台词" do
+    conn = tick(npc(chat_msg_combat: ["haha"]))
+
+    assert Enum.any?(conn.private.channel_changes, fn
+             {:publish, "rooms:" <> _, event, _opts, _error_fun} ->
+               event.data.type == "emote" and event.data.text == "「哈哈哈」大笑几声。"
+
+             _ ->
+               false
+           end)
+
+    refute_receive {:room_message, _}, 50
+  end
+
   test "chat_chance_combat = 0 的 NPC 不说" do
     tick(npc(chat_chance_combat: 0))
     refute_receive {:room_message, _}, 100

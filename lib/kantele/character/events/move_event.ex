@@ -241,6 +241,12 @@ defmodule Kantele.Character.MoveEvent do
     :ok
   end
 
+  # LPC qiu.c greeting 的 `kill_ob(ob)`：台词播完后由 NPC 向玩家发起 kill。
+  defp run_greeting_action(npc, character, {:kill, _player}) do
+    Kantele.World.NpcActions.NpcAttack.kill_ob(npc, character)
+    :ok
+  end
+
   defp run_greeting_action(_npc, _character, _action), do: :ok
 
   # LPC `RANK_D->query_respect(me)`（me = 进屋玩家）：按性别/身份/年龄动态敬称。

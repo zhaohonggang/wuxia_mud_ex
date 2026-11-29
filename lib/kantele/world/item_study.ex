@@ -42,6 +42,300 @@ defmodule Kantele.World.ItemStudy do
   defp handler("lingxiao:items.book_iron"), do: &__MODULE__.IronHand.study/3
   defp handler(_), do: nil
 
+  @doc """
+  `read` 动词的逐物品自定义实现（LPC `add_action("do_du", "read")`）。
+
+  与 `study/4` 分开是因为 `read <技能> from <书>` 的 `arg` 是**整段**
+  （含 "from <书名>"），而 `study` 的 arg 只有书名。返回 `{:done, conn}` 或
+  `:fallback`（交回通用 `read_text` 流程）。
+  """
+  def read(conn, instance, item, arg) do
+    case read_handler(Map.get(item, :id)) do
+      nil -> :fallback
+      fun -> fun.(conn, instance, arg, current(conn))
+    end
+  end
+
+  defp read_handler("clone_lib:liumai_shenjian"),
+    do: &__MODULE__.LiumaiJianpu.read/4
+
+  defp read_handler(_), do: nil
+
+  # 当前生效的 character（与其它 handler 一致：优先读 private.update_character）
+  defp current(%{private: %{update_character: character}}) when not is_nil(character),
+    do: character
+
+  defp current(%{character: character}), do: character
+
+  defmodule LiumaiJianpu do
+    @moduledoc """
+    `clone/lonely/book/liumai-shenjian.c` 的 `do_du`（read）：六脉神剑谱。
+
+    三个绝招（无形剑气 / 六脉剑气 / 万剑纵横）+ 六路子剑法基础研读。
+    `destruct(this_object())` 等价为把该书实例从背包移除（单件秘籍读一次即毁）。
+
+    ## 与 LPC 的差异
+
+    - LPC `improve_skill(skill, 1500000)` 的 150 万学习点按项目统一约定
+      （`Kantele.Character.Stats.improve_skill/2`）折算为「等级 +1」。
+    - `can_perform/...` 习得标记写入 `meta.env`（LPC `set()` 属性仓库），
+      供后续绝招判定消费。
+    """
+
+    alias Kantele.Character.CommandView
+    alias Kantele.Character.Combat
+    alias Kantele.Character.Records
+    alias Kantele.Character.Stats
+    alias Kantele.World.Item
+    alias Kantele.World.RoomActions.Helpers
+
+    import Kalevala.Character.Conn
+
+    @perform_skills ["无形剑气", "六脉剑气", "万剑纵横"]
+    @sword_aliases %{
+      "shaochong-sword" => "shaochong-sword",
+      "少冲剑" => "shaochong-sword",
+      "guanchong-sword" => "guanchong-sword",
+      "关冲剑" => "guanchong-sword",
+      "shaoze-sword" => "shaoze-sword",
+      "少泽剑" => "shaoze-sword",
+      "zhongchong-sword" => "zhongchong-sword",
+      "中冲剑" => "zhongchong-sword",
+      "shangyang-sword" => "shangyang-sword",
+      "商阳剑" => "shangyang-sword",
+      "shangyang" => "shangyang-sword",
+      "shaoshang-sword" => "shaoshang-sword",
+      "少商剑" => "shaoshang-sword"
+    }
+
+    def read(conn, instance, arg, character) do
+      {skill, book} = parse_arg(arg)
+
+      cond do
+        is_nil(skill) ->
+          fail(conn, "研读六脉神剑谱指令格式：read <技能> from <六脉神剑谱>\n")
+
+        Combat.busy?(character.meta.combat) ->
+          fail(conn, "你现在正忙着呢。\n")
+
+        Combat.fighting?(character.meta.combat) ->
+          fail(conn, "你无法在战斗中专心下来研读新知！\n")
+
+        no_fight_room?(character.room_id) and env_get(character, "doing") != "scheme" ->
+          fail(conn, "你无法在这里静下心来研读六脉神剑谱。\n")
+
+        Stats.skill(character.meta.stats, "literate") <= 0 ->
+          fail(conn, "你是个文盲，先学点文化(literate)吧。\n")
+
+        not Item.matches?(instance_item(instance), book) ->
+          fail(conn, "这里没有这本书。\n")
+
+        skill not in @perform_skills and not Map.has_key?(@sword_aliases, skill) ->
+          fail(conn, "六脉神剑谱上并没有记载你打算研究的内容。\n")
+
+        (character.meta.stats.combat_exp || 0) < 1_000_000 ->
+          fail(conn, "你的实战经验不足，再怎么读也没用。\n")
+
+        character.meta.vitals.jing < 100 or character.meta.vitals.qi < 100 or
+            character.meta.vitals.neili < 200 ->
+          fail(conn, "你现在过于疲倦，无法专心下来研读新知。\n")
+
+        skill == "无形剑气" ->
+          read_perform(conn, instance, character, "qi", "liumai-shenjian", 185, 10,
+            "无形剑气", "你六脉神剑不够熟练，无法研读此绝招！\n")
+
+        skill == "六脉剑气" ->
+          read_perform(conn, instance, character, "six", "liumai-shenjian", 220, 18,
+            "六脉剑气", "你六脉神剑不够熟练，无法研读此绝招！\n")
+
+        skill == "万剑纵横" ->
+          read_zong(conn, instance, character)
+
+        Stats.skill(character.meta.stats, "liumai-shenjian") > 0 ->
+          fail(conn, "你不是已经会六脉神剑了吗？还学这干什么？\n")
+
+        true ->
+          read_sword(conn, instance, character, Map.fetch!(@sword_aliases, skill))
+      end
+    end
+
+    # ---- 三个绝招 ----
+
+    defp read_perform(conn, instance, character, mark, skill_id, min_level, dice, name, low_msg) do
+      cond do
+        env_get(character, "can_perform/#{skill_id}/#{mark}") ->
+          fail(conn, "你不是已经会了吗？\n")
+
+        Stats.skill(character.meta.stats, skill_id) < min_level ->
+          fail(conn, low_msg)
+
+        :rand.uniform(dice) != 1 ->
+          character = damage_vitals(character, 1, 15)
+          save_and_put(conn, character, "你研究了半天，仍然无法将「#{name}」融会贯通！\n")
+
+        true ->
+          perform_success(conn, instance, character, skill_id, mark, name)
+      end
+    end
+
+    defp read_zong(conn, instance, character) do
+      cond do
+        env_get(character, "can_perform/liumai-shenjian/zong") ->
+          fail(conn, "你不是已经会了吗？\n")
+
+        Stats.skill(character.meta.stats, "liumai-shenjian") < 240 ->
+          fail(conn, "你六脉神剑不够熟练，无法研读此绝招！\n")
+
+        Stats.skill(character.meta.stats, "force") < 340 ->
+          fail(conn, "你内功火候不够，无法研读此绝招！\n")
+
+        :rand.uniform(50) != 1 ->
+          character = damage_vitals(character, 1, 15)
+          save_and_put(conn, character, "你研究了半天，仍然无法将「万剑纵横」融会贯通！\n")
+
+        true ->
+          perform_success(conn, instance, character, "liumai-shenjian", "zong", "万剑纵横")
+      end
+    end
+
+    defp perform_success(conn, instance, character, skill_id, mark, name) do
+      stats =
+        character.meta.stats
+        |> improve("finger")
+        |> improve(skill_id)
+        |> improve("martial-cognize")
+
+      character =
+        character
+        |> Map.put(:meta, %{character.meta | stats: stats})
+        |> env_put("can_perform/#{skill_id}/#{mark}", 1)
+        |> remove_book(instance)
+
+      Records.save(character)
+
+      conn
+      |> put_character(character)
+      |> Helpers.broadcast_vision(
+        character.room_id,
+        "$N翻看剑谱，仔细研究上面所记载的武学，霎那间忽有所悟……\n$N长叹一声，感慨万千，将内力收回丹田。"
+      )
+      |> render(CommandView, "text", %{text: "你学会了「#{name}」。\n"})
+      |> prompt(CommandView, "prompt", %{})
+      |> then(&{:done, &1})
+    end
+
+    # ---- 六路子剑法基础研读 ----
+
+    defp read_sword(conn, instance, character, skill) do
+      stats = character.meta.stats
+      lv = Stats.skill(stats, skill)
+
+      cond do
+        lv >= 1 ->
+          fail(conn, "你研读了一会儿，但是发现上面所说的实在有限。\n")
+
+        true ->
+          stats = improve(stats, skill)
+
+          character = %{character | meta: %{character.meta | stats: stats}}
+          character = damage_vitals(character, :rand.uniform(50) + 30, :rand.uniform(50) + 30)
+          character = remove_book(character, instance)
+          Records.save(character)
+
+          conn
+          |> put_character(character)
+          |> Helpers.broadcast_vision(
+            character.room_id,
+            "#{character.name}正专心地研读六脉神剑谱。",
+            exclude_actor: true
+          )
+          |> render(CommandView, "text", %{text: "你仔细研读六脉神剑谱，颇有心得。\n"})
+          |> prompt(CommandView, "prompt", %{})
+          |> then(&{:done, &1})
+      end
+    end
+
+    # ---- helpers ----
+
+    defp parse_arg(arg) when is_binary(arg) do
+      case Regex.run(~r/^\s*(\S+)\s+from\s+(.+?)\s*$/, arg) do
+        [_, skill, book] -> {skill, book}
+        _ -> {nil, nil}
+      end
+    end
+
+    defp parse_arg(_), do: {nil, nil}
+
+    defp improve(stats, skill) do
+      {stats, _} = Stats.improve_skill(stats, skill)
+      stats
+    end
+
+    defp damage_vitals(character, qi_loss, jing_loss) do
+      vitals = character.meta.vitals
+
+      vitals = %{
+        vitals
+        | qi: max(vitals.qi - qi_loss, 1),
+          jing: max(vitals.jing - jing_loss, 1)
+      }
+
+      %{character | meta: %{character.meta | vitals: vitals}}
+    end
+
+    defp remove_book(character, instance) do
+      inventory =
+        Enum.reject(character.inventory || [], fn inst -> inst.id == instance.id end)
+
+      %{character | inventory: inventory}
+    end
+
+    defp env_get(character, key) do
+      Map.get(character.meta.env || %{}, key)
+    end
+
+    defp env_put(character, key, value) do
+      env = Map.put(character.meta.env || %{}, key, value)
+      %{character | meta: %{character.meta | env: env}}
+    end
+
+    defp instance_item(instance), do: Item.instance_item(instance)
+
+    defp no_fight_room?(room_id) when is_binary(room_id) do
+      case :global.whereis_name({Kalevala.World.Room, room_id}) do
+        pid when is_pid(pid) ->
+          case Map.get(:sys.get_state(pid), :data) do
+            %{} = data -> Kantele.World.Room.has_flag?(data, "no_fight")
+            _ -> false
+          end
+
+        _ ->
+          false
+      end
+    end
+
+    defp no_fight_room?(_), do: false
+
+    # LPC 掉线/忙时的「研究了半天」分支：start_busy(15) + set("jing", 1)
+    defp save_and_put(conn, character, text) do
+      character = %{character | meta: %{character.meta | vitals: %{character.meta.vitals | jing: 1}}}
+      Records.save(character)
+
+      conn
+      |> put_character(character)
+      |> render(CommandView, "text", %{text: text})
+      |> prompt(CommandView, "prompt", %{})
+      |> then(&{:done, &1})
+    end
+
+    defp fail(conn, text) do
+      {:done,
+       conn
+       |> render(CommandView, "text", %{text: text})
+       |> prompt(CommandView, "prompt", %{})}
+    end
+  end
+
   defmodule LiangyiXinde do
     @moduledoc "`d/kunlun/obj/lyj-book.c` `do_study`：正两仪剑心得。"
     @skills ~w(shu book xinde)

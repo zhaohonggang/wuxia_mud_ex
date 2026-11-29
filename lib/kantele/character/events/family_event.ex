@@ -173,7 +173,13 @@ defmodule Kantele.Character.FamilyEvent do
     |> prompt(CommandView, "prompt", %{})
   end
 
-  defp handle_recruit_gate_result(conn, character, data, apprentice, {:error_with_mark, reason, mark}) do
+  defp handle_recruit_gate_result(
+         conn,
+         character,
+         data,
+         apprentice,
+         {:error_with_mark, reason, mark}
+       ) do
     character = put_character_mark(character, mark)
     Records.save(character)
     conn = put_character(conn, character)
@@ -188,7 +194,13 @@ defmodule Kantele.Character.FamilyEvent do
     accept(conn, character, data, apprentice, warning)
   end
 
-  defp handle_recruit_gate_result(conn, character, data, apprentice, {:ok_with_mark, warning, mark}) do
+  defp handle_recruit_gate_result(
+         conn,
+         character,
+         data,
+         apprentice,
+         {:ok_with_mark, warning, mark}
+       ) do
     character = put_character_mark(character, mark)
     Records.save(character)
     conn = put_character(conn, character)
@@ -204,12 +216,15 @@ defmodule Kantele.Character.FamilyEvent do
 
   defp handle_pass_zhenlong(conn, character, data, apprentice) do
     # 1. delete_temp("pass_zhenlong")
-    character =
-      %{character | meta: Kantele.Character.PlayerMeta.delete_temp(character.meta, "pass_zhenlong")}
+    character = %{
+      character
+      | meta: Kantele.Character.PlayerMeta.delete_temp(character.meta, "pass_zhenlong")
+    }
 
     # 2. 检查 betrayer/times：>0 时叹息+告白拒绝（优先于 recruit_gate?/3）
     env = Map.get(character.meta, :env) || %{}
     betrayer = Map.get(env, :betrayer) || Map.get(env, "betrayer") || %{}
+
     btimes =
       case betrayer do
         %{times: t} when is_integer(t) -> t
@@ -233,8 +248,8 @@ defmodule Kantele.Character.FamilyEvent do
             "betryer",
             Map.put(Map.get(env, "betryer") || %{}, :times, btimes)
           )
-        character =
-          %{character | meta: %{character.meta | env: env}}
+
+        character = %{character | meta: %{character.meta | env: env}}
 
         # 4. max_neili < 500 时传功：内力上限 + 随机[500,600)，force/bei ming shengong 提至 50+random(10)
         vitals = Map.get(character.meta, :vitals) || %{}
@@ -247,6 +262,7 @@ defmodule Kantele.Character.FamilyEvent do
             character = %{character | meta: %{character.meta | vitals: vitals}}
 
             stats = Map.get(character.meta, :stats) || %Stats{}
+
             stats =
               maybe_set_force(stats)
               |> maybe_set_beiming_shengong()
@@ -254,6 +270,7 @@ defmodule Kantele.Character.FamilyEvent do
             character = %{character | meta: %{character.meta | stats: stats}}
 
             room_id = character.room_id
+
             conn =
               if is_binary(room_id) do
                 RoomHelpers.broadcast_vision(
@@ -264,6 +281,7 @@ defmodule Kantele.Character.FamilyEvent do
               else
                 conn
               end
+
             {character, conn}
           else
             {character, conn}
@@ -356,6 +374,7 @@ defmodule Kantele.Character.FamilyEvent do
       character.meta
       |> Map.put(:family, family)
       |> Map.put(:stats, init_gongxian(character.meta.stats))
+      |> put_recruit_title(apprentice)
       |> delete_promotion_flags(apprentice)
       |> delete_mark_on_accept(apprentice)
 
@@ -369,6 +388,7 @@ defmodule Kantele.Character.FamilyEvent do
     conn =
       conn
       |> put_character(character)
+      |> maybe_broadcast_recruit_emote(character, data, apprentice)
       |> announce_tonsure(character, apprentice, data, student_generation, old_name)
 
     text =
@@ -390,7 +410,113 @@ defmodule Kantele.Character.FamilyEvent do
 
     conn
     |> render(CommandView, "text", %{text: text})
+    |> maybe_post_recruit(character, data, apprentice)
     |> prompt(CommandView, "prompt", %{})
+  end
+
+  # GAP #980 LPC 收徒成功 `command("nod"/"smile"/...)`：中文动作广播。
+  defp maybe_broadcast_recruit_emote(conn, character, data, apprentice) do
+    case Map.get(apprentice, :recruit_emote) do
+      emote when is_binary(emote) and byte_size(emote) > 0 ->
+        master_name = Map.get(data, :master_name) || ""
+        maybe_broadcast_emote(conn, character.room_id, "#{master_name}#{emote}")
+
+      _ ->
+        conn
+    end
+  end
+
+  # GAP #981 LPC 五毒教 attempt_apprentice `ob->set("title", ...)`。
+  defp put_recruit_title(meta, apprentice) do
+    case Map.get(apprentice, :recruit_title) do
+      title when is_binary(title) and byte_size(title) > 0 -> Map.put(meta, :title, title)
+      _ -> meta
+    end
+  end
+
+  # #964 LPC ouyangke.c:151-159：`message_vision` + `recruit` 之后，若玩家尚未
+  # 拥有 `special/shenshe`，NPC 先 say 提示、再 whisper 口诀、最后 set 标记。
+  # 仅配置 post_recruit_* 的师父启用；未配置门派零影响。
+  defp maybe_post_recruit(conn, character, data, apprentice) do
+    configured? =
+      is_binary(Map.get(apprentice, :post_recruit_say)) or
+        is_binary(Map.get(apprentice, :post_recruit_whisper)) or
+        is_binary(Map.get(apprentice, :post_recruit_env_key))
+
+    if configured? and post_recruit_allowed?(character, apprentice) do
+      character = maybe_set_post_recruit_env(character, apprentice)
+      conn = put_character(conn, character)
+
+      if is_binary(Map.get(apprentice, :post_recruit_env_key)) do
+        Records.save(character)
+      end
+
+      conn
+      |> maybe_post_recruit_say(character, data, apprentice)
+      |> maybe_post_recruit_whisper(character, data, apprentice)
+    else
+      conn
+    end
+  end
+
+  defp post_recruit_allowed?(character, apprentice) do
+    case Map.get(apprentice, :post_recruit_if_missing) do
+      key when is_binary(key) and byte_size(key) > 0 ->
+        is_nil(env_value(character, key)) or env_value(character, key) == 0
+
+      _ ->
+        true
+    end
+  end
+
+  defp maybe_set_post_recruit_env(character, apprentice) do
+    case Map.get(apprentice, :post_recruit_env_key) do
+      key when is_binary(key) and byte_size(key) > 0 ->
+        env =
+          Map.put(character.meta.env || %{}, key, Map.get(apprentice, :post_recruit_env_value, 1))
+
+        %{character | meta: %{character.meta | env: env}}
+
+      _ ->
+        character
+    end
+  end
+
+  defp maybe_post_recruit_say(conn, character, data, apprentice) do
+    case Map.get(apprentice, :post_recruit_say) do
+      text when is_binary(text) and byte_size(text) > 0 ->
+        master_name = Map.get(data, :master_name) || character.name
+        maybe_broadcast_say(conn, character.room_id, master_name, text)
+
+      _ ->
+        conn
+    end
+  end
+
+  defp maybe_post_recruit_whisper(conn, character, data, apprentice) do
+    case Map.get(apprentice, :post_recruit_whisper) do
+      text when is_binary(text) and byte_size(text) > 0 ->
+        master_name = Map.get(data, :master_name) || "师父"
+        conn = render(conn, CommandView, "text", %{text: "#{master_name}在你耳边低声说道：#{text}\n"})
+
+        if is_binary(character.room_id) and is_pid(Map.get(character, :pid)) do
+          Kantele.World.Room.tell_room(
+            %Kantele.World.Room{id: character.room_id},
+            "#{master_name}对#{character.name}低声耳语。\n",
+            character.pid
+          )
+        end
+
+        conn
+
+      _ ->
+        conn
+    end
+  end
+
+  defp env_value(character, key) do
+    env = Map.get(character.meta || %{}, :env) || %{}
+    Map.get(env, key) || Map.get(env, String.to_atom(key))
   end
 
   # #903 标记可带值：{mark_key, value}（黄药师指派弟子），裸字符串保持旧行为（值 1）。

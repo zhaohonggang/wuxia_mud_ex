@@ -162,6 +162,10 @@ defmodule Kantele.World.NpcActions.Helpers do
 
   GAP #758：此前尊称系统未建模，统一返回「大侠」；现按 LPC 原文逐条复刻。
   """
+  # `BornFamilyReply.render_text/3` 在只做占位符替换、拿不到提问者结构时传 nil，
+  # 保持旧「统一大侠」的兜底（否则 nil.meta 直接崩）。
+  def respect(nil), do: "大侠"
+
   def respect(character) do
     env = Map.get(character.meta || %{}, :env) || %{}
     family = Map.get(character.meta || %{}, :family) || %{}
@@ -216,6 +220,71 @@ defmodule Kantele.World.NpcActions.Helpers do
   defp respect_male(_class, age) when is_integer(age) and age < 20, do: "小兄弟"
   defp respect_male(_class, age) when is_integer(age) and age < 50, do: "壮士"
   defp respect_male(_class, _age), do: "老爷子"
+
+  @doc """
+  `RANK_D->query_rude(me)` 等价：对玩家的贬称（LPC `adm/daemons/rankd.c:833`）。
+
+  与 `respect/1` 同源：按 gender + class + age 返回称谓，逐条复刻 rankd.c
+  的女性/男性 × bonze/taoist/scholar/默认 分支。缺省年龄 20、性别「男性」、
+  class 走默认分支（与 LPC `query()` 返回 0 时的行为一致）。
+
+  用于 NPC 辱骂式台词（#913 枯荣 start_fight 的 `query_rude` 插槽）。
+  """
+  def rude(nil), do: "家伙"
+
+  def rude(character) do
+    env = Map.get(character.meta || %{}, :env) || %{}
+    attrs = Map.get(character, :attributes) || %{}
+    family = Map.get(character.meta || %{}, :family) || %{}
+    gender = Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+    char_class = Map.get(family, :class) || Map.get(family, "class")
+    age = Map.get(env, :age) || Map.get(env, "age") || 20
+
+    cond do
+      override = rank_override(attrs, env, "rude") -> override
+      Map.get(character, :id) == "mudren" -> "神棍"
+      gender == "女性" -> rude_female(char_class, age)
+      true -> rude_male(char_class, age)
+    end
+  end
+
+  # LPC `if (stringp(str = ob->query("rank_info/rude"))) return str;`
+  defp rank_override(attrs, env, key) do
+    Map.get(attrs, "rank_info/#{key}") || Map.get(attrs, "rank_info_#{key}") ||
+      Map.get(env, "rank_info/#{key}") || Map.get(env, :"rank_info/#{key}")
+  end
+
+  defp rude_female("bonze", age) when is_integer(age) and age < 18, do: "小贼尼"
+  defp rude_female("bonze", age) when is_integer(age) and age < 30, do: "贼尼"
+  defp rude_female("bonze", _age), do: "老贼尼"
+
+  defp rude_female("taoist", age) when is_integer(age) and age < 18, do: "小妖女"
+  defp rude_female("taoist", age) when is_integer(age) and age < 30, do: "妖女"
+  defp rude_female("taoist", _age), do: "老妖婆"
+
+  defp rude_female(_class, age) when is_integer(age) and age < 18, do: "小娘皮"
+  defp rude_female(_class, age) when is_integer(age) and age < 25, do: "小贱人"
+  defp rude_female(_class, age) when is_integer(age) and age < 40, do: "贼婆娘"
+  defp rude_female(_class, _age), do: "死老太婆"
+
+  defp rude_male("bonze", age) when is_integer(age) and age < 18, do: "小贼秃"
+  defp rude_male("bonze", age) when is_integer(age) and age < 50, do: "死秃驴"
+  defp rude_male("bonze", _age), do: "老秃驴"
+
+  defp rude_male("taoist", age) when is_integer(age) and age < 18, do: "小杂毛"
+  defp rude_male("taoist", age) when is_integer(age) and age < 30, do: "死牛鼻子"
+  defp rude_male("taoist", _age), do: "老杂毛"
+
+  defp rude_male("scholar", age) when is_integer(age) and age < 18, do: "小书呆子"
+  defp rude_male("scholar", age) when is_integer(age) and age < 50, do: "臭书呆子"
+  defp rude_male("scholar", _age), do: "老童生"
+
+  defp rude_male(_class, age) when is_integer(age) and age < 18, do: "小兔崽子"
+  defp rude_male(_class, age) when is_integer(age) and age < 20, do: "小王八蛋"
+  defp rude_male(_class, age) when is_integer(age) and age < 30, do: "直娘贼"
+  defp rude_male(_class, age) when is_integer(age) and age < 50, do: "臭贼"
+  defp rude_male(_class, age) when is_integer(age) and age < 80, do: "老匹夫"
+  defp rude_male(_class, _age), do: "老不死"
 
   @doc """
   `query("food") >= max_food_capacity()*90/100`

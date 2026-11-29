@@ -60,6 +60,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Family
+  alias Kantele.Character.LearnGate
   alias Kantele.Character.Records
   alias Kantele.Character.Stats
   alias Kantele.SectMaster
@@ -211,16 +212,23 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
     msg =
       case :random.uniform(4) do
         1 ->
-          "$N微微点了点头，伸手将$n招至身前，低声在$n耳畔讲述了半天，还不时伸手比划演示着什么，所讲全是" <> sk1 <> "的精微要诣。$n听后会心一笑，看来对$N的教导大有所悟。"
+          "$N微微点了点头，伸手将$n招至身前，低声在$n耳畔讲述了半天，还不时伸手比划演示着什么，所讲全是" <>
+            sk1 <> "的精微要诣。$n听后会心一笑，看来对$N的教导大有所悟。"
 
         2 ->
-          "$N凝视了$n许久，方才微微点了点头，说道：“我给你演示一遍，可看清楚了。”$N话音刚落，随即起身而立拉开架势，慢慢的演示开" <> sk1 <> "的招式。$n只觉$N招式精奇，神妙非凡，实乃前所未闻，顿时大有感悟。"
+          "$N凝视了$n许久，方才微微点了点头，说道：“我给你演示一遍，可看清楚了。”$N话音刚落，随即起身而立拉开架势，慢慢的演示开" <>
+            sk1 <> "的招式。$n只觉$N招式精奇，神妙非凡，实乃前所未闻，顿时大有感悟。"
 
         3 ->
-          "$N看了看$n，颇为赞许的说道：“想不到你的" <> sk1 <> "进展如此神速，已达此般境界。不易，不易。今日我便传你这招，可记清楚了。”说完$N便将$n招至跟前，耐心讲述" <> name <> "的诸多精要，$n一边听一边不住的点头。"
+          "$N看了看$n，颇为赞许的说道：“想不到你的" <>
+            sk1 <>
+            "进展如此神速，已达此般境界。不易，不易。今日我便传你这招，可记清楚了。”说完$N便将$n招至跟前，耐心讲述" <>
+            name <> "的诸多精要，$n一边听一边不住的点头。"
 
         _ ->
-          "$N哈哈一笑，对$n赞道：“不错，不错。依照你现在" <> sk1 <> "的造诣，我便传授你" <> name <> "又有何妨？”说完便只见$N从怀中摸出一本颇为古旧的小册子，指着其中一段对$n仔细讲解。$n听后沉思良久，若有所悟。"
+          "$N哈哈一笑，对$n赞道：“不错，不错。依照你现在" <>
+            sk1 <>
+            "的造诣，我便传授你" <> name <> "又有何妨？”说完便只见$N从怀中摸出一本颇为古旧的小册子，指着其中一段对$n仔细讲解。$n听后沉思良久，若有所悟。"
       end
 
     render_msg1(msg, data)
@@ -232,19 +240,29 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
       {emote, room_id, npc_name}
       when is_binary(emote) and byte_size(emote) > 0 and is_binary(room_id) and
              is_binary(npc_name) ->
-        Helpers.broadcast(conn, room_id, "#{npc_name} #{emote}")
+        Helpers.broadcast(conn, room_id, render_emote(npc_name, emote))
 
       _ ->
         conn
     end
   end
 
+  @doc false
+  # 中文动作文案（“点了点头。”）直接拼接；ASCII 表情名保留空格。
+  def render_emote(npc_name, emote) when is_binary(npc_name) and is_binary(emote) do
+    sep = if Regex.match?(~r/^[A-Za-z]/, emote), do: " ", else: ""
+    "#{npc_name}#{sep}#{emote}"
+  end
+
+  @doc false
+  def render_npc_say(text) when is_binary(text), do: String.replace(text, "{nl}", "\n")
+
   # LPC `command("say <text>")`：以 NPC 名向房间广播一句台词。
   defp broadcast_npc_say(conn, config, data) do
     case {Map.get(config, "npc_say"), Map.get(data, :npc_room_id), Map.get(data, :npc_name)} do
       {say, room_id, npc_name}
       when is_binary(say) and byte_size(say) > 0 and is_binary(room_id) and is_binary(npc_name) ->
-        Helpers.say(conn, room_id, npc_name, say)
+        Helpers.say(conn, room_id, npc_name, render_npc_say(say))
 
       _ ->
         conn
@@ -291,7 +309,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
     Enum.reduce(skills, stats, fn skill, acc ->
       case skill do
         name when is_binary(name) and byte_size(name) > 0 ->
-          {acc, _improved?} = Stats.improve_skill(acc, name)
+          {acc, _improved?} = LearnGate.improve_skill(acc, name)
           acc
 
         _ ->

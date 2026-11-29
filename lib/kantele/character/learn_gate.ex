@@ -56,6 +56,34 @@ defmodule Kantele.Character.LearnGate do
     div(next * next * next, 10) <= stats.combat_exp
   end
 
+  # LPC `can_improve_skill` 只对 martial/poison 类查经验；knowledge/technic 恒真。
+  # ex 的技能注册表没有统一 type 字段，故对已知知识/技术类做白名单放行。
+  @knowledge_or_technic ~w(martial-cognize culture-cognize technic-cognize
+                           literate taoism buddhism daoism)
+
+  @doc """
+  LPC `can_improve_skill` 等价门：知识/技术类直接放行，武功类查经验公式。
+  """
+  def can_improve_skill?(%Stats{} = stats, skill_id) when is_binary(skill_id) do
+    skill_id in @knowledge_or_technic or can_improve?(stats, skill_id)
+  end
+
+  def can_improve_skill?(_stats, _skill_id), do: true
+
+  @doc """
+  LPC `improve_skill(skill, 1500000)` 的守卫版：先过 `can_improve_skill?/2`，
+  通过才 +1 级；返回 `{stats, improved?}`。
+  """
+  def improve_skill(%Stats{} = stats, skill_id) when is_binary(skill_id) do
+    if can_improve_skill?(stats, skill_id) do
+      Stats.improve_skill(stats, skill_id)
+    else
+      {stats, false}
+    end
+  end
+
+  def improve_skill(stats, _skill_id), do: {stats, false}
+
   # ---- b5：内功互斥 ----
 
   # 基本内功「force」是 skill 注册表里的运功载体（F4），不是可选内功，

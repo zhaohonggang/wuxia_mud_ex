@@ -5347,6 +5347,20 @@ zones "clone_lib" {
   ]
     }
 
+# LPC: clone/lonely/book/liumai-shenjian.c（#913 枯荣 die 掉落的单件秘籍）
+    items "liumai_shenjian" {
+      name = "「六脉神剑谱」"
+      aliases = ["liumai jianpu", "liumai", "jianpu"]
+      description = "这是一本用薄纸写成的书，封皮上写有「六脉神剑谱」四字。你可以试着读读(read)看。"
+      verbs = ["get", "drop", "read"]
+      meta = {
+        unit = "本"
+        material = "paper"
+        no_sell = 1
+        weight = 500
+      }
+    }
+
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
 
     items "skin_hammer" {
@@ -11290,11 +11304,29 @@ chats = [
   ]
 
 
-  inquiries = [
-    { key = "何首乌" value = " inquire about me (unimplemented)" },
-    { key = "药材" value = " inquire about me (unimplemented)" },
-    { key = "首乌" value = " inquire about me (unimplemented)" }
-  ]
+  inquiries = {
+    何首乌 = {
+      kind = "herb_seller"
+      initial_count = 3
+      ask = "我到极北森林中采药，还真遇到了一些好药材，要买得先交钱。"
+      repeat = "我走南闯北，没见过你这么罗嗦的人。"
+      exhausted = "实在对不住，现在我手里也没货了。"
+    }
+    药材 = {
+      kind = "herb_seller"
+      initial_count = 3
+      ask = "我到极北森林中采药，还真遇到了一些好药材，要买得先交钱。"
+      repeat = "我走南闯北，没见过你这么罗嗦的人。"
+      exhausted = "实在对不住，现在我手里也没货了。"
+    }
+    首乌 = {
+      kind = "herb_seller"
+      initial_count = 3
+      ask = "我到极北森林中采药，还真遇到了一些好药材，要买得先交钱。"
+      repeat = "我走南闯北，没见过你这么罗嗦的人。"
+      exhausted = "实在对不住，现在我手里也没货了。"
+    }
+  }
 
   carry = [
     { id = items.cloth.id }
@@ -30966,7 +30998,33 @@ chats = [
   }
 
   inquiries = [
-    { key = "墨剑" value = " inquire about jian (unimplemented)" },
+    { key = "墨剑" value = {
+      # LPC shiqing.c:237-307 ask_jian：is_bad -> 家族 -> master_id=bai zizai
+      # -> shen<30000 -> shangqing-jian<150 -> owner 状态机 -> give mo jian。
+      kind = "give_item"
+      item = "clone_lib:mojian"
+      match = "mojian"
+      unique = true
+      family = "凌霄城"
+      allowed_master_ids = ["bai zizai"]
+      min_shen = 30000
+      min_skill_levels = {
+        shangqing_jian = 150
+      }
+      owner_check = true
+      owner_item_label = "墨剑"
+      owner_self_deny = "嗯？石某的墨剑不就在你身上吗？"
+      owner_lost_deny = "你来晚了一步，我的配剑已经让别人取去了。"
+      owner_sect_deny = "我的配剑被你雪山派的{name}取去了，你要用就去找他吧。"
+      owner_outsider_deny = "我的配剑被{name}取去了，你去找他吧！"
+      bad_family_deny = "{npc}冷哼一声，对{name}道：“你若再敢在我面前说三道四，小心我替雪山派清除你这个败类！”"
+      bad_other_deny = "{npc}冷笑一声，对{name}说道：“阁下什么来头？居然敢打听石某的配剑？”"
+      family_deny = "石某与阁下素不相识，不知阁下无故打听在下的配剑究是为何？"
+      master_deny = "哼，就凭你也配要石某的配剑？要拿找你师父来吧！"
+      min_shen_deny = "学武之人，自应以德义为先。我的配剑不会随便给人，你走吧。"
+      min_skill_deny = "墨剑只有配合我上清观的剑法才能显示其威力，你剑法练好后再来吧。"
+      success = "石清叹道：“我的配剑你拿去用吧，但切记行走江湖，一切以侠义为重！”"
+    } },
     { key = "封万里" value = "我亏欠他实在太多，实在太多。" },
     { key = "浊流剑" value = {
       kind = "sect_master_grant"
@@ -31075,6 +31133,9 @@ chats = [
       shen_deny = "学武之人，自应以德义为先。你侠义正事做得不够，这招我不能传你。"
       wrong_skill_deny = "阁下的武功，在下实在无从指点，请另投名师吧。"
       maxed_deny = "这一门功夫你已不弱于在下，没什么可教的了。"
+      # LPC shiqing.c 最后一支：首次放行时 sigh + say，并 set_temp("can_learn/shiqing",1)。
+      first_meet_mark = "can_learn/shiqing"
+      first_meet_say = "哎……我亏欠你雪山派实在太多，传授你这套剑法也是应该的。"
     }
   }
 
@@ -32653,7 +32714,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/daijisi.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/daijisi.c（set("jiali", 210)）
     characters "mingjiao_daijisi" {
       name = "黛绮丝"
       aliases = ["mingjiao_daijisi", "dai jisi", "dai", "jisi"]
@@ -32675,6 +32736,7 @@ chats = [
     max_neili = 7000
     max_qi = 6500
     str = 30
+    jiali = 210
   }
 
   skills = [
@@ -32821,7 +32883,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/fanyao.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/fanyao.c（set("jiali", 200)）
     characters "mingjiao_fanyao" {
       name = "范遥"
       aliases = ["mingjiao_fanyao", "fan yao", "fan", "yao"]
@@ -32843,6 +32905,7 @@ chats = [
     max_neili = 8000
     max_qi = 6500
     str = 30
+    jiali = 200
   }
 
   skills = [
@@ -32894,7 +32957,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/lengqian.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/lengqian.c（set("jiali", 75)）
     characters "mingjiao_lengqian" {
       name = "冷谦"
       aliases = ["mingjiao_lengqian", "leng qian", "leng", "qian"]
@@ -32917,6 +32980,7 @@ chats = [
     max_neili = 3000
     max_qi = 2200
     str = 25
+    jiali = 75
   }
 
   skills = [
@@ -33013,7 +33077,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/weiyixiao.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/weiyixiao.c（set("jiali", 160)）
     characters "mingjiao_weiyixiao" {
       name = "韦一笑"
       aliases = ["mingjiao_weiyixiao", "wei yixiao", "wei", "yixiao"]
@@ -33034,6 +33098,7 @@ chats = [
     max_neili = 5500
     max_qi = 4500
     str = 28
+    jiali = 160
   }
 
   skills = [
@@ -33172,7 +33237,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/xiaozhao.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/xiaozhao.c（set("jiali", 50)）
     characters "mingjiao_xiaozhao" {
       name = "小昭"
       aliases = ["mingjiao_xiaozhao", "xiao zhao", "xiao", "zhao"]
@@ -33193,19 +33258,117 @@ chats = [
     max_neili = 500
     max_qi = 500
     str = 15
+    jiali = 50
   }
 
+  # LPC xiaozhao.c:52-54 set("party/party_name"/"party/rank"/"party/level")。
+  # HIG/NOR 色码按 #1043 既有约定落为前端 {color} 标签（HIG→green）。
+  env = [
+    { key = "party/party_name" value = "{color foreground=\"green\"}明教{/color}" },
+    { key = "party/rank" value = "{color foreground=\"green\"}波斯圣教主{/color}" },
+    { key = "party/level" value = 1 },
+    { key = "party" value = {
+      party_name = "{color foreground=\"green\"}明教{/color}"
+      rank = "{color foreground=\"green\"}波斯圣教主{/color}"
+      level = 1
+    } }
+  ]
+
   inquiries = [
-    { key = "张无忌" value = "小昭幽幽地说：天涯思君不可忘，东西永隔如参商。" },
-    { key = "wuji" value = "小昭幽幽地说：天涯思君不可忘，东西永隔如参商。" },
-    { key = "倚天剑" value = "我不知道在哪里...别问我。" },
-    { key = "jian" value = "我不知道在哪里...别问我。" },
-    { key = "黄金" value = "不行啊，这不能随便给人。" },
-    { key = "gold" value = "不行啊，这不能随便给人。" },
-    { key = "歌" value = "小昭曼声唱道：世情推物理  人生贵适意 想人间造物搬兴废  吉藏凶 凶藏吉  富贵那能长富贵 日盈昃  月满亏蚀  地下东南  天高西北  天地尚无完体 展放愁眉  休争闲气  今日容颜  老于昨日  古往今来  尽须如此 管他贤的愚的  贫的和富的  到头这一身  难逃那一日 受用了一朝  一朝便宜 百岁光阴  七十者稀  急急流年  滔滔逝水" },
-    { key = "ge" value = "小昭曼声唱道：世情推物理  人生贵适意 想人间造物搬兴废  吉藏凶 凶藏吉  富贵那能长富贵 日盈昃  月满亏蚀  地下东南  天高西北  天地尚无完体 展放愁眉  休争闲气  今日容颜  老于昨日  古往今来  尽须如此 管他贤的愚的  贫的和富的  到头这一身  难逃那一日 受用了一朝  一朝便宜 百岁光阴  七十者稀  急急流年  滔滔逝水" },
-    { key = "乾坤大挪移" value = "自上代教主阳顶天离奇失踪，乾坤大挪移心法已经失落很久了。后来张公子才在密道里面找了回来。" },
-    { key = "乾坤大挪移心法" value = "自上代教主阳顶天离奇失踪，乾坤大挪移心法已经失落很久了。后来张公子才在密道里面找了回来。" }
+    # LPC xiaozhao.c:101-106 ask_wuji：sigh(提问者) → say 原文（含行尾换行）
+    { key = "张无忌" value = {
+      kind = "lpc_say"
+      say_mode = "raw"
+      say = ["小昭幽幽地说：天涯思君不可忘，东西永隔如参商。{nl}"]
+      emote = {
+        target = "{npc_name}看着你，深深地叹了口气。{nl}"
+        others = "{npc_name}看着{name}，深深地叹了口气。{nl}"
+      }
+    } },
+    { key = "wuji" value = {
+      kind = "lpc_say"
+      say_mode = "raw"
+      say = ["小昭幽幽地说：天涯思君不可忘，东西永隔如参商。{nl}"]
+      emote = {
+        target = "{npc_name}看着你，深深地叹了口气。{nl}"
+        others = "{npc_name}看着{name}，深深地叹了口气。{nl}"
+      }
+    } },
+    # LPC xiaozhao.c:108-118 ask_jian/ask_gold：command("say …")，无 write
+    { key = "倚天剑" value = {
+      kind = "lpc_say"
+      say_mode = "command"
+      say = ["我不知道在哪里...别问我。"]
+    } },
+    { key = "jian" value = {
+      kind = "lpc_say"
+      say_mode = "command"
+      say = ["我不知道在哪里...别问我。"]
+    } },
+    { key = "黄金" value = {
+      kind = "lpc_say"
+      say_mode = "command"
+      say = ["不行啊，这不能随便给人。"]
+    } },
+    { key = "gold" value = {
+      kind = "lpc_say"
+      say_mode = "command"
+      say = ["不行啊，这不能随便给人。"]
+    } },
+    # LPC xiaozhao.c:120-132 ask_ge：nod(提问者) → 八行诗，每行间空一行
+    { key = "歌" value = {
+      kind = "lpc_say"
+      say_mode = "raw"
+      say = [
+        "小昭曼声唱道：{nl}{nl}",
+        "世情推物理  人生贵适意{nl}{nl}",
+        "想人间造物搬兴废  吉藏凶 凶藏吉  富贵那能长富贵{nl}{nl}",
+        "日盈昃  月满亏蚀  地下东南  天高西北  天地尚无完体{nl}{nl}",
+        "展放愁眉  休争闲气  今日容颜  老于昨日  古往今来  尽须如此{nl}{nl}",
+        "管他贤的愚的  贫的和富的  到头这一身  难逃那一日{nl}{nl}",
+        "受用了一朝  一朝便宜{nl}{nl}",
+        "百岁光阴  七十者稀  急急流年  滔滔逝水{nl}{nl}"
+      ]
+      emote = {
+        target = "{npc_name}对着你点了点头。{nl}"
+        others = "{npc_name}对着{name}点了点头。{nl}"
+      }
+    } },
+    { key = "ge" value = {
+      kind = "lpc_say"
+      say_mode = "raw"
+      say = [
+        "小昭曼声唱道：{nl}{nl}",
+        "世情推物理  人生贵适意{nl}{nl}",
+        "想人间造物搬兴废  吉藏凶 凶藏吉  富贵那能长富贵{nl}{nl}",
+        "日盈昃  月满亏蚀  地下东南  天高西北  天地尚无完体{nl}{nl}",
+        "展放愁眉  休争闲气  今日容颜  老于昨日  古往今来  尽须如此{nl}{nl}",
+        "管他贤的愚的  贫的和富的  到头这一身  难逃那一日{nl}{nl}",
+        "受用了一朝  一朝便宜{nl}{nl}",
+        "百岁光阴  七十者稀  急急流年  滔滔逝水{nl}{nl}"
+      ]
+      emote = {
+        target = "{npc_name}对着你点了点头。{nl}"
+        others = "{npc_name}对着{name}点了点头。{nl}"
+      }
+    } },
+    # LPC xiaozhao.c:134-140 ask_qiankun：两句 command("say …")
+    { key = "乾坤大挪移" value = {
+      kind = "lpc_say"
+      say_mode = "command"
+      say = [
+        "自上代教主阳顶天离奇失踪，乾坤大挪移心法已经失落很久了。",
+        "后来张公子才在密道里面找了回来。"
+      ]
+    } },
+    { key = "乾坤大挪移心法" value = {
+      kind = "lpc_say"
+      say_mode = "command"
+      say = [
+        "自上代教主阳顶天离奇失踪，乾坤大挪移心法已经失落很久了。",
+        "后来张公子才在密道里面找了回来。"
+      ]
+    } }
   ]
 
   chat_chance = 3
@@ -33259,7 +33422,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/xiexun.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/xiexun.c（set("jiali", 210)）
     characters "mingjiao_xiexun" {
       name = "谢逊"
       aliases = ["mingjiao_xiexun", "xie xun", "xie", "xun"]
@@ -33281,6 +33444,7 @@ chats = [
     max_neili = 7000
     max_qi = 6500
     str = 40
+    jiali = 210
   }
 
   skills = [
@@ -33445,7 +33609,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/yangxiao.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/yangxiao.c（set("jiali", 150)）
     characters "mingjiao_yangxiao" {
       name = "杨逍"
       aliases = ["mingjiao_yangxiao", "yang xiao", "yang", "xiao"]
@@ -33467,6 +33631,7 @@ chats = [
     max_neili = 8000
     max_qi = 7500
     str = 30
+    jiali = 150
   }
 
   skills = [
@@ -33675,7 +33840,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/yintianzheng.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/yintianzheng.c（set("jiali", 210)）
     characters "mingjiao_yintianzheng" {
       name = "殷天正"
       aliases = ["mingjiao_yintianzheng", "yin tianzheng", "yin", "tianzheng"]
@@ -33697,6 +33862,7 @@ chats = [
     max_neili = 7000
     max_qi = 6500
     str = 30
+    jiali = 210
   }
 
   skills = [
@@ -33843,7 +34009,7 @@ chats = [
 
     }
 
-# LPC: C:/files/git/mud/kungfu/class/mingjiao/zhangwuji.c
+# LPC: C:/files/git/mud/kungfu/class/mingjiao/zhangwuji.c（set("jiali", 200)）
     characters "mingjiao_zhangwuji" {
       name = "张无忌"
       aliases = ["mingjiao_zhangwuji", "zhang wuji", "zhang", "wuji"]
@@ -33865,6 +34031,7 @@ chats = [
     max_neili = 12000
     max_qi = 8800
     str = 33
+    jiali = 200
   }
 
   inquiries = [
@@ -35087,10 +35254,23 @@ chats = [
       match = "lingshezhang"
       family = "欧阳世家"
       master_id = true
+      # LPC ask_zhang 门序：is_good → family → family/master_id → shen → owner。
+      # master_before_gates 把师父门移到 max_shen 之前（家族门仍在最前）。
+      master_before_gates = true
       max_shen = -60000
       max_shen_deny = "你还不够心狠手辣，我不能把灵蛇杖交给你。"
       family_deny = "灵蛇杖是我们欧阳家的宝物，你打听它干什么？"
       master_deny = "只有我的弟子才能用灵蛇杖，你还是请回吧。"
+      good_family_deny = "{npc}大怒，对{name}道：“你身为世家弟子，反而去学什么侠义，还不快快醒转？”"
+      good_other_deny = "{npc}大怒，对{name}喝道：“好一个臭小子，居然敢窥测灵蛇杖？”"
+      owner_check = true
+      owner_item_label = "灵蛇杖"
+      owner_self_deny = "灵蛇杖不是在你的手中么，怎么反而来找我呢？"
+      owner_lost_deny = "我已经把灵蛇杖借出去了。"
+      owner_master_deny = "灵蛇杖现在在{name}手中，你要想用就去找他吧。"
+      owner_sect_deny = "灵蛇杖现在落在{name}手中，你去把它找回来吧。"
+      owner_ally_deny = "灵蛇杖现在落在{name}手中，你去把它找回来吧。"
+      owner_outsider_deny = "灵蛇杖现在落在{name}手中，你去把它找回来吧。"
       already = "灵蛇杖不是在你的手中么，怎么反而来找我呢？"
       vision_name = "欧阳锋"
       success = "好，你便用这灵蛇杖去对付那些正派人士吧！"
@@ -35098,6 +35278,12 @@ chats = [
   ]
 
   inquiry_state = {
+    music_book = 1
+  }
+
+  # LPC ouyangfeng.c:361-364 reset()：set("music_book", 1)
+  reset_interval = 900
+  reset_inquiry_state = {
     music_book = 1
   }
 
@@ -35209,6 +35395,9 @@ chats = [
     finger = "shedu-qiqiao"
   }
 
+  # LPC ouyangfeng.c:125 add_money("silver", 50)
+  money = { silver = 50 }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/ouyang/ouyangke.c
@@ -35242,6 +35431,10 @@ chats = [
       unique = false
       count = "shenshe_count"
       family = "欧阳世家"
+      # LPC ask_shenshe：time() - me->query_temp("ask_shenshe") < 900 → 拒。
+      cooldown_temp = "ask_shenshe"
+      cooldown_seconds = 900
+      cooldown_deny = "我不是刚刚给你一条吗？你怎么还要？"
       success = "嗯，你可得收好了！别到处乱放。"
     } },
     { key = "神蛇" value = {
@@ -35251,11 +35444,21 @@ chats = [
       unique = false
       count = "shenshe_count"
       family = "欧阳世家"
+      # LPC ask_shenshe：time() - me->query_temp("ask_shenshe") < 900 → 拒。
+      cooldown_temp = "ask_shenshe"
+      cooldown_seconds = 900
+      cooldown_deny = "我不是刚刚给你一条吗？你怎么还要？"
       success = "嗯，你可得收好了！别到处乱放。"
     } }
   ]
 
   inquiry_state = {
+    shenshe_count = 5
+  }
+
+  # LPC ouyangke.c:370-373 reset()：set("shenshe_count", 5)
+  reset_interval = 900
+  reset_inquiry_state = {
     shenshe_count = 5
   }
 
@@ -35336,6 +35539,12 @@ chats = [
     betray_times_deny = "你反复无常，我不能收你为徒！"
     other_family_deny = "你虽然是我们欧阳家的人，但你入了其他门派，我不能收你为徒！"
     accept_msg = "好... 很好！"
+    # LPC ouyangke.c:153-159：收徒后若未会引路神蛇，say + whisper 口诀并 set。
+    post_recruit_say = "你还不会使用引路神蛇吧？我告诉你口诀，你可不要忘记了！"
+    post_recruit_whisper = "口诀是：@#$%^&*，你拿着引路神蛇到了西域沙漠就可以让神蛇带你回家了！"
+    post_recruit_env_key = "special/shenshe"
+    post_recruit_env_value = 1
+    post_recruit_if_missing = "special/shenshe"
   }
 
   carry = [
@@ -35356,12 +35565,16 @@ chats = [
   ]
 
   engage = {
-    fight = { accept = false }
+    # LPC ouyangke.c:162-172 accept_fight：女性拒绝；男性回落 ::accept_fight。
+    fight = { accept = true handler = "Kantele.NPC.OuyangKe" }
   }
   prepared = {
     cuff = "lingshe-quan"
     finger = "shedu-qiqiao"
   }
+
+  # LPC ouyangke.c:87 add_money("silver",10)
+  money = { silver = 10 }
 
     }
 
@@ -35727,6 +35940,8 @@ chats = [
       level_order = ["qixing-shou", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n从怀中轻轻取出了一本小册子，指着其中的一段对$N细说良久，$N一边听一边点头。"
+      emotes = "点了点头。"
+      npc_say = "你自己下去练吧。"
       learned = "你学会了「破穹云蛟」。"
       improve_skills = ["hand", "qixing-shou", "martial-cognize"]
     } }
@@ -36083,6 +36298,7 @@ chats = [
       level_order = ["chongyang-shenzhang", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n眉头一皱，上下打量了$N一番，当下更不答话，衣袖轻轻一抖，猛然大喝一声，顿时双掌纷飞，掌劲朝四面八方云贯而出，气势恢弘之极。"
+      npc_say = "看懂了么？"
       learned = "你学会了「重阳连环掌」。"
       improve_skills = ["strike", "chongyang-shenzhang", "martial-cognize"]
     } },
@@ -36110,6 +36326,7 @@ chats = [
       level_order = ["chongyang-shenzhang", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n眉头一皱，上下打量了$N一番，当下更不答话，衣袖轻轻一抖，猛然大喝一声，顿时双掌纷飞，掌劲朝四面八方云贯而出，气势恢弘之极。"
+      npc_say = "看懂了么？"
       learned = "你学会了「重阳连环掌」。"
       improve_skills = ["strike", "chongyang-shenzhang", "martial-cognize"]
     } }
@@ -36170,6 +36387,8 @@ chats = [
   gender = "男性"
   age = 42
   shen_type = 1
+  # LPC ma.c:179-182 unconcious() { die(); }
+  unconcious = "die"
   # brain = brains.quester  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -36213,6 +36432,8 @@ chats = [
       level_order = ["jinguan-yusuo", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n点了点头，说道：“我给你演示一遍，可看仔细了。”只听$n话音刚落，顿时起身而立，双手蓦的回圈，暗含天罡北斗星位，朝$N攻去。霎时$N只觉招数一紧，接着双臂瘫软，全身力道竟似被$n锁住一般。"
+      emotes = "点了点头。"
+      npc_say = "这招看似简单，实却艰奥无比，你自行体会吧。{nl}日后行走江湖，切记得饶人处且饶人，莫要积仇过深。"
       learned = "你学会了「玄门金锁」。"
       improve_skills = ["parry", "jinguan-yusuo", "martial-cognize"]
     } }
@@ -36534,6 +36755,8 @@ chats = [
       level_order = ["tonggui-jian", "force", "max-neili"]
       maxed = "我不是已经教你了吗，你这人怎么凭的罗嗦！"
       msg_one = "$n哈哈一笑，赞道：“不错，有志气！难得我全真教内有你这般人材，今日为师就传授你这招！”说罢$n便从怀中轻轻取出了一本剑谱，指着其中一段对$N细说良久，$N一边听一边点头。"
+      emotes = "点了点头。"
+      npc_say = "虽说是舍生成仁，但不至万不得已，也莫要轻易使用。"
       learned = "你学会了「玉石俱焚」。"
       improve_skills = ["sword", "tonggui-jian", "martial-cognize"]
     } }
@@ -36620,7 +36843,7 @@ chats = [
     { id = "wang chuyi" startroom = "quanzhen:wanwutang" }
   ]
   chat_chance_combat = 120
-  chat_msg_combat = ["perform sword.ding", "perform sword.chan", "perform hand.po", "perform strike.ju", "powerup", "recover"]
+  chat_msg_combat = ["check_body", "perform sword.ding", "perform sword.chan", "perform hand.po", "perform strike.ju", "powerup", "recover"]
   carry = [
     { id = items.changjian.id },
     { id = items.grayrobe.id }
@@ -36763,6 +36986,8 @@ chats = [
       level_order = ["tiangang-chenfa", "max-neili"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n微微一笑，忽地站起身，右手一抖，手中拂尘顿时窜动不已，接连变幻了数种招式，分袭$N各处要害，招式煞为巧妙，令人叹为观止。"
+      emotes = "点了点头。"
+      npc_say = "招式我都已经教你了，自己下去领悟吧。"
       learned = "你学会了「朝拜天罡」。"
       improve_skills = ["whip", "tiangang-chenfa", "martial-cognize"]
     } }
@@ -36903,6 +37128,7 @@ chats = [
       level_order = ["haotian-zhang", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n眉头一皱，上下打量了$N一番，当下更不答话，衣袖轻轻一抖，猛然大喝一声，顿时双掌纷飞，掌劲朝四面八方云贯而出，气势恢弘之极。"
+      npc_say = "看懂了么？"
       learned = "你学会了「三花聚顶」。"
       improve_skills = ["strike", "haotian-zhang", "martial-cognize"]
     } }
@@ -37006,6 +37232,8 @@ chats = [
   age = 76
   shen_type = 1
   score = 500000
+  # LPC wang.c:460-463 unconcious() { die(); }
+  unconcious = "die"
 
   combat = {
     apply = {
@@ -37051,6 +37279,8 @@ chats = [
       level_order = ["quanzhen-jian", "xiantian-gong", "max-neili"]
       maxed = "你全真剑法已达如此造诣，我已没什么可教的了。"
       msg_one = "$n哈哈一笑，随手从道袍上撕下一角布条，内力吞吐间，只见那布条登时变得如同坚铁，伸手刺处，变幻无方，宛若三把长剑齐出，招式当真绝妙无比。"
+      emotes = "点了点头。"
+      npc_say = "你自己下去练吧。"
       learned = "你学会了「一气化三清」。"
       improve_skills = ["force", "xiantian-gong", "sword", "quanzhen-jian", "martial-cognize"]
     } },
@@ -37080,6 +37310,8 @@ chats = [
       level_order = ["quanzhen-jian", "xiantian-gong", "max-neili"]
       maxed = "你全真剑法已达如此造诣，我已没什么可教的了。"
       msg_one = "$n哈哈一笑，随手从道袍上撕下一角布条，内力吞吐间，只见那布条登时变得如同坚铁，伸手刺处，变幻无方，宛若三把长剑齐出，招式当真绝妙无比。"
+      emotes = "哈哈一笑。"
+      npc_say = "你自己下去揣摩吧，切记莫走进邪魔歪道！"
       learned = "你学会了「一气化三清」。"
       improve_skills = ["force", "xiantian-gong", "sword", "quanzhen-jian", "martial-cognize"]
     } },
@@ -37107,6 +37339,8 @@ chats = [
       level_order = ["xiantian-gong", "max-neili"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n微微一笑，从怀中轻轻取出了一本小册子，指着其中的一段对$N细说良久，$N一边听一边点头。"
+      emotes = "点了点头。"
+      npc_say = "招式便是如此，能否领悟就靠你自己了。"
       learned = "你学会了「五气朝元」。"
       improve_skills = ["force", "xiantian-gong", "martial-cognize"]
     } },
@@ -37134,6 +37368,8 @@ chats = [
       level_order = ["xiantian-gong", "max-neili"]
       maxed = "这招你不是已经学会了吗？"
       msg_one = "$n哈哈一笑，对$N说道：“你的先天功达此境界，实属不凡，今日为师传你这招又有何妨？”说罢$n便摆开架势，慢慢地演示招数。"
+      emotes = "点了点头。"
+      npc_say = "招式便是如此，你自己下去练吧。"
       learned = "你学会了「天地混元」。"
       improve_skills = ["force", "unarmed", "xiantian-gong", "martial-cognize"]
     } },
@@ -37161,6 +37397,8 @@ chats = [
       level_order = ["xiantian-gong", "max-neili"]
       maxed = "这招你不是已经学会了吗？"
       msg_one = "$n微微一笑，对$N说道：“难得你有如此造诣，今日师父就传你这招，可看好了！”$n随即一声清哮，全身真气急速运转，引得周围气流波动不已。左掌微微一抖，先天真气随招式而荡漾，激起千层气浪，威力之强，当可用惊天地、泣鬼神来描述，直看得$N目瞪口呆。"
+      emotes = "哈哈一笑。"
+      npc_say = "你可明白了？"
       learned = "你学会了「五阴焚灭」。"
       improve_skills = ["force", "unarmed", "xiantian-gong", "martial-cognize"]
     } },
@@ -37190,6 +37428,8 @@ chats = [
       level_order = ["xiantian-gong", "max-neili"]
       maxed = "这招你不是已经学会了吗？"
       msg_one = "$n微微点了点头，随手搭在$N的肩上，突然$N陡觉全身筋脉剧震，内息澎湃汹涌之极，犹如江河绝堤，便欲冲关破出一般，不由大惊。"
+      emotes = "点了点头。"
+      npc_say = "招式便是如此，你自己下去练吧。"
       learned = "你学会了「神威浩荡」。"
       improve_skills = ["force", "unarmed", "xiantian-gong", "martial-cognize"]
     } },
@@ -37354,6 +37594,8 @@ chats = [
       level_order = ["quanzhen-jian", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n微笑着点了点头，说道：“看好了。”说罢即抽出腰间长剑，慢慢演示起来。只见$n剑招紧密圆动，连绵不绝，内力便如细丝般从长剑剑锋透出，带出阵阵风声。直看得$N目瞪口呆。"
+      emotes = "点了点头。"
+      npc_say = "此招无非是以剑招迷惑对手，并无复杂之举。"
       learned = "你学会了「缠字诀」。"
       improve_skills = ["sword", "quanzhen-jian", "martial-cognize"]
     } },
@@ -37381,6 +37623,8 @@ chats = [
       level_order = ["quanzhen-jian", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n点了点头，喝道：“看仔细了。”话音刚落，只见$n脚下左弓右箭，深深吸入一口气，神气完足如雷霆五岳，电光火石间一剑斜斜刺出，顿时只听得“哧”的一声，$N脚下的方砖竟然应声而碎，裂成了数块。"
+      emotes = "点了点头。"
+      npc_say = "此招的精要无非是以气驾剑，达至随心所欲。"
       learned = "你学会了「定阳针」。"
       improve_skills = ["sword", "quanzhen-jian", "martial-cognize"]
     } }
@@ -37594,6 +37838,8 @@ chats = [
       level_order = ["zhongnan-zhi", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n对$N点了点头，当下更不答话，微微探出一指，斜刺而出。但见其指尖晃动不已，招式连贯，颇为精奇。"
+      emotes = "点了点头。"
+      npc_say = "这招很简单，稍加练习便成。"
       learned = "你学会了「剑指南山」。"
       improve_skills = ["finger", "zhongnan-zhi", "martial-cognize"]
     } },
@@ -37621,6 +37867,8 @@ chats = [
       level_order = ["qixing-jian", "force"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n微微点了点头，在$N耳边轻声说了些话，一边说还一边抽出长剑比划着剑招。过得良久，$N方才抬起头，似乎有了什么新的领悟。"
+      emotes = "点了点头。"
+      npc_say = "你自己下去练习吧。"
       learned = "你学会了「群星璀璨」。"
       improve_skills = ["sword", "qixing-jian", "martial-cognize"]
     } },
@@ -37648,6 +37896,8 @@ chats = [
       level_order = ["quanzhen-jian", "max-neili"]
       maxed = "这招我不是已经教会你了吗？"
       msg_one = "$n点了点头，喝道：“看仔细了。”话音刚落，只见$n将全真剑法和掌法、拳脚功夫连环使出，只看得$N目不暇接，感叹不已。"
+      emotes = "点了点头。"
+      npc_say = "你自己下去练习吧。"
       learned = "你学会了「三连环」绝技。"
       improve_skills = ["sword", "quanzhen-jian", "martial-cognize"]
     } }
@@ -37947,6 +38197,8 @@ chats = [
       level_order = ["kongming-quan", "max-neili"]
       maxed = "还问这个干嘛？不如来陪我玩玩。"
       msg_one = "$n抓了抓头，满不情愿的嘀咕了两句，这才说道：“小子，我把口诀说给你听，然后你就自己下去练，别再来烦我了。”说完便一把将$N楸到身边，在$N耳旁唧唧咕咕说了半天。"
+      emotes = "磨了磨牙。"
+      npc_say = "好了，好了，你快走吧。"
       learned = "你学会了「空明若玄」。"
       improve_skills = ["unarmed", "kongming-quan", "martial-cognize"]
     } },
@@ -37974,6 +38226,8 @@ chats = [
       level_order = ["kongming-quan", "max-neili"]
       maxed = "快滚，快滚。"
       msg_one = "$n双目一瞪，对$N说道：“你怎么这么烦，没看见我正在玩吗？”接着$n摇了摇头，又道：“真是后悔当初收了你，看好了！”说话间右手一陡，轻飘飘挥出一拳，拳劲虚实难测，周围登时被激得尘土飞扬。"
+      emotes = "很生气地撅了撅嘴。"
+      npc_say = "快走，快走，以后别再来烦我了。"
       learned = "你学会了「空空如也」。"
       improve_skills = ["unarmed", "kongming-quan", "martial-cognize"]
     } }
@@ -38025,7 +38279,9 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["perform unarmed.ruo and unarmed.kong", "perform parry.suo and unarmed.kong", "perform unarmed.kong twice", "perform dodge.guiyuan", "recover", "powerup"]
   carry = [
-    { id = items.cloth.id }
+    { id = items.cloth.id },
+    # LPC zhou.c:117-124：clonep() 时若九阴上册无人持有，自动 move 到周伯通身上。
+    { id = clone_lib.items.zhenjing1.id singleton = true }
   ]
 
   teach = {
@@ -38090,7 +38346,12 @@ chats = [
   }
 
   engage = {
-    fight = { accept = true }
+    # LPC zhou.c:264-304 accept_fight：四道门 + competition_with（duel 竞争）。
+    fight = {
+      accept = true
+      handler = "Kantele.NPC.ZhouBotong"
+      competition = true
+    }
   }
   prepared = {
     unarmed = "kongming-quan"
@@ -49860,6 +50121,13 @@ chats = [
     finger = "sun-finger"
   }
 
+  # LPC ben.h：被 hit/kill 时喊枯荣 start_fight（枯荣在场才触发）；
+  # 被 fight 时拒绝并说「善哉！善哉！施主何出此言？」。
+  engage = {
+    fight = { accept = false msg = "善哉！善哉！施主何出此言？" }
+    hit = { accept = true start_fight_via = { npc = "kurong" say = "枯荣大师！这{rude}打上门来了！" } }
+    kill = { accept = true start_fight_via = { npc = "kurong" say = "枯荣大师！这{rude}妄图行凶，强抢剑谱！" } }
+  }
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tianlongsi/benguan.c
@@ -49916,6 +50184,13 @@ chats = [
     finger = "sun-finger"
   }
 
+  # LPC ben.h：被 hit/kill 时喊枯荣 start_fight（枯荣在场才触发）；
+  # 被 fight 时拒绝并说「善哉！善哉！施主何出此言？」。
+  engage = {
+    fight = { accept = false msg = "善哉！善哉！施主何出此言？" }
+    hit = { accept = true start_fight_via = { npc = "kurong" say = "枯荣大师！这{rude}打上门来了！" } }
+    kill = { accept = true start_fight_via = { npc = "kurong" say = "枯荣大师！这{rude}妄图行凶，强抢剑谱！" } }
+  }
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tianlongsi/benxiang.c
@@ -49972,6 +50247,13 @@ chats = [
     finger = "sun-finger"
   }
 
+  # LPC ben.h：被 hit/kill 时喊枯荣 start_fight（枯荣在场才触发）；
+  # 被 fight 时拒绝并说「善哉！善哉！施主何出此言？」。
+  engage = {
+    fight = { accept = false msg = "善哉！善哉！施主何出此言？" }
+    hit = { accept = true start_fight_via = { npc = "kurong" say = "枯荣大师！这{rude}打上门来了！" } }
+    kill = { accept = true start_fight_via = { npc = "kurong" say = "枯荣大师！这{rude}妄图行凶，强抢剑谱！" } }
+  }
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tianlongsi/benyin.c
@@ -50028,6 +50310,13 @@ chats = [
     finger = "sun-finger"
   }
 
+  # LPC ben.h：被 hit/kill 时喊枯荣 start_fight（枯荣在场才触发）；
+  # 被 fight 时拒绝并说「善哉！善哉！施主何出此言？」。
+  engage = {
+    fight = { accept = false msg = "善哉！善哉！施主何出此言？" }
+    hit = { accept = true start_fight_via = { npc = "kurong" say = "枯荣大师！这{rude}打上门来了！" } }
+    kill = { accept = true start_fight_via = { npc = "kurong" say = "枯荣大师！这{rude}妄图行凶，强抢剑谱！" } }
+  }
     }
 
 # LPC: C:/files/git/mud/kungfu/class/tianlongsi/kurong.c
@@ -50043,6 +50332,18 @@ chats = [
       buddhism = { max = 260 gongxian = 0 }
     }
     gongxian = 0
+    # LPC kurong.c::recognize_apprentice：低声望非阻断劝善 → 文盲/不会该技能 →
+    # 只教佛学两门 → 首次授艺置 mark/枯荣 并说一句。
+    recognize = {
+      shen_warn_below = -5000
+      shen_warn_msg = "你虽魔性太重，但是佛门广大，老衲奉劝施主以后还是多多向善。"
+      literate_deny = "抱歉，想学文化请去找教书先生。"
+      unknown_skill_deny = "嘿嘿，老僧不会，你另请高明吧。"
+      allowed_skills = ["lamaism", "buddhism"]
+      wrong_skill_deny = "做人不要一味凶猛好杀，尽学一些杀伤人命的武技。"
+      first_meet_mark = "mark/枯荣"
+      first_meet_say = "枯荣大师点了点头，说道：好，我就和你谈谈一些佛法方面的体会。"
+    }
     no_teach = {
       literate = "抱歉，想学文化请去找教书先生。"
       force = "做人不要一味凶猛好杀，尽学一些杀伤人命的武技。"
@@ -50124,8 +50425,43 @@ chats = [
 
   engage = {
     fight = { accept = false msg = "我没有兴趣陪你打架。" }
-    hit = { accept = true }
+    hit = { accept = true msg = "你要找死么？" }
     kill = { accept = true msg = "来的好！咱们就较量一番！" }
+    start_fight = {
+      types = ["hit", "kill"]
+      names = ["ben yin", "ben can", "ben chen", "ben guan", "ben xiang"]
+      chat_fighting = "哈哈！{name}你这{rude}也来添乱？"
+      chat_start = "哼！好你个{name}，既然要挑我们天龙寺的百年威名，那就来吧！"
+      ally_say = "，大家一起把这贼子杀了！"
+      self_say = "也罢，就由老僧我来超度你吧！"
+      refuse_say = "那就打吧。"
+      close_exit = {
+        room = "banruotai"
+        room_dir = "south"
+        vision = "$N劈空一掌，登时将大门闭上。"
+        room_vision = "忽然“砰”的一下般若台的大门闭上了。"
+      }
+      spawn = {
+        npc = "tianlongsi:jiumozhi"
+        chance = 2
+        say = "竟然敢坏法王的好事！"
+      }
+    }
+  }
+  death = {
+    item = "clone_lib:liumai_shenjian"
+    chance = 15
+    rumor = "听说某人闯入天龙寺，力战众僧，夺走六脉神剑谱。"
+    chat = "天哪！想不到我枯荣饱遭凌辱，天龙威名尽丧我手！"
+    open_exit = {
+      self_dir = "north"
+      self_target = "banruotai"
+      room = "banruotai"
+      room_dir = "south"
+      room_target = "munitang"
+      vision = "大门“吱呀吱呀”的打开了。"
+      room_vision = "忽然般若台的大门“吱呀吱呀”的打开了。"
+    }
   }
   prepared = {
     finger = "sun-finger"
@@ -50162,6 +50498,13 @@ chats = [
 
   chat_chance_combat = 120
   chat_msg_combat = ["recover", "powerup"]
+
+  # LPC jiumozhi.c:176-212 accept_object()：六脉神剑谱计数授火焰刀；
+  # 非剑谱拒收「你给我这个干啥？」。
+  accept = [
+    { kind = "jiumozhi_book" id = "clone_lib:liumai_shenjian" },
+    { kind = "any" accept = false fail_msg = ["你给我这个干啥？"] }
+  ]
 
   inquiries = [
     { key = "焚身" value = {
@@ -50246,6 +50589,8 @@ chats = [
     cuff = "yujiamu-quan"
     strike = "huoyan-dao"
   }
+
+  money = { coin = 50 }
 
     }
 
@@ -50489,6 +50834,8 @@ chats = [
   coagents = [
     { id = "qiu qianren" startroom = "tiezhang:wztang" }
   ]
+
+  money = { silver = 200 }
 
   prepared = {
     cuff = "tiexian-quan"
@@ -50932,6 +51279,8 @@ chats = [
     { id = items.cloth.id }
   ]
 
+  money = { silver = 50 }
+
   prepared = {
     strike = "tie-zhang"
   }
@@ -51168,9 +51517,10 @@ chats = [
     { id = items.gangzhang.id }
   ]
 
+  money = { silver = 100 }
 
   engage = {
-    fight = { accept = false msg = "大侠怕是活腻了，来来来，让爷爷教训教训你！啊哟，糟糕，糟糕，这会儿当真不凑巧！你等一会，我肚子痛，要出恭！" }
+    fight = { accept = false msg = "{respect}怕是活腻了，来来来，让爷爷教训教训你！{nl}啊哟，糟糕，糟糕，这会儿当真不凑巧！你等一会，我肚子痛，要出恭！" }
   }
   prepared = {
     strike = "tongbi-zhang"
@@ -53468,6 +53818,7 @@ chats = [
     shen_ladder = [
       { max = 0 deny = "我教弟子贵在随心所欲，不收伪君子。" }
     ]
+    recruit_title = "五毒教教众"
     accept_msg = ""
   }
 
@@ -53544,12 +53895,19 @@ chats = [
     } },
     { key = "中篇" value = "毒经中篇在齐长老手中，你去问他要吧。" },
     { key = "千蛛万毒手" value = {
-      # LPC ask_skill6：can_learn/qianzhu-wandushou 标记门 -> combat_exp<1000000
-      # -> score<100000（LPC 读玩家 score，读档 GAP §5）-> shen>-200000；
-      # 成功仅设 can_learn 标记（非 perform、非物品授予），无现成 handler 可表达
-      # 「问询成功即写 can_learn 标记」——登记 §5 GAP，不落误导性 give_item 配置。
-      kind = "unimplemented_gap"
-      note = "ask_skill6 千蛛万毒手 can_learn 标记 + score 读档门，见五毒教移植计划 §5"
+      # LPC hetieshou.c:753-786 ask_skill6：标记门 -> exp<1m -> score<100k -> shen>-200k；
+      # 成功写 can_learn 标记 + improve martial-cognize。
+      kind = "learn_mark"
+      mark = "can_learn/qianzhu-wandushou"
+      min_exp = 1000000
+      min_exp_deny = "你现在经验太浅，何必来这凑热闹？"
+      min_score = 100000
+      score_deny = "你的江湖阅历还不够，以后再来找我吧。"
+      max_shen = -200000
+      max_shen_deny = "哼！你这样心慈手软能干成什么事？你不学也罢！"
+      already = "我不是已经告诉过你了吗？"
+      learned = "你得到了学习「千蛛万毒手」的机会。"
+      improve_skills = ["martial-cognize"]
     } },
     { key = "含沙射影" value = {
       # LPC ask_she：is_good -> 家族 -> master_id -> shen>-10000 -> hansha-sheying<50。
@@ -53769,10 +54127,11 @@ chats = [
 
   # LPC hetieshou.c attempt_apprentice：wudu.h permit_recruit 四门 -> shen>-1000
   # -> shen>-50000 -> combat_exp<350000 -> wudu-xinfa>=120 -> wudu-qishu>=120；
-  # 成功 title「五毒教长老」（LPC ob->set；收徒 title GAP 已登记 §5）。
+  # 成功 title「五毒教长老」（LPC ob->set，GAP #981）。
   apprentice = {
     family = "五毒教"
     gate_order = "lpc_wudu"
+    recruit_title = "五毒教长老"
     permit_recruit = true
     reject_master_name = "何铁手"
     reject_master_name_deny = "既然你已经跟随了那个贱人，却又来找我作甚？"
@@ -53802,11 +54161,10 @@ chats = [
     add_actions = ["show"]
   }
 
-  # LPC hetieshou.c accept_object：base_name 属金蜈钩/软红蛛索才收回（destruct(ob)），
-  # 否则「你给我这种东西干什么？」。ex accept 仅支持 kind=any 收任意物（武器收回
-  # 的 base_name 校验/destruct 属 §5 GAP，见移植计划 §2.6）。
+  # LPC hetieshou.c:643-662 accept_object：base_name 属金蜈钩/软红蛛索才收回（destruct），
+  # 否则「你给我这种东西干什么？」（GAP #979）。
   accept = [
-    { kind = "any" accept = true msg = ["你给我这种东西干什么？", "很好，很好！"] }
+    { kind = "wudu_weapon" }
   ]
   prepared = {
     claw = "wusheng-zhao"
@@ -53899,6 +54257,7 @@ chats = [
     shen_ladder = [
       { max = -1000 deny = "我教弟子贵在随心所欲，不收伪君子" }
     ]
+    recruit_title = "五毒教教众"
     accept_msg = ""
   }
 
@@ -53966,7 +54325,7 @@ chats = [
 
   # LPC panxiuda.c attempt_apprentice：wudu.h permit_recruit 四门 -> shen>-5000
   # -> wudu-xinfa>=40 -> wudu-qishu>=30；success smile + 「不错，不错。」。
-  # （LPC 不设玩家 title；收徒 title GAP 已登记 §5。smile emote 通道 GAP §5。）
+  # LPC panxiuda.c 的 attempt_apprentice 不设玩家 title；此处仅保留原有收徒门。
   apprentice = {
     family = "五毒教"
     gate_order = "lpc_wudu"
@@ -54081,8 +54440,45 @@ chats = [
 
 
   accept = [
-    { kind = "any" accept = true msg = ["本来我该谢你点什么的，可手头实在拿不出东西来。", "本长老不能白收你的东西，这是一瓶金蛇毒液，送给你吧。", "齐云敖见是龙涎香，大喜道：这…这…就是龙涎香吗？真是太好了。", "{npc}拿出金蛇毒液\(jinshe duye\)给{name}。", "sigh"] fail_msg = ["你没有这件东西。", "齐云敖摇头道：这些破烂东西给我有什么用？"] }
+    { kind = "wudu_jinshe" }
   ]
+
+  # LPC qiyunao.c:94 set("jinshe_count", 1) + reset() 恢复（#985）。
+  reset_interval = 900
+  reset_inquiry_state = {
+    jinshe_count = 1
+  }
+
+  # LPC qiyunao.c:119-156 attempt_apprentice：shen 两级 → exp → 双技能 → nod/say → title。
+  apprentice = {
+    family = "五毒教"
+    gate_order = "lpc_wudu"
+    recruit_title = "五毒教护法"
+    recruit_emote = "点了点头。"
+    permit_recruit = true
+    reject_master_name = "何铁手"
+    reject_master_name_deny = "既然你已经跟随了那个贱人，却又来找我作甚？"
+    betray_sect_deny = "你既然已经离教，就别再回来！"
+    betray_times_deny = "判师之徒，哼！小心我把你千刀万剐！"
+    other_family_deny = "你不是已经有了师傅么，还来干什么？做卧底么？"
+    shen_ladder = [
+      { max = -1000 deny = "我越看你越象六扇门派来的卧底。" },
+      { max = -15000 deny = "你心慈手软，我是不会收你的！" }
+    ]
+    min_exp = 150000
+    min_exp_deny = "你还是先去增长点经验吧。"
+    min_skills = {
+      wudu_xinfa = 80
+      wudu_qishu = 80
+    }
+    recruit_skill_order = ["wudu-xinfa", "wudu-qishu"]
+    min_skills_deny = {
+      wudu_xinfa = "你的五毒心法还学的不够啊。"
+      wudu_qishu = "我五毒教弟子以毒杀人，修习毒技是首要的。\n你是否还应该多多钻研本门的绝学？"
+    }
+    accept_msg = "不错，不错。"
+  }
+
   prepared = {
     claw = "wusheng-zhao"
     strike = "tianchan-zhang"

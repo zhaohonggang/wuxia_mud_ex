@@ -7,6 +7,7 @@ defmodule Kantele.World.Loader do
   alias Kalevala.World.Item
   alias Kalevala.World.Room.Feature
   alias Kantele.Character.Stats
+  alias Kantele.Economy.Money
   alias Kantele.World.LoaderError
   alias Kantele.World.Room
   alias Kantele.World.Zone
@@ -627,6 +628,9 @@ defmodule Kantele.World.Loader do
         # 交互提示用的关键词快照：只存键名，房间侧经 Meta.trim 也能拿到
         ask_topics: Map.keys(inquiries || %{}) |> Enum.sort(),
         inquiry_state: parse_inquiry_state(Map.get(character_data, :inquiry_state)),
+        # #967 LPC `reset()`：显式配置的 NPC 定时恢复库存；缺省 nil/空 map 零影响。
+        reset_interval: numeric_or_nil(Map.get(character_data, :reset_interval)),
+        reset_inquiry_state: parse_inquiry_state(Map.get(character_data, :reset_inquiry_state)),
         aliases: parse_aliases(Map.get(character_data, :aliases)),
         teach: parse_teach(Map.get(character_data, :teach)),
         apprentice: parse_apprentice(Map.get(character_data, :apprentice)),
@@ -654,6 +658,12 @@ defmodule Kantele.World.Loader do
         # （白无常 ask 还阳、地藏王 ask 转世 等都会静默失败）。
         ask_handler: Map.get(character_data, :ask_handler),
         power: Map.get(character_data, :power) || 0,
+        # LPC `add_money("silver"/"gold"/"coin", N)`：顶层 UCL
+        # `money = { silver = N }` 等。meta.money 保留面额枚数，meta.coins
+        # 落总铜钱值（runtime 被 beg/shop/bank 等消费）。
+        # #919 既有 `money = { coin = 50 }` 仍原样解析，零回归。
+        money: parse_money_map(Map.get(character_data, :money)),
+        coins: money_value(Map.get(character_data, :money)),
         drop_a: parse_item_ref(Map.get(character_data, :drop_a)),
         drop_b: parse_item_ref(Map.get(character_data, :drop_b)),
         drop_c: parse_item_ref(Map.get(character_data, :drop_c)),
@@ -669,7 +679,10 @@ defmodule Kantele.World.Loader do
         # ultra 大宗师配置（评价类别 / 技能表 / 逐字文案），由 AskHandler 消费。
         ultra: parse_ultra(Map.get(character_data, :ultra)),
         # LPC `startroom`：NPC 的初始/固定房间（如刘正风的 /d/hengyang/furongfeng）。
-        startroom: string_or_nil(Map.get(character_data, :startroom))
+        startroom: string_or_nil(Map.get(character_data, :startroom)),
+        # #913：LPC 自定义 `die(object killer)`（kurong.c）——掉落/文案/开门。
+        death: parse_death(Map.get(character_data, :death)),
+        unconcious: string_or_nil(Map.get(character_data, :unconcious))
       }
     }
 
@@ -869,18 +882,21 @@ defmodule Kantele.World.Loader do
 
   defp resolve_goods(goods, zone, zones) when is_list(goods) do
     Enum.map(goods, fn
-      ref when is_binary(ref) -> deref_item_ref(ref, zone, zones)
+      ref when is_binary(ref) ->
+        deref_item_ref(ref, zone, zones)
+
       # #893 singleton carry 项：id 与 fallback 引用都要解（fallback 可能 nil）。
       # 注意 UCL 裸 true 加载为字符串 "true"（既有坑），用 in [true, "true"] 判定。
       %{id: ref} = entry when is_binary(ref) ->
         %{
           id: deref_item_ref(ref, zone, zones),
           singleton: Map.get(entry, :singleton) in [true, "true"],
-          fallback: case Map.get(entry, :fallback) do
-            nil -> nil
-            fb when is_binary(fb) -> deref_item_ref(fb, zone, zones)
-            _ -> nil
-          end
+          fallback:
+            case Map.get(entry, :fallback) do
+              nil -> nil
+              fb when is_binary(fb) -> deref_item_ref(fb, zone, zones)
+              _ -> nil
+            end
         }
 
       id ->
@@ -1176,6 +1192,12 @@ defmodule Kantele.World.Loader do
     Enum.into(denies, %{}, fn {skill, text} -> {to_string(skill), text} end)
   end
 
+  # #949 lpc_say 的 emote 子表（target/others）在 UCL 里是裸标识符 atom，
+  # handler 按字符串键读取，装载时统一字符串化。
+  defp normalize_inquiry_field("emote", emote) when is_map(emote) do
+    Enum.into(emote, %{}, fn {key, text} -> {to_string(key), text} end)
+  end
+
   defp normalize_inquiry_field(_key, val), do: val
 
   # 欢迎台词池：UCL greetings = [ { line = "..." } ]，归一为字符串列表
@@ -1232,11 +1254,14 @@ defmodule Kantele.World.Loader do
            "reborn",
            "suoyangdan",
            "hunter",
+           "wudu_jinshe",
+           "wudu_weapon",
            "shaolin_promotion",
            "ultra",
            "kunlun_liangji",
            "xiakedao_rent",
-           "zhenyuan_wangweiyang"
+           "zhenyuan_wangweiyang",
+           "jiumozhi_book"
          ] do
         %{
           kind: kind,
@@ -1422,11 +1447,17 @@ defmodule Kantele.World.Loader do
                 # 动态 accept_fight 处理器（ultra 大宗师按 ask 次数/状态放拒）；
                 # 由 Kantele.Npc.EngageRule.decide/4 按 NPC 与攻击者实时判定。
                 handler: string_or_nil(Map.get(rule, :handler)),
+                # #968 周伯通 accept_fight：competition=true 时以 duel 开战，
+                # 双方写 competitor，NPC 倒下触发 lost 奖励链。
+                competition: to_bool(Map.get(rule, :competition, false)),
                 master_generation: numeric_or_nil(Map.get(rule, :master_generation)),
                 award_item: string_or_nil(Map.get(rule, :award_item)),
                 msg: string_or_nil(Map.get(rule, :msg)),
                 win_msg: string_or_nil(Map.get(rule, :win_msg)),
                 lose_msg: string_or_nil(Map.get(rule, :lose_msg)),
+                # #917 LPC ben.h：本寺僧人被 hit/kill 时把开战委托给在场的枯荣
+                # （`kr->start_fight(ob)`），并先喊一句带 {rude} 的话。
+                start_fight_via: parse_start_fight_via(Map.get(rule, :start_fight_via)),
                 retaliate: to_bool(Map.get(rule, :retaliate, false)),
                 spawn:
                   case Map.get(rule, :spawn) do
@@ -1443,12 +1474,128 @@ defmodule Kantele.World.Loader do
       end)
 
     case parsed do
-      %{} = p when map_size(p) > 0 -> p
-      _ -> nil
+      %{} = p when map_size(p) > 0 ->
+        # #913：start_fight 是 engage 顶层的独立配置（LPC kurong.c::start_fight），
+        # 不挂在 fight/hit/kill 某一条规则下 —— 因为 accept_hit/accept_kill 都会
+        # 调用同一个 start_fight。types 限定它在哪些开战类型上生效。
+        case Map.get(engage, :start_fight) do
+          sf when is_map(sf) -> Map.put(p, :start_fight, parse_start_fight(sf))
+          _ -> p
+        end
+
+      _ ->
+        nil
     end
   end
 
   defp parse_engage(_), do: nil
+
+  # LPC kurong.c::start_fight 配置（#913）：
+  #   start_fight = {
+  #     types = ["hit", "kill"]
+  #     names = ["ben yin", ...]        # present() 找同房间助战僧人
+  #     chat_fighting = "..."           # is_fighting() 为真时的 chat
+  #     chat_start = "..."              # 否则的 chat
+  #     ally_say = "..."                # 找到帮手时的 say 后缀
+  #     self_say = "..."                # 没有帮手时的 say
+  #     refuse_say = "..."              # 不在 startroom / 已在杀你时的 say
+  #     close_exit = { room, room_dir, vision, room_vision }
+  #     spawn = { npc, chance, say }    # random(chance)==1 时动态刷 NPC
+  #   }
+  defp parse_start_fight(sf) when is_map(sf) do
+    %{
+      types: parse_string_list(Map.get(sf, :types), ["hit", "kill"]),
+      names: parse_string_list(Map.get(sf, :names), []),
+      chat_fighting: string_or_nil(Map.get(sf, :chat_fighting)),
+      chat_start: string_or_nil(Map.get(sf, :chat_start)),
+      ally_say: string_or_nil(Map.get(sf, :ally_say)),
+      self_say: string_or_nil(Map.get(sf, :self_say)),
+      refuse_say: string_or_nil(Map.get(sf, :refuse_say)),
+      close_exit: parse_close_exit(Map.get(sf, :close_exit)),
+      spawn: parse_start_fight_spawn(Map.get(sf, :spawn))
+    }
+  end
+
+  defp parse_start_fight(_), do: nil
+
+  defp parse_string_list(list, default) when is_list(list), do: Enum.map(list, &to_string/1)
+  defp parse_string_list(single, _default) when is_binary(single), do: [single]
+  defp parse_string_list(_other, default), do: default
+
+  defp parse_close_exit(cfg) when is_map(cfg) do
+    %{
+      room: string_or_nil(Map.get(cfg, :room)),
+      room_dir: string_or_nil(Map.get(cfg, :room_dir)),
+      vision: string_or_nil(Map.get(cfg, :vision)),
+      room_vision: string_or_nil(Map.get(cfg, :room_vision))
+    }
+  end
+
+  defp parse_close_exit(_), do: nil
+
+  defp parse_start_fight_spawn(cfg) when is_map(cfg) do
+    %{
+      npc: string_or_nil(Map.get(cfg, :npc)),
+      chance: numeric_or_nil(Map.get(cfg, :chance)) || 1,
+      say: string_or_nil(Map.get(cfg, :say))
+    }
+  end
+
+  defp parse_start_fight_spawn(_), do: nil
+
+  # #917 `start_fight_via = { npc = "kurong" say = "..." }`：把开战委托给在场
+  # 的另一 NPC（枯荣），先替本 NPC 喊一句（{rude} 由房间侧按攻击者替换）。
+  defp parse_start_fight_via(cfg) when is_map(cfg) do
+    npc = string_or_nil(Map.get(cfg, :npc))
+
+    if is_binary(npc) do
+      %{npc: npc, say: string_or_nil(Map.get(cfg, :say))}
+    else
+      nil
+    end
+  end
+
+  defp parse_start_fight_via(_), do: nil
+
+  # LPC 自定义 `die()`（#913 kurong.c::die）：
+  #   death = {
+  #     item = "clone_lib:liumai_shenjian"   # 掉落的物品定义 id
+  #     chance = 15                          # random(chance)==1 才掉
+  #     rumor = "..."                        # 掉落时 rumor 频道文案
+  #     chat = "..."                         # 不掉落时的 chat
+  #     open_exit = { self_dir, self_target, room, room_dir, room_target,
+  #                   vision, room_vision }
+  #   }
+  defp parse_death(nil), do: nil
+
+  defp parse_death(cfg) when is_map(cfg) do
+    open_exit =
+      case Map.get(cfg, :open_exit) do
+        oe when is_map(oe) ->
+          %{
+            self_dir: string_or_nil(Map.get(oe, :self_dir)),
+            self_target: string_or_nil(Map.get(oe, :self_target)),
+            room: string_or_nil(Map.get(oe, :room)),
+            room_dir: string_or_nil(Map.get(oe, :room_dir)),
+            room_target: string_or_nil(Map.get(oe, :room_target)),
+            vision: string_or_nil(Map.get(oe, :vision)),
+            room_vision: string_or_nil(Map.get(oe, :room_vision))
+          }
+
+        _ ->
+          nil
+      end
+
+    %{
+      item: string_or_nil(Map.get(cfg, :item)),
+      chance: numeric_or_nil(Map.get(cfg, :chance)) || 1,
+      rumor: string_or_nil(Map.get(cfg, :rumor)),
+      chat: string_or_nil(Map.get(cfg, :chat)),
+      open_exit: open_exit
+    }
+  end
+
+  defp parse_death(_), do: nil
 
   # accept 转布尔：true/false（含字符串形式）之外一律按缺省放行（nil = 无规则）
   defp parse_engage_accept(true), do: true
@@ -1465,6 +1612,30 @@ defmodule Kantele.World.Loader do
   defp numeric_or_nil(v) when is_integer(v), do: v
   defp numeric_or_nil(v) when is_binary(v), do: String.to_integer(v)
   defp numeric_or_nil(_), do: nil
+
+  # #929 LPC `add_money("silver"/"gold"/"coin", N)`：UCL 用
+  # `money = { silver = N gold = N coin = N }` 保留面额枚数；
+  # Money.normalize 补齐三键，total_value 折算扁平铜钱供 runtime 消费。
+  defp parse_money_map(nil), do: nil
+
+  defp parse_money_map(money) when is_map(money) do
+    Money.normalize(%{
+      "gold" => numeric_or_nil(Map.get(money, :gold)) || 0,
+      "silver" => numeric_or_nil(Map.get(money, :silver)) || 0,
+      "coin" => numeric_or_nil(Map.get(money, :coin)) || 0
+    })
+  end
+
+  defp parse_money_map(_), do: nil
+
+  defp money_value(money) when is_map(money) do
+    case parse_money_map(money) do
+      nil -> nil
+      money_map -> Money.total_value(money_map)
+    end
+  end
+
+  defp money_value(_), do: nil
 
   defp string_or_nil(v) when is_binary(v), do: v
   defp string_or_nil(v) when is_atom(v) and not is_nil(v), do: to_string(v)
@@ -1606,9 +1777,36 @@ defmodule Kantele.World.Loader do
       wrong_skill_deny: Map.get(recognize, :wrong_skill_deny),
       min_skill_deny: Map.get(recognize, :min_skill_deny),
       maxed_deny: Map.get(recognize, :maxed_deny),
-      maxed_denies: normalize_skill_denies(Map.get(recognize, :maxed_denies))
+      maxed_denies: normalize_skill_denies(Map.get(recognize, :maxed_denies)),
+      # #916 枯荣 kurong.c::recognize_apprentice：低声望非阻断劝善 + 首会台词/标记 +
+      # 文盲/不会该技能 两道专属拒绝语。未配置的师父（石清/空见/无名）零变化。
+      shen_warn_below: int_value(Map.get(recognize, :shen_warn_below)),
+      shen_warn_msg: Map.get(recognize, :shen_warn_msg),
+      literate_deny: Map.get(recognize, :literate_deny),
+      unknown_skill_deny: Map.get(recognize, :unknown_skill_deny),
+      first_meet_mark: Map.get(recognize, :first_meet_mark),
+      first_meet_say: Map.get(recognize, :first_meet_say),
+      # #925 顾炎武 gu.c::recognize_apprentice：按 literate 分级收学费，
+      # 先删 temp/mark/顾，付款成功再写回。未配置的师父零变化。
+      tuition_skill: class_value(Map.get(recognize, :tuition_skill)),
+      tuition_mark: class_value(Map.get(recognize, :tuition_mark)),
+      tuition_tiers: parse_tuition_tiers(Map.get(recognize, :tuition_tiers))
     }
   end
+
+  defp parse_recognize(_), do: nil
+
+  # UCL: tuition_tiers = [ { above = 29 cost = 100 } ... ]，按 above 升序。
+  defp parse_tuition_tiers(tiers) when is_list(tiers) do
+    tiers
+    |> Enum.map(fn tier when is_map(tier) ->
+      {int_value(Map.get(tier, :above)), int_value(Map.get(tier, :cost))}
+    end)
+    |> Enum.reject(fn {above, cost} -> is_nil(above) or is_nil(cost) end)
+    |> Enum.sort_by(fn {above, _cost} -> above end)
+  end
+
+  defp parse_tuition_tiers(_), do: []
 
   # 逐技能拒绝文案：键与 normalize_min_skills 同形（下划线→横线）。
   defp normalize_skill_denies(denies) when is_map(denies) do
@@ -1618,8 +1816,6 @@ defmodule Kantele.World.Loader do
   end
 
   defp normalize_skill_denies(_), do: %{}
-
-  defp parse_recognize(_), do: nil
 
   # #879 条件 no_teach 解锁：mark 键（can_learn/<family>/<skill>）与 exp 阈值归一。
   # min_exp 缺省 0（仅看 mark）；learned/locked 为师父台词，缺省 nil（teachable? 回退通用文案）。
@@ -1960,6 +2156,9 @@ defmodule Kantele.World.Loader do
       xinfa_deny: Map.get(apprentice, :xinfa_deny),
       exp_deny: Map.get(apprentice, :exp_deny),
       taoism_deny: Map.get(apprentice, :taoism_deny),
+      # #978 丘处机 sword_deny：LPC 剑法技能门独立文案；此前 loader 未透传，
+      # 引擎靠 quanzhen_recruit_gate 的同文默认值兜底。
+      sword_deny: Map.get(apprentice, :sword_deny),
       # 俞岱岩 yan.c：先判 wudang-xinfa>=30 的独立文案（提示「太极神功」）。
       pre_xinfa_deny: Map.get(apprentice, :pre_xinfa_deny)
     }
@@ -2022,6 +2221,12 @@ defmodule Kantele.World.Loader do
       max_shen_deny: Map.get(apprentice, :max_shen_deny),
       gender_deny: Map.get(apprentice, :gender_deny),
       min_skills_deny: min_skills_deny,
+      # GAP #981 五毒教 attempt_apprentice `ob->set("title", ...)`：
+      # 收徒成功后由 FamilyEvent.accept 写入玩家 meta.title。
+      recruit_title: Map.get(apprentice, :recruit_title),
+      # GAP #980 收徒成功 `command("nod"/"smile"/...)`：中文动作文案，
+      # FamilyEvent.accept 在房间广播。
+      recruit_emote: Map.get(apprentice, :recruit_emote),
       min_exp_deny: Map.get(apprentice, :min_exp_deny),
       # #1006 古墓杨过 min_max_neili 门：LPC yang.c `query("max_neili") < 2000`
       # 的逐字拒绝文案。此前 sect_master 读该键但 loader 未透传，缺省回退通用文案。
@@ -2053,6 +2258,17 @@ defmodule Kantele.World.Loader do
       pending_recruit_no_arg: Map.get(apprentice, :pending_recruit_no_arg)
     }
 
+    # #964 欧阳克 attempt_apprentice 成功后的收尾：
+    #   if (! ob->query("special/shenshe")) { say; whisper; set; }
+    # 仅在配置了 post_recruit_* 的师父启用，老门派零影响。
+    post_recruit_fields = %{
+      post_recruit_say: Map.get(apprentice, :post_recruit_say),
+      post_recruit_whisper: Map.get(apprentice, :post_recruit_whisper),
+      post_recruit_env_key: class_value(Map.get(apprentice, :post_recruit_env_key)),
+      post_recruit_env_value: Map.get(apprentice, :post_recruit_env_value) || 1,
+      post_recruit_if_missing: class_value(Map.get(apprentice, :post_recruit_if_missing))
+    }
+
     Map.merge(
       base,
       Map.merge(
@@ -2065,7 +2281,13 @@ defmodule Kantele.World.Loader do
               taohua_fields,
               Map.merge(
                 dialogue_fields,
-                Map.merge(pending_recruit_fields, Map.merge(apprentice_fields, wudang_fields))
+                Map.merge(
+                  pending_recruit_fields,
+                  Map.merge(
+                    post_recruit_fields,
+                    Map.merge(apprentice_fields, wudang_fields)
+                  )
+                )
               )
             )
           )

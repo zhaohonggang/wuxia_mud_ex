@@ -70,6 +70,7 @@ defmodule Kantele.World.InquiryHandlers.CounterPerform do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Family
+  alias Kantele.Character.LearnGate
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Stats
   alias Kantele.World.NpcActions.Helpers
@@ -237,7 +238,7 @@ defmodule Kantele.World.InquiryHandlers.CounterPerform do
 
       if times > 0 do
         Enum.reduce(1..times, acc, fn _i, s ->
-          {s, _ok?} = Stats.improve_skill(s, skill)
+          {s, _ok?} = LearnGate.improve_skill(s, skill)
           s
         end)
       else

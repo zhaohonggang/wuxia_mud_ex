@@ -58,6 +58,24 @@ defmodule Kantele.Character.LearnGateTest do
       refute LearnGate.can_improve?(stats_21, "sword")
     end
 
+    test "#973 can_improve_skill?：武功查经验，知识类放行" do
+      stats = Stats.new() |> Map.put(:combat_exp, 1_000) |> Map.put(:skills, %{"sword" => 21})
+
+      refute LearnGate.can_improve_skill?(stats, "sword")
+      assert LearnGate.can_improve_skill?(stats, "martial-cognize")
+      assert LearnGate.can_improve_skill?(stats, "taoism")
+    end
+
+    test "#973 improve_skill/2：经验门未过不涨级，知识类照涨" do
+      stats = Stats.new() |> Map.put(:combat_exp, 1_000) |> Map.put(:skills, %{"sword" => 21})
+
+      {same, false} = LearnGate.improve_skill(stats, "sword")
+      assert same.skills["sword"] == 21
+
+      {up, true} = LearnGate.improve_skill(stats, "martial-cognize")
+      assert up.skills["martial-cognize"] == 1
+    end
+
     test "开关默认关闭时 snapshot_gate 不拦经验" do
       Application.delete_env(:ex_venture, :enable_exp_gate)
 

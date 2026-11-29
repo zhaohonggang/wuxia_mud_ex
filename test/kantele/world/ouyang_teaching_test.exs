@@ -70,6 +70,10 @@ defmodule Kantele.World.OuyangTeachingTest do
                "这位真乃我的红颜知己，可惜家规所限，不能传你武功，你还是做我的小妾吧。"
 
       assert ka.accept_msg == "好... 很好！"
+      assert ka.post_recruit_say == "你还不会使用引路神蛇吧？我告诉你口诀，你可不要忘记了！"
+      assert ka.post_recruit_whisper =~ "口诀是：@#$%^&*"
+      assert ka.post_recruit_env_key == "special/shenshe"
+      assert ka.post_recruit_if_missing == "special/shenshe"
 
       # LPC set_temp("apply/*")
       assert Map.take(f.meta.combat_config.apply, [
@@ -86,8 +90,40 @@ defmodule Kantele.World.OuyangTeachingTest do
       assert "staff.wuji" in f.meta.chat_msg_combat
 
       assert f.meta.inquiry_state == %{"music_book" => 1}
+      assert f.meta.reset_interval == 900
+      assert f.meta.reset_inquiry_state == %{"music_book" => 1}
       assert k.meta.inquiry_state == %{"shenshe_count" => 5}
+      assert k.meta.reset_interval == 900
+      assert k.meta.reset_inquiry_state == %{"shenshe_count" => 5}
+      assert k.meta.engage.fight.accept == true
+      assert k.meta.engage.fight.handler == "Kantele.NPC.OuyangKe"
       assert Enum.all?(f.meta.stats.skills || %{}, fn _ -> true end)
+    end
+
+    test "李管家/门卫 coagents 指向欧阳锋（F_COAGENT 通用链已接）", %{world: world} do
+      for name <- ["李管家", "门卫"] do
+        npcs = Enum.filter(world.characters, &(&1.name == name))
+        assert npcs != [], "#{name} 应存在于 baituo 区"
+
+        assert Enum.all?(
+                 npcs,
+                 &(&1.meta.coagents == [
+                     %{"id" => "ouyang feng", "startroom" => "baituo:dating"}
+                   ])
+               ),
+               "#{name} 的 coagents 应与 LPC li.c/menwei.c 一致"
+      end
+    end
+
+    test "欧阳锋/欧阳克 add_money(silver) 面额与折算铜钱完整落位", %{world: world} do
+      f = feng(world)
+      k = ke(world)
+
+      assert f.meta.money == %{"gold" => 0, "silver" => 50, "coin" => 0}
+      assert f.meta.coins == 5_000
+
+      assert k.meta.money == %{"gold" => 0, "silver" => 10, "coin" => 0}
+      assert k.meta.coins == 1_000
     end
 
     test "绝招/物品问询字段与 LPC 逐字一致", %{world: world} do
@@ -132,11 +168,21 @@ defmodule Kantele.World.OuyangTeachingTest do
         assert cfg["exhausted"] == "我的筝谱已经借出去了。"
       end
 
-      assert inquiry(f, "灵蛇杖")["already"] == "灵蛇杖不是在你的手中么，怎么反而来找我呢？"
+      lingshe = inquiry(f, "灵蛇杖")
+      assert lingshe["already"] == "灵蛇杖不是在你的手中么，怎么反而来找我呢？"
+      assert lingshe["master_before_gates"] in [true, "true"]
+      assert lingshe["owner_check"] in [true, "true"]
+      assert lingshe["owner_master_deny"] == "灵蛇杖现在在{name}手中，你要想用就去找他吧。"
+      assert lingshe["good_family_deny"] =~ "你身为世家弟子"
+      assert lingshe["good_other_deny"] =~ "居然敢窥测灵蛇杖"
 
       for key <- ["引路神蛇", "神蛇"] do
-        assert inquiry(k, key)["count"] == "shenshe_count"
-        assert inquiry(k, key)["unique"] in [false, "false"]
+        cfg = inquiry(k, key)
+        assert cfg["count"] == "shenshe_count"
+        assert cfg["unique"] in [false, "false"]
+        assert cfg["cooldown_temp"] == "ask_shenshe"
+        assert cfg["cooldown_seconds"] == 900
+        assert cfg["cooldown_deny"] == "我不是刚刚给你一条吗？你怎么还要？"
       end
     end
   end

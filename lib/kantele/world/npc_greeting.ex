@@ -32,6 +32,8 @@ defmodule Kantele.World.NpcGreeting do
       "kunlun_hezudao" -> &__MODULE__.KunlunHezudao.greet/2
       "xiakedao_long" -> &__MODULE__.XiakedaoLong.greet/2
       "xiakedao_mu" -> &__MODULE__.XiakedaoMu.greet/2
+      "ouyang_ouyangke" -> &__MODULE__.OuyangKe.greet/2
+      "quanzhen_qiu" -> &Kantele.NPC.QiuChuji.greet/2
       _ -> nil
     end)
   end
@@ -127,6 +129,94 @@ defmodule Kantele.World.NpcGreeting do
   # ===================================================================
   # handlers
   # ===================================================================
+
+  defmodule OuyangKe do
+    @moduledoc """
+    欧阳克 `greeting()`（`kungfu/class/ouyang/ouyangke.c:103-135`）：
+
+    - 同门 → `command("nod <id>")`；
+    - 女性：`per < 22` 直接 return；已有 `sex/欧阳克` → kiss + say；
+      否则 random(3) → kiss / kiss6 / smile；
+    - 男性 → `say("欧阳克叹了一口气说：这位<respect>，你要是能给我弄一个女人来就好了。")`。
+
+    LPC 的 kiss/kiss6/smile/nod 为 emote；本文件沿用 NpcGreeting 既有约定，
+    以逐字 emote 文案落为房间广播（不新增表情通道）。
+    """
+
+    alias Kantele.Character.Family
+    alias Kantele.World.NpcActions.Helpers
+
+    def greet(_npc, player) do
+      cond do
+        family_name(player) == "欧阳世家" ->
+          {:say, ["{npc}对着{name}点了点头。"]}
+
+        gender_of(player) == "女性" ->
+          female_greeting(player)
+
+        true ->
+          {:say,
+           [
+             "欧阳克叹了一口气说：这位#{Helpers.respect(player)}，你要是能给我弄一个女人来就好了。"
+           ]}
+      end
+    end
+
+    defp female_greeting(player) do
+      if per(player) < 22 do
+        :skip
+      else
+        if sex_with_ouyangke(player) > 0 do
+          {:say,
+           [
+             "{npc}轻轻地捧起{name}的脸，给了{name}一个无限温柔的吻。",
+             "欧阳克说道：怎么样，要不要再来几次？"
+           ]}
+        else
+          case :rand.uniform(3) do
+            1 -> {:say, ["{npc}轻轻地捧起{name}的脸，给了{name}一个无限温柔的吻。"]}
+            2 -> {:say, ["{npc}将{name}的手一拉，温柔地纳入怀抱，在{name}的脸上轻轻的印上一吻。"]}
+            _ -> {:say, ["{npc}朝{name}愉快地微笑着。"]}
+          end
+        end
+      end
+    end
+
+    defp family_name(player) do
+      case Map.get(player.meta || %{}, :family) do
+        family when is_map(family) -> Family.name(family)
+        _ -> nil
+      end
+    end
+
+    defp per(player) do
+      stats = Map.get(player.meta || %{}, :stats) || %{}
+      Map.get(stats, :per) || 0
+    end
+
+    defp gender_of(player) do
+      env = Map.get(player.meta || %{}, :env) || %{}
+      Map.get(env, "gender") || Map.get(env, :gender) || Map.get(player.meta || %{}, :gender)
+    end
+
+    defp sex_with_ouyangke(player) do
+      env = Map.get(player.meta || %{}, :env) || %{}
+
+      case Map.get(env, "sex/欧阳克") || Map.get(env, :"sex/欧阳克") do
+        count when is_integer(count) ->
+          count
+
+        _ ->
+          case Map.get(env, "sex") || Map.get(env, :sex) do
+            sex when is_map(sex) ->
+              Map.get(sex, "欧阳克") || Map.get(sex, :欧阳克) || 0
+
+            _ ->
+              0
+          end
+      end
+    end
+  end
 
   defmodule WuguanZhuziliu do
     @moduledoc """

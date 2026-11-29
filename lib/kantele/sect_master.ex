@@ -30,6 +30,7 @@ defmodule Kantele.SectMaster do
 
   alias Kantele.Character.Family
   alias Kantele.Character.Stats
+  alias Kantele.Economy.Money
   alias Kantele.Npc.Master
 
   @doc "师父是否能教该技能（host 链：skills_event.ex:38-69）"
@@ -149,7 +150,7 @@ defmodule Kantele.SectMaster do
         if apprentice_of_teacher?(teacher, student) do
           nil
         else
-          check_recognize_gate(recognize, student, skill)
+          check_recognize_gate(recognize, teacher, student, skill)
         end
 
       _ ->
@@ -161,7 +162,18 @@ defmodule Kantele.SectMaster do
     Family.is_apprentice_of?(family_of(teacher), family_of(student))
   end
 
-  defp check_recognize_gate(recognize, student, skill) do
+  # #925 顾炎武 gu.c::recognize_apprentice 是**收费型** recognize：与石清/枯荣
+  # 那类硬门不同，它先删 temp/mark/顾、尝试扣学费，失败仅提示、成功写回 temp，
+  # 然后照常继续授艺。用独立的四元 unlock 回传 temp 副作用，未配置 tiers 的
+  # 师父走原三门链，零变化。
+  defp check_recognize_gate(recognize, teacher, student, skill) do
+    case recognize_tuition(recognize, student) do
+      nil -> check_recognize_gates(recognize, teacher, student, skill)
+      charged -> charged
+    end
+  end
+
+  defp check_recognize_gates(recognize, teacher, student, skill) do
     master_name = Map.get(recognize, :require_master_name)
     # #1044：家族门（无名 family/family_name）、技能下限（空见 buddhism）、
     # 逐技能上限（无名 strike/unarmed >179）均按 LPC 原序插入。
@@ -175,36 +187,125 @@ defmodule Kantele.SectMaster do
     max_level = Map.get(recognize, :max_skill_level)
     max_skill_cap = Map.get(max_levels, skill_id(skill))
 
+    # #916 枯荣：`shen < shen_warn_below` 时先说一句非阻断劝善，再走后续门。
+    # 未配置（nil）的师父无前缀，零变化。
+    warn = shen_warn_prefix(recognize, student)
+    deny = fn msg -> {:error, warn <> msg} end
+
     cond do
+      # #916 LPC 原文在 shen 警告之后立刻判 literate（"想学文化请去找教书先生"）。
+      is_binary(Map.get(recognize, :literate_deny)) and skill_id(skill) == "literate" ->
+        deny.(deny_text(recognize, :literate_deny, "抱歉，想学文化请去找教书先生。"))
+
+      # #916 `if (! query_skill(skill, 1))` → "嘿嘿，老僧不会，你另请高明吧。"
+      is_binary(Map.get(recognize, :unknown_skill_deny)) and
+          skill_level(teacher, skill_id(skill)) == 0 ->
+        deny.(deny_text(recognize, :unknown_skill_deny, "嘿嘿，老僧不会，你另请高明吧。"))
+
       is_binary(master_name) and student_master_name(student) != master_name ->
-        {:error, deny_text(recognize, :not_master_deny, "石某与阁下素无渊源，不知阁下这话从何而来？")}
+        deny.(deny_text(recognize, :not_master_deny, "石某与阁下素无渊源，不知阁下这话从何而来？"))
 
       is_binary(require_family) and student_family_name(student) != require_family ->
-        {:error, deny_text(recognize, :family_deny, "阁下与本门素无渊源，不能传授。")}
+        deny.(deny_text(recognize, :family_deny, "阁下与本门素无渊源，不能传授。"))
 
       is_integer(min_shen) and min_shen > 0 and student_shen(student) < min_shen ->
-        {:error,
-         deny_text(
-           recognize,
-           :shen_deny,
-           "学武之人，自应以德义为先。你侠义正事做得不够，这招我不能传你。"
-         )}
+        deny.(
+          deny_text(
+            recognize,
+            :shen_deny,
+            "学武之人，自应以德义为先。你侠义正事做得不够，这招我不能传你。"
+          )
+        )
 
       is_list(allowed) and allowed != [] and skill_id(skill) not in allowed ->
-        {:error, deny_text(recognize, :wrong_skill_deny, "阁下的武功，在下实在无从指点，请另投名师吧。")}
+        deny.(deny_text(recognize, :wrong_skill_deny, "阁下的武功，在下实在无从指点，请另投名师吧。"))
 
-      is_binary(min_skill) and min_skill_level > 0 and skill_level(student, skill_id(min_skill)) < min_skill_level ->
-        {:error, deny_text(recognize, :min_skill_deny, "你这门功夫火候不足，仍需勤加修习。")}
+      is_binary(min_skill) and min_skill_level > 0 and
+          skill_level(student, skill_id(min_skill)) < min_skill_level ->
+        deny.(deny_text(recognize, :min_skill_deny, "你这门功夫火候不足，仍需勤加修习。"))
 
       is_integer(max_skill_cap) and max_skill_cap > 0 and
           skill_level(student, skill_id(skill)) > max_skill_cap ->
-        {:error, per_skill_maxed_text(recognize, maxed_denies, skill)}
+        deny.(per_skill_maxed_text(recognize, maxed_denies, skill))
 
       is_integer(max_level) and skill_level(student, skill_id(skill)) > max_level ->
-        {:error, deny_text(recognize, :maxed_deny, "这一门功夫你已不弱于在下，没什么可教的了。")}
+        deny.(deny_text(recognize, :maxed_deny, "这一门功夫你已不弱于在下，没什么可教的了。"))
+
+      true ->
+        recognize_allow(recognize, student, warn)
+    end
+  end
+
+  # #925 顾炎武学费档：LPC `money=50; if level>29 ... >119` 逐档覆盖，
+  # 本引擎按 tiers 升序 reduce，等值只落在上一档（> 而非 >=）。
+  defp recognize_tuition(recognize, student) do
+    tiers = Map.get(recognize, :tuition_tiers) || []
+
+    if tiers == [] do
+      nil
+    else
+      skill = Map.get(recognize, :tuition_skill) || "literate"
+      mark = Map.get(recognize, :tuition_mark) || "mark/顾"
+      level = skill_level(student, skill_id(skill))
+
+      cost =
+        Enum.reduce(tiers, 50, fn {above, price}, acc ->
+          if level > above, do: price, else: acc
+        end)
+
+      effects = [{:delete_temp, mark}]
+
+      # ex 货币是扁平铜钱（见 economy/money.ex、room_actions/hangzhou/.../order.ex），
+      # `player_pay` 在扁平模型下等价于「余额 >= cost 后直接扣 cost」，不模拟 LPC
+      # 银票找不开的 return 2。扣币副作用投回学生进程由 trap/effect 落地并落盘。
+      if student_coins(student) >= cost do
+        {:unlock, "", nil, effects ++ [{:pay_coins, cost}, {:set_temp, mark, 1}]}
+      else
+        fee = "你现在的学费是每次#{Money.money_str(cost)}，请备好零钱。\n"
+        {:unlock, fee, nil, effects}
+      end
+    end
+  end
+
+  defp student_coins(character) do
+    case Map.get(meta_of(character), :coins) do
+      value when is_integer(value) -> value
+      _ -> 0
+    end
+  end
+
+  # #916 枯荣首次授艺：`query_temp("mark/枯荣")` 未置时 nod + 说「好，我就和你谈谈
+  # 一些佛法方面的体会。」并置标记；已置则静默放行。用 `{:unlock, learned, mark}`
+  # 复用 no_teach 解锁通道（host 回显 learned 并给学生落 mark）。
+  defp recognize_allow(recognize, student, warn) do
+    mark = Map.get(recognize, :first_meet_mark)
+
+    say =
+      case Map.get(recognize, :first_meet_say) do
+        s when is_binary(s) and byte_size(s) > 0 -> ensure_lf(s)
+        _ -> ""
+      end
+
+    cond do
+      is_binary(mark) and not has_mark?(student, mark) ->
+        {:unlock, warn <> say, mark}
+
+      warn != "" ->
+        {:unlock, warn, nil}
 
       true ->
         nil
+    end
+  end
+
+  defp shen_warn_prefix(recognize, student) do
+    threshold = Map.get(recognize, :shen_warn_below)
+    msg = Map.get(recognize, :shen_warn_msg)
+
+    if is_integer(threshold) and is_binary(msg) and student_shen(student) < threshold do
+      ensure_lf(msg)
+    else
+      ""
     end
   end
 
@@ -973,10 +1074,18 @@ defmodule Kantele.SectMaster do
   defp maybe_with_defer_mark(result, hit?, continue?, msg, mark)
        when is_boolean(hit?) and is_boolean(continue?) do
     if hit? and continue? and is_binary(mark) and byte_size(mark) > 0 do
+      # #928 LPC（heibai.c / qiuqianren.c / qiuqianzhang.c）在 defer 分支先 command("say ...")，
+      # 再继续后续硬门槛；无论最终收徒成功还是被拒，这段先行台词都必须保留。
+      prefix =
+        case msg do
+          text when is_binary(text) and byte_size(text) > 0 -> ensure_lf(text)
+          _ -> ""
+        end
+
       case result do
-        :ok -> {:ok_with_mark, ensure_lf(msg || ""), mark}
-        {:ok, warning} -> {:ok_with_mark, warning, mark}
-        {:error, reason} -> {:error_with_mark, reason, mark}
+        :ok -> {:ok_with_mark, prefix, mark}
+        {:ok, warning} -> {:ok_with_mark, prefix <> ensure_lf(warning), mark}
+        {:error, reason} -> {:error_with_mark, prefix <> ensure_lf(reason), mark}
         other -> other
       end
     else
@@ -3546,11 +3655,26 @@ defmodule Kantele.SectMaster do
     default = "你根基尚浅，这几样本事还未练成，先回去打好基础再来吧。\n"
 
     case Map.get(config, :min_skills_deny) do
-      denies when is_map(denies) -> ensure_lf(Map.get(denies, skill) || default)
-      text when is_binary(text) and byte_size(text) > 0 -> ensure_lf(text)
-      _ -> default
+      denies when is_map(denies) ->
+        ensure_lf(Map.get(denies, skill) || specific_skill_deny(config, skill) || default)
+
+      text when is_binary(text) and byte_size(text) > 0 ->
+        ensure_lf(text)
+
+      _ ->
+        ensure_lf(specific_skill_deny(config, skill) || default)
     end
   end
+
+  # #978 逐 NPC 的 sword/taoism 专用文案优先于通用兜底；避免全真等门派
+  # 未配 min_skills_deny 时落到通用文案。
+  defp specific_skill_deny(config, skill) when skill in ["sword", "sword_skill"] do
+    Map.get(config, :sword_deny)
+  end
+
+  defp specific_skill_deny(config, "taoism"), do: Map.get(config, :taoism_deny)
+
+  defp specific_skill_deny(_config, _skill), do: nil
 
   # ---- inquiry_grant 内部（%Stats{} / map 归一为 map，family 走 Map.get） ----
 

@@ -41,7 +41,7 @@ defmodule Kantele.World.InquiryHandlers.XueshanLun do
 
   门序（严格按 LPC）：
 
-  1. `is_good()` = `shen > 500 || shen_type == 1`（框架仅建模 shen，见下），
+  1. `is_good()` = `shen > 500 || shen_type == 1`，
      命中后只播 `message_vision`（`$N`=法王、`$n`=提问者），不返回文字。
   2. 非大轮寺 → 「日月金轮是我的随身兵器…」
   3. 非法王嫡传（`family/master_id != npc id`）→ 「只有我的弟子才配…」
@@ -55,8 +55,7 @@ defmodule Kantele.World.InquiryHandlers.XueshanLun do
 
   ## 端口映射 / 近似（均已登记进度文档）
 
-  - `is_good()` 的 `shen_type == 1` 分量：框架仅建模 `shen`（同 performs 的
-    既有约定，见 `lingshe_zhangfa/wanshi.ex`），故取 `shen > 500`。
+  - `is_good()` 已同时读 `shen > 500` 与 `shen_type == 1`（GAP #983）。
   - `find_object/load_object/environment` 全局持有者链：同 #807 无崖子神仙环，
     ex 无全局对象环境链，由 NPC 进程按「提问者背包 → 法王背包 → 同房间角色
     背包 → 房间地面 → 法王」顺序近似（纯增量 `data.owner`）。
@@ -159,10 +158,9 @@ defmodule Kantele.World.InquiryHandlers.XueshanLun do
 
   # === 门控 ===
 
-  # LPC is_good() = query("shen") > 500 || query("shen_type") == 1；
-  # 框架仅建模 shen（同 performs 既有约定），取 shen > 500。
-  defp is_good?(%{meta: %{stats: stats}}) when not is_nil(stats),
-    do: (Map.get(stats, :shen) || 0) > 500
+  # LPC is_good() = query("shen") > 500 || query("shen_type") == 1。
+  defp is_good?(%{meta: %{stats: stats} = meta}) when not is_nil(stats),
+    do: (Map.get(stats, :shen) || 0) > 500 or (Map.get(meta, :shen_type) || 0) == 1
 
   defp is_good?(_character), do: false
 

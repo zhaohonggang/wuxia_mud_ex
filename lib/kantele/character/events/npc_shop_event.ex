@@ -130,6 +130,30 @@ defmodule Kantele.Character.NpcShopEvent do
     _ -> nil
   end
 
+  # #967 LPC `reset()`：把配置的初始库存合并回 `inquiry_state`，并重新排下一次。
+  # 仅 `reset_interval` + `reset_inquiry_state` 同时存在的 NPC 生效；合并而非覆盖，
+  # 保留 `rent_helpers` 等其它运行时键。
+  def reset(conn, _event) do
+    case conn.character.meta do
+      %{reset_interval: interval, reset_inquiry_state: state} = meta
+      when is_integer(interval) and interval > 0 and is_map(state) and map_size(state) > 0 ->
+        current = Map.get(meta, :inquiry_state) || %{}
+        meta = %{meta | inquiry_state: Map.merge(current, state)}
+        conn = put_character(conn, %{conn.character | meta: meta})
+
+        Process.send_after(
+          self(),
+          %Kalevala.Event{from_pid: self(), topic: "npc/reset", data: %{}},
+          interval * 1000
+        )
+
+        conn
+
+      _ ->
+        conn
+    end
+  end
+
   defp reply(reply_to, topic, data) do
     send(
       reply_to,
@@ -732,7 +756,8 @@ defmodule Kantele.Character.NpcAskEvent do
         %{
           kind: :character,
           name: Map.get(character, :name),
-          family: family_name_of_character(character)
+          family: family_name_of_character(character),
+          master_id: family_master_id_of_character(character)
         }
       else
         nil
@@ -756,6 +781,18 @@ defmodule Kantele.Character.NpcAskEvent do
 
       family when is_binary(family) ->
         family
+
+      _ ->
+        nil
+    end
+  end
+
+  defp family_master_id_of_character(character) do
+    meta = Map.get(character, :meta) || %{}
+
+    case Map.get(meta, :family) do
+      family when is_map(family) ->
+        Map.get(family, :master_id) || Map.get(family, "master_id")
 
       _ ->
         nil

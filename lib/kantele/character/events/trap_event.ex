@@ -11,6 +11,7 @@ defmodule Kantele.Character.TrapEvent do
     * `{:delete_prefix, prefix}` -> LPC `delete_temp("wuxing")`（删整棵子树）
     * `{:force_move, room_id}`   -> LPC `me->move(...)`
     * `{:add, field, delta}`     -> LPC `me->add("neili", -50)` 之类
+    * `{:pay_coins, amount}`     -> LPC `MONEY_D->player_pay(me, amount)`（扁平铜钱模型）
     * `{:damage, type, amount}`  -> LPC `me->receive_damage("jing", 50)`
     * `{:wound, type, amount}`   -> LPC `me->receive_wound("qi", 50)`
     * `{:faint}`                 -> LPC `me->unconcious()`
@@ -119,6 +120,16 @@ defmodule Kantele.Character.TrapEvent do
     {stage(conn, %{current(conn) | meta: %{meta | env: env}}), texts}
   end
 
+  # #925 顾炎武学费：LPC `MONEY_D->player_pay(ob, money)` 按携带的钱币对象
+  # 分面额找零；ex 只有扁平铜钱 `meta.coins`（见 economy/money.ex），故学费
+  # 门判定「余额 >= cost」后由本effect 直接扣等额铜钱（余额不为负）。
+  defp apply_effect(conn, {:pay_coins, amount}, texts) when is_integer(amount) and amount >= 0 do
+    meta = current(conn).meta
+    coins = Map.get(meta, :coins, 0) || 0
+    new_meta = %{meta | coins: max(0, coins - amount)}
+    {stage(conn, %{current(conn) | meta: new_meta}), texts}
+  end
+
   defp apply_effect(conn, {:add, field, delta}, texts) do
     # LPC me->add("neili", -50) / add("combat_exp", -50)
     meta = current(conn).meta
@@ -158,24 +169,6 @@ defmodule Kantele.Character.TrapEvent do
     {apply_feature(conn, &Damage.unconcious/1, :unconcious), texts}
   end
 
-  # Kantele.Feature.Damage 的函数统一返回 {:ok, character} | {:error, reason}。
-  # 这里解开：成功就暂存新角色，失败就**保持原状并记日志** ——
-  # 陷阱不该因为扣血失败就把玩家进程搞崩。
-  defp apply_feature(conn, fun, name) do
-    case fun.(current(conn)) do
-      {:ok, character} ->
-        stage(conn, character)
-
-      {:error, reason} ->
-        Logger.warning("陷阱副作用 #{name} 失败：#{inspect(reason)}")
-        conn
-
-      other ->
-        Logger.warning("陷阱副作用 #{name} 返回了预期外的值：#{inspect(other)}")
-        conn
-    end
-  end
-
   defp apply_effect(conn, {:force_move, room_id}, texts) do
     # LPC me->move(__DIR__"andao2")
     #
@@ -193,5 +186,24 @@ defmodule Kantele.Character.TrapEvent do
   defp apply_effect(conn, effect, texts) do
     Logger.warning("未知的陷阱副作用：#{inspect(effect)}")
     {conn, texts}
+  end
+
+  # Kantele.Feature.Damage 的函数统一返回 {:ok, character} | {:error, reason}。
+  # 这里解开：成功就暂存新角色，失败就**保持原状并记日志** ——
+  # 陷阱不该因为扣血失败就把玩家进程搞崩。
+  # 放在所有 apply_effect/3 之后，避免同 name/arity 子句被拆开触发编译告警。
+  defp apply_feature(conn, fun, name) do
+    case fun.(current(conn)) do
+      {:ok, character} ->
+        stage(conn, character)
+
+      {:error, reason} ->
+        Logger.warning("陷阱副作用 #{name} 失败：#{inspect(reason)}")
+        conn
+
+      other ->
+        Logger.warning("陷阱副作用 #{name} 返回了预期外的值：#{inspect(other)}")
+        conn
+    end
   end
 end

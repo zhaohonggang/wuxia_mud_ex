@@ -34,6 +34,8 @@ defmodule Kantele.Character.SkillsEvent do
     student_character_value = Map.get(data, :student_character)
     student_marks = Map.get(data, :student_marks)
     student_equipped = Map.get(data, :student_equipped)
+    # #925 顾炎武学费门：师父进程只见房间 Trim 快照，学生铜钱须随事件带入。
+    student_coins = Map.get(data, :student_coins)
     # 师父进程里拿不到学生的完整 character（房间上下文是 Trimmed 版），
     # 只能由命令层随事件把 valid_learn/2 需要的切片带过来：
     # vitals(max_neili) / env(gender) / spouse(couple) / combat.equipped(持械门)
@@ -59,7 +61,14 @@ defmodule Kantele.Character.SkillsEvent do
 
     case SectMaster.teachable?(
            character,
-           %{meta: %{family: student_family, stats: student_stats, marks: student_marks || %{}}},
+           %{
+             meta: %{
+               family: student_family,
+               stats: student_stats,
+               marks: student_marks || %{},
+               coins: student_coins
+             }
+           },
            skill
          ) do
       {:error, message} ->
@@ -71,6 +80,12 @@ defmodule Kantele.Character.SkillsEvent do
       {:unlock, learned, mark} ->
         do_teach(conn, module, base_skill?, skill, times, student_stats, student_character, gate,
           reply_to, {learned, mark})
+
+      # #925 顾炎武收费型 recognize：额外携带 temp 副作用（先删 mark/顾，
+      # 付款成功再写回），由学生进程经 trap/effect 落地。
+      {:unlock, learned, mark, effects} ->
+        do_teach(conn, module, base_skill?, skill, times, student_stats, student_character, gate,
+          reply_to, {learned, mark}, effects)
 
       :ok ->
         do_teach(conn, module, base_skill?, skill, times, student_stats, student_character, gate,
@@ -94,8 +109,10 @@ defmodule Kantele.Character.SkillsEvent do
          student_character,
          gate,
          reply_to,
-         unlock
+         unlock,
+         effects \\ []
        ) do
+    emit_effects(reply_to, effects)
     character = conn.character
 
     cond do
@@ -145,6 +162,19 @@ defmodule Kantele.Character.SkillsEvent do
             conn
         end
     end
+  end
+
+  # #925 学费 temp 副作用：NPC 进程不直接改学生 meta，投回学生进程执行。
+  defp emit_effects(_reply_to, effects) when not is_list(effects) or effects == [], do: :ok
+
+  defp emit_effects(reply_to, effects) do
+    send(reply_to, %Kalevala.Event{
+      from_pid: self(),
+      topic: "trap/effect",
+      data: %{effects: effects}
+    })
+
+    :ok
   end
 
   # 师生差距决定本次最多能授几级（学生侧潜能逐级校验）

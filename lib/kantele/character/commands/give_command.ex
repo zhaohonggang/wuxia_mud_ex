@@ -118,6 +118,8 @@ defmodule Kantele.Character.GiveCommand do
             item_name: item.name,
             from_id: conn.character.id,
             from_name: conn.character.name,
+            # GAP #979 何铁手 accept_object 分支：玩家是否为教主嫡传。
+            from_master_id: get_in(conn.character.meta.family || %{}, [:master_id]),
             bag_extra: Forging.bag_extra(conn.character),
             wizard: Access.wizardp(conn.character),
             # #801 侠客岛 renter.c accept_object：NPC 进程读不到玩家 temp，

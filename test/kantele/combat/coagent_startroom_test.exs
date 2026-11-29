@@ -107,6 +107,25 @@ defmodule Kantele.Combat.CoagentStartroomTest do
     assert_receive %Event{topic: "coagent/help", data: ^expected}, @recv_timeout
   end
 
+  test "notify_coagents: LPC alias id 经 startroom 快照解析 pid（#971）" do
+    coagent_pid = self()
+
+    {:ok, _room_pid} =
+      FakeRoom.start_link("xiyu:riyuedong", [
+        %{pid: coagent_pid, id: "npc:ma", name: "马钰", meta: %{aliases: ["ma yu"]}}
+      ])
+
+    conn = build_conn(mate([%{"id" => "ma yu", "startroom" => "xiyu:riyuedong"}]))
+
+    CombatEvent.start(conn, %{
+      topic: "combat/start",
+      data: %{enemy: enemy(), initiator_id: "other-initiator"}
+    })
+
+    expected = startroom_event_data()
+    assert_receive %Event{topic: "coagent/help", data: ^expected}, @recv_timeout
+  end
+
   test "notify_coagents: 不在 startroom 的帮手不会收到 coagent/help 事件" do
     coagent_pid = self()
 

@@ -74,6 +74,11 @@ defmodule Kantele.Character.TrapEventTest do
     }
   end
 
+  defp with_coins(conn, value) do
+    meta = conn.character.meta
+    %{conn | character: %{conn.character | meta: %{meta | coins: value}}}
+  end
+
   describe "force_move：必须是真的移动" do
     test "room_id 确实变了" do
       conn = run(player_conn(), [{:force_move, "shaolin:jianyu1"}])
@@ -154,6 +159,23 @@ defmodule Kantele.Character.TrapEventTest do
 
       conn = run(conn, [{:add, :combat_exp, -50}])
       assert applied(conn).meta.stats.combat_exp == 950
+    end
+  end
+
+  describe "pay_coins：学费等 MONEY_D->player_pay 的扁平铜钱扣款" do
+    test "足额时按档位扣款，不会扣成负数" do
+      conn = player_conn() |> with_coins(100) |> run([{:pay_coins, 100}])
+      assert applied(conn).meta.coins == 0
+    end
+
+    test "余额充足时只扣本次学费" do
+      conn = player_conn() |> with_coins(5_000) |> run([{:pay_coins, 50}])
+      assert applied(conn).meta.coins == 4_950
+    end
+
+    test "余额不足时不产生负余额（学费门已在 NPC 侧拦住）" do
+      conn = player_conn() |> with_coins(10) |> run([{:pay_coins, 100}])
+      assert applied(conn).meta.coins == 0
     end
   end
 

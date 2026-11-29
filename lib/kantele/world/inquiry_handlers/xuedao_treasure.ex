@@ -142,11 +142,12 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasure do
   defp owner_text(_owner, _kind), do: nil
 
   defp grant(conn, _config, data, kind) do
-    item_id = case kind do
-      "xuedao_dao" -> "clone_lib:xuedao"
-      "xuedao_book" -> "clone_lib:xuedao_jing"
-      _ -> nil
-    end
+    item_id =
+      case kind do
+        "xuedao_dao" -> "clone_lib:xuedao"
+        "xuedao_book" -> "clone_lib:xuedao_jing"
+        _ -> nil
+      end
 
     cond do
       not is_binary(item_id) ->
@@ -167,9 +168,9 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasure do
 
   # === 门控 ===
 
-  # LPC is_good() ≈ shen > 500（框架仅建模 shen）
-  defp is_good?(%{meta: %{stats: stats}}) when not is_nil(stats),
-    do: (Map.get(stats, :shen) || 0) > 500
+  # LPC is_good() = shen > 500 || shen_type == 1。
+  defp is_good?(%{meta: %{stats: stats} = meta}) when not is_nil(stats),
+    do: (Map.get(stats, :shen) || 0) > 500 or (Map.get(meta, :shen_type) || 0) == 1
 
   defp is_good?(_character), do: false
 
@@ -205,6 +206,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasure do
       case Map.get(character.meta || %{}, :family) do
         family when is_map(family) ->
           Map.get(family, :master_id) || Map.get(family, "master_id")
+
         _ ->
           nil
       end

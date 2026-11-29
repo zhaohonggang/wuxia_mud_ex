@@ -17,6 +17,10 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         family = "少林派"             # 限门派；缺省不限
         vision_name = "道相"          # message_vision 里的 NPC 短名；缺省用角色名
         npc_say = "这本脉经你就拿去看吧"  # #844 LPC command("say ...") 房间广播；缺省不播
+        npc_say_intro = "..."         # #926 顾炎武：look 之前的第一段 say（缺省不播）
+        npc_look_msg = "{npc}看了看{name}。"  # #926 LPC command("look <id>") 的房间广播
+        give_vision = "{npc}交给{name}一幅字帖。"  # #926 覆盖通用「给$N一件X」广播
+        already_npc_say = true        # #926 已持有分支走 command("say")，不私发
         silent_success = true         # #844 LPC 只 say 不私发返回值；缺省 false 零回归
         success = "拿去吧。..."        # LPC 返回值（发给玩家）
         already = "你现在身上..."      # 已有时的返回值（自动加敬称）
@@ -63,15 +67,22 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         owner_item_label = "那支鹤形笔"  # {item} 占位符（LPC obj->query("unit") + obj->name()）
         owner_self_deny = "{item}不就是你拿着在用么，怎么反倒找我了？"
         owner_lost_deny = "{item}我已经借出去了，你还是隔段时间再来吧。"
+        owner_master_deny = "{item}现在在{name}手中，你要想用就去找他吧。"  # #961 owner->family/master_id == NPC id
         owner_sect_deny = "{item}现在是我派的{name}在用，你若需要就去找他吧。"
         owner_ally_deny = "{item}现在是你派的{name}在用，你自己去问他要吧。"
         owner_outsider_deny = "{item}现在落在了{name}手中，你去把它取回来吧。"
+        # #961 LPC is_good() 前置分支（message_vision + return 1，不私发）
+        good_family_deny = "{npc}大怒，对{name}道：……"
+        good_other_deny = "{npc}大怒，对{name}喝道：……"
       }
 
   ## 与 LPC 的差异
 
   - `RANK_D->query_respect` 用 `NpcActions.Helpers.respect/1`（暂统一「大侠」）。
   - `message_vision` 用 `Helpers.broadcast/3`（`$N` → `{npc}`，行动者看到「你」）。
+  - #926：`npc_say` / `npc_say_intro` / `npc_look_msg` / `give_vision` 支持
+    `{respect}`（LPC `RANK_D->query_respect`）、`{name}`（提问者）占位；`{nl}`
+    在 handler 内转成真实换行（UCL 的 Elias 字符串不接受 `\\` 双反斜杠）。
   - 库存扣减不在 NPC 进程直接做：玩家侧确认发出后回发 `npc/inquiry_consume`，
     由 NPC 进程自减（`inquiry_state`），避免「回执丢失仍扣库存」。
 
@@ -110,18 +121,35 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
   defp run_for(conn, character, config, data) do
     master_first? = master_before_gates?(config)
+
     # #1188/#844：master_before_gates 只改变「师父门」的位置，不得关闭整条 gate 链。
     # LPC 红花会 ask_* / 段正明 ask_maijing1/2 都是师父门先于 shen/技能门，
     # 其余门仍按原顺序执行；老配置（master_first?=false）的条件顺序完全不变。
     gate = gate_denial(conn, character, config, data)
 
     cond do
+      # GAP #1024 LPC shiqing.c ask_jian：`me->is_bad()` 是最前的门；
+      # 命中后只 message_vision，不私发返回值、不发放。
+      bad = bad_denial(conn, character, config, data) ->
+        bad
+
+      # #961 LPC ask_zhang：`me->is_good()` 是家族/师父/杀气门之前的第一门；
+      # 命中后只 message_vision 怒斥并 return 1，不发放、不私发返回值。
+      good = good_denial(conn, character, config, data) ->
+        good
+
       # LPC zhangsan2.c give_ling 首项：shen < -100000 → heng + say + kill_ob，return 1（不私发文本）。
       hostile_shen?(conn, character, config, data) ->
         hostile_shen_attack(conn, character, config, data)
 
       already_known?(character, config) ->
-        reply(conn, Helpers.respect(character) <> maxed_text(config))
+        already_reply(
+          conn,
+          config,
+          data,
+          Helpers.respect(character) <> maxed_text(config),
+          maxed_text(config)
+        )
 
       denial = family_denial(character, config) ->
         reply(conn, Helpers.respect(character) <> denial)
@@ -152,7 +180,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
             do: already_text(config),
             else: Helpers.respect(character) <> already_text(config)
 
-        reply(conn, text)
+        already_reply(conn, config, data, text, already_text(config))
 
       not exhausted_before_already?(config) and exhausted?(data) ->
         reply(conn, Map.get(config, "exhausted") || "抱歉，你来得不是时候，已经发完了。")
@@ -179,6 +207,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         case Items.get(item_id) do
           {:ok, item} ->
             amount = give_amount(config)
+
             # LPC ask_maijing1/2：ob->move(this_object()) → command("say ...") → command("give ...")。
             # npc_say 只在显式配置时广播，老配置零影响。
             conn = maybe_npc_say(conn, data, config)
@@ -251,22 +280,66 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
     end
   end
 
-  # #844 段正明 ask_maijing1/2 的 `command("say 这本脉经你就拿去看吧，可要认真研读。")`。
-  # 与随后的 give 广播是两句不同的 LPC 输出，故分开保留；未配置 npc_say 时零影响。
-  defp maybe_npc_say(conn, data, %{"npc_say" => text} = config) when is_binary(text) do
-    case Map.get(data, :npc_room_id) do
-      room_id when is_binary(room_id) ->
-        npc_name =
-          Map.get(config, "vision_name") || Map.get(data, :npc_name) || "对方"
+  # #844 段正明 ask_maijing1/2 的 `command("say ...")`；#926 顾炎武 ask_jiannan
+  # 的 LPC 原序是 say(intro) → look <id> → say({respect}) → move → 字帖 vision。
+  # 三段各自 opt-in，未配置的师父零影响；已配置的按 LPC 顺序广播。
+  defp maybe_npc_say(conn, data, config) do
+    conn = maybe_npc_say_text(conn, data, config, "npc_say_intro")
+    conn = maybe_npc_look(conn, data, config)
+    maybe_npc_say_text(conn, data, config, "npc_say")
+  end
 
-        Helpers.say(conn, room_id, npc_name, text)
+  defp maybe_npc_say_text(conn, data, config, key) do
+    case {Map.get(config, key), Map.get(data, :npc_room_id)} do
+      {text, room_id} when is_binary(text) and is_binary(room_id) ->
+        npc_name = Map.get(config, "vision_name") || Map.get(data, :npc_name) || "对方"
+        Helpers.say(conn, room_id, npc_name, render_say_text(text, current(conn)))
 
       _ ->
         conn
     end
   end
 
-  defp maybe_npc_say(conn, _data, _config), do: conn
+  defp maybe_npc_look(conn, data, config) do
+    case {Map.get(config, "npc_look_msg"), Map.get(data, :npc_room_id)} do
+      {text, room_id} when is_binary(text) and is_binary(room_id) ->
+        Helpers.broadcast(conn, room_id, render_say_text(text, current(conn)))
+
+      _ ->
+        conn
+    end
+  end
+
+  # #926 `already_npc_say = true` 时，「已经给过了」也是 command("say ...")，
+  # 不是 LPC return 文案；未配置仍走原 reply（全部老 give_item 零变化）。
+  defp already_reply(conn, config, data, private_text, raw_text) do
+    case Map.get(config, "already_npc_say") do
+      flag when flag in [true, "true"] ->
+        say_text =
+          case {Map.get(data, :npc_room_id), Map.get(data, :npc_name)} do
+            {room_id, npc_name} when is_binary(room_id) ->
+              name = Map.get(config, "vision_name") || npc_name || "对方"
+              Helpers.say(conn, room_id, name, render_say_text(raw_text, current(conn)))
+
+            _ ->
+              conn
+          end
+
+        say_text
+
+      _ ->
+        reply(conn, private_text)
+    end
+  end
+
+  # UCL 的 Elias 字符串不接受双反斜杠，故用 `{nl}` 记 LPC 文案里的真实换行；
+  # `{npc}` 必须留给 VisionView 渲染「你」/行动者名，不能被提前替换。
+  defp render_say_text(text, character) do
+    text
+    |> String.replace("{respect}", Helpers.respect(character))
+    |> String.replace("{name}", to_string(character.name || "你"))
+    |> String.replace("{nl}", "\n")
+  end
 
   # LPC huang.c ask_book4：set_temp("taohua/countbook", 1) 仅写会话级临时标记，
   # 不发物品，曲灵风据此决定是否外借河图/洛书。
@@ -281,7 +354,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       room_id when is_binary(room_id) ->
         npc_name = Map.get(config, "vision_name") || Map.get(data, :npc_name) || "对方"
         item_name = item.name || item_id
-        Helpers.broadcast(conn, room_id, "#{npc_name}给$N一件#{item_name}。\n")
+        template = Map.get(config, "give_vision") || "#{npc_name}给$N一件#{item_name}。\n"
+
+        # 自定义模板的 {name} 是提问者（LPC `$n`），要预先替换；{npc} 留给
+        # VisionView 按接收者渲染「你」/NPC 名，不能在发布侧写死。
+        Helpers.broadcast(conn, room_id, render_say_text(template, current(conn)))
 
       _ ->
         conn
@@ -430,9 +507,15 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       item_id = Map.get(inst, :item_id) || Map.get(inst, "item_id")
 
       cond do
-        not is_binary(item_id) -> false
-        item_id == item -> true
-        String.ends_with?(item_id, ":" <> item) -> true
+        not is_binary(item_id) ->
+          false
+
+        item_id == item ->
+          true
+
+        String.ends_with?(item_id, ":" <> item) ->
+          true
+
         true ->
           defn = Kantele.World.Item.instance_item(inst)
           is_map(defn) and Kantele.World.Item.matches?(defn, item)
@@ -464,6 +547,68 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   end
 
   defp item_id_suffix(_item_id), do: nil
+
+  # #961 LPC `me->is_good()`（char.c：shen > 500 || shen_type == 1）。
+  # 仅配置了 good_*_deny 的 give_item 启用，老配置零影响。
+  # GAP #1024 LPC `is_bad()`（shen < -500 || shen_type == -1）：
+  # 同门派/他门派两句不同 broadcast；命中返回 conn（不再走后续门/发放）。
+  defp bad_denial(conn, character, config, data) do
+    enabled? =
+      is_binary(Map.get(config, "bad_family_deny")) or
+        is_binary(Map.get(config, "bad_other_deny"))
+
+    if enabled? and is_bad_character?(character) do
+      key =
+        if family_name(character) == Map.get(config, "family"),
+          do: "bad_family_deny",
+          else: "bad_other_deny"
+
+      case {Map.get(config, key), Map.get(data, :npc_room_id)} do
+        {text, room_id} when is_binary(text) and is_binary(room_id) ->
+          Helpers.broadcast(conn, room_id, render_say_text(text, character))
+
+        _ ->
+          conn
+      end
+    else
+      nil
+    end
+  end
+
+  defp is_bad_character?(character) do
+    stats = stats_of(character)
+    shen_type = Map.get(character.meta || %{}, :shen_type, 0) || 0
+    stat(stats, :shen) < -500 or shen_type == -1
+  end
+
+  defp good_denial(conn, character, config, data) do
+    enabled? =
+      is_binary(Map.get(config, "good_family_deny")) or
+        is_binary(Map.get(config, "good_other_deny"))
+
+    if enabled? and is_good_character?(character) do
+      key =
+        if family_name(character) == Map.get(config, "family"),
+          do: "good_family_deny",
+          else: "good_other_deny"
+
+      case {Map.get(config, key), Map.get(data, :npc_room_id)} do
+        {text, room_id} when is_binary(text) and is_binary(room_id) ->
+          Helpers.broadcast(conn, room_id, render_say_text(text, character))
+
+        _ ->
+          conn
+      end
+    else
+      nil
+    end
+  end
+
+  defp is_good_character?(character) do
+    stats = stats_of(character)
+    shen_type = Map.get(character.meta || %{}, :shen_type, 0) || 0
+    stat(stats, :shen) > 500 or shen_type == 1
+  end
 
   # #1010 红花会：先查逐门派专属拒绝，再走通用单门派/多门派白名单。
   defp family_denial(character, config) do
@@ -610,8 +755,16 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         %{kind: :character} = owner ->
           name = Map.get(owner, :name) || "某人"
           owner_family = Map.get(owner, :family)
+          owner_master_id = Map.get(owner, :master_id)
+          npc_id = Map.get(data, :npc_id)
 
           cond do
+            # #961 LPC ask_zhang：owner->query("family/master_id") == query("id")
+            # 先于 owner 的门派关系判断；仅配置 owner_master_deny 时启用。
+            is_binary(Map.get(config, "owner_master_deny")) and
+              is_binary(owner_master_id) and owner_master_id == npc_id ->
+              owner_text(config, "owner_master_deny", label, name)
+
             is_binary(owner_family) and owner_family == Map.get(config, "family") ->
               owner_text(config, "owner_sect_deny", label, name)
 
@@ -636,6 +789,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         case key do
           "owner_self_deny" -> "{item}不就是你拿着在用么，怎么反倒找我了？"
           "owner_lost_deny" -> "{item}我已经借出去了，你还是隔段时间再来吧。"
+          "owner_master_deny" -> "{item}现在在{name}手中，你要想用就去找他吧。"
           "owner_sect_deny" -> "{item}现在是我派的{name}在用，你若需要就去找他吧。"
           "owner_ally_deny" -> "{item}现在是你派的{name}在用，你自己去问他要吧。"
           "owner_outsider_deny" -> "{item}现在落在了{name}手中，你去把它取回来吧。"

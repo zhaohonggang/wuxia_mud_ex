@@ -12,3 +12,8 @@ emotes "wave" {
   command = "wave"
   text = "向大家挥手致意。 waves to everyone."
 }
+
+emotes "haha" {
+  command = "haha"
+  text = "「哈哈哈」大笑几声。"
+}

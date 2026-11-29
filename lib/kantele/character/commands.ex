@@ -127,6 +127,8 @@ defmodule Kantele.Character.Commands do
     parse("wave", :wave)
 
     parse("frown", :frown)
+
+    parse("haha", :haha)
   end
 
   module(FemoteCommand) do

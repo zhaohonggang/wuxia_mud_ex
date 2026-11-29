@@ -31,7 +31,19 @@ defmodule Kantele.World.ItemActions.Read do
   alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
 
   @impl true
-  def run(conn, %{trailing: trailing, item: item}) do
+  def run(conn, %{trailing: trailing, item: item} = params) do
+    # 先试逐物品自定义 read（LPC `init()` 里 add_action("do_du", "read") 的移植，
+    # 如 clone/lonely/book/liumai-shenjian.c 的六脉神剑谱研读逻辑）。
+    case Kantele.World.ItemStudy.read(conn, Map.get(params, :instance), item, trailing) do
+      {:done, conn} ->
+        conn
+
+      :fallback ->
+        run_generic(conn, trailing, item)
+    end
+  end
+
+  defp run_generic(conn, trailing, item) do
     case read_text(item) do
       text when is_binary(text) ->
         if trailing != "" and Item.matches?(item, trailing) do

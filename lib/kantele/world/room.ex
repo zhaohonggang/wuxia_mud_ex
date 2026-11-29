@@ -758,6 +758,18 @@ defmodule Kantele.World.Room do
 
   def delete_exit(_room_id, _exit_name), do: :error
 
+  @doc """
+  运行期：移除房间进程上**全部**出口（对应 LPC `delete("exits")`）。
+
+  #913 枯荣 `close_exit()` 用 `here->delete("exits")` 一次性封死整个房间，
+  与逐个方向 `delete_exit/2` 不同（LPC 原文就是整表删除）。
+  """
+  def clear_exits(room_id) when is_binary(room_id) do
+    update_room_data(room_id, fn room -> Map.put(room, :exits, []) end)
+  end
+
+  def clear_exits(_room_id), do: :error
+
   @doc "运行期：房间（进程）是否有指定方向出口；无进程返回 false"
   def has_exit_by_id?(room_id, exit_name) when is_binary(room_id) and is_binary(exit_name) do
     case :global.whereis_name({Kalevala.World.Room, room_id}) do
@@ -3655,6 +3667,19 @@ defmodule Kantele.World.Room.CombatEvent do
           context
         end
 
+      # NPC 自己写了 accept_hit/accept_kill 且返回 1（accept=true）+ 一句台词：
+      # LPC 里这句 command("say ...") 优先于通用 attitude 分支（npc.c 先调
+      # this_object()->accept_*()，返回非 0 就不再走 attitude）。此前 ex 只在
+      # accept=false 时用 rule.msg，accept=true 的台词被静默丢弃（#913 枯荣
+      # 「来的好！咱们就较量一番！」/「你要找死么？」因此从不出现）。
+      (rule_msg = engage_rule_allow_msg(target, event)) != nil ->
+        if rule_msg != :skip do
+          render(context, attacker.pid, CommandView, "text", %{text: rule_msg})
+        end
+
+        trigger_guarded_allies(context, attacker, target, Map.get(event.data, :type, "fight"))
+        engage(context, attacker, target, Map.get(event.data, :type, "fight"))
+
       true ->
         case attitude_decision(target, attacker, Map.get(event.data, :type, "fight")) do
           {:refuse, msg} ->
@@ -3855,6 +3880,8 @@ defmodule Kantele.World.Room.CombatEvent do
           times: Map.get(event.data, :times, 1),
           student_stats: event.data.student_stats,
           student_vitals: Map.get(event.data, :student_vitals),
+          # #925 顾炎武学费门：原样转发学生铜钱，缺字段则学费判定按 0 处理。
+          student_coins: Map.get(event.data, :student_coins),
           student_family: Map.get(event.data, :student_family),
           student_env: Map.get(event.data, :student_env),
           student_spouse: Map.get(event.data, :student_spouse),
@@ -3889,12 +3916,330 @@ defmodule Kantele.World.Room.CombatEvent do
   defp engage(context, initiator, target), do: engage(context, initiator, target, "fight")
 
   defp engage(context, initiator, target, type) do
+    # #968 LPC competition_with(ob)：周伯通 accept_fight 成功后双方互记 competitor
+    # 并以 duel 语义开战；普通 fight 仍保持原类型。
+    type = if EngageRule.competition?(target.meta, type), do: "duel", else: type
+
     context
+    |> maybe_start_fight(initiator, target, type)
     |> start_combat(target, initiator, type)
     |> start_combat(initiator, target, type)
     |> maybe_summon_coagents(initiator, target, type)
     |> maybe_rescue_allies(initiator, target, type)
     |> maybe_shaolin_promotion(initiator, target, type)
+  end
+
+  # #913 LPC kurong.c::start_fight(object me)：
+  #
+  #   void start_fight(object me)
+  #   {
+  #       if (!living(this_object())) return;
+  #       if (base_name(environment()) != query("startroom") || is_killing(me->query("id")))
+  #       { command("say 那就打吧。"); return; }
+  #       if (is_fighting()) command("chat 哈哈！...也来添乱？");
+  #       else               command("chat 哼！好你个...那就来吧！");
+  #       obs = present(names[i]) 中 living 者;
+  #       if (msg) command("say " + msg + "，大家一起把这贼子杀了！");
+  #       else     command("say 也罢，就由老僧我来超度你吧！");
+  #       obs->kill_ob(me); kill_ob(me);
+  #       close_exit();
+  #       if (random(2) == 1) { 刷鸠摩智; move(environment()); kill_ob(me); say; }
+  #   }
+  #
+  # 语义：被打（hit）/被杀（kill）时，枯荣把牟尼堂里的四僧一起拉进战斗、封门，
+  # 并有 50% 概率动态刷出鸠摩智。`fight`（切磋）由 accept=false 直接拒绝，不触发。
+  #
+  # 配置来自 `meta.engage[:start_fight]`（loader.parse_start_fight/1），
+  # 由 UCL `engage.start_fight` 块提供。未配置的 NPC 完全不受影响。
+  defp maybe_start_fight(context, initiator, target, type) do
+    case start_fight_config(target, type) do
+      nil ->
+        maybe_delegate_start_fight(context, initiator, target, type)
+
+      cfg ->
+        cond do
+          dead?(target) ->
+            context
+
+          # LPC: environment() != startroom 或 已在追杀此人 → 只说一句「那就打吧。」
+          not start_fight_in_startroom?(context, target) or
+              start_fight_killing?(target, initiator) ->
+            start_fight_say(context, target, cfg.refuse_say)
+
+          true ->
+            do_start_fight(context, initiator, target, cfg)
+        end
+    end
+  end
+
+  # #917 LPC ben.h：本寺僧人被 hit/kill 时，若未在杀此人且枯荣在场，先喊一句
+  # 「枯荣大师！这<rude>打上门来了！」再 `kr->start_fight(ob)`（把枯荣的
+  # start_fight 配置整套执行）。
+  defp maybe_delegate_start_fight(context, initiator, target, type) do
+    case start_fight_via_config(target, type) do
+      nil ->
+        context
+
+      %{npc: npc_key, say: say} ->
+        cond do
+          dead?(target) ->
+            context
+
+          start_fight_killing?(target, initiator) ->
+            context
+
+          true ->
+            case find_ally(context.characters, npc_key, target, MapSet.new([target.pid])) do
+              nil ->
+                context
+
+              ally ->
+                context =
+                  if is_binary(say) do
+                    start_fight_say(context, target, interpolate(say, initiator))
+                  else
+                    context
+                  end
+
+                case start_fight_config(ally, type) do
+                  nil -> context
+                  cfg -> do_start_fight(context, initiator, ally, cfg)
+                end
+            end
+        end
+    end
+  end
+
+  defp start_fight_via_config(%{meta: %{engage: engage}}, type) when is_map(engage) do
+    case Map.get(engage, String.to_atom(type)) do
+      %{start_fight_via: %{npc: _} = via} -> via
+      _ -> nil
+    end
+  end
+
+  defp start_fight_via_config(_target, _type), do: nil
+
+  defp start_fight_config(%{meta: %{engage: %{start_fight: cfg}}}, type)
+       when is_map(cfg) do
+    if type in (cfg[:types] || ["hit", "kill"]), do: cfg, else: nil
+  end
+
+  defp start_fight_config(_target, _type), do: nil
+
+  # LPC `base_name(environment()) != query("startroom")`：枯荣的 startroom 就是
+  # 牟尼堂（room_characters 注入的 spawn_room_id）。
+  defp start_fight_in_startroom?(context, target) do
+    current = Map.get(context.data, :id) || target.room_id
+
+    startroom =
+      case Map.get(target.meta || %{}, :combat_config) do
+        %Kantele.Character.NPCConfig{spawn_room_id: id} when is_binary(id) -> id
+        _ -> Map.get(target.meta || %{}, :startroom)
+      end
+
+    is_nil(startroom) or startroom == current
+  end
+
+  # LPC `is_killing(me->query("id"))`：枯荣已经把此人列为追杀对象。
+  defp start_fight_killing?(target, initiator) do
+    case Map.get(target.meta || %{}, :combat) do
+      %Kantele.Character.Combat{enemies: enemies} when is_list(enemies) ->
+        Enum.any?(enemies, fn enemy -> Map.get(enemy, :id) == initiator.id end)
+
+      _ ->
+        false
+    end
+  end
+
+  defp do_start_fight(context, initiator, target, cfg) do
+    # ① chat：is_fighting() 分支
+    context =
+      if start_fight_fighting?(target) do
+        start_fight_chat(context, target, cfg.chat_fighting, initiator)
+      else
+        start_fight_chat(context, target, cfg.chat_start, initiator)
+      end
+
+    # ② 收集同房间、活着、名字命中的僧人
+    {allies, names} = start_fight_allies(context, target, cfg.names)
+
+    # ③ say
+    context =
+      case names do
+        [] ->
+          start_fight_say(context, target, cfg.self_say)
+
+        _ ->
+          start_fight_say(context, target, Enum.join(names, "、") <> (cfg.ally_say || ""))
+      end
+
+    # ④ 众僧 kill_ob(me)：LPC `obs->kill_ob(me)` 只让僧人攻击玩家，不再递归触发
+    # 各自的 accept_* / start_fight（否则 ben.h 的委托会无限互相调用）。
+    context =
+      Enum.reduce(allies, context, fn ally, acc ->
+        if not dead?(ally) and ally.pid != initiator.pid do
+          acc
+          |> start_combat(ally, initiator, "kill")
+          |> start_combat(initiator, ally, "kill")
+        else
+          acc
+        end
+      end)
+
+    # ⑤ close_exit
+    context = start_fight_close_exit(context, target, cfg.close_exit)
+
+    # ⑥ 50% 刷鸠摩智
+    start_fight_spawn(context, initiator, cfg.spawn)
+  end
+
+  defp start_fight_fighting?(target) do
+    case Map.get(target.meta || %{}, :combat) do
+      %Kantele.Character.Combat{} = combat -> Kantele.Character.Combat.fighting?(combat)
+      _ -> false
+    end
+  end
+
+  defp start_fight_allies(context, target, names) do
+    Enum.reduce(names, {[], []}, fn keyword, {allies, labels} ->
+      case find_ally(context.characters, keyword, target, MapSet.new(Enum.map(allies, & &1.pid))) do
+        nil ->
+          {allies, labels}
+
+        ally ->
+          {allies ++ [ally], labels ++ [ally.name]}
+      end
+    end)
+  end
+
+  defp start_fight_chat(context, target, template, initiator) when is_binary(template) do
+    Kantele.Communication.announce("chat", "#{target.name}：#{interpolate(template, initiator)}")
+    context
+  end
+
+  defp start_fight_chat(context, _target, _template, _initiator), do: context
+
+  # LPC `me->query("name")` / `RANK_D->query_rude(me)` 插槽。
+  defp interpolate(text, initiator) do
+    text
+    |> String.replace("{name}", to_string(initiator.name))
+    |> String.replace("{rude}", Kantele.World.NpcActions.Helpers.rude(initiator))
+  end
+
+  defp start_fight_say(context, target, text) when is_binary(text) do
+    room_id = Map.get(context.data, :id) || target.room_id
+
+    if is_binary(room_id) do
+      Kantele.World.Room.tell_room(%{id: room_id}, "#{target.name}说道：#{text}\n")
+    end
+
+    context
+  end
+
+  defp start_fight_say(context, _target, _text), do: context
+
+  # LPC close_exit()：
+  #   message_vision("$N劈空一掌，登时将大门闭上。\n", this_object());
+  #   here->delete("exits");
+  #   message("vision", "忽然“砰”的一下" + room->query("short") + "的大门闭上了。\n", room);
+  #   room->delete("exits/south");
+  defp start_fight_close_exit(context, target, nil), do: context
+
+  defp start_fight_close_exit(context, target, cfg) do
+    here = Map.get(context.data, :id) || target.room_id
+    zone_id = here |> to_string() |> String.split(":") |> hd()
+
+    if is_binary(cfg.vision) do
+      Kantele.World.Room.tell_room(%{id: here}, String.replace(cfg.vision, "$N", target.name))
+    end
+
+    # here->delete("exits")：整表删除
+    Kantele.World.Room.clear_exits(here)
+
+    if is_binary(cfg.room) do
+      other = "#{zone_id}:#{cfg.room}"
+
+      if is_binary(cfg.room_vision) do
+        Kantele.World.Room.tell_room(%{id: other}, cfg.room_vision)
+      end
+
+      if is_binary(cfg.room_dir) do
+        Kantele.World.Room.delete_exit(other, cfg.room_dir)
+      end
+    end
+
+    context
+  end
+
+  # LPC: if (random(2) == 1) { ob = new(.../jiumozhi.c); ob->move(environment());
+  #        ob->kill_ob(me); ob->force_me("say 竟然敢坏法王的好事！"); }
+  defp start_fight_spawn(context, _initiator, nil), do: context
+
+  defp start_fight_spawn(context, initiator, cfg) do
+    chance = cfg[:chance] || 1
+
+    if is_binary(cfg[:npc]) and chance > 0 and :rand.uniform(chance) == 1 do
+      spawn_start_fight_npc(context, initiator, cfg)
+    else
+      context
+    end
+  end
+
+  defp spawn_start_fight_npc(context, initiator, cfg) do
+    room_id = Map.get(context.data, :id)
+
+    with true <- is_binary(room_id),
+         %Kalevala.Character{} = proto <- Kantele.World.find_npc_definition(cfg.npc),
+         zone_id = room_id |> String.split(":") |> hd(),
+         sup when is_pid(sup) <-
+           :global.whereis_name(Kalevala.World.CharacterSupervisor.global_name(zone_id)),
+         npc = clone_start_fight_npc(proto, room_id, zone_id),
+         {:ok, pid} <- safe_start_character(npc, sup) do
+      if is_binary(cfg[:say]) do
+        Kantele.World.Room.tell_room(%{id: room_id}, "#{proto.name}说道：#{cfg[:say]}\n")
+      end
+
+      # ob->kill_ob(me)：让新刷出的 NPC 主动攻击玩家
+      start_combat(context, %{pid: pid, id: npc.id}, initiator, "kill")
+    else
+      _ -> context
+    end
+  end
+
+  defp clone_start_fight_npc(proto, room_id, zone_id) do
+    combat_config =
+      case Map.get(proto.meta || %{}, :combat_config) do
+        %Kantele.Character.NPCConfig{} = cfg ->
+          %{cfg | spawn_room_id: room_id}
+
+        _ ->
+          %Kantele.Character.NPCConfig{spawn_room_id: room_id}
+      end
+
+    %{
+      proto
+      | id: Kalevala.Character.generate_id(),
+        room_id: room_id,
+        meta: %{
+          proto.meta
+          | zone_id: zone_id,
+            combat: Kantele.Character.Combat.new(),
+            combat_config: combat_config
+        }
+    }
+  end
+
+  defp safe_start_character(npc, supervisor) do
+    Kalevala.World.start_character(npc,
+      supervisor_name: supervisor,
+      communication_module: Kantele.Communication,
+      initial_controller: Kantele.Character.SpawnController,
+      quit_view: {Kantele.Character.QuitView, "disconnected"}
+    )
+  rescue
+    _ -> :error
+  catch
+    _, _ -> :error
   end
 
   # #1027 目标侧群体助战（LPC wenwanfu.c::kill_ob）：
@@ -4123,6 +4468,19 @@ defmodule Kantele.World.Room.CombatEvent do
          ) do
       {:deny, _} = deny -> deny
       _ -> false
+    end
+  end
+
+  # accept=true 且带台词的规则（LPC NPC 自写 accept_hit/accept_kill 的 say）。
+  # 返回 `:skip` 表示「有自写 accept 但台词由 start_fight_via 等其它路径输出」——
+  # 用于压掉通用 attitude 台词，且本处不重复渲染。
+  defp engage_rule_allow_msg(target, event) do
+    type = Map.get(event.data, :type, "fight")
+
+    case EngageRule.engage_rule(target.meta, type) do
+      %{accept: true, msg: msg} when is_binary(msg) and msg != "" -> msg
+      %{accept: true, start_fight_via: %{npc: _}} -> :skip
+      _ -> nil
     end
   end
 

@@ -31,11 +31,26 @@ defmodule Kantele.World.NpcInit do
 
   alias Kalevala.Event
   alias Kantele.Character.BeastTaming
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.World.NpcActions.{CallOut, NpcAttack}
   alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
 
   @ding_names ["丁春秋", "xingxiu_ding", "ding chunqiu", "ding"]
   @ding_kill_msg "丁春秋说道：好家伙，原来你偷了我的神木王鼎！受死吧！\n"
+
+  # #924 司徒焚（kungfu/class/tiezhang/fen.c:133-174）：
+  # 非本帮玩家进屋按 temp/warned、temp/stay 两级计数警告，第三次越界后
+  # call_out("hiting_ob", 1, ob) 开战。Fen 的 hiting_ob 尾部还有
+  # call_out("moving_ob", 1, ob)，但 fen.c 全文没有 moving_ob 定义（同目录
+  # d/tiezhang/npc/dizi{,1}.c 才有），因此这里只保留同名的空回调，不发明
+  # LPC 不存在的驱逐语义。
+  @fen_names ["司徒焚", "tiezhang_fen", "situ fen", "situ"]
+  @fen_mark "绝情谷--铁掌帮"
+  @fen_pending_temp "tiezhang_fen/hiting_pending"
+  @fen_warn_text "司徒焚说道：站住！你不是铁掌帮弟子，不能在此久留！\n" <>
+                   "司徒焚说道：你还是速速离开此地吧，不然我可要对你不客气了！！\n"
+  @fen_attack_text "司徒焚说道：你活得不耐烦了，竟敢到铁掌帮来撒野！\n"
 
   @zhuangyu_names ["庄允城", "zhuangyu", "zhuang yuncheng", "zhuang", "yuncheng"]
   @zhuangyu_greeting "庄允城哈哈笑道：终于有人来救我了！\n" <>
@@ -44,6 +59,9 @@ defmodule Kantele.World.NpcInit do
   @doc "玩家进屋时触发 NPC 的 init()；返回 `{:vision, 文案}` 或 `:skip`。"
   def init(npc, player) do
     cond do
+      tiezhang_fen_init?(npc, player) ->
+        trigger_tiezhang_fen_init(npc, player)
+
       ding_swmuding_kill?(npc, player) ->
         trigger_ding_kill(npc, player)
         :skip
@@ -61,6 +79,116 @@ defmodule Kantele.World.NpcInit do
         end
     end
   end
+
+  # ---- #924 司徒焚 init() 守卫警告 / 开战 ----
+
+  defp tiezhang_fen_init?(npc, player) do
+    is_map(npc) and is_map(player) and tiezhang_fen?(npc) and
+      not no_fight?(player, npc) and not RoomHelpers.carries?(player, "tiezhang ling") and
+      not fen_marked?(player) and family_name(player) != "铁掌帮"
+  end
+
+  defp tiezhang_fen?(%{name: name}) when is_binary(name), do: name in @fen_names
+
+  defp tiezhang_fen?(%{meta: %{aliases: aliases}}) when is_list(aliases) do
+    Enum.any?(aliases, &(&1 in @fen_names))
+  end
+
+  defp tiezhang_fen?(_), do: false
+
+  defp fen_marked?(%{meta: %PlayerMeta{} = meta}) do
+    truthy?(PlayerMeta.mark(meta, @fen_mark))
+  end
+
+  defp fen_marked?(_), do: false
+
+  defp family_name(%{meta: meta}) when is_map(meta) do
+    family = Map.get(meta, :family) || Map.get(meta, "family") || %{}
+
+    if is_map(family) do
+      Map.get(family, :family_name) || Map.get(family, "family_name") ||
+        Map.get(family, :name) || Map.get(family, "name")
+    end
+  end
+
+  defp family_name(_), do: nil
+
+  defp no_fight?(player, npc) do
+    room_id = Map.get(player, :room_id) || Map.get(npc, :room_id)
+    truthy?(Room.get_state_by_id(room_id, "no_fight"))
+  end
+
+  defp trigger_tiezhang_fen_init(npc, player) do
+    warned = temp_int(player, "warned")
+    stay = temp_int(player, "stay")
+
+    cond do
+      warned < 3 ->
+        notify_temp(player, [{:set_temp, "warned", warned + 1}])
+        {:vision, @fen_warn_text}
+
+      stay < 3 ->
+        notify_temp(player, [{:set_temp, "stay", stay + 1}])
+        :skip
+
+      true ->
+        # LPC 每次越界都先 play 台词，再 remove_call_out + call_out(hiting_ob,1)。
+        # pending 只用于等价 remove_call_out 的「同时只有一记定时器」，不改玩法。
+        notify_temp(player, [{:set_temp, @fen_pending_temp, true}])
+        schedule_fen_hiting(npc, player)
+        {:vision, @fen_attack_text}
+    end
+  end
+
+  defp temp_int(%{meta: meta}, key) when is_map(meta) do
+    case Map.get(meta, :temp) || Map.get(meta, "temp") || %{} do
+      temp when is_map(temp) ->
+        case Map.get(temp, key) || Map.get(temp, String.to_atom(key)) do
+          value when is_integer(value) -> value
+          _ -> 0
+        end
+
+      _ ->
+        0
+    end
+  end
+
+  defp temp_int(_, _), do: 0
+
+  # NPC 进程不能直接改玩家 meta；复用 trap/effect 的 set_temp/delete_temp 通道
+  # （Kantele.Character.TrapEvent 已注册在第一 router）。
+  defp notify_temp(%{pid: pid}, effects) when is_pid(pid) do
+    send(pid, %Event{from_pid: self(), topic: "trap/effect", data: %{effects: effects}})
+    :ok
+  end
+
+  defp notify_temp(_, _), do: :ok
+
+  defp schedule_fen_hiting(npc, player) do
+    case {Map.get(npc, :pid), Map.get(player, :pid)} do
+      {npc_pid, player_pid} when is_pid(npc_pid) and is_pid(player_pid) ->
+        CallOut.schedule(npc, __MODULE__, :hiting_ob, 1, [NpcAttack.ref(player)])
+
+      _ ->
+        :ok
+    end
+  end
+
+  @doc "LPC `fen.c::hiting_ob`：`kill_ob` + `fight_ob` 双向开战，并接原 call_out 尾拍。"
+  def hiting_ob(conn, player_ref) do
+    npc = conn.character
+    NpcAttack.kill_ob(npc, player_ref)
+    notify_temp(player_ref, [{:delete_temp, @fen_pending_temp}])
+    CallOut.schedule(npc, __MODULE__, :moving_ob, 1, [player_ref])
+    conn
+  end
+
+  @doc """
+  LPC `fen.c:173` 调了 `call_out("moving_ob", 1, ob)`，但全文没有 `moving_ob`
+  定义（只有同目录 `d/tiezhang/npc/dizi.c` / `dizi1.c` 有）。这里保留空回调
+  只为对齐 call_out 名字，不把别的 NPC 的「押去大牢」语义发明到司徒焚身上。
+  """
+  def moving_ob(conn, _player_ref), do: conn
 
   # ---- #816 丁春秋 init 持鼎追杀 ----
 

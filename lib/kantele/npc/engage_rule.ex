@@ -58,7 +58,25 @@ defmodule Kantele.Npc.EngageRule do
     Kantele.NPC.XingXiuAzi.engage_decide(npc, attacker, type)
   end
 
+  # #963 欧阳克 accept_fight：女性挑战者直接拒绝，男性回落 ::accept_fight。
+  defp dynamic_decide("Kantele.NPC.OuyangKe", npc, attacker, type) do
+    Kantele.NPC.OuyangKe.engage_decide(npc, attacker, type)
+  end
+
+  # #968 周伯通 accept_fight：四道门 + competition_with（房间侧转 duel）。
+  defp dynamic_decide("Kantele.NPC.ZhouBotong", npc, attacker, type) do
+    Kantele.NPC.ZhouBotong.engage_decide(npc, attacker, type)
+  end
+
   defp dynamic_decide(_, _npc, _attacker, _type), do: :allow
+
+  @doc "是否为 competition 型接受规则（#968 周伯通 accept_fight）"
+  def competition?(meta, type) do
+    case engage_rule(meta, type) do
+      %{accept: true, competition: true} -> true
+      _ -> false
+    end
+  end
 
   @doc "取战斗类型对应的 engage 规则（fight/hit/kill → engage[type]）"
   def engage_rule(meta, type) do

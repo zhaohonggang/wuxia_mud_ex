@@ -1508,6 +1508,19 @@ item_desc = {
         gongxian = 0
       }
     }
+    # #925 LPC gu.c:89-107：非弟子求教 literate 先删 temp/mark/顾，再按
+    # literate 等级 >29/>59/>89/>119 收 100/500/1000/5000 文（默认 50 文），
+    # 付款失败只提示学费、照常继续授艺；成功写回 temp/mark/顾。
+    recognize = {
+      tuition_skill = "literate"
+      tuition_mark = "mark/顾"
+      tuition_tiers = [
+        { above = 29 cost = 100 },
+        { above = 59 cost = 500 },
+        { above = 89 cost = 1000 },
+        { above = 119 cost = 5000 }
+      ]
+    }
   }
 
 
@@ -1518,6 +1531,14 @@ item_desc = {
       match = "zitie"
       unique = true
       vision_name = "顾炎武"
+      # #926 gu.c:73-87：say(intro) → look <id> → say({respect}) → move → vision。
+      npc_say_intro = "这位上官帮主乃是一位侠义之士，铁掌帮自他接任后，力加整顿，多行侠{nl}义之事，不过数年声势大振，在江湖上侵寻已可以与北方的丐帮分庭抗礼了。只是后来忽{nl}然消声匿迹，不知所踪了。看来想找到武穆遗书，必先找到上官帮主才行！"
+      npc_look_msg = "{npc}看了看{name}。{nl}"
+      npc_say = "看来{respect}也是我辈中人，老朽这里有一幅字帖送给你，希望能不忘驱除胡虏，还我河山的志向！"
+      give_vision = "{npc}交给{name}一幅字帖。{nl}"
+      silent_success = true
+      already_npc_say = true
+      plain_already = true
       success = "看来大侠也是我辈中人，老朽这里有一幅字帖送给你，希望能不忘驱除胡虏，还我河山的志向！"
       already = "我不是已经告诉你了么，怎么还问？"
     }

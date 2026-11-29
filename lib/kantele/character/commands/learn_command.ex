@@ -24,6 +24,8 @@ defmodule Kantele.Character.LearnCommand do
       times: times,
       student_stats: conn.character.meta.stats,
       student_vitals: conn.character.meta.vitals,
+      # #925 顾炎武学费门：师父进程只见房间 Trim 快照，铜钱须随事件带入。
+      student_coins: conn.character.meta.coins,
       student_family: conn.character.meta.family,
       # env/spouse 供师父侧 `valid_learn/2` 读性别门（无性/男性）与已婚门
       student_env: conn.character.meta.env,

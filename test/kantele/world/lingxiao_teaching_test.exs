@@ -340,7 +340,8 @@ defmodule Kantele.World.LingxiaoTeachingTest do
       at_179 = shiqing_student(stats: %{skills: %{"sword" => 179}})
 
       # 179 不撞第四门（> 179 才拦）→ 会落到「同门派非嫡传」门，说明第四门已放行
-      assert {:error, "你已入别派，老夫不便传授。\n"} = SectMaster.teachable?(sq, at_179, "sword")
+      assert {:unlock, "哎……我亏欠你雪山派实在太多，传授你这套剑法也是应该的。\n",
+              "can_learn/shiqing"} = SectMaster.teachable?(sq, at_179, "sword")
 
       at_180 = shiqing_student(stats: %{skills: %{"sword" => 180}})
       assert {:error, "这一门功夫你已不弱于在下，没什么可教的了。\n"} = SectMaster.teachable?(sq, at_180, "sword")
@@ -360,7 +361,17 @@ defmodule Kantele.World.LingxiaoTeachingTest do
           stats: %{shen: 20_000, skills: %{"sword" => 100}}
         )
 
-      assert SectMaster.teachable?(sq, outsider, "sword") == :ok
+      assert {:unlock, "哎……我亏欠你雪山派实在太多，传授你这套剑法也是应该的。\n", "can_learn/shiqing"} =
+               SectMaster.teachable?(sq, outsider, "sword")
+
+      marked =
+        shiqing_student(
+          family: %{name: "散人", master_name: "白自在"},
+          stats: %{shen: 20_000, skills: %{"sword" => 100}},
+          marks: %{"can_learn/shiqing" => 1}
+        )
+
+      assert SectMaster.teachable?(sq, marked, "sword") == :ok
 
       # 上清剑法同理：shangqing-jian=200 > 179 → 先撞 recognize 第四门（maxed_deny「在下」）
       outsider2 =
@@ -385,7 +396,8 @@ defmodule Kantele.World.LingxiaoTeachingTest do
           stats: %{shen: 50_000, skills: %{"sword" => 100}}
         )
 
-      assert {:error, "你已入别派，老夫不便传授。\n"} = SectMaster.teachable?(sq, student, "sword")
+      assert {:unlock, "哎……我亏欠你雪山派实在太多，传授你这套剑法也是应该的。\n",
+              "can_learn/shiqing"} = SectMaster.teachable?(sq, student, "sword")
     end
   end
 

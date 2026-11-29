@@ -47,7 +47,11 @@ defmodule Kantele.World.InquiryHandlers do
     "wudang_jiuyang" => Kantele.World.InquiryHandlers.WudangJiuyang,
     "luohan_zhen" => Kantele.World.InquiryHandlers.LuohanZhen,
     "npc_item_grant" => Kantele.World.InquiryHandlers.NpcItemGrant,
+    "herb_seller" => Kantele.World.InquiryHandlers.HerbSeller,
+    "learn_mark" => Kantele.World.InquiryHandlers.LearnMark,
     "npc_reply" => Kantele.World.InquiryHandlers.NpcReply,
+    # #949 小昭五问：LPC say()/command("say"/"sigh"/"nod") 房间广播
+    "lpc_say" => Kantele.World.InquiryHandlers.LpcSay,
     "xiaoyao_zhihuan" => Kantele.World.InquiryHandlers.XiaoyaoZhihuan,
     "xueshan_tonsure" => Kantele.World.InquiryHandlers.XueshanTonsure,
     "xueshan_midao" => Kantele.World.InquiryHandlers.XueshanMidao,

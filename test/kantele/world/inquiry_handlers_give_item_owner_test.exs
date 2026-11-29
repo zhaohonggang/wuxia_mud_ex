@@ -40,6 +40,15 @@ defmodule Kantele.World.InquiryHandlers.GiveItemOwnerTest do
     }
   end
 
+  defp channel_texts(conn) do
+    conn.private.channel_changes
+    |> Enum.map(fn
+      {:publish, _channel, %Kalevala.Event{data: %{text: text}}, _opts, _fun} -> text
+      _ -> ""
+    end)
+    |> Enum.join()
+  end
+
   defp output_text(conn) do
     conn.output
     |> Enum.map(fn
@@ -48,6 +57,34 @@ defmodule Kantele.World.InquiryHandlers.GiveItemOwnerTest do
       _ -> ""
     end)
     |> Enum.join()
+  end
+
+  test "is_bad 前置门：同门/他门两句 broadcast，且不再发放" do
+    cfg =
+      config()
+      |> Map.merge(%{
+        "family" => "凌霄城",
+        "bad_family_deny" => "{npc}冷哼一声，对{name}道：“再敢说三道四，小心清除你这个败类！”",
+        "bad_other_deny" => "{npc}冷笑一声，对{name}说道：“阁下什么来头？”"
+      })
+
+    same =
+      GiveItem.run(conn(family: "凌霄城"), cfg, %{
+        asker_id: "player:test",
+        npc_room_id: "lingxiao:dadian",
+        npc_name: "石清"
+      })
+
+    assert channel_texts(same) =~ "清除你这个败类"
+
+    other =
+      GiveItem.run(conn(family: "武当派"), cfg, %{
+        asker_id: "player:test",
+        npc_room_id: "lingxiao:dadian",
+        npc_name: "石清"
+      })
+
+    assert channel_texts(other) =~ "阁下什么来头"
   end
 
   defp config(opts \\ []) do

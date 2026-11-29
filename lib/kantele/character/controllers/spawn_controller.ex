@@ -23,6 +23,7 @@ defmodule Kantele.Character.SpawnController do
     Kantele.Character.CombatEvent.kick_regen()
 
     conn = equip_carry(conn)
+    conn = schedule_reset(conn)
 
     conn =
       Enum.reduce(character.meta.initial_events, conn, fn initial_event, conn ->
@@ -34,6 +35,25 @@ defmodule Kantele.Character.SpawnController do
     |> subscribe("rooms:#{character.room_id}", [], &MoveEvent.subscribe_error/2)
     |> register_and_subscribe_character_channel(character)
     |> event("room/look", %{})
+  end
+
+  # #967 LPC `reset()`：仅显式配置的 NPC 在出生时排第一拍，之后由
+  # NpcShopEvent.reset/2 自续期。
+  defp schedule_reset(conn) do
+    case conn.character.meta do
+      %{reset_interval: interval, reset_inquiry_state: state}
+      when is_integer(interval) and interval > 0 and is_map(state) and map_size(state) > 0 ->
+        Process.send_after(
+          self(),
+          %Kalevala.Event{from_pid: self(), topic: "npc/reset", data: %{}},
+          interval * 1000
+        )
+
+        conn
+
+      _ ->
+        conn
+    end
   end
 
   @impl true

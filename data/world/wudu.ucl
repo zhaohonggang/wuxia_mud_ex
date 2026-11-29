@@ -4326,12 +4326,21 @@ characters "wudu_qiyunao" {
   # LPC no_teach = ([ "xiuluo-yinshagong" : ... , "ruanhong-zhusuo" : ... ])
   no_teach = ["xiuluo-yinshagong", "ruanhong-zhusuo"]
 
+  # LPC qiyunao.c:94 set("jinshe_count", 1) + reset() 恢复；
+  # 现有 reset 机制（#967）按 reset_inquiry_state 合并回 inquiry_state。
+  reset_interval = 900
+  reset_inquiry_state = {
+    jinshe_count = 1
+  }
+
   # LPC qiyunao.c attempt_apprentice：wudu.h permit_recruit 四门 -> shen>-1000
   # -> shen>-15000 -> combat_exp<150000 -> wudu-xinfa>=80 -> wudu-qishu>=80；
-  # 成功 nod + 「不错，不错。」 + title「五毒教护法」（收徒 title GAP §5）。
+  # 成功 nod + 「不错，不错。」 + title「五毒教护法」（GAP #981）。
   apprentice = {
     family = "五毒教"
     gate_order = "lpc_wudu"
+    recruit_title = "五毒教护法"
+    recruit_emote = "点了点头。"
     permit_recruit = true
     reject_master_name = "何铁手"
     reject_master_name_deny = "既然你已经跟随了那个贱人，却又来找我作甚？"
