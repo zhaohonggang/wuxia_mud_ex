@@ -31887,10 +31887,42 @@ chats = [
   say_close = "下去好好练习吧。"
   learned = "你学会了七弦无形剑！"
 } },
-    { key = "白玉瑶琴" value = " inquire about qin (unimplemented: GAP #876)" },
+    { key = "白玉瑶琴" value = {
+  kind = "give_item"
+  item = "clone_lib:yaoqin"
+  family = "梅庄"
+  master_id = true
+  family_deny = "你和本庄素无渊源，打听它干什么？"
+  master_deny = "只有我的弟子才配使用这白玉瑶琴。"
+  min_skill_levels = { qixian_wuxingjian = 150 tanqin_jifa = 150 }
+  min_skill_deny = {
+    qixian_wuxingjian = "你还是下去将你的七弦无形剑练练再来吧。"
+    tanqin_jifa = "你连琴都弹不好，干嘛还要用我这白玉瑶琴？"
+  }
+  unique = true
+  already = "现在白玉瑶琴不就在你身上吗，为何无故来消遣老夫？"
+  require_npc_item = "clone_lib:yaoqin"
+  npc_missing_item_deny = "现在白玉瑶琴已经不在我这里了。"
+  replenish_item = "meizhuang:qin"
+  success = "很好，既然这样，我这白玉瑶琴你就暂时拿去用吧。"
+} },
     { key = "绝技" value = "你要问什么绝技？" },
     { key = "绝招" value = "你要问什么绝招？" },
-    { key = "绿玉洞箫" value = " inquire about xiao (unimplemented: GAP #876)" }
+    { key = "绿玉洞箫" value = {
+  kind = "give_item"
+  item = "clone_lib:dongxiao"
+  family = "梅庄"
+  master_id = true
+  family_deny = "你和本庄素无渊源，打听它干什么？"
+  master_deny = "只有我的弟子才配使用这绿玉洞箫。"
+  unique = true
+  owner_check = true
+  owner_item_label = "绿玉洞箫"
+  owner_self_deny = "现在这绿玉洞箫不正是你拿着吗，为何无故来消遣老夫？"
+  owner_sect_deny = "绿玉洞箫现在暂时是你同门{name}在用，你要用就去找他吧。"
+  owner_outsider_deny = "我的绿玉洞箫现在落在了{name}手中，你去把它找回来吧！"
+  silent_success = true
+} }
   ]
 
   teach = {
@@ -31987,6 +32019,7 @@ chats = [
 
 
   carry = [
+    { id = clone_lib.items.yaoqin.id singleton = true fallback = meizhuang.items.qin.id },
     { id = quanzhen.items.greenrobe.id }
   ]
 
