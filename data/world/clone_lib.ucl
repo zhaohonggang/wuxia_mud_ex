@@ -22463,6 +22463,8 @@ teach = {
   age = 34
   shen_type = 1
   score = 10000
+  # LPC wentailai.c unconcious() { die(); }（GAP #1019）。
+  unconcious = "die"
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {

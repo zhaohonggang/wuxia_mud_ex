@@ -32,6 +32,10 @@ defmodule Kantele.World.HonghuaTeachingTest do
     end)
   end
 
+  test "文泰来 unconcious 覆写为 die（GAP #1019）", %{world: world} do
+    assert npc(world, "honghua_wen").meta.unconcious == "die"
+  end
+
   defp wuchen(world) do
     Enum.find(world.characters, fn c ->
       c.meta.zone_id == "kaifeng" and c.name == "无尘道长"
