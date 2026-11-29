@@ -1125,6 +1125,8 @@ defmodule Kantele.World.Room do
         guest_born_family: guest_born_family,
         carried_families: carried_families,
         msgs: msgs,
+        # #1036 shang_men.c 山东商家出身旁路
+        born_family_bypass: Map.get(guarder.meta.guarder, :born_family_bypass),
         # #810 suxingh.c permit_pass 自定义门
         allow_master_ids: Map.get(guarder.meta.guarder, :allow_master_ids),
         min_exp: Map.get(guarder.meta.guarder, :min_exp),

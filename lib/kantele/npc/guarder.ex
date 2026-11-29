@@ -34,6 +34,11 @@ defmodule Kantele.Npc.Guarder do
       not living ->
         {:allow}
 
+      # GAP #1036 LPC shang_men.c：山东商家出身且未入门派者直接放行，
+      # 不进入 feature/guarder 的门派/携带/师父/经验/技能链。
+      born_family_bypass?(opts, born_fam, fam) ->
+        {:allow}
+
       born_fam == my_fam and fam != nil and fam != my_fam ->
         {:deny, Map.get(msgs, :refuse_home) || default_refuse_home(fam, my_fam)}
 
@@ -62,6 +67,19 @@ defmodule Kantele.Npc.Guarder do
       lines when is_list(lines) and lines != [] -> {:allow, lines}
       text when is_binary(text) and text != "" -> {:allow, [text]}
       _ -> {:allow}
+    end
+  end
+
+  defp born_family_bypass?(opts, born_fam, fam) do
+    case Map.get(opts, :born_family_bypass) do
+      %{} = cfg ->
+        expected = Map.get(cfg, :born_family) || Map.get(cfg, "born_family")
+        require_no_family = Map.get(cfg, :require_no_family) in [true, "true"]
+
+        born_fam == expected and (not require_no_family or is_nil(fam) or fam == "")
+
+      _ ->
+        false
     end
   end
 

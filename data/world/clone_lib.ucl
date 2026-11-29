@@ -41109,6 +41109,11 @@ chats = [
   meta = {
     guarder = {
       family = "商家堡"
+      # GAP #1036 LPC shang_men.c：山东商家出身且未入门派者放行。
+      born_family_bypass = {
+        born_family = "山东商家"
+        require_no_family = true
+      }
       msgs = {
         refuse_other = "{npc}对{name}冷喝道：你给我站住！我们商家堡岂是由得外人随便走动地方？"
         refuse_carry = "{npc}对{name}喝道：你背上背的是什么人？给我放下来！"

@@ -1322,6 +1322,8 @@ defmodule Kantele.World.Loader do
         # #810 苏星河 suxingh.c:156-179 的 permit_pass 覆写：
         # master_id == "wuya zi" 直放；否则 exp → xiaoyao-xinfa 逐条门。
         allow_master_ids: string_list(Map.get(guarder, :allow_master_ids)),
+        # #1036 shang_men.c：山东商家出身且未入门派者放行。
+        born_family_bypass: Map.get(guarder, :born_family_bypass),
         min_exp: integer_or_nil(Map.get(guarder, :min_exp)),
         min_skills: normalize_guarder_min_skills(Map.get(guarder, :min_skills))
       }

@@ -334,6 +334,23 @@ defmodule Kantele.World.ShangTeachingTest do
     assert npc(world, "shang jianming").meta.unconcious == "die"
   end
 
+  test "山东商家出身且无门派 → Guarder 旁路放行（#1036）", %{world: world} do
+    cfg = npc(world, "shang baozhen").meta.guarder.born_family_bypass
+    assert cfg.born_family == "山东商家"
+
+    base = %{
+      my_family: "商家堡",
+      guest_family: nil,
+      guest_born_family: "山东商家",
+      born_family_bypass: cfg,
+      msgs: %{}
+    }
+
+    assert Kantele.Npc.Guarder.permit_pass(base) == {:allow}
+
+    assert {:deny, _} = Kantele.Npc.Guarder.permit_pass(%{base | guest_family: "武当派"})
+  end
+
   # ---------- 7. 商剑鸣 combat.apply ----------
 
   describe "商剑鸣 combat.apply（LPC ming.c:122-124）" do
