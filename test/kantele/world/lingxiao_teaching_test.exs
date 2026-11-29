@@ -92,6 +92,10 @@ defmodule Kantele.World.LingxiaoTeachingTest do
     end
   end
 
+  test "白万剑 unconcious 覆写为 die（GAP #1026）", %{world: world} do
+    assert npc(world, "lingxiao_baiwanjian").meta.unconcious == "die"
+  end
+
   # ---------- 2. 战斗闲聊载荷 ----------
 
   describe "chat_msg_combat 载荷逐字保留" do

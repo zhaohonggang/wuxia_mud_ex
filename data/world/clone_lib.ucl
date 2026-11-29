@@ -30004,6 +30004,8 @@ chats = [
   # LPC: baiwanjian.c:75-83 chat_chance_combat 120 + 6 actions
   chat_chance_combat = 120
   chat_msg_combat = ["sword.hui", "sword.chu", "cuff.jue", "strike.piao", "recover", "powerup"]
+  # LPC baiwanjian.c unconcious() { die(); }（GAP #1026）。
+  unconcious = "die"
 
   combat = {
     attitude = "friendly"
