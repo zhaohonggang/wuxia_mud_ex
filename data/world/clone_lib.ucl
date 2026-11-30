@@ -18007,7 +18007,23 @@ teach = {
   }
 
   inquiries = [
-    { key = "青竹令" value = " inquire about me (unimplemented)" }
+    # LPC jian.c:100-140 ask_me：门派 → 经验 10000 → beggarlvl>=9 →
+    # 动态贡献（lvl<=0 ? 100 : lvl*100+200）→ 已持有 → 100 秒冷却 → 发令。
+    { key = "青竹令" value = {
+      kind = "gaibang_qingzhu"
+      item = "gaibang:qingzhu_ling"
+      match = "qingzhu ling"
+      family = "丐帮"
+      min_exp = 10000
+      cooldown_seconds = 100
+      family_deny = "阁下与本帮素无来往，不知此话从何谈起？"
+      min_exp_deny = "嘿嘿，你就这点本事也好意思来要青竹令？"
+      max_beggarlvl_deny = "你已经是本帮长老了，又何去跟后辈们计较。"
+      gongxian_deny = "你为本帮效力不够，暂时不能给你升袋。"
+      already = "你身上不是已经有青竹令了吗？"
+      cooldown_deny = "我不是刚刚才给了你一面吗？稍微等会吧。"
+      success = "凭这面青竹令，你可自由向你的同门大师兄挑战。"
+    } }
   ]
 
   skills = [

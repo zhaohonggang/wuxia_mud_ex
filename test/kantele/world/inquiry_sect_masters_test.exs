@@ -1979,11 +1979,14 @@ alias Kantele.World.NpcInit
       assert length(@xuedao_grants) == 9
     end
 
-    test "血刀老祖 未回填的血刀/血刀经/密道 明确标记为 GAP", %{world: world} do
+    test "血刀老祖 密道/血刀/血刀经 已切到真实 handler", %{world: world} do
       laozu = npc(world, "血刀老祖", "xuedao:shandong3")
-      assert inquiry(laozu, "密道") =~ "GAP #792"
-      assert inquiry(laozu, "血刀") =~ "GAP #793"
-      assert inquiry(laozu, "血刀经") =~ "GAP #793"
+
+      # #792/#793 已实现：不再保留 "GAP #79x" 文本占位，改为真实 handler kind。
+      assert inquiry(laozu, "密道")["kind"] == "xuedao_midao"
+      assert inquiry(laozu, "秘道")["kind"] == "xuedao_midao"
+      assert inquiry(laozu, "血刀")["kind"] == "xuedao_dao"
+      assert inquiry(laozu, "血刀经")["kind"] == "xuedao_book"
       assert inquiry(laozu, "冰河开封") == "这一招你去让胜谛教你好了。"
     end
 

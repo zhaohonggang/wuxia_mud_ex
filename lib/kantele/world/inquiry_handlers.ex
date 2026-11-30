@@ -60,6 +60,8 @@ defmodule Kantele.World.InquiryHandlers do
     "xuedao_dao" => Kantele.World.InquiryHandlers.XuedaoTreasure,
     "xuedao_book" => Kantele.World.InquiryHandlers.XuedaoTreasure,
     "xuedao_tonsure" => Kantele.World.InquiryHandlers.XuedaoTonsure,
+    # #994 丐帮简长老「青竹令」：门派/经验/袋数/动态贡献/已有/冷却六门
+    "gaibang_qingzhu" => Kantele.World.InquiryHandlers.GaibangQingzhu,
     # #813 QUEST_D->accept_ask("历练"/"历炼"/"锻炼") 通用门派历练流程；
     # 与 #955 张无忌任务 spec 登记的 "quest" 是两套机制，不可合并。
     "quest_lilian" => Kantele.World.InquiryHandlers.QuestLilian,
