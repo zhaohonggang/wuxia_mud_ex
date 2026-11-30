@@ -771,10 +771,97 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
     if is_map(checks) and map_size(checks) > 0 do
       conf = Map.get(checks, skill_id(skill)) || Map.get(checks, skill)
 
+      # NPC 的 meta.family 可能缺失（门派只在 teach.family 里），故两者取其一。
+      teacher_family = student_family_name(teacher) || Map.get(teach, :family)
+
       case conf do
         %{profile: "feng_lonely_sword"} = conf -> feng_lonely_sword_check(conf, student)
+        %{profile: "hong_dagou"} = conf -> hong_dagou_check(conf, student)
+        %{profile: "hong_xianglong"} = conf ->
+          hong_xianglong_check(conf, student, teacher_family)
         _ -> nil
       end
+    end
+  end
+
+  # ---- #993 洪七公 try_to_learn_db（打狗棒法，hong.c:234-256）----
+  #  1) 已持 can_learn/hong/dagou-bang → return 0（静默放行）；
+  #  2) `family/beggarlvl < 7` → 「也不看看你是什么辈分…」；
+  #  3) `shen < 80000` → 「你的侠义正事还做得不够…」；
+  #  4) 三句台词 + 写标记 → return 0（放行）。
+  defp hong_dagou_check(conf, student) do
+    mark = Map.get(conf, :mark) || "can_learn/hong/dagou-bang"
+    min_beggarlvl = Map.get(conf, :min_beggarlvl) || 7
+    min_shen = Map.get(conf, :min_shen) || 80_000
+
+    cond do
+      has_mark?(student, mark) ->
+        nil
+
+      family_beggarlvl(student) < min_beggarlvl ->
+        {:error,
+         ensure_lf(Map.get(conf, :deny_beggarlvl) || "也不看看你是什么辈分，居然想学打狗棒法？")}
+
+      student_shen(student) < min_shen ->
+        {:error,
+         ensure_lf(
+           Map.get(conf, :deny_shen) || "你的侠义正事还做得不够，这套杖法我暂时还不能传你。"
+         )}
+
+      true ->
+        {:unlock, learn_text(conf, :learn_say), mark}
+    end
+  end
+
+  # ---- #993 洪七公 try_to_learn_ds（降龙十八掌十八路子技能，hong.c:261-335）----
+  #  1) 本帮且 beggarlvl < 9 → 「等你升到本帮长老再说吧！」；
+  #  2) 他派且未持 can_learn/hong/xianglong-zhang → 「你是哪里来的？一边呆着去。」；
+  #  3) shen < 80000 → 侠义不够；
+  #  4) 已会 xianglong-zhang → 「你不是已经会了么？自己好好练吧。」；
+  #  5) 逐子技能：等级 < grant_level 者设为 grant_level，首项时 say「十八路掌法」；
+  #     全部已达标 → 「不是说了待到你融会贯通再来向我讨教吗？」；
+  #  6) 无论是否授予，均以「你先将这十八路掌法融会贯通…」拒绝（LPC return -1）。
+  defp hong_xianglong_check(conf, student, teacher_family) do
+    min_beggarlvl = Map.get(conf, :min_beggarlvl) || 9
+    min_shen = Map.get(conf, :min_shen) || 80_000
+    require_mark = Map.get(conf, :require_mark) || "can_learn/hong/xianglong-zhang"
+    level = Map.get(conf, :grant_level) || 10
+    skills = Map.get(conf, :grant_skills) || []
+    same_family? = is_binary(teacher_family) and student_family_name(student) == teacher_family
+
+    cond do
+      same_family? and family_beggarlvl(student) < min_beggarlvl ->
+        {:error,
+         ensure_lf(Map.get(conf, :deny_beggarlvl) || "你要学降龙十八掌？等你升到本帮长老再说吧！")}
+
+      not same_family? and not has_mark?(student, require_mark) ->
+        {:error, ensure_lf(Map.get(conf, :deny_other_family) || "你是哪里来的？一边呆着去。")}
+
+      student_shen(student) < min_shen ->
+        {:error,
+         ensure_lf(
+           Map.get(conf, :deny_shen) || "你的侠义正事还做得不够，我可不放心传你绝技。"
+         )}
+
+      skill_level(student, "xianglong-zhang") > 0 ->
+        {:error,
+         ensure_lf(Map.get(conf, :already_deny) || "你不是已经会了么？自己好好练吧。")}
+
+      true ->
+        pending = Enum.filter(skills, fn s -> skill_level(student, s) < level end)
+
+        if pending == [] do
+          {:error,
+           ensure_lf(Map.get(conf, :no_grant_deny) || "不是说了待到你融会贯通再来向我讨教吗？")}
+        else
+          # LPC 先 say「十八路掌法」再逐项 write「对 X 有了一些领悟」，最后
+          # say「融会贯通」并 notify_fail —— 整体仍是拒绝，故走 {:refuse, _, effects}。
+          text =
+            ensure_lf(Map.get(conf, :grant_say) || "我将十八路掌法传授与你，假以时日，必能融会贯通。") <>
+              ensure_lf(Map.get(conf, :grant_tail) || "你先将这十八路掌法融会贯通，合而为一再说吧。")
+
+          {:refuse, text, Enum.map(pending, &{:set_skill, &1, level})}
+        end
     end
   end
 

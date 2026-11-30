@@ -17978,6 +17978,41 @@ teach = {
         gongxian = 0
       }
     }
+    # LPC hong.c:98-101 no_teach 双闭包（GAP #993）：
+    #   xianglong-zhang -> try_to_learn_ds（十八路子技能各设 10 级后仍拒）
+    #   dagou-bang      -> try_to_learn_db（袋数 7 + 侠义 80000 后写标记放行）
+    no_teach = {
+      xianglong_zhang = {
+        check = "hong_xianglong"
+        min_beggarlvl = 9
+        min_shen = 80000
+        require_mark = "can_learn/hong/xianglong-zhang"
+        grant_level = 10
+        grant_skills = [
+          "kanglong-youhui", "feilong-zaitian", "jianlong-zaitian", "hongjian-yulu",
+          "qianlong-wuyong", "lishe-dachuan", "turu-qilai", "zhenjing-baili",
+          "huoyue-zaiyuan", "shuanglong-qushui", "yuyue-yuyuan", "shicheng-liulong",
+          "miyun-buyu", "sunze-youfu", "longzhan-yuye", "lvshuang-bingzhi",
+          "diyang-chufan", "shenlong-baiwei"
+        ]
+        deny_beggarlvl = "你要学降龙十八掌？等你升到本帮长老再说吧！"
+        deny_other_family = "你是哪里来的？一边呆着去。"
+        deny_shen = "你的侠义正事还做得不够，我可不放心传你绝技。"
+        already_deny = "你不是已经会了么？自己好好练吧。"
+        grant_say = "我将十八路掌法传授与你，假以时日，必能融会贯通。"
+        grant_tail = "你先将这十八路掌法融会贯通，合而为一再说吧。"
+        no_grant_deny = "不是说了待到你融会贯通再来向我讨教吗？"
+      }
+      dagou_bang = {
+        check = "hong_dagou"
+        mark = "can_learn/hong/dagou-bang"
+        min_beggarlvl = 7
+        min_shen = 80000
+        deny_beggarlvl = "也不看看你是什么辈分，居然想学打狗棒法？"
+        deny_shen = "你的侠义正事还做得不够，这套杖法我暂时还不能传你。"
+        learn_say = "这套打狗棒法乃历代相传，本来只有历代继任帮主才能研学。{nl}不过现在江湖争乱，你也算是本帮高手，便是学之无妨。"
+      }
+    }
   }
 
   carry = [

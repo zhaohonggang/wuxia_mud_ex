@@ -119,6 +119,14 @@ defmodule Kantele.Character.TrapEvent do
     {stage(conn, %{current(conn) | meta: %{meta | stats: stats}}), texts}
   end
 
+  # #993 洪七公降龙十八掌子技能：LPC `set_skill(sub_skill, 10)`。
+  defp apply_effect(conn, {:set_skill, skill, level}, texts)
+       when is_binary(skill) and is_integer(level) and level >= 0 do
+    meta = current(conn).meta
+    stats = Stats.set_skill(meta.stats, skill, level)
+    {stage(conn, %{current(conn) | meta: %{meta | stats: stats}}), texts}
+  end
+
   defp apply_effect(conn, {:set_guilty, value}, texts) do    meta = current(conn).meta
     {stage(conn, %{current(conn) | meta: %{meta | guilty: value}}), texts}
   end

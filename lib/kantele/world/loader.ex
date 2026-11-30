@@ -1754,7 +1754,23 @@ defmodule Kantele.World.Loader do
       maxed_once_temp: class_value(Map.get(conf, :maxed_once_temp)),
       maxed_once_deny: Map.get(conf, :maxed_once_deny),
       first_temp: class_value(Map.get(conf, :first_temp)),
-      first_say: Map.get(conf, :first_say)
+      first_say: Map.get(conf, :first_say),
+      # #993 洪七公 try_to_learn_db / try_to_learn_ds 的袋数、侠义、标记与外派门
+      min_beggarlvl: int_value(Map.get(conf, :min_beggarlvl)),
+      min_shen: int_value(Map.get(conf, :min_shen)),
+      require_mark: class_value(Map.get(conf, :require_mark)),
+      mark: class_value(Map.get(conf, :mark)),
+      deny_beggarlvl: Map.get(conf, :deny_beggarlvl),
+      deny_shen: Map.get(conf, :deny_shen),
+      deny_other_family: Map.get(conf, :deny_other_family),
+      already_deny: Map.get(conf, :already_deny),
+      learn_say: Map.get(conf, :learn_say),
+      # 降龙十八掌子技能：逐项 set_skill(level) 后仍拒绝（LPC return -1）
+      grant_skills: normalize_inquiry_skill_list(Map.get(conf, :grant_skills)),
+      grant_level: int_value(Map.get(conf, :grant_level)) || 10,
+      grant_say: Map.get(conf, :grant_say),
+      grant_tail: Map.get(conf, :grant_tail),
+      no_grant_deny: Map.get(conf, :no_grant_deny)
     }
   end
 

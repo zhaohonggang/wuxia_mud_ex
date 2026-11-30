@@ -31,6 +31,7 @@
 - 收徒名额（#744）：`parse_apprentice` 透传 `apprentice_available/recruit_delay_ms/busy_say/quota_deny`；`FamilyEvent.recruit_delay_result/4` + `recruit_delayed/2`（`family/recruit-delayed`，玩家进程 send_after 等价 NPC call_out）；LPC 拼错键故不递减。
 - teach_pfm 随机文案（#748）：`masterd_maxed_text/1`（random(4)，显式 maxed 优先）+ `masterd_success_variants/0`；`SectMasterGrant.success_text/2`（msg2→learned→lpc_masterd random(5)→通用）。现有 111 条均已回填，行为不变。
 - 阿大 recognize（#990）：`profile = gaibang_ada`（门派→师父/袋数 OR 门→三剑法白名单→sword 179 上限→temp `can_learn/ada`+两句台词）；`family_beggarlvl/1` 读 `meta.family.beggarlvl`（区别于 env 版）。
+- 洪七公 no_teach（#993）：`hong_dagou`（mark/袋数7/侠义80000→三句台词+mark）与 `hong_xianglong`（本帮袋数9/他派 require_mark/侠义80000/已会→18 子技能 set_skill 10 后仍拒绝）；`trap/effect` 新增 `{:set_skill,s,l}`；师父门派名缺失回退 `teach.family`。
 - 青竹令（#994）：`InquiryHandlers.GaibangQingzhu`（kind `gaibang_qingzhu`）六门 + 动态贡献 `lvl<=0 ? 100 : lvl*100+200` + 100s 冷却（temp `have_ling`）。
 - 已修正既有失败：血刀老祖「密道/血刀/血刀经」测试期望过期（数据早已切真实 handler），改为断言 kind；Task #1333 完成。
 - 下一指针：以 TaskList 为准筛选 UG-05 真缺口（华山 #738/#739/#741/#743/#744/#748 已全部完成并登记 #125–#129；桃花岛整批见回归清单 #10，非 #909–#912）。优先处理未登记回归清单的项。
