@@ -33,6 +33,7 @@ defmodule Kantele.Character.TrapEvent do
   alias Kantele.Character.CommandView
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Records
+  alias Kantele.Character.Stats
   alias Kantele.Character.Teleport
 
   # 真正的模块名是 `Kantele.Feature.Damage`（文件 lib/kantele/feature_damage.ex）。
@@ -106,8 +107,19 @@ defmodule Kantele.Character.TrapEvent do
 
   # 少林山门戒律院分支（d/shaolin/guangchang1.c valid_leave）：
   # LPC `me->set("guilty", 1/2)` → PlayerMeta.guilty（已落盘字段，见 records.ex:63）
-  defp apply_effect(conn, {:set_guilty, value}, texts) do
+  # #738 华山风清扬授予独孤九剑时 `improve_skill("martial-cognize", 1500000)`。
+  # ex 以等级表达技能成长，故每项 +levels 级（UCL improve_skills 缺省每项 1 级）。
+  defp apply_effect(conn, {:improve_skill, skill, levels}, texts)
+       when is_binary(skill) and is_integer(levels) and levels > 0 do
     meta = current(conn).meta
+
+    stats =
+      Enum.reduce(1..levels, meta.stats, fn _, acc -> elem(Stats.improve_skill(acc, skill), 0) end)
+
+    {stage(conn, %{current(conn) | meta: %{meta | stats: stats}}), texts}
+  end
+
+  defp apply_effect(conn, {:set_guilty, value}, texts) do    meta = current(conn).meta
     {stage(conn, %{current(conn) | meta: %{meta | guilty: value}}), texts}
   end
 

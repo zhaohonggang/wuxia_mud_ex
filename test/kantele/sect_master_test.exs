@@ -1663,6 +1663,58 @@ defmodule Kantele.SectMasterDamoGateTest do
       assert {:error, "你不是已经学会这一式了么？\n"} =
                SectMaster.unlock_perform(known, config)
     end
+
+    # #743 LPC feng.c:266-273：`can_perform/dugu-jiujian` 按武器类型数组记录，
+    # 「已学会」只查该式的首个类型（member_array(try_to[0], learned)）。
+    test "unlock_perform：按武器类型标记判「已学会」" do
+      config = %{
+        "perform_id" => "dugu-jiujian/po",
+        "skill" => "dugu-jiujian",
+        "min_potential" => 10,
+        "unlock_types" => ["hammer", "club", "dagger"]
+      }
+
+      enough = huashan_player(%{skills: %{"dugu-jiujian" => 100}, potential: 100})
+      assert {:ok, "dugu-jiujian/po", 10} = SectMaster.unlock_perform(enough, config)
+
+      marks_first = %{"can_perform/dugu-jiujian/hammer" => 1}
+      assert {:error, msg} = SectMaster.unlock_perform(enough, config, marks_first)
+      assert msg =~ "已经学会"
+
+      # 只标记非首个类型 → 仍视为未学会（严格对齐 LPC 的首元素判定）
+      marks_other = %{"can_perform/dugu-jiujian/club" => 1}
+      assert {:ok, "dugu-jiujian/po", 10} = SectMaster.unlock_perform(enough, config, marks_other)
+    end
+
+    # #748 LPC masterd.c:88-106 teach_pfm「已学会」random(4)：未配 maxed 时随机四句。
+    test "lpc_masterd 已学会：未配 maxed 时按 random(4) 四句" do
+      config = %{
+        "gate_order" => "lpc_masterd",
+        "perform_id" => "dugu-jiujian/po",
+        "skill" => "dugu-jiujian"
+      }
+
+      player =
+        %Stats{skills: %{"dugu-jiujian" => 100}, performs: MapSet.new(["dugu-jiujian/po"])}
+        |> Map.put(:family, "华山派")
+
+      variants = Enum.map(SectMaster.masterd_maxed_variants(), &(&1 <> "\n"))
+      assert length(variants) == 4
+
+      msgs =
+        for _ <- 1..40 do
+          {:error, msg} = SectMaster.inquiry_grant(player, %{family: "华山派"}, config)
+          msg
+        end
+
+      assert Enum.all?(msgs, &(&1 in variants))
+      # 40 次抽样至少出现两种，验证确实随机而非固定
+      assert length(Enum.uniq(msgs)) > 1
+
+      # 显式配置 maxed 时优先，不随机
+      configured = Map.put(config, "maxed", "自定义文案")
+      assert {:error, "自定义文案\n"} = SectMaster.inquiry_grant(player, %{family: "华山派"}, configured)
+    end
   end
 
   describe "绝情谷门控（Task #745）" do

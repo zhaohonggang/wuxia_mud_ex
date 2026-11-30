@@ -24,5 +24,11 @@
 
 ## 状态/下一指针
 - 单一入口 `docs/移植缺口统一执行计划.zh-CN.md`（UG-01→UG-12）；UG-03/04/06/07 全清；#619/39 门派完成；27–54 批随 `8fa6baf6` 提交；55–63 批已实现未提交。
-- UG05缺口60；#913/#914/#916/#917/#919/#924/#925/#926/#928/#929/#935/#936/#953/#954/#961/#963/#964/#965/#966/#967/#968/#969/#970/#971/#972/#973/#975/#976/#977/#978/#979/#980/#981/#982/#983/#984/#985/#1013/#1019/#1024/#1025/#1026/#1027/#1028,34-36
-- 下一指针：先查 TaskList 确认 UG-05 下一个真缺口，继续同协议推进。
+- UG05缺口55（#1020 已代码完成并登记为回归清单第 124 条，Task #1324 已完结）；#738/#741（华山 feng/linghu recognize_apprentice 首授门）已代码完成并登记回归清单第 125 条，Task #738 完结；#913/#914/#916/#917/#919/#924/#925/#926/#928/#929/#935/#936/#953/#954/#961/#963/#964/#965/#966/#967/#968/#969/#970/#971/#972/#973/#975/#976/#977/#978/#979/#980/#981/#982/#983/#984/#985/#1013/#1019/#1024/#1025/#1026/#1027/#1028,34-36 均已代码完成并登记回归清单，等待全量回归授权（#1029 已完结，移出待处理）。
+- 华山 recognize 机制：`SectMaster.check_recognize_gate/4` 按 `recognize.profile` 分派（`huashan_feng`/`huashan_linghu`/`hu_cheng`）；新增返回形状 `{:refuse, msg, effects}`（拒绝+副作用，仅 skills_event.teach/2 消费）；`trap/effect` 新增 `{:improve_skill, skill, levels}`。learn_command 需随事件带 `student_temp`。
+- no_teach 闭包（#739）：`parse_teach` 第四形状 `{skill={check="..."}}` → `no_teach_check`；`SectMaster.no_teach_check/3` 按 profile（`feng_lonely_sword`）；胡斐三门走既有 `unlock`（mark/min_exp）。`learn_text/2` 支持 `{nl}`。
+- 独孤破式（#743）：`unlock_perform/3` 第三参 marks；按 `unlock_types` 首类型判已会、逐类型写 `can_perform/dugu-jiujian/<type>`；`po.ex` 攻击侧传 `learned_types`、目标侧按 type 命中 `ap*2`。
+- 收徒名额（#744）：`parse_apprentice` 透传 `apprentice_available/recruit_delay_ms/busy_say/quota_deny`；`FamilyEvent.recruit_delay_result/4` + `recruit_delayed/2`（`family/recruit-delayed`，玩家进程 send_after 等价 NPC call_out）；LPC 拼错键故不递减。
+- teach_pfm 随机文案（#748）：`masterd_maxed_text/1`（random(4)，显式 maxed 优先）+ `masterd_success_variants/0`；`SectMasterGrant.success_text/2`（msg2→learned→lpc_masterd random(5)→通用）。现有 111 条均已回填，行为不变。
+- 已知既有失败：`inquiry_sect_masters_test.exs:1982` 血刀老祖「密道/血刀/血刀经」GAP 占位缺失（`data/world/xuedao.ucl` 无对应键，非本次引入；Task #1333）。
+- 下一指针：以 TaskList 为准筛选 UG-05 真缺口（华山 #738/#739/#741/#743/#744/#748 已全部完成并登记 #125–#129；桃花岛整批见回归清单 #10，非 #909–#912）。优先处理未登记回归清单的项。

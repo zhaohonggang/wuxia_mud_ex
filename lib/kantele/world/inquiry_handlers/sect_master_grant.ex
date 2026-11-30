@@ -65,6 +65,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   alias Kantele.Character.Stats
   alias Kantele.SectMaster
   alias Kantele.World.NpcActions.Helpers
+  alias Kantele.Communication.Message
 
   def run(conn, config, data) when is_map(config) and is_map(data) do
     character = current(conn)
@@ -91,6 +92,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
         reply(conn, msg)
 
       {:ok, perform_id, cost} ->
+        data = Map.put(data, :respect_title, Helpers.respect(character))
         conn = broadcast_msg1(conn, config, data)
         conn = broadcast_emotes(conn, config, data)
         conn = broadcast_npc_say(conn, config, data)
@@ -106,15 +108,36 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
 
         perform_name = Map.get(data, :perform_name) || perform_id
 
-        text =
-          Map.get(config, "learned") ||
-            "你学会了「#{perform_name}」。\n"
+        text = success_text(config, perform_name)
 
         conn
         |> put_character(character)
         |> render(CommandView, "text", %{text: text})
         |> prompt(CommandView, "prompt", %{})
     end
+  end
+
+  # #748 LPC masterd.c:300-334 teach_pfm 成功文案：
+  #   `msg2`（UCL）优先；其次 `learned`（既有 UCL 约定，等价 msg2）；
+  #   lpc_masterd 且两者皆缺时按原文 `random(5)` 五句；其余走通用「你学会了「X」。」。
+  defp success_text(config, perform_name) do
+    cond do
+      is_binary(Map.get(config, "msg2")) ->
+        ensure_lf(Map.get(config, "msg2"))
+
+      is_binary(Map.get(config, "learned")) ->
+        Map.get(config, "learned")
+
+      Map.get(config, "gate_order") == "lpc_masterd" ->
+        Enum.random(SectMaster.masterd_success_variants()) <> "\n"
+
+      true ->
+        "你学会了「#{perform_name}」。\n"
+    end
+  end
+
+  defp ensure_lf(text) do
+    if String.ends_with?(text, "\n"), do: text, else: text <> "\n"
   end
 
   # ---- 与 `npc_script_event.ex perform_result/2` 同源的 stats 归一 ----
@@ -133,6 +156,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
     |> put_beggarlvl(character)
     |> put_max_neili(character)
     |> put_marks(character)
+    |> put_temp(character)
   end
 
   # #986 洪七公「天下无狗」LPC `query("family/beggarlvl") < 9`：从门派 map 带入
@@ -152,6 +176,14 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   defp put_marks(stats, character) do
     case Map.get(character.meta, :marks) do
       marks when is_map(marks) and map_size(marks) > 0 -> Map.put(stats, :marks, marks)
+      _ -> stats
+    end
+  end
+
+  # #1018 temp 门控：把 character.meta.temp 并入 stats map，供 inquiry_grant 的 temp_failing?/2 检查。
+  defp put_temp(stats, character) do
+    case Map.get(character.meta, :temp) do
+      temp when is_map(temp) and map_size(temp) > 0 -> Map.put(stats, :temp, temp)
       _ -> stats
     end
   end
@@ -248,10 +280,23 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   end
 
   @doc false
-  # 中文动作文案（“点了点头。”）直接拼接；ASCII 表情名保留空格。
+  # 中文动作文案（“点了点头。”）直接拼接；ASCII 英文动词变过去时（nod → nodded，
+  # smile → waved），感叹词（haha/hehe/lol）保持原形。
+  @non_verb_emotes ~w(haha hehe lol)
+
   def render_emote(npc_name, emote) when is_binary(npc_name) and is_binary(emote) do
-    sep = if Regex.match?(~r/^[A-Za-z]/, emote), do: " ", else: ""
-    "#{npc_name}#{sep}#{emote}"
+    past = if emote in @non_verb_emotes, do: emote, else: to_past_tense(emote)
+    sep = if Regex.match?(~r/^[A-Za-z]/, past), do: " ", else: ""
+    "#{npc_name}#{sep}#{past}"
+  end
+
+  defp to_past_tense("nod"), do: "nodded"
+  defp to_past_tense(emote) when is_binary(emote) do
+    if String.ends_with?(emote, "e") do
+      emote <> "d"
+    else
+      emote <> "ed"
+    end
   end
 
   @doc false
@@ -273,17 +318,52 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   LPC `message_vision(msg1, me, this_object())` 占位符替换：`$n` = 提问者、`$N` = NPC。
   旧路径把 `$n` 原样广播（GAP #822），此处在广播前替换，保留逐字文案。
 
+  同时处理 LPC ANSI 色码（{HIY}/{CYN}/{NOR}/{HIC}/{HIM}/{BOLD} 等）与 {respect} 敬称：
+  - {HIY}/{CYN}/... → 实际 ANSI 转义序列（经 Kantele.Communication.Message.color_class/1）
+  - {respect} → data[:respect_title]（由 run_for 中 Helpers.respect/1 回填）
+
   同时支持转换器归一化占位 `{npc}`（= NPC）与 `{name}`（= 提问者）——`data/world/*.ucl`
   的房间级文件不允许出现裸 `$n`/`$N`（见 `scripts/validate_ucl.py` 的 Chars 校验），
   故 2026-11-22 起 manually-authored 的 msg_one 一律写 `{npc}`/`{name}`，与
   `clone_lib.ucl` 的逐字归档（object_only，豁免）并存。
+
+  此外还处理两类换行：
+  - 字面 `\n`（UCL 字符串中的反斜杠+n）→ 真实换行；
+  - `{nl}` → 真实换行（LPC `\n` 的统一归一化占位，见 `#926`）。
   """
   def render_msg1(msg, data) when is_binary(msg) and is_map(data) do
+    respect_title = Map.get(data, :respect_title) || Helpers.respect(nil)
+
     msg
+    |> replace_ansi_colors()
+    |> String.replace("{respect}", respect_title)
     |> String.replace("$n", to_string(Map.get(data, :asker_name) || ""))
     |> String.replace("$N", to_string(Map.get(data, :npc_name) || ""))
     |> String.replace("{npc}", to_string(Map.get(data, :npc_name) || ""))
     |> String.replace("{name}", to_string(Map.get(data, :asker_name) || ""))
+    # LPC 字面 `\n` 与 UCL 归一化占位 `{nl}` 都应落地为真实换行；
+    # 置于占位替换之后，避免玩家/NPC 名中若含 `\n` 被误转。
+    |> String.replace("\\n", "\n")
+    |> String.replace("{nl}", "\n")
+  end
+
+  # 将 UCL 文案中的 {COLORNAME} 令牌替换为实际 ANSI 转义序列。
+  # 与 MessageSort.replace_ansi_colors/1 同源，保持两处行为一致。
+  defp replace_ansi_colors(text) when is_binary(text) do
+    Enum.reduce([
+      {"{HIY}", "HIY"}, {"{HIC}", "HIC"}, {"{HIR}", "HIR"}, {"{HIB}", "HIB"},
+      {"{HIW}", "HIW"}, {"{BOLD}", "BOLD"}, {"{CYN}", "CYN"}, {"{RED}", "RED"},
+      {"{GRN}", "GRN"}, {"{BLU}", "BLU"}, {"{YEL}", "YEL"}, {"{MAG}", "MAG"},
+      {"{NOR}", "NOR"}
+    ], text, fn {token, color_name}, acc ->
+      case Message.color_class(color_name) do
+        {pre, _post} ->
+          String.replace(acc, token, pre)
+
+        nil ->
+          acc
+      end
+    end)
   end
 
   # ---- 消息渲染 ----
@@ -303,14 +383,27 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
 
   # ---- 门控细节（与 inquiry_grant 保持同源，供测试/扩展使用）----
 
-  # 昆仑 LPC 每招成功后 `improve_skill(...,1500000)`：在本引擎中每次调用 = +1 级。
-  # 缺省空数组，既有配置零影响。
+  # 昆仑 LPC 每招成功后 `improve_skill(...,1500000)`：在本引擎中每次调用 = +1 级，
+  # 并扣除 `LearnGate.learn_cost()/0` 点潜能（默认 2 点）。潜能不足时跳过该技能，
+  # 既有配置中 `improve_skills` 为空数组时零影响。
+  #
+  # 重复调用语义：`improve_skills` 数组中重复出现的同一技能会被逐次提升，
+  # 每次 +1 级并各自扣潜能，与 LPC `me->improve_skill(skill, 1500000)` 逐条调用一致。
   defp improve_all(stats, skills) when is_list(skills) do
     Enum.reduce(skills, stats, fn skill, acc ->
       case skill do
         name when is_binary(name) and byte_size(name) > 0 ->
-          {acc, _improved?} = LearnGate.improve_skill(acc, name)
-          acc
+          if Stats.available_potential(acc) >= LearnGate.learn_cost() do
+            case LearnGate.improve_skill(acc, name) do
+              {new_stats, true} ->
+                Stats.spend_potential(new_stats, LearnGate.learn_cost())
+
+              {_stats, false} ->
+                acc  # 提升失败（经验门/互斥等），保持不变，不扣潜能
+            end
+          else
+            acc  # 潜能不足，跳过该技能
+          end
 
         _ ->
           acc

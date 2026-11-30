@@ -75,6 +75,8 @@ defmodule Kantele.Character.Events do
 
     module(FamilyEvent) do
       event("family/result", :result)
+      # #744 LPC call_out("do_recruit", 2, ob) 的到期回调
+      event("family/recruit-delayed", :recruit_delayed)
     end
 
     module(DetachEvent) do

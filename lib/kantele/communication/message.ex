@@ -42,7 +42,14 @@ defmodule Kantele.Communication.Message do
     # YEL
     yel: "\e[33m",
     # NOR
-    reset: "\e[0m"
+    reset: "\e[0m",
+    # LPC ANSI bright/bold colors (mud/mudcore/include/ansi.h)
+    hiy: "\e[1;33m",
+    hic: "\e[1;36m",
+    hir: "\e[1;31m",
+    hib: "\e[1;34m",
+    hiw: "\e[1;37m",
+    bold: "\e[1m"
   }
 
   @doc "消息类 → (ANSI 前缀, ANSI 后缀)；无映射返回 nil/裸文本（LPC default receive(msg)）"
@@ -59,6 +66,15 @@ defmodule Kantele.Communication.Message do
   def color_class("GRN"), do: {@ansi.grn, @ansi.reset}
   def color_class("BLU"), do: {@ansi.blu, @ansi.reset}
   def color_class("YEL"), do: {@ansi.yel, @ansi.reset}
+  # LPC bright/bold ANSI codes
+  def color_class("HIY"), do: {@ansi.hiy, @ansi.reset}
+  def color_class("HIC"), do: {@ansi.hic, @ansi.reset}
+  def color_class("HIR"), do: {@ansi.hir, @ansi.reset}
+  def color_class("HIB"), do: {@ansi.hib, @ansi.reset}
+  def color_class("HIW"), do: {@ansi.hiw, @ansi.reset}
+  def color_class("BOLD"), do: {@ansi.bold, @ansi.reset}
+  # LPC {NOR} 重置色码，仅前缀被 replace_ansi_colors/1 消费
+  def color_class("NOR"), do: {@ansi.reset, nil}
   def color_class(_), do: nil
 
   @doc """

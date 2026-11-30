@@ -36,6 +36,8 @@ defmodule Kantele.Character.SkillsEvent do
     student_equipped = Map.get(data, :student_equipped)
     # #925 顾炎武学费门：师父进程只见房间 Trim 快照，学生铜钱须随事件带入。
     student_coins = Map.get(data, :student_coins)
+    # #738/#741 华山 recognize_apprentice：一次性拒绝标记存 meta.temp。
+    student_temp = Map.get(data, :student_temp)
     # 师父进程里拿不到学生的完整 character（房间上下文是 Trimmed 版），
     # 只能由命令层随事件把 valid_learn/2 需要的切片带过来：
     # vitals(max_neili) / env(gender) / spouse(couple) / combat.equipped(持械门)
@@ -66,12 +68,23 @@ defmodule Kantele.Character.SkillsEvent do
                family: student_family,
                stats: student_stats,
                marks: student_marks || %{},
-               coins: student_coins
+               coins: student_coins,
+               # #738/#741 华山 recognize_apprentice 读性格（阴险奸诈/光明磊落）与
+               # 一次性拒绝 temp（have_asked_feng）。
+               character: student_character_value,
+               temp: student_temp || %{}
              }
            },
            skill
          ) do
       {:error, message} ->
+        reply(reply_to, message)
+        conn
+
+      # #738/#741 首授门的「拒绝 + 副作用」：如风清扬拒绝时置 have_asked_feng，
+      # 拒绝台词照常回显，副作用投回学生进程落地。
+      {:refuse, message, effects} ->
+        emit_effects(reply_to, effects)
         reply(reply_to, message)
         conn
 

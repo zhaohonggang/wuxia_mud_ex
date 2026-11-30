@@ -3373,14 +3373,7 @@ characters "wudang_zhang" {
       max_jingli = 1000
       potential_cost = 100
       cost_gongxian = 3000
-      improve_skills = {
-        taiji_shengong = 3
-        force = 3
-        unarmed = 3
-        taiji_quan = 3
-        taoism = 3
-        martial_cognize = 1
-      }
+      improve_skills = ["taiji_shengong", "taiji_shengong", "taiji_shengong", "force", "force", "force", "unarmed", "unarmed", "unarmed", "taiji_quan", "taiji_quan", "taiji_quan", "taoism", "taoism", "taoism", "martial_cognize"]
       maxed = "该学的你都已经学了，以后要善加利用！"
       family_deny = "不是我们武当派的人，何出此言？"
       skill_deny = "你连太极拳都没学，还谈什么绝招可言？"

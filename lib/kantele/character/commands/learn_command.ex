@@ -36,7 +36,10 @@ defmodule Kantele.Character.LearnCommand do
       # （`Kantele.Combat.Skill.mark?/2`，如 xixing-dafa 散功诀窍、wudoumi-shengong 绝招门）
       student_marks: conn.character.meta.marks,
       # equipped 供 `valid_learn/2` 读持械门（LPC `me->query_temp("weapon")`）
-      student_equipped: conn.character.meta.combat.equipped
+      student_equipped: conn.character.meta.combat.equipped,
+      # #738/#741 华山 recognize_apprentice：一次性拒绝标记（have_asked_feng）
+      # 存 meta.temp，师父进程读不到学生 meta，故随事件带入。
+      student_temp: conn.character.meta.temp
     })
     |> assign(:prompt, false)
   end

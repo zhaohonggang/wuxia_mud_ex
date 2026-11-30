@@ -7,10 +7,11 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
   余量足够则扣 10 点，`random(2)` 半数只回「颇有心得」不授予，另一半授予
   `dugu-jiujian/po` 并提升 sword / dugu-jiujian / martial-cognize。
 
-  > 与 LPC 的已知差异：原版按武器类型在 `can_perform/dugu-jiujian` 数组里逐项
-  > 记录（破剑式/破刀式…），Elixir 的 `dugu-jiujian/po` 以 `perform_known?`
-  > 代理（见该 perform 模块 moduledoc）。因此首次任一破式即授予完整「总破式」，
-  > 不逐类型细分；此项已登记 GAP #743，不静默简化。
+  > #743 已补齐：原版按武器类型在 `can_perform/dugu-jiujian` 数组里逐项记录
+  > （破剑式→sword、破鞭式→hammer/club/dagger 等）。Elixir 以
+  > `can_perform/dugu-jiujian/<type>` 标记逐类型落盘，「已学会」按该式**首个**
+  > 类型判定（对齐 `member_array(try_to[0], learned)`），`dugu-jiujian/po` 的
+  > `ap*2` 改由目标侧按目标技击类型命中标记判定。
 
   ## UCL 配置
 
@@ -49,7 +50,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
   def run(conn, _config, _data), do: conn
 
   defp run_for(conn, character, config) do
-    case SectMaster.unlock_perform(character.meta.stats, config) do
+    case SectMaster.unlock_perform(character.meta.stats, config, character.meta.marks || %{}) do
       {:error, msg} ->
         reply(conn, msg)
 
@@ -72,11 +73,22 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
           )
         else
           stats = improve_all(stats, Map.get(config, "improve_skills") || [])
+          # #743 逐武器类型落 `can_perform/dugu-jiujian/<type>`（LPC 数组等价物），
+          # 供 dugu-jiujian/po 的 `type ∈ learned → ap*2` 判定。
+          meta = put_unlock_type_marks(character.meta, Map.get(config, "unlock_types") || [])
           text = Map.get(config, "learned") || "你学会了这一式。\n"
-          save_and_reply(conn, character, stats, text)
+          save_and_reply(conn, character, stats, text, meta)
         end
     end
   end
+
+  defp put_unlock_type_marks(meta, types) when is_list(types) do
+    Enum.reduce(types, meta, fn type, acc ->
+      Kantele.Character.put_mark(acc, "can_perform/dugu-jiujian/" <> to_string(type), 1)
+    end)
+  end
+
+  defp put_unlock_type_marks(meta, _types), do: meta
 
   defp improve_all(stats, skills) when is_list(skills) do
     Enum.reduce(skills, stats, fn skill, acc ->
@@ -98,8 +110,9 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
     if is_integer(value), do: value, else: 0
   end
 
-  defp save_and_reply(conn, character, stats, text) do
-    character = %{character | meta: %{character.meta | stats: stats}}
+  defp save_and_reply(conn, character, stats, text, meta \\ nil) do
+    meta = meta || character.meta
+    character = %{character | meta: %{meta | stats: stats}}
     Records.save(character)
 
     conn

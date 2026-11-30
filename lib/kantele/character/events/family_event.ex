@@ -41,12 +41,23 @@ defmodule Kantele.Character.FamilyEvent do
       wuyazi_pass_zhenlong?(character, data) ->
         handle_pass_zhenlong(conn, character, data, apprentice)
 
+      # #744 华山岳不群/岳夫人 `attempt_apprentice`：
+      #   `if (query("apprentice_available")) { if (find_call_out("do_recruit") != -1)
+      #      say 慢著，一个一个来; else call_out("do_recruit", 2, ob); } else say <已收三个>`
+      # LPC 的 `add("apprentice_availavble", -1)` 拼写错误（原文如此），计数从不递减，
+      # 故名额分支实际不可达；仍按原文读 `apprentice_available` 并保留拒绝文案。
       true ->
-        gate_result = SectMaster.recruit_gate?(nil, character, apprentice)
+        case recruit_delay_result(conn, character, data, apprentice) do
+          nil ->
+            gate_result = SectMaster.recruit_gate?(nil, character, apprentice)
 
-        case pending_recruit_result(conn, character, data, apprentice, gate_result) do
-          nil -> handle_recruit_gate_result(conn, character, data, apprentice, gate_result)
-          handled -> handled
+            case pending_recruit_result(conn, character, data, apprentice, gate_result) do
+              nil -> handle_recruit_gate_result(conn, character, data, apprentice, gate_result)
+              handled -> handled
+            end
+
+          handled ->
+            handled
         end
     end
   end
@@ -54,6 +65,93 @@ defmodule Kantele.Character.FamilyEvent do
   def result(conn, %{data: %{ok: false, reason: reason}}), do: reject(conn, reason)
 
   def result(conn, _event), do: conn
+
+  # #744 延迟收徒（LPC `call_out("do_recruit", 2, ob)`）：未配置 `recruit_delay_ms`
+  # 的 NPC 恒返回 nil，原流程零影响。
+  defp recruit_delay_result(conn, character, data, apprentice) do
+    case recruit_delay_ms(apprentice) do
+      nil ->
+        nil
+
+      0 ->
+        nil
+
+      delay ->
+        cond do
+          Map.get(data, :recruit_delayed) == true ->
+            nil
+
+          Kantele.Character.PlayerMeta.get_temp(character.meta, "pending/recruit_delay") not in
+              [nil, false, 0, ""] ->
+            say_text = Map.get(apprentice, :busy_say) || "慢著，一个一个来。"
+
+            conn
+            |> maybe_broadcast_say(character.room_id, npc_name(data, character), say_text)
+            |> prompt(CommandView, "prompt", %{})
+
+          apprentice_available(apprentice) == 0 ->
+            say_text = Map.get(apprentice, :quota_deny) || "老夫今天已经收了三个弟子，不想再收徒了。"
+
+            conn
+            |> maybe_broadcast_say(character.room_id, npc_name(data, character), say_text)
+            |> prompt(CommandView, "prompt", %{})
+
+          true ->
+            meta =
+              Kantele.Character.PlayerMeta.put_temp(
+                character.meta,
+                "pending/recruit_delay",
+                1
+              )
+
+            updated = %{character | meta: meta}
+
+            if is_pid(character.pid) do
+              Process.send_after(
+                character.pid,
+                %Kalevala.Event{
+                  from_pid: self(),
+                  topic: "family/recruit-delayed",
+                  data: Map.put(data, :recruit_delayed, true)
+                },
+                delay
+              )
+            end
+
+            put_character(conn, updated)
+        end
+    end
+  end
+
+  # `family/recruit-delayed`：LPC call_out 到期后执行 do_recruit（门槛复核 + 收徒）。
+  def recruit_delayed(conn, %{data: data}) do
+    character = conn.character
+    meta = Kantele.Character.PlayerMeta.delete_temp(character.meta, "pending/recruit_delay")
+    # result/2 读 conn.character（不读 private.update_character），故直接改角色字段，
+    # 否则旧 temp 会被后续 put_character 覆盖回来。
+    conn = %{conn | character: %{character | meta: meta}}
+    result(conn, %{data: data})
+  end
+
+  defp recruit_delay_ms(apprentice) do
+    case Map.get(apprentice, :recruit_delay_ms) do
+      ms when is_integer(ms) and ms >= 0 -> ms
+      _ -> nil
+    end
+  end
+
+  # LPC `set("apprentice_available", 3)`；缺省 nil 视为不限（老配置零影响）。
+  defp apprentice_available(apprentice) do
+    case Map.get(apprentice, :apprentice_available) do
+      n when is_integer(n) -> n
+      _ -> nil
+    end
+  end
+
+  defp npc_name(data, character) do
+    Map.get(data, :master_name) || "#{character.name}"
+  end
+
 
   # #812 丁春秋 flatter：数字门通过后不直接 recruit，先落 `pending/flatter`
   # 并播「我星宿老仙…」+ 等人拍马 vision；玩家随后执行 flatter 才由

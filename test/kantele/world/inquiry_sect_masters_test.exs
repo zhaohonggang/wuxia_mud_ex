@@ -789,6 +789,8 @@ alias Kantele.World.NpcInit
       feng = npc(world, "风清扬", "huashan:luoyan")
       assert feng.meta.teach.family == "华山剑宗"
       assert feng.meta.teach.no_teach == ["dugu-jiujian"]
+      # #739 no_teach 闭包形态（teach_lonely_sword）已落位
+      assert feng.meta.teach.no_teach_check["dugu-jiujian"].profile == "feng_lonely_sword"
 
       for key <- ~w(破剑式 破刀式 破枪式 破鞭式 破索式 破掌式 破箭式 破气式) do
         cfg = inquiry(feng, key)
@@ -796,7 +798,12 @@ alias Kantele.World.NpcInit
         assert cfg["perform_id"] == "dugu-jiujian/po"
         assert cfg["min_potential"] == 10
         assert is_binary(cfg["learned"])
+        # #743 每式按武器类型数组落标记
+        assert is_list(cfg["unlock_types"]) and cfg["unlock_types"] != []
       end
+
+      # 破鞭式对应 hammer/club/dagger（po_type）
+      assert inquiry(feng, "破鞭式")["unlock_types"] == ["hammer", "club", "dagger"]
 
       assert {:exhausted, "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"} =
                SectMaster.unlock_perform(

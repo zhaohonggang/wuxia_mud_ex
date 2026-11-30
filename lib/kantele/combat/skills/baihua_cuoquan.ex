@@ -190,6 +190,23 @@ defmodule Kantele.Combat.Skills.BaihuaCuoquan do
     end
   end
 
+  # LPC try_to_learn_quan 门5：首次学会 baihua-cuoquan 时，将 13 子武艺设为 level 10。
+  @impl true
+  def skill_improved(stats) do
+    if Stats.skill(stats, id()) == 1 do
+      sub_skills =
+        ~w(cha-quan baji-quan changquan liuhe-quan yanqing-quan shaolin-quan
+           bagua-zhang bazhen-zhang wudang-zhang huzhao-shou yingzhao-shou
+           xiao-qinna da-qinna)a
+
+      Enum.reduce(sub_skills, stats, fn skill, acc ->
+        Stats.set_skill(acc, skill, 10)
+      end)
+    else
+      stats
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

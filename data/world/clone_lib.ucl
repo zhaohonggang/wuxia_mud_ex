@@ -21509,7 +21509,9 @@ teach = {
       skill_deny = "你连剑盾珠索都没学，还谈什么绝招可言？"
       gongxian_deny = "你在会中所作的贡献还不够，这招我不忙传你。"
       shen_deny = "你侠义正事做得不够，这招我不能传你。"
-      msg_one = "$n点了点头，将$N招至身边，在耳旁低声细说良久，$N听后会心的一笑，看来大有所悟。"
+      msg_one = "{HIY}$n点了点头，将$N招至身边，在耳旁低声细说良久，$N听后会心的一笑，看来大有所悟。{NOR}"
+      emotes = "nod"
+      npc_say = "这招很简单，稍微加以练习便成。"
       learned = "你学会了「缚字诀」。"
       improve_skills = ["whip", "jiandun_zhusuo", "martial_cognize"]
     } },
@@ -21932,6 +21934,23 @@ teach = {
     { id = items.tiejiang.id }
   ]
 
+  # LPC: jiang.c inherit F_GUARDER；guarder refuse_other/refuse_carry；coagents → chen jialuo。
+  # hit_ob/kill_ob 呼唤 杨成协 与 honghua dizi 并肩战斗（由 meta.rescue 互救）。
+  meta = {
+    guarder = {
+      family = "红花会"
+      msgs = {
+        refuse_other = "{npc}对{name}冷喝道：你给我站住！我们红花会岂是由得外人随便走动地方？"
+        refuse_carry = "{npc}对{name}喝道：你背上背的是什么人？给我放下来！"
+      }
+    }
+    rescue = {
+      npc_ids = ["杨成协"]
+      types = ["kill", "hit"]
+      vision = "杨成协大怒，喝道：居然欺到我们红花会头上来了，大家并肩子上！"
+    }
+  }
+
   coagents = [
     { id = "chen jialuo" startroom = "kaifeng:hh_woshi" }
   ]
@@ -22170,6 +22189,26 @@ teach = {
         max = 220
         gongxian = 5
       }
+    }
+    recognize = {
+      require_family = "红花会"
+      require_master_ids = ["chen jialuo", "wuchen daozhang", "zhao banshan"]
+    min_shen = 50000
+    shen_deny = "我素来敬佩红花会的好汉，但阁下的德行似乎不怎么样。"
+      allowed_skills = ["sword", "rouyun-jian", "unarmed", "xuangong-quan", "throwing", "furong-jinzhen"]
+      wrong_skill_deny = "我只传授你一些剑法、拳脚和暗器的功夫，其它还是找你师父学吧。"
+      max_skill_levels = {
+        sword = 179
+        unarmed = 179
+        throwing = 179
+      }
+      maxed_denies = {
+        sword = "你的剑法造诣已经非同凡响了，剩下就自己去练吧。"
+        unarmed = "你的拳脚功夫已经非同凡响了，剩下就自己去练吧。"
+        throwing = "你的暗器手法已经非同凡响了，剩下就自己去练吧。"
+      }
+      first_meet_mark = "can_learn/lufeiqing"
+      first_meet_say = "现在大敌当前，我也顾不了武当派的什么门规了。这柔云剑法、无极玄功拳及芙蓉金针是我生平绝学，就传给你好了。"
     }
   }
 
@@ -22529,7 +22568,9 @@ teach = {
       skill_deny = "你连霹雳奔雷掌都没学，还谈什么绝招可言？"
       gongxian_deny = "你在会中所作的贡献还不够，这招我不忙传你。"
       shen_deny = "你侠义正事做得不够，这招我不能传你。"
-      msg_one = "$n大笑数声，对$N说道：“想不到你的掌法居然能有如此造诣，今日我传你这招又何妨？”说罢，$n随即摆开架势，慢慢的演示招数。"
+      msg_one = "{HIY}$n大笑数声，对$N说道：“想不到你的掌法居然能有如此造诣，今日我传你这招又何妨？”{NOR}"
+      emotes = "haha"
+      npc_say = "刚才那些全是这套掌法的精髓，可要给俺记牢了。"
       learned = "你学会了「雷霆万钧」。"
       improve_skills = ["strike", "benlei_zhang", "martial_cognize"]
     } }
@@ -22632,6 +22673,17 @@ teach = {
   carry = [
     { id = wudang.items.greyrobe.id }
   ]
+
+  # LPC: wen.c inherit F_GUARDER；guarder refuse_other/refuse_carry；coagents → zhao banshan。
+  meta = {
+    guarder = {
+      family = "红花会"
+      msgs = {
+        refuse_other = "{npc}对{name}冷喝道：你给我站住！我们红花会岂是由得外人随便走动地方？"
+        refuse_carry = "{npc}对{name}喝道：你背上背的是什么人？给我放下来！"
+      }
+    }
+  }
 
   coagents = [
     { id = "zhao banshan" startroom = "kaifeng:hh_houting" }
@@ -22756,6 +22808,23 @@ teach = {
     { id = items.cloth.id },
     { id = items.tiebian.id }
   ]
+
+  # LPC: yang.c inherit F_GUARDER；guarder refuse_other/refuse_carry；coagents → wuchen daozhang。
+  # hit_ob/kill_ob 呼唤 蒋四根 与 honghua dizi 并肩战斗（由 meta.rescue 互救）。
+  meta = {
+    guarder = {
+      family = "红花会"
+      msgs = {
+        refuse_other = "{npc}对{name}冷喝道：你给我站住！我们红花会岂是由得外人随便走动地方？"
+        refuse_carry = "{npc}对{name}喝道：你背上背的是什么人？给我放下来！"
+      }
+    }
+    rescue = {
+      npc_ids = ["蒋四根"]
+      types = ["kill", "hit"]
+      vision = "蒋四根大怒，喝道：居然欺到我们红花会头上来了，大家并肩子上！"
+    }
+  }
 
   coagents = [
     { id = "wuchen daozhang" startroom = "kaifeng:hh_jianlou1" }
@@ -22884,6 +22953,17 @@ teach = {
     betray_times_deny = "哼，阁下不忠不信，我们红花会可不会收留。"
     other_family_deny = "阁下既有了师承，还来我们红花会做什么？"
     deny_msg = "我不收徒，你找其余几位当家的好了。"
+  }
+
+  # LPC: yu.c inherit F_GUARDER；guarder refuse_other/refuse_carry（文案不同）；coagents → lu feiqing。
+  meta = {
+    guarder = {
+      family = "红花会"
+      msgs = {
+        refuse_other = "{npc}对{name}冷喝道：阁下请留步，那里下去不得。"
+        refuse_carry = "{npc}对{name}喝道：你居然背人下去，到底是什么意思？"
+      }
+    }
   }
 
   carry = [
@@ -23133,7 +23213,7 @@ chats = [
 
 
   # LPC recognize_apprentice: 仅传 poison/dispel-poison/medical/yaowang-miaoshu，
-  # 且须 family=关外胡家、shen>=0；当前引擎无 recognize_apprentice 门控（GAP #738）。
+  # 且须 family=关外胡家、shen>=0（GAP #738，已实现）。
   teach = {
     family = "关外胡家"
     teach_skills = {
@@ -23153,6 +23233,17 @@ chats = [
         max = 270
         gongxian = 0
       }
+    }
+    recognize = {
+      profile = "hu_cheng"
+      require_family = "关外胡家"
+      allowed_skills = ["poison", "dispel-poison", "medical", "yaowang-miaoshu"]
+      min_shen = 0
+      once_temp = "can_learn/cheng/poison"
+      family_deny = "你是谁？来干什么？"
+      wrong_skill_deny = "我只会毒功和医术，别的我就没法子教你啦！"
+      shen_deny = "你怎能走上邪路？我可不能教你。"
+      learn_msg = "看在胡斐的面子上，我就教你一点本事吧，你可要好自为之！"
     }
   }
 
@@ -23602,11 +23693,35 @@ chats = [
         gongxian = 0
       }
     }
-    no_teach = [
-      "baisheng-daofa",
-      "hujia-daofa",
-      "sixiang-bufa"
-    ]
+    # LPC hufei.c:97-101 `no_teach` 为闭包（GAP #739）：
+    #   baisheng-daofa  exp>100000 解锁、hujia-daofa exp>400000、sixiang-bufa exp>50000；
+    # 已持 can_learn/hufei/<skill> 直接放行；未达标返回逐字拒绝文案。
+    no_teach = {
+      baisheng_daofa = {
+        unlock = {
+          mark = "can_learn/hufei/baisheng-daofa"
+          min_exp = 100000
+          learned = "不错，不错！今日我便传授你百胜刀法。"
+          locked = "你此时功力太浅，我还是先传授你一些简单的刀法。"
+        }
+      }
+      hujia_daofa = {
+        unlock = {
+          mark = "can_learn/hufei/hujia-daofa"
+          min_exp = 400000
+          learned = "既然你能有如此造诣，我今日便传授你胡家刀法！"
+          locked = "你的实战经验不足，尚难以领会这高深胡家刀法。"
+        }
+      }
+      sixiang_bufa = {
+        unlock = {
+          mark = "can_learn/hufei/sixiang-bufa"
+          min_exp = 50000
+          learned = "看来你武功已经有了一定的基础，今日我就传你四象步法。"
+          locked = "四象步法对你来说过于艰深，你还是先奠定好基础再说。"
+        }
+      }
+    }
   }
 
   # LPC hu.h permit_recruit + born_family=关外胡家 + 拒绝胡一刀/胡斐/胡子/胡臭。
@@ -24122,8 +24237,8 @@ chats = [
 
 
   inquiries = [
-    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian；
-    # Elixir 以 perform_known?("dugu-jiujian/po") 代理（GAP #743）。
+    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian（#743 已按类型落标记）；
+    # unlock_types 即 po_type[topic]，首个类型用于「已学会」判定。
     { key = "破剑式" value = {
       kind = "sect_master_unlock_perform"
       perform_id = "dugu-jiujian/po"
@@ -24133,12 +24248,13 @@ chats = [
       improve_skills = ["sword", "dugu-jiujian", "martial-cognize"]
       skill_deny = "你会独孤九剑么？就向我问这个？"
       maxed = "你不是已经学会破剑式了么？"
+      unlock_types = ["sword"]
       potential_deny = "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"
       random_fail = "你听了风清扬的教导，颇有心得。"
       learned = "你学会了独孤九剑之「破剑式」。"
     } },
-    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian；
-    # Elixir 以 perform_known?("dugu-jiujian/po") 代理（GAP #743）。
+    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian（#743 已按类型落标记）；
+    # unlock_types 即 po_type[topic]，首个类型用于「已学会」判定。
     { key = "破刀式" value = {
       kind = "sect_master_unlock_perform"
       perform_id = "dugu-jiujian/po"
@@ -24148,12 +24264,13 @@ chats = [
       improve_skills = ["sword", "dugu-jiujian", "martial-cognize"]
       skill_deny = "你会独孤九剑么？就向我问这个？"
       maxed = "你不是已经学会破刀式了么？"
+      unlock_types = ["blade"]
       potential_deny = "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"
       random_fail = "你听了风清扬的教导，颇有心得。"
       learned = "你学会了独孤九剑之「破刀式」。"
     } },
-    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian；
-    # Elixir 以 perform_known?("dugu-jiujian/po") 代理（GAP #743）。
+    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian（#743 已按类型落标记）；
+    # unlock_types 即 po_type[topic]，首个类型用于「已学会」判定。
     { key = "破枪式" value = {
       kind = "sect_master_unlock_perform"
       perform_id = "dugu-jiujian/po"
@@ -24163,12 +24280,13 @@ chats = [
       improve_skills = ["sword", "dugu-jiujian", "martial-cognize"]
       skill_deny = "你会独孤九剑么？就向我问这个？"
       maxed = "你不是已经学会破枪式了么？"
+      unlock_types = ["staff"]
       potential_deny = "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"
       random_fail = "你听了风清扬的教导，颇有心得。"
       learned = "你学会了独孤九剑之「破枪式」。"
     } },
-    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian；
-    # Elixir 以 perform_known?("dugu-jiujian/po") 代理（GAP #743）。
+    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian（#743 已按类型落标记）；
+    # unlock_types 即 po_type[topic]，首个类型用于「已学会」判定。
     { key = "破鞭式" value = {
       kind = "sect_master_unlock_perform"
       perform_id = "dugu-jiujian/po"
@@ -24178,12 +24296,13 @@ chats = [
       improve_skills = ["sword", "dugu-jiujian", "martial-cognize"]
       skill_deny = "你会独孤九剑么？就向我问这个？"
       maxed = "你不是已经学会破鞭式了么？"
+      unlock_types = ["hammer", "club", "dagger"]
       potential_deny = "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"
       random_fail = "你听了风清扬的教导，颇有心得。"
       learned = "你学会了独孤九剑之「破鞭式」。"
     } },
-    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian；
-    # Elixir 以 perform_known?("dugu-jiujian/po") 代理（GAP #743）。
+    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian（#743 已按类型落标记）；
+    # unlock_types 即 po_type[topic]，首个类型用于「已学会」判定。
     { key = "破索式" value = {
       kind = "sect_master_unlock_perform"
       perform_id = "dugu-jiujian/po"
@@ -24193,12 +24312,13 @@ chats = [
       improve_skills = ["sword", "dugu-jiujian", "martial-cognize"]
       skill_deny = "你会独孤九剑么？就向我问这个？"
       maxed = "你不是已经学会破索式了么？"
+      unlock_types = ["whip"]
       potential_deny = "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"
       random_fail = "你听了风清扬的教导，颇有心得。"
       learned = "你学会了独孤九剑之「破索式」。"
     } },
-    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian；
-    # Elixir 以 perform_known?("dugu-jiujian/po") 代理（GAP #743）。
+    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian（#743 已按类型落标记）；
+    # unlock_types 即 po_type[topic]，首个类型用于「已学会」判定。
     { key = "破掌式" value = {
       kind = "sect_master_unlock_perform"
       perform_id = "dugu-jiujian/po"
@@ -24208,12 +24328,13 @@ chats = [
       improve_skills = ["sword", "dugu-jiujian", "martial-cognize"]
       skill_deny = "你会独孤九剑么？就向我问这个？"
       maxed = "你不是已经学会破掌式了么？"
+      unlock_types = ["unarmed", "finger", "claw", "strike", "hand", "cuff"]
       potential_deny = "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"
       random_fail = "你听了风清扬的教导，颇有心得。"
       learned = "你学会了独孤九剑之「破掌式」。"
     } },
-    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian；
-    # Elixir 以 perform_known?("dugu-jiujian/po") 代理（GAP #743）。
+    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian（#743 已按类型落标记）；
+    # unlock_types 即 po_type[topic]，首个类型用于「已学会」判定。
     { key = "破箭式" value = {
       kind = "sect_master_unlock_perform"
       perform_id = "dugu-jiujian/po"
@@ -24223,12 +24344,13 @@ chats = [
       improve_skills = ["sword", "dugu-jiujian", "martial-cognize"]
       skill_deny = "你会独孤九剑么？就向我问这个？"
       maxed = "你不是已经学会破箭式了么？"
+      unlock_types = ["throwing"]
       potential_deny = "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"
       random_fail = "你听了风清扬的教导，颇有心得。"
       learned = "你学会了独孤九剑之「破箭式」。"
     } },
-    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian；
-    # Elixir 以 perform_known?("dugu-jiujian/po") 代理（GAP #743）。
+    # LPC feng.c accept_ask：按武器类型写 can_perform/dugu-jiujian（#743 已按类型落标记）；
+    # unlock_types 即 po_type[topic]，首个类型用于「已学会」判定。
     { key = "破气式" value = {
       kind = "sect_master_unlock_perform"
       perform_id = "dugu-jiujian/po"
@@ -24238,6 +24360,7 @@ chats = [
       improve_skills = ["sword", "dugu-jiujian", "martial-cognize"]
       skill_deny = "你会独孤九剑么？就向我问这个？"
       maxed = "你不是已经学会破气式了么？"
+      unlock_types = ["force"]
       potential_deny = "你听了风清扬的教导，颇觉迷茫，看来是潜能不够了。"
       random_fail = "你听了风清扬的教导，颇有心得。"
       learned = "你学会了独孤九剑之「破气式」。"
@@ -24306,9 +24429,57 @@ chats = [
         gongxian = 0
       }
     }
-    no_teach = [
-      "dugu-jiujian"
-    ]
+    # LPC feng.c:86-88 `no_teach` 为闭包 `(: teach_lonely_sword :)`（GAP #739）：
+    # 已会独孤九剑 >100 时拒绝（两句一循环），否则首次授艺前两句台词并置 temp。
+    no_teach = {
+      dugu_jiujian = {
+        check = "feng_lonely_sword"
+        max_level = 100
+        maxed_deny = "你自己好好练吧！"
+        maxed_once_temp = "feng_has_told"
+        maxed_once_deny = "这套剑法要靠自己勤练，以后你自己多加钻研吧！"
+        first_temp = "learnd_lonely_sword"
+        first_say = "很好，很好。这门剑法重在剑意，不在招式。{nl}倘若学习，切不可拘泥于形式。"
+      }
+    }
+    # LPC feng.c:148-251 recognize_apprentice（GAP #738/#741）：非本门弟子求艺时的
+    # 首授门——技能白名单 → 已授标记放行 → 一次性拒绝 → 性格 → 侠义/威望 → int 分档
+    # → 剑法等级 → int<39 三分支 → 授予独孤九剑（写标记 + martial-cognize）。
+    recognize = {
+      profile = "huashan_feng"
+      allowed_skills = ["sword", "dugu-jiujian"]
+      sword_mark = "can_learn/feng/sword"
+      dugu_mark = "can_learn/feng/dugu-jiujian"
+      once_temp = "have_asked_feng"
+      min_shen = -100000
+      max_shen = 100000
+      max_weiwang = 10000
+      min_int = 39
+      min_skill = "sword"
+      min_skill_level = 100
+      int_tiers = [
+        { below = 30 msg = "你这个呆头鹅，忒笨了点，走吧。" },
+        { below = 35 msg = "你倒是不算笨，有点小聪明，不过…还是差得远啊。" }
+      ]
+      character_deny = {
+        阴险奸诈 = "不想死的就给我滚！"
+        心狠手辣 = "不想死的就给我滚！"
+        光明磊落 = "你天性不坏，可是却不适合练习这套剑法。"
+      }
+      deny_skill = "我只懂剑法，你想学就学，不想学就算了。"
+      deny_sword_only = "教你点基本剑法是看得起你，少跟我啰嗦！"
+      once_deny = "还不快滚！"
+      shen_deny = "我风某从不和成名人士打交道，你走吧。"
+      weiwang_deny = "我风某从不和成名人士打交道，你走吧。"
+      min_skill_level_deny = "你人虽不错，可是你的对剑法的理解也未免太差了。"
+      int_deny = "你这个呆头鹅，忒笨了点，走吧。"
+      int_tier_sword_msg = "好吧，我就教你一点关于剑法的知识。"
+      int_tier_other_msg = "我只会剑法，要学其它的本事找别的师傅去吧！"
+      int_tier_dugu_deny = "你这人算是聪明，可离独孤九剑还是差之甚远。"
+      learn_msg = "风清扬点了点头，对你说道：“甚好，甚好。虽然我不收徒，不过看你天资实在不错，就传你一点剑法吧。这套独孤九剑共分为九式，我先传你总诀式，其他破剑式、破刀式、破枪式、破鞭式、破索式、破掌式、破箭式、破气式我随后一一分解与你听。”"
+      learn_notice = "风清扬同意传授你「独孤九剑」。"
+      improve_skills = ["martial-cognize"]
+    }
   }
 
   carry = [
@@ -24888,6 +25059,20 @@ chats = [
       yijinjing = "此乃少林秘传，蒙方正大师传授，我不能擅自教你。"
       dugu_jiujian = "风老先生传我九剑的时候我立下誓言不得私自传授，你还是学习其他武功吧！"
     }
+    # LPC linghu.c:90-108 recognize_apprentice（GAP #741）：只认三门琴艺，
+    # 首次写 can_learn/linghu/<skill> 并回一句台词，已持标记则静默放行。
+    recognize = {
+      profile = "huashan_linghu"
+      allowed_skills = ["tanqin-jifa", "xiaoao-jianghu", "qingxin-pushan"]
+      mark_prefix = "can_learn/linghu/"
+      deny_skill = "对不起...我不能传授你这些，你要是想学点操琴技术还差不多。"
+      learn_say = "好吧，你既然对{skill}有兴趣，我就教你一点。"
+      skill_names = {
+        tanqin_jifa = "弹琴技法"
+        xiaoao_jianghu = "笑傲江湖曲"
+        qingxin_pushan = "清心普善咒"
+      }
+    }
   }
 
   carry = [
@@ -25253,6 +25438,13 @@ chats = [
       huashan_xinfa = "我华山派以修气为主，你连本门心法都还不熟练，我不能收你！"
       huashan_jian = "你华山剑法还不够熟练，下去多练习练习再来找我吧！"
     }
+    # LPC yue-buqun.c:46,157-164,208-214 attempt_apprentice（GAP #744）：
+    # 名额 3 + `call_out("do_recruit", 2, ob)`；`add("apprentice_availavble",-1)`
+    # 拼写错误（原文如此）故计数从不递减。
+    apprentice_available = 3
+    recruit_delay_ms = 2000
+    busy_say = "慢著，一个一个来。"
+    quota_deny = "老夫今天已经收了三个弟子，不想再收徒了。"
   }
 
   carry = [
@@ -25504,6 +25696,12 @@ chats = [
       huashan_xinfa = "我华山派以修气为主，你连本门心法都还不熟练，我不能收你！"
       huashan_jian = "你华山剑法还不够熟练，下去多练习练习再来找我吧！"
     }
+    # LPC yue-wife.c:34,93-100,143-146 attempt_apprentice（GAP #744）：
+    # 名额 3（reset 时重设）+ 2 秒延迟收徒；名额耗尽时「今天好累哟。」
+    apprentice_available = 3
+    recruit_delay_ms = 2000
+    busy_say = "慢著，一个一个来。"
+    quota_deny = "今天好累哟。"
   }
 
   carry = [
@@ -30066,7 +30264,7 @@ chats = [
         hanmei_jian = "亏你寒梅剑法练成这样，也好意思来找我。"
       }
       maxed = "自己下去练，别在这里跟我罗嗦个没完！"
-      msg_one = "$n略微点了点头，将$N招至跟前。轻声在$N耳畔细说良久，时不时还伸手演化剑招，$N一边听一边点头。\n"
+      msg_one = "{HIY}{name}略微点了点头，将{npc}招至跟前。轻声在{npc}耳畔细说良久，时不时还伸手演化剑招，{npc}一边听一边点头。{nl}{NOR}"
       learned = "你学会了「冷剑决」。\n"
       improve_skills = ["sword", "hanmei-jian", "martial-cognize"]
     } },
@@ -30091,7 +30289,7 @@ chats = [
         lingxiao_quan = "亏你凌霄拳法练成这样，也好意思来找我。"
       }
       maxed = "自己下去练，别老跟我纠缠不休！"
-      msg_one = "$n打量了$N一翻，然后微微一笑，示以赞许。又将$N招至跟前，轻声在$N耳畔细说良久，时不时还伸手比出几式拳法中的精妙之处，$N一边听一边点头。\n"
+      msg_one = "{HIY}{name}打量了{npc}一翻，然后微微一笑，示以赞许。又将{npc}招至跟前，轻声在{npc}耳畔细说良久，时不时还伸手比出几式拳法中的精妙之处，{npc}一边听一边点头。{nl}{NOR}"
       learned = "你学会了「凌宵总诀」。\n"
       improve_skills = ["cuff", "lingxiao-quan", "martial-cognize"]
     } },
@@ -30116,7 +30314,7 @@ chats = [
         piaoxu_zhang = "亏你飘絮掌法练成这样，也好意思来找我。"
       }
       maxed = "自己下去练，别在这里跟我罗嗦个没完！"
-      msg_one = "$n略微点了点头，说道：“我给你演示一遍，可得瞧仔细了！”随即一声清啸，双掌纷飞贯出，掌影重重叠叠虚实难辨，全全笼罩$N全身。\n"
+      msg_one = "{HIY}{name}略微点了点头，说道：“我给你演示一遍，可得瞧仔细了！”随即一声清啸，双掌纷飞贯出，掌影重重叠叠虚实难辨，全全笼罩{npc}全身。{nl}{NOR}"
       learned = "你学会了「飞絮飘零」。\n"
       improve_skills = ["strike", "piaoxu-zhang", "martial-cognize"]
     } },
@@ -30141,7 +30339,7 @@ chats = [
         yunhe_jian = "亏你云鹤七剑练成这样，也好意思来找我。"
       }
       maxed = "自己下去练，别老跟我纠缠不休！"
-      msg_one = "$n点了点头，随手从身后的书架上取出一本剑经，指着其中一段对$N细说了良久，$N一边听一边点头。\n"
+      msg_one = "{HIY}{name}点了点头，随手从身后的书架上取出一本剑经，指着其中一段对{npc}细说了良久，{npc}一边听一边点头。{nl}{NOR}"
       learned = "你学会了「鹤冲九霄」。\n"
       improve_skills = ["sword", "yunhe-jian", "martial-cognize"]
     } },
@@ -30166,7 +30364,7 @@ chats = [
         xueshan_jian = "你雪山剑法尚未修炼得精深，没法用这招。"
       }
       maxed = "这招我不是已经教过你了吗？自己下去多练吧！"
-      msg_one = "$n微微一笑，点了点头。说着便在$N耳边轻声述说剑诀精要，一边说还一边比划着些什么。过了良久，只见$N会心的一笑，似乎有了什么新的感悟。\n"
+      msg_one = "{HIY}{name}微微一笑，点了点头。说着便在{npc}耳边轻声述说剑诀精要，一边说还一边比划着些什么。过了良久，只见{npc}会心的一笑，似乎有了什么新的感悟。{nl}{NOR}"
       learned = "你学会了「风回雪舞」。\n"
       improve_skills = ["sword", "xueshan-jian", "martial-cognize"]
     } },
@@ -30191,7 +30389,7 @@ chats = [
         xueshan_jian = "你雪山剑法尚未修炼得精深，没法用这招。"
       }
       maxed = "这招我不是已经教过你了吗？自己下去多练吧！"
-      msg_one = "$n微微一笑，对$N赞道：“想不到今日你能有如此造诣，我这就传你这招。”说完$n拔出配剑，单手握住剑诀，顿时只见长剑抖动，虚中有实，实中有虚，剑尖剑锋齐用，凌厉刺出。$N只觉眼前剑光一闪而过，随即木屑纷飞，面前的红漆门柱上竟豁然印出六道剑痕，便宛如盛开的梅花一般，精雕细琢也不过如此。\n"
+      msg_one = "{HIY}{name}微微一笑，对{npc}赞道：“想不到今日你能有如此造诣，我这就传你这招。”说完{name}拔出配剑，单手握住剑诀，顿时只见长剑抖动，虚中有实，实中有虚，剑尖剑锋齐用，凌厉刺出。{npc}只觉眼前剑光一闪而过，随即木屑纷飞，面前的红漆门柱上竟豁然印出六道剑痕，便宛如盛开的梅花一般，精雕细琢也不过如此。{nl}{NOR}"
       learned = "你学会了「雪花六出」。\n"
       improve_skills = ["sword", "xueshan-jian", "martial-cognize"]
     } }
@@ -30307,7 +30505,7 @@ chats = [
         lingxiao_quan = "亏你凌霄拳法练成这样，也好意思来找我。"
       }
       maxed = "自己下去练，别老跟我纠缠不休！"
-      msg_one = "$n望着$N哈哈一笑，道：“好！好！好！你过来，我传你此招。”\n"
+      msg_one = "{HIY}{name}望着{npc}哈哈一笑，道：“好！好！好！你过来，我传你此招。”{nl}{NOR}"
       learned = "你学会了「神倒鬼跌三连环」。\n"
       improve_skills = ["cuff", "lingxiao-quan", "martial-cognize"]
     } },
@@ -30332,7 +30530,7 @@ chats = [
         xueshan_jian = "你雪山剑法尚未修炼得精深，没法用这招。"
       }
       maxed = "这招我不是已经教过你了吗？自己下去多练吧！"
-      msg_one = "$n哈哈一笑，对$N赞道：“不错，不错，真不愧是老夫的徒弟。今日老夫高兴，传你这招，可要看好了！”\n"
+      msg_one = "{HIY}{name}哈哈一笑，对{npc}赞道：“不错，不错，真不愧是老夫的徒弟。今日老夫高兴，传你这招，可要看好了！”{nl}{NOR}"
       learned = "你学会了「剑气封喉」。\n"
       improve_skills = ["sword", "xueshan-jian", "martial-cognize"]
     } },
@@ -30357,7 +30555,7 @@ chats = [
         lingxiao_quan = "亏你凌霄拳法练成这样，也好意思来找我。"
       }
       maxed = "自己下去练，别老跟我纠缠不休！"
-      msg_one = "$n望着$N哈哈一笑，道：“好！好！好！你过来，我传你此招。”\n"
+      msg_one = "{HIY}{name}望着{npc}哈哈一笑，道：“好！好！好！你过来，我传你此招。”{nl}{NOR}"
       learned = "你学会了「神倒鬼跌三连环」。\n"
       improve_skills = ["cuff", "lingxiao-quan", "martial-cognize"]
     } },
@@ -30921,7 +31119,7 @@ chats = [
         jinwu_daofa = "你的金乌刀法练成这样，居然还好意思找我。"
       }
       maxed = "这招我不是已经教过你了吗？自己下去多练吧！"
-      msg_one = "$n拔出腰间柴刀从上而下直劈下来，又道：“你使这招之时，须得跃起半空，和身直劈！”\n"
+      msg_one = "{HIY}{name}拔出腰间柴刀从上而下直劈下来，又道：“你使这招之时，须得跃起半空，和身直劈！”{nl}{NOR}"
       learned = "你学会了「赤焰暴长」。\n"
       improve_skills = ["blade", "jinwu-daofa", "martial-cognize"]
     } }
@@ -31076,7 +31274,7 @@ chats = [
         shangqing_jian = "你上清剑法尚未修炼得精深，没法用这招。"
       }
       maxed = "这招阁下不是已经练成了吗？"
-      msg_one = "$n微微一笑，从怀中轻轻取出了一本剑谱，指着其中一段对$N细说良久，$N一边听一边点头。\n"
+      msg_one = "{HIY}{name}微微一笑，从怀中轻轻取出了一本剑谱，指着其中一段对{npc}细说良久，{npc}一边听一边点头。{nl}{NOR}"
       learned = "你学会了「浊流剑」。\n"
       improve_skills = ["sword", "shangqing-jian", "martial-cognize"]
     } },
@@ -31105,7 +31303,7 @@ chats = [
       }
       requires_perform_deny = "欲练清流剑必先通晓浊流剑诀，你先学那招吧。"
       maxed = "这招阁下不是已经练成了吗？"
-      msg_one = "$n哈哈一笑，对$N笑道：“没想到你身在雪山派，却将我上清观的剑法练得如此出神入化，石某今日便传你这招好了。”\n"
+      msg_one = "{HIY}{name}哈哈一笑，对{npc}笑道：“没想到你身在雪山派，却将我上清观的剑法练得如此出神入化，石某今日便传你这招好了。”{nl}{NOR}"
       learned = "你学会了「清流剑」。\n"
       improve_skills = ["sword", "shangqing-jian", "martial-cognize"]
     } },

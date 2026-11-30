@@ -63,9 +63,10 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
     # LPC: ap = skill + me->query_skill("sword", 1);
     #      learned = me->query("can_perform/dugu-jiujian");
     #      if (arrayp(learned) && member_array(type, learned) != -1) ap *= 2;
-    # 「按类型习得『破』」的数组未建模，以「已学会本招」代理。
+    # #743 `type` 是**目标**的技击类型，只有在目标进程才可知；故攻击侧只传
+    # 已习得的武器类型列表，由 resolve_incoming/4 按目标类型决定是否翻倍。
     base = skill + Stats.skill(stats, "sword")
-    ap = if Stats.perform_known?(stats, @perform_id), do: base * 2, else: base
+    learned_types = learned_po_types(character)
 
     with :ok <- check_perform_known(character),
          :ok <- check_user_learned(character),
@@ -82,7 +83,8 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
           perform_id: @perform_id,
           level: skill,
           skill: skill,
-          ap: ap,
+          ap: base,
+          learned_types: learned_types,
           weapon_name: Map.get(weapon, :name),
           rng: rng
         }
@@ -96,6 +98,17 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
         |> render(CommandView, "text", %{text: message})
         |> assign(:prompt, false)
     end
+  end
+
+  # LPC `can_perform/dugu-jiujian` 数组 → 已习得的武器技击类型列表（#743）。
+  @po_types ~w(sword blade staff hammer club dagger whip unarmed finger claw strike hand cuff force throwing)
+
+  defp learned_po_types(character) do
+    marks = Map.get(character.meta, :marks) || %{}
+
+    Enum.filter(@po_types, fn type ->
+      Map.get(marks, "can_perform/dugu-jiujian/" <> type) not in [nil, 0, false]
+    end)
   end
 
   # LPC: if (me->query("can_learn/dugu-jiujian/nothing"))
@@ -195,6 +208,12 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
     #      else if (sizeof(prepare) == 2) type = (keys(prepare))[target->query_temp("action_flag")];
     weapon2 = Combat.weapon(character.meta.combat)
     type = target_type(character, weapon2)
+
+    # LPC: learned = me->query("can_perform/dugu-jiujian");
+    #      if (arrayp(learned) && member_array(type, learned) != -1) ap *= 2;
+    # #743 已习得的武器类型由攻击侧随事件带入；命中目标当前技击类型才翻倍。
+    ap =
+      if type in (Map.get(data, :learned_types) || []), do: ap * 2, else: ap
 
     # LPC: ss = target->query_skill("pixie-jian", 1);
     #      if (ss < target->query_skill("dugu-jiujian", 1)) ss = target->query_skill("dugu-jiujian", 1);

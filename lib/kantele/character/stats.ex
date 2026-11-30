@@ -39,7 +39,9 @@ defmodule Kantele.Character.Stats do
              :tattoo,
              :reborn,
              :per,
-             :kar
+             :kar,
+             :jiali,
+             :money
            ]}
 
   defstruct [
@@ -61,7 +63,9 @@ defmodule Kantele.Character.Stats do
     :tattoo,
     :reborn,
     :per,
-    :kar
+    :kar,
+    :jiali,
+    :money
   ]
 
   def new() do
@@ -96,7 +100,9 @@ defmodule Kantele.Character.Stats do
       # 真实 per/kar 由新玩家「阎罗殿洗点」(washto) 覆写；这里只是传承
       # LPC logind.c 的临时初值（per=20, kar 未设→0），保证 struct 永不为 nil。
       per: 20,
-      kar: 0
+      kar: 0,
+      jiali: 0,
+      money: 0
     }
   end
 
@@ -488,6 +494,22 @@ defmodule Kantele.Character.Stats do
 
     base + temp
   end
+
+  @doc """
+  查询 NPC 攻击力加成（对应 LPC `me->query("jiali")`）。
+  兼容 Stats 结构体与裸 map，缺省按 0 处理。
+  """
+  def jiali(%__MODULE__{} = stats), do: stats.jiali || 0
+  def jiali(%{jiali: jiali}) when is_integer(jiali), do: jiali
+  def jiali(_stats), do: 0
+
+  @doc """
+  查询 NPC 持有金钱（对应 LPC `me->query("money")` / `query("coins")`）。
+  兼容 Stats 结构体与裸 map，缺省按 0 处理。
+  """
+  def money(%__MODULE__{} = stats), do: stats.money || 0
+  def money(%{money: money}) when is_integer(money), do: money
+  def money(_stats), do: 0
 
   @doc """
   查询等级（query_level）：pow(combat_exp * 10, 1/3) + 1

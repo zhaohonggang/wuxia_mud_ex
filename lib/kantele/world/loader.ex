@@ -1687,19 +1687,26 @@ defmodule Kantele.World.Loader do
           %{}
       end
 
-    # LPC no_teach 有三种形状：平坦字符串列表（如 hu/hufei.c 的三项解锁占位）、
+    # LPC no_teach 有四种形状：平坦字符串列表（如 hu/hufei.c 的三项解锁占位）、
     # skill -> 拒绝文案 map（如 linghu.c 的 yijinjing/dugu-jiujian、yue-buqun.c 的 pixie-jian）、
-    # 以及 skill -> map（含 unlock 条件解锁，如 miao.c 的 miaojia-jian/tianlong-jian/chongtian-zhang）。
-    # 三者都落位：列表供展示，文案落 no_teach_deny，unlock 落 no_teach_unlock，
-    # 避免把逐字文案与条件解锁静默丢弃（GAP #742 / #879）。
-    {no_teach, no_teach_deny, no_teach_unlock} =
+    # skill -> map（含 unlock 条件解锁，如 miao.c 的 miaojia-jian/tianlong-jian/chongtian-zhang）、
+    # 以及 skill -> map（含 check 闭包，如 feng.c 的 dugu-jiujian -> teach_lonely_sword，GAP #739）。
+    # 四者都落位：列表供展示，文案落 no_teach_deny，unlock 落 no_teach_unlock，
+    # check 落 no_teach_check，避免把逐字文案/条件解锁/闭包语义静默丢弃。
+    {no_teach, no_teach_deny, no_teach_unlock, no_teach_check} =
       case Map.get(teach, :no_teach) do
         list when is_list(list) ->
-          {Enum.map(list, &to_string/1), %{}, %{}}
+          {Enum.map(list, &to_string/1), %{}, %{}, %{}}
 
         map when is_map(map) ->
-          Enum.reduce(map, {[], %{}, %{}}, fn
-            {skill, %{unlock: _} = conf}, {skills, denies, unlocks} ->
+          Enum.reduce(map, {[], %{}, %{}, %{}}, fn
+            {skill, %{check: _} = conf}, {skills, denies, unlocks, checks} ->
+              skill_id = String.replace(to_string(skill), "_", "-")
+
+              {[skill_id | skills], Map.put(denies, skill_id, ""), unlocks,
+               Map.put(checks, skill_id, normalize_teach_check(conf))}
+
+            {skill, %{unlock: _} = conf}, {skills, denies, unlocks, checks} ->
               skill_id = String.replace(to_string(skill), "_", "-")
 
               unlock =
@@ -1709,15 +1716,17 @@ defmodule Kantele.World.Loader do
                 end
 
               {[skill_id | skills], Map.put(denies, skill_id, ""),
-               Map.put(unlocks, skill_id, normalize_unlock(unlock))}
+               Map.put(unlocks, skill_id, normalize_unlock(unlock)), checks}
 
-            {skill, reason}, {skills, denies, unlocks} ->
+            {skill, reason}, {skills, denies, unlocks, checks} ->
               skill_id = String.replace(to_string(skill), "_", "-")
-              {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks}
+
+              {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks,
+               checks}
           end)
 
         _ ->
-          {[], %{}, %{}}
+          {[], %{}, %{}, %{}}
       end
 
     %{
@@ -1726,11 +1735,28 @@ defmodule Kantele.World.Loader do
       no_teach: no_teach,
       no_teach_deny: no_teach_deny,
       no_teach_unlock: no_teach_unlock,
+      no_teach_check: no_teach_check,
       recognize: parse_recognize(Map.get(teach, :recognize))
     }
   end
 
   defp parse_teach(_), do: nil
+
+  # #739 LPC no_teach 的闭包形态（feng.c:86-88 `"dugu-jiujian" : (: teach_lonely_sword :)`）。
+  # 学习前由 SectMaster.no_teach_check/3 按 profile 判定；返回 0 放行、-1 拒绝。
+  # UCL:
+  #   no_teach = { dugu_jiujian = { check = "feng_lonely_sword" max_level = 100 ... } }
+  defp normalize_teach_check(conf) do
+    %{
+      profile: conf |> Map.get(:check) |> class_value(),
+      max_level: int_value(Map.get(conf, :max_level)),
+      maxed_deny: Map.get(conf, :maxed_deny),
+      maxed_once_temp: class_value(Map.get(conf, :maxed_once_temp)),
+      maxed_once_deny: Map.get(conf, :maxed_once_deny),
+      first_temp: class_value(Map.get(conf, :first_temp)),
+      first_say: Map.get(conf, :first_say)
+    }
+  end
 
   # 石清 shiqing.c::recognize_apprentice：非本门弟子来学艺时的四道门。
   #   master_name != "白自在"            -> 素无渊源
@@ -1767,6 +1793,13 @@ defmodule Kantele.World.Loader do
       # #1044 空见/无名 recognize_apprentice：LPC 先比 family/family_name，
       # 空见再比 buddhism>=250（技能下限），无名再比逐技能 >179（strike/unarmed）。
       require_family: class_value(Map.get(recognize, :require_family)),
+      require_master_ids:
+        case Map.get(recognize, :require_master_ids) do
+          ids when is_list(ids) ->
+            ids |> Enum.map(&class_value/1) |> Enum.reject(&is_nil/1)
+          _ ->
+            nil
+        end,
       min_skill: class_value(Map.get(recognize, :min_skill)),
       min_skill_level: int_value(Map.get(recognize, :min_skill_level)) || 0,
       max_skill_levels: normalize_min_skills(Map.get(recognize, :max_skill_levels)),
@@ -1792,11 +1825,73 @@ defmodule Kantele.World.Loader do
       # 先删 temp/mark/顾，付款成功再写回。未配置的师父零变化。
       tuition_skill: class_value(Map.get(recognize, :tuition_skill)),
       tuition_mark: class_value(Map.get(recognize, :tuition_mark)),
-      tuition_tiers: parse_tuition_tiers(Map.get(recognize, :tuition_tiers))
+      tuition_tiers: parse_tuition_tiers(Map.get(recognize, :tuition_tiers)),
+      # #738/#741 华山 feng.c / linghu.c::recognize_apprentice：
+      # 与石清/空见那类「硬门」不同，华山是按技能白名单 + 性格 + int 分档
+      # 的**首授门**（成功时写 can_learn 标记并回显台词）。用 profile 选实现，
+      # 未配置 profile 的师父（石清/空见/无名/枯荣/顾炎武）走原路径，零变化。
+      profile: class_value(Map.get(recognize, :profile)),
+      max_shen: int_value(Map.get(recognize, :max_shen)),
+      max_weiwang: int_value(Map.get(recognize, :max_weiwang)),
+      weiwang_deny: Map.get(recognize, :weiwang_deny),
+      min_int: int_value(Map.get(recognize, :min_int)),
+      int_deny: Map.get(recognize, :int_deny),
+      int_tiers: parse_int_tiers(Map.get(recognize, :int_tiers)),
+      character_deny: normalize_character_denies(Map.get(recognize, :character_deny)),
+      deny_skill: Map.get(recognize, :deny_skill),
+      deny_sword_only: Map.get(recognize, :deny_sword_only),
+      once_temp: class_value(Map.get(recognize, :once_temp)),
+      once_deny: Map.get(recognize, :once_deny),
+      min_skill_level_deny: Map.get(recognize, :min_skill_level_deny),
+      int_tier_sword_msg: Map.get(recognize, :int_tier_sword_msg),
+      int_tier_other_msg: Map.get(recognize, :int_tier_other_msg),
+      int_tier_dugu_deny: Map.get(recognize, :int_tier_dugu_deny),
+      sword_mark: class_value(Map.get(recognize, :sword_mark)),
+      dugu_mark: class_value(Map.get(recognize, :dugu_mark)),
+      mark_prefix: class_value(Map.get(recognize, :mark_prefix)),
+      learn_msg: Map.get(recognize, :learn_msg),
+      learn_notice: Map.get(recognize, :learn_notice),
+      learn_say: Map.get(recognize, :learn_say),
+      skill_names: normalize_skill_names(Map.get(recognize, :skill_names)),
+      improve_skills: normalize_inquiry_skill_list(Map.get(recognize, :improve_skills))
     }
   end
 
   defp parse_recognize(_), do: nil
+
+  # int 分档（feng.c: int<30 / int<35 两档逐字拒绝；int<39 另有分支）。
+  # UCL: int_tiers = [ { below = 30 msg = "..." } { below = 35 msg = "..." } ]
+  defp parse_int_tiers(tiers) when is_list(tiers) do
+    tiers
+    |> Enum.map(fn tier when is_map(tier) ->
+      {int_value(Map.get(tier, :below)), Map.get(tier, :msg)}
+    end)
+    |> Enum.reject(fn {below, msg} -> is_nil(below) or not is_binary(msg) end)
+    |> Enum.sort_by(fn {below, _msg} -> below end)
+  end
+
+  defp parse_int_tiers(_), do: []
+
+  # 性格 → 拒绝文案（feng.c 的 阴险奸诈/心狠手辣/光明磊落 三支）。键统一字符串。
+  defp normalize_character_denies(denies) when is_map(denies) do
+    Enum.into(denies, %{}, fn {character, text} -> {to_string(character), text} end)
+  end
+
+  defp normalize_character_denies(_), do: %{}
+
+  defp normalize_skill_names(names) when is_map(names) do
+    Enum.into(names, %{}, fn {skill, name} ->
+      {String.replace(to_string(skill), "_", "-"), name}
+    end)
+  end
+
+  defp normalize_skill_names(_), do: %{}
+
+  defp normalize_inquiry_skill_list(skills) when is_list(skills) do
+    Enum.map(skills, &String.replace(to_string(&1), "_", "-"))
+  end
+
+  defp normalize_inquiry_skill_list(_), do: []
 
   # UCL: tuition_tiers = [ { above = 29 cost = 100 } ... ]，按 above 升序。
   defp parse_tuition_tiers(tiers) when is_list(tiers) do
@@ -2096,7 +2191,14 @@ defmodule Kantele.World.Loader do
       generation_deny: Map.get(apprentice, :generation_deny),
       int_deny: Map.get(apprentice, :int_deny),
       wpk_deny: Map.get(apprentice, :wpk_deny),
-      rename_prefix: Map.get(apprentice, :rename_prefix)
+      rename_prefix: Map.get(apprentice, :rename_prefix),
+      # #744 华山岳不群/岳夫人 `attempt_apprentice` 的收徒名额与延迟收徒：
+      # `set("apprentice_available", 3)` + `call_out("do_recruit", 2, ob)`。
+      # 未配置的 NPC 三字段为 nil → FamilyEvent 原流程零影响。
+      apprentice_available: int_value(Map.get(apprentice, :apprentice_available)),
+      recruit_delay_ms: int_value(Map.get(apprentice, :recruit_delay_ms)),
+      busy_say: Map.get(apprentice, :busy_say),
+      quota_deny: Map.get(apprentice, :quota_deny)
     }
 
     # 少林辈分晋升（#633）：master_generation 是师父自己的 generation，
@@ -2591,6 +2693,10 @@ defmodule Kantele.World.Loader do
           # `score` 在 UCL 里既可能是 combat 子键，也可能是 characters 顶层键
           # （转换器对老 NPC 的两种输出都存在）；两者都接住。
           score: Map.get(combat, :score, top_score || 0),
+          # LPC `set("jiali", N)`：攻击力加成，写在 combat 块中。
+          jiali: Map.get(combat, :jiali, 0),
+          # LPC `add_money` / `query("money")`：NPC 持币，写在 combat 块中。
+          money: Map.get(combat, :money, 0),
           weiwang: 0,
           gongxian: 0,
           shen: 0,

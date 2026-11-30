@@ -28,10 +28,11 @@ defmodule Kantele.SectMaster do
   叛门惩罚判定（对照 master.ex:23 attempt_detach 的同门近似）。
   """
 
-  alias Kantele.Character.Family
-  alias Kantele.Character.Stats
-  alias Kantele.Economy.Money
-  alias Kantele.Npc.Master
+alias Kantele.Character.Family
+alias Kantele.Character.Stats
+alias Kantele.Economy.Money
+alias Kantele.Npc.Master
+alias Kantele.Combat.Skills.BaihuaCuoquan
 
   @doc "师父是否能教该技能（host 链：skills_event.ex:38-69）"
   def teachable?(teacher, student, skill) do
@@ -56,8 +57,17 @@ defmodule Kantele.SectMaster do
       recognize = recognize_gate(teacher, student, skill) ->
         recognize
 
+      # 陈家洛 try_to_learn_quan（LPC chen.c:169-231）：baihua-cuoquan 特有门控
+      unlock = check_try_to_learn_quan(teacher, student, skill) ->
+        unlock
+
       unlock = no_teach_unlock(teacher, skill) ->
         check_no_teach_unlock(unlock, teacher, student, skill)
+
+      # #739 LPC no_teach 的闭包形态（feng.c teach_lonely_sword）：返回 0 放行、
+      # -1 拒绝。learn.c 在 recognize_apprentice 之后、等级判定之前查询该值。
+      check = no_teach_check(teacher, student, skill) ->
+        check
 
       no_teach = no_teach_reason(teacher, skill) ->
         {:error, no_teach}
@@ -167,10 +177,222 @@ defmodule Kantele.SectMaster do
   # 然后照常继续授艺。用独立的四元 unlock 回传 temp 副作用，未配置 tiers 的
   # 师父走原三门链，零变化。
   defp check_recognize_gate(recognize, teacher, student, skill) do
-    case recognize_tuition(recognize, student) do
-      nil -> check_recognize_gates(recognize, teacher, student, skill)
-      charged -> charged
+    case Map.get(recognize, :profile) do
+      # #738/#741 华山 feng.c / linghu.c：按技能白名单 + 性格 + int 分档的首授门，
+      # 与石清那类「硬门」形状不同，走独立实现；未配置 profile 的师父零变化。
+      "huashan_feng" ->
+        huashan_feng_recognize(recognize, teacher, student, skill)
+
+      "huashan_linghu" ->
+        huashan_linghu_recognize(recognize, student, skill)
+
+      # #738 关外胡家程灵素 hu/cheng.c:49-84：家族 → 四门毒功/医术白名单 →
+      # 侠义下限 → 首次 temp 标记 + 台词。
+      "hu_cheng" ->
+        hu_cheng_recognize(recognize, student, skill)
+
+      _ ->
+        case recognize_tuition(recognize, student) do
+          nil -> check_recognize_gates(recognize, teacher, student, skill)
+          charged -> charged
+        end
     end
+  end
+
+  # ---- #738/#741 华山风清扬 feng.c:148-251 的 recognize_apprentice 原序 ----
+  #
+  #  1) 已授独孤九剑（can_learn/feng/dugu-jiujian）→ 只认 {sword, dugu-jiujian}；
+  #  2) 已授基本剑法（can_learn/feng/sword）且不是求独孤九剑 → 求 sword 放行，
+  #     其它技能逐字拒绝；
+  #  3) temp have_asked_feng 已置 → 「还不快滚！」；
+  #  4) 性格 阴险奸诈/心狠手辣 → 逐字拒绝 + 置 temp；
+  #  5) 性格 光明磊落 → 逐字拒绝 + 置 temp；
+  #  6) shen ∉ [-100000,100000] 或 weiwang > 10000 → 逐字拒绝 + 置 temp；
+  #  7) int < 30 / < 35 两档逐字拒绝 + 置 temp；
+  #  8) sword 等级 < 100 → 逐字拒绝（不置 temp）；
+  #  9) int < 39：求 sword → 授基本剑法标记；求非独孤九剑 → 逐字拒绝；
+  #     求独孤九剑 → 「差之甚远」；
+  # 10) 技能白名单外 → 「我只懂剑法…」；
+  # 11) 授予独孤九剑：回显 message_sort + tell_object，写 dugu 标记，
+  #     improve_skill("martial-cognize", 1500000)。
+  defp huashan_feng_recognize(recognize, _teacher, student, skill) do
+    sid = skill_id(skill)
+    allowed = Map.get(recognize, :allowed_skills) || ["sword", "dugu-jiujian"]
+    sword_mark = Map.get(recognize, :sword_mark) || "can_learn/feng/sword"
+    dugu_mark = Map.get(recognize, :dugu_mark) || "can_learn/feng/dugu-jiujian"
+    once_temp = Map.get(recognize, :once_temp) || "have_asked_feng"
+    once_effect = [{:set_temp, once_temp, 1}]
+
+    personality = student_personality(student)
+    character_denies = Map.get(recognize, :character_deny) || %{}
+    shen = student_shen(student)
+    weiwang = student_weiwang(student)
+    int = student_int(student)
+    min_shen = Map.get(recognize, :min_shen)
+    max_shen = Map.get(recognize, :max_shen)
+    max_weiwang = Map.get(recognize, :max_weiwang)
+    min_int = Map.get(recognize, :min_int) || 39
+    min_sword = Map.get(recognize, :min_skill_level) || 100
+    int_tiers = Map.get(recognize, :int_tiers) || []
+    tier = Enum.find(int_tiers, fn {below, _msg} -> int < below end)
+
+    cond do
+      has_mark?(student, dugu_mark) ->
+        if sid in allowed do
+          nil
+        else
+          {:error, deny_text(recognize, :deny_skill, "我只懂剑法，你想学就学，不想学就算了。")}
+        end
+
+      has_mark?(student, sword_mark) and sid != "dugu-jiujian" ->
+        if sid == "sword" do
+          nil
+        else
+          {:error,
+           deny_text(recognize, :deny_sword_only, "教你点基本剑法是看得起你，少跟我啰嗦！")}
+        end
+
+      temp_value(student, once_temp) not in [nil, false, 0, ""] ->
+        {:error, deny_text(recognize, :once_deny, "还不快滚！")}
+
+      is_binary(personality) and Map.has_key?(character_denies, personality) ->
+        {:refuse, ensure_lf(Map.fetch!(character_denies, personality)), once_effect}
+
+      (is_integer(min_shen) and shen < min_shen) or
+          (is_integer(max_shen) and shen > max_shen) or
+          (is_integer(max_weiwang) and weiwang > max_weiwang) ->
+        {:refuse,
+         deny_text(recognize, :shen_deny, "我风某从不和成名人士打交道，你走吧。"), once_effect}
+
+      is_tuple(tier) ->
+        {_below, msg} = tier
+        {:refuse, ensure_lf(msg), once_effect}
+
+      skill_level(student, "sword") < min_sword ->
+        {:error,
+         deny_text(
+           recognize,
+           :min_skill_level_deny,
+           "你人虽不错，可是你的对剑法的理解也未免太差了。"
+         )}
+
+      int < min_int and sid == "sword" ->
+        {:unlock, ensure_lf(Map.get(recognize, :int_tier_sword_msg) || "好吧，我就教你一点关于剑法的知识。"),
+         sword_mark}
+
+      int < min_int and sid != "dugu-jiujian" ->
+        {:error,
+         deny_text(recognize, :int_tier_other_msg, "我只会剑法，要学其它的本事找别的师傅去吧！")}
+
+      int < min_int ->
+        {:error,
+         deny_text(recognize, :int_tier_dugu_deny, "你这人算是聪明，可离独孤九剑还是差之甚远。")}
+
+      sid not in allowed ->
+        {:error, deny_text(recognize, :deny_skill, "我只懂剑法，你想学就学，不想学就算了。")}
+
+      true ->
+        msg = learn_text(recognize, :learn_msg) <> learn_text(recognize, :learn_notice)
+        {:unlock, msg, dugu_mark, improve_skill_effects(recognize)}
+    end
+  end
+
+  # ---- #738 关外胡家程灵素 hu/cheng.c:49-84 recognize_apprentice ----
+  #  1) `family/family_name != "关外胡家"` → 「你是谁？来干什么？」；
+  #  2) 技能不在 {poison, dispel-poison, medical, yaowang-miaoshu} → 逐字拒绝；
+  #  3) `shen < 0` → 「你怎能走上邪路？我可不能教你。」；
+  #  4) temp can_learn/cheng/poison 未置 → 置标记 + 首授台词，放行；
+  #  5) 已置 → 静默放行。
+  defp hu_cheng_recognize(recognize, student, skill) do
+    sid = skill_id(skill)
+    allowed = Map.get(recognize, :allowed_skills) || []
+    require_family = Map.get(recognize, :require_family)
+    once_temp = Map.get(recognize, :once_temp) || "can_learn/cheng/poison"
+    min_shen = Map.get(recognize, :min_shen) || 0
+
+    cond do
+      is_binary(require_family) and student_family_name(student) != require_family ->
+        {:error, deny_text(recognize, :family_deny, "你是谁？来干什么？")}
+
+      allowed != [] and sid not in allowed ->
+        {:error,
+         deny_text(recognize, :wrong_skill_deny, "我只会毒功和医术，别的我就没法子教你啦！")}
+
+      student_shen(student) < min_shen ->
+        {:error, deny_text(recognize, :shen_deny, "你怎能走上邪路？我可不能教你。")}
+
+      temp_value(student, once_temp) not in [nil, false, 0, ""] ->
+        nil
+
+      true ->
+        {:unlock, learn_text(recognize, :learn_msg), nil, [{:set_temp, once_temp, 1}]}
+    end
+  end
+
+  # ---- #741 令狐冲 linghu.c:90-108 的 recognize_apprentice ----
+  #  1) 技能不在 {tanqin-jifa, xiaoao-jianghu, qingxin-pushan} → 逐字拒绝；
+  #  2) 已持 can_learn/linghu/<skill> → 静默放行；
+  #  3) 首次：置标记并说一句「你既然对<技能>有兴趣，我就教你一点。」
+  defp huashan_linghu_recognize(recognize, student, skill) do
+    sid = skill_id(skill)
+    allowed = Map.get(recognize, :allowed_skills) || []
+    prefix = Map.get(recognize, :mark_prefix) || "can_learn/linghu/"
+    mark = prefix <> sid
+
+    cond do
+      allowed != [] and sid not in allowed ->
+        {:error,
+         deny_text(
+           recognize,
+           :deny_skill,
+           "对不起...我不能传授你这些，你要是想学点操琴技术还差不多。"
+         )}
+
+      has_mark?(student, mark) ->
+        nil
+
+      true ->
+        {:unlock, linghu_learn_say(recognize, sid), mark}
+    end
+  end
+
+  # 「好吧，你既然对<技能>有兴趣，我就教你一点。」——技能中文名取 UCL skill_names，
+  # 缺省回退技能 id（LPC to_chinese 的等价物在数据侧维护）。
+  defp linghu_learn_say(recognize, sid) do
+    template = Map.get(recognize, :learn_say)
+
+    if is_binary(template) and byte_size(template) > 0 do
+      name = Map.get(Map.get(recognize, :skill_names) || %{}, sid) || sid
+      ensure_lf(String.replace(template, "{skill}", name))
+    else
+      ""
+    end
+  end
+
+  defp learn_text(recognize, key) do
+    case Map.get(recognize, key) do
+      # UCL 字符串不能跨行：`{nl}` 在此转真实换行（与 #926 handler 约定一致）。
+      text when is_binary(text) and byte_size(text) > 0 ->
+        text |> String.replace("{nl}", "\n") |> ensure_lf()
+
+      _ ->
+        ""
+    end
+  end
+
+  defp improve_skill_effects(recognize) do
+    case Map.get(recognize, :improve_skills) do
+      skills when is_list(skills) and skills != [] -> Enum.map(skills, &{:improve_skill, &1, 1})
+      _ -> []
+    end
+  end
+
+  defp student_personality(character) do
+    Map.get(meta_of(character), :character)
+  end
+
+  defp student_weiwang(character) do
+    Map.get(Map.get(meta_of(character), :stats) || %{}, :weiwang, 0) || 0
   end
 
   defp check_recognize_gates(recognize, teacher, student, skill) do
@@ -178,6 +400,7 @@ defmodule Kantele.SectMaster do
     # #1044：家族门（无名 family/family_name）、技能下限（空见 buddhism）、
     # 逐技能上限（无名 strike/unarmed >179）均按 LPC 原序插入。
     require_family = Map.get(recognize, :require_family)
+    require_master_ids = Map.get(recognize, :require_master_ids)
     min_skill = Map.get(recognize, :min_skill)
     min_skill_level = Map.get(recognize, :min_skill_level) || 0
     max_levels = Map.get(recognize, :max_skill_levels) || %{}
@@ -207,6 +430,11 @@ defmodule Kantele.SectMaster do
 
       is_binary(require_family) and student_family_name(student) != require_family ->
         deny.(deny_text(recognize, :family_deny, "阁下与本门素无渊源，不能传授。"))
+
+      # #1014 陆菲青：master_id 必须在白名单（陈家洛 / 无尘道长 / 赵半山）内。
+      is_list(require_master_ids) and require_master_ids != [] and
+          not (student_master_id(student) in require_master_ids) ->
+        deny.(deny_text(recognize, :master_deny, "我与你师父不熟，这功夫不能传你。\n"))
 
       is_integer(min_shen) and min_shen > 0 and student_shen(student) < min_shen ->
         deny.(
@@ -466,6 +694,89 @@ defmodule Kantele.SectMaster do
   end
 
   defp no_teach_unlock(_teacher, _skill), do: nil
+
+  # #739 LPC `no_teach/<skill>` 为函数指针时，dbase.c `query()` 会以**师父**为
+  # this_object() 求值（`evaluate(data, this_object())`），`this_player()` 是学生。
+  # 因此这里按 profile 复刻各闭包：
+  #   feng_lonely_sword（feng.c:98-126）：
+  #     a) 学生 dugu-jiujian > 100：
+  #        - 已置 temp feng_has_told → 「你自己好好练吧！」（拒绝，不再置 temp）；
+  #        - 否则 → 「这套剑法要靠自己勤练，以后你自己多加钻研吧！」+ 置 temp（拒绝）；
+  #     b) 已置 temp learnd_lonely_sword → return 0（静默放行）；
+  #     c) 首次 → 置 temp + 两句台词，return 0（放行）。
+  # 未配置 check 的师父返回 nil，走原有 no_teach_deny/等级判定，零变化。
+  defp no_teach_check(teacher, student, skill) do
+    teach = Map.get(meta_of(teacher), :teach) || %{}
+    checks = Map.get(teach, :no_teach_check) || Map.get(teach, "no_teach_check") || %{}
+
+    if is_map(checks) and map_size(checks) > 0 do
+      conf = Map.get(checks, skill_id(skill)) || Map.get(checks, skill)
+
+      case conf do
+        %{profile: "feng_lonely_sword"} = conf -> feng_lonely_sword_check(conf, student)
+        _ -> nil
+      end
+    end
+  end
+
+  defp feng_lonely_sword_check(conf, student) do
+    max_level = Map.get(conf, :max_level) || 100
+    once_temp = Map.get(conf, :maxed_once_temp) || "feng_has_told"
+    first_temp = Map.get(conf, :first_temp) || "learnd_lonely_sword"
+    level = skill_level(student, "dugu-jiujian")
+
+    cond do
+      level > max_level and temp_value(student, once_temp) not in [nil, false, 0, ""] ->
+        {:error, ensure_lf(Map.get(conf, :maxed_deny) || "你自己好好练吧！")}
+
+      level > max_level ->
+        {:refuse,
+         ensure_lf(
+           Map.get(conf, :maxed_once_deny) || "这套剑法要靠自己勤练，以后你自己多加钻研吧！"
+         ), [{:set_temp, once_temp, 1}]}
+
+      temp_value(student, first_temp) not in [nil, false, 0, ""] ->
+        nil
+
+      true ->
+        {:unlock, learn_text(conf, :first_say), nil, [{:set_temp, first_temp, 1}]}
+    end
+  end
+
+  # 陈家洛 try_to_learn_quan（LPC chen.c:169-231）：
+  #   door1: can_learn/chen/baihua-cuoquan mark 或 是陈家洛弟子 → 放行（正常授艺，不落 mark）
+  #   door2: shen >= 100000
+  #   door3: baihua-cuoquan.valid_learn(stats, character)
+  #   door4: 已会 baihua-cuoquan → 拒绝
+  #   door5: 13 子武艺设为 level 10（side effect，见 BaihuaCuoquan.skill_improved/1）
+  defp check_try_to_learn_quan(_teacher, _student, skill) when skill != "baihua-cuoquan", do: nil
+
+  defp check_try_to_learn_quan(teacher, student, "baihua-cuoquan") do
+    cond do
+      # door1：已持 mark 或 本门弟子，直接放行
+      has_mark?(student, "can_learn/chen/baihua-cuoquan") or
+          my_disciple?(teacher, student) ->
+        {:unlock, nil, nil}
+
+      # door2：侠义 >= 100000
+      student_shen(student) < 100000 ->
+        {:error, "你的侠义正事做得不够，这招我不能传你。\n"}
+
+      # door3 + door4：valid_learn 通过且未已会 baihua-cuoquan
+      true ->
+        case BaihuaCuoquan.valid_learn(student_stats_of(student), student) do
+          :ok ->
+            if skill_level(student, "baihua-cuoquan") > 0 do
+              {:error, "嗯？我不是叫你下去后自己练习吗？\n"}
+            else
+              {:unlock, nil, nil}
+            end
+
+          {:error, msg} ->
+            {:error, msg}
+        end
+    end
+  end
 
   @doc """
   收徒门槛（UCL apprentice 段：min_shen/min_exp/min_skills + 性别/permit 门控）
@@ -1208,6 +1519,9 @@ defmodule Kantele.SectMaster do
     min_shen = Map.get(config, "min_shen")
     max_shen = Map.get(config, "max_shen")
     min_levels = Map.get(config, "min_levels", %{}) || %{}
+    # #1018 NPC 通用属性门控：per/score/money/jiali/temp
+    # （由 below_min_*?/2 和 temp_failing?/2 直接读取 config，req_temp 需在 cond 中使用）
+    req_temp = Map.get(config, "temp")
     # #903 桃花岛：书/事件写入的 can_learn 标记门、三选一技能存在门、
     # 以及九阴四招「无同门门」的显式关闭。三者缺省 nil/false/空 map → 老配置零影响。
     required_mark = Map.get(config, "required_mark")
@@ -1261,6 +1575,22 @@ defmodule Kantele.SectMaster do
 
       below_min_dex?(player, config) ->
         {:error, deny(config, "dex_deny", "你的身法太差，还需多加练习。\n")}
+
+      # #1018 NPC 通用属性门控：per/score/money/jiali/temp
+      below_min_per?(player, config) ->
+        {:error, deny(config, "per_deny", "大侠的尊容未免次了点，这样可入不了本派！\n")}
+
+      below_min_score?(player, config) ->
+        {:error, deny(config, "score_deny", "阁下江湖阅历不足，还需多走走江湖。\n")}
+
+      below_min_money?(player, config) ->
+        {:error, deny(config, "money_deny", "阁下身无分文，如何行走江湖？\n")}
+
+      below_min_jiali?(player, config) ->
+        {:error, deny(config, "jiali_deny", "阁下攻击力太低，还需多加练习。\n")}
+
+      temp_failing?(player, req_temp) ->
+        {:error, deny(config, "temp_deny", "阁下条件不符，暂不能传授此招。\n")}
 
       true ->
         {:ok, perform_id, cost}
@@ -1437,7 +1767,7 @@ defmodule Kantele.SectMaster do
         {:error, deny(config, "family_deny", "你我并非同门，何来讨教绝招之说？\n")}
 
       perform_known?(player, perform_id) ->
-        {:error, deny(config, "maxed", "这招你不是已经会了么，还缠着我做甚？\n")}
+        {:error, masterd_maxed_text(config)}
 
       is_integer(max_shen) and stat(player, :shen) > max_shen ->
         {:error, deny(config, "max_shen_deny", "哼！像你这样的心慈手软之辈，又能干成什么大事？\n")}
@@ -1572,6 +1902,12 @@ defmodule Kantele.SectMaster do
     min_gongxian = Map.get(config, "min_gongxian", 0) || 0
     min_shen = Map.get(config, "min_shen")
     min_levels = Map.get(config, "min_levels", %{}) || %{}
+    # #1018 NPC 通用属性门控：per/score/money/jiali/temp
+    min_per = Map.get(config, "min_per")
+    min_score = Map.get(config, "min_score")
+    min_money = Map.get(config, "min_money")
+    min_jiali = Map.get(config, "min_jiali")
+    req_temp = Map.get(config, "temp")
 
     family_ok? =
       case Map.get(config, "allowed_families") do
@@ -1611,6 +1947,22 @@ defmodule Kantele.SectMaster do
 
       failing = first_failing_lpc_level(player, config, min_levels) ->
         {:error, ordered_level_deny(config, failing)}
+
+      # #1018 NPC 通用属性门控：per/score/money/jiali/temp
+      below_min_per?(player, config) ->
+        {:error, deny(config, "per_deny", "大侠的尊容未免次了点，这样可入不了本派！\n")}
+
+      below_min_score?(player, config) ->
+        {:error, deny(config, "score_deny", "阁下江湖阅历不足，还需多走走江湖。\n")}
+
+      below_min_money?(player, config) ->
+        {:error, deny(config, "money_deny", "阁下身无分文，如何行走江湖？\n")}
+
+      below_min_jiali?(player, config) ->
+        {:error, deny(config, "jiali_deny", "阁下攻击力太低，还需多加练习。\n")}
+
+      temp_failing?(player, req_temp) ->
+        {:error, deny(config, "temp_deny", "阁下条件不符，暂不能传授此招。\n")}
 
       true ->
         {:ok, perform_id, cost}
@@ -2440,6 +2792,48 @@ defmodule Kantele.SectMaster do
     end
   end
 
+  # #1018 NPC 通用属性门控：per/score/money/jiali
+  defp below_min_per?(player, config) do
+    case Map.get(config, "min_per") do
+      min when is_integer(min) -> stat(player, :per) < min
+      _ -> false
+    end
+  end
+
+  defp below_min_score?(player, config) do
+    case Map.get(config, "min_score") do
+      min when is_integer(min) -> stat(player, :score) < min
+      _ -> false
+    end
+  end
+
+  defp below_min_money?(player, config) do
+    case Map.get(config, "min_money") do
+      min when is_integer(min) -> stat(player, :money) < min
+      _ -> false
+    end
+  end
+
+  defp below_min_jiali?(player, config) do
+    case Map.get(config, "min_jiali") do
+      min when is_integer(min) -> stat(player, :jiali) < min
+      _ -> false
+    end
+  end
+
+  # temp 门控：config 的 temp 为 map，要求 player stats map 中的 :temp 包含所有键值
+  defp temp_failing?(player, req_temp) do
+    case req_temp do
+      nil -> false
+      temp_map when is_map(temp_map) ->
+        player_temp = Map.get(player, :temp) || %{}
+        not Enum.all?(temp_map, fn {k, v} ->
+          Map.get(player_temp, k) == v or Map.get(player_temp, String.to_atom(k)) == v
+        end)
+      _ -> false
+    end
+  end
+
   @doc """
   问询直授技能（`SectMasterTeachSkill` 的纯门控），对应 LPC 不用
   `MASTER_D->teach_pfm`、直接在 ask 闭包里 `me->set_skill(...)` 的分支。
@@ -2505,13 +2899,26 @@ defmodule Kantele.SectMaster do
   UCL 键：`perform_id` / `skill` / `min_potential` / `skill_deny` / `maxed` /
   `potential_deny` / `learned`。随机与技能提升由 handler 负责。
   """
-  def unlock_perform(player_stats, config) do
+  def unlock_perform(player_stats, config, marks \\ %{}) do
     player = normalize_stats(player_stats)
     perform_id = Map.get(config, "perform_id")
     skill = Map.get(config, "skill")
     min_potential = config_int(config, "min_potential", 10)
     potential = Map.get(player, :potential) || 0
     learned_points = Map.get(player, :learned_points) || 0
+    # #743 LPC feng.c:266-273 以 `can_perform/dugu-jiujian` 数组按**武器类型**记录
+    # 八破式：`member_array(try_to[0], learned)` 只看该式的首个类型。Elixir 以
+    # `can_perform/dugu-jiujian/<type>` 标记逐类型落盘；未配置 unlock_types 的
+    # 旧配置仍以 perform_known? 判「已会」，零变化。
+    unlock_types = Map.get(config, "unlock_types") || []
+    first_type = List.first(unlock_types)
+
+    learned_form? =
+      if is_binary(first_type) do
+        has_mark?(%{meta: %{marks: marks}}, "can_perform/dugu-jiujian/" <> first_type)
+      else
+        perform_known?(player, perform_id)
+      end
 
     cond do
       not is_binary(perform_id) or not is_binary(skill) ->
@@ -2520,7 +2927,7 @@ defmodule Kantele.SectMaster do
       skill_level_of(player, skill) < 1 ->
         {:error, deny(config, "skill_deny", "你会独孤九剑么？就向我问这个？\n")}
 
-      perform_known?(player, perform_id) ->
+      learned_form? ->
         {:error, deny(config, "maxed", "你不是已经学会这一式了么？\n")}
 
       potential - learned_points < min_potential ->
@@ -2609,6 +3016,37 @@ defmodule Kantele.SectMaster do
 
   # 配置覆盖的拒绝文案；缺省走通用文案
   defp deny(config, key, default), do: Map.get(config, key) || default
+
+  # #748 LPC `masterd.c:88-106` teach_pfm「已学会」`switch(random(4))` 四句。
+  # UCL 显式配 `maxed` 时优先（现有 111 条 lpc_masterd 绝招均已回填），
+  # 未配时按原文随机，不再固定一句。
+  @masterd_maxed_variants [
+    "自己下去练，还来罗嗦什么。",
+    "我不是已经教过你了么？自己下去练。",
+    "我能教的都教给你了，剩下的你自己领悟吧。",
+    "这招你不是已经会了么，还缠着我做甚？"
+  ]
+
+  defp masterd_maxed_text(config) do
+    case Map.get(config, "maxed") do
+      text when is_binary(text) and byte_size(text) > 0 -> ensure_lf(text)
+      _ -> Enum.random(@masterd_maxed_variants) |> ensure_lf()
+    end
+  end
+
+  @doc "LPC masterd.c:88-106 teach_pfm「已学会」random(4) 四句（#748）"
+  def masterd_maxed_variants, do: @masterd_maxed_variants
+
+  @masterd_success_variants [
+    "刚才的招式，你明白了多少？",
+    "招式便是如此，你自己下去领悟吧。",
+    "刚才我所传授的全是该招的精意，可记牢了。",
+    "这招你下去后需勤加练习，方能运用自如。",
+    "这招其实并不复杂，你自己下去练习吧。"
+  ]
+
+  @doc "LPC masterd.c:318-334 teach_pfm 成功文案 random(5) 五句（#748）"
+  def masterd_success_variants, do: @masterd_success_variants
 
   # 昆仑 LPC 的 `return "..."` 均由 tell_object 换行渲染；UCL 文案可省略 \n，
   # 这里统一补齐，避免逐条数据重复写转义且保证测试形状一致。

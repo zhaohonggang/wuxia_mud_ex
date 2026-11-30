@@ -593,4 +593,399 @@ defmodule Kantele.World.HonghuaTeachingTest do
              ]
     end
   end
+
+  # ---------- 5. 陆菲青 recognize_apprentice（GAP #1014） ----------
+
+  describe "陆菲青 recognize_apprentice（GAP #1014）" do
+    defp lufeiqing_student(overrides \\ %{}) do
+      overrides = Map.new(overrides)
+
+      stats =
+        Map.merge(
+          %{
+            shen: 60_000,
+            skills: %{"sword" => 100, "unarmed" => 100, "throwing" => 100}
+          },
+          Map.get(overrides, :stats, %{})
+        )
+
+      %{
+        meta: %{
+          family: Map.get(overrides, :family, %{name: "红花会", master_id: "chen jialuo"}),
+          env: Map.merge(%{gender: "男性"}, Map.get(overrides, :env, %{})),
+          stats: stats,
+          temp: Map.get(overrides, :temp, %{})
+        }
+      }
+    end
+
+    test "UCL recognize 块齐全：双门派/三师父/侠义/白名单/逐技上限/首次标记", %{world: world} do
+      lu = npc(world, "honghua_lu")
+      recognize = lu.meta.teach.recognize
+
+      assert recognize.require_family == "红花会"
+      assert recognize.require_master_ids == ["chen jialuo", "wuchen daozhang", "zhao banshan"]
+      assert recognize.min_shen == 50_000
+      assert recognize.allowed_skills ==
+               ["sword", "rouyun-jian", "unarmed", "xuangong-quan", "throwing", "furong-jinzhen"]
+      assert recognize.max_skill_levels == %{"sword" => 179, "unarmed" => 179, "throwing" => 179}
+      assert recognize.first_meet_mark == "can_learn/lufeiqing"
+      assert is_binary(recognize.first_meet_say) and byte_size(recognize.first_meet_say) > 0
+    end
+
+    test "非红花会门派按 family_deny 拒绝（原 LPC 门2：武当派弟子）", %{world: world} do
+      lu = npc(world, "honghua_lu")
+
+      assert SectMaster.teachable?(
+               lu,
+               lufeiqing_student(family: %{name: "武当派", master_id: "wuchen daozhang"}),
+               "sword"
+             ) == {:error, "阁下与本门素无渊源，不能传授。\n"}
+    end
+
+    test "师父不在三人白名单按 master_deny 拒绝", %{world: world} do
+      lu = npc(world, "honghua_lu")
+
+      assert SectMaster.teachable?(
+               lu,
+               lufeiqing_student(family: %{name: "红花会", master_id: "someone_else"}),
+               "sword"
+             ) == {:error, "我与你师父不熟，这功夫不能传你。\n"}
+    end
+
+    test "侠义不足按 min_shen_deny 拒绝", %{world: world} do
+      lu = npc(world, "honghua_lu")
+
+      assert SectMaster.teachable?(
+               lu,
+               lufeiqing_student(stats: %{shen: 49_999}),
+               "sword"
+             ) == {:error, "我素来敬佩红花会的好汉，但阁下的德行似乎不怎么样。\n"}
+    end
+
+    test "不在白名单技能按 wrong_skill_deny 拒绝", %{world: world} do
+      lu = npc(world, "honghua_lu")
+
+      assert SectMaster.teachable?(lu, lufeiqing_student(), "force") ==
+               {:error, "我只传授你一些剑法、拳脚和暗器的功夫，其它还是找你师父学吧。\n"}
+    end
+
+    test "剑法/拳脚/暗器 >179 分别使用不同 maxed_denies 文案", %{world: world} do
+      lu = npc(world, "honghua_lu")
+
+      assert SectMaster.teachable?(
+               lu,
+               lufeiqing_student(stats: %{skills: %{"sword" => 180, "unarmed" => 100, "throwing" => 100}}),
+               "sword"
+             ) == {:error, "你的剑法造诣已经非同凡响了，剩下就自己去练吧。\n"}
+
+      assert SectMaster.teachable?(
+               lu,
+               lufeiqing_student(stats: %{skills: %{"sword" => 100, "unarmed" => 180, "throwing" => 100}}),
+               "unarmed"
+             ) == {:error, "你的拳脚功夫已经非同凡响了，剩下就自己去练吧。\n"}
+
+      assert SectMaster.teachable?(
+               lu,
+               lufeiqing_student(stats: %{skills: %{"sword" => 100, "unarmed" => 100, "throwing" => 180}}),
+               "throwing"
+             ) == {:error, "你的暗器手法已经非同凡响了，剩下就自己去练吧。\n"}
+    end
+
+    test "全部达标首次解锁并落 can_learn/lufeiqing 标记", %{world: world} do
+      lu = npc(world, "honghua_lu")
+
+      assert {:unlock, say, "can_learn/lufeiqing"} =
+               SectMaster.teachable?(lu, lufeiqing_student(), "sword")
+
+      assert say ==
+               "现在大敌当前，我也顾不了武当派的什么门规了。这柔云剑法、无极玄功拳及芙蓉金针是我生平绝学，就传给你好了。\n"
+    end
+  end
+
+# ---------- 6. 陈家洛 try_to_learn_quan（GAP #1015） ----------
+
+describe "陈家洛 try_to_learn_quan（GAP #1015）" do
+  defp chen_student(overrides \\ %{}) do
+    overrides = Map.new(overrides)
+
+    stats =
+      Map.merge(
+        %{
+          shen: 100_000,
+          combat_exp: 500_000,
+          int: 28,
+          dex: 23,
+          skills: %{"unarmed" => 150, "cuff" => 100, "claw" => 100, "strike" => 100, "force" => 250}
+        },
+        Map.get(overrides, :stats, %{})
+      )
+
+    vitals = Map.merge(%{max_neili: 6000}, Map.get(overrides, :vitals, %{}))
+
+    %{
+      meta: %{
+        family: Map.get(overrides, :family, %{name: "红花会", master_id: "chen jialuo"}),
+        env: Map.merge(%{gender: "男性"}, Map.get(overrides, :env, %{})),
+        stats: stats,
+        vitals: vitals,
+        marks: Map.get(overrides, :marks, %{})
+      }
+    }
+  end
+
+  defp chen_npc(world), do: npc(world, "honghua_chen")
+
+  test "door1a：已持 can_learn/chen/baihua-cuoquan mark 放行", %{world: world} do
+    student = chen_student(marks: %{"can_learn/chen/baihua-cuoquan" => 1})
+
+    assert {:unlock, nil, nil} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "door1b：是陈家洛弟子放行", %{world: world} do
+    student = chen_student(family: %{name: "红花会", master_id: "honghua_chen"})
+
+    assert {:unlock, nil, nil} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "door2：侠义 < 100000 按 shen_deny 拒绝", %{world: world} do
+    student = chen_student(stats: %{shen: 99_999})
+
+    assert {:error, "你的侠义正事做得不够，这招我不能传你。\n"} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "door3：int < 28 按 valid_learn 拒绝", %{world: world} do
+    student = chen_student(stats: %{int: 27})
+
+    assert {:error, "你的先天悟性太差，无法学习百花错拳。\n"} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "door3：dex < 23 按 valid_learn 拒绝", %{world: world} do
+    student = chen_student(stats: %{dex: 22})
+
+    assert {:error, "你的先天身法孱弱，无法学习百花错拳。\n"} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "door3：max_neili < 3000 按 valid_learn 拒绝", %{world: world} do
+    student = chen_student(vitals: %{max_neili: 2999})
+
+    assert {:error, "你的内力修为远远不足，难以练习百花错拳。\n"} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "door3：force < 250 按 valid_learn 拒绝", %{world: world} do
+    student = chen_student(
+      stats: %{"unarmed" => 150, "cuff" => 100, "claw" => 100, "strike" => 100,
+               skills: %{"force" => 249}}
+    )
+
+    assert {:error, "你的内功火候尚浅，无法学习百花错拳。\n"} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "door4：已会 baihua-cuoquan 拒绝", %{world: world} do
+    student = chen_student(
+      stats: %{
+        skills: %{"unarmed" => 150, "cuff" => 100, "claw" => 100,
+                  "strike" => 100, "force" => 250, "baihua-cuoquan" => 1}
+      }
+    )
+
+    assert {:error, "嗯？我不是叫你下去后自己练习吗？\n"} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "全部达标：door1-4 通过，放行", %{world: world} do
+    student = chen_student()
+
+    assert {:unlock, nil, nil} =
+             SectMaster.teachable?(chen_npc(world), student, "baihua-cuoquan")
+  end
+
+  test "非 baihua-cuoquan 技能不受 check_try_to_learn_quan 影响", %{world: world} do
+    student = chen_student(family: %{name: "武当派", master_id: "someone_else"})
+
+    assert :ok = SectMaster.teachable?(chen_npc(world), student, "force")
+  end
+end
+
+# ---------- 7. 红花会 guarder / rescue 互救（GAP #1016） ----------
+
+describe "红花会 guarder / rescue 互救（GAP #1016）" do
+  @hh_guarders ["honghua_jiang", "honghua_wen", "honghua_yang", "honghua_yu"]
+
+  test "4 位 F_GUARDER 当家均有 meta.guarder（family=红花会 + 两句逐字台词）", %{world: world} do
+    assert length(@hh_guarders) == 4
+
+    for key <- @hh_guarders do
+      guarder = npc(world, key).meta.guarder
+      assert guarder != nil, "#{key} 缺少 meta.guarder"
+      assert guarder.family == "红花会", "#{key} guarder.family"
+      assert is_binary(guarder.msgs.refuse_other), "#{key} refuse_other"
+      assert is_binary(guarder.msgs.refuse_carry), "#{key} refuse_carry"
+      refute Map.values(guarder.msgs) |> Enum.any?(&String.contains?(&1, "$N"))
+      refute Map.values(guarder.msgs) |> Enum.any?(&String.contains?(&1, "$n"))
+    end
+  end
+
+  test "蒋四根/文泰来/杨成协 guarder 台词与 LPC 对齐，余鱼同文案不同", %{world: world} do
+    jiang = npc(world, "honghua_jiang").meta.guarder.msgs
+    yang = npc(world, "honghua_yang").meta.guarder.msgs
+    wen = npc(world, "honghua_wen").meta.guarder.msgs
+    yu = npc(world, "honghua_yu").meta.guarder.msgs
+
+    common_other = "{npc}对{name}冷喝道：你给我站住！我们红花会岂是由得外人随便走动地方？"
+    common_carry = "{npc}对{name}喝道：你背上背的是什么人？给我放下来！"
+
+    assert jiang.refuse_other == common_other
+    assert jiang.refuse_carry == common_carry
+    assert yang.refuse_other == common_other
+    assert yang.refuse_carry == common_carry
+    assert wen.refuse_other == common_other
+    assert wen.refuse_carry == common_carry
+
+    assert yu.refuse_other == "{npc}对{name}冷喝道：阁下请留步，那里下去不得。"
+    assert yu.refuse_carry == "{npc}对{name}喝道：你居然背人下去，到底是什么意思？"
+  end
+
+  test "4 位当家均有 coagents（F_COAGENT 呼叫目标与 startroom）", %{world: world} do
+    assert npc(world, "honghua_jiang").meta.coagents ==
+             [%{"id" => "chen jialuo", "startroom" => "kaifeng:hh_woshi"}]
+
+    assert npc(world, "honghua_wen").meta.coagents ==
+             [%{"id" => "zhao banshan", "startroom" => "kaifeng:hh_houting"}]
+
+    assert npc(world, "honghua_yang").meta.coagents ==
+             [%{"id" => "wuchen daozhang", "startroom" => "kaifeng:hh_jianlou1"}]
+
+    assert npc(world, "honghua_yu").meta.coagents ==
+             [%{"id" => "lu feiqing", "startroom" => "kaifeng:road4"}]
+  end
+
+  test "蒋四根 meta.rescue：召唤 杨成协，kill/hit 触发", %{world: world} do
+    rescue_cfg = npc(world, "honghua_jiang").meta.rescue
+
+    assert is_map(rescue_cfg)
+    assert rescue_cfg.npc_ids == ["杨成协"]
+    assert rescue_cfg.types == ["kill", "hit"]
+    assert rescue_cfg.vision ==
+             "杨成协大怒，喝道：居然欺到我们红花会头上来了，大家并肩子上！"
+  end
+
+  test "杨成协 meta.rescue：召唤 蒋四根，kill/hit 触发", %{world: world} do
+    rescue_cfg = npc(world, "honghua_yang").meta.rescue
+
+    assert is_map(rescue_cfg)
+    assert rescue_cfg.npc_ids == ["蒋四根"]
+    assert rescue_cfg.types == ["kill", "hit"]
+    assert rescue_cfg.vision ==
+             "蒋四根大怒，喝道：居然欺到我们红花会头上来了，大家并肩子上！"
+  end
+
+  test "文泰来与余鱼同无 meta.rescue（仅 guarder，无互救）", %{world: world} do
+    assert npc(world, "honghua_wen").meta.rescue == nil
+    assert npc(world, "honghua_yu").meta.rescue == nil
+  end
+end
+
+# ---------- 8. message_sort 演示与表情/台词（GAP #1017） ----------
+
+describe "GAP #1017：message_sort ANSI 颜色、emotes、{respect} 敬称" do
+  alias Kantele.World.InquiryHandlers.MessageSort
+  alias Kantele.World.NpcActions.Helpers
+  alias Kantele.Communication.Message
+
+  test "Message.color_class/1 覆盖 LPC 亮色/粗体码（HIY/HIC/HIR/HIB/HIW/BOLD）", %{} do
+    assert Message.color_class("HIY") == {"\e[1;33m", "\e[0m"}
+    assert Message.color_class("HIC") == {"\e[1;36m", "\e[0m"}
+    assert Message.color_class("HIR") == {"\e[1;31m", "\e[0m"}
+    assert Message.color_class("HIB") == {"\e[1;34m", "\e[0m"}
+    assert Message.color_class("HIW") == {"\e[1;37m", "\e[0m"}
+    assert Message.color_class("BOLD") == {"\e[1m", "\e[0m"}
+  end
+
+  test "Helpers.respect/1 按 gender/class/age 返回敬称（RANK_D->query_respect 等价）", %{} do
+    assert Helpers.respect(nil) == "大侠"
+
+    male_young = %{
+      meta: %{
+        env: %{"gender" => "男性", "age" => 15},
+        family: %{class: nil}
+      }
+    }
+    assert Helpers.respect(male_young) == "小兄弟"
+
+    male_mid = %{
+      meta: %{
+        env: %{"gender" => "男性", "age" => 30},
+        family: %{class: nil}
+      }
+    }
+    assert Helpers.respect(male_mid) == "壮士"
+
+    male_old = %{
+      meta: %{
+        env: %{"gender" => "男性", "age" => 80},
+        family: %{class: nil}
+      }
+    }
+    assert Helpers.respect(male_old) == "老爷子"
+
+    taoist_male_old = %{
+      meta: %{
+        env: %{"gender" => "男性", "age" => 60},
+        family: %{class: "taoist"}
+      }
+    }
+    assert Helpers.respect(taoist_male_old) == "道长"
+
+    bonze_female_young = %{
+      meta: %{
+        env: %{"gender" => "女性", "age" => 12},
+        family: %{class: "bonze"}
+      }
+    }
+    assert Helpers.respect(bonze_female_young) == "小师太"
+  end
+
+  test "陈家洛缚字诀 msg_one 含 {HIY}/{NOR} 色码 + emotes/npc_say", %{world: world} do
+    cfg = inquiry(npc(world, "honghua_chen"), "缚字诀")
+
+    assert String.contains?(cfg["msg_one"], "{HIY}")
+    assert String.contains?(cfg["msg_one"], "{NOR}")
+    assert cfg["emotes"] == "nod"
+    assert cfg["npc_say"] == "这招很简单，稍微加以练习便成。"
+  end
+
+  test "文泰来雷霆万钧 msg_one 含 {HIY}/{NOR} 色码 + emotes/npc_say", %{world: world} do
+    cfg = inquiry(npc(world, "honghua_wen"), "雷霆万钧")
+
+    assert String.contains?(cfg["msg_one"], "{HIY}")
+    assert String.contains?(cfg["msg_one"], "{NOR}")
+    assert cfg["emotes"] == "haha"
+    assert cfg["npc_say"] == "刚才那些全是这套掌法的精髓，可要给俺记牢了。"
+  end
+
+  test "kaifeng 无尘三条 msg_one 含 {HIY}/{NOR} 色码 + emotes", %{world: world} do
+    for key <- ["夺命连环", "追魂夺命", "诛天刹神"] do
+      text = inquiry(wuchen(world), key)["msg_one"]
+      assert String.contains?(text, "{HIY}"), "#{key} 缺少 {HIY}"
+      assert String.contains?(text, "{NOR}"), "#{key} 缺少 {NOR}"
+    end
+
+    assert inquiry(wuchen(world), "夺命连环")["emotes"] == "haha"
+    assert inquiry(wuchen(world), "追魂夺命")["emotes"] == "nod"
+    assert inquiry(wuchen(world), "诛天刹神")["emotes"] == "haha"
+  end
+
+  test "render_emote/2 格式化 NPC 动作文案", %{} do
+    assert Kantele.World.InquiryHandlers.SectMasterGrant.render_emote("陈家洛", "nod") == "陈家洛 nodded"
+    assert Kantele.World.InquiryHandlers.SectMasterGrant.render_emote("文泰来", "haha") == "文泰来 haha"
+  end
+end
 end

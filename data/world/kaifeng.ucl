@@ -5190,7 +5190,8 @@ chats = [
           skill_deny = "你连连环迷踪腿都没学，还谈什么绝招可言？"
           gongxian_deny = "你在会中所作的贡献还不够，这招我不忙传你。"
           shen_deny = "你侠义正事做得不够，这招我不能传你。"
-          msg_one = "{name}大笑数声，对{npc}说道：“想不到你的腿法居然能有如此造诣，今日我传你这招又何妨？”说罢，{name}随即摆开架势，慢慢的演示招数。"
+          msg_one = "{HIY}{name}大笑数声，对{npc}说道：“想不到你的腿法居然能有如此造诣，今日我传你这招又何妨？”{NOR}"
+          emotes = "haha"
           learned = "你学会了「夺命连环」。"
           improve_skills = ["unarmed", "lianhuan_mizongtui", "martial_cognize"]
         }
@@ -5220,7 +5221,8 @@ chats = [
           skill_deny = "你连追魂夺命剑都没学，还谈什么绝招可言？"
           gongxian_deny = "你在会中所作的贡献还不够，这招我不忙传你。"
           shen_deny = "你侠义正事做得不够，这招我不能传你。"
-          msg_one = "{name}点了点头，从怀中轻轻取出了一本剑谱，指着其中一段对{npc}细说良久，{npc}一边听一边点头。"
+          msg_one = "{HIY}{name}点了点头，从怀中轻轻取出了一本剑谱，指着其中一段对{npc}细说良久，{npc}一边听一边点头。{NOR}"
+          emotes = "nod"
           learned = "你学会了「追魂夺命」。"
           improve_skills = ["sword", "zhuihun_jian", "martial_cognize"]
         }
@@ -5252,7 +5254,8 @@ chats = [
           skill_deny = "你连追魂夺命剑都没学，还谈什么绝招可言？"
           gongxian_deny = "你在会中所作的贡献还不够，这招我不忙传你。"
           shen_deny = "你侠义正事做得不够，这招我不能传你。"
-          msg_one = "{name}凝视了{npc}好一会儿，随即大笑数声，赞道：“不错，不错。今日我传你这招，可要看好了！”{name}话音刚落，随即便一声清啸，手中长剑龙吟不止，迸出万道光华疾闪而过。顿时只见石屑飞溅，只听“嗤”的一声，{npc}对面的青石桌案竟已被{name}手中长剑激荡出的剑芒贯穿，砖地尚留下碗口粗的大洞，直看得{npc}目瞪口呆，半天说不出一句话。"
+          msg_one = "{HIY}{name}凝视了{npc}好一会儿，随即大笑数声，赞道：“不错，不错。今日我传你这招，可要看好了！”{NOR}"
+          emotes = "haha"
           learned = "你学会了「诛天刹神」。"
           improve_skills = ["sword", "zhuihun_jian", "martial_cognize"]
         }

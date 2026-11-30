@@ -28,6 +28,7 @@ defmodule Kantele.World.InquiryHandlers.MessageSort do
   """
 
   alias Kantele.World.NpcActions.Helpers
+  alias Kantele.Communication.Message
 
   def run(conn, config, data) when is_map(config) and is_map(data) do
     character = current(conn)
@@ -42,14 +43,14 @@ defmodule Kantele.World.InquiryHandlers.MessageSort do
         text ->
           npc_name = Map.get(data, :npc_name) || "某人"
           asker_name = Map.get(data, :asker_name) || character.name
-          conn = Helpers.render(conn, render(text, npc_name, "你", "你"))
+          conn = Helpers.render(conn, render(text, npc_name, "你", "你", character))
 
           case Map.get(data, :npc_room_id) do
             room_id when is_binary(room_id) and byte_size(room_id) > 0 ->
               Helpers.broadcast(
                 conn,
                 room_id,
-                render(text, npc_name, asker_name, asker_name),
+                render(text, npc_name, asker_name, asker_name, character),
                 exclude_actor: true
               )
 
@@ -71,13 +72,43 @@ defmodule Kantele.World.InquiryHandlers.MessageSort do
   # LPC message_sort 的 $p：提问者视角 = gender_self(you)（恒为「你」），
   # 旁观者视角 = you->name()。与 $n 的差别在于提问者视角两者都是「你」，
   # 但 LPC 原文可能只写 $p（如 d/city/npc/smith.c ask_back），故必须单独替换。
-  defp render(text, npc_name, target_name, target_pronoun) do
+  #
+  # 同时处理 LPC ANSI 色码（{HIY}/{CYN}/{NOR}/{HIC}/{HIM}/{BOLD} 等）与 {respect} 敬称：
+  # - {HIY}/{CYN}/... → 实际 ANSI 转义序列（经 Kantele.Communication.Message.color_class/1）
+  # - {respect} → Helpers.respect/1 对提问者的敬称（RANK_D->query_respect 等价）
+  defp render(text, npc_name, target_name, target_pronoun, character) do
+    respect_title = Helpers.respect(character)
+
     text
+    |> replace_ansi_colors()
+    |> String.replace("{respect}", respect_title)
     |> String.replace("$N", npc_name)
     |> String.replace("$n", target_name)
     |> String.replace("$p", target_pronoun)
     |> String.replace("{npc}", npc_name)
     |> String.replace("{name}", target_name)
+  end
+
+  # 将 UCL 文案中的 {COLORNAME} 令牌替换为实际 ANSI 转义序列。
+  # 顺序：先替换长名（如 {HIC} 优先于 {CYN}，因 {HIC} 含 {CYN} 作为子串？不行，实际
+  # 是独立的大写字母名，直接逐个替换即可；{NOR} 作为 reset 统一处理。
+  defp replace_ansi_colors(text) when is_binary(text) do
+    Enum.reduce([
+      {"{HIY}", "HIY"}, {"{HIC}", "HIC"}, {"{HIR}", "HIR"}, {"{HIB}", "HIB"},
+      {"{HIW}", "HIW"}, {"{BOLD}", "BOLD"}, {"{CYN}", "CYN"}, {"{RED}", "RED"},
+      {"{GRN}", "GRN"}, {"{BLU}", "BLU"}, {"{YEL}", "YEL"}, {"{MAG}", "MAG"},
+      {"{NOR}", "NOR"}
+    ], text, fn {token, color_name}, acc ->
+      case Message.color_class(color_name) do
+        {pre, post} ->
+          # pre 替换色令牌，post（reset）在 {NOR} 中显式写入；其它色令牌
+          # 后续文本会自动跟随，直到下一个 {NOR} 或文本结束。
+          String.replace(acc, token, pre)
+
+        nil ->
+          acc
+      end
+    end)
   end
 
   defp current(%{private: %{update_character: character}}) when not is_nil(character),
