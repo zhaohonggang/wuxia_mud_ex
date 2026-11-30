@@ -333,6 +333,80 @@ defmodule Kantele.World.HuashanRecognizeTest do
     end
   end
 
+  describe "阿大 recognize 门控（#990 丐帮）" do
+    setup %{world: world} do
+      %{ada: npc(world, "gaibang_ada")}
+    end
+
+    defp gb_student(family, temp \\ %{}, skills \\ %{}) do
+      student(%{
+        meta: %{
+          family: family,
+          stats: %{shen: 0, weiwang: 0, int: 40, skills: skills},
+          marks: %{},
+          temp: temp
+        }
+      })
+    end
+
+    test "UCL recognize 块齐全", %{ada: ada} do
+      rec = ada.meta.teach.recognize
+
+      assert rec.profile == "gaibang_ada"
+      assert rec.require_family == "丐帮"
+      assert rec.require_master_ids == ["ma dayuan", "hong qigong"]
+      assert rec.or_min_beggarlvl == 7
+      assert rec.allowed_skills == ["sword", "guanri-jian", "pichen-jian"]
+      assert rec.max_skill_levels["sword"] == 179
+      assert rec.once_temp == "can_learn/ada"
+    end
+
+    test "非丐帮 → 滚开", %{ada: ada} do
+      s = gb_student(%{name: "武当派", beggarlvl: 9})
+      assert {:error, msg} = SectMaster.teachable?(ada, s, "sword")
+      assert msg =~ "滚开"
+    end
+
+    test "非马大元/洪七公弟子且 beggarlvl<7 → 你还不配", %{ada: ada} do
+      s = gb_student(%{name: "丐帮", beggarlvl: 6, master_id: "someone"})
+      assert {:error, msg} = SectMaster.teachable?(ada, s, "sword")
+      assert msg =~ "你还不配"
+    end
+
+    test "beggarlvl>=7 通过师父/袋数 OR 门", %{ada: ada} do
+      s = gb_student(%{name: "丐帮", beggarlvl: 7}, %{}, %{"sword" => 50})
+      assert {:unlock, msg, nil, [{:set_temp, "can_learn/ada", 1}]} =
+               SectMaster.teachable?(ada, s, "sword")
+
+      assert msg =~ "也罢"
+    end
+
+    test "马大元弟子低袋数也可（OR 门）", %{ada: ada} do
+      s = gb_student(%{name: "丐帮", beggarlvl: 0, master_id: "ma dayuan"}, %{}, %{"sword" => 50})
+      assert {:unlock, _msg, nil, _effects} = SectMaster.teachable?(ada, s, "sword")
+    end
+
+    test "白名单外技能 → 只会两手剑法", %{ada: ada} do
+      s = gb_student(%{name: "丐帮", beggarlvl: 7}, %{}, %{"sword" => 50})
+      assert {:error, msg} = SectMaster.teachable?(ada, s, "force")
+      assert msg =~ "两手剑法"
+    end
+
+    test "基本剑法 >179 → 够了", %{ada: ada} do
+      s = gb_student(%{name: "丐帮", beggarlvl: 7}, %{}, %{"sword" => 180})
+      assert {:error, msg} = SectMaster.teachable?(ada, s, "sword")
+      assert msg =~ "够了"
+    end
+
+    test "已置 temp can_learn/ada → recognize 不再拦截", %{ada: ada} do
+      s = gb_student(%{name: "丐帮", beggarlvl: 7}, %{"can_learn/ada" => 1}, %{"sword" => 50})
+
+      # 同门非嫡传随后由既有 Master.prevent_learn? 拦下（与 recognize 无关）。
+      assert {:error, msg} = SectMaster.teachable?(ada, s, "sword")
+      assert msg =~ "你已入别派"
+    end
+  end
+
   describe "令狐冲 recognize 门控" do
     setup %{world: world} do
       %{linghu: npc(world, "huashan_linghu")}

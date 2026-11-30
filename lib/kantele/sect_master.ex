@@ -191,6 +191,11 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
       "hu_cheng" ->
         hu_cheng_recognize(recognize, student, skill)
 
+      # #990 丐帮阿大 gaibang/ada.c:108-149：门派 → 师父/袋数 OR 门 →
+      # 三剑法白名单 → 基本剑法 179 上限 → 首次 temp 标记 + 两句台词。
+      "gaibang_ada" ->
+        gaibang_ada_recognize(recognize, student, skill)
+
       _ ->
         case recognize_tuition(recognize, student) do
           nil -> check_recognize_gates(recognize, teacher, student, skill)
@@ -326,6 +331,60 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
 
       true ->
         {:unlock, learn_text(recognize, :learn_msg), nil, [{:set_temp, once_temp, 1}]}
+    end
+  end
+
+  # ---- #990 丐帮阿大 gaibang/ada.c:108-149 recognize_apprentice ----
+  #  1) `family_name != "丐帮"` → 「滚开。」；
+  #  2) `master_id` 非 ma dayuan/hong qigong **且** `beggarlvl < 7` → 「你还不配。」；
+  #  3) 技能不在 {sword, guanri-jian, pichen-jian} → 「我只会两手剑法…」；
+  #  4) `skill == "sword"` 且等级 > 179 → 「够了，剩下的自己去练。」；
+  #  5) 首次（temp can_learn/ada 未置）→ 两句台词 + 置 temp，放行；
+  #  6) 已置 → 静默放行。
+  # LPC `query("family/beggarlvl")`：ex 存在 meta.family.beggarlvl（见
+  # SectMasterGrant.put_beggarlvl/2），与 env 版 student_beggarlvl/1 区分。
+  defp family_beggarlvl(character) do
+    case student_family(character) do
+      family when is_map(family) ->
+        case Map.get(family, :beggarlvl) || Map.get(family, "beggarlvl") do
+          lvl when is_integer(lvl) -> lvl
+          _ -> 0
+        end
+
+      _ ->
+        0
+    end
+  end
+
+  defp gaibang_ada_recognize(recognize, student, skill) do
+    sid = skill_id(skill)
+    allowed = Map.get(recognize, :allowed_skills) || []
+    require_family = Map.get(recognize, :require_family)
+    master_ids = Map.get(recognize, :require_master_ids) || []
+    min_beggarlvl = Map.get(recognize, :or_min_beggarlvl) || 7
+    once_temp = Map.get(recognize, :once_temp) || "can_learn/ada"
+    max_levels = Map.get(recognize, :max_skill_levels) || %{}
+    sword_cap = Map.get(max_levels, "sword")
+
+    cond do
+      is_binary(require_family) and student_family_name(student) != require_family ->
+        {:error, deny_text(recognize, :family_deny, "滚开。")}
+
+      not (student_master_id(student) in master_ids) and
+          family_beggarlvl(student) < min_beggarlvl ->
+        {:error, deny_text(recognize, :master_deny, "你还不配。")}
+
+      allowed != [] and sid not in allowed ->
+        {:error, deny_text(recognize, :wrong_skill_deny, "我只会两手剑法，不想学就滚吧。")}
+
+      sid == "sword" and is_integer(sword_cap) and skill_level(student, "sword") > sword_cap ->
+        {:error, deny_text(recognize, :maxed_deny, "够了，剩下的自己去练。")}
+
+      temp_value(student, once_temp) not in [nil, false, 0, ""] ->
+        nil
+
+      true ->
+        {:unlock, learn_text(recognize, :first_meet_say), nil, [{:set_temp, once_temp, 1}]}
     end
   end
 

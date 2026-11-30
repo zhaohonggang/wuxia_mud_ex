@@ -1831,6 +1831,8 @@ defmodule Kantele.World.Loader do
       # 的**首授门**（成功时写 can_learn 标记并回显台词）。用 profile 选实现，
       # 未配置 profile 的师父（石清/空见/无名/枯荣/顾炎武）走原路径，零变化。
       profile: class_value(Map.get(recognize, :profile)),
+      # #990 丐帮阿大：师父白名单与 beggarlvl 构成 OR 门（`master_id != A && != B && lvl < 7`）。
+      or_min_beggarlvl: int_value(Map.get(recognize, :or_min_beggarlvl)),
       max_shen: int_value(Map.get(recognize, :max_shen)),
       max_weiwang: int_value(Map.get(recognize, :max_weiwang)),
       weiwang_deny: Map.get(recognize, :weiwang_deny),

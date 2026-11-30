@@ -17389,6 +17389,22 @@ teach = {
         gongxian = 0
       }
     }
+    # LPC ada.c:108-149 recognize_apprentice（GAP #990）：门派 → 师父/袋数 OR 门 →
+    # 三剑法白名单 → 基本剑法 179 上限 → 首次两句台词 + temp can_learn/ada。
+    recognize = {
+      profile = "gaibang_ada"
+      require_family = "丐帮"
+      require_master_ids = ["ma dayuan", "hong qigong"]
+      or_min_beggarlvl = 7
+      allowed_skills = ["sword", "guanri-jian", "pichen-jian"]
+      max_skill_levels = { sword = 179 }
+      once_temp = "can_learn/ada"
+      family_deny = "滚开。"
+      master_deny = "你还不配。"
+      wrong_skill_deny = "我只会两手剑法，不想学就滚吧。"
+      maxed_deny = "够了，剩下的自己去练。"
+      first_meet_say = "也罢，也罢。{nl}这辟尘和观日两套剑法乃我生平绝学，就传给你好了。"
+    }
   }
 
   skills = [
