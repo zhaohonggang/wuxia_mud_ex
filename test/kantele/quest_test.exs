@@ -247,6 +247,14 @@ defmodule Kantele.QuestTest do
       assert Quest.quest_count(Quest.reset_quest_count(s)) == 0
     end
 
+    test "quest_count 超过 1000 回卷到 0（LPC questd.c）" do
+      state = %{Quest.new() | quest_count: 1000}
+
+      assert Quest.quest_count(Quest.bump_quest_count(state)) == 0
+      assert Quest.quest_count(Quest.bump_quest_count(state, 5)) == 0
+      assert Quest.quest_count(Quest.bump_quest_count(%{state | quest_count: 998}, 2)) == 1000
+    end
+
     test "milestone 命中阶梯返回 tier，其余 :none" do
       assert Quest.milestone(29) == :none
       assert Quest.milestone(30) == {:ok, 30}

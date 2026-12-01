@@ -20,7 +20,9 @@ defmodule Kantele.Character.QuestEvent do
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Records
   alias Kantele.Quest
+  alias Kantele.Quest.MilestoneGifts
   alias Kantele.Quest.Reward
+  alias Kantele.World.Item
 
   def turnin_request(conn, %{data: data}) do
     character = conn.character
@@ -118,17 +120,26 @@ defmodule Kantele.Character.QuestEvent do
     case Quest.get_todo(state, quest_id) do
       %{meta: meta} when is_map(meta) ->
         type = Map.get(meta, :type)
+
         cond do
           type in ["search", "explore", "supply", "deliver"] ->
             case Map.get(meta, :start_room) || Map.get(meta, :target_room) do
-              nil -> true
+              nil ->
+                true
+
               room when is_binary(room) and room != "" ->
                 character_in_room?(character, room)
-              _ -> true
+
+              _ ->
+                true
             end
-          true -> true
+
+          true ->
+            true
         end
-      _ -> true
+
+      _ ->
+        true
     end
   end
 
@@ -136,6 +147,7 @@ defmodule Kantele.Character.QuestEvent do
     case Kantele.World.Room.snapshot(target_room) do
       %{private: %{characters: characters}} when is_list(characters) ->
         Enum.any?(characters, fn c -> Map.get(c, :id) == character.id end)
+
       _ ->
         false
     end
@@ -228,34 +240,49 @@ defmodule Kantele.Character.QuestEvent do
     state0 = PlayerMeta.quests(character.meta)
 
     # 奖励按件比例缩放：部分交付按 delivered/total 比例发放
-    turn_rewards = scale_rewards_by_count(Map.get(data, :rewards) || %{}, delivered_count, total_count)
+    turn_rewards =
+      scale_rewards_by_count(Map.get(data, :rewards) || %{}, delivered_count, total_count)
+
     rewards = Reward.final(state0, quest_id, turn_rewards)
-    milestone = Quest.milestone(Quest.quest_count(state0) + 1)
-    stats = character.meta.stats
+    stats_before = character.meta.stats
+
+    # LPC questd.c：special_bonus 在 exp/gongxian 入账之前判定，故先留快照。
+    exp_before = stats_before.combat_exp || 0
+    gongxian_before = stats_before.gongxian || 0
 
     stats = %{
-      stats
-      | combat_exp: stats.combat_exp + (Map.get(rewards, :exp) || 0),
-        potential: stats.potential + (Map.get(rewards, :potential) || 0),
-        score: stats.score + (Map.get(rewards, :score) || 0),
-        weiwang: stats.weiwang + (Map.get(rewards, :weiwang) || 0),
-        gongxian: stats.gongxian + (Map.get(rewards, :gongxian) || 0)
+      stats_before
+      | combat_exp: stats_before.combat_exp + (Map.get(rewards, :exp) || 0),
+        potential: stats_before.potential + (Map.get(rewards, :potential) || 0),
+        score: stats_before.score + (Map.get(rewards, :score) || 0),
+        weiwang: stats_before.weiwang + (Map.get(rewards, :weiwang) || 0),
+        gongxian: stats_before.gongxian + (Map.get(rewards, :gongxian) || 0)
     }
 
     coins = (character.meta.coins || 0) + (Map.get(rewards, :coins) || 0)
 
     # 记录任务进度：标记已解、连续计数 +1 并从在办移除（quest id 见 data[:quest]）
     {quest_state, quest_id} = update_quests(character.meta, data)
+    new_count = Quest.quest_count(quest_state)
+    milestone = Quest.milestone(new_count)
+
+    # 里程碑物品奖励（LPC special_bonus）：只生成 offer，领取仍走 answer Y|N。
+    offer = MilestoneGifts.offer(new_count, exp_before, gift_opts(data))
+
+    meta = %{
+      character.meta
+      | stats: stats,
+        coins: coins,
+        quests: quest_state
+    }
+
+    {gift_text, meta} =
+      apply_milestone_gift(meta, offer, gongxian_before, Map.get(data, :vendor_name))
 
     character =
       character
       |> Map.put(:inventory, inventory_rest)
-      |> Map.put(:meta, %{
-        character.meta
-        | stats: stats,
-          coins: coins,
-          quests: quest_state
-      })
+      |> Map.put(:meta, meta)
 
     Records.save(character)
 
@@ -263,8 +290,51 @@ defmodule Kantele.Character.QuestEvent do
 
     conn
     |> put_character(character)
-    |> render(CommandView, "text", %{text: quest_text(data, rewards, quest_id, milestone)})
+    |> render(CommandView, "text", %{
+      text: quest_text(data, rewards, quest_id, milestone, gift_text)
+    })
     |> prompt(CommandView, "prompt", %{})
+  end
+
+  # 测试可注入随机数；生产路径不传这两个键，沿用 :rand / Enum.random。
+  defp gift_opts(data) do
+    []
+    |> put_if_present(:roll_200, Map.get(data, :milestone_roll_200))
+    |> put_if_present(:picker, Map.get(data, :milestone_pick))
+  end
+
+  defp put_if_present(opts, _key, nil), do: opts
+  defp put_if_present(opts, key, value), do: Keyword.put(opts, key, value)
+
+  defp apply_milestone_gift(meta, nil, _gongxian, _npc_name), do: {"", meta}
+
+  defp apply_milestone_gift(meta, %{obj: obj, gongxian: cost}, current_gongxian, npc_name0) do
+    npc_name = if is_binary(npc_name0) and npc_name0 != "", do: npc_name0, else: "任务发布人"
+
+    if current_gongxian >= cost do
+      item = Item.fetch(obj)
+
+      # 测试环境可能未把 UCL 灌进 Items 缓存（fetch 返回占位物品，meta 为空），
+      # 不能硬取 item.meta.unit，否则一次任务完成就把玩家进程带崩。
+      unit = Map.get(item.meta, :unit) || "件"
+
+      meta =
+        PlayerMeta.put_temp(meta, :quest_gift, %{
+          npc: npc_name,
+          obj: obj,
+          gongxian: cost
+        })
+
+      text =
+        "\n#{npc_name}对你微笑道：我这里有一#{unit}#{item.name}，如果你用得着就拿去吧。\n" <>
+          "\n获得#{item.name}需要消耗你#{cost}点门派贡献，你是否愿意(answer Y|N)接受？\n\n"
+
+      {text, meta}
+    else
+      text = "\n#{npc_name}看着你，欲言又止：正好我这里有一件……嗯，还是算了，想来你也用不上。\n"
+
+      {text, meta}
+    end
   end
 
   # 任务进度更新（CORE_USER_QUEST）：有 quest id 则 set_solved + 连续计数 +1 + del_todo
@@ -286,7 +356,7 @@ defmodule Kantele.Character.QuestEvent do
     end
   end
 
-  defp quest_text(data, rewards, _quest_id, milestone) do
+  defp quest_text(data, rewards, _quest_id, milestone, gift_text) do
     milestone_line =
       case milestone do
         {:ok, tier} -> "\n（连续完成 #{tier} 次，气息鼓荡——有额外的江湖名望！）\n"
@@ -295,12 +365,9 @@ defmodule Kantele.Character.QuestEvent do
 
     [
       "你把东西交给了#{Map.get(data, :vendor_name)}。\n",
-      "任务完成！（实战经验+#{Map.get(rewards, :exp) || 0} 潜能+#{Map.get(rewards, :potential) || 0} 阅历+#{
-        Map.get(rewards, :score) || 0
-      } 威望+#{Map.get(rewards, :weiwang) || 0} 门派贡献+#{Map.get(rewards, :gongxian) || 0} 铜钱+#{
-        Map.get(rewards, :coins) || 0
-      }）\n",
-      milestone_line
+      "任务完成！（实战经验+#{Map.get(rewards, :exp) || 0} 潜能+#{Map.get(rewards, :potential) || 0} 阅历+#{Map.get(rewards, :score) || 0} 威望+#{Map.get(rewards, :weiwang) || 0} 门派贡献+#{Map.get(rewards, :gongxian) || 0} 铜钱+#{Map.get(rewards, :coins) || 0}）\n",
+      milestone_line,
+      gift_text
     ]
     |> IO.iodata_to_binary()
   end
@@ -333,11 +400,13 @@ defmodule Kantele.Character.QuestEvent do
     cond do
       delivered >= total or total <= 0 ->
         rewards
+
       true ->
         factor = delivered / total
+
         Map.new(rewards, fn {k, v} ->
           scaled = round(v * factor)
-          {k, (if v > 0 and scaled == 0, do: 1, else: scaled)}
+          {k, if(v > 0 and scaled == 0, do: 1, else: scaled)}
         end)
     end
   end

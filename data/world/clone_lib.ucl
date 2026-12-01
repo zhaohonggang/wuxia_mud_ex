@@ -63918,3 +63918,816 @@ chats = [
         }
       }
     }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/binghuozhu
+    items "binghuozhu" {
+      name = "冰火珠"
+      aliases = ["binghuo zhu", "binghuo", "zhu"]
+      description = "拳头大小的圆形宝珠，捧在手心只觉忽冷忽热。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 9000
+        weight = 300
+        unit = "颗"
+      }
+      # LPC source: /clone/fam/etc/binghuozhu
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/bipo
+    items "bipo" {
+      name = "碧魄冰晶"
+      aliases = ["bipo bingjing", "bipo", "bingjing"]
+      description = "晶莹剔透的寒晶，寒气刺骨，乃天界极品。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 12000
+        weight = 300
+        unit = "块"
+      }
+      # LPC source: /clone/fam/etc/bipo
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/huanshi
+    items "huanshi" {
+      name = "幻石"
+      aliases = ["huan shi", "huan", "shi"]
+      description = "一块神奇的幻石，散射出七彩光芒。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 8000
+        weight = 300
+        unit = "块"
+      }
+      # LPC source: /clone/fam/etc/huanshi
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/leishenzhu
+    items "leishenzhu" {
+      name = "雷神珠"
+      aliases = ["leishen zhu", "leishen", "zhu"]
+      description = "一颗圆形的神珠，透射出绚目的光芒。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 9000
+        weight = 300
+        unit = "颗"
+      }
+      # LPC source: /clone/fam/etc/leishenzhu
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/lv5c
+    items "lv5c" {
+      name = "天罡碳"
+      aliases = ["tiangang tan", "tiangang", "tan"]
+      description = "埋藏于极地中心的乌炭，可炼化世间万物。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 15000
+        weight = 300
+        unit = "块"
+      }
+      # LPC source: /clone/fam/etc/lv5c
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/lv5e
+    items "lv5e" {
+      name = "通天草"
+      aliases = ["tongtian cao", "tongtian", "cao"]
+      description = "一株生长于极高山崖上的通体莹绿的小草。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 15000
+        weight = 1000
+        unit = "株"
+      }
+      # LPC source: /clone/fam/etc/lv5e
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/lv7a
+    items "lv7a" {
+      name = "五彩玲珑珠"
+      aliases = ["wucai zhu", "wucai", "zhu"]
+      description = "绝世罕见的宝珠，周身缭绕着五色彩芒。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 50000
+        weight = 300
+        unit = "颗"
+      }
+      # LPC source: /clone/fam/etc/lv7a
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/lv7b
+    items "lv7b" {
+      name = "息壤"
+      aliases = ["xi rang", "xi", "rang"]
+      description = "传说上古时期大禹治水曾使用的奇异土壤。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 50000
+        weight = 300
+        unit = "盘"
+      }
+      # LPC source: /clone/fam/etc/lv7b
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/lv7c
+    items "lv7c" {
+      name = "青龙牙"
+      aliases = ["qinglong ya", "qinglong", "ya"]
+      description = "通体深蓝的的象牙状物体，传说是龙的牙齿。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 50000
+        weight = 300
+        unit = "根"
+      }
+      # LPC source: /clone/fam/etc/lv7c
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/etc/lv7d
+    items "lv7d" {
+      name = "如意通天镢"
+      aliases = ["ruyi jue", "ruyi", "jue"]
+      description = "纯白无暇的宝玉，传说只有在天界才会出现。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 50000
+        weight = 300
+        unit = "块"
+      }
+      # LPC source: /clone/fam/etc/lv7d
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/con1
+    items "con1" {
+      name = "壮骨粉"
+      aliases = ["zhuanggu fen", "zhuanggu", "fen"]
+      description = "这是一包灰黑色的药粉，据说吃了可以增强根骨。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 10000
+        weight = 50
+        unit = "包"
+      }
+      # LPC only_do_effect = 1
+      # LPC gift_type = "con"
+      # LPC gift_name = "先天根骨"
+      # LPC gift_point = 50
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/con2
+    items "con2" {
+      name = "玄武铸骨丹"
+      aliases = ["xuanwu dan", "xuanwu", "dan"]
+      description = "这是一颗坚硬无比黑色丹药，据说吃了可以增强根骨。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 50000
+        weight = 50
+        unit = "颗"
+      }
+      # LPC only_do_effect = 1
+      # LPC gift_type = "con"
+      # LPC gift_name = "先天根骨"
+      # LPC gift_point = 70
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/dex1
+    items "dex1" {
+      name = "福寿膏"
+      aliases = ["fushou gao", "fushou", "gao"]
+      description = "这是一块制作精致的糕点，据说吃了可以增强身法。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 10000
+        weight = 50
+        unit = "块"
+      }
+      # LPC only_do_effect = 1
+      # LPC gift_type = "dex"
+      # LPC gift_name = "先天身法"
+      # LPC gift_point = 50
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/dex2
+    items "dex2" {
+      name = "朱雀玲珑丹"
+      aliases = ["zhuque dan", "zhuque", "dan"]
+      description = "这是一颗有着血色光泽的药丸，据说吃后可增强身法。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 50000
+        weight = 50
+        unit = "颗"
+      }
+      # LPC only_do_effect = 1
+      # LPC gift_type = "dex"
+      # LPC gift_name = "先天身法"
+      # LPC gift_point = 70
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/int1
+    items "int1" {
+      name = "增慧丹"
+      aliases = ["zenghui dan", "zenghui", "dan"]
+      description = "这是一颗通体金黄的药丸，据说吃了可以增强悟性。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 10000
+        weight = 50
+        unit = "颗"
+      }
+      # LPC only_do_effect = 1
+      # LPC gift_type = "int"
+      # LPC gift_name = "先天悟性"
+      # LPC gift_point = 50
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/int2
+    items "int2" {
+      name = "青龙炼睿丹"
+      aliases = ["qinglong dan", "qinglong", "dan"]
+      description = "这是一颗葱绿剔透的药丸，据说吃了可以增强悟性。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 50000
+        weight = 50
+        unit = "颗"
+      }
+      # LPC only_do_effect = 1
+      # LPC gift_type = "int"
+      # LPC gift_name = "先天悟性"
+      # LPC gift_point = 70
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/str1
+    items "str1" {
+      name = "神力丸"
+      aliases = ["shenli wan", "shenli", "wan"]
+      description = "这是一颗通体浑圆的药丸，据说吃了可以增强膂力。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 10000
+        weight = 50
+        unit = "颗"
+      }
+      # LPC only_do_effect = 1
+      # LPC gift_type = "str"
+      # LPC gift_name = "先天膂力"
+      # LPC gift_point = 50
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/str2
+    items "str2" {
+      name = "白虎赐元丹"
+      aliases = ["baihu dan", "baihu", "dan"]
+      description = "这是一颗纯白无暇的药丸，据说吃了可以增强膂力。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 50000
+        weight = 50
+        unit = "颗"
+      }
+      # LPC only_do_effect = 1
+      # LPC gift_type = "str"
+      # LPC gift_name = "先天膂力"
+      # LPC gift_point = 70
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/baxian
+    items "baxian" {
+      name = "八仙石"
+      aliases = ["baxian shi", "baxian", "shi"]
+      description = "这是一块晶莹剔透的玉石，光华亮泽，触手冰凉。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 10000
+        weight = 1000
+        unit = "块"
+      }
+      # LPC source: /clone/fam/item/baxian
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/handan
+    items "handan" {
+      name = "邯郸石"
+      aliases = ["handan shi", "handan", "shi"]
+      description = "这是一块通体乌黑的石头，触手处清凉光滑。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 8000
+        weight = 1000
+        unit = "块"
+      }
+      # LPC source: /clone/fam/item/handan
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/jiulei
+    items "jiulei" {
+      name = "九雷玄音纱"
+      aliases = ["xuanyin sha", "xuanyin", "sha"]
+      description = "薄如蝉翼的纱绸，虽然轻若鸿毛，却是坚韧似铁。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 9000
+        weight = 10
+        unit = "张"
+      }
+      # LPC source: /clone/fam/item/jiulei
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/kunlun
+    items "kunlun" {
+      name = "昆仑石"
+      aliases = ["kunlun shi", "kunlun", "shi"]
+      description = "这是一块通体乌黑的石头，石面沁出着丝丝寒意。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 10000
+        weight = 1000
+        unit = "块"
+      }
+      # LPC source: /clone/fam/item/kunlun
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/leihuo
+    items "leihuo" {
+      name = "雷火寒晶"
+      aliases = ["leihuo hanjing", "leihuo", "hanjing", "jing"]
+      description = "集天地之灵气而聚成的晶体，可铸一切神兵利器。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 10000
+        weight = 4500
+        unit = "块"
+      }
+      # LPC source: /clone/fam/item/leihuo
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/taijin
+    items "taijin" {
+      name = "钛金竹"
+      aliases = ["taijin zhu", "taijin", "zhu"]
+      description = "千年一遇的奇竹，吸取了天魂地魄之精，坚如玄铁。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 8000
+        weight = 500
+        unit = "根"
+      }
+      # LPC source: /clone/fam/item/taijin
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/wujin
+    items "wujin" {
+      name = "乌金矿"
+      aliases = ["wujin kuang", "wujin", "kuang"]
+      description = "这是一块极为罕见的乌金矿石，坚如玄铁，珍贵无比。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 8000
+        weight = 1800
+        unit = "块"
+      }
+      # LPC source: /clone/fam/item/wujin
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/yinzhu
+    items "yinzhu" {
+      name = "银蛛丝"
+      aliases = ["yinzhu si", "yinzhu", "si"]
+      description = "大雪山银蛛所产的丝，强韧坚固，极为珍贵。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 10000
+        weight = 800
+        unit = "卷"
+      }
+      # LPC source: /clone/fam/item/yinzhu
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/zhenlong
+    items "zhenlong" {
+      name = "镇龙石"
+      aliases = ["zhenlong shi", "zhenlong", "shi"]
+      description = "传说此石乃是历代皇朝用于镇住龙脉所用，大非寻常。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 9000
+        weight = 8000
+        unit = "块"
+      }
+      # LPC source: /clone/fam/item/zhenlong
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/zijin
+    items "zijin" {
+      name = "紫金矿"
+      aliases = ["zijin kuang", "zijin", "kuang"]
+      description = "这是一块极为罕见的紫金矿石，坚如玄铁，价值连城。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 8000
+        weight = 1800
+        unit = "块"
+      }
+      # LPC source: /clone/fam/item/zijin
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/blade1
+    items "skpaper_blade1" {
+      name = "刀典残篇"
+      aliases = ["daodian canpian", "daodian", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本刀法" skill_type = "blade" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/claw1
+    items "skpaper_claw1" {
+      name = "爪法残篇"
+      aliases = ["zhuafa canpian", "zhuafa", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本爪法" skill_type = "claw" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/club1
+    items "skpaper_club1" {
+      name = "棍笈残篇"
+      aliases = ["gunji canpian", "gunji", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本棍法" skill_type = "club" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/cuff1
+    items "skpaper_cuff1" {
+      name = "拳法残篇"
+      aliases = ["quanfa canpian", "quanfa", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本拳法" skill_type = "cuff" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/dagger1
+    items "skpaper_dagger1" {
+      name = "短兵器法残篇"
+      aliases = ["duanbing canpian", "duanbing", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本短兵器" skill_type = "dagger" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/finger1
+    items "skpaper_finger1" {
+      name = "指法残篇"
+      aliases = ["zhifa canpian", "zhifa", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本指法" skill_type = "finger" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/hammer1
+    items "skpaper_hammer1" {
+      name = "锤谱残篇"
+      aliases = ["chuipu canpian", "chuipu", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本锤法" skill_type = "hammer" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/hand1
+    items "skpaper_hand1" {
+      name = "手法残篇"
+      aliases = ["shoufa canpian", "shoufa", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本手法" skill_type = "hand" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/parry1
+    items "skpaper_parry1" {
+      name = "招架技法残篇"
+      aliases = ["zhaojia canpian", "zhaojia", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本招架" skill_type = "parry" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/staff1
+    items "skpaper_staff1" {
+      name = "杖谱残篇"
+      aliases = ["zhangpu canpian", "zhangpu", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本杖法" skill_type = "staff" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/strike1
+    items "skpaper_strike1" {
+      name = "掌法残篇"
+      aliases = ["zhangfa canpian", "zhangfa", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本掌法" skill_type = "strike" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/sword1
+    items "skpaper_sword1" {
+      name = "剑典残篇"
+      aliases = ["jiandian canpian", "jiandian", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本剑法" skill_type = "sword" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/throwing1
+    items "skpaper_throwing1" {
+      name = "暗器器法残篇"
+      aliases = ["anqi canpian", "anqi", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本暗器" skill_type = "throwing" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/unarmed1
+    items "skpaper_unarmed1" {
+      name = "拳脚残篇"
+      aliases = ["quanjiao canpian", "quanjiao", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本拳脚" skill_type = "unarmed" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }
+
+# Quest milestone gift (questd.c special_bonus): LPC /clone/fam/skpaper/whip1
+    items "skpaper_whip1" {
+      name = "鞭诀残篇"
+      aliases = ["bianjue canpian", "bianjue", "canpian"]
+      description = "这是一张残缺不全的书页。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 30
+        unit = "张"
+        material = "paper"
+        no_sell = "什么世道，就一张破纸头也拿来卖钱？"
+      }
+      # LPC skill_name = "基本鞭法" skill_type = "whip" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
+    }

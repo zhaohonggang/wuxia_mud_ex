@@ -69,9 +69,6 @@
 - 报告 `docs/掉落与书籍缺口审计.zh-CN.md`；回归清单第 151 批。
 
 ### 遗留 Task
-- **#1414** questd 里程碑物品池 `ob1~ob5` 未移植：ex 的 `Quest.Reward.milestone_bonus/1`
-  只给 exp/potential/score/gongxian 数值，LPC 在 10/30/50/100/200 个任务时发**物品**
-  （50 个那档含 `clone/gift/{cdiamond,cagate,ccrystal,cjade}`）。
 - **#1415** 20 本秘籍的 LPC 放置位置未移植（item 定义已补）。放置点：yanziwu 幻室 `jia` 动作
   （duoluoyezhi/tianzhuzhi/xiuluozhi 三选一）、emei ssyb、jinshe smallbox、huanghe wudong、
   xiakedao sun、luoyang tianlong/lang、gumu houting、xuedao sroad8、shenfeng skeleton1/2、
@@ -87,6 +84,16 @@
 - **#1413** 复核更正：`kungfu/class/misc/{beihai,donghai,nanhai,niutou}.c` 在 LPC **无任何引用**，
   death 区真牛头 `d/death/npc/niutou.c` 无 `die()` → ex 不需要补 NPC/loot；四颗宝石实为
   questd `ob3_list` 奖励，已在 clone_lib 补 4 个 gift 物品（head 护具 per=3）。
+
+### 已完成（Task #1414，2026-12-01）
+- LPC `special_bonus/3` 物品池**不止 ob1~ob5，实际 ob1~ob17**（高池累积）。`clone_lib.ucl` +43 物品定义；
+  `scripts/add_milestone_gift_items.py` 幂等生成（技能残页用 `skpaper_*`，LPC 技能字段保留注释）。
+- `lib/kantele/quest/milestone_gifts.ex`：`offer/3` 复刻 30/50/100/…/1000 档位、500–900 exp 回退、
+  1000 档 exp 累积池、≥100 次 `random(200)==1`；重复条目权重保留；测试可注入 `roll_200`/`picker`。
+- `quest_event.ex::complete/6`：奖励入账**前**快照 exp/gongxian，生成 `temp[:quest_gift]` offer；
+  领取复用 `answer Y|N`，门贡不足按 LPC 文案拒绝且不生成 offer。`quest.ex::bump_quest_count/2`
+  补 `>1000 → 0` 回卷（LPC 同款）。
+- 新增测试 8+3 例 + quest_test 回卷例；定向 66 例 0 失败；回归清单第 153 批。
 
 ### 易错项（勿“修正”）
 `miaojia1→suqin-beijian`、`miaojia2→sword`、`qunxing_tu→array`、`zhanyi→finger` 均为 LPC 原意。

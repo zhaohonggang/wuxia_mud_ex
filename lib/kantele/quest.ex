@@ -40,6 +40,7 @@ defmodule Kantele.Quest do
   """
 
   @quest_size 20
+  @max_quest_count 1000
 
   # 里程碑阶梯（LPC questd.c special_bonus 分档 30/50/100/…/1000，可按玩法调整）
   @milestones [30, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
@@ -295,9 +296,15 @@ defmodule Kantele.Quest do
     end
   end
 
-  @doc "连续完成计数 +1（成功结算后调用）"
+  @doc """
+  连续完成计数 +1（成功结算后调用）。
+
+  LPC `questd.c::complete_quest/3` 在 `quest_count > 1000` 时把连续计数清零，
+  下一轮重新从 1 开始；这里同步该回卷语义，防止里程碑奖励在 1001 次后永久失效。
+  """
   def bump_quest_count(state, step \\ 1) when is_integer(step) and step > 0 do
-    %{state | quest_count: Map.get(state, :quest_count, 0) + step}
+    count = Map.get(state, :quest_count, 0) + step
+    %{state | quest_count: if(count > @max_quest_count, do: 0, else: count)}
   end
 
   @doc "清零连续完成计数（超时/放弃/失败时调用）"
@@ -406,7 +413,16 @@ defmodule Kantele.Quest do
   end
 
   defp task_meta(spec) do
-    Map.take(spec, [:type, :level, :master_name, :master_id, :place, :target_room, :start_room, :count])
+    Map.take(spec, [
+      :type,
+      :level,
+      :master_name,
+      :master_id,
+      :place,
+      :target_room,
+      :start_room,
+      :count
+    ])
   end
 
   defp normalize_task(task) when is_map(task) do
