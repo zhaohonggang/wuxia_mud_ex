@@ -839,6 +839,9 @@ defmodule Kantele.Character.CombatEvent do
       |> Map.put(:coins, coin_reward())
       |> Map.put(:gongxian, 1)
       |> Map.put(:drops, Map.get(character.meta, :loot) || [])
+      # Task #1411 条件掉落（四神兽药引）：LPC `wang_get/*` 门控 + 掉后删标记。
+      # 门控要在**杀手侧**判定（任务进度在杀手身上），故整段 cfg 随 reward 传过去。
+      |> Map.put(:death_items, death_items_cfg(character))
       # 击杀计数字段：供 enemy_died/2 累加 PKS/MKS/WPK 到杀手 meta.combat.temp
       |> Map.put(:can_speak, is_binary(victim_id) && String.starts_with?(victim_id, "player:"))
       |> Map.put(:shen, victim_shen)
@@ -1011,6 +1014,84 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   defp maybe_npc_custom_death(_character, _killer), do: :ok
+
+  # Task #1411：把 `death = { items, quest, once }` 摘出来随 reward 传给杀手进程。
+  # 没有 items 配置时返回 nil（普通 NPC 零开销）。
+  defp death_items_cfg(%{meta: %{death: cfg}}) when is_map(cfg) do
+    case Map.get(cfg, :items) do
+      [_ | _] = items -> %{items: items, quest: Map.get(cfg, :quest), once: Map.get(cfg, :once, false)}
+      _ -> nil
+    end
+  end
+
+  defp death_items_cfg(_), do: nil
+
+  # Task #1411 条件掉落：LPC 四神兽 `die()` 的 `wang_get/*` 门控 + 掉后删标记。
+  #
+  #   if (objectp(me = query_last_damage_from()) &&
+  #       me->query("wang_get/虎骨") && me->query("wang_get/虎皮") && userp(me))
+  #   { gu->move(me); pi->move(me);
+  #     me->delete("wang_get/虎骨", 1); me->delete("wang_get/虎皮", 1); … }
+  #
+  # ex 用「任务在办」表达 wang_get/* 已置位（阎罗 do_accept → Quest.set_todo），
+  # 用 meta.temp 的 :death_item_marks 表达「已掉过」（对应 delete 标记）。
+  defp apply_death_items(%{meta: %PlayerMeta{} = meta} = character, reward) do
+    case Map.get(reward, :death_items) do
+      %{items: items} = cfg when is_list(items) and items != [] ->
+        quests = PlayerMeta.quests(meta)
+        once = Map.get(cfg, :once, false)
+
+        quest_ok? =
+          case Map.get(cfg, :quest) do
+            file when is_binary(file) -> not is_nil(Quest.get_todo(quests, file))
+            _ -> true
+          end
+
+        if quest_ok? do
+          victim_id = Map.get(reward, :id) || "npc"
+          marks = Map.get(meta.temp || %{}, :death_item_marks) || []
+
+          {granted, marks} =
+            Enum.reduce(items, {[], marks}, fn item_id, {acc, mk} ->
+              mark = "#{victim_id}|#{item_id}"
+
+              if once and mark in mk do
+                {acc, mk}
+              else
+                {[item_id | acc], [mark | mk]}
+              end
+            end)
+
+          case Enum.reverse(granted) do
+            [] ->
+              character
+
+            list ->
+              instances =
+                Enum.map(list, fn item_id ->
+                  %Kalevala.World.Item.Instance{
+                    id: Kalevala.World.Item.Instance.generate_id(),
+                    item_id: item_id,
+                    created_at: DateTime.utc_now()
+                  }
+                end)
+
+              %{
+                character
+                | inventory: character.inventory ++ instances,
+                  meta: PlayerMeta.put_temp(meta, :death_item_marks, marks)
+              }
+          end
+        else
+          character
+        end
+
+      _ ->
+        character
+    end
+  end
+
+  defp apply_death_items(character, _reward), do: character
 
   # LPC open_exit()：`if (here->query("exits")) return;` 否则补回双向出口。
   defp open_death_exit(_character, nil), do: :ok
@@ -1435,6 +1516,10 @@ defmodule Kantele.Character.CombatEvent do
       end)
 
     character = %{character | inventory: character.inventory ++ drops}
+
+    # Task #1411：四神兽药引等「条件掉落」——按杀手侧任务进度门控，
+    # 对应 LPC `die()` 里 `me->query("wang_get/…")` 与掉后 `delete("wang_get/…")`。
+    character = apply_death_items(character, reward)
 
     # 击杀计数持久化：PKS/MKS/WPK 及正邪细分（对应 LPC combatd.c）。
     # 写入 combat.temp，由 Records.save/1 落盘，登录时 apply_to_character/2 恢复。

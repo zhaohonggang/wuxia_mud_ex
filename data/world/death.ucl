@@ -2500,6 +2500,14 @@ chats = [
   title = "神兽"
   age = 10000
 
+  # LPC d/death/npc/baihu.c die()：玩家持 wang_get/虎骨 + wang_get/虎皮
+  # （阎罗「锁阳丹」do_accept 置位）时，gu(虎骨)/pi(虎皮) 各掉一次并删标记。
+  death = {
+    items = ["death:hugu", "death:hupi"]
+    quest = "hell_quest/锁阳丹"
+    once = true
+  }
+
   combat = {
     attitude = "peaceful"
     combat_exp = 8000000
@@ -2897,6 +2905,14 @@ chats = [
   title = "神兽"
   age = 10000
 
+  # LPC d/death/npc/qinglong.c die()：持 wang_get/龙胆 + wang_get/龙筋 时
+  # 掉 jin(龙筋)/dan(龙胆) 各一次并删标记。
+  death = {
+    items = ["death:longjin", "death:longdan"]
+    quest = "hell_quest/锁阳丹"
+    once = true
+  }
+
   combat = {
     attitude = "peaceful"
     combat_exp = 10000000
@@ -3141,6 +3157,13 @@ chats = [
   title = "神兽"
   age = 10000
 
+  # LPC d/death/npc/xuanwu.c die()：持 wang_get/武甲 时掉 jiake(玄武甲壳) 一次并删标记。
+  death = {
+    items = ["death:jiake"]
+    quest = "hell_quest/锁阳丹"
+    once = true
+  }
+
   combat = {
     attitude = "peaceful"
     combat_exp = 8000000
@@ -3337,6 +3360,13 @@ chats = [
       description = "一只宽达丈许的浴火凤凰，乃四神兽之一的朱雀。 它全身羽毛血红似火，整个身体便如一团火焰。"
   title = "神兽"
   age = 10000
+
+  # LPC d/death/npc/zhuque.c die()：持 wang_get/朱羽 时掉 yumao(朱雀羽毛) 一次并删标记。
+  death = {
+    items = ["death:yumao"]
+    quest = "hell_quest/锁阳丹"
+    once = true
+  }
 
   combat = {
     attitude = "peaceful"

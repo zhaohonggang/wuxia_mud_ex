@@ -1475,6 +1475,11 @@ chats = [
       description = "一条银光闪闪的小蛇，产于西域，极为罕见。"
   age = 4
 
+  # LPC d/baituo/npc/lingshe.c die(): new obj/shedan → move(environment())
+  loot = [
+    { id = items.shedan.id }
+  ]
+
   combat = {
     attitude = "peaceful"
     combat_exp = 100000
@@ -1811,6 +1816,11 @@ chats = [
       aliases = ["snake", "she"]
       description = "一只有着三角形脑袋的蛇，尾巴沙沙做响。"
   age = 4
+
+  # LPC d/baituo/npc/snake.c die(): new __DIR__"obj/shedan" → move(environment())
+  loot = [
+    { id = items.shedan.id }
+  ]
 
   combat = {
     attitude = "peaceful"

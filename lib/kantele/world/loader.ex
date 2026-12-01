@@ -1624,6 +1624,16 @@ defmodule Kantele.World.Loader do
   #     open_exit = { self_dir, self_target, room, room_dir, room_target,
   #                   vision, room_vision }
   #   }
+  #
+  # 条件掉落（Task #1411，四神兽药引）：LPC `d/death/npc/{baihu,...}.c::die()`
+  #   if (me->query("wang_get/虎骨") && ... && userp(me))
+  #   { ob->move(me); me->delete("wang_get/虎骨", 1); }
+  #
+  #   death = {
+  #     items = ["death:hugu", "death:hupi"]  # 逐件进杀手背包（LPC move(me)）
+  #     quest = "hell_quest/锁阳丹"            # 仅在办时掉落（对应 wang_get/* 已置位）
+  #     once  = true                          # 同一任务周期内每件只掉一次（对应 delete 标记）
+  #   }
   defp parse_death(nil), do: nil
 
   defp parse_death(cfg) when is_map(cfg) do
@@ -1649,11 +1659,27 @@ defmodule Kantele.World.Loader do
       chance: numeric_or_nil(Map.get(cfg, :chance)) || 1,
       rumor: string_or_nil(Map.get(cfg, :rumor)),
       chat: string_or_nil(Map.get(cfg, :chat)),
-      open_exit: open_exit
+      open_exit: open_exit,
+      items: parse_death_items(Map.get(cfg, :items)),
+      quest: string_or_nil(Map.get(cfg, :quest)),
+      once: to_bool(Map.get(cfg, :once))
     }
   end
 
   defp parse_death(_), do: nil
+
+  # `items` 既接受 `["death:hugu"]` 也接受 `[{ id = "death:hugu" }]`（与 loot 同形）
+  defp parse_death_items(nil), do: []
+
+  defp parse_death_items(list) when is_list(list) do
+    Enum.flat_map(list, fn
+      %{id: id} when is_binary(id) -> [id]
+      id when is_binary(id) -> [id]
+      _ -> []
+    end)
+  end
+
+  defp parse_death_items(_), do: []
 
   # accept 转布尔：true/false（含字符串形式）之外一律按缺省放行（nil = 无规则）
   defp parse_engage_accept(true), do: true

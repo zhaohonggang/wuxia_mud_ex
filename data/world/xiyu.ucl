@@ -2015,6 +2015,11 @@ chats = [
       description = "一只黄褐色的小甲虫，尾巴上有黄蓝相 间的环纹。你的直觉告诉你它一定有毒。"
   age = 3
 
+  # LPC d/xiyu/npc/shachong.c die(): new __DIR__"shachongke" → move(environment())
+  loot = [
+    { id = items.shachongke.id }
+  ]
+
   combat = {
     attitude = "peaceful"
     combat_exp = 300

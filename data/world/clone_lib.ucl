@@ -723,6 +723,106 @@ zones "clone_lib" {
       }
     }
 
+# Source: C:/files/git/mud/clone/gift/cagate.c
+# Zone: clone_lib
+
+    items "cagate" {
+      name = "玛瑙残片"
+      aliases = ["chipped agate"]
+      description = "一片的玛瑙碎片，发出微弱的红光。"
+  verbs = [
+    "get",
+    "drop",
+    "wear",
+    "remove"
+  ]
+
+      meta = {
+        value = 20000
+        weight = 25
+        unit = "片"
+        armor_type = "head"
+        armor_prop = {
+          per = 3
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/gift/ccrystal.c
+# Zone: clone_lib
+
+    items "ccrystal" {
+      name = "水晶残片"
+      aliases = ["chipped crystal"]
+      description = "一片粉色的水晶碎片。"
+  verbs = [
+    "get",
+    "drop",
+    "wear",
+    "remove"
+  ]
+
+      meta = {
+        value = 20000
+        weight = 25
+        unit = "片"
+        armor_type = "head"
+        armor_prop = {
+          per = 3
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/gift/cdiamond.c
+# Zone: clone_lib
+
+    items "cdiamond" {
+      name = "钻石碎粒"
+      aliases = ["chipped diamond"]
+      description = "一粒精光闪闪的如米粒般大小的钻石碎粒。"
+  verbs = [
+    "get",
+    "drop",
+    "wear",
+    "remove"
+  ]
+
+      meta = {
+        value = 20000
+        weight = 25
+        unit = "粒"
+        armor_type = "head"
+        armor_prop = {
+          per = 3
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/gift/cjade.c
+# Zone: clone_lib
+
+    items "cjade" {
+      name = "翡翠残片"
+      aliases = ["chipped jade"]
+      description = "一片晶莹剔透粒的翡翠碎片。"
+  verbs = [
+    "get",
+    "drop",
+    "wear",
+    "remove"
+  ]
+
+      meta = {
+        value = 20000
+        weight = 25
+        unit = "片"
+        armor_type = "head"
+        armor_prop = {
+          per = 3
+        }
+      }
+    }
+
 # Source: C:/files/git/mud/clone/misc/cailiao.c
 # Zone: clone_lib
 
@@ -4433,6 +4533,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "blade"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4444,6 +4554,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "dagger"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4455,6 +4575,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "dodge"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4466,6 +4596,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "force"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4477,6 +4617,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "parry"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4488,6 +4638,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "staff"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4499,6 +4659,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "sword"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4510,6 +4680,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "throwing"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4521,6 +4701,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "unarmed"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4532,6 +4722,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "whip"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 49
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4543,6 +4743,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "count"
+          jing_cost = 25
+          difficulty = 20
+          max_skill = 69
+          min_skill = 40
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4554,6 +4763,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "count"
+          jing_cost = 40
+          difficulty = 30
+          max_skill = 149
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4565,6 +4783,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "blade"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4576,6 +4803,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "dagger"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4587,6 +4823,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "dodge"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4598,6 +4843,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "force"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4609,6 +4863,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "parry"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4620,6 +4883,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "staff"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4631,6 +4903,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "sword"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4642,6 +4923,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "throwing"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4653,6 +4943,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "unarmed"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4664,6 +4963,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "whip"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 19
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4675,6 +4983,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "blade"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 149
+          min_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4686,6 +5004,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "beiming-shengong"
+          exp_required = 0
+          jing_cost = 10
+          difficulty = 20
+          max_skill = 19
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4697,6 +5025,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "dodge"
+          exp_required = 0
+          jing_cost = 10
+          difficulty = 20
+          max_skill = 99
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4708,6 +5045,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "parry"
+          exp_required = 0
+          jing_cost = 10
+          difficulty = 20
+          max_skill = 99
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4719,6 +5065,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "force"
+          exp_required = 0
+          jing_cost = 10
+          difficulty = 20
+          max_skill = 99
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4730,6 +5085,23 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          # LPC clone/book/book-stone.c: `skills[random(sizeof(skills))]` 5 选 1
+          # （finger/claw/strike/cuff/hand），实例化时掷一次骰。
+          skills = [
+            { name = "指法" skill = "finger" },
+            { name = "爪法" skill = "claw" },
+            { name = "掌法" skill = "strike" },
+            { name = "擒拿" skill = "cuff" },
+            { name = "手法" skill = "hand" }
+          ]
+          exp_required = 0
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 49
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4741,6 +5113,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yixingbu"
+          exp_required = 10000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 60
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4752,6 +5134,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "taoism"
+          exp_required = 50000
+          jing_cost = 20
+          difficulty = 25
+          max_skill = 99
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4763,6 +5155,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "taoism"
+          exp_required = 150000
+          jing_cost = 20
+          difficulty = 35
+          max_skill = 179
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4774,6 +5176,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "douzhuan-xingyi"
+          exp_required = 100000
+          jing_cost = 50
+          difficulty = 40
+          max_skill = 179
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4796,6 +5208,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "poison"
+          exp_required = 50000
+          jing_cost = 20
+          difficulty = 25
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4807,6 +5229,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "blade"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4818,6 +5250,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "dagger"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4829,6 +5271,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "dodge"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4840,6 +5292,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "force"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4851,6 +5313,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "parry"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4862,6 +5334,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "staff"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4873,6 +5355,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "sword"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4884,6 +5376,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "throwing"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4895,6 +5397,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "unarmed"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4906,6 +5418,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "whip"
+          exp_required = 1000
+          jing_cost = 50
+          difficulty = 30
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4917,6 +5439,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "force"
+          exp_required = 0
+          jing_cost = 30
+          difficulty = 10
+          max_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4928,6 +5459,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "mathematics"
+          jing_cost = 180
+          difficulty = 38
+          max_skill = 300
+          min_skill = 150
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4939,6 +5479,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "hand"
+          exp_required = 100000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 179
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4950,6 +5500,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "hujia-daofa"
+          exp_required = 10000
+          jing_cost = 40
+          difficulty = 32
+          max_skill = 149
+          min_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4961,6 +5521,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "jinshe-jian"
+          exp_required = 1000
+          jing_cost = 55
+          difficulty = 38
+          max_skill = 119
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4972,6 +5542,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "jinshe-zhui"
+          exp_required = 100000
+          jing_cost = 40
+          difficulty = 35
+          max_skill = 119
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4983,6 +5562,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "jinshe-zhang"
+          exp_required = 100000
+          jing_cost = 50
+          difficulty = 35
+          max_skill = 119
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -4994,6 +5582,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "jinyan-gong"
+          exp_required = 10000
+          jing_cost = 25
+          difficulty = 18
+          max_skill = 60
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5005,6 +5603,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "jiuyang-shengong"
+          exp_required = 100000
+          jing_cost = 120
+          difficulty = 40
+          max_skill = 180
+          min_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5016,6 +5624,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "force"
+          exp_required = 100000
+          jing_cost = 40
+          difficulty = 30
+          max_skill = 199
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5027,6 +5645,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "jiuyin-baiguzhao"
+          exp_required = 10000
+          jing_cost = 30
+          difficulty = 20
+          max_skill = 99
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5038,6 +5666,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "force"
+          exp_required = 100000
+          jing_cost = 45
+          difficulty = 30
+          max_skill = 149
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5049,6 +5687,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "mathematics"
+          jing_cost = 100
+          difficulty = 30
+          max_skill = 149
+          min_skill = 80
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5071,6 +5718,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "literate"
+          jing_cost = 55
+          difficulty = 35
+          max_skill = 149
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5089,6 +5745,16 @@ zones "clone_lib" {
     wield = "{npc}“唰”的一声，从腰间抽出一片黑黝的铁牌握在手中。"
     unwield = "{npc}将圣火令插回腰间。"
   }
+      meta = {
+        book = {
+          skill = "shenghuo-ling"
+          exp_required = 1000000
+          jing_cost = 80
+          difficulty = 46
+          max_skill = 49
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5107,6 +5773,16 @@ zones "clone_lib" {
     wield = "{npc}“唰”的一声，从腰间抽出一片黑黝的铁牌握在手中。"
     unwield = "{npc}将圣火令插回腰间。"
   }
+      meta = {
+        book = {
+          skill = "shenghuo-ling"
+          exp_required = 1200000
+          jing_cost = 100
+          difficulty = 47
+          max_skill = 119
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5125,6 +5801,16 @@ zones "clone_lib" {
     wield = "{npc}“唰”的一声，从腰间抽出一片黑黝的铁牌握在手中。"
     unwield = "{npc}将圣火令插回腰间。"
   }
+      meta = {
+        book = {
+          skill = "shenghuo-ling"
+          exp_required = 1500000
+          jing_cost = 120
+          difficulty = 48
+          max_skill = 149
+          min_skill = 119
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5136,6 +5822,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "liuyang-zhang"
+          exp_required = 10000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 49
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5147,6 +5843,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "liuyang-zhang"
+          exp_required = 100000
+          jing_cost = 40
+          difficulty = 40
+          max_skill = 149
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5158,6 +5864,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "medical"
+          jing_cost = 15
+          difficulty = 20
+          max_skill = 29
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5169,6 +5884,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "medical"
+          jing_cost = 25
+          difficulty = 30
+          max_skill = 49
+          min_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5180,6 +5904,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "medical"
+          jing_cost = 45
+          difficulty = 40
+          max_skill = 79
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5191,6 +5924,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "medical"
+          jing_cost = 55
+          difficulty = 45
+          max_skill = 119
+          min_skill = 80
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5202,6 +5944,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "medical"
+          jing_cost = 60
+          difficulty = 50
+          max_skill = 149
+          min_skill = 120
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5213,6 +5964,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "medical"
+          jing_cost = 80
+          difficulty = 60
+          max_skill = 179
+          min_skill = 150
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5224,6 +5984,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "literate"
+          jing_cost = 100
+          difficulty = 50
+          max_skill = 299
+          min_skill = 200
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5235,6 +6004,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "lamaism"
+          exp_required = 0
+          jing_cost = 30
+          difficulty = 20
+          max_skill = 99
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5246,6 +6024,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "pixie-sword"
+          exp_required = 10000
+          difficulty = 30
+          max_skill = 100
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5257,6 +6044,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "qiankun-danuoyi"
+          exp_required = 1000000
+          jing_cost = 200
+          difficulty = 45
+          max_skill = 310
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5268,6 +6064,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "tianyu-qijian"
+          exp_required = 100000
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 150
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5279,6 +6085,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "tanqin-jifa"
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 150
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5290,6 +6105,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "unarmed"
+          exp_required = 100000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 179
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5301,6 +6126,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "array"
+          exp_required = 100
+          jing_cost = 10
+          difficulty = 20
+          max_skill = 120
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5312,6 +6146,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "shenzhaojing"
+          exp_required = 100000
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 200
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5323,6 +6166,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "shenlong-bashi"
+          exp_required = 10000
+          jing_cost = 20
+          difficulty = 40
+          max_skill = 60
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5334,6 +6187,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "shunv-jian"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 99
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5370,6 +6233,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "hammer"
+          exp_required = 200000
+          jing_cost = 40
+          difficulty = 40
+          max_skill = 180
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5381,6 +6254,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "sword"
+          exp_required = 200000
+          jing_cost = 40
+          difficulty = 40
+          max_skill = 119
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5392,6 +6275,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "staff"
+          exp_required = 10000
+          jing_cost = 50
+          difficulty = 22
+          max_skill = 139
+          min_skill = 80
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5403,6 +6296,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "strike"
+          exp_required = 100000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 179
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5414,6 +6317,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "sun-finger"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 99
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5425,6 +6338,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "sword"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5436,6 +6358,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "huashan-jian"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 20
+          max_skill = 99
+          min_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5458,6 +6390,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "feixing-shu"
+          exp_required = 1000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 99
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5469,6 +6411,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "tianmo-jue"
+          exp_required = 10000
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 999
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5480,6 +6432,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "chuixiao-jifa"
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 149
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5491,6 +6452,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "xuanfeng-leg"
+          exp_required = 1000
+          jing_cost = 40
+          difficulty = 20
+          max_skill = 99
+          min_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/lonely/book/hetu.c（GAP #908 桃花岛书籍授予链）
@@ -5564,6 +6535,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "xue-dao"
+          exp_required = 100000
+          jing_cost = 50
+          difficulty = 32
+          max_skill = 180
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5575,6 +6556,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "xuehai-mogong"
+          exp_required = 50000
+          jing_cost = 45
+          difficulty = 30
+          max_skill = 150
+          min_skill = 40
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5586,6 +6577,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "xixing-dafa"
+          exp_required = 100000
+          jing_cost = 70
+          difficulty = 45
+          max_skill = 200
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5597,6 +6597,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yaowang-miaoshu"
+          jing_cost = 60
+          difficulty = 40
+          max_skill = 200
+          min_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5608,6 +6617,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "qimen-wuxing"
+          jing_cost = 25
+          difficulty = 22
+          max_skill = 25
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5619,6 +6637,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "qimen-wuxing"
+          jing_cost = 30
+          difficulty = 25
+          max_skill = 50
+          min_skill = 25
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5630,6 +6657,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "qimen-wuxing"
+          jing_cost = 40
+          difficulty = 30
+          max_skill = 75
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5641,6 +6677,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "qimen-wuxing"
+          jing_cost = 50
+          difficulty = 35
+          max_skill = 100
+          min_skill = 75
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5663,6 +6708,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunlong-bian"
+          exp_required = 10000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 179
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5674,6 +6729,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunlong-jian"
+          exp_required = 10000
+          jing_cost = 20
+          difficulty = 25
+          max_skill = 179
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5685,6 +6750,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunlong-jian"
+          exp_required = 10000
+          jing_cost = 20
+          difficulty = 30
+          max_skill = 99
+          min_skill = 20
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5696,6 +6771,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunlong-xinfa"
+          exp_required = 0
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 99
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5707,6 +6791,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunlong-xinfa"
+          exp_required = 0
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 49
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5718,6 +6811,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunlong-xinfa"
+          exp_required = 0
+          jing_cost = 20
+          difficulty = 25
+          max_skill = 99
+          min_skill = 50
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5729,6 +6832,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunu-sword"
+          exp_required = 1000
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 40
+          min_skill = 15
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5740,6 +6853,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunv-xinfa"
+          exp_required = 30000
+          jing_cost = 40
+          difficulty = 30
+          max_skill = 60
+          min_skill = 30
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5751,6 +6874,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yunv-xinfa"
+          exp_required = 65000
+          jing_cost = 42
+          difficulty = 32
+          max_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5762,6 +6894,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "haotian-zhang"
+          exp_required = 10000
+          jing_cost = 30
+          difficulty = 20
+          max_skill = 80
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5773,6 +6915,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "finger"
+          exp_required = 10000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 119
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5784,6 +6935,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "zhemei-shou"
+          exp_required = 10000
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 49
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5795,6 +6956,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "zhemei-shou"
+          exp_required = 100000
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 149
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5806,6 +6977,15 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "guzheng-jifa"
+          jing_cost = 20
+          difficulty = 20
+          max_skill = 150
+          min_skill = 10
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5817,6 +6997,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "zhengqi-jue"
+          exp_required = 10000
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 999
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5828,6 +7018,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "zihui-xinfa"
+          exp_required = 100000
+          jing_cost = 50
+          difficulty = 40
+          max_skill = 179
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -5839,6 +7039,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "zixia-shengong"
+          exp_required = 100000
+          jing_cost = 30
+          difficulty = 30
+          max_skill = 149
+          min_skill = 0
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -6815,6 +8025,16 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+      meta = {
+        book = {
+          skill = "yaowang-shenxin"
+          exp_required = 250000
+          jing_cost = 50
+          difficulty = 50
+          max_skill = 249
+          min_skill = 100
+        }
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -62165,6 +63385,536 @@ chats = [
           exp_required = 600000
           jing_cost = 90
           difficulty = 65
+        }
+      }
+    }
+
+# ---------------------------------------------------------------------------
+# Task #1412：LPC clone/book 与 clone/lonely/book 中此前 ex 缺失的秘籍
+# （逐字取自 LPC 原文：name/long/weight/unit/value/material + set("skill")）
+# ---------------------------------------------------------------------------
+
+# Source: C:/files/git/mud/clone/lonely/book/18muou.c
+    items "18muou" {
+      name = "十八木偶"
+      aliases = ["18 muou", "18", "muou"]
+      description = "这是一个小木盒，盒中垫着棉花，并列着三排木偶，神情或喜 悦不禁，或痛哭流泪，或裂嘴大怒，或慈和可亲，竟无一相同。 木偶身上油着层桐油，绘满黑线，却无穴道位置。这盒木偶刻 工精巧，面目栩栩如生。竟似一门非常高深的武学。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 100000
+        weight = 500
+        unit = "盒"
+        material = "wood"
+        book = {
+          skill = "luohan-fumogong"
+          exp_required = 500000
+          jing_cost = 150
+          difficulty = 100
+          max_skill = 179
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/duoluoyezhi.c
+    items "duoluoyezhi" {
+      name = "「多罗叶指」"
+      aliases = ["duoluoye zhi", "duoluoye", "zhi", "book"]
+      description = "这是一本薄薄的书册，书皮看上去很新，像是重新抄写的，封面上写着「多罗叶指」四个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "duoluoye-zhi"
+          exp_required = 100000
+          jing_cost = 60
+          difficulty = 50
+          max_skill = 1
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/emeijy-book.c
+    items "emeijy_book" {
+      name = "「峨嵋九阳功」"
+      aliases = ["emei jiuyang", "emei", "jiuyang", "book"]
+      description = "这是一本薄薄的册子，书面已经有点开始腐烂。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "emei-jiuyang"
+          jing_cost = 100
+          difficulty = 200
+          max_skill = 180
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/hujia1.c
+    items "hujia1" {
+      name = "「胡家拳经」"
+      aliases = ["hujia quanjing", "hujia", "quanjing", "jing", "book"]
+      description = "这是一本薄薄的书册，书皮已然发黄，看样子已经有一段历史了。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "hujia-quan"
+          exp_required = 10000
+          jing_cost = 100
+          difficulty = 40
+          max_skill = 119
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/jinshe.c
+    items "jinshe" {
+      name = "「金蛇秘芨」"
+      aliases = ["jinshe book", "book"]
+      description = "这是一本用薄纸写成的书。上书：「金蛇秘芨」。 书皮泛黄，看来已经保存很久了。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "jinshe-jian"
+          exp_required = 300000
+          jing_cost = 55
+          difficulty = 98
+          max_skill = 180
+          min_skill = 120
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/book/lbook5.c
+    items "lbook5" {
+      # LPC set_name(titles[random(4)])：实例化时由 book.skills 掷出的标题覆盖，
+      # 与 wuji1-4 同机制，此处只给一个通用兜底名。
+      name = "古书"
+      aliases = ["literate book5", "literate", "book5"]
+      description = "这是一册古书，封皮上写着心得学说四个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 2500
+        weight = 200
+        unit = "本"
+        material = "paper"
+        book = {
+          # LPC lbook5.c: titles[random(4)]，四选一，均授 literate
+          skills = [
+            { name = "「子张心得」" skill = "literate" },
+            { name = "「子路心得」" skill = "literate" },
+            { name = "「子贡心得」" skill = "literate" },
+            { name = "「子夏心得」" skill = "literate" }
+          ]
+          jing_cost = 60
+          difficulty = 60
+          max_skill = 199
+          min_skill = 150
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/lianhuazhi.c
+    items "lianhuazhi" {
+      name = "「莲花指」"
+      aliases = ["lianhua zhi", "lianhua", "zhi", "book"]
+      description = "这是一本薄薄的书册，书皮已然发黄，封面上写着「莲花指」三个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "lianhua-zhi"
+          exp_required = 100000
+          jing_cost = 60
+          difficulty = 50
+          max_skill = 1
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/qilian.c
+    items "qilian" {
+      name = "「祁连五绝指」"
+      aliases = ["qilian zhi", "qilian", "zhi", "book"]
+      description = "这是一本薄薄的书册，书皮已然发黄，封面上写着「祁连五绝指」五个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "qilian-zhi"
+          exp_required = 140000
+          jing_cost = 60
+          difficulty = 52
+          max_skill = 1
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/qixingzhi.c
+    items "qixingzhi" {
+      name = "「七星指」"
+      aliases = ["qixing zhi", "qixing", "zhi", "book"]
+      description = "这是一本薄薄的书册，书皮已然发黄，封面上写着「七星指」三个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "qixing-zhi"
+          exp_required = 100000
+          jing_cost = 60
+          difficulty = 50
+          max_skill = 1
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/tianlongzhi.c
+    items "tianlongzhi" {
+      name = "「大天龙指」"
+      aliases = ["tianlong zhi", "tianlong", "zhi", "book"]
+      description = "这是一本薄薄的书册，书皮已然发黄，封面上写着「大天龙指」四个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "tianlong-zhi"
+          exp_required = 140000
+          jing_cost = 60
+          difficulty = 54
+          max_skill = 1
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/tianzhuzhi.c
+    items "tianzhuzhi" {
+      name = "「天竺拂指」"
+      aliases = ["tianzhu zhi", "tianzhu", "zhi", "book"]
+      description = "这是一本薄薄的书册，书皮看上去很新，像是重新抄写的，封面上写着「天竺佛指」四个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "tianzhu-fuzhi"
+          exp_required = 100000
+          jing_cost = 60
+          difficulty = 50
+          max_skill = 1
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/wudang.c
+    items "wudang" {
+      name = "「武当药理」"
+      aliases = ["wudang yaoli", "yaoli", "book", "shu"]
+      description = "一本陈旧的书册，封面用草书写有「武当药理」四字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "wudang-yaoli"
+          jing_cost = 40
+          difficulty = 50
+          max_skill = 149
+          min_skill = 50
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/xiuluozhi.c
+    items "xiuluozhi" {
+      name = "「修罗指法」"
+      aliases = ["xiuluo zhi", "xiuluo", "zhi", "book"]
+      description = "这是一本薄薄的书册，书皮看上去很新，像是重新抄写的，封面上写着「修罗指法」四个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "xiuluo-zhi"
+          exp_required = 100000
+          jing_cost = 60
+          difficulty = 50
+          max_skill = 1
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/youmingzhi.c
+    items "youmingzhi" {
+      name = "「幽冥指」"
+      aliases = ["youming zhi", "youming", "zhi", "book"]
+      description = "这是一本薄薄的书册，书皮已然发黄，封面上写着「幽冥指」三个字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "youming-zhi"
+          exp_required = 120000
+          jing_cost = 60
+          difficulty = 50
+          max_skill = 1
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/zhaobook.c
+    items "zhaobook" {
+      name = "「破书残章」"
+      aliases = ["can zhang", "book"]
+      description = "这是一本薄薄的小册子，看起来十分的残旧，书中写着一 些密密麻麻的小字，不知是用来做什么的。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "jinzhong-zhao"
+          exp_required = 800000
+          jing_cost = 150
+          difficulty = 98
+          max_skill = 180
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/zhenjing3.c
+    items "zhenjing3" {
+      name = "「九阴真经」拓本"
+      aliases = ["zhenjing taben", "taben", "zhenjing", "jing"]
+      description = "这是一张拓片，上面拓满了密密麻麻的小字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "张"
+        material = "paper"
+        book = {
+          skill = "force"
+          exp_required = 100000
+          jing_cost = 80
+          difficulty = 50
+          max_skill = 199
+          min_skill = 100
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/zhongping.c
+    items "zhongping" {
+      name = "「中平枪谱」"
+      aliases = ["zhongping qiangpu", "zhongping", "qiangpu", "pu", "book"]
+      description = "这是一本薄薄的书册，封皮上用正楷写有「中平枪法」四个大字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "本"
+        material = "paper"
+        book = {
+          skill = "zhongping-qiang"
+          exp_required = 100000
+          jing_cost = 100
+          difficulty = 40
+          max_skill = 149
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/zhujian1.c
+    items "zhujian1" {
+      name = "竹简"
+      aliases = ["zhu jian", "zhu", "jian"]
+      description = "一卷非常陈旧的竹简，但保存得尚算完好，竹简上密密麻麻写 满了小字，也不知是什么内容。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "卷"
+        material = "bamboo"
+        book = {
+          skill = "leiting-fu"
+          exp_required = 1000000
+          jing_cost = 100
+          difficulty = 100
+          max_skill = 299
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/zhujian2.c
+    items "zhujian2" {
+      name = "竹简"
+      aliases = ["zhu jian", "zhu", "jian"]
+      description = "一卷非常陈旧的竹简，系在上面的皮革都已断裂，竹简上密密 麻麻写满了小字，也不知是什么内容。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "卷"
+        material = "bamboo"
+        book = {
+          skill = "zhuangzi-wu"
+          exp_required = 1500000
+          jing_cost = 120
+          difficulty = 120
+          max_skill = 179
+          min_skill = 0
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/lonely/book/zhujian3.c
+    items "zhujian3" {
+      name = "竹简"
+      aliases = ["zhu jian", "zhu", "jian"]
+      description = "一卷莹绿色的竹简，看样子年生已经颇为久远了。竹简上密密 麻麻写满了小字，也不知是什么内容。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1
+        weight = 500
+        unit = "卷"
+        material = "bamboo"
+        book = {
+          skill = "zhanshen-xinjing"
+          exp_required = 1500000
+          jing_cost = 120
+          difficulty = 120
+          max_skill = 179
+          min_skill = 0
         }
       }
     }

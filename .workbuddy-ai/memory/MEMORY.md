@@ -39,7 +39,55 @@
 
 ## 状态/下一指针
 - UG-05 真缺口 36（含 #144 #1017）。#145~#150 已登记回归清单，等待全量回归授权。
+- **Task #1398（填充已完成宗派至门派指南）已完成**：Section 1 表格 rows 16–33 全部 18 宗派；Section 2 条目 2.15–2.32 全部 18 宗派（玄冥谷、天地会、镇远镖局、大理段氏、恒山派、梅庄、嵩山派、唐门、桃花岛、天龙寺、铁掌帮、神龙教、明教、慕容世家、欧阳世家、丐帮、古墓派、凌霄城），共 22 师父 NPC，数据均源自 `data/world/clone_lib.ucl` teach/apprentice/inquiries 块，逐字对齐。
+- Section 8 覆盖率统计已更新：第 2 节已覆盖门派 36 个（42 个师父条目）；sects.ex 有但第 2 节未覆盖的主门派 3 个（yaowang、pixie、song，LPC 均无师父/收徒机制，ex 无需实现；yaowang/pixie/song 三书 UCL `skill` 字段已补全，pixie_book 已分配给 lin_pingzhi 林平之（击杀掉落，匹配 LPC die()），药王神篇两书在 LPC 中**未放置任何房间、无 NPC 掉落**，ex 中玩家暂无法获得，保持与 LPC 一致；song 完全无对应实现）。
 - **S-05 `challenge.c` 跨核对已完成（Task #1364）** → 8 缺口 G-1~G-8，见 `docs/S-05_challenge_cross_check_report.zh-CN.md`；**Task #1371（挑战缺口移植）已完成**：G-2/G-3（Challenger.accept/2 find_respond+cannot_accept），G-1（master_opinion 4 步骤），G-4（continue_story 等效），G-6（rumor 频道），G-5（fighting taunt），G-7（固定房 liuxi:guangchang），G-8（nation 字段）。12 测试用例全过。
-- 单一入口 `docs/移植缺口统一执行计划.zh-CN.md`（UG-01→UG-12）。
 - **Task #1297（字符作为可转让实体，give pipeline 扩展）已完成**：`give_command.ex`（`find_follower/2` + `do_give_character/3`，发 `room/give_character`）、`room.ex`（`GiveCharacterRequestEvent` 模块、`event("room/give_character", :call)`）、`give_event.ex`（`receive_character/2`：`follow/set-leader`+`follow/register`+`give_character/result`；`result_character/2`：从 giver `meta.followers` 移除）、`events.ex`（`scope(Kantele.Character)` GiveEvent + `NonPlayerEvents` GiveEvent 注册 `characters/give_character`/`give_character/result`）。`mix compile` 通过；`give_command_test`+`follow_command_test` 22/0；`room_test` 4/0。等待用户授权全量回归与 commit（需 `character_metadata_backup.sql`）。
 - **代码已 commit 9e8cbd79 并推送至 kalevala 分支**（含 Task #1297 及 S-03/S-04 预留未提交改动）。全量回归仍需用户明确授权。
+- **Task #1405（Section 2 条目 2.33–2.38）已完成**：新增少林派（玄慈/玄悲/渡厄，3 师父）、华山派（岳不群，1 师父）、昆仑派（何太冲，1 师父）、灵鹫宫（虚竹子/余婆婆，2 师父）、逍遥派（无崖子/苏星河，2 师父）、星宿派（丁春秋，1 师父），共 6 宗派 10 师父 NPC，数据均源自 `data/world/clone_lib.ucl` teach/apprentice/inquiries 块，插入位置在 2.32 凌霄城之后、`## 3. 门派原型列表` 之前。
+- **Task #1406（Section 8 覆盖率统计）已完成**：8.1 表格精简为 3 个未覆盖主门派（yaowang、pixie、song）；经 LPC 源码核查，三者均**无师父 NPC、无收徒机制**（yaowang 无 `kungfu/class/yaowang/` 目录，pixie 无 `kungfu/class/pixie/` 目录，song 完全不存在），ex 无需实现 UCL 师父块，无需在 Section 2 补入；其中 yaowang 有书籍 `clone/book/yaowang.c`（药王神篇，学 yaowang-miaoshu）和 `clone/lonely/book/yaowang_book.c`（药王神篇，学 yaowang-shenxin），pixie 有书籍 `clone/book/pixie_book.c`（辟邪剑谱，学 pixie-sword），LPC 原版均有 `skill` 字段可通过看书学习；ex 中三书 UCL `skill` 字段已补全，书籍已分配给 NPC（yaowang/yaowang_book→hu_cheng 程灵素，pixie_book→lin_pingzhi 林平之），玩家可击杀 NPC 获得书籍后通过 `study` 命令学习；song 完全无对应实现；8.4 统计更新为第 2 节已覆盖门派 36 个（42 个师父条目）、sects.ex 有但第 2 节未覆盖的主门派 3 个（LPC 均无机制，ex 无需实现）；8 章引言及结语已同步调整。
+- **Task #1407（memory 文件同步）**：本条。
+- **书籍学习机制补全（yaowang/pixie/song）**：已完成核查并部分实现。`data/world/clone_lib.ucl` 中 `items "yaowang"`、`items "yaowang_book"`、`items "pixie_book"` 已补全 `skill` 及相关字段（与 LPC 原版对齐）；`data/world/huashan.ucl` 中 `characters "lin_pingzhi"` 新增 `loot = [{ id = clone_lib.items.pixie_book.id }]`，匹配 LPC `d/huashan/npc/lin-pingzhi.c` `die()` 行为。经核查，LPC 中 `characters "hu_cheng"`（程灵素）**不携带任何书籍**（只穿布衣）、**无 `die()` 函数**，击杀不掉落药王神篇；药王神篇两书（`clone/book/yaowang.c`、`clone/lonely/book/yaowang_book.c`）在 LPC 中**未放置任何房间、无 NPC 掉落**，玩家在 LPC 中也无法获得，ex 中保持一致，暂不添加 loot。`python scripts/validate_ucl.py` 对两文件均通过。玩家可击杀林平之获得辟邪剑谱、`study` 学习 pixie-sword；药王神篇两书在 ex 中与 LPC 一致暂无获得途径。
+
+## 掉落/书籍通道（2026-12-01 审计，Task #1411~#1413）
+
+### 架构事实（必须记住）
+- **`book` 必须写在 `meta = { book = { ... } }` 内**。loader 只读 `meta.book`
+  （`loader.ex: parse_item_meta → parse_book(Map.get(meta, :book))`），顶层 `book` 被静默忽略。
+  UCL 字段名是 `skill`，LPC 原字段名是 `name`。
+- `loot = [...]` → 直接进**杀手背包**，无门控、无单件登记（适合普通怪掉落）。
+- `death = { item, chance, rumor, chat, open_exit }` → `Gift.drop_to_room` + `SingletonItems.register`，
+  **全服单件只发一次**（只适合 `/clone/lonely/*` 秘籍，如 kurong 的 liumai_shenjian）。
+- `Book` 结构字段：`skill/min_skill/max_skill/exp_required/jing_cost/difficulty/skills`；
+  `skills` 是候选列表（`[{name, skill}]`，实例化掷骰），用于 book_stone / wuji1-4 类随机书。
+
+### 已落地
+- `clone_lib.ucl`：**113 本书补 `meta.book`**；3 本顶层 book 迁入 meta；`book_stone` 改 `book.skills` 五选一。
+- `huashan.ucl`：`lin_pingzhi` loot pixie_book。`baituo.ucl`：`lingshe`/`snake` loot shedan。
+  `xiyu.ucl`：`shachong` loot shachongke。
+- 脚本 `scripts/fix_book_skills.py`（幂等，`--apply` / `--only <file>`）。
+- 报告 `docs/掉落与书籍缺口审计.zh-CN.md`；回归清单第 151 批。
+
+### 遗留 Task
+- **#1414** questd 里程碑物品池 `ob1~ob5` 未移植：ex 的 `Quest.Reward.milestone_bonus/1`
+  只给 exp/potential/score/gongxian 数值，LPC 在 10/30/50/100/200 个任务时发**物品**
+  （50 个那档含 `clone/gift/{cdiamond,cagate,ccrystal,cjade}`）。
+- **#1415** 20 本秘籍的 LPC 放置位置未移植（item 定义已补）。放置点：yanziwu 幻室 `jia` 动作
+  （duoluoyezhi/tianzhuzhi/xiuluozhi 三选一）、emei ssyb、jinshe smallbox、huanghe wudong、
+  xiakedao sun、luoyang tianlong/lang、gumu houting、xuedao sroad8、shenfeng skeleton1/2、
+  gaochang mishi2；`18muou/hujia1/lianhuazhi/wudang/youmingzhi/zhujian1` LPC 亦未放置。
+
+### 已完成（Task #1411/#1412/#1413）
+- **#1411 四神兽条件掉落**：`loader.ex::parse_death/1` 新增 `items/quest/once`；
+  `combat_event.ex` 新增 `death_items_cfg/1` + `apply_death_items/2`（仅 `%PlayerMeta{}`、
+  `Quest.get_todo` 判在办、`temp[:death_item_marks]` 实现 once）。`death.ucl` 四神兽已配
+  `quest = "hell_quest/锁阳丹"` → **锁阳丹任务链解锁**。
+- **#1412** 20 本 LPC 秘籍补入 `clone_lib.ucl`（`scripts/add_missing_books.py`，含 lbook5 的
+  `book.skills` 四选一）。
+- **#1413** 复核更正：`kungfu/class/misc/{beihai,donghai,nanhai,niutou}.c` 在 LPC **无任何引用**，
+  death 区真牛头 `d/death/npc/niutou.c` 无 `die()` → ex 不需要补 NPC/loot；四颗宝石实为
+  questd `ob3_list` 奖励，已在 clone_lib 补 4 个 gift 物品（head 护具 per=3）。
+
+### 易错项（勿“修正”）
+`miaojia1→suqin-beijian`、`miaojia2→sword`、`qunxing_tu→array`、`zhanyi→finger` 均为 LPC 原意。
+zone 副本同名误匹配：`tieshou`（护具）、`ling1`（tulong 武器，自带 do_du+梵文门槛）。

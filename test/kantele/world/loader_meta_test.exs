@@ -53,6 +53,99 @@ defmodule Kantele.World.LoaderMetaTest do
     assert changjian.meta.food == nil
   end
 
+  # ---- 书籍 meta.book 覆盖（2026-12-01 批量补全回归锚点）----
+  #
+  # `book` 必须写在 `meta = {}` 内，否则 loader 静默忽略（顶层 book 不生效）。
+  test "clone_lib 书籍的 meta.book 已正确解析（skill/区间/消耗）" do
+    world = load_world()
+
+    # 医书：LPC clone/book/mbook3.c → medical 45/40/50-79
+    mbook3 = Enum.find(world.items, &(&1.id == "clone_lib:mbook3"))
+    assert mbook3 != nil
+    assert %Kantele.World.Item.Meta.Book{} = mbook3.meta.book
+    assert mbook3.meta.book.skill == "medical"
+    assert mbook3.meta.book.jing_cost == 45
+    assert mbook3.meta.book.difficulty == 40
+    assert mbook3.meta.book.min_skill == 50
+    assert mbook3.meta.book.max_skill == 79
+
+    # 药王神篇（yaowang-miaoshu）：顶层 book 已迁入 meta
+    yaowang = Enum.find(world.items, &(&1.id == "clone_lib:yaowang"))
+    assert yaowang.meta.book.skill == "yaowang-miaoshu"
+    assert yaowang.meta.book.min_skill == 30
+    assert yaowang.meta.book.max_skill == 200
+
+    # 辟邪剑谱：exp_required 10000，max_skill 100
+    pixie = Enum.find(world.items, &(&1.id == "clone_lib:pixie_book"))
+    assert pixie.meta.book.skill == "pixie-sword"
+    assert pixie.meta.book.exp_required == 10000
+    assert pixie.meta.book.max_skill == 100
+  end
+
+  test "石板 book.skills 候选列表解析（LPC skills[random(5)]）" do
+    world = load_world()
+
+    stone = Enum.find(world.items, &(&1.id == "clone_lib:book_stone"))
+    assert stone != nil
+    assert %Kantele.World.Item.Meta.Book{} = stone.meta.book
+    assert stone.meta.book.skill == nil
+    skills = stone.meta.book.skills
+    assert is_list(skills)
+    assert length(skills) == 5
+    assert Enum.map(skills, & &1.skill) == ~w(finger claw strike cuff hand)
+  end
+
+  # Task #1413：clone/gift 四颗宝石（LPC questd.c 完成 50 个任务的里程碑奖励）
+  test "四颗 gift 宝石解析为头部护具（armor_type=head, armor_prop.per）" do
+    world = load_world()
+
+    for {key, unit} <- [{"cagate", "片"}, {"ccrystal", "片"}, {"cdiamond", "粒"}, {"cjade", "片"}] do
+      item = Enum.find(world.items, &(&1.id == "clone_lib:" <> key))
+      assert item != nil, "缺少 clone_lib:#{key}"
+      assert item.meta.unit == unit
+      assert item.meta.weight == 25
+      assert item.meta.value == 20000
+      assert item.meta.armor_type == "head"
+      assert item.meta.armor_prop == %{per: 3}
+    end
+  end
+
+  # Task #1412：补齐的 20 本 LPC 秘籍（含 lbook5 的随机标题候选）
+  test "补齐的秘籍 meta.book 解析（18muou / lbook5 随机标题）" do
+    world = load_world()
+
+    muou = Enum.find(world.items, &(&1.id == "clone_lib:18muou"))
+    assert muou != nil
+    assert muou.meta.book.skill == "luohan-fumogong"
+    assert muou.meta.book.exp_required == 500_000
+    assert muou.meta.book.max_skill == 179
+
+    lbook5 = Enum.find(world.items, &(&1.id == "clone_lib:lbook5"))
+    assert lbook5 != nil
+    assert lbook5.meta.book.skill == nil
+    assert Enum.map(lbook5.meta.book.skills, & &1.skill) == List.duplicate("literate", 4)
+  end
+
+  # Task #1411：四神兽 `death = { items, quest, once }` 条件掉落配置解析
+  test "四神兽 death 条件掉落配置（items/quest/once）解析" do
+    world = load_world()
+
+    baihu = Enum.find(world.characters, &(&1.name == "白虎"))
+    assert baihu != nil, "应能在房间角色中找到白虎"
+    death = baihu.meta.death
+    assert is_map(death)
+    assert death.items == ["death:hugu", "death:hupi"]
+    assert death.quest == "hell_quest/锁阳丹"
+    assert death.once == true
+
+    # kurong 的单件秘籍掉落不受影响（旧字段仍可用）
+    kurong = Enum.find(world.characters, &(&1.name == "枯荣大师"))
+    assert kurong != nil
+    assert kurong.meta.death.item == "clone_lib:liumai_shenjian"
+    assert kurong.meta.death.chance == 15
+    assert kurong.meta.death.items == []
+  end
+
   # ---- b6/D3 装备多槽位字段 ----
 
   test "armor_type/weapon_prop/armor_prop 解析与归一化" do
