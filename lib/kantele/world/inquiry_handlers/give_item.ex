@@ -67,6 +67,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         generation_skill_deny = "..." # 达摩令技能不足时的返回值，文案可含 {skill}
         # #820 LPC masterd.c:474-509 give_item 持有者遍历（技能门后、贡献门前）
         owner_check = true            # 启用 owner 遍历（NPC 侧 npc_shop_event 取快照）
+        singleton = true              # #1415 /clone/lonely/* 全局单件：发放时登记 owner
         owner_item_label = "那支鹤形笔"  # {item} 占位符（LPC obj->query("unit") + obj->name()）
         owner_self_deny = "{item}不就是你拿着在用么，怎么反倒找我了？"
         owner_lost_deny = "{item}我已经借出去了，你还是隔段时间再来吧。"
@@ -112,6 +113,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   alias Kantele.World.Items
   alias Kantele.World.NpcActions.Helpers
   alias Kantele.World.NpcActions.NpcAttack
+  alias Kantele.World.SingletonItems
 
   def run(conn, config, data) when is_map(config) and is_map(data) do
     character = current(conn)
@@ -221,21 +223,36 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       item_id when is_binary(item_id) ->
         case Items.get(item_id) do
           {:ok, item} ->
-            amount = give_amount(config)
+            # LPC /clone/lonely/*：find_object/load_object 拿到唯一对象，
+            # ob->move(this_object()) 先占住，再 say / give。
+            case claim_singleton(conn, data, config) do
+              {:ok, conn} ->
+                amount = give_amount(config)
 
-            # LPC ask_maijing1/2：ob->move(this_object()) → command("say ...") → command("give ...")。
-            # npc_say 只在显式配置时广播，老配置零影响。
-            conn = maybe_npc_say(conn, data, config)
-            conn = Helpers.give_items(conn, item_id, amount)
-            conn = give_perform(conn, config)
-            conn = deduct_cost(conn, config)
-            conn = maybe_success_reply(conn, config)
-            conn = broadcast(conn, data, config, item, item_id)
-            conn = record_cooldown(conn, config)
-            consume(data, config)
-            replenish_npc(data, config)
-            mark_npc_busy(data, config)
-            conn
+                # LPC ask_maijing1/2：ob->move(this_object()) → command("say ...") → command("give ...")。
+                # npc_say 只在显式配置时广播，老配置零影响。
+                conn = maybe_npc_say(conn, data, config)
+                conn = Helpers.give_items(conn, item_id, amount)
+                conn = give_perform(conn, config)
+                conn = deduct_cost(conn, config)
+                conn = maybe_success_reply(conn, config)
+                conn = broadcast(conn, data, config, item, item_id)
+                conn = record_cooldown(conn, config)
+                consume(data, config)
+                replenish_npc(data, config)
+                mark_npc_busy(data, config)
+                conn
+
+              {:error, conn} ->
+                # 并发兜底：NPC 侧 owner 快照之后才被别人领走。
+                label = Map.get(config, "owner_item_label") || item_id_suffix(item_id)
+
+                reply(
+                  conn,
+                  owner_text(config, "owner_lost_deny", label, nil) ||
+                    "…嗯…#{label}现在不在我手里。"
+                )
+            end
 
           _ ->
             conn
@@ -243,6 +260,43 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
       _ ->
         conn
+    end
+  end
+
+  # #1415 /clone/lonely/* 全局单件：owner 快照由 NPC 侧给出（配合 owner_check），
+  # 真实发放时原子登记。若单件此刻正被该 NPC 拿着（LPC owner == this_object()），
+  # 则可直接给出，不重复领取。
+  defp claim_singleton(conn, data, config) do
+    case Map.get(config, "singleton") do
+      flag when flag in [true, "true"] ->
+        item_id = config["item"]
+        character = current(conn)
+        data_npc_id = Map.get(data, :npc_id)
+
+        case SingletonItems.owner(item_id) do
+          %{kind: :npc, id: npc_id} when npc_id == data_npc_id ->
+            {:ok, conn}
+
+          nil ->
+            owner = %{
+              kind: :character,
+              id: character.id,
+              name: character.name,
+              family: family_name(character),
+              master_id: family_master_id(character)
+            }
+
+            case SingletonItems.claim(item_id, owner) do
+              :ok -> {:ok, conn}
+              {:error, :taken} -> {:error, conn}
+            end
+
+          _ ->
+            {:error, conn}
+        end
+
+      _ ->
+        {:ok, conn}
     end
   end
 
@@ -749,6 +803,12 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
   defp family_name(%{meta: %{family: family}}) when is_map(family), do: Family.name(family)
   defp family_name(_character), do: nil
+
+  defp family_master_id(%{meta: %{family: family}}) when is_map(family) do
+    Map.get(family, :master_id) || Map.get(family, "master_id")
+  end
+
+  defp family_master_id(_character), do: nil
 
   defp safe_existing_atom(nil), do: nil
 

@@ -266,6 +266,8 @@ defmodule Kantele.World.Item.Meta do
   - `liquid` 容器液体初始状态 map（`%{type: "alcohol", name: "米酒", remaining: 15, drunk_apply: 3}`）；
     运行时余量在**实例** `meta["liquid_remaining"]`，消费端是 `drink_command.ex`
   - `max_liquid` 容器容量上限（整数，LPC `set("max_liquid", N)`）
+  - `can_draw` 可作画标记（LPC `set("can_draw", 1)`，如 `d/room/obj/paper.c` 的宣纸；
+    消费端是古墓后厅 `tang coffin` 的拓字门槛）
   - `medicine` 药效 map（原样透传，如 `%{qi: 50, stats: %{str: 1}}`；消费端见 A7）
   - `book` 秘籍五元组 `%Meta.Book{}`（消费端研习命令属 b 期）
   - `flag` 武器类型位掩码（LPC weapon.h：ONE_HANDED=0x1, SECONDARY=0x2, TWO_HANDED=0x4；缺省 0x1 单手）
@@ -341,6 +343,11 @@ defmodule Kantele.World.Item.Meta do
     # 暂无消费端（Q3 ❌），字段先加（默认 nil）、loader 只读取，不产生行为变化（P7）。
     # 待消费端（倒/喝命令）接线后再生效；由 scripts/backfill_item_max_liquid.py 回填。
     {:max_liquid, nil},
+
+    # LPC `set("can_draw", 1)`：可作画标记（宣纸等）。全库源 .c 仅
+    # `d/room/obj/paper.c` 一处；消费端是 gumu:houting `do_tang` 的
+    # `paper->query("can_draw") >= 1`（Task #1415）。缺省 false。
+    {:can_draw, false},
 
     # LPC `set("liquid", ([ "type": "alcohol", "name": "米酒",
     #                       "remaining": 15, "drunk_apply": 3 ]))`：

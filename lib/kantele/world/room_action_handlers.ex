@@ -1,26 +1,26 @@
 defmodule Kantele.World.RoomActionHandlers do
   @moduledoc """
   房间 `add_action` handler 注册表（P5-1b）。
-
+  
   LPC 房间通过 `add_action("verb", "handler")` 注册自定义动词，handler 是 LPC
   函数名（如 `do_move`、`do_climb`）。回填（P5-1a2）已把 304 个房间的
   `verb → handler` 写入 UCL `Room.actions`。本模块负责把 **handler 名** 解析为
   可执行的 Elixir `{module, function}`，由 P5-1b-2 的对象级分发路由调用。
-
+  
   ## 移植策略（P5-1b-3 重大修正）
   LPC 同名 handler（`do_move`/`do_climb`/...）在**每个房间 `.c` 是各自独立的函数体**，
   绝非共享（例：`d/baituo/neishi.c` 的 `do_move` 开密道、`d/death/lunhuisi.c` 的
   `do_move` 推石桌，互不相干）。因此注册表必须是**房间级**：`lookup(room_id, handler_name)`
   按 `room_id` 区分同名 handler。每个房间移植其独有 `do_*` 为一个
   `use Kantele.World.RoomAction` 的模块，注册到下方 `@registry` 的对应房间桶。
-
+  
   ## 注册示例
       @registry %{
         "baituo:neishi" => %{
           "do_move" => {Kantele.World.RoomActions.Baituo.Neishi.Move, :run}
         }
       }
-
+  
   ## 安全性（P7）
   未注册的房间/handler 经 `lookup/2` 返回 `{:unimplemented, name}`，分发路由据此
   给出 `:not_handled` 放行全局命令，**对全局命令零行为影响**。仅当某房间某 verb 的
@@ -86,6 +86,12 @@ defmodule Kantele.World.RoomActionHandlers do
     "emei:shierpan3" => %{
       "do_clap" => {Kantele.World.RoomActions.Emei.Shierpan3.Clap, :run}
     },
+    # 舍身崖壁：do_climb 已走 VisionMove；do_bai（bai fenmu 拜坟取峨嵋九阳功）
+    # 由 LonelyBook 房间动作模块接管（Task #1415）。
+    "emei:ssyb" => %{
+      "do_climb" => {Kantele.World.RoomActions.VisionMove, :run},
+      "do_bai" => {Kantele.World.RoomActions.LonelyBook, :run}
+    },
     # 纯消息 / 简单分支：走数据驱动的 MessageOnly（见 room_actions/message_only.ex）
     "hangzhou:liuzhuang" => %{
       "do_knock" => {Kantele.World.RoomActions.MessageOnly, :run}
@@ -148,9 +154,6 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_jump" => {Kantele.World.RoomActions.VisionMove, :run}
     },
     # VisionMove 第二批：LPC 用 message(..., ({me})) 排除行动者的两处
-    "emei:ssyb" => %{
-      "do_climb" => {Kantele.World.RoomActions.VisionMove, :run}
-    },
     "wudu:minju7" => %{
       "do_enter" => {Kantele.World.RoomActions.VisionMove, :run}
     },
@@ -325,7 +328,19 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_break" => {Kantele.World.RoomActions.Xiakedao.Midao4.Break, :run}
     },
     "shenfeng:yongdao3" => %{
-      "do_break" => {Kantele.World.RoomActions.Shenfeng.Yongdao3.Break, :run}
+      "do_break" => {Kantele.World.RoomActions.Shenfeng.Yongdao3.Break, :run},
+      # Task #1415：get huangjin fu from gate（黄金斧单件，需基本内功 > 200）
+      "do_get" => {Kantele.World.RoomActions.LonelyBook, :run}
+    },
+    # 雪山山谷（Task #1415）：get zhongping from mash 取中平枪谱 + enter mash
+    # 血刀门专属密道；do_get / do_enter 都由 LonelyBook 接管。
+    "xuedao:sroad8" => %{
+      "do_get" => {Kantele.World.RoomActions.LonelyBook, :run},
+      "do_enter" => {Kantele.World.RoomActions.LonelyBook, :run}
+    },
+    # 还施水阁（Task #1415）：move jia 推书架取三种少林指法单件秘籍之一。
+    "yanziwu:huanshi" => %{
+      "do_move" => {Kantele.World.RoomActions.LonelyBook, :run}
     },
     # ---- 门/容器收尾批（P5-6）：瑶琴暗器 + 砸船桅杆 ----
     #   - yanziwu:tingyu：break qin → 梅花镖，qi<200 死、否则昏厥（无出口变化）
@@ -449,6 +464,11 @@ defmodule Kantele.World.RoomActionHandlers do
     "gumu:mishi1" => %{
       "do_ci" => {Kantele.World.RoomActions.Gumu.Mishi1.Ci, :run},
       "do_zhan" => {Kantele.World.RoomActions.Gumu.Mishi1.Zhan, :run}
+    },
+    # 古墓后厅（Task #1415）：tang coffin 拓九阴真经（可克隆副本）+ niu lock 落密室。
+    "gumu:houting" => %{
+      "do_tang" => {Kantele.World.RoomActions.LonelyBook, :run},
+      "do_niu" => {Kantele.World.RoomActions.LonelyBook, :run}
     },
     # ---- 动态出口消费端第七批（P5-4an）：移像/推石/推桌型 do_move + do_push ----
     # 「参数命中 + 属性门控（臂力/内力/最大内力/基本内功/基本拳）→ 推开出口（多数定时自关）」
@@ -641,7 +661,7 @@ defmodule Kantele.World.RoomActionHandlers do
 
   @doc """
   解析 (room_id, handler_name) 到 Elixir `{module, function}`。
-
+  
   返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler_name}`。
   房间不存在 / handler 未在该房间移植 → 均视为未实现（安全降级）。
   """

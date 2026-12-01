@@ -8,12 +8,14 @@ defmodule Kantele.Character.ItemCommand do
   use Kalevala.Character.Command
 
   alias Kalevala.Verb
+  alias Kantele.Character.Carry
   alias Kantele.Character.CommandView
   alias Kantele.Character.ItemView
   alias Kantele.Character.Records
   alias Kantele.World.Corpse
   alias Kantele.World.Item, as: WorldItem
   alias Kantele.World.Room
+  alias Kantele.World.RoomActions.Helpers
 
   @max_item_carried 80
   @max_item_in_room 999
@@ -31,7 +33,9 @@ defmodule Kantele.Character.ItemCommand do
       true ->
         case find_item_instance(character.inventory, item_name) do
           nil ->
-            render_error(conn, "你身上没有这样东西。\n")
+            # LPC `cmds/std/drop.c`：`present(arg, me)` 找不到物品后仍可能命中
+            # 背包里的角色对象（`obj->is_character()`），走「从背上放了下来」。
+            drop_carried_character(conn, character, item_name)
 
           item_instance ->
             # 定义缺失时用占位物品，避免 Items.get!/1 抛异常崩掉 Foreman
@@ -142,11 +146,89 @@ defmodule Kantele.Character.ItemCommand do
 
     case find_item_in_room(room, item_name) do
       nil ->
-        render_error(conn, "你附近没有这样东西。\n")
+        # LPC `get.c`：`present(arg, env)` 也能命中房间里的**非活体角色**
+        # （昏迷/倒下的人），`living(obj)` 为假即允许 `obj->move(me)`。
+        get_carried_character(conn, character, item_name)
 
       {item_instance, _item} ->
         get_item(conn, character, item_instance, item_name)
     end
+  end
+
+  # ---- 角色搬运（LPC get.c / drop.c 的角色对象分支）----
+
+  # `get <昏迷者>`：在房间角色里找非活体目标并背起来。
+  #
+  # 对应 LPC：
+  #   if (!objectp(obj = present(arg, env)) || living(obj)) return notify_fail(...);
+  #   if (obj->is_character() && living(obj)) return 0;      // do_get
+  #   if (obj->move(me)) { ... "$N将$n扶了起来背在背上。" ... }
+  #
+  # 注意：LPC `get all` 明确 `continue` 跳过角色，故 `get_all/2` 不接这条分支。
+  defp get_carried_character(conn, character, item_name) do
+    case find_carriable_character(conn, item_name) do
+      nil ->
+        render_error(conn, "你附近没有这样东西。\n")
+
+      snapshot ->
+        entry = Carry.entry_from(snapshot)
+
+        conn
+        |> put_character(Carry.add(current(conn) || character, entry))
+        |> broadcast_carry_vision(character.room_id, entry, :pick_up)
+        |> assign(:prompt, false)
+    end
+  end
+
+  # `drop <昏迷者>`：从 `meta.carrying` 里找并放下。
+  defp drop_carried_character(conn, character, item_name) do
+    carrier = current(conn) || character
+
+    case Carry.find(carrier, item_name) do
+      nil ->
+        render_error(conn, "你身上没有这样东西。\n")
+
+      entry ->
+        conn
+        |> put_character(Carry.remove(carrier, Map.get(entry, :id)))
+        |> broadcast_carry_vision(character.room_id, entry, :put_down)
+        |> assign(:prompt, false)
+    end
+  end
+
+  # 房间里的候选：非活体、非自己、未被人背着、名字匹配。
+  # `Room.characters_for_conn/1` 与 `NpcActionDispatcher` 同源（房间进程
+  # `state.private.characters`），单测可注入 `conn.private.room.characters`。
+  defp find_carriable_character(conn, item_name) when is_binary(item_name) and item_name != "" do
+    self_id = Map.get(conn.character, :id)
+
+    conn
+    |> Room.characters_for_conn()
+    |> Enum.reject(&(Map.get(&1, :id) == self_id))
+    |> Enum.reject(&Carry.living?/1)
+    |> Enum.reject(&Carry.carried?(Map.get(&1, :id)))
+    |> Enum.find(&Room.NameMatch.matches?(&1, item_name))
+  end
+
+  defp find_carriable_character(_conn, _item_name), do: nil
+
+  # LPC `message_vision` 两套文案（`query_weight() > 20000` 分支）：
+  #   get  → "$N将$n扶了起来背在背上。"     / "$N捡起一<unit><name>。"
+  #   drop → "$N将$n从背上放了下来，躺在地上。" / "$N丢下一<unit>$n。"
+  # `{npc}` 由 `VisionView` 按接收者渲染（本人 → 你），被搬运者姓名直接内联。
+  defp broadcast_carry_vision(conn, room_id, entry, direction) do
+    name = Map.get(entry, :name) || "那个人"
+    heavy = Carry.heavy?(entry)
+
+    text =
+      case {direction, heavy} do
+        {:pick_up, true} -> "{npc}将#{name}扶了起来背在背上。\n"
+        {:pick_up, false} -> "{npc}捡起一个#{name}。\n"
+        {:put_down, true} -> "{npc}将#{name}从背上放了下来，躺在地上。\n"
+        {:put_down, false} -> "{npc}丢下一个#{name}。\n"
+      end
+
+    Helpers.broadcast_vision(conn, room_id, text)
   end
 
   defp get_from_container(conn, character, item_name, container_name) do
@@ -386,6 +468,9 @@ defmodule Kantele.Character.ItemCommand do
     Map.get(conn, :room) || conn.private.room ||
       Kantele.World.Room.snapshot(conn.character.room_id)
   end
+
+  # 运行态角色（`put_character/2` 之后 `conn.character` 是命令入口前的快照）
+  defp current(conn), do: conn.private.update_character
 
   defp render_error(conn, message) do
     conn

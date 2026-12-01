@@ -17,6 +17,7 @@ defmodule Kantele.Character.GiveCommand do
   use Kalevala.Character.Command
 
   alias Kantele.Admin.Access
+  alias Kantele.Character.Carry
   alias Kantele.Character.CommandView
   alias Kantele.Character.SpecialSkills
   alias Kantele.World.Forging
@@ -96,49 +97,113 @@ defmodule Kantele.Character.GiveCommand do
         do_give_character(conn, target, follower)
 
       nil ->
-        item_instance = find_item(conn, item_spec)
+        # LPC `cmds/std/give.c`：`present(item, me)` 同样会命中背包里的
+        # **角色对象**（昏迷被背走的人），走 `accept_object(me, obj)`。
+        # 用 `current_character/1` 而不是 `conn.character`：`get` 已经把
+        # `meta.carrying` 写进 `private.update_character`，`conn.character`
+        # 可能还是命令入口前的旧快照。
+        case Carry.find(current_character(conn), strip_qty(item_spec)) do
+          nil ->
+            give_item_to_target(conn, target, item_spec)
 
-        cond do
-          is_nil(item_instance) ->
-            conn
-            |> render(CommandView, "text", %{text: "你身上没有这样东西。\n"})
-            |> prompt(CommandView, "prompt", %{})
-
-          equipped?(conn, item_instance) ->
-            conn
-            |> render(CommandView, "text", %{text: "这件东西必须先取下装备才能给别人。\n"})
-            |> prompt(CommandView, "prompt", %{})
-
-          true ->
-            item = Kantele.World.Item.fetch(item_instance.item_id)
-
-            # 特殊：任务物品上交给对应 NPC
-            if is_task_item?(item) do
-              handle_task_give(conn, target, item_instance, item)
-            else
-              # 普通赠送走 room/give 事件
-              # bag_extra：玩家背包扩展格总数，供莫邪判定乾坤石走「升级」还是「报价」
-              # wizard：巫师打造只收 1 文（LPC moye.c wizardp 分支）
-              conn
-              |> event("room/give", %{
-                target: target,
-                item_instance: item_instance,
-                item_name: item.name,
-                from_id: conn.character.id,
-                from_name: conn.character.name,
-                # GAP #979 何铁手 accept_object 分支：玩家是否为教主嫡传。
-                from_master_id: get_in(conn.character.meta.family || %{}, [:master_id]),
-                bag_extra: Forging.bag_extra(conn.character),
-                wizard: Access.wizardp(conn.character),
-                # #801 侠客岛 renter.c accept_object：NPC 进程读不到玩家 temp，
-                # 由给予端把 pending/rent 与特技标记随 room/give 事件带过去。
-                pending_rent: pending_rent_of(conn.character),
-                treat_skill: SpecialSkills.owned?(conn.character, "treat"),
-                respect: Helpers.respect(conn.character)
-              })
-              |> assign(:prompt, false)
-            end
+          entry ->
+            do_give_carried_character(conn, target, entry)
         end
+    end
+  end
+
+  # 物品赠送（原有路径，抽成函数以便角色分支并列）
+  defp give_item_to_target(conn, target, item_spec) do
+    item_instance = find_item(conn, item_spec)
+
+    cond do
+      is_nil(item_instance) ->
+        conn
+        |> render(CommandView, "text", %{text: "你身上没有这样东西。\n"})
+        |> prompt(CommandView, "prompt", %{})
+
+      equipped?(conn, item_instance) ->
+        conn
+        |> render(CommandView, "text", %{text: "这件东西必须先取下装备才能给别人。\n"})
+        |> prompt(CommandView, "prompt", %{})
+
+      true ->
+        item = Kantele.World.Item.fetch(item_instance.item_id)
+
+        # 特殊：任务物品上交给对应 NPC
+        if is_task_item?(item) do
+          handle_task_give(conn, target, item_instance, item)
+        else
+          # 普通赠送走 room/give 事件
+          # bag_extra：玩家背包扩展格总数，供莫邪判定乾坤石走「升级」还是「报价」
+          # wizard：巫师打造只收 1 文（LPC moye.c wizardp 分支）
+          conn
+          |> event("room/give", %{
+            target: target,
+            item_instance: item_instance,
+            item_name: item.name,
+            from_id: conn.character.id,
+            from_name: conn.character.name,
+            # GAP #979 何铁手 accept_object 分支：玩家是否为教主嫡传。
+            from_master_id: get_in(conn.character.meta.family || %{}, [:master_id]),
+            bag_extra: Forging.bag_extra(conn.character),
+            wizard: Access.wizardp(conn.character),
+            # #801 侠客岛 renter.c accept_object：NPC 进程读不到玩家 temp，
+            # 由给予端把 pending/rent 与特技标记随 room/give 事件带过去。
+            pending_rent: pending_rent_of(conn.character),
+            treat_skill: SpecialSkills.owned?(conn.character, "treat"),
+            respect: Helpers.respect(conn.character)
+          })
+          |> assign(:prompt, false)
+        end
+    end
+  end
+
+  # ---- 背着的非活体角色交给 NPC（LPC give.c 角色对象分支）----
+
+  # LPC `do_give()` 对角色对象：
+  #   message_vision("$N拿出" + obj->short() + "给$n。\n", me, who);
+  #   r = who->accept_object(me, obj);      // 角色对象当普通 object 交出
+  #
+  # 目标必须是活人（LPC `give.c` 早退：`if (!living(who)) ... "你还是得等人家
+  # 醒了再说吧。"`）。这里做与 `do_give_character/3` 同款的前置校验，
+  # 活体判定由房间事件在转发时再做一次（房间侧才有完整快照）。
+  defp do_give_carried_character(conn, target_name, entry) do
+    target_char = find_character_in_room(conn, target_name)
+
+    cond do
+      is_nil(target_char) ->
+        conn
+        |> render(CommandView, "text", %{text: "这里没有这个人。\n"})
+        |> prompt(CommandView, "prompt", %{})
+
+      not Carry.living?(target_char) ->
+        conn
+        |> render(CommandView, "text", %{text: "你还是得等人家醒了再说吧。\n"})
+        |> prompt(CommandView, "prompt", %{})
+
+      target_char.pid == conn.character.pid ->
+        conn
+        |> render(CommandView, "text", %{text: "你自己给自己东西干吗？\n"})
+        |> prompt(CommandView, "prompt", %{})
+
+      true ->
+        # LPC `do_give`：`message_vision("$N拿出" + obj->short() + "给$n。\n", me, who)`
+        # 在调用 `accept_object` **之前**广播（拒收也照样出现）。
+        Kantele.World.RoomActions.Helpers.broadcast_vision(
+          conn,
+          conn.character.room_id,
+          "{npc}拿出#{Map.get(entry, :name) || "她"}给#{target_char.name}。\n"
+        )
+
+        conn
+        |> event("room/give_carried_character", %{
+          target: target_name,
+          carried: entry,
+          from_id: conn.character.id,
+          from_name: conn.character.name
+        })
+        |> assign(:prompt, false)
     end
   end
 

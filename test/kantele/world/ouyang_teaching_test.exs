@@ -185,6 +185,20 @@ defmodule Kantele.World.OuyangTeachingTest do
         assert cfg["cooldown_deny"] == "我不是刚刚给你一条吗？你怎么还要？"
       end
     end
+
+    test "欧阳克 accept 规则：角色类 ouyangke_woman + 物品一律拒收", %{world: world} do
+      rules = ke(world).meta.accept
+
+      # GAP #962：`accept_object` 收的是**角色对象**（被背着的昏迷女子），
+      # 由 `characters/accept_character` 走 `Kantele.World.OuyangkeAccept`。
+      assert Enum.any?(rules, &(&1.kind == "ouyangke_woman" and &1.accept == true))
+
+      # 物品仍按 LPC `command("say 我欧阳克不需要这件东西。")` 拒收
+      any_rule = Enum.find(rules, &(&1.kind == "any"))
+      assert any_rule
+      assert any_rule.accept == false
+      assert any_rule.fail_msg == ["我欧阳克不需要这件东西。"]
+    end
   end
 
   describe "lpc_ouyang 绝招门序" do

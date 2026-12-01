@@ -151,6 +151,17 @@ item_desc = {
     south = rooms.mishi.id
     }
 
+  # LPC d/gaochang/mishi2.c::create 里 `"/clone/book/lbook5"->foo()` 触发
+  # lbook5.c create() 的 `move("/d/gaochang/mishi2")`，把单本古书放到石桌上。
+  # ex 用 room_items 静态落位，kickoff 的 materialize_book/1 保留 book.skills
+  # 四选一标题语义（Task #1415）。
+  room_items "mishi2" {
+    room_id = rooms.mishi2.id
+    items = [
+      { id = clone_lib.items.lbook5.id }
+    ]
+    }
+
 # Generated from C:/files/git/mud/d/gaochang/shijie1.c by LPCConverter
 # Zone: gaochang
 

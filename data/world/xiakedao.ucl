@@ -2824,6 +2824,8 @@ chats = [
 
 
   carry = [
+    # LPC d/xiakedao/npc/sun.c:64-71 单件「七星指」：无人持有且 random(10)==1 才给出。
+    { id = clone_lib.items.qixingzhi.id singleton = true chance = 10 },
     { id = items.cloth.id }
   ]
 

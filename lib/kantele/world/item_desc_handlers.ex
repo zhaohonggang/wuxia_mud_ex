@@ -45,6 +45,13 @@ defmodule Kantele.World.ItemDescHandlers do
     "hengyang:outzigai1" => %{
       "room_temp_tiers" => {Kantele.World.ItemDescHandlers.RoomTempTiers, :run}
     },
+    # 神风甬道 / 雪山山谷（Task #1415）：黄金斧 / 中平枪谱取走前后两套 look 文案。
+    "shenfeng:yongdao3" => %{
+      "room_temp_tiers" => {Kantele.World.ItemDescHandlers.RoomTempTiers, :run}
+    },
+    "xuedao:sroad8" => %{
+      "room_temp_tiers" => {Kantele.World.ItemDescHandlers.RoomTempTiers, :run}
+    },
     "fuzhou:mishi" => %{
       "score_tiers" => {Kantele.World.ItemDescHandlers.ScoreTiers, :run},
       "player_temp_branch" => {Kantele.World.ItemDescHandlers.PlayerTempBranch, :run}

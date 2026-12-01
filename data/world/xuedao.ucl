@@ -459,6 +459,31 @@ behavior_config = {
     enter = "do_enter"
     get = "do_get"
   }
+  # LPC sroad8.c::init 按「中平枪谱是否已被取走」set 两套 item_desc；
+  # ex 用 room_temp_tiers 动态文案（marks/枪谱 置位后回落到静态描述）。
+  item_desc = {
+    mash = {
+      kind = "room_temp_tiers"
+      tiers = [
+        { key = "marks/枪谱" text = "这是一些乱七八糟的零碎，散发出阵阵恶心的臭味。" }
+      ]
+      default = "这是一些乱七八糟的零碎，散发出阵阵恶心的臭味。你定睛看去，零碎中居然有本「中平枪谱」(zhongping qiangpu)。"
+    }
+    zhongping = {
+      kind = "room_temp_tiers"
+      tiers = [
+        { key = "marks/枪谱" text = "这里没有这个东西。" }
+      ]
+      default = "这是本薄薄的书册，封皮上用正楷写有「中平枪法」四个大字。"
+    }
+    qiangpu = {
+      kind = "room_temp_tiers"
+      tiers = [
+        { key = "marks/枪谱" text = "这里没有这个东西。" }
+      ]
+      default = "这是本薄薄的书册，封皮上用正楷写有「中平枪法」四个大字。"
+    }
+  }
     }
 
   room_exits "sroad8" {

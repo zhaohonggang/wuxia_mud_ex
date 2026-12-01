@@ -1426,6 +1426,11 @@ defmodule Kantele.World.Room.Events do
       event("room/give_character", :call)
     end
 
+    # 背着的非活体角色交给 NPC（LPC give.c 的角色对象分支）
+    module(GiveCarriedCharacterRequestEvent) do
+      event("room/give_carried_character", :call)
+    end
+
     module(ForgeAnswerRequestEvent) do
       event("room/forge_answer", :call)
     end
@@ -1901,6 +1906,74 @@ defmodule Kantele.World.Room.GiveCharacterRequestEvent do
   defp find_target(context, requester, target_name) do
     Enum.find(context.characters, fn character ->
       character.pid != requester.pid and
+        Kantele.World.Room.NameMatch.matches?(character, target_name)
+    end)
+  end
+end
+
+defmodule Kantele.World.Room.GiveCarriedCharacterRequestEvent do
+  @moduledoc """
+  把**背着的非活体角色**交给 NPC（对应 LPC `cmds/std/give.c::do_give` 里
+  `obj` 是角色对象的那条路径）。
+
+  LPC 原文：
+
+      if (living(obj))
+      {
+          tell_object(me, "天哪！你怎么连活人生意也做？\\n");
+          return 0;
+      }
+      ...
+      message_vision("$N拿出" + obj->short() + "给$n。\\n", me, who);
+      r = who->accept_object(me, obj);
+
+  与 `GiveCharacterRequestEvent`（跟随者转让，Task #1297）的区别：
+  后者传的是 `meta.followers` 里的跟随者（人不离身，只换领袖），本事件
+  传的是 `meta.carrying` 里被背着的人（要真正转移环境）。
+
+  目标 NPC 必须是**活体**（LPC `give.c` 早退：`if (!living(who)) return
+  notify_fail("你还是得等人家醒了再说吧。\\n")`）。
+  """
+
+  import Kalevala.World.Room.Context
+
+  alias Kantele.Character.Carry
+  alias Kantele.Character.CommandView
+
+  def call(context, %{data: data} = _event) do
+    requester = Enum.find(context.characters, &(&1.pid == _event.from_pid))
+    target_name = Map.get(data, :target)
+
+    case {requester, is_binary(target_name) and target_name != ""} do
+      {nil, _} ->
+        context
+
+      {requester, false} ->
+        render(context, requester.pid, CommandView, "text", %{text: "你要给谁什么东西？\n"})
+
+      {requester, true} ->
+        case find_target(context, requester, target_name) do
+          nil ->
+            render(context, requester.pid, CommandView, "text", %{text: "这里没有这个人。\n"})
+
+          target ->
+            event(context, target.pid, self(), "characters/accept_character", %{
+              carried: data.carried,
+              from_id: data.from_id,
+              from_name: data.from_name,
+              reply_to: requester.pid
+            })
+        end
+    end
+  end
+
+  # LPC `present(target, environment(me))` + `living(who)`：
+  # 排除请求者自己、排除非活体、排除正被别人背着的人。
+  defp find_target(context, requester, target_name) do
+    Enum.find(context.characters, fn character ->
+      character.pid != requester.pid and
+        Carry.living?(character) and
+        not Carry.carried?(Map.get(character, :id)) and
         Kantele.World.Room.NameMatch.matches?(character, target_name)
     end)
   end
@@ -3417,7 +3490,7 @@ defmodule Kantele.World.Room.LookEvent do
 
     characters =
       Enum.reject(context.characters, fn character ->
-        character.id == event.acting_character.id or dead?(character)
+        character.id == event.acting_character.id or dead?(character) or carried_away?(character)
       end)
 
     item_instances =
@@ -3523,6 +3596,10 @@ defmodule Kantele.World.Room.LookEvent do
 
   defp dead?(%{id: id}), do: StatusTracker.dead?(id)
   defp dead?(_), do: false
+
+  # LPC `environment(ob)` 已经不是本房间：被 `get` 背走的人不该还站在地上。
+  # 反查表见 `Kantele.Character.Carry`（ETS `:kantele_carried`）。
+  defp carried_away?(character), do: Kantele.Character.Carry.carried?(Map.get(character, :id))
 end
 
 defmodule Kantele.World.Room.HintsEvent do
@@ -3541,7 +3618,7 @@ defmodule Kantele.World.Room.HintsEvent do
   def call(context, event) do
     characters =
       Enum.reject(context.characters, fn character ->
-        character.id == event.acting_character.id or dead?(character)
+        character.id == event.acting_character.id or dead?(character) or carried_away?(character)
       end)
 
     item_instances =
@@ -3571,6 +3648,9 @@ defmodule Kantele.World.Room.HintsEvent do
 
   defp dead?(%{id: id}), do: Kantele.Character.Combat.StatusTracker.dead?(id)
   defp dead?(_), do: false
+
+  # 被背走的人不该出现在交互提示里（与 LookEvent 同一判定）。
+  defp carried_away?(character), do: Kantele.Character.Carry.carried?(Map.get(character, :id))
 end
 
 defmodule Kantele.World.Room.MapEvent do

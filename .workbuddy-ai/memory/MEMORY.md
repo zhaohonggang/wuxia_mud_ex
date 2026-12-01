@@ -37,7 +37,60 @@
 - `inquiry_sect_masters_test.exs`、`honghua_teaching_test.exs`：32 位 BEAM eheap_alloc 中止（全部用例打印后收尾崩）。单跑必过。环境债，非逻辑缺陷。回归时按文件拆分执行。
 - 未格式化基线文件只做增量插入，不整文件 format。
 
+## 非活体角色搬运链路（Task #945 / GAP #962，2026-12-01）
+
+### 架构事实（必须记住）
+- **`#1297` ≠ `#945` 的前置**：`#1297` 只做「跟随者/随从转让」
+  （`meta.followers` → `room/give_character`）。LPC 的「昏迷者进背包 → 当物件交给
+  NPC」是另一条链路，本批才补齐。
+- **`PlayerMeta.carrying`** 是携带者侧唯一事实来源（运行态、不落盘），
+  **已加入 `Meta.trim` 保留清单** —— 这顺带激活了 `room.ex:1108` 守卫的
+  `deep_inventory` 门派检查（此前该字段只读不写，恒为空）。
+- **ETS `:kantele_carried`** 是反查表（对应 LPC `environment(ob)`），
+  供 `look`/`hints` 过滤被背走的人。房间 `private.characters` **不回写**，
+  故不能靠改 context 移除角色。
+- **`Carry.living?/1`** = LPC `living(ob)`，五种非活体来源：`combat.dead` /
+  `damage.ghost` / `env["ghost"]` / `temp["block_msg/all"]` / `StatusTracker.dead?`。
+  只读谓词，不碰红区（`Feature.Damage` / `Vitals` / 昏迷内核）。
+- **活体角色恒重**：`inherit/char/fighter.c:11 set_weight(1000000)` ⇒
+  `query_weight() > 20000` 恒真 ⇒ 角色永远走「背在背上 / 从背上放了下来」文案。
+
+### 已落地
+- 新增 `lib/kantele/character/carry.ex`、`lib/kantele/character/events/carry_event.ex`、
+  `lib/kantele/world/ouyangke_accept.ex`。
+- 新增 `room/give_carried_character` 房间事件；`LookEvent`/`HintsEvent` 过滤被背走者。
+- `item_command.ex` 的 `get`/`drop` 角色分支（`get all` 仍只捡物品）；
+  `give_command.ex` 先查 `meta.carrying`；`give_event.ex` 的
+  `accept_character/2` + `result_character_object/2`。
+- loader `accept.kind` +`ouyangke_woman`；`clone_lib.ucl` 欧阳克 accept 改写为
+  `ouyangke_woman` + `any accept=false fail_msg=["我欧阳克不需要这件东西。"]`。
+- 欧阳克 `accept_object` 八道门 + 结算（银两 `20+addition`→`meta.coins`、
+  `shen-addition`、`can_learn/lingshe-quan/count`、`>10` 解锁 `ke`）+
+  丽春院传送 + `do_back`（10~19s，`startroom = combat_config.spawn_room_id`）。
+- 计划/偏差文档：`docs/非活体角色搬运链路移植计划.zh-CN.md`；回归清单第 155 批。
+
+### 易错项（勿"修正"）
+- **LPC `random(n)` = 0..n-1，`:rand.uniform(n)` = 1..n**。
+  `1 + random(5)` → 写 `:rand.uniform(5)`；`10 + random(10)` → 写
+  `9 + :rand.uniform(10)`。只有 `random(n) == 1` 概率判定才等价。
+- `Enum.each` 里调 `broadcast_vision` **会丢 conn**（channel_changes 是返回值累加），
+  必须 `Enum.reduce`。
+- `put_character` 之后 `conn.character` 是旧快照，读 `meta.carrying` 用
+  `conn.private.update_character || conn.character`。
+- 测试假房间进程须实现 `{:system, {from, ref}, :get_state}` → `send(from, {ref, state})`。
+- `Room.characters_for_conn/1` 读 `conn.private.room.characters`（顶层）；
+  `GiveCommand.get_room/1`+`find_character_in_room/2` 读 `room.private.characters`（嵌套）。
+- UCL 数组多成员必须逗号分隔。
+
+### 已知偏差
+被携带者仍可输入命令（ex 无命令总闸）；银两以 `meta.coins` 结算；
+胞妹分支（LPC `return 1` → `obj->move(who)`）改为「落回地面」；
+抽泣 `chat_msg` 改由 `CarryEvent` 13s 定时投递（ex 闲聊节点装载期编入行为树）。
+
 ## 状态/下一指针
+- **Task #945（GAP #962 欧阳克 accept_object 送女人）已完成**（2026-12-01），
+  同时补齐其真正前置「非活体角色搬运链路」，见上一节。定向 10 文件 159 例 0 失败。
+  **未 commit、未全量回归**（等授权），登记在 `docs/待全量回归清单.zh-CN.md` 第 155 批。
 - UG-05 真缺口 36（含 #144 #1017）。#145~#150 已登记回归清单，等待全量回归授权。
 - **Task #1398（填充已完成宗派至门派指南）已完成**：Section 1 表格 rows 16–33 全部 18 宗派；Section 2 条目 2.15–2.32 全部 18 宗派（玄冥谷、天地会、镇远镖局、大理段氏、恒山派、梅庄、嵩山派、唐门、桃花岛、天龙寺、铁掌帮、神龙教、明教、慕容世家、欧阳世家、丐帮、古墓派、凌霄城），共 22 师父 NPC，数据均源自 `data/world/clone_lib.ucl` teach/apprentice/inquiries 块，逐字对齐。
 - Section 8 覆盖率统计已更新：第 2 节已覆盖门派 36 个（42 个师父条目）；sects.ex 有但第 2 节未覆盖的主门派 3 个（yaowang、pixie、song，LPC 均无师父/收徒机制，ex 无需实现；yaowang/pixie/song 三书 UCL `skill` 字段已补全，pixie_book 已分配给 lin_pingzhi 林平之（击杀掉落，匹配 LPC die()），药王神篇两书在 LPC 中**未放置任何房间、无 NPC 掉落**，ex 中玩家暂无法获得，保持与 LPC 一致；song 完全无对应实现）。
@@ -69,10 +122,14 @@
 - 报告 `docs/掉落与书籍缺口审计.zh-CN.md`；回归清单第 151 批。
 
 ### 遗留 Task
-- **#1415** 20 本秘籍的 LPC 放置位置未移植（item 定义已补）。放置点：yanziwu 幻室 `jia` 动作
-  （duoluoyezhi/tianzhuzhi/xiuluozhi 三选一）、emei ssyb、jinshe smallbox、huanghe wudong、
-  xiakedao sun、luoyang tianlong/lang、gumu houting、xuedao sroad8、shenfeng skeleton1/2、
-  gaochang mishi2；`18muou/hujia1/lianhuazhi/wudang/youmingzhi/zhujian1` LPC 亦未放置。
+- **#1415 已完成（2026-12-01）**：14 本有 LPC 放置路径的秘籍全部移植（#1423 carry-chance、
+  #1424 singleton inquiry、#1425 lonely-book 物品动作、#1426 lonely-book 房间动作 +
+  `gaochang:mishi2` lbook5 room_items 落位）。`Item.Meta.can_draw` 新增；
+  `shenfeng:yongdao3` / `xuedao:sroad8` 增补 `room_temp_tiers` 动态 look。
+  语义要点：`find_object+environment` 型单件走 `SingletonItems.claim/2`；
+  `zhenjing3` 是 `new()` 克隆（不继承 F_UNIQUE），不做单件登记；房间 state 惰性播种
+  `book_id/can_create/getbook` 对应 LPC `create()` 掷骰；ETS 重启清空 = LPC 重启回池。
+  回归清单第 154 批。
 
 ### 已完成（Task #1411/#1412/#1413）
 - **#1411 四神兽条件掉落**：`loader.ex::parse_death/1` 新增 `items/quest/once`；

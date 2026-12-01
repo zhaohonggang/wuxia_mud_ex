@@ -993,6 +993,31 @@ item_desc = {
     break = "do_break"
     get = "do_get"
   }
+  # LPC yongdao3.c::init 按「黄金斧是否已被取走」set 两套 item_desc；
+  # ex 用 room_temp_tiers 动态文案（marks/斧 置位后回落到静态描述）。
+  item_desc = {
+    gate = {
+      kind = "room_temp_tiers"
+      tiers = [
+        { key = "marks/斧" text = "两扇厚厚的大石门，似乎不可能打破它。" }
+      ]
+      default = "两扇厚厚的大石门，似乎不可能打破它。只见石门的门环上插着一把黄金斧(huangjin fu)。"
+    }
+    huangjin = {
+      kind = "room_temp_tiers"
+      tiers = [
+        { key = "marks/斧" text = "这里没有这个东西。" }
+      ]
+      default = "这是一柄纯黄铸造的大斧，斧柄末端似乎有些松动。"
+    }
+    fu = {
+      kind = "room_temp_tiers"
+      tiers = [
+        { key = "marks/斧" text = "这里没有这个东西。" }
+      ]
+      default = "这是一柄纯黄铸造的大斧，斧柄末端似乎有些松动。"
+    }
+  }
     }
 
   room_exits "yongdao3" {
@@ -1498,6 +1523,9 @@ chats = [
     "get",
     "drop"
   ]
+  actions = [
+    { verb = "move" handler = "do_move_shenfeng_skeleton" }
+  ]
 
       meta = {
         value = 1
@@ -1516,6 +1544,9 @@ chats = [
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "move" handler = "do_move_shenfeng_skeleton" }
   ]
 
       meta = {

@@ -3632,7 +3632,9 @@ chats = [
 
   carry = [
     { id = items.baipao.id },
-    { id = items.changjian.id }
+    { id = items.changjian.id },
+    # LPC d/luoyang/npc/lang.c:78-79 random(4)==1 携带「破书残章」并置 temp/jinzhong。
+    { id = clone_lib.items.zhaobook.id singleton = true chance = 4 }
   ]
 
   chat_chance_combat = 120
@@ -4088,6 +4090,8 @@ chats = [
 
 
   carry = [
+    # LPC d/luoyang/npc/tianlong.c:65-73 单件「大天龙指」：无人持有且 random(10)==1 才给出。
+    { id = clone_lib.items.tianlongzhi.id singleton = true chance = 10 },
     { id = items.cloth.id }
   ]
 

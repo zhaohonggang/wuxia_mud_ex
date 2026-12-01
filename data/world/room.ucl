@@ -221,6 +221,7 @@ zones "room" {
         weight = 10
         unit = "张"
         material = "paper"
+        can_draw = true
       }
     }
 

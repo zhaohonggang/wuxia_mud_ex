@@ -32,6 +32,13 @@ defmodule Kantele.World.ItemActionHandlers do
     Kantele 是 P9 骨架。
   - `do_read`（阅读）：`Kantele.World.ItemActions.Read`，泛型实现 ——
     读书即渲染该物品 `meta.read_text`（回填自 do_read 的 notify_fail 长文案）。
+
+  ## #1415 新增
+
+  `do_nie_18niou` / `do_pick_huangjinfu` / `do_move_shenfeng_skeleton` /
+  `do_mai_jinshe_skeleton` / `do_open_jinshe_smallbox` / `do_open_jinshe_bigbox`
+  全部指向 `Kantele.World.ItemActions.LonelyBook`，按 handler 名分派到各自分支；
+  用带后缀的 handler 名规避 LPC 同名 `do_move` / `do_pick` / `do_open` 冲突。
   """
 
   @registry %{
@@ -40,7 +47,15 @@ defmodule Kantele.World.ItemActionHandlers do
     "play_zheng" => {Kantele.World.ItemActions.Play, :run},
     "do_read" => {Kantele.World.ItemActions.Read, :run},
     "convert_lingshe" => {Kantele.World.ItemActions.ConvertBian, :run},
-    "convert_snake" => {Kantele.World.ItemActions.ConvertBian, :run}
+    "convert_snake" => {Kantele.World.ItemActions.ConvertBian, :run},
+    # #1415：`/clone/lonely/book/*` 放置路径。handler 名带物品后缀，避免与
+    # 其它对象的 LPC do_move / do_pick / do_open 同名冲突。
+    "do_nie_18niou" => {Kantele.World.ItemActions.LonelyBook, :run},
+    "do_pick_huangjinfu" => {Kantele.World.ItemActions.LonelyBook, :run},
+    "do_move_shenfeng_skeleton" => {Kantele.World.ItemActions.LonelyBook, :run},
+    "do_mai_jinshe_skeleton" => {Kantele.World.ItemActions.LonelyBook, :run},
+    "do_open_jinshe_smallbox" => {Kantele.World.ItemActions.LonelyBook, :run},
+    "do_open_jinshe_bigbox" => {Kantele.World.ItemActions.LonelyBook, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

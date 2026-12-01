@@ -117,17 +117,67 @@ defmodule Kantele.Character.SpawnController do
   """
   def equip_item(conn, item_id) when is_binary(item_id), do: put_one(item_id, conn)
 
-  defp put_one(%{singleton: true, id: item_id, fallback: fallback} = _entry, conn) do
-    if Kantele.World.SingletonItems.taken?(item_id) do
-      case fallback do
-        fb when is_binary(fb) and fb != "" -> put_one(fb, conn)
-        _ -> conn
-      end
-    else
-      Kantele.World.SingletonItems.register(item_id)
-      put_one(item_id, conn)
+  @doc """
+  LPC `random(N) == 1` 的 carry 判定。`chance` 为 nil 表示无条件携带；
+  `roll` 可注入，便于定向测试钉住成功/失败两支。
+  """
+  def carry_chance_pass?(nil, _roll), do: true
+
+  def carry_chance_pass?(chance, roll \\ &:rand.uniform/1)
+      when is_integer(chance) and chance > 0 do
+    roll.(chance) == 1
+  end
+
+  def carry_chance_pass?(_chance, _roll), do: true
+
+  @doc """
+  按 LPC `if (! environment(ob) && random(N) == 1)` 的顺序判定单件归属。
+  `roll` 可注入；只有掷中才登记，掷不中时单件仍留在池中等下次重置。
+  """
+  def claim_singleton(%{id: item_id, singleton: true} = entry, roll \\ &:rand.uniform/1) do
+    owner = %{kind: :npc, id: Map.get(entry, :npc_id), name: Map.get(entry, :npc_name)}
+
+    cond do
+      Kantele.World.SingletonItems.taken?(item_id) ->
+        :fallback
+
+      carry_chance_pass?(Map.get(entry, :chance), roll) ->
+        case Kantele.World.SingletonItems.claim(item_id, owner) do
+          :ok -> :claim
+          {:error, :taken} -> :fallback
+        end
+
+      true ->
+        :skip
     end
   end
+
+  defp put_one(%{singleton: true, id: item_id, fallback: fallback} = entry, conn) do
+    case claim_singleton(entry) do
+      :fallback ->
+        case fallback do
+          fb when is_binary(fb) and fb != "" -> put_one(fb, conn)
+          _ -> conn
+        end
+
+      :claim ->
+        put_one(item_id, conn)
+
+      :skip ->
+        conn
+    end
+  end
+
+  # 非单件概率 carry（当前 UCL 未用到，但保持数据形态通用）。
+  defp put_one(%{chance: chance} = entry, conn) do
+    if carry_chance_pass?(chance) do
+      put_one(Map.delete(entry, :chance), conn)
+    else
+      conn
+    end
+  end
+
+  defp put_one(%{id: item_id} = _entry, conn) when is_binary(item_id), do: put_one(item_id, conn)
 
   defp put_one(item_id, conn) when is_binary(item_id) do
     item = WorldItem.fetch(item_id)

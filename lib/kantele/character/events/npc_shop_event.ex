@@ -15,6 +15,7 @@ defmodule Kantele.Character.NpcShopEvent do
   alias Kantele.Character.Combat
   alias Kantele.Npc.Dealer
   alias Kantele.World.Items
+  alias Kantele.World.SingletonItems
 
   def list(conn, %{data: %{reply_to: reply_to}}) do
     goods = conn.character.meta.goods || []
@@ -740,9 +741,39 @@ defmodule Kantele.Character.NpcAskEvent do
       find_ground_owner(room_id, item_id) ->
         %{kind: :object, name: "逍遥神仙环", family: nil}
 
+      # #1415 singleton give_item：登记表中的 owner 相当于 LPC
+      # `environment(ob)` 跨房间可见的持有者。
+      owner = registered_singleton_owner(item_id, script, asker_id, conn.character.id) ->
+        owner
+
       true ->
         # LPC find_object/load_object 在无 environment 时由 create() move 到无崖子身上。
         %{kind: :npc, name: conn.character.name, family: nil}
+    end
+  end
+
+  defp registered_singleton_owner(item_id, script, asker_id, npc_id) do
+    if Map.get(script, "singleton") in [true, "true"] do
+      case SingletonItems.owner(item_id) do
+        nil ->
+          nil
+
+        %{kind: :character, id: id} = owner when id == asker_id ->
+          %{owner | kind: :asker}
+
+        %{kind: :npc} = owner ->
+          %{
+            kind: :npc,
+            id: Map.get(owner, :id) || npc_id,
+            name: Map.get(owner, :name),
+            family: nil
+          }
+
+        owner ->
+          owner
+      end
+    else
+      nil
     end
   end
 

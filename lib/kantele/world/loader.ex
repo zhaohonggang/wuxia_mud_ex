@@ -723,8 +723,14 @@ defmodule Kantele.World.Loader do
       # #893 singleton carry 项：`{ id = <ref> singleton = true fallback = <ref> }`
       # —— LPC 全服单件（/clone/lonely/*）的持有者遍历表达。保留结构，
       # 引用串由 resolve_goods 在 build_room_characters（有 zones 上下文）解。
-      entry when is_map(entry) and is_map_key(entry, :singleton) ->
-        entry
+      #
+      # #1415：`chance = N` 表达 LPC `random(N) == 1`（N 为正整数）。
+      # 只保留 chance 的 map 项也走这条分支，供普通概率 carry 使用。
+      entry when is_map(entry) and (is_map_key(entry, :singleton) or is_map_key(entry, :chance)) ->
+        case Map.get(entry, :chance) do
+          nil -> entry
+          chance -> Map.put(entry, :chance, parse_carry_chance(chance))
+        end
 
       entry ->
         entry && entry.id
@@ -732,6 +738,9 @@ defmodule Kantele.World.Loader do
   end
 
   def parse_carry(_), do: []
+
+  defp parse_carry_chance(chance) when is_integer(chance) and chance > 0, do: chance
+  defp parse_carry_chance(_), do: nil
 
   # LPC QUARRY `set("drop_a", __DIR__"item/x")`：单个物品引用 { id = "xxx" }。
   defp parse_item_ref(nil), do: nil
@@ -892,8 +901,9 @@ defmodule Kantele.World.Loader do
 
       # #893 singleton carry 项：id 与 fallback 引用都要解（fallback 可能 nil）。
       # 注意 UCL 裸 true 加载为字符串 "true"（既有坑），用 in [true, "true"] 判定。
+      # #1415：chance 是生成期判定用的整数分母（LPC random(N) == 1），不是引用。
       %{id: ref} = entry when is_binary(ref) ->
-        %{
+        resolved = %{
           id: deref_item_ref(ref, zone, zones),
           singleton: Map.get(entry, :singleton) in [true, "true"],
           fallback:
@@ -903,6 +913,11 @@ defmodule Kantele.World.Loader do
               _ -> nil
             end
         }
+
+        case Map.fetch(entry, :chance) do
+          {:ok, chance} -> Map.put(resolved, :chance, chance)
+          :error -> resolved
+        end
 
       id ->
         id
@@ -1317,7 +1332,10 @@ defmodule Kantele.World.Loader do
            "kunlun_liangji",
            "xiakedao_rent",
            "zhenyuan_wangweiyang",
-           "jiumozhi_book"
+           "jiumozhi_book",
+           # GAP #962：收的是**角色对象**（被背着的昏迷者），不是物品实例。
+           # 由 `characters/accept_character` 事件走 `OuyangkeAccept`。
+           "ouyangke_woman"
          ] do
         %{
           kind: kind,
@@ -3022,6 +3040,7 @@ defmodule Kantele.World.Loader do
       owner_id: Map.get(meta, :owner_id),
       female_only: to_bool(Map.get(meta, :female_only)),
       max_liquid: Map.get(meta, :max_liquid),
+      can_draw: to_bool(Map.get(meta, :can_draw)),
       liquid: parse_liquid(Map.get(meta, :liquid)),
       can_make: Map.get(meta, :can_make),
       not_make: Map.get(meta, :not_make),

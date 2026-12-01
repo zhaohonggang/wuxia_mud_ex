@@ -90,12 +90,21 @@ defmodule Kantele.Character.Events do
       event("shaolin_promotion/fight-started", :fight_started)
     end
 
+    # 被背着的**玩家**收到「已被人带走」通知（LPC `ob->move(...)` + `ob->revive()`）。
+    # NPC 走 NonPlayerEvents 的同名注册。
+    module(CarryEvent) do
+      event("characters/taken_by_ouyangke", :taken_by_ouyangke)
+      event("characters/ouyangke_sob", :sob)
+    end
+
     module(GiveEvent) do
       event("characters/give", :receive)
       event("give/result", :result)
       # 跟随者/随从转让（Task #1297）：target 收到跟随者后设置 leader 并回执，赠与人从 meta.followers 移除
       event("characters/give_character", :receive_character)
       event("give_character/result", :result_character)
+      # 背着的人交给 NPC（LPC give.c 角色对象分支）：赠与人从 meta.carrying 移除
+      event("give_character_object/result", :result_character_object)
       event("xiaoer/process_give", :xiaoer_process_give)
       event("forge/accept", :forge_accept)
       event("forge/refund", :forge_refund)
@@ -358,6 +367,7 @@ defmodule Kantele.Character.NonPlayerEvents do
   use Kalevala.Event.Router
 
   alias Kalevala.Event.Movement
+  alias Kantele.NPC.OuyangKe
 
   scope(Kantele.Character) do
     module(CombatEvent) do
@@ -462,6 +472,20 @@ defmodule Kantele.Character.NonPlayerEvents do
     module(GiveEvent) do
       event("characters/give", :receive)
       event("characters/give_character", :receive_character)
+      # 背着的人交给 NPC（LPC give.c 角色对象分支 / accept_object）
+      event("characters/accept_character", :accept_character)
+    end
+
+    # 被背着的角色收到「已被人带走」通知（LPC `ob->move(...)` + `ob->revive()`）：
+    # 落 sex 计数、复活、传送到目标房间、必要时改 chat_msg。
+    module(CarryEvent) do
+      event("characters/taken_by_ouyangke", :taken_by_ouyangke)
+      event("characters/ouyangke_sob", :sob)
+    end
+
+    # 欧阳克 `do_back()` 定时回调（LPC `call_out("do_back", 10 + random(10))`）
+    module(OuyangKe) do
+      event("npc/ouyangke_do_back", :do_back)
     end
 
     module(NpcCutEvent) do

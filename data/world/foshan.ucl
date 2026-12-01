@@ -1017,6 +1017,8 @@ direction = "south"
 
 
   carry = [
+    # LPC d/foshan/npc/youming.c:65-72 单件「幽冥指」：无人持有且 random(10)==1 才给出。
+    { id = clone_lib.items.youmingzhi.id singleton = true chance = 10 },
     { id = items.cloth.id }
   ]
 

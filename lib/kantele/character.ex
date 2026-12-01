@@ -7,6 +7,12 @@ defmodule Kantele.Character.PlayerMeta do
   - `wimpy` 自动逃跑阈值（0-80，0 关闭；cmds/usr/wimpy.c）
   - `leader` 跟随对象 `%{id, name, pid}`（cmds/std/follow.c；运行态）
   - `followers` 跟随者列表 `[%{id, name, pid}]`（运行态，不落盘）
+  - `carrying` 背着/抱着的**非活体角色**列表（运行态，不落盘）。对应 LPC
+    `cmds/std/get.c::do_get` 的 `obj->move(me)`（角色对象进背包）与
+    `cmds/std/drop.c::do_drop` 的 `obj->move(environment(me))`。
+    条目结构见 `Kantele.Character.Carry`；该字段同时是 LPC
+    `deep_inventory(me)` 的门派来源 —— `Kantele.World.Room` 的守卫
+    （`guarder`）要靠它判断「有没有背着他派的人上门」。
   - `nickname` 昵称（cmds/usr/nick.c；落盘 metadata.nickname）
   - `title` 玩家头衔（cmds/usr/title.c 玩家展示层；落盘）
   - `character` 人格/天性（LPC `query("character")`，如 "光明磊落"/"国士无双"；poison.c valid_learn 门槛；落盘 character_metadata.personality，仅转世时由 `Reborn` 置「国士无双」）
@@ -44,6 +50,10 @@ defmodule Kantele.Character.PlayerMeta do
     temp: %{},
     env: %{},
     followers: [],
+    # 背着的非活体角色（LPC 角色对象进背包）。运行态、不落盘。
+    # 必须进 `Meta.trim` 保留清单：房间侧守卫（`Room` 的 `build_guarder_opts`）
+    # 要读 `mover.meta.carrying` 做 `deep_inventory` 门派检查。
+    carrying: [],
     damage: %{},
     attack_killer: [],
     attack_want_kills: [],
@@ -93,6 +103,10 @@ defmodule Kantele.Character.PlayerMeta do
     #           ex 的 `Presence.track/1` 存的是 trim 后的角色，裁掉 marks 会让剧情
     #           守护进程读不到标记（`!$1->query("story/sanfenjian")` 恒真），
     #           从而把已获剧情的人重复选中。该字段是一个小 map，代价可接受。
+    #   carrying 背着的非活体角色（`cmds/std/get.c` 角色对象进背包）。
+    #           房间侧 `Room.build_guarder_opts/3` 要读 `mover.meta.carrying`
+    #           复刻 LPC `deep_inventory(me)` 的门派检查（「背着他派的人上门」）；
+    #           裁掉会让该检查恒为空。列表通常为空或一两项，代价可接受。
     #
     # 这些字段都会被**房间侧**读到：移动事件的 character、房间 state 的 characters
     # 都经过 `Kalevala.Character.Conn.private/1`（= Meta.trim）。裁掉它们会导致
@@ -108,7 +122,8 @@ defmodule Kantele.Character.PlayerMeta do
         :combat,
         :coins,
         :option,
-        :marks
+        :marks,
+        :carrying
       ])
     end
   end

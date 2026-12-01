@@ -126,6 +126,25 @@ defmodule Kantele.World.LoaderMetaTest do
     assert Enum.map(lbook5.meta.book.skills, & &1.skill) == List.duplicate("literate", 4)
   end
 
+  # Task #1415：lbook5 静态落位到高昌地下室 + 宣纸 can_draw 元数据
+  test "lbook5 房间落位与 paper can_draw 元数据解析" do
+    world = load_world()
+
+    mishi2 = Enum.find(world.rooms, &(&1.id == "gaochang:mishi2"))
+    assert mishi2 != nil
+
+    item_ids =
+      mishi2
+      |> Map.get(:item_instances, [])
+      |> Enum.map(& &1.item_id)
+
+    assert "clone_lib:lbook5" in item_ids
+
+    paper = Enum.find(world.items, &(&1.id == "room:paper"))
+    assert paper != nil
+    assert paper.meta.can_draw == true
+  end
+
   # Task #1411：四神兽 `death = { items, quest, once }` 条件掉落配置解析
   test "四神兽 death 条件掉落配置（items/quest/once）解析" do
     world = load_world()

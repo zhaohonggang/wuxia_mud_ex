@@ -10,6 +10,7 @@ defmodule Kantele.Character.GiveEvent do
   use Kalevala.Character.Event
 
   alias Kalevala.Event
+  alias Kantele.Character.Carry
   alias Kantele.Character.CommandView
   alias Kantele.Character.Records
   alias Kantele.Character.PlayerMeta
@@ -672,6 +673,136 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   def result_character(conn, _event), do: conn
+
+  # ---- 背着的非活体角色交给 NPC（LPC give.c 角色对象分支）----
+
+  # NPC 侧收受端：把 `room/give_carried_character` 转来的角色对象交给
+  # NPC 的 `accept_object` 等效实现（当前只有欧阳克有角色类 accept 规则）。
+  #
+  # LPC `give.c` 的角色对象路径没有「物品进背包」这一步 —— 由
+  # `accept_object` 自己决定把她送到哪里（欧阳克是 `ob->move(丽春院)`），
+  # 因此这里不做通用转移，只按 accept 规则分发。
+  def accept_character(conn, %{data: %{carried: carried} = data}) do
+    npc = conn.character
+
+    case character_accept_rule(npc) do
+      {:ouyangke_woman, rule} ->
+        Kantele.World.OuyangkeAccept.handle(conn, npc, carried, data, data[:from_name], rule)
+
+      nil ->
+        # LPC 通用 `::accept_object` 对非物品对象返回 0 → 「$n不肯要$N的…」
+        reply_character_object(data, %{ok: false, reason: "#{npc.name}不肯要。"})
+        conn
+    end
+  end
+
+  # 角色类 accept 规则：只认 kind 是「角色对象」语义的那几种。
+  defp character_accept_rule(npc) do
+    rules = (npc.meta && Map.get(npc.meta, :accept)) || []
+
+    Enum.find_value(rules, fn
+      %{kind: "ouyangke_woman"} = rule -> {:ouyangke_woman, rule}
+      _ -> nil
+    end)
+  end
+
+  # 赠与端回执：结算 shen / 银两 / can_learn，并从 meta.carrying 移除。
+  def result_character_object(conn, %{data: %{ok: true} = data}) do
+    character = conn.character
+    carried_id = Map.get(data, :carried_id)
+
+    character =
+      character
+      |> Carry.remove(carried_id)
+      |> add_coins(Map.get(data, :coins) || 0)
+      |> add_shen(Map.get(data, :shen_delta) || 0)
+      |> bump_can_learn(Map.get(data, :can_learn_add) || 0)
+
+    # LPC 第 264-268 行：count > 10 → tell_object + set ke
+    {character, ke_line} = maybe_unlock_lingshe(character)
+
+    Records.save(character)
+
+    conn = put_character(conn, character)
+
+    conn =
+      if ke_line do
+        render(conn, CommandView, "text", %{text: ke_line})
+      else
+        conn
+      end
+
+    conn
+    |> render(CommandView, "text", %{
+      text: "#{Map.get(data, :carried_name) || "她"}已经被带走了。\n"
+    })
+    |> prompt(CommandView, "prompt", %{})
+  end
+
+  def result_character_object(conn, %{data: data}) do
+    reason = Map.get(data, :reason) || "对方不肯要。"
+
+    conn
+    |> render(CommandView, "text", %{text: reason <> "\n"})
+    |> prompt(CommandView, "prompt", %{})
+  end
+
+  def result_character_object(conn, _event), do: conn
+
+  defp reply_character_object(data, payload) do
+    case Map.get(data, :reply_to) do
+      pid when is_pid(pid) ->
+        send(pid, %Event{
+          from_pid: self(),
+          topic: "give_character_object/result",
+          data: payload
+        })
+
+        :ok
+
+      _ ->
+        :ok
+    end
+  end
+
+  defp add_coins(character, 0), do: character
+
+  defp add_coins(character, amount) do
+    %{character | meta: %{character.meta | coins: (character.meta.coins || 0) + amount}}
+  end
+
+  defp add_shen(character, 0), do: character
+
+  defp add_shen(character, delta) do
+    stats = character.meta.stats
+    %{character | meta: %{character.meta | stats: %{stats | shen: (stats.shen || 0) + delta}}}
+  end
+
+  defp bump_can_learn(character, 0), do: character
+
+  defp bump_can_learn(character, amount) do
+    key = "can_learn/lingshe-quan/count"
+    marks = Map.get(character.meta, :marks) || %{}
+    %{character | meta: Map.put(character.meta, :marks, Map.update(marks, key, amount, &(&1 + amount)))}
+  end
+
+  # LPC：`if (who->query("can_learn/lingshe-quan/count") > 10) { tell_object(...); set("can_learn/lingshe-quan/ke", 1); }`
+  defp maybe_unlock_lingshe(character) do
+    key = "can_learn/lingshe-quan/count"
+    ke_key = "can_learn/lingshe-quan/ke"
+    marks = Map.get(character.meta, :marks) || %{}
+
+    if Map.get(marks, key, 0) > 10 and Map.get(marks, ke_key) != 1 do
+      character = %{
+        character
+        | meta: Map.put(character.meta, :marks, Map.put(marks, ke_key, 1))
+      }
+
+      {character, "\n既然你帮了我这么多次,就传授你几手武功吧。\n"}
+    else
+      {character, nil}
+    end
+  end
 
   # ---- forge 议价结果（莫邪进程 → 玩家进程） ----
   # 玩家把材料/钱币交给莫邪后，莫邪进程通过 `forge/accept` 事件把回复与结算送达玩家：

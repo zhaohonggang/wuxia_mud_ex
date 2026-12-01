@@ -4196,6 +4196,8 @@ chats = [
 
 
   carry = [
+    # LPC d/hangzhou/npc/dabei.c:68-75 单件「莲花指」：无人持有且 random(10)==1 才给出。
+    { id = clone_lib.items.lianhuazhi.id singleton = true chance = 10 },
     { id = items.cloth.id }
   ]
 

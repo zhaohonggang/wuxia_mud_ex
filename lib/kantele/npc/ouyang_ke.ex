@@ -1,6 +1,7 @@
 defmodule Kantele.NPC.OuyangKe do
   @moduledoc """
-  欧阳克 `accept_fight`（LPC `kungfu/class/ouyang/ouyangke.c:162-172`）。
+  欧阳克 `accept_fight`（LPC `kungfu/class/ouyang/ouyangke.c:162-172`）
+  与 `do_back` 定时回调（同文件 `325-341`）。
 
   LPC 原文：
 
@@ -18,6 +19,10 @@ defmodule Kantele.NPC.OuyangKe do
 
   女性挑战者由本模块直接拒绝；男性返回 `:allow`，继续走 `engage.fight`
   的普通 `accept=true` 与 NPC attitude 分支（等价于 LPC `::accept_fight(ob)`）。
+
+  `do_back` 由 `Kantele.World.OuyangkeAccept.schedule_do_back/2` 定时投递
+  `npc/ouyangke_do_back`，本模块只做事件入口转发（逻辑在 OuyangkeAccept 里，
+  与 accept_object 同源，便于一处维护）。
   """
 
   alias Kantele.World.NpcActions.Helpers
@@ -32,6 +37,9 @@ defmodule Kantele.NPC.OuyangKe do
   end
 
   def engage_decide(_npc, _attacker, _type), do: :allow
+
+  @doc "`npc/ouyangke_do_back` 事件入口（LPC `do_back()`）。"
+  def do_back(conn, _event), do: Kantele.World.OuyangkeAccept.do_back(conn)
 
   defp gender_of(%{meta: %{env: env}}) when is_map(env) do
     Map.get(env, "gender") || Map.get(env, :gender)

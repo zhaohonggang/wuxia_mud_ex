@@ -33,8 +33,13 @@ defmodule Kantele.World.SingletonItems do
     未登记 → `register/1` 并正常装备；已登记 → 改用该项的 `fallback` 物品
     （LPC else 分支），无 fallback 则跳过（NPC 不带该件）。
 
-  纯登记表：不做容量/持有者追踪 —— 那是 give_item 的 unique 检查
-  （`present(name, me)`）与房间物品系统的事。
+  #1415：`register/2` / `claim/2` 额外保存 owner 快照，供 give_item 的
+  `find_object` 持有者遍历使用（LPC `environment(ob)` 能跨房间找到持有者）。
+  ETS 行从 `{item_id, true}` 改成 `{item_id, owner}`，`taken?/1` 只看键是否存在，
+  旧调用与旧测试语义不变。
+
+  不做容量追踪 —— 那是 give_item 的 unique 检查（`present(name, me)`）
+  与房间物品系统的事。
   """
 
   @table :kantele_singleton_items
@@ -60,11 +65,37 @@ defmodule Kantele.World.SingletonItems do
     end
   end
 
-  @doc "登记发放。表未创建时先建（防御路径）。"
-  @spec register(String.t()) :: :ok
-  def register(item_id) when is_binary(item_id) do
+  @doc "登记发放。表未创建时先建（防御路径）。owner 为可选持有者快照。"
+  @spec register(String.t(), term()) :: :ok
+  def register(item_id, owner \\ nil) when is_binary(item_id) do
     init()
-    :ets.insert(@table, {item_id, true})
+    :ets.insert(@table, {item_id, owner})
     :ok
+  end
+
+  @doc "原子领取：未登记则写入 owner 并返回 :ok；已登记返回 {:error, :taken}。"
+  @spec claim(String.t(), term()) :: :ok | {:error, :taken}
+  def claim(item_id, owner \\ nil) when is_binary(item_id) do
+    init()
+
+    case :ets.insert_new(@table, {item_id, owner}) do
+      true -> :ok
+      false -> {:error, :taken}
+    end
+  end
+
+  @doc "读取登记时的 owner 快照；未登记返回 nil。"
+  @spec owner(String.t()) :: term() | nil
+  def owner(item_id) when is_binary(item_id) do
+    case :ets.whereis(@table) do
+      :undefined ->
+        nil
+
+      _ ->
+        case :ets.lookup(@table, item_id) do
+          [{^item_id, owner}] -> owner
+          _ -> nil
+        end
+    end
   end
 end

@@ -4517,10 +4517,14 @@ zones "clone_lib" {
 
     items "18niou" {
       name = "十八泥偶"
+      aliases = ["18 niou", "18", "niou"]
       description = "这是一个小木盒，盒中垫着棉花，并列着三排泥制玩偶，每排 六个，共是一十八个。玩偶制作得非常精巧，每个都是裸体的 男人，皮肤上涂了白垩，画满了条条红线，更有无数黑点，都 是脉络和穴道的方位。似乎都是和内功心法有关。"
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "nie" handler = "do_nie_18niou" }
   ]
     }
 
@@ -7366,6 +7370,7 @@ zones "clone_lib" {
 
     items "huangjinfu" {
       name = "黄金斧"
+      aliases = ["huangjin fu", "huangjin", "fu"]
       description = "这是一柄纯金黄铸造的大斧，斧柄末端似乎有些松动。"
   verbs = [
     "get",
@@ -7378,6 +7383,10 @@ zones "clone_lib" {
     wield = "{npc}举起一柄纯黄所铸的大斧，随手挥舞了两下。"
     unwield = "{npc}哈哈一笑，将手中的黄金斧收回背后。"
   }
+  actions = [
+    { verb = "pick" handler = "do_pick_huangjinfu" },
+    { verb = "turn" handler = "do_pick_huangjinfu" }
+  ]
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -25167,7 +25176,36 @@ chats = [
     } },
     { key = "冷月宝刀" value = " inquire about baodao (unimplemented)" },
     { key = "闯王军刀" value = " inquire about jundao (unimplemented)" },
-    { key = "胡家拳经" value = " inquire about quanjing (unimplemented)" },
+    # LPC kungfu/class/hu/hufei.c:930-983 ask_quanjing（单件 + 持有者遍历）
+    { key = "胡家拳经" value = {
+      kind = "give_item"
+      item = "clone_lib:hujia1"
+      match = "hujia quanjing"
+      unique = true
+      singleton = true
+      owner_check = true
+      plain_denies = true
+      family = "关外胡家"
+      vision_name = "胡斐"
+      family_deny = "你是哪里来的？跑来跟我罗嗦什么！"
+      master_id = true
+      master_before_gates = true
+      master_deny = "你又不是我的弟子，跟我罗嗦些什么？"
+      min_shen = 10000
+      min_shen_deny = "你不是我侠义中人，这拳经我不能给你。"
+      min_combat_exp = 10000
+      min_exp_deny = "你现在经验太浅，不用忙着去阅读拳经。"
+      max_skill_levels = { hujia_quan = 119 }
+      max_skill_deny = "你胡家拳法的造诣已经不浅了，那本拳经还是留给后辈们读吧。"
+      owner_item_label = "胡家拳经"
+      owner_self_deny = "我胡家的家传拳经不就是你拿着在看吗？"
+      owner_lost_deny = "…嗯…胡家拳经现在不在我手里。"
+      owner_sect_deny = "胡家拳经现在暂时被你兄弟{name}取去看了，你要看就去找他吧。"
+      owner_outsider_deny = "我们胡家的家传拳经现在落在了{name}手中，你去把它夺回来吧！"
+      npc_say_intro = "{CYN}{npc}点头道：…嗯…这本拳经你就拿去吧，可要认真研读。{nl}{NOR}"
+      give_vision = "{CYN}{npc}拿出「胡家拳经」给{name}。{nl}{NOR}"
+      silent_success = true
+    } },
     { key = "胡家刀谱" value = " inquire about daopu (unimplemented)" },
     { key = "横扫千军" value = "咦？这是什么招数，我没听说过。" },
     { key = "程灵素" value = "现在我也不知道她在哪里，只是曾经听她说过好像要去襄阳。" },
@@ -37391,7 +37429,13 @@ chats = [
   ]
 
   accept = [
-    { kind = "any" accept = false msg = ["你没有这件东西。"] }
+    # GAP #962：LPC `ouyangke.c:174-323 accept_object` 收的是**角色对象**
+    # （被背着的昏迷女子），不是物品实例。八道门（性别/尸体/胞妹/丽春院/
+    # 年龄/容貌/次数）与结算（银两 20+addition、shen−addition、can_learn 计数、
+    # 传送丽春院、10~20s 后 do_back）见 `lib/kantele/world/ouyangke_accept.ex`。
+    { kind = "ouyangke_woman" accept = true },
+    # 物品一律拒收，逐字对齐 LPC `command("say 我欧阳克不需要这件东西。")`
+    { kind = "any" accept = false fail_msg = ["我欧阳克不需要这件东西。"] }
   ]
 
   engage = {
@@ -54163,7 +54207,31 @@ chats = [
   }
 
     inquiries = {
-      武当药理 = " GAP #937：LPC ask_book1 发放 /clone/lonely/book/wudang（武当药理书），ex data 无此 item；且 owner 遍历（同门/外人/借出）无法用 GiveItem 表达。"
+      武当药理 = {
+        # LPC kungfu/class/wudang/song.c:206-252 ask_book1（单件 + 持有者遍历）
+        kind = "give_item"
+        item = "clone_lib:wudang"
+        match = "wudang yaoli"
+        unique = true
+        singleton = true
+        owner_check = true
+        plain_denies = true
+        family = "武当派"
+        vision_name = "宋远桥"
+        family_deny = "你又不是我武当派的传人，这话是什么意思？"
+        min_shen = 10000
+        min_shen_deny = "你侠义正事做得不够，这本书我还不能给你。"
+        min_skill_levels = { wudang_yaoli = 50 }
+        min_skill_deny = "你对武当药理的了解太浅，还是过段时间再说吧。"
+        owner_item_label = "那本药理"
+        owner_self_deny = "那本药理不就是你拿着在看吗？"
+        owner_lost_deny = "…嗯…武当药理现在不在我手里。"
+        owner_sect_deny = "那书现在暂时是你同门{name}在看，你要用就去找他吧。"
+        owner_outsider_deny = "武当药理经现在落在了{name}手中，你去找他索回吧。"
+        npc_say = "这本武当药理你就拿去看吧，可要认真研读。"
+        give_vision = "{HIW}{npc}拿出「武当药理」给{name}。{nl}{NOR}"
+        silent_success = true
+      }
       太极十三式 = {
         kind = "give_item"
         item = "clone_lib:force_book"

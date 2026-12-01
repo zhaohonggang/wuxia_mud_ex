@@ -72,6 +72,34 @@ defmodule Kantele.World.CarryTest do
              "解析成功 #{length(ok)} 个，未解析 #{length(bad)} 个 —— " <>
                "未解析样例 #{inspect(Enum.take(bad, 8))}"
     end
+
+    test "#1415 六名 NPC 的单件 carry chance 保留分母并解引用", %{world: world} do
+      expected = [
+        {"大悲尊者", "hangzhou", "clone_lib:lianhuazhi", 10},
+        {"无洞上人", "huanghe", "clone_lib:qilian", 10},
+        {"孙玉溪", "xiakedao", "clone_lib:qixingzhi", 10},
+        {"大天龙", "luoyang", "clone_lib:tianlongzhi", 10},
+        {"幽冥道人", "foshan", "clone_lib:youmingzhi", 10},
+        {"浪翻云", "luoyang", "clone_lib:zhaobook", 4}
+      ]
+
+      Enum.each(expected, fn {name, zone, item_id, chance} ->
+        character =
+          Enum.find(
+            world.characters,
+            &(&1.name == name and Map.get(&1.meta, :zone_id) == zone)
+          ) || raise("#{name} (#{zone}) not found")
+
+        entry =
+          Enum.find(Map.get(character.meta, :carry) || [], fn
+            entry when is_map(entry) -> Map.get(entry, :id) == item_id
+            _ -> false
+          end) || raise("#{name} 未携带 #{item_id}: #{inspect(character.meta.carry)}")
+
+        assert Map.get(entry, :singleton) == true
+        assert Map.get(entry, :chance) == chance
+      end)
+    end
   end
 
   describe "SpawnController 侧：按物品类型推断槽位" do

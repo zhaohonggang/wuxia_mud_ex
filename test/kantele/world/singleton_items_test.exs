@@ -10,12 +10,14 @@ defmodule Kantele.World.SingletonItemsTest do
 
   use ExUnit.Case, async: false
 
+  alias Kantele.Character.SpawnController
   alias Kantele.World.Loader
   alias Kantele.World.SingletonItems
 
   setup do
     # 独立表名做不到（模块写死 @table），async: false 下串行清理即可
     SingletonItems.init()
+
     on_exit(fn ->
       case :ets.whereis(:kantele_singleton_items) do
         :undefined -> :ok
@@ -41,6 +43,33 @@ defmodule Kantele.World.SingletonItemsTest do
     end
   end
 
+  describe "carry chance 判定（#1415）" do
+    test "random(N) == 1；nil 无条件通过" do
+      assert SpawnController.carry_chance_pass?(10, fn 10 -> 1 end)
+      refute SpawnController.carry_chance_pass?(10, fn 10 -> 2 end)
+      assert SpawnController.carry_chance_pass?(nil, fn _ -> flunk("nil 不应掷骰") end)
+    end
+
+    test "只有掷中才登记单件，已领取则走 fallback 分支" do
+      item_id = "clone_lib:lianhuazhi"
+
+      entry = %{
+        id: item_id,
+        singleton: true,
+        chance: 10,
+        fallback: nil
+      }
+
+      assert :skip = SpawnController.claim_singleton(entry, fn 10 -> 2 end)
+      refute SingletonItems.taken?(item_id)
+
+      assert :claim = SpawnController.claim_singleton(entry, fn 10 -> 1 end)
+      assert SingletonItems.taken?(item_id)
+
+      assert :fallback = SpawnController.claim_singleton(entry, fn _ -> flunk("已领取不应再掷骰") end)
+    end
+  end
+
   setup_all do
     world = Loader.load()
 
@@ -53,7 +82,6 @@ defmodule Kantele.World.SingletonItemsTest do
   end
 
   describe "UCL 加载（左冷禅）" do
-
     test "carry 的 singleton 项结构正确（id/fallback 已解引用）", %{carry: carry} do
       entry = Enum.find(carry, &is_map/1) || raise("no singleton entry")
 
