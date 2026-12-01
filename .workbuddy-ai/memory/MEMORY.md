@@ -41,4 +41,5 @@
 - UG-05 真缺口 36（含 #144 #1017）。#145~#150 已登记回归清单，等待全量回归授权。
 - **S-05 `challenge.c` 跨核对已完成（Task #1364）** → 8 缺口 G-1~G-8，见 `docs/S-05_challenge_cross_check_report.zh-CN.md`；**Task #1371（挑战缺口移植）已完成**：G-2/G-3（Challenger.accept/2 find_respond+cannot_accept），G-1（master_opinion 4 步骤），G-4（continue_story 等效），G-6（rumor 频道），G-5（fighting taunt），G-7（固定房 liuxi:guangchang），G-8（nation 字段）。12 测试用例全过。
 - 单一入口 `docs/移植缺口统一执行计划.zh-CN.md`（UG-01→UG-12）。
-- 所有代码改动均未提交/未推送；等待用户授权全量回归与 commit（需 `character_metadata_backup.sql`）。
+- **Task #1297（字符作为可转让实体，give pipeline 扩展）已完成**：`give_command.ex`（`find_follower/2` + `do_give_character/3`，发 `room/give_character`）、`room.ex`（`GiveCharacterRequestEvent` 模块、`event("room/give_character", :call)`）、`give_event.ex`（`receive_character/2`：`follow/set-leader`+`follow/register`+`give_character/result`；`result_character/2`：从 giver `meta.followers` 移除）、`events.ex`（`scope(Kantele.Character)` GiveEvent + `NonPlayerEvents` GiveEvent 注册 `characters/give_character`/`give_character/result`）。`mix compile` 通过；`give_command_test`+`follow_command_test` 22/0；`room_test` 4/0。等待用户授权全量回归与 commit（需 `character_metadata_backup.sql`）。
+- **代码已 commit 9e8cbd79 并推送至 kalevala 分支**（含 Task #1297 及 S-03/S-04 预留未提交改动）。全量回归仍需用户明确授权。

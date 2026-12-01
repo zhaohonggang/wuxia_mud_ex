@@ -93,6 +93,9 @@ defmodule Kantele.Character.Events do
     module(GiveEvent) do
       event("characters/give", :receive)
       event("give/result", :result)
+      # 跟随者/随从转让（Task #1297）：target 收到跟随者后设置 leader 并回执，赠与人从 meta.followers 移除
+      event("characters/give_character", :receive_character)
+      event("give_character/result", :result_character)
       event("xiaoer/process_give", :xiaoer_process_give)
       event("forge/accept", :forge_accept)
       event("forge/refund", :forge_refund)
@@ -455,8 +458,10 @@ defmodule Kantele.Character.NonPlayerEvents do
     # 赠与者因 `assign(:prompt, false)` 收不到任何回执 → 体感「give 没反应 / 无日志」。
     # 这里只挂收受端 `:receive`；回执类（give/result、hunter/give-trap 等）由玩家
     # 侧 Kantele.Character.Events 处理，NPC 侧不需要。
+    # 跟随者/随从转让收受端（Task #1297）：NPC 作为新领袖收到跟随者转让请求，设置 leader 并回执
     module(GiveEvent) do
       event("characters/give", :receive)
+      event("characters/give_character", :receive_character)
     end
 
     module(NpcCutEvent) do

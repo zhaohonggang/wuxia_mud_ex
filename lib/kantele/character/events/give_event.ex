@@ -42,6 +42,52 @@ defmodule Kantele.Character.GiveEvent do
     end
   end
 
+  # ---- 跟随者转让收受端：characters/give_character（Task #1297）----
+  # 目标角色（将成为新领袖）收到跟随者转让请求：
+  #   1. 向跟随者发 follow/set-leader（记录 leader）
+  #   2. 向自己发 follow/register（登记跟随者进 meta.followers）
+  #   3. 向赠与人回执 give_character/result (ok:true)
+  def receive_character(conn, %{data: %{follower: follower, from_name: from_name, reply_to: reply_to} = data}) do
+    character = conn.character
+
+    # 1. 通知跟随者：你的新领袖是我（写入 follower.meta.leader）
+    if is_pid(follower.pid) do
+      send(follower.pid, %Event{
+        from_pid: self(),
+        topic: "follow/set-leader",
+        data: %{
+          leader: %{id: character.id, pid: self(), name: character.name}
+        }
+      })
+    end
+
+    # 2. 自己登记跟随者进 meta.followers（走 FollowEvent.register/2）
+    send(self(), %Event{
+      from_pid: self(),
+      topic: "follow/register",
+      data: %{
+        follower: follower
+      }
+    })
+
+    # 3. 向赠与人回执
+    send(reply_to, %Event{
+      from_pid: self(),
+      topic: "give_character/result",
+      data: %{
+        ok: true,
+        follower_id: follower.id,
+        follower_name: follower.name,
+        from_id: character.id,
+        to_id: character.id
+      }
+    })
+
+    conn
+    |> render(CommandView, "text", %{text: "#{follower.name}决定开始跟随你一起行动。\n"})
+    |> prompt(CommandView, "prompt", %{})
+  end
+
   defp generic_accept?(%{meta: %{accept: rules}}) when is_list(rules) and rules != [], do: true
   defp generic_accept?(_), do: false
 
@@ -597,6 +643,35 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   def result(conn, _event), do: conn
+
+  # ---- 跟随者转让赠与端：give_character/result（Task #1297）----
+  # 确认跟随者转让后，从自己的 meta.followers 移除该跟随者
+  def result_character(conn, %{data: %{ok: true, follower_id: follower_id}}) do
+    character = conn.character
+    followers = Map.get(character.meta, :followers, [])
+
+    new_followers = Enum.reject(followers, fn f -> f.id == follower_id end)
+
+    if length(new_followers) != length(followers) do
+      character = %{character | meta: %{character.meta | followers: new_followers}}
+      Records.save(character)
+
+      conn
+      |> put_character(character)
+      |> render(CommandView, "text", %{text: "你把跟随者交给了对方。\n"})
+      |> prompt(CommandView, "prompt", %{})
+    else
+      conn
+    end
+  end
+
+  def result_character(conn, %{data: %{ok: false}}) do
+    conn
+    |> render(CommandView, "text", %{text: "对方不肯接受跟随者。\n"})
+    |> prompt(CommandView, "prompt", %{})
+  end
+
+  def result_character(conn, _event), do: conn
 
   # ---- forge 议价结果（莫邪进程 → 玩家进程） ----
   # 玩家把材料/钱币交给莫邪后，莫邪进程通过 `forge/accept` 事件把回复与结算送达玩家：
