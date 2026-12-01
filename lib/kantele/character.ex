@@ -87,13 +87,29 @@ defmodule Kantele.Character.PlayerMeta do
     #   option  个人界面选项（cmds/usr/option.c）：Room.LookEvent 要读
     #           `option["map_hidden"]` 决定是否显示区域小地图。该字段很小且已落盘，
     #           不保留会让开关在房间侧恒为「未设定」。
+    #   marks   剧情/任务标记（LPC `query("story/xxx")`、`query("can_learn/xxx")`）。
+    #           LPC 里**任何**对象都能对玩家 `query("story/xxx")`，所以
+    #           `adm/daemons/story/*.c` 的 `select_character` 才能在守护进程里筛人；
+    #           ex 的 `Presence.track/1` 存的是 trim 后的角色，裁掉 marks 会让剧情
+    #           守护进程读不到标记（`!$1->query("story/sanfenjian")` 恒真），
+    #           从而把已获剧情的人重复选中。该字段是一个小 map，代价可接受。
     #
     # 这些字段都会被**房间侧**读到：移动事件的 character、房间 state 的 characters
     # 都经过 `Kalevala.Character.Conn.private/1`（= Meta.trim）。裁掉它们会导致
     # valid_leave 条件恒真/恒假（例如少了 temp，`!me->query_temp('rent_paid')` 永真，
     # 玩家就永远上不了客栈二楼）。
     def trim(meta) do
-      Map.take(meta, [:vitals, :stats, :family, :temp, :env, :combat, :coins, :option])
+      Map.take(meta, [
+        :vitals,
+        :stats,
+        :family,
+        :temp,
+        :env,
+        :combat,
+        :coins,
+        :option,
+        :marks
+      ])
     end
   end
 
@@ -327,6 +343,8 @@ defmodule Kantele.Character.NonPlayerMeta do
   - `defeated_by` 放倒这具尸体的角色 id（cut.c defeated_by：他人尸体不可动）
   - `greetings` 欢迎台词池 `[String.t]`（玩家进入房间触发；nil = 无）
   - `init` 入场配置 `%{greet_delay:, add_actions:, heartbeat:}`（nil = 无）
+  - `look_reaction` 玩家 `look <id>` 命中 NPC 时的专属反应（#1002）：
+    `%{kind: "hostile_look", ids: [...], gender: "女性", message: "..."}`
   - `accept` 收受规则表（accept_object）`[%{kind: "money"|"item_id"|"item_name"|"any",
   min:, id:, name:, accept:}]`（nil = 无规则）
   - `guarder` 守卫配置 `%{family: 门派名, msgs: %{refuse_other: 拒绝文案}}`（nil = 非守卫）
@@ -373,6 +391,9 @@ defmodule Kantele.Character.NonPlayerMeta do
     # `reset_inquiry_state` 合并回 `inquiry_state`（恢复 music_book/shenshe_count）。
     :reset_interval,
     {:reset_inquiry_state, %{}},
+    # #999 LPC `reset()` 里 `set("x", 4 + random(2))`：装载时掷一次给初值，
+    # 每次 reset 再掷一次；只保存 raw {base, sides}，老 NPC 恒为空 map。
+    {:reset_inquiry_rolls, %{}},
     :teach,
     :apprentice,
     :turn_in,
@@ -389,6 +410,9 @@ defmodule Kantele.Character.NonPlayerMeta do
     :my_killer,
     :greetings,
     :init,
+    # #1002 LPC `add_action("do_look", "look")` 的专属 reaction；只给带
+    # `meta.init.add_actions` 的 NPC 配置，未配置的 NPC 恒为 nil。
+    {:look_reaction, nil},
 
     # `coins` 铜钱：room.ex `victim_meta.coins` 在乞讨时读取受访者身上钱数。
     # 受访者可能是 NPC（NonPlayerMeta），默认 nil 即可（|| 0 降级）。
@@ -498,6 +522,7 @@ defmodule Kantele.Character.NonPlayerMeta do
         :guarder,
         :aliases,
         :init,
+        :look_reaction,
         :ask_handler,
         :ask_topics,
         :temp,

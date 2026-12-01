@@ -278,6 +278,10 @@ defmodule Kantele.World.NpcActionHandlers do
     "emei:woyunan" => %{
       "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
     },
+    # #1002 李莫愁 do_look：只看古墓练功房，非 id 命中放行全局 look。
+    "gumu:liangong3" => %{
+      "look" => {Kantele.World.NpcActions.HostileLook, :run}
+    },
     # #812 丁春秋 flatter 两步拜师：只在日月洞激活，不抢其它 NPC 的同名动词。
     "xiyu:riyuedong" => %{
       "flatter" => {Kantele.World.NpcActions.XingxiuFlatter, :run}

@@ -631,6 +631,9 @@ defmodule Kantele.World.Loader do
         # #967 LPC `reset()`：显式配置的 NPC 定时恢复库存；缺省 nil/空 map 零影响。
         reset_interval: numeric_or_nil(Map.get(character_data, :reset_interval)),
         reset_inquiry_state: parse_inquiry_state(Map.get(character_data, :reset_inquiry_state)),
+        # #999 LPC reset() 每次重掷 4+random(2)：保留 raw 骰子规格，
+        # 由 NpcShopEvent.reset/2 重算（老 NPC 的普通整数不进此表）。
+        reset_inquiry_rolls: parse_reset_rolls(Map.get(character_data, :reset_inquiry_state)),
         aliases: parse_aliases(Map.get(character_data, :aliases)),
         teach: parse_teach(Map.get(character_data, :teach)),
         apprentice: parse_apprentice(Map.get(character_data, :apprentice)),
@@ -645,6 +648,8 @@ defmodule Kantele.World.Loader do
         loot: parse_goods(Map.get(character_data, :loot)),
         greetings: parse_greetings(Map.get(character_data, :greetings)),
         init: parse_enter_init(Map.get(character_data, :init)),
+        # #1002 LPC `do_look()`：只解析显式配置的 NPC，老数据恒 nil。
+        look_reaction: parse_look_reaction(Map.get(character_data, :look_reaction)),
         accept: parse_accept_rules(Map.get(character_data, :accept)),
         guarder: parse_guarder(Map.get(Map.get(character_data, :meta, %{}), :guarder)),
         rescue: parse_rescue(Map.get(Map.get(character_data, :meta, %{}), :rescue)),
@@ -1082,6 +1087,32 @@ defmodule Kantele.World.Loader do
 
   defp parse_inquiry_state(_), do: %{}
 
+  # #999 `reset_inquiry_state` 里的 `{random_base = 4 random_sides = 2}` 初值已在
+  # `parse_inquiry_state/1` 掷过一次；这里额外保留骰子规格，让每次 LPC reset()
+  # 都重掷（如李莫愁/小龙女补货 4+random(2)）。普通整数不进表，老配置零变化。
+  defp parse_reset_rolls(state) when is_map(state) do
+    state
+    |> Enum.flat_map(fn
+      {key, value} when is_map(value) ->
+        sides = Map.get(value, :random_sides) || Map.get(value, "random_sides")
+        base = Map.get(value, :random_base) || Map.get(value, "random_base")
+
+        case {base, sides} do
+          {b, s} when is_integer(b) and is_integer(s) and s > 0 ->
+            [{to_string(key), {b, s}}]
+
+          _ ->
+            []
+        end
+
+      _ ->
+        []
+    end)
+    |> Map.new()
+  end
+
+  defp parse_reset_rolls(_), do: %{}
+
   # LPC create() 里 `if (random(5) > 3) set("bagua_count", 1)` 的初值掷骰。
   # UCL 写 `key = { random_sides = 5 random_threshold = 3 }`，装载时按 LPC
   # `random(n) ∈ 0..n-1` 掷一次，结果落为 0/1 整数；普通整数初值原样保留。
@@ -1236,6 +1267,31 @@ defmodule Kantele.World.Loader do
   end
 
   defp parse_enter_init(_), do: nil
+
+  # #1002 LPC `add_action("do_look", "look")` 的逐 NPC 反应配置：
+  # UCL `look_reaction = { kind = "hostile_look" ids = [...] gender = "女性"
+  # message = "..." }`。这里只做归一化，未配置的 NPC 恒 nil。
+  defp parse_look_reaction(nil), do: nil
+
+  defp parse_look_reaction(config) when is_map(config) do
+    normalized = Map.new(config, fn {key, value} -> {to_string(key), value} end)
+
+    ids =
+      case Map.get(normalized, "ids") do
+        list when is_list(list) -> Enum.map(list, &to_string/1)
+        _ -> []
+      end
+
+    %{
+      "kind" => Map.get(normalized, "kind"),
+      "ids" => ids,
+      "gender" => string_or_nil(Map.get(normalized, "gender")),
+      "message" => Map.get(normalized, "message"),
+      "missing_deny" => Map.get(normalized, "missing_deny")
+    }
+  end
+
+  defp parse_look_reaction(_), do: nil
 
   # 收受规则（accept_object）：UCL accept = [ { kind = "money" min = 1000 } ... ]
   defp parse_accept_rules(nil), do: nil
@@ -1721,8 +1777,7 @@ defmodule Kantele.World.Loader do
             {skill, reason}, {skills, denies, unlocks, checks} ->
               skill_id = String.replace(to_string(skill), "_", "-")
 
-              {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks,
-               checks}
+              {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks, checks}
           end)
 
         _ ->
@@ -1813,6 +1868,7 @@ defmodule Kantele.World.Loader do
         case Map.get(recognize, :require_master_ids) do
           ids when is_list(ids) ->
             ids |> Enum.map(&class_value/1) |> Enum.reject(&is_nil/1)
+
           _ ->
             nil
         end,

@@ -7,12 +7,14 @@ defmodule Kantele.Character.EngageEvent do
   - `engage/joined`（双方）：把对方写入 meta.spouse 并清理待处理状态
   - `engage/cancelled`（被求婚方）：对方取消，清理待处理状态
   - `engage/divorced`（被离婚方）：对方离婚，清除自身 meta.spouse
+  - `engage/spouse-death`（#1005a 配偶方）：妻子被他人杀死，+1 `static/sadly` 并私发哀伤文案
   """
 
   use Kalevala.Character.Event
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.SpouseSadness
 
   def propose(conn, %{data: %{from_id: from_id, from_name: from_name, promise: promise}}) do
     character = conn.character
@@ -86,6 +88,22 @@ defmodule Kantele.Character.EngageEvent do
 
     put_character(conn, %{character | meta: meta})
     |> render(CommandView, "text", %{text: "对方与你解除了婚约，从此各走各路。\n"})
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
+  end
+
+  # #1005a LPC combatd.c:2069-2074：
+  #   couple->add("static/sadly", 1);
+  #   tell_object(couple, "你的妻子死在了" + killer->name(1) +
+  #                       "的手下，你感到了一阵深深的哀伤。\n");
+  def spouse_death(conn, %{data: %{killer_name: killer_name}}) do
+    character = conn.character
+    meta = SpouseSadness.add_sadly(character.meta)
+
+    put_character(conn, %{character | meta: meta})
+    |> render(CommandView, "text", %{
+      text: "你的妻子死在了#{killer_name}的手下，你感到了一阵深深的哀伤。\n"
+    })
     |> prompt(CommandView, "prompt", %{})
     |> save()
   end

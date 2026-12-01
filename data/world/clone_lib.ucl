@@ -17913,7 +17913,34 @@ teach = {
       improve_skills = ["strike", "xianglong-zhang", "martial-cognize"]
       learned = "你学会了「亢龙有悔」。"
     } },
-    { key = "玉竹杖" value = " inquire about me (unimplemented)" }
+    { key = "玉竹杖" value = {
+      kind = "give_item"
+      item = "clone_lib:yuzhu"
+      match = "yuzhu zhang"
+      unique = false
+      # LPC hong.c:897-937 的 return 都是原文，不叠加 RANK_D 敬称。
+      plain_denies = true
+      family = "丐帮"
+      family_deny = "你问这个干嘛？呆一边去。"
+      master_id = true
+      master_before_gates = true
+      master_deny = "嘿，就凭你也想用玉竹杖？"
+      skill_before_shen = true
+      min_skill_levels = { dagou_bang = 150 }
+      min_skill_deny = "就你这样的棒法也想用玉竹杖？"
+      min_shen = 80000
+      min_shen_deny = "你侠义之事做得不够，我岂能将丐帮信物交与你？"
+      owner_check = true
+      owner_item_label = "玉竹杖"
+      owner_self_deny = "玉竹杖不就是你拿着吗，怎么还反倒问起我来了？"
+      owner_lost_deny = "玉竹杖现在不在我这里。"
+      owner_sect_deny = "玉竹杖现在暂时是你同门{name}在用，你要用就去找他吧。"
+      owner_ally_deny = "本帮的玉竹杖现在落在了{name}手中，你去把它找回来吧。"
+      owner_outsider_deny = "本帮的玉竹杖现在落在了{name}手中，你去把它找回来吧。"
+      give_vision = "{npc}拿出玉竹杖给{name}。{nl}"
+      success = "这根玉竹杖你就暂时拿去用吧，可别给我丐帮丢脸。"
+      vision_name = "洪七公"
+    } }
   ]
 
   skills = [
@@ -19154,6 +19181,19 @@ teach = {
   gender = "女性"
   age = 27
   shen_type = -1
+
+  # LPC li.c:71 create(): set("bingpo-zhen", 3)
+  inquiry_state = {
+    bingpo_zhen = 3
+  }
+
+  # LPC li.c:289-292 reset(): set("bingpo-zhen", 4 + random(2))
+  # 900 秒沿用既有 NPC reset() 补货周期（#967/#985）。
+  reset_interval = 900
+  reset_inquiry_state = {
+    bingpo_zhen = { random_base = 4 random_sides = 2 }
+  }
+
   # brain = brains.quester  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -19166,10 +19206,32 @@ teach = {
     max_neili = 5000
     max_qi = 6900
     str = 30
+    # #1005 LPC li.c:79-83 set_temp("apply/attack|defense|damage|unarmed_damage|armor")
+    apply = {
+      attack = 150
+      defense = 150
+      damage = 100
+      unarmed_damage = 100
+      armor = 200
+    }
   }
 
   chat_chance_combat = 120
   chat_msg_combat = ["strike.huan", "strike.shi", "recover", "powerup"]
+
+  # #1002 LPC li.c:98-114 do_look()：命中 id(target) 后，男性玩家被喝斥并 kill_ob。
+  look_reaction = {
+    kind = "hostile_look"
+    ids = ["gumu_li", "li mochou", "li", "mochou"]
+    gender = "女性"
+    message = "{HIR}李莫愁大怒，喝道：我最恨你们这些薄情的臭男人，去死吧！{nl}{NOR}"
+    missing_deny = "你要看什么？"
+  }
+
+  init = {
+    greet_delay = 0
+    add_actions = ["look"]
+  }
 
   apprentice = {
     betray_sect_deny = "唉！去便去了，回来又是何苦由来？"
@@ -19197,7 +19259,86 @@ teach = {
   }
 
   inquiries = [
-    { key = "冰魄银针" value = " inquire about zhen (unimplemented)" },
+    # #1003 LPC kungfu/class/gumu/li.c:157-169 accept_ask() 把
+    # 「历练/历炼/锻炼」转给 QUEST_D->accept_ask（questd.c:398-468）。
+    # li.c:25 set("shen_type", -1) → is_bad() 大笑分支。
+    { key = "历练" value = {
+      kind = "quest_lilian"
+      family = "古墓派"
+      npc_shen = 0
+      npc_shen_type = -1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } },
+    { key = "历炼" value = {
+      kind = "quest_lilian"
+      family = "古墓派"
+      npc_shen = 0
+      npc_shen_type = -1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } },
+    { key = "锻炼" value = {
+      kind = "quest_lilian"
+      family = "古墓派"
+      npc_shen = 0
+      npc_shen_type = -1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } },
+    # LPC kungfu/class/gumu/li.c:260-294 ask_zhen()
+    # 注：LPC 原文查 `query_skill("bingpo-zhen", 1)`，而技能库只有
+    # `bingpo-shenzhen`（原缺陷，见 docs/古墓派教学门控移植计划.zh-CN.md §4）；
+    # 这里按原文保留 bingpo_zhen，不偷偷换成别的技能。
+    { key = "冰魄银针" value = {
+      kind = "give_item"
+      item = "gumu:bingpo_zhen"
+      match = "bingpo zhen"
+      count = "bingpo_zhen"
+      unique = false
+      plain_denies = true
+      master_name = "李莫愁"
+      master_name_deny = "{respect}与我毫无瓜葛，何以问起我的暗器？"
+      min_skill_levels = { bingpo_zhen = 100 }
+      min_skill_deny = "{respect}的冰魄神针手法火候还不到家，拿了冰魄银针也没有什么用。"
+      exhausted = "你来晚了，我手头的冰魄银针已经发完了。"
+      give_vision = "{HIY}{npc}拿出一根{HIW}冰魄银针{HIY}递给{name}。{nl}{NOR}"
+      vision_name = "李莫愁"
+      success = "好吧，这根冰魄银针你先拿去用吧。"
+    } },
     { key = "小龙女" value = "那是我的师妹。你问她想干什么？" },
     { key = "林朝英" value = "那是我的师祖，不该你问的你别问，小心我宰了你。" },
     { key = "风魔舞" value = {
@@ -19214,15 +19355,13 @@ teach = {
       level_order = ["yunzhou-fufa"]
       improve_skills = ["whip", "yunzhou-fufa", "martial-cognize"]
       family = "古墓派"
-      family_deny = "我李莫愁可不教外人。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连云舟舞发都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       max_shen_deny = "哼！像你这样的心慈手软之辈，又能干成什么大事？"
       level_deny = {
         yunzhou_fufa = "你的云舟舞发火候还不够，要多练练。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「风魔舞」。"
     } },
     { key = "寒冰针" value = {
       kind = "sect_master_grant"
@@ -19239,7 +19378,7 @@ teach = {
       level_order = ["bingpo-shenzhen", "force"]
       improve_skills = ["throwing", "bingpo-shenzhen", "martial-cognize"]
       family = "古墓派"
-      family_deny = "我李莫愁可不教外人。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连冰魄神针都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       max_shen_deny = "哼！像你这样的心慈手软之辈，又能干成什么大事？"
@@ -19247,8 +19386,6 @@ teach = {
         bingpo_shenzhen = "你的冰魄神针火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「寒冰针」。"
     } },
     { key = "无所不为" value = {
       kind = "sect_master_grant"
@@ -19264,15 +19401,13 @@ teach = {
       level_order = ["sanwu-shou"]
       improve_skills = ["whip", "sanwu-shou", "martial-cognize"]
       family = "古墓派"
-      family_deny = "我李莫愁可不教外人。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连三无三不手都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       max_shen_deny = "哼！像你这样的心慈手软之辈，又能干成什么大事？"
       level_deny = {
         sanwu_shou = "你的三无三不手火候还不够，要多练练。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「无所不为」。"
     } },
     { key = "赤心连环决" value = {
       kind = "sect_master_grant"
@@ -19289,7 +19424,7 @@ teach = {
       level_order = ["chilian-shenzhang", "force"]
       improve_skills = ["strike", "chilian-shenzhang", "martial-cognize"]
       family = "古墓派"
-      family_deny = "我李莫愁可不教外人。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连五毒神掌都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       max_shen_deny = "哼！像你这样的心慈手软之辈，又能干成什么大事？"
@@ -19297,8 +19432,6 @@ teach = {
         chilian_shenzhang = "你的五毒神掌火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「赤心连环决」。"
     } },
     { key = "千幻神诀" value = {
       kind = "sect_master_grant"
@@ -19315,7 +19448,7 @@ teach = {
       level_order = ["wudu-shenzhang", "dodge"]
       improve_skills = ["strike", "wudu-shenzhang", "martial-cognize"]
       family = "古墓派"
-      family_deny = "我李莫愁可不教外人。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连五毒神掌都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       max_shen_deny = "哼！像你这样的心慈手软之辈，又能干成什么大事？"
@@ -19323,8 +19456,6 @@ teach = {
         wudu_shenzhang = "你的五毒神掌火候还不够，要多练练。"
         dodge = "你的轻功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「千幻神诀」。"
     } },
     { key = "无所不至" value = {
       kind = "sect_master_grant"
@@ -19341,7 +19472,7 @@ teach = {
       level_order = ["sanwu-shou", "dodge"]
       improve_skills = ["whip", "sanwu-shou", "martial-cognize"]
       family = "古墓派"
-      family_deny = "我李莫愁可不教外人。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连三无三不手都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       max_shen_deny = "哼！像你这样的心慈手软之辈，又能干成什么大事？"
@@ -19349,8 +19480,6 @@ teach = {
         sanwu_shou = "你的三无三不手火候还不够，要多练练。"
         dodge = "你的轻功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「无所不至」。"
     } },
     { key = "无孔不入" value = {
       kind = "sect_master_grant"
@@ -19367,7 +19496,7 @@ teach = {
       level_order = ["sanwu-shou", "force"]
       improve_skills = ["whip", "sanwu-shou", "martial-cognize"]
       family = "古墓派"
-      family_deny = "我李莫愁可不教外人。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连三无三不手都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       max_shen_deny = "哼！像你这样的心慈手软之辈，又能干成什么大事？"
@@ -19375,8 +19504,6 @@ teach = {
         sanwu_shou = "你的三无三不手火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「无孔不入」。"
     } },
     { key = "万毒噬心" value = {
       kind = "sect_master_grant"
@@ -19393,7 +19520,7 @@ teach = {
       level_order = ["wudu-shenzhang", "force"]
       improve_skills = ["strike", "wudu-shenzhang", "martial-cognize"]
       family = "古墓派"
-      family_deny = "我李莫愁可不教外人。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连五毒神掌都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       max_shen_deny = "哼！像你这样的心慈手软之辈，又能干成什么大事？"
@@ -19401,8 +19528,6 @@ teach = {
         wudu_shenzhang = "你的五毒神掌火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「万毒噬心」。"
     } }
   ]
 
@@ -19509,6 +19634,14 @@ teach = {
     max_neili = 8000
     max_qi = 6500
     str = 30
+    # #1005 LPC lin.c:79-83 set_temp("apply/attack|defense|damage|unarmed_damage|armor")
+    apply = {
+      attack = 150
+      defense = 150
+      damage = 100
+      unarmed_damage = 100
+      armor = 200
+    }
   }
 
   chat_chance_combat = 120
@@ -19532,7 +19665,81 @@ teach = {
 
   inquiries = [
     { key = "古墓派" value = "是啊，这里就是我一手创下的古墓派" },
-    { key = "玉女心经" value = "( : ask_xinjing() :)" },
+    # #1003 LPC kungfu/class/gumu/lin.c:128-138 accept_ask() 把
+    # 「历练/历炼/锻炼」转给 QUEST_D->accept_ask（questd.c:398-468）。
+    # lin.c:28 set("shen_type", 1) → is_good() 欣慰分支。
+    { key = "历练" value = {
+      kind = "quest_lilian"
+      family = "古墓派"
+      npc_shen = 0
+      npc_shen_type = 1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } },
+    { key = "历炼" value = {
+      kind = "quest_lilian"
+      family = "古墓派"
+      npc_shen = 0
+      npc_shen_type = 1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } },
+    { key = "锻炼" value = {
+      kind = "quest_lilian"
+      family = "古墓派"
+      npc_shen = 0
+      npc_shen_type = 1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } },
+    # LPC kungfu/class/gumu/lin.c:172-197 ask_xinjing()
+    # 三条拒绝都是 command("say ...") 房间广播，LPC return 1 无私发文案。
+    { key = "玉女心经" value = {
+      kind = "gumu_xinjing"
+      master_name = "林朝英"
+      npc_name = "林朝英"
+      mark = "can_learn/yunv-xinjing/wall"
+      min_levels = { yunv_xinjing = 180 }
+      master_name_deny = "玉女心经的口诀我只传授给我的弟子。"
+      learned_deny = "玉女心经的口诀我不是已经传授给你了吗？"
+      min_level_deny = "你玉女心经的修为还不够，现在不能传授给你口诀。"
+      emote_text = "点了点头。"
+      success_vision = "{HIC}林朝英说道：“好吧，现在我就将玉女心经的口诀传授给你，你可记好了！”{HIY}{nl}林朝英悄悄地将玉女心经的口诀传授给{name}。{nl}{NOR}"
+      vision_name = "林朝英"
+    } },
     { key = "玉蜂针" value = "我这儿没有，别问我。" },
     { key = "王重阳" value = "大胆后辈小子，也敢直呼重阳祖师之名？" },
     { key = "重阳祖师" value = "重阳是全真教的掌教，自号“活死人”。" },
@@ -19550,15 +19757,13 @@ teach = {
       level_order = ["suxin-jian", "dodge"]
       improve_skills = ["sword", "suxin-jian", "martial-cognize"]
       family = "古墓派"
-      family_deny = "玉女心经的口诀我只传授给我的弟子。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连素心剑法都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
         suxin_jian = "你的素心剑法火候还不够，要多练练。"
         dodge = "你的轻功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「连环剑术」。"
     } },
     { key = "风神诀" value = {
       kind = "sect_master_grant"
@@ -19574,15 +19779,13 @@ teach = {
       level_order = ["yinsuo-jinling", "force"]
       improve_skills = ["whip", "yinsuo-jinling", "martial-cognize"]
       family = "古墓派"
-      family_deny = "玉女心经的口诀我只传授给我的弟子。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连银索金铃都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
         yinsuo_jinling = "你的银索金铃火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「风神诀」。"
     } },
     { key = "开天辟地" value = {
       kind = "sect_master_grant"
@@ -19598,15 +19801,13 @@ teach = {
       level_order = ["yinsuo-jinling", "force"]
       improve_skills = ["whip", "yinsuo-jinling", "martial-cognize"]
       family = "古墓派"
-      family_deny = "玉女心经的口诀我只传授给我的弟子。"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连银索金铃都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
         yinsuo_jinling = "你的银索金铃火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "这招我不是已经教会你了吗？"
-      learned = "你学会了「开天辟地」。"
     } }
   ]
 
@@ -19710,6 +19911,17 @@ teach = {
   age = 22
   shen_type = 1
 
+  # LPC longnv.c:78 create(): set("yfzhen_count", 3)
+  inquiry_state = {
+    yfzhen_count = 3
+  }
+
+  # LPC longnv.c:240-242 reset(): set("yfzhen_count", 4 + random(2))
+  reset_interval = 900
+  reset_inquiry_state = {
+    yfzhen_count = { random_base = 4 random_sides = 2 }
+  }
+
   combat = {
     attitude = "friendly"
     combat_exp = 3000000
@@ -19720,6 +19932,14 @@ teach = {
     max_neili = 5000
     max_qi = 5000
     str = 21
+    # #1005 LPC longnv.c:84-88 set_temp("apply/attack|defense|damage|unarmed_damage|armor")
+    apply = {
+      attack = 150
+      defense = 150
+      damage = 100
+      unarmed_damage = 100
+      armor = 200
+    }
   }
 
   chat_chance_combat = 120
@@ -19753,7 +19973,23 @@ teach = {
       vision_name = "小龙女"
       success = "既然这样，那这根银索金铃你就暂时拿去吧。"
     } },
-    { key = "玉蜂针" value = " inquire about zhen (unimplemented)" },
+    # LPC kungfu/class/gumu/longnv.c:133-152 ask_zhen()
+    { key = "玉蜂针" value = {
+      kind = "give_item"
+      item = "gumu:yufeng_zhen"
+      match = "yufeng zhen"
+      count = "yfzhen_count"
+      unique = false
+      plain_denies = true
+      family = "古墓派"
+      family_deny = "{respect}与本派毫无瓜葛，何以问起本派暗器？"
+      min_skill_levels = { yufeng_zhen = 100 }
+      min_skill_deny = "{respect}的玉蜂针手法火候还不到家，拿了玉蜂针也没有什么用。"
+      exhausted = "你来晚了，我手头的玉蜂针已经发完了。"
+      give_vision = "{HIY}{npc}拿出一根玉蜂针递给{name}。{nl}{NOR}"
+      vision_name = "小龙女"
+      success = "好吧，这根玉蜂针你先拿去用吧。"
+    } },
     { key = "千姿百媚" value = {
       kind = "sect_master_grant"
       gate_order = "lpc_masterd"
@@ -19768,15 +20004,13 @@ teach = {
       level_order = ["yunv-jian", "dodge"]
       improve_skills = ["sword", "yunv-jian", "martial-cognize"]
       family = "古墓派"
-      family_deny = "你与本门毫无瓜葛，何以问起本派暗器？"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连玉女剑法都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
         yunv_jian = "你的玉女剑法火候还不够，要多练练。"
         dodge = "你的轻功火候不足，先下去练熟了再来。"
       }
-      maxed = "你自己去领悟吧。"
-      learned = "你学会了「千姿百媚」。"
     } },
     { key = "天罗地网势" value = {
       kind = "sect_master_grant"
@@ -19792,15 +20026,13 @@ teach = {
       level_order = ["tianluo-diwang", "dodge"]
       improve_skills = ["strike", "tianluo-diwang", "martial-cognize"]
       family = "古墓派"
-      family_deny = "你与本门毫无瓜葛，何以问起本派暗器？"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连天罗地网都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
         tianluo_diwang = "你的天罗地网火候还不够，要多练练。"
         dodge = "你的轻功火候不足，先下去练熟了再来。"
       }
-      maxed = "你自己去领悟吧。"
-      learned = "你学会了「天罗地网势」。"
     } },
     { key = "古墓幽居" value = {
       kind = "sect_master_grant"
@@ -19816,15 +20048,13 @@ teach = {
       level_order = ["meinv-quan", "force"]
       improve_skills = ["unarmed", "meinv-quan", "martial-cognize"]
       family = "古墓派"
-      family_deny = "你与本门毫无瓜葛，何以问起本派暗器？"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连美女拳都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
         meinv_quan = "你的美女拳火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "你自己去领悟吧。"
-      learned = "你学会了「古墓幽居」。"
     } },
     { key = "隔空点穴" value = {
       kind = "sect_master_grant"
@@ -19840,15 +20070,13 @@ teach = {
       level_order = ["yinsuo-jinling", "force"]
       improve_skills = ["whip", "yinsuo-jinling", "martial-cognize"]
       family = "古墓派"
-      family_deny = "你与本门毫无瓜葛，何以问起本派暗器？"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连银索金铃都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
         yinsuo_jinling = "你的银索金铃火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "你自己去领悟吧。"
-      learned = "你学会了「隔空点穴」。"
     } },
     { key = "无影针" value = {
       kind = "sect_master_grant"
@@ -19864,15 +20092,13 @@ teach = {
       level_order = ["yufeng-zhen", "force"]
       improve_skills = ["throwing", "yufeng-zhen", "martial-cognize"]
       family = "古墓派"
-      family_deny = "你与本门毫无瓜葛，何以问起本派暗器？"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连玉蜂针都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
         yufeng_zhen = "你的玉蜂针火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "你自己去领悟吧。"
-      learned = "你学会了「无影针」。"
     } },
     { key = "双剑合壁" value = {
       kind = "sect_master_grant"
@@ -19889,7 +20115,7 @@ teach = {
       level_order = ["suxin-jian", "force", "dodge"]
       improve_skills = ["sword", "suxin-jian", "martial-cognize"]
       family = "古墓派"
-      family_deny = "你与本门毫无瓜葛，何以问起本派暗器？"
+      family_deny = "{respect}与我古墓派素无渊源，不知此话从何说起。"
       skill_deny = "你连素心剑法都没学，何谈绝招？"
       gongxian_deny = "你在本门毫无作为，这招我暂时还不能传你。"
       level_deny = {
@@ -19897,8 +20123,6 @@ teach = {
         force = "你的内功火候不足，先下去练熟了再来。"
         dodge = "你的轻功火候不足，先下去练熟了再来。"
       }
-      maxed = "你自己去领悟吧。"
-      learned = "你学会了「双剑合壁」。"
     } }
   ]
 
@@ -20023,6 +20247,39 @@ teach = {
     max_neili = 8500
     max_qi = 7800
     str = 35
+    # #1005 LPC yang.c:99-103 set_temp("apply/attack|defense|damage|unarmed_damage|armor")
+    apply = {
+      attack = 150
+      defense = 150
+      damage = 100
+      unarmed_damage = 100
+      armor = 200
+    }
+  }
+
+  # #1005 LPC yang.c:40-41 set("couple/id", "xiao longnv") / set("couple/name", "小龙女")。
+  # 与 xiaozhao 的 party 键同形：斜杠键与父 map 同时落位，供
+  # query("couple/id") / query("couple") 两条读取路径均可命中。
+  env = [
+    { key = "couple/id" value = "xiao longnv" },
+    { key = "couple/name" value = "小龙女" },
+    { key = "couple" value = {
+      id = "xiao longnv"
+      name = "小龙女"
+    } }
+  ]
+
+  # #1005 LPC yang.c:5 inherit F_GUARDER（未自定义 set("guarder",...)）：
+  # feature/guarder.c 默认拒绝文案落为 {npc}/{name} 逐字文本；
+  # refuse_home 含动态门派名，沿用引擎默认（按 my_fam/fam 插值）。
+  meta = {
+    guarder = {
+      family = "古墓派"
+      msgs = {
+        refuse_other = "{npc}伸手拦住{name}道：对不起，不是我们古墓派的人不得入内！"
+        refuse_carry = "{npc}对{name}喝道：你背的是谁？还不快快放下！"
+      }
+    }
   }
 
   chat_chance_combat = 120
@@ -20053,7 +20310,38 @@ teach = {
     { key = "王重阳" value = "嘿...嘿！" },
     { key = "郭靖" value = "他可真是真正的大侠。" },
     { key = "黄蓉" value = "黄师叔么...真不好说啊。" },
-    { key = "黯然销魂掌" value = "(: teach_sad :)" },
+    { key = "黯然销魂掌" value = {
+      kind = "gumu_teach_sad"
+      skill = "sad-strike"
+      set_level = 10
+      npc_name = "杨过"
+      learned_deny = "你不是已经会了吗？"
+      gender_deny = "我这门武功只适合男性修炼，你还是算了吧！"
+      sadly_deny = "你体会不到那种思念妻子的情怀，无法领会我的黯然销魂掌！"
+      character_deny = "你一心想着去害人，无法领悟黯然销魂的境界！"
+      character_denies = ["阴险奸诈", "心狠手辣"]
+      min_sadly = 3
+      min_int = 34
+      int_deny = "你先天悟性不足，无法领悟黯然销魂掌。"
+      min_str = 34
+      str_deny = "你先天臂力不足，无法修炼黯然销魂掌。"
+      min_max_neili = 3000
+      max_neili_deny = "你的内力修为不足，无法练黯然销魂掌。"
+      min_levels = {
+        force = 320
+        unarmed = 200
+        martial_cognize = 200
+      }
+      level_deny = {
+        force = "你内功修为不足，无法修炼黯然销魂掌。"
+        unarmed = "你的基本拳脚不够娴熟，无法练黯然销魂掌。"
+        martial_cognize = "你武学修养不足，无法领悟炼黯然销魂掌。"
+      }
+      success_vision = "{HIW}{name}{HIW}看了看{npc}{HIW}，道：好！你我也算是颇有渊源，我就传你黯然销魂掌！{nl}{NOR}"
+      success_text = "{HIG}你学会了「黯然销魂掌」。{NOR}"
+      emote_text = "有满腹心事，不知谁能听他诉说..."
+      npc_say = "下去练习吧，记得要好好对待你的妻子！"
+    } },
     { key = "卷字诀" value = {
       kind = "sect_master_grant"
       gate_order = "lpc_masterd"
@@ -20077,8 +20365,6 @@ teach = {
         xuantie_jian = "你的玄铁剑法火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "你不是已经会了吗？"
-      learned = "你学会了「卷字诀」。"
     } },
     { key = "大江东去" value = {
       kind = "sect_master_grant"
@@ -20103,8 +20389,6 @@ teach = {
         xuantie_jian = "你的玄铁剑法火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "你不是已经会了吗？"
-      learned = "你学会了「大江东去」。"
     } },
     { key = "黯然销魂" value = {
       kind = "sect_master_grant"
@@ -20129,8 +20413,6 @@ teach = {
         sad_strike = "你的黯然销魂掌火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "你不是已经会了吗？"
-      learned = "你学会了「黯然销魂」。"
     } },
     { key = "拖泥带水" value = {
       kind = "sect_master_grant"
@@ -20155,8 +20437,6 @@ teach = {
         sad_strike = "你的黯然销魂掌火候还不够，要多练练。"
         force = "你的内功火候不足，先下去练熟了再来。"
       }
-      maxed = "你不是已经会了吗？"
-      learned = "你学会了「拖泥带水」。"
     } }
   ]
 
@@ -20296,14 +20576,39 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 150
     max_jing = 1500
     max_neili = 2500
     max_qi = 2800
+    per = 30
     str = 30
+
+    apply = {
+      damage = 100
+      unarmed_damage = 100
+      armor = 200
+    }
   }
 
   inquiries = [
-    { key = "海市蜃楼" value = " inquire about skill1 (unimplemented)" }
+    # LPC huo.c:88-118 ask_skill1 三分剑术「海市蜃楼」（#1017）：
+    # 已会 → story/sanfenjian → 三分剑术 150 → nod → say → 私发 → sword/三分各 +1 级 → 落标记。
+    { key = "海市蜃楼" value = {
+      kind = "sect_master_unlock_perform"
+      perform_id = "sanfen-jianshu/haishi"
+      skill = "sanfen-jianshu"
+      min_potential = 0
+      random_success = false
+      required_marks = [ "story/sanfenjian" ]
+      required_mark_deny = "{HIR}你这是什么意思？{NOR}"
+      min_skill_levels = { sanfen_jianshu = 150 }
+      level_deny = { sanfen_jianshu = "{HIR}你的三分剑术还不到家，要多练练！{NOR}" }
+      maxed = "{HIR}咦？你不是已经会了吗？{NOR}"
+      emotes = "nod"
+      npc_say = "你可明白了？"
+      improve_skills = [ "sword", "sanfen-jianshu" ]
+      learned = "{HIC}你学会了「海市蜃楼」。{NOR}"
+    } }
   ]
 
   skills = [
@@ -21213,7 +21518,6 @@ teach = {
   gender = "男性"
   age = 32
   shen_type = 1
-  score = 10000
 
   combat = {
     attitude = "peaceful"
@@ -21221,9 +21525,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 2000
     max_neili = 3500
     max_qi = 3000
+    per = 14
     str = 30
   }
 
@@ -21375,7 +21681,6 @@ teach = {
   gender = "男性"
   age = 32
   shen_type = 1
-  score = 10000
 
   combat = {
     attitude = "peaceful"
@@ -21383,9 +21688,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 2000
     max_neili = 3500
     max_qi = 3000
+    per = 14
     str = 30
   }
 
@@ -21507,7 +21814,7 @@ teach = {
   gender = "男性"
   age = 22
   shen_type = 1
-  score = 5000000
+  score = 500000
 
   combat = {
     attitude = "friendly"
@@ -21515,9 +21822,11 @@ teach = {
     con = 40
     dex = 40
     int = 40
+    jiali = 150
     max_jing = 4000
     max_neili = 6000
     max_qi = 5000
+    per = 30
     str = 40
   }
 
@@ -21897,7 +22206,6 @@ teach = {
   gender = "男性"
   age = 28
   shen_type = 1
-  score = 10000
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -21906,9 +22214,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 2500
     max_neili = 1500
     max_qi = 3500
+    per = 20
     str = 30
   }
 
@@ -22037,7 +22347,6 @@ teach = {
   gender = "男性"
   age = 62
   shen_type = 1
-  score = 500000
 
   combat = {
     attitude = "friendly"
@@ -22045,9 +22354,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 5000
     max_neili = 7000
     max_qi = 6000
+    per = 23
     str = 30
   }
 
@@ -22329,7 +22640,6 @@ teach = {
   gender = "女性"
   age = 34
   shen_type = 1
-  score = 1000
 
   combat = {
     attitude = "peaceful"
@@ -22337,9 +22647,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 1200
     max_neili = 2500
     max_qi = 1800
+    per = 28
     str = 30
   }
 
@@ -22478,7 +22790,6 @@ teach = {
   gender = "男性"
   age = 28
   shen_type = 1
-  score = 10000
 
   combat = {
     attitude = "peaceful"
@@ -22486,9 +22797,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 2500
     max_neili = 1500
     max_qi = 3500
+    per = 26
     str = 30
   }
 
@@ -22591,7 +22904,6 @@ teach = {
   gender = "男性"
   age = 34
   shen_type = 1
-  score = 10000
   # LPC wentailai.c unconcious() { die(); }（GAP #1019）。
   unconcious = "die"
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
@@ -22602,9 +22914,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 3000
     max_neili = 5000
     max_qi = 4000
+    per = 24
     str = 30
   }
 
@@ -22772,7 +23086,6 @@ teach = {
   gender = "男性"
   age = 28
   shen_type = 1
-  score = 10000
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -22781,9 +23094,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 3000
     max_neili = 2000
     max_qi = 3500
+    per = 20
     str = 30
   }
 
@@ -22913,7 +23228,7 @@ teach = {
   gender = "男性"
   age = 20
   shen_type = 1
-  score = 10000
+  score = 500000
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -22922,9 +23237,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 2000
     max_neili = 3000
     max_qi = 2800
+    per = 27
     str = 30
   }
 
@@ -23058,7 +23375,6 @@ teach = {
   gender = "男性"
   age = 48
   shen_type = 1
-  score = 10000
 
   combat = {
     attitude = "peaceful"
@@ -23066,9 +23382,11 @@ teach = {
     con = 30
     dex = 30
     int = 30
+    jiali = 100
     max_jing = 3000
     max_neili = 5000
     max_qi = 4500
+    per = 21
     str = 30
   }
 

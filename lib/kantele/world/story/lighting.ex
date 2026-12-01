@@ -1,18 +1,39 @@
 defmodule Kantele.World.Story.Lighting do
-  @moduledoc "story:lighting 雷灾——九天玄雷劈下（LPC lighting.c，简化版）"
+  @moduledoc """
+  story:lighting 雷灾——九天玄雷劈下（LPC lighting.c）
+
+  与旧版「简化赠礼版」的区别：
+
+  - 旧版误掉 `gift/con2`，LPC 本**不赠物品**，已删除。
+  - **选人**（LPC `select_character`）：`environment` 存在 ∧ `outdoors` ∧ `!story/lighting`
+    （ex 中 `outdoors` 与 `!doing` 不单独建模，近似为有房间+未持标记）。
+  - **效果**（LPC `random_gift` 三分支，与 feng 同结构，属性为 con）：
+    - `gift/lighting 已持 或 !random(kar)` → 内层 `qi<1000 或 !random(kar)` → 昏倒
+    - 外层 else → `con+1` 且 `gift/lighting+1`
+  """
+
   @behaviour Kantele.World.Story.Behaviour
 
-  alias Kantele.World.Story.Gift
-  alias Kantele.World.Story.Lines
+  alias Kantele.World.Story.{Lines, PlayerEffect}
+
+  @attr :con
+  @mark "gift/lighting"
 
   @impl true
   def init_state() do
-    case Gift.random_player() do
+    case Gift.random_player(&eligible?/1) do
       nil ->
-        %{}
+        %{skip: true}
 
       player ->
-        %{name: player.name, id: player.id, room_id: player.room_id}
+        %{
+          name: player.name,
+          id: player.id,
+          room_id: player.room_id,
+          qi: qi(player),
+          kar: kar(player),
+          marks: marks(player)
+        }
     end
   end
 
@@ -20,25 +41,120 @@ defmodule Kantele.World.Story.Lighting do
   def prompt(), do: "{color foreground=\"red\"}【天灾人祸】{/color}"
 
   @impl true
+  def step(_index, %{skip: true} = inner), do: {:done, inner}
+
   def step(index, inner) do
     lines = [
       "本来好好的天，忽然间紫电横空，一连串巨雷在头顶炸响。",
       "$N只觉得天旋地转，一道闪电直直劈向身前三步之处！",
       "雷光过处，焦黑的地上竟嵌着一块其貌不扬的石头，隐隐有雷纹流转。",
       "你走近细看，那分明是一颗被雷洗练过的丹药。",
-      {:action,
-       fn ->
-         if :rand.uniform(2) == 1 do
-           case Gift.drop_to_room(inner[:room_id], "gift/con2", "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
-             :ok -> "雷神打了个响鼻，留下这颗铸骨丹，霜落人间。"
-             _other -> nil
-           end
-         else
-           "雷光一散，地上空空如也，仿佛方才只是一场幻梦。"
-         end
-       end}
+      {:action, fn -> grant(inner) end}
     ]
 
     Lines.step_lines(lines, index, inner)
   end
+
+  # LPC random_gift：与 feng.c 同结构，属性为 con。
+  defp grant(inner) do
+    {effects, text} = outcome(inner)
+
+    case PlayerEffect.dispatch(inner[:id], effects) do
+      :sent ->
+        case text do
+          nil -> :ok
+          t -> PlayerEffect.dispatch(inner[:id], [{:text, t}])
+        end
+
+      :offline ->
+        :ok
+    end
+
+    nil
+  end
+
+  @doc false
+  def outcome(inner, rng \\ &:rand.uniform/1) do
+    kar = to_int(inner[:kar])
+    marks = Map.get(inner, :marks) || %{}
+    already = marked?(marks, @mark)
+
+    cond do
+      already or random_falsy?(rng, kar) ->
+        if qi_low?(inner) or random_falsy?(rng, kar) do
+          # 昏倒
+          {
+            [
+              {:set_vitals, %{qi: 10, max_qi: 10, jing: 1, max_jing: 1}},
+              {:faint}
+            ],
+            nil
+          }
+        else
+          # 「有惊无险」
+          {
+            [],
+            "{color foreground=\"yellow\"}有惊无险{/color}\n"
+          }
+        end
+
+      true ->
+        # 外层 else：con+1 + gift/lighting+1
+        {
+          [{:add, @attr, 1}, {:set_mark, @mark, 1}],
+          nil
+        }
+    end
+  end
+
+  # ---- LPC select_character 的 Ex 等价（作用于 Presence 的裁剪快照）----
+
+  @doc false
+  def eligible?(player) do
+    # LPC select_character：environment 存在 ∧ outdoors ∧ !doing。
+    # ex 中 outdoors/doing 不单独建模，近似为有房间。
+    # 不查 story/lighting（该标记由效果层 set，select_character 不查）。
+    is_binary(player.room_id)
+  end
+
+  defp qi(player) do
+    vitals = Map.get(Map.get(player, :meta) || %{}, :vitals) || %{}
+    to_int(Map.get(vitals, :qi))
+  end
+
+  defp kar(player) do
+    stats = Map.get(Map.get(player, :meta) || %{}, :stats) || %{}
+    to_int(Map.get(stats, :kar))
+  end
+
+  defp qi_low?(inner) do
+    to_int(inner[:qi]) < 1000
+  end
+
+  defp random_falsy?(rng, n) when is_integer(n) and n > 0 do
+    rng.(n) == 1
+  end
+
+  defp random_falsy?(_rng, 0), do: true
+  defp random_falsy?(_rng, n) when is_integer(n) and n < 0, do: true
+
+  defp marked?(marks, key) do
+    Map.get(marks, key) not in [nil, 0, false]
+  end
+
+  defp marks(player) do
+    Map.get(Map.get(player, :meta) || %{}, :marks) || %{}
+  end
+
+  defp to_int(n) when is_integer(n), do: n
+  defp to_int(n) when is_float(n), do: trunc(n)
+
+  defp to_int(n) when is_binary(n) do
+    case Integer.parse(n) do
+      {int, _} -> int
+      :error -> 0
+    end
+  end
+
+  defp to_int(_), do: 0
 end

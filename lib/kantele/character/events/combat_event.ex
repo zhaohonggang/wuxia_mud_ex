@@ -43,6 +43,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.Character.CommandView
   alias Kantele.Character.ConditionEvent
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.SpouseSadness
   alias Kantele.Character.Stats
   alias Kantele.Character.Teleport
   alias Kantele.Character.Vitals
@@ -913,6 +914,11 @@ defmodule Kantele.Character.CombatEvent do
 
       conn
     else
+      # #1005a LPC combatd.c:2064-2075：玩家被玩家杀死时，若死者为女性、
+      # 经验达标且凶手不是其配偶，则给在线配偶 +1 static/sadly 并私发哀伤文案。
+      # 门控与跨进程投递只读死亡前状态，放在尸体/幽灵态改写之前。
+      SpouseSadness.notify_death(character, killer)
+
       # 玩家死亡：LPC chard.c 同样先生成尸体容器（背包全部移入，需回去
       # `get <物品> from <尸体>` 取回），然后灵魂才进地府。
       Kantele.World.Corpse.spawn(character, killer)

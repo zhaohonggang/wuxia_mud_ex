@@ -2846,14 +2846,40 @@ item_desc = {
     con = 30
     dex = 30
     int = 30
+    jiali = 150
     max_jing = 1500
     max_neili = 2500
     max_qi = 2800
+    per = 30
     str = 30
+
+    apply = {
+      damage = 100
+      unarmed_damage = 100
+      armor = 200
+    }
   }
 
   inquiries = [
-    { key = "海市蜃楼" value = " inquire about skill1 (unimplemented)" }
+    # LPC huo.c:88-118 ask_skill1 三分剑术「海市蜃楼」（#1017）：
+    # 已会 → story/sanfenjian → 三分剑术 150 → nod → say → 私发 → sword/三分各 +1 级 → 落标记。
+    { key = "海市蜃楼" value = {
+      kind = "sect_master_unlock_perform"
+      perform_id = "sanfen-jianshu/haishi"
+      skill = "sanfen-jianshu"
+      min_potential = 0
+      random_success = false
+      required_marks = [ "story/sanfenjian" ]
+      required_mark_deny = "{HIR}你这是什么意思？{NOR}"
+      min_skill_levels = { sanfen_jianshu = 150 }
+      level_deny = { sanfen_jianshu = "{HIR}你的三分剑术还不到家，要多练练！{NOR}" }
+      maxed = "{HIR}咦？你不是已经会了吗？{NOR}"
+      emotes = "nod"
+      npc_say = "你可明白了？"
+      improve_skills = [ "sword", "sanfen-jianshu" ]
+      learned = "{HIC}你学会了「海市蜃楼」。{NOR}"
+      }
+    }
   ]
 
   skills = [

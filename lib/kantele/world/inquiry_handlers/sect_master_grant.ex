@@ -86,13 +86,15 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
 
   defp run_for(conn, character, config, data) do
     npc_stats = %{family: Map.get(data, :npc_family), id: Map.get(data, :npc_id)}
+    # #1004 LPC masterd.c:78 的 family_deny 含 `RANK_D->query_respect(who)`；
+    # 拒绝路径也要拿到同一敬称，故在分派前回填，成功路径继续复用。
+    data = Map.put(data, :respect_title, Helpers.respect(character))
 
     case SectMaster.inquiry_grant(stats_with_family(character), npc_stats, config) do
       {:error, msg} ->
-        reply(conn, msg)
+        reply(conn, msg, data)
 
       {:ok, perform_id, cost} ->
-        data = Map.put(data, :respect_title, Helpers.respect(character))
         conn = broadcast_msg1(conn, config, data)
         conn = broadcast_emotes(conn, config, data)
         conn = broadcast_npc_say(conn, config, data)
@@ -291,6 +293,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   end
 
   defp to_past_tense("nod"), do: "nodded"
+
   defp to_past_tense(emote) when is_binary(emote) do
     if String.ends_with?(emote, "e") do
       emote <> "d"
@@ -350,31 +353,50 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   # 将 UCL 文案中的 {COLORNAME} 令牌替换为实际 ANSI 转义序列。
   # 与 MessageSort.replace_ansi_colors/1 同源，保持两处行为一致。
   defp replace_ansi_colors(text) when is_binary(text) do
-    Enum.reduce([
-      {"{HIY}", "HIY"}, {"{HIC}", "HIC"}, {"{HIR}", "HIR"}, {"{HIB}", "HIB"},
-      {"{HIW}", "HIW"}, {"{BOLD}", "BOLD"}, {"{CYN}", "CYN"}, {"{RED}", "RED"},
-      {"{GRN}", "GRN"}, {"{BLU}", "BLU"}, {"{YEL}", "YEL"}, {"{MAG}", "MAG"},
-      {"{NOR}", "NOR"}
-    ], text, fn {token, color_name}, acc ->
-      case Message.color_class(color_name) do
-        {pre, _post} ->
-          String.replace(acc, token, pre)
+    Enum.reduce(
+      [
+        {"{HIY}", "HIY"},
+        {"{HIC}", "HIC"},
+        {"{HIR}", "HIR"},
+        {"{HIB}", "HIB"},
+        {"{HIW}", "HIW"},
+        {"{BOLD}", "BOLD"},
+        {"{CYN}", "CYN"},
+        {"{RED}", "RED"},
+        {"{GRN}", "GRN"},
+        {"{BLU}", "BLU"},
+        {"{YEL}", "YEL"},
+        {"{MAG}", "MAG"},
+        {"{NOR}", "NOR"}
+      ],
+      text,
+      fn {token, color_name}, acc ->
+        case Message.color_class(color_name) do
+          {pre, _post} ->
+            String.replace(acc, token, pre)
 
-        nil ->
-          acc
+          nil ->
+            acc
+        end
       end
-    end)
+    )
   end
 
   # ---- 消息渲染 ----
 
-  defp reply(conn, text) when is_binary(text) do
+  # #1004 拒绝文案里的 `{respect}` 与 render_msg1 同源：只替换该占位，
+  # 不动既有 deny 文案中的字面 `\n`/`%respect%` 等老约定（零回归）。
+  defp reply(conn, text, data) when is_binary(text) do
+    respect_title = Map.get(data, :respect_title) || Helpers.respect(nil)
+
     conn
-    |> render(CommandView, "text", %{text: text <> "\n"})
+    |> render(CommandView, "text", %{
+      text: String.replace(text, "{respect}", respect_title) <> "\n"
+    })
     |> prompt(CommandView, "prompt", %{})
   end
 
-  defp reply(conn, _text), do: conn
+  defp reply(conn, _text, _data), do: conn
 
   defp current(%{private: %{update_character: character}}) when not is_nil(character),
     do: character
@@ -399,10 +421,12 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
                 Stats.spend_potential(new_stats, LearnGate.learn_cost())
 
               {_stats, false} ->
-                acc  # 提升失败（经验门/互斥等），保持不变，不扣潜能
+                # 提升失败（经验门/互斥等），保持不变，不扣潜能
+                acc
             end
           else
-            acc  # 潜能不足，跳过该技能
+            # 潜能不足，跳过该技能
+            acc
           end
 
         _ ->

@@ -160,6 +160,115 @@ defmodule Kantele.Character.TrapEventTest do
       conn = run(conn, [{:add, :combat_exp, -50}])
       assert applied(conn).meta.stats.combat_exp == 950
     end
+
+    # 剧情天象（feng/water/sun/lighting 的 `add("dex"/"con"/"str"/"int", 1)`）
+    test "先天属性 str/dex/con/int 各 +1（剧情天象）" do
+      base = player_conn().character.meta.stats
+
+      conn =
+        run(player_conn(), [{:add, :dex, 1}, {:add, :con, 1}, {:add, :str, 1}, {:add, :int, 1}])
+
+      stats = applied(conn).meta.stats
+
+      assert stats.dex == base.dex + 1
+      assert stats.con == base.con + 1
+      assert stats.str == base.str + 1
+      assert stats.int == base.int + 1
+    end
+
+    test "先天属性扣减不会为负" do
+      # Stats.new 的属性都有初始值（dex=20 等），一次扣到底验证钳制
+      conn = run(player_conn(), [{:add, :dex, -999}])
+      assert applied(conn).meta.stats.dex == 0
+    end
+  end
+
+  # 剧情守护进程的 `set("story/xxx", 1)`：落 meta.marks（`PlayerMeta.mark/2` 只读这里）
+  describe "set_mark：剧情标记" do
+    test "写入 marks 且可被 PlayerMeta.mark/2 读到" do
+      conn = run(player_conn(), [{:set_mark, "story/sanfenjian", 1}])
+      meta = applied(conn).meta
+
+      assert meta.marks["story/sanfenjian"] == 1
+      assert PlayerMeta.mark(meta, "story/sanfenjian") == 1
+    end
+
+    test "不污染 env（与 set_env 分开存储）" do
+      conn = run(player_conn(), [{:set_mark, "story/bizhen", 1}])
+      meta = applied(conn).meta
+
+      assert meta.marks["story/bizhen"] == 1
+      refute Map.has_key?(meta.env, "story/bizhen")
+    end
+  end
+
+  # 剧情天象 `water.c` 的「满血满精」：一次写齐 qi/jing/jingli/neili/food/water
+  describe "set_vitals：一次性写气精内力食水" do
+    # 默认 Vitals 的 jingli/max_jingli 是 0，这里显式给非零值，
+    # 才能验证「未列出的键不被覆盖」。
+    defp story_conn do
+      c = player_conn()
+
+      vitals = %Kantele.Character.Vitals{
+        base_qi: 150,
+        qi: 150,
+        max_qi: 150,
+        base_jing: 120,
+        jing: 120,
+        max_jing: 120,
+        jingli: 120,
+        max_jingli: 120,
+        neili: 200,
+        max_neili: 200,
+        base_neili: 200,
+        food: 200,
+        water: 200
+      }
+
+      meta = c.character.meta
+      %{c | character: %{c.character | meta: %{meta | vitals: vitals}}}
+    end
+
+    test "只覆盖显式给出的键" do
+      conn = run(story_conn(), [{:set_vitals, %{qi: 10, max_qi: 10, jing: 1, max_jing: 1}}])
+
+      vitals = applied(conn).meta.vitals
+
+      assert vitals.qi == 10
+      assert vitals.max_qi == 10
+      assert vitals.jing == 1
+      assert vitals.max_jing == 1
+      # 未给出的键保持原值（jingli 不应被清零）
+      assert vitals.jingli == 120
+      assert vitals.max_jingli == 120
+    end
+
+    test "water.c 六项同置" do
+      conn =
+        run(story_conn(), [
+          {:set_vitals,
+           %{
+             jing: 999,
+             max_jing: 999,
+             jingli: 888,
+             max_jingli: 888,
+             qi: 777,
+             max_qi: 777,
+             neili: 666,
+             max_neili: 666,
+             food: 500,
+             water: 500
+           }}
+        ])
+
+      v = applied(conn).meta.vitals
+
+      assert {v.jing, v.max_jing} == {999, 999}
+      assert {v.jingli, v.max_jingli} == {888, 888}
+      assert {v.qi, v.max_qi} == {777, 777}
+      assert {v.neili, v.max_neili} == {666, 666}
+      assert {v.food, v.water} == {500, 500}
+    end
   end
 
   describe "pay_coins：学费等 MONEY_D->player_pay 的扁平铜钱扣款" do

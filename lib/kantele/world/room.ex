@@ -356,6 +356,10 @@ defmodule Kantele.World.Room do
             # LPC 户外房间标记：正午发病事件（season_event）只在户外房间触发，
             # 与 look_view.ex 的 `"outdoors" in flags` 判定同源。
             "outdoors" => "outdoors" in flags,
+            # LPC `is_chat_room()`（/inherit/room/chatroom）：剧情赠礼
+            # （`storyd.c:177` `environment(pob)->is_chat_room()`）要跳过聊天室里的玩家，
+            # 否则挂机在聊天室的人会白拿赠品。与 sleep_room/hotel 同路：flags 成员判定。
+            "chat_room" => "chat_room" in flags,
             # LPC `valid_startroom`：在该房间 save() 后，meta.env.startroom 会
             # 更新为当前房间，下次登录直接落点于此。默认所有房间都
             # 可作为存档落点，除非被标记 invalid_startroom。
@@ -1418,6 +1422,10 @@ defmodule Kantele.World.Room.Events do
       event("room/give", :call)
     end
 
+    module(GiveCharacterRequestEvent) do
+      event("room/give_character", :call)
+    end
+
     module(ForgeAnswerRequestEvent) do
       event("room/forge_answer", :call)
     end
@@ -1838,6 +1846,52 @@ defmodule Kantele.World.Room.GiveRequestEvent do
               bag_extra: Map.get(data, :bag_extra) || 0,
               # 巫师打造折扣（LPC moye.c wizardp 分支）
               wizard: Map.get(data, :wizard) || false,
+              reply_to: requester.pid
+            })
+        end
+    end
+  end
+
+  defp find_target(context, requester, target_name) do
+    Enum.find(context.characters, fn character ->
+      character.pid != requester.pid and
+        Kantele.World.Room.NameMatch.matches?(character, target_name)
+    end)
+  end
+end
+
+defmodule Kantele.World.Room.GiveCharacterRequestEvent do
+  @moduledoc """
+  跟随者转让转发（Task #1297）：把 `give` 的 `room/give_character` 事件中的目标
+  按名字解析，向目标进程发 `characters/give_character` 并回带跟随者与赠与人
+  信息；目标找不到时直接提示。
+  """
+
+  import Kalevala.World.Room.Context
+
+  alias Kantele.Character.CommandView
+
+  def call(context, %{data: data} = _event) do
+    requester = Enum.find(context.characters, &(&1.pid == _event.from_pid))
+    target_name = Map.get(data, :target)
+
+    case {requester, is_binary(target_name) and target_name != ""} do
+      {nil, _} ->
+        context
+
+      {requester, false} ->
+        render(context, requester.pid, CommandView, "text", %{text: "你要给谁什么东西？\n"})
+
+      {requester, true} ->
+        case find_target(context, requester, target_name) do
+          nil ->
+            render(context, requester.pid, CommandView, "text", %{text: "这里没有这个人。\n"})
+
+          target ->
+            event(context, target.pid, self(), "characters/give_character", %{
+              follower: data.follower,
+              from_id: data.from_id,
+              from_name: data.from_name,
               reply_to: requester.pid
             })
         end

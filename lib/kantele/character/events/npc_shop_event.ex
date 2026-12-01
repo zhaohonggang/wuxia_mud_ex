@@ -138,7 +138,17 @@ defmodule Kantele.Character.NpcShopEvent do
       %{reset_interval: interval, reset_inquiry_state: state} = meta
       when is_integer(interval) and interval > 0 and is_map(state) and map_size(state) > 0 ->
         current = Map.get(meta, :inquiry_state) || %{}
-        meta = %{meta | inquiry_state: Map.merge(current, state)}
+
+        # #999 LPC `set("bingpo-zhen", 4 + random(2))` 每次 reset() 都重掷；
+        # 普通整数库存走上面的 Map.merge，带骰子规格的键在此重算。
+        rolls = Map.get(meta, :reset_inquiry_rolls) || %{}
+
+        rerolled =
+          Map.new(rolls, fn {key, {base, sides}} ->
+            {key, base + :rand.uniform(sides) - 1}
+          end)
+
+        meta = %{meta | inquiry_state: current |> Map.merge(state) |> Map.merge(rerolled)}
         conn = put_character(conn, %{conn.character | meta: meta})
 
         Process.send_after(

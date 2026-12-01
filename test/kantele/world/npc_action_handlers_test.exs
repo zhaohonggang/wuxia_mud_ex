@@ -179,8 +179,7 @@ defmodule Kantele.World.NpcActionHandlersTest do
             {"guanwai:shichang", "move"},
             {"hangzhou:kuangshan", "mine"}
           ] do
-        assert {:ok, {Kantele.World.NpcActions.Jobs, :run}} =
-                 NpcActionHandlers.lookup(room, verb)
+        assert {:ok, {Kantele.World.NpcActions.Jobs, :run}} = NpcActionHandlers.lookup(room, verb)
       end
     end
 
@@ -205,13 +204,11 @@ defmodule Kantele.World.NpcActionHandlersTest do
     end
 
     test "注册房间但未注册 verb（exert）→ {:unimplemented, verb}" do
-      assert {:unimplemented, "exert"} =
-               NpcActionHandlers.lookup("tulong:huichang_back", "exert")
+      assert {:unimplemented, "exert"} = NpcActionHandlers.lookup("tulong:huichang_back", "exert")
     end
 
     test "beijing:majuan 未注册 verb（yun）→ {:unimplemented, verb}" do
-      assert {:unimplemented, "yun"} =
-               NpcActionHandlers.lookup("beijing:majuan", "yun")
+      assert {:unimplemented, "yun"} = NpcActionHandlers.lookup("beijing:majuan", "yun")
     end
 
     test "非字符串房间 id / verb → {:unimplemented, :unknown}" do
@@ -242,7 +239,7 @@ defmodule Kantele.World.NpcActionHandlersTest do
     # 原名 281 字节，编译期直接让 OTP 25 的 beam_asm 崩在
     # `*** argument 1: not an iolist term`，整个测试套件无法启动。
     # 该崩溃与平台无关（Linux 容器同样复现），不是 Windows 独有。
-    test "返回已注册房间 id 列表（45 个）" do
+    test "返回已注册房间 id 列表（46 个）" do
       rooms = NpcActionHandlers.registered_rooms()
 
       assert "tulong:huichang_back" in rooms
@@ -275,6 +272,7 @@ defmodule Kantele.World.NpcActionHandlersTest do
       assert "suzhou:datiepu" in rooms
       assert "changan:qunyulou2" in rooms
       assert "xiyu:riyuedong" in rooms
+      assert "gumu:liangong3" in rooms
 
       Enum.each(
         [
@@ -291,7 +289,7 @@ defmodule Kantele.World.NpcActionHandlersTest do
         &assert(&1 in rooms)
       )
 
-      assert length(rooms) == 45
+      assert length(rooms) == 46
     end
   end
 end

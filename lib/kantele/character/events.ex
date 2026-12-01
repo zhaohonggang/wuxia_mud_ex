@@ -185,6 +185,9 @@ defmodule Kantele.Character.Events do
       event("engage/joined", :joined)
       event("engage/cancelled", :cancelled)
       event("engage/divorced", :divorced)
+
+      # #1005a LPC combatd.c 配偶死亡 static/sadly 累加（死者进程 → 在线配偶进程）
+      event("engage/spouse-death", :spouse_death)
     end
 
     module(LeagueEvent) do

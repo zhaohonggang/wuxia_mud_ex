@@ -267,4 +267,67 @@ defmodule Kantele.World.InquiryHandlersQuestLilianTest do
       end
     end
   end
+
+  test "#1003 clone_lib 李莫愁三键落 quest_lilian，走 shen_type=-1 邪派大笑分支" do
+    world = Loader.load()
+    npc = Enum.find(world.characters, &(&1.name == "李莫愁"))
+    assert npc
+
+    for key <- ["历练", "历炼", "锻炼"] do
+      config = Map.get(npc.meta.inquiries, key)
+
+      assert is_map(config), "李莫愁/#{key} 须为已实现的 inquiry config map"
+      assert (config["kind"] || config[:kind]) == "quest_lilian"
+      assert (config["family"] || config[:family]) == "古墓派"
+      assert (config["npc_shen"] || config[:npc_shen]) == 0
+      assert (config["npc_shen_type"] || config[:npc_shen_type]) == -1
+      assert (config["min_combat_exp"] || config[:min_combat_exp]) == 50_000
+      assert (config["min_score"] || config[:min_score]) == 100
+      assert String.contains?(config["bad_msg"], "哈哈大笑道")
+      assert String.contains?(config["map_msg"], "地图册")
+    end
+
+    config = Map.get(npc.meta.inquiries, "历练")
+
+    result =
+      QuestLilian.run(
+        conn(family: "古墓派"),
+        config,
+        data(npc_name: "李莫愁", npc_family: "古墓派")
+      )
+
+    assert output_text(result) =~ "哈哈大笑道"
+    assert updated(result).meta.env[:out_family] == 1
+  end
+
+  test "#1003 clone_lib 林朝英三键落 quest_lilian，走 shen_type=1 正派欣慰分支" do
+    world = Loader.load()
+    npc = Enum.find(world.characters, &(&1.name == "林朝英"))
+    assert npc
+
+    for key <- ["历练", "历炼", "锻炼"] do
+      config = Map.get(npc.meta.inquiries, key)
+
+      assert is_map(config), "林朝英/#{key} 须为已实现的 inquiry config map"
+      assert (config["kind"] || config[:kind]) == "quest_lilian"
+      assert (config["family"] || config[:family]) == "古墓派"
+      assert (config["npc_shen_type"] || config[:npc_shen_type]) == 1
+      assert (config["min_combat_exp"] || config[:min_combat_exp]) == 50_000
+      assert (config["min_score"] || config[:min_score]) == 100
+      assert String.contains?(config["good_msg"], "欣慰的点了点头")
+      assert String.contains?(config["map_msg"], "地图册")
+    end
+
+    config = Map.get(npc.meta.inquiries, "历练")
+
+    result =
+      QuestLilian.run(
+        conn(family: "古墓派"),
+        config,
+        data(npc_name: "林朝英", npc_family: "古墓派")
+      )
+
+    assert output_text(result) =~ "欣慰的点了点头"
+    assert updated(result).meta.env[:out_family] == 1
+  end
 end

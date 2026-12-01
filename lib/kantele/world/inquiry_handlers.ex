@@ -62,6 +62,10 @@ defmodule Kantele.World.InquiryHandlers do
     "xuedao_tonsure" => Kantele.World.InquiryHandlers.XuedaoTonsure,
     # #994 丐帮简长老「青竹令」：门派/经验/袋数/动态贡献/已有/冷却六门
     "gaibang_qingzhu" => Kantele.World.InquiryHandlers.GaibangQingzhu,
+    # #1000 林朝英「玉女心经」口诀：师父姓名/已授标记/技能 180 三门 + nod/vision
+    "gumu_xinjing" => Kantele.World.InquiryHandlers.GumuXinjing,
+    # #1001 杨过「黯然销魂掌」：已会/性别/sadly/人格/int/str/内力/内功/拳脚/武学十门
+    "gumu_teach_sad" => Kantele.World.InquiryHandlers.GumuTeachSad,
     # #813 QUEST_D->accept_ask("历练"/"历炼"/"锻炼") 通用门派历练流程；
     # 与 #955 张无忌任务 spec 登记的 "quest" 是两套机制，不可合并。
     "quest_lilian" => Kantele.World.InquiryHandlers.QuestLilian,

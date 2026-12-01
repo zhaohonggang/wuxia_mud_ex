@@ -987,5 +987,157 @@ describe "GAP #1017：message_sort ANSI 颜色、emotes、{respect} 敬称" do
     assert Kantele.World.InquiryHandlers.SectMasterGrant.render_emote("陈家洛", "nod") == "陈家洛 nodded"
     assert Kantele.World.InquiryHandlers.SectMasterGrant.render_emote("文泰来", "haha") == "文泰来 haha"
   end
+
+  # #1018：LPC `d/hangzhou/honghua/*.c` 的 `set("per"/"jiali"/"score", N)` 属 NPC
+  # 自身属性。此前 UCL 只落了 str/dex/con/int 与气血内力，per/jiali 全缺，
+  # score 还是回填脚本的占位默认值（10000/1000），与 LPC 不一致。
+  # 逐 NPC 锁死权威值，防止未来回填再次漂移。
+  @honghua_attrs %{
+    # clone_lib id => {per, jiali, score}；score=nil 表示 LPC 未设置（缺省 0）
+    "honghua_jiang" => {20, 100, nil},
+    "honghua_wen" => {24, 100, nil},
+    "honghua_luo" => {28, 100, nil},
+    "honghua_shi" => {26, 100, nil},
+    "honghua_yang" => {20, 100, nil},
+    "honghua_zhao" => {21, 100, nil},
+    "honghua_lu" => {23, 100, nil},
+    "honghua_chen" => {30, 150, 500_000},
+    "honghua_yu" => {27, 100, 500_000},
+    "honghua_chang1" => {14, 100, nil},
+    "honghua_chang2" => {14, 100, nil}
+  }
+
+  test "11 位 NPC 的 per/jiali/score 与 LPC 逐值一致（GAP #1018）", %{world: world} do
+    for {id, {per, jiali, score}} <- @honghua_attrs do
+      c = npc(world, id)
+      assert c, "缺少 NPC #{id}"
+      assert c.meta.stats.per == per, "#{id} per=#{inspect(c.meta.stats.per)} 期望 #{per}"
+      assert c.meta.stats.jiali == jiali, "#{id} jiali=#{inspect(c.meta.stats.jiali)} 期望 #{jiali}"
+      assert c.meta.stats.score == (score || 0), "#{id} score=#{inspect(c.meta.stats.score)} 期望 #{score || 0}"
+    end
+  end
+
+  # 霍青桐 huo.c:77-79 三条 set_temp 直接作用在 NPC 自身战斗加成上；
+  # loader 经 `Combat.apply_temp/2` 落进 `meta.combat.temp`（原子键）。
+  test "霍青桐 per/jiali 与 apply 三键生效（GAP #1018）", %{world: world} do
+    huo = npc(world, "hangzhou_huo")
+    assert huo, "缺少 NPC hangzhou_huo（霍青桐）"
+    assert huo.meta.stats.per == 30
+    assert huo.meta.stats.jiali == 150
+    assert huo.meta.combat.temp[:damage] == 100
+    assert huo.meta.combat.temp[:unarmed_damage] == 100
+    assert huo.meta.combat.temp[:armor] == 200
+  end
+
+  # `add_money` 与 `set_temp("handing")` 在红花会 21 个 LPC 文件中均未出现；
+  # 这里反向断言，防止后续回填凭空造出 handing/coins。
+  test "红花会 NPC 无 LPC 依据的 handing/money 不得出现（GAP #1018）", %{world: world} do
+    for {id, _} <- @honghua_attrs do
+      c = npc(world, id)
+      assert c.meta.handing == nil, "#{id} 不应有 handing"
+      assert (c.meta.coins || 0) == 0, "#{id} 不应有 coins，实为 #{inspect(c.meta.coins)}"
+    end
+  end
+
+  # #1017：霍青桐 huo.c:88-118 ask_skill1「海市蜃楼」。
+  # LPC 门序：已会 → story/sanfenjian → 三分剑术 150 → nod → say → 私发 →
+  # sword/三分各 +1 级 → 落 can_perform/sanfen-jianshu/haishi。
+  defp haishi_cfg(world), do: npc(world, "hangzhou_huo").meta.inquiries["海市蜃楼"]
+
+  defp haishi_stats(overrides) do
+    base = %Stats{
+      skills: %{"sanfen-jianshu" => 200},
+      potential: 1000,
+      learned_points: 0,
+      combat_exp: 5_000_000,
+      int: 30
+    }
+
+    struct(base, overrides)
+  end
+
+  test "霍青桐 海市蜃楼配置落位：unlock_perform + 四门 + 表情/台词（GAP #1017）", %{world: world} do
+    cfg = haishi_cfg(world)
+    assert cfg["kind"] == "sect_master_unlock_perform"
+    assert cfg["perform_id"] == "sanfen-jianshu/haishi"
+    assert cfg["skill"] == "sanfen-jianshu"
+    assert cfg["required_marks"] == ["story/sanfenjian"]
+    assert cfg["required_mark_deny"] =~ "你这是什么意思？"
+    assert cfg["min_skill_levels"]["sanfen_jianshu"] == 150
+    # loader 已把 level_deny 的下划线键归一为连字符（与 min_levels 同形）
+    assert cfg["level_deny"]["sanfen-jianshu"] =~ "你的三分剑术还不到家"
+    assert cfg["maxed"] =~ "你不是已经会了吗？"
+    assert cfg["emotes"] == "nod"
+    assert cfg["npc_say"] == "你可明白了？"
+    assert cfg["improve_skills"] == ["sword", "sanfen-jianshu"]
+    assert cfg["learned"] =~ "你学会了「海市蜃楼」"
+  end
+
+  test "SectMaster.unlock_perform 门序：已会 → 剧情标记 → 三分剑术 150 → 通过（GAP #1017）", %{} do
+    cfg = %{
+      "perform_id" => "sanfen-jianshu/haishi",
+      "skill" => "sanfen-jianshu",
+      "min_potential" => 0,
+      "required_marks" => ["story/sanfenjian"],
+      "required_mark_deny" => "你这是什么意思？",
+      "min_skill_levels" => %{"sanfen_jianshu" => 150},
+      "level_deny" => %{"sanfen_jianshu" => "你的三分剑术还不到家，要多练练！"},
+      "maxed" => "咦？你不是已经会了吗？"
+    }
+
+    # 1) 未持 story/sanfenjian：即使技能达标也要先拒（LPC 顺序）
+    assert {:error, "你这是什么意思？"} =
+             SectMaster.unlock_perform(haishi_stats(%{}), cfg, %{})
+
+    # 2) 已持标记但三分剑术不足 150
+    assert {:error, "你的三分剑术还不到家，要多练练！"} =
+             SectMaster.unlock_perform(
+               haishi_stats(%{skills: %{"sanfen-jianshu" => 149}}),
+               cfg,
+               %{"story/sanfenjian" => 1}
+             )
+
+    # 3) 门全过：返回 perform_id 与扣减后的 learned_points（min_potential=0）
+    assert {:ok, "sanfen-jianshu/haishi", 0} =
+             SectMaster.unlock_perform(haishi_stats(%{}), cfg, %{"story/sanfenjian" => 1})
+
+    # 4) 已会优先于其它门
+    assert {:error, "咦？你不是已经会了吗？"} =
+             SectMaster.unlock_perform(
+               haishi_stats(%{performs: MapSet.new(["sanfen-jianshu/haishi"])}),
+               cfg,
+               %{}
+             )
+  end
+
+  test "required_marks 为「全有」语义：多标记任一缺失即拒（GAP #1017）", %{} do
+    cfg = %{
+      "perform_id" => "sanfen-jianshu/haishi",
+      "skill" => "sanfen-jianshu",
+      "required_marks" => ["story/sanfenjian", "story/supu"],
+      "required_mark_deny" => "你这是什么意思？"
+    }
+
+    assert {:error, _} =
+             SectMaster.unlock_perform(haishi_stats(%{}), cfg, %{"story/sanfenjian" => 1})
+
+    assert {:ok, _, _} =
+             SectMaster.unlock_perform(haishi_stats(%{}), cfg, %{
+               "story/sanfenjian" => 1,
+               "story/supu" => 1
+             })
+  end
+
+  test "未配置 required_marks / min_skill_levels 的旧配置零变化（风清扬八破式，GAP #1017）", %{} do
+    cfg = %{
+      "perform_id" => "dugu-jiujian/po",
+      "skill" => "dugu-jiujian",
+      "min_potential" => 10
+    }
+
+    stats = %Stats{skills: %{"dugu-jiujian" => 100}, potential: 100, learned_points: 0}
+
+    assert {:ok, "dugu-jiujian/po", 10} = SectMaster.unlock_perform(stats, cfg, %{})
+  end
 end
 end

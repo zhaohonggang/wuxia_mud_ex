@@ -3044,6 +3044,11 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
 
   UCL 键：`perform_id` / `skill` / `min_potential` / `skill_deny` / `maxed` /
   `potential_deny` / `learned`。随机与技能提升由 handler 负责。
+
+  #1017 红花会霍青桐 huo.c:88-118：该 NPC 的绝招在「已会」之后还有两道剧情门
+  ——`story/sanfenjian`（三分剑术剧情必须发生过）→ `sanfen-jianshu >= 150`。
+  UCL 以 `required_marks`（**全有**，任一缺失即拒）与 `min_skill_levels` 表达；
+  未配置时两门皆不拦，风清扬八破式等既有配置零变化。
   """
   def unlock_perform(player_stats, config, marks \\ %{}) do
     player = normalize_stats(player_stats)
@@ -3075,6 +3080,14 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
 
       learned_form? ->
         {:error, deny(config, "maxed", "你不是已经学会这一式了么？\n")}
+
+      # #1017 huo.c:95：`if (! me->query("story/sanfenjian")) return "你这是什么意思？";`
+      not all_marks_held?(marks, Map.get(config, "required_marks")) ->
+        {:error, deny(config, "required_mark_deny", "你这是什么意思？\n")}
+
+      # #1017 huo.c:97：`if (me->query_skill("sanfen-jianshu", 1) < 150)`
+      (min_level = failing_min_level(player, Map.get(config, "min_skill_levels"))) != nil ->
+        {:error, level_deny_text(config, player, %{min_level => min_level})}
 
       potential - learned_points < min_potential ->
         {:exhausted, deny(config, "potential_deny", "你听了教导，颇觉迷茫，看来是潜能不够了。\n")}
@@ -3116,6 +3129,41 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
       _ -> default
     end
   end
+
+  # #1017 UCL `required_marks = ["story/sanfenjian"]`：**全部**持有才放行
+  # （LPC 为逐条 `if (! me->query("...")) return ...;` 的串联，语义是全有）。
+  # 未配置/空列表 → 恒 true（既有配置零变化）。
+  defp all_marks_held?(_marks, marks) when marks in [nil, []], do: true
+
+  defp all_marks_held?(held, marks) when is_list(marks) and is_map(held) do
+    Enum.all?(marks, fn mark ->
+      is_binary(mark) and Map.get(held, mark) not in [nil, 0, false]
+    end)
+  end
+
+  defp all_marks_held?(_held, _marks), do: true
+
+  # #1017 `min_skill_levels` 的「首个未达标技能」门（unlock_perform 用）：
+  # 达标返回 nil，否则返回该技能 id（供 level_deny 取逐技能文案）。
+  # UCL 键保留下划线（loader 不归一，见 give_item.ex:1033 的同款约定），而
+  # Stats.skills 用连字符 id，故逐键双查（`sanfen_jianshu` → `sanfen-jianshu`）。
+  defp failing_min_level(_player, levels) when levels in [nil, %{}], do: nil
+
+  defp failing_min_level(player, levels) when is_map(levels) do
+    case Enum.find(levels, fn {skill, min} ->
+           not is_integer(min) or skill_level_of(player, min_level_skill_id(skill)) < min
+         end) do
+      {skill, _min} -> min_level_skill_id(skill)
+      nil -> nil
+    end
+  end
+
+  defp failing_min_level(_player, _levels), do: nil
+
+  # 逐技能文案表（level_deny）同样按 UCL 下划线键书写，取文案时两种形式都试。
+  defp min_level_skill_id(skill) when is_binary(skill), do: skill
+  defp min_level_skill_id(skill) when is_atom(skill), do: to_string(skill)
+  defp min_level_skill_id(skill), do: to_string(skill)
 
   # LPC 每个下界各有独立文案（成不忧：剑法不足 / 轻功不足），故返回首个未达标
   # 技能 id，由 UCL 的 min_skill_deny map 逐项取原文；平坦字符串仍可覆盖全部。

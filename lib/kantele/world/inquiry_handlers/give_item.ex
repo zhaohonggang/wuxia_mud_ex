@@ -11,6 +11,9 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         count = "huju_count"          # 共享库存键（LPC set("huju_count", N)）；缺省无限
         unique = true                 # LPC ask_me_1 的 present(name, me) 检查；false 跳过
         plain_already = true          # #854 静风师太：已有文案不加 RANK_D 敬称前缀
+        plain_denies = true           # #991 洪七公 ask_me：LPC return 原文不加 RANK_D 敬称前缀
+        master_name = "李莫愁"         # #999 李莫愁 ask_zhen：family/master_name 门（非 master_id）
+        master_name_deny = "..."       # 文案可含 {respect} 占位，逐字还原 RANK_D 前缀
         exhausted_before_already = true  # #854 静风 ask_jian：库存门先于已持有门
         require_wounded = true        # #854 静风 ask_yao：qi >= max_qi 即拒；缺省关闭
         wound_deny = "你未曾受伤，讨这药膏做什么？"
@@ -79,7 +82,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   ## 与 LPC 的差异
 
   - `RANK_D->query_respect` 用 `NpcActions.Helpers.respect/1`（暂统一「大侠」）。
-  - `message_vision` 用 `Helpers.broadcast/3`（`$N` → `{npc}`，行动者看到「你」）。
+  - `message_vision` 用 `Helpers.broadcast/3`（`$N` → `{npc}`，行动者看到「你」）；
+    #999 起 `give_vision` 支持 `{HIY}/{HIW}/{NOR}` 等 ANSI 令牌（经
+    `Kantele.Communication.Message.color_class/1`），未使用的配置零变化。
+  - #999：`{respect}` 占位在任意拒绝文案（含 `plain_denies` 配置）里按
+    `Helpers.respect/1` 替换；不含占位的老配置原样输出。
   - #926：`npc_say` / `npc_say_intro` / `npc_look_msg` / `give_vision` 支持
     `{respect}`（LPC `RANK_D->query_respect`）、`{name}`（提问者）占位；`{nl}`
     在 handler 内转成真实换行（UCL 的 Elias 字符串不接受 `\\` 双反斜杠）。
@@ -100,6 +107,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   alias Kantele.Character.Family
   alias Kantele.Character.Records
   alias Kantele.Character.Stats
+  alias Kantele.Communication.Message
   alias Kantele.World.Item
   alias Kantele.World.Items
   alias Kantele.World.NpcActions.Helpers
@@ -147,29 +155,36 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
           conn,
           config,
           data,
-          Helpers.respect(character) <> maxed_text(config),
+          with_respect(character, config, maxed_text(config)),
           maxed_text(config)
         )
 
       denial = family_denial(character, config) ->
-        reply(conn, Helpers.respect(character) <> denial)
+        reply(conn, with_respect(character, config, denial))
+
+      # #999 李莫愁 ask_zhen：LPC 判的是 `family/master_name`（师父姓名），
+      # 不是 master_id；门序在门派/技能/库存之前，且文案自带 RANK_D 敬称。
+      master_name_denied?(character, config) ->
+        reply(conn, with_respect(character, config, master_name_deny_text(config)))
 
       master_first? and master_denied?(character, config, data) ->
-        reply(conn, Helpers.respect(character) <> master_deny_text(config))
+        reply(conn, with_respect(character, config, master_deny_text(config)))
 
       # #814 LPC ding.c：家族后、技能门前，NPC is_busy/is_fighting 即拒绝。
       npc_busy_or_fighting?(data, config) ->
-        reply(conn, Helpers.respect(character) <> npc_busy_text(config))
+        reply(conn, with_respect(character, config, npc_busy_text(config)))
 
+      # #999 技能门文案里的 `{respect}` 由 LPC `RANK_D->query_respect(me) + ...`
+      # 逐字还原；不带占位符的老配置原样输出（不自动加敬称）。
       gate ->
-        reply(conn, gate)
+        reply(conn, render_text(character, gate))
 
       not master_first? and master_denied?(character, config, data) ->
-        reply(conn, Helpers.respect(character) <> master_deny_text(config))
+        reply(conn, with_respect(character, config, master_deny_text(config)))
 
       # #814 玩家 cooldown_temp 180 秒内已领取，再次求取即拒。
       cooldown_denied?(conn, character, config) ->
-        reply(conn, Helpers.respect(character) <> cooldown_deny_text(config))
+        reply(conn, with_respect(character, config, cooldown_deny_text(config)))
 
       exhausted_before_already?(config) and exhausted?(data) ->
         reply(conn, Map.get(config, "exhausted") || "抱歉，你来得不是时候，已经发完了。")
@@ -336,9 +351,40 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   # `{npc}` 必须留给 VisionView 渲染「你」/行动者名，不能被提前替换。
   defp render_say_text(text, character) do
     text
+    |> replace_ansi_colors()
     |> String.replace("{respect}", Helpers.respect(character))
     |> String.replace("{name}", to_string(character.name || "你"))
     |> String.replace("{nl}", "\n")
+  end
+
+  # #999 LPC `message_vision(HIY "..." HIW "..." HIY "..." NOR, ...)`：
+  # UCL 不接受反斜杠，故用 `{HIY}` 等令牌存色码，渲染时还原为 ANSI。
+  # 未配置色码的老文案零变化（与 message_sort / masterd 的约定一致）。
+  defp replace_ansi_colors(text) when is_binary(text) do
+    Enum.reduce(
+      [
+        {"{HIY}", "HIY"},
+        {"{HIC}", "HIC"},
+        {"{HIR}", "HIR"},
+        {"{HIB}", "HIB"},
+        {"{HIW}", "HIW"},
+        {"{BOLD}", "BOLD"},
+        {"{CYN}", "CYN"},
+        {"{RED}", "RED"},
+        {"{GRN}", "GRN"},
+        {"{BLU}", "BLU"},
+        {"{YEL}", "YEL"},
+        {"{MAG}", "MAG"},
+        {"{NOR}", "NOR"}
+      ],
+      text,
+      fn {token, color_name}, acc ->
+        case Message.color_class(color_name) do
+          {pre, _post} -> String.replace(acc, token, pre)
+          nil -> acc
+        end
+      end
+    )
   end
 
   # LPC huang.c ask_book4：set_temp("taohua/countbook", 1) 仅写会话级临时标记，
@@ -453,6 +499,26 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   # #854 静风师太的「已带药/已带武器」LPC 原文不带 RANK_D 敬称；
   # 其它老配置保持自动加敬称。
   defp plain_already?(config), do: Map.get(config, "plain_already") in [true, "true"]
+
+  # #991 洪七公 ask_me：`return "原文"` 不经过 RANK_D->query_respect，
+  # 老配置不设 plain_denies 时保留既有「大侠 + 文案」行为。
+  defp with_respect(character, config, text) do
+    rendered = render_text(character, text)
+
+    if Map.get(config, "plain_denies") in [true, "true"] do
+      rendered
+    else
+      Helpers.respect(character) <> rendered
+    end
+  end
+
+  # #999 文案里显式写 `{respect}` 才替换（对应 LPC `RANK_D->query_respect(me) + ...`）；
+  # plain_denies 的「原文 return」里也能用它表达「这一句有敬称、下一句没有」。
+  defp render_text(character, text) when is_binary(text) do
+    String.replace(text, "{respect}", Helpers.respect(character))
+  end
+
+  defp render_text(_character, text), do: text
 
   # #854 静风 ask_jian 的 LPC 原序是「库存 < 1 → present(ruanjian)」，与 ask_yao
   # 「已持有 → 库存」相反；旧配置不设此键时仍走 exhausted 在 already 之后。
@@ -621,6 +687,30 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
     shen_type = Map.get(character.meta || %{}, :shen_type, 0) || 0
     stat(stats, :shen) > 500 or shen_type == 1
   end
+
+  # #999 李莫愁 ask_zhen：`me->query("family/master_name") != "李莫愁"`。
+  # 与 master_id 门并存但互不干扰：只给配置 master_name 的 NPC 启用。
+  defp master_name_denied?(character, config) do
+    case Map.get(config, "master_name") do
+      expected when is_binary(expected) and byte_size(expected) > 0 ->
+        actual =
+          case character.meta do
+            %{family: family} when is_map(family) ->
+              Map.get(family, :master_name) || Map.get(family, "master_name")
+
+            _ ->
+              nil
+          end
+
+        actual != expected
+
+      _ ->
+        false
+    end
+  end
+
+  defp master_name_deny_text(config),
+    do: Map.get(config, "master_name_deny") || "我只传本门弟子，你与我并无瓜葛。"
 
   # #1010 红花会：先查逐门派专属拒绝，再走通用单门派/多门派白名单。
   defp family_denial(character, config) do

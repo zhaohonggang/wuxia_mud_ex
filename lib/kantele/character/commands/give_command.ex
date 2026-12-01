@@ -88,49 +88,112 @@ defmodule Kantele.Character.GiveCommand do
   # ---- 物品解析与开送 ----
 
   defp do_give(conn, target, item_spec) do
-    item_instance = find_item(conn, item_spec)
+    # 先判断是否为「赠予跟随者/随从」（Task #1297）：item_spec 匹配自己领导的
+    # 某个跟随者，则走跟随者转让流程（room/give_character），否则走现有物品
+    # 赠送流程（room/give）。
+    case find_follower(conn, item_spec) do
+      {:ok, follower} ->
+        do_give_character(conn, target, follower)
+
+      nil ->
+        item_instance = find_item(conn, item_spec)
+
+        cond do
+          is_nil(item_instance) ->
+            conn
+            |> render(CommandView, "text", %{text: "你身上没有这样东西。\n"})
+            |> prompt(CommandView, "prompt", %{})
+
+          equipped?(conn, item_instance) ->
+            conn
+            |> render(CommandView, "text", %{text: "这件东西必须先取下装备才能给别人。\n"})
+            |> prompt(CommandView, "prompt", %{})
+
+          true ->
+            item = Kantele.World.Item.fetch(item_instance.item_id)
+
+            # 特殊：任务物品上交给对应 NPC
+            if is_task_item?(item) do
+              handle_task_give(conn, target, item_instance, item)
+            else
+              # 普通赠送走 room/give 事件
+              # bag_extra：玩家背包扩展格总数，供莫邪判定乾坤石走「升级」还是「报价」
+              # wizard：巫师打造只收 1 文（LPC moye.c wizardp 分支）
+              conn
+              |> event("room/give", %{
+                target: target,
+                item_instance: item_instance,
+                item_name: item.name,
+                from_id: conn.character.id,
+                from_name: conn.character.name,
+                # GAP #979 何铁手 accept_object 分支：玩家是否为教主嫡传。
+                from_master_id: get_in(conn.character.meta.family || %{}, [:master_id]),
+                bag_extra: Forging.bag_extra(conn.character),
+                wizard: Access.wizardp(conn.character),
+                # #801 侠客岛 renter.c accept_object：NPC 进程读不到玩家 temp，
+                # 由给予端把 pending/rent 与特技标记随 room/give 事件带过去。
+                pending_rent: pending_rent_of(conn.character),
+                treat_skill: SpecialSkills.owned?(conn.character, "treat"),
+                respect: Helpers.respect(conn.character)
+              })
+              |> assign(:prompt, false)
+            end
+        end
+    end
+  end
+
+  # ---- 跟随者/随从转让（Task #1297）----
+
+  defp do_give_character(conn, target_name, follower) do
+    target_char = find_character_in_room(conn, target_name)
 
     cond do
-      is_nil(item_instance) ->
+      is_nil(target_char) ->
         conn
-        |> render(CommandView, "text", %{text: "你身上没有这样东西。\n"})
+        |> render(CommandView, "text", %{text: "这里没有这个人。\n"})
         |> prompt(CommandView, "prompt", %{})
 
-      equipped?(conn, item_instance) ->
+      target_char.pid == conn.character.pid ->
         conn
-        |> render(CommandView, "text", %{text: "这件东西必须先取下装备才能给别人。\n"})
+        |> render(CommandView, "text", %{text: "不能把跟随者交给自己。\n"})
         |> prompt(CommandView, "prompt", %{})
 
       true ->
-        item = Kantele.World.Item.fetch(item_instance.item_id)
-
-        # 特殊：任务物品上交给对应 NPC
-        if is_task_item?(item) do
-          handle_task_give(conn, target, item_instance, item)
-        else
-          # 普通赠送走 room/give 事件
-          # bag_extra：玩家背包扩展格总数，供莫邪判定乾坤石走「升级」还是「报价」
-          # wizard：巫师打造只收 1 文（LPC moye.c wizardp 分支）
-          conn
-          |> event("room/give", %{
-            target: target,
-            item_instance: item_instance,
-            item_name: item.name,
-            from_id: conn.character.id,
-            from_name: conn.character.name,
-            # GAP #979 何铁手 accept_object 分支：玩家是否为教主嫡传。
-            from_master_id: get_in(conn.character.meta.family || %{}, [:master_id]),
-            bag_extra: Forging.bag_extra(conn.character),
-            wizard: Access.wizardp(conn.character),
-            # #801 侠客岛 renter.c accept_object：NPC 进程读不到玩家 temp，
-            # 由给予端把 pending/rent 与特技标记随 room/give 事件带过去。
-            pending_rent: pending_rent_of(conn.character),
-            treat_skill: SpecialSkills.owned?(conn.character, "treat"),
-            respect: Helpers.respect(conn.character)
-          })
-          |> assign(:prompt, false)
-        end
+        conn
+        |> event("room/give_character", %{
+          target: target_name,
+          follower: %{
+            id: follower.id,
+            pid: follower.pid,
+            name: follower.name
+          },
+          from_id: conn.character.id,
+          from_name: conn.character.name
+        })
+        |> assign(:prompt, false)
     end
+  end
+
+  # 在自己领导的跟随者列表中按 id 或 name 匹配跟随者
+  defp find_follower(conn, follower_spec) do
+    followers = conn.character.meta.followers || []
+
+    case Enum.find(followers, fn follower ->
+      follower.id == follower_spec or follower.name == follower_spec
+    end) do
+      nil -> nil
+      follower -> {:ok, follower}
+    end
+  end
+
+  defp find_character_in_room(conn, target_name) do
+    room = get_room(conn)
+    private = room.private || %{}
+    characters = Map.get(private, :characters, [])
+
+    Enum.find(characters, fn char ->
+      char.id == target_name or char.name == target_name
+    end)
   end
 
   defp pending_rent_of(character) do

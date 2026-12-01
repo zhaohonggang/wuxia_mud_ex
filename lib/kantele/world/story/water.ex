@@ -1,18 +1,40 @@
 defmodule Kantele.World.Story.Water do
-  @moduledoc "story:water 水灾——黄河决口，河伯遣书（LPC water.c，简化版）"
+  @moduledoc """
+  story:water 水灾——黄河决口，河伯遣书（LPC water.c）
+
+  与旧版「简化赠礼版」的区别：
+
+  - 旧版误掉 `gift/int2`，LPC 本**不赠物品**，已删除。
+  - **选人**（LPC `select_character`）：`environment` 存在 ∧ `outdoors` ∧ `!story/water`
+    （ex 中 `outdoors` 与 `!doing` 不单独建模，近似为有房间+未持标记）。
+  - **效果**（LPC `random_gift` 双分支）：
+    - `gift/water 或 random(5)` → 满血满精（6 项：jing/max_jing、jingli/max_jingli、
+      qi/max_qi、neili/max_neili、food=str*10+100、water=str*10+100）
+    - 外层 else → `int+1` 且 `gift/water+1`
+  """
+
   @behaviour Kantele.World.Story.Behaviour
 
-  alias Kantele.World.Story.Gift
-  alias Kantele.World.Story.Lines
+  alias Kantele.World.Story.{Lines, PlayerEffect}
+
+  @attr :int
+  @mark "gift/water"
 
   @impl true
   def init_state() do
-    case Gift.random_player() do
+    case Gift.random_player(&eligible?/1) do
       nil ->
-        %{}
+        %{skip: true}
 
       player ->
-        %{name: player.name, id: player.id, room_id: player.room_id}
+        %{
+          name: player.name,
+          id: player.id,
+          room_id: player.room_id,
+          str: str(player),
+          vitals: vitals(player),
+          marks: marks(player)
+        }
     end
   end
 
@@ -20,25 +42,140 @@ defmodule Kantele.World.Story.Water do
   def prompt(), do: "{color foreground=\"red\"}【天灾人祸】{/color}"
 
   @impl true
+  def step(_index, %{skip: true} = inner), do: {:done, inner}
+
   def step(index, inner) do
     lines = [
       "黄河忽然间怒吼起来，浊浪滔天，转眼间便淹了半条官道。",
       "$N避之不及，一个浪头卷来，人已被推了个趔趄，满身泥水。",
       "浪涛之中，影影绰绰浮着一物，随波逐流到了$N脚边。",
       "你定睛一看，竟是一颗被河水浸得透亮的仙丹。",
-      {:action,
-       fn ->
-         if :rand.uniform(2) == 1 do
-           case Gift.drop_to_room(inner[:room_id], "gift/int2", "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
-             :ok -> "河伯摸了摸胡子，把这颗灵慧仙丹送到$N面前。"
-             _other -> nil
-           end
-         else
-           "浊浪一卷，那点光亮转眼便沉入河底，再无踪迹。"
-         end
-       end}
+      {:action, fn -> grant(inner) end}
     ]
 
     Lines.step_lines(lines, index, inner)
   end
+
+  # LPC random_gift：
+  #     if (query("gift/water", ob) || random(5)) {
+  #         ob->set("jing", ob->query("max_jing"));
+  #         ob->set("eff_jing", ob->query("max_jing"));
+  #         ob->set("max_jing", ob->query("max_jing"));
+  #         ob->set("jingli", ob->query("max_jingli"));
+  #         ob->set("eff_jingli", ob->query("max_jingli"));
+  #         ob->set("max_jingli", ob->query("max_jingli"));
+  #         ob->set("qi", ob->query("max_qi"));
+  #         ob->set("eff_qi", ob->query("max_qi"));
+  #         ob->set("max_qi", ob->query("max_qi"));
+  #         ob->set("neili", ob->query("max_neili"));
+  #         ob->set("food", ob->query_max_food());
+  #         ob->set("water", ob->query_max_water());
+  #     } else {
+  #         ob->add("int", 1);
+  #         ob->add("gift/water", 1);
+  #     }
+  defp grant(inner) do
+    {effects, _text} = outcome(inner)
+
+    case PlayerEffect.dispatch(inner[:id], effects) do
+      :sent -> :ok
+      :offline -> :ok
+    end
+
+    nil
+  end
+
+  @doc false
+  def outcome(inner, rng \\ &:rand.uniform/1) do
+    marks = Map.get(inner, :marks) || %{}
+    already = marked?(marks, @mark)
+
+    cond do
+      # 外层：gift/water 或 random(5) 为真
+      already or random_truthy?(rng, 5) ->
+        # 满血满精：6 项同置
+        max_food = max_water = to_int(inner[:str]) * 10 + 100
+
+        vitals =
+          Map.get(inner, :vitals) ||
+            %{
+              max_jing: 120,
+              max_jingli: 0,
+              max_qi: 150,
+              max_neili: 200
+            }
+
+        {
+          [
+            {:set_vitals,
+             %{
+               jing: Map.get(vitals, :max_jing, 120),
+               max_jing: Map.get(vitals, :max_jing, 120),
+               jingli: Map.get(vitals, :max_jingli, 0),
+               max_jingli: Map.get(vitals, :max_jingli, 0),
+               qi: Map.get(vitals, :max_qi, 150),
+               max_qi: Map.get(vitals, :max_qi, 150),
+               neili: Map.get(vitals, :max_neili, 200),
+               food: max_food,
+               water: max_water
+             }}
+          ],
+          nil
+        }
+
+      true ->
+        # 外层 else：int+1 + gift/water+1
+        {
+          [{:add, @attr, 1}, {:set_mark, @mark, 1}],
+          nil
+        }
+    end
+  end
+
+  # ---- LPC select_character 的 Ex 等价（作用于 Presence 的裁剪快照）----
+
+  @doc false
+  def eligible?(player) do
+    # LPC select_character：environment 存在 ∧ outdoors ∧ !doing。
+    # ex 中 outdoors/doing 不单独建模，近似为有房间。
+    # 不查 story/water（该标记由效果层 set，select_character 不查）。
+    is_binary(player.room_id)
+  end
+
+  defp str(player) do
+    stats = Map.get(Map.get(player, :meta) || %{}, :stats) || %{}
+    to_int(Map.get(stats, :str))
+  end
+
+  defp vitals(player) do
+    Map.get(Map.get(player, :meta) || %{}, :vitals) || %{}
+  end
+
+  # random(5) 为真：LPC random(5) 返回 0..4，非零为真；ex :rand.uniform(5) 返回 1..5，
+  # 1 对应 LPC 的 0（假），非 1 对应真。
+  defp random_truthy?(rng, n) when is_integer(n) and n > 0 do
+    rng.(n) != 1
+  end
+
+  defp random_truthy?(_rng, 0), do: false
+
+  defp marked?(marks, key) do
+    Map.get(marks, key) not in [nil, 0, false]
+  end
+
+  defp marks(player) do
+    Map.get(Map.get(player, :meta) || %{}, :marks) || %{}
+  end
+
+  defp to_int(n) when is_integer(n), do: n
+  defp to_int(n) when is_float(n), do: trunc(n)
+
+  defp to_int(n) when is_binary(n) do
+    case Integer.parse(n) do
+      {int, _} -> int
+      :error -> 0
+    end
+  end
+
+  defp to_int(_), do: 0
 end

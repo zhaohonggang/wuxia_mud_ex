@@ -51,14 +51,78 @@ defmodule Kantele.World.Story.ChallengerTest do
     assert Challenger.current(nil, @server) == nil
   end
 
-  test "accept 登记应战者并更新状态" do
+  test "accept 登记应战者并更新状态（先 set_waiting 再 accept）" do
     room_id = start_test_room()
     assert {:ok, challenger} = Challenger.spawn(@server, room_id)
 
-    player = %{id: "p-zhang", name: "张三"}
+    # 大宗师点评完毕，进入等待状态（LPC master_opinion(4) → CHALLENGER_IS_WAITING）
+    assert :ok = Challenger.set_waiting(@server)
+
+    player = %{id: "p-zhang", name: "张三", combat_exp: 150_000}
     assert :ok = Challenger.accept(@server, player)
     assert Challenger.current(room_id, @server).accepted_by == "p-zhang"
     assert Challenger.current(room_id, @server).id == challenger.id
+  end
+
+  test "accept 无挑战者时报错" do
+    assert {:error, :no_challenger, _msg} = Challenger.accept(@server, %{id: "p", name: "x"})
+  end
+
+  test "accept 未等待状态时报错（G-3 条件4）" do
+    room_id = start_test_room()
+    assert {:ok, _challenger} = Challenger.spawn(@server, room_id)
+    # 状态为 :spawned，不是 :waiting，应拒绝
+    assert {:error, :not_waiting, _msg} =
+             Challenger.accept(@server, %{id: "p", name: "x", combat_exp: 150_000})
+  end
+
+  test "accept 已被他人接下时报错（G-3 条件3）" do
+    room_id = start_test_room()
+    assert {:ok, _challenger} = Challenger.spawn(@server, room_id)
+    Challenger.set_waiting(@server)
+
+    assert :ok = Challenger.accept(@server, %{id: "p1", name: "甲", combat_exp: 150_000})
+
+    assert {:error, :accepted_by_other, _msg} =
+             Challenger.accept(@server, %{id: "p2", name: "乙", combat_exp: 150_000})
+  end
+
+  test "accept 经验过强被拒绝并标记 too_cheap（G-2/G-3 条件5）" do
+    room_id = start_test_room()
+    assert {:ok, _challenger} = Challenger.spawn(@server, room_id)
+    Challenger.set_waiting(@server)
+
+    # 挑战者 exp=200_000，玩家 exp=700_000 (> 3×=600_000) → too_cheap
+    assert {:error, :not_qualified, _msg} =
+             Challenger.accept(@server, %{id: "p", name: "张三", combat_exp: 700_000})
+  end
+
+  test "accept 经验过弱被拒绝（G-2/G-3 条件6）" do
+    room_id = start_test_room()
+    assert {:ok, _challenger} = Challenger.spawn(@server, room_id)
+    Challenger.set_waiting(@server)
+
+    # 挑战者 exp=200_000，玩家 exp=50_000 (< 1/2×=100_000) → too_weak
+    assert {:error, :not_qualified, _msg} =
+             Challenger.accept(@server, %{id: "p", name: "张三", combat_exp: 50_000})
+  end
+
+  test "accept 经验在区间内可应战（G-2）" do
+    room_id = start_test_room()
+    assert {:ok, _challenger} = Challenger.spawn(@server, room_id)
+    Challenger.set_waiting(@server)
+
+    # 挑战者 exp=200_000，玩家 exp=150_000 (在 100_000~600_000 之间) → 合格
+    assert :ok = Challenger.accept(@server, %{id: "p", name: "张三", combat_exp: 150_000})
+  end
+
+  test "accept 缺省 combat_exp 跳过经验检查（向后兼容）" do
+    room_id = start_test_room()
+    assert {:ok, _challenger} = Challenger.spawn(@server, room_id)
+    Challenger.set_waiting(@server)
+
+    # 无 combat_exp 字段，跳过 exp 区间检查
+    assert :ok = Challenger.accept(@server, %{id: "p", name: "张三"})
   end
 
   test "on_died 命中登记则收摊，不命中则保持" do

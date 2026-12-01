@@ -3553,10 +3553,13 @@ alias Kantele.World.NpcInit
                  "和我素无瓜葛，何出此言？"
       end
 
-      # 段正明两本脉经为多状态 give_item 缺口，保留 GAP 文本而非伪造简化逻辑
+      # #844 两本脉经早已切到真实 give_item 实现；旧断言仍找 GAP 占位文本。
       zm = dm(world, "段正明", "dali:qiandian")
-      assert zm.meta.inquiries["王叔和脉经"] =~ "GAP #844"
-      assert zm.meta.inquiries["玉颧神脉经"] =~ "GAP #844"
+
+      assert zm.meta.inquiries["王叔和脉经"]["kind"] == "give_item"
+      assert zm.meta.inquiries["王叔和脉经"]["item"] == "clone_lib:jingluoxue1"
+      assert zm.meta.inquiries["玉颧神脉经"]["kind"] == "give_item"
+      assert zm.meta.inquiries["玉颧神脉经"]["item"] == "clone_lib:jingluoxue2"
 
       # 全部段氏角色的 "inquire about skillN (unimplemented)" 占位清零
       duan_names = [

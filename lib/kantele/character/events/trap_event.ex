@@ -17,6 +17,11 @@ defmodule Kantele.Character.TrapEvent do
     * `{:faint}`                 -> LPC `me->unconcious()`
     * `{:set_guilty, n}`         -> LPC `me->set("guilty", n)`（少林戒律院分支）
     * `{:set_env, key, value}`   -> LPC `me->set("combat/K_record", ...)` 等 set() 属性
+    * `{:set_mark, key, value}`  -> LPC `me->set("story/sanfenjian", 1)`（剧情标记）
+    * `{:set_vitals, map}`       -> LPC 一次性写气/精/内力/食水（如天象剧情「满血满精」）
+
+  `{:add, field, delta}` 除 `:neili`/`:combat_exp` 外，还接受 LPC `add()` 的四个先天属性
+  `:str`/`:dex`/`:con`/`:int`（剧情 `add("dex", 1)` 等）。
 
   为什么必须由角色进程执行：meta 只有它能安全地改并落盘
   （`Kantele.Character.Records.save/1`）。房间进程只发事件。
@@ -127,7 +132,8 @@ defmodule Kantele.Character.TrapEvent do
     {stage(conn, %{current(conn) | meta: %{meta | stats: stats}}), texts}
   end
 
-  defp apply_effect(conn, {:set_guilty, value}, texts) do    meta = current(conn).meta
+  defp apply_effect(conn, {:set_guilty, value}, texts) do
+    meta = current(conn).meta
     {stage(conn, %{current(conn) | meta: %{meta | guilty: value}}), texts}
   end
 
@@ -138,6 +144,27 @@ defmodule Kantele.Character.TrapEvent do
     meta = current(conn).meta
     env = Map.put(Map.get(meta, :env) || %{}, key, value)
     {stage(conn, %{current(conn) | meta: %{meta | env: env}}), texts}
+  end
+
+  # 剧情守护进程（`adm/daemons/story/*.c` 的 `give_gift`）：LPC
+  # `ob->set("story/sanfenjian", 1)` → 持久剧情标记 `meta.marks[key]`。
+  # 与 `set_env` 的区别：marks 是专门落盘的字段（`PlayerMeta.put_mark/3`），
+  # 而 `set("...")` 的其它属性走 env。两者不可互换（`PlayerMeta.mark/2` 只读 marks）。
+  defp apply_effect(conn, {:set_mark, key, value}, texts) when is_binary(key) do
+    meta = PlayerMeta.put_mark(current(conn).meta, key, value)
+    {stage(conn, %{current(conn) | meta: meta}), texts}
+  end
+
+  # 剧情天象（`water.c` 的 random_gift）：LPC 一次性写
+  # `jing/eff_jing/max_jing`、`jingli/eff_jingli/max_jingli`、`qi/eff_qi/max_qi`、
+  # `neili/max_neili`、`food`、`water`。
+  # ex 的 Vitals 把 `eff_*` 建模为「上限」：`receive_wound` 直接压 max_*
+  # （见 vitals.ex 文档），故 `eff_qi`/`eff_jing` 对应 `:max_qi`/`:max_jing`，
+  # `eff_jingli` 无独立字段（`jingli` 不受伤）。这里只写显式给出的键。
+  defp apply_effect(conn, {:set_vitals, values}, texts) when is_map(values) do
+    meta = current(conn).meta
+    vitals = Enum.reduce(values, meta.vitals, fn {k, v}, acc -> Map.put(acc, k, v) end)
+    {stage(conn, %{current(conn) | meta: %{meta | vitals: vitals}}), texts}
   end
 
   # #925 顾炎武学费：LPC `MONEY_D->player_pay(ob, money)` 按携带的钱币对象
@@ -151,7 +178,7 @@ defmodule Kantele.Character.TrapEvent do
   end
 
   defp apply_effect(conn, {:add, field, delta}, texts) do
-    # LPC me->add("neili", -50) / add("combat_exp", -50)
+    # LPC me->add("neili", -50) / add("combat_exp", -50) / add("dex", 1)
     meta = current(conn).meta
 
     new_meta =
@@ -163,6 +190,12 @@ defmodule Kantele.Character.TrapEvent do
         :combat_exp ->
           s = meta.stats
           %{meta | stats: %{s | combat_exp: max(0, Map.get(s, :combat_exp, 0) + delta)}}
+
+        attr when attr in [:str, :dex, :con, :int] ->
+          # 剧情 `add("dex", 1)` 等：先天属性无「不为负」下限语义（LPC 也不钳制），
+          # 但负数写进属性会污染战斗公式，故沿用 combat_exp 的 max(0, _) 兜底。
+          s = meta.stats
+          %{meta | stats: Map.put(s, attr, max(0, Map.get(s, attr, 0) + delta))}
 
         other ->
           Logger.warning("陷阱副作用未知的 add 字段：#{inspect(other)}")

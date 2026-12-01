@@ -13,6 +13,8 @@ defmodule Kantele.Meta.TrimContractTest do
     - 少了 `:stats`   -> `me->query_skill("force") < 500` 恒成立
     - 少了 `:aliases` -> `present('shi wei', ...)` 永远匹配不到人
     - 少了 `:init`    -> NPC 私有动词分发读不到 `init.add_actions`，整套 add_action 通道静默失效
+    - 少了 `:marks`   -> 剧情守护进程（`adm/daemons/story/*.c` 的 `select_character`）
+                        读不到 `query("story/xxx")`，会把已获剧情的人重复选中
 
   本模块把这些「不能裁」写成测试，避免以后有人为了省内存把它裁回去。
   """
@@ -21,7 +23,7 @@ defmodule Kantele.Meta.TrimContractTest do
   alias Kantele.Character.NonPlayerMeta
   alias Kantele.Character.PlayerMeta
 
-  @player_keep [:vitals, :stats, :family, :temp, :env, :combat, :coins]
+  @player_keep [:vitals, :stats, :family, :temp, :env, :combat, :coins, :marks]
   @npc_keep [:vitals, :stats, :guarder, :aliases, :init, :ask_handler, :temp, :combat, :combat_config, :coins,
              :drop_a, :drop_b, :drop_c, :power]
 
@@ -44,6 +46,24 @@ defmodule Kantele.Meta.TrimContractTest do
     # `:coins` 现在在保留清单里（room.ex `victim.meta.coins` 需读取）
     assert Map.has_key?(trimmed, :coins)
     assert trimmed.coins == 999
+  end
+
+  # 剧情守护进程靠 `Presence.characters()`（trim 后的角色）筛人；
+  # 裁掉 marks 会让 `!$1->query("story/sanfenjian")` 恒真，已获剧情者被重复选中。
+  test "PlayerMeta 裁剪后仍带 marks（剧情守护进程 select_character 要读 story/xxx）" do
+    meta = %PlayerMeta{
+      vitals: %{},
+      stats: %{},
+      marks: %{"story/sanfenjian" => 1, "can_learn/ada" => 1}
+    }
+
+    trimmed = Kalevala.Meta.trim(meta)
+
+    assert Map.has_key?(trimmed, :marks)
+    # `Meta.trim` 返回 `Kalevala.Meta.Trimmed` 结构体（不是 %PlayerMeta{}），
+    # 所以这里按字段读；剧情侧同样只做 Map.get，不调 PlayerMeta.mark/2。
+    assert trimmed.marks["story/sanfenjian"] == 1
+    assert trimmed.marks["can_learn/ada"] == 1
   end
 
   test "NonPlayerMeta 裁剪后仍带 guarder" do

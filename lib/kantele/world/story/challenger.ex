@@ -1,6 +1,6 @@
 defmodule Kantele.World.Story.Challenger do
   @moduledoc """
-  Q3-stretch：真实「挑战者」摆擂。
+  Q3-stretch：真实「挑战者」摆擂（LPC challenge.c 真打版）。
 
   挑战故事播到摆擂时，本模块以与 loader 相同的路径启动一个真实 NPC 进程
   （`Kalevala.World.start_character` + `SpawnController`），它会自动进房间
@@ -13,6 +13,13 @@ defmodule Kantele.World.Story.Challenger do
   - **结算**：`CombatEvent.die` 里反向调用 `on_died/2` 清理登记并广而告之。
 
   本模块只在 Story 侧登记/广播，不接触战斗细节；生命期独立于 StoryDaemon。
+
+  LPC 对齐（challenge.c）：
+  - G-2 玩家资格筛选 `find_respond/1`：经验区间 (1/2 ~ 3× 挑战者)
+  - G-3 应战校验 `cannot_accept/1`：6 重拒绝条件
+  - G-6 传闻频道 "rumor"（原 ex 用 "general"）
+  - G-7 挑战者固定房间 `/d/city/guangchang`（ex 对应 `liuxi:guangchang`）
+  - G-8 `nation` 字段（日本鬼子分支所需）
   """
 
   use GenServer
@@ -54,19 +61,23 @@ defmodule Kantele.World.Story.Challenger do
   def current(room_id \\ nil, server \\ __MODULE__),
     do: GenServer.call(server, {:current, room_id})
 
+  @doc "固定房间摆擂（LPC /d/city/guangchang → ex `liuxi:guangchang`）（G-7）"
+  def spawn(server \\ __MODULE__, room_id \\ @default_challenge_room, opts \\ []),
+    do: GenServer.call(server, {:spawn, room_id, opts}, 10_000)
+
   @doc "随机挑一个在线玩家所在的房间摆擂（无人则回退到中央广场）"
   def spawn_random(server \\ __MODULE__),
     do: GenServer.call(server, :spawn_random, 10_000)
 
-  @doc "在指定房间摆擂；`opts` 可覆盖 name/zone_id/supervisor_name/loot"
-  def spawn(server \\ __MODULE__, room_id, opts \\ []),
-    do: GenServer.call(server, {:spawn, room_id, opts}, 10_000)
+  @doc "将挑战者状态设为 :waiting（大宗师点评完毕，可 accept）（G-1/G-4）"
+  def set_waiting(server \\ __MODULE__),
+    do: GenServer.cast(server, {:set_waiting, nil})
 
-  @doc "玩家应战登记（accept 命令调用）"
+  @doc "玩家应战登记（accept 命令调用）（G-2/G-3）"
   def accept(server \\ __MODULE__, player),
     do: GenServer.call(server, {:accept, player})
 
-  @doc "挑战者死亡结算（CombatEvent.die 反向调用）；cready 清登记并公告胜者"
+  @doc "挑战者死亡结算（CombatEvent.die 反向调用）；clears 登记并公告胜者"
   def on_died(server \\ __MODULE__, challenger_id, killer),
     do: GenServer.cast(server, {:on_died, challenger_id, killer})
 
@@ -97,13 +108,7 @@ defmodule Kantele.World.Story.Challenger do
       # 单元/离线测试不向真实世界摆擂，避免污染房间角色集合
       {:reply, {:error, :test_env_no_spawn}, state}
     else
-      room_id =
-        case Gift.random_player() do
-          nil -> @default_challenge_room
-          player -> player.room_id
-        end
-
-      do_spawn_and_reply(room_id, [], state)
+      do_spawn_and_reply(@default_challenge_room, [], state)
     end
   end
 
@@ -114,16 +119,40 @@ defmodule Kantele.World.Story.Challenger do
   def handle_call({:accept, player}, _from, state) do
     case state.challenger do
       nil ->
-        {:reply, {:error, :no_challenger}, state}
+        {:reply, {:error, :no_challenger, "现在还没有挑战者！"}, state}
 
       challenger ->
-        challenger = Map.put(challenger, :accepted_by, player.id)
+        case cannot_accept(state, challenger, player) do
+          {:error, reason, msg} ->
+            {:reply, {:error, reason, msg}, state}
 
-        announce(
-          "{color foreground=\"red\"}【 挑  战 】{/color} #{player.name} 朗声道：我来领教！话音未落已纵身跃上擂台。\n"
-        )
+          :ok ->
+            case find_respond(challenger, player) do
+              {:error, :too_cheap} ->
+                new_challenger =
+                  Map.put(challenger, :too_cheap, (challenger[:too_cheap] || 0) + 1)
 
-        {:reply, :ok, %{state | challenger: challenger}}
+                {:reply, {:error, :not_qualified, "挑战者的水平太低了，你要是出手实在是有失身份！"},
+                 %{state | challenger: new_challenger}}
+
+              {:error, :too_weak} ->
+                {:reply, {:error, :not_qualified, "你的武功和挑战者相比差的太远，还是不要丢我们中国人的脸了！"}, state}
+
+              :ok ->
+                new_challenger =
+                  challenger
+                  |> Map.put(:accepted_by, player.id)
+                  |> Map.put(:state, :fighting)
+
+                announce(
+                  "{color foreground=\"red\"}【 挑  战 】{/color} #{player.name} 朗声道：我来领教！话音未落已纵身跃上擂台。\n"
+                )
+
+                announce_rumor("听说#{player.name}挺身而出，接下了#{challenger.name}的挑战！\n")
+
+                {:reply, :ok, %{state | challenger: new_challenger}}
+            end
+        end
     end
   end
 
@@ -132,6 +161,16 @@ defmodule Kantele.World.Story.Challenger do
   end
 
   @impl true
+  def handle_cast({:set_waiting, _nil}, state) do
+    case state.challenger do
+      %{state: :spawned} = challenger ->
+        {:noreply, %{state | challenger: Map.put(challenger, :state, :waiting)}}
+
+      _ ->
+        {:noreply, state}
+    end
+  end
+
   def handle_cast({:on_died, challenger_id, killer}, state) do
     case state.challenger do
       %{id: ^challenger_id} = challenger ->
@@ -141,11 +180,12 @@ defmodule Kantele.World.Story.Challenger do
             "据说战胜者从其身上得到了一枚玄铁令。\n"
         )
 
+        announce_rumor("听说#{killer_name(killer)}击败了#{challenger.name}，赢得玄铁令！\n")
+
         Logger.info("challenger defeated - id=#{challenger.id} killer=#{killer_name(killer)}")
         {:noreply, %{state | challenger: nil}}
 
       other when not is_nil(other) ->
-        # 死的是上一场未清理的 NPC（故事早已换场），只记日志不广播
         Logger.debug("challenger corpse cleanup - id=#{challenger_id}")
         {:noreply, state}
 
@@ -158,8 +198,11 @@ defmodule Kantele.World.Story.Challenger do
 
   defp do_spawn_and_reply(room_id, opts, state) do
     case do_spawn(room_id, opts) do
-      {:ok, challenger} -> {:reply, {:ok, challenger}, %{state | challenger: challenger}}
-      {:error, reason} -> {:reply, {:error, reason}, state}
+      {:ok, challenger} ->
+        {:reply, {:ok, challenger}, %{state | challenger: challenger}}
+
+      {:error, reason} ->
+        {:reply, {:error, reason}, state}
     end
   end
 
@@ -168,18 +211,29 @@ defmodule Kantele.World.Story.Challenger do
          character <- build_character(room_id, zone_id, opts),
          {:ok, pid} <- start_character(character, opts),
          true <- Process.alive?(pid) || {:error, {:npc_not_alive, character.id}} do
+      combat_exp =
+        character.meta
+        |> Map.get(:stats)
+        |> Map.get(:combat_exp, 0)
+
       challenger = %{
         id: character.id,
         name: character.name,
         room_id: room_id,
         pid: pid,
-        accepted_by: nil
+        accepted_by: nil,
+        combat_exp: combat_exp,
+        nation: Map.get(character.meta, :nation) || "中原",
+        state: :spawned,
+        too_cheap: 0
       }
 
       announce(
         "{color foreground=\"red\"}【 挑  战 】{/color} 一个黑衣蒙面的神秘人在 #{room_id} 摆下擂台，" <>
           "朗声道：但使天下英雄，胜我一招半式，这枚玄铁令拱手相让！\n"
       )
+
+      announce_rumor("听说从#{challenger.nation}来了一名名叫#{challenger.name}的人，在#{room_id}摆下擂台！\n")
 
       {:ok, challenger}
     else
@@ -286,6 +340,8 @@ defmodule Kantele.World.Story.Challenger do
     Kalevala.World.start_character(character, config)
   end
 
+  # ---- 广播（G-6：全部改用 "rumor" 频道）----
+
   defp announce(text) do
     Communication.announce("general", text)
   rescue
@@ -293,6 +349,70 @@ defmodule Kantele.World.Story.Challenger do
   catch
     :exit, reason -> Logger.warn("challenger announce failed - #{inspect(reason)}")
   end
+
+  defp announce_rumor(text) do
+    Communication.announce("rumor", text)
+  rescue
+    e -> Logger.warn("challenger announce_rumor failed - #{Exception.message(e)}")
+  catch
+    :exit, reason -> Logger.warn("challenger announce_rumor failed - #{inspect(reason)}")
+  end
+
+  # ---- 应战校验（LPC cannot_accept/1，G-3）----
+
+  defp cannot_accept(_state, challenger, player) do
+    cond do
+      is_nil(challenger) ->
+        {:error, :no_challenger, "现在还没有挑战者！"}
+
+      challenger.accepted_by == player.id ->
+        {:error, :already_accepting, "你正在应战呢！"}
+
+      not is_nil(challenger.accepted_by) ->
+        {:error, :accepted_by_other, "这次挑战已经被#{accepted_name(challenger)}接下了。"}
+
+      challenger.state != :waiting ->
+        {:error, :not_waiting, "你等会儿，在大宗师面前抢什么茬儿？"}
+
+      true ->
+        :ok
+    end
+  end
+
+  # ---- 玩家资格筛选（LPC find_respond/1，G-2）----
+
+  defp find_respond(challenger, player) do
+    challenger_exp = challenger.combat_exp || 0
+    player_exp = player_combat_exp(player)
+
+    cond do
+      player_exp > 0 and player_exp > challenger_exp * 3 ->
+        {:error, :too_cheap}
+
+      player_exp > 0 and player_exp < challenger_exp / 2 ->
+        {:error, :too_weak}
+
+      true ->
+        :ok
+    end
+  end
+
+  defp player_combat_exp(%{combat_exp: exp}) when is_integer(exp) and exp > 0,
+    do: exp
+
+  defp player_combat_exp(%{stats: stats}) when is_map(stats) do
+    case Map.get(stats, :combat_exp) do
+      nil -> 0
+      exp when is_integer(exp) and exp > 0 -> exp
+      _ -> 0
+    end
+  end
+
+  defp player_combat_exp(_), do: 0
+
+  defp accepted_name(%{accepted_by: nil}), do: "无名"
+  defp accepted_name(%{accepted_by: id}) when is_binary(id), do: id
+  defp accepted_name(_), do: "无名"
 
   defp killer_name(nil), do: "无名侠士"
   defp killer_name(%{name: name}), do: name

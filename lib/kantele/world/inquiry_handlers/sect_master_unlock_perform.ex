@@ -12,6 +12,12 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
   > `can_perform/dugu-jiujian/<type>` 标记逐类型落盘，「已学会」按该式**首个**
   > 类型判定（对齐 `member_array(try_to[0], learned)`），`dugu-jiujian/po` 的
   > `ap*2` 改由目标侧按目标技击类型命中标记判定。
+  >
+  > #1017 补齐：红花会霍青桐 `huo.c:88-118` 在「已会」之后还有剧情门与技能门
+  > （`story/sanfenjian` → `sanfen-jianshu >= 150`），成功后按 LPC 顺序
+  > `nod` → `say 你可明白了？` → 私发「你学会了…」→ 两条 `can_improve_skill` 守卫的
+  > `improve_skill(..., 350000)` → 写 `can_perform/...`。数值门全部由
+  > `SectMaster.unlock_perform/3` 判定，本模块只负责输出顺序副作用。
 
   ## UCL 配置
 
@@ -22,6 +28,14 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
         min_potential = 10
         random_success = true       # 测试可设 false 走确定性成功分支
         learned = "你学会了独孤九剑之「破剑式」。\n"
+        # #1017（全有才放行；未配置即不拦）
+        required_marks = [ "story/sanfenjian" ]
+        required_mark_deny = "你这是什么意思？"
+        min_skill_levels = { sanfen_jianshu = 150 }
+        level_deny = { sanfen_jianshu = "你的三分剑术还不到家，要多练练！" }
+        emotes = "nod"                 # LPC command("nod")，广播在成功私发之前
+        npc_say = "你可明白了？"        # LPC command("say ...")，广播在私发之前
+        improve_skills = [ "sword", "sanfen-jianshu" ]
       }
   """
 
@@ -31,6 +45,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
   alias Kantele.Character.Records
   alias Kantele.Character.Stats
   alias Kantele.SectMaster
+  alias Kantele.World.NpcActions.Helpers
 
   def run(conn, config, data) when is_map(config) and is_map(data) do
     character = current(conn)
@@ -43,13 +58,13 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
         conn
 
       true ->
-        run_for(conn, character, config)
+        run_for(conn, character, config, data)
     end
   end
 
   def run(conn, _config, _data), do: conn
 
-  defp run_for(conn, character, config) do
+  defp run_for(conn, character, config, data) do
     case SectMaster.unlock_perform(character.meta.stats, config, character.meta.marks || %{}) do
       {:error, msg} ->
         reply(conn, msg)
@@ -59,6 +74,11 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
         save_and_reply(conn, character, stats, msg)
 
       {:ok, perform_id, learned_points} ->
+        # #1017 huo.c:104-115：`nod` → `say 你可明白了？` 都在成功私发之前广播，
+        # 未配置 emotes/npc_say 的旧配置零变化。
+        conn = broadcast_emotes(conn, config, data)
+        conn = broadcast_npc_say(conn, config, data)
+
         stats =
           character.meta.stats
           |> Map.put(:learned_points, learned_points)
@@ -103,6 +123,48 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
       "false" -> false
       _ -> true
     end
+  end
+
+  # LPC `command("nod")`：NPC 房间动作广播（与 SectMasterGrant 同源约定）。
+  defp broadcast_emotes(conn, config, data) do
+    case {Map.get(config, "emotes"), Map.get(data, :npc_room_id), Map.get(data, :npc_name)} do
+      {emote, room_id, npc_name}
+      when is_binary(emote) and byte_size(emote) > 0 and is_binary(room_id) and
+             is_binary(npc_name) ->
+        Helpers.broadcast(conn, room_id, render_emote(npc_name, emote))
+
+      _ ->
+        conn
+    end
+  end
+
+  # LPC `command("say ...")`：NPC 台词广播（与 SectMasterGrant 同源约定）。
+  defp broadcast_npc_say(conn, config, data) do
+    case {Map.get(config, "npc_say"), Map.get(data, :npc_room_id), Map.get(data, :npc_name)} do
+      {say, room_id, npc_name}
+      when is_binary(say) and byte_size(say) > 0 and is_binary(room_id) and is_binary(npc_name) ->
+        Helpers.say(conn, room_id, npc_name, say)
+
+      _ ->
+        conn
+    end
+  end
+
+  @non_verb_emotes ~w(haha hehe lol)
+
+  @doc false
+  # 中文动作文案（“点了点头。”）直接拼接；ASCII 英文动词变过去时（nod → nodded），
+  # 感叹词（haha/hehe/lol）保持原形。与 SectMasterGrant.render_emote/2 同源。
+  def render_emote(npc_name, emote) when is_binary(npc_name) and is_binary(emote) do
+    past = if emote in @non_verb_emotes, do: emote, else: to_past_tense(emote)
+    sep = if Regex.match?(~r/^[A-Za-z]/, past), do: " ", else: ""
+    "#{npc_name}#{sep}#{past}"
+  end
+
+  defp to_past_tense("nod"), do: "nodded"
+
+  defp to_past_tense(emote) when is_binary(emote) do
+    if String.ends_with?(emote, "e"), do: emote <> "d", else: emote <> "ed"
   end
 
   defp stats_value(stats, key) do
