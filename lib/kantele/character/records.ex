@@ -466,7 +466,9 @@ defmodule Kantele.Character.Records do
       name: family["name"],
       master_id: family["master_id"],
       master_name: family["master_name"],
-      class: family["class"]
+      class: family["class"],
+      title: family["title"],
+      beggarlvl: family["beggarlvl"]
     }
     |> drop_nil_values()
   end
@@ -503,6 +505,8 @@ defmodule Kantele.Character.Records do
           master_name: Map.get(family, :master_name)
         }
         |> maybe_put_class(family)
+        |> maybe_put_title(family)
+        |> maybe_put_beggarlvl(family)
     end
   end
 
@@ -512,6 +516,22 @@ defmodule Kantele.Character.Records do
     case Map.get(family, :class) do
       nil -> json
       class -> Map.put(json, :class, class)
+    end
+  end
+
+  defp maybe_put_title(json, family) do
+    case Map.get(family, :title) do
+      nil -> json
+      title when is_binary(title) and byte_size(title) > 0 -> Map.put(json, :title, title)
+      _ -> json
+    end
+  end
+
+  defp maybe_put_beggarlvl(json, family) do
+    case Map.get(family, :beggarlvl) do
+      nil -> json
+      lvl when is_integer(lvl) -> Map.put(json, :beggarlvl, lvl)
+      _ -> json
     end
   end
 

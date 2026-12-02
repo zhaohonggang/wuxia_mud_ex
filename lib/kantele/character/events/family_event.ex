@@ -467,6 +467,7 @@ defmodule Kantele.Character.FamilyEvent do
       %{name: data.family, master_id: data.master_id, master_name: data.master_name}
       |> put_class(apprentice)
       |> put_generation(apprentice)
+      |> put_recruit_family_title(apprentice)
 
     meta =
       character.meta
@@ -529,6 +530,17 @@ defmodule Kantele.Character.FamilyEvent do
     case Map.get(apprentice, :recruit_title) do
       title when is_binary(title) and byte_size(title) > 0 -> Map.put(meta, :title, title)
       _ -> meta
+    end
+  end
+
+  # #1452 LPC `assign_apprentice(title, privs)`：收徒时把称号写入 family 标题，
+  # 供 `meta.family.title` 持久化（serialize_family/restore_family 已配套）。默认 "弟子"。
+  defp put_recruit_family_title(family, apprentice) do
+    case Map.get(apprentice, :recruit_title) do
+      title when is_binary(title) and byte_size(title) > 0 ->
+        Map.put(family, :title, title)
+      _ ->
+        Map.put(family, :title, "弟子")
     end
   end
 

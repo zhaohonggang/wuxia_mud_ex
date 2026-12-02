@@ -159,7 +159,14 @@ defmodule Kantele.Character.GiveCommand do
             # 由给予端把 pending/rent 与特技标记随 room/give 事件带过去。
             pending_rent: pending_rent_of(conn.character),
             treat_skill: SpecialSkills.owned?(conn.character, "treat"),
-            respect: Helpers.respect(conn.character)
+            respect: Helpers.respect(conn.character),
+            # #995 简长老 accept_object：读取玩家袋数/贡献/临时标记（have_cloth/newtitle）
+            from_family_beggarlvl: beggarlvl_of(conn.character),
+            from_gongxian: Map.get(conn.character.meta.stats || %{}, :gongxian, 0),
+            from_temp_have_cloth:
+              temp_of(conn.character, :have_cloth) || temp_of(conn.character, "have_cloth") || 0,
+            from_temp_newtitle:
+              temp_of(conn.character, :newtitle) || temp_of(conn.character, "newtitle")
           })
           |> assign(:prompt, false)
         end
@@ -499,5 +506,37 @@ defmodule Kantele.Character.GiveCommand do
 
     character.meta.combat.equipped
     |> Enum.any?(fn {_slot, snap} -> Map.get(snap, :name) == item.name end)
+  end
+
+  # #995：玩家袋数，优先 meta.family.beggarlvl，回退 meta.env.beggarlvl（与 sect_master.ex/gaibang_qingzhu.ex 一致）
+  defp beggarlvl_of(character) do
+    case Map.get(character.meta, :family) do
+      family when is_map(family) ->
+        case Map.get(family, :beggarlvl) || Map.get(family, "beggarlvl") do
+          lvl when is_integer(lvl) -> lvl
+          _ -> env_beggarlvl(character)
+        end
+      _ -> env_beggarlvl(character)
+    end
+  end
+
+  defp env_beggarlvl(character) do
+    case Map.get(Map.get(character.meta, :env, %{}), :beggarlvl) || Map.get(Map.get(character.meta, :env, %{}), "beggarlvl") do
+      lvl when is_integer(lvl) -> lvl
+      _ -> 0
+    end
+  end
+
+  # #995：读取玩家 meta.temp 中的标记（atom 或 string key 双读，对应 LPC query_temp）
+  defp temp_of(character, key) do
+    temp = Map.get(character.meta, :temp) || %{}
+    case key do
+      k when is_atom(k) ->
+        Map.get(temp, k) || Map.get(temp, Atom.to_string(k))
+      k when is_binary(k) ->
+        Map.get(temp, k) || Map.get(temp, String.to_atom(k))
+      _ ->
+        nil
+    end
   end
 end

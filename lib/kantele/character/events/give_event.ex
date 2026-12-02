@@ -146,6 +146,9 @@ defmodule Kantele.Character.GiveEvent do
       {:hongqigong} ->
         Kantele.World.HongqigongAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:gaibang_jian} ->
+        Kantele.World.GaibangJianAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
           conn,
@@ -261,6 +264,9 @@ defmodule Kantele.Character.GiveEvent do
           {:hongqigong} ->
             acc
 
+          {:gaibang_jian} ->
+            acc
+
           {:shaolin_promotion, _rule} ->
             acc
 
@@ -283,6 +289,7 @@ defmodule Kantele.Character.GiveEvent do
               {:shaolin_promotion, _rule} = match -> match
               {:ultra, _rule} = match -> match
               {:jiumozhi_book, _rule} = match -> match
+              {:gaibang_jian} = match -> match
               :miss -> acc
             end
         end
@@ -404,6 +411,9 @@ defmodule Kantele.Character.GiveEvent do
 
   # #992 洪七公收食物：命中即交给 Kantele.World.HongqigongAccept 处理。
   defp rule_hit(%{kind: "hongqigong"}, _item), do: :hongqigong
+
+  # #995 简长老收破布：命中即交给 Kantele.World.GaibangJianAccept 处理。
+  defp rule_hit(%{kind: "gaibang_jian"}, _item), do: :gaibang_jian
 
   defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）
@@ -756,6 +766,9 @@ defmodule Kantele.Character.GiveEvent do
       |> bump_can_learn(Map.get(data, :can_learn_add) || 0)
       |> set_can_learn_map(Map.get(data, :can_learn_set) || %{})
       |> improve_skill_batch(Map.get(data, :improve_skill_batch) || %{})
+      |> apply_stats_delta(Map.get(data, :stats_delta) || %{})
+      |> apply_family_patch(Map.get(data, :family_patch) || %{})
+      |> delete_temp_keys(Map.get(data, :temp_delete) || [])
 
     # LPC 第 264-268 行：count > 10 → tell_object + set ke
     {character, ke_line} = maybe_unlock_lingshe(character)
@@ -793,6 +806,48 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   def result_character_object(conn, _event), do: conn
+
+  # #995：apply stats_delta（combat_exp/potential/score/weiwang/gongxian/shen 等增量写入 character.meta.stats）
+  defp apply_stats_delta(character, delta) when is_map(delta) and map_size(delta) > 0 do
+    stats = character.meta.stats || %Kantele.Character.Stats{}
+    new_stats =
+      Enum.reduce(delta, stats, fn {key, value}, acc ->
+        case acc do
+          %Kantele.Character.Stats{} = s ->
+            case key do
+              :combat_exp -> %{s | combat_exp: (s.combat_exp || 0) + value}
+              :potential -> %{s | potential: (s.potential || 0) + value}
+              :score -> %{s | score: (s.score || 0) + value}
+              :weiwang -> %{s | weiwang: (s.weiwang || 0) + value}
+              :gongxian -> %{s | gongxian: (s.gongxian || 0) + value}
+              :shen -> %{s | shen: (s.shen || 0) + value}
+              _ -> s
+            end
+          _ -> acc
+        end
+      end)
+    %{character | meta: %{character.meta | stats: new_stats}}
+  end
+
+  defp apply_stats_delta(character, _delta), do: character
+
+  # #995：apply family_patch（beggarlvl/title 写入 character.meta.family）
+  defp apply_family_patch(character, patch) when is_map(patch) and map_size(patch) > 0 do
+    family = character.meta.family || %{}
+    new_family = Map.merge(family, patch)
+    %{character | meta: %{character.meta | family: new_family}}
+  end
+
+  defp apply_family_patch(character, _patch), do: character
+
+  # #995：delete_temp_keys（从 character.meta.temp 删除 have_cloth/newtitle 等标记）
+  defp delete_temp_keys(character, keys) when is_list(keys) and length(keys) > 0 do
+    temp = Map.get(character.meta, :temp) || %{}
+    new_temp = Map.drop(temp, keys)
+    %{character | meta: %{character.meta | temp: new_temp}}
+  end
+
+  defp delete_temp_keys(character, _keys), do: character
 
   defp reply_character_object(data, payload) do
     case Map.get(data, :reply_to) do

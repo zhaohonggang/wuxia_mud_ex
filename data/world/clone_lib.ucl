@@ -19443,9 +19443,7 @@ teach = {
     deny_msg = "老夫不收徒弟，你还是请回吧。"
   }
 
-  accept = [
-    { kind = "any" accept = true msg = ["你给我这种东西干什么？", "你这快破布是从哪里偷来的？", "你真的挑胜了么？我怎么就没听说？", "你已经是本帮长老了，还想当帮主？", "这个…你为本帮效力不够，暂时不能给你升袋。", "既然升袋，就当牢记帮规，为民除害！", "{npc}接过了破布，然后将其钉在{name}的破衣服上，俨然一个新口袋。", "nod"] }
-  ]
+  accept = { kind = "gaibang_jian" }
   prepared = {
     strike = "tongchui-zhang"
     unarmed = "jueming-tui"

@@ -3634,8 +3634,20 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
   end
 
   defp student_beggarlvl(character) do
-    env = student_env(character)
+    # #1452：beggarlvl 已持久化至 meta.family.beggarlvl（serialize_family/restore_family
+    # 已配套），优先读家族字段，回退 meta.env.beggarlvl（老数据/非丐帮玩家兜底）。
+    case Map.get(character.meta, :family) do
+      family when is_map(family) ->
+        case Map.get(family, :beggarlvl) || Map.get(family, "beggarlvl") do
+          lvl when is_integer(lvl) -> lvl
+          _ -> env_beggarlvl(character)
+        end
+      _ -> env_beggarlvl(character)
+    end
+  end
 
+  defp env_beggarlvl(character) do
+    env = student_env(character)
     case Map.get(env, :beggarlvl) || Map.get(env, "beggarlvl") do
       lvl when is_integer(lvl) -> lvl
       _ -> 0
