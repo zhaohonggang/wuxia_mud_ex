@@ -11,14 +11,14 @@
 ## 当前待办
 - UG-05 #908：已 commit `f78d5979` 并 push `kalevala`，第 158 批 `✅ 已实现 · ⏳ 待全量回归授权`。
 - UG-05 #909 + #911：已 commit `22c7c5e4` + `21646b57` 并 push `kalevala`，第 159/160 批 `✅ 已实现 · ⏳ 待全量回归授权`。
-- UG-05 #912：chen/mei 互救已完成（第 161 批，12 定向 + 165 共享回归 0 失败），**未 commit**，待授权。
-- UG-05 #915：枯荣战中动态生成鸠摩智已完成（第 162 批，4 定向 + 66 相邻回归 0 失败），**未 commit**，待授权。
-- UG-05 #1045：少林道果 follow + 清乐/道象门控保真已完成（第 163 批，21 定向 + 96 give_item 回归 0 失败），**未 commit**，待授权。
-- UG-05 #1492：少林木人实体 + 道果修理演出链已完成（第 164 批，13 定向 + 154 相邻回归 0 失败），**未 commit**，待授权。
-- **UG-05 血刀老祖 accept_object + unconcious**（第 165 批，7 定向 + 53 相邻回归 0 失败）：`laozu.c:817-837` 补齐。`unconcious="die"`（LPC `unconcious(){die;}`，#977 同款引擎承接）；`accept` 由 `kind="any"` 全收改为 `[{kind="xuedao_laozu"}]` 只收血刀（id=="xuedao"），`loader.ex` accept kind 白名单加 `"xuedao_laozu"`，新建 `xuedao_laozu_accept.ex` 处理拒收/嫡传分台词「不错/很好」+ destruct 等价。**顺修同路径潜在 `CaseClauseError`**：gaibang `rule_hit` 返回裸 `:gaibang_jian` 与内层 case 的元组 `{:gaibang_jian}` 不匹配，改为返回元组。**未 commit**，待授权。
+- UG-05 #912：chen/mei 互救已完成（第 161 批，12 定向 + 165 共享回归 0 失败），**已 commit `fc27f6a0` 并 push `kalevala`**。
+- UG-05 #915：枯荣战中动态生成鸠摩智已完成（第 162 批，4 定向 + 66 相邻回归 0 失败），**已 commit `fc27f6a0` 并 push**。
+- UG-05 #1045：少林道果 follow + 清乐/道象门控保真已完成（第 163 批，21 定向 + 96 give_item 回归 0 失败），**已 commit `fc27f6a0` 并 push**。
+- UG-05 #1492：少林木人实体 + 道果修理演出链已完成（第 164 批，13 定向 + 154 相邻回归 0 失败），**已 commit `fc27f6a0` 并 push**。
+- **UG-05 血刀老祖 accept_object + unconcious**（第 165 批，7 定向 + 53 相邻回归 0 失败）：`laozu.c:817-837` 补齐。`unconcious="die"`（LPC `unconcious(){die;}`，#977 同款引擎承接）；`accept` 由 `kind="any"` 全收改为 `[{kind="xuedao_laozu"}]` 只收血刀（id=="xuedao"），`loader.ex` accept kind 白名单加 `"xuedao_laozu"`，新建 `xuedao_laozu_accept.ex` 处理拒收/嫡传分台词「不错/很好」+ destruct 等价。**顺修同路径潜在 `CaseClauseError`**：gaibang `rule_hit` 返回裸 `:gaibang_jian` 与内层 case 的元组 `{:gaibang_jian}` 不匹配，改为返回元组。**已 commit `fc27f6a0` 并 push**。
 - #1041/#1042 已复核 **实际已实现**（`luohan_zhen.ex`/`luohan_zhen_coordinator.ex` + `shaolin_du_accept.ex` + UCL `kind="luohan_zhen"`/三老 accept），少林计划文档 §2 表格已同步标 `✅ 已实现`（§8 实现记录已补）；**已删除重复任务 #1307/#1322**（#1308/#1324 completed 已覆盖）。
-- **第 166 批 accept 规则管线断链修复**（#992 洪七公 / #995 简长老 / #165 血刀老祖）：8 处断链已修——① loader accept 白名单补 `hongqigong`/`gaibang_jian` + 单 map 子句；② `room.ex` GiveRequestEvent 补透传 `from_family_beggarlvl`/`from_gongxian`/`from_temp_have_cloth`/`from_temp_newtitle`/`from_master_id`；③ `Item.Meta` 加 `food_supply`/`level`/`by` + loader 读取；④ 两 handler 改 `Item.fetch/1`+`meta` / `item_instance.item_id`；⑤ hongqigong Gate1-4 改 tagged+case（原 cond 返回值被丢弃→拒收后仍授艺）；⑥ `not food_supply`→`not in [true,1]`；⑦ `return_reject` 空值安全；⑧ UCL `gaibang_jian` accept 改列表。**顺修既有缺陷**：jiumozhi 计数 `1+:rand.uniform(6)`(2..7) 改 `:rand.uniform(6)`(1..6)；`result_character_object` 的 `x and not y` BadBooleanError；`missing_item` callback_module nil→`Kantele.World.Item`（未知物品 get/eat/drop 会崩）。验证：validate ✅ / compile 0 / 新 14/0 + 定向 85+52+61+83+49+47 全 0 失败。**未 commit**，待授权。
-- 下一：UG-05 待办队列中首个未实现项（#912/#915/#1045/#1492/165/166 均已实现待授权）；等待用户明确 commit/push 授权（含 `character_metadata_backup.sql`）后一并落库，再按 §0.4 全量回归。
+- **第 166 批 accept 规则管线断链修复**（#992 洪七公 / #995 简长老 / #165 血刀老祖）：8 处断链已修——① loader accept 白名单补 `hongqigong`/`gaibang_jian` + 单 map 子句；② `room.ex` GiveRequestEvent 补透传 `from_family_beggarlvl`/`from_gongxian`/`from_temp_have_cloth`/`from_temp_newtitle`/`from_master_id`；③ `Item.Meta` 加 `food_supply`/`level`/`by` + loader 读取；④ 两 handler 改 `Item.fetch/1`+`meta` / `item_instance.item_id`；⑤ hongqigong Gate1-4 改 tagged+case（原 cond 返回值被丢弃→拒收后仍授艺）；⑥ `not food_supply`→`not in [true,1]`；⑦ `return_reject` 空值安全；⑧ UCL `gaibang_jian` accept 改列表。**顺修既有缺陷**：jiumozhi 计数 `1+:rand.uniform(6)`(2..7) 改 `:rand.uniform(6)`(1..6)；`result_character_object` 的 `x and not y` BadBooleanError；`missing_item` callback_module nil→`Kantele.World.Item`（未知物品 get/eat/drop 会崩）。验证：validate ✅ / compile 0 / 新 14/0 + 定向 85+52+61+83+49+47 全 0 失败。**已 commit `fc27f6a0` 并 push**。
+- 下一：继续 UG-05 待办队列中首个未实现项（161-166 批已全部落库）；全量回归仍待用户明确指示（`docs/待全量回归清单.zh-CN.md` 第 158-166 批）。
 - 历史遗留（旧批次未 commit，需与用户确认是否仍有效）：#992 洪七公 accept_object、#977/#978 五毒教 do_show、#1441 engage_rule、#1442 render_emote/item_resolve、#1297 字符转让。注：#992/#1297 的改动已在后续批次中陆续落地，勿重复实现。
 
 ## 已完成（不动）

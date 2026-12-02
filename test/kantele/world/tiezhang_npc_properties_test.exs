@@ -56,8 +56,11 @@ defmodule Kantele.World.TiezhangNpcPropertiesTest do
 
   describe "#929 coagents（fen.c 原生 startroom/id）" do
     test "司徒焚呼叫裘千仞，startroom = tiezhang:wztang", %{world: world} do
+      # 第 161 批（#912）起 `loader.normalize_coagent/1` 统一落三键
+      # （id / startroom / help_msg）：help_msg 为空 = LPC coagent.c#start_help 路径
+      # （运功 + 冷笑 + 异地追击）；非空 = kill_ob 覆写路径（同房间、不追击）。
       assert npc(world, :tiezhang_fen).meta.coagents == [
-               %{"id" => "qiu qianren", "startroom" => "tiezhang:wztang"}
+               %{"id" => "qiu qianren", "startroom" => "tiezhang:wztang", "help_msg" => nil}
              ]
     end
   end
