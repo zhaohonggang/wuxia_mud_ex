@@ -864,15 +864,24 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   end
 
   defp family_denied?(character, config) do
-    case {Map.get(config, "allowed_families"), Map.get(config, "family")} do
-      {families, _} when is_list(families) and families != [] ->
-        not Enum.any?(families, &(&1 == family_name(character)))
+    mark = Map.get(config, "can_learn_mark")
 
-      {_, family} when is_binary(family) and family != "" ->
-        family_name(character) != family
-
-      _ ->
+    cond do
+      # can_learn_mark 命中：family 门全部放行（LPC `||` 关系）。
+      is_binary(mark) and byte_size(mark) > 0 and marked?(character, mark) ->
         false
+
+      true ->
+        case {Map.get(config, "allowed_families"), Map.get(config, "family")} do
+          {families, _} when is_list(families) and families != [] ->
+            not Enum.any?(families, &(&1 == family_name(character)))
+
+          {_, family} when is_binary(family) and family != "" ->
+            family_name(character) != family
+
+          _ ->
+            false
+        end
     end
   end
 
@@ -884,6 +893,15 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   end
 
   defp family_master_id(_character), do: nil
+
+  # GAP #908 LPC huang.c ask_book1/ask_book2：family == "桃花岛" OR can_learn/huang/count。
+  # can_learn_mark 是 family 门的 OR 替代：已持有该 mark 的玩家不受门派限制。
+  # Mark 存于 character.meta.marks（key 形如 "can_learn/huang/count"，值为 1）。
+  defp marked?(character, mark) when is_binary(mark) do
+    Map.get(character.meta.marks || %{}, mark) == 1
+  end
+
+  defp marked?(_character, _mark), do: false
 
   defp safe_existing_atom(nil), do: nil
 

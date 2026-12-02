@@ -51216,6 +51216,7 @@ chats = [
       min_skill_levels = {
         count = 100
       }
+      can_learn_mark = "can_learn/huang/count"
       set_temp = "taohua/countbook"
       npc_say = "你去找曲灵风吧，这书我让他在保管。"
       silent_success = true
@@ -51230,6 +51231,7 @@ chats = [
       min_skill_levels = {
         count = 100
       }
+      can_learn_mark = "can_learn/huang/count"
       set_temp = "taohua/countbook"
       npc_say = "你去找曲灵风吧，这书我让他在保管。"
       silent_success = true
@@ -51244,6 +51246,7 @@ chats = [
       family = "桃花岛"
       family_deny = "给我滚开！"
       master_id = true
+      set_temp = "handing"
       min_skill_levels = {
         yuxiao_jian = 150
         chuixiao_jifa = 150
