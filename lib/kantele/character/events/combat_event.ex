@@ -571,6 +571,7 @@ defmodule Kantele.Character.CombatEvent do
         |> Enum.each(fn entry ->
           coagent_id = Map.get(entry, "id") || Map.get(entry, :id)
           startroom = Map.get(entry, "startroom") || Map.get(entry, :startroom)
+          help_msg = Map.get(entry, "help_msg") || Map.get(entry, :help_msg)
 
           case coagent_id do
             nil ->
@@ -583,15 +584,26 @@ defmodule Kantele.Character.CombatEvent do
 
                 pid ->
                   if coagent_in_startroom?(pid, startroom) do
+                    data = %{
+                      attacker: ref(enemy),
+                      mate_room: character.room_id,
+                      mate_id: character.id,
+                      mate_name: character.name
+                    }
+
+                    # 仅在配置了 help_msg 时才带该键，保持事件载荷形状稳定
+                    # （已有测试按精确 map 匹配）。
+                    data =
+                      if is_binary(help_msg) and help_msg != "" do
+                        Map.put(data, :help_msg, help_msg)
+                      else
+                        data
+                      end
+
                     send(pid, %Event{
                       from_pid: self(),
                       topic: "coagent/help",
-                      data: %{
-                        attacker: ref(enemy),
-                        mate_room: character.room_id,
-                        mate_id: character.id,
-                        mate_name: character.name
-                      }
+                      data: data
                     })
                   end
               end
@@ -1019,8 +1031,11 @@ defmodule Kantele.Character.CombatEvent do
   # 没有 items 配置时返回 nil（普通 NPC 零开销）。
   defp death_items_cfg(%{meta: %{death: cfg}}) when is_map(cfg) do
     case Map.get(cfg, :items) do
-      [_ | _] = items -> %{items: items, quest: Map.get(cfg, :quest), once: Map.get(cfg, :once, false)}
-      _ -> nil
+      [_ | _] = items ->
+        %{items: items, quest: Map.get(cfg, :quest), once: Map.get(cfg, :once, false)}
+
+      _ ->
+        nil
     end
   end
 
@@ -1829,8 +1844,23 @@ defmodule Kantele.Character.CombatEvent do
   defp dead?(%{meta: %{combat: %Combat{dead: dead}}}), do: dead
   defp dead?(_), do: false
 
-  defp ref(character),
-    do: %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
+  # GAP #912：`rude` 是发起方进程按 `RANK_D->query_rude` 算好的贬称（见 room.ex
+  # `start_combat/3`），随 ref 一路带到帮手进程，供 `feature/coagent.c` 的
+  # 「好个<rude>！你也来添乱？」复用；ref 重建时必须透传，否则帮手侧只能拿到
+  # 缺省称谓（与 LPC 不等价）。
+  defp ref(character) do
+    base = %{
+      id: character.id,
+      pid: character.pid,
+      name: character.name,
+      room_id: character.room_id
+    }
+
+    case Map.get(character, :rude) do
+      nil -> base
+      rude -> Map.put(base, :rude, rude)
+    end
+  end
 
   # ---- 战斗意图（F_ATTACK killer/want_kills/competitor，LPC kill_ob/duel）----
   #

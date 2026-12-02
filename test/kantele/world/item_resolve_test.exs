@@ -53,6 +53,9 @@ defmodule Kantele.World.ItemResolveTest do
                id: @gone,
                name: "未知物品（global:potion）",
                description: "这件物品的定义不在世界数据里。",
+               # 占位物品必须带 callback_module：`get/eat/drop` 等命令走
+               # `item.callback_module.matches?/2`，nil 会让未知物品崩溃。
+               callback_module: Kantele.World.Item,
                meta: %{}
              }
     end

@@ -100,9 +100,11 @@ defmodule Kantele.Character.Events do
     module(GiveEvent) do
       event("characters/give", :receive)
       event("give/result", :result)
+
       # 跟随者/随从转让（Task #1297）：target 收到跟随者后设置 leader 并回执，赠与人从 meta.followers 移除
       event("characters/give_character", :receive_character)
       event("give_character/result", :result_character)
+
       # 背着的人交给 NPC（LPC give.c 角色对象分支）：赠与人从 meta.carrying 移除
       event("give_character_object/result", :result_character_object)
       event("xiaoer/process_give", :xiaoer_process_give)
@@ -135,6 +137,7 @@ defmodule Kantele.Character.Events do
       event("zhenyuan/wangweiyang_accept", :zhenyuan_wangweiyang_accept)
       # #914 鸠摩智收六脉神剑谱回执（skybook 计数 → 满 10 授火焰刀）
       event("jiumozhi/book_accepted", :jiumozhi_book_accepted)
+
       # #992 洪七公配偶链：授配偶 xianglong-zhang + improve_skill（NPC 进程 → 配偶进程）
       event("hongqigong/spouse_grant", :hongqigong_spouse_grant)
     end
@@ -369,6 +372,7 @@ defmodule Kantele.Character.NonPlayerEvents do
   use Kalevala.Event.Router
 
   alias Kalevala.Event.Movement
+  alias Kantele.NPC.Daoguo
   alias Kantele.NPC.OuyangKe
 
   scope(Kantele.Character) do
@@ -488,6 +492,11 @@ defmodule Kantele.Character.NonPlayerEvents do
     # 欧阳克 `do_back()` 定时回调（LPC `call_out("do_back", 10 + random(10))`）
     module(OuyangKe) do
       event("npc/ouyangke_do_back", :do_back)
+    end
+
+    # #1492 道果修理链：道果自己记 generation token，木人进程落地 damaged/fight_times。
+    module(Daoguo) do
+      event("npc/daoguo_repair", :repair_state)
     end
 
     module(NpcCutEvent) do

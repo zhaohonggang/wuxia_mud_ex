@@ -143,10 +143,11 @@ defmodule Kantele.World.GaibangJianAccept do
   from_temp_have_cloth, from_temp_newtitle, reply_to。
   """
   def handle(conn, npc, item_instance, data, _from_name, _rule \\ nil) do
-    item = item_instance.item
+    # 破布 id 在 instance 上（`item_instance.item_id`）；`item_instance.item` 可能是
+    # ItemNotLoaded 占位且无 `item_id` 字段，故不能从 item 取。
     instance_meta = Map.get(item_instance, :meta, %{})
 
-    item_id = Map.get(item, :item_id) || Map.get(item, "item_id")
+    item_id = item_instance.item_id
     owner = Map.get(instance_meta, :owner) || Map.get(instance_meta, "owner")
 
     from_id = Map.get(data, :from_id)
@@ -218,6 +219,7 @@ defmodule Kantele.World.GaibangJianAccept do
         npc,
         "{npc}接过了破布，然后将其钉在#{from_name}的破衣服上，俨然一个新口袋。\n"
       )
+
     conn = broadcast_line(conn, npc, say("nod"))
     conn = broadcast_line(conn, npc, say("既然升袋，就当牢记帮规，为民除害！"))
 
@@ -232,6 +234,7 @@ defmodule Kantele.World.GaibangJianAccept do
 
     # Gate 12: destruct(obj) — 由玩家进程经 instance_id 移除实例
     family_patch = %{beggarlvl: new_lvl}
+
     family_patch =
       if is_binary(from_temp_newtitle) do
         Map.put(family_patch, :title, from_temp_newtitle)
@@ -269,10 +272,16 @@ defmodule Kantele.World.GaibangJianAccept do
   defp return_reject(conn, npc, data, lines) do
     conn = broadcast_lines(conn, npc, lines)
 
-    reply(data, %{
-      ok: false,
-      reason: lines |> List.last() |> strip_placeholders()
-    })
+    # lines 可能是单条字符串，也可能是 [] → List.last 可能 nil，nil 传入
+    # String.replace/3 会抛 ArgumentError。
+    reason =
+      case lines |> List.wrap() |> List.last() do
+        nil -> ""
+        line when is_binary(line) -> strip_placeholders(line)
+        _ -> ""
+      end
+
+    reply(data, %{ok: false, reason: reason})
 
     conn
   end

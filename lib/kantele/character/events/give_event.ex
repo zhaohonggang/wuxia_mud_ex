@@ -48,7 +48,9 @@ defmodule Kantele.Character.GiveEvent do
   #   1. 向跟随者发 follow/set-leader（记录 leader）
   #   2. 向自己发 follow/register（登记跟随者进 meta.followers）
   #   3. 向赠与人回执 give_character/result (ok:true)
-  def receive_character(conn, %{data: %{follower: follower, from_name: from_name, reply_to: reply_to} = data}) do
+  def receive_character(conn, %{
+        data: %{follower: follower, from_name: from_name, reply_to: reply_to} = data
+      }) do
     character = conn.character
 
     # 1. 通知跟随者：你的新领袖是我（写入 follower.meta.leader）
@@ -148,6 +150,9 @@ defmodule Kantele.Character.GiveEvent do
 
       {:gaibang_jian} ->
         Kantele.World.GaibangJianAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:xuedao_laozu} ->
+        Kantele.World.XuedaoLaozuAccept.handle(conn, npc, item_instance, data, from_name)
 
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
@@ -267,6 +272,9 @@ defmodule Kantele.Character.GiveEvent do
           {:gaibang_jian} ->
             acc
 
+          {:xuedao_laozu} ->
+            acc
+
           {:shaolin_promotion, _rule} ->
             acc
 
@@ -290,6 +298,7 @@ defmodule Kantele.Character.GiveEvent do
               {:ultra, _rule} = match -> match
               {:jiumozhi_book, _rule} = match -> match
               {:gaibang_jian} = match -> match
+              {:xuedao_laozu} = match -> match
               :miss -> acc
             end
         end
@@ -413,7 +422,13 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "hongqigong"}, _item), do: :hongqigong
 
   # #995 简长老收破布：命中即交给 Kantele.World.GaibangJianAccept 处理。
-  defp rule_hit(%{kind: "gaibang_jian"}, _item), do: :gaibang_jian
+  defp rule_hit(%{kind: "gaibang_jian"}, _item), do: {:gaibang_jian}
+
+  # 血刀老祖收血刀（/clone/lonely/xuedao）：仅 id == xuedao 命中，
+  # 交给 Kantele.World.XuedaoLaozuAccept 处理（LPC laozu.c accept_object）。
+  defp rule_hit(%{kind: "xuedao_laozu"} = rule, item) do
+    if item.id == "xuedao", do: {:xuedao_laozu}, else: :miss
+  end
 
   defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）
@@ -668,7 +683,14 @@ defmodule Kantele.Character.GiveEvent do
 
   # ---- #992 洪七公配偶链：授配偶 xianglong-zhang + improve_skill ----
   # NPC 进程向配偶 pid 发 hongqigong/spouse_grant 事件，配偶进程自行落地。
-  def hongqigong_spouse_grant(conn, %{data: %{from_id: from_id, can_learn_set: can_learn_set, improve_skill_batch: improve_skill_batch, message: message}}) do
+  def hongqigong_spouse_grant(conn, %{
+        data: %{
+          from_id: from_id,
+          can_learn_set: can_learn_set,
+          improve_skill_batch: improve_skill_batch,
+          message: message
+        }
+      }) do
     character = conn.character
 
     if from_id == character.id do
@@ -785,8 +807,10 @@ defmodule Kantele.Character.GiveEvent do
       end
 
     # 物品 accept（如洪七公食物）：用 data.message；角色 accept（如欧阳克）：用默认文案
+    # 注意 `and`/`not` 要求布尔操作数：instance_id 是字符串、carried_id 是字符串，
+    # 直接写 `x and not y` 会抛 BadBooleanError。用 != nil / == nil 判空。
     text =
-      if Map.get(data, :instance_id) and not Map.get(data, :carried_id) do
+      if Map.get(data, :instance_id) != nil and Map.get(data, :carried_id) == nil do
         Map.get(data, :message) || "你把东西交给了对方。\n"
       else
         "#{Map.get(data, :carried_name) || "她"}已经被带走了。\n"
@@ -810,6 +834,7 @@ defmodule Kantele.Character.GiveEvent do
   # #995：apply stats_delta（combat_exp/potential/score/weiwang/gongxian/shen 等增量写入 character.meta.stats）
   defp apply_stats_delta(character, delta) when is_map(delta) and map_size(delta) > 0 do
     stats = character.meta.stats || %Kantele.Character.Stats{}
+
     new_stats =
       Enum.reduce(delta, stats, fn {key, value}, acc ->
         case acc do
@@ -823,9 +848,12 @@ defmodule Kantele.Character.GiveEvent do
               :shen -> %{s | shen: (s.shen || 0) + value}
               _ -> s
             end
-          _ -> acc
+
+          _ ->
+            acc
         end
       end)
+
     %{character | meta: %{character.meta | stats: new_stats}}
   end
 
@@ -883,7 +911,11 @@ defmodule Kantele.Character.GiveEvent do
   defp bump_can_learn(character, amount) do
     key = "can_learn/lingshe-quan/count"
     marks = Map.get(character.meta, :marks) || %{}
-    %{character | meta: Map.put(character.meta, :marks, Map.update(marks, key, amount, &(&1 + amount)))}
+
+    %{
+      character
+      | meta: Map.put(character.meta, :marks, Map.update(marks, key, amount, &(&1 + amount)))
+    }
   end
 
   # LPC：`if (who->query("can_learn/lingshe-quan/count") > 10) { tell_object(...); set("can_learn/lingshe-quan/ke", 1); }`
@@ -909,6 +941,7 @@ defmodule Kantele.Character.GiveEvent do
 
   defp set_can_learn_map(character, can_learn_set) do
     marks = Map.get(character.meta, :marks) || %{}
+
     new_marks =
       Enum.reduce(can_learn_set, marks, fn {key, value}, acc ->
         Map.put(acc, key, value)
@@ -923,6 +956,7 @@ defmodule Kantele.Character.GiveEvent do
 
   defp improve_skill_batch(character, batch) do
     stats = character.meta.stats
+
     skills =
       Enum.reduce(batch, stats.skills, fn {name, points}, acc ->
         Map.put(acc, name, Map.get(acc, name, 0) + points)
@@ -1363,7 +1397,10 @@ defmodule Kantele.Character.GiveEvent do
               {character, conn}
             end
 
-          character = add_skybook(character, 1 + :rand.uniform(6))
+          # LPC `me->add("skybook/tianlong/jiumozhi", 1 + random(6))`
+          # `random(6)` = 0..5 → `1+random(6)` = 1..6，等价 ex 的 `:rand.uniform(6)`。
+          # 旧写法 `1 + :rand.uniform(6)` = 2..7，偏高 1（雪山分支同样偏高）。
+          character = add_skybook(character, :rand.uniform(6))
           counter = get_skybook(character)
 
           if counter < 10 do

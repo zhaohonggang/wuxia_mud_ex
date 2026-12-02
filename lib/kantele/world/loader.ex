@@ -679,6 +679,8 @@ defmodule Kantele.World.Loader do
         # LPC `set("...", ...)` 属性仓库（如 libai.c 的 dugu-jiujian/nothing）。
         # UCL 键不允许 `/`，用 `env = [ { key = "a/b" value = N } ]` 保真。
         env: parse_env(Map.get(character_data, :env)),
+        # LPC `set_temp("...", ...)` 的静态初值（与 env/set 分离，房间侧 Meta.trim 保留）。
+        temp: parse_env(Map.get(character_data, :temp)),
         # LPC `set_temp("handing", carry_object(...))`：李白手持天乙神酒。
         handing: parse_item_ref(Map.get(character_data, :handing)),
         # ultra 大宗师配置（评价类别 / 技能表 / 逐字文案），由 AskHandler 消费。
@@ -1353,7 +1355,16 @@ defmodule Kantele.World.Loader do
            "jiumozhi_book",
            # GAP #962：收的是**角色对象**（被背着的昏迷者），不是物品实例。
            # 由 `characters/accept_character` 事件走 `OuyangkeAccept`。
-           "ouyangke_woman"
+           "ouyangke_woman",
+           # 血刀老祖收血刀：LPC laozu.c accept_object（只收 /clone/lonely/xuedao），
+           # 由 Kantele.World.XuedaoLaozuAccept 处理。
+           "xuedao_laozu",
+           # 洪七公收食物/情侣链：LPC hong.c accept_object（#992），
+           # 由 Kantele.World.HongqigongAccept 处理。
+           "hongqigong",
+           # 简长老收破布升袋：LPC jian.c accept_object（#995），
+           # 由 Kantele.World.GaibangJianAccept 处理。
+           "gaibang_jian"
          ] do
         %{
           kind: kind,
@@ -1381,6 +1392,10 @@ defmodule Kantele.World.Loader do
       clean -> clean
     end
   end
+
+  # 单个规则也接受（UCL 偶有 `accept = { kind = ... }` 非列表写法，
+  # 如 #995 简长老；原先落到下面的兜底子句被静默丢弃）。
+  defp parse_accept_rules(rule) when is_map(rule), do: parse_accept_rules([rule])
 
   defp parse_accept_rules(_), do: nil
 
@@ -2704,8 +2719,13 @@ defmodule Kantele.World.Loader do
 
   defp parse_coagents(_), do: nil
 
-  # map 形态（LPC 原生）：取 id / startroom 两键，归一为字符串键 map。
+  # map 形态（LPC 原生）：取 id / startroom / help_msg 三键，归一为字符串键 map。
   # 缺 id 的 map 视为无效项（Guarder.kill_enemy 会跳过非 map/无 id 项）。
+  #
+  # `help_msg`（GAP #912）：对应 LPC 各 NPC `kill_ob` 覆写里那句
+  # `message_vision(HIW "\n$N大怒道：居然欺负到我们黑风双煞头上来了，死吧！\n\n", guard)`。
+  # 该文案写死在**被攻击方**（chen.c/mei.c）的 kill_ob 里、`$N` 指向**帮手**，
+  # 故必须由被攻击方声明、由帮手侧广播（否则 `$N` 会渲染成被攻击方）。
   defp normalize_coagent(coagent) when is_map(coagent) do
     id = Map.get(coagent, :id) || Map.get(coagent, "id")
 
@@ -2715,7 +2735,8 @@ defmodule Kantele.World.Loader do
       %{
         "id" => to_string(id),
         "startroom" =>
-          present_or_nil(Map.get(coagent, :startroom) || Map.get(coagent, "startroom"))
+          present_or_nil(Map.get(coagent, :startroom) || Map.get(coagent, "startroom")),
+        "help_msg" => present_or_nil(Map.get(coagent, :help_msg) || Map.get(coagent, "help_msg"))
       }
     end
   end
@@ -2725,7 +2746,7 @@ defmodule Kantele.World.Loader do
     if coagent == "" do
       nil
     else
-      %{"id" => coagent, "startroom" => nil}
+      %{"id" => coagent, "startroom" => nil, "help_msg" => nil}
     end
   end
 
@@ -3044,6 +3065,10 @@ defmodule Kantele.World.Loader do
       unit: Map.get(meta, :unit),
       material: Map.get(meta, :material),
       food: Map.get(meta, :food),
+      # #992 洪七公 accept_object：食物任务三字段（LPC set("food_supply"/"level"/"by")）
+      food_supply: to_bool(Map.get(meta, :food_supply)),
+      level: to_int(Map.get(meta, :level)),
+      by: Map.get(meta, :by),
       medicine: parse_medicine(Map.get(meta, :medicine)),
       effect: Map.get(meta, :effect),
       book: parse_book(Map.get(meta, :book)),

@@ -148,9 +148,11 @@ defmodule Kantele.World.Item do
       id: item_id,
       name: "未知物品（#{item_id}）",
       description: "这件物品的定义不在世界数据里。",
-      # callback_module 置 nil：matches?/2 不依赖该字段，且 item_resolve_test
-      # 期望占位物品的 callback_module 为 nil。占位本是为了不崩 Foreman。
-      callback_module: nil,
+      # callback_module 必须非 nil：大量命令走 `item.callback_module.matches?(item, name)`
+      # （backpack/eat/drop/drink/drug/daub/combine…），nil 会让未知物品在
+      # get/eat/drop 时抛 UndefinedFunctionError —— 正是占位要防的崩溃。
+      # Kantele.World.Item 自身实现了 matches?/2，安全兜底。
+      callback_module: Kantele.World.Item,
       meta: %{}
     }
   end
@@ -304,6 +306,16 @@ defmodule Kantele.World.Item.Meta do
     :unit,
     :material,
     :food,
+
+    # LPC 食物任务扩展（#992 洪七公 accept_object，hong.c）：
+    #   `set("food_supply", 1)` 标记「可食用物品」；
+    #   `set("level", N)` 烹饪品质（<100 拒、<120 欠火候、>=200 触发情侣链）；
+    #   `set("by", "<id>")` 制作者 id（`who->id(by)` 判定）。
+    # 三者原先在 parse_item_meta 被静默丢弃（Item.Meta 无字段）→ 洪七公恒在
+    # Gate 1 拒收。此处只加字段 + loader 读取，无其它消费端（P7 安全）。
+    :food_supply,
+    :level,
+    :by,
     :medicine,
     :effect,
     :book,

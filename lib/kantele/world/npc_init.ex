@@ -32,6 +32,7 @@ defmodule Kantele.World.NpcInit do
   alias Kalevala.Event
   alias Kantele.Character.BeastTaming
   alias Kantele.Character.PlayerMeta
+  alias Kantele.World.DaoguoRepair
   alias Kantele.World.NpcActions.{CallOut, NpcAttack}
   alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
@@ -59,6 +60,9 @@ defmodule Kantele.World.NpcInit do
   @doc "玩家进屋时触发 NPC 的 init()；返回 `{:vision, 文案}` 或 `:skip`。"
   def init(npc, player) do
     cond do
+      daoguo_mu_ren_init?(npc) ->
+        trigger_daoguo_repair_init(npc)
+
       tiezhang_fen_init?(npc, player) ->
         trigger_tiezhang_fen_init(npc, player)
 
@@ -78,6 +82,21 @@ defmodule Kantele.World.NpcInit do
           _ -> :skip
         end
     end
+  end
+
+  # ---- #1492 道果 init()：同房间有木人则排 repairing_1 ----
+
+  # LPC dao-guo.c:79-91：`if (objectp(ob = present("mu ren", environment())))`
+  # 不检查玩家门派/身份；只在道果自己收到玩家进屋 notice 时判定。
+  defp daoguo_mu_ren_init?(npc) do
+    is_map(npc) and DaoguoRepair.daoguo?(npc) and
+      DaoguoRepair.mu_ren_in_room(Map.get(npc, :room_id)) != nil
+  end
+
+  defp trigger_daoguo_repair_init(npc) do
+    mu_ren = DaoguoRepair.mu_ren_in_room(Map.get(npc, :room_id))
+    _ = DaoguoRepair.start(npc, mu_ren)
+    :skip
   end
 
   # ---- #924 司徒焚 init() 守卫警告 / 开战 ----
@@ -341,8 +360,14 @@ defmodule Kantele.World.NpcInit do
   defp liu_zhengfeng?(%{name: name}) when is_binary(name), do: name == "刘正风"
   defp liu_zhengfeng?(_), do: false
 
-  defp fighting?(%{meta: %Kantele.Character.NonPlayerMeta{combat: %Kantele.Character.Combat{enemies: enemies}}}) when is_list(enemies),
-    do: not Enum.empty?(enemies)
+  defp fighting?(%{
+         meta: %Kantele.Character.NonPlayerMeta{
+           combat: %Kantele.Character.Combat{enemies: enemies}
+         }
+       })
+       when is_list(enemies),
+       do: not Enum.empty?(enemies)
+
   defp fighting?(_), do: false
 
   defp trigger_liu_zhengfeng_init(npc, player) do

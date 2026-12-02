@@ -112,12 +112,15 @@ defmodule Kantele.World.HongqigongAccept do
   from_can_learn_hong_xiaoyaoyou, reply_to。
   """
   def handle(conn, npc, item_instance, data, _from_name, _rule \\ nil) do
-    item = item_instance.item
-    attrs = Map.get(item, :attrs, %{})
+    # `item_instance.item` 在未解析时是 ItemNotLoaded 占位，且 Item 结构体并无
+    # `attrs` 字段（旧实现 `item.attrs` 恒 nil → 恒 Gate 1 拒收）。
+    # 统一走 `Item.fetch/1` 取共享定义，食物任务字段在 `meta` 上。
+    item = Kantele.World.Item.fetch(item_instance.item_id)
+    meta = item.meta
 
-    food_supply = Map.get(attrs, :food_supply) || Map.get(attrs, "food_supply")
-    level = Map.get(attrs, :level) || Map.get(attrs, "level")
-    by = Map.get(attrs, :by) || Map.get(attrs, "by")
+    food_supply = Map.get(meta, :food_supply)
+    level = Map.get(meta, :level)
+    by = Map.get(meta, :by)
 
     from_id = Map.get(data, :from_id)
     from_name = Map.get(data, :from_name)
@@ -128,23 +131,75 @@ defmodule Kantele.World.HongqigongAccept do
 
     npc_family = Map.get(Map.get(npc.meta, :family) || %{}, :family_name) || "丐帮"
 
-    # ---- Gates 1-4：拒收（return -1，item 留在玩家背包）----
-    cond do
-      not food_supply ->
-        return_reject(conn, npc, data, say("你给我这个干啥？"))
+    # ---- Gates 1-4：拒收（LPC return -1，item 留在玩家背包）----
+    # 注意：`not nil` 在 Elixir 会抛 ArgumentError（`not` 是严格布尔算子），
+    # LPC `!food_supply` 把 nil 当 false，故这里必须用 `in [true, 1]` 判真。
+    # 另外必须用 tagged 结果 + case 分流：原先 cond 的返回值被丢弃，
+    # 拒收后仍会继续执行 Gate 5+（误授武功）。
+    gate =
+      cond do
+        food_supply not in [true, 1] ->
+          {:reject, "你给我这个干啥？"}
 
-      not is_integer(level) or level < 1 or not is_binary(by) ->
-        return_reject(conn, npc, data, say("这东西看上去也没啥特别的，你自个留着吧。"))
+        not is_integer(level) or level < 1 or not is_binary(by) ->
+          {:reject, "这东西看上去也没啥特别的，你自个留着吧。"}
 
-      level < 100 ->
-        conn = broadcast_line(conn, npc, say("这东西你还是自个留着吧。"))
+        level < 100 ->
+          {:reject_after_broadcast, "这东西你还是自个留着吧。"}
+
+        level < 120 ->
+          {:reject_after_broadcast, "味道不错，可还是稍微欠那么点儿火候。"}
+
+        true ->
+          :ok
+      end
+
+    case gate do
+      {:reject, line} ->
+        return_reject(conn, npc, data, say(line))
+
+      {:reject_after_broadcast, line} ->
+        conn = broadcast_line(conn, npc, say(line))
         return_reject(conn, npc, data, [])
 
-      level < 120 ->
-        conn = broadcast_line(conn, npc, say("味道不错，可还是稍微欠那么点儿火候。"))
-        return_reject(conn, npc, data, [])
+      :ok ->
+        accept_path(
+          conn,
+          npc,
+          item_instance,
+          data,
+          item,
+          level,
+          by,
+          from_id,
+          from_name,
+          from_gender,
+          from_family_name,
+          from_couple_id,
+          from_can_learn_xiaoyaoyou,
+          npc_family
+        )
     end
+  end
 
+  # ---- Gate 5+：收下并可能授武功 ----
+
+  defp accept_path(
+         conn,
+         npc,
+         item_instance,
+         data,
+         item,
+         level,
+         by,
+         from_id,
+         from_name,
+         from_gender,
+         from_family_name,
+         from_couple_id,
+         from_can_learn_xiaoyaoyou,
+         npc_family
+       ) do
     # ---- Gate 5：赞美广播（落地后继续，非终端）----
     conn =
       broadcast_line(
@@ -261,10 +316,15 @@ defmodule Kantele.World.HongqigongAccept do
   defp return_reject(conn, npc, data, lines) do
     conn = broadcast_lines(conn, npc, lines)
 
-    reply(data, %{
-      ok: false,
-      reason: lines |> List.last() |> strip_placeholders()
-    })
+    # lines 可能是单条字符串，也可能是 []（已先行广播后调用）→ List.last 可能 nil。
+    reason =
+      case lines |> List.wrap() |> List.last() do
+        nil -> ""
+        line when is_binary(line) -> strip_placeholders(line)
+        _ -> ""
+      end
+
+    reply(data, %{ok: false, reason: reason})
 
     conn
   end

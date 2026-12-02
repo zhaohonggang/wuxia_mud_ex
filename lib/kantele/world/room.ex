@@ -1852,6 +1852,13 @@ defmodule Kantele.World.Room.GiveRequestEvent do
               from_family_name: Map.get(data, :from_family_name),
               from_couple_id: Map.get(data, :from_couple_id),
               from_can_learn_hong_xiaoyaoyou: Map.get(data, :from_can_learn_hong_xiaoyaoyou) || 0,
+              # #995 简长老破布升袋：赠予者帮派等级/贡献/临时标记（缺则 Gate 4 恒拒）
+              from_family_beggarlvl: Map.get(data, :from_family_beggarlvl) || 0,
+              from_gongxian: Map.get(data, :from_gongxian) || 0,
+              from_temp_have_cloth: Map.get(data, :from_temp_have_cloth) || 0,
+              from_temp_newtitle: Map.get(data, :from_temp_newtitle),
+              # 血刀老祖/其它 accept：赠予者师父 id（缺则嫡传分台词恒走非嫡传）
+              from_master_id: Map.get(data, :from_master_id),
               # 玩家背包扩展格数（乾坤石判定「升级」还是「报价」用）
               bag_extra: Map.get(data, :bag_extra) || 0,
               # 巫师打造折扣（LPC moye.c wizardp 分支）
@@ -2258,9 +2265,12 @@ defmodule Kantele.World.Room.TeamRequestEvent do
     end
   end
 
+  # GAP #912：`rude` 一并下传。LPC `feature/coagent.c` 的「好个<rude>！你也来添乱？」
+  # 用 `RANK_D->query_rude(ob)` 现算，而帮手进程只拿得到 ref（无 gender/class/age），
+  # 故在房间侧（持有发起方完整快照）先算好随 ref 带走。
   defp start_combat(context, initiator, target) do
     event(context, target.pid, self(), "combat/start", %{
-      enemy: ref(initiator),
+      enemy: Map.put(ref(initiator), :rude, Kantele.World.NpcActions.Helpers.rude(initiator)),
       initiator_id: initiator.id
     })
   end
@@ -4397,6 +4407,10 @@ defmodule Kantele.World.Room.CombatEvent do
 
   # LPC: if (random(2) == 1) { ob = new(.../jiumozhi.c); ob->move(environment());
   #        ob->kill_ob(me); ob->force_me("say 竟然敢坏法王的好事！"); }
+  #
+  # #915：CharacterSupervisor.global_name/1 返回 GenServer 的 `{:global, name}`
+  # 形式，`:global.whereis_name/1` 要的是内层 name；此前传外层元组恒 nil，
+  # 动态刷鸠摩智因此静默失败。统一用 `GenServer.whereis/1`。
   defp start_fight_spawn(context, _initiator, nil), do: context
 
   defp start_fight_spawn(context, initiator, cfg) do
@@ -4416,7 +4430,7 @@ defmodule Kantele.World.Room.CombatEvent do
          %Kalevala.Character{} = proto <- Kantele.World.find_npc_definition(cfg.npc),
          zone_id = room_id |> String.split(":") |> hd(),
          sup when is_pid(sup) <-
-           :global.whereis_name(Kalevala.World.CharacterSupervisor.global_name(zone_id)),
+           GenServer.whereis(Kalevala.World.CharacterSupervisor.global_name(zone_id)),
          npc = clone_start_fight_npc(proto, room_id, zone_id),
          {:ok, pid} <- safe_start_character(npc, sup) do
       if is_binary(cfg[:say]) do
@@ -4619,9 +4633,11 @@ defmodule Kantele.World.Room.CombatEvent do
     end
   end
 
+  # GAP #912：同 `Kantele.World.Room.TeamRequestEvent.start_combat/3`，
+  # 发起方完整快照在此可得，先把 `RANK_D->query_rude` 结果算进 ref 再下发。
   defp start_combat(context, character, initiator, type) do
     event(context, character.pid, self(), "combat/start", %{
-      enemy: ref(initiator),
+      enemy: Map.put(ref(initiator), :rude, Kantele.World.NpcActions.Helpers.rude(initiator)),
       initiator_id: initiator.id,
       type: type
     })

@@ -146,8 +146,9 @@ defmodule Kantele.World.InquiryHandlers.TaohuaGuide do
 
   # ---- NPC 进程回调（CallOut.schedule 投递，在 NPC conn 上运行）----
 
-  defp npc_step(conn, room_id) when is_binary(room_id), do: Teleport.teleport(conn, room_id)
-  defp npc_step(conn, _room_id), do: conn
+  # 必须导出：CallOutEvent 用 function_exported?/3 + apply/3 调用，defp 会被静默跳过。
+  def npc_step(conn, room_id) when is_binary(room_id), do: Teleport.teleport(conn, room_id)
+  def npc_step(conn, _room_id), do: conn
 
   # ---- 只说话不传送（门控拒绝）----
 

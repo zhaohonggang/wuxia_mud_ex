@@ -19443,7 +19443,7 @@ teach = {
     deny_msg = "老夫不收徒弟，你还是请回吧。"
   }
 
-  accept = { kind = "gaibang_jian" }
+  accept = [ { kind = "gaibang_jian" } ]
   prepared = {
     strike = "tongchui-zhang"
     unarmed = "jueming-tui"
@@ -45384,6 +45384,51 @@ chats = [
 
     }
 
+# LPC: C:/files/git/mud/clone/npc/mu-ren.c + inherit/char/fighter.c
+# 木人原型：LPC 全库无静态房间放置（仅 docs/build/room.md 示例与
+# xuan-ku.h 的 present("mu ren")/move 搬运），故只落 clone_lib 原型，
+# 不凭空新增房间摆放。damaged 初值按 LPC 未 set 处理（缺省 0）。
+    characters "shaolin_mu_ren" {
+      name = "木人"
+      aliases = ["shaolin_mu_ren", "mu ren", "wood man", "wood"]
+      description = "一个练功用的比武木人，制作精巧，如同真人一般。"
+      gender = "男性"
+      age = 30
+      shen_type = 0
+
+      combat = {
+        attitude = "friendly"
+        str = 25
+        int = 25
+        con = 25
+        dex = 25
+        max_qi = 300
+        max_jing = 100
+        neili = 300
+        max_neili = 300
+        jiali = 10
+        combat_exp = 50000
+      }
+
+      skills = [
+        { skill = "force" level = 30 },
+        { skill = "unarmed" level = 30 },
+        { skill = "dodge" level = 30 },
+        { skill = "parry" level = 30 }
+      ]
+
+      env = [
+        { key = "not_living" value = true },
+        { key = "fight_times" value = 0 },
+        { key = "scale" value = 100 },
+        { key = "min_exp" value = 5000 }
+      ]
+
+      temp = [
+        { key = "eff_status_msg" value = "它看起来还可以继续用来练功。" }
+      ]
+    }
+
 # LPC: C:/files/git/mud/kungfu/class/shaolin/dao-guo.c
     characters "shaolin_dao_guo" {
       name = "道果禅师"
@@ -45407,9 +45452,30 @@ chats = [
   }
 
   inquiries = [
-    { key = "修木人" value = { kind = "npc_reply" } },
-    { key = "修理" value = { kind = "npc_reply" } },
-    { key = "木人" value = { kind = "npc_reply" } }
+    { key = "修木人" value = {
+      kind = "npc_reply"
+      family = "少林派"
+      family_deny = "与本派素无来往，不知此话从何谈起？"
+      vision_name = "道果禅师"
+      npc_say = "木人打坏了是吧？ 好吧，我跟你去看看。"
+      reply = "我们走罢！{nl}"
+    } },
+    { key = "修理" value = {
+      kind = "npc_reply"
+      family = "少林派"
+      family_deny = "与本派素无来往，不知此话从何谈起？"
+      vision_name = "道果禅师"
+      npc_say = "木人打坏了是吧？ 好吧，我跟你去看看。"
+      reply = "我们走罢！{nl}"
+    } },
+    { key = "木人" value = {
+      kind = "npc_reply"
+      family = "少林派"
+      family_deny = "与本派素无来往，不知此话从何谈起？"
+      vision_name = "道果禅师"
+      npc_say = "木人打坏了是吧？ 好吧，我跟你去看看。"
+      reply = "我们走罢！{nl}"
+    } }
   ]
 
   apprentice = {
@@ -45854,9 +45920,8 @@ chats = [
   }
 
   # #1046 LPC dao-xiang2.c set("inquiry", ...) 金创药；jin_count 库存。
-# bonze_drug 服药冷却谓词（query_condition("bonze_drug")>0）ex give_item 尚无，
-# 见 GAP #1045；message_vision「$N获得一包金创药。」为玩家获得视角，give_item
-# 广播模板为「道象给$N一件...」，视觉文案差异亦并入 #1045。
+# #1045 已补 bonze_drug 服药冷却谓词与逐字拒绝文案；give_vision 以
+# vision_actor = "player" 还原 LPC `message_vision("$N获得一包金创药。\n", this_player())`。
   inquiry_state = {
     jin_count = 20
   }
@@ -45874,8 +45939,10 @@ chats = [
       already = "你现在身上不是有颗药丸吗，怎麼又来要了？ 真是贪得无餍！"
       family_deny = "与本派素无来往，不知此话从何谈起？"
       exhausted = "对不起，金创药已经发完了"
+      give_vision = "$N获得一包金创药。{nl}"
+      vision_actor = "player"
       bonze_drug = true
-      bonze_drug_deny = "你刚服过金创药，药力尚未耗尽，暂时不必再服。"
+      bonze_drug_deny = "{respect}你是不是刚吃过药，怎麽又来要了？ 灵药多吃有害无宜，过段时间再来吧。"
     }
   }
 
@@ -47806,10 +47873,9 @@ chats = [
 
   # #1046 LPC qing-le.c 手谕/七十二绝艺(ask_me_1 发 allow-letter)/达摩令(ask_me_2 发 damo-ling)。
 # 手谕：family + guilty>0 拒 + min_int<30 拒 + 五技(buddhism,dodge,shaolin-shenfa,force,parry)>=100
-#       + buddhism>=150 拒 → 发 allow-letter。ex give_item 无 guilty/min_int 谓词、buddhism
-#       双档文案折叠为 min_skill_levels 通用文案 → 并入 GAP #1045。
-# 达摩令：family + lvl=(41-generation)*20+30 五技动态门槛 → 发 damo-ling。动态 lvl 无法用
-#       静态 min_skill_levels 表达 → 并入 GAP #1045，本批仅落 family 门。
+#       + buddhism>=150 二次门 → 发 allow-letter。#1045 补齐二次门及逐字文案。
+# 达摩令：family + lvl=(41-generation)*20+30 五技动态门槛 → 发 damo-ling。
+# #1045 按 LPC 去掉不存在的 guilty/min_int 门，{skill} 按 to_chinese 映射渲染。
   inquiries = {
     手谕 = {
       kind = "give_item"
@@ -47818,19 +47884,25 @@ chats = [
       unique = false
       family = "少林派"
       vision_name = "清乐"
+      give_vision = "$N获得一封手谕。{nl}"
+      vision_actor = "player"
       min_skill_levels = {
-        buddhism = 150
+        buddhism = 100
         dodge = 100
         shaolin_shenfa = 100
         force = 100
         parry = 100
       }
-      min_skill_deny = "功力不够，不够资格领取手谕。"
+      min_skill_deny = "{respect}功力不够，不够资格领取手谕。"
+      min_skill_levels_secondary = {
+        buddhism = 150
+      }
+      min_skill_deny_secondary = "{respect}想学习上乘武功，先要以高深佛法化解它们的戾气，否则后悔无及。"
       success = "好吧，凭这封手谕，你可自由进入藏经阁二楼研习上乘武功。"
       family_deny = "与本派素无来往，不知此话从何谈起？"
-      guilty_deny = "你累犯数戒，身带重罪，我如何能给你这手谕！"
+      guilty_deny = "{respect}你累犯数戒，身带重罪，我如何能给你这手谕！"
       min_int = 30
-      min_int_deny = "资质不够，不能进入藏经楼。"
+      min_int_deny = "{respect}资质不够，不能进入藏经楼。"
     }
 
     七十二绝艺 = {
@@ -47840,19 +47912,25 @@ chats = [
       unique = false
       family = "少林派"
       vision_name = "清乐"
+      give_vision = "$N获得一封手谕。{nl}"
+      vision_actor = "player"
       min_skill_levels = {
-        buddhism = 150
+        buddhism = 100
         dodge = 100
         shaolin_shenfa = 100
         force = 100
         parry = 100
       }
-      min_skill_deny = "功力不够，不够资格领取手谕。"
+      min_skill_deny = "{respect}功力不够，不够资格领取手谕。"
+      min_skill_levels_secondary = {
+        buddhism = 150
+      }
+      min_skill_deny_secondary = "{respect}想学习上乘武功，先要以高深佛法化解它们的戾气，否则后悔无及。"
       success = "好吧，凭这封手谕，你可自由进入藏经阁二楼研习上乘武功。"
       family_deny = "与本派素无来往，不知此话从何谈起？"
-      guilty_deny = "你累犯数戒，身带重罪，我如何能给你这手谕！"
+      guilty_deny = "{respect}你累犯数戒，身带重罪，我如何能给你这手谕！"
       min_int = 30
-      min_int_deny = "资质不够，不能进入藏经楼。"
+      min_int_deny = "{respect}资质不够，不能进入藏经楼。"
     }
 
     达摩令 = {
@@ -47862,11 +47940,10 @@ chats = [
       unique = false
       family = "少林派"
       vision_name = "清乐"
+      give_vision = "$N获得一面达摩令。{nl}"
+      vision_actor = "player"
       success = "好吧，凭这面达摩令，你可自由向你的师尊挑战。"
       family_deny = "与本派素无来往，不知此话从何谈起？"
-      guilty_deny = "你累犯数戒，身带重罪，我如何能给你这达摩令！"
-      min_int = 30
-      min_int_deny = "资质不够，不能领取达摩令。"
       generation_skill_levels = {
         buddhism = 150
         dodge = 100
@@ -47874,7 +47951,15 @@ chats = [
         force = 100
         parry = 100
       }
-      generation_skill_deny = "你{skill}的功力不够，不能领取达摩令。"
+      generation_skill_order = ["buddhism", "dodge", "shaolin_shenfa", "force", "parry"]
+      generation_skill_names = {
+        buddhism = "禅宗心法"
+        dodge = "基本轻功"
+        shaolin_shenfa = "少林身法"
+        force = "基本内功"
+        parry = "基本招架"
+      }
+      generation_skill_deny = "{respect}你{skill}的功力不够，不能领取达摩令。"
     }
   }
 
@@ -50581,7 +50666,7 @@ chats = [
   }
 
   coagents = [
-    { id = "taohua_mei" }
+    { id = "taohua_mei" help_msg = "\n$N大怒道：居然欺负到我们黑风双煞头上来了，死吧！\n\n" }
   ]
 
     }
@@ -51740,7 +51825,7 @@ chats = [
   }
 
   coagents = [
-    { id = "taohua_chen" }
+    { id = "taohua_chen" help_msg = "\n$N大怒道：居然欺负到我们黑风双煞头上来了，死吧！\n\n" }
   ]
 
     }
@@ -60140,6 +60225,8 @@ chats = [
       description = "这喇嘛身着黄袍，年纪极老，尖头削耳，脸上都是 皱纹。他就是血刀门第四代掌门。"
   gender = "男性"
   age = 85
+  # LPC laozu.c unconcious() { die(); }（血刀老祖被击倒即死亡）。
+  unconcious = "die"
   # brain = brains.quester  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -60486,7 +60573,7 @@ chats = [
 }
 
   accept = [
-    { kind = "any" accept = true msg = ["你给我这种东西干什么？", "不错，不错！", "很好，很好！"] }
+    { kind = "xuedao_laozu" }
   ]
   prepared = {
     cuff = "yujiamu-quan"

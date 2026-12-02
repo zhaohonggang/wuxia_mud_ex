@@ -23,6 +23,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         npc_say_intro = "..."         # #926 顾炎武：look 之前的第一段 say（缺省不播）
         npc_look_msg = "{npc}看了看{name}。"  # #926 LPC command("look <id>") 的房间广播
         give_vision = "{npc}交给{name}一幅字帖。"  # #926 覆盖通用「给$N一件X」广播
+        vision_actor = "player"       # #1045 give_vision 的 $N 是玩家（message_vision(msg, this_player())）
         already_npc_say = true        # #926 已持有分支走 command("say")，不私发
         silent_success = true         # #844 LPC 只 say 不私发返回值；缺省 false 零回归
         success = "拿去吧。..."        # LPC 返回值（发给玩家）
@@ -34,6 +35,8 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         min_combat_exp = 100000       # 经验下限
         max_skill_levels = { poison = 119 }  # 技能上限（LPC `query_skill("poison") > 119` 即拒）
         min_skill_levels = { bagua_dao = 150 }  # 技能下限（LPC `query_skill(...) < 150` 即拒）
+        min_skill_levels_secondary = { buddhism = 150 }  # #1045 清乐手谕二次门（五技 100 后再查佛法 150）
+        min_skill_deny_secondary = "{respect}..."       # #1045 二次门专属拒绝文案
         min_gongxian = 2200           # 门派贡献下限（LPC `query("gongxian") < 2200` 即拒）
         max_neili = 3200              # 内力上限下限（LPC `query("max_neili") < 3200` 即拒）
         hostile_shen = -100000        # 杀气低于此值直接翻脸开打（LPC `shen < -100000` → kill_ob）
@@ -64,7 +67,9 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         min_int = 30                  # query_int() 下限（qing-le 手谕）
         min_int_deny = "..."          # 智力不足时的返回值
         generation_skill_levels = { buddhism = 150, dodge = 100, ... }  # 动态门槛 (41-generation)*20+30 的技能名表（qing-le 达摩令）
-        generation_skill_deny = "..." # 达摩令技能不足时的返回值，文案可含 {skill}
+        generation_skill_order = ["buddhism", "dodge", "shaolin_shenfa", "force", "parry"]  # {skill} 取首个未达标项；不配则按 map 遍历
+        generation_skill_names = { buddhism = "禅宗心法", dodge = "基本轻功", ... }  # {skill} 的 LPC to_chinese 名称
+        generation_skill_deny = "..." # 达摩令技能不足时的返回值，文案可含 {respect}/{skill}
         # #820 LPC masterd.c:474-509 give_item 持有者遍历（技能门后、贡献门前）
         owner_check = true            # 启用 owner 遍历（NPC 侧 npc_shop_event 取快照）
         singleton = true              # #1415 /clone/lonely/* 全局单件：发放时登记 owner
@@ -88,6 +93,9 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   - `message_vision` 用 `Helpers.broadcast/3`（`$N` → `{npc}`，行动者看到「你」）；
     #999 起 `give_vision` 支持 `{HIY}/{HIW}/{NOR}` 等 ANSI 令牌（经
     `Kantele.Communication.Message.color_class/1`），未使用的配置零变化。
+  - #1045：`vision_actor = "player"` 时自定义 `give_vision` 的 `$N` 保持为玩家，
+    交给 `VisionView` 渲染「你」/玩家名（对应 LPC `message_vision(msg, this_player())`）；
+    缺省仍按 #926 的 NPC 行动者语义，零回归。
   - #999：`{respect}` 占位在任意拒绝文案（含 `plain_denies` 配置）里按
     `Helpers.respect/1` 替换；不含占位的老配置原样输出。
   - #926：`npc_say` / `npc_say_intro` / `npc_look_msg` / `give_vision` 支持
@@ -489,14 +497,20 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
         case Map.get(config, "give_vision") do
           template when is_binary(template) and byte_size(template) > 0 ->
-            # 自定义模板的 `$N`/`{npc}` 是 NPC、`$n`/`{name}` 是提问者（LPC
-            # `message_vision(msg, this_object(), me)`）——两者都在发布侧就地
-            # 替换，不留给 `VisionView`（它会把 `{npc}` 渲染成玩家自己）。
-            Helpers.broadcast(
-              conn,
-              room_id,
-              render_vision_text(template, current(conn), config, data)
-            )
+            # #1045 `vision_actor = "player"`：`message_vision(msg, this_player())`
+            # 的 `$N` 是玩家，保留给 VisionView 渲染「你」/玩家名。
+            if Map.get(config, "vision_actor") == "player" do
+              Helpers.broadcast(conn, room_id, render_say_text(template, current(conn)))
+            else
+              # 自定义模板的 `$N`/`{npc}` 是 NPC、`$n`/`{name}` 是提问者（LPC
+              # `message_vision(msg, this_object(), me)`）——两者都在发布侧就地
+              # 替换，不留给 `VisionView`（它会把 `{npc}` 渲染成玩家自己）。
+              Helpers.broadcast(
+                conn,
+                room_id,
+                render_vision_text(template, current(conn), config, data)
+              )
+            end
 
           _ ->
             # 默认模板的 `$N` 就是玩家（"<NPC>给$N一件X"），交给 `VisionView`
@@ -967,6 +981,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       not skill_first? and below_min_skill?(stats, config) ->
         first_skill_deny_text(stats, config)
 
+      # #1045 清乐手谕 ask_me_1：五技 100 门之后还有佛法 150 二次门，
+      # LPC 文案独立（「想学习上乘武功，先要以高深佛法化解它们的戾气…」）。
+      below_second_min_skill?(stats, config) ->
+        second_skill_deny_text(config)
+
       below_min_weiwang?(stats, config) ->
         Map.get(config, "min_weiwang_deny") || "你在我这里碌碌无为，这东西暂时还不能给你。"
 
@@ -987,7 +1006,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
       # #1045 少林清乐：辈分动态技能门槛 lvl=(41-generation)*20+30 → 拒（LPC qing-le.c ask_me_2 达摩令）
       below_generation_skill?(character, config) ->
-        Map.get(config, "generation_skill_deny") || "你{skill}的功力不够，不能领取达摩令。"
+        render_generation_skill_deny(character, config)
 
       require_fumoquan?(config) and not valid_in_fumoquan?(character) ->
         Map.get(config, "fumoquan_deny") || "你尚未在金刚伏魔圈中，无法领取此物。"
@@ -1212,6 +1231,22 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
     end
   end
 
+  # #1045 清乐手谕 ask_me_1 的第二个技能门：五技 >= 100 之后再单独查佛法 >= 150。
+  defp below_second_min_skill?(stats, config) do
+    case Map.get(config, "min_skill_levels_secondary") do
+      levels when is_map(levels) ->
+        Enum.any?(levels, fn {skill, min} -> skill_level(stats, skill) < min end)
+
+      _ ->
+        false
+    end
+  end
+
+  defp second_skill_deny_text(config),
+    do:
+      Map.get(config, "min_skill_deny_secondary") ||
+        "你这门功夫还练得不到家，自己下去练练再来吧！"
+
   # #800 交错门序（LPC 逐条 return，weiwang 夹在两个技能门之间）：
   #
   #     skill_gate_order = ["force", "@weiwang", "martial_cognize"]
@@ -1417,36 +1452,79 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
   # #1045 少林清乐：辈分动态技能门槛 lvl = (41 - generation) * 20 + 30。
   # 检查 generation_skill_levels 里列出的每门技能，任一不达标即拒。
-  defp below_generation_skill?(character, config) do
+  # `generation_skill_order` 决定 {skill} 取哪一门（LPC check_skill 数组顺序）。
+  defp below_generation_skill?(character, config),
+    do: failing_generation_skill(character, config) != nil
+
+  defp failing_generation_skill(character, config) do
     case Map.get(config, "generation_skill_levels") do
       levels when is_map(levels) and map_size(levels) > 0 ->
-        generation =
-          case character.meta do
-            %{family: family} when is_map(family) ->
-              Map.get(family, :generation) || Map.get(family, "generation") || 0
+        threshold = generation_threshold(character)
+        stats = stats_of(character)
+
+        pairs =
+          case Map.get(config, "generation_skill_order") do
+            order when is_list(order) and order != [] ->
+              Enum.map(order, fn skill -> {skill, generation_level_for(levels, skill)} end)
 
             _ ->
-              0
+              Map.to_list(levels)
           end
 
-        threshold = (41 - generation) * 20 + 30
-        stats = stats_of(character)
-        skills = Map.get(stats, :skills) || %{}
-
-        Enum.any?(levels, fn {skill, _min} ->
-          level = Map.get(skills, skill, 0) || 0
-
-          level =
-            if level == 0 and is_binary(skill),
-              do: Map.get(skills, String.replace(skill, "_", "-"), 0) || 0,
-              else: level
-
-          level < threshold
-        end)
+        case Enum.find(pairs, fn {skill, min} ->
+               min != nil and skill_level(stats, skill) < threshold
+             end) do
+          {skill, _min} -> skill
+          nil -> nil
+        end
 
       _ ->
-        false
+        nil
     end
+  end
+
+  defp generation_threshold(character) do
+    generation =
+      case character.meta do
+        %{family: family} when is_map(family) ->
+          Map.get(family, :generation) || Map.get(family, "generation") || 0
+
+        _ ->
+          0
+      end
+
+    (41 - generation) * 20 + 30
+  end
+
+  defp generation_level_for(levels, skill) do
+    key = to_string(skill)
+
+    Map.get(levels, key) ||
+      Map.get(levels, skill) ||
+      case safe_existing_atom(key) do
+        nil -> nil
+        atom -> Map.get(levels, atom)
+      end
+  end
+
+  defp render_generation_skill_deny(character, config) do
+    template = Map.get(config, "generation_skill_deny") || "你{skill}的功力不够，不能领取达摩令。"
+
+    skill = failing_generation_skill(character, config)
+    name = generation_skill_name(config, skill)
+    String.replace(template, "{skill}", name)
+  end
+
+  defp generation_skill_name(config, skill) do
+    names = Map.get(config, "generation_skill_names") || %{}
+    key = if is_nil(skill), do: "", else: to_string(skill)
+
+    Map.get(names, key) ||
+      case safe_existing_atom(key) do
+        nil -> nil
+        atom -> Map.get(names, atom)
+      end ||
+      key
   end
 
   defp family_deny_text(config),

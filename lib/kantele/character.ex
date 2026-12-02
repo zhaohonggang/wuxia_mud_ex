@@ -395,6 +395,11 @@ defmodule Kantele.Character.NonPlayerMeta do
     # context.characters 时读 `meta.temp["guarded"]`，NPC 也可能是守护目标，
     # 故 NonPlayerMeta 也需此字段（默认 %{}，避免 KeyError）。
     {:temp, %{}},
+    # #1045/#1492 NPC 也能 `follow <玩家>`：FollowEvent.set_leader/1 会写
+    # `character.meta.leader`；NonPlayerMeta 此前无此键，事件落地会 KeyError。
+    # followers 对称保留，供 NPC 作为被跟随者时使用。
+    {:leader, nil},
+    {:followers, []},
     :goods,
     :inquiries,
     # 问询关键词的精简快照（仅键名，不含回答正文）。房间侧的交互提示
@@ -541,6 +546,8 @@ defmodule Kantele.Character.NonPlayerMeta do
         :ask_handler,
         :ask_topics,
         :temp,
+        :leader,
+        :followers,
         :combat,
         :combat_config,
         :coins,

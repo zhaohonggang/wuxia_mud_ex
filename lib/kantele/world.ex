@@ -161,10 +161,19 @@ defmodule Kantele.World do
   按 id（如 `"clone_lib:clone_tong_ren"`）精确匹配，否则按 name 在所有已缓存
   zone 里搜索。返回 `%Kalevala.Character{}` 定义或 `nil`。
 
+  #915：LPC 动态 `new(CLASS_D("tianlongsi") + "/jiumozhi.c")` 这类「按类路径
+  取原型」的需求，UCL 仍写成 `"tianlongsi:jiumozhi"`（保留 LPC 路径语义），
+  但唯一实体在 `clone_lib`，实际 id 是 `"clone_lib:tianlongsi_jiumozhi"`。
+  因此 `zone:name` 精确 id 落空后，再按该 zone + 短名匹配 aliases
+  （`"tianlongsi_jiumozhi"` / `"jiumozhi"` / LPC 路径尾段），避免动态刷怪
+  静默失败；不为它再造一份静态重复定义。
+
   对应 LPC `clone.c` 的 `new(file)` —— 从世界数据里按路径/名实例化 NPC 原型。
   """
   def find_npc_definition(target) when is_binary(target) do
     # 先尝试精确 id 匹配（"zone:name" 格式）
+    # 回退：按 name 在所有 zone 里搜索
+    # #915：按 LPC 类路径的 zone + 短名匹配 clone_lib 原型的 aliases
     case String.split(target, ":") do
       [zone_id, _char_name] ->
         case ZoneCache.get(zone_id) do
@@ -179,9 +188,8 @@ defmodule Kantele.World do
       _ ->
         nil
     end ||
-
-      # 回退：按 name 在所有 zone 里搜索
-      find_npc_definition_by_name(target)
+      find_npc_definition_by_name(target) ||
+      find_npc_definition_by_zone_alias(target)
   end
 
   defp find_npc_definition_by_name(target) do
@@ -198,8 +206,45 @@ defmodule Kantele.World do
     end)
   end
 
+  defp find_npc_definition_by_zone_alias(target) do
+    case String.split(target, ":") do
+      [zone_id, short_name] ->
+        ZoneCache.keys()
+        |> Enum.find_value(fn cached_zone_id ->
+          case ZoneCache.get(cached_zone_id) do
+            {:ok, zone} ->
+              zone_characters(zone)
+              |> Enum.find(&zone_alias_match?(&1, zone_id, short_name))
+
+            _ ->
+              nil
+          end
+        end)
+
+      _ ->
+        nil
+    end
+  end
+
+  defp zone_alias_match?(character, zone_id, short_name) do
+    aliases = Map.get(character.meta || %{}, :aliases) || []
+
+    Enum.any?(aliases, fn alias_name ->
+      alias_name = String.downcase(to_string(alias_name))
+      short = String.downcase(short_name)
+      zone = String.downcase(zone_id)
+
+      alias_name == short or
+        alias_name == "#{zone}_#{short}" or
+        alias_name == "#{zone}:#{short}" or
+        alias_name == "#{zone}/#{short}" or
+        String.ends_with?(alias_name, "/#{short}")
+    end)
+  end
+
   defp zone_characters(zone) do
     chars = Map.get(zone, :characters, %{})
+
     case chars do
       %{} = m -> Map.values(m)
       list when is_list(list) -> list
