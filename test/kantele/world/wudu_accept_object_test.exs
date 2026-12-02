@@ -93,4 +93,22 @@ defmodule Kantele.World.WuduAcceptObjectTest do
     assert_received %Kalevala.Event{topic: "give/result", data: %{ok: false, reason: reason}}
     assert reason =~ "这种东西"
   end
+
+  test "何铁手拒收同名不同物的 d/wudu/obj/jinfenggou（LPC 只认两个 lonely 路径）", %{hetieshou: npc} do
+    # LPC `base_name(ob) != JINWUGOU && base_name(ob) != ZHUSUO`：
+    # `/d/wudu/obj/jinfenggou.c` 也叫「金蜈钩」但不在其中，必须走拒绝分支。
+    item = ItemInstance.new("i5", "wudu:jinfenggou")
+
+    _conn =
+      WuduWeaponAccept.handle(
+        build_conn(npc),
+        npc,
+        item,
+        %{reply_to: self(), from_id: "player:test"},
+        "玩家"
+      )
+
+    assert_received %Kalevala.Event{topic: "give/result", data: %{ok: false, reason: reason}}
+    assert reason =~ "这种东西"
+  end
 end

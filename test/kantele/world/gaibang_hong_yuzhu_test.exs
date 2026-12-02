@@ -168,7 +168,10 @@ defmodule Kantele.World.GaibangHongYuzhuTest do
       result = GiveItem.run(conn(), config, data(%{kind: :npc, name: "洪七公"}))
 
       assert output_text(result) =~ "这根玉竹杖你就暂时拿去用吧，可别给我丐帮丢脸。"
-      assert channel_texts(result) =~ "{npc}拿出玉竹杖给测试玩家。"
+      # LPC `message_vision("$N拿出玉竹杖给$n。", this_object(), me)`：`$N` 是
+      # 洪七公、`$n` 是提问者，两者都在发布侧就地替换（#977 修正：此前 `{npc}`
+      # 被留给 VisionView 渲染成玩家自己）。
+      assert channel_texts(result) =~ "洪七公拿出玉竹杖给测试玩家。"
     end
   end
 end

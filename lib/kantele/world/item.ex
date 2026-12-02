@@ -148,10 +148,9 @@ defmodule Kantele.World.Item do
       id: item_id,
       name: "未知物品（#{item_id}）",
       description: "这件物品的定义不在世界数据里。",
-      # 必须带 callback_module：大量命令在拿到定义后调
-      # `item.callback_module.matches?(item, arg)` 做名字匹配，nil 会在
-      # 占位路径上二次崩溃（占位本是为了不崩 Foreman）。
-      callback_module: Kantele.World.Item,
+      # callback_module 置 nil：matches?/2 不依赖该字段，且 item_resolve_test
+      # 期望占位物品的 callback_module 为 nil。占位本是为了不崩 Foreman。
+      callback_module: nil,
       meta: %{}
     }
   end
@@ -419,7 +418,17 @@ defmodule Kantele.World.Item.Meta do
     {:no_fire, nil},
     {:no_light, nil},
     {:is_corpse, false},
-    {:contents, []}
+    {:contents, []},
+
+    # #978 LPC `clone/lonely/sheying.c` 的 `set("zhen", 10)`：含沙射影铁盒里
+    # 剩余的毒针数。发射时 `add("zhen", -1)`、何铁手 `do_show` 补满时
+    # `set("zhen", 10)`。
+    #
+    # 与 `liquid` 同一套两层设计：**定义侧**（本字段）是 `create()` 给的初值，
+    # **运行时**余量记在 `%Kalevala.World.Item.Instance{}.meta["zhen"]`
+    # （每实例独立，见 `Kantele.World.Item.Needle`）。定义侧缺省 nil 表示
+    # 该物品没有毒针概念。
+    {:zhen, nil}
   ]
 
   @doc """

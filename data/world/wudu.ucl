@@ -4432,13 +4432,17 @@ characters "wudu_qiyunao" {
       }
     }
 
-    # LPC ask_me → 毒经中篇（/clone/lonely/book/dujing2），限五毒教，玩家已有时不重发。
+    # LPC qiyunao.c:320-350 ask_me → 毒经中篇（/clone/lonely/book/dujing2）：
+    # 家族 -> shen>-10000 -> combat_exp<100000 -> poison>119 -> environment 持有者遍历。
     # kind = "give_item" 走现有 GiveItem 处理器（inquiry_handlers.ex），无需新 handler。
     毒经中篇 = {
       kind = "give_item"
       item = "wudu:dujing2"
       match = "dujing2"
       unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "毒经中篇"
       family = "五毒教"
       # LPC ask_me：shen > -10000 / combat_exp < 100000 / poison > 119 三门槛
       max_shen = -10000
@@ -4449,6 +4453,10 @@ characters "wudu_qiyunao" {
       max_shen_deny = "你是怎么搞的？连杀人都不会？"
       min_exp_deny = "你现在经验太浅，不用忙着去阅读毒经。"
       max_skill_deny = "你用毒的造诣已经不浅了，这毒经不看也罢。"
+      owner_self_deny = "不就是你拿着么？怎么反倒问我来了？"
+      owner_lost_deny = "…嗯…毒经中篇现在不在我手里。"
+      owner_sect_deny = "毒经现在是你同门{name}在看，去找他吧。"
+      owner_outsider_deny = "我教的毒经现落在{name}的手中，你去把它夺回来吧！"
       vision_name = "齐云敖"
       success = "你拿去看吧，若有不解之处可以来问我。"
       already = "不就是你拿着么？怎么反倒问我来了？"
@@ -4461,6 +4469,9 @@ characters "wudu_qiyunao" {
       item = "wudu:dujing2"
       match = "dujing2"
       unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "毒经中篇"
       family = "五毒教"
       max_shen = -10000
       min_combat_exp = 100000
@@ -4470,6 +4481,10 @@ characters "wudu_qiyunao" {
       max_shen_deny = "你是怎么搞的？连杀人都不会？"
       min_exp_deny = "你现在经验太浅，不用忙着去阅读毒经。"
       max_skill_deny = "你用毒的造诣已经不浅了，这毒经不看也罢。"
+      owner_self_deny = "不就是你拿着么？怎么反倒问我来了？"
+      owner_lost_deny = "…嗯…毒经中篇现在不在我手里。"
+      owner_sect_deny = "毒经现在是你同门{name}在看，去找他吧。"
+      owner_outsider_deny = "我教的毒经现落在{name}的手中，你去把它夺回来吧！"
       vision_name = "齐云敖"
       success = "你拿去看吧，若有不解之处可以来问我。"
       already = "不就是你拿着么？怎么反倒问我来了？"

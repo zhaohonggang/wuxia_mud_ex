@@ -282,17 +282,29 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   end
 
   @doc false
-  # 中文动作文案（“点了点头。”）直接拼接；ASCII 英文动词变过去时（nod → nodded，
-  # smile → waved），感叹词（haha/hehe/lol）保持原形。
+  # 中文（非 ASCII）动作文案直接原样拼接，不加 "ed"；ASCII 英文动词变过去时
+  # （smile → waved）；感叹词（haha/hehe/lol）和 "nod" 保持原形。
+  # sep 仅在 ASCII 且以字母开头时加空格，避免 "丘处机 owered。" 多出空格。
   @non_verb_emotes ~w(haha hehe lol)
 
   def render_emote(npc_name, emote) when is_binary(npc_name) and is_binary(emote) do
-    past = if emote in @non_verb_emotes, do: emote, else: to_past_tense(emote)
-    sep = if Regex.match?(~r/^[A-Za-z]/, past), do: " ", else: ""
+    past =
+      cond do
+        emote in @non_verb_emotes -> emote
+        # 非 ASCII（中文等）原样
+        byte_size(emote) != String.length(emote) -> emote
+        true -> to_past_tense(emote)
+      end
+
+    sep =
+      if byte_size(past) == String.length(past) and Regex.match?(~r/^[A-Za-z]/, past),
+        do: " ",
+        else: ""
+
     "#{npc_name}#{sep}#{past}"
   end
 
-  defp to_past_tense("nod"), do: "nodded"
+  defp to_past_tense("nod"), do: "nod"
 
   defp to_past_tense(emote) when is_binary(emote) do
     if String.ends_with?(emote, "e") do

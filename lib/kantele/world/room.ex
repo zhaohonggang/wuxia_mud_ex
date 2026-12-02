@@ -1847,6 +1847,11 @@ defmodule Kantele.World.Room.GiveRequestEvent do
               item_name: data.item_name,
               from_id: data.from_id,
               from_name: data.from_name,
+              # #992 洪七公 accept_object：透传赠予者性氏/帮派/情侣/已学标记
+              from_gender: Map.get(data, :from_gender),
+              from_family_name: Map.get(data, :from_family_name),
+              from_couple_id: Map.get(data, :from_couple_id),
+              from_can_learn_hong_xiaoyaoyou: Map.get(data, :from_can_learn_hong_xiaoyaoyou) || 0,
               # 玩家背包扩展格数（乾坤石判定「升级」还是「报价」用）
               bag_extra: Map.get(data, :bag_extra) || 0,
               # 巫师打造折扣（LPC moye.c wizardp 分支）

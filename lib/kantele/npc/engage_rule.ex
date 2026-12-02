@@ -1,4 +1,6 @@
 defmodule Kantele.Npc.EngageRule do
+  alias Kantele.World.NpcActions.Helpers
+
   @moduledoc """
   NPC 开战接受规则（accept_fight / accept_hit / accept_kill）
 
@@ -32,19 +34,19 @@ defmodule Kantele.Npc.EngageRule do
       %{handler: handler} when is_binary(handler) and not is_nil(npc) and not is_nil(attacker) ->
         case dynamic_decide(handler, npc, attacker, type) do
           {:deny, _} = deny -> deny
-          _ -> do_decide(meta, type, name)
+          _ -> do_decide(meta, type, name, attacker)
         end
 
       _ ->
-        do_decide(meta, type, name)
+        do_decide(meta, type, name, attacker)
     end
   end
 
   def decide(_meta, _type, _name, _npc, _attacker), do: :allow
 
-  defp do_decide(meta, type, name) do
+  defp do_decide(meta, type, name, attacker \\ nil) do
     case engage_rule(meta, type) do
-      %{accept: false} -> {:deny, deny_msg(meta, type, name)}
+      %{accept: false} -> {:deny, deny_msg(meta, type, name, attacker)}
       _ -> :allow
     end
   end
@@ -86,10 +88,17 @@ defmodule Kantele.Npc.EngageRule do
     end
   end
 
-  defp deny_msg(meta, type, name) do
+  defp deny_msg(meta, type, name, attacker \\ nil) do
     case engage_rule(meta, type) do
-      %{msg: msg} when is_binary(msg) and msg != "" -> msg <> "\n"
-      _ -> default_deny_msg(name, type)
+      %{msg: msg} when is_binary(msg) and msg != "" ->
+        respect_title = Helpers.respect(attacker)
+
+        (msg
+         |> String.replace("{respect}", respect_title)
+         |> String.replace("{nl}", "\n")) <> "\n"
+
+      _ ->
+        default_deny_msg(name, type)
     end
   end
 

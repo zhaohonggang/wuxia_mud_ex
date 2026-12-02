@@ -38,6 +38,11 @@ defmodule Kantele.World.SingletonItems do
   ETS 行从 `{item_id, true}` 改成 `{item_id, owner}`，`taken?/1` 只看键是否存在，
   旧调用与旧测试语义不变。
 
+  #977：`transfer/2` 表达 LPC 的 `ob->move(<新持有者>)` —— NPC 把单件发给玩家
+  之后 `environment(ob)` 就变成了玩家，下一次问询必须落到「不就是你拿着么」
+  而不是再发一份。没有这一步，`claim/2` 的 `insert_new` 会一直保留 NPC 自己的
+  旧快照，同一件单件可以被同一个 NPC 无限重复发放。
+
   不做容量追踪 —— 那是 give_item 的 unique 检查（`present(name, me)`）
   与房间物品系统的事。
   """
@@ -54,6 +59,14 @@ defmodule Kantele.World.SingletonItems do
   rescue
     # 并发创建时 ArgumentError（表已存在）——幂等即可
     _ -> :ok
+  end
+
+  @doc "清空登记表（等价 LPC 驱动重启后 `find_object` 重新 load）。测试用。"
+  @spec reset() :: :ok
+  def reset do
+    init()
+    :ets.delete_all_objects(@table)
+    :ok
   end
 
   @doc "该单件是否已被发放。表未创建（测试/极早启动路径）视为未发放。"
@@ -82,6 +95,24 @@ defmodule Kantele.World.SingletonItems do
       true -> :ok
       false -> {:error, :taken}
     end
+  end
+
+  @doc """
+  改写持有者快照（LPC `ob->move(new_owner)`）。
+
+  LPC 里单件的位置就是它的 `environment(ob)`：NPC `ob->move(this_object())`
+  之后再 `command("give ... to <玩家>")`，环境变成玩家，下一次 `ask` 的
+  `environment(ob)` 遍历就会命中「不就是你拿着么」。
+
+  ETS 行本来就存在（`claim/2` 只在未登记时写入），所以这里用覆盖式
+  `:ets.insert/2` 而不是 `insert_new/2`。未登记的单件也允许登记（与
+  `register/2` 等价），调用方无需先判空。
+  """
+  @spec transfer(String.t(), term()) :: :ok
+  def transfer(item_id, owner) when is_binary(item_id) do
+    init()
+    :ets.insert(@table, {item_id, owner})
+    :ok
   end
 
   @doc "读取登记时的 owner 快照；未登记返回 nil。"

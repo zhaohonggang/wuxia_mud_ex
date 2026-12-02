@@ -78,6 +78,8 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
         # #961 LPC is_good() 前置分支（message_vision + return 1，不私发）
         good_family_deny = "{npc}大怒，对{name}道：……"
         good_other_deny = "{npc}大怒，对{name}喝道：……"
+        # #977 LPC `command("whisper <id> <text>")`：发放后私发一句耳语
+        whisper = "这含沙射影里的毒针用完了，可以拿(show)回来让我给你装。"
       }
 
   ## 与 LPC 的差异
@@ -237,6 +239,9 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
                 conn = deduct_cost(conn, config)
                 conn = maybe_success_reply(conn, config)
                 conn = broadcast(conn, data, config, item, item_id)
+                # LPC ask_she：`command("give ...")` 之后紧跟一句
+                # `command("whisper <id> ...")`（耳语，房间只见「低声耳语」）。
+                conn = maybe_whisper(conn, data, config)
                 conn = record_cooldown(conn, config)
                 consume(data, config)
                 replenish_npc(data, config)
@@ -266,6 +271,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   # #1415 /clone/lonely/* 全局单件：owner 快照由 NPC 侧给出（配合 owner_check），
   # 真实发放时原子登记。若单件此刻正被该 NPC 拿着（LPC owner == this_object()），
   # 则可直接给出，不重复领取。
+  #
+  # #977 LPC `ob->move(this_object()); command("give ... to <玩家>")`：发完之后
+  # 单件的 `environment(ob)` 变成**玩家**，所以这里必须 `transfer/2` 改写 owner
+  # 快照。不转移的话 owner 永远停在 NPC 身上，同一件单件可以被无限重复发放
+  # （下一次问询的 `owner_check` 也会误判成「还在我手里」）。
   defp claim_singleton(conn, data, config) do
     case Map.get(config, "singleton") do
       flag when flag in [true, "true"] ->
@@ -275,18 +285,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
         case SingletonItems.owner(item_id) do
           %{kind: :npc, id: npc_id} when npc_id == data_npc_id ->
+            SingletonItems.transfer(item_id, character_owner(character))
             {:ok, conn}
 
           nil ->
-            owner = %{
-              kind: :character,
-              id: character.id,
-              name: character.name,
-              family: family_name(character),
-              master_id: family_master_id(character)
-            }
-
-            case SingletonItems.claim(item_id, owner) do
+            case SingletonItems.claim(item_id, character_owner(character)) do
               :ok -> {:ok, conn}
               {:error, :taken} -> {:error, conn}
             end
@@ -298,6 +301,17 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       _ ->
         {:ok, conn}
     end
+  end
+
+  # LPC `environment(ob)` 落在角色身上时的持有者快照（供 `owner_check` 五分支读）。
+  defp character_owner(character) do
+    %{
+      kind: :character,
+      id: character.id,
+      name: character.name,
+      family: family_name(character),
+      master_id: family_master_id(character)
+    }
   end
 
   # LPC set("can_perform/<perform_id>", 1)：发放同时习得绝招（如 商剑鸣「天刀八势」）。
@@ -401,6 +415,24 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
     end
   end
 
+  # LPC `message_vision(msg, this_object(), me)`：`$N`（`{npc}`）是**NPC**、
+  # `$n`（`{name}`）是玩家。
+  #
+  # `Helpers.broadcast/3` 走的是玩家进程的 vision 通道，`{npc}` 会被
+  # `VisionView` 渲染成「你」/玩家名（那是 `$N` = 行动者 = 玩家的场景）。
+  # 而 give_item 里所有 `message_vision` 的 `$N` 明确是 NPC，必须在这里就地
+  # 替换成 NPC 名，不能留给视图 —— 否则玩家会看到「你拿出玉竹杖给张三」。
+  defp render_vision_text(text, character, config, data) do
+    npc_name = Map.get(config, "vision_name") || Map.get(data, :npc_name) || "对方"
+    player_name = to_string(character.name || "你")
+
+    text
+    |> render_say_text(character)
+    |> String.replace("$N", to_string(npc_name))
+    |> String.replace("{npc}", to_string(npc_name))
+    |> String.replace("$n", player_name)
+  end
+
   # UCL 的 Elias 字符串不接受双反斜杠，故用 `{nl}` 记 LPC 文案里的真实换行；
   # `{npc}` 必须留给 VisionView 渲染「你」/行动者名，不能被提前替换。
   defp render_say_text(text, character) do
@@ -454,11 +486,54 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       room_id when is_binary(room_id) ->
         npc_name = Map.get(config, "vision_name") || Map.get(data, :npc_name) || "对方"
         item_name = item.name || item_id
-        template = Map.get(config, "give_vision") || "#{npc_name}给$N一件#{item_name}。\n"
 
-        # 自定义模板的 {name} 是提问者（LPC `$n`），要预先替换；{npc} 留给
-        # VisionView 按接收者渲染「你」/NPC 名，不能在发布侧写死。
-        Helpers.broadcast(conn, room_id, render_say_text(template, current(conn)))
+        case Map.get(config, "give_vision") do
+          template when is_binary(template) and byte_size(template) > 0 ->
+            # 自定义模板的 `$N`/`{npc}` 是 NPC、`$n`/`{name}` 是提问者（LPC
+            # `message_vision(msg, this_object(), me)`）——两者都在发布侧就地
+            # 替换，不留给 `VisionView`（它会把 `{npc}` 渲染成玩家自己）。
+            Helpers.broadcast(
+              conn,
+              room_id,
+              render_vision_text(template, current(conn), config, data)
+            )
+
+          _ ->
+            # 默认模板的 `$N` 就是玩家（"<NPC>给$N一件X"），交给 `VisionView`
+            # 按接收者渲染「你」/玩家名。
+            Helpers.broadcast(conn, room_id, "#{npc_name}给$N一件#{item_name}。\n")
+        end
+
+      _ ->
+        conn
+    end
+  end
+
+  # LPC `command("whisper <id> <text>")`：玩家私发一句耳语，房间里其他人只看到
+  # 「<NPC>对<玩家>低声耳语。」。与 `FamilyEvent.maybe_post_recruit_whisper/4`
+  # 同一套渲染（UCL 不接受双反斜杠，换行仍用 `{nl}`）。
+  defp maybe_whisper(conn, data, config) do
+    case Map.get(config, "whisper") do
+      text when is_binary(text) and byte_size(text) > 0 ->
+        character = current(conn)
+        npc_name = Map.get(config, "vision_name") || Map.get(data, :npc_name) || "对方"
+        body = render_say_text(text, character)
+
+        conn = render(conn, CommandView, "text", %{text: "#{npc_name}在你耳边低声说道：#{body}\n"})
+
+        case {character.room_id, Map.get(character, :pid)} do
+          {room_id, pid} when is_binary(room_id) and is_pid(pid) ->
+            Kantele.World.Room.tell_room(
+              %Kantele.World.Room{id: room_id},
+              "#{npc_name}对#{character.name}低声耳语。\n",
+              pid
+            )
+
+            conn
+
+          _ ->
+            conn
+        end
 
       _ ->
         conn
@@ -697,7 +772,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
       case {text, Map.get(data, :npc_room_id)} do
         {text, room_id} when is_binary(text) and is_binary(room_id) ->
-          Helpers.broadcast(conn, room_id, render_say_text(text, character))
+          Helpers.broadcast(conn, room_id, render_vision_text(text, character, config, data))
 
         _ ->
           conn
@@ -726,7 +801,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
       case {Map.get(config, key), Map.get(data, :npc_room_id)} do
         {text, room_id} when is_binary(text) and is_binary(room_id) ->
-          Helpers.broadcast(conn, room_id, render_say_text(text, character))
+          Helpers.broadcast(conn, room_id, render_vision_text(text, character, config, data))
 
         _ ->
           conn
@@ -916,7 +991,9 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   #   owner.family == NPC.family → "现在是我派的 X 在用…"
   #   owner.family == who.family → "现在是你派的 X 在用…"
   #   其余               → "现在落在了 X 手中…"
-  # :npc（缺省，物品在 NPC 身上）与未开启 owner_check 时返回 nil 继续发放。
+  # :npc（物品在 NPC 身上）与未开启 owner_check 时返回 nil 继续发放；
+  # 但 `:npc` 的 id 不是**本** NPC 时（重生换了 id / 被别的 NPC 领走）等价于
+  # LPC 的 `!owner->is_character()` 分支 —— 单件确实不在我手上，走「借出去了」。
   defp owner_denial(character, config, data) do
     if Map.get(config, "owner_check") in [true, "true"] do
       label = Map.get(config, "owner_item_label") || item_id_suffix(config["item"])
@@ -927,6 +1004,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
         %{kind: :object} ->
           owner_text(config, "owner_lost_deny", label, nil)
+
+        %{kind: :npc} = owner ->
+          if npc_owner_self?(owner, Map.get(data, :npc_id)),
+            do: nil,
+            else: owner_text(config, "owner_lost_deny", label, nil)
 
         %{kind: :character} = owner ->
           name = Map.get(owner, :name) || "某人"
@@ -971,6 +1053,16 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
       end
     else
       nil
+    end
+  end
+
+  # LPC `owner == this_object()`：单件正被**提问的这个** NPC 拿着。
+  # `id` 为 nil 的历史快照（#1415 早期 spawn 未回填 npc_id）按「就是我自己」处理，
+  # 保持旧行为不回归；id 存在但不等 → 明确不是本 NPC。
+  defp npc_owner_self?(owner, npc_id) do
+    case Map.get(owner, :id) do
+      nil -> true
+      id -> id == npc_id
     end
   end
 

@@ -153,9 +153,11 @@ defmodule Kantele.World.WuduTeachingTest do
       assert xp["min_combat_exp"] == 150_000
       assert xp["max_skill_levels"] == %{"wudu-qishu" => 149}
 
-      # 千蛛万毒手为显式 GAP 占位（can_learn 标记），非误导性 give_item
+      # 千蛛万毒手：LPC ask_skill6 只写 can_learn 标记 + improve martial-cognize，
+      # 不发物品 —— 用 learn_mark（#982 已落地），不是 give_item。
       gap = inquiry(h, "千蛛万毒手")
-      assert gap["kind"] == "unimplemented_gap"
+      assert gap["kind"] == "learn_mark"
+      assert gap["mark"] == "can_learn/qianzhu-wandushou"
 
       # 齐云敖毒经中篇
       zj = inquiry(qiyunao(world), "毒经中篇")
@@ -204,7 +206,8 @@ defmodule Kantele.World.WuduTeachingTest do
       assert inquiry(d, "五毒教")["family_deny"] =~ "罗里八嗦"
 
       j = jiaotou(world)
-      assert j.meta.coagents == [%{"startroom" => "/d/wudu/dating", "id" => "qi yunao"}]
+      # loader 已把 LPC 路径 `/d/wudu/dating` 归一成 UCL 房间 id `wudu:dating`
+      assert j.meta.coagents == [%{"startroom" => "wudu:dating", "id" => "qi yunao"}]
       assert j.meta.guarder.family == "五毒教"
       assert j.meta.guarder.msgs.refuse_other =~ "{npc}"
       assert j.meta.guarder.msgs.refuse_carry =~ "{name}"

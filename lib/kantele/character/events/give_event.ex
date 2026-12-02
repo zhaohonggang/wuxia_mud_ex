@@ -143,6 +143,9 @@ defmodule Kantele.Character.GiveEvent do
       {:jiumozhi_book, rule} ->
         Kantele.World.JiumozhiBookAccept.handle(conn, npc, item_instance, data, from_name, rule)
 
+      {:hongqigong} ->
+        Kantele.World.HongqigongAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
           conn,
@@ -255,6 +258,9 @@ defmodule Kantele.Character.GiveEvent do
           {:jiumozhi_book, _rule} ->
             acc
 
+          {:hongqigong} ->
+            acc
+
           {:shaolin_promotion, _rule} ->
             acc
 
@@ -337,8 +343,10 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   # GAP #979 何铁手收回本门武器：命中即交给 WuduWeaponAccept。
+  # LPC `hetieshou.c:649-650` 只判 `/clone/lonely/{jinwugou,zhusuo}` 两个
+  # base_name —— 同名但不同路径的 `wudu:jinfenggou`（普通 SWORD）不在其中。
   defp rule_hit(%{kind: "wudu_weapon"}, item) do
-    if item.id in ["clone_lib:jinwugou", "clone_lib:zhusuo", "wudu:jinfenggou"],
+    if item.id in ["clone_lib:jinwugou", "clone_lib:zhusuo"],
       do: :wudu_weapon,
       else: :miss
   end
@@ -393,6 +401,9 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "jiumozhi_book"} = rule, item) do
     if Map.get(rule, :id) && rule.id == item.id, do: {:jiumozhi_book, rule}, else: :miss
   end
+
+  # #992 洪七公收食物：命中即交给 Kantele.World.HongqigongAccept 处理。
+  defp rule_hit(%{kind: "hongqigong"}, _item), do: :hongqigong
 
   defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）
@@ -645,6 +656,28 @@ defmodule Kantele.Character.GiveEvent do
 
   def result(conn, _event), do: conn
 
+  # ---- #992 洪七公配偶链：授配偶 xianglong-zhang + improve_skill ----
+  # NPC 进程向配偶 pid 发 hongqigong/spouse_grant 事件，配偶进程自行落地。
+  def hongqigong_spouse_grant(conn, %{data: %{from_id: from_id, can_learn_set: can_learn_set, improve_skill_batch: improve_skill_batch, message: message}}) do
+    character = conn.character
+
+    if from_id == character.id do
+      character =
+        character
+        |> set_can_learn_map(can_learn_set || %{})
+        |> improve_skill_batch(improve_skill_batch || %{})
+
+      Records.save(character)
+
+      conn
+      |> put_character(character)
+      |> render(CommandView, "text", %{text: message || "\n洪七公同意传授你「降龙十八掌」。\n"})
+      |> prompt(CommandView, "prompt", %{})
+    else
+      conn
+    end
+  end
+
   # ---- 跟随者转让赠与端：give_character/result（Task #1297）----
   # 确认跟随者转让后，从自己的 meta.followers 移除该跟随者
   def result_character(conn, %{data: %{ok: true, follower_id: follower_id}}) do
@@ -707,16 +740,22 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   # 赠与端回执：结算 shen / 银两 / can_learn，并从 meta.carrying 移除。
+  # 此外支持 object 类 accept（如洪七公食物）：移除 inventory 实例、
+  # 设置 can_learn 标记、批量加点 improve_skill、渲染自定义 message。
   def result_character_object(conn, %{data: %{ok: true} = data}) do
     character = conn.character
     carried_id = Map.get(data, :carried_id)
+    instance_id = Map.get(data, :instance_id)
 
     character =
       character
       |> Carry.remove(carried_id)
+      |> remove_instance(instance_id)
       |> add_coins(Map.get(data, :coins) || 0)
       |> add_shen(Map.get(data, :shen_delta) || 0)
       |> bump_can_learn(Map.get(data, :can_learn_add) || 0)
+      |> set_can_learn_map(Map.get(data, :can_learn_set) || %{})
+      |> improve_skill_batch(Map.get(data, :improve_skill_batch) || %{})
 
     # LPC 第 264-268 行：count > 10 → tell_object + set ke
     {character, ke_line} = maybe_unlock_lingshe(character)
@@ -732,10 +771,16 @@ defmodule Kantele.Character.GiveEvent do
         conn
       end
 
+    # 物品 accept（如洪七公食物）：用 data.message；角色 accept（如欧阳克）：用默认文案
+    text =
+      if Map.get(data, :instance_id) and not Map.get(data, :carried_id) do
+        Map.get(data, :message) || "你把东西交给了对方。\n"
+      else
+        "#{Map.get(data, :carried_name) || "她"}已经被带走了。\n"
+      end
+
     conn
-    |> render(CommandView, "text", %{
-      text: "#{Map.get(data, :carried_name) || "她"}已经被带走了。\n"
-    })
+    |> render(CommandView, "text", %{text: text})
     |> prompt(CommandView, "prompt", %{})
   end
 
@@ -802,6 +847,33 @@ defmodule Kantele.Character.GiveEvent do
     else
       {character, nil}
     end
+  end
+
+  # 批量设置 can_learn 标记（如 can_learn/hong/xiaoyaoyou=1）
+  defp set_can_learn_map(character, %{}), do: character
+
+  defp set_can_learn_map(character, can_learn_set) do
+    marks = Map.get(character.meta, :marks) || %{}
+    new_marks =
+      Enum.reduce(can_learn_set, marks, fn {key, value}, acc ->
+        Map.put(acc, key, value)
+      end)
+
+    %{character | meta: %{character.meta | marks: new_marks}}
+  end
+
+  # 批量加点 improve_skill（如 improve_skill("martial-cognize", 1500000)）
+  # 直接对 stats.skills 做 Map.put(..., +points)，不走 LearnGate.improve_skill/2
+  defp improve_skill_batch(character, %{}), do: character
+
+  defp improve_skill_batch(character, batch) do
+    stats = character.meta.stats
+    skills =
+      Enum.reduce(batch, stats.skills, fn {name, points}, acc ->
+        Map.put(acc, name, Map.get(acc, name, 0) + points)
+      end)
+
+    %{character | meta: %{character.meta | stats: %{stats | skills: skills}}}
   end
 
   # ---- forge 议价结果（莫邪进程 → 玩家进程） ----

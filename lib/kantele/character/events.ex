@@ -135,6 +135,8 @@ defmodule Kantele.Character.Events do
       event("zhenyuan/wangweiyang_accept", :zhenyuan_wangweiyang_accept)
       # #914 鸠摩智收六脉神剑谱回执（skybook 计数 → 满 10 授火焰刀）
       event("jiumozhi/book_accepted", :jiumozhi_book_accepted)
+      # #992 洪七公配偶链：授配偶 xianglong-zhang + improve_skill（NPC 进程 → 配偶进程）
+      event("hongqigong/spouse_grant", :hongqigong_spouse_grant)
     end
 
     module(EnterWorldEvent) do

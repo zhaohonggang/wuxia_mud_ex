@@ -125,7 +125,7 @@ defmodule Kantele.World.NpcActionHandlers do
     `pending/flatter`，再喊话同时含「星宿老仙」与颂词之一才 recruit。
 
   - `gu` / `dapi` / `cuihuo` / `repair` / `xiuli` 五连（襄阳铁匠，
-    `xiangyang:tiejiangpu`）：`Kantele.World.NpcActions.Smith`，
+    `xiangyang:tiejiangpu`）：`Kantele.World.NpcActions.Smith`,
     LPC `/inherit/char/smith.c` 打工链完整落地——`is_busy` 守卫、
     未领活斥责广播、reward 结算（工钱入 `meta.coins` + 经验/潜能
     + `mark/job_smith` 计数 + 掉气 + `start_busy(3)`）；派活入口在
@@ -134,6 +134,12 @@ defmodule Kantele.World.NpcActionHandlers do
     世界数据无一件物品定义 consistence，当前恒走「似乎不需要在这里
     修理吧？」忠实分支（@todo：物品 consistence 数据 + 实例 meta
     持久化）。
+
+  - `show` 单连（何铁手，`wudu:huating1`）：`Kantele.World.NpcActions.ShowNeedle`，
+    `hetieshou.c:716-751 do_show` 含沙射影毒针补满——无参/无物/非本门/
+    非含沙射影/已装备/`zhen>5` 六道 `notify_fail` + 补满 `zhen=10`。
+    注意 `show` 同时是全局命令（莫邪估价），故六道拒绝一律就地渲染、
+    不返回 `:not_handled`。
   """
   # 房间级注册表：room_id -> (verb -> {module, function})。
   @registry %{
@@ -295,6 +301,11 @@ defmodule Kantele.World.NpcActionHandlers do
       "cuihuo" => {Kantele.World.NpcActions.Smith, :run},
       "repair" => {Kantele.World.NpcActions.Smith, :run},
       "xiuli" => {Kantele.World.NpcActions.Smith, :run}
+    },
+    # #978 何铁手 `do_show`（hetieshou.c:716-751）：含沙射影毒针补满。
+    # 何铁手在 wudu:huating1（LPC `/d/wudu/huating1`）。
+    "wudu:huating1" => %{
+      "show" => {Kantele.World.NpcActions.ShowNeedle, :run}
     },
     # 第 56 批：LPC `d/city/npc/smith.c` 与 `d/suzhou/datiepu.c` 的 clone
     # 同样继承 `/inherit/char/smith.c`，打工/修理动词按 room_id 分派。

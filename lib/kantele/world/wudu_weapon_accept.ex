@@ -13,7 +13,14 @@ defmodule Kantele.World.WuduWeaponAccept do
 
   import Kalevala.Character.Conn, only: [put_character: 2, render: 4, prompt: 4]
 
-  @weapon_ids ["clone_lib:jinwugou", "clone_lib:zhusuo", "wudu:jinfenggou"]
+  # LPC `hetieshou.c:649-650` 只判两个 base_name：
+  #   `base_name(ob) != JINWUGOU && base_name(ob) != ZHUSUO`
+  # 即 `/clone/lonely/jinwugou` 与 `/clone/lonely/zhusuo`。
+  #
+  # `d/wudu/obj/jinfenggou.c` 也叫「金蜈钩」但**是另一件物品**（普通 SWORD，
+  # init_sword(200)，没有 no_sell），LPC 里没有任何 NPC 收它 —— 早前把它一起
+  # 收下是对 LPC 的放宽，此处收回。
+  @weapon_ids ["clone_lib:jinwugou", "clone_lib:zhusuo"]
 
   def handle(conn, npc, item_instance, data, _from_name) do
     reply_to = Map.get(data, :reply_to)

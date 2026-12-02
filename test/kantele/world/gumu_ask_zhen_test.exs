@@ -185,7 +185,7 @@ defmodule Kantele.World.GumuAskZhenTest do
       result = GiveItem.run(player_conn(), config, data())
 
       assert output_text(result) =~ "好吧，这根冰魄银针你先拿去用吧。"
-      assert channel_texts(result) =~ "{npc}拿出一根"
+      assert channel_texts(result) =~ "李莫愁拿出一根"
       assert channel_texts(result) =~ "冰魄银针"
       assert channel_texts(result) =~ "递给测试玩家。"
       assert channel_texts(result) =~ ~r/\e\[1;33m/
@@ -230,7 +230,7 @@ defmodule Kantele.World.GumuAskZhenTest do
       result = GiveItem.run(player_conn(npc: :longnv), config, data(npc: :longnv))
 
       assert output_text(result) =~ "好吧，这根玉蜂针你先拿去用吧。"
-      assert channel_texts(result) =~ "{npc}拿出一根玉蜂针递给测试玩家。"
+      assert channel_texts(result) =~ "小龙女拿出一根玉蜂针递给测试玩家。"
       assert channel_texts(result) =~ ~r/\e\[1;33m/
       assert channel_texts(result) =~ ~r/\e\[0m/
 

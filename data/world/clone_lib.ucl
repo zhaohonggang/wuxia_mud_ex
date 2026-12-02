@@ -42,6 +42,9 @@ zones "clone_lib" {
         weight = 50
         unit = "块"
         food = 10
+      food_supply = true
+      level = 50
+      by = "unknown"
       raw_meat = true
       broil_to = "clone_lib:meat"
       }
@@ -65,6 +68,9 @@ zones "clone_lib" {
         weight = 80
         unit = "块"
         food = 15
+      food_supply = true
+      level = 80
+      by = "unknown"
       raw_meat = true
       broil_to = "clone_lib:meat"
       }
@@ -87,6 +93,9 @@ zones "clone_lib" {
         weight = 80
         unit = "块"
         food = 18
+      food_supply = true
+      level = 150
+      by = "unknown"
       raw_meat = true
       broil_to = "clone_lib:meat"
       }
@@ -127,6 +136,9 @@ zones "clone_lib" {
         weight = 300
         unit = "块"
         food = 25
+      food_supply = true
+      level = 120
+      by = "unknown"
       raw_meat = true
       broil_to = "clone_lib:meat"
       }
@@ -525,6 +537,9 @@ zones "clone_lib" {
         weight = 300
         unit = "块"
         food = 15
+      food_supply = true
+      level = 100
+      by = "unknown"
       raw_meat = true
       broil_to = "clone_lib:meat"
       }
@@ -542,6 +557,9 @@ zones "clone_lib" {
         weight = 300
         unit = "块"
         food = 15
+      food_supply = true
+      level = 90
+      by = "unknown"
       raw_meat = true
       broil_to = "clone_lib:meat"
       }
@@ -623,6 +641,9 @@ zones "clone_lib" {
         weight = 80
         unit = "个"
         food = 20
+      food_supply = true
+      level = 200
+      by = "unknown"
       }
     }
 
@@ -1582,6 +1603,9 @@ zones "clone_lib" {
         unit = "根"
         material = "bone"
         food = 40
+      food_supply = true
+      level = 300
+      by = "unknown"
       }
     }
 
@@ -7527,6 +7551,19 @@ zones "clone_lib" {
     wield = "{npc}冷笑一声，从背后抽出一柄奇形怪状的金钩连挥数下，顿时金芒四射。"
     unwield = "{npc}一声轻哼，将手中金蜈钩插回背后。"
   }
+
+      # LPC clone/lonely/jinwugou.c：`inherit SWORD` + `set_weight(3500)` +
+      # `init_sword(130)` + `set("value", 800000)` + `set("no_sell", 1)`。
+      meta = {
+        damage = 130
+        skill_type = "sword"
+        weight = 3500
+        value = 800000
+        unit = "柄"
+        material = "steel"
+        no_sell = 1
+        aliases = ["jinwu gou", "gou", "jinwu", "jin"]
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -7792,8 +7829,28 @@ zones "clone_lib" {
       description = "这是五毒教的奇门暗器「含沙射影」，样子象一条腰 带，可以束在腰间。带中间有一个扁扁的小铁盒，只 要在腰间一按(shot)就可以发射出细如牛毛的毒针。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "wear",
+    "remove"
   ]
+
+      # LPC clone/lonely/sheying.c：`inherit WAIST` + `set_weight(500)` +
+      # `set("armor_prop/armor", 3)` + `set("zhen", 10)` + `set("no_sell", ...)`。
+      # `armor_prop/armor` 在 ex 归一到 `meta.armor`（`Equip.wear_state/3` 会把
+      # `armor` 直接累加进 `:armor` 槽，再放一份到 `armor_prop` 会重复计数）。
+      # `zhen` 是铁盒里剩余毒针数（定义侧初值，运行时余量在实例
+      # meta["zhen"]，见 `Kantele.World.Item.Needle` 与何铁手 `do_show`）。
+      meta = {
+        armor_type = "waist"
+        armor = 3
+        weight = 500
+        value = 800000
+        unit = "个"
+        material = "iron"
+        no_sell = "乖乖，这…这不是何…教主的……"
+        zhen = 10
+        aliases = ["hansha sheying", "han", "sha", "hansha", "sheying"]
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -8217,6 +8274,19 @@ zones "clone_lib" {
     wield = "{npc}从腰间取出一卷血红色的长索，“啪”地凌空抽打了一下。"
     unwield = "{npc}一声轻哼，将手中软红蛛索盘好，放回腰间。"
   }
+
+      # LPC clone/lonely/zhusuo.c：`inherit WHIP` + `set_weight(1000)` +
+      # `init_whip(120)` + `set("value", 800000)` + `set("no_sell", 1)`。
+      meta = {
+        damage = 120
+        skill_type = "whip"
+        weight = 1000
+        value = 800000
+        unit = "根"
+        material = "steel"
+        no_sell = 1
+        aliases = ["ruanhong zhusuo", "ruanhong", "zhusuo", "suo", "whip"]
+      }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -19277,7 +19347,7 @@ teach = {
 
 
   accept = [
-    { kind = "any" accept = false msg = ["你给我这个干啥？", "这东西看上去也没啥特别的，你自个留着吧。", "可惜不知道是谁做的，有空可得给我引见引见。", "想不到你一个大老爷们手艺也不错。难得，难得。", "帮里有你这样的人真不错，以后就靠你多照顾了。", "又给老叫花解搀来了？多谢，多谢。", "老叫花没啥值钱的，就传你一套拳法作为报答吧。", "什么时候空了也叫你那位来，我也教他点东西。", "{npc}嗅了嗅，皱眉道：这东西你还是自个留着吧。", "{npc}嗅了嗅道：味道不错，可还是稍微欠那么点儿火候。", "{npc}嗅了嗅{name}递来的，尝了几口，直咂舌头，连声称赞。", "{npc}沉思良久，又道：想不到除了黄丫头，居然还有人能做出如此美味。", "stuff", "sigh"] }
+    { kind = "hongqigong" }
   ]
   prepared = {
     strike = "xianglong-zhang"
@@ -55787,12 +55857,15 @@ chats = [
     { key = "万毒窟" value = "只有我的弟子才能进入万毒窟。" },
     { key = "上篇" value = "毒经上篇你去问炼毒室的道人要吧。" },
     { key = "下篇" value = {
-      # LPC ask_jing：家族 -> shen>-30000 -> combat_exp<150000 -> wudu-qishu>149。
-      # 持有者状态机（谁拿着毒经下篇）属 §5 GAP；dujing3 物品新建于 wudu.ucl。
+      # LPC ask_jing（hetieshou.c:664-714）：家族 -> shen>-30000 -> combat_exp<150000
+      # -> wudu-qishu>149 -> environment 持有者遍历（毒经下篇 /clone/lonely/book/dujing3）。
       kind = "give_item"
       item = "wudu:dujing3"
       match = "dujing3"
       unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "毒经下篇"
       family = "五毒教"
       max_shen = -30000
       min_combat_exp = 150000
@@ -55803,6 +55876,10 @@ chats = [
       max_shen_deny = "你这人心肠那么好，又去学毒做甚？"
       min_exp_deny = "你现在经验太浅，不用忙着去阅读毒经。"
       max_skill_deny = "你对本门的毒技已经通晓得比较透彻了，还是自己多研究吧。"
+      owner_self_deny = "不就是你拿着么？怎么反倒问我来了？"
+      owner_lost_deny = "…嗯…毒经下篇现在不在我手里。"
+      owner_sect_deny = "毒经现在是你同门{name}在看，去找他吧。"
+      owner_outsider_deny = "我教的毒经现落在{name}的手中，你去把它夺回来吧！"
       already = "不就是你拿着么？怎么反倒问我来了？"
       success = "你拿去看吧，若有不解之处可以来问我。"
       vision_name = "何铁手"
@@ -55824,22 +55901,34 @@ chats = [
       improve_skills = ["martial-cognize"]
     } },
     { key = "含沙射影" value = {
-      # LPC ask_she：is_good -> 家族 -> master_id -> shen>-10000 -> hansha-sheying<50。
-      # 持有者状态机 + wield/whisper 属 §5 GAP。
+      # LPC ask_she（hetieshou.c:362-426）：is_good -> 家族 -> shen>-10000
+      # -> hansha-sheying<50 -> environment 持有者遍历。**没有 master_id 门**。
+      # 发放后 LPC 追加 `command("whisper <id> 这含沙射影里的毒针用完了，
+      # 可以拿(show)回来让我给你装。")` → whisper。
       kind = "give_item"
       item = "clone_lib:sheying"
       match = "hansha sheying"
       unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "含沙射影"
       family = "五毒教"
       max_shen = -10000
       min_skill_levels = {
         hansha_sheying = 50
       }
+      good_family_deny = "{CYN}{npc}{CYN}冷哼一声，对{name}{CYN}道：“你身为我五毒教弟子，反而学起假仁假义来了，居然还有脸问我要含沙射影？”{nl}{NOR}"
+      good_other_deny = "{CYN}{npc}{CYN}冷笑一声，对{name}{CYN}说道：“你是什么人？居然敢在我面前打听这个！”{nl}{NOR}"
       family_deny = "你不是我们五毒教的，打听它干什么？"
       max_shen_deny = "你这样心慈手软，这含沙射影你不用也罢。"
       min_skill_deny = "你这门暗器手法太差，用不好还会伤及自身。"
+      owner_self_deny = "嗯？含沙射影现在不是你拿着在用吗？"
+      owner_lost_deny = "含沙射影现在不在我这里。"
+      owner_sect_deny = "含沙射影现在暂时是你同门{name}在用，你要用就去找他吧。"
+      owner_outsider_deny = "我的含沙射影现在落在{name}手中，你去把它抢回来吧！"
       already = "嗯？含沙射影现在不是你拿着在用吗？"
       success = "你拿去吧，叫他们尝尝我们五毒教的厉害！"
+      whisper = "这含沙射影里的毒针用完了，可以拿(show)回来让我给你装。"
       vision_name = "何铁手"
     } },
     { key = "搏虎诀" value = {
@@ -55881,10 +55970,14 @@ chats = [
     { key = "毒经" value = "你是要毒经上篇、中篇还是下篇？" },
     { key = "毒经上篇" value = "毒经上篇你去问炼毒室的道人要吧。" },
     { key = "毒经下篇" value = {
+      # 与「下篇」同指 LPC ask_jing（hetieshou.c:664-714），配置逐字复制。
       kind = "give_item"
       item = "wudu:dujing3"
       match = "dujing3"
       unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "毒经下篇"
       family = "五毒教"
       max_shen = -30000
       min_combat_exp = 150000
@@ -55895,6 +55988,10 @@ chats = [
       max_shen_deny = "你这人心肠那么好，又去学毒做甚？"
       min_exp_deny = "你现在经验太浅，不用忙着去阅读毒经。"
       max_skill_deny = "你对本门的毒技已经通晓得比较透彻了，还是自己多研究吧。"
+      owner_self_deny = "不就是你拿着么？怎么反倒问我来了？"
+      owner_lost_deny = "…嗯…毒经下篇现在不在我手里。"
+      owner_sect_deny = "毒经现在是你同门{name}在看，去找他吧。"
+      owner_outsider_deny = "我教的毒经现落在{name}的手中，你去把它夺回来吧！"
       already = "不就是你拿着么？怎么反倒问我来了？"
       success = "你拿去看吧，若有不解之处可以来问我。"
       vision_name = "何铁手"
@@ -55922,45 +56019,68 @@ chats = [
     { key = "绝招" value = "你要问什么绝招？" },
     { key = "腾蛇诀" value = "这一招你去找齐长老学吧。" },
     { key = "软红蛛索" value = {
-      # LPC ask_suo：is_good -> 家族 -> master_id -> shen>-35000 -> ruanhong-zhusuo<150。
-      # 持有者状态机属 §5 GAP。
+      # LPC ask_suo（hetieshou.c:289-360）：is_good -> 家族 -> master_id
+      # -> shen>-35000 -> ruanhong-zhusuo<150 -> environment 持有者遍历。
+      # 发放后 LPC 自己 `new("clone/weapon/changbian"); move; wield()`
+      # （兵器交出去了要换长鞭）→ replenish_item。
       kind = "give_item"
       item = "clone_lib:zhusuo"
       match = "ruanhong zhusuo"
       unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "软红蛛索"
       family = "五毒教"
       master_id = true
       max_shen = -35000
       min_skill_levels = {
         ruanhong_zhusuo = 150
       }
+      good_family_deny = "{CYN}{npc}{CYN}冷哼一声，对{name}{CYN}道：“你身为我五毒教弟子，反而学起假仁假义来了，居然还有脸问我要软红蛛索？”{nl}{NOR}"
+      good_other_deny = "{CYN}{npc}{CYN}冷笑一声，对{name}{CYN}说道：“你是什么人？居然敢在我面前打听这个！”{nl}{NOR}"
       family_deny = "你不是我们五毒教的，打听它干什么？"
       master_deny = "只有我的弟子才能用软红蛛索，你拿去用只会替我丢脸。"
       max_shen_deny = "你这样心慈手软，这蛛索你不用也罢。"
       min_skill_deny = "你连软红蛛索都没学好，就算用蛛索也是白搭。"
+      owner_self_deny = "嗯？软红蛛索现在不是你拿着在用吗？"
+      owner_lost_deny = "你来晚了一步，我已经把软红蛛索借给你同门师兄弟用去了。"
+      owner_sect_deny = "软红蛛索现在暂时是你同门师兄弟{name}在用，你要用就去找他吧。"
+      owner_outsider_deny = "本门的软红蛛索现在落在{name}手中，你去把它抢回来吧！"
       already = "嗯？软红蛛索现在不是你拿着在用吗？"
       success = "这根软红蛛索你就拿去，让那些正派人士尝尝咱五毒教的厉害！"
+      replenish_item = "clone_lib:changbian"
       vision_name = "何铁手"
     } },
     { key = "金蜈钩" value = {
-      # LPC ask_gou：is_good -> 家族 -> master_id -> shen>-35000 -> jinwu-goufa<120。
-      # 持有者状态机 + wield changbian 属 §5 GAP。
+      # LPC ask_gou（hetieshou.c:216-287）：is_good -> 家族 -> master_id
+      # -> shen>-35000 -> jinwu-goufa<120 -> environment 持有者遍历。
+      # 发放后 LPC 自己 `new("clone/weapon/changbian"); move; wield()`。
       kind = "give_item"
       item = "clone_lib:jinwugou"
       match = "jinwu gou"
       unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "金蜈钩"
       family = "五毒教"
       master_id = true
       max_shen = -35000
       min_skill_levels = {
         jinwu_goufa = 120
       }
+      good_family_deny = "{CYN}{npc}{CYN}冷哼一声，对{name}{CYN}道：“你身为我五毒教弟子，反而学起假仁假义来了，居然还有脸问我要金钩？”{nl}{NOR}"
+      good_other_deny = "{CYN}{npc}{CYN}冷笑一声，对{name}{CYN}说道：“你是什么人？居然敢在我面前打听这个！”{nl}{NOR}"
       family_deny = "你不是我们五毒教的，打听它干什么？"
       master_deny = "只有我的弟子才能用金蜈钩，你拿去用只会替我丢脸。"
       max_shen_deny = "你这样心慈手软，这金钩你不用也罢。"
       min_skill_deny = "你连金蜈钩法都没学好，就算用金钩也是白搭。"
+      owner_self_deny = "嗯？金蜈钩现在不是你拿着在用吗？"
+      owner_lost_deny = "你来晚了一步，我已经把金蜈钩借给你同门师兄弟用去了。"
+      owner_sect_deny = "金蜈钩现在暂时是你同门师兄弟{name}在用，你要用就去找他吧。"
+      owner_outsider_deny = "本门的金蜈钩现在落在{name}手中，你去把它抢回来吧！"
       already = "嗯？金蜈钩现在不是你拿着在用吗？"
       success = "这柄金蜈钩你就拿去，让那些正派人士尝尝咱五毒教的厉害！"
+      replenish_item = "clone_lib:changbian"
       vision_name = "何铁手"
     } },
     { key = "金钩夺魄" value = {
@@ -56035,10 +56155,17 @@ chats = [
   ]
 
 
+  # LPC hetieshou.c:135-166 create() 的三段兵器链（逐字）：
+  #   zhusuo 无人持有 → 自己拿并 wield；
+  #   否则 jinwugou 无人持有 → 自己拿并 wield；
+  #   否则 new("/clone/weapon/changbian") → 自己拿并 wield。
+  # 三层用嵌套 fallback 表达（`SpawnController.put_one/2` 支持 map 形式 fallback）；
+  # 含沙射影是独立的护具槽（`ob2->wear()`），与兵器链互不影响。
   carry = [
+    { id = items.zhusuo.id singleton = true fallback = { id = items.jinwugou.id singleton = true fallback = items.changbian.id } },
+    { id = items.sheying.id singleton = true },
     { id = items.moon_dress.id }
   ]
-
   # LPC hetieshou.c attempt_apprentice：wudu.h permit_recruit 四门 -> shen>-1000
   # -> shen>-50000 -> combat_exp<350000 -> wudu-xinfa>=120 -> wudu-qishu>=120；
   # 成功 title「五毒教长老」（LPC ob->set，GAP #981）。

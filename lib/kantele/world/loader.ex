@@ -906,12 +906,7 @@ defmodule Kantele.World.Loader do
         resolved = %{
           id: deref_item_ref(ref, zone, zones),
           singleton: Map.get(entry, :singleton) in [true, "true"],
-          fallback:
-            case Map.get(entry, :fallback) do
-              nil -> nil
-              fb when is_binary(fb) -> deref_item_ref(fb, zone, zones)
-              _ -> nil
-            end
+          fallback: resolve_carry_fallback(Map.get(entry, :fallback), zone, zones)
         }
 
         case Map.fetch(entry, :chance) do
@@ -923,6 +918,29 @@ defmodule Kantele.World.Loader do
         id
     end)
   end
+
+  # `carry` 的 fallback 可以逐级嵌套，用来表达 LPC 的多级兵器链
+  # （`hetieshou.c:135-166`：软红蛛索 → 金蜈钩 → 长鞭）。每层都是同一个
+  # `{ id, singleton, fallback }` 形态，递归解引用。
+  defp resolve_carry_fallback(nil, _zone, _zones), do: nil
+
+  defp resolve_carry_fallback(fb, zone, zones) when is_binary(fb),
+    do: deref_item_ref(fb, zone, zones)
+
+  defp resolve_carry_fallback(%{id: ref} = entry, zone, zones) when is_binary(ref) do
+    resolved = %{
+      id: deref_item_ref(ref, zone, zones),
+      singleton: Map.get(entry, :singleton) in [true, "true"],
+      fallback: resolve_carry_fallback(Map.get(entry, :fallback), zone, zones)
+    }
+
+    case Map.fetch(entry, :chance) do
+      {:ok, chance} -> Map.put(resolved, :chance, chance)
+      :error -> resolved
+    end
+  end
+
+  defp resolve_carry_fallback(_other, _zone, _zones), do: nil
 
   defp resolve_goods(goods, _zone, _zones), do: goods
 
@@ -3060,6 +3078,8 @@ defmodule Kantele.World.Loader do
       no_fire: Map.get(meta, :no_fire),
       no_light: Map.get(meta, :no_light),
       is_corpse: to_bool(Map.get(meta, :is_corpse)),
+      # #978 含沙射影毒针初值（LPC `set("zhen", 10)`）；其余物品为 nil。
+      zhen: to_int(Map.get(meta, :zhen)),
       contents: []
     }
 

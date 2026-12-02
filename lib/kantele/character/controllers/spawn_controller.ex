@@ -152,11 +152,31 @@ defmodule Kantele.Character.SpawnController do
     end
   end
 
-  defp put_one(%{singleton: true, id: item_id, fallback: fallback} = entry, conn) do
+  # 注意：`fallback` 在 UCL 里是**可选**键（`{ id = ..., singleton = true }` 表示
+  # 「已被别人拿走就不带」）。早期写法把 `fallback` 写在模式匹配里，缺该键的
+  # carry 项会掉到后面的 `%{id: item_id}` 分支，变成**无条件发放** ——
+  # 单件登记形同失效（每具 NPC 各拿一份）。这里改用 `Map.get/2` 取，
+  # 缺键按 LPC else 分支「不带该件」处理。
+  defp put_one(%{singleton: true, id: item_id} = entry, conn) do
+    # UCL 的 `carry` 项只写 `{ id, singleton, fallback }`，没有 `npc_id`/`npc_name`；
+    # 而 `claim_singleton/2` 要用它们写 owner 快照（`give_item` 的
+    # `claim_singleton/3` 靠 `owner.id == data_npc_id` 判断「单件是否在本 NPC 身上」）。
+    # 缺了这两个键，owner 会是 `%{kind: :npc, id: nil}`，NPC 自己拿着单件也匹配不上，
+    # 玩家 `ask` 时会误落到「现在不在我手里」。这里从当前角色补齐。
+    entry =
+      entry
+      |> Map.put_new(:npc_id, Map.get(conn.character, :id))
+      |> Map.put_new(:npc_name, Map.get(conn.character, :name))
+
     case claim_singleton(entry) do
       :fallback ->
-        case fallback do
+        # `fallback` 可以是 item_id 字符串（单层），也可以是嵌套的 carry 项
+        # （map），用来表达 LPC 的多级链，如 hetieshou.c:135-166 的
+        # 软红蛛索 → 金蜈钩 → 长鞭。嵌套项走 `put_one/2` 的其它子句，
+        # 因此自带的 `singleton`/`fallback` 继续生效。
+        case Map.get(entry, :fallback) do
           fb when is_binary(fb) and fb != "" -> put_one(fb, conn)
+          fb when is_map(fb) -> put_one(fb, conn)
           _ -> conn
         end
 

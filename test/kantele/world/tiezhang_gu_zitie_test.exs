@@ -115,7 +115,7 @@ defmodule Kantele.World.TiezhangGuZitieTest do
              "顾炎武说道：看来壮士也是我辈中人，老朽这里有一幅字帖送给你，" <>
                "希望能不忘驱除胡虏，还我河山的志向！\n"
 
-    assert Enum.at(texts, 3) == "{npc}交给测试玩家一幅字帖。\n"
+    assert Enum.at(texts, 3) == "顾炎武交给测试玩家一幅字帖。\n"
 
     assert output_text(result) == ""
 

@@ -24,6 +24,7 @@ defmodule Kantele.Character.GiveCommand do
   alias Kantele.World.Items
   alias Kantele.World.MirrorDaemon
   alias Kantele.World.NpcActions.Helpers
+  alias Kantele.Character.SpouseSadness
 
   def run(conn, %{"rest" => rest}) do
     rest = String.trim(rest || "")
@@ -144,6 +145,12 @@ defmodule Kantele.Character.GiveCommand do
             item_name: item.name,
             from_id: conn.character.id,
             from_name: conn.character.name,
+            # #992 洪七公 accept_object：赠予者性氏/帮派/情侣/已学标记
+            from_gender: SpouseSadness.gender(conn.character),
+            from_family_name: Helpers.family_name(conn.character),
+            from_couple_id: SpouseSadness.couple_id(conn.character),
+            from_can_learn_hong_xiaoyaoyou:
+              Map.get(conn.character.meta.marks || %{}, "can_learn/hong/xiaoyaoyou", 0),
             # GAP #979 何铁手 accept_object 分支：玩家是否为教主嫡传。
             from_master_id: get_in(conn.character.meta.family || %{}, [:master_id]),
             bag_extra: Forging.bag_extra(conn.character),
