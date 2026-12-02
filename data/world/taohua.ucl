@@ -184,8 +184,12 @@ behavior_config = {
 
   room_characters "dating" {
     room_id = rooms.dating.id
-    characters = [ { id = characters.huangyaoshi.id },
-      { id = characters.taohua_huang.id } ]
+    # LPC d/taohua/dating.c 只放置一个 /kungfu/class/taohua/huang。
+    # 转换器此前同时生成 huangyaoshi（本区）与 taohua_huang（clone_lib）两份，
+    # 导致大厅里出现两个黄药师、问询/授艺被拆散。统一保留 clone_lib 的
+    # taohua_huang（含 teach/18 条 grant/离岛/apply/chat 完整数据），
+    # 本区 huangyaoshi 块已删除。
+    characters = [ { id = characters.taohua_huang.id } ]
   }
 
 
@@ -577,6 +581,14 @@ item_desc = {
   x = 0
   y = 5
   z = 0
+  # LPC d/taohua/tao0.c valid_leave：桃花岛弟子或奇门五行 >= 150 一步出阵；
+  # 否则每步吃 15 气伤并累计 north/south 计数，满 30 步从 tao_in/tao_out 出阵。
+  # 完整分支由 Kantele.World.Trap.TaohuaMaze 复刻（转换器把 valid_leave 整段丢了）。
+  valid_leave = [
+    {
+      condition = "taohua_maze(me, dir)"
+    }
+  ]
     }
 
   room_exits "tao0" {
@@ -1445,96 +1457,6 @@ item_desc = {
         unit = "根"
         material = "bamboo"
       }
-    }
-
-    characters "huangyaoshi" {
-      name = "黄药师"
-      aliases = ["huang yaoshi", "huang", "yaoshi"]
-      description = "他就是桃花岛主。行事好恶全由己心，因此被人称作「东邪」。"
-      gender = "男性"
-      age = 42
-      # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
-
-      combat = {
-        attitude = "peaceful"
-        str = 40
-        int = 40
-        con = 40
-        dex = 40
-        max_qi = 7000
-        max_jing = 5000
-        neili = 7000
-        max_neili = 7000
-        combat_exp = 4000000
-        jiali = 200
-        skills = {
-          force = 340
-          bibo_shengong = 340
-          luoying_xinfa = 320
-          hand = 320
-          finger = 340
-          canglang_zhi = 320
-          tanzhi_shentong = 340
-          unarmed = 320
-          strike = 320
-          pikong_zhang = 320
-          luoying_shenzhang = 320
-          xuanfeng_tui = 320
-          dodge = 320
-          anying_fuxiang = 320
-          parry = 320
-          sword = 320
-          throwing = 340
-          luoying_shenjian = 320
-          yuxiao_jian = 320
-          lanhua_shou = 320
-          qimen_wuxing = 350
-          count = 350
-          jingluo_xue = 350
-          mathematics = 350
-          literate = 350
-          chuixiao_jifa = 400
-          bihai_chaosheng = 400
-          taohua_yuan = 400
-          drawing = 350
-          chess = 350
-          calligraphy = 350
-          medical = 350
-          taohua_yaoli = 350
-          martial_cognize = 320
-        }
-        map_skill = {
-          force = "bibo-shengong"
-        }
-      }
-
-      meta = {
-        guarder = {
-          family = "桃花岛"
-          msgs = {}
-        }
-      }
-
-      # LPC kungfu/class/taohua/huang.c：黄药师的问询（纯字符串条目）
-    inquiries = [
-      { key = "碧浪滔天" value = "这招你去让冯默风教你吧。" },
-      { key = "披星戴月" value = "这招你去让陆乘风教你吧。" },
-      { key = "狂风绝技" value = "这招你去让陆乘风教你吧。" },
-      { key = "随波逐流" value = "这招你去让曲灵风教你吧。" },
-      { key = "黄蓉" value = "你敢直称我女儿的闺名？" },
-      { key = "九阴真经" value = "如果你能帮我取得真经，我一定重重谢你。" },
-      { key = "九阴神功" value = "九阴神功恢弘正大，乃盖世奇功！" },
-      { key = "兰花手" value = "兰花拂穴手…唉…可惜我几个弟子都算不得成才！" },
-      { key = "弹指神通" value = "…唉…我一身绝艺竟然无人可以继承？" },
-      { key = "玉萧剑法" value = "不是性情中人，如何能够领会这剑法？" },
-      { key = "碧波神功" value = "…唉…我桃花岛的内功何等厉害，可惜…" },
-      { key = "九花玉露丸" value = "这个东西难制得紧，你好好学学桃花药理，以后自己制吧。" },
-      { key = "无常丹" value = "…嗯…等你学通了桃花药理的奥妙，自己慢慢制吧。" }
-    ]
-  prepared = {
-    finger = "tanzhi-shentong"
-  }
-
     }
 
     characters "dushe" {

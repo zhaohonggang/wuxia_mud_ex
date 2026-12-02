@@ -43,6 +43,7 @@ defmodule Kantele.World.Trap do
 
   alias Kantele.World.Trap.Wuxing
   alias Kantele.World.Trap.ShaolinGate
+  alias Kantele.World.Trap.TaohuaMaze
 
   @doc """
   房间 + 移动者 + 方向 -> `{:allow, effects}` | `{:block, msg, effects}`
@@ -87,6 +88,7 @@ defmodule Kantele.World.Trap do
           String.contains?(c, "check_dirs(") -> :bagua
           String.contains?(c, "->refuse(") -> :arena
           String.contains?(c, "shaolin_gate(") -> :shaolin_gate
+          String.contains?(c, "taohua_maze(") -> :taohua_maze
           true -> nil
         end
 
@@ -113,7 +115,38 @@ defmodule Kantele.World.Trap do
   # 由 UCL condition = "shaolin_gate(me, dir)" 触发（数据侧标记，不靠房间 id 硬编码）。
   defp run(:shaolin_gate, room, mover, dir), do: ShaolinGate.evaluate(mover, dir, room)
 
+  # 桃花迷阵（d/taohua/tao0.c valid_leave）：非桃花岛且奇门五行 < 150 的玩家
+  # 每步吃气伤，north/south 累计计数，满 30 步出阵。
+  # 门派名与奇门五行等级都从完整角色的 meta 读（房间进程已持有 mover）。
+  defp run(:taohua_maze, _room, mover, dir) do
+    TaohuaMaze.evaluate(
+      temp_of(mover),
+      dir,
+      family_name_of(mover),
+      skill_level_of(mover, "qimen-wuxing")
+    )
+  end
+
   defp temp_of(mover), do: Map.get(Map.get(mover, :meta) || %{}, :temp) || %{}
+
+  # LPC `me->query("family/family_name")`：ex 落 meta.family.name。
+  defp family_name_of(mover) do
+    case Map.get(Map.get(mover, :meta) || %{}, :family) do
+      family when is_map(family) -> Map.get(family, :name)
+      family when is_binary(family) -> family
+      _ -> nil
+    end
+  end
+
+  # LPC `me->query_skill(skill, 1)`：ex 落 meta.stats.skills（键为横线形）。
+  defp skill_level_of(mover, skill) do
+    skills = Map.get(Map.get(Map.get(mover, :meta) || %{}, :stats) || %{}, :skills) || %{}
+
+    case Map.get(skills, skill) do
+      n when is_integer(n) -> n
+      _ -> 0
+    end
+  end
 
   # wiz_level 存在 character.attributes 上，不在 meta 里 —— 所以这里必须收
   # 完整的角色。模块是 `Kantele.Admin.Access`，函数名 `wizardp/1`（LPC 的

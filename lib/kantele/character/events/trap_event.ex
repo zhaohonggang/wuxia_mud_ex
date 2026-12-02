@@ -236,6 +236,22 @@ defmodule Kantele.Character.TrapEvent do
     {conn, texts ++ [text]}
   end
 
+  # LPC `message_vision(...)` 的房间广播（桃花迷阵花瓣袭人）。
+  # `$N` 由 `broadcast_vision/4` 换成 `{npc}`，VisionView 按接收者渲染
+  # （行动者看到「你」，旁观者看到姓名）。
+  defp apply_effect(conn, {:vision, template}, texts) when is_binary(template) do
+    room_id = Map.get(current(conn), :room_id)
+
+    conn =
+      if is_binary(room_id) do
+        Kantele.World.RoomActions.Helpers.broadcast_vision(conn, room_id, template)
+      else
+        conn
+      end
+
+    {conn, texts}
+  end
+
   defp apply_effect(conn, effect, texts) do
     Logger.warning("未知的陷阱副作用：#{inspect(effect)}")
     {conn, texts}

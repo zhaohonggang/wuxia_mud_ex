@@ -43,6 +43,10 @@ defmodule Kantele.World.InquiryHandlers do
     "ask_bijian" => Kantele.World.InquiryHandlers.AskBijian,
     # #855 李明霞「上山/back」带人传送 + 回程定时器。
     "emei_li_back" => Kantele.World.InquiryHandlers.EmeiLiBack,
+    # UG-05 #911 桃花岛冯默风 ask_learn/ask_me 带人过桃花阵（含 can_learn/huang/count 门）。
+    "taohua_guide" => Kantele.World.InquiryHandlers.TaohuaGuide,
+    # UG-05 #911 黄药师 ask_leave 离岛（桃花岛弟子拒绝 / 其余玩家送海边）。
+    "taohua_leave" => Kantele.World.InquiryHandlers.TaohuaLeave,
     "born_family_reply" => Kantele.World.InquiryHandlers.BornFamilyReply,
     "wudang_jiuyang" => Kantele.World.InquiryHandlers.WudangJiuyang,
     "luohan_zhen" => Kantele.World.InquiryHandlers.LuohanZhen,
