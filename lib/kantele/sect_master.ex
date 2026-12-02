@@ -1109,6 +1109,58 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
              "你体质孱弱，为人又不机灵，我收下你有什么用？"
            )}
 
+        # #997 通用 min_str 门：str < min_str → 拒（字段缺省 nil → 跳过，老配置零影响）
+        is_integer(Map.get(config, :min_str)) and
+            student_attr(student, :str) < Map.get(config, :min_str) ->
+          {:error,
+           deny_text(
+             config,
+             :str_deny,
+             "你先天臂力不足，无法修炼本门武功。\n"
+           )}
+
+        # #997 通用 min_int 门：int < min_int → 拒
+        is_integer(Map.get(config, :min_int)) and
+            student_attr(student, :int) < Map.get(config, :min_int) ->
+          {:error,
+           deny_text(
+             config,
+             :int_deny,
+             "大侠悟性仍有不足，先回去多读点书吧。\n"
+           )}
+
+        # #997 通用 min_con 门：con < min_con → 拒
+        is_integer(Map.get(config, :min_con)) and
+            student_attr(student, :con) < Map.get(config, :min_con) ->
+          {:error,
+           deny_text(
+             config,
+             :con_deny,
+             "大侠体质孱弱，难以承受本门武功。\n"
+           )}
+
+        # #997 通用 min_dex 门：dex < min_dex → 拒
+        is_integer(Map.get(config, :min_dex)) and
+            student_attr(student, :dex) < Map.get(config, :min_dex) ->
+          {:error,
+           deny_text(
+             config,
+             :dex_deny,
+             "大侠身法太差，还需多加练习。\n"
+           )}
+
+        # #997 通用 min_any_attribute 门（OR 门：四项均低于阈值才拒）
+        is_integer(Map.get(config, :min_any_attribute)) and
+            Enum.all?([:str, :int, :con, :dex], fn attr ->
+              student_attr(student, attr) < Map.get(config, :min_any_attribute)
+            end) ->
+          {:error,
+           deny_text(
+             config,
+             :any_attribute_deny,
+             "我说你这人体格也不行，脑筋也不灵光，还能和我学什么？\n"
+           )}
+
         # #903 桃花岛 huang.c:205-216：int<25 与 |shen|>10000 均为带 return 的硬门，
         # 位于 permit_recruit 之后、经验/指派分支之前。
         gate_order == "lpc_taohua" and
@@ -3604,8 +3656,27 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
       failing_skill = first_failing_recruit_skill(student, min_skills, skill_order) ->
         {:error, min_skills_deny(config, failing_skill)}
 
-      failing = gaibang_attribute_gate(student, config) ->
-        {:error, failing}
+      # #997 通用 min_str 门（内联替代原 gaibang_attribute_gate 的 min_str 分支）
+      is_integer(Map.get(config, :min_str)) and
+          student_attr(student, :str) < Map.get(config, :min_str) ->
+        {:error,
+         deny_text(
+           config,
+           :str_deny,
+           "我的武艺以刚猛为主，你膂力不行，还是算了吧。\n"
+         )}
+
+      # #997 通用 min_any_attribute 门（内联替代原 gaibang_attribute_gate 的 OR 门分支）
+      is_integer(Map.get(config, :min_any_attribute)) and
+          Enum.all?([:str, :int, :con, :dex], fn attr ->
+            student_attr(student, attr) < Map.get(config, :min_any_attribute)
+          end) ->
+        {:error,
+         deny_text(
+           config,
+           :any_attribute_deny,
+           "我说你这人体格也不行，脑筋也不灵光，还能和我学什么？\n"
+         )}
 
       not is_nil(Map.get(config, :min_max_neili)) and
           (student_max_neili(student) || 0) < Map.get(config, :min_max_neili) ->
@@ -3651,30 +3722,6 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
     case Map.get(env, :beggarlvl) || Map.get(env, "beggarlvl") do
       lvl when is_integer(lvl) -> lvl
       _ -> 0
-    end
-  end
-
-  # 两类属性门（互斥，同一 NPC 只配其一）：
-  #   min_str         — 马大元 query_str() < 26（硬拒）
-  #   min_any_attribute — 洪七公 str<40 && int<40 && con<40 && dex<40 才拒（OR 门）
-  defp gaibang_attribute_gate(student, config) do
-    cond do
-      is_integer(Map.get(config, :min_str)) and
-          student_attr(student, :str) < Map.get(config, :min_str) ->
-        deny_text(config, :str_deny, "我的武艺以刚猛为主，你膂力不行，还是算了吧。")
-
-      is_integer(Map.get(config, :min_any_attribute)) and
-          Enum.all?([:str, :int, :con, :dex], fn attr ->
-            student_attr(student, attr) < Map.get(config, :min_any_attribute)
-          end) ->
-        deny_text(
-          config,
-          :any_attribute_deny,
-          "我说你这人体格也不行，脑筋也不灵光，还能和我学什么？"
-        )
-
-      true ->
-        nil
     end
   end
 
