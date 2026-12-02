@@ -9,7 +9,9 @@
 `PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH`；`MIX_HOME=/c/Users/honggang/tools/mix-1.13`；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`；`MIX_ENV=test`；`ERL_CRASH_DUMP_BYTES=0`。
 
 ## 当前待办
-- 提交并推送已完成工作（需用户明确授权 + `character_metadata_backup.sql`）：#992 洪七公 accept_object、#977/#978 五毒教 do_show、#1441 engage_rule、#1442 render_emote/item_resolve、#1297 字符转让。
+- #992 洪七公 accept_object、#977/#978 五毒教 do_show、#1441 engage_rule、#1442 render_emote/item_resolve、#1297 字符转让：已完成，待 commit/push（需用户明确授权 + `character_metadata_backup.sql`）。
+- UG-05 #908：已 commit `f78d5979` 并 push `kalevala`，登记为 `docs/待全量回归清单.zh-CN.md` 第 158 批 `✅ 已实现 · ⏳ 待全量回归授权`。
+- 下一：UG-05 #909（huang no_teach 三条件解锁，需 compound skill gate 支持 `bibo_shengong`/`tanzhi_shentong`/`count`）。
 
 ## 已完成（不动）
 - #992 洪七公 accept_object 食物/情侣链（LPC hong.c:940-1050，12 门逐条对应，零简化）：新建 `lib/kantele/world/hongqigong_accept.ex`；`give_event.ex` rule_hit/dispatch + `result_character_object/2`（instance_id/can_learn_set/improve_skill_batch/message）+ `hongqigong_spouse_grant/2`；`give_command.ex` room/give 新增 from_* 字段；`events.ex` 注册 `hongqigong/spouse_grant`；`room.ex` GiveRequestEvent 透传 from_*；`clone_lib.ucl` gaibang_hong accept=`{kind="hongqigong"}`，8 食物项补 food_supply/level/by。`mix compile` 通过，`validate_ucl.py` 通过。
