@@ -1329,6 +1329,16 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
              "你连本门最基本的内功都没修好，怎么学习上乘武学。\n"
            )}
 
+        # 日月神教 sang.c:120-121 `tianhuan-shenjue < 50 && riyue-xinfa < 50` → 任一≥50 即过（OR 门）。
+        # 桑三娘无 int/attr/extra 门，独立 gate_order 避免与 lpc_ren（150 档）串扰。
+        gate_order == "lpc_riyue_sang" and any_min_skills_failing?(student, any_min_skills) ->
+          {:error,
+           deny_text(
+             config,
+             :any_min_skills_deny,
+             "你怎么连本门最基本的内功都没学好？\n"
+           )}
+
         gate_order != "lpc_wuyazi" and not is_nil(failing_recruit_skill) ->
           {:error, min_skills_deny(config, failing_recruit_skill)}
 

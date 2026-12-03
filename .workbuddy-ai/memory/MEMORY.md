@@ -34,6 +34,9 @@
 - `inquiry_sect_masters_test.exs`、`honghua_teaching_test.exs`：32 位 BEAM eheap_alloc 中止，环境债，单跑必过。
 
 ## 易错项（勿"修正"）
+- Loader `gate_order` 有白名单（`lib/kantele/world/loader.ex:~2238`）：新增值必须加入，否则静默回落 `permit_first`（桑三娘 `lpc_riyue_sang` 曾踩坑）。
+- 阴面门派 apprentice 必须 `no_min_shen=true`，否则缺省 `min_shen=0` 拒绝所有负侠义玩家（桑三娘原缺此字段）。
+- LPC `&&` 拒绝条件（两技能都低才拒）= OR 准入门，应映射 UCL `any_min_skills`（任一≥阈值即过），不要用 `min_skills`（AND）。
 - UCL 字符串换行是字面量 `\n`；Loader 不反转义；#1045 新文案用 `{nl}`，由 `give_item.ex:render_say_text/2`、`npc_reply.ex:reply/1` 还原。
 - UCL Elias key 不允许数字：`min_skill_levels_2` 报错，用 `_secondary` 后缀。
 - Loader 对 UCL map 可能产出 atom/string 混合键，门控代码 `Map.get/2` 双形态兼容。

@@ -2246,6 +2246,7 @@ defmodule Kantele.World.Loader do
                "lpc_taohua",
                "lpc_wudang",
                "lpc_ren",
+               "lpc_riyue_sang",
                "lpc_wudu",
                "lpc_gaibang",
                "lpc_gumu_yang",

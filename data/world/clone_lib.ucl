@@ -20125,6 +20125,31 @@ teach = {
     accept_msg = "嗯…也好。你以后就跟着我吧。"
   }
 
+  # LPC quan.c set_skill 全量教学：拜入丐帮后 F_MASTER 允许 learn 本 NPC 已会技能。
+  teach = {
+    family = "丐帮"
+    teach_skills = {
+      force = { max = 160 gongxian = 0 }
+      jiaohua_neigong = { max = 160 gongxian = 0 }
+      dodge = { max = 160 gongxian = 0 }
+      feiyan_zoubi = { max = 160 gongxian = 0 }
+      staff = { max = 120 gongxian = 0 }
+      jiaohua_bangfa = { max = 120 gongxian = 0 }
+      blade = { max = 160 gongxian = 0 }
+      liuhe_dao = { max = 160 gongxian = 0 }
+      unarmed = { max = 140 gongxian = 0 }
+      changquan = { max = 120 gongxian = 0 }
+      jueming_tui = { max = 140 gongxian = 0 }
+      strike = { max = 140 gongxian = 0 }
+      tongchui_zhang = { max = 140 gongxian = 0 }
+      parry = { max = 160 gongxian = 0 }
+      begging = { max = 180 gongxian = 0 }
+      checking = { max = 180 gongxian = 0 }
+      literate = { max = 200 gongxian = 0 }
+      martial_cognize = { max = 160 gongxian = 0 }
+    }
+  }
+
   # #986 LPC quan.c:64-71 coagents 马大元/吴长风/奚长老 @ /d/city/ma_zhengting。
   coagents = [
     { id = "ma dayuan" startroom = "city:ma_zhengting" },
@@ -41496,14 +41521,21 @@ chats = [
     }
   }
 
+  # LPC riyue/sang.c:120-121 `tianhuan-shenjue < 50 && riyue-xinfa < 50` → 任一≥50 即过（OR 门）。
+  # 专用 gate_order 避免与任我行 lpc_ren（150 档、含 attr/int 门）串扰；桑三娘 LPC 仅 permit→max_shen→exp→OR。
   apprentice = {
     family = "日月神教"
+    gate_order = "lpc_riyue_sang"
+    no_min_shen = true
     max_shen = -15000
+    max_shen_deny = "你为人如此正直，干嘛又来我日月神教？"
     min_exp = 100000
-    min_skills = {
+    min_exp_deny = "你现在江湖经验太浅，还应该多走动走动。"
+    any_min_skills = {
       tianhuan_shenjue = 50
       riyue_xinfa = 50
     }
+    any_min_skills_deny = "你怎么连本门最基本的内功都没学好？"
   }
 
   inquiries = {
@@ -60511,51 +60543,51 @@ chats = [
     family = "血刀门"
     teach_skills = {
       force = {
-        max = 60
+        max = 280
         gongxian = 2
       }
       mizong_neigong = {
-        max = 60
+        max = 260
         gongxian = 3
       }
       blade = {
-        max = 60
+        max = 280
         gongxian = 2
       }
       xueshan_dao = {
-        max = 60
+        max = 260
         gongxian = 3
       }
       parry = {
-        max = 60
+        max = 260
         gongxian = 2
       }
       lamaism = {
-        max = 60
+        max = 240
         gongxian = 2
       }
       dodge = {
-        max = 60
+        max = 260
         gongxian = 2
       }
       shenkong_xing = {
-        max = 60
+        max = 260
         gongxian = 3
       }
       hand = {
-        max = 60
+        max = 260
         gongxian = 2
       }
       dashou_yin = {
-        max = 60
+        max = 260
         gongxian = 3
       }
       cuff = {
-        max = 60
+        max = 260
         gongxian = 2
       }
       yujiamu_quan = {
-        max = 60
+        max = 260
         gongxian = 3
       }
     }
@@ -60640,6 +60672,27 @@ chats = [
     permit_recruit = true
     require_class = "bonze"
     accept_msg = "好吧，我就收下你了。"
+  }
+
+  # LPC shanyong.c set_skill 全量教学：受戒拜入血刀门后 F_MASTER 允许 learn 本 NPC 已会技能。
+  teach = {
+    family = "血刀门"
+    teach_skills = {
+      force = { max = 120 gongxian = 0 }
+      mizong_neigong = { max = 120 gongxian = 0 }
+      parry = { max = 120 gongxian = 0 }
+      blade = { max = 120 gongxian = 0 }
+      xueshan_dao = { max = 120 gongxian = 0 }
+      dodge = { max = 120 gongxian = 0 }
+      shenkong_xing = { max = 120 gongxian = 0 }
+      hand = { max = 120 gongxian = 0 }
+      dashou_yin = { max = 120 gongxian = 0 }
+      cuff = { max = 120 gongxian = 0 }
+      yujiamu_quan = { max = 120 gongxian = 0 }
+      lamaism = { max = 140 gongxian = 0 }
+      literate = { max = 140 gongxian = 0 }
+      martial_cognize = { max = 100 gongxian = 0 }
+    }
   }
 
   carry = [
@@ -61129,59 +61182,59 @@ chats = [
     family = "大轮寺"
     teach_skills = {
       force = {
-        max = 60
+        max = 320
         gongxian = 2
       }
       mizong_neigong = {
-        max = 60
+        max = 320
         gongxian = 3
       }
       longxiang_gong = {
-        max = 60
+        max = 320
         gongxian = 3
       }
       unarmed = {
-        max = 60
+        max = 320
         gongxian = 2
       }
       dodge = {
-        max = 60
+        max = 300
         gongxian = 2
       }
       shenkong_xing = {
-        max = 60
+        max = 300
         gongxian = 3
       }
       hammer = {
-        max = 60
+        max = 320
         gongxian = 2
       }
       riyue_lun = {
-        max = 60
+        max = 320
         gongxian = 3
       }
       parry = {
-        max = 60
+        max = 300
         gongxian = 2
       }
       lamaism = {
-        max = 60
+        max = 360
         gongxian = 2
       }
       sword = {
-        max = 60
+        max = 300
         gongxian = 2
       }
       mingwang_jian = {
-        max = 60
+        max = 300
         gongxian = 3
       }
       sanscrit = {
-        max = 60
+        max = 300
         gongxian = 2
       }
       literate = {
-        max = 60
+        max = 300
         gongxian = 2
       }
     }
@@ -61265,6 +61318,27 @@ chats = [
     gender = "男性"
   }
 
+  # LPC gelunbu.c set_skill 全量教学：拜入大轮寺后 F_MASTER 允许 learn 本 NPC 已会技能。
+  teach = {
+    family = "大轮寺"
+    teach_skills = {
+      force = { max = 120 gongxian = 0 }
+      mizong_neigong = { max = 120 gongxian = 0 }
+      dodge = { max = 120 gongxian = 0 }
+      shenkong_xing = { max = 120 gongxian = 0 }
+      hammer = { max = 140 gongxian = 0 }
+      dali_chu = { max = 140 gongxian = 0 }
+      hand = { max = 120 gongxian = 0 }
+      dashou_yin = { max = 120 gongxian = 0 }
+      cuff = { max = 120 gongxian = 0 }
+      yujiamu_quan = { max = 120 gongxian = 0 }
+      parry = { max = 120 gongxian = 0 }
+      lamaism = { max = 100 gongxian = 0 }
+      literate = { max = 80 gongxian = 0 }
+      sanscrit = { max = 200 gongxian = 0 }
+      martial_cognize = { max = 100 gongxian = 0 }
+    }
+  }
 
   carry = [
     { id = items.b_jiasha.id },

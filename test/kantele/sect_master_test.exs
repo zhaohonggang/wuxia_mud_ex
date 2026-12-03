@@ -2136,6 +2136,66 @@ defmodule Kantele.SectMasterDamoGateTest do
     end
   end
 
+  describe "日月神教桑三娘 apprentice OR 门（保真度审计 #1558）" do
+    defp sang_student(overrides \\ %{}) do
+      stats =
+        %{
+          shen: -20000,
+          combat_exp: 200_000,
+          skills: %{"tianhuan-shenjue" => 0, "riyue-xinfa" => 0}
+        }
+        |> Map.merge(overrides)
+
+      %{meta: %{family: %{name: "日月神教"}, env: %{}, stats: stats}}
+    end
+
+    defp sang_gate do
+      %{
+        family: "日月神教",
+        gate_order: "lpc_riyue_sang",
+        no_min_shen: true,
+        max_shen: -15000,
+        min_exp: 100000,
+        any_min_skills: %{"tianhuan-shenjue" => 50, "riyue-xinfa" => 50},
+        any_min_skills_deny: "你怎么连本门最基本的内功都没学好？\n"
+      }
+    end
+
+    test "LPC sang.c:120-121 两门内功均 <50 → OR 门拒绝" do
+      assert {:error, "你怎么连本门最基本的内功都没学好？\n"} =
+               SectMaster.recruit_gate?(nil, sang_student(), sang_gate())
+    end
+
+    test "任一门内功 >=50 即过（天幻神诀达标）" do
+      student = sang_student(%{skills: %{"tianhuan-shenjue" => 50, "riyue-xinfa" => 0}})
+      assert :ok = SectMaster.recruit_gate?(nil, student, sang_gate())
+    end
+
+    test "任一门内功 >=50 即过（日月心法达标）" do
+      student = sang_student(%{skills: %{"tianhuan-shenjue" => 0, "riyue-xinfa" => 50}})
+      assert :ok = SectMaster.recruit_gate?(nil, student, sang_gate())
+    end
+
+    test "负侠义上界与经验门仍先于 OR 门生效" do
+      gate = sang_gate()
+      # shen > max_shen（-15000）→ 拒绝
+      assert {:error, _} =
+               SectMaster.recruit_gate?(
+                 nil,
+                 sang_student(%{shen: -10000, skills: %{"riyue-xinfa" => 100}}),
+                 gate
+               )
+
+      # 经验不足 → 拒绝
+      assert {:error, _} =
+               SectMaster.recruit_gate?(
+                 nil,
+                 sang_student(%{combat_exp: 50_000, skills: %{"riyue-xinfa" => 100}}),
+                 gate
+               )
+    end
+  end
+
   describe "星宿派 grant 有序门控（Task #811）" do
     defp xx_player(overrides \\ %{}) do
       %Stats{
