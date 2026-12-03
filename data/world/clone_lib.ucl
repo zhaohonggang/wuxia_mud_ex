@@ -60633,6 +60633,15 @@ chats = [
   ]
 
 
+  # LPC xuedao/shanyong.c attempt_apprentice：permit_recruit + 只收男性 + 要求 bonze 身份（非 bonze 需先 kneel 受戒）
+  apprentice = {
+    family = "血刀门"
+    gender = "男性"
+    permit_recruit = true
+    require_class = "bonze"
+    accept_msg = "好吧，我就收下你了。"
+  }
+
   carry = [
     { id = items.y_jiasha.id },
     { id = items.gangdao.id }
