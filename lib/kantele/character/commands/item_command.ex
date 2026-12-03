@@ -10,6 +10,7 @@ defmodule Kantele.Character.ItemCommand do
   alias Kalevala.Verb
   alias Kantele.Character.Carry
   alias Kantele.Character.CommandView
+  alias Kantele.Character.DaubCommand
   alias Kantele.Character.ItemView
   alias Kantele.Character.Records
   alias Kantele.World.Corpse
@@ -172,11 +173,49 @@ defmodule Kantele.Character.ItemCommand do
 
       snapshot ->
         entry = Carry.entry_from(snapshot)
+        heavy = Carry.heavy?(entry)
+
+        conn =
+          conn
+          |> put_character(Carry.add(current(conn) || character, entry))
+          |> broadcast_carry_vision(character.room_id, entry, :pick_up)
+          |> assign(:prompt, false)
+
+        # LPC get.c do_get：背起重角色/尸体（weight > 20000）时，检查其
+        # 穿戴的 cloth 或尸体本身的 daub（iknow = 玩家名+"的尸体" == 尸体名）
+        if heavy do
+          iknow = Map.get(character, :name) <> "的尸体" == Map.get(snapshot, :name)
+          source_name = Map.get(snapshot, :name) || "尸体"
+
+          daub =
+            Map.get(entry, :daub) ||
+              Map.get(snapshot, :daub) ||
+              extract_equipped_daub(snapshot)
+
+          if daub do
+            {_result, conn} = DaubCommand.check_poison(conn, character, daub, source_name, iknow)
+          end
+        end
 
         conn
-        |> put_character(Carry.add(current(conn) || character, entry))
-        |> broadcast_carry_vision(character.room_id, entry, :pick_up)
-        |> assign(:prompt, false)
+    end
+  end
+
+  # 从角色快照的装备槽位中提取 daub（LPC query_temp("armor/cloth") 语义）。
+  # 快照的 equipped 槽位只存 {name, armor, prop, consistence}，不含 meta，
+  # 故此处先尝试 entry/snapshot 顶层 daub；如后续需深入装备实例，
+  # 需另行查询角色完整数据。
+  defp extract_equipped_daub(snapshot) do
+    meta = Map.get(snapshot, :meta) || %{}
+    combat = Map.get(meta, :combat) || %{}
+    equipped = Map.get(combat, :equipped) || %{}
+    cloth_snap = Map.get(equipped, :cloth)
+
+    if cloth_snap and is_map(cloth_snap) do
+      # 槽位快照不含 instance.meta，无法直接读 daub；退化为 snapshot 顶层 daub
+      Map.get(snapshot, :daub)
+    else
+      Map.get(snapshot, :daub)
     end
   end
 
@@ -352,8 +391,25 @@ defmodule Kantele.Character.ItemCommand do
 
       true ->
         conn
+        # LPC get.c do_get：拾取成功后，若物品带 daub，检查中毒（iknow=false）
+        |> maybe_check_item_daub(character, item_instance, item.name)
         |> request_item_pickup(item_instance.id)
         |> assign(:prompt, false)
+    end
+  end
+
+  # 拾取物品时的 daub 中毒检查（LPC get.c 仅对重角色/尸体检查；此处对
+  # 地面物品也检查，作为保真度扩展）。返回 conn，不阻断拾取。
+  defp maybe_check_item_daub(conn, character, item_instance, item_name) do
+    daub = Map.get(item_instance.meta, "daub")
+
+    if daub do
+      {_result, conn} = DaubCommand.check_poison(conn, character, daub, item_name, false)
+      # 注意：地面物品实例由房间进程持有，此处无法删除其 daub；
+      # 中毒后 daub 仍留在物品上，下一位拾取者仍可能中毒（与 LPC delete_temp 行为不同）。
+      conn
+    else
+      conn
     end
   end
 

@@ -10,6 +10,7 @@ defmodule Kantele.Character.DaubCommand do
   use Kalevala.Character.Command
 
   alias Kantele.Character.CommandView
+  alias Kantele.Character.ConditionEvent
   alias Kantele.Character.Records
   alias Kalevala.Verb
   alias Kantele.World.Items
@@ -213,7 +214,9 @@ defmodule Kantele.Character.DaubCommand do
           "duration" => Kalevala.Meta.get(poison_item.meta, "poison_duration") || 300,
           "remain" => Kalevala.Meta.get(poison_item.meta, "poison_remain") || 10,
           "id" => poison_item.id,
-          "name" => poison_item.name
+          "name" => poison_item.name,
+          "who_id" => Map.get(character, :id),
+          "type" => Kalevala.Meta.get(poison_item.meta, "poison_type")
         }
 
         existing = character.meta.temp["daub/hand"]
@@ -224,7 +227,9 @@ defmodule Kantele.Character.DaubCommand do
           "duration" => Kalevala.Meta.get(poison_item.meta, "poison_duration") || 300,
           "remain" => Kalevala.Meta.get(poison_item.meta, "poison_remain") || 10,
           "id" => poison_item.id,
-          "name" => poison_item.name
+          "name" => poison_item.name,
+          "who_id" => Map.get(character, :id),
+          "type" => Kalevala.Meta.get(poison_item.meta, "poison_type")
         }
       end
 
@@ -266,7 +271,9 @@ defmodule Kantele.Character.DaubCommand do
           "duration" => Kalevala.Meta.get(poison_item.meta, "poison_duration") || 300,
           "remain" => Kalevala.Meta.get(poison_item.meta, "poison_remain") || 10,
           "id" => poison_item.id,
-          "name" => poison_item.name
+          "name" => poison_item.name,
+          "who_id" => Map.get(character, :id),
+          "type" => Kalevala.Meta.get(poison_item.meta, "poison_type")
         }
 
         existing = instance_meta["daub"]
@@ -277,7 +284,9 @@ defmodule Kantele.Character.DaubCommand do
           "duration" => Kalevala.Meta.get(poison_item.meta, "poison_duration") || 300,
           "remain" => Kalevala.Meta.get(poison_item.meta, "poison_remain") || 10,
           "id" => poison_item.id,
-          "name" => poison_item.name
+          "name" => poison_item.name,
+          "who_id" => Map.get(character, :id),
+          "type" => Kalevala.Meta.get(poison_item.meta, "poison_type")
         }
       end
 
@@ -302,6 +311,126 @@ defmodule Kantele.Character.DaubCommand do
     |> prompt(CommandView, "prompt", %{})
     |> save()
   end
+
+  @doc """
+  LPC `daub.c::check_poison/3`：检查物品/尸体上的毒是否会中毒。
+
+  参数：
+  - conn: 触发者的 conn
+  - character: 触发者角色
+  - poison_map: daub 毒药 map（含 level/duration/remain/id/name/who_id/type）
+  - source_name: 毒源名称（用于抵抗文案）
+  - iknow: 是否明确知道此物带毒（wear 已装备涂毒为 true；get/drop 默认 false）
+
+  返回：`{:skipped, conn}` | `{:resisted, conn}` | `{:poisoned, conn}`
+
+  LPC 语义：
+    if (!name || !p || !type) return;
+    if (p["id"] == me->query("id")) return;  // 自己制的毒不中自己（ex 用 who_id）
+    lvl = me->query_skill("force") + me->query("poison", 1) / 2;
+    if (lvl < 100 || lvl < p["level"]) { 中毒；affect_by；delete_temp daub }
+    else { 抵抗文案；按 level > 120 和 iknow 分支 }
+  """
+  def check_poison(conn, character, poison_map, source_name, iknow \\ false) do
+    cond do
+      not is_map(poison_map) ->
+        {:skipped, conn}
+
+      not is_binary(poison_map["id"]) or not is_integer(poison_map["level"]) ->
+        {:skipped, conn}
+
+      # 自豁免：毒是自己涂的（who_id 记录涂毒者 id）
+      poison_map["who_id"] == Map.get(character, :id) ->
+        {:skipped, conn}
+
+      true ->
+        force_skill = Map.get(character.meta.stats.skills, "force", 0) || 0
+        poison_skill = Map.get(character.meta.stats.skills, "poison", 0) || 0
+        lvl = force_skill + div(poison_skill, 2)
+        poison_level = poison_map["level"]
+        poison_type = poison_map["type"] || "poison"
+
+        cond do
+          lvl < 100 or lvl < poison_level ->
+            # ---- 中毒分支（LPC：affect_by + delete_temp daub + 文案）----
+            conn =
+              conn
+              |> render_poisoned_vision(character)
+              |> render_poisoned_tell(character)
+              |> ConditionEvent.apply_poison_condition(poison_type, poison_map)
+
+            {:poisoned, conn}
+
+          true ->
+            # ---- 抵抗分支（LPC：眉头微皱 + 级别/iknow 文案）----
+            conn =
+              conn
+              |> render_resisted_vision(character)
+              |> render_resisted_tell(character, poison_map, iknow, source_name)
+
+            {:resisted, conn}
+        end
+    end
+  end
+
+  # ---- 私有渲染辅助：LPC daub.c check_poison 文案 ----
+
+  defp render_poisoned_vision(conn, character) do
+    name = Map.get(character, :name) || "某人"
+    conn
+    |> publish_message(
+      "rooms:#{character.room_id}",
+      "忽然#{name}眉头紧缩，神情痛苦，看来是遇到麻烦了。\n",
+      [type: "vision"],
+      &publish_error/2
+    )
+  end
+
+  defp render_poisoned_tell(conn, character) do
+    conn
+    |> render(CommandView, "text", %{text: "忽然你觉得有点不对劲，不好，可能是中毒了。\n"})
+  end
+
+  defp render_resisted_vision(conn, character) do
+    name = Map.get(character, :name) || "某人"
+    conn
+    |> publish_message(
+      "rooms:#{character.room_id}",
+      "#{name}眉头微微一皱，随即舒展开来。\n",
+      [type: "vision"],
+      &publish_error/2
+    )
+  end
+
+  defp render_resisted_tell(conn, character, poison_map, iknow, source_name) do
+    poison_level = poison_map["level"]
+    poison_name = poison_map["name"] || "毒"
+
+    text =
+      cond do
+        poison_level > 120 ->
+          if iknow do
+            "你发现这#{poison_name}毒性甚是猛烈，幸好内功高深，抵挡得住。\n"
+          else
+            "你发现这#{source_name}上的#{poison_name}毒性甚是猛烈，亏得你内功高深，才幸免无事。\n"
+          end
+
+        not iknow and poison_map["who_id"] != Map.get(character, :id) ->
+          "你发现这#{poison_name}上面带毒。\n"
+
+        true ->
+          ""
+      end
+
+    if text != "" do
+      conn
+      |> render(CommandView, "text", %{text: text})
+    else
+      conn
+    end
+  end
+
+  defp publish_error(conn, _error), do: conn
 
   defp check_self_poison(character, poison) do
     # 自毒概率：基于 poison skill

@@ -85,7 +85,7 @@ defmodule Kantele.Character.DaubCommandTest do
     }
 
     %Kalevala.Character{
-      id: "player-1",
+      id: Keyword.get(opts, :id, "player-1"),
       name: "张三",
       pid: self(),
       room_id: "test:room",
@@ -114,6 +114,13 @@ defmodule Kantele.Character.DaubCommandTest do
       %Kalevala.Character.Conn.Text{data: data} -> [IO.iodata_to_binary(data)]
       _ -> []
     end)
+    |> Enum.join("")
+  end
+
+  defp output_vision(conn) do
+    conn.events
+    |> Enum.filter(fn e -> match?(%Kalevala.Event{topic: Kalevala.Event.Message, data: %Kalevala.Event.Message{type: "vision"}}, e) end)
+    |> Enum.map(fn e -> e.data.text end)
     |> Enum.join("")
   end
 
@@ -272,18 +279,153 @@ defmodule Kantele.Character.DaubCommandTest do
       assert output_text(conn) =~ "你的毒技不够纯熟，无法涂毒手部"
     end
 
-    test "自毒检测：低 poison_skill 高概率自毒" do
-      p =
-        player(
-          inventory: [inst(@poison_id)],
-          skills: %{"force" => 30, "poison" => 30}
-        )
+  test "自毒检测：低 poison_skill 高概率自毒" do
+    p =
+      player(
+        inventory: [inst(@poison_id)],
+        skills: %{"force" => 30, "poison" => 30}
+      )
 
-      conn = DaubCommand.run(build_conn(p), %{"poison" => "砒霜", "target" => "手"})
-      text = output_text(conn)
-      # 自毒概率 ~33%（poison_skill=30 → chance=div(100,3)=33），
-      # 两种可能：自毒或涂毒成功，至少验证两种分支之一可达
-      assert text =~ "砒霜" or text =~ "一不小心"
-    end
+    conn = DaubCommand.run(build_conn(p), %{"poison" => "砒霜", "target" => "手"})
+    text = output_text(conn)
+    # 自毒概率 ~33%（poison_skill=30 → chance=div(100,3)=33），
+    # 两种可能：自毒或涂毒成功，至少验证两种分支之一可达
+    assert text =~ "砒霜" or text =~ "一不小心"
   end
+end
+
+# ---- check_poison 单元测试（对应 LPC daub.c::check_poison/3）----
+
+describe "check_poison 中毒判定" do
+  @daub_low_level %{
+    "level" => 50,
+    "duration" => 300,
+    "remain" => 10,
+    "id" => "poison:snake",
+    "name" => "蛇毒",
+    "who_id" => "other-player",
+    "type" => "毒药"
+  }
+
+  @daub_high_level %{
+    "level" => 200,
+    "duration" => 300,
+    "remain" => 10,
+    "id" => "poison:snake",
+    "name" => "蛇毒",
+    "who_id" => "other-player",
+    "type" => "毒药"
+  }
+
+  defp high_skill_player do
+    player(skills: %{"force" => 200, "poison" => 200})
+  end
+
+  defp low_skill_player do
+    player(skills: %{"force" => 10, "poison" => 10})
+  end
+
+  test "self-exemption：who_id 与角色 id 相同→不中毒（跳过）" do
+    p = player(id: "other-player", skills: %{"force" => 10, "poison" => 10})
+    conn = build_conn(p)
+
+    {result, conn} = DaubCommand.check_poison(conn, p, @daub_low_level, "测试物品", false)
+    assert result == :skipped
+
+    text = output_text(conn)
+    assert text != "中毒了"
+  end
+
+  test "低技能 + 低等级毒 → 中毒（lvl < 100）" do
+    p = low_skill_player()
+    conn = build_conn(p)
+
+    {result, conn} = DaubCommand.check_poison(conn, p, @daub_low_level, "测试物品", false)
+    assert result == :poisoned
+
+    text = output_text(conn)
+    assert text =~ "中毒了"
+  end
+
+  test "低技能 + 高等级毒 → 中毒（lvl < level）" do
+    p = low_skill_player()
+    conn = build_conn(p)
+
+    {result, conn} = DaubCommand.check_poison(conn, p, @daub_high_level, "测试物品", false)
+    assert result == :poisoned
+
+    text = output_text(conn)
+    assert text =~ "中毒了"
+  end
+
+  test "高技能 + 低等级毒 → 抵抗（lvl >= 100 且 lvl >= level）" do
+    p = high_skill_player()
+    conn = build_conn(p)
+
+    {result, conn} = DaubCommand.check_poison(conn, p, @daub_low_level, "测试物品", false)
+    assert result == :resisted
+
+    text = output_text(conn)
+    # level=50 <= 120，iknow=false，who_id != id → 提示上面带毒
+    assert text =~ "上面带毒"
+  end
+
+  test "高技能 + 高等级毒（level > 120，iknow=true）→ 抵抗并提示毒性猛烈" do
+    p = high_skill_player()
+    conn = build_conn(p)
+
+    {result, conn} = DaubCommand.check_poison(conn, p, @daub_high_level, "铁甲", true)
+    assert result == :resisted
+
+    text = output_text(conn)
+    assert text =~ "毒性甚是猛烈"
+    assert text =~ "抵挡得住"
+  end
+
+  test "高技能 + 高等级毒（level > 120，iknow=false）→ 抵抗并提示他人物品带毒" do
+    p = high_skill_player()
+    conn = build_conn(p)
+
+    {result, conn} = DaubCommand.check_poison(conn, p, @daub_high_level, "铁甲", false)
+    assert result == :resisted
+
+    text = output_text(conn)
+    assert text =~ "毒性甚是猛烈"
+    assert text =~ "幸免无事"
+  end
+
+  test "高技能 + 中等级毒（level <= 120，iknow=false，非自己制）→ 提示带毒" do
+    mid_daub = %{
+      "level" => 100,
+      "duration" => 300,
+      "remain" => 10,
+      "id" => "poison:snake",
+      "name" => "蛇毒",
+      "who_id" => "other-player",
+      "type" => "毒药"
+    }
+    p = high_skill_player()
+    conn = build_conn(p)
+
+    {result, conn} = DaubCommand.check_poison(conn, p, mid_daub, "测试物品", false)
+    assert result == :resisted
+
+    text = output_text(conn)
+    assert text =~ "上面带毒"
+  end
+
+  test "daub map 缺必要字段（非 map / 无 id / 无 level）→ 跳过" do
+    p = low_skill_player()
+    conn = build_conn(p)
+
+    {result1, _} = DaubCommand.check_poison(conn, p, nil, "物品", false)
+    assert result1 == :skipped
+
+    {result2, _} = DaubCommand.check_poison(conn, p, %{}, "物品", false)
+    assert result2 == :skipped
+
+    {result3, _} = DaubCommand.check_poison(conn, p, %{"level" => 50}, "物品", false)
+    assert result3 == :skipped
+  end
+end
 end

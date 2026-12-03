@@ -35,8 +35,9 @@ defmodule Kantele.Character.ConditionRegistry do
                "flower_poison" => Kantele.FlowerPoison,
                "nishui" => Kantele.Nishui,
                "duyan" => Kantele.Duyan,
-               "drunk" => Kantele.Drunk,
-               "wuguan_job" => Kantele.WuguanJob
+              "drunk" => Kantele.Drunk,
+              "killer" => Kantele.Character.Killer,
+              "wuguan_job" => Kantele.WuguanJob
              },
              Map.merge(
                Map.new(@poison_family, &{&1, Kantele.Poison}),
@@ -92,7 +93,8 @@ defmodule Kantele.Character.ConditionRegistry do
     "fire_poison" => "火毒",
     "nishui" => "溺水",
     "duyan" => "毒烟",
-    "drunk" => "醉意"
+    "drunk" => "醉意",
+    "killer" => "通缉犯"
   }
 
   @doc "条件 id → 中文名（未收录回落 id 原样）"

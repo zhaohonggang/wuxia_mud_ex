@@ -15,8 +15,11 @@ defmodule Kantele.Character.ChangeuserCommand do
   门控：巫师（`WizArch.guard`）+ arch 权限（`Access.archwizp`，对应 LPC
   `SECURITY_D->valid_grant(me, "(arch)")`）。
 
-  与 LPC 的已知差异：本端口无 `NAME_D` 的重名 / 相近名登记与 `-f` 绕过逻辑，
-  故 `-f` 仅作为语法标记接受（DB 的 name 唯一性仍由数据库约束保证）。
+  NAME_D 落地：改名流程走 `Kantele.World.NameD.change_name/4` 等价路径：
+  `remove_name/2` 释放旧名映射、`invalid_new_name/1` 校验新名字（含重复）、
+  `map_name/2` 登记新名映射。`-f` 强制时跳过 `invalid_new_name` 的重复检查，
+  直接覆盖登记（LPC `NAME_D->change_name` force 绕过语义）。
+  DB 的 name 唯一性仍由数据库约束保证。
   """
 
   use Kalevala.Character.Command
@@ -25,6 +28,7 @@ defmodule Kantele.Character.ChangeuserCommand do
   alias Kantele.Character.CommandView
   alias Kantele.Character.Commands.WizArch
   alias Kantele.Character.Presence
+  alias Kantele.World.NameD
   alias ExVenture.Characters
 
   def run(conn, params) do
@@ -73,8 +77,46 @@ defmodule Kantele.Character.ChangeuserCommand do
         reply(conn, "这个玩家不在线上。")
 
       true ->
+        do_rename(conn, id, new_name, force?)
+    end
+  end
+
+  # LPC NAME_D->change_name 等价流程：
+  #   remove_name(old_name, id) -> invalid_new_name(new_name) [force 时跳过] ->
+  #   Characters.rename_by_name/2 -> map_name(new_name, id)
+  defp do_rename(conn, id, new_name, force?) do
+    # 取目标角色当前名字，用于释放旧名映射
+    old_name =
+      safe_characters()
+      |> Enum.find(fn character ->
+        to_string(character.name) |> String.downcase() == String.downcase(id)
+      end)
+      |> Map.get(:name, id)
+
+    # 1. 释放旧名映射（NAME_D.remove_name/2，LPC name_d.remove_name）
+    NameD.remove_name(old_name, id)
+
+    # 2. 非强制模式：校验新名字合法性与重复（NAME_D.invalid_new_name/1）
+    validation =
+      if force? do
+        :ok
+      else
+        case NameD.invalid_new_name(new_name) do
+          nil -> :ok
+          reason -> reason
+        end
+      end
+
+    cond do
+      is_binary(validation) ->
+        reply(conn, validation)
+
+      true ->
+        # 3. DB 改名（ExVenture.Characters.rename_by_name/2，LPC NAME_D->change_name 按 name 更新档案）
         case Characters.rename_by_name(id, new_name) do
           {:ok, _} ->
+            # 4. 登记新名映射（NAME_D.map_name/2，LPC name_d.map_name）
+            NameD.map_name(new_name, id)
             message = "成功的修改了 #{id} 的名字为 #{new_name}。"
             force_note = if force?, do: "系统强制修改了 #{id} 的名字。\n", else: ""
             reply(conn, force_note <> message)

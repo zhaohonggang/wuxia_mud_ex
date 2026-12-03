@@ -24,6 +24,7 @@ defmodule Kantele.Character.WieldCommand do
 
   alias Kantele.Character.Combat
   alias Kantele.Character.CommandView
+  alias Kantele.Character.DaubCommand
   alias Kantele.Item.Equip
   alias Kantele.World.Item.Meta
   alias Kantele.World.Items
@@ -89,7 +90,7 @@ defmodule Kantele.Character.WieldCommand do
       {slot, snap} ->
         {conn, _updated} = do_remove(conn, character, slot, snap)
         conn
-    end
+      end
   end
 
   @doc """
@@ -161,7 +162,7 @@ defmodule Kantele.Character.WieldCommand do
   defp equip_weapon(conn, item_name) do
     character = conn.character
 
-    with_item(conn, character, item_name, fn item ->
+    with_item(conn, character, item_name, fn item, _item_instance ->
       flag = Map.get(item.meta, :flag, 1)
       damage = Map.get(item.meta, :damage)
 
@@ -229,7 +230,7 @@ defmodule Kantele.Character.WieldCommand do
   defp equip_armor(conn, item_name) do
     character = conn.character
 
-    with_item(conn, character, item_name, fn item ->
+    with_item(conn, character, item_name, fn item, item_instance ->
       case armor_slot(item.meta) do
         nil ->
           render_error(conn, "#{item.name}不是可穿戴的护具。\n")
@@ -250,19 +251,52 @@ defmodule Kantele.Character.WieldCommand do
               |> Combat.equip(slot, snapshot)
               |> apply_armor_prop(snapshot)
 
+            conn =
+              conn
+              |> put_character(%{character | meta: %{character.meta | combat: combat}})
+              |> equip_feedback(item, [:wear], "你穿上了一件#{item.name}。\n")
+
+            # LPC wear.c：穿戴成功后，若护具带 daub 且 armor_type != "hands"，检查中毒
+            armor_type = Kalevala.Meta.get(item.meta, "armor_type")
+            conn =
+              if armor_type != "hands" and Map.get(item_instance.meta, "daub") do
+                updated_character = conn.private.update_character || character
+                daub = Map.get(item_instance.meta, "daub")
+
+                case DaubCommand.check_poison(conn, updated_character, daub, item.name, false) do
+                  {:poisoned, checked_conn} ->
+                    # 从装备实例中删除 daub（LPC delete_temp("daub")）
+                    new_instance_meta = Map.delete(item_instance.meta, "daub")
+                    new_item_instance = %{item_instance | meta: new_instance_meta}
+                    new_inventory =
+                      Enum.map(updated_character.inventory, fn inst ->
+                        if inst.id == item_instance.id, do: new_item_instance, else: inst
+                      end)
+                    new_character = %{updated_character | inventory: new_inventory}
+                    put_character(checked_conn, new_character)
+
+                  {:resisted, checked_conn} ->
+                    checked_conn
+
+                  {:skipped, checked_conn} ->
+                    checked_conn
+                end
+              else
+                conn
+              end
+
             conn
-            |> put_character(%{character | meta: %{character.meta | combat: combat}})
-            |> equip_feedback(item, [:wear], "你穿上了一件#{item.name}。\n")
           end
       end
     end)
   end
 
-  # 槽位白名单固定，字符串→原子安全；nil 表示不可穿戴
+  # 槽位白名单固定，字符串→原子安全；nil 表示不可穿戴。
+  # Meta 可能是字符串键（UCL loader 产出）或原子键，Kalevala.Meta.get 双形态兼容。
   defp armor_slot(meta) do
-    case Meta.normalize_armor_type(Map.get(meta, :armor_type)) do
+    case Meta.normalize_armor_type(Kalevala.Meta.get(meta, "armor_type")) do
       nil -> nil
-      slot -> String.to_atom(slot)
+      type -> String.to_atom(type)
     end
   end
 
@@ -402,7 +436,7 @@ defmodule Kantele.Character.WieldCommand do
 
     case item_instance && Kantele.World.Item.fetch(item_instance.item_id) do
       nil -> render_error(conn, "你的身上没有这样东西。\n")
-      item -> female_only_guard(conn, character, item, callback)
+      item -> female_only_guard(conn, character, item, item_instance, callback)
     end
   end
 
@@ -411,11 +445,11 @@ defmodule Kantele.Character.WieldCommand do
   # 恒不等于"男性" → 放行（fail-open，宁漏不误拦）。性别取自运行态
   # meta.env["gender"]（Records.apply_to_character 把 DB gender 写进 env）；
   # env 仅 PlayerMeta 有，故用 Map.get 取、缺省 %{}，避免 NPC 上 struct 取未定义键 KeyError。
-  defp female_only_guard(conn, character, item, callback) do
+  defp female_only_guard(conn, character, item, item_instance, callback) do
     if female_only_conflict?(character, item) do
       render_error(conn, "只有女性才能穿戴。\n")
     else
-      callback.(item)
+      callback.(item, item_instance)
     end
   end
 

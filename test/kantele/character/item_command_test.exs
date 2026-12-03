@@ -108,7 +108,7 @@ defmodule Kantele.Character.ItemCommandTest do
       dex: 20,
       con: 20,
       int: 20,
-      skills: %{},
+      skills: Keyword.get(opts, :skills, %{}),
       mapped: %{},
       performs: MapSet.new(),
       combat_exp: 1000,
@@ -426,4 +426,109 @@ defmodule Kantele.Character.ItemCommandTest do
       assert text =~ "太多了"
     end
   end
+
+# ---- get 拾取中毒检测（对应 LPC get.c do_get/3 重角色分支）----
+
+@daub_item_id "itemtest:daub_item"
+
+setup_all do
+  Kantele.World.Items.put(@daub_item_id, %Kalevala.World.Item{
+    id: @daub_item_id,
+    name: "毒书",
+    verbs: [],
+    callback_module: Kantele.World.Item,
+    meta: %{}
+  })
+
+  :ok
+end
+
+describe "get 拾取带 daub 物品中毒" do
+  test "拾取带 daub 的物品（低技能）→ 中毒" do
+    inst = %Kalevala.World.Item.Instance{
+      id: @daub_item_id, item_id: @daub_item_id,
+      created_at: DateTime.utc_now(),
+      meta: %{
+        "daub" => %{
+          "level" => 50, "duration" => 300, "remain" => 10,
+          "id" => "poison:test", "name" => "测试毒",
+          "who_id" => "another", "type" => "剧毒"
+        }
+      }
+    }
+
+    p = player(
+      skills: %{"force" => 10, "poison" => 10},
+      room_id: @room_id
+    )
+    conn = build_item_conn(p, items: [inst])
+
+    conn = ItemCommand.get(conn, %{"item_name" => @daub_item_id})
+
+    text =
+      conn.output
+      |> Enum.flat_map(fn
+        %Kalevala.Character.Conn.Text{data: d} -> [IO.iodata_to_binary(d)]
+        _ -> []
+      end)
+      |> Enum.join("")
+
+    assert text =~ "中毒了"
+  end
+
+  test "拾取带 daub 的物品（高技能）→ 抵抗" do
+    inst = %Kalevala.World.Item.Instance{
+      id: @daub_item_id, item_id: @daub_item_id,
+      created_at: DateTime.utc_now(),
+      meta: %{
+        "daub" => %{
+          "level" => 50, "duration" => 300, "remain" => 10,
+          "id" => "poison:test", "name" => "测试毒",
+          "who_id" => "another", "type" => "剧毒"
+        }
+      }
+    }
+
+    p = player(
+      skills: %{"force" => 200, "poison" => 200},
+      room_id: @room_id
+    )
+    conn = build_item_conn(p, items: [inst])
+
+    conn = ItemCommand.get(conn, %{"item_name" => @daub_item_id})
+
+    text =
+      conn.output
+      |> Enum.flat_map(fn
+        %Kalevala.Character.Conn.Text{data: d} -> [IO.iodata_to_binary(d)]
+        _ -> []
+      end)
+      |> Enum.join("")
+
+    assert text =~ "上面带毒"
+  end
+
+  test "拾取不带 daub 的物品 → 正常拾取，无中毒" do
+    inst = %Kalevala.World.Item.Instance{
+      id: @normal_item_id, item_id: @normal_item_id,
+      created_at: DateTime.utc_now(), meta: %{}
+    }
+
+    p = player(skills: %{"force" => 10, "poison" => 10}, room_id: @room_id)
+    conn = build_item_conn(p, items: [inst])
+
+    conn = ItemCommand.get(conn, %{"item_name" => @normal_item_id})
+
+    text =
+      conn.output
+      |> Enum.flat_map(fn
+        %Kalevala.Character.Conn.Text{data: d} -> [IO.iodata_to_binary(d)]
+        _ -> []
+      end)
+      |> Enum.join("")
+
+    assert text != "中毒了"
+  end
+end
+
 end

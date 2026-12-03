@@ -9,6 +9,7 @@ defmodule Kantele.Feature.Damage do
   alias Kantele.Character.{Vitals, Stats, PlayerMeta}
   alias Kantele.Character.Combat
   alias Kantele.Scheduler
+  alias Kantele.World.ZoneCache
 
   # ---- character <-> meta 桥接 --------------------------------------------
   #
@@ -646,7 +647,29 @@ defmodule Kantele.Feature.Damage do
 
   defp check_player_escape(_character), do: :ok
 
-  defp find_valid_room(env), do: env
+  defp find_valid_room(zone_id) when is_binary(zone_id) do
+    # 复活时若角色所在房间无效（如尸体链中、区已卸载），
+    # 退回到该区域的起始房间（"startroom" 标记），无则区域首个房间；
+    # 区域不存在则返回 nil，调用方保持原位。
+    case ZoneCache.get(zone_id) do
+      {:ok, zone} ->
+        rooms = Map.get(zone, :rooms, [])
+
+        case Enum.find(rooms, fn room -> "startroom" in (room.flags || []) end) do
+          nil ->
+            case Enum.at(rooms, 0) do
+              nil -> nil
+              first -> first.id
+            end
+
+          start ->
+            start.id
+        end
+
+      _ ->
+        nil
+    end
+  end
 
   defp move_character(character, env) do
     # 真实移动应走 Teleport.teleport，此处仅更新 room_id

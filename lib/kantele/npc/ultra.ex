@@ -344,7 +344,7 @@ defmodule Kantele.NPC.Ultra do
       0
     else
       action =
-        Kantele.Combat.Skills.query_action(type, Stats.skill(asker.meta.stats, sp), fn _ -> 1 end)
+        Kantele.Combat.Skills.query_action(type, Stats.skill(asker.meta.stats, sp))
 
       get = fn key -> Map.get(action, key, 0) end
 
