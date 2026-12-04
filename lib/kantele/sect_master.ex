@@ -978,6 +978,7 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
     # 达摩专用门槛（未配置时全部为 nil → 下面各 cond 分支恒不命中，零回归影响）
     exact_family = Map.get(config, :exact_family) == true
     require_class = Map.get(config, :require_class)
+    class_deny_pending = Map.get(config, :class_deny_pending)
     exact_generation = Map.get(config, :exact_generation)
     min_int = Map.get(config, :min_int)
     hard_min_int = Map.get(config, :hard_min_int)
@@ -1266,9 +1267,17 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         exact_family and student_family_name(student) != family_name ->
           {:error, deny_text(config, :family_deny, "大侠与本派素无来往，不知此话从何谈起？")}
 
-        # 达摩 #3：class != bonze
+        # 达摩 #3：class != bonze。血刀门部分 NPC 在拒绝前还会
+        # `set_temp("pending/join_bonze", 1)`（laozu/shanyong/baoxiang/shengdi）；
+        # 用 `class_deny_pending` 显式开启，未配置的师父仍只返回普通 error。
         require_class not in [nil, ""] and student_class(student) != require_class ->
-          {:error, deny_text(config, :class_deny, "大侠是俗家弟子，不能在寺内学艺。")}
+          reason = deny_text(config, :class_deny, "大侠是俗家弟子，不能在寺内学艺。")
+
+          if is_binary(class_deny_pending) and class_deny_pending != "" do
+            {:error_with_temp, reason, class_deny_pending, 1}
+          else
+            {:error, reason}
+          end
 
         # 达摩 #4：generation != 36
         not is_nil(exact_generation) and student_generation(student) != exact_generation ->
@@ -1293,8 +1302,21 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         not no_min_shen and shen < min_shen ->
           {:error, deny_text(config, :min_shen_deny, "你的杀气不足，师父未同意收你为徒。\n")}
 
+        # 血刀老祖/金轮法王 LPC 原序：class → combat_exp → shen → 技能。
+        # 缺省 permit_first 把 max_shen 放在 exp 之前，两门同时失败时文案与 LPC 相反。
+        gate_order == "lpc_xuedao_exp_first" and exp < min_exp ->
+          {:error, deny_text(config, :min_exp_deny, "你经验尚浅，武功未成，师父未同意收你为徒。\n")}
+
         not is_nil(max_shen) and shen > max_shen ->
-          {:error, deny_text(config, :max_shen_deny, "你心慈手软，杀气不够重，本派不收。\n")}
+          reason = deny_text(config, :max_shen_deny, "你心慈手软，杀气不够重，本派不收。\n")
+
+          # LPC 宝象/胜谛：`shen > 0` 时说完「我正想找你们侠义道的晦气」后
+          # `this_object()->kill_ob(ob)`；其余 NPC 的 max_shen 只是拒绝。
+          if Map.get(config, :max_shen_kill) == true do
+            {:error_with_kill, reason}
+          else
+            {:error, reason}
+          end
 
         not is_nil(min_max_neili) and (student_max_neili(student) || 0) < min_max_neili ->
           {:error, deny_text(config, :max_neili_deny, "你的内力修为不足，师父未同意收你为徒。\n")}
@@ -1306,8 +1328,13 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         gate_order in ["lpc_xuanming", "lpc_mingjiao"] and not is_nil(failing_recruit_skill) ->
           {:error, min_skills_deny(config, failing_recruit_skill)}
 
-        gate_order not in ["lpc_wuyazi", "lpc_xuanming", "lpc_meizhuang", "lpc_mingjiao"] and
-            exp < min_exp ->
+        gate_order not in [
+          "lpc_wuyazi",
+          "lpc_xuanming",
+          "lpc_meizhuang",
+          "lpc_mingjiao",
+          "lpc_xuedao_exp_first"
+        ] and exp < min_exp ->
           {:error, deny_text(config, :min_exp_deny, "你经验尚浅，武功未成，师父未同意收你为徒。\n")}
 
         # 昆仑何足道 LPC `if (me->query_int() < 38) { ...; return; }` 是硬门，

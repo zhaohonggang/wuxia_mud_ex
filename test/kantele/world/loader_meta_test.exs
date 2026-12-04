@@ -322,6 +322,34 @@ defmodule Kantele.World.LoaderMetaTest do
     assert String.contains?(gate.int_deny, "悟性仍有不足")
   end
 
+  test "#1556 拜师保真度：拒收/出家门/class 继承字段从 UCL 完整解析" do
+    world = load_world()
+    find = fn name -> Enum.find(world.characters, &(&1.name == name)) end
+
+    hong = find.("洪安通")
+    assert hong != nil
+    assert hong.meta.apprentice.deny_all == true
+    assert hong.meta.apprentice.deny_msg == "对不起，我神龙教不对外收徒。"
+
+    murong = find.("慕容龙城")
+    assert murong != nil
+    assert murong.meta.apprentice.deny_all == true
+    assert murong.meta.apprentice.deny_msg == "我不收徒弟。"
+    assert String.contains?(murong.meta.apprentice.deny_msg_by_family["慕容世家"], "我早就不收徒弟了")
+
+    for name <- ["宝象", "胜谛"] do
+      gate = find.(name).meta.apprentice
+      assert gate != nil
+      assert gate.require_class == "bonze"
+      assert gate.class == nil
+      assert gate.class_deny == "你不是出家人，我们血刀门是不会收留的。如果你要出家，请找善勇师弟。"
+    end
+
+    dai = find.("戴永明")
+    assert dai != nil
+    assert dai.meta.apprentice.class == "fighter"
+  end
+
   test "非守卫 NPC（xiaoer/furen/duke）guarder 为 nil" do
     world = load_world()
     test_zone = Enum.find(world.zones, &(&1.id == "test"))

@@ -2251,7 +2251,8 @@ defmodule Kantele.World.Loader do
                "lpc_gaibang",
                "lpc_gumu_yang",
                "lpc_honghua_chen",
-               "lpc_honghua_yu"
+               "lpc_honghua_yu",
+               "lpc_xuedao_exp_first"
              ] ->
           value
 
@@ -2340,6 +2341,10 @@ defmodule Kantele.World.Loader do
       rename_index: int_value(Map.get(apprentice, :rename_index)) || 1,
       family_deny: Map.get(apprentice, :family_deny),
       class_deny: Map.get(apprentice, :class_deny),
+      # LPC `attempt_apprentice` 的 `class != "bonze"` 分支有的只拒绝、有的先
+      # `set_temp("pending/join_bonze", 1)` 再拒绝（血刀老祖/善勇/宝象/胜谛）。
+      # 这是**拒绝副作用**，不是收徒后继承，故不能复用 require_class/class。
+      class_deny_pending: class_value(Map.get(apprentice, :class_deny_pending)),
       generation_deny: Map.get(apprentice, :generation_deny),
       int_deny: Map.get(apprentice, :int_deny),
       wpk_deny: Map.get(apprentice, :wpk_deny),
@@ -2475,6 +2480,9 @@ defmodule Kantele.World.Loader do
       min_shen_deny: Map.get(apprentice, :min_shen_deny),
       # #811 星宿派负神上界（摘星子 shen>0 / 丁春秋 shen>-12000）需逐字文案。
       max_shen_deny: Map.get(apprentice, :max_shen_deny),
+      # LPC 宝象/胜谛 `if (ob->query("shen") > 0) { say; this_object()->kill_ob(ob); }`
+      # 与普通 max_shen 拒绝不同：拒绝后由 NPC 主动开战。缺省 false，老配置零影响。
+      max_shen_kill: to_bool(Map.get(apprentice, :max_shen_kill)),
       gender_deny: Map.get(apprentice, :gender_deny),
       min_skills_deny: min_skills_deny,
       # GAP #981 五毒教 attempt_apprentice `ob->set("title", ...)`：

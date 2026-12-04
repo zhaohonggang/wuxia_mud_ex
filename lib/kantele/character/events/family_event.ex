@@ -20,19 +20,23 @@ defmodule Kantele.Character.FamilyEvent do
   import Kalevala.Character.Conn
 
   alias ExVenture.Characters
-  alias Kantele.Character, as: PlayerMeta
+  # PlayerMeta 是 `Kantele.Character.PlayerMeta`，不是不存在的 `Kantele.Character`；
+  # 旧 alias 会让 `PlayerMeta.put_temp/3`、`put_mark/3` 在运行时 UndefinedFunctionError。
+  alias Kantele.Character.PlayerMeta
   alias Kantele.Character.CommandView
   alias Kantele.Character.Records
   alias Kantele.Character.Stats
   alias Kantele.SectMaster
   alias Kantele.World.NameD
   alias Kantele.World.NpcActions.Helpers, as: NpcHelpers
+  alias Kantele.World.NpcActions.NpcAttack
   alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
   alias Kantele.World.ShaolinApprenticeDialogue
 
-  # #808 珍珓 pass_zhenlong 分支：优先于 recruit_gate?/3（permit_recruit），
-  # 仅当 NPC 为「无崖子」且玩家持有 temp["pass_zhenlong"] 时触发。
-  # 依据 LPC wuyazi.c:143-180 attempt_apprentice pass_zhenlong 分支。
+  # #808 珍珑 pass_zhenlong 分支：仅当 NPC 为「无崖子」且玩家持有
+  # temp["pass_zhenlong"] 时触发。依据 LPC wuyazi.c:143-180，该分支在
+  # 破珍珑后直接 recruit 并 return，绕过 permit_recruit 与常规数值门；
+  # 本文件仅保留 LPC 同分支显式检查的 betrayer/times 门。
   def result(conn, %{data: %{ok: true} = data}) do
     character = conn.character
     apprentice = Map.get(data, :apprentice) || %{}
@@ -81,8 +85,12 @@ defmodule Kantele.Character.FamilyEvent do
           Map.get(data, :recruit_delayed) == true ->
             nil
 
-          Kantele.Character.PlayerMeta.get_temp(character.meta, "pending/recruit_delay") not in
-              [nil, false, 0, ""] ->
+          Kantele.Character.PlayerMeta.get_temp(character.meta, "pending/recruit_delay") not in [
+            nil,
+            false,
+            0,
+            ""
+          ] ->
             say_text = Map.get(apprentice, :busy_say) || "慢著，一个一个来。"
 
             conn
@@ -127,6 +135,7 @@ defmodule Kantele.Character.FamilyEvent do
   def recruit_delayed(conn, %{data: data}) do
     character = conn.character
     meta = Kantele.Character.PlayerMeta.delete_temp(character.meta, "pending/recruit_delay")
+
     # result/2 读 conn.character（不读 private.update_character），故直接改角色字段，
     # 否则旧 temp 会被后续 put_character 覆盖回来。
     conn = %{conn | character: %{character | meta: meta}}
@@ -151,7 +160,6 @@ defmodule Kantele.Character.FamilyEvent do
   defp npc_name(data, character) do
     Map.get(data, :master_name) || "#{character.name}"
   end
-
 
   # #812 丁春秋 flatter：数字门通过后不直接 recruit，先落 `pending/flatter`
   # 并播「我星宿老仙…」+ 等人拍马 vision；玩家随后执行 flatter 才由
@@ -259,6 +267,50 @@ defmodule Kantele.Character.FamilyEvent do
     reject(conn, reason)
   end
 
+  # 血刀门 class 门：LPC 在拒绝前 `set_temp("pending/join_bonze", 1)`。
+  # 只落地 temp，再走普通拒绝文案；不进入收徒成功路径。
+  defp handle_recruit_gate_result(
+         conn,
+         character,
+         _data,
+         _apprentice,
+         {:error_with_temp, reason, key, value}
+       ) do
+    meta = PlayerMeta.put_temp(character.meta, key, value)
+    character = %{character | meta: meta}
+    Records.save(character)
+    conn = put_character(conn, character)
+    reject(conn, reason)
+  end
+
+  # 宝象/胜谛 `shen > 0`：LPC 先 command("say ...")，再 this_object()->kill_ob(ob)。
+  # 文案由 NPC 房间广播（玩家可见），不再私发一遍；随后向双方投递 combat/start。
+  defp handle_recruit_gate_result(conn, character, data, _apprentice, {:error_with_kill, reason}) do
+    npc_name = npc_name(data, character)
+    master_pid = Map.get(data, :master_pid)
+
+    npc = %{
+      id: Map.get(data, :master_id),
+      pid: master_pid,
+      name: npc_name,
+      room_id: character.room_id
+    }
+
+    conn =
+      maybe_broadcast_say(
+        conn,
+        character.room_id,
+        npc_name,
+        String.trim_trailing(reason)
+      )
+
+    if is_pid(master_pid) and is_binary(npc.id) do
+      NpcAttack.kill_ob(npc, character)
+    end
+
+    prompt(conn, CommandView, "prompt", %{})
+  end
+
   defp handle_recruit_gate_result(conn, character, data, apprentice, {:defer, reason, mark}) do
     {mark_key, mark_value} = normalize_defer_mark(mark)
     character = put_character_mark(character, mark_key, mark_value)
@@ -305,8 +357,8 @@ defmodule Kantele.Character.FamilyEvent do
     accept(conn, character, data, apprentice, warning)
   end
 
-  # #808 珍珓 pass_zhenlong 分支：无崖子优先于 permit_recruit 的收徒分支。
-  # 依据 LPC wuyazi.c:143-180 attempt_apprentice。
+  # #808 珍珑 pass_zhenlong 分支：无崖子命中后直接 recruit 并 return，
+  # 跳过 permit_recruit 与常规数值门；依据 LPC wuyazi.c:143-180。
   defp wuyazi_pass_zhenlong?(character, data) do
     Map.get(data, :master_name) == "无崖子" and
       Kantele.Character.PlayerMeta.get_temp(character.meta, "pass_zhenlong")
@@ -339,6 +391,19 @@ defmodule Kantele.Character.FamilyEvent do
         reject(conn, "无崖子说道：「你背叛过师门，我不收你。」\n")
 
       true ->
+        # LPC wuyazi.c:157-159：`command("haha")` + `command("say 你破了珍珑…")`。
+        room_id = character.room_id
+        master_name = Map.get(data, :master_name) || "无崖子"
+
+        conn =
+          conn
+          |> maybe_broadcast_emote(room_id, "#{master_name}哈哈大笑。")
+          |> maybe_broadcast_say(
+            room_id,
+            master_name,
+            "你破了珍珑，和我是有缘人，我一定要收你为徒！"
+          )
+
         # 3. set("betryer/times", btimes) —— 拼写保留，与 LPC typo 对齐
         env =
           Map.put(
@@ -387,13 +452,19 @@ defmodule Kantele.Character.FamilyEvent do
 
         {character, conn} = character
 
-        # 落盘传功/删除临时标记，然后进入常规 recruit_gate?/3
-        # 注意：拒绝时不 put_character，保持 update_character 为 nil（与 {:error, reason} 分支一致）；
-        # 收徒成功由 accept/5 负责 put_character。
+        # LPC wuyazi.c:161-179：珍珑分支已 `command("recruit ...")` 后直接 return，
+        # 不再调用 permit_recruit，也不再检查 force/dodge/int/exp 等常规门。
+        # 常规 accept_msg（"想不到在这世上竟然还有人可以继承…"）属于 LPC 第 218-220 行
+        # 的非珍珑分支，珍珑分支的台词已在上面按 LPC 原文广播，故此处清空避免私发错文案。
         Records.save(character)
 
-        gate_result = SectMaster.recruit_gate?(nil, character, apprentice)
-        handle_recruit_gate_result(conn, character, data, apprentice, gate_result)
+        accept(
+          conn,
+          character,
+          data,
+          Map.put(apprentice, :accept_msg, ""),
+          ""
+        )
     end
   end
 
@@ -539,6 +610,7 @@ defmodule Kantele.Character.FamilyEvent do
     case Map.get(apprentice, :recruit_title) do
       title when is_binary(title) and byte_size(title) > 0 ->
         Map.put(family, :title, title)
+
       _ ->
         Map.put(family, :title, "弟子")
     end

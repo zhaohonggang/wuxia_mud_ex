@@ -267,6 +267,9 @@ defmodule Kantele.Character.NpcFamilyEvent do
             ok: true,
             family: family,
             master_id: conn.character.id,
+            # 玩家侧 FamilyEvent 需要 NPC pid 才能复刻 LPC `kill_ob`（宝象/胜谛
+            # shen > 0 时主动开战）；其余收徒路径忽略该字段。
+            master_pid: self(),
             master_name: conn.character.name,
             student_name: student_name,
             teach: teach,

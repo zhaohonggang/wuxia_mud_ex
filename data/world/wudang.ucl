@@ -3299,6 +3299,9 @@ characters "wudang_zhang" {
       }
       min_gongxian = 800
       min_shen = 150000
+      # LPC zhang.c:242 鹤嘴劲内力上限门。
+      min_max_neili = 1500
+      max_neili_deny = "你的内力修为太浅，修炼高了再来吧。"
       cost_gongxian = 800
     }
 
@@ -3310,6 +3313,9 @@ characters "wudang_zhang" {
       }
       min_gongxian = 300
       min_shen = 100000
+      # LPC zhang.c:286 震字诀内力上限门。
+      min_max_neili = 1200
+      max_neili_deny = "你的内力修为太浅，修炼高了再来吧。"
       cost_gongxian = 300
     }
 
@@ -3321,6 +3327,9 @@ characters "wudang_zhang" {
       }
       min_gongxian = 200
       min_shen = 100000
+      # LPC zhang.c:336 引字诀内力上限门。
+      min_max_neili = 1200
+      max_neili_deny = "你的内力修为太浅，修炼高了再来吧。"
       cost_gongxian = 200
     }
 
@@ -3332,6 +3341,9 @@ characters "wudang_zhang" {
       }
       min_gongxian = 400
       min_shen = 120000
+      # LPC zhang.c:386 挤字诀内力上限门。
+      min_max_neili = 1200
+      max_neili_deny = "你的内力修为太浅，修炼高了再来吧。"
       cost_gongxian = 400
     }
 
@@ -3343,6 +3355,9 @@ characters "wudang_zhang" {
       }
       min_gongxian = 500
       min_shen = 140000
+      # LPC zhang.c:436 粘字诀内力上限门。
+      min_max_neili = 1200
+      max_neili_deny = "你的内力修为太浅，修炼高了再来吧。"
       cost_gongxian = 500
     }
 

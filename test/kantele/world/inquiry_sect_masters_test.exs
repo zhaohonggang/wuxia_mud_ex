@@ -16,13 +16,13 @@ defmodule Kantele.World.InquirySectMastersTest do
 
   use ExUnit.Case, async: true
 
-alias Kantele.Character.Stats
-alias Kantele.Character.Combat
-alias Kantele.SectMaster
-alias Kantele.World.InquiryHandlers.BornFamilyReply
-alias Kantele.World.Loader
-alias Kantele.World.Zone
-alias Kantele.World.NpcInit
+  alias Kantele.Character.Stats
+  alias Kantele.Character.Combat
+  alias Kantele.SectMaster
+  alias Kantele.World.InquiryHandlers.BornFamilyReply
+  alias Kantele.World.Loader
+  alias Kantele.World.Zone
+  alias Kantele.World.NpcInit
 
   setup_all do
     %{world: Kantele.World.Loader.load()}
@@ -1063,6 +1063,23 @@ alias Kantele.World.NpcInit
       assert zheng["learned"] == "你学会了「谁与争锋」。"
     end
 
+    test "张三丰 5 门绝招的内力上限门（#1556 保真度修复）", %{world: world} do
+      zhang = npc(world, "张三丰", "wudang:xiaoyuan")
+      assert zhang, "张三丰应随世界加载（wudang:xiaoyuan）"
+
+      for {key, neili} <- [
+            {"鹤嘴劲", 1500},
+            {"震字诀", 1200},
+            {"引字诀", 1200},
+            {"挤字诀", 1200},
+            {"粘字诀", 1200}
+          ] do
+        cfg = inquiry(zhang, key)
+        assert cfg["min_max_neili"] == neili, "#{key} 内力门"
+        assert cfg["max_neili_deny"] == "你的内力修为太浅，修炼高了再来吧。"
+      end
+    end
+
     test "张松溪 1 门绝招：乱环诀", %{world: world} do
       xi = npc(world, "张松溪", "wudang:donglang1")
       assert xi, "张松溪应随世界加载（wudang:donglang1）"
@@ -1365,13 +1382,17 @@ alias Kantele.World.NpcInit
         min_exp: 500_000,
         hard_min_int: 32,
         min_skills: %{"wudang-xinfa" => 120, "taoism" => 120},
-        int_deny:
-          "我武当派武功极需靠自己领悟。要能达到炉火纯青之境，体质什么的倒是无关紧要，悟性却是半点也马虎不得。%respect%的悟性还大有潜力可挖，还是请回吧。"
+        int_deny: "我武当派武功极需靠自己领悟。要能达到炉火纯青之境，体质什么的倒是无关紧要，悟性却是半点也马虎不得。%respect%的悟性还大有潜力可挖，还是请回吧。"
       }
 
       low_int =
         wudang_student(%{
-          stats: %{int: 31, combat_exp: 1_000_000, shen: 100_000, skills: %{"wudang-xinfa" => 200, "taoism" => 200}}
+          stats: %{
+            int: 31,
+            combat_exp: 1_000_000,
+            shen: 100_000,
+            skills: %{"wudang-xinfa" => 200, "taoism" => 200}
+          }
         })
 
       assert {:error, reason} = SectMaster.recruit_gate?(teacher_with(cfg), low_int)
@@ -1391,7 +1412,12 @@ alias Kantele.World.NpcInit
 
       good =
         wudang_student(%{
-          stats: %{int: 40, combat_exp: 600_000, shen: 90_000, skills: %{"wudang-xinfa" => 120, "taoism" => 120}}
+          stats: %{
+            int: 40,
+            combat_exp: 600_000,
+            shen: 90_000,
+            skills: %{"wudang-xinfa" => 120, "taoism" => 120}
+          }
         })
 
       assert :ok = SectMaster.recruit_gate?(teacher_with(cfg), good)
@@ -1408,7 +1434,10 @@ alias Kantele.World.NpcInit
         int_deny: "你的资质还没到铁划银钩的境界，收你也是白搭。"
       }
 
-      low_int = wudang_student(%{stats: %{int: 29, shen: 100_000, skills: %{"wudang-xinfa" => 200, "taoism" => 200}}})
+      low_int =
+        wudang_student(%{
+          stats: %{int: 29, shen: 100_000, skills: %{"wudang-xinfa" => 200, "taoism" => 200}}
+        })
 
       assert {:error, reason} = SectMaster.recruit_gate?(teacher_with(cfg), low_int)
       assert reason =~ "你的资质还没到铁划银钩的境界，收你也是白搭。"
@@ -1425,7 +1454,10 @@ alias Kantele.World.NpcInit
         pre_xinfa_deny: "我武当派乃内家武功，最重视内功心法。%respect%是否还应该在太极神功上多下点功夫？"
       }
 
-      low = wudang_student(%{stats: %{shen: 100_000, skills: %{"wudang-xinfa" => 29, "taoism" => 200}}})
+      low =
+        wudang_student(%{
+          stats: %{shen: 100_000, skills: %{"wudang-xinfa" => 29, "taoism" => 200}}
+        })
 
       assert {:error, reason} = SectMaster.recruit_gate?(teacher_with(cfg), low)
       assert reason =~ "我武当派乃内家武功，最重视内功心法。"
@@ -1441,13 +1473,16 @@ alias Kantele.World.NpcInit
         shen_deny: "我武当乃是堂堂名门正派，对弟子要求极严。在德行方面，%respect%是否还做得不够？"
       }
 
-      evil = wudang_student(%{stats: %{shen: -1, skills: %{"wudang-xinfa" => 200, "taoism" => 200}}})
+      evil =
+        wudang_student(%{stats: %{shen: -1, skills: %{"wudang-xinfa" => 200, "taoism" => 200}}})
 
       assert {:error, reason} = SectMaster.recruit_gate?(teacher_with(cfg), evil)
       assert reason =~ "我武当乃是堂堂名门正派，对弟子要求极严。"
       assert reason =~ "德行方面"
 
-      good = wudang_student(%{stats: %{shen: 0, skills: %{"wudang-xinfa" => 200, "taoism" => 200}}})
+      good =
+        wudang_student(%{stats: %{shen: 0, skills: %{"wudang-xinfa" => 200, "taoism" => 200}}})
+
       assert :ok = SectMaster.recruit_gate?(teacher_with(cfg), good)
     end
 
@@ -1603,17 +1638,19 @@ alias Kantele.World.NpcInit
           c.name == "张松溪" and c.room_id == "wudang:donglang1"
         end)
 
-      assert [%{"id" => "song yuanqiao", "startroom" => "wudang:sanqingdian"}] = shan.meta.coagents
+      assert [%{"id" => "song yuanqiao", "startroom" => "wudang:sanqingdian"}] =
+               shan.meta.coagents
 
-      assert [%{"id" => "yu lianzhou", "startroom" => "wudang:houyuan"},
-              %{"id" => "song yuanqiao", "startroom" => "wudang:sanqingdian"}] = xi.meta.coagents
+      assert [
+               %{"id" => "yu lianzhou", "startroom" => "wudang:houyuan"},
+               %{"id" => "song yuanqiao", "startroom" => "wudang:sanqingdian"}
+             ] = xi.meta.coagents
     end
 
     # ---- clone_lib NPC：mo/song/yan ----
 
     test "莫声谷：apprentice standard profile + chat 11 actions", %{world: world} do
-      mo =
-        Enum.find(world.characters, fn c -> c.name == "莫声谷" end)
+      mo = Enum.find(world.characters, fn c -> c.name == "莫声谷" end)
 
       assert mo
       assert mo.meta.apprentice.recruit_profile == "standard"
@@ -1624,8 +1661,7 @@ alias Kantele.World.NpcInit
     end
 
     test "宋远桥：apprentice standard + book_count + coagents + 太极十三式 give_item", %{world: world} do
-      song =
-        Enum.find(world.characters, fn c -> c.name == "宋远桥" end)
+      song = Enum.find(world.characters, fn c -> c.name == "宋远桥" end)
 
       assert song
       assert song.meta.apprentice.recruit_profile == "standard"
@@ -1642,8 +1678,7 @@ alias Kantele.World.NpcInit
     end
 
     test "俞岱岩：apprentice yan profile + pre_min_skills + chat", %{world: world} do
-      yan =
-        Enum.find(world.characters, fn c -> c.name == "俞岱岩" end)
+      yan = Enum.find(world.characters, fn c -> c.name == "俞岱岩" end)
 
       assert yan
       assert yan.meta.apprentice.recruit_profile == "yan"
@@ -1654,8 +1689,7 @@ alias Kantele.World.NpcInit
     end
 
     test "宋青书：周芷若 hostile（emote + say + kill_ob）+ chat", %{world: world} do
-      song =
-        Enum.find(world.characters, fn c -> c.name == "宋青书" end)
+      song = Enum.find(world.characters, fn c -> c.name == "宋青书" end)
 
       assert song
       zhou = song.meta.inquiries["周芷若"]
@@ -4291,10 +4325,13 @@ alias Kantele.World.NpcInit
     # #865：恒山派 coagents/guarder/战斗闲聊（chat_chance_combat / chat_msg_combat / combat.apply）
     test "henshan 三 NPC 战斗闲聊与临时属性（#865）", %{world: world} do
       for {name, room, chance, msgs, damage, unarmed_damage, armor} <- [
-        {"刘正风", "hengyang:furongfeng", 120, ["sword.luo", "strike.pai", "strike.ying", "recover", "powerup"], 100, 100, 200},
-        {"米为义", "hengyang:zhurongdian", 120, ["sword.huan", "cuff.riyue", "recover"], 100, 100, 200},
-        {"莫大", "hengyang:zhurongfeng", 120, ["sword.luo", "strike.pai", "strike.die", "recover", "powerup"], 100, 100, 200}
-      ] do
+            {"刘正风", "hengyang:furongfeng", 120,
+             ["sword.luo", "strike.pai", "strike.ying", "recover", "powerup"], 100, 100, 200},
+            {"米为义", "hengyang:zhurongdian", 120, ["sword.huan", "cuff.riyue", "recover"], 100,
+             100, 200},
+            {"莫大", "hengyang:zhurongfeng", 120,
+             ["sword.luo", "strike.pai", "strike.die", "recover", "powerup"], 100, 100, 200}
+          ] do
         npc = hn(world, name, room)
         assert npc.meta.chat_chance_combat == chance, "#{name} chat_chance_combat"
         assert npc.meta.chat_msg_combat == msgs, "#{name} chat_msg_combat"
@@ -4958,6 +4995,7 @@ alias Kantele.World.NpcInit
 
       # 乱剑覆花 有 msg_one，不受影响
       luan_cfg = inquiry(liu, "乱剑覆花")
+
       assert is_binary(luan_cfg["msg_one"]) and byte_size(luan_cfg["msg_one"]) > 0,
              "乱剑覆花有私定 msg_one"
     end
@@ -4984,8 +5022,10 @@ alias Kantele.World.NpcInit
       assert liu
 
       fighting_liu = %{
-        liu | meta: %{liu.meta | combat: %Combat{enemies: [%{id: "player:1"}]}}
+        liu
+        | meta: %{liu.meta | combat: %Combat{enemies: [%{id: "player:1"}]}}
       }
+
       result = NpcInit.init(fighting_liu, %{})
       assert result == :skip, "战斗中应返回 :skip"
     end
@@ -5912,7 +5952,9 @@ alias Kantele.World.NpcInit
 
     defp tz_student(opts) do
       family = if opts[:family], do: %{name: opts[:family]}, else: %{}
-      family = if opts[:master_name], do: Map.put(family, :master_name, opts[:master_name]), else: family
+
+      family =
+        if opts[:master_name], do: Map.put(family, :master_name, opts[:master_name]), else: family
 
       %{
         meta: %{
@@ -6023,14 +6065,18 @@ alias Kantele.World.NpcInit
       zhang = tz(world, "裘千丈", "tiezhang:guajia").meta.apprentice
 
       qianchi =
-        tz_student(family: "绝情谷", master_name: "裘千尺", shen: -100_000, exp: 900_000,
-          skills: %{"force" => 300, "strike" => 300})
+        tz_student(
+          family: "绝情谷",
+          master_name: "裘千尺",
+          shen: -100_000,
+          exp: 900_000,
+          skills: %{"force" => 300, "strike" => 300}
+        )
 
       assert {:defer, msg, "绝情谷--铁掌帮"} = SectMaster.recruit_gate?(nil, qianchi, fen)
       assert msg =~ "你还是直接去找帮主吧"
 
-      assert {:ok_with_mark, warning, "绝情谷--铁掌帮"} =
-               SectMaster.recruit_gate?(nil, qianchi, ren)
+      assert {:ok_with_mark, warning, "绝情谷--铁掌帮"} = SectMaster.recruit_gate?(nil, qianchi, ren)
 
       assert warning =~ "且让我先看看你的能力"
 
@@ -6040,15 +6086,27 @@ alias Kantele.World.NpcInit
       assert :ok = SectMaster.recruit_gate?(nil, good, fen)
 
       assert {:error, "你这样心慈手软可不行。\n"} =
-               SectMaster.recruit_gate?(nil, %{good | meta: put_in(good.meta.stats.shen, -9_999)}, fen)
+               SectMaster.recruit_gate?(
+                 nil,
+                 %{good | meta: put_in(good.meta.stats.shen, -9_999)},
+                 fen
+               )
 
       assert {:error, "你这点能力怎能成大器，还是练练再来吧！\n"} =
-               SectMaster.recruit_gate?(nil, tz_student(shen: -10_000, exp: 139_999, skills: %{}), fen)
+               SectMaster.recruit_gate?(
+                 nil,
+                 tz_student(shen: -10_000, exp: 139_999, skills: %{}),
+                 fen
+               )
 
       assert {:error, "学武之人最讲究内功精纯，我看你下的工夫还不够呀。\n"} =
                SectMaster.recruit_gate?(
                  nil,
-                 tz_student(shen: -10_000, exp: 140_000, skills: %{"force" => 59, "strike" => 40}),
+                 tz_student(
+                   shen: -10_000,
+                   exp: 140_000,
+                   skills: %{"force" => 59, "strike" => 40}
+                 ),
                  fen
                )
 
@@ -6171,7 +6229,11 @@ alias Kantele.World.NpcInit
 
       assert {:error, "你对穿心掌的了解还不够，尚且无法领悟此招。\n"} =
                SectMaster.inquiry_grant(
-                 Map.put(qualified, :skills, %{"chuanxin-zhang" => 99, "force" => 150, "dodge" => 220}),
+                 Map.put(qualified, :skills, %{
+                   "chuanxin-zhang" => 99,
+                   "force" => 150,
+                   "dodge" => 220
+                 }),
                  npc,
                  cfg
                )
@@ -6245,9 +6307,15 @@ alias Kantele.World.NpcInit
 
     test "陆高轩/苏荃/殷锦/张淡月 teach 家族与关键上限", %{world: world} do
       assert npc(world, "陆高轩", "shenlong:xiaowu").meta.teach.family == "神龙教"
-      assert npc(world, "陆高轩", "shenlong:xiaowu").meta.teach.teach_skills["shedao-qigong"].max == 120
+
+      assert npc(world, "陆高轩", "shenlong:xiaowu").meta.teach.teach_skills["shedao-qigong"].max ==
+               120
+
       assert npc(world, "苏荃", "shenlong:jushi").meta.teach.teach_skills["dodge"].max == 180
-      assert npc(world, "殷锦", "shenlong:houting").meta.teach.teach_skills["huagong-dafa"].max == 130
+
+      assert npc(world, "殷锦", "shenlong:houting").meta.teach.teach_skills["huagong-dafa"].max ==
+               130
+
       # 张淡月为 zone 本地块（原 clone_lib 副本已去重），仍带 guarder + teach
       zhang = npc(world, "张淡月", "shenlong:zoulang")
       assert zhang.meta.teach.family == "神龙教"
@@ -6277,22 +6345,18 @@ alias Kantele.World.NpcInit
           performs: MapSet.new(["shedao-qigong/fei"])
         })
 
-      assert {:error, "自己多练练，少在我面前罗嗦！"} =
-               SectMaster.inquiry_grant(maxed, npc_stats, cfg)
+      assert {:error, "自己多练练，少在我面前罗嗦！"} = SectMaster.inquiry_grant(maxed, npc_stats, cfg)
 
       outsider = disciple(%{family: "少林派", shen: -50_000, skills: %{"shedao-qigong" => 100}})
-      assert {:error, "你是哪儿来的？找死啊？"} =
-               SectMaster.inquiry_grant(outsider, npc_stats, cfg)
+      assert {:error, "你是哪儿来的？找死啊？"} = SectMaster.inquiry_grant(outsider, npc_stats, cfg)
 
       # shen=0 > -40000 → 杀气不足（心慈手软）
       soft = disciple(%{family: "神龙教", shen: 0, skills: %{"shedao-qigong" => 100}})
-      assert {:error, "你的手段还不够毒，我可不能传给你绝招！"} =
-               SectMaster.inquiry_grant(soft, npc_stats, cfg)
+      assert {:error, "你的手段还不够毒，我可不能传给你绝招！"} = SectMaster.inquiry_grant(soft, npc_stats, cfg)
 
       # shedao-qigong 99 < 100 → 蛇岛奇功未到家
       weak = disciple(%{family: "神龙教", shen: -50_000, skills: %{"shedao-qigong" => 99}})
-      assert {:error, "你的蛇岛奇功学好了么？还好意思来问我？"} =
-               SectMaster.inquiry_grant(weak, npc_stats, cfg)
+      assert {:error, "你的蛇岛奇功学好了么？还好意思来问我？"} = SectMaster.inquiry_grant(weak, npc_stats, cfg)
     end
 
     test "神龙再现：max_shen=-50000（shen=-50000 边界放行，shen=-40000 拒绝）", %{world: world} do
@@ -6303,6 +6367,7 @@ alias Kantele.World.NpcInit
       assert {:ok, "shedao-qigong/xian", 0} = SectMaster.inquiry_grant(boundary, npc_stats, cfg)
 
       too_soft = disciple(%{family: "神龙教", shen: -40_000, skills: %{"shedao-qigong" => 120}})
+
       assert {:error, "你要好好为我神教效力，手段要更狠更毒。我才能传你这门绝招！"} =
                SectMaster.inquiry_grant(too_soft, npc_stats, cfg)
     end

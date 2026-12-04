@@ -1,15 +1,15 @@
 defmodule Kantele.World.XiaoyaoPassZhenlongTest do
   @moduledoc """
-  逍遥派 #808：无崖子珍珓 `pass_zhenlong` 收徒分支定向测试。
+  逍遥派 #808：无崖子珍珑 `pass_zhenlong` 收徒分支定向测试。
 
   LPC 依据：`kungfu/class/xiaoyao/wuyazi.c:143-180` attempt_apprentice pass_zhenlong 分支。
 
   测试覆盖：
-  - 无崖子 + temp["pass_zhenlong"] 时，优先于 recruit_gate?/3 触发
+  - 无崖子 + temp["pass_zhenlong"] 时，按 LPC 原文绕过 recruit_gate?/3 直接收徒
   - betrayer/times > 0：叹息+告白拒绝，不进入常规门控
   - betrayer/times == 0：set("betryer/times", btimes)，max_neili<500 时传功+技能提升+vision 广播
-  - max_neili >= 500 时不传功，直接进入常规门控
-  - 非无崖子或无 temp 标记时，不触发珍珓分支，走常规门控
+  - max_neili >= 500 时不传功，直接收徒
+  - 非无崖子或无 temp 标记时，不触发珍珑分支，走常规门控
   """
 
   use ExUnit.Case, async: false
@@ -44,6 +44,7 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
   # 玩家侧 event data（NpcFamilyEvent.apprentice 回执）
   defp recruit_data(overrides \\ %{}) do
     overrides = Map.new(overrides)
+
     %{
       ok: true,
       family: "逍遥派",
@@ -103,6 +104,7 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
     |> Enum.map(fn
       {:publish, _channel, %Event{data: %{text: text}}, _opts, _error_fun} ->
         text
+
       _ ->
         ""
     end)
@@ -110,35 +112,40 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
   end
 
   describe "pass_zhenlong 拦截点" do
-    test "无崖子 + temp[pass_zhenlong] → 进入珍珓分支（不直接走 recruit_gate?）" do
+    test "无崖子 + temp[pass_zhenlong] → 进入珍珑分支（绕过 recruit_gate?/3）" do
       player = build_player(temp: %{"pass_zhenlong" => true})
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
-      # 珍珓分支中 max_neili=600 >= 500，不传功；常规门控达标 → :ok → accept
+      # 珍珑分支中 max_neili=600 >= 500，不传功；LPC 原文直接 recruit 并 return
       assert result.private.update_character != nil
       enrolled = result.private.update_character || result.character
       assert enrolled.meta.family.name == "逍遥派"
       assert Map.get(enrolled.meta.temp, "pass_zhenlong") == nil
       # betryer/times 被记录（值为 0，typo 键保留）
       assert Map.get(enrolled.meta.env, "betryer") == %{times: 0}
-      assert output_text(result) =~ "想不到在这世上竟然还有人可以继承我逍遥派的衣钵"
+      assert vision_text(result) =~ "无崖子哈哈大笑。"
+      assert vision_text(result) =~ "你破了珍珑，和我是有缘人，我一定要收你为徒！"
+      # 非珍珑分支的 accept_msg 不应在珍珑分支私发
+      refute output_text(result) =~ "想不到在这世上竟然还有人可以继承我逍遥派的衣钵"
     end
 
-    test "非无崖子 NPC → 不触发珍珓分支，走常规门控" do
+    test "非无崖子 NPC → 不触发珍珑分支，走常规门控" do
       player = build_player(temp: %{"pass_zhenlong" => true})
       conn = build_conn(player)
 
       data = recruit_data(master_name: "张三丰")
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: data}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: data}
+        )
 
       # 常规门控达标 → 收徒成功，temp 保留（未被删除）
       assert result.private.update_character != nil
@@ -146,14 +153,15 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
       assert Map.get(enrolled.meta.temp, "pass_zhenlong") == true
     end
 
-    test "无崖子 + 无 temp[pass_zhenlong] → 不触发珍珓分支，走常规门控" do
+    test "无崖子 + 无 temp[pass_zhenlong] → 不触发珍珑分支，走常规门控" do
       player = build_player(temp: %{})
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
       # 常规门控达标 → 收徒成功
       assert result.private.update_character != nil
@@ -162,16 +170,19 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
 
   describe "betrayer/times 门" do
     test "betrayer/times > 0 → 叹息+告白拒绝，不进入常规门控" do
-      player = build_player(
-        temp: %{"pass_zhenlong" => true},
-        env: %{"betrayer" => %{"times" => 2}}
-      )
+      player =
+        build_player(
+          temp: %{"pass_zhenlong" => true},
+          env: %{"betrayer" => %{"times" => 2}}
+        )
+
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
       # 拒绝：不写入 family
       assert result.private.update_character == nil
@@ -184,16 +195,19 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
     end
 
     test "betrayer/times == 0 → 通过，记录 betryer/times=0" do
-      player = build_player(
-        temp: %{"pass_zhenlong" => true},
-        env: %{"betrayer" => %{"times" => 0}}
-      )
+      player =
+        build_player(
+          temp: %{"pass_zhenlong" => true},
+          env: %{"betrayer" => %{"times" => 0}}
+        )
+
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
       enrolled = result.private.update_character || result.character
       assert enrolled.meta.family.name == "逍遥派"
@@ -201,16 +215,19 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
     end
 
     test "betrayer 缺失 → 视为 0，通过" do
-      player = build_player(
-        temp: %{"pass_zhenlong" => true},
-        env: %{}
-      )
+      player =
+        build_player(
+          temp: %{"pass_zhenlong" => true},
+          env: %{}
+        )
+
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
       enrolled = result.private.update_character || result.character
       assert enrolled.meta.family.name == "逍遥派"
@@ -220,29 +237,40 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
 
   describe "传功（max_neili < 500）" do
     test "max_neili < 500 → 内力上限提至 500+random(100)，force/bei ming shengong 提至 50+random(10)" do
-      player = build_player(
-        temp: %{"pass_zhenlong" => true},
-        max_neili: 300,
-        stats: %Stats{
-          skills: %{"xiaoyao-xinfa" => 150, "force" => 130, "dodge" => 150, "beiming-shengong" => 20},
-          int: 45,
-          per: 30,
-          combat_exp: 600_000,
-          shen: 0
-        }
-      )
+      player =
+        build_player(
+          temp: %{"pass_zhenlong" => true},
+          max_neili: 300,
+          stats: %Stats{
+            skills: %{
+              "xiaoyao-xinfa" => 150,
+              "force" => 130,
+              "dodge" => 150,
+              "beiming-shengong" => 20
+            },
+            int: 45,
+            per: 30,
+            combat_exp: 600_000,
+            shen: 0
+          }
+        )
+
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
       enrolled = result.private.update_character || result.character
       new_max_neili = enrolled.meta.vitals.max_neili
       assert new_max_neili >= 500 and new_max_neili <= 600
       assert enrolled.meta.stats.skills["force"] == 130
-      assert enrolled.meta.stats.skills["beiming-shengong"] >= 50 and enrolled.meta.stats.skills["beiming-shengong"] <= 60
+
+      assert enrolled.meta.stats.skills["beiming-shengong"] >= 50 and
+               enrolled.meta.stats.skills["beiming-shengong"] <= 60
+
       assert enrolled.meta.family.name == "逍遥派"
 
       # vision 广播
@@ -250,23 +278,31 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
     end
 
     test "force >= 50 且 beiming-shengong >= 50 → 不覆盖现有等级" do
-      player = build_player(
-        temp: %{"pass_zhenlong" => true},
-        max_neili: 300,
-        stats: %Stats{
-          skills: %{"xiaoyao-xinfa" => 150, "force" => 200, "dodge" => 150, "beiming-shengong" => 200},
-          int: 45,
-          per: 30,
-          combat_exp: 600_000,
-          shen: 0
-        }
-      )
+      player =
+        build_player(
+          temp: %{"pass_zhenlong" => true},
+          max_neili: 300,
+          stats: %Stats{
+            skills: %{
+              "xiaoyao-xinfa" => 150,
+              "force" => 200,
+              "dodge" => 150,
+              "beiming-shengong" => 200
+            },
+            int: 45,
+            per: 30,
+            combat_exp: 600_000,
+            shen: 0
+          }
+        )
+
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
       enrolled = result.private.update_character || result.character
       assert enrolled.meta.stats.skills["force"] == 200
@@ -274,24 +310,27 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
       assert enrolled.meta.family.name == "逍遥派"
     end
 
-    test "max_neili >= 500 → 不传功，直接进入常规门控" do
-      player = build_player(
-        temp: %{"pass_zhenlong" => true},
-        max_neili: 800,
-        stats: %Stats{
-          skills: %{"xiaoyao-xinfa" => 150, "force" => 150, "dodge" => 150},
-          int: 45,
-          per: 30,
-          combat_exp: 600_000,
-          shen: 0
-        }
-      )
+    test "max_neili >= 500 → 不传功，直接收徒" do
+      player =
+        build_player(
+          temp: %{"pass_zhenlong" => true},
+          max_neili: 800,
+          stats: %Stats{
+            skills: %{"xiaoyao-xinfa" => 150, "force" => 150, "dodge" => 150},
+            int: 45,
+            per: 30,
+            combat_exp: 600_000,
+            shen: 0
+          }
+        )
+
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
       enrolled = result.private.update_character || result.character
       assert enrolled.meta.vitals.max_neili == 800
@@ -301,31 +340,67 @@ defmodule Kantele.World.XiaoyaoPassZhenlongTest do
     end
   end
 
-  describe "常规门控拒绝（珍珓分支通过后仍被 recruit_gate? 拦截）" do
-    test "exp 不足 → 珍珓分支传功后，常规门控仍拒绝" do
-      player = build_player(
-        temp: %{"pass_zhenlong" => true},
-        max_neili: 300,
-        stats: %Stats{
-          skills: %{"xiaoyao-xinfa" => 150, "force" => 150, "dodge" => 150},
-          int: 45,
-          per: 30,
-          combat_exp: 100_000,
-          shen: 0
-        }
-      )
+  describe "珍珑分支绕过常规门控（LPC wuyazi.c:179 直接 return）" do
+    test "全部数值门不达标 → 仍收徒；传功按 LPC 原文生效" do
+      player =
+        build_player(
+          temp: %{"pass_zhenlong" => true},
+          max_neili: 300,
+          stats: %Stats{
+            skills: %{
+              "xiaoyao-xinfa" => 1,
+              "xiaowuxiang" => 1,
+              "beiming-shengong" => 1,
+              "force" => 1,
+              "dodge" => 1
+            },
+            int: 1,
+            per: 1,
+            combat_exp: 1,
+            shen: 100_000
+          }
+        )
+
       conn = build_conn(player)
 
-      result = FamilyEvent.result(
-        conn,
-        %Event{topic: "family/result", data: recruit_data()}
-      )
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
 
-      # 珍珓分支执行（传功），但 exp 不足被常规门控拒绝
-      assert result.private.update_character == nil
-      assert output_text(result) =~ "经验尚浅"
+      enrolled = result.private.update_character || result.character
+      assert enrolled.meta.family.name == "逍遥派"
+      refute output_text(result) =~ "经验尚浅"
+      refute output_text(result) =~ "悟性"
       # 传功仍然生效（vision 广播已发出，max_neili 已落盘）
       assert vision_text(result) =~ "传你一股内力助你一臂之力"
+      assert enrolled.meta.vitals.max_neili >= 500
+    end
+
+    test "无 pass_zhenlong → 常规门控仍会拒绝低经验玩家" do
+      player =
+        build_player(
+          temp: %{},
+          stats: %Stats{
+            skills: %{"xiaoyao-xinfa" => 150, "force" => 150, "dodge" => 150},
+            int: 45,
+            per: 30,
+            combat_exp: 100_000,
+            shen: 0
+          }
+        )
+
+      conn = build_conn(player)
+
+      result =
+        FamilyEvent.result(
+          conn,
+          %Event{topic: "family/result", data: recruit_data()}
+        )
+
+      assert result.private.update_character == nil
+      assert output_text(result) =~ "经验尚浅"
     end
   end
 end

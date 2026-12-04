@@ -864,7 +864,16 @@ behavior_config = {
           lamaism = 40
           force = 75
         }
-        class = "bonze"
+        # LPC baoxiang.c:95-101 / shengdi.c:93-99：非 bonze 先
+        # set_temp("pending/join_bonze", 1) 再拒绝；原 `class = "bonze"` 只是
+        # 收徒后的继承字段，不是门控，改用 require_class 才真正阻止非出家人。
+        require_class = "bonze"
+        class_deny_pending = "pending/join_bonze"
+        class_deny = "你不是出家人，我们血刀门是不会收留的。如果你要出家，请找善勇师弟。"
+        # LPC baoxiang.c:103-108 / shengdi.c:101-106：shen > 0 时先 say，
+        # 再 this_object()->kill_ob(ob)，不是普通 max_shen 拒绝。
+        max_shen_kill = true
+        max_shen_deny = "我正想找你们侠义道的晦气。"
       }
 
       # LPC: kungfu/class/xuedao/baoxiang.c ask_skill1 —— 红莲刀法「流星火雨」。
@@ -1038,7 +1047,16 @@ behavior_config = {
           lamaism = 50
           force = 70
         }
-        class = "bonze"
+        # LPC baoxiang.c:95-101 / shengdi.c:93-99：非 bonze 先
+        # set_temp("pending/join_bonze", 1) 再拒绝；原 `class = "bonze"` 只是
+        # 收徒后的继承字段，不是门控，改用 require_class 才真正阻止非出家人。
+        require_class = "bonze"
+        class_deny_pending = "pending/join_bonze"
+        class_deny = "你不是出家人，我们血刀门是不会收留的。如果你要出家，请找善勇师弟。"
+        # LPC baoxiang.c:103-108 / shengdi.c:101-106：shen > 0 时先 say，
+        # 再 this_object()->kill_ob(ob)，不是普通 max_shen 拒绝。
+        max_shen_kill = true
+        max_shen_deny = "我正想找你们侠义道的晦气。"
       }
 
       # LPC: kungfu/class/xuedao/shengdi.c ask_skill1 —— 雪山刀法「冰河开封」。

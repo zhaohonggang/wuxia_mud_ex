@@ -32,6 +32,7 @@
 
 ## 已知既有红（非本批引入，不修）
 - `inquiry_sect_masters_test.exs`、`honghua_teaching_test.exs`：32 位 BEAM eheap_alloc 中止，环境债，单跑必过。
+- `sect_master_test.exs`：2 项 DamoGate `min_int<35` 失败（通用 #997 `min_int` 硬门与达摩 warning-only 语义冲突），非本批引入；此前记「5 项」应更正为 2 项。
 
 ## 易错项（勿"修正"）
 - Loader `gate_order` 有白名单（`lib/kantele/world/loader.ex:~2238`）：新增值必须加入，否则静默回落 `permit_first`（桑三娘 `lpc_riyue_sang` 曾踩坑）。
@@ -51,3 +52,12 @@
 - `put_character` 后 `conn.character` 是旧快照，读 `meta.carrying` 用 `conn.private.update_character || conn.character`。
 - 门控只在 NPC 进程读玩家快照；跨进程 meta 改须经 `give/result` 回执由玩家进程落地。
 - LPC `improve_skill("martial-cognize",1500000)` 为批量加点，ex 直接 `Map.put(stats.skills,...,+1_500_000)`，不走 `LearnGate.improve_skill/2`。
+- UCL `apprentice.class` 是**收徒后职业继承**；`require_class` 才是**准入门**。二者不可互换（宝象/胜谛曾用错）。
+- `npc_shop_event.ex` 中 `deny_all=true` 先于 `teach.family` 处理：只写 `teach.family` 而无 `apprentice` 的 NPC 会被误收徒（洪安通/慕容龙城曾踩坑）。
+- LPC `wuyazi.c:143-180` 珍珑 `pass_zhenlong` 分支在 `command("recruit")` 后直接 `return`，**不调用 permit_recruit**，也不检查 force/dodge/int/exp；ex `family_event.ex` 已改为直接 `accept/5`，勿再送回 `recruit_gate?/3`。
+- LPC `ding.c:168-199` 丁春秋是两步收徒：数字门后先落 `pending/flatter`；`flatter` 必须同时含「星宿老仙」与「德配天地/威震寰宇/古今无比」之一才 recruit。
+- LPC 非 bonze 分支不一定只是拒绝：血刀老祖/善勇/宝象/胜谛会先 `set_temp("pending/join_bonze", 1)` 再拒；UCL 用 `class_deny_pending` 显式开启，`SectMaster` 返回 `{:error_with_temp,...}` 由 FamilyEvent 落 temp。
+- LPC 宝象/胜谛 `shen > 0` 是 `say` 后 `kill_ob`，不是普通 `max_shen` 拒绝；UCL `max_shen_kill=true`，FamilyEvent 借 `family/result` 回执的 `master_pid` 调 `NpcAttack.kill_ob/2`。
+- 血刀老祖/金轮法王 LPC 门序是 `class → exp → shen → 技能`；缺省 `permit_first` 把 `max_shen` 提前，必须用 `gate_order="lpc_xuedao_exp_first"` 并加入 Loader 白名单。
+- `family_event.ex` 的 `PlayerMeta` 必须 alias `Kantele.Character.PlayerMeta`；旧 `alias Kantele.Character` 指向不存在模块，`put_temp/3`、`put_mark/3` 运行时必崩。
+- `mix format` 单个大文件可能重排大量无关代码（`sect_master.ex` 曾产生 50+ 行格式噪声）；改共享大文件时只格式化改动片段或先 `git checkout` 后最小重贴，避免污染 diff。

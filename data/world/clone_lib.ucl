@@ -36561,6 +36561,18 @@ chats = [
     }
   }
 
+  # #1556 LPC murong/longcheng.c:83-91 从不 recruit：同门只额外提示可传刀法，
+  # 外人说「我不收徒弟。」原 UCL 无 apprentice，npc_shop_event 会误收弟子。
+  apprentice = {
+    family = "慕容世家"
+    deny_all = true
+    deny_msg = "我不收徒弟。"
+    # UCL 键只能是 ASCII 标识符，故按 #1044 既有写法编码同门分支文案。
+    deny_msg_by_family = [
+      { family = "慕容世家" msg = "我早就不收徒弟了，不过你也是我们慕容家的传人，我就传你一套刀法(longcheng-shendao)吧！" }
+    ]
+  }
+
   carry = [
     { id = items.gangdao.id },
     { id = items.cloth.id }
@@ -49650,6 +49662,15 @@ chats = [
     }
   }
 
+  # #1556 LPC shenlong/hong.c:266-269 attempt_apprentice 无条件拒收：
+  # 「对不起，我神龙教不对外收徒。」原 UCL 只有 teach.family，会被
+  # npc_shop_event 当作可收徒 NPC 而误收弟子；显式 deny_all 固定拒收语义。
+  apprentice = {
+    family = "神龙教"
+    deny_all = true
+    deny_msg = "对不起，我神龙教不对外收徒。"
+  }
+
   inquiries = [
     { key = "入教" value = "一般人是入不了我神龙教的(join shenlongjiao)。" },
     { key = "摧心断肠" value = {
@@ -60599,10 +60620,25 @@ chats = [
     permit_recruit = true
     gender = "男性"
     require_class = "bonze"
+    # LPC laozu.c:159-164：非 bonze 先 set_temp("pending/join_bonze", 1)，
+    # 再说「去找善勇」；该 temp 是后续 kneel 受戒的入口，不是收徒后继承。
+    class_deny_pending = "pending/join_bonze"
+    class_deny = "你不是出家人，我们血刀门是不会收留的。如果你要出家，去找善勇。"
+    # LPC laozu.c:167-177：combat_exp 门在 shen 门之前；缺省 permit_first
+    # 会把 max_shen 提前，故用独立门序。
+    gate_order = "lpc_xuedao_exp_first"
     min_exp = 350000
+    min_exp_deny = "你的实战经验也忒差了，回去好好给我练功去！"
     max_shen = -50000
+    max_shen_deny = "你是不是向着侠义道，连杀人都不会！"
     min_skills = { lamaism = 140 mizong_neigong = 100 blade = 120 }
-}
+    recruit_skill_order = ["lamaism", "mizong-neigong", "blade"]
+    min_skills_deny = {
+      lamaism = "虽说咱们平时烧杀抢掠，但总归也算是佛门弟子。待你的密宗佛法提高后再来找我吧。"
+      mizong_neigong = "你这个废物！怎么练的？内功这么差！"
+      blade = "你刀法这么差，还有脸来见我？"
+    }
+  }
 
   accept = [
     { kind = "xuedao_laozu" }
@@ -60671,6 +60707,10 @@ chats = [
     gender = "男性"
     permit_recruit = true
     require_class = "bonze"
+    # LPC shanyong.c:101-106：非 bonze 先 set_temp("pending/join_bonze", 1)，
+    # 再提示 kneel 受戒；与 inquiries 的「出家/剃度」共用同一 pending 键。
+    class_deny_pending = "pending/join_bonze"
+    class_deny = "你不是出家人，我们血刀门是不会收留的。如果你决定要出家，就跪下吧(kneel)。"
     accept_msg = "好吧，我就收下你了。"
   }
 
@@ -61246,9 +61286,20 @@ chats = [
     permit_recruit = true
     gender = "男性"
     require_class = "bonze"
+    # LPC fawang.c:179-185：非 bonze 只拒绝，不置 pending/join_bonze。
+    class_deny = "我佛门的清规戒律甚多。这位大侠还是请回吧！"
+    # LPC fawang.c:187-197：combat_exp 门在 shen 门之前。
+    gate_order = "lpc_xuedao_exp_first"
     min_exp = 450000
+    min_exp_deny = "你的实战经验不足，还是回去再练练先。"
     max_shen = -80000
+    max_shen_deny = "你这人太过心软，成不了什么气候。"
     min_skills = { mizong_neigong = 120 lamaism = 150 }
+    recruit_skill_order = ["mizong-neigong", "lamaism"]
+    min_skills_deny = {
+      mizong_neigong = "你内功这么差，怎么修行高深的武技？"
+      lamaism = "入我大轮寺，修习密宗心法是首要的。这位大侠是否还应该多多钻研本门的心法？"
+    }
 }
 
   prepared = {
@@ -62112,6 +62163,9 @@ chats = [
     betray_times_deny = "嘿！咱镖局留着你这样的背信弃义之徒肯定是吃里爬外！"
     other_family_deny = "不妥，不妥！你已经有师承了。"
     accept_msg = "既然这样，那你就留下吧。"
+    # LPC zhenyuan/daiyongming.c:69-70 收徒后若非 fighter 则显式 set("class","fighter")。
+    # loader 的 apprentice.class 即该继承语义（非门控）。
+    class = "fighter"
   }
 
   combat = {
