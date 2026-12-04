@@ -27,31 +27,31 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 300 |
-| dodge | 280 |
-| parry | 280 |
-| finger | 280 |
-| tiannan-step | 280 |
-| kurong-changong | 280 |
-| duanshi-xinfa | 300 |
-| sun-finger | 280 |
-| literate | 260 |
-| buddhism | 260 |
-| lamaism | 260 |
-| martial-cognize | 220 |
+| force (内功) | 300 |
+| dodge (轻功) | 280 |
+| parry (招架) | 280 |
+| finger (指法) | 280 |
+| tiannan-step (天南步法) | 280 |
+| kurong-changong (枯荣禅功) | 280 |
+| duanshi-xinfa (段氏心法) | 300 |
+| sun-finger (一阳指) | 280 |
+| literate (读书写字) | 260 |
+| buddhism (佛学) | 260 |
+| lamaism (密宗心法) | 260 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
-- `literate` — UCL `no_teach` 块：抱歉，想学文化请去找教书先生。
-- `force` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
-- `dodge` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
-- `parry` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
-- `finger` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
-- `tiannan_step` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
-- `kurong_changong` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
-- `duanshi_xinfa` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
-- `sun_finger` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
-- `martial_cognize` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `literate (读书写字)` — UCL `no_teach` 块：抱歉，想学文化请去找教书先生。
+- `force (内功)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `dodge (轻功)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `parry (招架)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `finger (指法)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `tiannan_step (天南步法)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `kurong_changong (枯荣禅功)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `duanshi_xinfa (段氏心法)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `sun_finger (一阳指)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
+- `martial_cognize (武学修养)` — UCL `no_teach` 块：做人不要一味凶猛好杀，尽学一些杀伤人命的武技。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`

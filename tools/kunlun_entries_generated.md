@@ -20,51 +20,51 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 210 | 0 |
-| kunlun_xinfa | 200 | 0 |
-| liangyi_shengong | 210 | 0 |
-| dodge | 180 | 0 |
-| chuanyun_bu | 180 | 0 |
-| hand | 210 | 0 |
-| sanyin_shou | 210 | 0 |
-| cuff | 210 | 0 |
-| zhentian_quan | 210 | 0 |
-| parry | 200 | 0 |
-| sword | 200 | 0 |
-| kunlun_jian | 200 | 0 |
-| xunlei_jian | 200 | 0 |
-| zhengliangyi_jian | 200 | 0 |
-| throwing | 180 | 0 |
-| kunlun_qifa | 180 | 0 |
-| tanqin_jifa | 160 | 0 |
-| qiuyue_lai | 160 | 0 |
-| literate | 220 | 0 |
-| martial_cognize | 200 | 0 |
+| force (内功) | 210 | 0 |
+| kunlun_xinfa (昆仑心法) | 200 | 0 |
+| liangyi_shengong (两仪神功) | 210 | 0 |
+| dodge (轻功) | 180 | 0 |
+| chuanyun_bu (穿云步) | 180 | 0 |
+| hand (手法) | 210 | 0 |
+| sanyin_shou (三阴手) | 210 | 0 |
+| cuff (拳法) | 210 | 0 |
+| zhentian_quan (震天拳) | 210 | 0 |
+| parry (招架) | 200 | 0 |
+| sword (剑法) | 200 | 0 |
+| kunlun_jian (昆仑剑) | 200 | 0 |
+| xunlei_jian (迅雷剑) | 200 | 0 |
+| zhengliangyi_jian (正宗两仪剑) | 200 | 0 |
+| throwing (暗器) | 180 | 0 |
+| kunlun_qifa (昆仑奇功) | 180 | 0 |
+| tanqin_jifa (弹琴剑法) | 160 | 0 |
+| qiuyue_lai (秋月籁) | 160 | 0 |
+| literate (读书写字) | 220 | 0 |
+| martial_cognize (武学修养) | 200 | 0 |
 
 #### 班淑娴 (kunlun_banshuxian) 自身武功 (LPC `kunlun/banshuxian.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 210 |
-| kunlun-xinfa | 200 |
-| liangyi-shengong | 210 |
-| dodge | 180 |
-| chuanyun-bu | 180 |
-| hand | 210 |
-| sanyin-shou | 210 |
-| cuff | 210 |
-| zhentian-quan | 210 |
-| parry | 200 |
-| sword | 200 |
-| kunlun-jian | 200 |
-| xunlei-jian | 200 |
-| zhengliangyi-jian | 200 |
-| throwing | 180 |
-| kunlun-qifa | 180 |
-| tanqin-jifa | 160 |
-| qiuyue-lai | 160 |
-| literate | 220 |
-| martial-cognize | 200 |
+| force (内功) | 210 |
+| kunlun-xinfa (昆仑心法) | 200 |
+| liangyi-shengong (两仪神功) | 210 |
+| dodge (轻功) | 180 |
+| chuanyun-bu (穿云步) | 180 |
+| hand (手法) | 210 |
+| sanyin-shou (三阴手) | 210 |
+| cuff (拳法) | 210 |
+| zhentian-quan (震天拳) | 210 |
+| parry (招架) | 200 |
+| sword (剑法) | 200 |
+| kunlun-jian (昆仑剑) | 200 |
+| xunlei-jian (迅雷剑) | 200 |
+| zhengliangyi-jian (正宗两仪剑) | 200 |
+| throwing (暗器) | 180 |
+| kunlun-qifa (昆仑奇功) | 180 |
+| tanqin-jifa (弹琴剑法) | 160 |
+| qiuyue-lai (秋月籁) | 160 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -109,63 +109,63 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 300 | 0 |
-| kunlun_xinfa | 300 | 0 |
-| liangyi_shengong | 300 | 0 |
-| dodge | 300 | 0 |
-| chuanyun_bu | 300 | 0 |
-| strike | 300 | 0 |
-| kunlun_zhang | 300 | 0 |
-| hand | 300 | 0 |
-| sanyin_shou | 300 | 0 |
-| cuff | 300 | 0 |
-| zhentian_quan | 300 | 0 |
-| parry | 300 | 0 |
-| sword | 320 | 0 |
-| kunlun_jian | 300 | 0 |
-| xunlei_jian | 300 | 0 |
-| zhengliangyi_jian | 300 | 0 |
-| qiankun_jian | 320 | 0 |
-| throwing | 300 | 0 |
-| kunlun_qifa | 300 | 0 |
-| tanqin_jifa | 320 | 0 |
-| jian_jia | 320 | 0 |
-| qiuyue_lai | 320 | 0 |
-| tieqin_yin | 300 | 0 |
-| chess | 320 | 0 |
-| literate | 280 | 0 |
-| martial_cognize | 300 | 0 |
+| force (内功) | 300 | 0 |
+| kunlun_xinfa (昆仑心法) | 300 | 0 |
+| liangyi_shengong (两仪神功) | 300 | 0 |
+| dodge (轻功) | 300 | 0 |
+| chuanyun_bu (穿云步) | 300 | 0 |
+| strike (掌法) | 300 | 0 |
+| kunlun_zhang (昆仑掌法) | 300 | 0 |
+| hand (手法) | 300 | 0 |
+| sanyin_shou (三阴手) | 300 | 0 |
+| cuff (拳法) | 300 | 0 |
+| zhentian_quan (震天拳) | 300 | 0 |
+| parry (招架) | 300 | 0 |
+| sword (剑法) | 320 | 0 |
+| kunlun_jian (昆仑剑) | 300 | 0 |
+| xunlei_jian (迅雷剑) | 300 | 0 |
+| zhengliangyi_jian (正宗两仪剑) | 300 | 0 |
+| qiankun_jian (乾坤神剑) | 320 | 0 |
+| throwing (暗器) | 300 | 0 |
+| kunlun_qifa (昆仑奇功) | 300 | 0 |
+| tanqin_jifa (弹琴剑法) | 320 | 0 |
+| jian_jia (蒹葭) | 320 | 0 |
+| qiuyue_lai (秋月籁) | 320 | 0 |
+| tieqin_yin (铁琴引) | 300 | 0 |
+| chess (棋艺) | 320 | 0 |
+| literate (读书写字) | 280 | 0 |
+| martial_cognize (武学修养) | 300 | 0 |
 
 #### 何足道 (kunlun_hezudao) 自身武功 (LPC `kunlun/hezudao.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 300 |
-| kunlun-xinfa | 300 |
-| liangyi-shengong | 300 |
-| dodge | 300 |
-| chuanyun-bu | 300 |
-| strike | 300 |
-| kunlun-zhang | 300 |
-| hand | 300 |
-| sanyin-shou | 300 |
-| cuff | 300 |
-| zhentian-quan | 300 |
-| parry | 300 |
-| sword | 320 |
-| kunlun-jian | 300 |
-| xunlei-jian | 300 |
-| zhengliangyi-jian | 300 |
-| qiankun-jian | 320 |
-| throwing | 300 |
-| kunlun-qifa | 300 |
-| tanqin-jifa | 320 |
-| jian-jia | 320 |
-| qiuyue-lai | 320 |
-| tieqin-yin | 300 |
-| chess | 320 |
-| literate | 280 |
-| martial-cognize | 300 |
+| force (内功) | 300 |
+| kunlun-xinfa (昆仑心法) | 300 |
+| liangyi-shengong (两仪神功) | 300 |
+| dodge (轻功) | 300 |
+| chuanyun-bu (穿云步) | 300 |
+| strike (掌法) | 300 |
+| kunlun-zhang (昆仑掌法) | 300 |
+| hand (手法) | 300 |
+| sanyin-shou (三阴手) | 300 |
+| cuff (拳法) | 300 |
+| zhentian-quan (震天拳) | 300 |
+| parry (招架) | 300 |
+| sword (剑法) | 320 |
+| kunlun-jian (昆仑剑) | 300 |
+| xunlei-jian (迅雷剑) | 300 |
+| zhengliangyi-jian (正宗两仪剑) | 300 |
+| qiankun-jian (乾坤神剑) | 320 |
+| throwing (暗器) | 300 |
+| kunlun-qifa (昆仑奇功) | 300 |
+| tanqin-jifa (弹琴剑法) | 320 |
+| jian-jia (蒹葭) | 320 |
+| qiuyue-lai (秋月籁) | 320 |
+| tieqin-yin (铁琴引) | 300 |
+| chess (棋艺) | 320 |
+| literate (读书写字) | 280 |
+| martial-cognize (武学修养) | 300 |
 
 #### 不可学习 (no_teach)
 
@@ -208,50 +208,50 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 130 | 0 |
-| kunlun_xinfa | 130 | 0 |
-| dodge | 130 | 0 |
-| chuanyun_bu | 130 | 0 |
-| hand | 140 | 0 |
-| sanyin_shou | 140 | 0 |
-| cuff | 140 | 0 |
-| zhentian_quan | 140 | 0 |
-| parry | 140 | 0 |
-| sword | 130 | 0 |
-| xunlei_jian | 130 | 0 |
-| throwing | 140 | 0 |
-| kunlun_qifa | 140 | 0 |
-| literate | 140 | 0 |
-| liangyi_shengong | 130 | 0 |
-| zhengliangyi_jian | 130 | 0 |
-| martial_cognize | 120 | 0 |
+| force (内功) | 130 | 0 |
+| kunlun_xinfa (昆仑心法) | 130 | 0 |
+| dodge (轻功) | 130 | 0 |
+| chuanyun_bu (穿云步) | 130 | 0 |
+| hand (手法) | 140 | 0 |
+| sanyin_shou (三阴手) | 140 | 0 |
+| cuff (拳法) | 140 | 0 |
+| zhentian_quan (震天拳) | 140 | 0 |
+| parry (招架) | 140 | 0 |
+| sword (剑法) | 130 | 0 |
+| xunlei_jian (迅雷剑) | 130 | 0 |
+| throwing (暗器) | 140 | 0 |
+| kunlun_qifa (昆仑奇功) | 140 | 0 |
+| literate (读书写字) | 140 | 0 |
+| liangyi_shengong (两仪神功) | 130 | 0 |
+| zhengliangyi_jian (正宗两仪剑) | 130 | 0 |
+| martial_cognize (武学修养) | 120 | 0 |
 
 #### 卫四娘 (kunlun_weisiniang) 自身武功 (LPC `kunlun/weisiniang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 130 |
-| kunlun-xinfa | 130 |
-| dodge | 130 |
-| chuanyun-bu | 130 |
-| hand | 140 |
-| sanyin-shou | 140 |
-| cuff | 140 |
-| zhentian-quan | 140 |
-| parry | 140 |
-| sword | 130 |
-| xunlei-jian | 130 |
-| throwing | 140 |
-| kunlun-qifa | 140 |
-| literate | 140 |
-| liangyi-shengong | 130 |
-| zhengliangyi-jian | 130 |
-| martial-cognize | 120 |
+| force (内功) | 130 |
+| kunlun-xinfa (昆仑心法) | 130 |
+| dodge (轻功) | 130 |
+| chuanyun-bu (穿云步) | 130 |
+| hand (手法) | 140 |
+| sanyin-shou (三阴手) | 140 |
+| cuff (拳法) | 140 |
+| zhentian-quan (震天拳) | 140 |
+| parry (招架) | 140 |
+| sword (剑法) | 130 |
+| xunlei-jian (迅雷剑) | 130 |
+| throwing (暗器) | 140 |
+| kunlun-qifa (昆仑奇功) | 140 |
+| literate (读书写字) | 140 |
+| liangyi-shengong (两仪神功) | 130 |
+| zhengliangyi-jian (正宗两仪剑) | 130 |
+| martial-cognize (武学修养) | 120 |
 
 #### 不可学习 (no_teach)
 
-- `liangyi_shengong` — 两仪神功需得掌门人亲自传授。（JSON no_teach 同项，已合并）
-- `zhengliangyi_jian` — 正两仪剑法乃本门神功，需要掌门人亲自传授。（JSON no_teach 同项，已合并）
+- `liangyi_shengong (两仪神功)` — 两仪神功需得掌门人亲自传授。（JSON no_teach 同项，已合并）
+- `zhengliangyi_jian (正宗两仪剑)` — 正两仪剑法乃本门神功，需要掌门人亲自传授。（JSON no_teach 同项，已合并）
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -284,50 +284,50 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 150 | 0 |
-| kunlun_xinfa | 150 | 0 |
-| dodge | 120 | 0 |
-| chuanyun_bu | 120 | 0 |
-| hand | 120 | 0 |
-| sanyin_shou | 120 | 0 |
-| cuff | 120 | 0 |
-| zhentian_quan | 120 | 0 |
-| parry | 120 | 0 |
-| sword | 150 | 0 |
-| xunlei_jian | 150 | 0 |
-| throwing | 120 | 0 |
-| kunlun_qifa | 120 | 0 |
-| literate | 140 | 0 |
-| liangyi_shengong | 120 | 0 |
-| zhengliangyi_jian | 120 | 0 |
-| martial_cognize | 100 | 0 |
+| force (内功) | 150 | 0 |
+| kunlun_xinfa (昆仑心法) | 150 | 0 |
+| dodge (轻功) | 120 | 0 |
+| chuanyun_bu (穿云步) | 120 | 0 |
+| hand (手法) | 120 | 0 |
+| sanyin_shou (三阴手) | 120 | 0 |
+| cuff (拳法) | 120 | 0 |
+| zhentian_quan (震天拳) | 120 | 0 |
+| parry (招架) | 120 | 0 |
+| sword (剑法) | 150 | 0 |
+| xunlei_jian (迅雷剑) | 150 | 0 |
+| throwing (暗器) | 120 | 0 |
+| kunlun_qifa (昆仑奇功) | 120 | 0 |
+| literate (读书写字) | 140 | 0 |
+| liangyi_shengong (两仪神功) | 120 | 0 |
+| zhengliangyi_jian (正宗两仪剑) | 120 | 0 |
+| martial_cognize (武学修养) | 100 | 0 |
 
 #### 西华子 (kunlun_xihuazi) 自身武功 (LPC `kunlun/xihuazi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 150 |
-| kunlun-xinfa | 150 |
-| dodge | 120 |
-| chuanyun-bu | 120 |
-| hand | 120 |
-| sanyin-shou | 120 |
-| cuff | 120 |
-| zhentian-quan | 120 |
-| parry | 120 |
-| sword | 150 |
-| xunlei-jian | 150 |
-| throwing | 120 |
-| kunlun-qifa | 120 |
-| literate | 140 |
-| liangyi-shengong | 120 |
-| zhengliangyi-jian | 120 |
-| martial-cognize | 100 |
+| force (内功) | 150 |
+| kunlun-xinfa (昆仑心法) | 150 |
+| dodge (轻功) | 120 |
+| chuanyun-bu (穿云步) | 120 |
+| hand (手法) | 120 |
+| sanyin-shou (三阴手) | 120 |
+| cuff (拳法) | 120 |
+| zhentian-quan (震天拳) | 120 |
+| parry (招架) | 120 |
+| sword (剑法) | 150 |
+| xunlei-jian (迅雷剑) | 150 |
+| throwing (暗器) | 120 |
+| kunlun-qifa (昆仑奇功) | 120 |
+| literate (读书写字) | 140 |
+| liangyi-shengong (两仪神功) | 120 |
+| zhengliangyi-jian (正宗两仪剑) | 120 |
+| martial-cognize (武学修养) | 100 |
 
 #### 不可学习 (no_teach)
 
-- `liangyi_shengong` — 两仪神功需得掌门人亲自传授。（JSON no_teach 同项，已合并）
-- `zhengliangyi_jian` — 正两仪剑法乃本门神功，需要掌门人亲自传授。（JSON no_teach 同项，已合并）
+- `liangyi_shengong (两仪神功)` — 两仪神功需得掌门人亲自传授。（JSON no_teach 同项，已合并）
+- `zhengliangyi_jian (正宗两仪剑)` — 正两仪剑法乃本门神功，需要掌门人亲自传授。（JSON no_teach 同项，已合并）
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`

@@ -9,6 +9,7 @@ hao/ma/qiu/tan/wangchuyi/li/qi/yin attempt bodies verified from JSON extraction)
 
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 quanzhen = {e["file"]: e for e in RAW if e["family"] == "全真教"}
@@ -259,5 +260,5 @@ lines.append("")
 lines.append("---")
 lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

@@ -17,31 +17,31 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 120 | 0 |
-| shenlong_xinfa | 120 | 0 |
-| dodge | 120 | 0 |
-| yixingbu | 120 | 0 |
-| hand | 120 | 0 |
-| shenlong_bashi | 120 | 0 |
-| parry | 120 | 0 |
-| staff | 120 | 0 |
-| shedao_qigong | 120 | 0 |
-| literate | 120 | 0 |
+| force (内功) | 120 | 0 |
+| shenlong_xinfa (神龙心法) | 120 | 0 |
+| dodge (轻功) | 120 | 0 |
+| yixingbu (易形步) | 120 | 0 |
+| hand (手法) | 120 | 0 |
+| shenlong_bashi (神龙八式) | 120 | 0 |
+| parry (招架) | 120 | 0 |
+| staff (杖法) | 120 | 0 |
+| shedao_qigong (蛇岛奇功) | 120 | 0 |
+| literate (读书写字) | 120 | 0 |
 
 #### 陆高轩 (shenlong_lu) 自身武功 (LPC `shenlong/lu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| shenlong-xinfa | 120 |
-| dodge | 120 |
-| yixingbu | 120 |
-| hand | 120 |
-| shenlong-bashi | 120 |
-| parry | 120 |
-| staff | 120 |
-| shedao-qigong | 120 |
-| literate | 120 |
+| force (内功) | 120 |
+| shenlong-xinfa (神龙心法) | 120 |
+| dodge (轻功) | 120 |
+| yixingbu (易形步) | 120 |
+| hand (手法) | 120 |
+| shenlong-bashi (神龙八式) | 120 |
+| parry (招架) | 120 |
+| staff (杖法) | 120 |
+| shedao-qigong (蛇岛奇功) | 120 |
+| literate (读书写字) | 120 |
 
 #### 不可学习 (no_teach)
 
@@ -73,33 +73,33 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 150 | 0 |
-| hand | 150 | 0 |
-| strike | 150 | 0 |
-| staff | 150 | 0 |
-| parry | 150 | 0 |
-| dodge | 150 | 0 |
-| yixingbu | 150 | 0 |
-| shenlong_bashi | 150 | 0 |
-| huagu_mianzhang | 150 | 0 |
-| shenlong_xinfa | 150 | 0 |
-| shedao_qigong | 150 | 0 |
+| force (内功) | 150 | 0 |
+| hand (手法) | 150 | 0 |
+| strike (掌法) | 150 | 0 |
+| staff (杖法) | 150 | 0 |
+| parry (招架) | 150 | 0 |
+| dodge (轻功) | 150 | 0 |
+| yixingbu (易形步) | 150 | 0 |
+| shenlong_bashi (神龙八式) | 150 | 0 |
+| huagu_mianzhang (花谷绵掌) | 150 | 0 |
+| shenlong_xinfa (神龙心法) | 150 | 0 |
+| shedao_qigong (蛇岛奇功) | 150 | 0 |
 
 #### 瘦头陀 (shenlong_shou) 自身武功 (LPC `shenlong/shou.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 150 |
-| hand | 150 |
-| strike | 150 |
-| staff | 150 |
-| parry | 150 |
-| dodge | 150 |
-| yixingbu | 150 |
-| shenlong-bashi | 150 |
-| huagu-mianzhang | 150 |
-| shenlong-xinfa | 150 |
-| shedao-qigong | 150 |
+| force (内功) | 150 |
+| hand (手法) | 150 |
+| strike (掌法) | 150 |
+| staff (杖法) | 150 |
+| parry (招架) | 150 |
+| dodge (轻功) | 150 |
+| yixingbu (易形步) | 150 |
+| shenlong-bashi (神龙八式) | 150 |
+| huagu-mianzhang (花谷绵掌) | 150 |
+| shenlong-xinfa (神龙心法) | 150 |
+| shedao-qigong (蛇岛奇功) | 150 |
 
 #### 不可学习 (no_teach)
 
@@ -131,39 +131,39 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 150 | 0 |
-| shenlong_xinfa | 150 | 0 |
-| dodge | 180 | 0 |
-| yixingbu | 160 | 0 |
-| hand | 150 | 0 |
-| strike | 180 | 0 |
-| shenlong_bashi | 150 | 0 |
-| huagu_mianzhang | 120 | 0 |
-| parry | 150 | 0 |
-| staff | 150 | 0 |
-| shedao_qigong | 120 | 0 |
-| literate | 100 | 0 |
-| medical | 200 | 0 |
-| shenlong_mixin | 200 | 0 |
+| force (内功) | 150 | 0 |
+| shenlong_xinfa (神龙心法) | 150 | 0 |
+| dodge (轻功) | 180 | 0 |
+| yixingbu (易形步) | 160 | 0 |
+| hand (手法) | 150 | 0 |
+| strike (掌法) | 180 | 0 |
+| shenlong_bashi (神龙八式) | 150 | 0 |
+| huagu_mianzhang (花谷绵掌) | 120 | 0 |
+| parry (招架) | 150 | 0 |
+| staff (杖法) | 150 | 0 |
+| shedao_qigong (蛇岛奇功) | 120 | 0 |
+| literate (读书写字) | 100 | 0 |
+| medical (医术) | 200 | 0 |
+| shenlong_mixin (神龙迷心) | 200 | 0 |
 
 #### 苏荃 (shenlong_su) 自身武功 (LPC `shenlong/su.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 150 |
-| shenlong-xinfa | 150 |
-| dodge | 180 |
-| yixingbu | 160 |
-| hand | 150 |
-| strike | 180 |
-| shenlong-bashi | 150 |
-| huagu-mianzhang | 120 |
-| parry | 150 |
-| staff | 150 |
-| shedao-qigong | 120 |
-| literate | 100 |
-| medical | 200 |
-| shenlong-mixin | 200 |
+| force (内功) | 150 |
+| shenlong-xinfa (神龙心法) | 150 |
+| dodge (轻功) | 180 |
+| yixingbu (易形步) | 160 |
+| hand (手法) | 150 |
+| strike (掌法) | 180 |
+| shenlong-bashi (神龙八式) | 150 |
+| huagu-mianzhang (花谷绵掌) | 120 |
+| parry (招架) | 150 |
+| staff (杖法) | 150 |
+| shedao-qigong (蛇岛奇功) | 120 |
+| literate (读书写字) | 100 |
+| medical (医术) | 200 |
+| shenlong-mixin (神龙迷心) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -195,37 +195,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 130 | 0 |
-| dodge | 120 | 0 |
-| strike | 110 | 0 |
-| claw | 110 | 0 |
-| parry | 120 | 0 |
-| staff | 110 | 0 |
-| literate | 50 | 0 |
-| huagong_dafa | 130 | 0 |
-| zhaixinggong | 120 | 0 |
-| chousui_zhang | 110 | 0 |
-| sanyin_wugongzhao | 110 | 0 |
-| shenlong_xinfa | 100 | 0 |
-| shedao_qigong | 100 | 0 |
+| force (内功) | 130 | 0 |
+| dodge (轻功) | 120 | 0 |
+| strike (掌法) | 110 | 0 |
+| claw (爪法) | 110 | 0 |
+| parry (招架) | 120 | 0 |
+| staff (杖法) | 110 | 0 |
+| literate (读书写字) | 50 | 0 |
+| huagong_dafa (化功大法) | 130 | 0 |
+| zhaixinggong (摘星功) | 120 | 0 |
+| chousui_zhang (抽髓掌) | 110 | 0 |
+| sanyin_wugongzhao (三阴蜘掌) | 110 | 0 |
+| shenlong_xinfa (神龙心法) | 100 | 0 |
+| shedao_qigong (蛇岛奇功) | 100 | 0 |
 
 #### 殷锦 (shenlong_yin) 自身武功 (LPC `shenlong/yin.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 130 |
-| dodge | 120 |
-| strike | 110 |
-| claw | 110 |
-| parry | 120 |
-| staff | 110 |
-| literate | 50 |
-| huagong-dafa | 130 |
-| zhaixinggong | 120 |
-| chousui-zhang | 110 |
-| sanyin-wugongzhao | 110 |
-| shenlong-xinfa | 100 |
-| shedao-qigong | 100 |
+| force (内功) | 130 |
+| dodge (轻功) | 120 |
+| strike (掌法) | 110 |
+| claw (爪法) | 110 |
+| parry (招架) | 120 |
+| staff (杖法) | 110 |
+| literate (读书写字) | 50 |
+| huagong-dafa (化功大法) | 130 |
+| zhaixinggong (摘星功) | 120 |
+| chousui-zhang (抽髓掌) | 110 |
+| sanyin-wugongzhao (三阴蜘掌) | 110 |
+| shenlong-xinfa (神龙心法) | 100 |
+| shedao-qigong (蛇岛奇功) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -261,17 +261,17 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| huntian-qigong | 145 |
-| dodge | 130 |
-| feiyan-zoubi | 130 |
-| unarmed | 130 |
-| changquan | 130 |
-| shedao-qigong | 140 |
-| shenlong-xinfa | 140 |
-| parry | 140 |
-| staff | 140 |
-| literate | 50 |
+| force (内功) | 140 |
+| huntian-qigong (混天气功) | 145 |
+| dodge (轻功) | 130 |
+| feiyan-zoubi (飞燕走壁) | 130 |
+| unarmed (拳脚) | 130 |
+| changquan (太祖长拳) | 130 |
+| shedao-qigong (蛇岛奇功) | 140 |
+| shenlong-xinfa (神龙心法) | 140 |
+| parry (招架) | 140 |
+| staff (杖法) | 140 |
+| literate (读书写字) | 50 |
 
 #### 不可学习 (no_teach)
 

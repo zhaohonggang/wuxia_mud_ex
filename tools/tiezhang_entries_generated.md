@@ -17,47 +17,47 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 280 | 0 |
-| tiezhang_xinfa | 280 | 0 |
-| tianlei_shengong | 280 | 0 |
-| dodge | 320 | 0 |
-| dengping_dushui | 320 | 0 |
-| strike | 320 | 0 |
-| parry | 280 | 0 |
-| tie_zhang | 320 | 0 |
-| chuanxin_zhang | 280 | 0 |
-| cuff | 280 | 0 |
-| tiexian_quan | 280 | 0 |
-| unarmed | 280 | 0 |
-| feilong_zhang | 260 | 0 |
-| staff | 260 | 0 |
-| blade | 260 | 0 |
-| tianlei_dao | 260 | 0 |
-| literate | 200 | 0 |
-| martial_cognize | 200 | 0 |
+| force (内功) | 280 | 0 |
+| tiezhang_xinfa (铁掌心法) | 280 | 0 |
+| tianlei_shengong (天雷神功) | 280 | 0 |
+| dodge (轻功) | 320 | 0 |
+| dengping_dushui (登渡渡水) | 320 | 0 |
+| strike (掌法) | 320 | 0 |
+| parry (招架) | 280 | 0 |
+| tie_zhang (铁掌掌法) | 320 | 0 |
+| chuanxin_zhang (穿心掌) | 280 | 0 |
+| cuff (拳法) | 280 | 0 |
+| tiexian_quan (铁线拳) | 280 | 0 |
+| unarmed (拳脚) | 280 | 0 |
+| feilong_zhang (飞龙杖法) | 260 | 0 |
+| staff (杖法) | 260 | 0 |
+| blade (刀法) | 260 | 0 |
+| tianlei_dao (天雷刀法) | 260 | 0 |
+| literate (读书写字) | 200 | 0 |
+| martial_cognize (武学修养) | 200 | 0 |
 
 #### 裘千仞 (tiezhang_qiuqianren) 自身武功 (LPC `tiezhang/qiuqianren.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 280 |
-| tiezhang-xinfa | 280 |
-| tianlei-shengong | 280 |
-| dodge | 320 |
-| dengping-dushui | 320 |
-| strike | 320 |
-| parry | 280 |
-| tie-zhang | 320 |
-| chuanxin-zhang | 280 |
-| cuff | 280 |
-| tiexian-quan | 280 |
-| unarmed | 280 |
-| feilong-zhang | 260 |
-| staff | 260 |
-| blade | 260 |
-| tianlei-dao | 260 |
-| literate | 200 |
-| martial-cognize | 200 |
+| force (内功) | 280 |
+| tiezhang-xinfa (铁掌心法) | 280 |
+| tianlei-shengong (天雷神功) | 280 |
+| dodge (轻功) | 320 |
+| dengping-dushui (登渡渡水) | 320 |
+| strike (掌法) | 320 |
+| parry (招架) | 280 |
+| tie-zhang (铁掌掌法) | 320 |
+| chuanxin-zhang (穿心掌) | 280 |
+| cuff (拳法) | 280 |
+| tiexian-quan (铁线拳) | 280 |
+| unarmed (拳脚) | 280 |
+| feilong-zhang (飞龙杖法) | 260 |
+| staff (杖法) | 260 |
+| blade (刀法) | 260 |
+| tianlei-dao (天雷刀法) | 260 |
+| literate (读书写字) | 200 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -96,43 +96,43 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| tiezhang_xinfa | 100 | 0 |
-| dodge | 120 | 0 |
-| lingxu_bu | 120 | 0 |
-| strike | 120 | 0 |
-| parry | 120 | 0 |
-| tongbi_zhang | 120 | 0 |
-| tie_zhang | 120 | 0 |
-| chuanxin_zhang | 120 | 0 |
-| feilong_zhang | 120 | 0 |
-| guyue_chan | 120 | 0 |
-| staff | 100 | 0 |
-| literate | 80 | 0 |
-| martial_cognize | 80 | 0 |
+| force (内功) | 100 | 0 |
+| tiezhang_xinfa (铁掌心法) | 100 | 0 |
+| dodge (轻功) | 120 | 0 |
+| lingxu_bu (灵虚步) | 120 | 0 |
+| strike (掌法) | 120 | 0 |
+| parry (招架) | 120 | 0 |
+| tongbi_zhang (通臂掌) | 120 | 0 |
+| tie_zhang (铁掌掌法) | 120 | 0 |
+| chuanxin_zhang (穿心掌) | 120 | 0 |
+| feilong_zhang (飞龙杖法) | 120 | 0 |
+| guyue_chan (孤月铲法) | 120 | 0 |
+| staff (杖法) | 100 | 0 |
+| literate (读书写字) | 80 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
 
 #### 裘千丈 (tiezhang_qiuqianzhang) 自身武功 (LPC `tiezhang/qiuqianzhang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| tiezhang-xinfa | 100 |
-| dodge | 120 |
-| lingxu-bu | 120 |
-| strike | 120 |
-| parry | 120 |
-| tongbi-zhang | 120 |
-| tie-zhang | 120 |
-| chuanxin-zhang | 120 |
-| feilong-zhang | 120 |
-| guyue-chan | 120 |
-| staff | 100 |
-| literate | 80 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| tiezhang-xinfa (铁掌心法) | 100 |
+| dodge (轻功) | 120 |
+| lingxu-bu (灵虚步) | 120 |
+| strike (掌法) | 120 |
+| parry (招架) | 120 |
+| tongbi-zhang (通臂掌) | 120 |
+| tie-zhang (铁掌掌法) | 120 |
+| chuanxin-zhang (穿心掌) | 120 |
+| feilong-zhang (飞龙杖法) | 120 |
+| guyue-chan (孤月铲法) | 120 |
+| staff (杖法) | 100 |
+| literate (读书写字) | 80 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
-- `tie_zhang` — LPC `set("no_teach/tie_zhang", "嘿嘿嘿，这玩意不厉害，我的通臂六合掌才是武林绝学，你还是用心练这个吧。")` 确认。
+- `tie_zhang (铁掌掌法)` — LPC `set("no_teach/tie_zhang", "嘿嘿嘿，这玩意不厉害，我的通臂六合掌才是武林绝学，你还是用心练这个吧。")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`

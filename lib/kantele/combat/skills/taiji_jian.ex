@@ -9,7 +9,8 @@ defmodule Kantele.Combat.Skills.TaijiJian do
   学习门槛 `valid_learn/2`（int>=26 / max_neili>=1500 / force>=200 /
   taiji-quan>=100 / sword>=100 / sword>=taiji-jian）与练招消耗 `practice_cost`
   （LPC 扣 qi 50 / neili 64，须持剑）已按 LPC 迁移（2026-10-30）。
-  招式表（query_action）的静态招式未在本文件建模，沿用基类占位（TODO）。
+  招式表已逐行迁移：31 条静态招式在 `@actions`，350 级「极意」极招在
+  `@ultimate` / `ultimate_values/2`，与 LPC `taiji-jian.c` 的 32 条 action 一一对应。
   """
 
   use Kantele.Combat.Skill

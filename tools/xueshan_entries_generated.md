@@ -17,43 +17,43 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 60 | 2 |
-| mizong_neigong | 60 | 3 |
-| lamaism | 60 | 2 |
-| dodge | 60 | 2 |
-| shenkong_xing | 60 | 3 |
-| hammer | 60 | 2 |
-| dali_chu | 60 | 3 |
-| parry | 60 | 2 |
-| xiangmo_chu | 60 | 3 |
-| hand | 60 | 2 |
-| dashou_yin | 60 | 3 |
-| cuff | 60 | 2 |
-| yujiamu_quan | 60 | 3 |
-| sanscrit | 60 | 2 |
-| literate | 60 | 2 |
-| martial_cognize | 60 | 2 |
+| force (内功) | 60 | 2 |
+| mizong_neigong (迷踪内功) | 60 | 3 |
+| lamaism (密宗心法) | 60 | 2 |
+| dodge (轻功) | 60 | 2 |
+| shenkong_xing (身轻如燕) | 60 | 3 |
+| hammer (锤法) | 60 | 2 |
+| dali_chu (无上大力杵) | 60 | 3 |
+| parry (招架) | 60 | 2 |
+| xiangmo_chu (金刚降魔杵) | 60 | 3 |
+| hand (手法) | 60 | 2 |
+| dashou_yin (大手印) | 60 | 3 |
+| cuff (拳法) | 60 | 2 |
+| yujiamu_quan (金刚甲拳) | 60 | 3 |
+| sanscrit (梵文) | 60 | 2 |
+| literate (读书写字) | 60 | 2 |
+| martial_cognize (武学修养) | 60 | 2 |
 
 #### 达尔巴 (xueshan_daerba) 自身武功 (LPC `xueshan/daerba.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| mizong-neigong | 180 |
-| dodge | 160 |
-| shenkong-xing | 160 |
-| hammer | 180 |
-| dali-chu | 160 |
-| xiangmo-chu | 180 |
-| hand | 160 |
-| dashou-yin | 160 |
-| cuff | 160 |
-| yujiamu-quan | 160 |
-| parry | 160 |
-| lamaism | 180 |
-| literate | 100 |
-| sanscrit | 200 |
-| martial-cognize | 160 |
+| force (内功) | 180 |
+| mizong-neigong (迷踪内功) | 180 |
+| dodge (轻功) | 160 |
+| shenkong-xing (身轻如燕) | 160 |
+| hammer (锤法) | 180 |
+| dali-chu (无上大力杵) | 160 |
+| xiangmo-chu (金刚降魔杵) | 180 |
+| hand (手法) | 160 |
+| dashou-yin (大手印) | 160 |
+| cuff (拳法) | 160 |
+| yujiamu-quan (金刚甲拳) | 160 |
+| parry (招架) | 160 |
+| lamaism (密宗心法) | 180 |
+| literate (读书写字) | 100 |
+| sanscrit (梵文) | 200 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
@@ -86,46 +86,46 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 60 | 2 |
-| mizong_neigong | 60 | 3 |
-| lamaism | 60 | 2 |
-| dodge | 60 | 2 |
-| shenkong_xing | 60 | 3 |
-| dagger | 60 | 2 |
-| finger | 60 | 3 |
-| poxu_daxuefa | 60 | 3 |
-| sword | 60 | 2 |
-| mingwang_jian | 60 | 3 |
-| hand | 60 | 2 |
-| dashou_yin | 60 | 3 |
-| cuff | 60 | 2 |
-| yujiamu_quan | 60 | 3 |
-| sanscrit | 60 | 2 |
-| literate | 60 | 2 |
-| martial_cognize | 60 | 2 |
+| force (内功) | 60 | 2 |
+| mizong_neigong (迷踪内功) | 60 | 3 |
+| lamaism (密宗心法) | 60 | 2 |
+| dodge (轻功) | 60 | 2 |
+| shenkong_xing (身轻如燕) | 60 | 3 |
+| dagger (匕首) | 60 | 2 |
+| finger (指法) | 60 | 3 |
+| poxu_daxuefa (破虚打穴法) | 60 | 3 |
+| sword (剑法) | 60 | 2 |
+| mingwang_jian (明王剑) | 60 | 3 |
+| hand (手法) | 60 | 2 |
+| dashou_yin (大手印) | 60 | 3 |
+| cuff (拳法) | 60 | 2 |
+| yujiamu_quan (金刚甲拳) | 60 | 3 |
+| sanscrit (梵文) | 60 | 2 |
+| literate (读书写字) | 60 | 2 |
+| martial_cognize (武学修养) | 60 | 2 |
 
 #### 霍都 (xueshan_huodu) 自身武功 (LPC `xueshan/huodu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| mizong-neigong | 180 |
-| dodge | 160 |
-| shenkong-xing | 160 |
-| dagger | 180 |
-| finger | 180 |
-| poxu-daxuefa | 180 |
-| sword | 160 |
-| mingwang-jian | 160 |
-| hand | 160 |
-| dashou-yin | 160 |
-| cuff | 160 |
-| yujiamu-quan | 160 |
-| parry | 160 |
-| lamaism | 180 |
-| literate | 100 |
-| sanscrit | 100 |
-| martial-cognize | 160 |
+| force (内功) | 180 |
+| mizong-neigong (迷踪内功) | 180 |
+| dodge (轻功) | 160 |
+| shenkong-xing (身轻如燕) | 160 |
+| dagger (匕首) | 180 |
+| finger (指法) | 180 |
+| poxu-daxuefa (破虚打穴法) | 180 |
+| sword (剑法) | 160 |
+| mingwang-jian (明王剑) | 160 |
+| hand (手法) | 160 |
+| dashou-yin (大手印) | 160 |
+| cuff (拳法) | 160 |
+| yujiamu-quan (金刚甲拳) | 160 |
+| parry (招架) | 160 |
+| lamaism (密宗心法) | 180 |
+| literate (读书写字) | 100 |
+| sanscrit (梵文) | 100 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
@@ -160,22 +160,22 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| mizong-neigong | 180 |
-| dodge | 160 |
-| shenkong-xing | 160 |
-| hammer | 160 |
-| dali-chu | 160 |
-| xiangmo-chu | 160 |
-| hand | 180 |
-| dashou-yin | 180 |
-| cuff | 180 |
-| yujiamu-quan | 180 |
-| parry | 180 |
-| lamaism | 200 |
-| literate | 200 |
-| sanscrit | 200 |
-| martial-cognize | 180 |
+| force (内功) | 180 |
+| mizong-neigong (迷踪内功) | 180 |
+| dodge (轻功) | 160 |
+| shenkong-xing (身轻如燕) | 160 |
+| hammer (锤法) | 160 |
+| dali-chu (无上大力杵) | 160 |
+| xiangmo-chu (金刚降魔杵) | 160 |
+| hand (手法) | 180 |
+| dashou-yin (大手印) | 180 |
+| cuff (拳法) | 180 |
+| yujiamu-quan (金刚甲拳) | 180 |
+| parry (招架) | 180 |
+| lamaism (密宗心法) | 200 |
+| literate (读书写字) | 200 |
+| sanscrit (梵文) | 200 |
+| martial-cognize (武学修养) | 180 |
 
 #### 不可学习 (no_teach)
 
@@ -211,22 +211,22 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| mizong-neigong | 180 |
-| dodge | 160 |
-| shenkong-xing | 160 |
-| hammer | 160 |
-| dali-chu | 160 |
-| xiangmo-chu | 160 |
-| hand | 180 |
-| dashou-yin | 180 |
-| cuff | 180 |
-| yujiamu-quan | 180 |
-| parry | 180 |
-| lamaism | 200 |
-| literate | 200 |
-| sanscrit | 200 |
-| martial-cognize | 180 |
+| force (内功) | 180 |
+| mizong-neigong (迷踪内功) | 180 |
+| dodge (轻功) | 160 |
+| shenkong-xing (身轻如燕) | 160 |
+| hammer (锤法) | 160 |
+| dali-chu (无上大力杵) | 160 |
+| xiangmo-chu (金刚降魔杵) | 160 |
+| hand (手法) | 180 |
+| dashou-yin (大手印) | 180 |
+| cuff (拳法) | 180 |
+| yujiamu-quan (金刚甲拳) | 180 |
+| parry (招架) | 180 |
+| lamaism (密宗心法) | 200 |
+| literate (读书写字) | 200 |
+| sanscrit (梵文) | 200 |
+| martial-cognize (武学修养) | 180 |
 
 #### 不可学习 (no_teach)
 
@@ -262,22 +262,22 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| mizong-neigong | 180 |
-| dodge | 160 |
-| shenkong-xing | 160 |
-| hammer | 160 |
-| dali-chu | 160 |
-| xiangmo-chu | 160 |
-| hand | 180 |
-| dashou-yin | 180 |
-| cuff | 180 |
-| yujiamu-quan | 180 |
-| parry | 180 |
-| lamaism | 200 |
-| literate | 200 |
-| sanscrit | 200 |
-| martial-cognize | 180 |
+| force (内功) | 180 |
+| mizong-neigong (迷踪内功) | 180 |
+| dodge (轻功) | 160 |
+| shenkong-xing (身轻如燕) | 160 |
+| hammer (锤法) | 160 |
+| dali-chu (无上大力杵) | 160 |
+| xiangmo-chu (金刚降魔杵) | 160 |
+| hand (手法) | 180 |
+| dashou-yin (大手印) | 180 |
+| cuff (拳法) | 180 |
+| yujiamu-quan (金刚甲拳) | 180 |
+| parry (招架) | 180 |
+| lamaism (密宗心法) | 200 |
+| literate (读书写字) | 200 |
+| sanscrit (梵文) | 200 |
+| martial-cognize (武学修养) | 180 |
 
 #### 不可学习 (no_teach)
 

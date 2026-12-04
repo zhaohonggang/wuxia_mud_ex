@@ -252,11 +252,11 @@ defmodule Kantele.Combat.Engine do
     }
 
     ap = max(skill_power(attacker, attacker.attack_skill, :attack), 1)
-    dp = defense_power(victim, "dodge", 0, rng)
+    dp = defense_power(victim, "dodge", 0, rng, effect_dodge(victim))
 
     if rand(rng, ap + dp) < dp do
-      # (3) AP/(AP+DP)：闪避成功
-      %{round | outcome: :dodge, segments: round.segments ++ [Messages.dodge_msg()]}
+      # (3) AP/(AP+DP)：闪避成功；技能专属文案优先（LPC query_dodge_msg）。
+      %{round | outcome: :dodge, segments: round.segments ++ [dodge_msg(victim, round.limb)]}
     else
       parry_check(attacker, victim, round, ap, rng)
     end
@@ -266,8 +266,8 @@ defmodule Kantele.Combat.Engine do
     pp = defense_power(victim, "parry", weapon_delta(attacker, victim), rng)
 
     if rand(rng, ap + pp) < pp do
-      # (4) AP/(AP+PP)：招架成功
-      %{round | outcome: :parry, segments: round.segments ++ [Messages.parry_msg()]}
+      # (4) AP/(AP+PP)：招架成功；映射特技 / 基础 parry 文案优先（LPC query_parry_msg）。
+      %{round | outcome: :parry, segments: round.segments ++ [parry_msg(victim)]}
     else
       # 命中成立：进入伤害计算（hit_ob 需 damage_bonus，故在 damage_calc 内调用）
       damage_calc(attacker, victim, round, rng)
@@ -350,12 +350,17 @@ defmodule Kantele.Combat.Engine do
     end
   end
 
-  # 防守当量：busy 时除三（heart_beat 的 dp/3），下限 1
-  defp defense_power(victim, skill, delta, _rng) do
+  # 防守当量：busy 时除三（heart_beat 的 dp/3），下限 1。
+  #
+  # `dodge_bonus` 对应 LPC `dp += dp / 100 * SKILL_D(dodge_skill)->query_effect_dodge(...)`；
+  # 无映射技能时恒为 0，因此旧的四参调用行为完全不变。
+  defp defense_power(victim, skill, delta, _rng, dodge_bonus \\ 0) do
     power =
       victim
       |> skill_power(skill, :defense)
       |> Kernel.+(delta)
+
+    power = power + div(power, 100) * dodge_bonus
 
     power =
       case victim.busy > 0 do
@@ -364,6 +369,66 @@ defmodule Kantele.Combat.Engine do
       end
 
     max(power, 1)
+  end
+
+  # 防守方映射的 dodge 特技的被动闪避加成（combatd.c:559-562）。
+  # 回调接收技能等级切片；缺省 / 未导出 / 非整数一律按 0 处理。
+  defp effect_dodge(%Fighter{mapped: mapped, skills: skills}) do
+    case Map.get(mapped, "dodge") && Skills.get(Map.get(mapped, "dodge")) do
+      skill_module when is_atom(skill_module) ->
+        if function_exported?(skill_module, :query_effect_dodge, 1) do
+          case skill_module.query_effect_dodge(%{skills: skills}) do
+            bonus when is_integer(bonus) and bonus >= 0 -> bonus
+            _ -> 0
+          end
+        else
+          0
+        end
+
+      _ ->
+        0
+    end
+  end
+
+  defp effect_dodge(_victim), do: 0
+
+  # 闪避文案：防守方映射特技优先（combatd.c:590），未映射时回落到基础
+  # `dodge` 技能（LPC `if (!dodge_skill) dodge_skill = "dodge"`），两者都
+  # 不提供文案时才用引擎通用文案。
+  defp dodge_msg(victim, limb) do
+    hook_text(Map.get(victim.mapped, "dodge"), :query_dodge_msg, [limb]) ||
+      hook_text("dodge", :query_dodge_msg, [limb]) ||
+      Messages.dodge_msg()
+  end
+
+  # 招架文案：映射特技优先，未给字符串时回落基础 `parry`（combatd.c:648-655）。
+  # 入参为防守方是否持械（LPC `query_parry_msg(weapon2)`）。
+  defp parry_msg(victim) do
+    armed? = victim.weapon_name != nil
+
+    hook_text(Map.get(victim.mapped, "parry"), :query_parry_msg, [armed?]) ||
+      hook_text("parry", :query_parry_msg, [armed?]) ||
+      Messages.parry_msg()
+  end
+
+  defp hook_text(nil, _fun, _args), do: nil
+
+  defp hook_text(skill_id, fun, args) when is_binary(skill_id) do
+    case Skills.get(skill_id) do
+      module when is_atom(module) -> hook_text(module, fun, args)
+      _ -> nil
+    end
+  end
+
+  defp hook_text(module, fun, args) when is_atom(module) do
+    if function_exported?(module, fun, length(args)) do
+      case apply(module, fun, args) do
+        text when is_binary(text) and byte_size(text) > 0 -> text
+        _ -> nil
+      end
+    else
+      nil
+    end
   end
 
   # 空手对持械吃亏、持械对空手占优（combatd.c delta ±10）

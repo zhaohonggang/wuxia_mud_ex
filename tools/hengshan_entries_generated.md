@@ -17,46 +17,46 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 140 | 0 |
-| henshan_xinfa | 140 | 0 |
-| dodge | 140 | 0 |
-| henshan_shenfa | 140 | 0 |
-| cuff | 140 | 0 |
-| henshan_quan | 140 | 0 |
-| sword | 160 | 0 |
-| henshan_jian | 160 | 0 |
-| tianzhu_jian | 160 | 0 |
-| zigai_jian | 140 | 0 |
-| strike | 140 | 0 |
-| biluo_zhang | 140 | 0 |
-| parry | 140 | 0 |
-| literate | 140 | 0 |
-| martial_cognize | 120 | 0 |
+| force (内功) | 140 | 0 |
+| henshan_xinfa (衡山心法) | 140 | 0 |
+| dodge (轻功) | 140 | 0 |
+| henshan_shenfa (衡山身法) | 140 | 0 |
+| cuff (拳法) | 140 | 0 |
+| henshan_quan (衡山拳) | 140 | 0 |
+| sword (剑法) | 160 | 0 |
+| henshan_jian (衡山剑) | 160 | 0 |
+| tianzhu_jian (天柱剑) | 160 | 0 |
+| zigai_jian (紫盖剑) | 140 | 0 |
+| strike (掌法) | 140 | 0 |
+| biluo_zhang (碧落掌) | 140 | 0 |
+| parry (招架) | 140 | 0 |
+| literate (读书写字) | 140 | 0 |
+| martial_cognize (武学修养) | 120 | 0 |
 
 #### 鲁连荣 (henshan_lu) 自身武功 (LPC `henshan/lu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| henshan-xinfa | 140 |
-| zhenyue-jue | 100 |
-| dodge | 140 |
-| henshan-shenfa | 140 |
-| cuff | 140 |
-| henshan-quan | 140 |
-| sword | 160 |
-| henshan-jian | 160 |
-| tianzhu-jian | 160 |
-| zigai-jian | 140 |
-| strike | 140 |
-| biluo-zhang | 140 |
-| parry | 140 |
-| literate | 140 |
-| martial-cognize | 120 |
+| force (内功) | 140 |
+| henshan-xinfa (衡山心法) | 140 |
+| zhenyue-jue (镇岳诀) | 100 |
+| dodge (轻功) | 140 |
+| henshan-shenfa (衡山身法) | 140 |
+| cuff (拳法) | 140 |
+| henshan-quan (衡山拳) | 140 |
+| sword (剑法) | 160 |
+| henshan-jian (衡山剑) | 160 |
+| tianzhu-jian (天柱剑) | 160 |
+| zigai-jian (紫盖剑) | 140 |
+| strike (掌法) | 140 |
+| biluo-zhang (碧落掌) | 140 |
+| parry (招架) | 140 |
+| literate (读书写字) | 140 |
+| martial-cognize (武学修养) | 120 |
 
 #### 不可学习 (no_teach)
 
-- `zhenyue_jue` — LPC `set("no_teach/zhenyue_jue", "这门内功我也是刚练不久，生疏得紧。")` 确认。
+- `zhenyue_jue (镇岳诀)` — LPC `set("no_teach/zhenyue_jue", "这门内功我也是刚练不久，生疏得紧。")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -85,37 +85,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| henshan_xinfa | 100 | 0 |
-| dodge | 80 | 0 |
-| henshan_shenfa | 80 | 0 |
-| cuff | 80 | 0 |
-| henshan_quan | 80 | 0 |
-| strike | 80 | 0 |
-| biluo_zhang | 80 | 0 |
-| sword | 100 | 0 |
-| henshan_jian | 100 | 0 |
-| parry | 80 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
+| force (内功) | 100 | 0 |
+| henshan_xinfa (衡山心法) | 100 | 0 |
+| dodge (轻功) | 80 | 0 |
+| henshan_shenfa (衡山身法) | 80 | 0 |
+| cuff (拳法) | 80 | 0 |
+| henshan_quan (衡山拳) | 80 | 0 |
+| strike (掌法) | 80 | 0 |
+| biluo_zhang (碧落掌) | 80 | 0 |
+| sword (剑法) | 100 | 0 |
+| henshan_jian (衡山剑) | 100 | 0 |
+| parry (招架) | 80 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
 
 #### 米为义 (henshan_mi) 自身武功 (LPC `henshan/mi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| henshan-xinfa | 100 |
-| dodge | 80 |
-| henshan-shenfa | 80 |
-| cuff | 80 |
-| henshan-quan | 80 |
-| strike | 80 |
-| biluo-zhang | 80 |
-| sword | 100 |
-| henshan-jian | 100 |
-| parry | 80 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| henshan-xinfa (衡山心法) | 100 |
+| dodge (轻功) | 80 |
+| henshan-shenfa (衡山身法) | 80 |
+| cuff (拳法) | 80 |
+| henshan-quan (衡山拳) | 80 |
+| strike (掌法) | 80 |
+| biluo-zhang (碧落掌) | 80 |
+| sword (剑法) | 100 |
+| henshan-jian (衡山剑) | 100 |
+| parry (招架) | 80 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -147,53 +147,53 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 240 | 0 |
-| henshan_xinfa | 240 | 0 |
-| zhenyue_jue | 240 | 0 |
-| dodge | 240 | 0 |
-| henshan_shenfa | 240 | 0 |
-| cuff | 240 | 0 |
-| henshan_quan | 240 | 0 |
-| sword | 260 | 0 |
-| henshan_jian | 260 | 0 |
-| tianzhu_jian | 260 | 0 |
-| zigai_jian | 260 | 0 |
-| furong_jian | 260 | 0 |
-| shilin_jian | 260 | 0 |
-| strike | 240 | 0 |
-| biluo_zhang | 240 | 0 |
-| liuyun_zhang | 240 | 0 |
-| parry | 240 | 0 |
-| literate | 240 | 0 |
-| tanqin_jifa | 300 | 0 |
-| xiaoxiang_yeyu | 300 | 0 |
-| martial_cognize | 220 | 0 |
+| force (内功) | 240 | 0 |
+| henshan_xinfa (衡山心法) | 240 | 0 |
+| zhenyue_jue (镇岳诀) | 240 | 0 |
+| dodge (轻功) | 240 | 0 |
+| henshan_shenfa (衡山身法) | 240 | 0 |
+| cuff (拳法) | 240 | 0 |
+| henshan_quan (衡山拳) | 240 | 0 |
+| sword (剑法) | 260 | 0 |
+| henshan_jian (衡山剑) | 260 | 0 |
+| tianzhu_jian (天柱剑) | 260 | 0 |
+| zigai_jian (紫盖剑) | 260 | 0 |
+| furong_jian (芙蓉剑) | 260 | 0 |
+| shilin_jian (石廪剑法) | 260 | 0 |
+| strike (掌法) | 240 | 0 |
+| biluo_zhang (碧落掌) | 240 | 0 |
+| liuyun_zhang (流云掌) | 240 | 0 |
+| parry (招架) | 240 | 0 |
+| literate (读书写字) | 240 | 0 |
+| tanqin_jifa (弹琴剑法) | 300 | 0 |
+| xiaoxiang_yeyu (潇湘夜雨) | 300 | 0 |
+| martial_cognize (武学修养) | 220 | 0 |
 
 #### 莫大 (henshan_mo) 自身武功 (LPC `henshan/mo.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| henshan-xinfa | 240 |
-| zhenyue-jue | 240 |
-| dodge | 240 |
-| henshan-shenfa | 240 |
-| cuff | 240 |
-| henshan-quan | 240 |
-| sword | 260 |
-| henshan-jian | 260 |
-| tianzhu-jian | 260 |
-| zigai-jian | 260 |
-| furong-jian | 260 |
-| shilin-jian | 260 |
-| strike | 240 |
-| biluo-zhang | 240 |
-| liuyun-zhang | 240 |
-| parry | 240 |
-| literate | 240 |
-| tanqin-jifa | 300 |
-| xiaoxiang-yeyu | 300 |
-| martial-cognize | 220 |
+| force (内功) | 240 |
+| henshan-xinfa (衡山心法) | 240 |
+| zhenyue-jue (镇岳诀) | 240 |
+| dodge (轻功) | 240 |
+| henshan-shenfa (衡山身法) | 240 |
+| cuff (拳法) | 240 |
+| henshan-quan (衡山拳) | 240 |
+| sword (剑法) | 260 |
+| henshan-jian (衡山剑) | 260 |
+| tianzhu-jian (天柱剑) | 260 |
+| zigai-jian (紫盖剑) | 260 |
+| furong-jian (芙蓉剑) | 260 |
+| shilin-jian (石廪剑法) | 260 |
+| strike (掌法) | 240 |
+| biluo-zhang (碧落掌) | 240 |
+| liuyun-zhang (流云掌) | 240 |
+| parry (招架) | 240 |
+| literate (读书写字) | 240 |
+| tanqin-jifa (弹琴剑法) | 300 |
+| xiaoxiang-yeyu (潇湘夜雨) | 300 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -230,39 +230,39 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| henshan_xinfa | 100 | 0 |
-| dodge | 100 | 0 |
-| henshan_shenfa | 100 | 0 |
-| cuff | 120 | 0 |
-| henshan_quan | 120 | 0 |
-| sword | 120 | 0 |
-| henshan_jian | 120 | 0 |
-| zigai_jian | 120 | 0 |
-| strike | 100 | 0 |
-| biluo_zhang | 100 | 0 |
-| parry | 100 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
+| force (内功) | 100 | 0 |
+| henshan_xinfa (衡山心法) | 100 | 0 |
+| dodge (轻功) | 100 | 0 |
+| henshan_shenfa (衡山身法) | 100 | 0 |
+| cuff (拳法) | 120 | 0 |
+| henshan_quan (衡山拳) | 120 | 0 |
+| sword (剑法) | 120 | 0 |
+| henshan_jian (衡山剑) | 120 | 0 |
+| zigai_jian (紫盖剑) | 120 | 0 |
+| strike (掌法) | 100 | 0 |
+| biluo_zhang (碧落掌) | 100 | 0 |
+| parry (招架) | 100 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
 
 #### 向大年 (henshan_xiang) 自身武功 (LPC `henshan/xiang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| henshan-xinfa | 100 |
-| dodge | 100 |
-| henshan-shenfa | 100 |
-| cuff | 120 |
-| henshan-quan | 120 |
-| sword | 120 |
-| henshan-jian | 120 |
-| zigai-jian | 120 |
-| strike | 100 |
-| biluo-zhang | 100 |
-| parry | 100 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| henshan-xinfa (衡山心法) | 100 |
+| dodge (轻功) | 100 |
+| henshan-shenfa (衡山身法) | 100 |
+| cuff (拳法) | 120 |
+| henshan-quan (衡山拳) | 120 |
+| sword (剑法) | 120 |
+| henshan-jian (衡山剑) | 120 |
+| zigai-jian (紫盖剑) | 120 |
+| strike (掌法) | 100 |
+| biluo-zhang (碧落掌) | 100 |
+| parry (招架) | 100 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 

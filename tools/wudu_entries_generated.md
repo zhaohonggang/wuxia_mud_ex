@@ -22,21 +22,21 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| wudu-xinfa | 120 |
-| dodge | 110 |
-| jinshe-youshenbu | 110 |
-| strike | 110 |
-| tianchan-zhang | 110 |
-| claw | 110 |
-| wusheng-zhao | 110 |
-| parry | 120 |
-| whip | 120 |
-| xiewei-bian | 120 |
-| literate | 60 |
-| poison | 120 |
-| wudu-qishu | 120 |
-| martial-cognize | 100 |
+| force (内功) | 120 |
+| wudu-xinfa (五毒心法) | 120 |
+| dodge (轻功) | 110 |
+| jinshe-youshenbu (金蛇游身步) | 110 |
+| strike (掌法) | 110 |
+| tianchan-zhang (天蝉掌) | 110 |
+| claw (爪法) | 110 |
+| wusheng-zhao (无生抓) | 110 |
+| parry (招架) | 120 |
+| whip (鞭法) | 120 |
+| xiewei-bian (蝎尾鞭) | 120 |
+| literate (读书写字) | 60 |
+| poison (用毒) | 120 |
+| wudu-qishu (五毒异术) | 120 |
+| martial-cognize (武学修养) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -75,19 +75,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 80 |
-| wudu-xinfa | 80 |
-| dodge | 80 |
-| jinshe-youshenbu | 80 |
-| strike | 80 |
-| tianchan-zhang | 80 |
-| claw | 80 |
-| wusheng-zhao | 80 |
-| parry | 80 |
-| literate | 50 |
-| poison | 80 |
-| wudu-qishu | 80 |
-| martial-cognize | 60 |
+| force (内功) | 80 |
+| wudu-xinfa (五毒心法) | 80 |
+| dodge (轻功) | 80 |
+| jinshe-youshenbu (金蛇游身步) | 80 |
+| strike (掌法) | 80 |
+| tianchan-zhang (天蝉掌) | 80 |
+| claw (爪法) | 80 |
+| wusheng-zhao (无生抓) | 80 |
+| parry (招架) | 80 |
+| literate (读书写字) | 50 |
+| poison (用毒) | 80 |
+| wudu-qishu (五毒异术) | 80 |
+| martial-cognize (武学修养) | 60 |
 
 #### 不可学习 (no_teach)
 
@@ -129,27 +129,27 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| wudu-xinfa | 240 |
-| xiuluo-yinshagong | 260 |
-| dodge | 240 |
-| jinshe-youshenbu | 240 |
-| strike | 240 |
-| tianchan-zhang | 240 |
-| claw | 240 |
-| wusheng-zhao | 240 |
-| parry | 240 |
-| sword | 260 |
-| jinwu-goufa | 260 |
-| whip | 260 |
-| ruanhong-zhusuo | 260 |
-| xiewei-bian | 260 |
-| throwing | 240 |
-| hansha-sheying | 240 |
-| literate | 220 |
-| poison | 300 |
-| wudu-qishu | 300 |
-| martial-cognize | 240 |
+| force (内功) | 260 |
+| wudu-xinfa (五毒心法) | 240 |
+| xiuluo-yinshagong (修罗阴煞功) | 260 |
+| dodge (轻功) | 240 |
+| jinshe-youshenbu (金蛇游身步) | 240 |
+| strike (掌法) | 240 |
+| tianchan-zhang (天蝉掌) | 240 |
+| claw (爪法) | 240 |
+| wusheng-zhao (无生抓) | 240 |
+| parry (招架) | 240 |
+| sword (剑法) | 260 |
+| jinwu-goufa (金吾钩法) | 260 |
+| whip (鞭法) | 260 |
+| ruanhong-zhusuo (软红蛛索) | 260 |
+| xiewei-bian (蝎尾鞭) | 260 |
+| throwing (暗器) | 240 |
+| hansha-sheying (寒蛇射影) | 240 |
+| literate (读书写字) | 220 |
+| poison (用毒) | 300 |
+| wudu-qishu (五毒异术) | 300 |
+| martial-cognize (武学修养) | 240 |
 
 #### 不可学习 (no_teach)
 
@@ -197,19 +197,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 80 |
-| wudu-xinfa | 80 |
-| dodge | 80 |
-| jinshe-youshenbu | 80 |
-| strike | 80 |
-| tianchan-zhang | 80 |
-| claw | 80 |
-| wusheng-zhao | 80 |
-| parry | 80 |
-| literate | 50 |
-| poison | 80 |
-| wudu-qishu | 80 |
-| martial-cognize | 60 |
+| force (内功) | 80 |
+| wudu-xinfa (五毒心法) | 80 |
+| dodge (轻功) | 80 |
+| jinshe-youshenbu (金蛇游身步) | 80 |
+| strike (掌法) | 80 |
+| tianchan-zhang (天蝉掌) | 80 |
+| claw (爪法) | 80 |
+| wusheng-zhao (无生抓) | 80 |
+| parry (招架) | 80 |
+| literate (读书写字) | 50 |
+| poison (用毒) | 80 |
+| wudu-qishu (五毒异术) | 80 |
+| martial-cognize (武学修养) | 60 |
 
 #### 不可学习 (no_teach)
 
@@ -248,21 +248,21 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| wudu-xinfa | 120 |
-| dodge | 110 |
-| jinshe-youshenbu | 110 |
-| strike | 110 |
-| tianchan-zhang | 110 |
-| claw | 110 |
-| wusheng-zhao | 110 |
-| parry | 120 |
-| sword | 120 |
-| jinwu-goufa | 120 |
-| literate | 60 |
-| poison | 120 |
-| wudu-qishu | 120 |
-| martial-cognize | 100 |
+| force (内功) | 120 |
+| wudu-xinfa (五毒心法) | 120 |
+| dodge (轻功) | 110 |
+| jinshe-youshenbu (金蛇游身步) | 110 |
+| strike (掌法) | 110 |
+| tianchan-zhang (天蝉掌) | 110 |
+| claw (爪法) | 110 |
+| wusheng-zhao (无生抓) | 110 |
+| parry (招架) | 120 |
+| sword (剑法) | 120 |
+| jinwu-goufa (金吾钩法) | 120 |
+| literate (读书写字) | 60 |
+| poison (用毒) | 120 |
+| wudu-qishu (五毒异术) | 120 |
+| martial-cognize (武学修养) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -301,33 +301,33 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| wudu-xinfa | 220 |
-| xiuluo-yinshagong | 180 |
-| dodge | 180 |
-| jinshe-youshenbu | 180 |
-| strike | 200 |
-| tianchan-zhang | 200 |
-| claw | 200 |
-| wusheng-zhao | 200 |
-| parry | 200 |
-| sword | 200 |
-| jinwu-goufa | 180 |
-| whip | 180 |
-| xiewei-bian | 180 |
-| ruanhong-zhusuo | 180 |
-| throwing | 180 |
-| literate | 100 |
-| poison | 250 |
-| wudu-qishu | 250 |
-| martial-cognize | 200 |
+| force (内功) | 220 |
+| wudu-xinfa (五毒心法) | 220 |
+| xiuluo-yinshagong (修罗阴煞功) | 180 |
+| dodge (轻功) | 180 |
+| jinshe-youshenbu (金蛇游身步) | 180 |
+| strike (掌法) | 200 |
+| tianchan-zhang (天蝉掌) | 200 |
+| claw (爪法) | 200 |
+| wusheng-zhao (无生抓) | 200 |
+| parry (招架) | 200 |
+| sword (剑法) | 200 |
+| jinwu-goufa (金吾钩法) | 180 |
+| whip (鞭法) | 180 |
+| xiewei-bian (蝎尾鞭) | 180 |
+| ruanhong-zhusuo (软红蛛索) | 180 |
+| throwing (暗器) | 180 |
+| literate (读书写字) | 100 |
+| poison (用毒) | 250 |
+| wudu-qishu (五毒异术) | 250 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
-- `xiuluo_yinshagong` — UCL `no_teach`：修罗阴煞功乃本门镇派神功，齐云敖不轻易传授。
-- `ruanhong_zhusuo` — UCL `no_teach`：软红蛛索乃何铁手亲传，齐云敖不传。
-- `ruanhong-zhusuo` — JSON `no_teach` 数组项，逐字拒绝。
-- `xiuluo-yinshagong` — JSON `no_teach` 数组项，逐字拒绝。
+- `xiuluo_yinshagong (修罗阴煞功)` — UCL `no_teach`：修罗阴煞功乃本门镇派神功，齐云敖不轻易传授。
+- `ruanhong_zhusuo (软红蛛索)` — UCL `no_teach`：软红蛛索乃何铁手亲传，齐云敖不传。
+- `ruanhong-zhusuo (软红蛛索)` — JSON `no_teach` 数组项，逐字拒绝。
+- `xiuluo-yinshagong (修罗阴煞功)` — JSON `no_teach` 数组项，逐字拒绝。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`

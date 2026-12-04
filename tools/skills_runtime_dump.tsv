@@ -1,0 +1,733 @@
+anying-fuxiang	Elixir.Kantele.Combat.Skills.AnyingFuxiang	
+array	Elixir.Kantele.Combat.Skills.Array	
+axe	Elixir.Kantele.Combat.Skills.Axe	
+badao-daofa	Elixir.Kantele.Combat.Skills.BadaoDaofa	
+bagua-biao	Elixir.Kantele.Combat.Skills.BaguaBiao	xian,zhi
+bagua-bu	Elixir.Kantele.Combat.Skills.BaguaBu	
+bagua-dao	Elixir.Kantele.Combat.Skills.BaguaDao	mang,sha,tian
+bagua-quan	Elixir.Kantele.Combat.Skills.BaguaQuan	gua
+bagua-xinfa	Elixir.Kantele.Combat.Skills.BaguaXinfa	
+bagua-zhang	Elixir.Kantele.Combat.Skills.BaguaZhang	ding,jia
+bahuang-gong	Elixir.Kantele.Combat.Skills.BahuangGong	powerup,shield
+baibian-daxue	Elixir.Kantele.Combat.Skills.BaibianDaxue	dian
+baicao-jue	Elixir.Kantele.Combat.Skills.BaicaoJue	
+baihua-cuoquan	Elixir.Kantele.Combat.Skills.BaihuaCuoquan	hong,luan,yi
+baihua-quan	Elixir.Kantele.Combat.Skills.BaihuaQuan	cuo
+baisheng-daofa	Elixir.Kantele.Combat.Skills.BaishengDaofa	heng
+baisheng-quan	Elixir.Kantele.Combat.Skills.BaishengQuan	kai
+baituo-michuan	Elixir.Kantele.Combat.Skills.BaituoMichuan	
+baituo-xinfa	Elixir.Kantele.Combat.Skills.BaituoXinfa	
+baji-quan	Elixir.Kantele.Combat.Skills.BajiQuan	
+banruo-zhang	Elixir.Kantele.Combat.Skills.BanruoZhang	feng
+baxian-jian	Elixir.Kantele.Combat.Skills.BaxianJian	dian
+bazhen-zhang	Elixir.Kantele.Combat.Skills.BazhenZhang	yin
+begging	Elixir.Kantele.Combat.Skills.Begging	
+beidou-xianzong	Elixir.Kantele.Combat.Skills.BeidouXianzong	
+beiming-shengong	Elixir.Kantele.Combat.Skills.BeimingShengong	powerup,shield,suck
+bencao-changshi	Elixir.Kantele.Combat.Skills.BencaoChangshi	
+bencao-shuli	Elixir.Kantele.Combat.Skills.BencaoShuli	
+benlei-zhang	Elixir.Kantele.Combat.Skills.BenleiZhang	lei
+bibo-shengong	Elixir.Kantele.Combat.Skills.BiboShengong	powerup
+bihai-chaosheng	Elixir.Kantele.Combat.Skills.BihaiChaosheng	
+biluo-zhang	Elixir.Kantele.Combat.Skills.BiluoZhang	lian
+bingcan-duzhang	Elixir.Kantele.Combat.Skills.BingcanDuzhang	
+bingpo-shenzhen	Elixir.Kantele.Combat.Skills.BingpoShenzhen	bing
+bingxin-jue	Elixir.Kantele.Combat.Skills.BingxinJue	freeze,powerup
+biyan-dao	Elixir.Kantele.Combat.Skills.BiyanDao	luo
+biyun-xinfa	Elixir.Kantele.Combat.Skills.BiyunXinfa	powerup
+bizhen-qingzhang	Elixir.Kantele.Combat.Skills.BizhenQingzhang	pengpai
+blade	Elixir.Kantele.Combat.Skills.Blade	
+bluesea-force	Elixir.Kantele.Combat.Skills.BlueseaForce	bo,jue,lu,mie,powerup,shield,xuan,zhan,zhu
+boyun-suowu	Elixir.Kantele.Combat.Skills.BoyunSuowu	dian,meng
+buddhism	Elixir.Kantele.Combat.Skills.Buddhism	
+caiyan-gong	Elixir.Kantele.Combat.Skills.CaiyanGong	huan
+calligraphy	Elixir.Kantele.Combat.Skills.Calligraphy	
+canghong-bifa	Elixir.Kantele.Combat.Skills.CanghongBifa	jing
+canglang-zhi	Elixir.Kantele.Combat.Skills.CanglangZhi	tao
+canhe-zhi	Elixir.Kantele.Combat.Skills.CanheZhi	canhe,jin,you,zhi
+certosina	Elixir.Kantele.Combat.Skills.Certosina	
+cha-quan	Elixir.Kantele.Combat.Skills.ChaQuan	
+chanchu-bufa	Elixir.Kantele.Combat.Skills.ChanchuBufa	
+changquan	Elixir.Kantele.Combat.Skills.Changquan	
+changsheng-jue	Elixir.Kantele.Combat.Skills.ChangshengJue	powerup,shield
+chanhun-suo	Elixir.Kantele.Combat.Skills.ChanhunSuo	duo,suo
+chansi-shou	Elixir.Kantele.Combat.Skills.ChansiShou	qin
+chaoyang-fengwu	Elixir.Kantele.Combat.Skills.ChaoyangFengwu	
+checking	Elixir.Kantele.Combat.Skills.Checking	
+chess	Elixir.Kantele.Combat.Skills.Chess	
+chilian-shenzhang	Elixir.Kantele.Combat.Skills.ChilianShenzhang	lian
+chinese-anthem	Elixir.Kantele.Combat.Skills.ChineseAnthem	
+chixin-jian	Elixir.Kantele.Combat.Skills.ChixinJian	
+chongling-jian	Elixir.Kantele.Combat.Skills.ChonglingJian	
+chongtian-zhang	Elixir.Kantele.Combat.Skills.ChongtianZhang	zhan
+chongyang-shenzhang	Elixir.Kantele.Combat.Skills.ChongyangShenzhang	lian
+chousui-zhang	Elixir.Kantele.Combat.Skills.ChousuiZhang	dan,shi,tao
+chuancai-jiyi	Elixir.Kantele.Combat.Skills.ChuancaiJiyi	
+chuangwang-dao	Elixir.Kantele.Combat.Skills.ChuangwangDao	xiong
+chuanxin-zhang	Elixir.Kantele.Combat.Skills.ChuanxinZhang	zhui
+chuanyue-jian	Elixir.Kantele.Combat.Skills.ChuanyueJian	hao
+chuanyun-bu	Elixir.Kantele.Combat.Skills.ChuanyunBu	
+chuixiao-jifa	Elixir.Kantele.Combat.Skills.ChuixiaoJifa	
+chuncan-zhang	Elixir.Kantele.Combat.Skills.ChuncanZhang	jian
+cibei-dao	Elixir.Kantele.Combat.Skills.CibeiDao	sheshen
+claw	Elixir.Kantele.Combat.Skills.Claw	
+club	Elixir.Kantele.Combat.Skills.Club	
+cooking	Elixir.Kantele.Combat.Skills.Cooking	
+count	Elixir.Kantele.Combat.Skills.Count	
+craft-cognize	Elixir.Kantele.Combat.Skills.CraftCognize	
+cuff	Elixir.Kantele.Combat.Skills.Cuff	
+cuixin-zhang	Elixir.Kantele.Combat.Skills.CuixinZhang	cui
+culture-cognize	Elixir.Kantele.Combat.Skills.CultureCognize	
+da-qinna	Elixir.Kantele.Combat.Skills.DaQinna	
+dabei-zhang	Elixir.Kantele.Combat.Skills.DabeiZhang	bei
+dacheng-fosuo	Elixir.Kantele.Combat.Skills.DachengFosuo	chanrao
+dacidabei-shou	Elixir.Kantele.Combat.Skills.DacidabeiShou	yin
+dafumo-quan	Elixir.Kantele.Combat.Skills.DafumoQuan	
+dagger	Elixir.Kantele.Combat.Skills.Dagger	
+dagou-bang	Elixir.Kantele.Combat.Skills.DagouBang	ban,chan,chuo,feng,tian
+dahai-wuliang	Elixir.Kantele.Combat.Skills.DahaiWuliang	powerup
+dali-chu	Elixir.Kantele.Combat.Skills.DaliChu	hong
+damo-jian	Elixir.Kantele.Combat.Skills.DamoJian	luan,qingxin,sanjue,shang,zhe
+danding-dao	Elixir.Kantele.Combat.Skills.DandingDao	kou
+daojian-guizhen	Elixir.Kantele.Combat.Skills.DaojianGuizhen	daojian,xue
+dashou-yin	Elixir.Kantele.Combat.Skills.DashouYin	yin
+datianlong-zhi	Elixir.Kantele.Combat.Skills.DatianlongZhi	
+dengping-dushui	Elixir.Kantele.Combat.Skills.DengpingDushui	
+dian-canghai	Elixir.Kantele.Combat.Skills.DianCanghai	
+dispel-poison	Elixir.Kantele.Combat.Skills.DispelPoison	
+diyang-chufan	Elixir.Kantele.Combat.Skills.DiyangChufan	
+dodge	Elixir.Kantele.Combat.Skills.Dodge	
+dongyang-dao	Elixir.Kantele.Combat.Skills.DongyangDao	luan,zhan
+douzhuan-xingyi	Elixir.Kantele.Combat.Skills.DouzhuanXingyi	yi
+dragon-strike	Elixir.Kantele.Combat.Skills.DragonStrike	hui,lei,qin,xiang
+drawing	Elixir.Kantele.Combat.Skills.Drawing	
+driving	Elixir.Kantele.Combat.Skills.Driving	
+duanjia-jian	Elixir.Kantele.Combat.Skills.DuanjiaJian	jing,lian
+duanjia-sword	Elixir.Kantele.Combat.Skills.DuanjiaSword	jing,jue
+duanshi-xinfa	Elixir.Kantele.Combat.Skills.DuanshiXinfa	powerup
+duanyun-fu	Elixir.Kantele.Combat.Skills.DuanyunFu	tiaoyan
+dugu-jiujian	Elixir.Kantele.Combat.Skills.DuguJiujian	jue,po,qi,yi
+dulong-shenzhua	Elixir.Kantele.Combat.Skills.DulongShenzhua	bao,ju
+duoluoye-zhi	Elixir.Kantele.Combat.Skills.DuoluoyeZhi	jimie
+duoming-jinhua	Elixir.Kantele.Combat.Skills.DuomingJinhua	hua
+dusha-zhang	Elixir.Kantele.Combat.Skills.DushaZhang	
+emei-jian	Elixir.Kantele.Combat.Skills.EmeiJian	xian
+emei-jiuyang	Elixir.Kantele.Combat.Skills.EmeiJiuyang	
+emei-xinfa	Elixir.Kantele.Combat.Skills.EmeiXinfa	
+fanliangyi-dao	Elixir.Kantele.Combat.Skills.FanliangyiDao	makearray,san
+feed-power	Elixir.Kantele.Combat.Skills.FeedPower	
+feifeng-bian	Elixir.Kantele.Combat.Skills.FeifengBian	xi
+feifeng-whip	Elixir.Kantele.Combat.Skills.FeifengWhip	wu
+feihua-zhang	Elixir.Kantele.Combat.Skills.FeihuaZhang	fei
+feilong-shou	Elixir.Kantele.Combat.Skills.FeilongShou	
+feilong-zaitian	Elixir.Kantele.Combat.Skills.FeilongZaitian	
+feilong-zhang	Elixir.Kantele.Combat.Skills.FeilongZhang	fei
+feixing-shu	Elixir.Kantele.Combat.Skills.FeixingShu	hua
+feiyan-huixiang	Elixir.Kantele.Combat.Skills.FeiyanHuixiang	
+feiyan-zoubi	Elixir.Kantele.Combat.Skills.FeiyanZoubi	
+fenglei-panfa	Elixir.Kantele.Combat.Skills.FengleiPanfa	fenglei
+fenglei-zifa	Elixir.Kantele.Combat.Skills.FengleiZifa	she
+fengmo-zhang	Elixir.Kantele.Combat.Skills.FengmoZhang	luan
+fengyun-shou	Elixir.Kantele.Combat.Skills.FengyunShou	qinna
+fenxin-jue	Elixir.Kantele.Combat.Skills.FenxinJue	powerup
+finger	Elixir.Kantele.Combat.Skills.Finger	
+fireice-strike	Elixir.Kantele.Combat.Skills.FireiceStrike	binghuo
+five-avoid	Elixir.Kantele.Combat.Skills.FiveAvoid	break
+force	Elixir.Kantele.Combat.Skills.Force	dispel,heal,inspire,lifeheal,power,recover,regenerate,roar,shot,tianmo,xun
+force-dispel	Elixir.Kantele.Combat.Skills.Force.Dispel	
+force-heal	Elixir.Kantele.Combat.Skills.Force.Heal	
+force-inspire	Elixir.Kantele.Combat.Skills.Force.Inspire	
+force-lifeheal	Elixir.Kantele.Combat.Skills.Force.Lifeheal	
+force-power	Elixir.Kantele.Combat.Skills.Force.Power	power
+force-recover	Elixir.Kantele.Combat.Skills.Force.Recover	
+force-regenerate	Elixir.Kantele.Combat.Skills.Force.Regenerate	
+force-roar	Elixir.Kantele.Combat.Skills.Force.Roar	
+force-shot	Elixir.Kantele.Combat.Skills.Force.Shot	
+force-tianmo	Elixir.Kantele.Combat.Skills.Force.Tianmo	
+force-xun	Elixir.Kantele.Combat.Skills.Force.Xun	
+freezing-force	Elixir.Kantele.Combat.Skills.FreezingForce	powerup
+fuhu-quan	Elixir.Kantele.Combat.Skills.FuhuQuan	
+fumo-jian	Elixir.Kantele.Combat.Skills.FumoJian	foxin
+fumo-zhang	Elixir.Kantele.Combat.Skills.FumoZhang	lun
+furong-jian	Elixir.Kantele.Combat.Skills.FurongJian	luan
+furong-jinzhen	Elixir.Kantele.Combat.Skills.FurongJinzhen	xian
+fushang-neigong	Elixir.Kantele.Combat.Skills.FushangNeigong	powerup
+guanchong-sword	Elixir.Kantele.Combat.Skills.GuanchongSword	
+guangling-san	Elixir.Kantele.Combat.Skills.GuanglingSan	
+guanri-jian	Elixir.Kantele.Combat.Skills.GuanriJian	fen,guan
+guhong-zhang	Elixir.Kantele.Combat.Skills.GuhongZhang	qian
+guixi-gong	Elixir.Kantele.Combat.Skills.GuixiGong	
+gun	Elixir.Kantele.Combat.Skills.Gun	she
+guoshi-xinfa	Elixir.Kantele.Combat.Skills.GuoshiXinfa	
+guxing-jian	Elixir.Kantele.Combat.Skills.GuxingJian	lian
+guyue-chan	Elixir.Kantele.Combat.Skills.GuyueChan	jing
+guzheng-jifa	Elixir.Kantele.Combat.Skills.GuzhengJifa	
+guzhuo-zhang	Elixir.Kantele.Combat.Skills.GuzhuoZhang	yu,zhen,zhuo
+hamagong	Elixir.Kantele.Combat.Skills.Hamagong	hui,powerup,reserve,tan,tui,zhen
+hammer	Elixir.Kantele.Combat.Skills.Hammer	
+hanbing-mianzhang	Elixir.Kantele.Combat.Skills.HanbingMianzhang	jue
+hanbing-zhang	Elixir.Kantele.Combat.Skills.HanbingZhang	han,hen
+hanbing-zhenqi	Elixir.Kantele.Combat.Skills.HanbingZhenqi	freezing,powerup
+hand	Elixir.Kantele.Combat.Skills.Hand	
+hanmei-jian	Elixir.Kantele.Combat.Skills.HanmeiJian	leng
+hansha-sheying	Elixir.Kantele.Combat.Skills.HanshaSheying	zhen
+hanwang-qingdao	Elixir.Kantele.Combat.Skills.HanwangQingdao	ying
+hanxing-bada	Elixir.Kantele.Combat.Skills.HanxingBada	lastrisk
+haotian-zhang	Elixir.Kantele.Combat.Skills.HaotianZhang	ju
+heisha-zhang	Elixir.Kantele.Combat.Skills.HeishaZhang	cui
+heixue-shenzhen	Elixir.Kantele.Combat.Skills.HeixueShenzhen	luo
+hengshan-jian	Elixir.Kantele.Combat.Skills.HengshanJian	
+hengshan-sword	Elixir.Kantele.Combat.Skills.HengshanSword	
+henshan-jian	Elixir.Kantele.Combat.Skills.HenshanJian	huan
+henshan-quan	Elixir.Kantele.Combat.Skills.HenshanQuan	lan
+henshan-shenfa	Elixir.Kantele.Combat.Skills.HenshanShenfa	
+henshan-xinfa	Elixir.Kantele.Combat.Skills.HenshanXinfa	
+hexing-bifa	Elixir.Kantele.Combat.Skills.HexingBifa	dian
+higgling	Elixir.Kantele.Combat.Skills.Higgling	
+honghua-xinfa	Elixir.Kantele.Combat.Skills.HonghuaXinfa	
+hongjian-yulu	Elixir.Kantele.Combat.Skills.HongjianYulu	
+honglian-dao	Elixir.Kantele.Combat.Skills.HonglianDao	huo
+hongye-daofa	Elixir.Kantele.Combat.Skills.HongyeDaofa	kuang,leiting
+houquan	Elixir.Kantele.Combat.Skills.Houquan	zhen
+hua-quan	Elixir.Kantele.Combat.Skills.HuaQuan	juan
+huagong-dafa	Elixir.Kantele.Combat.Skills.HuagongDafa	hua,powerup
+huagu-mianzhang	Elixir.Kantele.Combat.Skills.HuaguMianzhang	hua
+huanyin-zhi	Elixir.Kantele.Combat.Skills.HuanyinZhi	huanyin
+huashan-jian	Elixir.Kantele.Combat.Skills.HuashanJian	jie,lian,long,xian
+huashan-quan	Elixir.Kantele.Combat.Skills.HuashanQuan	song
+huashan-quanfa	Elixir.Kantele.Combat.Skills.HuashanQuanfa	
+huashan-shenfa	Elixir.Kantele.Combat.Skills.HuashanShenfa	
+huashan-sword	Elixir.Kantele.Combat.Skills.HuashanSword	
+huashan-xinfa	Elixir.Kantele.Combat.Skills.HuashanXinfa	
+huashan-zhang	Elixir.Kantele.Combat.Skills.HuashanZhang	piao
+huashan-zhangfa	Elixir.Kantele.Combat.Skills.HuashanZhangfa	
+huifeng-jian	Elixir.Kantele.Combat.Skills.HuifengJian	jue,mie
+huilong-bifa	Elixir.Kantele.Combat.Skills.HuilongBifa	cang
+huilong-zhang	Elixir.Kantele.Combat.Skills.HuilongZhang	baiwei
+hujia-daofa	Elixir.Kantele.Combat.Skills.HujiaDaofa	cang,xian,zhui
+hujia-quan	Elixir.Kantele.Combat.Skills.HujiaQuan	kuai
+huntian-baojian	Elixir.Kantele.Combat.Skills.HuntianBaojian	powerup,sword
+huntian-qigong	Elixir.Kantele.Combat.Skills.HuntianQigong	powerup,shield
+hunting	Elixir.Kantele.Combat.Skills.Hunting	
+hunyuan-yiqi	Elixir.Kantele.Combat.Skills.HunyuanYiqi	powerup
+hunyuan-zhang	Elixir.Kantele.Combat.Skills.HunyuanZhang	wuji
+huoyan-dao	Elixir.Kantele.Combat.Skills.HuoyanDao	fen,yan
+huoyue-zaiyuan	Elixir.Kantele.Combat.Skills.HuoyueZaiyuan	
+huzhao-shou	Elixir.Kantele.Combat.Skills.HuzhaoShou	
+huzhua-shou	Elixir.Kantele.Combat.Skills.HuzhuaShou	juehu
+idle-force	Elixir.Kantele.Combat.Skills.IdleForce	
+japanese	Elixir.Kantele.Combat.Skills.Japanese	
+jian-jia	Elixir.Kantele.Combat.Skills.JianJia	
+jiandun-zhusuo	Elixir.Kantele.Combat.Skills.JiandunZhusuo	fu,qian
+jianlong-zaitian	Elixir.Kantele.Combat.Skills.JianlongZaitian	
+jiaohua-bangfa	Elixir.Kantele.Combat.Skills.JiaohuaBangfa	
+jiaohua-neigong	Elixir.Kantele.Combat.Skills.JiaohuaNeigong	
+jiasha-fumogong	Elixir.Kantele.Combat.Skills.JiashaFumogong	zhe
+jidian-jian	Elixir.Kantele.Combat.Skills.JidianJian	dian
+jiechen-dao	Elixir.Kantele.Combat.Skills.JiechenDao	xiuluo
+jieshou-jiushi	Elixir.Kantele.Combat.Skills.JieshouJiushi	jie
+jifeng-cixuefa	Elixir.Kantele.Combat.Skills.JifengCixuefa	cang
+jimie-zhua	Elixir.Kantele.Combat.Skills.JimieZhua	wuwo
+jin-chenxi	Elixir.Kantele.Combat.Skills.JinChenxi	
+jinbiao-jue	Elixir.Kantele.Combat.Skills.JinbiaoJue	huan
+jinding-zhang	Elixir.Kantele.Combat.Skills.JindingZhang	bashi
+jingang-buhuaiti	Elixir.Kantele.Combat.Skills.JingangBuhuaiti	jingang
+jingang-quan	Elixir.Kantele.Combat.Skills.JingangQuan	jingang
+jingang-zhi	Elixir.Kantele.Combat.Skills.JingangZhi	fumo,san
+jingluo-xue	Elixir.Kantele.Combat.Skills.JingluoXue	
+jinguan-yusuo	Elixir.Kantele.Combat.Skills.JinguanYusuo	suo
+jingyue-bifa	Elixir.Kantele.Combat.Skills.JingyueBifa	ci
+jingzhong-bafa	Elixir.Kantele.Combat.Skills.JingzhongBafa	bafa
+jinshe-jian	Elixir.Kantele.Combat.Skills.JinsheJian	kun,shi,wan
+jinshe-youshenbu	Elixir.Kantele.Combat.Skills.JinsheYoushenbu	
+jinshe-zhang	Elixir.Kantele.Combat.Skills.JinsheZhang	fugu
+jinshe-zhui	Elixir.Kantele.Combat.Skills.JinsheZhui	feng,tuwu
+jinwu-daofa	Elixir.Kantele.Combat.Skills.JinwuDaofa	chi
+jinwu-goufa	Elixir.Kantele.Combat.Skills.JinwuGoufa	duo
+jinyan-gong	Elixir.Kantele.Combat.Skills.JinyanGong	
+jinyu-quan	Elixir.Kantele.Combat.Skills.JinyuQuan	man
+jinyuan-gun	Elixir.Kantele.Combat.Skills.JinyuanGun	qian
+jinzhong-zhao	Elixir.Kantele.Combat.Skills.JinzhongZhao	zhao
+jiuqu-jian	Elixir.Kantele.Combat.Skills.JiuquJian	wan
+jiuqu-zhegufa	Elixir.Kantele.Combat.Skills.JiuquZhegufa	
+jiuyang-shengong	Elixir.Kantele.Combat.Skills.JiuyangShengong	hun,jiu,pi,po,powerup,ri,roar,shield
+jiuyin-baiguzhao	Elixir.Kantele.Combat.Skills.JiuyinBaiguzhao	duo,zhua
+jiuyin-shengong	Elixir.Kantele.Combat.Skills.JiuyinShengong	powerup,quan,roar,shield,shou,xin,zhang,zhen,zhi,zhua
+juechen-shenfa	Elixir.Kantele.Combat.Skills.JuechenShenfa	
+juemen-gun	Elixir.Kantele.Combat.Skills.JuemenGun	
+jueming-tui	Elixir.Kantele.Combat.Skills.JuemingTui	jue
+jueqing-jian	Elixir.Kantele.Combat.Skills.JueqingJian	liu
+jueqing-shenfa	Elixir.Kantele.Combat.Skills.JueqingShenfa	
+jueqing-xinfa	Elixir.Kantele.Combat.Skills.JueqingXinfa	
+jueqing-yaoli	Elixir.Kantele.Combat.Skills.JueqingYaoli	
+jueqing-zhang	Elixir.Kantele.Combat.Skills.JueqingZhang	hun,wan
+kanglong-youhui	Elixir.Kantele.Combat.Skills.KanglongYouhui	
+kongming-quan	Elixir.Kantele.Combat.Skills.KongmingQuan	kong,ruo
+kuangfeng-blade	Elixir.Kantele.Combat.Skills.KuangfengBlade	kuang
+kuangfeng-jian	Elixir.Kantele.Combat.Skills.KuangfengJian	sao,yong
+kuihua-mogong	Elixir.Kantele.Combat.Skills.KuihuaMogong	bian,powerup,qiong,roar,sheng,shield,tian,wswd
+kuihua-xinfa	Elixir.Kantele.Combat.Skills.KuihuaXinfa	
+kuimang-dao	Elixir.Kantele.Combat.Skills.KuimangDao	pan
+kunlun-jian	Elixir.Kantele.Combat.Skills.KunlunJian	fanyin
+kunlun-qifa	Elixir.Kantele.Combat.Skills.KunlunQifa	liu
+kunlun-xinfa	Elixir.Kantele.Combat.Skills.KunlunXinfa	
+kunlun-zhang	Elixir.Kantele.Combat.Skills.KunlunZhang	kong
+kurong-changong	Elixir.Kantele.Combat.Skills.KurongChangong	powerup
+lamaism	Elixir.Kantele.Combat.Skills.Lamaism	
+lanhua-shou	Elixir.Kantele.Combat.Skills.LanhuaShou	fei,fu
+lansha-shou	Elixir.Kantele.Combat.Skills.LanshaShou	po
+leiming-bian	Elixir.Kantele.Combat.Skills.LeimingBian	cibei
+leiting-fu	Elixir.Kantele.Combat.Skills.LeitingFu	sanda
+lengyue-shengong	Elixir.Kantele.Combat.Skills.LengyueShengong	powerup
+liandan-shu	Elixir.Kantele.Combat.Skills.LiandanShu	
+liangyi-jian	Elixir.Kantele.Combat.Skills.LiangyiJian	ren
+liangyi-shengong	Elixir.Kantele.Combat.Skills.LiangyiShengong	powerup
+lianhua-zhi	Elixir.Kantele.Combat.Skills.LianhuaZhi	
+lianhuan-mizongtui	Elixir.Kantele.Combat.Skills.LianhuanMizongtui	lian
+lingbo-weibu	Elixir.Kantele.Combat.Skills.LingboWeibu	ling
+lingjiu-xinfa	Elixir.Kantele.Combat.Skills.LingjiuXinfa	
+lingshe-quan	Elixir.Kantele.Combat.Skills.LingsheQuan	rou
+lingshe-zhangfa	Elixir.Kantele.Combat.Skills.LingsheZhangfa	chan,qianshe,wanshi,wuji
+lingxiao-quan	Elixir.Kantele.Combat.Skills.LingxiaoQuan	jue,san
+lingxu-bu	Elixir.Kantele.Combat.Skills.LingxuBu	
+lingyuan-xinfa	Elixir.Kantele.Combat.Skills.LingyuanXinfa	break
+lingyun-jian	Elixir.Kantele.Combat.Skills.LingyunJian	xiao
+linji-zhuang	Elixir.Kantele.Combat.Skills.LinjiZhuang	powerup
+liquor	Elixir.Kantele.Combat.Skills.Liquor	
+lishe-dachuan	Elixir.Kantele.Combat.Skills.LisheDachuan	
+literate	Elixir.Kantele.Combat.Skills.Literate	
+liuhe-bian	Elixir.Kantele.Combat.Skills.LiuheBian	lianhuan
+liuhe-dao	Elixir.Kantele.Combat.Skills.LiuheDao	shan
+liuhe-quan	Elixir.Kantele.Combat.Skills.LiuheQuan	
+liuhe-zhang	Elixir.Kantele.Combat.Skills.LiuheZhang	tan
+liumai-shenjian	Elixir.Kantele.Combat.Skills.LiumaiShenjian	qi,six,zong
+liuxi-neigong	Elixir.Kantele.Combat.Skills.LiuxiNeigong	powerup
+liuxin-jian	Elixir.Kantele.Combat.Skills.LiuxinJian	liu
+liuxing-chui	Elixir.Kantele.Combat.Skills.LiuxingChui	
+liuyang-zhang	Elixir.Kantele.Combat.Skills.LiuyangZhang	huan,po,zhong
+liuying-bu	Elixir.Kantele.Combat.Skills.LiuyingBu	
+liuyue-jian	Elixir.Kantele.Combat.Skills.LiuyueJian	liu,sheng
+liuyun-zhang	Elixir.Kantele.Combat.Skills.LiuyunZhang	die,pai
+lonely-sword	Elixir.Kantele.Combat.Skills.LonelySword	jue,po,yi
+longcheng-shendao	Elixir.Kantele.Combat.Skills.LongchengShendao	feng,fengyu
+longxiang	Elixir.Kantele.Combat.Skills.Longxiang	powerup,shield
+longxiang-gong	Elixir.Kantele.Combat.Skills.LongxiangGong	powerup,shield
+longxing-jian	Elixir.Kantele.Combat.Skills.LongxingJian	kong,xian
+longzhan-yuye	Elixir.Kantele.Combat.Skills.LongzhanYuye	
+longzhua-gong	Elixir.Kantele.Combat.Skills.LongzhuaGong	zhua
+lunhui-jian	Elixir.Kantele.Combat.Skills.LunhuiJian	hui
+luohan-fumogong	Elixir.Kantele.Combat.Skills.LuohanFumogong	fireice,powerup
+luohan-gun	Elixir.Kantele.Combat.Skills.LuohanGun	shibaluohan,xiangmo
+luohan-jian	Elixir.Kantele.Combat.Skills.LuohanJian	wuxing
+luohan-quan	Elixir.Kantele.Combat.Skills.LuohanQuan	xiangmo
+luoyan-jian	Elixir.Kantele.Combat.Skills.LuoyanJian	luo
+luoying-shenjian	Elixir.Kantele.Combat.Skills.LuoyingShenjian	sui
+luoying-shenzhang	Elixir.Kantele.Combat.Skills.LuoyingShenzhang	zhuan
+luoying-xinfa	Elixir.Kantele.Combat.Skills.LuoyingXinfa	
+luoyun-dao	Elixir.Kantele.Combat.Skills.LuoyunDao	tian
+lutou-zhang	Elixir.Kantele.Combat.Skills.LutouZhang	tong
+lvshuang-bingzhi	Elixir.Kantele.Combat.Skills.LvshuangBingzhi	
+magic	Elixir.Kantele.Combat.Skills.Magic	
+mahayana	Elixir.Kantele.Combat.Skills.Mahayana	
+mantian-xing	Elixir.Kantele.Combat.Skills.MantianXing	shan,xing
+mantianhuayu-zhen	Elixir.Kantele.Combat.Skills.MantianhuayuZhen	zheng
+martial-cognize	Elixir.Kantele.Combat.Skills.MartialCognize	
+mathematics	Elixir.Kantele.Combat.Skills.Mathematics	
+medical	Elixir.Kantele.Combat.Skills.Medical	
+meihua-zhuang	Elixir.Kantele.Combat.Skills.MeihuaZhuang	
+meinv-quan	Elixir.Kantele.Combat.Skills.MeinvQuan	you
+miaojia-jian	Elixir.Kantele.Combat.Skills.MiaojiaJian	gan,qian,zhai,zhu
+miaojia-neigong	Elixir.Kantele.Combat.Skills.MiaojiaNeigong	powerup
+miaojia-zhang	Elixir.Kantele.Combat.Skills.MiaojiaZhang	dan
+mihun-dafa	Elixir.Kantele.Combat.Skills.MihunDafa	
+minggu-xinfa	Elixir.Kantele.Combat.Skills.MingguXinfa	
+mingwang-jian	Elixir.Kantele.Combat.Skills.MingwangJian	ruo,xiang
+miyun-buyu	Elixir.Kantele.Combat.Skills.MiyunBuyu	
+mizong-houquan	Elixir.Kantele.Combat.Skills.MizongHouquan	zhou
+mizong-neigong	Elixir.Kantele.Combat.Skills.MizongNeigong	
+murong-jian	Elixir.Kantele.Combat.Skills.MurongJian	xing
+murong-sword	Elixir.Kantele.Combat.Skills.MurongSword	qixing
+murong-xinfa	Elixir.Kantele.Combat.Skills.MurongXinfa	
+muslim	Elixir.Kantele.Combat.Skills.Muslim	
+necromancy	Elixir.Kantele.Combat.Skills.Necromancy	
+nei-bagua	Elixir.Kantele.Combat.Skills.NeiBagua	powerup
+never-defeated	Elixir.Kantele.Combat.Skills.NeverDefeated	juemie,lei,po,powerup,shield,tianhua,wanli,yuce
+nianhua-zhi	Elixir.Kantele.Combat.Skills.NianhuaZhi	fuxue
+ningxue-shenzhao	Elixir.Kantele.Combat.Skills.NingxueShenzhao	ji
+ningxue-zhang	Elixir.Kantele.Combat.Skills.NingxueZhang	xue
+paiyun-shou	Elixir.Kantele.Combat.Skills.PaiyunShou	
+pangen-cuojiefu	Elixir.Kantele.Combat.Skills.PangenCuojiefu	cuo
+pangu-qishi	Elixir.Kantele.Combat.Skills.PanguQishi	kai
+panlong-suo	Elixir.Kantele.Combat.Skills.PanlongSuo	chan,sha
+panlong-zhao	Elixir.Kantele.Combat.Skills.PanlongZhao	tan
+panyang-zhang	Elixir.Kantele.Combat.Skills.PanyangZhang	pan
+parry	Elixir.Kantele.Combat.Skills.Parry	
+persuading	Elixir.Kantele.Combat.Skills.Persuading	
+piaofeng-quan	Elixir.Kantele.Combat.Skills.PiaofengQuan	juan
+piaomiao-zhang	Elixir.Kantele.Combat.Skills.PiaomiaoZhang	
+piaoxu-zhang	Elixir.Kantele.Combat.Skills.PiaoxuZhang	piao
+piaoxue-zhang	Elixir.Kantele.Combat.Skills.PiaoxueZhang	yun,zhao
+piaoyibu	Elixir.Kantele.Combat.Skills.Piaoyibu	
+pichen-jian	Elixir.Kantele.Combat.Skills.PichenJian	ao
+pidi-shenzhen	Elixir.Kantele.Combat.Skills.PidiShenzhen	huan
+pikong-zhang	Elixir.Kantele.Combat.Skills.PikongZhang	dai
+pili-quan	Elixir.Kantele.Combat.Skills.PiliQuan	jin
+pili-shou	Elixir.Kantele.Combat.Skills.PiliShou	hun
+pixie-jian	Elixir.Kantele.Combat.Skills.PixieJian	duo,gui,pi,po
+pixie-sword	Elixir.Kantele.Combat.Skills.PixieSword	
+pobei-tui	Elixir.Kantele.Combat.Skills.PobeiTui	kai
+poguang-dao	Elixir.Kantele.Combat.Skills.PoguangDao	bing,yang
+poison	Elixir.Kantele.Combat.Skills.Poison	
+pokong-quan	Elixir.Kantele.Combat.Skills.PokongQuan	kong
+pomie-jinzhen	Elixir.Kantele.Combat.Skills.PomieJinzhen	du
+pomopima-jian	Elixir.Kantele.Combat.Skills.PomopimaJian	zui
+pona-gong	Elixir.Kantele.Combat.Skills.PonaGong	
+poshui-zhang	Elixir.Kantele.Combat.Skills.PoshuiZhang	tai
+poxu-daxuefa	Elixir.Kantele.Combat.Skills.PoxuDaxuefa	tong
+poyang-jian	Elixir.Kantele.Combat.Skills.PoyangJian	long,xian
+poyu-quan	Elixir.Kantele.Combat.Skills.PoyuQuan	feng,lei,po
+poyue-zhao	Elixir.Kantele.Combat.Skills.PoyueZhao	duan
+pretending	Elixir.Kantele.Combat.Skills.Pretending	
+pudu-zhang	Elixir.Kantele.Combat.Skills.PuduZhang	zhao
+qiankun-danuoyi	Elixir.Kantele.Combat.Skills.QiankunDanuoyi	nuoyi
+qiankun-jian	Elixir.Kantele.Combat.Skills.QiankunJian	ni,qian,riyue
+qianlong-wuyong	Elixir.Kantele.Combat.Skills.QianlongWuyong	
+qiantian-zhi	Elixir.Kantele.Combat.Skills.QiantianZhi	zhi
+qianye-shou	Elixir.Kantele.Combat.Skills.QianyeShou	qianye
+qianzhu-wandushou	Elixir.Kantele.Combat.Skills.QianzhuWandushou	suck,wan,zhugu
+qilian-zhi	Elixir.Kantele.Combat.Skills.QilianZhi	
+qimen-wuxing	Elixir.Kantele.Combat.Skills.QimenWuxing	
+qingcheng-neigong	Elixir.Kantele.Combat.Skills.QingchengNeigong	
+qingfu-shenfa	Elixir.Kantele.Combat.Skills.QingfuShenfa	
+qingliang-daxuefa	Elixir.Kantele.Combat.Skills.QingliangDaxuefa	ding
+qingliang-jian	Elixir.Kantele.Combat.Skills.QingliangJian	ming
+qingmang-zhang	Elixir.Kantele.Combat.Skills.QingmangZhang	
+qingxin-pushan	Elixir.Kantele.Combat.Skills.QingxinPushan	
+qingyun-bian	Elixir.Kantele.Combat.Skills.QingyunBian	duan
+qingyun-shou	Elixir.Kantele.Combat.Skills.QingyunShou	zhuo
+qinna-shibada	Elixir.Kantele.Combat.Skills.QinnaShibada	
+qishang-quan	Elixir.Kantele.Combat.Skills.QishangQuan	fei,shang
+qishi-ji	Elixir.Kantele.Combat.Skills.QishiJi	chong,juan
+qiufeng-chenfa	Elixir.Kantele.Combat.Skills.QiufengChenfa	chan
+qiulin-shiye	Elixir.Kantele.Combat.Skills.QiulinShiye	wu
+qiuyue-lai	Elixir.Kantele.Combat.Skills.QiuyueLai	
+qixian-wuxingjian	Elixir.Kantele.Combat.Skills.QixianWuxingjian	shan,yin,zhu
+qixing-bu	Elixir.Kantele.Combat.Skills.QixingBu	
+qixing-gun	Elixir.Kantele.Combat.Skills.QixingGun	
+qixing-jian	Elixir.Kantele.Combat.Skills.QixingJian	xing
+qixing-quan	Elixir.Kantele.Combat.Skills.QixingQuan	zhai
+qixing-shou	Elixir.Kantele.Combat.Skills.QixingShou	po
+qixing-zhi	Elixir.Kantele.Combat.Skills.QixingZhi	
+quanzhen-jian	Elixir.Kantele.Combat.Skills.QuanzhenJian	chan,ding,hua,lian
+quanzhen-xinfa	Elixir.Kantele.Combat.Skills.QuanzhenXinfa	
+quemen-jian	Elixir.Kantele.Combat.Skills.QuemenJian	can
+qufannao-zhi	Elixir.Kantele.Combat.Skills.QufannaoZhi	lingkong
+qufeng	Elixir.Kantele.Combat.Skills.Qufeng	
+qujing-gunfa	Elixir.Kantele.Combat.Skills.QujingGunfa	zhen
+ranmu-daofa	Elixir.Kantele.Combat.Skills.RanmuDaofa	huo,zhenyan
+raozhi-roujian	Elixir.Kantele.Combat.Skills.RaozhiRoujian	chuan
+renshu	Elixir.Kantele.Combat.Skills.Renshu	
+riyue-bian	Elixir.Kantele.Combat.Skills.RiyueBian	chan,he,shang
+riyue-lun	Elixir.Kantele.Combat.Skills.RiyueLun	lian,po,yuan
+riyue-xinfa	Elixir.Kantele.Combat.Skills.RiyueXinfa	
+rouyun-jian	Elixir.Kantele.Combat.Skills.RouyunJian	tao
+rouyun-steps	Elixir.Kantele.Combat.Skills.RouyunSteps	zong
+ruanhong-zhusuo	Elixir.Kantele.Combat.Skills.RuanhongZhusuo	bohu,pan,suo,teng
+rulai-zhang	Elixir.Kantele.Combat.Skills.RulaiZhang	zong
+russian	Elixir.Kantele.Combat.Skills.Russian	
+ruyi-dao	Elixir.Kantele.Combat.Skills.RuyiDao	ruyi
+ruying-suixingtui	Elixir.Kantele.Combat.Skills.RuyingSuixingtui	ruying
+sad-strike	Elixir.Kantele.Combat.Skills.SadStrike	tuo,xiao
+sanfen-jianshu	Elixir.Kantele.Combat.Skills.SanfenJianshu	haishi
+sanhua-zhang	Elixir.Kantele.Combat.Skills.SanhuaZhang	san
+sanku-shengong	Elixir.Kantele.Combat.Skills.SankuShengong	dispel,powerup,roar
+sanscrit	Elixir.Kantele.Combat.Skills.Sanscrit	
+sanwu-shou	Elixir.Kantele.Combat.Skills.SanwuShou	kong,wei,zhi
+sanyin-shou	Elixir.Kantele.Combat.Skills.SanyinShou	sun
+sanyin-wugongzhao	Elixir.Kantele.Combat.Skills.SanyinWugongzhao	zhua
+shangjia-dao	Elixir.Kantele.Combat.Skills.ShangjiaDao	juan
+shangjia-neigong	Elixir.Kantele.Combat.Skills.ShangjiaNeigong	
+shangqing-jian	Elixir.Kantele.Combat.Skills.ShangqingJian	qing,zhuo
+shangyang-sword	Elixir.Kantele.Combat.Skills.ShangyangSword	
+shaochong-sword	Elixir.Kantele.Combat.Skills.ShaochongSword	
+shaolin-jiuyang	Elixir.Kantele.Combat.Skills.ShaolinJiuyang	
+shaolin-quan	Elixir.Kantele.Combat.Skills.ShaolinQuan	
+shaolin-shenfa	Elixir.Kantele.Combat.Skills.ShaolinShenfa	
+shaolin-tantui	Elixir.Kantele.Combat.Skills.ShaolinTantui	
+shaolin-xinfa	Elixir.Kantele.Combat.Skills.ShaolinXinfa	
+shaolin-yishu	Elixir.Kantele.Combat.Skills.ShaolinYishu	
+shaoshang-sword	Elixir.Kantele.Combat.Skills.ShaoshangSword	
+shaoze-sword	Elixir.Kantele.Combat.Skills.ShaozeSword	
+shedao-neigong	Elixir.Kantele.Combat.Skills.ShedaoNeigong	
+shedao-qigong	Elixir.Kantele.Combat.Skills.ShedaoQigong	chang1,chang2,chang3,cui,fei,xian
+shedu-qiqiao	Elixir.Kantele.Combat.Skills.SheduQiqiao	da,liandu
+shenfeng-bian	Elixir.Kantele.Combat.Skills.ShenfengBian	
+shenghuo-bu	Elixir.Kantele.Combat.Skills.ShenghuoBu	
+shenghuo-ling	Elixir.Kantele.Combat.Skills.ShenghuoLing	can,hua,lian,xi
+shenghuo-shengong	Elixir.Kantele.Combat.Skills.ShenghuoShengong	powerup,shield
+shenghuo-xinfa	Elixir.Kantele.Combat.Skills.ShenghuoXinfa	powerup
+shenkong-xing	Elixir.Kantele.Combat.Skills.ShenkongXing	
+shenlong-baiwei	Elixir.Kantele.Combat.Skills.ShenlongBaiwei	
+shenlong-bashi	Elixir.Kantele.Combat.Skills.ShenlongBashi	xian
+shenlong-mixin	Elixir.Kantele.Combat.Skills.ShenlongMixin	
+shenlong-xinfa	Elixir.Kantele.Combat.Skills.ShenlongXinfa	powerup
+shenmen-jian	Elixir.Kantele.Combat.Skills.ShenmenJian	ci
+shennong-xinjing	Elixir.Kantele.Combat.Skills.ShennongXinjing	
+shennong-zhang	Elixir.Kantele.Combat.Skills.ShennongZhang	
+shenxing-baibian	Elixir.Kantele.Combat.Skills.ShenxingBaibian	piao
+shenzhang-bada	Elixir.Kantele.Combat.Skills.ShenzhangBada	bafang
+shenzhaojing	Elixir.Kantele.Combat.Skills.Shenzhaojing	powerup,shield,wu,ying
+shexing-lifan	Elixir.Kantele.Combat.Skills.ShexingLifan	guiyuan
+shicheng-liulong	Elixir.Kantele.Combat.Skills.ShichengLiulong	
+shigu-bifa	Elixir.Kantele.Combat.Skills.ShiguBifa	feng,shiyi
+shilin-jian	Elixir.Kantele.Combat.Skills.ShilinJian	luo
+shiying-lianhuan	Elixir.Kantele.Combat.Skills.ShiyingLianhuan	sha
+shou-yin	Elixir.Kantele.Combat.Skills.ShouYin	jie
+shuanglong-qushui	Elixir.Kantele.Combat.Skills.ShuanglongQushui	
+shunv-jian	Elixir.Kantele.Combat.Skills.ShunvJian	ning
+siji-jianfa	Elixir.Kantele.Combat.Skills.SijiJianfa	
+six-finger	Elixir.Kantele.Combat.Skills.SixFinger	qi,six,zong,zongheng
+sixiang-bufa	Elixir.Kantele.Combat.Skills.SixiangBufa	fei
+sixiang-zhang	Elixir.Kantele.Combat.Skills.SixiangZhang	xing
+songfeng-jian	Elixir.Kantele.Combat.Skills.SongfengJian	
+songshan-jian	Elixir.Kantele.Combat.Skills.SongshanJian	meng
+songshan-quan	Elixir.Kantele.Combat.Skills.SongshanQuan	chui
+songshan-sword	Elixir.Kantele.Combat.Skills.SongshanSword	
+songshan-xinfa	Elixir.Kantele.Combat.Skills.SongshanXinfa	
+songshan-zhang	Elixir.Kantele.Combat.Skills.SongshanZhang	po
+songyang-zhang	Elixir.Kantele.Combat.Skills.SongyangZhang	ying
+sougu	Elixir.Kantele.Combat.Skills.Sougu	muyeyingyang
+sougu-yingzhua	Elixir.Kantele.Combat.Skills.SouguYingzhua	xue,ying
+staff	Elixir.Kantele.Combat.Skills.Staff	
+stealing	Elixir.Kantele.Combat.Skills.Stealing	
+strike	Elixir.Kantele.Combat.Skills.Strike	
+sun-finger	Elixir.Kantele.Combat.Skills.SunFinger	dian,heal,qiankun
+sunze-youfu	Elixir.Kantele.Combat.Skills.SunzeYoufu	
+suohou-gong	Elixir.Kantele.Combat.Skills.SuohouGong	suo
+suoming-zhang	Elixir.Kantele.Combat.Skills.SuomingZhang	
+suqin-beijian	Elixir.Kantele.Combat.Skills.SuqinBeijian	can
+surge-force	Elixir.Kantele.Combat.Skills.SurgeForce	powerup,roar
+suxin-jian	Elixir.Kantele.Combat.Skills.SuxinJian	he,lian
+suxin-jue	Elixir.Kantele.Combat.Skills.SuxinJue	
+swimming	Elixir.Kantele.Combat.Skills.Swimming	
+sword	Elixir.Kantele.Combat.Skills.Sword	
+tadpole	Elixir.Kantele.Combat.Skills.Tadpole	
+taiji-dao	Elixir.Kantele.Combat.Skills.TaijiDao	
+taiji-jian	Elixir.Kantele.Combat.Skills.TaijiJian	chan,jia,sui,zhenwu,zhuan
+taiji-quan	Elixir.Kantele.Combat.Skills.TaijiQuan	extreme,ji,tu,yin,zhan,zhen
+taiji-shengong	Elixir.Kantele.Combat.Skills.TaijiShengong	dian,powerup,shield
+taishan-sword	Elixir.Kantele.Combat.Skills.TaishanSword	
+taishan-xinfa	Elixir.Kantele.Combat.Skills.TaishanXinfa	
+taixuan-gong	Elixir.Kantele.Combat.Skills.TaixuanGong	hun,jing,po,powerup,shield,xuan
+tan-tui	Elixir.Kantele.Combat.Skills.TanTui	wang
+tangmen-medical	Elixir.Kantele.Combat.Skills.TangmenMedical	
+tangmen-poison	Elixir.Kantele.Combat.Skills.TangmenPoison	
+tangmen-throwing	Elixir.Kantele.Combat.Skills.TangmenThrowing	biao,hua,qian,san
+tanqin-jifa	Elixir.Kantele.Combat.Skills.TanqinJifa	
+tanzhi-shentong	Elixir.Kantele.Combat.Skills.TanzhiShentong	ding,po,xiao,zhuan
+taohua-yaoli	Elixir.Kantele.Combat.Skills.TaohuaYaoli	
+taohua-yuan	Elixir.Kantele.Combat.Skills.TaohuaYuan	
+taohua-zhangfa	Elixir.Kantele.Combat.Skills.TaohuaZhangfa	
+taoism	Elixir.Kantele.Combat.Skills.Taoism	
+taxue-wuhen	Elixir.Kantele.Combat.Skills.TaxueWuhen	
+technic-cognize	Elixir.Kantele.Combat.Skills.TechnicCognize	
+throwing	Elixir.Kantele.Combat.Skills.Throwing	
+tianchan-zhang	Elixir.Kantele.Combat.Skills.TianchanZhang	chan
+tianchang-zhang	Elixir.Kantele.Combat.Skills.TianchangZhang	huang
+tianchi-neigong	Elixir.Kantele.Combat.Skills.TianchiNeigong	
+tiangang-chenfa	Elixir.Kantele.Combat.Skills.TiangangChenfa	bai
+tiangang-zhi	Elixir.Kantele.Combat.Skills.TiangangZhi	ling
+tianhuan-shenjue	Elixir.Kantele.Combat.Skills.TianhuanShenjue	powerup
+tianjue-dao	Elixir.Kantele.Combat.Skills.TianjueDao	suo
+tianlei-dao	Elixir.Kantele.Combat.Skills.TianleiDao	shan,zha
+tianlei-shengong	Elixir.Kantele.Combat.Skills.TianleiShengong	powerup
+tianlong-jian	Elixir.Kantele.Combat.Skills.TianlongJian	zhui
+tianlong-zhi	Elixir.Kantele.Combat.Skills.TianlongZhi	
+tianluo-diwang	Elixir.Kantele.Combat.Skills.TianluoDiwang	wang
+tianmo-jue	Elixir.Kantele.Combat.Skills.TianmoJue	
+tiannan-bu	Elixir.Kantele.Combat.Skills.TiannanBu	
+tiannan-step	Elixir.Kantele.Combat.Skills.TiannanStep	
+tianshan-feidu	Elixir.Kantele.Combat.Skills.TianshanFeidu	
+tianshan-zhang	Elixir.Kantele.Combat.Skills.TianshanZhang	fugu,xue
+tianyu-qijian	Elixir.Kantele.Combat.Skills.TianyuQijian	huan,ju,shan
+tianzhu-fuzhi	Elixir.Kantele.Combat.Skills.TianzhuFuzhi	
+tianzhu-jian	Elixir.Kantele.Combat.Skills.TianzhuJian	suo
+tie-zhang	Elixir.Kantele.Combat.Skills.TieZhang	dao,juesha,lei,long,yin
+tieqin-yin	Elixir.Kantele.Combat.Skills.TieqinYin	
+tiexian-quan	Elixir.Kantele.Combat.Skills.TiexianQuan	tui
+tiexue-dao	Elixir.Kantele.Combat.Skills.TiexueDao	xue
+tiezhang-xinfa	Elixir.Kantele.Combat.Skills.TiezhangXinfa	
+tiyunzong	Elixir.Kantele.Combat.Skills.Tiyunzong	
+tongbi-zhang	Elixir.Kantele.Combat.Skills.TongbiZhang	chu
+tongchui-zhang	Elixir.Kantele.Combat.Skills.TongchuiZhang	kai
+tonggui-jian	Elixir.Kantele.Combat.Skills.TongguiJian	fen
+tougu-zhen	Elixir.Kantele.Combat.Skills.TouguZhen	feng
+training	Elixir.Kantele.Combat.Skills.Training	
+turu-qilai	Elixir.Kantele.Combat.Skills.TuruQilai	
+unarmed	Elixir.Kantele.Combat.Skills.Unarmed	
+wai-bagua	Elixir.Kantele.Combat.Skills.WaiBagua	zhen
+weituo-chu	Elixir.Kantele.Combat.Skills.WeituoChu	jishi
+weituo-gun	Elixir.Kantele.Combat.Skills.WeituoGun	fumo
+whip	Elixir.Kantele.Combat.Skills.Whip	
+woshi-zhang	Elixir.Kantele.Combat.Skills.WoshiZhang	po
+wuchang-zhang	Elixir.Kantele.Combat.Skills.WuchangZhang	wuchang
+wudang-jian	Elixir.Kantele.Combat.Skills.WudangJian	sheng
+wudang-jiuyang	Elixir.Kantele.Combat.Skills.WudangJiuyang	
+wudang-xinfa	Elixir.Kantele.Combat.Skills.WudangXinfa	
+wudang-yaoli	Elixir.Kantele.Combat.Skills.WudangYaoli	
+wudang-zhang	Elixir.Kantele.Combat.Skills.WudangZhang	
+wudoumi-shengong	Elixir.Kantele.Combat.Skills.WudoumiShengong	gui,powerup
+wudu-qishu	Elixir.Kantele.Combat.Skills.WuduQishu	
+wudu-shenzhang	Elixir.Kantele.Combat.Skills.WuduShenzhang	huan,shi
+wudu-shu	Elixir.Kantele.Combat.Skills.WuduShu	
+wudu-xinfa	Elixir.Kantele.Combat.Skills.WuduXinfa	
+wuhu-duanmendao	Elixir.Kantele.Combat.Skills.WuhuDuanmendao	duan
+wuliang-jian	Elixir.Kantele.Combat.Skills.WuliangJian	qian
+wuliang-xinfa	Elixir.Kantele.Combat.Skills.WuliangXinfa	
+wuluo-zhang	Elixir.Kantele.Combat.Skills.WuluoZhang	bian
+wushe-qu	Elixir.Kantele.Combat.Skills.WusheQu	
+wushen-jian	Elixir.Kantele.Combat.Skills.WushenJian	hui,qian,shen
+wusheng-zhao	Elixir.Kantele.Combat.Skills.WushengZhao	lian
+wuwang-shengong	Elixir.Kantele.Combat.Skills.WuwangShengong	powerup
+wuxiang-zhi	Elixir.Kantele.Combat.Skills.WuxiangZhi	wuse
+wuxing-jueming	Elixir.Kantele.Combat.Skills.WuxingJueming	
+wuxing-quan	Elixir.Kantele.Combat.Skills.WuxingQuan	
+wuyue-blade	Elixir.Kantele.Combat.Skills.WuyueBlade	
+wuyun-jianfa	Elixir.Kantele.Combat.Skills.WuyunJianfa	
+wuzhan-mei	Elixir.Kantele.Combat.Skills.WuzhanMei	liu
+wuzheng-xinfa	Elixir.Kantele.Combat.Skills.WuzhengXinfa	
+xiake-force	Elixir.Kantele.Combat.Skills.XiakeForce	
+xianglong-zhang	Elixir.Kantele.Combat.Skills.XianglongZhang	fei,hui,qu,zhen
+xiangmo-chu	Elixir.Kantele.Combat.Skills.XiangmoChu	zhen
+xiantian-gong	Elixir.Kantele.Combat.Skills.XiantianGong	dang,fen,hun,hup,jian,powerup,shield
+xiao-qinna	Elixir.Kantele.Combat.Skills.XiaoQinna	
+xiaoao-jianghu	Elixir.Kantele.Combat.Skills.XiaoaoJianghu	
+xiaoli-feidao	Elixir.Kantele.Combat.Skills.XiaoliFeidao	fei
+xiaowuxiang	Elixir.Kantele.Combat.Skills.Xiaowuxiang	powerup,shield
+xiaoxiang-yeyu	Elixir.Kantele.Combat.Skills.XiaoxiangYeyu	
+xiaoyao-jian	Elixir.Kantele.Combat.Skills.XiaoyaoJian	fei,kuai,qi
+xiaoyao-qixue	Elixir.Kantele.Combat.Skills.XiaoyaoQixue	
+xiaoyao-xinfa	Elixir.Kantele.Combat.Skills.XiaoyaoXinfa	
+xiaoyaoyou	Elixir.Kantele.Combat.Skills.Xiaoyaoyou	xian
+xiewei-bian	Elixir.Kantele.Combat.Skills.XieweiBian	teng
+xingxiu-qishu	Elixir.Kantele.Combat.Skills.XingxiuQishu	
+xiuluo-dao	Elixir.Kantele.Combat.Skills.XiuluoDao	suoming
+xiuluo-yinshagong	Elixir.Kantele.Combat.Skills.XiuluoYinshagong	powerup,suck
+xiuluo-zhi	Elixir.Kantele.Combat.Skills.XiuluoZhi	jueming
+xixing-dafa	Elixir.Kantele.Combat.Skills.XixingDafa	powerup,sangong,suck
+xixing-xiaofa	Elixir.Kantele.Combat.Skills.XixingXiaofa	
+xiyang-boji	Elixir.Kantele.Combat.Skills.XiyangBoji	
+xiyang-jian	Elixir.Kantele.Combat.Skills.XiyangJian	ci,lian
+xiyang-neigong	Elixir.Kantele.Combat.Skills.XiyangNeigong	powerup
+xiyu-tiezheng	Elixir.Kantele.Combat.Skills.XiyuTiezheng	
+xuanfeng-leg	Elixir.Kantele.Combat.Skills.XuanfengLeg	kuangfeng
+xuanfeng-tui	Elixir.Kantele.Combat.Skills.XuanfengTui	kuang
+xuangong-quan	Elixir.Kantele.Combat.Skills.XuangongQuan	xuan
+xuanmen-neigong	Elixir.Kantele.Combat.Skills.XuanmenNeigong	powerup
+xuanming-shengong	Elixir.Kantele.Combat.Skills.XuanmingShengong	powerup,shield
+xuanming-zhang	Elixir.Kantele.Combat.Skills.XuanmingZhang	lang,xing,ying,zhe
+xuantian-shengong	Elixir.Kantele.Combat.Skills.XuantianShengong	
+xuantian-wujigong	Elixir.Kantele.Combat.Skills.XuantianWujigong	powerup,shield
+xuantian-zhi	Elixir.Kantele.Combat.Skills.XuantianZhi	bing
+xuantie-jian	Elixir.Kantele.Combat.Skills.XuantieJian	dong,juan,xunlei
+xuanxu-dao	Elixir.Kantele.Combat.Skills.XuanxuDao	huan
+xuanyuan-arrow	Elixir.Kantele.Combat.Skills.XuanyuanArrow	baibu
+xue-dao	Elixir.Kantele.Combat.Skills.XueDao	huan,shendao,xueyu
+xue-qiongcang	Elixir.Kantele.Combat.Skills.XueQiongcang	
+xuedao-dafa	Elixir.Kantele.Combat.Skills.XuedaoDafa	chi,powerup,resurrect,shi,xue,ying
+xuefu-mizong	Elixir.Kantele.Combat.Skills.XuefuMizong	
+xuehai-mogong	Elixir.Kantele.Combat.Skills.XuehaiMogong	powerup
+xueshan-dao	Elixir.Kantele.Combat.Skills.XueshanDao	kai
+xueshan-jian	Elixir.Kantele.Combat.Skills.XueshanJian	chu,feng,hui
+xueshan-neigong	Elixir.Kantele.Combat.Skills.XueshanNeigong	
+xumishan-zhang	Elixir.Kantele.Combat.Skills.XumishanZhang	ying
+xunlei-jian	Elixir.Kantele.Combat.Skills.XunleiJian	xun
+xuwen-qixingding	Elixir.Kantele.Combat.Skills.XuwenQixingding	
+yan-fly	Elixir.Kantele.Combat.Skills.YanFly	
+yangyan-shu	Elixir.Kantele.Combat.Skills.YangyanShu	
+yanqing-quan	Elixir.Kantele.Combat.Skills.YanqingQuan	
+yanxing-dao	Elixir.Kantele.Combat.Skills.YanxingDao	huan
+yanzi-chuanyun	Elixir.Kantele.Combat.Skills.YanziChuanyun	
+yaogu-xinfa	Elixir.Kantele.Combat.Skills.YaoguXinfa	
+yaowang-miaoshu	Elixir.Kantele.Combat.Skills.YaowangMiaoshu	
+yaowang-shenxin	Elixir.Kantele.Combat.Skills.YaowangShenxin	
+yecha-gun	Elixir.Kantele.Combat.Skills.YechaGun	hongxia
+yijin-duangu	Elixir.Kantele.Combat.Skills.YijinDuangu	powerup,shield
+yijinjing	Elixir.Kantele.Combat.Skills.Yijinjing	powerup,tong
+yinfeng-dao	Elixir.Kantele.Combat.Skills.YinfengDao	jue
+yingzhao-shou	Elixir.Kantele.Combat.Skills.YingzhaoShou	
+yingzhua-gong	Elixir.Kantele.Combat.Skills.YingzhuaGong	chumo
+yinhu-zhang	Elixir.Kantele.Combat.Skills.YinhuZhang	lao
+yinlong-bian	Elixir.Kantele.Combat.Skills.YinlongBian	zhu
+yinsuo-jinling	Elixir.Kantele.Combat.Skills.YinsuoJinling	dian,feng,kai
+yintuoluo-zhua	Elixir.Kantele.Combat.Skills.YintuoluoZhua	chixue
+yinyang-ren	Elixir.Kantele.Combat.Skills.YinyangRen	heng,hua,huan
+yinyang-shiertian	Elixir.Kantele.Combat.Skills.YinyangShiertian	powerup
+yinyang-zhang	Elixir.Kantele.Combat.Skills.YinyangZhang	qian
+yipai-liangsan	Elixir.Kantele.Combat.Skills.YipaiLiangsan	
+yitian-jian	Elixir.Kantele.Combat.Skills.YitianJian	fumo
+yitian-zhang	Elixir.Kantele.Combat.Skills.YitianZhang	zheng
+yiwei-dujiang	Elixir.Kantele.Combat.Skills.YiweiDujiang	dujiang
+yixingbu	Elixir.Kantele.Combat.Skills.Yixingbu	
+yiyang-zhi	Elixir.Kantele.Combat.Skills.YiyangZhi	dian,die,heal,jian,qian
+yizhi-chan	Elixir.Kantele.Combat.Skills.YizhiChan	jingmo
+youming-zhi	Elixir.Kantele.Combat.Skills.YoumingZhi	
+youshen-zhang	Elixir.Kantele.Combat.Skills.YoushenZhang	fan
+yuanshi-jian	Elixir.Kantele.Combat.Skills.YuanshiJian	gui,xuan
+yuenv-jian	Elixir.Kantele.Combat.Skills.YuenvJian	xin
+yueying-wubu	Elixir.Kantele.Combat.Skills.YueyingWubu	
+yuezhao-gong	Elixir.Kantele.Combat.Skills.YuezhaoGong	shi
+yufeng-zhen	Elixir.Kantele.Combat.Skills.YufengZhen	ying
+yujiamu-quan	Elixir.Kantele.Combat.Skills.YujiamuQuan	jiang
+yujian-shu	Elixir.Kantele.Combat.Skills.YujianShu	yujian
+yujiashu	Elixir.Kantele.Combat.Skills.Yujiashu	powerup
+yunhe-jian	Elixir.Kantele.Combat.Skills.YunheJian	chong
+yunlong-bian	Elixir.Kantele.Combat.Skills.YunlongBian	chan
+yunlong-jian	Elixir.Kantele.Combat.Skills.YunlongJian	xian
+yunlong-shenfa	Elixir.Kantele.Combat.Skills.YunlongShenfa	
+yunlong-shengong	Elixir.Kantele.Combat.Skills.YunlongShengong	powerup
+yunlong-shou	Elixir.Kantele.Combat.Skills.YunlongShou	
+yunlong-xinfa	Elixir.Kantele.Combat.Skills.YunlongXinfa	
+yunlong-zhua	Elixir.Kantele.Combat.Skills.YunlongZhua	
+yunu-sword	Elixir.Kantele.Combat.Skills.YunuSword	wushuang
+yunv-jian	Elixir.Kantele.Combat.Skills.YunvJian	mei
+yunv-shenfa	Elixir.Kantele.Combat.Skills.YunvShenfa	
+yunv-xinfa	Elixir.Kantele.Combat.Skills.YunvXinfa	
+yunv-xinjing	Elixir.Kantele.Combat.Skills.YunvXinjing	powerup
+yunzhou-fufa	Elixir.Kantele.Combat.Skills.YunzhouFufa	feng
+yuxiao-jian	Elixir.Kantele.Combat.Skills.YuxiaoJian	bihai,qing,tian
+yuyue-yuyuan	Elixir.Kantele.Combat.Skills.YuyueYuyuan	
+zhaixing-gong	Elixir.Kantele.Combat.Skills.ZhaixingGong	
+zhaixinggong	Elixir.Kantele.Combat.Skills.ZhaixingGong	
+zhanshen-xinjing	Elixir.Kantele.Combat.Skills.ZhanshenXinjing	powerup,shield
+zhemei-shou	Elixir.Kantele.Combat.Skills.ZhemeiShou	hai,hua,zhe
+zhengliangyi-jian	Elixir.Kantele.Combat.Skills.ZhengliangyiJian	sui,wu
+zhengqi-jue	Elixir.Kantele.Combat.Skills.ZhengqiJue	
+zhenjing-baili	Elixir.Kantele.Combat.Skills.ZhenjingBaili	
+zhenjiu-shu	Elixir.Kantele.Combat.Skills.ZhenjiuShu	
+zhenshan-zhang	Elixir.Kantele.Combat.Skills.ZhenshanZhang	da
+zhentian-quan	Elixir.Kantele.Combat.Skills.ZhentianQuan	shi
+zhenxin-fa	Elixir.Kantele.Combat.Skills.ZhenxinFa	
+zhenxin-yimaifa	Elixir.Kantele.Combat.Skills.ZhenxinYimaifa	
+zhenyu-quan	Elixir.Kantele.Combat.Skills.ZhenyuQuan	tong
+zhenyue-jue	Elixir.Kantele.Combat.Skills.ZhenyueJue	powerup
+zhongchong-sword	Elixir.Kantele.Combat.Skills.ZhongchongSword	
+zhonghua-aojue	Elixir.Kantele.Combat.Skills.ZhonghuaAojue	powerup,shield
+zhongnan-zhi	Elixir.Kantele.Combat.Skills.ZhongnanZhi	zhi
+zhongping-qiang	Elixir.Kantele.Combat.Skills.ZhongpingQiang	ding
+zhougong-jian	Elixir.Kantele.Combat.Skills.ZhougongJian	mang
+zhuangzi-wu	Elixir.Kantele.Combat.Skills.ZhuangziWu	hua
+zhuifeng-steps	Elixir.Kantele.Combat.Skills.ZhuifengSteps	
+zhuihun-jian	Elixir.Kantele.Combat.Skills.ZhuihunJian	zhu,zhui
+zhurong-jian	Elixir.Kantele.Combat.Skills.ZhurongJian	wan
+zhutian-bu	Elixir.Kantele.Combat.Skills.ZhutianBu	
+zigai-jian	Elixir.Kantele.Combat.Skills.ZigaiJian	hui
+zihui-xinfa	Elixir.Kantele.Combat.Skills.ZihuiXinfa	powerup
+zijinbagua-dao	Elixir.Kantele.Combat.Skills.ZijinbaguaDao	bagua
+zilei-jian	Elixir.Kantele.Combat.Skills.ZileiJian	feng,luo
+ziwu-daxuefa	Elixir.Kantele.Combat.Skills.ZiwuDaxuefa	
+zixia-shengong	Elixir.Kantele.Combat.Skills.ZixiaShengong	powerup,ziqi
+zui-gun	Elixir.Kantele.Combat.Skills.ZuiGun	zuida
+zuiquan-sanda	Elixir.Kantele.Combat.Skills.ZuiquanSanda	
+zuixian-bu	Elixir.Kantele.Combat.Skills.ZuixianBu	
+zuoyou-hubo	Elixir.Kantele.Combat.Skills.ZuoyouHubo	

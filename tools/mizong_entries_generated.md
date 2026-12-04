@@ -21,29 +21,29 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| xiaowuxiang | 260 |
-| mizong-neigong | 260 |
-| dodge | 260 |
-| shenkong-xing | 260 |
-| parry | 260 |
-| unarmed | 260 |
-| sword | 260 |
-| mingwang-jian | 260 |
-| hammer | 260 |
-| dali-chu | 260 |
-| xiangmo-chu | 260 |
-| lamaism | 260 |
-| literate | 260 |
-| strike | 600 |
-| huoyan-dao | 260 |
-| cuff | 260 |
-| yujiamu-quan | 260 |
-| hand | 260 |
-| dashou-yin | 260 |
-| martial-cognize | 260 |
-| longxiang-gong | 260 |
-| huoyan-dao | 10 |
+| force (内功) | 260 |
+| xiaowuxiang (小无相功) | 260 |
+| mizong-neigong (迷踪内功) | 260 |
+| dodge (轻功) | 260 |
+| shenkong-xing (身轻如燕) | 260 |
+| parry (招架) | 260 |
+| unarmed (拳脚) | 260 |
+| sword (剑法) | 260 |
+| mingwang-jian (明王剑) | 260 |
+| hammer (锤法) | 260 |
+| dali-chu (无上大力杵) | 260 |
+| xiangmo-chu (金刚降魔杵) | 260 |
+| lamaism (密宗心法) | 260 |
+| literate (读书写字) | 260 |
+| strike (掌法) | 600 |
+| huoyan-dao (火焰刀) | 260 |
+| cuff (拳法) | 260 |
+| yujiamu-quan (金刚甲拳) | 260 |
+| hand (手法) | 260 |
+| dashou-yin (大手印) | 260 |
+| martial-cognize (武学修养) | 260 |
+| longxiang-gong (龙象般若功) | 260 |
+| huoyan-dao (火焰刀) | 10 |
 
 #### 不可学习 (no_teach)
 

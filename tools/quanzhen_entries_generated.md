@@ -23,38 +23,38 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 400 |
-| quanzhen-xinfa | 380 |
-| xuanmen-neigong | 380 |
-| unarmed | 380 |
-| xiantian-gong | 400 |
-| dodge | 380 |
-| tianshan-feidu | 360 |
-| jinyan-gong | 380 |
-| parry | 380 |
-| jinguan-yusuo | 380 |
-| strike | 380 |
-| chongyang-shenzhang | 360 |
-| haotian-zhang | 380 |
-| finger | 380 |
-| zhongnan-zhi | 360 |
-| yiyang-zhi | 380 |
-| hand | 380 |
-| qixing-shou | 380 |
-| sword | 380 |
-| qixing-jian | 360 |
-| tonggui-jian | 360 |
-| quanzhen-jian | 380 |
-| whip | 340 |
-| tiangang-chenfa | 340 |
-| jingluo-xue | 300 |
-| taoism | 400 |
-| literate | 340 |
-| martial-cognize | 400 |
+| force (内功) | 400 |
+| quanzhen-xinfa (全真心法) | 380 |
+| xuanmen-neigong (玄门内功) | 380 |
+| unarmed (拳脚) | 380 |
+| xiantian-gong (先天功) | 400 |
+| dodge (轻功) | 380 |
+| tianshan-feidu (天山飞渡) | 360 |
+| jinyan-gong (筋验功) | 380 |
+| parry (招架) | 380 |
+| jinguan-yusuo (金关玉锁) | 380 |
+| strike (掌法) | 380 |
+| chongyang-shenzhang (重阳神掌) | 360 |
+| haotian-zhang (浩天掌) | 380 |
+| finger (指法) | 380 |
+| zhongnan-zhi (终南指) | 360 |
+| yiyang-zhi (一阳指诀) | 380 |
+| hand (手法) | 380 |
+| qixing-shou (七星手) | 380 |
+| sword (剑法) | 380 |
+| qixing-jian (七星剑) | 360 |
+| tonggui-jian (同归剑法) | 360 |
+| quanzhen-jian (全真剑) | 380 |
+| whip (鞭法) | 340 |
+| tiangang-chenfa (天罡尘法) | 340 |
+| jingluo-xue (经络学) | 300 |
+| taoism (道学心法) | 400 |
+| literate (读书写字) | 340 |
+| martial-cognize (武学修养) | 400 |
 
 #### 不可学习 (no_teach)
 
-- `yiyang-zhi`（“一阳指乃是段家秘传，我不能教你。」；源码中 `sun-finger` 一行被 `//` 注释，不生效）。
+- `yiyang-zhi (一阳指诀)`（“一阳指乃是段家秘传，我不能教你。」；源码中 `sun-finger` 一行被 `//` 注释，不生效）。
 
 #### 绝招授予 (`ask_*` / `MASTER_D->teach_pfm`)
 
@@ -95,42 +95,42 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 390 |
-| quanzhen-xinfa | 390 |
-| xuanmen-neigong | 390 |
-| xiantian-gong | 390 |
-| yijin-duangu | 390 |
-| unarmed | 390 |
-| dodge | 390 |
-| tianshan-feidu | 390 |
-| jinyan-gong | 390 |
-| shexing-lifan | 390 |
-| parry | 390 |
-| jinguan-yusuo | 390 |
-| unarmed | 390 |
-| kongming-quan | 390 |
-| strike | 390 |
-| chongyang-shenzhang | 390 |
-| haotian-zhang | 390 |
-| finger | 390 |
-| zhongnan-zhi | 390 |
-| hand | 390 |
-| qixing-shou | 390 |
-| sword | 390 |
-| qixing-jian | 390 |
-| quanzhen-jian | 390 |
-| whip | 390 |
-| tiangang-chenfa | 390 |
-| zuoyou-hubo | 400 |
-| taoism | 200 |
-| literate | 100 |
-| martial-cognize | 340 |
+| force (内功) | 390 |
+| quanzhen-xinfa (全真心法) | 390 |
+| xuanmen-neigong (玄门内功) | 390 |
+| xiantian-gong (先天功) | 390 |
+| yijin-duangu (易筋锻骨) | 390 |
+| unarmed (拳脚) | 390 |
+| dodge (轻功) | 390 |
+| tianshan-feidu (天山飞渡) | 390 |
+| jinyan-gong (筋验功) | 390 |
+| shexing-lifan (蛇行狸翻) | 390 |
+| parry (招架) | 390 |
+| jinguan-yusuo (金关玉锁) | 390 |
+| unarmed (拳脚) | 390 |
+| kongming-quan (空明拳) | 390 |
+| strike (掌法) | 390 |
+| chongyang-shenzhang (重阳神掌) | 390 |
+| haotian-zhang (浩天掌) | 390 |
+| finger (指法) | 390 |
+| zhongnan-zhi (终南指) | 390 |
+| hand (手法) | 390 |
+| qixing-shou (七星手) | 390 |
+| sword (剑法) | 390 |
+| qixing-jian (七星剑) | 390 |
+| quanzhen-jian (全真剑) | 390 |
+| whip (鞭法) | 390 |
+| tiangang-chenfa (天罡尘法) | 390 |
+| zuoyou-hubo (左右互搏) | 400 |
+| taoism (道学心法) | 200 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 340 |
 
 #### 不可学习 (no_teach)
 
-- `xiantian-gong`（“这个我也没弄清楚，你还是去找我师兄学吧。」）；
-- `yijin-duangu`（“这玩意我还正在想法忘记，不能教你。」）；
-- `shexing-lifan`（“这玩意我还正在想法忘记，不能教你。」）。
+- `xiantian-gong (先天功)`（“这个我也没弄清楚，你还是去找我师兄学吧。」）；
+- `yijin-duangu (易筋锻骨)`（“这玩意我还正在想法忘记，不能教你。」）；
+- `shexing-lifan (蛇行狸翻)`（“这玩意我还正在想法忘记，不能教你。」）。
 
 #### 绝招授予 (`ask_*` / `MASTER_D->teach_pfm`)
 
@@ -173,147 +173,147 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| quanzhen-xinfa | 220 |
-| xuanmen-neigong | 220 |
-| sword | 200 |
-| qixing-jian | 200 |
-| quanzhen-jian | 200 |
-| dodge | 200 |
-| tianshan-feidu | 200 |
-| parry | 200 |
-| strike | 200 |
-| chongyang-shenzhang | 200 |
-| finger | 200 |
-| zhongnan-zhi | 200 |
-| hand | 220 |
-| qixing-shou | 220 |
-| literate | 200 |
-| taoism | 200 |
-| martial-cognize | 180 |
+| force (内功) | 220 |
+| quanzhen-xinfa (全真心法) | 220 |
+| xuanmen-neigong (玄门内功) | 220 |
+| sword (剑法) | 200 |
+| qixing-jian (七星剑) | 200 |
+| quanzhen-jian (全真剑) | 200 |
+| dodge (轻功) | 200 |
+| tianshan-feidu (天山飞渡) | 200 |
+| parry (招架) | 200 |
+| strike (掌法) | 200 |
+| chongyang-shenzhang (重阳神掌) | 200 |
+| finger (指法) | 200 |
+| zhongnan-zhi (终南指) | 200 |
+| hand (手法) | 220 |
+| qixing-shou (七星手) | 220 |
+| literate (读书写字) | 200 |
+| taoism (道学心法) | 200 |
+| martial-cognize (武学修养) | 180 |
 
 #### 马钰 (Ma Yu) 自身武功 (LPC `quanzhen/ma.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| quanzhen-xinfa | 260 |
-| xuanmen-neigong | 260 |
-| sword | 240 |
-| qixing-jian | 240 |
-| quanzhen-jian | 240 |
-| whip | 220 |
-| tiangang-chenfa | 220 |
-| dodge | 240 |
-| tianshan-feidu | 240 |
-| jinyan-gong | 240 |
-| parry | 240 |
-| jinguan-yusuo | 240 |
-| strike | 240 |
-| chongyang-shenzhang | 240 |
-| haotian-zhang | 240 |
-| hand | 240 |
-| qixing-shou | 240 |
-| finger | 240 |
-| zhongnan-zhi | 240 |
-| literate | 240 |
-| taoism | 240 |
-| martial-cognize | 240 |
+| force (内功) | 260 |
+| quanzhen-xinfa (全真心法) | 260 |
+| xuanmen-neigong (玄门内功) | 260 |
+| sword (剑法) | 240 |
+| qixing-jian (七星剑) | 240 |
+| quanzhen-jian (全真剑) | 240 |
+| whip (鞭法) | 220 |
+| tiangang-chenfa (天罡尘法) | 220 |
+| dodge (轻功) | 240 |
+| tianshan-feidu (天山飞渡) | 240 |
+| jinyan-gong (筋验功) | 240 |
+| parry (招架) | 240 |
+| jinguan-yusuo (金关玉锁) | 240 |
+| strike (掌法) | 240 |
+| chongyang-shenzhang (重阳神掌) | 240 |
+| haotian-zhang (浩天掌) | 240 |
+| hand (手法) | 240 |
+| qixing-shou (七星手) | 240 |
+| finger (指法) | 240 |
+| zhongnan-zhi (终南指) | 240 |
+| literate (读书写字) | 240 |
+| taoism (道学心法) | 240 |
+| martial-cognize (武学修养) | 240 |
 
 #### 丘处机 (Qiu Chuji) 自身武功 (LPC `quanzhen/qiu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| quanzhen-xinfa | 240 |
-| xuanmen-neigong | 240 |
-| sword | 260 |
-| qixing-jian | 240 |
-| tonggui-jian | 260 |
-| quanzhen-jian | 260 |
-| dodge | 240 |
-| tianshan-feidu | 220 |
-| jinyan-gong | 240 |
-| parry | 240 |
-| strike | 220 |
-| chongyang-shenzhang | 220 |
-| haotian-zhang | 220 |
-| hand | 220 |
-| qixing-shou | 220 |
-| finger | 220 |
-| zhongnan-zhi | 220 |
-| literate | 240 |
-| taoism | 200 |
-| martial-cognize | 240 |
+| force (内功) | 240 |
+| quanzhen-xinfa (全真心法) | 240 |
+| xuanmen-neigong (玄门内功) | 240 |
+| sword (剑法) | 260 |
+| qixing-jian (七星剑) | 240 |
+| tonggui-jian (同归剑法) | 260 |
+| quanzhen-jian (全真剑) | 260 |
+| dodge (轻功) | 240 |
+| tianshan-feidu (天山飞渡) | 220 |
+| jinyan-gong (筋验功) | 240 |
+| parry (招架) | 240 |
+| strike (掌法) | 220 |
+| chongyang-shenzhang (重阳神掌) | 220 |
+| haotian-zhang (浩天掌) | 220 |
+| hand (手法) | 220 |
+| qixing-shou (七星手) | 220 |
+| finger (指法) | 220 |
+| zhongnan-zhi (终南指) | 220 |
+| literate (读书写字) | 240 |
+| taoism (道学心法) | 200 |
+| martial-cognize (武学修养) | 240 |
 
 #### 孙不二 (Sun Bu'er) 自身武功 (LPC `quanzhen/sun.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 200 |
-| quanzhen-xinfa | 200 |
-| xuanmen-neigong | 200 |
-| sword | 180 |
-| qixing-jian | 180 |
-| dodge | 200 |
-| tianshan-feidu | 200 |
-| parry | 200 |
-| strike | 180 |
-| chongyang-shenzhang | 180 |
-| finger | 180 |
-| zhongnan-zhi | 180 |
-| whip | 200 |
-| tiangang-chenfa | 200 |
-| literate | 180 |
-| taoism | 180 |
-| martial-cognize | 160 |
+| force (内功) | 200 |
+| quanzhen-xinfa (全真心法) | 200 |
+| xuanmen-neigong (玄门内功) | 200 |
+| sword (剑法) | 180 |
+| qixing-jian (七星剑) | 180 |
+| dodge (轻功) | 200 |
+| tianshan-feidu (天山飞渡) | 200 |
+| parry (招架) | 200 |
+| strike (掌法) | 180 |
+| chongyang-shenzhang (重阳神掌) | 180 |
+| finger (指法) | 180 |
+| zhongnan-zhi (终南指) | 180 |
+| whip (鞭法) | 200 |
+| tiangang-chenfa (天罡尘法) | 200 |
+| literate (读书写字) | 180 |
+| taoism (道学心法) | 180 |
+| martial-cognize (武学修养) | 160 |
 
 #### 谭处端 (Tan Chuduan) 自身武功 (LPC `quanzhen/tan.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| quanzhen-xinfa | 240 |
-| xuanmen-neigong | 240 |
-| sword | 240 |
-| qixing-jian | 240 |
-| quanzhen-jian | 240 |
-| dodge | 220 |
-| tianshan-feidu | 220 |
-| jinyan-gong | 220 |
-| parry | 220 |
-| strike | 240 |
-| chongyang-shenzhang | 240 |
-| haotian-zhang | 240 |
-| hand | 240 |
-| qixing-shou | 240 |
-| finger | 240 |
-| zhongnan-zhi | 240 |
-| literate | 240 |
-| taoism | 240 |
-| martial-cognize | 240 |
+| force (内功) | 240 |
+| quanzhen-xinfa (全真心法) | 240 |
+| xuanmen-neigong (玄门内功) | 240 |
+| sword (剑法) | 240 |
+| qixing-jian (七星剑) | 240 |
+| quanzhen-jian (全真剑) | 240 |
+| dodge (轻功) | 220 |
+| tianshan-feidu (天山飞渡) | 220 |
+| jinyan-gong (筋验功) | 220 |
+| parry (招架) | 220 |
+| strike (掌法) | 240 |
+| chongyang-shenzhang (重阳神掌) | 240 |
+| haotian-zhang (浩天掌) | 240 |
+| hand (手法) | 240 |
+| qixing-shou (七星手) | 240 |
+| finger (指法) | 240 |
+| zhongnan-zhi (终南指) | 240 |
+| literate (读书写字) | 240 |
+| taoism (道学心法) | 240 |
+| martial-cognize (武学修养) | 240 |
 
 #### 王处一 (Wang Chuyi) 自身武功 (LPC `quanzhen/wangchuyi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| quanzhen-xinfa | 240 |
-| xuanmen-neigong | 240 |
-| sword | 240 |
-| qixing-jian | 240 |
-| quanzhen-jian | 240 |
-| dodge | 220 |
-| tianshan-feidu | 220 |
-| parry | 220 |
-| strike | 200 |
-| chongyang-shenzhang | 200 |
-| haotian-zhang | 200 |
-| finger | 200 |
-| zhongnan-zhi | 200 |
-| literate | 220 |
-| taoism | 220 |
-| martial-cognize | 220 |
+| force (内功) | 240 |
+| quanzhen-xinfa (全真心法) | 240 |
+| xuanmen-neigong (玄门内功) | 240 |
+| sword (剑法) | 240 |
+| qixing-jian (七星剑) | 240 |
+| quanzhen-jian (全真剑) | 240 |
+| dodge (轻功) | 220 |
+| tianshan-feidu (天山飞渡) | 220 |
+| parry (招架) | 220 |
+| strike (掌法) | 200 |
+| chongyang-shenzhang (重阳神掌) | 200 |
+| haotian-zhang (浩天掌) | 200 |
+| finger (指法) | 200 |
+| zhongnan-zhi (终南指) | 200 |
+| literate (读书写字) | 220 |
+| taoism (道学心法) | 220 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -357,61 +357,61 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| quanzhen-xinfa | 160 |
-| dodge | 140 |
-| tianshan-feidu | 140 |
-| parry | 140 |
-| sword | 140 |
-| qixing-jian | 140 |
-| quanzhen-jian | 140 |
-| finger | 120 |
-| zhongnan-zhi | 120 |
-| strike | 120 |
-| chongyang-shenzhang | 120 |
-| literate | 150 |
-| taoism | 150 |
-| martial-cognize | 100 |
+| force (内功) | 160 |
+| quanzhen-xinfa (全真心法) | 160 |
+| dodge (轻功) | 140 |
+| tianshan-feidu (天山飞渡) | 140 |
+| parry (招架) | 140 |
+| sword (剑法) | 140 |
+| qixing-jian (七星剑) | 140 |
+| quanzhen-jian (全真剑) | 140 |
+| finger (指法) | 120 |
+| zhongnan-zhi (终南指) | 120 |
+| strike (掌法) | 120 |
+| chongyang-shenzhang (重阳神掌) | 120 |
+| literate (读书写字) | 150 |
+| taoism (道学心法) | 150 |
+| martial-cognize (武学修养) | 100 |
 
 #### 祁志诚 (Qi Zhicheng) 自身武功 (LPC `quanzhen/qi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| quanzhen-xinfa | 120 |
-| dodge | 100 |
-| tianshan-feidu | 100 |
-| parry | 100 |
-| sword | 120 |
-| qixing-jian | 120 |
-| finger | 100 |
-| zhongnan-zhi | 100 |
-| strike | 100 |
-| chongyang-shenzhang | 100 |
-| literate | 100 |
-| taoism | 100 |
-| martial-cognize | 60 |
+| force (内功) | 120 |
+| quanzhen-xinfa (全真心法) | 120 |
+| dodge (轻功) | 100 |
+| tianshan-feidu (天山飞渡) | 100 |
+| parry (招架) | 100 |
+| sword (剑法) | 120 |
+| qixing-jian (七星剑) | 120 |
+| finger (指法) | 100 |
+| zhongnan-zhi (终南指) | 100 |
+| strike (掌法) | 100 |
+| chongyang-shenzhang (重阳神掌) | 100 |
+| literate (读书写字) | 100 |
+| taoism (道学心法) | 100 |
+| martial-cognize (武学修养) | 60 |
 
 #### 尹志平 (Yin Zhiping) 自身武功 (LPC `quanzhen/yin.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| quanzhen-xinfa | 160 |
-| xuanmen-neigong | 160 |
-| sword | 160 |
-| qixing-jian | 160 |
-| quanzhen-jian | 160 |
-| dodge | 140 |
-| tianshan-feidu | 140 |
-| parry | 140 |
-| strike | 140 |
-| chongyang-shenzhang | 140 |
-| finger | 160 |
-| zhongnan-zhi | 160 |
-| literate | 140 |
-| taoism | 140 |
-| martial-cognize | 140 |
+| force (内功) | 160 |
+| quanzhen-xinfa (全真心法) | 160 |
+| xuanmen-neigong (玄门内功) | 160 |
+| sword (剑法) | 160 |
+| qixing-jian (七星剑) | 160 |
+| quanzhen-jian (全真剑) | 160 |
+| dodge (轻功) | 140 |
+| tianshan-feidu (天山飞渡) | 140 |
+| parry (招架) | 140 |
+| strike (掌法) | 140 |
+| chongyang-shenzhang (重阳神掌) | 140 |
+| finger (指法) | 160 |
+| zhongnan-zhi (终南指) | 160 |
+| literate (读书写字) | 140 |
+| taoism (道学心法) | 140 |
+| martial-cognize (武学修养) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -448,35 +448,35 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 60 |
-| quanzhen-xinfa | 60 |
-| dodge | 50 |
-| tianshan-feidu | 50 |
-| parry | 50 |
-| sword | 50 |
-| qixing-jian | 50 |
-| finger | 40 |
-| zhongnan-zhi | 40 |
-| literate | 50 |
-| taoism | 50 |
-| martial-cognize | 20 |
+| force (内功) | 60 |
+| quanzhen-xinfa (全真心法) | 60 |
+| dodge (轻功) | 50 |
+| tianshan-feidu (天山飞渡) | 50 |
+| parry (招架) | 50 |
+| sword (剑法) | 50 |
+| qixing-jian (七星剑) | 50 |
+| finger (指法) | 40 |
+| zhongnan-zhi (终南指) | 40 |
+| literate (读书写字) | 50 |
+| taoism (道学心法) | 50 |
+| martial-cognize (武学修养) | 20 |
 
 #### 皮清玄 (Pi Qingxuan) 自身武功 (LPC `quanzhen/pi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 60 |
-| quanzhen-xinfa | 60 |
-| dodge | 50 |
-| tianshan-feidu | 50 |
-| parry | 50 |
-| sword | 50 |
-| qixing-jian | 50 |
-| finger | 40 |
-| zhongnan-zhi | 40 |
-| literate | 50 |
-| taoism | 50 |
-| martial-cognize | 20 |
+| force (内功) | 60 |
+| quanzhen-xinfa (全真心法) | 60 |
+| dodge (轻功) | 50 |
+| tianshan-feidu (天山飞渡) | 50 |
+| parry (招架) | 50 |
+| sword (剑法) | 50 |
+| qixing-jian (七星剑) | 50 |
+| finger (指法) | 40 |
+| zhongnan-zhi (终南指) | 40 |
+| literate (读书写字) | 50 |
+| taoism (道学心法) | 50 |
+| martial-cognize (武学修养) | 20 |
 
 #### 不可学习 (no_teach)
 

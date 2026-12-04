@@ -17,50 +17,50 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 300 | 0 |
-| xueshan_neigong | 280 | 0 |
-| wuwang_shengong | 300 | 0 |
-| dodge | 260 | 0 |
-| taxue_wuhen | 260 | 0 |
-| cuff | 260 | 0 |
-| lingxiao_quan | 260 | 0 |
-| strike | 260 | 0 |
-| piaoxu_zhang | 260 | 0 |
-| sword | 280 | 0 |
-| hanmei_jian | 280 | 0 |
-| yunhe_jian | 280 | 0 |
-| xueshan_jian | 280 | 0 |
-| shangqing_jian | 280 | 0 |
-| parry | 260 | 0 |
-| literate | 250 | 0 |
-| martial_cognize | 250 | 0 |
+| force (内功) | 300 | 0 |
+| xueshan_neigong (雪山内功) | 280 | 0 |
+| wuwang_shengong (无妄神功) | 300 | 0 |
+| dodge (轻功) | 260 | 0 |
+| taxue_wuhen (踏雪无痕) | 260 | 0 |
+| cuff (拳法) | 260 | 0 |
+| lingxiao_quan (凌霄拳法) | 260 | 0 |
+| strike (掌法) | 260 | 0 |
+| piaoxu_zhang (飘絮掌法) | 260 | 0 |
+| sword (剑法) | 280 | 0 |
+| hanmei_jian (寒梅剑法) | 280 | 0 |
+| yunhe_jian (云鹤七剑) | 280 | 0 |
+| xueshan_jian (雪山剑法) | 280 | 0 |
+| shangqing_jian (上清剑法) | 280 | 0 |
+| parry (招架) | 260 | 0 |
+| literate (读书写字) | 250 | 0 |
+| martial_cognize (武学修养) | 250 | 0 |
 
 #### 白自在 (lingxiao_baizizai) 自身武功 (LPC `lingxiao/baizizai.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 300 |
-| xueshan-neigong | 280 |
-| wuwang-shengong | 300 |
-| dodge | 260 |
-| taxue-wuhen | 260 |
-| cuff | 260 |
-| lingxiao-quan | 260 |
-| strike | 260 |
-| piaoxu-zhang | 260 |
-| sword | 280 |
-| hanmei-jian | 280 |
-| yunhe-jian | 280 |
-| xueshan-jian | 280 |
-| shangqing-jian | 280 |
-| parry | 260 |
-| literate | 250 |
-| martial-cognize | 250 |
+| force (内功) | 300 |
+| xueshan-neigong (雪山内功) | 280 |
+| wuwang-shengong (无妄神功) | 300 |
+| dodge (轻功) | 260 |
+| taxue-wuhen (踏雪无痕) | 260 |
+| cuff (拳法) | 260 |
+| lingxiao-quan (凌霄拳法) | 260 |
+| strike (掌法) | 260 |
+| piaoxu-zhang (飘絮掌法) | 260 |
+| sword (剑法) | 280 |
+| hanmei-jian (寒梅剑法) | 280 |
+| yunhe-jian (云鹤七剑) | 280 |
+| xueshan-jian (雪山剑法) | 280 |
+| shangqing-jian (上清剑法) | 280 |
+| parry (招架) | 260 |
+| literate (读书写字) | 250 |
+| martial-cognize (武学修养) | 250 |
 
 #### 不可学习 (no_teach)
 
-- `shangqing_jian` — UCL `no_teach`：上清剑法乃是得上清观上代掌门天虚道长所授，并不外传。白自在又道：这剑法虽不及我雪山剑法精妙，但也颇具威力，玄素庄庄主石清与我交好，他可传你此剑法。
-- `shangqing-jian` — JSON `no_teach` 数组项，逐字拒绝。
+- `shangqing_jian (上清剑法)` — UCL `no_teach`：上清剑法乃是得上清观上代掌门天虚道长所授，并不外传。白自在又道：这剑法虽不及我雪山剑法精妙，但也颇具威力，玄素庄庄主石清与我交好，他可传你此剑法。
+- `shangqing-jian (上清剑法)` — JSON `no_teach` 数组项，逐字拒绝。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -94,37 +94,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| xueshan_neigong | 100 | 0 |
-| dodge | 100 | 0 |
-| taxue_wuhen | 100 | 0 |
-| cuff | 100 | 0 |
-| lingxiao_quan | 100 | 0 |
-| strike | 100 | 0 |
-| piaoxu_zhang | 100 | 0 |
-| sword | 120 | 0 |
-| parry | 100 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
-| hanmei_jian | 120 | 0 |
+| force (内功) | 100 | 0 |
+| xueshan_neigong (雪山内功) | 100 | 0 |
+| dodge (轻功) | 100 | 0 |
+| taxue_wuhen (踏雪无痕) | 100 | 0 |
+| cuff (拳法) | 100 | 0 |
+| lingxiao_quan (凌霄拳法) | 100 | 0 |
+| strike (掌法) | 100 | 0 |
+| piaoxu_zhang (飘絮掌法) | 100 | 0 |
+| sword (剑法) | 120 | 0 |
+| parry (招架) | 100 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
+| hanmei_jian (寒梅剑法) | 120 | 0 |
 
 #### 耿万钟 (lingxiao_gengwanzhong) 自身武功 (LPC `lingxiao/gengwanzhong.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| xueshan-neigong | 100 |
-| dodge | 100 |
-| taxue-wuhen | 100 |
-| cuff | 100 |
-| lingxiao-quan | 100 |
-| strike | 100 |
-| piaoxu-zhang | 100 |
-| sword | 120 |
-| hanmei-jian | 120 |
-| parry | 100 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| xueshan-neigong (雪山内功) | 100 |
+| dodge (轻功) | 100 |
+| taxue-wuhen (踏雪无痕) | 100 |
+| cuff (拳法) | 100 |
+| lingxiao-quan (凌霄拳法) | 100 |
+| strike (掌法) | 100 |
+| piaoxu-zhang (飘絮掌法) | 100 |
+| sword (剑法) | 120 |
+| hanmei-jian (寒梅剑法) | 120 |
+| parry (招架) | 100 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -158,37 +158,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| xueshan_neigong | 100 | 0 |
-| dodge | 100 | 0 |
-| taxue_wuhen | 100 | 0 |
-| cuff | 80 | 0 |
-| lingxiao_quan | 80 | 0 |
-| strike | 80 | 0 |
-| piaoxu_zhang | 80 | 0 |
-| sword | 140 | 0 |
-| hanmei_jian | 140 | 0 |
-| parry | 100 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
+| force (内功) | 100 | 0 |
+| xueshan_neigong (雪山内功) | 100 | 0 |
+| dodge (轻功) | 100 | 0 |
+| taxue_wuhen (踏雪无痕) | 100 | 0 |
+| cuff (拳法) | 80 | 0 |
+| lingxiao_quan (凌霄拳法) | 80 | 0 |
+| strike (掌法) | 80 | 0 |
+| piaoxu_zhang (飘絮掌法) | 80 | 0 |
+| sword (剑法) | 140 | 0 |
+| hanmei_jian (寒梅剑法) | 140 | 0 |
+| parry (招架) | 100 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
 
 #### 花万紫 (lingxiao_huawanzi) 自身武功 (LPC `lingxiao/huawanzi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| xueshan-neigong | 100 |
-| dodge | 100 |
-| taxue-wuhen | 100 |
-| cuff | 80 |
-| lingxiao-quan | 80 |
-| strike | 80 |
-| piaoxu-zhang | 80 |
-| sword | 140 |
-| hanmei-jian | 140 |
-| parry | 100 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| xueshan-neigong (雪山内功) | 100 |
+| dodge (轻功) | 100 |
+| taxue-wuhen (踏雪无痕) | 100 |
+| cuff (拳法) | 80 |
+| lingxiao-quan (凌霄拳法) | 80 |
+| strike (掌法) | 80 |
+| piaoxu-zhang (飘絮掌法) | 80 |
+| sword (剑法) | 140 |
+| hanmei-jian (寒梅剑法) | 140 |
+| parry (招架) | 100 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -222,37 +222,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 120 | 0 |
-| xueshan_neigong | 120 | 0 |
-| dodge | 120 | 0 |
-| taxue_wuhen | 120 | 0 |
-| cuff | 120 | 0 |
-| lingxiao_quan | 120 | 0 |
-| strike | 120 | 0 |
-| piaoxu_zhang | 120 | 0 |
-| sword | 120 | 0 |
-| yunhe_jian | 120 | 0 |
-| parry | 120 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
+| force (内功) | 120 | 0 |
+| xueshan_neigong (雪山内功) | 120 | 0 |
+| dodge (轻功) | 120 | 0 |
+| taxue_wuhen (踏雪无痕) | 120 | 0 |
+| cuff (拳法) | 120 | 0 |
+| lingxiao_quan (凌霄拳法) | 120 | 0 |
+| strike (掌法) | 120 | 0 |
+| piaoxu_zhang (飘絮掌法) | 120 | 0 |
+| sword (剑法) | 120 | 0 |
+| yunhe_jian (云鹤七剑) | 120 | 0 |
+| parry (招架) | 120 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
 
 #### 呼延万善 (lingxiao_huyanwanshan) 自身武功 (LPC `lingxiao/huyanwanshan.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| xueshan-neigong | 120 |
-| dodge | 120 |
-| taxue-wuhen | 120 |
-| cuff | 120 |
-| lingxiao-quan | 120 |
-| strike | 120 |
-| piaoxu-zhang | 120 |
-| sword | 120 |
-| yunhe-jian | 120 |
-| parry | 120 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 120 |
+| xueshan-neigong (雪山内功) | 120 |
+| dodge (轻功) | 120 |
+| taxue-wuhen (踏雪无痕) | 120 |
+| cuff (拳法) | 120 |
+| lingxiao-quan (凌霄拳法) | 120 |
+| strike (掌法) | 120 |
+| piaoxu-zhang (飘絮掌法) | 120 |
+| sword (剑法) | 120 |
+| yunhe-jian (云鹤七剑) | 120 |
+| parry (招架) | 120 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -286,37 +286,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| xueshan_neigong | 100 | 0 |
-| dodge | 100 | 0 |
-| taxue_wuhen | 100 | 0 |
-| cuff | 100 | 0 |
-| lingxiao_quan | 100 | 0 |
-| strike | 100 | 0 |
-| piaoxu_zhang | 100 | 0 |
-| sword | 120 | 0 |
-| parry | 100 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
-| yunhe_jian | 120 | 0 |
+| force (内功) | 100 | 0 |
+| xueshan_neigong (雪山内功) | 100 | 0 |
+| dodge (轻功) | 100 | 0 |
+| taxue_wuhen (踏雪无痕) | 100 | 0 |
+| cuff (拳法) | 100 | 0 |
+| lingxiao_quan (凌霄拳法) | 100 | 0 |
+| strike (掌法) | 100 | 0 |
+| piaoxu_zhang (飘絮掌法) | 100 | 0 |
+| sword (剑法) | 120 | 0 |
+| parry (招架) | 100 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
+| yunhe_jian (云鹤七剑) | 120 | 0 |
 
 #### 柯万钧 (lingxiao_kewanjun) 自身武功 (LPC `lingxiao/kewanjun.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| xueshan-neigong | 100 |
-| dodge | 100 |
-| taxue-wuhen | 100 |
-| cuff | 100 |
-| lingxiao-quan | 100 |
-| strike | 100 |
-| piaoxu-zhang | 100 |
-| sword | 120 |
-| yunhe-jian | 120 |
-| parry | 100 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| xueshan-neigong (雪山内功) | 100 |
+| dodge (轻功) | 100 |
+| taxue-wuhen (踏雪无痕) | 100 |
+| cuff (拳法) | 100 |
+| lingxiao-quan (凌霄拳法) | 100 |
+| strike (掌法) | 100 |
+| piaoxu-zhang (飘絮掌法) | 100 |
+| sword (剑法) | 120 |
+| yunhe-jian (云鹤七剑) | 120 |
+| parry (招架) | 100 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -350,37 +350,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| xueshan_neigong | 100 | 0 |
-| dodge | 100 | 0 |
-| taxue_wuhen | 100 | 0 |
-| cuff | 100 | 0 |
-| lingxiao_quan | 100 | 0 |
-| strike | 100 | 0 |
-| piaoxu_zhang | 100 | 0 |
-| sword | 120 | 0 |
-| parry | 100 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
-| yunhe_jian | 120 | 0 |
+| force (内功) | 100 | 0 |
+| xueshan_neigong (雪山内功) | 100 | 0 |
+| dodge (轻功) | 100 | 0 |
+| taxue_wuhen (踏雪无痕) | 100 | 0 |
+| cuff (拳法) | 100 | 0 |
+| lingxiao_quan (凌霄拳法) | 100 | 0 |
+| strike (掌法) | 100 | 0 |
+| piaoxu_zhang (飘絮掌法) | 100 | 0 |
+| sword (剑法) | 120 | 0 |
+| parry (招架) | 100 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
+| yunhe_jian (云鹤七剑) | 120 | 0 |
 
 #### 陆万通 (lingxiao_luwantong) 自身武功 (LPC `lingxiao/luwantong.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| xueshan-neigong | 100 |
-| dodge | 100 |
-| taxue-wuhen | 100 |
-| cuff | 100 |
-| lingxiao-quan | 100 |
-| strike | 100 |
-| piaoxu-zhang | 100 |
-| sword | 120 |
-| yunhe-jian | 120 |
-| parry | 100 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| xueshan-neigong (雪山内功) | 100 |
+| dodge (轻功) | 100 |
+| taxue-wuhen (踏雪无痕) | 100 |
+| cuff (拳法) | 100 |
+| lingxiao-quan (凌霄拳法) | 100 |
+| strike (掌法) | 100 |
+| piaoxu-zhang (飘絮掌法) | 100 |
+| sword (剑法) | 120 |
+| yunhe-jian (云鹤七剑) | 120 |
+| parry (招架) | 100 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -414,47 +414,47 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 220 | 0 |
-| xueshan_neigong | 220 | 0 |
-| wuwang_shengong | 180 | 0 |
-| dodge | 220 | 0 |
-| taxue_wuhen | 220 | 0 |
-| cuff | 220 | 0 |
-| lingxiao_quan | 220 | 0 |
-| strike | 220 | 0 |
-| piaoxu_zhang | 220 | 0 |
-| sword | 200 | 0 |
-| hanmei_jian | 200 | 0 |
-| yunhe_jian | 200 | 0 |
-| xueshan_jian | 200 | 0 |
-| blade | 240 | 0 |
-| jinwu_daofa | 240 | 0 |
-| parry | 200 | 0 |
-| literate | 200 | 0 |
-| martial_cognize | 180 | 0 |
+| force (内功) | 220 | 0 |
+| xueshan_neigong (雪山内功) | 220 | 0 |
+| wuwang_shengong (无妄神功) | 180 | 0 |
+| dodge (轻功) | 220 | 0 |
+| taxue_wuhen (踏雪无痕) | 220 | 0 |
+| cuff (拳法) | 220 | 0 |
+| lingxiao_quan (凌霄拳法) | 220 | 0 |
+| strike (掌法) | 220 | 0 |
+| piaoxu_zhang (飘絮掌法) | 220 | 0 |
+| sword (剑法) | 200 | 0 |
+| hanmei_jian (寒梅剑法) | 200 | 0 |
+| yunhe_jian (云鹤七剑) | 200 | 0 |
+| xueshan_jian (雪山剑法) | 200 | 0 |
+| blade (刀法) | 240 | 0 |
+| jinwu_daofa (金乌刀法) | 240 | 0 |
+| parry (招架) | 200 | 0 |
+| literate (读书写字) | 200 | 0 |
+| martial_cognize (武学修养) | 180 | 0 |
 
 #### 史婆婆 (lingxiao_shipopo) 自身武功 (LPC `lingxiao/shipopo.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| xueshan-neigong | 220 |
-| wuwang-shengong | 180 |
-| dodge | 220 |
-| taxue-wuhen | 220 |
-| cuff | 220 |
-| lingxiao-quan | 220 |
-| strike | 220 |
-| piaoxu-zhang | 220 |
-| sword | 200 |
-| hanmei-jian | 200 |
-| yunhe-jian | 200 |
-| xueshan-jian | 200 |
-| blade | 240 |
-| jinwu-daofa | 240 |
-| parry | 200 |
-| literate | 200 |
-| martial-cognize | 180 |
+| force (内功) | 220 |
+| xueshan-neigong (雪山内功) | 220 |
+| wuwang-shengong (无妄神功) | 180 |
+| dodge (轻功) | 220 |
+| taxue-wuhen (踏雪无痕) | 220 |
+| cuff (拳法) | 220 |
+| lingxiao-quan (凌霄拳法) | 220 |
+| strike (掌法) | 220 |
+| piaoxu-zhang (飘絮掌法) | 220 |
+| sword (剑法) | 200 |
+| hanmei-jian (寒梅剑法) | 200 |
+| yunhe-jian (云鹤七剑) | 200 |
+| xueshan-jian (雪山剑法) | 200 |
+| blade (刀法) | 240 |
+| jinwu-daofa (金乌刀法) | 240 |
+| parry (招架) | 200 |
+| literate (读书写字) | 200 |
+| martial-cognize (武学修养) | 180 |
 
 #### 不可学习 (no_teach)
 
@@ -488,37 +488,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| xueshan_neigong | 100 | 0 |
-| dodge | 100 | 0 |
-| taxue_wuhen | 100 | 0 |
-| cuff | 100 | 0 |
-| lingxiao_quan | 100 | 0 |
-| strike | 100 | 0 |
-| piaoxu_zhang | 100 | 0 |
-| sword | 120 | 0 |
-| parry | 100 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
-| hanmei_jian | 120 | 0 |
+| force (内功) | 100 | 0 |
+| xueshan_neigong (雪山内功) | 100 | 0 |
+| dodge (轻功) | 100 | 0 |
+| taxue_wuhen (踏雪无痕) | 100 | 0 |
+| cuff (拳法) | 100 | 0 |
+| lingxiao_quan (凌霄拳法) | 100 | 0 |
+| strike (掌法) | 100 | 0 |
+| piaoxu_zhang (飘絮掌法) | 100 | 0 |
+| sword (剑法) | 120 | 0 |
+| parry (招架) | 100 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
+| hanmei_jian (寒梅剑法) | 120 | 0 |
 
 #### 王万仞 (lingxiao_wangwanren) 自身武功 (LPC `lingxiao/wangwanren.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| xueshan-neigong | 100 |
-| dodge | 100 |
-| taxue-wuhen | 100 |
-| cuff | 100 |
-| lingxiao-quan | 100 |
-| strike | 100 |
-| piaoxu-zhang | 100 |
-| sword | 120 |
-| hanmei-jian | 120 |
-| parry | 100 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| xueshan-neigong (雪山内功) | 100 |
+| dodge (轻功) | 100 |
+| taxue-wuhen (踏雪无痕) | 100 |
+| cuff (拳法) | 100 |
+| lingxiao-quan (凌霄拳法) | 100 |
+| strike (掌法) | 100 |
+| piaoxu-zhang (飘絮掌法) | 100 |
+| sword (剑法) | 120 |
+| hanmei-jian (寒梅剑法) | 120 |
+| parry (招架) | 100 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -552,37 +552,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| xueshan_neigong | 100 | 0 |
-| dodge | 100 | 0 |
-| taxue_wuhen | 100 | 0 |
-| cuff | 100 | 0 |
-| lingxiao_quan | 100 | 0 |
-| strike | 100 | 0 |
-| piaoxu_zhang | 100 | 0 |
-| sword | 120 | 0 |
-| parry | 100 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
-| yunhe_jian | 120 | 0 |
+| force (内功) | 100 | 0 |
+| xueshan_neigong (雪山内功) | 100 | 0 |
+| dodge (轻功) | 100 | 0 |
+| taxue_wuhen (踏雪无痕) | 100 | 0 |
+| cuff (拳法) | 100 | 0 |
+| lingxiao_quan (凌霄拳法) | 100 | 0 |
+| strike (掌法) | 100 | 0 |
+| piaoxu_zhang (飘絮掌法) | 100 | 0 |
+| sword (剑法) | 120 | 0 |
+| parry (招架) | 100 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
+| yunhe_jian (云鹤七剑) | 120 | 0 |
 
 #### 闻万夫 (lingxiao_wenwanfu) 自身武功 (LPC `lingxiao/wenwanfu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| xueshan-neigong | 100 |
-| dodge | 100 |
-| taxue-wuhen | 100 |
-| cuff | 100 |
-| lingxiao-quan | 100 |
-| strike | 100 |
-| piaoxu-zhang | 100 |
-| sword | 120 |
-| yunhe-jian | 120 |
-| parry | 100 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| xueshan-neigong (雪山内功) | 100 |
+| dodge (轻功) | 100 |
+| taxue-wuhen (踏雪无痕) | 100 |
+| cuff (拳法) | 100 |
+| lingxiao-quan (凌霄拳法) | 100 |
+| strike (掌法) | 100 |
+| piaoxu-zhang (飘絮掌法) | 100 |
+| sword (剑法) | 120 |
+| yunhe-jian (云鹤七剑) | 120 |
+| parry (招架) | 100 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -616,37 +616,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 100 | 0 |
-| xueshan_neigong | 100 | 0 |
-| dodge | 100 | 0 |
-| taxue_wuhen | 100 | 0 |
-| cuff | 100 | 0 |
-| lingxiao_quan | 100 | 0 |
-| strike | 100 | 0 |
-| piaoxu_zhang | 100 | 0 |
-| sword | 120 | 0 |
-| parry | 100 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 80 | 0 |
-| yunhe_jian | 120 | 0 |
+| force (内功) | 100 | 0 |
+| xueshan_neigong (雪山内功) | 100 | 0 |
+| dodge (轻功) | 100 | 0 |
+| taxue_wuhen (踏雪无痕) | 100 | 0 |
+| cuff (拳法) | 100 | 0 |
+| lingxiao_quan (凌霄拳法) | 100 | 0 |
+| strike (掌法) | 100 | 0 |
+| piaoxu_zhang (飘絮掌法) | 100 | 0 |
+| sword (剑法) | 120 | 0 |
+| parry (招架) | 100 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
+| yunhe_jian (云鹤七剑) | 120 | 0 |
 
 #### 张万风 (lingxiao_zhangwanfeng) 自身武功 (LPC `lingxiao/zhangwanfeng.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| xueshan-neigong | 100 |
-| dodge | 100 |
-| taxue-wuhen | 100 |
-| cuff | 100 |
-| lingxiao-quan | 100 |
-| strike | 100 |
-| piaoxu-zhang | 100 |
-| sword | 120 |
-| yunhe-jian | 120 |
-| parry | 100 |
-| literate | 100 |
-| martial-cognize | 80 |
+| force (内功) | 100 |
+| xueshan-neigong (雪山内功) | 100 |
+| dodge (轻功) | 100 |
+| taxue-wuhen (踏雪无痕) | 100 |
+| cuff (拳法) | 100 |
+| lingxiao-quan (凌霄拳法) | 100 |
+| strike (掌法) | 100 |
+| piaoxu-zhang (飘絮掌法) | 100 |
+| sword (剑法) | 120 |
+| yunhe-jian (云鹤七剑) | 120 |
+| parry (招架) | 100 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 

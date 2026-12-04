@@ -17,6 +17,7 @@ UCL `apprentice` 块：`deny_all = true`，无条件拒绝所有玩家拜师。
 """
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 taohua = {e["file"]: e for e in RAW if e["family"] == "桃花岛" and e["file"].startswith("taohua/")}
@@ -167,5 +168,5 @@ for fname in FILE_ORDER:
     lines.append("---")
     lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

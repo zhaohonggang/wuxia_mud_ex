@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Chan do
   `random(level) > 目标parry/2`（level = 太极剑法）：命中令目标忙乱
   `level/16 + 2` 轮；未命中攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；
   - 引子在攻击方广播，命中/落空在目标侧结算。

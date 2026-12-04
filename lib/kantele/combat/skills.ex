@@ -640,6 +640,8 @@ defmodule Kantele.Combat.Skills do
     "yunlong-shenfa" => Kantele.Combat.Skills.YunlongShenfa,
     "yunv-shenfa" => Kantele.Combat.Skills.YunvShenfa,
     "zhaixing-gong" => Kantele.Combat.Skills.ZhaixingGong,
+    # UCL/指南中并存无连字符写法（zhaixinggong.c 原始 id），与 zhaixing-gong 同义。
+    "zhaixinggong" => Kantele.Combat.Skills.ZhaixingGong,
     "zhenjiu-shu" => Kantele.Combat.Skills.ZhenjiuShu,
     "zhuangzi-wu" => Kantele.Combat.Skills.ZhuangziWu,
     "zhutian-bu" => Kantele.Combat.Skills.ZhutianBu,

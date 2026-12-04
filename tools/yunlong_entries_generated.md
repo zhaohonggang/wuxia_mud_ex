@@ -17,37 +17,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 80 | 0 |
-| unarmed | 80 | 0 |
-| parry | 80 | 0 |
-| dodge | 80 | 0 |
-| sword | 70 | 0 |
-| blade | 100 | 0 |
-| whip | 70 | 0 |
-| yunlong_shengong | 70 | 0 |
-| yunlong_shenfa | 70 | 0 |
-| wuhu_duanmendao | 80 | 0 |
-| houquan | 50 | 0 |
-| yunlong_jian | 50 | 0 |
-| yunlong_bian | 50 | 0 |
+| force (内功) | 80 | 0 |
+| unarmed (拳脚) | 80 | 0 |
+| parry (招架) | 80 | 0 |
+| dodge (轻功) | 80 | 0 |
+| sword (剑法) | 70 | 0 |
+| blade (刀法) | 100 | 0 |
+| whip (鞭法) | 70 | 0 |
+| yunlong_shengong (云龙神功) | 70 | 0 |
+| yunlong_shenfa (云龙身法) | 70 | 0 |
+| wuhu_duanmendao (五虎断门刀) | 80 | 0 |
+| houquan (猴拳) | 50 | 0 |
+| yunlong_jian (云龙剑) | 50 | 0 |
+| yunlong_bian (云龙鞭法) | 50 | 0 |
 
 #### 马超兴 (yunlong_ma) 自身武功 (LPC `yunlong/ma.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 80 |
-| unarmed | 80 |
-| parry | 80 |
-| dodge | 80 |
-| sword | 70 |
-| blade | 100 |
-| whip | 70 |
-| yunlong-shengong | 70 |
-| yunlong-shenfa | 70 |
-| wuhu-duanmendao | 80 |
-| houquan | 50 |
-| yunlong-jian | 50 |
-| yunlong-bian | 50 |
+| force (内功) | 80 |
+| unarmed (拳脚) | 80 |
+| parry (招架) | 80 |
+| dodge (轻功) | 80 |
+| sword (剑法) | 70 |
+| blade (刀法) | 100 |
+| whip (鞭法) | 70 |
+| yunlong-shengong (云龙神功) | 70 |
+| yunlong-shenfa (云龙身法) | 70 |
+| wuhu-duanmendao (五虎断门刀) | 80 |
+| houquan (猴拳) | 50 |
+| yunlong-jian (云龙剑) | 50 |
+| yunlong-bian (云龙鞭法) | 50 |
 
 #### 不可学习 (no_teach)
 
@@ -82,40 +82,40 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 80 | 0 |
-| unarmed | 80 | 0 |
-| parry | 80 | 0 |
-| dodge | 80 | 0 |
-| sword | 100 | 0 |
-| whip | 80 | 0 |
-| hand | 70 | 0 |
-| claw | 70 | 0 |
-| yunlong_shengong | 70 | 0 |
-| yunlong_shenfa | 70 | 0 |
-| yunlong_xinfa | 70 | 0 |
-| yunlong_bian | 70 | 0 |
-| yunlong_jian | 80 | 0 |
-| yunlong_shou | 50 | 0 |
+| force (内功) | 80 | 0 |
+| unarmed (拳脚) | 80 | 0 |
+| parry (招架) | 80 | 0 |
+| dodge (轻功) | 80 | 0 |
+| sword (剑法) | 100 | 0 |
+| whip (鞭法) | 80 | 0 |
+| hand (手法) | 70 | 0 |
+| claw (爪法) | 70 | 0 |
+| yunlong_shengong (云龙神功) | 70 | 0 |
+| yunlong_shenfa (云龙身法) | 70 | 0 |
+| yunlong_xinfa (云龙心法) | 70 | 0 |
+| yunlong_bian (云龙鞭法) | 70 | 0 |
+| yunlong_jian (云龙剑) | 80 | 0 |
+| yunlong_shou (云龙手) | 50 | 0 |
 
 #### 玄贞道长 (yunlong_xuanzhen) 自身武功 (LPC `yunlong/xuanzhen.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 80 |
-| unarmed | 80 |
-| parry | 80 |
-| dodge | 80 |
-| sword | 100 |
-| whip | 80 |
-| hand | 70 |
-| claw | 70 |
-| yunlong-shengong | 70 |
-| yunlong-shenfa | 70 |
-| yunlong-xinfa | 70 |
-| yunlong-bian | 70 |
-| yunlong-jian | 80 |
-| yunlong-shou | 50 |
-| yunlong-zhua | 50 |
+| force (内功) | 80 |
+| unarmed (拳脚) | 80 |
+| parry (招架) | 80 |
+| dodge (轻功) | 80 |
+| sword (剑法) | 100 |
+| whip (鞭法) | 80 |
+| hand (手法) | 70 |
+| claw (爪法) | 70 |
+| yunlong-shengong (云龙神功) | 70 |
+| yunlong-shenfa (云龙身法) | 70 |
+| yunlong-xinfa (云龙心法) | 70 |
+| yunlong-bian (云龙鞭法) | 70 |
+| yunlong-jian (云龙剑) | 80 |
+| yunlong-shou (云龙手) | 50 |
+| yunlong-zhua (云龙爪) | 50 |
 
 #### 不可学习 (no_teach)
 

@@ -9,6 +9,7 @@ jia/qin/shangguan/xiang attempt bodies verified from JSON extraction).
 
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 riyue = {e["file"]: e for e in RAW if e["family"] == "日月神教"}
@@ -41,7 +42,7 @@ lines.append("  2. 要求 `family/master_name != \"任我行\"`（任我行安�
 lines.append("  3. 要求 `skill == \"pixie-jian\"`，否则拒绝；")
 lines.append("  4. 返回 1 表示同意（但实际传授走 `ask_kuihua` 管道，不走 `permit_recruit`/`recruit`）。")
 lines.append("")
-lines.append("> 东方不败为日月神教第 2 代教主（gen=2），性别「无性」，不走常规收徒流程，ex 端 `apprentice` 块需单独对齐 `recognize_apprentice` 语义。")
+lines.append("> 东方不败为日月神教第 2 代教主（gen=2），性别「无性」，不走常规收徒流程；ex 不开常规 `apprentice` 块，`recognize_apprentice` 语义由问询侧门控承接。")
 lines.append("")
 lines.append("#### 可学习武功 (`teach_skills`)")
 lines.append("")
@@ -67,6 +68,8 @@ lines.append("  5. `无法无天` → `ask_skill4()`：要求 `kuihua-mogong>=22
 lines.append("  6. `无双无对` → `ask_skill5()`：要求 `kuihua-mogong>=400`、性别「无性」；授 `can_perform/kuihua-mogong/ws`（“无双无对」之「无双」式）。")
 lines.append("")
 lines.append("> 6 项全部基于 `kuihua-mogong`（葵花魔功），性别限制「无性」极其苛刻（可通过转世特技 `guimai` 免除）。`ask_skill1`–`ask_skill5` 无 gongxian/shen 门槛，仅看 `kuihua-mogong` 等级。")
+lines.append("")
+lines.append("> ex 已用 6 条 `inquiries` 落地：`葵花魔功` 走 `dongfang_kuihua` 玩家侧 call_out 链；其余 5 条走 `sect_master_grant` 的 `no_family_check` 路径，性别门由 `guimai` 特技豁免。")
 lines.append("")
 lines.append("---")
 lines.append("")
@@ -295,5 +298,5 @@ lines.append("")
 lines.append("---")
 lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

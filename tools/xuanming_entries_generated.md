@@ -17,49 +17,49 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 260 | 0 |
-| minggu_xinfa | 260 | 0 |
-| dodge | 240 | 0 |
-| liuying_bu | 240 | 0 |
-| dagger | 240 | 0 |
-| jingyue_bifa | 260 | 0 |
-| strike | 260 | 0 |
-| feihua_zhang | 260 | 0 |
-| cuff | 260 | 0 |
-| piaofeng_quan | 260 | 0 |
-| parry | 240 | 0 |
-| claw | 240 | 0 |
-| literate | 220 | 0 |
-| martial_cognize | 200 | 0 |
+| force (内功) | 260 | 0 |
+| minggu_xinfa (冥谷心法) | 260 | 0 |
+| dodge (轻功) | 240 | 0 |
+| liuying_bu (流影步) | 240 | 0 |
+| dagger (匕首) | 240 | 0 |
+| jingyue_bifa (惊月笔法) | 260 | 0 |
+| strike (掌法) | 260 | 0 |
+| feihua_zhang (飞花掌) | 260 | 0 |
+| cuff (拳法) | 260 | 0 |
+| piaofeng_quan (飘风拳) | 260 | 0 |
+| parry (招架) | 240 | 0 |
+| claw (爪法) | 240 | 0 |
+| literate (读书写字) | 220 | 0 |
+| martial_cognize (武学修养) | 200 | 0 |
 
 #### 鹤笔翁 (xuanming_he) 自身武功 (LPC `xuanming/he.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| xuanming-shengong | 260 |
-| minggu-xinfa | 260 |
-| dodge | 240 |
-| liuying-bu | 240 |
-| dagger | 240 |
-| jingyue-bifa | 260 |
-| hexing-bifa | 260 |
-| strike | 260 |
-| feihua-zhang | 260 |
-| xuanming-zhang | 260 |
-| cuff | 260 |
-| piaofeng-quan | 260 |
-| parry | 240 |
-| claw | 240 |
-| dulong-shenzhua | 240 |
-| literate | 220 |
-| martial-cognize | 200 |
+| force (内功) | 260 |
+| xuanming-shengong (玄冥神功) | 260 |
+| minggu-xinfa (冥谷心法) | 260 |
+| dodge (轻功) | 240 |
+| liuying-bu (流影步) | 240 |
+| dagger (匕首) | 240 |
+| jingyue-bifa (惊月笔法) | 260 |
+| hexing-bifa (鹤形笔法) | 260 |
+| strike (掌法) | 260 |
+| feihua-zhang (飞花掌) | 260 |
+| xuanming-zhang (玄冥神掌) | 260 |
+| cuff (拳法) | 260 |
+| piaofeng-quan (飘风拳) | 260 |
+| parry (招架) | 240 |
+| claw (爪法) | 240 |
+| dulong-shenzhua (毒龙神爪) | 240 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
-- `xuanming_shengong` — LPC `set("no_teach/xuanming_shengong", "玄冥神功要我师父百损道人亲自传授。")` 确认。
-- `xuanming_zhang` — LPC `set("no_teach/xuanming_zhang", "玄冥神掌要我师父亲自传授，你还是去找他老人家吧！")` 确认。
-- `dulong_shenzhua` — LPC `set("no_teach/dulong_shenzhua", "这个你还是找我师兄鹿杖客吧，他比我厉害多了！")` 确认。
+- `xuanming_shengong (玄冥神功)` — LPC `set("no_teach/xuanming_shengong", "玄冥神功要我师父百损道人亲自传授。")` 确认。
+- `xuanming_zhang (玄冥神掌)` — LPC `set("no_teach/xuanming_zhang", "玄冥神掌要我师父亲自传授，你还是去找他老人家吧！")` 确认。
+- `dulong_shenzhua (毒龙神爪)` — LPC `set("no_teach/dulong_shenzhua", "这个你还是找我师兄鹿杖客吧，他比我厉害多了！")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -92,49 +92,49 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 280 | 0 |
-| minggu_xinfa | 280 | 0 |
-| dodge | 260 | 0 |
-| liuying_bu | 260 | 0 |
-| staff | 280 | 0 |
-| ningxue_zhang | 280 | 0 |
-| lutou_zhang | 280 | 0 |
-| strike | 280 | 0 |
-| feihua_zhang | 280 | 0 |
-| cuff | 260 | 0 |
-| piaofeng_quan | 260 | 0 |
-| parry | 260 | 0 |
-| claw | 260 | 0 |
-| literate | 240 | 0 |
-| martial_cognize | 220 | 0 |
+| force (内功) | 280 | 0 |
+| minggu_xinfa (冥谷心法) | 280 | 0 |
+| dodge (轻功) | 260 | 0 |
+| liuying_bu (流影步) | 260 | 0 |
+| staff (杖法) | 280 | 0 |
+| ningxue_zhang (凝雪杖法) | 280 | 0 |
+| lutou_zhang (鹿头杖法) | 280 | 0 |
+| strike (掌法) | 280 | 0 |
+| feihua_zhang (飞花掌) | 280 | 0 |
+| cuff (拳法) | 260 | 0 |
+| piaofeng_quan (飘风拳) | 260 | 0 |
+| parry (招架) | 260 | 0 |
+| claw (爪法) | 260 | 0 |
+| literate (读书写字) | 240 | 0 |
+| martial_cognize (武学修养) | 220 | 0 |
 
 #### 鹿杖客 (xuanming_lu) 自身武功 (LPC `xuanming/lu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 280 |
-| xuanming-shengong | 280 |
-| minggu-xinfa | 280 |
-| dodge | 260 |
-| liuying-bu | 260 |
-| staff | 280 |
-| ningxue-zhang | 280 |
-| lutou-zhang | 280 |
-| strike | 280 |
-| feihua-zhang | 280 |
-| xuanming-zhang | 280 |
-| cuff | 260 |
-| piaofeng-quan | 260 |
-| parry | 260 |
-| claw | 260 |
-| dulong-shenzhua | 260 |
-| literate | 240 |
-| martial-cognize | 220 |
+| force (内功) | 280 |
+| xuanming-shengong (玄冥神功) | 280 |
+| minggu-xinfa (冥谷心法) | 280 |
+| dodge (轻功) | 260 |
+| liuying-bu (流影步) | 260 |
+| staff (杖法) | 280 |
+| ningxue-zhang (凝雪杖法) | 280 |
+| lutou-zhang (鹿头杖法) | 280 |
+| strike (掌法) | 280 |
+| feihua-zhang (飞花掌) | 280 |
+| xuanming-zhang (玄冥神掌) | 280 |
+| cuff (拳法) | 260 |
+| piaofeng-quan (飘风拳) | 260 |
+| parry (招架) | 260 |
+| claw (爪法) | 260 |
+| dulong-shenzhua (毒龙神爪) | 260 |
+| literate (读书写字) | 240 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
-- `xuanming_shengong` — LPC `set("no_teach/xuanming_shengong", "玄冥神功要我师父百损道人亲自传授。")` 确认。
-- `xuanming_zhang` — LPC `set("no_teach/xuanming_zhang", "玄冥神掌要我师父亲自传授，你还是去找他老人家吧！")` 确认。
+- `xuanming_shengong (玄冥神功)` — LPC `set("no_teach/xuanming_shengong", "玄冥神功要我师父百损道人亲自传授。")` 确认。
+- `xuanming_zhang (玄冥神掌)` — LPC `set("no_teach/xuanming_zhang", "玄冥神掌要我师父亲自传授，你还是去找他老人家吧！")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`

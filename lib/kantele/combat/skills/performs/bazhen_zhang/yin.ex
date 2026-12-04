@@ -7,11 +7,11 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
   命中判定 `random(strike) > parry/2`；命中时伤害 `strike/2 + random(strike)`；
   命中扣 250 真气并忙乱 2，失手扣 100 真气并忙乱 3。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，Elixir 侧 Vitals 未建模
     护甲，按同级迁移惯例只做 `Vitals.damage(:qi, damage)`；
-  - `living(target)` 门槛未实现，由目标侧 `combat/perform-incoming` 兜底；
-  - `me->query_temp("secondary_weapon")` 副兵器检查未实现。
+  - `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
+  - 副兵器检查由 `Skill.secondary_wielding?/1` 落地。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -27,6 +27,7 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
+  alias Kantele.Combat.Skill
 
   @perform_id "bazhen-zhang/yin"
 
@@ -48,7 +49,9 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           damage: damage,
@@ -56,7 +59,7 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target)
     else
       {:error, message} ->
         conn
@@ -92,7 +95,8 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
       Stats.skill(stats, "bazhen-zhang") < 130 ->
         {:error, "你的八阵八卦掌不够娴熟，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -103,7 +107,8 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
       Stats.mapped(stats, "strike") != "bazhen-zhang" ->
         {:error, "你没有激发八阵八卦掌，难以施展#{@move_name}。\n"}
 
-      Stats.prepared_perform(stats, "strike") == nil or String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "bazhen-zhang" ->
+      Stats.prepared_perform(stats, "strike") == nil or
+          String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "bazhen-zhang" ->
         {:error, "你没有准备八阵八卦掌，难以施展#{@move_name}。\n"}
 
       true ->
@@ -121,23 +126,23 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
   end
 
   defp check_weapon(character) do
-    combat = character.meta.combat
-
-    cond do
-      Combat.weapon(combat) != nil -> {:error, "#{@move_name}只能空手施展。\n"}
-      true -> :ok
+    if Skill.wielding?(character) or Skill.secondary_wielding?(character) do
+      {:error, "#{@move_name}只能空手施展。\n"}
+    else
+      :ok
     end
   end
 
-  defp apply_effect(conn, character) do
+  defp apply_effect(conn, character, target) do
     # 无条件攻击方效果：仅前置广播。
     # C 的 -250/busy 2（命中）与 -100/busy 3（失手）均为条件消耗，
     # 由 do_resolve_incoming 通过 Performs.feedback 作用于攻击方。
     conn =
       Broadcast.publish(
         conn,
-        "$N凝神沉履，积聚全身功力于一掌，携着雷霆之势奋力向$n胸前拍落。",
-        n1: character.name
+        "$N凝神沉履，积聚全身功力于一掌，携着雷霆之势奋力向$n胸前拍落。\n",
+        n1: character.name,
+        n2: target.name
       )
 
     conn
@@ -201,10 +206,7 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-100"}, {"neili", "-250"}], "assign_refs": [{"damage", "strike"}], "busy_lines": ["me->start_busy(2);", "me->start_busy(3);"], "level_gates": [{"bazhen-zhang", "130"}, {"force", "180"}], "map_gates": [{"strike", "bazhen-zhang"}], "prepared_gates": [{"strike", "bazhen-zhang"}], "remote_damage": true, "resource_gates": [{"neili", "300"}]}
-
-  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息）=====
   # #include <ansi.h>
   # #include <combat.h>
   # 

@@ -2252,6 +2252,8 @@ defmodule Kantele.World.Loader do
                "lpc_gumu_yang",
                "lpc_honghua_chen",
                "lpc_honghua_yu",
+               "lpc_duan_no_recruit",
+               "lpc_riyue_no_recruit",
                "lpc_xuedao_exp_first"
              ] ->
           value
@@ -2300,6 +2302,8 @@ defmodule Kantele.World.Loader do
       # 只有显式 deny_all = true 的 NPC 才走该分支，老配置零影响。
       deny_all: to_bool(Map.get(apprentice, :deny_all)),
       deny_msg: Map.get(apprentice, :deny_msg),
+      # #1634 段氏家臣 permit 后追加的性别分支文案（刀白凤传鞭法）。
+      female_deny_msg: Map.get(apprentice, :female_deny_msg),
       # #1044 同门/异门双分支拒绝文案。UCL 键不能含中文，故写成
       # [{ family = "少林派" msg = "..." }]，这里归一成 %{"少林派" => "..."}。
       deny_msg_by_family: normalize_deny_by_family(Map.get(apprentice, :deny_msg_by_family)),

@@ -8,10 +8,10 @@ defmodule Kantele.Combat.Skills.Performs.LanshaShou.Po do
   命中则扣 100 真气、伤害 `hand/2 + random(hand/3)`（20% 外伤比例），
   并附 final() 的抓伤文案；未命中仅化解文案。
 
-  差异（TODO(migrate)）：
-  - LPC 的 `target->affect_by("sha_poison", …)`（沙毒：level=jiali+random(jiali)、
-    duration=lvl/50+random(lvl/30)，lvl=蓝砂手/2*3）框架未建模，仅保留 final()
-    的抓伤文案（「伤口竟渗出黑血，隐隐发着磷光」）；
+  差异（已核对，按本引擎语义落地）：
+  - `target->affect_by("sha_poison", …)` 已折算为
+    `ConditionEvent.apply_poison/2`（`level = jiali + random(jiali)`、
+    `duration = lvl/50 + random(lvl/30)`，`lvl = 蓝砂手/2*3`）；
   - 攻击方 `me->start_busy(3)` 与命中分支的 -100 真气都走目标侧 feedback 回执
     （命中 feedback(100,3)、未命中 feedback(0,3)）。
   """
@@ -23,6 +23,7 @@ defmodule Kantele.Combat.Skills.Performs.LanshaShou.Po do
   alias Kantele.Combat.Broadcast
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
+  alias Kantele.Character.ConditionEvent
   alias Kantele.Character.Stats
   alias Kalevala.Event
   alias Kantele.Combat.Engine
@@ -59,6 +60,7 @@ defmodule Kantele.Combat.Skills.Performs.LanshaShou.Po do
           level: lvl,
           skill: lvl,
           ap: ap,
+          jiali: combat.jiali,
           rng: rng
         }
       })
@@ -105,8 +107,10 @@ defmodule Kantele.Combat.Skills.Performs.LanshaShou.Po do
     cond do
       Stats.skill(stats, "lansha-shou") < 100 ->
         {:error, "你蓝砂手不够熟练，难以施展#{@move_name}。\n"}
+
       Stats.skill(stats, "force") < 150 ->
         {:error, "你的内力修为不足，难以施展#{@move_name}。\n"}
+
       true ->
         :ok
     end
@@ -165,7 +169,8 @@ defmodule Kantele.Combat.Skills.Performs.LanshaShou.Po do
           "$N身形急转，宛若鬼魅，悄然施出蓝砂手绝技「",
           "破靛神砂",
           "」，朝$n胸前大穴抓落！\n"
-        ] |> Enum.join(""),
+        ]
+        |> Enum.join(""),
         n1: character.name,
         n2: target.name
       )
@@ -191,6 +196,8 @@ defmodule Kantele.Combat.Skills.Performs.LanshaShou.Po do
   defp do_resolve_incoming(conn, character, attacker, data) do
     rng = Map.get(data, :rng, &:rand.uniform/1)
     ap = max(Map.get(data, :ap, 0), 1)
+    level = Map.get(data, :level, 0)
+    jiali = Map.get(data, :jiali, 0)
     dp = Stats.skill(character.meta.stats, "force")
 
     # LPC: me->start_busy(3); if (ap / 2 + random(ap) > dp)
@@ -198,22 +205,51 @@ defmodule Kantele.Combat.Skills.Performs.LanshaShou.Po do
 
     # LPC: damage = ap / 2 + random(ap / 3);
     #      COMBAT_D->do_damage(me, target, UNARMED_ATTACK, damage, 20, (: final :));
-    {vitals, msg, neili_cost} =
+    {vitals, msg, neili_cost, poison} =
       if hit? do
         damage = div(ap, 2) + Engine.rand(rng, div(ap, 3))
-        v = character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage, 5))
-        {v, final_message(), 100}
+
+        v =
+          character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage, 5))
+
+        {v, final_message(), 100, poison_payload(level, jiali, attacker.id, rng)}
       else
-        {character.meta.vitals, "$n见$N来势汹涌，奋力格挡，终于化解开来。\n", 0}
+        {character.meta.vitals, "$n见$N来势汹涌，奋力格挡，终于化解开来。\n", 0, nil}
       end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
+
+    conn =
+      if poison do
+        # LPC affect_by("sha_poison", ...)：按条件名落槽，不能落通用 "poison" 槽
+        ConditionEvent.apply_poison_condition(conn, "sha_poison", poison)
+      else
+        conn
+      end
 
     Performs.feedback(attacker, neili_cost, 3)
 
     conn
     |> Broadcast.publish(msg, n1: attacker.name, n2: character.name)
     |> put_character(character)
+  end
+
+  # LPC final():
+  #   lvl = me->query_skill("lansha-shou", 1) / 2 * 3;
+  #   affect_by("sha_poison",
+  #     level = jiali + random(jiali), duration = lvl / 50 + random(lvl / 30))
+  defp poison_payload(level, jiali, attacker_id, rng) do
+    poison_level = jiali + Engine.rand(rng, max(jiali, 1))
+    lvl = div(level, 2) * 3
+    duration = div(lvl, 50) + Engine.rand(rng, max(div(lvl, 30), 1))
+
+    %{
+      "level" => poison_level,
+      "duration" => duration,
+      "remain" => duration,
+      "id" => attacker_id,
+      "name" => "砂毒"
+    }
   end
 
   # LPC: string final(object me, object target, int damage)
@@ -223,6 +259,7 @@ defmodule Kantele.Combat.Skills.Performs.LanshaShou.Po do
   defp final_message do
     "$n闪避不及，登被$N抓出五道血痕，伤口竟渗出黑血，隐隐发着磷光。\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

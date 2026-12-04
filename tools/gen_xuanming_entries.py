@@ -13,6 +13,7 @@ xuanming_lu UCL 有 `gate_order="lpc_xuanming"`（需确认已加入 Loader 白�
 """
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 xuanming = {e["file"]: e for e in RAW if e["family"] == "玄冥谷" and e["file"].startswith("xuanming/")}
@@ -212,5 +213,5 @@ for fname in FILE_ORDER:
     lines.append("---")
     lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

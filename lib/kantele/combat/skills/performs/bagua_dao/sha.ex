@@ -13,8 +13,9 @@ defmodule Kantele.Combat.Skills.Performs.BaguaDao.Sha do
   - 命中：`只听$n一声惨叫，$N<刀>刀锋一闪，竟已嵌入$p体内尺许…`，攻击方扣 200 内力、忙乱 3；
   - 未中：`$n见$P来势汹涌…躲闪开来。`，攻击方扣 100 内力、忙乱 4。
 
-  差异（TODO(migrate)）：
-  - LPC 命中伤害 `do_damage(qi, ap/2+rand(ap), 85)`，本版以 `qi` 气血 + 85% 外伤近似。
+  差异（已核对，按本引擎语义落地）：
+  - LPC 命中伤害 `do_damage(qi, ap/2+rand(ap), 85)`，本版以 `qi` 气血 + 85% 外伤近似；
+  - 目标死亡在攻击方侧用快照拒绝，目标侧仍有死亡兜底。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -47,7 +48,8 @@ defmodule Kantele.Combat.Skills.Performs.BaguaDao.Sha do
          :ok <- check_force_level(stats),
          :ok <- check_skill_level(stats),
          :ok <- check_mapped(stats),
-         :ok <- check_neili(character) do
+         :ok <- check_neili(character),
+         :ok <- check_target_alive(target) do
       apply_perform(conn, character, target, weapon_name)
     else
       {:error, message} ->
@@ -120,6 +122,15 @@ defmodule Kantele.Combat.Skills.Performs.BaguaDao.Sha do
   defp check_neili(character) do
     if character.meta.vitals.neili < 300 do
       {:error, "你的真气不够，难以施展#{@move_name}。\n"}
+    else
+      :ok
+    end
+  end
+
+  defp check_target_alive(target) do
+    if match?(%{meta: %{combat: %{dead: true}}}, target) or
+         match?(%{meta: %{vitals: %{qi: qi}}} when qi <= 0, target) do
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
     else
       :ok
     end

@@ -17,52 +17,52 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| parry | 160 | 0 |
-| force | 160 | 0 |
-| bagua_xinfa | 140 | 0 |
-| dodge | 140 | 0 |
-| bagua_bu | 140 | 0 |
-| blade | 160 | 0 |
-| kuimang_dao | 160 | 0 |
-| strike | 160 | 0 |
-| bagua_zhang | 140 | 0 |
-| bazhen_zhang | 160 | 0 |
-| cuff | 140 | 0 |
-| bagua_quan | 140 | 0 |
-| throwing | 140 | 0 |
-| bagua_biao | 140 | 0 |
-| literate | 160 | 0 |
-| martial_cognize | 140 | 0 |
+| parry (招架) | 160 | 0 |
+| force (内功) | 160 | 0 |
+| bagua_xinfa (八卦心法) | 140 | 0 |
+| dodge (轻功) | 140 | 0 |
+| bagua_bu (八卦步) | 140 | 0 |
+| blade (刀法) | 160 | 0 |
+| kuimang_dao (奣 mang 刀) | 160 | 0 |
+| strike (掌法) | 160 | 0 |
+| bagua_zhang (八卦掌) | 140 | 0 |
+| bazhen_zhang (八阵掌) | 160 | 0 |
+| cuff (拳法) | 140 | 0 |
+| bagua_quan (八卦拳) | 140 | 0 |
+| throwing (暗器) | 140 | 0 |
+| bagua_biao (八卦镖诀) | 140 | 0 |
+| literate (读书写字) | 160 | 0 |
+| martial_cognize (武学修养) | 140 | 0 |
 
 #### 王剑杰 (zhenyuan_wangjianjie) 自身武功 (LPC `zhenyuan/wangjianjie.c`)
 
 | 武功 | 等级 |
 |------|------|
-| parry | 160 |
-| wai-bagua | 160 |
-| force | 160 |
-| nei-bagua | 160 |
-| bagua-xinfa | 140 |
-| dodge | 140 |
-| bagua-bu | 140 |
-| blade | 160 |
-| bagua-dao | 160 |
-| kuimang-dao | 160 |
-| strike | 160 |
-| bagua-zhang | 140 |
-| bazhen-zhang | 160 |
-| cuff | 140 |
-| bagua-quan | 140 |
-| throwing | 140 |
-| bagua-biao | 140 |
-| literate | 160 |
-| martial-cognize | 140 |
+| parry (招架) | 160 |
+| wai-bagua (外八卦) | 160 |
+| force (内功) | 160 |
+| nei-bagua (内八卦) | 160 |
+| bagua-xinfa (八卦心法) | 140 |
+| dodge (轻功) | 140 |
+| bagua-bu (八卦步) | 140 |
+| blade (刀法) | 160 |
+| bagua-dao (八卦刀) | 160 |
+| kuimang-dao (奣 mang 刀) | 160 |
+| strike (掌法) | 160 |
+| bagua-zhang (八卦掌) | 140 |
+| bazhen-zhang (八阵掌) | 160 |
+| cuff (拳法) | 140 |
+| bagua-quan (八卦拳) | 140 |
+| throwing (暗器) | 140 |
+| bagua-biao (八卦镖诀) | 140 |
+| literate (读书写字) | 160 |
+| martial-cognize (武学修养) | 140 |
 
 #### 不可学习 (no_teach)
 
-- `wai-bagua` — LPC `set("no_teach/wai-bagua", "这个…外八卦神功…你还是找我爹或是我哥教你好了。")` 确认。
-- `nei-bagua` — LPC `set("no_teach/nei-bagua", "我爹说过了，内八卦神功不能随便传授，你直接找我爹好了。")` 确认。
-- `bagua-dao` — LPC `set("no_teach/bagua-dao", "八卦刀法向来便是由我父亲亲自教授。")` 确认。
+- `wai-bagua (外八卦)` — LPC `set("no_teach/wai-bagua", "这个…外八卦神功…你还是找我爹或是我哥教你好了。")` 确认。
+- `nei-bagua (内八卦)` — LPC `set("no_teach/nei-bagua", "我爹说过了，内八卦神功不能随便传授，你直接找我爹好了。")` 确认。
+- `bagua-dao (八卦刀)` — LPC `set("no_teach/bagua-dao", "八卦刀法向来便是由我父亲亲自教授。")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -92,52 +92,52 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| parry | 160 | 0 |
-| wai_bagua | 160 | 0 |
-| force | 180 | 0 |
-| bagua_xinfa | 160 | 0 |
-| dodge | 160 | 0 |
-| bagua_bu | 160 | 0 |
-| blade | 180 | 0 |
-| kuimang_dao | 160 | 0 |
-| strike | 160 | 0 |
-| bagua_zhang | 160 | 0 |
-| bazhen_zhang | 160 | 0 |
-| cuff | 160 | 0 |
-| bagua_quan | 160 | 0 |
-| throwing | 160 | 0 |
-| bagua_biao | 160 | 0 |
-| literate | 140 | 0 |
-| martial_cognize | 160 | 0 |
+| parry (招架) | 160 | 0 |
+| wai_bagua (外八卦) | 160 | 0 |
+| force (内功) | 180 | 0 |
+| bagua_xinfa (八卦心法) | 160 | 0 |
+| dodge (轻功) | 160 | 0 |
+| bagua_bu (八卦步) | 160 | 0 |
+| blade (刀法) | 180 | 0 |
+| kuimang_dao (奣 mang 刀) | 160 | 0 |
+| strike (掌法) | 160 | 0 |
+| bagua_zhang (八卦掌) | 160 | 0 |
+| bazhen_zhang (八阵掌) | 160 | 0 |
+| cuff (拳法) | 160 | 0 |
+| bagua_quan (八卦拳) | 160 | 0 |
+| throwing (暗器) | 160 | 0 |
+| bagua_biao (八卦镖诀) | 160 | 0 |
+| literate (读书写字) | 140 | 0 |
+| martial_cognize (武学修养) | 160 | 0 |
 
 #### 王剑英 (zhenyuan_wangjianying) 自身武功 (LPC `zhenyuan/wangjianying.c`)
 
 | 武功 | 等级 |
 |------|------|
-| parry | 160 |
-| wai-bagua | 160 |
-| force | 180 |
-| nei-bagua | 180 |
-| bagua-xinfa | 160 |
-| dodge | 160 |
-| bagua-bu | 160 |
-| blade | 180 |
-| bagua-dao | 180 |
-| kuimang-dao | 160 |
-| strike | 160 |
-| bagua-zhang | 160 |
-| bazhen-zhang | 160 |
-| cuff | 160 |
-| bagua-quan | 160 |
-| throwing | 160 |
-| bagua-biao | 160 |
-| literate | 140 |
-| martial-cognize | 160 |
+| parry (招架) | 160 |
+| wai-bagua (外八卦) | 160 |
+| force (内功) | 180 |
+| nei-bagua (内八卦) | 180 |
+| bagua-xinfa (八卦心法) | 160 |
+| dodge (轻功) | 160 |
+| bagua-bu (八卦步) | 160 |
+| blade (刀法) | 180 |
+| bagua-dao (八卦刀) | 180 |
+| kuimang-dao (奣 mang 刀) | 160 |
+| strike (掌法) | 160 |
+| bagua-zhang (八卦掌) | 160 |
+| bazhen-zhang (八阵掌) | 160 |
+| cuff (拳法) | 160 |
+| bagua-quan (八卦拳) | 160 |
+| throwing (暗器) | 160 |
+| bagua-biao (八卦镖诀) | 160 |
+| literate (读书写字) | 140 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
-- `nei-bagua` — LPC `set("no_teach/nei-bagua", "内八卦神功必须由我父亲亲自传授。")` 确认。
-- `bagua-dao` — LPC `set("no_teach/bagua-dao", "八卦刀法向来便是由我父亲亲自教授。")` 确认。
+- `nei-bagua (内八卦)` — LPC `set("no_teach/nei-bagua", "内八卦神功必须由我父亲亲自传授。")` 确认。
+- `bagua-dao (八卦刀)` — LPC `set("no_teach/bagua-dao", "八卦刀法向来便是由我父亲亲自教授。")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -166,55 +166,55 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 260 | 0 |
-| nei_bagua | 260 | 0 |
-| bagua_xinfa | 240 | 0 |
-| parry | 260 | 0 |
-| wai_bagua | 260 | 0 |
-| dodge | 240 | 0 |
-| bagua_bu | 240 | 0 |
-| unarmed | 240 | 0 |
-| youshen_zhang | 240 | 0 |
-| strike | 240 | 0 |
-| bagua_zhang | 240 | 0 |
-| bazhen_zhang | 240 | 0 |
-| cuff | 240 | 0 |
-| bagua_quan | 240 | 0 |
-| yanqing_quan | 240 | 0 |
-| blade | 260 | 0 |
-| bagua_dao | 260 | 0 |
-| kuimang_dao | 240 | 0 |
-| throwing | 240 | 0 |
-| bagua_biao | 240 | 0 |
-| literate | 220 | 0 |
-| martial_cognize | 240 | 0 |
+| force (内功) | 260 | 0 |
+| nei_bagua (内八卦) | 260 | 0 |
+| bagua_xinfa (八卦心法) | 240 | 0 |
+| parry (招架) | 260 | 0 |
+| wai_bagua (外八卦) | 260 | 0 |
+| dodge (轻功) | 240 | 0 |
+| bagua_bu (八卦步) | 240 | 0 |
+| unarmed (拳脚) | 240 | 0 |
+| youshen_zhang (游身八卦掌) | 240 | 0 |
+| strike (掌法) | 240 | 0 |
+| bagua_zhang (八卦掌) | 240 | 0 |
+| bazhen_zhang (八阵掌) | 240 | 0 |
+| cuff (拳法) | 240 | 0 |
+| bagua_quan (八卦拳) | 240 | 0 |
+| yanqing_quan (燕青拳) | 240 | 0 |
+| blade (刀法) | 260 | 0 |
+| bagua_dao (八卦刀) | 260 | 0 |
+| kuimang_dao (奣 mang 刀) | 240 | 0 |
+| throwing (暗器) | 240 | 0 |
+| bagua_biao (八卦镖诀) | 240 | 0 |
+| literate (读书写字) | 220 | 0 |
+| martial_cognize (武学修养) | 240 | 0 |
 
 #### 王维扬 (zhenyuan_wangweiyang) 自身武功 (LPC `zhenyuan/wangweiyang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| nei-bagua | 260 |
-| bagua-xinfa | 240 |
-| parry | 260 |
-| wai-bagua | 260 |
-| dodge | 240 |
-| bagua-bu | 240 |
-| unarmed | 240 |
-| youshen-zhang | 240 |
-| strike | 240 |
-| bagua-zhang | 240 |
-| bazhen-zhang | 240 |
-| cuff | 240 |
-| bagua-quan | 240 |
-| yanqing-quan | 240 |
-| blade | 260 |
-| bagua-dao | 260 |
-| kuimang-dao | 240 |
-| throwing | 240 |
-| bagua-biao | 240 |
-| literate | 220 |
-| martial-cognize | 240 |
+| force (内功) | 260 |
+| nei-bagua (内八卦) | 260 |
+| bagua-xinfa (八卦心法) | 240 |
+| parry (招架) | 260 |
+| wai-bagua (外八卦) | 260 |
+| dodge (轻功) | 240 |
+| bagua-bu (八卦步) | 240 |
+| unarmed (拳脚) | 240 |
+| youshen-zhang (游身八卦掌) | 240 |
+| strike (掌法) | 240 |
+| bagua-zhang (八卦掌) | 240 |
+| bazhen-zhang (八阵掌) | 240 |
+| cuff (拳法) | 240 |
+| bagua-quan (八卦拳) | 240 |
+| yanqing-quan (燕青拳) | 240 |
+| blade (刀法) | 260 |
+| bagua-dao (八卦刀) | 260 |
+| kuimang-dao (奣 mang 刀) | 240 |
+| throwing (暗器) | 240 |
+| bagua-biao (八卦镖诀) | 240 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 240 |
 
 #### 不可学习 (no_teach)
 

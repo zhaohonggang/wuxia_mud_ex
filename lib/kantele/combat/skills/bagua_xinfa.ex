@@ -2,15 +2,16 @@ defmodule Kantele.Combat.Skills.BaguaXinfa do
   @moduledoc """
   武学实装「bagua-xinfa」（源 bagua-xinfa.c，由 translate_skill.exs 生成）
 
-  已自动化：静态招式 0 式、valid_enable、practice_cost。
-  TODO(migrate): 人工迁移中...：
-  - 动态招式 0 式（值含 this_player/query_skill/random，
-    需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
-  - 源码钩子/条件：exert_function_file, practice_skill, valid_force, valid_learn
-  - perform/exert 路由骨架见 tmp/perf_out/bagua_xinfa/
+  已自动化：静态招式 0 式、valid_enable、valid_force、practice_cost。
+  已迁移：LPC `inherit FORCE` 的 `valid_learn`（基本内功 >= 10）。
+  `practice_skill` 只拒绝练习，已由 `practice_cost() == nil` 表达。
+  `exert_function_file()` 指向 LPC 中不存在的 `bagua-xinfa/` 目录，无可执行运功，
+  故不注册 exert 模块。
   """
 
   use Kantele.Combat.Skill
+
+  alias Kantele.Character.Stats
 
   @actions []
 
@@ -22,6 +23,16 @@ defmodule Kantele.Combat.Skills.BaguaXinfa do
 
   @impl true
   def valid_force(force), do: force in ["nei-bagua", "bagua-xinfa", "shangjia-neigong"]
+
+  # LPC 继承 `FORCE::valid_learn`（inherit/skill/force.c）：基本内功 >= 10。
+  @impl true
+  def valid_learn(stats, _character) do
+    if Stats.skill(stats, "force") < 10 do
+      {:error, "你的基本内功火候不够，不能学习特殊内功。\n"}
+    else
+      :ok
+    end
+  end
 
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true

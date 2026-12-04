@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Task #1587 / #1582: extract LPC teaching data for undocumented F_MASTER NPCs.
+r"""Task #1587 / #1582: extract LPC teaching data for undocumented F_MASTER NPCs.
 
 For each NPC in tools/undocumented_masters.json, parse its LPC source under
 C:\files\git\mud\kungfu\class/ and extract:
@@ -23,6 +23,7 @@ UNDOC_PATH = Path("tools/undocumented_masters.json")
 OUT_PATH = Path("tools/master_skills_raw.json")
 
 SET_SKILL_RE = re.compile(r'set_skill\(\s*"([^"]+)"\s*,\s*([0-9]+)\s*\)')
+LINE_COMMENT_RE = re.compile(r'//.*$')
 CREATE_FAMILY_RE = re.compile(r'create_family\(\s*"([^"]+)"\s*,\s*([0-9]+)\s*,\s*"([^"]*)"\s*\)')
 SET_CLASS_RE = re.compile(r'set\(\s*"class"\s*,\s*"([^"]+)"\s*\)')
 SET_GENDER_RE = re.compile(r'set\(\s*"gender"\s*,\s*"([^"]+)"\s*\)')
@@ -103,8 +104,13 @@ def extract_mapping_kv(s, start_idx):
 
 def extract_file_data(text):
     data = {
-        "set_skill": [{"skill": m.group(1), "level": int(m.group(2))}
-                      for m in SET_SKILL_RE.finditer(text)],
+        # Commented-out set_skill lines are not active LPC configuration.
+        # Filtering here keeps generated docs aligned with ex/UCL runtime data.
+        "set_skill": [
+            {"skill": m.group(1), "level": int(m.group(2))}
+            for line in text.splitlines()
+            for m in SET_SKILL_RE.finditer(LINE_COMMENT_RE.sub("", line))
+        ],
         "no_teach": [],
         "create_family": None,
         "class": None,

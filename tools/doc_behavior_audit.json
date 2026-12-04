@@ -1,0 +1,4818 @@
+{
+  "sections": 195,
+  "sections_with_issues": 0,
+  "total_issues": 0,
+  "rows": [
+    {
+      "section": "2.1",
+      "title": "武当派 (Wudang Sect) — 俞莲舟",
+      "multi_master": false,
+      "line": 112,
+      "data_files": [
+        "data/world/signature.ucl"
+      ],
+      "char_ids": [
+        "yulianzhou"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "huzhua-shou/juehu"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.2",
+      "title": "武当派 (Wudang Sect) — 张三丰",
+      "multi_master": true,
+      "line": 164,
+      "data_files": [
+        "data/world/wudang.ucl"
+      ],
+      "char_ids": [
+        "wudang_zhang",
+        "wudang_zhang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "taiji-quan/tu"
+      ],
+      "ucl_blocks": 2,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudang"
+      ],
+      "ucl_perform_ids": [
+        "taiji-jian/chan",
+        "taiji-jian/jia",
+        "taiji-jian/sui",
+        "taiji-jian/zhenwu",
+        "taiji-jian/zhuan",
+        "taiji-quan/ji",
+        "taiji-quan/tu",
+        "taiji-quan/yin",
+        "taiji-quan/zhan",
+        "taiji-quan/zhen",
+        "taiji-shengong/dian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.3",
+      "title": "青阳门 (Qingyang Sect)",
+      "multi_master": false,
+      "line": 230,
+      "data_files": [
+        "data/world/signature.ucl"
+      ],
+      "char_ids": [
+        "qingyangzi"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.4",
+      "title": "柳溪派 (Liuxi Sect)",
+      "multi_master": false,
+      "line": 251,
+      "data_files": [
+        "data/world/liuxi.ucl"
+      ],
+      "char_ids": [
+        "wangshifu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.5",
+      "title": "全真教 (Quanzhen Sect)",
+      "multi_master": false,
+      "line": 276,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "quanzhen_liu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_quanzhen"
+      ],
+      "ucl_perform_ids": [
+        "chongyang-shenzhang/lian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.6",
+      "title": "日月神教 (Sun Moon God Sect)",
+      "multi_master": false,
+      "line": 345,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "riyue_sang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_riyue_sang"
+      ],
+      "ucl_perform_ids": [
+        "heixue-shenzhen/luo",
+        "jifeng-cixuefa/cang",
+        "lansha-shou/po"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.7",
+      "title": "商家堡 (Shang Family Fortress)",
+      "multi_master": false,
+      "line": 403,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shang_ming"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "bagua-dao/mang",
+        "bagua-dao/sha",
+        "bagua-dao/tian",
+        "baisheng-quan/kai",
+        "bazhen-zhang/yin",
+        "jinbiao-jue/huan",
+        "shangjia-dao/juan",
+        "wai-bagua/zhen"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.8",
+      "title": "五毒教 (Five Poison Sect / Wudu)",
+      "multi_master": false,
+      "line": 469,
+      "data_files": [
+        "data/world/wudu.ucl"
+      ],
+      "char_ids": [
+        "hehongyao"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudu"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.9",
+      "title": "血刀门 (Xuedao Sect)",
+      "multi_master": false,
+      "line": 519,
+      "data_files": [
+        "data/world/xuedao.ucl"
+      ],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.10",
+      "title": "中原苗家 (Zhongzhou Miao Sect)",
+      "multi_master": false,
+      "line": 607,
+      "data_files": [
+        "data/world/zhongzhou.ucl"
+      ],
+      "char_ids": [
+        "miao"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "baxian-jian/dian",
+        "chongtian-zhang/zhan",
+        "miaojia-jian/gan",
+        "miaojia-jian/qian",
+        "miaojia-jian/zhai",
+        "miaojia-jian/zhu",
+        "miaojia-zhang/dan",
+        "pobei-tui/kai",
+        "suqin-beijian/can",
+        "tianlong-jian/zhui"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.11",
+      "title": "红花会 (Red Flower Society)",
+      "multi_master": false,
+      "line": 664,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "honghua_chen"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_honghua",
+        "lpc_honghua_chen"
+      ],
+      "ucl_perform_ids": [
+        "baihua-cuoquan/hong",
+        "baihua-cuoquan/luan",
+        "baihua-cuoquan/yi",
+        "jiandun-zhusuo/fu",
+        "jiandun-zhusuo/qian",
+        "zhuangzi-wu/hua"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.12",
+      "title": "峨嵋派 (Emei Sect) — 灭绝师太",
+      "multi_master": false,
+      "line": 726,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "emei_miejue"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "gender_first",
+        "lpc_emei"
+      ],
+      "ucl_perform_ids": [
+        "emei-jian/xian",
+        "huifeng-jian/jue",
+        "huifeng-jian/mie",
+        "jieshou-jiushi/jie",
+        "jinding-zhang/bashi",
+        "sixiang-zhang/xing",
+        "tiangang-zhi/ling",
+        "yanxing-dao/huan",
+        "yitian-jian/fumo"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.13",
+      "title": "血刀门 (Xuedao Sect) — 血刀老祖",
+      "multi_master": false,
+      "line": 801,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "xuedao_laozu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_xuedao_exp_first"
+      ],
+      "ucl_perform_ids": [
+        "dashou-yin/yin",
+        "mingwang-jian/ruo",
+        "mingwang-jian/xiang",
+        "xuedao-dafa/chi",
+        "xuedao-dafa/resurrect",
+        "xuedao-dafa/shi",
+        "xuedao-dafa/xue",
+        "xuedao-dafa/ying",
+        "yujiamu-quan/jiang"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.14",
+      "title": "大轮寺/雪山派 (Dali Temple / Xueshan Sect) — 金轮法王",
+      "multi_master": false,
+      "line": 849,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "xueshan_fawang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_xuedao_exp_first"
+      ],
+      "ucl_perform_ids": [
+        "dashou-yin/yin",
+        "longxiang-gong/die",
+        "longxiang-gong/ji",
+        "longxiang-gong/tun",
+        "mingwang-jian/ruo",
+        "mingwang-jian/xiang",
+        "riyue-lun/lian",
+        "riyue-lun/po",
+        "riyue-lun/yuan",
+        "yujiamu-quan/jiang"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.15",
+      "title": "玄冥谷 (Xuanming Valley) — 百损道人",
+      "multi_master": false,
+      "line": 905,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "xuanming_bai"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd",
+        "lpc_xuanming"
+      ],
+      "ucl_perform_ids": [
+        "dulong-shenzhua/bao",
+        "dulong-shenzhua/ju",
+        "xuanming-zhang/lang",
+        "xuanming-zhang/xing"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.16",
+      "title": "天地会（云龙门） (Tiandihui / Yunlongmen) — 陈近南",
+      "multi_master": false,
+      "line": 964,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "yunlong_chen"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [
+        "lpc_yunlong_chen"
+      ],
+      "ucl_perform_ids": [
+        "ningxue-shenzhao/ji"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.17",
+      "title": "镇远镖局（八卦门） (Zhenyuan Dart Agency / Bagua Sect) — 戴永明",
+      "multi_master": false,
+      "line": 1013,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "zhenyuan_daiyongming"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.18",
+      "title": "大理段氏 (Dali Duan Clan) — 巴天石",
+      "multi_master": false,
+      "line": 1068,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_ba"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.19",
+      "title": "衡山派 (Hengshan Sect) — 刘正风",
+      "multi_master": false,
+      "line": 1118,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "henshan_liu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "furong-jian/luan",
+        "luoyan-jian/luo"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.20",
+      "title": "梅庄 (Meizhuang Villa) — 丹青生",
+      "multi_master": false,
+      "line": 1186,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "meizhuang_danqing"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_meizhuang"
+      ],
+      "ucl_perform_ids": [
+        "pomopima-jian/zui"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.21",
+      "title": "嵩山派 (Songshan Sect) — 乐厚",
+      "multi_master": false,
+      "line": 1250,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "songshan_yue"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "jiuqu-jian/wan",
+        "yinyang-zhang/qian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.22",
+      "title": "唐门 (Tangmen Sect) — 唐柔",
+      "multi_master": false,
+      "line": 1307,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "tangmen_tangrou"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.23",
+      "title": "桃花岛 (Taohua Island) — 黄药师",
+      "multi_master": false,
+      "line": 1359,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "taohua_huang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_taohua"
+      ],
+      "ucl_perform_ids": [
+        "jiuyin-shengong/shou",
+        "jiuyin-shengong/zhang",
+        "jiuyin-shengong/zhi",
+        "lanhua-shou/fei",
+        "lanhua-shou/fu",
+        "luoying-shenzhang/zhuan",
+        "tanzhi-shentong/ding",
+        "tanzhi-shentong/po",
+        "tanzhi-shentong/xiao",
+        "tanzhi-shentong/zhuan",
+        "yuxiao-jian/bihai",
+        "yuxiao-jian/qing",
+        "yuxiao-jian/tian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.24",
+      "title": "天龙寺 (Tianlong Temple) — 本参/本观/本相/本因",
+      "multi_master": false,
+      "line": 1469,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "tianlongsi_bencan"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.25",
+      "title": "铁掌帮 (Tiezhang Sect) — 司徒焚",
+      "multi_master": false,
+      "line": 1503,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "tiezhang_fen"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "chuanxin-zhang/zhui",
+        "tiexian-quan/tui",
+        "tiexue-dao/xue"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.26",
+      "title": "神龙教 (Shenlong Sect) — 洪安通",
+      "multi_master": false,
+      "line": 1566,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shenlong_hong"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [
+        "lpc_hong"
+      ],
+      "ucl_perform_ids": [
+        "shedao-qigong/cui",
+        "shedao-qigong/fei",
+        "shedao-qigong/xian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.27",
+      "title": "明教 (Mingjiao Sect) — 黛绮丝",
+      "multi_master": false,
+      "line": 1618,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "mingjiao_daijisi"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd",
+        "lpc_mingjiao"
+      ],
+      "ucl_perform_ids": [
+        "duoming-jinhua/hua",
+        "yinhu-zhang/lao"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.28",
+      "title": "慕容世家 (Murong Sect) — 慕容龙城",
+      "multi_master": false,
+      "line": 1674,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "murong_longcheng"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "longcheng-shendao/fengyu"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.29",
+      "title": "欧阳世家 (Ouyang Sect) — 欧阳锋",
+      "multi_master": false,
+      "line": 1724,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "ouyang_ouyangfeng"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_ouyang"
+      ],
+      "ucl_perform_ids": [
+        "lingshe-zhangfa/qianshe",
+        "lingshe-zhangfa/wanshi",
+        "lingshe-zhangfa/wuji"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.30",
+      "title": "丐帮 (Gaibang Sect) — 洪七公、全冠清",
+      "multi_master": true,
+      "line": 1762,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_hong"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gaibang"
+      ],
+      "ucl_perform_ids": [
+        "dagou-bang/ban",
+        "dagou-bang/chan",
+        "dagou-bang/chuo",
+        "dagou-bang/feng",
+        "dagou-bang/tian",
+        "pomie-jinzhen/du",
+        "xianglong-zhang/fei",
+        "xianglong-zhang/hui",
+        "xianglong-zhang/qu",
+        "xianglong-zhang/zhen",
+        "xiaoyaoyou/xian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.31",
+      "title": "古墓派 (Gumu Sect) — 李莫愁",
+      "multi_master": false,
+      "line": 1829,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gumu_li"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "bingpo-shenzhen/bing",
+        "chilian-shenzhang/lian",
+        "sanwu-shou/kong",
+        "sanwu-shou/wei",
+        "sanwu-shou/zhi",
+        "wudu-shenzhang/huan",
+        "wudu-shenzhang/shi",
+        "yunzhou-fufa/feng"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.32",
+      "title": "凌霄城 (Lingxiao Sect) — 白万剑",
+      "multi_master": false,
+      "line": 1894,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "lingxiao_baiwanjian"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "hanmei-jian/leng",
+        "lingxiao-quan/jue",
+        "piaoxu-zhang/piao",
+        "xueshan-jian/chu",
+        "xueshan-jian/hui",
+        "yunhe-jian/chong"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.33",
+      "title": "少林派 (Shaolin Sect) — 玄慈大师、玄悲大师、渡厄",
+      "multi_master": true,
+      "line": 1933,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shaolin_xuan_ci"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "jingang-zhi/fumo",
+        "jingang-zhi/san",
+        "yintuoluo-zhua/chixue"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.34",
+      "title": "华山派 (Huashan Sect) — 岳不群",
+      "multi_master": false,
+      "line": 2045,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "huashan_yue_buqun"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "fanliangyi-dao/san",
+        "hunyuan-zhang/wuji",
+        "poyu-quan/feng",
+        "poyu-quan/lei",
+        "poyu-quan/po"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.35",
+      "title": "昆仑派 (Kunlun Sect) — 何太冲",
+      "multi_master": false,
+      "line": 2104,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "kunlun_hetaichong"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "kunlun-jian/fanyin",
+        "kunlun-qifa/liu",
+        "xunlei-jian/xun",
+        "zhengliangyi-jian/sui",
+        "zhentian-quan/shi"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.36",
+      "title": "灵鹫宫 (Lingjiu Sect) — 虚竹子、余婆婆",
+      "multi_master": true,
+      "line": 2179,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "lingjiu_xuzhu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "liuyang-zhang/huan",
+        "liuyang-zhang/po",
+        "liuyang-zhang/zhong",
+        "tianyu-qijian/huan",
+        "tianyu-qijian/ju",
+        "tianyu-qijian/shan",
+        "zhemei-shou/hai",
+        "zhemei-shou/zhe"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.37",
+      "title": "逍遥派 (Xiaoyao Sect) — 无崖子、苏星河",
+      "multi_master": true,
+      "line": 2283,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "xiaoyao_wuyazi"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_kunlun",
+        "lpc_wuyazi",
+        "lpc_xiaoyao"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_kunlun",
+        "lpc_wuyazi"
+      ],
+      "ucl_perform_ids": [
+        "lingbo-weibu/ling",
+        "liuyang-zhang/huan",
+        "liuyang-zhang/zhong",
+        "liuyue-jian/liu",
+        "liuyue-jian/sheng",
+        "zhemei-shou/hai",
+        "zhemei-shou/hua",
+        "zhemei-shou/zhe"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.38",
+      "title": "星宿派 (Xingxiu Sect) — 丁春秋",
+      "multi_master": false,
+      "line": 2400,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "xingxiu_ding"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "chanhun-suo/duo",
+        "chousui-zhang/dan",
+        "chousui-zhang/tao"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.39",
+      "title": "绝情谷 (Jueqing Valley) — 裘千尺",
+      "multi_master": false,
+      "line": 2465,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "jueqing_chi"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "chuanxin-zhang/zhui",
+        "feilong-zhang/fei",
+        "tie-zhang/lei",
+        "tie-zhang/ying",
+        "tiexian-quan/jia"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.40",
+      "title": "绝情谷 (Jueqing Valley) — 樊一翁",
+      "multi_master": false,
+      "line": 2516,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "jueqing_fan"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "guhong-zhang/qian",
+        "guxing-jian/lian",
+        "jueqing-jian/liu",
+        "jueqing-zhang/wan",
+        "luoyun-dao/tian",
+        "pokong-quan/kong",
+        "poshui-zhang/tai",
+        "tianjue-dao/suo"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.41",
+      "title": "绝情谷 (Jueqing Valley) — 公孙止",
+      "multi_master": false,
+      "line": 2563,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "jueqing_zhi"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "jueqing-zhang/hun",
+        "poguang-dao/bing",
+        "poguang-dao/yang",
+        "yinyang-ren/heng",
+        "yinyang-ren/hua",
+        "yinyang-ren/huan",
+        "zilei-jian/feng",
+        "zilei-jian/luo"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.42",
+      "title": "关外胡家 (Guanzwai Hu Family) — 胡斐",
+      "multi_master": false,
+      "line": 2616,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "hu_hufei"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [
+        "ask_baodao",
+        "ask_jundao",
+        "clone_lib.ucl:25302"
+      ],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "chuangwang-dao/xiong",
+        "chuncan-zhang/jian",
+        "hua-quan/juan",
+        "hujia-daofa/cang",
+        "hujia-daofa/xian",
+        "hujia-daofa/zhui",
+        "hujia-quan/kuai",
+        "liuhe-dao/shan",
+        "liuhe-zhang/tan",
+        "mantian-xing/shan",
+        "sixiang-bufa/fei"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.43",
+      "title": "关外胡家 (Guanzwai Hu Family) — 胡逸之",
+      "multi_master": false,
+      "line": 2676,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "hu_huyizhi"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [
+        ")\n\n- 百胜刀法：LPC ",
+        "（"
+      ],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "baisheng-daofa/heng"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.44",
+      "title": "少林派 (Shaolin Sect) — 达摩老祖",
+      "multi_master": false,
+      "line": 2718,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shaolin_da_mo"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "damo-jian/qingxin",
+        "damo-jian/shang",
+        "damo-jian/zhe",
+        "jingang-quan/jingang",
+        "longxing-jian/kong",
+        "qujing-gunfa/zhen",
+        "ranmu-daofa/huo",
+        "weituo-chu/jishi",
+        "yijinjing/tong"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "damo-jian/luan",
+        "damo-jian/qingxin",
+        "damo-jian/shang",
+        "damo-jian/zhe",
+        "jingang-quan/jingang",
+        "longxing-jian/kong",
+        "qujing-gunfa/zhen",
+        "ranmu-daofa/huo",
+        "weituo-chu/jishi",
+        "yijinjing/tong"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.45",
+      "title": "少林派 (Shaolin Sect) — 渡元禅师、渡劫、渡难",
+      "multi_master": true,
+      "line": 2825,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shaolin_du_yuan"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.46",
+      "title": "少林派 (Shaolin Sect) — 玄寂大师、玄苦大师、玄难大师、玄痛大师",
+      "multi_master": true,
+      "line": 2969,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shaolin_xuan_ji"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.47",
+      "title": "少林派 (Shaolin Sect) — 慧合尊者、慧洁尊者、慧空尊者、慧名尊者、慧如尊者、慧色尊者、慧修尊者、慧虚尊者、慧真尊者",
+      "multi_master": true,
+      "line": 3102,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shaolin_hui_he"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.48",
+      "title": "少林派 (Shaolin Sect) — 澄辈十八弟子 (澄观、澄和、澄寂、澄坚、澄净、澄灵、澄灭、澄明、澄尚、澄识、澄思、澄心、澄信、澄行、澄意、澄欲、澄知、澄志)",
+      "multi_master": true,
+      "line": 3279,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shaolin_cheng_guan"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.49",
+      "title": "少林派 (Shaolin Sect) — 道尘禅师、道成禅师、道果禅师、道觉禅师、道品禅师、道相禅师、道象禅师、道正禅师",
+      "multi_master": true,
+      "line": 3604,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shaolin_dao_chen"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.50",
+      "title": "少林派 (Shaolin Sect) — 无名老僧",
+      "multi_master": false,
+      "line": 3764,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "shaolin_wuming"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "jiasha-fumogong/zhe",
+        "ruying-suixingtui/ruying"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "jiasha-fumogong/zhe",
+        "rulai-zhang/zong",
+        "ruying-suixingtui/ruying"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.51",
+      "title": "全真教 (Quanzhen Sect) — 王重阳",
+      "multi_master": false,
+      "line": 3849,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "quanzhen_wang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "quanzhen-jian/hua",
+        "xiantian-gong/dang",
+        "xiantian-gong/fen",
+        "xiantian-gong/hun",
+        "xiantian-gong/hup"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_quanzhen"
+      ],
+      "ucl_perform_ids": [
+        "quanzhen-jian/hua",
+        "xiantian-gong/dang",
+        "xiantian-gong/fen",
+        "xiantian-gong/hun",
+        "xiantian-gong/hup"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.52",
+      "title": "全真教 (Quanzhen Sect) — 周伯通",
+      "multi_master": false,
+      "line": 3921,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "quanzhen_zhou"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "kongming-quan/kong",
+        "kongming-quan/ruo"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_quanzhen"
+      ],
+      "ucl_perform_ids": [
+        "kongming-quan/kong",
+        "kongming-quan/ruo"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.53",
+      "title": "全真教 (Quanzhen Sect) — 全真七子之 gen=2 六位弟子 (郝大通、马钰、丘处机、孙不二、谭处端、王处一)",
+      "multi_master": true,
+      "line": 3996,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "quanzhen_hao"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "tiangang-chenfa/bai"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_quanzhen"
+      ],
+      "ucl_perform_ids": [
+        "qixing-shou/po"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.54",
+      "title": "全真教 (Quanzhen Sect) — 全真七子之 gen=3 三位弟子 (李志常、祁志诚、尹志平)",
+      "multi_master": true,
+      "line": 4183,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "quanzhen_li"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_quanzhen"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.55",
+      "title": "全真教 (Quanzhen Sect) — 全真七子之 gen=4 两位弟子 (姬清虚、皮清玄)",
+      "multi_master": true,
+      "line": 4275,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "quanzhen_ji"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.56",
+      "title": "峨嵋派 (Emei Sect) — 风陵师太",
+      "multi_master": false,
+      "line": 4339,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "emei_fengling"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "piaoxue-zhang/yun",
+        "piaoxue-zhang/zhao"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "gender_first",
+        "lpc_emei"
+      ],
+      "ucl_perform_ids": [
+        "piaoxue-zhang/yun",
+        "piaoxue-zhang/zhao"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.57",
+      "title": "峨嵋派 (Emei Sect) — 郭襄",
+      "multi_master": false,
+      "line": 4402,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "emei_guoxiang"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.58",
+      "title": "峨嵋派 (Emei Sect) — 峨嵋第四代十位师太 (静和、静慧、静迦、静空、静闲、静心、静虚、静玄、静照、静真)",
+      "multi_master": true,
+      "line": 4459,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "emei_he"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "gender_first"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.59",
+      "title": "峨嵋派 (Emei Sect) — 周芷若",
+      "multi_master": false,
+      "line": 4747,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "emei_zhou"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "gender_first"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.60",
+      "title": "日月神教 (Sun Moon God Sect) — 东方不败",
+      "multi_master": false,
+      "line": 4818,
+      "data_files": [
+        "data/world/heimuya.ucl"
+      ],
+      "char_ids": [
+        "dongfang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "kuihua-mogong/qiong",
+        "kuihua-mogong/sheng",
+        "kuihua-mogong/tian",
+        "kuihua-mogong/ws",
+        "pixie-jian/po"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "kuihua-mogong/qiong",
+        "kuihua-mogong/sheng",
+        "kuihua-mogong/tian",
+        "kuihua-mogong/ws",
+        "pixie-jian/po"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.61",
+      "title": "日月神教 (Sun Moon God Sect) — 任我行",
+      "multi_master": false,
+      "line": 4874,
+      "data_files": [
+        "data/world/heimuya.ucl"
+      ],
+      "char_ids": [
+        "ren"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "guzhuo-zhang/yu",
+        "guzhuo-zhang/zhen",
+        "guzhuo-zhang/zhuo",
+        "yuanshi-jian/gui",
+        "yuanshi-jian/xuan"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_ren"
+      ],
+      "ucl_perform_ids": [
+        "guzhuo-zhang/yu",
+        "guzhuo-zhang/zhen",
+        "guzhuo-zhang/zhuo",
+        "yuanshi-jian/gui",
+        "yuanshi-jian/xuan"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.62",
+      "title": "日月神教 (Sun Moon God Sect) — 任盈盈",
+      "multi_master": false,
+      "line": 4956,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "riyue_ying"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.63",
+      "title": "日月神教 (Sun Moon God Sect) — 向问天",
+      "multi_master": false,
+      "line": 5008,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "riyue_xiang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "panlong-suo/chan",
+        "panlong-suo/sha"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.64",
+      "title": "日月神教 (Sun Moon God Sect) — 三位长老/旗主 (贾布、秦伟邦、上官云)",
+      "multi_master": true,
+      "line": 5070,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "riyue_jia"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "canghong-bifa/jing"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.65",
+      "title": "日月神教 (Sun Moon God Sect) — 六位前辈/长老 (范松、张乘风、张乘云、赵鹤、童百熊、王诚)",
+      "multi_master": true,
+      "line": 5168,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "riyue_fan"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_kunlun",
+        "lpc_riyue_no_recruit"
+      ],
+      "ucl_perform_ids": [
+        "pangu-qishi/kai"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.66",
+      "title": "丐帮 (Gaibang) — 阿大",
+      "multi_master": false,
+      "line": 5325,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_ada"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "guanri-jian/fen",
+        "guanri-jian/guan",
+        "pichen-jian/ao"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "guanri-jian/fen",
+        "guanri-jian/guan",
+        "pichen-jian/ao"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.67",
+      "title": "丐帮 (Gaibang) — 白世镜",
+      "multi_master": false,
+      "line": 5382,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_bai"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "chansi-shou/qin"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gaibang"
+      ],
+      "ucl_perform_ids": [
+        "chansi-shou/qin"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.68",
+      "title": "丐帮 (Gaibang) — 简长老",
+      "multi_master": false,
+      "line": 5435,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_jian"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.69",
+      "title": "丐帮 (Gaibang) — 黎生",
+      "multi_master": false,
+      "line": 5485,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_li"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "jueming-tui/jue",
+        "tongchui-zhang/kai"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gaibang"
+      ],
+      "ucl_perform_ids": [
+        "jueming-tui/jue",
+        "tongchui-zhang/kai"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.70",
+      "title": "丐帮 (Gaibang) — 梁长老",
+      "multi_master": false,
+      "line": 5541,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_liang"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.71",
+      "title": "丐帮 (Gaibang) — 鲁有脚",
+      "multi_master": false,
+      "line": 5591,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_lu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gaibang"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.72",
+      "title": "丐帮 (Gaibang) — 马大元",
+      "multi_master": false,
+      "line": 5650,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_ma"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "suohou-gong/suo"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gaibang"
+      ],
+      "ucl_perform_ids": [
+        "suohou-gong/suo"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.73",
+      "title": "丐帮 (Gaibang) — 彭有敬",
+      "multi_master": false,
+      "line": 5707,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_peng"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "fengmo-zhang/luan"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gaibang"
+      ],
+      "ucl_perform_ids": [
+        "fengmo-zhang/luan"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.74",
+      "title": "丐帮 (Gaibang) — 吴长风",
+      "multi_master": false,
+      "line": 5761,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_wu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "liuhe-dao/shan",
+        "liuhe-zhang/tan"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gaibang"
+      ],
+      "ucl_perform_ids": [
+        "liuhe-dao/shan",
+        "liuhe-zhang/tan"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.75",
+      "title": "丐帮 (Gaibang) — 奚长老",
+      "multi_master": false,
+      "line": 5818,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "gaibang_xi"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "fumo-zhang/lun"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gaibang"
+      ],
+      "ucl_perform_ids": [
+        "fumo-zhang/lun"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.76",
+      "title": "段氏皇族 (Dali Royal Family) — 褚万里",
+      "multi_master": false,
+      "line": 5873,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_chu"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan_no_recruit"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.77",
+      "title": "段氏皇族 (Dali Royal Family) — 刀白凤",
+      "multi_master": false,
+      "line": 5919,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_daobf"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan_no_recruit",
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "feifeng-bian/xi"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.78",
+      "title": "段氏皇族 (Dali Royal Family) — 段正淳",
+      "multi_master": false,
+      "line": 5973,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_duanzc"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan",
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "duanjia-jian/jing",
+        "jinyu-quan/man",
+        "qiantian-zhi/zhi",
+        "wuluo-zhang/bian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.79",
+      "title": "段氏皇族 (Dali Royal Family) — 段正明",
+      "multi_master": false,
+      "line": 6027,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_duanzm"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan",
+        "lpc_kunlun",
+        "lpc_xuanming"
+      ],
+      "ucl_perform_ids": [
+        "duanjia-jian/lian",
+        "yiyang-zhi/dian",
+        "yiyang-zhi/heal",
+        "yiyang-zhi/qian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.80",
+      "title": "段氏皇族 (Dali Royal Family) — 范骅",
+      "multi_master": false,
+      "line": 6085,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_fan"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan_no_recruit"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.81",
+      "title": "段氏皇族 (Dali Royal Family) — 傅思归",
+      "multi_master": false,
+      "line": 6131,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_fu"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan_no_recruit"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.82",
+      "title": "段氏皇族 (Dali Royal Family) — 高升泰",
+      "multi_master": false,
+      "line": 6177,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_gao"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan_no_recruit"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.83",
+      "title": "段氏皇族 (Dali Royal Family) — 古笃诚",
+      "multi_master": false,
+      "line": 6223,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_gu"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan_no_recruit",
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "pangen-cuojiefu/cuo"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.84",
+      "title": "段氏皇族 (Dali Royal Family) — 华赫艮",
+      "multi_master": false,
+      "line": 6271,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_hua"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan_no_recruit",
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "yuezhao-gong/shi"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.85",
+      "title": "段氏皇族 (Dali Royal Family) — 一灯大师",
+      "multi_master": false,
+      "line": 6319,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_yideng"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [
+        "lpc_duan",
+        "lpc_duan_yideng"
+      ],
+      "ucl_perform_ids": [
+        "xiantian-gong/jian",
+        "yiyang-zhi/die"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.86",
+      "title": "段氏皇族 (Dali Royal Family) — 朱丹臣",
+      "multi_master": false,
+      "line": 6376,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [
+        "duan_zhu"
+      ],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_duan_no_recruit",
+        "lpc_kunlun"
+      ],
+      "ucl_perform_ids": [
+        "qingliang-daxuefa/ding"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.87",
+      "title": "红花会 (Honghua Society) — 常赫志 (Chang Hezhi)",
+      "multi_master": false,
+      "line": 6424,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.88",
+      "title": "红花会 (Honghua Society) — 常伯志 (Chang Bozhi)",
+      "multi_master": false,
+      "line": 6470,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.89",
+      "title": "红花会 (Honghua Society) — 蒋四根 (Jiang Sigen)",
+      "multi_master": false,
+      "line": 6516,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.90",
+      "title": "红花会 (Honghua Society) — 骆冰 (Luo Bing)",
+      "multi_master": false,
+      "line": 6561,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.91",
+      "title": "红花会 (Honghua Society) — 石双英 (Shi Shuangying)",
+      "multi_master": false,
+      "line": 6606,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.92",
+      "title": "红花会 (Honghua Society) — 文泰来 (Wen Tailai)",
+      "multi_master": false,
+      "line": 6651,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.93",
+      "title": "红花会 (Honghua Society) — 无尘道长 (Wu Chen Daozhang)",
+      "multi_master": false,
+      "line": 6697,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.94",
+      "title": "红花会 (Honghua Society) — 杨成协 (Yang Chengxie)",
+      "multi_master": false,
+      "line": 6746,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.95",
+      "title": "红花会 (Honghua Society) — 余鱼同 (Yu Yutong)",
+      "multi_master": false,
+      "line": 6791,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.96",
+      "title": "红花会 (Honghua Society) — 赵半山 (Zhao Banshan)",
+      "multi_master": false,
+      "line": 6838,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.97",
+      "title": "大轮寺 (Xueshan / Great Wheel Temple) — 达尔巴 (Da Erba)",
+      "multi_master": false,
+      "line": 6888,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.98",
+      "title": "大轮寺 (Xueshan / Great Wheel Temple) — 霍都 (Huo Du)",
+      "multi_master": false,
+      "line": 6957,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.99",
+      "title": "大轮寺 (Xueshan / Great Wheel Temple) — 嘉木活佛 (Jia Mu Huofo)",
+      "multi_master": false,
+      "line": 7028,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.100",
+      "title": "大轮寺 (Xueshan / Great Wheel Temple) — 拉章活佛 (La Zhang Huofo)",
+      "multi_master": false,
+      "line": 7079,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.101",
+      "title": "大轮寺 (Xueshan / Great Wheel Temple) — 萨木活佛 (Sa Mu Huofo)",
+      "multi_master": false,
+      "line": 7130,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": true,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.102",
+      "title": "明教 (Mingjiao) — 冷谦 (Leng Qian)",
+      "multi_master": false,
+      "line": 7181,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.103",
+      "title": "明教 (Mingjiao) — 韦一笑 (Wei Yixiao)",
+      "multi_master": false,
+      "line": 7239,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.104",
+      "title": "明教 (Mingjiao) — 谢逊 (Xie Xun)",
+      "multi_master": false,
+      "line": 7302,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.105",
+      "title": "明教 (Mingjiao) — 杨逍 (Yang Xiao)",
+      "multi_master": false,
+      "line": 7364,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.106",
+      "title": "明教 (Mingjiao) — 殷天正 (Yin Tianzheng)",
+      "multi_master": false,
+      "line": 7432,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.107",
+      "title": "明教 (Mingjiao) — 张无忌 (Zhang Wuji)",
+      "multi_master": false,
+      "line": 7495,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.108",
+      "title": "神龙教 (Shenlong Sect) — 陆高轩 (Lu Gaoxuan)",
+      "multi_master": false,
+      "line": 7574,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [
+        "\n\n  1. "
+      ],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.109",
+      "title": "神龙教 (Shenlong Sect) — 瘦头陀 (Shou Toutuo)",
+      "multi_master": false,
+      "line": 7630,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.110",
+      "title": "神龙教 (Shenlong Sect) — 苏荃 (Su Quan)",
+      "multi_master": false,
+      "line": 7688,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.111",
+      "title": "神龙教 (Shenlong Sect) — 殷锦 (Yin Jin)",
+      "multi_master": false,
+      "line": 7752,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.112",
+      "title": "神龙教 (Shenlong Sect) — 张淡月 (Zhang Danyue)",
+      "multi_master": false,
+      "line": 7814,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.113",
+      "title": "华山派 (Huashan Sect) — 矮老者 (Ai Lao Zhe)",
+      "multi_master": false,
+      "line": 7860,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.114",
+      "title": "华山派 (Huashan Sect) — 成不忧 (Cheng Buyou)",
+      "multi_master": false,
+      "line": 7912,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.115",
+      "title": "华山派 (Huashan Sect) — 封不平 (Feng Buping)",
+      "multi_master": false,
+      "line": 7974,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.116",
+      "title": "华山派 (Huashan Sect) — 高老者 (Gao Lao Zhe)",
+      "multi_master": false,
+      "line": 8036,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.117",
+      "title": "华山派 (Huashan Sect) — 劳德诺 (Lao Denuo)",
+      "multi_master": false,
+      "line": 8088,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.118",
+      "title": "华山派 (Huashan Sect) — 令狐冲 (Linghu Chong)",
+      "multi_master": false,
+      "line": 8153,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.119",
+      "title": "华山派 (Huashan Sect) — 岳夫人 (Yue Furen)",
+      "multi_master": false,
+      "line": 8229,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.120",
+      "title": "逍遥派 (Xiaoyao Sect) — 范百龄 (Fan Baileng)",
+      "multi_master": false,
+      "line": 8304,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.121",
+      "title": "逍遥派 (Xiaoyao Sect) — 冯阿三 (Feng Asan)",
+      "multi_master": false,
+      "line": 8370,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.122",
+      "title": "逍遥派 (Xiaoyao Sect) — 苟读 (Gou Du)",
+      "multi_master": false,
+      "line": 8436,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.123",
+      "title": "逍遥派 (Xiaoyao Sect) — 康广陵 (Kang Guangling)",
+      "multi_master": false,
+      "line": 8499,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.124",
+      "title": "逍遥派 (Xiaoyao Sect) — 石清露 (Shi Qinglu)",
+      "multi_master": false,
+      "line": 8567,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.125",
+      "title": "逍遥派 (Xiaoyao Sect) — 吴领军 (Wu Lingjun)",
+      "multi_master": false,
+      "line": 8630,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.126",
+      "title": "逍遥派 (Xiaoyao Sect) — 薛慕华 (Xue Muhua)",
+      "multi_master": false,
+      "line": 8696,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.127",
+      "title": "梅庄 (Meizhuang) — 丁坚 (Ding Jian)",
+      "multi_master": false,
+      "line": 8764,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_meizhuang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.128",
+      "title": "梅庄 (Meizhuang) — 黑白子 (Hei Baizi)",
+      "multi_master": false,
+      "line": 8821,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_meizhuang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.129",
+      "title": "梅庄 (Meizhuang) — 黄钟公 (Huang Zhonggong)",
+      "multi_master": false,
+      "line": 8895,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_meizhuang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.130",
+      "title": "梅庄 (Meizhuang) — 秃笔翁 (Tu Bi Weng)",
+      "multi_master": false,
+      "line": 8977,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_meizhuang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.131",
+      "title": "衡山 (Hengshan) — 鲁连荣 (Lu Lianrong)",
+      "multi_master": false,
+      "line": 9042,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.132",
+      "title": "衡山 (Hengshan) — 米为义 (Mi Weiyi)",
+      "multi_master": false,
+      "line": 9110,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.133",
+      "title": "衡山 (Hengshan) — 莫大 (Mo Da)",
+      "multi_master": false,
+      "line": 9172,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.134",
+      "title": "衡山 (Hengshan) — 向大年 (Xiang Danian)",
+      "multi_master": false,
+      "line": 9255,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.135",
+      "title": "铁掌帮 (Tiezhang) — 裘千仞 (Qiu Qianren)",
+      "multi_master": false,
+      "line": 9319,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.136",
+      "title": "铁掌帮 (Tiezhang) — 裘千丈 (Qiu Qianzhang)",
+      "multi_master": false,
+      "line": 9398,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.137",
+      "title": "玄冥谷 (Xuanming) — 鹤笔翁 (He Biweng)",
+      "multi_master": false,
+      "line": 9464,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.138",
+      "title": "玄冥谷 (Xuanming) — 鹿杖客 (Luzhang Ke)",
+      "multi_master": false,
+      "line": 9539,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_xuanming"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.139",
+      "title": "云龙门 (Yunlong) — 马超兴 (Ma Chaoxing)",
+      "multi_master": false,
+      "line": 9612,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.140",
+      "title": "云龙门 (Yunlong) — 玄贞道长 (Xuanzhen Daochang)",
+      "multi_master": false,
+      "line": 9676,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.141",
+      "title": "八卦门 (Baguamen) — 王剑杰 (Wang Jianjie)",
+      "multi_master": false,
+      "line": 9744,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.142",
+      "title": "八卦门 (Baguamen) — 王剑英 (Wang Jianying)",
+      "multi_master": false,
+      "line": 9819,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.143",
+      "title": "八卦门 (Baguamen) — 王维扬 (Wang Weiyang)",
+      "multi_master": false,
+      "line": 9893,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.144",
+      "title": "桃花岛 (Taohua Island) — 黄蓉 (Huang Rong)",
+      "multi_master": false,
+      "line": 9980,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.145",
+      "title": "灵鹫宫 (Lingjiu Sect) — 程青霜 (Cheng Qingshuang)",
+      "multi_master": false,
+      "line": 10069,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.146",
+      "title": "灵鹫宫 (Lingjiu Sect) — 符敏仪 (Fu Minyi)",
+      "multi_master": false,
+      "line": 10126,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.147",
+      "title": "灵鹫宫 (Lingjiu Sect) — 石嫂 (Shi Sao)",
+      "multi_master": false,
+      "line": 10183,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.148",
+      "title": "金钱帮 (Jinqian Bang) — 上官银票 (Shangguan Yinpiao)",
+      "multi_master": false,
+      "line": 10240,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.149",
+      "title": "黄河帮 (Huanghe Bang) — 黄伯流 (Huang Boliu)",
+      "multi_master": false,
+      "line": 10275,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.150",
+      "title": "慕容世家 (Murong Sect) — 慕容博 (Murong Bo)",
+      "multi_master": false,
+      "line": 10325,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "canhe-zhi/canhe",
+        "canhe-zhi/jin",
+        "canhe-zhi/you",
+        "canhe-zhi/zhi",
+        "douzhuan-xingyi/yi"
+      ],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.151",
+      "title": "慕容世家 (Murong Sect) — 慕容复 (Murong Fu)",
+      "multi_master": false,
+      "line": 10424,
+      "data_files": [
+        "data/world/clone_lib.ucl"
+      ],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "longcheng-shendao/feng",
+        "murong-jian/xing",
+        "qixing-quan/zhai"
+      ],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.152",
+      "title": "密宗 (Mizong Sect) — 鸠摩智 (Jiumozhi)",
+      "multi_master": false,
+      "line": 10476,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.153",
+      "title": "华山剑宗 (Huashan Jianzong) — 丛不弃 (Cong Buqi)",
+      "multi_master": false,
+      "line": 10534,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.154",
+      "title": "华山剑宗 (Huashan Jianzong) — 风清扬 (Feng Qingyang)",
+      "multi_master": false,
+      "line": 10594,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.155",
+      "title": "商家堡 (Shangjiabao) — 商老太 (Shang Laotai)",
+      "multi_master": false,
+      "line": 10669,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [
+        "bagua-quan/gua",
+        "bagua-zhang/ding"
+      ],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.156",
+      "title": "欧阳世家 (Ouyang Sect) — 欧阳克 (Ouyang Ke)",
+      "multi_master": false,
+      "line": 10754,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_ouyang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.157",
+      "title": "昆仑派 (Kunlun Sect) — 班淑娴 (Ban Shuxian)",
+      "multi_master": false,
+      "line": 10834,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.158",
+      "title": "昆仑派 (Kunlun Sect) — 何足道 (He Zudao)",
+      "multi_master": false,
+      "line": 10923,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.159",
+      "title": "昆仑派 (Kunlun Sect) — 卫四娘 (Wei Siniang)",
+      "multi_master": false,
+      "line": 11022,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.160",
+      "title": "昆仑派 (Kunlun Sect) — 西华子 (Xi Huazi)",
+      "multi_master": false,
+      "line": 11098,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.161",
+      "title": "凌霄城 (Lingxiao City) — 白自在 (Bai Zizai)",
+      "multi_master": false,
+      "line": 11174,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.162",
+      "title": "凌霄城 (Lingxiao City) — 耿万钟 (Geng Wanzhong)",
+      "multi_master": false,
+      "line": 11251,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.163",
+      "title": "凌霄城 (Lingxiao City) — 花万紫 (Hua Wanzi)",
+      "multi_master": false,
+      "line": 11315,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.164",
+      "title": "凌霄城 (Lingxiao City) — 呼延万善 (Huyan Wanshan)",
+      "multi_master": false,
+      "line": 11379,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.165",
+      "title": "凌霄城 (Lingxiao City) — 柯万钧 (Ke Wanjun)",
+      "multi_master": false,
+      "line": 11443,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.166",
+      "title": "凌霄城 (Lingxiao City) — 陆万通 (Lu Wantong)",
+      "multi_master": false,
+      "line": 11507,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.167",
+      "title": "凌霄城 (Lingxiao City) — 史婆婆 (Shi Popo)",
+      "multi_master": false,
+      "line": 11571,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_kunlun"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.168",
+      "title": "凌霄城 (Lingxiao City) — 王万仞 (Wang Wanren)",
+      "multi_master": false,
+      "line": 11645,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.169",
+      "title": "凌霄城 (Lingxiao City) — 闻万夫 (Wen Wanfu)",
+      "multi_master": false,
+      "line": 11709,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.170",
+      "title": "凌霄城 (Lingxiao City) — 张万风 (Zhang Wanfeng)",
+      "multi_master": false,
+      "line": 11773,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.171",
+      "title": "五毒教 (Wudu Sect) — 岑其斯 (Cen Qisi)",
+      "multi_master": false,
+      "line": 11837,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudu"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.172",
+      "title": "五毒教 (Wudu Sect) — 游方道人 (Youfang Daoren)",
+      "multi_master": false,
+      "line": 11890,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudu"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.173",
+      "title": "五毒教 (Wudu Sect) — 何铁手 (He Tieshou)",
+      "multi_master": false,
+      "line": 11944,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudu"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.174",
+      "title": "五毒教 (Wudu Sect) — 沙千里 (Sha Qianli)",
+      "multi_master": false,
+      "line": 12012,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudu"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.175",
+      "title": "五毒教 (Wudu Sect) — 潘秀达 (Pan Xiuda)",
+      "multi_master": false,
+      "line": 12063,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudu"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.176",
+      "title": "五毒教 (Wudu Sect) — 齐云敖 (Qi Yun'ao)",
+      "multi_master": false,
+      "line": 12116,
+      "data_files": [],
+      "char_ids": [],
+      "needs_deny": false,
+      "unimplemented_claims": [
+        " → 纯文本回答（UCL "
+      ],
+      "guide_gate_orders": [
+        "lpc_wudu"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 0,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.177",
+      "title": "大理段家 (Dali Royal Family) — 枯荣大师 (Kurong Dashi)",
+      "multi_master": false,
+      "line": 12181,
+      "data_files": [
+        "data/world/tianlongsi.ucl"
+      ],
+      "char_ids": [
+        "tianlongsi_kurong"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.178",
+      "title": "武当派 (Wudang Sect) — 陆菲青 (Lu Feiqing)",
+      "multi_master": false,
+      "line": 12247,
+      "data_files": [
+        "data/world/kaifeng.ucl"
+      ],
+      "char_ids": [
+        "honghua_lu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_honghua"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": true,
+      "ucl_gate_orders": [
+        "lpc_honghua"
+      ],
+      "ucl_perform_ids": [
+        "furong-jinzhen/xian",
+        "rouyun-jian/tao",
+        "xuangong-quan/xuan"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.179",
+      "title": "武当派 (Wudang Sect) — 谷虚道长 (Guxu Daozhang)",
+      "multi_master": false,
+      "line": 12320,
+      "data_files": [
+        "data/world/wudang.ucl"
+      ],
+      "char_ids": [
+        "wudang_guxu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [
+        " → 纯文本回答（UCL "
+      ],
+      "guide_gate_orders": [
+        "lpc_wudang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudang"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.180",
+      "title": "武当派 (Wudang Sect) — 莫声谷 (Mo Shenggu)",
+      "multi_master": false,
+      "line": 12369,
+      "data_files": [
+        "data/world/wudang.ucl"
+      ],
+      "char_ids": [
+        "wudang_mo"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudang"
+      ],
+      "ucl_perform_ids": [
+        "wudang-jian/sheng",
+        "zhenshan-zhang/da"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.181",
+      "title": "武当派 (Wudang Sect) — 张翠山 (Zhang Cuishan)",
+      "multi_master": true,
+      "line": 12452,
+      "data_files": [
+        "data/world/wudang.ucl",
+        "data/world/tulong.ucl"
+      ],
+      "char_ids": [
+        "wudang_shan",
+        "zhang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 2,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudang"
+      ],
+      "ucl_perform_ids": [
+        "yitian-zhang/zheng"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.182",
+      "title": "武当派 (Wudang Sect) — 宋远桥 (Song Yuanqiao)",
+      "multi_master": false,
+      "line": 12510,
+      "data_files": [
+        "data/world/wudang.ucl"
+      ],
+      "char_ids": [
+        "wudang_song"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudang"
+      ],
+      "ucl_perform_ids": [
+        "shenmen-jian/ci"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.183",
+      "title": "武当派 (Wudang Sect) — 张松溪 (Zhang Songxi)",
+      "multi_master": false,
+      "line": 12595,
+      "data_files": [
+        "data/world/wudang.ucl"
+      ],
+      "char_ids": [
+        "wudang_xi"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudang"
+      ],
+      "ucl_perform_ids": [
+        "xuanxu-dao/huan"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.184",
+      "title": "武当派 (Wudang Sect) — 俞岱岩 (Yu Daiyan)",
+      "multi_master": false,
+      "line": 12654,
+      "data_files": [
+        "data/world/wudang.ucl"
+      ],
+      "char_ids": [
+        "wudang_yan"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudang"
+      ],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.185",
+      "title": "武当派 (Wudang Sect) — 殷梨亭 (Yin Liting)",
+      "multi_master": false,
+      "line": 12733,
+      "data_files": [
+        "data/world/wudang.ucl"
+      ],
+      "char_ids": [
+        "wudang_yin"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_wudang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_wudang"
+      ],
+      "ucl_perform_ids": [
+        "raozhi-roujian/chuankong"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.186",
+      "title": "嵩山派 (Songshan Sect) — 左冷禅 (Zuo Lengchan)",
+      "multi_master": false,
+      "line": 12791,
+      "data_files": [
+        "data/world/songshan.ucl"
+      ],
+      "char_ids": [
+        "zuo"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "hanbing-zhang/han",
+        "hanbing-zhang/hen",
+        "hanbing-zhenqi/freezing",
+        "poyang-jian/long",
+        "poyang-jian/xian"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.187",
+      "title": "嵩山派 (Songshan Sect) — 狄修 (Di Xiu)",
+      "multi_master": false,
+      "line": 12867,
+      "data_files": [
+        "data/world/songshan.ucl"
+      ],
+      "char_ids": [
+        "di"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "songshan-jian/meng",
+        "songshan-quan/chui",
+        "songshan-zhang/po"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.188",
+      "title": "嵩山派 (Songshan Sect) — 费彬 (Fei Bin)",
+      "multi_master": false,
+      "line": 12932,
+      "data_files": [
+        "data/world/songshan.ucl"
+      ],
+      "char_ids": [
+        "fei"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "chuanyue-jian/hao",
+        "lingyun-jian/xiao",
+        "songyang-zhang/ying"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.189",
+      "title": "古墓派 (Gumu Sect) — 林朝英 (Lin Chaoying)",
+      "multi_master": false,
+      "line": 13002,
+      "data_files": [
+        "data/world/gumu.ucl"
+      ],
+      "char_ids": [
+        "gumu_lin"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "suxin-jian/lian",
+        "yinsuo-jinling/feng",
+        "yinsuo-jinling/kai"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.190",
+      "title": "古墓派 (Gumu Sect) — 杨过 (Yang Guo)",
+      "multi_master": false,
+      "line": 13070,
+      "data_files": [
+        "data/world/gumu.ucl"
+      ],
+      "char_ids": [
+        "gumu_yang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "lpc_gumu_yang"
+      ],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_gumu_yang",
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "sad-strike/tuo",
+        "sad-strike/xiao",
+        "xuantie-jian/dong",
+        "xuantie-jian/juan"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.191",
+      "title": "星宿派 (Xingxiu Sect) — 摘星子 (Zhai Xingzi)",
+      "multi_master": false,
+      "line": 13149,
+      "data_files": [
+        "data/world/xiyu.ucl"
+      ],
+      "char_ids": [
+        "xingxiu_zhaixing"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": true,
+      "has_deny_all": false,
+      "ucl_gate_orders": [
+        "lpc_masterd"
+      ],
+      "ucl_perform_ids": [
+        "chanhun-suo/suo",
+        "chousui-zhang/shi",
+        "feixing-shu/hua",
+        "sanyin-wugongzhao/zhua",
+        "tianshan-zhang/fugu",
+        "tianshan-zhang/xue"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.192",
+      "title": "无门派 (Ultra · 剑法大宗师) — 独孤求败 (Dugu Qiubai)",
+      "multi_master": false,
+      "line": 13232,
+      "data_files": [
+        "data/world/huashan.ucl"
+      ],
+      "char_ids": [
+        "ultra_dugu"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.193",
+      "title": "无门派 (Ultra · 轻功大宗师) — 葵花太监 (Kuihua Taijian)",
+      "multi_master": false,
+      "line": 13289,
+      "data_files": [
+        "data/world/beijing.ucl"
+      ],
+      "char_ids": [
+        "ultra_kuihua"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.194",
+      "title": "无门派 (Ultra · 内家大宗师) — 霍山 (Huo Shan)",
+      "multi_master": false,
+      "line": 13333,
+      "data_files": [
+        "data/world/mingjiao.ucl"
+      ],
+      "char_ids": [
+        "ultra_huoshan"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [],
+      "guide_perform_ids": [],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    },
+    {
+      "section": "2.195",
+      "title": "无门派 (Ultra · 拳脚大宗师) — 黄裳 (Huang Shang)",
+      "multi_master": false,
+      "line": 13377,
+      "data_files": [
+        "data/world/dali.ucl"
+      ],
+      "char_ids": [
+        "ultra_huang"
+      ],
+      "needs_deny": false,
+      "unimplemented_claims": [],
+      "guide_gate_orders": [
+        "gender_first",
+        "lpc_honghua_chen",
+        "lpc_riyue_sang",
+        "lpc_wudang",
+        "lpc_xuedao_exp_first"
+      ],
+      "guide_perform_ids": [
+        "jiuyin-shengong/xin"
+      ],
+      "ucl_blocks": 1,
+      "has_apprentice": false,
+      "has_deny_all": false,
+      "ucl_gate_orders": [],
+      "ucl_perform_ids": [
+        "jiuyin-shengong/xin"
+      ],
+      "ucl_unimplemented_keys": [],
+      "issues": []
+    }
+  ]
+}

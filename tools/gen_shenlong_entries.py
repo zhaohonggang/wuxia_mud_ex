@@ -13,6 +13,7 @@ Narrative blocks (attempt_apprentice) are hand-written from LPC reads：5 位均
 
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 shenlong = {e["file"]: e for e in RAW if e["family"] == "神龙教" and e["file"].startswith("shenlong/")}
@@ -215,5 +216,5 @@ for fname in FILE_ORDER:
     lines.append("---")
     lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

@@ -12,6 +12,7 @@ set("no_teach/...") calls exist — so no NO_TEACH_OVERRIDE is needed (unlike ga
 
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 dali = {e["file"]: e for e in RAW if e["family"] == "段氏皇族"}
@@ -486,5 +487,5 @@ for line in inquiry_lines(e):
 lines.append("---")
 lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

@@ -2,12 +2,9 @@ defmodule Kantele.Combat.Skills.HuzhuaShou do
   @moduledoc """
   武学实装「huzhua-shou」（源 huzhua-shou.c，由 translate_skill.exs 生成）
 
-  已自动化：静态招式 8 式、valid_enable、practice_cost。
-  TODO(migrate): 人工迁移中...：
-  - 动态招式 0 式（值含 this_player/query_skill/random，
-    需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
-  - 源码钩子/条件：perform_action_file, practice_skill
-  - perform/exert 路由骨架见 tmp/perf_out/huzhua_shou/
+  已自动化：静态招式 8 式、valid_enable、practice_cost、perform_list。
+  已迁移：`valid_learn` 与 `practice_check`（空手 / qi >= 70 / neili >= 80，
+  LPC 原文案）。perform_action_file 由 `perform_list/0` 的 `juehu` 映射承接。
   """
 
   use Kantele.Combat.Skill
@@ -143,6 +140,26 @@ defmodule Kantele.Combat.Skills.HuzhuaShou do
     end
   end
 
+  # LPC `practice_skill(object me)`：先空手、再 qi、最后 neili，文案逐字保留。
+  @impl true
+  def practice_check(character) do
+    vitals = vitals_of(character)
+
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "你必须空手练习！\n"}
+
+      qi_of(vitals) < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      neili_of(vitals) < 80 ->
+        {:error, "你的内力不够练虎抓绝户手。\n"}
+
+      true ->
+        :ok
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
@@ -171,4 +188,14 @@ defmodule Kantele.Combat.Skills.HuzhuaShou do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
+
+  defp vitals_of(%{meta: %{vitals: vitals}}) when is_map(vitals), do: vitals
+  defp vitals_of(vitals) when is_map(vitals), do: vitals
+  defp vitals_of(_character), do: %{}
+
+  defp qi_of(vitals) when is_map(vitals), do: Map.get(vitals, :qi, 0)
+  defp qi_of(_vitals), do: 0
+
+  defp neili_of(vitals) when is_map(vitals), do: Map.get(vitals, :neili, 0)
+  defp neili_of(_vitals), do: 0
 end

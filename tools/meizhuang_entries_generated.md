@@ -17,33 +17,33 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 120 | 0 |
-| wuzheng_xinfa | 120 | 0 |
-| sword | 140 | 0 |
-| jidian_jian | 140 | 0 |
-| dodge | 140 | 0 |
-| feiyan_zoubi | 140 | 0 |
-| parry | 120 | 0 |
-| strike | 120 | 0 |
-| qingmang_zhang | 120 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 120 | 0 |
+| force (内功) | 120 | 0 |
+| wuzheng_xinfa (五正心法) | 120 | 0 |
+| sword (剑法) | 140 | 0 |
+| jidian_jian (疾电剑法) | 140 | 0 |
+| dodge (轻功) | 140 | 0 |
+| feiyan_zoubi (飞燕走壁) | 140 | 0 |
+| parry (招架) | 120 | 0 |
+| strike (掌法) | 120 | 0 |
+| qingmang_zhang (青芒掌) | 120 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 120 | 0 |
 
 #### 丁坚 (meizhuang_ding) 自身武功 (LPC `meizhuang/ding.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| wuzheng-xinfa | 120 |
-| sword | 140 |
-| jidian-jian | 140 |
-| dodge | 140 |
-| feiyan-zoubi | 140 |
-| parry | 120 |
-| strike | 120 |
-| qingmang-zhang | 120 |
-| literate | 100 |
-| martial-cognize | 120 |
+| force (内功) | 120 |
+| wuzheng-xinfa (五正心法) | 120 |
+| sword (剑法) | 140 |
+| jidian-jian (疾电剑法) | 140 |
+| dodge (轻功) | 140 |
+| feiyan-zoubi (飞燕走壁) | 140 |
+| parry (招架) | 120 |
+| strike (掌法) | 120 |
+| qingmang-zhang (青芒掌) | 120 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 120 |
 
 #### 不可学习 (no_teach)
 
@@ -75,46 +75,46 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 220 | 0 |
-| wuzheng_xinfa | 200 | 0 |
-| xuantian_wujigong | 220 | 0 |
-| dodge | 220 | 0 |
-| meihua_zhuang | 220 | 0 |
-| parry | 220 | 0 |
-| hammer | 240 | 0 |
-| finger | 240 | 0 |
-| xuantian_zhi | 240 | 0 |
-| fenglei_panfa | 240 | 0 |
-| strike | 200 | 0 |
-| qingmang_zhang | 200 | 0 |
-| literate | 200 | 0 |
-| fenglei_zifa | 240 | 0 |
-| throwing | 240 | 0 |
-| chess | 280 | 0 |
-| martial_cognize | 220 | 0 |
+| force (内功) | 220 | 0 |
+| wuzheng_xinfa (五正心法) | 200 | 0 |
+| xuantian_wujigong (玄天无极功) | 220 | 0 |
+| dodge (轻功) | 220 | 0 |
+| meihua_zhuang (天罡梅花桩) | 220 | 0 |
+| parry (招架) | 220 | 0 |
+| hammer (锤法) | 240 | 0 |
+| finger (指法) | 240 | 0 |
+| xuantian_zhi (玄天指) | 240 | 0 |
+| fenglei_panfa (风雷盘法) | 240 | 0 |
+| strike (掌法) | 200 | 0 |
+| qingmang_zhang (青芒掌) | 200 | 0 |
+| literate (读书写字) | 200 | 0 |
+| fenglei_zifa (风雷子法) | 240 | 0 |
+| throwing (暗器) | 240 | 0 |
+| chess (棋艺) | 280 | 0 |
+| martial_cognize (武学修养) | 220 | 0 |
 
 #### 黑白子 (meizhuang_heibai) 自身武功 (LPC `meizhuang/heibai.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| wuzheng-xinfa | 200 |
-| xuantian-wujigong | 220 |
-| dodge | 220 |
-| meihua-zhuang | 220 |
-| parry | 220 |
-| hammer | 240 |
-| finger | 240 |
-| xuantian-zhi | 240 |
-| fenglei-panfa | 240 |
-| strike | 200 |
-| qingmang-zhang | 200 |
-| literate | 200 |
-| fenglei-zifa | 240 |
-| throwing | 240 |
-| chess | 280 |
-| martial-cognize | 220 |
-| fenglei-panfa | 10 |
+| force (内功) | 220 |
+| wuzheng-xinfa (五正心法) | 200 |
+| xuantian-wujigong (玄天无极功) | 220 |
+| dodge (轻功) | 220 |
+| meihua-zhuang (天罡梅花桩) | 220 |
+| parry (招架) | 220 |
+| hammer (锤法) | 240 |
+| finger (指法) | 240 |
+| xuantian-zhi (玄天指) | 240 |
+| fenglei-panfa (风雷盘法) | 240 |
+| strike (掌法) | 200 |
+| qingmang-zhang (青芒掌) | 200 |
+| literate (读书写字) | 200 |
+| fenglei-zifa (风雷子法) | 240 |
+| throwing (暗器) | 240 |
+| chess (棋艺) | 280 |
+| martial-cognize (武学修养) | 220 |
+| fenglei-panfa (风雷盘法) | 10 |
 
 #### 不可学习 (no_teach)
 
@@ -150,57 +150,57 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 260 | 0 |
-| wuzheng_xinfa | 240 | 0 |
-| xuantian_wujigong | 260 | 0 |
-| dodge | 260 | 0 |
-| meihua_zhuang | 260 | 0 |
-| parry | 260 | 0 |
-| sword | 260 | 0 |
-| unarmed | 260 | 0 |
-| qixian_wuxingjian | 260 | 0 |
-| cuff | 240 | 0 |
-| zuiquan_sanda | 240 | 0 |
-| claw | 200 | 0 |
-| strike | 240 | 0 |
-| qingmang_zhang | 240 | 0 |
-| literate | 240 | 0 |
-| buddhism | 150 | 0 |
-| tanqin_jifa | 400 | 0 |
-| guangling_san | 400 | 0 |
-| qingxin_pushan | 400 | 0 |
-| martial_cognize | 240 | 0 |
+| force (内功) | 260 | 0 |
+| wuzheng_xinfa (五正心法) | 240 | 0 |
+| xuantian_wujigong (玄天无极功) | 260 | 0 |
+| dodge (轻功) | 260 | 0 |
+| meihua_zhuang (天罡梅花桩) | 260 | 0 |
+| parry (招架) | 260 | 0 |
+| sword (剑法) | 260 | 0 |
+| unarmed (拳脚) | 260 | 0 |
+| qixian_wuxingjian (七弦无形剑) | 260 | 0 |
+| cuff (拳法) | 240 | 0 |
+| zuiquan_sanda (醉拳三打) | 240 | 0 |
+| claw (爪法) | 200 | 0 |
+| strike (掌法) | 240 | 0 |
+| qingmang_zhang (青芒掌) | 240 | 0 |
+| literate (读书写字) | 240 | 0 |
+| buddhism (佛学) | 150 | 0 |
+| tanqin_jifa (弹琴剑法) | 400 | 0 |
+| guangling_san (广陵散) | 400 | 0 |
+| qingxin_pushan (清心普善咒) | 400 | 0 |
+| martial_cognize (武学修养) | 240 | 0 |
 
 #### 黄钟公 (meizhuang_huang) 自身武功 (LPC `meizhuang/huang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| wuzheng-xinfa | 240 |
-| xuantian-wujigong | 260 |
-| dodge | 260 |
-| meihua-zhuang | 260 |
-| parry | 260 |
-| sword | 260 |
-| unarmed | 260 |
-| qixian-wuxingjian | 260 |
-| cuff | 240 |
-| zuiquan-sanda | 240 |
-| claw | 200 |
-| longzhua-gong | 200 |
-| strike | 240 |
-| qingmang-zhang | 240 |
-| literate | 240 |
-| buddhism | 150 |
-| tanqin-jifa | 400 |
-| guangling-san | 400 |
-| qingxin-pushan | 400 |
-| martial-cognize | 240 |
-| qixian-wuxingjian | 10 |
+| force (内功) | 260 |
+| wuzheng-xinfa (五正心法) | 240 |
+| xuantian-wujigong (玄天无极功) | 260 |
+| dodge (轻功) | 260 |
+| meihua-zhuang (天罡梅花桩) | 260 |
+| parry (招架) | 260 |
+| sword (剑法) | 260 |
+| unarmed (拳脚) | 260 |
+| qixian-wuxingjian (七弦无形剑) | 260 |
+| cuff (拳法) | 240 |
+| zuiquan-sanda (醉拳三打) | 240 |
+| claw (爪法) | 200 |
+| longzhua-gong (龙爪功) | 200 |
+| strike (掌法) | 240 |
+| qingmang-zhang (青芒掌) | 240 |
+| literate (读书写字) | 240 |
+| buddhism (佛学) | 150 |
+| tanqin-jifa (弹琴剑法) | 400 |
+| guangling-san (广陵散) | 400 |
+| qingxin-pushan (清心普善咒) | 400 |
+| martial-cognize (武学修养) | 240 |
+| qixian-wuxingjian (七弦无形剑) | 10 |
 
 #### 不可学习 (no_teach)
 
-- `longzhua-gong` — LPC `set("no_teach/longzhua-gong")` 确认。
+- `longzhua-gong (龙爪功)` — LPC `set("no_teach/longzhua-gong")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -233,38 +233,38 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 220 | 0 |
-| wuzheng_xinfa | 200 | 0 |
-| xuantian_wujigong | 220 | 0 |
-| dodge | 200 | 0 |
-| meihua_zhuang | 200 | 0 |
-| dagger | 220 | 0 |
-| shigu_bifa | 220 | 0 |
-| parry | 200 | 0 |
-| strike | 200 | 0 |
-| qingmang_zhang | 200 | 0 |
-| calligraphy | 300 | 0 |
-| literate | 300 | 0 |
-| martial_cognize | 200 | 0 |
+| force (内功) | 220 | 0 |
+| wuzheng_xinfa (五正心法) | 200 | 0 |
+| xuantian_wujigong (玄天无极功) | 220 | 0 |
+| dodge (轻功) | 200 | 0 |
+| meihua_zhuang (天罡梅花桩) | 200 | 0 |
+| dagger (匕首) | 220 | 0 |
+| shigu_bifa (石鼓打穴笔法) | 220 | 0 |
+| parry (招架) | 200 | 0 |
+| strike (掌法) | 200 | 0 |
+| qingmang_zhang (青芒掌) | 200 | 0 |
+| calligraphy (书法) | 300 | 0 |
+| literate (读书写字) | 300 | 0 |
+| martial_cognize (武学修养) | 200 | 0 |
 
 #### 秃笔翁 (meizhuang_tubi) 自身武功 (LPC `meizhuang/tubi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| wuzheng-xinfa | 200 |
-| xuantian-wujigong | 220 |
-| dodge | 200 |
-| meihua-zhuang | 200 |
-| dagger | 220 |
-| shigu-bifa | 220 |
-| parry | 200 |
-| strike | 200 |
-| qingmang-zhang | 200 |
-| calligraphy | 300 |
-| literate | 300 |
-| martial-cognize | 200 |
-| shigu-bifa | 10 |
+| force (内功) | 220 |
+| wuzheng-xinfa (五正心法) | 200 |
+| xuantian-wujigong (玄天无极功) | 220 |
+| dodge (轻功) | 200 |
+| meihua-zhuang (天罡梅花桩) | 200 |
+| dagger (匕首) | 220 |
+| shigu-bifa (石鼓打穴笔法) | 220 |
+| parry (招架) | 200 |
+| strike (掌法) | 200 |
+| qingmang-zhang (青芒掌) | 200 |
+| calligraphy (书法) | 300 |
+| literate (读书写字) | 300 |
+| martial-cognize (武学修养) | 200 |
+| shigu-bifa (石鼓打穴笔法) | 10 |
 
 #### 不可学习 (no_teach)
 

@@ -21,63 +21,63 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 280 |
-| literate | 220 |
-| jingluo-xue | 220 |
-| unarmed | 260 |
-| cuff | 280 |
-| finger | 280 |
-| strike | 260 |
-| hand | 260 |
-| claw | 260 |
-| club | 260 |
-| sword | 280 |
-| blade | 260 |
-| staff | 260 |
-| dodge | 260 |
-| parry | 300 |
-| banruo-zhang | 240 |
-| cibei-dao | 240 |
-| damo-jian | 240 |
-| fengyun-shou | 240 |
-| fumo-jian | 240 |
-| hunyuan-yiqi | 240 |
-| shaolin-xinfa | 240 |
-| jingang-quan | 240 |
-| longzhua-gong | 240 |
-| luohan-quan | 240 |
-| nianhua-zhi | 240 |
-| pudu-zhang | 240 |
-| qianye-shou | 240 |
-| sanhua-zhang | 240 |
-| riyue-bian | 240 |
-| shaolin-shenfa | 240 |
-| weituo-gun | 240 |
-| wuchang-zhang | 240 |
-| xiuluo-dao | 240 |
-| yingzhua-gong | 240 |
-| yizhi-chan | 240 |
-| zui-gun | 240 |
-| wudang-jian | 240 |
-| xunlei-jian | 240 |
-| quanzhen-jian | 260 |
-| jidian-jian | 260 |
-| hanmei-jian | 260 |
-| baxian-jian | 260 |
-| emei-jian | 260 |
-| kunlun-jian | 260 |
-| songfeng-jian | 260 |
-| huashan-jian | 260 |
-| yunhe-jian | 260 |
-| zihui-xinfa | 280 |
-| murong-xinfa | 280 |
-| douzhuan-xingyi | 300 |
-| beidou-xianzong | 280 |
-| canhe-zhi | 280 |
-| qixing-quan | 280 |
-| murong-jian | 280 |
-| longcheng-shendao | 260 |
-| martial-cognize | 220 |
+| force (内功) | 280 |
+| literate (读书写字) | 220 |
+| jingluo-xue (经络学) | 220 |
+| unarmed (拳脚) | 260 |
+| cuff (拳法) | 280 |
+| finger (指法) | 280 |
+| strike (掌法) | 260 |
+| hand (手法) | 260 |
+| claw (爪法) | 260 |
+| club (基本棍法) | 260 |
+| sword (剑法) | 280 |
+| blade (刀法) | 260 |
+| staff (杖法) | 260 |
+| dodge (轻功) | 260 |
+| parry (招架) | 300 |
+| banruo-zhang (般若掌) | 240 |
+| cibei-dao (慈悲刀) | 240 |
+| damo-jian (达摩剑) | 240 |
+| fengyun-shou (风云手) | 240 |
+| fumo-jian (伏魔剑) | 240 |
+| hunyuan-yiqi (混元一气功) | 240 |
+| shaolin-xinfa (少林心法) | 240 |
+| jingang-quan (大金刚拳) | 240 |
+| longzhua-gong (龙爪功) | 240 |
+| luohan-quan (罗汉拳) | 240 |
+| nianhua-zhi (拈花指) | 240 |
+| pudu-zhang (普渡杖) | 240 |
+| qianye-shou (千叶掌) | 240 |
+| sanhua-zhang (散花掌) | 240 |
+| riyue-bian (日月鞭法) | 240 |
+| shaolin-shenfa (少林身法) | 240 |
+| weituo-gun (韦陀棍) | 240 |
+| wuchang-zhang (无常杖) | 240 |
+| xiuluo-dao (修罗刀) | 240 |
+| yingzhua-gong (鹰爪功) | 240 |
+| yizhi-chan (一指禅) | 240 |
+| zui-gun (少林醉棍) | 240 |
+| wudang-jian (武当剑) | 240 |
+| xunlei-jian (迅雷剑) | 240 |
+| quanzhen-jian (全真剑) | 260 |
+| jidian-jian (疾电剑法) | 260 |
+| hanmei-jian (寒梅剑法) | 260 |
+| baxian-jian (八仙剑) | 260 |
+| emei-jian (峨嵋剑) | 260 |
+| kunlun-jian (昆仑剑) | 260 |
+| songfeng-jian (松风剑法) | 260 |
+| huashan-jian (华山剑法) | 260 |
+| yunhe-jian (云鹤七剑) | 260 |
+| zihui-xinfa (紫会心法) | 280 |
+| murong-xinfa (慕容心法) | 280 |
+| douzhuan-xingyi (斗转星移) | 300 |
+| beidou-xianzong (北斗纵宗) | 280 |
+| canhe-zhi (参合指) | 280 |
+| qixing-quan (七星拳) | 280 |
+| murong-jian (慕容剑法) | 280 |
+| longcheng-shendao (龙城神刀) | 260 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -121,20 +121,20 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| literate | 140 |
-| cuff | 180 |
-| sword | 180 |
-| blade | 180 |
-| dodge | 180 |
-| parry | 200 |
-| murong-xinfa | 180 |
-| douzhuan-xingyi | 200 |
-| beidou-xianzong | 180 |
-| qixing-quan | 180 |
-| murong-jian | 180 |
-| martial-cognize | 140 |
-| longcheng-shendao | 180 |
+| force (内功) | 180 |
+| literate (读书写字) | 140 |
+| cuff (拳法) | 180 |
+| sword (剑法) | 180 |
+| blade (刀法) | 180 |
+| dodge (轻功) | 180 |
+| parry (招架) | 200 |
+| murong-xinfa (慕容心法) | 180 |
+| douzhuan-xingyi (斗转星移) | 200 |
+| beidou-xianzong (北斗纵宗) | 180 |
+| qixing-quan (七星拳) | 180 |
+| murong-jian (慕容剑法) | 180 |
+| martial-cognize (武学修养) | 140 |
+| longcheng-shendao (龙城神刀) | 180 |
 
 #### 不可学习 (no_teach)
 

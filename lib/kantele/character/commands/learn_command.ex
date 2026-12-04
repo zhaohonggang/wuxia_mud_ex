@@ -102,7 +102,9 @@ defmodule Kantele.Character.PracticeCommand do
     cost = module.practice_cost()
     vitals = character.meta.vitals
 
+    # B3：技能自己的 practice_skill 门槛先于通用 qi/neili 检查，保留 LPC 文案。
     with :ok <- module.valid_learn(stats, with_conditions(character, conn)),
+         :ok <- module.practice_check(with_conditions(character, conn)),
          :ok <- conflict_gate(stats, skill_id),
          :ok <- exp_gate(stats, skill_id),
          :ok <- check_jing(vitals),

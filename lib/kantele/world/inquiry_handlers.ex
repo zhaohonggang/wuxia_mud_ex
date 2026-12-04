@@ -31,6 +31,8 @@ defmodule Kantele.World.InquiryHandlers do
     # A-5-b：平一指/书童/厨娘的 ask_job() 领活链（按 profile 分流）。
     "job_ask" => Kantele.World.InquiryHandlers.JobAsk,
     "sect_master_grant" => Kantele.World.InquiryHandlers.SectMasterGrant,
+    # #1634 东方不败 ask_kuihua：性别门 + 两段 call_out 演示链 + 技能替换。
+    "dongfang_kuihua" => Kantele.World.InquiryHandlers.DongfangKuihua,
     "sect_master_teach_skill" => Kantele.World.InquiryHandlers.SectMasterTeachSkill,
     "sect_master_unlock_perform" => Kantele.World.InquiryHandlers.SectMasterUnlockPerform,
     "meizhuang_riyue" => Kantele.World.InquiryHandlers.MeizhuangRiyue,
@@ -48,6 +50,8 @@ defmodule Kantele.World.InquiryHandlers do
     # UG-05 #911 黄药师 ask_leave 离岛（桃花岛弟子拒绝 / 其余玩家送海边）。
     "taohua_leave" => Kantele.World.InquiryHandlers.TaohuaLeave,
     "born_family_reply" => Kantele.World.InquiryHandlers.BornFamilyReply,
+    # #1634 当前门派双分支纯文本问询（胡逸之 ask_me）。
+    "family_reply" => Kantele.World.InquiryHandlers.FamilyReply,
     "wudang_jiuyang" => Kantele.World.InquiryHandlers.WudangJiuyang,
     "luohan_zhen" => Kantele.World.InquiryHandlers.LuohanZhen,
     "npc_item_grant" => Kantele.World.InquiryHandlers.NpcItemGrant,

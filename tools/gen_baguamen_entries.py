@@ -14,6 +14,7 @@ UCL `apprentice` 块：`permit_recruit=true`，`family="八卦门"`，`min_exp`/
 """
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 baguamen = {e["file"]: e for e in RAW if e["family"] == "八卦门" and e["file"].startswith("zhenyuan/")}
@@ -235,5 +236,5 @@ for fname in FILE_ORDER:
     lines.append("---")
     lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

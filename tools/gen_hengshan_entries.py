@@ -14,6 +14,7 @@ UCL `apprentice` 块：`permit_recruit=true`，`min_skills` 为 AND 门（hensha
 """
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 hengshan = {e["file"]: e for e in RAW if e["family"] == "衡山派" and e["file"].startswith("henshan/")}
@@ -248,5 +249,5 @@ for fname in FILE_ORDER:
     lines.append("---")
     lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

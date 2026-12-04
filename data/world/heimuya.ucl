@@ -3370,13 +3370,115 @@ item_desc = {
 
   inquiries = [
     { key = "任我行" value = "哼 ……，我当初真该杀了他。" },
-    { key = "无双无对" value = " inquire about skill5 (unimplemented)" },
-    { key = "无声无息" value = " inquire about skill1 (unimplemented)" },
-    { key = "无法无天" value = " inquire about skill4 (unimplemented)" },
-    { key = "无穷无尽" value = " inquire about skill2 (unimplemented)" },
-    { key = "无边无际" value = " inquire about skill3 (unimplemented)" },
+    { key = "无双无对" value = {
+      kind = "sect_master_grant"
+      hostile_gender = "无性"
+      gender_bypass_skill = "guimai"
+      hostile_emote = "哼了一声"
+      perform_id = "kuihua-mogong/ws"
+      skill = "kuihua-mogong"
+      min_levels = { kuihua_mogong = 400 }
+      no_family_check = true
+      maxed = "我不是已经传了你这招吗？怎么又来问我！"
+      skill_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      level_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      improve_skills = ["force", "kuihua-mogong", "martial-cognize"]
+      no_default_msg = true
+      private_msg = "{HIR}{nl}东方不败尖啸一声，猛然进步欺前，竟然转眼间耍了九十九招，速度之快，着实令人佩服！{NOR}{nl}"
+      npc_say = "看清楚了？！{nl}这招精要在于连贯以及狠，最重要的就是杀人于无形之中！{nl}我教给你的是前半招，后半招需要你自己去体悟。{nl}你下去一定要勤加练习。"
+      learned = "你学会了「无双无对」之「无双」式！"
+    }
+    },
+    { key = "无声无息" value = {
+      kind = "sect_master_grant"
+      hostile_gender = "无性"
+      gender_bypass_skill = "guimai"
+      hostile_emote = "哼了一声"
+      perform_id = "kuihua-mogong/sheng"
+      skill = "kuihua-mogong"
+      min_levels = { kuihua_mogong = 200 }
+      no_family_check = true
+      maxed = "我不是已经传了你这招吗？怎么又来问我！"
+      skill_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      level_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      improve_skills = ["dodge", "kuihua-mogong", "martial-cognize"]
+      no_default_msg = true
+      private_msg = "{HIR}{nl}东方不败身子忽进忽退，身形诡秘异常，在你身边飘忽不定，不久又回到了原地。{NOR}{nl}"
+      npc_say = "看清楚了？！"
+      learned = "你学会了「无声无息」。"
+    }
+    },
+    { key = "无法无天" value = {
+      kind = "sect_master_grant"
+      hostile_gender = "无性"
+      gender_bypass_skill = "guimai"
+      hostile_emote = "哼了一声"
+      perform_id = "kuihua-mogong/tian"
+      skill = "kuihua-mogong"
+      min_levels = { kuihua_mogong = 220 }
+      no_family_check = true
+      maxed = "我不是已经传了你这招吗？怎么又来问我！"
+      skill_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      level_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      improve_skills = ["force", "kuihua-mogong", "martial-cognize"]
+      no_default_msg = true
+      private_msg = "{HIR}{nl}东方不败默运葵花魔功，身形变得奇快无比，接连从不同的方位向虚空攻出数招！{NOR}{nl}"
+      npc_say = "看好了！{nl}这招以快取胜，以快制敌。{nl}你下去一定要勤加练习。"
+      learned = "你学会了「无法无天」。"
+    }
+    },
+    { key = "无穷无尽" value = {
+      kind = "sect_master_grant"
+      hostile_gender = "无性"
+      gender_bypass_skill = "guimai"
+      hostile_emote = "哼了一声"
+      perform_id = "kuihua-mogong/qiong"
+      skill = "kuihua-mogong"
+      min_levels = { kuihua_mogong = 250 }
+      no_family_check = true
+      maxed = "我不是已经传了你这招吗？怎么又来问我！"
+      skill_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      level_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      improve_skills = ["force", "kuihua-mogong", "martial-cognize"]
+      no_default_msg = true
+      private_msg = "{HIR}{nl}东方不败尖啸一声，猛然进步欺前，一招竟直袭向虚空，速度之快，令人称奇。{NOR}{nl}"
+      npc_say = "看清楚了？！{nl}这招精要在于快、准、狠，对于实战经验较低的人可能会一招使其毙命！{nl}你下去一定要勤加练习。"
+      learned = "你学会了「无穷无尽」。"
+    }
+    },
+    { key = "无边无际" value = {
+      kind = "sect_master_grant"
+      hostile_gender = "无性"
+      gender_bypass_skill = "guimai"
+      hostile_emote = "哼了一声"
+      perform_id = "pixie-jian/po"
+      skill = "kuihua-mogong"
+      min_levels = { kuihua_mogong = 260 }
+      no_family_check = true
+      maxed = "下去好好练习吧，没事别来烦我！"
+      skill_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      level_deny = "你葵花魔功还不够娴熟，还不快下去多加练习。"
+      improve_skills = ["force", "kuihua-mogong", "martial-cognize"]
+      no_default_msg = true
+      private_msg = "{HIR}{nl}东方不败一声尖啸，身体猛然旋转不定，霎那间似乎有千万根银针，齐齐卷向虚空 ……{NOR}{nl}"
+      npc_say = "这招威力巨大，能伤对方丹元，使其短期内不能施展任何外功！{nl}你下去一定要勤加练习。"
+      learned = "你学会了「无边无际」。"
+    }
+    },
     { key = "杨莲亭" value = "莲弟 ……" },
-    { key = "葵花魔功" value = " inquire about kuihua (unimplemented)" }
+    { key = "葵花魔功" value = {
+      kind = "dongfang_kuihua"
+      hostile_gender = "无性"
+      gender_bypass_skill = "guimai"
+      hostile_emote = "哼了一声"
+      already_emote = "摇了摇头"
+      start_emotes = ["nod", "heihei"]
+      npc_say = "好吧，我就传你葵花魔功，你可小心了！"
+      private_msg_intro = "{HIG}{nl}东方不败猛然尖啸一声，声音激荡刺耳，令人心驰神摇。你觉得胸口一震，一口鲜血喷出。{NOR}{nl}{HIC}然而你却无法捕捉到东方不败的动向！{NOR}{nl}"
+      deny_practice = "下去好好练习，别来烦我！"
+      deny_low_skill = "滚开！就凭你也配问这个？！"
+    }
+    }
   ]
 
   skills = [

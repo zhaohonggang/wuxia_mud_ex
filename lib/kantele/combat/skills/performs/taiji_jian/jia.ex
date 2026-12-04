@@ -1,8 +1,16 @@
 defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
   @moduledoc """
-  perform「驾字诀」（source taiji-jian/jia.c，由 translate_perform.py 生成，inherit F_SSERVER）
+  驾字诀「jia」（对照 `kungfu/skill/taiji-jian/jia.c`）
 
-  门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
+  需持剑、目标持械且未忙乱、太极剑法>=150、真实气>=200、激发 sword 为太极剑法。
+  命中判定 `ap/2 + random(ap*4/3) > 目标parry`（ap = sword）：命中扣内力 80、
+  忙乱 1，追加伤害 `ap/8 + random(ap/8)`，并有第二次判定令目标忙乱；
+  未命中扣内力 60、忙乱 3。
+
+  差异（已核对，按本引擎语义落地）：
+  - LPC 在攻击方与目标不同进程，目标忙乱/死亡与命中结算放在目标侧
+    `combat/perform-incoming`，攻击方的扣内力与忙乱经 `combat/perform-feedback` 回传；
+  - 原始 LPC 源码完整保留在文末，不丢信息。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -20,6 +28,7 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
   alias Kantele.Combat.Performs
 
   @perform_id "taiji-jian/jia"
+  @move_name "「驾字诀」"
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -29,7 +38,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "taiji-jian")
-    skill = Stats.skill(stats, "taiji-jian")
     ap = Stats.skill(stats, "sword")
     damage = div(ap, 8) + Engine.rand(rng, div(ap, 8))
 
@@ -46,11 +54,13 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
           skill: lvl,
           ap: ap,
           damage: damage,
+          weapon_name: weapon_name(combat),
+          target_weapon_name: weapon_name(target.meta.combat),
           rng: rng
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target)
     else
       {:error, message} ->
         conn
@@ -67,7 +77,8 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # LPC 门序：can_perform → target → 己方剑 → skill → neili → mapped →
+  #           目标兵器 → 目标忙乱 → living(target)
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -82,53 +93,53 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
   defp check_levels(character) do
     stats = character.meta.stats
 
-    cond do
-      Stats.skill(stats, "taiji-jian") < 150 -> {:error, "你的太极剑法等级不够，难以施展「驾字诀」。\n"}
-      true -> :ok
+    if Stats.skill(stats, "taiji-jian") < 150 do
+      {:error, "你的太极剑法等级不够，难以施展#{@move_name}。\n"}
+    else
+      :ok
     end
   end
 
   defp check_mapped(character) do
     stats = character.meta.stats
 
-    cond do
-      Stats.mapped(stats, "sword") != "taiji-jian" -> {:error, "你没有激发太极剑法，难以施展「驾字诀」。\n"}
-      true -> :ok
+    if Stats.mapped(stats, "sword") != "taiji-jian" do
+      {:error, "你没有激发太极剑法，难以施展#{@move_name}。\n"}
+    else
+      :ok
     end
   end
 
   defp check_resources(character) do
     vitals = character.meta.vitals
 
-    cond do
-      vitals.neili < 200 -> {:error, "你的真气不够，难以施展「驾字诀」。\n"}
-      true -> :ok
+    if vitals.neili < 200 do
+      {:error, "你的真气不够，难以施展#{@move_name}。\n"}
+    else
+      :ok
     end
   end
 
+  # LPC: weapon->query("skill_type") != "sword"
   defp check_weapon(character) do
-    combat = character.meta.combat
-
-    cond do
-      Combat.weapon(combat) == nil -> {:error, "你使用的武器不对，难以施展「驾字诀」。\n"}
-      true -> :ok
+    case Combat.weapon(character.meta.combat) do
+      %{skill_type: "sword"} -> :ok
+      _ -> {:error, "你使用的武器不对，难以施展#{@move_name}。\n"}
     end
   end
 
   defp check_target_weapon(character) do
-    combat = character.meta.combat
-    target = hd(combat.enemies)
+    target = hd(character.meta.combat.enemies)
 
-    if target && target.meta.combat.weapon == nil do
-      {:error, "对方没有使用兵器，难以施展「驾字诀」。\n"}
+    if target && is_nil(Combat.weapon(target.meta.combat)) do
+      {:error, "对方没有使用兵器，难以施展#{@move_name}。\n"}
     else
       :ok
     end
   end
 
   defp check_target_busy(character) do
-    combat = character.meta.combat
-    target = hd(combat.enemies)
+    target = hd(character.meta.combat.enemies)
 
     if target && target.meta.combat.busy > 0 do
       {:error, target.name <> "目前正自顾不暇，放胆攻击吧。\n"}
@@ -137,24 +148,33 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
     end
   end
 
-  defp apply_effect(conn, character) do
-    # 无条件攻击方效果：前置广播（消耗/Busy 在 resolve_incoming 分支处理）
-    # LPC: wn1 = weapon->name(); wn2 = weapon2->name();
-    # msg = "只见$N收摄心神，以剑意运剑，手中" + wn1 + "每剑均以弧形刺出，弧形收回，每发一招都似放出一条细丝，要去缠在$n的" + wn2 + "之上。"
-    # 分三部分以匹配 LPC 字面量拼接
-    conn = Broadcast.publish(conn, "只见$N收摄心神，以剑意运剑，手中", n1: character.name)
-    conn = Broadcast.publish(conn, "每剑均以弧形刺出，弧形收回，每发一招都似放出一条细丝，要去缠在$n的", n1: character.name)
-    conn = Broadcast.publish(conn, "之上。", n1: character.name)
+  defp apply_effect(conn, character, target) do
+    # LPC: msg = "只见$N收摄心神，以剑意运剑，手中" + wn1 + "每剑均以弧形刺出，
+    #            弧形收回，每发一招都似放\n出一条细丝，要去缠在$n的" + wn2 + "之上。\n"
+    # 内力与忙乱由目标侧按命中/落空经 perform-feedback 回传。
+    text =
+      "只见$N收摄心神，以剑意运剑，手中" <>
+        weapon_name(character.meta.combat) <>
+        "每剑均以弧形刺出，弧形收回，每发一招都似放\n出一条细丝，要去缠在$n的" <>
+        weapon_name(target.meta.combat) <> "之上。\n"
 
     conn
+    |> Broadcast.publish(text, n1: character.name, n2: target.name)
     |> put_character(character)
     |> assign(:prompt, false)
+  end
+
+  defp weapon_name(combat) do
+    case Combat.weapon(combat) do
+      %{name: name} -> name
+      _ -> ""
+    end
   end
 
   defp target(combat) do
     case combat.enemies do
       [enemy | _] -> {:ok, enemy}
-      [] -> {:error, "「驾字诀」只能对战斗中的对手使用。\n"}
+      [] -> {:error, "#{@move_name}只能对战斗中的对手使用。\n"}
     end
   end
 
@@ -166,10 +186,18 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
   def resolve_incoming(conn, character, attacker, data) do
     cond do
       character.meta.combat.dead ->
-        Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+        # LPC: if (! living(target))
+        Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？\n",
+          n1: attacker.name,
+          n2: character.name
+        )
 
       character.meta.combat.busy > 0 ->
-        Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。", n1: attacker.name, n2: character.name)
+        # LPC: if (target->is_busy())
+        Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。\n",
+          n1: attacker.name,
+          n2: character.name
+        )
 
       true ->
         do_resolve_incoming(conn, character, attacker, data)
@@ -182,37 +210,46 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Jia do
     damage = Map.get(data, :damage, 0)
     rng = Map.get(data, :rng, &:rand.uniform/1)
     dp = Stats.skill(stats, "parry")
-    hit = div(ap, 2) + Engine.rand(rng, ap * 4 / 3) > dp
+    bindings = [n1: attacker.name, n2: character.name]
     vitals = character.meta.vitals
 
-    {vitals, msg} =
-      if hit do
-        vitals = Vitals.damage(vitals, :qi, damage)
-        Performs.feedback(attacker, 30, 1)
+    # LPC: if (ap / 2 + random(ap * 4 / 3) > dp)
+    if div(ap, 2) + Engine.rand(rng, div(ap * 4, 3)) > dp do
+      vitals = Vitals.damage(vitals, :qi, damage)
+      # LPC: me->add("neili", -50); ... me->add("neili", -30); me->start_busy(1);
+      Performs.feedback(attacker, 80, 1)
 
-        # LPC: "却见$n手中" + wn2 + "被" + wn1 + "缠住后不断增加重量，招数顿见涩滞，真力不由狂泻而出。"
-        # 分三部分匹配 LPC 字面量
-        msg1 = "却见$n手中"
-        msg2 = "被"
-        msg3 = "缠住后不断增加重量，招数顿见涩滞，真力不由狂泻而出。"
-        {vitals, msg1 <> msg2 <> msg3}
-      else
-        Performs.feedback(attacker, 10, 3)
-        {vitals, "$n不禁大惊失色，急忙跃开数步，方才摆脱$N的力道。"}
-      end
+      combat =
+        if div(ap, 2) + Engine.rand(rng, ap) > dp and character.meta.combat.busy == 0 do
+          # LPC: if (ap / 2 + random(ap) > dp && ! target->is_busy())
+          #          target->start_busy(ap / 30 + 2);
+          Combat.start_busy(character.meta.combat, div(ap, 30) + 2)
+        else
+          character.meta.combat
+        end
 
-    character = %{character | meta: %{character.meta | vitals: vitals}}
-    result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+      character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
-    conn
-    |> Broadcast.publish(result)
-    |> put_character(character)
+      msg =
+        "却见$n手中" <>
+          Map.get(data, :target_weapon_name, "") <>
+          "被" <>
+          Map.get(data, :weapon_name, "") <>
+          "缠住后不断增加重量，招数顿见涩滞，真力不由狂泻而出。\n"
+
+      conn
+      |> Broadcast.publish(Messages.interpolate(msg, bindings))
+      |> put_character(character)
+    else
+      # LPC: me->add("neili", -50); ... me->add("neili", -10); me->start_busy(3);
+      Performs.feedback(attacker, 60, 3)
+
+      conn
+      |> Broadcast.publish(Messages.interpolate("$n不禁大惊失色，急忙跃开数步，方才摆脱$N的力道。\n", bindings))
+    end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-10"}, {"neili", "-30"}, {"neili", "-50"}], "assign_refs": [{"ap", "sword"}, {"dp", "parry"}, {"skill", "taiji-jian"}], "busy_lines": ["if (target->is_busy())", "me->start_busy(1);", "if (ap / 2 + random(ap) > dp && ! target->is_busy())", "target->start_busy(ap / 30 + 2);", "me->start_busy(3);"], "map_gates": [{"sword", "taiji-jian"}], "remote_damage": true, "resource_gates": [{"neili", "200"}], "var_gates": [{"skill", "150"}]}
-
-  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息）=====
   # #include <ansi.h>
   # #include <combat.h>
   #

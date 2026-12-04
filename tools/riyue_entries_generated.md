@@ -13,7 +13,7 @@
   3. 要求 `skill == "pixie-jian"`，否则拒绝；
   4. 返回 1 表示同意（但实际传授走 `ask_kuihua` 管道，不走 `permit_recruit`/`recruit`）。
 
-> 东方不败为日月神教第 2 代教主（gen=2），性别「无性」，不走常规收徒流程，ex 端 `apprentice` 块需单独对齐 `recognize_apprentice` 语义。
+> 东方不败为日月神教第 2 代教主（gen=2），性别「无性」，不走常规收徒流程；ex 不开常规 `apprentice` 块，`recognize_apprentice` 语义由问询侧门控承接。
 
 #### 可学习武功 (`teach_skills`)
 
@@ -23,15 +23,15 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 450 |
-| parry | 450 |
-| dodge | 450 |
-| sword | 450 |
-| unarmed | 450 |
-| literate | 350 |
-| martial-cognize | 400 |
-| kuihua-mogong | 450 |
-| pixie-jian | 450 |
+| force (内功) | 450 |
+| parry (招架) | 450 |
+| dodge (轻功) | 450 |
+| sword (剑法) | 450 |
+| unarmed (拳脚) | 450 |
+| literate (读书写字) | 350 |
+| martial-cognize (武学修养) | 400 |
+| kuihua-mogong (葵花魔功) | 450 |
+| pixie-jian (辟邪剑法) | 450 |
 
 #### 不可学习 (no_teach)
 
@@ -49,6 +49,8 @@
   6. `无双无对` → `ask_skill5()`：要求 `kuihua-mogong>=400`、性别「无性」；授 `can_perform/kuihua-mogong/ws`（“无双无对」之「无双」式）。
 
 > 6 项全部基于 `kuihua-mogong`（葵花魔功），性别限制「无性」极其苛刻（可通过转世特技 `guimai` 免除）。`ask_skill1`–`ask_skill5` 无 gongxian/shen 门槛，仅看 `kuihua-mogong` 等级。
+>
+> ex 已用 6 条 `inquiries` 落地：`葵花魔功` 走 `dongfang_kuihua` 玩家侧 call_out 链；其余 5 条走 `sect_master_grant` 的 `no_family_check` 路径，性别门由 `guimai` 特技豁免。
 
 ---
 
@@ -78,36 +80,36 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 340 |
-| xixing-dafa | 340 |
-| tianhuan-shenjue | 320 |
-| riyue-xinfa | 320 |
-| dodge | 320 |
-| feiyan-zoubi | 320 |
-| juechen-shenfa | 320 |
-| strike | 340 |
-| guzhuo-zhang | 340 |
-| qingmang-zhang | 320 |
-| hand | 320 |
-| lansha-shou | 320 |
-| cuff | 320 |
-| zhenyu-quan | 320 |
-| claw | 320 |
-| poyue-zhao | 320 |
-| parry | 320 |
-| sword | 340 |
-| yuanshi-jian | 340 |
-| taishan-sword | 300 |
-| hengshan-jian | 300 |
-| hengshan-sword | 300 |
-| huashan-jian | 300 |
-| songshan-sword | 300 |
-| blade | 280 |
-| danding-dao | 280 |
-| throwing | 280 |
-| heixue-shenzhen | 280 |
-| martial-cognize | 320 |
-| literate | 320 |
+| force (内功) | 340 |
+| xixing-dafa (吸星大法) | 340 |
+| tianhuan-shenjue (天幻神诀) | 320 |
+| riyue-xinfa (日月心法) | 320 |
+| dodge (轻功) | 320 |
+| feiyan-zoubi (飞燕走壁) | 320 |
+| juechen-shenfa (绝尘神法) | 320 |
+| strike (掌法) | 340 |
+| guzhuo-zhang (古拙掌法) | 340 |
+| qingmang-zhang (青芒掌) | 320 |
+| hand (手法) | 320 |
+| lansha-shou (蓝砂手) | 320 |
+| cuff (拳法) | 320 |
+| zhenyu-quan (振玉拳) | 320 |
+| claw (爪法) | 320 |
+| poyue-zhao (破岳抓) | 320 |
+| parry (招架) | 320 |
+| sword (剑法) | 340 |
+| yuanshi-jian (原始剑法) | 340 |
+| taishan-sword (泰山剑法) | 300 |
+| hengshan-jian (恒山剑法) | 300 |
+| hengshan-sword (衡山剑法) | 300 |
+| huashan-jian (华山剑法) | 300 |
+| songshan-sword (嵩山剑法) | 300 |
+| blade (刀法) | 280 |
+| danding-dao (丹碇刀法) | 280 |
+| throwing (暗器) | 280 |
+| heixue-shenzhen (黑血神针) | 280 |
+| martial-cognize (武学修养) | 320 |
+| literate (读书写字) | 320 |
 
 #### 不可学习 (no_teach)
 
@@ -157,28 +159,28 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| riyue-xinfa | 160 |
-| tianhuan-shenjue | 80 |
-| dodge | 160 |
-| juechen-shenfa | 160 |
-| dagger | 160 |
-| jifeng-cixuefa | 160 |
-| parry | 160 |
-| strike | 140 |
-| qingmang-zhang | 140 |
-| throwing | 140 |
-| heixue-shenzhen | 140 |
-| martial-cognize | 150 |
-| literate | 220 |
-| tanqin-jifa | 240 |
-| guangling-san | 220 |
-| qingxin-pushan | 240 |
-| xiaoao-jianghu | 220 |
+| force (内功) | 160 |
+| riyue-xinfa (日月心法) | 160 |
+| tianhuan-shenjue (天幻神诀) | 80 |
+| dodge (轻功) | 160 |
+| juechen-shenfa (绝尘神法) | 160 |
+| dagger (匕首) | 160 |
+| jifeng-cixuefa (疾风刺穴法) | 160 |
+| parry (招架) | 160 |
+| strike (掌法) | 140 |
+| qingmang-zhang (青芒掌) | 140 |
+| throwing (暗器) | 140 |
+| heixue-shenzhen (黑血神针) | 140 |
+| martial-cognize (武学修养) | 150 |
+| literate (读书写字) | 220 |
+| tanqin-jifa (弹琴剑法) | 240 |
+| guangling-san (广陵散) | 220 |
+| qingxin-pushan (清心普善咒) | 240 |
+| xiaoao-jianghu (笑傲江湖) | 220 |
 
 #### 不可学习 (no_teach)
 
-- `tianhuan-shenjue`（“这门内功我都没学好，怎么教你呀。」）。
+- `tianhuan-shenjue (天幻神诀)`（“这门内功我都没学好，怎么教你呀。」）。
 
 #### 绝招授予 / 杂项问询 (`inquiry`)
 
@@ -209,32 +211,32 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 280 |
-| xixing-xiaofa | 280 |
-| tianhuan-shenjue | 280 |
-| riyue-xinfa | 260 |
-| dodge | 260 |
-| feiyan-zoubi | 260 |
-| juechen-shenfa | 260 |
-| strike | 240 |
-| qingmang-zhang | 240 |
-| cuff | 260 |
-| zhenyu-quan | 260 |
-| claw | 260 |
-| poyue-zhao | 260 |
-| parry | 280 |
-| whip | 280 |
-| panlong-suo | 280 |
-| blade | 260 |
-| danding-dao | 260 |
-| throwing | 240 |
-| heixue-shenzhen | 240 |
-| martial-cognize | 260 |
-| literate | 240 |
+| force (内功) | 280 |
+| xixing-xiaofa (吸功入地小法) | 280 |
+| tianhuan-shenjue (天幻神诀) | 280 |
+| riyue-xinfa (日月心法) | 260 |
+| dodge (轻功) | 260 |
+| feiyan-zoubi (飞燕走壁) | 260 |
+| juechen-shenfa (绝尘神法) | 260 |
+| strike (掌法) | 240 |
+| qingmang-zhang (青芒掌) | 240 |
+| cuff (拳法) | 260 |
+| zhenyu-quan (振玉拳) | 260 |
+| claw (爪法) | 260 |
+| poyue-zhao (破岳抓) | 260 |
+| parry (招架) | 280 |
+| whip (鞭法) | 280 |
+| panlong-suo (霹雳盘龙索) | 280 |
+| blade (刀法) | 260 |
+| danding-dao (丹碇刀法) | 260 |
+| throwing (暗器) | 240 |
+| heixue-shenzhen (黑血神针) | 240 |
+| martial-cognize (武学修养) | 260 |
+| literate (读书写字) | 240 |
 
 #### 不可学习 (no_teach)
 
-- `xixing-xiaofa`（“吸星小法？没听说过。」）。
+- `xixing-xiaofa (吸功入地小法)`（“吸星小法？没听说过。」）。
 
 #### 绝招授予 / 杂项问询 (`inquiry` `ask_skill1` / `ask_skill2`)
 
@@ -273,64 +275,64 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| riyue-xinfa | 220 |
-| tianhuan-shenjue | 220 |
-| dodge | 240 |
-| feiyan-zoubi | 240 |
-| juechen-shenfa | 240 |
-| dagger | 240 |
-| jifeng-cixuefa | 240 |
-| canghong-bifa | 240 |
-| claw | 200 |
-| da-qinna | 180 |
-| xiao-qinna | 180 |
-| strike | 200 |
-| qingmang-zhang | 200 |
-| parry | 240 |
-| martial-cognize | 180 |
-| literate | 220 |
+| force (内功) | 220 |
+| riyue-xinfa (日月心法) | 220 |
+| tianhuan-shenjue (天幻神诀) | 220 |
+| dodge (轻功) | 240 |
+| feiyan-zoubi (飞燕走壁) | 240 |
+| juechen-shenfa (绝尘神法) | 240 |
+| dagger (匕首) | 240 |
+| jifeng-cixuefa (疾风刺穴法) | 240 |
+| canghong-bifa (苍虹笔法) | 240 |
+| claw (爪法) | 200 |
+| da-qinna (大擒拿) | 180 |
+| xiao-qinna (小擒拿) | 180 |
+| strike (掌法) | 200 |
+| qingmang-zhang (青芒掌) | 200 |
+| parry (招架) | 240 |
+| martial-cognize (武学修养) | 180 |
+| literate (读书写字) | 220 |
 
 #### 秦伟邦 (Qin Weibang) (旗主) 自身武功 (LPC `riyue/qin.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| riyue-xinfa | 160 |
-| dodge | 150 |
-| feiyan-zoubi | 150 |
-| blade | 160 |
-| danding-dao | 160 |
-| parry | 150 |
-| cuff | 150 |
-| zhenyu-quan | 150 |
-| claw | 150 |
-| poyue-zhao | 150 |
-| martial-cognize | 150 |
-| literate | 160 |
+| force (内功) | 160 |
+| riyue-xinfa (日月心法) | 160 |
+| dodge (轻功) | 150 |
+| feiyan-zoubi (飞燕走壁) | 150 |
+| blade (刀法) | 160 |
+| danding-dao (丹碇刀法) | 160 |
+| parry (招架) | 150 |
+| cuff (拳法) | 150 |
+| zhenyu-quan (振玉拳) | 150 |
+| claw (爪法) | 150 |
+| poyue-zhao (破岳抓) | 150 |
+| martial-cognize (武学修养) | 150 |
+| literate (读书写字) | 160 |
 
 #### 上官云 (Shangguan Yun) (白虎堂长老) 自身武功 (LPC `riyue/shangguan.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| tianhuan-shenjue | 240 |
-| riyue-xinfa | 220 |
-| dodge | 220 |
-| juechen-shenfa | 240 |
-| feiyan-zoubi | 220 |
-| blade | 240 |
-| danding-dao | 240 |
-| shiying-lianhuan | 240 |
-| strike | 180 |
-| qingmang-zhang | 180 |
-| parry | 220 |
-| cuff | 200 |
-| zhenyu-quan | 200 |
-| claw | 200 |
-| poyue-zhao | 200 |
-| martial-cognize | 220 |
-| literate | 140 |
+| force (内功) | 240 |
+| tianhuan-shenjue (天幻神诀) | 240 |
+| riyue-xinfa (日月心法) | 220 |
+| dodge (轻功) | 220 |
+| juechen-shenfa (绝尘神法) | 240 |
+| feiyan-zoubi (飞燕走壁) | 220 |
+| blade (刀法) | 240 |
+| danding-dao (丹碇刀法) | 240 |
+| shiying-lianhuan (弑鹰九连环) | 240 |
+| strike (掌法) | 180 |
+| qingmang-zhang (青芒掌) | 180 |
+| parry (招架) | 220 |
+| cuff (拳法) | 200 |
+| zhenyu-quan (振玉拳) | 200 |
+| claw (爪法) | 200 |
+| poyue-zhao (破岳抓) | 200 |
+| martial-cognize (武学修养) | 220 |
+| literate (读书写字) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -371,124 +373,124 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| tianhuan-shenjue | 260 |
-| riyue-xinfa | 220 |
-| dodge | 220 |
-| juechen-shenfa | 220 |
-| cuff | 240 |
-| zhenyu-quan | 240 |
-| claw | 240 |
-| poyue-zhao | 240 |
-| parry | 240 |
-| hammer | 260 |
-| pangu-qishi | 260 |
-| club | 220 |
-| jinyuan-gun | 220 |
-| martial-cognize | 240 |
-| literate | 180 |
+| force (内功) | 260 |
+| tianhuan-shenjue (天幻神诀) | 260 |
+| riyue-xinfa (日月心法) | 220 |
+| dodge (轻功) | 220 |
+| juechen-shenfa (绝尘神法) | 220 |
+| cuff (拳法) | 240 |
+| zhenyu-quan (振玉拳) | 240 |
+| claw (爪法) | 240 |
+| poyue-zhao (破岳抓) | 240 |
+| parry (招架) | 240 |
+| hammer (锤法) | 260 |
+| pangu-qishi (盘古七势) | 260 |
+| club (基本棍法) | 220 |
+| jinyuan-gun (金猿棍法) | 220 |
+| martial-cognize (武学修养) | 240 |
+| literate (读书写字) | 180 |
 
 #### 张乘风 (Zhang Chengfeng) (前辈长老) 自身武功 (LPC `riyue/feng.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| tianhuan-shenjue | 260 |
-| riyue-xinfa | 220 |
-| dodge | 220 |
-| juechen-shenfa | 220 |
-| cuff | 240 |
-| zhenyu-quan | 240 |
-| claw | 240 |
-| poyue-zhao | 240 |
-| parry | 240 |
-| hammer | 220 |
-| pangu-qishi | 220 |
-| club | 260 |
-| jinyuan-gun | 260 |
-| martial-cognize | 240 |
-| literate | 180 |
+| force (内功) | 260 |
+| tianhuan-shenjue (天幻神诀) | 260 |
+| riyue-xinfa (日月心法) | 220 |
+| dodge (轻功) | 220 |
+| juechen-shenfa (绝尘神法) | 220 |
+| cuff (拳法) | 240 |
+| zhenyu-quan (振玉拳) | 240 |
+| claw (爪法) | 240 |
+| poyue-zhao (破岳抓) | 240 |
+| parry (招架) | 240 |
+| hammer (锤法) | 220 |
+| pangu-qishi (盘古七势) | 220 |
+| club (基本棍法) | 260 |
+| jinyuan-gun (金猿棍法) | 260 |
+| martial-cognize (武学修养) | 240 |
+| literate (读书写字) | 180 |
 
 #### 张乘云 (Zhang Chengyun) (前辈长老) 自身武功 (LPC `riyue/yun.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| tianhuan-shenjue | 260 |
-| riyue-xinfa | 220 |
-| dodge | 220 |
-| juechen-shenfa | 220 |
-| cuff | 240 |
-| zhenyu-quan | 240 |
-| claw | 240 |
-| poyue-zhao | 240 |
-| parry | 240 |
-| hammer | 220 |
-| pangu-qishi | 220 |
-| club | 260 |
-| jinyuan-gun | 260 |
-| martial-cognize | 240 |
-| literate | 180 |
+| force (内功) | 260 |
+| tianhuan-shenjue (天幻神诀) | 260 |
+| riyue-xinfa (日月心法) | 220 |
+| dodge (轻功) | 220 |
+| juechen-shenfa (绝尘神法) | 220 |
+| cuff (拳法) | 240 |
+| zhenyu-quan (振玉拳) | 240 |
+| claw (爪法) | 240 |
+| poyue-zhao (破岳抓) | 240 |
+| parry (招架) | 240 |
+| hammer (锤法) | 220 |
+| pangu-qishi (盘古七势) | 220 |
+| club (基本棍法) | 260 |
+| jinyuan-gun (金猿棍法) | 260 |
+| martial-cognize (武学修养) | 240 |
+| literate (读书写字) | 180 |
 
 #### 赵鹤 (Zhao He) (前辈长老) 自身武功 (LPC `riyue/zhao.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| tianhuan-shenjue | 260 |
-| riyue-xinfa | 220 |
-| dodge | 220 |
-| juechen-shenfa | 220 |
-| cuff | 240 |
-| zhenyu-quan | 240 |
-| claw | 240 |
-| poyue-zhao | 240 |
-| parry | 240 |
-| hammer | 260 |
-| pangu-qishi | 260 |
-| club | 220 |
-| jinyuan-gun | 220 |
-| martial-cognize | 240 |
-| literate | 180 |
+| force (内功) | 260 |
+| tianhuan-shenjue (天幻神诀) | 260 |
+| riyue-xinfa (日月心法) | 220 |
+| dodge (轻功) | 220 |
+| juechen-shenfa (绝尘神法) | 220 |
+| cuff (拳法) | 240 |
+| zhenyu-quan (振玉拳) | 240 |
+| claw (爪法) | 240 |
+| poyue-zhao (破岳抓) | 240 |
+| parry (招架) | 240 |
+| hammer (锤法) | 260 |
+| pangu-qishi (盘古七势) | 260 |
+| club (基本棍法) | 220 |
+| jinyuan-gun (金猿棍法) | 220 |
+| martial-cognize (武学修养) | 240 |
+| literate (读书写字) | 180 |
 
 #### 童百熊 (Tong Baixiong) (风雷堂长老) 自身武功 (LPC `riyue/tong.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| tianhuan-shenjue | 240 |
-| riyue-xinfa | 220 |
-| dodge | 220 |
-| juechen-shenfa | 220 |
-| cuff | 220 |
-| zhenyu-quan | 220 |
-| claw | 220 |
-| poyue-zhao | 220 |
-| parry | 220 |
-| hammer | 240 |
-| pangu-qishi | 240 |
-| club | 220 |
-| jinyuan-gun | 220 |
-| martial-cognize | 220 |
-| literate | 180 |
+| force (内功) | 240 |
+| tianhuan-shenjue (天幻神诀) | 240 |
+| riyue-xinfa (日月心法) | 220 |
+| dodge (轻功) | 220 |
+| juechen-shenfa (绝尘神法) | 220 |
+| cuff (拳法) | 220 |
+| zhenyu-quan (振玉拳) | 220 |
+| claw (爪法) | 220 |
+| poyue-zhao (破岳抓) | 220 |
+| parry (招架) | 220 |
+| hammer (锤法) | 240 |
+| pangu-qishi (盘古七势) | 240 |
+| club (基本棍法) | 220 |
+| jinyuan-gun (金猿棍法) | 220 |
+| martial-cognize (武学修养) | 220 |
+| literate (读书写字) | 180 |
 
 #### 王诚 (Wang Cheng) (旗主) 自身武功 (LPC `riyue/wang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| riyue-xinfa | 160 |
-| dodge | 150 |
-| feiyan-zoubi | 150 |
-| blade | 160 |
-| danding-dao | 160 |
-| parry | 150 |
-| cuff | 150 |
-| zhenyu-quan | 150 |
-| claw | 150 |
-| poyue-zhao | 150 |
-| martial-cognize | 150 |
-| literate | 160 |
+| force (内功) | 160 |
+| riyue-xinfa (日月心法) | 160 |
+| dodge (轻功) | 150 |
+| feiyan-zoubi (飞燕走壁) | 150 |
+| blade (刀法) | 160 |
+| danding-dao (丹碇刀法) | 160 |
+| parry (招架) | 150 |
+| cuff (拳法) | 150 |
+| zhenyu-quan (振玉拳) | 150 |
+| claw (爪法) | 150 |
+| poyue-zhao (破岳抓) | 150 |
+| martial-cognize (武学修养) | 150 |
+| literate (读书写字) | 160 |
 
 #### 不可学习 (no_teach)
 

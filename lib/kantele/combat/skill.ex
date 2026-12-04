@@ -168,7 +168,12 @@ defmodule Kantele.Combat.Skill do
   默认实现恒返回 :ok，绝大多数技能无需覆盖。"
   @callback prepare_skill(String.t(), term()) :: :ok | {:error, String.t()}
 
-  @doc "练习前置校验（对应 practice_skill 的 qi/neili 门槛），返回 :ok 或出错文案"
+  @doc """
+  练习前置校验（对应 `practice_skill` 的 qi/neili / 空手门槛）
+
+  入参为练习命令传入的角色快照（至少含 `meta.vitals`；需要空手检查时
+  还读 `meta.combat.equipped`）。返回 `:ok` 或出错文案。
+  """
   @callback practice_check(map()) :: :ok | {:error, String.t()}
 
   @doc "学习难度系数（对应 difficult_level/1，越小越容易升级）"
@@ -179,6 +184,22 @@ defmodule Kantele.Combat.Skill do
 
   @doc "被动闪避加成（对应 query_effect_dodge/1）"
   @callback query_effect_dodge(Stats.t()) :: non_neg_integer()
+
+  @doc """
+  闪避成功时的技能专属文案（对应 LPC `query_dodge_msg(limb)`）
+
+  入参为受击部位；返回 `nil` 或空串时由引擎回落到通用 `Messages.dodge_msg()`。
+  未实现此钩子的技能不参与文案选择。
+  """
+  @callback query_dodge_msg(String.t()) :: String.t() | nil
+
+  @doc """
+  招架成功时的技能专属文案（对应 LPC `query_parry_msg(weapon)`）
+
+  入参为防守方是否持械；返回 `nil` 或空串时由引擎回落到通用
+  `Messages.parry_msg()`。未实现此钩子的技能不参与文案选择。
+  """
+  @callback query_parry_msg(boolean()) :: String.t() | nil
 
   @doc "技能升级回调（对应 skill_improved/1），可在升级时改属性/解锁，返回新 stats"
   @callback skill_improved(Stats.t()) :: Stats.t()
@@ -208,6 +229,8 @@ defmodule Kantele.Combat.Skill do
     difficult_level: 1,
     query_effect_parry: 1,
     query_effect_dodge: 1,
+    query_dodge_msg: 1,
+    query_parry_msg: 1,
     skill_improved: 1,
     perform_action_file: 1,
     do_effect: 2,
@@ -276,6 +299,14 @@ defmodule Kantele.Combat.Skill do
       @doc false
       def query_effect_dodge(_stats), do: 0
 
+      # 技能专属闪避文案默认缺席：引擎回落通用文案。
+      @doc false
+      def query_dodge_msg(_limb), do: nil
+
+      # 技能专属招架文案默认缺席：引擎回落通用文案。
+      @doc false
+      def query_parry_msg(_armed?), do: nil
+
       @doc false
       def skill_improved(stats), do: stats
 
@@ -296,6 +327,8 @@ defmodule Kantele.Combat.Skill do
                      difficult_level: 1,
                      query_effect_parry: 1,
                      query_effect_dodge: 1,
+                     query_dodge_msg: 1,
+                     query_parry_msg: 1,
                      skill_improved: 1,
                      perform_action_file: 1,
                      prepare_skill: 2

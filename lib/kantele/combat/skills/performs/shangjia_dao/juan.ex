@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.Performs.ShangjiaDao.Juan do
   `ap/3 + random(ap/2)`（外伤 35%）并扣 80 真气、忙乱 2；
   未命中扣 30 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
-  - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
+  差异（已核对，按本引擎语义落地）：
+  - `.c` 的 `living(target)` 门槛在攻击方侧用快照拒绝，目标侧仍有死亡兜底；
   - 引子在攻击方广播，命中/落空在目标侧结算。
   """
 
@@ -42,7 +42,8 @@ defmodule Kantele.Combat.Skills.Performs.ShangjiaDao.Juan do
          :ok <- check_force(stats),
          :ok <- check_level(stats),
          :ok <- check_mapped(stats),
-         :ok <- check_neili(character) do
+         :ok <- check_neili(character),
+         :ok <- check_target_alive(target) do
       apply_perform(conn, character, target, weapon, stats)
     else
       {:error, message} ->
@@ -113,6 +114,15 @@ defmodule Kantele.Combat.Skills.Performs.ShangjiaDao.Juan do
   defp check_neili(character) do
     if character.meta.vitals.neili < 100 do
       {:error, "你的真气不够，难以施展#{@move_name}。\n"}
+    else
+      :ok
+    end
+  end
+
+  defp check_target_alive(target) do
+    if match?(%{meta: %{combat: %{dead: true}}}, target) or
+         match?(%{meta: %{vitals: %{qi: qi}}} when qi <= 0, target) do
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
     else
       :ok
     end
@@ -227,7 +237,7 @@ defmodule Kantele.Combat.Skills.Performs.ShangjiaDao.Juan do
     }
   end
 
-  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息）=====
   # #include <ansi.h>
   # #include <combat.h>
   # 

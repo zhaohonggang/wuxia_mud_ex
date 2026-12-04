@@ -20,22 +20,22 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| honghua-xinfa | 140 |
-| qingcheng-neigong | 140 |
-| strike | 160 |
-| heisha-zhang | 160 |
-| dodge | 160 |
-| yanzi-chuanyun | 160 |
-| sword | 140 |
-| songfeng-jian | 140 |
-| parry | 160 |
-| martial-cognize | 120 |
-| literate | 140 |
+| force (内功) | 140 |
+| honghua-xinfa (红花心法) | 140 |
+| qingcheng-neigong (青城内功) | 140 |
+| strike (掌法) | 160 |
+| heisha-zhang (黑砂掌) | 160 |
+| dodge (轻功) | 160 |
+| yanzi-chuanyun (燕子穿云) | 160 |
+| sword (剑法) | 140 |
+| songfeng-jian (松风剑法) | 140 |
+| parry (招架) | 160 |
+| martial-cognize (武学修养) | 120 |
+| literate (读书写字) | 140 |
 
 #### 不可学习 (no_teach)
 
-- `qingcheng-neigong` — LPC `set("no_teach/qingcheng-neigong")` 确认。
+- `qingcheng-neigong (青城内功)` — LPC `set("no_teach/qingcheng-neigong")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -66,22 +66,22 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| honghua-xinfa | 140 |
-| qingcheng-neigong | 140 |
-| strike | 160 |
-| heisha-zhang | 160 |
-| dodge | 160 |
-| yanzi-chuanyun | 160 |
-| sword | 140 |
-| songfeng-jian | 140 |
-| parry | 160 |
-| martial-cognize | 120 |
-| literate | 140 |
+| force (内功) | 140 |
+| honghua-xinfa (红花心法) | 140 |
+| qingcheng-neigong (青城内功) | 140 |
+| strike (掌法) | 160 |
+| heisha-zhang (黑砂掌) | 160 |
+| dodge (轻功) | 160 |
+| yanzi-chuanyun (燕子穿云) | 160 |
+| sword (剑法) | 140 |
+| songfeng-jian (松风剑法) | 140 |
+| parry (招架) | 160 |
+| martial-cognize (武学修养) | 120 |
+| literate (读书写字) | 140 |
 
 #### 不可学习 (no_teach)
 
-- `qingcheng-neigong` — LPC `set("no_teach/qingcheng-neigong")` 确认。
+- `qingcheng-neigong (青城内功)` — LPC `set("no_teach/qingcheng-neigong")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -112,17 +112,17 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| honghua-xinfa | 100 |
-| unarmed | 100 |
-| changquan | 100 |
-| dodge | 100 |
-| yanzi-chuanyun | 100 |
-| staff | 120 |
-| fengmo-zhang | 120 |
-| parry | 100 |
-| martial-cognize | 60 |
-| literate | 100 |
+| force (内功) | 100 |
+| honghua-xinfa (红花心法) | 100 |
+| unarmed (拳脚) | 100 |
+| changquan (太祖长拳) | 100 |
+| dodge (轻功) | 100 |
+| yanzi-chuanyun (燕子穿云) | 100 |
+| staff (杖法) | 120 |
+| fengmo-zhang (疯魔杖法) | 120 |
+| parry (招架) | 100 |
+| martial-cognize (武学修养) | 60 |
+| literate (读书写字) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -157,17 +157,17 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| honghua-xinfa | 120 |
-| unarmed | 120 |
-| changquan | 120 |
-| dodge | 140 |
-| yanzi-chuanyun | 140 |
-| blade | 140 |
-| hanwang-qingdao | 140 |
-| parry | 120 |
-| martial-cognize | 100 |
-| literate | 140 |
+| force (内功) | 120 |
+| honghua-xinfa (红花心法) | 120 |
+| unarmed (拳脚) | 120 |
+| changquan (太祖长拳) | 120 |
+| dodge (轻功) | 140 |
+| yanzi-chuanyun (燕子穿云) | 140 |
+| blade (刀法) | 140 |
+| hanwang-qingdao (汉王青刀) | 140 |
+| parry (招架) | 120 |
+| martial-cognize (武学修养) | 100 |
+| literate (读书写字) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -202,17 +202,17 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| honghua-xinfa | 100 |
-| unarmed | 100 |
-| changquan | 100 |
-| dodge | 100 |
-| yanzi-chuanyun | 100 |
-| staff | 120 |
-| fengmo-zhang | 120 |
-| parry | 100 |
-| martial-cognize | 60 |
-| literate | 100 |
+| force (内功) | 100 |
+| honghua-xinfa (红花心法) | 100 |
+| unarmed (拳脚) | 100 |
+| changquan (太祖长拳) | 100 |
+| dodge (轻功) | 100 |
+| yanzi-chuanyun (燕子穿云) | 100 |
+| staff (杖法) | 120 |
+| fengmo-zhang (疯魔杖法) | 120 |
+| parry (招架) | 100 |
+| martial-cognize (武学修养) | 60 |
+| literate (读书写字) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -247,18 +247,18 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 200 |
-| honghua-xinfa | 200 |
-| tianchi-neigong | 200 |
-| strike | 220 |
-| benlei-zhang | 220 |
-| dodge | 200 |
-| hanwang-qingdao | 200 |
-| blade | 200 |
-| yanzi-chuanyun | 200 |
-| parry | 200 |
-| martial-cognize | 180 |
-| literate | 150 |
+| force (内功) | 200 |
+| honghua-xinfa (红花心法) | 200 |
+| tianchi-neigong (天池内功) | 200 |
+| strike (掌法) | 220 |
+| benlei-zhang (霹雳奔雷掌) | 220 |
+| dodge (轻功) | 200 |
+| hanwang-qingdao (汉王青刀) | 200 |
+| blade (刀法) | 200 |
+| yanzi-chuanyun (燕子穿云) | 200 |
+| parry (招架) | 200 |
+| martial-cognize (武学修养) | 180 |
+| literate (读书写字) | 150 |
 
 #### 不可学习 (no_teach)
 
@@ -293,19 +293,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| honghua-xinfa | 240 |
-| tianchi-neigong | 240 |
-| unarmed | 260 |
-| lianhuan-mizongtui | 260 |
-| dodge | 260 |
-| yanzi-chuanyun | 240 |
-| zhuihun-jian | 260 |
-| parry | 240 |
-| sword | 260 |
-| taoism | 150 |
-| martial-cognize | 220 |
-| literate | 200 |
+| force (内功) | 240 |
+| honghua-xinfa (红花心法) | 240 |
+| tianchi-neigong (天池内功) | 240 |
+| unarmed (拳脚) | 260 |
+| lianhuan-mizongtui (连环迷踪腿) | 260 |
+| dodge (轻功) | 260 |
+| yanzi-chuanyun (燕子穿云) | 240 |
+| zhuihun-jian (追魂夺命剑) | 260 |
+| parry (招架) | 240 |
+| sword (剑法) | 260 |
+| taoism (道学心法) | 150 |
+| martial-cognize (武学修养) | 220 |
+| literate (读书写字) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -342,17 +342,17 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| honghua-xinfa | 120 |
-| unarmed | 120 |
-| changquan | 120 |
-| dodge | 120 |
-| yanzi-chuanyun | 120 |
-| staff | 140 |
-| fengmo-zhang | 140 |
-| parry | 120 |
-| martial-cognize | 100 |
-| literate | 140 |
+| force (内功) | 120 |
+| honghua-xinfa (红花心法) | 120 |
+| unarmed (拳脚) | 120 |
+| changquan (太祖长拳) | 120 |
+| dodge (轻功) | 120 |
+| yanzi-chuanyun (燕子穿云) | 120 |
+| staff (杖法) | 140 |
+| fengmo-zhang (疯魔杖法) | 140 |
+| parry (招架) | 120 |
+| martial-cognize (武学修养) | 100 |
+| literate (读书写字) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -387,19 +387,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| taiji-shengong | 140 |
-| unarmed | 140 |
-| xuangong-quan | 140 |
-| dodge | 140 |
-| tiyunzong | 140 |
-| sword | 140 |
-| rouyun-jian | 140 |
-| parry | 140 |
-| throwing | 140 |
-| furong-jinzhen | 140 |
-| martial-cognize | 100 |
-| literate | 200 |
+| force (内功) | 140 |
+| taiji-shengong (太极神功) | 140 |
+| unarmed (拳脚) | 140 |
+| xuangong-quan (无极玄功拳) | 140 |
+| dodge (轻功) | 140 |
+| tiyunzong (体云纵) | 140 |
+| sword (剑法) | 140 |
+| rouyun-jian (柔云剑法) | 140 |
+| parry (招架) | 140 |
+| throwing (暗器) | 140 |
+| furong-jinzhen (芙蓉金针) | 140 |
+| martial-cognize (武学修养) | 100 |
+| literate (读书写字) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -434,25 +434,25 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| honghua-xinfa | 220 |
-| tianchi-neigong | 220 |
-| unarmed | 220 |
-| dodge | 220 |
-| yanzi-chuanyun | 220 |
-| taiji-jian | 220 |
-| taiji-quan | 220 |
-| parry | 220 |
-| sword | 220 |
-| throwing | 240 |
-| huilong-bifa | 240 |
-| martial-cognize | 200 |
-| literate | 200 |
+| force (内功) | 220 |
+| honghua-xinfa (红花心法) | 220 |
+| tianchi-neigong (天池内功) | 220 |
+| unarmed (拳脚) | 220 |
+| dodge (轻功) | 220 |
+| yanzi-chuanyun (燕子穿云) | 220 |
+| taiji-jian (太极剑) | 220 |
+| taiji-quan (太极拳) | 220 |
+| parry (招架) | 220 |
+| sword (剑法) | 220 |
+| throwing (暗器) | 240 |
+| huilong-bifa (回龙璧法) | 240 |
+| martial-cognize (武学修养) | 200 |
+| literate (读书写字) | 200 |
 
 #### 不可学习 (no_teach)
 
-- `taiji-jian` — LPC `set("no_teach/taiji-jian")` 确认。
-- `taiji-quan` — LPC `set("no_teach/taiji-quan")` 确认。
+- `taiji-jian (太极剑)` — LPC `set("no_teach/taiji-jian")` 确认。
+- `taiji-quan (太极拳)` — LPC `set("no_teach/taiji-quan")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`

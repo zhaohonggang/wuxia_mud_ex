@@ -19,19 +19,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| duanshi-xinfa | 120 |
-| dodge | 120 |
-| tiannan-bu | 120 |
-| cuff | 120 |
-| jinyu-quan | 120 |
-| strike | 120 |
-| wuluo-zhang | 120 |
-| whip | 140 |
-| feifeng-bian | 140 |
-| parry | 120 |
-| literate | 80 |
-| martial-cognize | 140 |
+| force (内功) | 120 |
+| duanshi-xinfa (段氏心法) | 120 |
+| dodge (轻功) | 120 |
+| tiannan-bu (天南步) | 120 |
+| cuff (拳法) | 120 |
+| jinyu-quan (金玉拳) | 120 |
+| strike (掌法) | 120 |
+| wuluo-zhang (五罗掌) | 120 |
+| whip (鞭法) | 140 |
+| feifeng-bian (飞凤鞭法) | 140 |
+| parry (招架) | 120 |
+| literate (读书写字) | 80 |
+| martial-cognize (武学修养) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -65,25 +65,25 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| duanshi-xinfa | 100 |
-| kurong-changong | 160 |
-| dodge | 160 |
-| tiannan-bu | 160 |
-| cuff | 140 |
-| jinyu-quan | 140 |
-| strike | 140 |
-| wuluo-zhang | 140 |
-| sword | 120 |
-| duanjia-jian | 120 |
-| whip | 160 |
-| feifeng-bian | 160 |
-| finger | 120 |
-| qiantian-zhi | 120 |
-| parry | 240 |
-| buddhism | 200 |
-| literate | 200 |
-| martial-cognize | 140 |
+| force (内功) | 160 |
+| duanshi-xinfa (段氏心法) | 100 |
+| kurong-changong (枯荣禅功) | 160 |
+| dodge (轻功) | 160 |
+| tiannan-bu (天南步) | 160 |
+| cuff (拳法) | 140 |
+| jinyu-quan (金玉拳) | 140 |
+| strike (掌法) | 140 |
+| wuluo-zhang (五罗掌) | 140 |
+| sword (剑法) | 120 |
+| duanjia-jian (段家剑) | 120 |
+| whip (鞭法) | 160 |
+| feifeng-bian (飞凤鞭法) | 160 |
+| finger (指法) | 120 |
+| qiantian-zhi (乾天指法) | 120 |
+| parry (招架) | 240 |
+| buddhism (佛学) | 200 |
+| literate (读书写字) | 200 |
+| martial-cognize (武学修养) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -119,24 +119,24 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| duanshi-xinfa | 220 |
-| dodge | 200 |
-| tiannan-bu | 200 |
-| cuff | 220 |
-| jinyu-quan | 220 |
-| strike | 220 |
-| wuluo-zhang | 220 |
-| sword | 220 |
-| staff | 220 |
-| duanjia-jian | 220 |
-| finger | 200 |
-| qiantian-zhi | 200 |
-| yiyang-zhi | 200 |
-| parry | 220 |
-| jingluo-xue | 180 |
-| literate | 240 |
-| martial-cognize | 200 |
+| force (内功) | 220 |
+| duanshi-xinfa (段氏心法) | 220 |
+| dodge (轻功) | 200 |
+| tiannan-bu (天南步) | 200 |
+| cuff (拳法) | 220 |
+| jinyu-quan (金玉拳) | 220 |
+| strike (掌法) | 220 |
+| wuluo-zhang (五罗掌) | 220 |
+| sword (剑法) | 220 |
+| staff (杖法) | 220 |
+| duanjia-jian (段家剑) | 220 |
+| finger (指法) | 200 |
+| qiantian-zhi (乾天指法) | 200 |
+| yiyang-zhi (一阳指诀) | 200 |
+| parry (招架) | 220 |
+| jingluo-xue (经络学) | 180 |
+| literate (读书写字) | 240 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -173,26 +173,26 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 280 |
-| duanshi-xinfa | 280 |
-| kurong-changong | 240 |
-| dodge | 240 |
-| tiannan-bu | 240 |
-| cuff | 240 |
-| jinyu-quan | 240 |
-| strike | 240 |
-| wuluo-zhang | 240 |
-| sword | 240 |
-| staff | 240 |
-| duanjia-jian | 240 |
-| finger | 280 |
-| qiantian-zhi | 260 |
-| yiyang-zhi | 280 |
-| parry | 240 |
-| jingluo-xue | 280 |
-| buddhism | 260 |
-| literate | 260 |
-| martial-cognize | 260 |
+| force (内功) | 280 |
+| duanshi-xinfa (段氏心法) | 280 |
+| kurong-changong (枯荣禅功) | 240 |
+| dodge (轻功) | 240 |
+| tiannan-bu (天南步) | 240 |
+| cuff (拳法) | 240 |
+| jinyu-quan (金玉拳) | 240 |
+| strike (掌法) | 240 |
+| wuluo-zhang (五罗掌) | 240 |
+| sword (剑法) | 240 |
+| staff (杖法) | 240 |
+| duanjia-jian (段家剑) | 240 |
+| finger (指法) | 280 |
+| qiantian-zhi (乾天指法) | 260 |
+| yiyang-zhi (一阳指诀) | 280 |
+| parry (招架) | 240 |
+| jingluo-xue (经络学) | 280 |
+| buddhism (佛学) | 260 |
+| literate (读书写字) | 260 |
+| martial-cognize (武学修养) | 260 |
 
 #### 不可学习 (no_teach)
 
@@ -231,19 +231,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| duanshi-xinfa | 180 |
-| dodge | 180 |
-| tiannan-bu | 180 |
-| cuff | 180 |
-| jinyu-quan | 180 |
-| strike | 180 |
-| wuluo-zhang | 180 |
-| sword | 160 |
-| duanjia-jian | 160 |
-| parry | 160 |
-| literate | 120 |
-| martial-cognize | 160 |
+| force (内功) | 180 |
+| duanshi-xinfa (段氏心法) | 180 |
+| dodge (轻功) | 180 |
+| tiannan-bu (天南步) | 180 |
+| cuff (拳法) | 180 |
+| jinyu-quan (金玉拳) | 180 |
+| strike (掌法) | 180 |
+| wuluo-zhang (五罗掌) | 180 |
+| sword (剑法) | 160 |
+| duanjia-jian (段家剑) | 160 |
+| parry (招架) | 160 |
+| literate (读书写字) | 120 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
@@ -277,19 +277,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| duanshi-xinfa | 120 |
-| dodge | 120 |
-| tiannan-bu | 120 |
-| cuff | 120 |
-| jinyu-quan | 120 |
-| strike | 120 |
-| wuluo-zhang | 120 |
-| club | 140 |
-| jinyuan-gun | 140 |
-| parry | 120 |
-| literate | 80 |
-| martial-cognize | 140 |
+| force (内功) | 120 |
+| duanshi-xinfa (段氏心法) | 120 |
+| dodge (轻功) | 120 |
+| tiannan-bu (天南步) | 120 |
+| cuff (拳法) | 120 |
+| jinyu-quan (金玉拳) | 120 |
+| strike (掌法) | 120 |
+| wuluo-zhang (五罗掌) | 120 |
+| club (基本棍法) | 140 |
+| jinyuan-gun (金猿棍法) | 140 |
+| parry (招架) | 120 |
+| literate (读书写字) | 80 |
+| martial-cognize (武学修养) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -323,19 +323,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 200 |
-| duanshi-xinfa | 200 |
-| dodge | 200 |
-| tiannan-bu | 200 |
-| cuff | 200 |
-| jinyu-quan | 200 |
-| strike | 200 |
-| wuluo-zhang | 200 |
-| sword | 220 |
-| duanjia-jian | 220 |
-| parry | 200 |
-| literate | 220 |
-| martial-cognize | 200 |
+| force (内功) | 200 |
+| duanshi-xinfa (段氏心法) | 200 |
+| dodge (轻功) | 200 |
+| tiannan-bu (天南步) | 200 |
+| cuff (拳法) | 200 |
+| jinyu-quan (金玉拳) | 200 |
+| strike (掌法) | 200 |
+| wuluo-zhang (五罗掌) | 200 |
+| sword (剑法) | 220 |
+| duanjia-jian (段家剑) | 220 |
+| parry (招架) | 200 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -369,19 +369,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| duanshi-xinfa | 120 |
-| dodge | 120 |
-| tiannan-bu | 120 |
-| cuff | 120 |
-| jinyu-quan | 120 |
-| strike | 120 |
-| wuluo-zhang | 120 |
-| hammer | 140 |
-| pangen-cuojiefu | 140 |
-| parry | 120 |
-| literate | 80 |
-| martial-cognize | 140 |
+| force (内功) | 120 |
+| duanshi-xinfa (段氏心法) | 120 |
+| dodge (轻功) | 120 |
+| tiannan-bu (天南步) | 120 |
+| cuff (拳法) | 120 |
+| jinyu-quan (金玉拳) | 120 |
+| strike (掌法) | 120 |
+| wuluo-zhang (五罗掌) | 120 |
+| hammer (锤法) | 140 |
+| pangen-cuojiefu (盘根错节斧) | 140 |
+| parry (招架) | 120 |
+| literate (读书写字) | 80 |
+| martial-cognize (武学修养) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -417,19 +417,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| duanshi-xinfa | 180 |
-| dodge | 180 |
-| tiannan-bu | 180 |
-| cuff | 160 |
-| jinyu-quan | 160 |
-| strike | 160 |
-| wuluo-zhang | 160 |
-| claw | 180 |
-| yuezhao-gong | 180 |
-| parry | 180 |
-| literate | 120 |
-| martial-cognize | 160 |
+| force (内功) | 180 |
+| duanshi-xinfa (段氏心法) | 180 |
+| dodge (轻功) | 180 |
+| tiannan-bu (天南步) | 180 |
+| cuff (拳法) | 160 |
+| jinyu-quan (金玉拳) | 160 |
+| strike (掌法) | 160 |
+| wuluo-zhang (五罗掌) | 160 |
+| claw (爪法) | 180 |
+| yuezhao-gong (越爪功) | 180 |
+| parry (招架) | 180 |
+| literate (读书写字) | 120 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
@@ -465,28 +465,28 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 340 |
-| xiantian-gong | 240 |
-| duanshi-xinfa | 320 |
-| kurong-changong | 320 |
-| dodge | 320 |
-| tiannan-bu | 320 |
-| cuff | 300 |
-| jinyu-quan | 300 |
-| strike | 300 |
-| wuluo-zhang | 300 |
-| sword | 300 |
-| staff | 300 |
-| duanjia-jian | 300 |
-| finger | 340 |
-| qiantian-zhi | 340 |
-| yiyang-zhi | 340 |
-| parry | 300 |
-| jingluo-xue | 300 |
-| buddhism | 340 |
-| literate | 300 |
-| sanscrit | 300 |
-| martial-cognize | 320 |
+| force (内功) | 340 |
+| xiantian-gong (先天功) | 240 |
+| duanshi-xinfa (段氏心法) | 320 |
+| kurong-changong (枯荣禅功) | 320 |
+| dodge (轻功) | 320 |
+| tiannan-bu (天南步) | 320 |
+| cuff (拳法) | 300 |
+| jinyu-quan (金玉拳) | 300 |
+| strike (掌法) | 300 |
+| wuluo-zhang (五罗掌) | 300 |
+| sword (剑法) | 300 |
+| staff (杖法) | 300 |
+| duanjia-jian (段家剑) | 300 |
+| finger (指法) | 340 |
+| qiantian-zhi (乾天指法) | 340 |
+| yiyang-zhi (一阳指诀) | 340 |
+| parry (招架) | 300 |
+| jingluo-xue (经络学) | 300 |
+| buddhism (佛学) | 340 |
+| literate (读书写字) | 300 |
+| sanscrit (梵文) | 300 |
+| martial-cognize (武学修养) | 320 |
 
 #### 不可学习 (no_teach)
 
@@ -522,19 +522,19 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| duanshi-xinfa | 120 |
-| dodge | 120 |
-| tiannan-bu | 120 |
-| cuff | 120 |
-| jinyu-quan | 120 |
-| strike | 120 |
-| wuluo-zhang | 120 |
-| dagger | 140 |
-| qingliang-daxuefa | 140 |
-| parry | 120 |
-| literate | 280 |
-| martial-cognize | 140 |
+| force (内功) | 120 |
+| duanshi-xinfa (段氏心法) | 120 |
+| dodge (轻功) | 120 |
+| tiannan-bu (天南步) | 120 |
+| cuff (拳法) | 120 |
+| jinyu-quan (金玉拳) | 120 |
+| strike (掌法) | 120 |
+| wuluo-zhang (五罗掌) | 120 |
+| dagger (匕首) | 140 |
+| qingliang-daxuefa (清凉打穴法) | 140 |
+| parry (招架) | 120 |
+| literate (读书写字) | 280 |
+| martial-cognize (武学修养) | 140 |
 
 #### 不可学习 (no_teach)
 

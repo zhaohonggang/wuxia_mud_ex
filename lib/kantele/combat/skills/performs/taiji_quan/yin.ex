@@ -1,8 +1,16 @@
 defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
   @moduledoc """
-  perform「引字诀」（source taiji-quan/yin.c，由 translate_perform.py 生成，inherit F_SSERVER）
+  引字诀「yin」（对照 `kungfu/skill/taiji-quan/yin.c`）
 
-  门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
+  需空手、太极拳>=150、真气>=200、激发并准备太极拳、目标未忙乱且存活。
+  命中判定 `ap/2 + random(ap*4/3) > 目标parry`（ap = unarmed）：命中扣 80
+  真气、忙乱 1，伤害 `ap/8 + random(ap/8)`，并有第二次判定令目标忙乱
+  `ap/30+2`；未命中扣 60 真气、忙乱 3。
+
+  差异（已核对，按本引擎语义落地）：
+  - 目标忙乱/死亡与命中结算在目标侧 `combat/perform-incoming`；攻击方
+    扣内力与忙乱经 `combat/perform-feedback` 回传；
+  - 原始 LPC 源码完整保留在文末，不丢信息。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -18,8 +26,10 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
+  alias Kantele.Combat.Skill
 
   @perform_id "taiji-quan/yin"
+  @move_name "「引字诀」"
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -31,7 +41,7 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
     lvl = Stats.skill(stats, "taiji-quan")
     skill = Stats.skill(stats, "taiji-quan")
     ap = Stats.skill(stats, "unarmed")
-    damage = (div(ap, 8) + Engine.rand(rng, div(ap, 8)))
+    damage = div(ap, 8) + Engine.rand(rng, div(ap, 8))
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -39,7 +49,9 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -65,12 +77,15 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # LPC 门序：can_perform → target → 空手 → taiji-quan → neili →
+  #           mapped unarmed → prepared unarmed → target busy → living(target)
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
          :ok <- check_resources(character),
-         :ok <- check_weapon(character) do
+         :ok <- check_weapon(character),
+         :ok <- check_target_busy(character),
+         :ok <- check_target_living(character) do
       :ok
     end
   end
@@ -91,7 +106,8 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
       Stats.mapped(stats, "unarmed") != "taiji-quan" ->
         {:error, "你没有激发太极拳，难以施展「引字诀」。\n"}
 
-      Stats.prepared_perform(stats, "unarmed") == nil or String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "taiji-quan" ->
+      Stats.prepared_perform(stats, "unarmed") == nil or
+          String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "taiji-quan" ->
         {:error, "你现在没有准备使用太极拳，无法使用「引字诀」。\n"}
 
       true ->
@@ -109,28 +125,42 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
   end
 
   defp check_weapon(character) do
-    combat = character.meta.combat
+    if Skill.wielding?(character) or Skill.secondary_wielding?(character) do
+      {:error, "#{@move_name}只能空手施展。\n"}
+    else
+      :ok
+    end
+  end
 
-    cond do
-      Combat.weapon(combat) != nil -> {:error, "「引字诀」只能空手施展。\n"}
-      true -> :ok
+  defp check_target_busy(character) do
+    target = hd(character.meta.combat.enemies)
+
+    if target && target.meta.combat.busy > 0 do
+      {:error, target.name <> "目前正自顾不暇，放胆攻击吧。\n"}
+    else
+      :ok
+    end
+  end
+
+  defp check_target_living(character) do
+    target = hd(character.meta.combat.enemies)
+
+    if target && (target.meta.combat.dead or target.meta.vitals.qi <= 0) do
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
+    else
+      :ok
     end
   end
 
   defp apply_effect(conn, character) do
-    # LPC: me->add("neili", -10/-30/-50)
-    vitals = character.meta.vitals
-    vitals = %{vitals | neili: vitals.neili - 10}
-    vitals = %{vitals | neili: vitals.neili - 30}
-    vitals = %{vitals | neili: vitals.neili - 50}
-    character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
-    combat = character.meta.combat
-    combat = Combat.start_busy(combat, 1)
-    combat = Combat.start_busy(combat, 3)
-    character = %{character | meta: Map.put(character.meta, :combat, combat)}
-
-    # LPC: colors removed by join_adjacent → single literal
-    conn = Broadcast.publish(conn, "$N双手一圈，施出「引」字诀，如抱太极，一股雄浑无比的力道组成了一个旋涡，圈向$n。\n", n1: character.name)
+    # LPC: 内力与忙乱按命中/落空在目标侧结算，经 perform-feedback 回传。
+    conn =
+      Broadcast.publish(
+        conn,
+        "$N双手一圈，施出「引」字诀，如抱太极，一股雄浑无比的力道组成了一个旋涡，圈向$n。\n",
+        n1: character.name,
+        n2: hd(character.meta.combat.enemies).name
+      )
 
     conn
     |> put_character(character)
@@ -152,9 +182,17 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
   def resolve_incoming(conn, character, attacker, data) do
     cond do
       character.meta.combat.dead ->
-        Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+        Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？\n",
+          n1: attacker.name,
+          n2: character.name
+        )
+
       character.meta.combat.busy > 0 ->
-        Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。", n1: attacker.name, n2: character.name)
+        Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。\n",
+          n1: attacker.name,
+          n2: character.name
+        )
+
       true ->
         do_resolve_incoming(conn, character, attacker, data)
     end
@@ -164,39 +202,51 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Yin do
     stats = character.meta.stats
     ap = Map.get(data, :ap, 0)
     rng = Map.get(data, :rng, &:rand.uniform/1)
-    dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
-    hit? = div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp
+    dp = Stats.skill(stats, "parry")
+    bindings = [n1: attacker.name, n2: character.name]
 
-    Performs.feedback(attacker, 50, 3)
+    # LPC: if (ap / 2 + random(ap * 4 / 3) > dp)
+    if div(ap, 2) + Engine.rand(rng, div(ap * 4, 3)) > dp do
+      # LPC: me->add("neili", -50); ... me->add("neili", -30); me->start_busy(1);
+      Performs.feedback(attacker, 80, 1)
 
-    vitals =
-      if hit? do
-        damage = Map.get(data, :damage, 0)
-        Vitals.damage(character.meta.vitals, :qi, damage)
-      else
-        character.meta.vitals
-      end
+      damage = Map.get(data, :damage, 0)
+      vitals = Vitals.damage(character.meta.vitals, :qi, damage)
+      character = %{character | meta: %{character.meta | vitals: vitals}}
 
-    character = %{character | meta: %{character.meta | vitals: vitals}}
+      combat =
+        if div(ap, 2) + Engine.rand(rng, ap) > dp and character.meta.combat.busy == 0 do
+          # LPC: target->start_busy(ap / 30 + 2);
+          Combat.start_busy(character.meta.combat, div(ap, 30) + 2)
+        else
+          character.meta.combat
+        end
 
-    msg =
-      if hit? do
-        "$n微微一楞，登时被这力道带得在原地急转七八下，如转陀螺，如旋纺锤。\n"
-      else
-        "$n见状连忙使出“千斤坠”之力定住身形，摆脱了$N的力道。\n"
-      end
+      character = %{character | meta: %{character.meta | combat: combat}}
 
-    result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+      conn
+      |> Broadcast.publish(
+        Messages.interpolate(
+          "$n微微一楞，登时被这力道带得在原地急转七八下，如转陀螺，如旋纺锤。\n",
+          bindings
+        )
+      )
+      |> put_character(character)
+    else
+      # LPC: me->add("neili", -50); ... me->add("neili", -10); me->start_busy(3);
+      Performs.feedback(attacker, 60, 3)
 
-    conn
-    |> Broadcast.publish(result)
-    |> put_character(character)
+      conn
+      |> Broadcast.publish(
+        Messages.interpolate(
+          "$n见状连忙使出“千斤坠”之力定住身形，摆脱了$N的力道。\n",
+          bindings
+        )
+      )
+    end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-10"}, {"neili", "-30"}, {"neili", "-50"}], "assign_refs": [{"ap", "unarmed"}, {"dp", "parry"}, {"skill", "taiji-quan"}], "busy_lines": ["if (target->is_busy())", "me->start_busy(1);", "if (ap / 2 + random(ap) > dp && ! target->is_busy())", "target->start_busy(ap / 30 + 2);", "me->start_busy(3);"], "map_gates": [{"unarmed", "taiji-quan"}], "prepared_gates": [{"unarmed", "taiji-quan"}], "remote_damage": true, "resource_gates": [{"neili", "200"}], "var_gates": [{"skill", "150"}]}
-
-  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息）=====
   # #include <ansi.h>
   # #include <combat.h>
   # 

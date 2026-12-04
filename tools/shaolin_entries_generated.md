@@ -22,66 +22,66 @@
 
 | 武功 | 等级 |
 |------|------|
-| buddhism | 600 |
-| literate | 350 |
-| sanscrit | 300 |
-| medical | 300 |
-| jingluo-xue | 300 |
-| unarmed | 320 |
-| blade | 320 |
-| claw | 320 |
-| club | 320 |
-| cuff | 320 |
-| dodge | 320 |
-| finger | 320 |
-| force | 400 |
-| hand | 320 |
-| parry | 320 |
-| staff | 320 |
-| strike | 320 |
-| sword | 320 |
-| whip | 320 |
-| shaolin-yishu | 300 |
-| banruo-zhang | 320 |
-| cibei-dao | 320 |
-| damo-jian | 320 |
-| fengyun-shou | 320 |
-| fumo-jian | 320 |
-| hunyuan-yiqi | 320 |
-| shaolin-xinfa | 320 |
-| jingang-quan | 320 |
-| longzhua-gong | 320 |
-| luohan-quan | 320 |
-| nianhua-zhi | 320 |
-| pudu-zhang | 320 |
-| weituo-chu | 320 |
-| qianye-shou | 320 |
-| sanhua-zhang | 320 |
-| riyue-bian | 320 |
-| shaolin-shenfa | 320 |
-| weituo-gun | 320 |
-| wuchang-zhang | 320 |
-| xiuluo-dao | 320 |
-| yingzhua-gong | 320 |
-| yijinjing | 400 |
-| yizhi-chan | 320 |
-| zui-gun | 320 |
-| jiasha-fumogong | 320 |
-| xumishan-zhang | 320 |
-| dacidabei-shou | 320 |
-| yintuoluo-zhua | 280 |
-| jimie-zhua | 280 |
-| ranmu-daofa | 290 |
-| longxing-jian | 290 |
-| qujing-gunfa | 290 |
-| qixing-gun | 290 |
-| shenfeng-bian | 280 |
-| qingyun-bian | 300 |
-| yiwei-dujiang | 300 |
+| buddhism (佛学) | 600 |
+| literate (读书写字) | 350 |
+| sanscrit (梵文) | 300 |
+| medical (医术) | 300 |
+| jingluo-xue (经络学) | 300 |
+| unarmed (拳脚) | 320 |
+| blade (刀法) | 320 |
+| claw (爪法) | 320 |
+| club (基本棍法) | 320 |
+| cuff (拳法) | 320 |
+| dodge (轻功) | 320 |
+| finger (指法) | 320 |
+| force (内功) | 400 |
+| hand (手法) | 320 |
+| parry (招架) | 320 |
+| staff (杖法) | 320 |
+| strike (掌法) | 320 |
+| sword (剑法) | 320 |
+| whip (鞭法) | 320 |
+| shaolin-yishu (少林异术) | 300 |
+| banruo-zhang (般若掌) | 320 |
+| cibei-dao (慈悲刀) | 320 |
+| damo-jian (达摩剑) | 320 |
+| fengyun-shou (风云手) | 320 |
+| fumo-jian (伏魔剑) | 320 |
+| hunyuan-yiqi (混元一气功) | 320 |
+| shaolin-xinfa (少林心法) | 320 |
+| jingang-quan (大金刚拳) | 320 |
+| longzhua-gong (龙爪功) | 320 |
+| luohan-quan (罗汉拳) | 320 |
+| nianhua-zhi (拈花指) | 320 |
+| pudu-zhang (普渡杖) | 320 |
+| weituo-chu (韦陀杵) | 320 |
+| qianye-shou (千叶掌) | 320 |
+| sanhua-zhang (散花掌) | 320 |
+| riyue-bian (日月鞭法) | 320 |
+| shaolin-shenfa (少林身法) | 320 |
+| weituo-gun (韦陀棍) | 320 |
+| wuchang-zhang (无常杖) | 320 |
+| xiuluo-dao (修罗刀) | 320 |
+| yingzhua-gong (鹰爪功) | 320 |
+| yijinjing (易筋经神功) | 400 |
+| yizhi-chan (一指禅) | 320 |
+| zui-gun (少林醉棍) | 320 |
+| jiasha-fumogong (袈裟伏魔功) | 320 |
+| xumishan-zhang (须弥山掌) | 320 |
+| dacidabei-shou (大慈大悲手) | 320 |
+| yintuoluo-zhua (阎罗钩爪) | 280 |
+| jimie-zhua (寂灭爪) | 280 |
+| ranmu-daofa (燃木刀法) | 290 |
+| longxing-jian (龙形剑法) | 290 |
+| qujing-gunfa (取经棍法) | 290 |
+| qixing-gun (七星罗刹棍) | 290 |
+| shenfeng-bian (神风鞭法) | 280 |
+| qingyun-bian (青云鞭法) | 300 |
+| yiwei-dujiang (一苇渡江) | 300 |
 
 #### 不可学习 (no_teach)
 
-- `shaolin-jiuyang`（“还是安心学习少林基础功夫吧。」）。源码中 `yijinjing`、`luohan-fumogong` 两行被 `//` 注释，**不生效**，与文档 §2.33 渡厄条目的三项屏蔽不一致，已列为对齐待查项。
+- `shaolin-jiuyang (少林九阳功)`（“还是安心学习少林基础功夫吧。」）。源码中 `yijinjing`、`luohan-fumogong` 两行被 `//` 注释，**不生效**，与文档 §2.33 渡厄条目的三项屏蔽不一致，已列为对齐待查项。
 
 #### 绝招授予 (`accept_ask` / `MASTER_D->teach_pfm`)
 
@@ -125,114 +125,114 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 280 |
-| sword | 280 |
-| parry | 280 |
-| dodge | 280 |
-| unarmed | 280 |
-| strike | 260 |
-| claw | 260 |
-| hand | 260 |
-| pixie-jian | 280 |
-| yijinjing | 280 |
-| shaolin-xinfa | 260 |
-| damo-jian | 260 |
-| fumo-jian | 260 |
-| shaolin-shenfa | 260 |
-| xumishan-zhang | 260 |
-| longzhua-gong | 260 |
-| qianye-shou | 260 |
-| literate | 260 |
-| buddhism | 300 |
-| martial-cognize | 260 |
-| medical | 240 |
-| shaolin-yishu | 240 |
+| force (内功) | 280 |
+| sword (剑法) | 280 |
+| parry (招架) | 280 |
+| dodge (轻功) | 280 |
+| unarmed (拳脚) | 280 |
+| strike (掌法) | 260 |
+| claw (爪法) | 260 |
+| hand (手法) | 260 |
+| pixie-jian (辟邪剑法) | 280 |
+| yijinjing (易筋经神功) | 280 |
+| shaolin-xinfa (少林心法) | 260 |
+| damo-jian (达摩剑) | 260 |
+| fumo-jian (伏魔剑) | 260 |
+| shaolin-shenfa (少林身法) | 260 |
+| xumishan-zhang (须弥山掌) | 260 |
+| longzhua-gong (龙爪功) | 260 |
+| qianye-shou (千叶掌) | 260 |
+| literate (读书写字) | 260 |
+| buddhism (佛学) | 300 |
+| martial-cognize (武学修养) | 260 |
+| medical (医术) | 240 |
+| shaolin-yishu (少林异术) | 240 |
 
 #### 渡劫 (shaolin_du_jie) 自身武功 (LPC `du-jie.c:40-80`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 340 |
-| shaolin-jiuyang | 340 |
-| hunyuan-yiqi | 340 |
-| luohan-fumogong | 320 |
-| shaolin-xinfa | 320 |
-| ruying-suixingtui | 320 |
-| dodge | 320 |
-| shaolin-shenfa | 320 |
-| whip | 340 |
-| riyue-bian | 340 |
-| parry | 340 |
-| finger | 320 |
-| nianhua-zhi | 320 |
-| strike | 320 |
-| sanhua-zhang | 320 |
-| medical | 280 |
-| shaolin-yishu | 280 |
-| buddhism | 400 |
-| literate | 300 |
-| martial-cognize | 340 |
-| unarmed | 320 |
-| jiasha-fumogong | 320 |
-| claw | 320 |
-| strike | 320 |
-| hand | 320 |
-| sword | 320 |
-| xumishan-zhang | 320 |
-| dacidabei-shou | 320 |
-| yintuoluo-zhua | 280 |
-| blade | 320 |
-| ranmu-daofa | 290 |
-| longxing-jian | 290 |
-| club | 290 |
-| qujing-gunfa | 290 |
-| qixing-gun | 290 |
-| shenfeng-bian | 280 |
-| qingyun-bian | 300 |
-| yiwei-dujiang | 300 |
+| force (内功) | 340 |
+| shaolin-jiuyang (少林九阳功) | 340 |
+| hunyuan-yiqi (混元一气功) | 340 |
+| luohan-fumogong (罗汉伏魔神功) | 320 |
+| shaolin-xinfa (少林心法) | 320 |
+| ruying-suixingtui (如影随行腿) | 320 |
+| dodge (轻功) | 320 |
+| shaolin-shenfa (少林身法) | 320 |
+| whip (鞭法) | 340 |
+| riyue-bian (日月鞭法) | 340 |
+| parry (招架) | 340 |
+| finger (指法) | 320 |
+| nianhua-zhi (拈花指) | 320 |
+| strike (掌法) | 320 |
+| sanhua-zhang (散花掌) | 320 |
+| medical (医术) | 280 |
+| shaolin-yishu (少林异术) | 280 |
+| buddhism (佛学) | 400 |
+| literate (读书写字) | 300 |
+| martial-cognize (武学修养) | 340 |
+| unarmed (拳脚) | 320 |
+| jiasha-fumogong (袈裟伏魔功) | 320 |
+| claw (爪法) | 320 |
+| strike (掌法) | 320 |
+| hand (手法) | 320 |
+| sword (剑法) | 320 |
+| xumishan-zhang (须弥山掌) | 320 |
+| dacidabei-shou (大慈大悲手) | 320 |
+| yintuoluo-zhua (阎罗钩爪) | 280 |
+| blade (刀法) | 320 |
+| ranmu-daofa (燃木刀法) | 290 |
+| longxing-jian (龙形剑法) | 290 |
+| club (基本棍法) | 290 |
+| qujing-gunfa (取经棍法) | 290 |
+| qixing-gun (七星罗刹棍) | 290 |
+| shenfeng-bian (神风鞭法) | 280 |
+| qingyun-bian (青云鞭法) | 300 |
+| yiwei-dujiang (一苇渡江) | 300 |
 
 #### 渡难 (shaolin_du_nan) 自身武功 (LPC `du-nan.c:40-80`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 340 |
-| hunyuan-yiqi | 340 |
-| shaolin-jiuyang | 340 |
-| luohan-fumogong | 320 |
-| shaolin-xinfa | 320 |
-| ruying-suixingtui | 320 |
-| dodge | 320 |
-| shaolin-shenfa | 320 |
-| whip | 340 |
-| riyue-bian | 340 |
-| parry | 340 |
-| finger | 320 |
-| nianhua-zhi | 320 |
-| strike | 320 |
-| sanhua-zhang | 320 |
-| medical | 280 |
-| shaolin-yishu | 280 |
-| buddhism | 400 |
-| literate | 300 |
-| martial-cognize | 340 |
-| unarmed | 320 |
-| jiasha-fumogong | 320 |
-| claw | 320 |
-| strike | 320 |
-| hand | 320 |
-| sword | 320 |
-| xumishan-zhang | 320 |
-| dacidabei-shou | 320 |
-| yintuoluo-zhua | 280 |
-| blade | 320 |
-| ranmu-daofa | 290 |
-| longxing-jian | 290 |
-| club | 290 |
-| qujing-gunfa | 290 |
-| qixing-gun | 290 |
-| shenfeng-bian | 280 |
-| qingyun-bian | 300 |
-| yiwei-dujiang | 300 |
+| force (内功) | 340 |
+| hunyuan-yiqi (混元一气功) | 340 |
+| shaolin-jiuyang (少林九阳功) | 340 |
+| luohan-fumogong (罗汉伏魔神功) | 320 |
+| shaolin-xinfa (少林心法) | 320 |
+| ruying-suixingtui (如影随行腿) | 320 |
+| dodge (轻功) | 320 |
+| shaolin-shenfa (少林身法) | 320 |
+| whip (鞭法) | 340 |
+| riyue-bian (日月鞭法) | 340 |
+| parry (招架) | 340 |
+| finger (指法) | 320 |
+| nianhua-zhi (拈花指) | 320 |
+| strike (掌法) | 320 |
+| sanhua-zhang (散花掌) | 320 |
+| medical (医术) | 280 |
+| shaolin-yishu (少林异术) | 280 |
+| buddhism (佛学) | 400 |
+| literate (读书写字) | 300 |
+| martial-cognize (武学修养) | 340 |
+| unarmed (拳脚) | 320 |
+| jiasha-fumogong (袈裟伏魔功) | 320 |
+| claw (爪法) | 320 |
+| strike (掌法) | 320 |
+| hand (手法) | 320 |
+| sword (剑法) | 320 |
+| xumishan-zhang (须弥山掌) | 320 |
+| dacidabei-shou (大慈大悲手) | 320 |
+| yintuoluo-zhua (阎罗钩爪) | 280 |
+| blade (刀法) | 320 |
+| ranmu-daofa (燃木刀法) | 290 |
+| longxing-jian (龙形剑法) | 290 |
+| club (基本棍法) | 290 |
+| qujing-gunfa (取经棍法) | 290 |
+| qixing-gun (七星罗刹棍) | 290 |
+| shenfeng-bian (神风鞭法) | 280 |
+| qingyun-bian (青云鞭法) | 300 |
+| yiwei-dujiang (一苇渡江) | 300 |
 
 #### 不可学习 (no_teach)
 
@@ -268,106 +268,105 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| hunyuan-yiqi | 160 |
-| strike | 160 |
-| yipai-liangsan | 160 |
-| shaolin-xinfa | 150 |
-| dodge | 150 |
-| shaolin-shenfa | 150 |
-| parry | 150 |
-| claw | 150 |
-| longzhua-gong | 160 |
-| yipai-liangsan | 160 |
-| buddhism | 180 |
-| literate | 180 |
-| medical | 180 |
-| shaolin-yishu | 180 |
+| force (内功) | 160 |
+| hunyuan-yiqi (混元一气功) | 160 |
+| strike (掌法) | 160 |
+| yipai-liangsan (一拍两散) | 160 |
+| shaolin-xinfa (少林心法) | 150 |
+| dodge (轻功) | 150 |
+| shaolin-shenfa (少林身法) | 150 |
+| parry (招架) | 150 |
+| claw (爪法) | 150 |
+| longzhua-gong (龙爪功) | 160 |
+| yipai-liangsan (一拍两散) | 160 |
+| buddhism (佛学) | 180 |
+| literate (读书写字) | 180 |
+| medical (医术) | 180 |
+| shaolin-yishu (少林异术) | 180 |
 
 #### 玄苦大师 (shaolin_xuan_ku) 自身武功 (LPC `shaolin/xuan-ku.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| hunyuan-yiqi | 180 |
-| shaolin-xinfa | 180 |
-| dodge | 180 |
-| shaolin-shenfa | 180 |
-| parry | 180 |
-| cuff | 180 |
-| staff | 180 |
-| blade | 180 |
-| sword | 180 |
-| luohan-quan | 180 |
-| weituo-gun | 180 |
-| xiuluo-dao | 180 |
-| fumo-jian | 180 |
-| buddhism | 200 |
-| literate | 200 |
-| medical | 200 |
-| shaolin-yishu | 200 |
-| hongye-daofa | 180 |
-| tiezhu-juedao | 180 |
-| jiechen-dao | 180 |
-| huilong-zhang | 180 |
-| weituo-chu | 180 |
-| qingliang-jian | 180 |
-| luohan-jian | 180 |
-| club | 180 |
-| yecha-gun | 180 |
-| luohan-gun | 180 |
-| zui-gun | 180 |
-| whip | 180 |
-| dacheng-fosuo | 180 |
-| qingyun-bian | 180 |
-| leiming-bian | 180 |
-| liuhe-bian | 180 |
+| force (内功) | 180 |
+| hunyuan-yiqi (混元一气功) | 180 |
+| shaolin-xinfa (少林心法) | 180 |
+| dodge (轻功) | 180 |
+| shaolin-shenfa (少林身法) | 180 |
+| parry (招架) | 180 |
+| cuff (拳法) | 180 |
+| staff (杖法) | 180 |
+| blade (刀法) | 180 |
+| sword (剑法) | 180 |
+| luohan-quan (罗汉拳) | 180 |
+| weituo-gun (韦陀棍) | 180 |
+| xiuluo-dao (修罗刀) | 180 |
+| fumo-jian (伏魔剑) | 180 |
+| buddhism (佛学) | 200 |
+| literate (读书写字) | 200 |
+| medical (医术) | 200 |
+| shaolin-yishu (少林异术) | 200 |
+| hongye-daofa (红叶刀法) | 180 |
+| jiechen-dao (戒尘刀法) | 180 |
+| huilong-zhang (回龙杖法) | 180 |
+| weituo-chu (韦陀杵) | 180 |
+| qingliang-jian (清凉剑法) | 180 |
+| luohan-jian (罗汉剑法) | 180 |
+| club (基本棍法) | 180 |
+| yecha-gun (夜叉棍法) | 180 |
+| luohan-gun (十八罗汉棍) | 180 |
+| zui-gun (少林醉棍) | 180 |
+| whip (鞭法) | 180 |
+| dacheng-fosuo (大乘佛索) | 180 |
+| qingyun-bian (青云鞭法) | 180 |
+| leiming-bian (雷鸣鞭法) | 180 |
+| liuhe-bian (六合鞭法) | 180 |
 
 #### 玄难大师 (shaolin_xuan_nan) 自身武功 (LPC `shaolin/xuan-nan.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 125 |
-| hunyuan-yiqi | 125 |
-| shaolin-xinfa | 125 |
-| dodge | 125 |
-| shaolin-shenfa | 125 |
-| parry | 125 |
-| cuff | 125 |
-| club | 125 |
-| finger | 125 |
-| strike | 125 |
-| jingang-quan | 125 |
-| wuchang-zhang | 125 |
-| yizhi-chan | 125 |
-| banruo-zhang | 125 |
-| buddhism | 180 |
-| literate | 180 |
-| medical | 180 |
-| shaolin-yishu | 180 |
+| force (内功) | 125 |
+| hunyuan-yiqi (混元一气功) | 125 |
+| shaolin-xinfa (少林心法) | 125 |
+| dodge (轻功) | 125 |
+| shaolin-shenfa (少林身法) | 125 |
+| parry (招架) | 125 |
+| cuff (拳法) | 125 |
+| club (基本棍法) | 125 |
+| finger (指法) | 125 |
+| strike (掌法) | 125 |
+| jingang-quan (大金刚拳) | 125 |
+| wuchang-zhang (无常杖) | 125 |
+| yizhi-chan (一指禅) | 125 |
+| banruo-zhang (般若掌) | 125 |
+| buddhism (佛学) | 180 |
+| literate (读书写字) | 180 |
+| medical (医术) | 180 |
+| shaolin-yishu (少林异术) | 180 |
 
 #### 玄痛大师 (shaolin_xuan_tong) 自身武功 (LPC `shaolin/xuan-tong.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| hunyuan-yiqi | 140 |
-| shaolin-xinfa | 140 |
-| dodge | 140 |
-| shaolin-shenfa | 140 |
-| parry | 140 |
-| hand | 140 |
-| claw | 140 |
-| club | 140 |
-| staff | 140 |
-| zui-gun | 140 |
-| pudu-zhang | 140 |
-| qianye-shou | 140 |
-| yingzhua-gong | 140 |
-| buddhism | 180 |
-| literate | 180 |
-| medical | 180 |
-| shaolin-yishu | 180 |
+| force (内功) | 140 |
+| hunyuan-yiqi (混元一气功) | 140 |
+| shaolin-xinfa (少林心法) | 140 |
+| dodge (轻功) | 140 |
+| shaolin-shenfa (少林身法) | 140 |
+| parry (招架) | 140 |
+| hand (手法) | 140 |
+| claw (爪法) | 140 |
+| club (基本棍法) | 140 |
+| staff (杖法) | 140 |
+| zui-gun (少林醉棍) | 140 |
+| pudu-zhang (普渡杖) | 140 |
+| qianye-shou (千叶掌) | 140 |
+| yingzhua-gong (鹰爪功) | 140 |
+| buddhism (佛学) | 180 |
+| literate (读书写字) | 180 |
+| medical (医术) | 180 |
+| shaolin-yishu (少林异术) | 180 |
 
 #### 不可学习 (no_teach)
 
@@ -402,152 +401,152 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 70 |
-| hunyuan-yiqi | 70 |
-| shaolin-xinfa | 70 |
-| dodge | 70 |
-| shaolin-shenfa | 70 |
-| finger | 68 |
-| nianhua-zhi | 68 |
-| parry | 70 |
-| sword | 80 |
-| damo-jian | 80 |
-| buddhism | 70 |
-| literate | 70 |
+| force (内功) | 70 |
+| hunyuan-yiqi (混元一气功) | 70 |
+| shaolin-xinfa (少林心法) | 70 |
+| dodge (轻功) | 70 |
+| shaolin-shenfa (少林身法) | 70 |
+| finger (指法) | 68 |
+| nianhua-zhi (拈花指) | 68 |
+| parry (招架) | 70 |
+| sword (剑法) | 80 |
+| damo-jian (达摩剑) | 80 |
+| buddhism (佛学) | 70 |
+| literate (读书写字) | 70 |
 
 #### 慧洁尊者 (shaolin_hui-jie) 自身武功 (LPC `shaolin/hui-jie.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 70 |
-| hunyuan-yiqi | 70 |
-| shaolin-xinfa | 70 |
-| dodge | 70 |
-| shaolin-shenfa | 70 |
-| blade | 75 |
-| cibei-dao | 75 |
-| club | 77 |
-| weituo-gun | 77 |
-| parry | 70 |
-| buddhism | 70 |
-| literate | 70 |
+| force (内功) | 70 |
+| hunyuan-yiqi (混元一气功) | 70 |
+| shaolin-xinfa (少林心法) | 70 |
+| dodge (轻功) | 70 |
+| shaolin-shenfa (少林身法) | 70 |
+| blade (刀法) | 75 |
+| cibei-dao (慈悲刀) | 75 |
+| club (基本棍法) | 77 |
+| weituo-gun (韦陀棍) | 77 |
+| parry (招架) | 70 |
+| buddhism (佛学) | 70 |
+| literate (读书写字) | 70 |
 
 #### 慧空尊者 (shaolin_hui-kong) 自身武功 (LPC `shaolin/hui-kong.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 70 |
-| hunyuan-yiqi | 70 |
-| shaolin-xinfa | 70 |
-| dodge | 70 |
-| shaolin-shenfa | 70 |
-| staff | 70 |
-| wuchang-zhang | 70 |
-| parry | 70 |
-| buddhism | 70 |
-| literate | 70 |
+| force (内功) | 70 |
+| hunyuan-yiqi (混元一气功) | 70 |
+| shaolin-xinfa (少林心法) | 70 |
+| dodge (轻功) | 70 |
+| shaolin-shenfa (少林身法) | 70 |
+| staff (杖法) | 70 |
+| wuchang-zhang (无常杖) | 70 |
+| parry (招架) | 70 |
+| buddhism (佛学) | 70 |
+| literate (读书写字) | 70 |
 
 #### 慧名尊者 (shaolin_hui-ming) 自身武功 (LPC `shaolin/hui-ming.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 70 |
-| hunyuan-yiqi | 70 |
-| shaolin-xinfa | 70 |
-| dodge | 70 |
-| shaolin-shenfa | 70 |
-| strike | 74 |
-| banruo-zhang | 74 |
-| claw | 70 |
-| yingzhua-gong | 70 |
-| parry | 70 |
-| buddhism | 70 |
-| literate | 70 |
+| force (内功) | 70 |
+| hunyuan-yiqi (混元一气功) | 70 |
+| shaolin-xinfa (少林心法) | 70 |
+| dodge (轻功) | 70 |
+| shaolin-shenfa (少林身法) | 70 |
+| strike (掌法) | 74 |
+| banruo-zhang (般若掌) | 74 |
+| claw (爪法) | 70 |
+| yingzhua-gong (鹰爪功) | 70 |
+| parry (招架) | 70 |
+| buddhism (佛学) | 70 |
+| literate (读书写字) | 70 |
 
 #### 慧如尊者 (shaolin_hui-ru) 自身武功 (LPC `shaolin/hui-ru.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 70 |
-| hunyuan-yiqi | 70 |
-| shaolin-xinfa | 70 |
-| dodge | 70 |
-| shaolin-shenfa | 70 |
-| sword | 70 |
-| fumo-jian | 70 |
-| parry | 70 |
-| buddhism | 70 |
-| literate | 70 |
+| force (内功) | 70 |
+| hunyuan-yiqi (混元一气功) | 70 |
+| shaolin-xinfa (少林心法) | 70 |
+| dodge (轻功) | 70 |
+| shaolin-shenfa (少林身法) | 70 |
+| sword (剑法) | 70 |
+| fumo-jian (伏魔剑) | 70 |
+| parry (招架) | 70 |
+| buddhism (佛学) | 70 |
+| literate (读书写字) | 70 |
 
 #### 慧色尊者 (shaolin_hui-se) 自身武功 (LPC `shaolin/hui-se.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 70 |
-| hunyuan-yiqi | 70 |
-| shaolin-xinfa | 70 |
-| dodge | 70 |
-| shaolin-shenfa | 70 |
-| claw | 74 |
-| longzhua-gong | 74 |
-| strike | 70 |
-| sanhua-zhang | 70 |
-| parry | 70 |
-| buddhism | 70 |
-| literate | 70 |
+| force (内功) | 70 |
+| hunyuan-yiqi (混元一气功) | 70 |
+| shaolin-xinfa (少林心法) | 70 |
+| dodge (轻功) | 70 |
+| shaolin-shenfa (少林身法) | 70 |
+| claw (爪法) | 74 |
+| longzhua-gong (龙爪功) | 74 |
+| strike (掌法) | 70 |
+| sanhua-zhang (散花掌) | 70 |
+| parry (招架) | 70 |
+| buddhism (佛学) | 70 |
+| literate (读书写字) | 70 |
 
 #### 慧修尊者 (shaolin_hui-xiu) 自身武功 (LPC `shaolin/hui-xiu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 70 |
-| hunyuan-yiqi | 70 |
-| shaolin-xinfa | 70 |
-| dodge | 70 |
-| shaolin-shenfa | 70 |
-| cuff | 75 |
-| jingang-quan | 75 |
-| staff | 76 |
-| pudu-zhang | 76 |
-| parry | 70 |
-| buddhism | 70 |
-| literate | 70 |
+| force (内功) | 70 |
+| hunyuan-yiqi (混元一气功) | 70 |
+| shaolin-xinfa (少林心法) | 70 |
+| dodge (轻功) | 70 |
+| shaolin-shenfa (少林身法) | 70 |
+| cuff (拳法) | 75 |
+| jingang-quan (大金刚拳) | 75 |
+| staff (杖法) | 76 |
+| pudu-zhang (普渡杖) | 76 |
+| parry (招架) | 70 |
+| buddhism (佛学) | 70 |
+| literate (读书写字) | 70 |
 
 #### 慧虚尊者 (shaolin_hui-xu) 自身武功 (LPC `shaolin/hui-xu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 70 |
-| hunyuan-yiqi | 70 |
-| shaolin-xinfa | 70 |
-| dodge | 70 |
-| shaolin-shenfa | 70 |
-| hand | 69 |
-| fengyun-shou | 69 |
-| club | 78 |
-| zui-gun | 78 |
-| parry | 70 |
-| buddhism | 70 |
-| literate | 70 |
+| force (内功) | 70 |
+| hunyuan-yiqi (混元一气功) | 70 |
+| shaolin-xinfa (少林心法) | 70 |
+| dodge (轻功) | 70 |
+| shaolin-shenfa (少林身法) | 70 |
+| hand (手法) | 69 |
+| fengyun-shou (风云手) | 69 |
+| club (基本棍法) | 78 |
+| zui-gun (少林醉棍) | 78 |
+| parry (招架) | 70 |
+| buddhism (佛学) | 70 |
+| literate (读书写字) | 70 |
 
 #### 慧真尊者 (shaolin_hui-zhen) 自身武功 (LPC `shaolin/hui-zhen.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 100 |
-| hunyuan-yiqi | 100 |
-| shaolin-xinfa | 100 |
-| dodge | 80 |
-| shaolin-shenfa | 80 |
-| finger | 90 |
-| yizhi-chan | 90 |
-| strike | 70 |
-| banruo-zhang | 70 |
-| sword | 80 |
-| damo-jian | 80 |
-| parry | 80 |
-| buddhism | 100 |
-| literate | 100 |
+| force (内功) | 100 |
+| hunyuan-yiqi (混元一气功) | 100 |
+| shaolin-xinfa (少林心法) | 100 |
+| dodge (轻功) | 80 |
+| shaolin-shenfa (少林身法) | 80 |
+| finger (指法) | 90 |
+| yizhi-chan (一指禅) | 90 |
+| strike (掌法) | 70 |
+| banruo-zhang (般若掌) | 70 |
+| sword (剑法) | 80 |
+| damo-jian (达摩剑) | 80 |
+| parry (招架) | 80 |
+| buddhism (佛学) | 100 |
+| literate (读书写字) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -579,301 +578,299 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| hand | 90 |
-| fengyun-shou | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| hand (手法) | 90 |
+| fengyun-shou (风云手) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄和 (shaolin_cheng-he) 自身武功 (LPC `shaolin/cheng-he.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| sword | 95 |
-| fumo-jian | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| qingliang-jian | 80 |
-| luohan-jian | 80 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| sword (剑法) | 95 |
+| fumo-jian (伏魔剑) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| qingliang-jian (清凉剑法) | 80 |
+| luohan-jian (罗汉剑法) | 80 |
 
 #### 澄寂 (shaolin_cheng-ji) 自身武功 (LPC `shaolin/cheng-ji.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| club | 95 |
-| staff | 95 |
-| weituo-gun | 95 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| weituo-chu | 80 |
-| yecha-gun | 80 |
-| luohan-gun | 80 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| club (基本棍法) | 95 |
+| staff (杖法) | 95 |
+| weituo-gun (韦陀棍) | 95 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| weituo-chu (韦陀杵) | 80 |
+| yecha-gun (夜叉棍法) | 80 |
+| luohan-gun (十八罗汉棍) | 80 |
 
 #### 澄坚 (shaolin_cheng-jian) 自身武功 (LPC `shaolin/cheng-jian.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| finger | 90 |
-| nianhua-zhi | 90 |
-| qufannao-zhi | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| finger (指法) | 90 |
+| nianhua-zhi (拈花指) | 90 |
+| qufannao-zhi (曲烦恼指) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄净 (shaolin_cheng-jing) 自身武功 (LPC `shaolin/cheng-jing.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| claw | 90 |
-| longzhua-gong | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| jimie-zhua | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| claw (爪法) | 90 |
+| longzhua-gong (龙爪功) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| jimie-zhua (寂灭爪) | 85 |
 
 #### 澄灵 (shaolin_cheng-ling) 自身武功 (LPC `shaolin/cheng-ling.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| club | 90 |
-| zui-gun | 95 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| club (基本棍法) | 90 |
+| zui-gun (少林醉棍) | 95 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄灭 (shaolin_cheng-mie) 自身武功 (LPC `shaolin/cheng-mie.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| staff | 90 |
-| wuchang-zhang | 95 |
-| weituo-chu | 80 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| staff (杖法) | 90 |
+| wuchang-zhang (无常杖) | 95 |
+| weituo-chu (韦陀杵) | 80 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄明 (shaolin_cheng-ming) 自身武功 (LPC `shaolin/cheng-ming.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| strike | 90 |
-| woshi-zhang | 90 |
-| banruo-zhang | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| strike (掌法) | 90 |
+| woshi-zhang (握石掌) | 90 |
+| banruo-zhang (般若掌) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄尚 (shaolin_cheng-shang) 自身武功 (LPC `shaolin/cheng-shang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| sword | 90 |
-| damo-jian | 95 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| sword (剑法) | 90 |
+| damo-jian (达摩剑) | 95 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄识 (shaolin_cheng-shi) 自身武功 (LPC `shaolin/cheng-shi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| claw | 90 |
-| yingzhua-gong | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| claw (爪法) | 90 |
+| yingzhua-gong (鹰爪功) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄思 (shaolin_cheng-si) 自身武功 (LPC `shaolin/cheng-si.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| strike | 90 |
-| sanhua-zhang | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| staff | 85 |
-| huilong-zhang | 80 |
-| weituo-chu | 80 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| strike (掌法) | 90 |
+| sanhua-zhang (散花掌) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| staff (杖法) | 85 |
+| huilong-zhang (回龙杖法) | 80 |
+| weituo-chu (韦陀杵) | 80 |
 
 #### 澄心 (shaolin_cheng-xin) 自身武功 (LPC `shaolin/cheng-xin.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| hand | 90 |
-| qianye-shou | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| hand (手法) | 90 |
+| qianye-shou (千叶掌) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄信 (shaolin_cheng-xin2) 自身武功 (LPC `shaolin/cheng-xin2.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| blade | 95 |
-| xiuluo-dao | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| hongye-daofa | 80 |
-| tiezhu-juedao | 80 |
-| jiechen-dao | 80 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| blade (刀法) | 95 |
+| xiuluo-dao (修罗刀) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| hongye-daofa (红叶刀法) | 80 |
+| jiechen-dao (戒尘刀法) | 80 |
 
 #### 澄行 (shaolin_cheng-xing) 自身武功 (LPC `shaolin/cheng-xing.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| blade | 90 |
-| cibei-dao | 95 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| hongye-daofa | 80 |
-| tiezhu-juedao | 80 |
-| jiechen-dao | 80 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| blade (刀法) | 90 |
+| cibei-dao (慈悲刀) | 95 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| hongye-daofa (红叶刀法) | 80 |
+| jiechen-dao (戒尘刀法) | 80 |
 
 #### 澄意 (shaolin_cheng-yi) 自身武功 (LPC `shaolin/cheng-yi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| cuff | 95 |
-| luohan-quan | 95 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| fuhu-quan | 80 |
-| zuiquan-sanda | 80 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| cuff (拳法) | 95 |
+| luohan-quan (罗汉拳) | 95 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| fuhu-quan (伏虎拳) | 80 |
+| zuiquan-sanda (醉拳三打) | 80 |
 
 #### 澄欲 (shaolin_cheng-yu) 自身武功 (LPC `shaolin/cheng-yu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| staff | 90 |
-| pudu-zhang | 95 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| staff (杖法) | 90 |
+| pudu-zhang (普渡杖) | 95 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
 
 #### 澄知 (shaolin_cheng-zhi) 自身武功 (LPC `shaolin/cheng-zhi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| cuff | 95 |
-| jingang-quan | 95 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| unarmed | 85 |
-| shaolin-tantui | 80 |
-| qinna-shibada | 80 |
-| pona-gong | 80 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| cuff (拳法) | 95 |
+| jingang-quan (大金刚拳) | 95 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| unarmed (拳脚) | 85 |
+| shaolin-tantui (少林弹腿) | 80 |
+| qinna-shibada (擒拿十八打) | 80 |
+| pona-gong (破拿功) | 80 |
 
 #### 澄志 (shaolin_cheng-zhi2) 自身武功 (LPC `shaolin/cheng-zhi2.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 85 |
-| hunyuan-yiqi | 85 |
-| shaolin-xinfa | 85 |
-| dodge | 85 |
-| shaolin-shenfa | 85 |
-| finger | 90 |
-| yizhi-chan | 90 |
-| parry | 85 |
-| buddhism | 85 |
-| literate | 85 |
-| dacheng-fosuo | 80 |
-| qingyun-bian | 80 |
-| leiming-bian | 80 |
-| liuhe-bian | 80 |
-| whip | 85 |
+| force (内功) | 85 |
+| hunyuan-yiqi (混元一气功) | 85 |
+| shaolin-xinfa (少林心法) | 85 |
+| dodge (轻功) | 85 |
+| shaolin-shenfa (少林身法) | 85 |
+| finger (指法) | 90 |
+| yizhi-chan (一指禅) | 90 |
+| parry (招架) | 85 |
+| buddhism (佛学) | 85 |
+| literate (读书写字) | 85 |
+| dacheng-fosuo (大乘佛索) | 80 |
+| qingyun-bian (青云鞭法) | 80 |
+| leiming-bian (雷鸣鞭法) | 80 |
+| liuhe-bian (六合鞭法) | 80 |
+| whip (鞭法) | 85 |
 
 #### 不可学习 (no_teach)
 
@@ -906,134 +903,134 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 50 |
-| hunyuan-yiqi | 50 |
-| shaolin-xinfa | 50 |
-| dodge | 50 |
-| shaolin-shenfa | 50 |
-| strike | 50 |
-| banruo-zhang | 50 |
-| parry | 50 |
-| damo-jian | 50 |
-| buddhism | 50 |
-| literate | 50 |
+| force (内功) | 50 |
+| hunyuan-yiqi (混元一气功) | 50 |
+| shaolin-xinfa (少林心法) | 50 |
+| dodge (轻功) | 50 |
+| shaolin-shenfa (少林身法) | 50 |
+| strike (掌法) | 50 |
+| banruo-zhang (般若掌) | 50 |
+| parry (招架) | 50 |
+| damo-jian (达摩剑) | 50 |
+| buddhism (佛学) | 50 |
+| literate (读书写字) | 50 |
 
 #### 道成禅师 (shaolin_dao-cheng) 自身武功 (LPC `shaolin/dao-cheng.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 50 |
-| hunyuan-yiqi | 50 |
-| shaolin-xinfa | 50 |
-| dodge | 50 |
-| shaolin-shenfa | 50 |
-| strike | 50 |
-| banruo-zhang | 50 |
-| claw | 52 |
-| longzhua-gong | 52 |
-| parry | 50 |
-| buddhism | 50 |
-| literate | 50 |
+| force (内功) | 50 |
+| hunyuan-yiqi (混元一气功) | 50 |
+| shaolin-xinfa (少林心法) | 50 |
+| dodge (轻功) | 50 |
+| shaolin-shenfa (少林身法) | 50 |
+| strike (掌法) | 50 |
+| banruo-zhang (般若掌) | 50 |
+| claw (爪法) | 52 |
+| longzhua-gong (龙爪功) | 52 |
+| parry (招架) | 50 |
+| buddhism (佛学) | 50 |
+| literate (读书写字) | 50 |
 
 #### 道果禅师 (shaolin_dao-guo) 自身武功 (LPC `shaolin/dao-guo.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 50 |
-| hunyuan-yiqi | 50 |
-| shaolin-xinfa | 50 |
-| dodge | 50 |
-| shaolin-shenfa | 50 |
-| strike | 50 |
-| banruo-zhang | 50 |
-| parry | 50 |
-| sword | 50 |
-| damo-jian | 50 |
-| buddhism | 50 |
-| literate | 50 |
+| force (内功) | 50 |
+| hunyuan-yiqi (混元一气功) | 50 |
+| shaolin-xinfa (少林心法) | 50 |
+| dodge (轻功) | 50 |
+| shaolin-shenfa (少林身法) | 50 |
+| strike (掌法) | 50 |
+| banruo-zhang (般若掌) | 50 |
+| parry (招架) | 50 |
+| sword (剑法) | 50 |
+| damo-jian (达摩剑) | 50 |
+| buddhism (佛学) | 50 |
+| literate (读书写字) | 50 |
 
 #### 道觉禅师 (shaolin_dao-jue) 自身武功 (LPC `shaolin/dao-jue.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 50 |
-| hunyuan-yiqi | 50 |
-| shaolin-xinfa | 50 |
-| dodge | 50 |
-| shaolin-shenfa | 50 |
-| hand | 53 |
-| fengyun-shou | 53 |
-| cuff | 55 |
-| jingang-quan | 55 |
-| parry | 50 |
-| buddhism | 50 |
-| literate | 50 |
+| force (内功) | 50 |
+| hunyuan-yiqi (混元一气功) | 50 |
+| shaolin-xinfa (少林心法) | 50 |
+| dodge (轻功) | 50 |
+| shaolin-shenfa (少林身法) | 50 |
+| hand (手法) | 53 |
+| fengyun-shou (风云手) | 53 |
+| cuff (拳法) | 55 |
+| jingang-quan (大金刚拳) | 55 |
+| parry (招架) | 50 |
+| buddhism (佛学) | 50 |
+| literate (读书写字) | 50 |
 
 #### 道品禅师 (shaolin_dao-pin) 自身武功 (LPC `shaolin/dao-pin.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 50 |
-| hunyuan-yiqi | 50 |
-| shaolin-xinfa | 50 |
-| dodge | 50 |
-| shaolin-shenfa | 50 |
-| finger | 51 |
-| nianhua-zhi | 51 |
-| blade | 54 |
-| cibei-dao | 54 |
-| parry | 50 |
-| buddhism | 50 |
-| literate | 50 |
+| force (内功) | 50 |
+| hunyuan-yiqi (混元一气功) | 50 |
+| shaolin-xinfa (少林心法) | 50 |
+| dodge (轻功) | 50 |
+| shaolin-shenfa (少林身法) | 50 |
+| finger (指法) | 51 |
+| nianhua-zhi (拈花指) | 51 |
+| blade (刀法) | 54 |
+| cibei-dao (慈悲刀) | 54 |
+| parry (招架) | 50 |
+| buddhism (佛学) | 50 |
+| literate (读书写字) | 50 |
 
 #### 道相禅师 (shaolin_dao-xiang) 自身武功 (LPC `shaolin/dao-xiang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 50 |
-| hunyuan-yiqi | 50 |
-| shaolin-xinfa | 50 |
-| dodge | 50 |
-| shaolin-shenfa | 50 |
-| strike | 50 |
-| banruo-zhang | 50 |
-| parry | 50 |
-| sword | 50 |
-| damo-jian | 50 |
-| buddhism | 50 |
-| literate | 50 |
+| force (内功) | 50 |
+| hunyuan-yiqi (混元一气功) | 50 |
+| shaolin-xinfa (少林心法) | 50 |
+| dodge (轻功) | 50 |
+| shaolin-shenfa (少林身法) | 50 |
+| strike (掌法) | 50 |
+| banruo-zhang (般若掌) | 50 |
+| parry (招架) | 50 |
+| sword (剑法) | 50 |
+| damo-jian (达摩剑) | 50 |
+| buddhism (佛学) | 50 |
+| literate (读书写字) | 50 |
 
 #### 道象禅师 (shaolin_dao-xiang2) 自身武功 (LPC `shaolin/dao-xiang2.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 50 |
-| hunyuan-yiqi | 50 |
-| shaolin-xinfa | 50 |
-| dodge | 50 |
-| shaolin-shenfa | 50 |
-| strike | 50 |
-| banruo-zhang | 50 |
-| damo-jian | 50 |
-| buddhism | 50 |
-| literate | 50 |
+| force (内功) | 50 |
+| hunyuan-yiqi (混元一气功) | 50 |
+| shaolin-xinfa (少林心法) | 50 |
+| dodge (轻功) | 50 |
+| shaolin-shenfa (少林身法) | 50 |
+| strike (掌法) | 50 |
+| banruo-zhang (般若掌) | 50 |
+| damo-jian (达摩剑) | 50 |
+| buddhism (佛学) | 50 |
+| literate (读书写字) | 50 |
 
 #### 道正禅师 (shaolin_dao-zheng) 自身武功 (LPC `shaolin/dao-zheng.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 50 |
-| hunyuan-yiqi | 50 |
-| shaolin-xinfa | 50 |
-| dodge | 50 |
-| shaolin-shenfa | 50 |
-| strike | 50 |
-| sanhua-zhang | 50 |
-| parry | 50 |
-| sword | 50 |
-| damo-jian | 50 |
-| buddhism | 50 |
-| literate | 50 |
+| force (内功) | 50 |
+| hunyuan-yiqi (混元一气功) | 50 |
+| shaolin-xinfa (少林心法) | 50 |
+| dodge (轻功) | 50 |
+| shaolin-shenfa (少林身法) | 50 |
+| strike (掌法) | 50 |
+| sanhua-zhang (散花掌) | 50 |
+| parry (招架) | 50 |
+| sword (剑法) | 50 |
+| damo-jian (达摩剑) | 50 |
+| buddhism (佛学) | 50 |
+| literate (读书写字) | 50 |
 
 #### 不可学习 (no_teach)
 
@@ -1070,50 +1067,50 @@
 
 | 武功 | 等级 |
 |------|------|
-| buddhism | 450 |
-| literate | 300 |
-| blade | 300 |
-| claw | 300 |
-| club | 300 |
-| unarmed | 300 |
-| jiasha-fumogong | 300 |
-| cuff | 300 |
-| dodge | 300 |
-| finger | 300 |
-| force | 350 |
-| hand | 300 |
-| parry | 300 |
-| staff | 300 |
-| strike | 300 |
-| sword | 300 |
-| whip | 300 |
-| banruo-zhang | 300 |
-| cibei-dao | 300 |
-| damo-jian | 300 |
-| luohan-fumogong | 300 |
-| fengyun-shou | 300 |
-| fumo-jian | 300 |
-| hunyuan-yiqi | 300 |
-| ruying-suixingtui | 300 |
-| shaolin-xinfa | 300 |
-| jingang-quan | 300 |
-| longzhua-gong | 300 |
-| luohan-quan | 300 |
-| nianhua-zhi | 300 |
-| pudu-zhang | 300 |
-| qianye-shou | 300 |
-| rulai-zhang | 300 |
-| sanhua-zhang | 300 |
-| riyue-bian | 300 |
-| shaolin-shenfa | 300 |
-| weituo-gun | 300 |
-| wuchang-zhang | 300 |
-| xiuluo-dao | 300 |
-| yingzhua-gong | 300 |
-| yijinjing | 350 |
-| yizhi-chan | 300 |
-| zui-gun | 300 |
-| jingang-buhuaiti | 300 |
+| buddhism (佛学) | 450 |
+| literate (读书写字) | 300 |
+| blade (刀法) | 300 |
+| claw (爪法) | 300 |
+| club (基本棍法) | 300 |
+| unarmed (拳脚) | 300 |
+| jiasha-fumogong (袈裟伏魔功) | 300 |
+| cuff (拳法) | 300 |
+| dodge (轻功) | 300 |
+| finger (指法) | 300 |
+| force (内功) | 350 |
+| hand (手法) | 300 |
+| parry (招架) | 300 |
+| staff (杖法) | 300 |
+| strike (掌法) | 300 |
+| sword (剑法) | 300 |
+| whip (鞭法) | 300 |
+| banruo-zhang (般若掌) | 300 |
+| cibei-dao (慈悲刀) | 300 |
+| damo-jian (达摩剑) | 300 |
+| luohan-fumogong (罗汉伏魔神功) | 300 |
+| fengyun-shou (风云手) | 300 |
+| fumo-jian (伏魔剑) | 300 |
+| hunyuan-yiqi (混元一气功) | 300 |
+| ruying-suixingtui (如影随行腿) | 300 |
+| shaolin-xinfa (少林心法) | 300 |
+| jingang-quan (大金刚拳) | 300 |
+| longzhua-gong (龙爪功) | 300 |
+| luohan-quan (罗汉拳) | 300 |
+| nianhua-zhi (拈花指) | 300 |
+| pudu-zhang (普渡杖) | 300 |
+| qianye-shou (千叶掌) | 300 |
+| rulai-zhang (千手如来掌) | 300 |
+| sanhua-zhang (散花掌) | 300 |
+| riyue-bian (日月鞭法) | 300 |
+| shaolin-shenfa (少林身法) | 300 |
+| weituo-gun (韦陀棍) | 300 |
+| wuchang-zhang (无常杖) | 300 |
+| xiuluo-dao (修罗刀) | 300 |
+| yingzhua-gong (鹰爪功) | 300 |
+| yijinjing (易筋经神功) | 350 |
+| yizhi-chan (一指禅) | 300 |
+| zui-gun (少林醉棍) | 300 |
+| jingang-buhuaiti (金刚不坏体) | 300 |
 
 #### 不可学习 (no_teach)
 

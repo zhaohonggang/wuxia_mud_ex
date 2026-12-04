@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.ChongyangShenzhang.Lian do
   激发 strike 为重阳神掌 → 准备重阳神掌 → 内功>=120 → 真气>=100 → 目标存活。
   前置广播后攻击方扣 80 真气，连续 `do_attack` 4 击，收招忙乱 `1+random(4)`。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - LPC 的 4 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击
     `level/15` 基础伤害 + 命中判定 `level/2 + random(level)` vs 目标 `dodge`；
   - `.c` 的 `me->set_temp("action_flag", af)` 只是把出招位标记为 strike，折算后

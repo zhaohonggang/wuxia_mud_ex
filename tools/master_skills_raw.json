@@ -5637,10 +5637,6 @@
         "level": 390
       },
       {
-        "skill": "yunv-xinfa",
-        "level": 390
-      },
-      {
         "skill": "yunv-xinjing",
         "level": 390
       },
@@ -5710,10 +5706,6 @@
       },
       {
         "skill": "medical",
-        "level": 380
-      },
-      {
-        "skill": "yunv-xinjing",
         "level": 380
       },
       {
@@ -7548,10 +7540,6 @@
         "level": 80
       },
       {
-        "skill": "tiezhu-juedao",
-        "level": 80
-      },
-      {
         "skill": "jiechen-dao",
         "level": 80
       }
@@ -7623,10 +7611,6 @@
       },
       {
         "skill": "hongye-daofa",
-        "level": 80
-      },
-      {
-        "skill": "tiezhu-juedao",
         "level": 80
       },
       {
@@ -10482,10 +10466,6 @@
       },
       {
         "skill": "hongye-daofa",
-        "level": 180
-      },
-      {
-        "skill": "tiezhu-juedao",
         "level": 180
       },
       {

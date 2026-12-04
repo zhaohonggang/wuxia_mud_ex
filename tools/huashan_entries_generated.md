@@ -23,21 +23,21 @@
 
 | 武功 | 等级 |
 |------|------|
-| cuff | 190 |
-| force | 210 |
-| blade | 180 |
-| sword | 220 |
-| dodge | 190 |
-| parry | 200 |
-| strike | 190 |
-| zixia-shengong | 210 |
-| huashan-xinfa | 210 |
-| poyu-quan | 190 |
-| fanliangyi-dao | 180 |
-| huashan-jian | 220 |
-| hunyuan-zhang | 190 |
-| feiyan-huixiang | 190 |
-| literate | 140 |
+| cuff (拳法) | 190 |
+| force (内功) | 210 |
+| blade (刀法) | 180 |
+| sword (剑法) | 220 |
+| dodge (轻功) | 190 |
+| parry (招架) | 200 |
+| strike (掌法) | 190 |
+| zixia-shengong (紫霞神功) | 210 |
+| huashan-xinfa (华山心法) | 210 |
+| poyu-quan (破玉拳) | 190 |
+| fanliangyi-dao (反两仪刀法) | 180 |
+| huashan-jian (华山剑法) | 220 |
+| hunyuan-zhang (混元无极掌) | 190 |
+| feiyan-huixiang (飞燕回翔) | 190 |
+| literate (读书写字) | 140 |
 
 #### 不可学习 (no_teach)
 
@@ -69,37 +69,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| unarmed | 240 | 0 |
-| cuff | 240 | 0 |
-| strike | 240 | 0 |
-| huashan_zhang | 240 | 0 |
-| sword | 280 | 0 |
-| force | 200 | 0 |
-| parry | 280 | 0 |
-| dodge | 240 | 0 |
-| literate | 150 | 0 |
-| huashan_jian | 280 | 0 |
-| huashan_xinfa | 200 | 0 |
-| huashan_quan | 200 | 0 |
-| huashan_shenfa | 240 | 0 |
+| unarmed (拳脚) | 240 | 0 |
+| cuff (拳法) | 240 | 0 |
+| strike (掌法) | 240 | 0 |
+| huashan_zhang (华山掌) | 240 | 0 |
+| sword (剑法) | 280 | 0 |
+| force (内功) | 200 | 0 |
+| parry (招架) | 280 | 0 |
+| dodge (轻功) | 240 | 0 |
+| literate (读书写字) | 150 | 0 |
+| huashan_jian (华山剑法) | 280 | 0 |
+| huashan_xinfa (华山心法) | 200 | 0 |
+| huashan_quan (华山拳) | 200 | 0 |
+| huashan_shenfa (华山身法) | 240 | 0 |
 
 #### 成不忧 (huashan_cheng_buyou) 自身武功 (LPC `huashan/cheng-buyou.c`)
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 240 |
-| cuff | 240 |
-| strike | 240 |
-| huashan-zhang | 240 |
-| sword | 280 |
-| force | 200 |
-| parry | 280 |
-| dodge | 240 |
-| literate | 150 |
-| huashan-jian | 280 |
-| huashan-xinfa | 200 |
-| huashan-quan | 200 |
-| huashan-shenfa | 240 |
+| unarmed (拳脚) | 240 |
+| cuff (拳法) | 240 |
+| strike (掌法) | 240 |
+| huashan-zhang (华山掌) | 240 |
+| sword (剑法) | 280 |
+| force (内功) | 200 |
+| parry (招架) | 280 |
+| dodge (轻功) | 240 |
+| literate (读书写字) | 150 |
+| huashan-jian (华山剑法) | 280 |
+| huashan-xinfa (华山心法) | 200 |
+| huashan-quan (华山拳) | 200 |
+| huashan-shenfa (华山身法) | 240 |
 
 #### 不可学习 (no_teach)
 
@@ -131,37 +131,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| unarmed | 240 | 0 |
-| cuff | 240 | 0 |
-| strike | 240 | 0 |
-| huashan_zhang | 240 | 0 |
-| sword | 280 | 0 |
-| force | 200 | 0 |
-| parry | 280 | 0 |
-| dodge | 240 | 0 |
-| literate | 150 | 0 |
-| huashan_jian | 280 | 0 |
-| huashan_xinfa | 200 | 0 |
-| huashan_quan | 200 | 0 |
-| huashan_shenfa | 240 | 0 |
+| unarmed (拳脚) | 240 | 0 |
+| cuff (拳法) | 240 | 0 |
+| strike (掌法) | 240 | 0 |
+| huashan_zhang (华山掌) | 240 | 0 |
+| sword (剑法) | 280 | 0 |
+| force (内功) | 200 | 0 |
+| parry (招架) | 280 | 0 |
+| dodge (轻功) | 240 | 0 |
+| literate (读书写字) | 150 | 0 |
+| huashan_jian (华山剑法) | 280 | 0 |
+| huashan_xinfa (华山心法) | 200 | 0 |
+| huashan_quan (华山拳) | 200 | 0 |
+| huashan_shenfa (华山身法) | 240 | 0 |
 
 #### 封不平 (huashan_feng_buping) 自身武功 (LPC `huashan/feng-buping.c`)
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 240 |
-| cuff | 240 |
-| strike | 240 |
-| huashan-zhang | 240 |
-| sword | 280 |
-| force | 200 |
-| parry | 280 |
-| dodge | 240 |
-| literate | 150 |
-| huashan-jian | 280 |
-| huashan-xinfa | 200 |
-| huashan-quan | 200 |
-| huashan-shenfa | 240 |
+| unarmed (拳脚) | 240 |
+| cuff (拳法) | 240 |
+| strike (掌法) | 240 |
+| huashan-zhang (华山掌) | 240 |
+| sword (剑法) | 280 |
+| force (内功) | 200 |
+| parry (招架) | 280 |
+| dodge (轻功) | 240 |
+| literate (读书写字) | 150 |
+| huashan-jian (华山剑法) | 280 |
+| huashan-xinfa (华山心法) | 200 |
+| huashan-quan (华山拳) | 200 |
+| huashan-shenfa (华山身法) | 240 |
 
 #### 不可学习 (no_teach)
 
@@ -199,21 +199,21 @@
 
 | 武功 | 等级 |
 |------|------|
-| cuff | 180 |
-| force | 180 |
-| blade | 180 |
-| sword | 180 |
-| dodge | 180 |
-| parry | 180 |
-| strike | 180 |
-| huashan-xinfa | 180 |
-| zixia-shengong | 170 |
-| poyu-quan | 160 |
-| fanliangyi-dao | 180 |
-| huashan-jian | 180 |
-| hunyuan-zhang | 160 |
-| feiyan-huixiang | 160 |
-| literate | 100 |
+| cuff (拳法) | 180 |
+| force (内功) | 180 |
+| blade (刀法) | 180 |
+| sword (剑法) | 180 |
+| dodge (轻功) | 180 |
+| parry (招架) | 180 |
+| strike (掌法) | 180 |
+| huashan-xinfa (华山心法) | 180 |
+| zixia-shengong (紫霞神功) | 170 |
+| poyu-quan (破玉拳) | 160 |
+| fanliangyi-dao (反两仪刀法) | 180 |
+| huashan-jian (华山剑法) | 180 |
+| hunyuan-zhang (混元无极掌) | 160 |
+| feiyan-huixiang (飞燕回翔) | 160 |
+| literate (读书写字) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -246,39 +246,39 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| unarmed | 120 | 0 |
-| sword | 140 | 0 |
-| force | 140 | 0 |
-| cuff | 120 | 0 |
-| strike | 120 | 0 |
-| parry | 120 | 0 |
-| dodge | 120 | 0 |
-| literate | 100 | 0 |
-| martial_cognize | 100 | 0 |
-| huashan_jian | 140 | 0 |
-| huashan_xinfa | 140 | 0 |
-| huashan_quan | 120 | 0 |
-| huashan_zhang | 120 | 0 |
-| huashan_shenfa | 120 | 0 |
+| unarmed (拳脚) | 120 | 0 |
+| sword (剑法) | 140 | 0 |
+| force (内功) | 140 | 0 |
+| cuff (拳法) | 120 | 0 |
+| strike (掌法) | 120 | 0 |
+| parry (招架) | 120 | 0 |
+| dodge (轻功) | 120 | 0 |
+| literate (读书写字) | 100 | 0 |
+| martial_cognize (武学修养) | 100 | 0 |
+| huashan_jian (华山剑法) | 140 | 0 |
+| huashan_xinfa (华山心法) | 140 | 0 |
+| huashan_quan (华山拳) | 120 | 0 |
+| huashan_zhang (华山掌) | 120 | 0 |
+| huashan_shenfa (华山身法) | 120 | 0 |
 
 #### 劳德诺 (huashan_lao) 自身武功 (LPC `huashan/lao.c`)
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 120 |
-| sword | 140 |
-| force | 140 |
-| cuff | 120 |
-| strike | 120 |
-| parry | 120 |
-| dodge | 120 |
-| literate | 100 |
-| martial-cognize | 100 |
-| huashan-jian | 140 |
-| huashan-xinfa | 140 |
-| huashan-quan | 120 |
-| huashan-zhang | 120 |
-| huashan-shenfa | 120 |
+| unarmed (拳脚) | 120 |
+| sword (剑法) | 140 |
+| force (内功) | 140 |
+| cuff (拳法) | 120 |
+| strike (掌法) | 120 |
+| parry (招架) | 120 |
+| dodge (轻功) | 120 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 100 |
+| huashan-jian (华山剑法) | 140 |
+| huashan-xinfa (华山心法) | 140 |
+| huashan-quan (华山拳) | 120 |
+| huashan-zhang (华山掌) | 120 |
+| huashan-shenfa (华山身法) | 120 |
 
 #### 不可学习 (no_teach)
 
@@ -311,54 +311,54 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| blade | 200 | 0 |
-| cuff | 200 | 0 |
-| feiyan_huixiang | 200 | 0 |
-| strike | 200 | 0 |
-| huashan_zhang | 200 | 0 |
-| unarmed | 200 | 0 |
-| huashan_quan | 120 | 0 |
-| force | 200 | 0 |
-| yijinjing | 200 | 0 |
-| dodge | 200 | 0 |
-| parry | 220 | 0 |
-| sword | 240 | 0 |
-| huashan_jian | 240 | 0 |
-| chongling_jian | 240 | 0 |
-| dugu_jiujian | 240 | 0 |
-| literate | 140 | 0 |
-| tanqin_jifa | 240 | 0 |
-| xiaoao_jianghu | 240 | 0 |
-| qingxin_pushan | 240 | 0 |
+| blade (刀法) | 200 | 0 |
+| cuff (拳法) | 200 | 0 |
+| feiyan_huixiang (飞燕回翔) | 200 | 0 |
+| strike (掌法) | 200 | 0 |
+| huashan_zhang (华山掌) | 200 | 0 |
+| unarmed (拳脚) | 200 | 0 |
+| huashan_quan (华山拳) | 120 | 0 |
+| force (内功) | 200 | 0 |
+| yijinjing (易筋经神功) | 200 | 0 |
+| dodge (轻功) | 200 | 0 |
+| parry (招架) | 220 | 0 |
+| sword (剑法) | 240 | 0 |
+| huashan_jian (华山剑法) | 240 | 0 |
+| chongling_jian (冲灵剑法) | 240 | 0 |
+| dugu_jiujian (独孤九剑) | 240 | 0 |
+| literate (读书写字) | 140 | 0 |
+| tanqin_jifa (弹琴剑法) | 240 | 0 |
+| xiaoao_jianghu (笑傲江湖) | 240 | 0 |
+| qingxin_pushan (清心普善咒) | 240 | 0 |
 
 #### 令狐冲 (huashan_linghu) 自身武功 (LPC `huashan/linghu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| blade | 200 |
-| cuff | 200 |
-| feiyan-huixiang | 200 |
-| strike | 200 |
-| huashan-zhang | 200 |
-| unarmed | 200 |
-| huashan-quan | 120 |
-| force | 200 |
-| yijinjing | 200 |
-| dodge | 200 |
-| parry | 220 |
-| sword | 240 |
-| huashan-jian | 240 |
-| chongling-jian | 240 |
-| dugu-jiujian | 240 |
-| literate | 140 |
-| tanqin-jifa | 240 |
-| xiaoao-jianghu | 240 |
-| qingxin-pushan | 240 |
+| blade (刀法) | 200 |
+| cuff (拳法) | 200 |
+| feiyan-huixiang (飞燕回翔) | 200 |
+| strike (掌法) | 200 |
+| huashan-zhang (华山掌) | 200 |
+| unarmed (拳脚) | 200 |
+| huashan-quan (华山拳) | 120 |
+| force (内功) | 200 |
+| yijinjing (易筋经神功) | 200 |
+| dodge (轻功) | 200 |
+| parry (招架) | 220 |
+| sword (剑法) | 240 |
+| huashan-jian (华山剑法) | 240 |
+| chongling-jian (冲灵剑法) | 240 |
+| dugu-jiujian (独孤九剑) | 240 |
+| literate (读书写字) | 140 |
+| tanqin-jifa (弹琴剑法) | 240 |
+| xiaoao-jianghu (笑傲江湖) | 240 |
+| qingxin-pushan (清心普善咒) | 240 |
 
 #### 不可学习 (no_teach)
 
-- `yijinjing` — LPC `set("no_teach/yijinjing")` 确认。
-- `dugu-jiujian` — LPC `set("no_teach/dugu-jiujian")` 确认。
+- `yijinjing (易筋经神功)` — LPC `set("no_teach/yijinjing")` 确认。
+- `dugu-jiujian (独孤九剑)` — LPC `set("no_teach/dugu-jiujian")` 确认。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
@@ -387,49 +387,49 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| unarmed | 240 | 0 |
-| cuff | 240 | 0 |
-| strike | 240 | 0 |
-| sword | 260 | 0 |
-| blade | 260 | 0 |
-| force | 260 | 0 |
-| parry | 240 | 0 |
-| dodge | 240 | 0 |
-| literate | 180 | 0 |
-| huashan_jian | 260 | 0 |
-| shunv_jian | 260 | 0 |
-| fanliangyi_dao | 260 | 0 |
-| huashan_xinfa | 260 | 0 |
-| huashan_quan | 240 | 0 |
-| poyu_quan | 240 | 0 |
-| huashan_zhang | 240 | 0 |
-| hunyuan_zhang | 240 | 0 |
-| huashan_shenfa | 240 | 0 |
-| martial_cognize | 200 | 0 |
+| unarmed (拳脚) | 240 | 0 |
+| cuff (拳法) | 240 | 0 |
+| strike (掌法) | 240 | 0 |
+| sword (剑法) | 260 | 0 |
+| blade (刀法) | 260 | 0 |
+| force (内功) | 260 | 0 |
+| parry (招架) | 240 | 0 |
+| dodge (轻功) | 240 | 0 |
+| literate (读书写字) | 180 | 0 |
+| huashan_jian (华山剑法) | 260 | 0 |
+| shunv_jian (淑女剑法) | 260 | 0 |
+| fanliangyi_dao (反两仪刀法) | 260 | 0 |
+| huashan_xinfa (华山心法) | 260 | 0 |
+| huashan_quan (华山拳) | 240 | 0 |
+| poyu_quan (破玉拳) | 240 | 0 |
+| huashan_zhang (华山掌) | 240 | 0 |
+| hunyuan_zhang (混元无极掌) | 240 | 0 |
+| huashan_shenfa (华山身法) | 240 | 0 |
+| martial_cognize (武学修养) | 200 | 0 |
 
 #### 岳夫人 (huashan_yue_wife) 自身武功 (LPC `huashan/yue-wife.c`)
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 240 |
-| cuff | 240 |
-| strike | 240 |
-| sword | 260 |
-| blade | 260 |
-| force | 260 |
-| parry | 240 |
-| dodge | 240 |
-| literate | 180 |
-| huashan-jian | 260 |
-| shunv-jian | 260 |
-| fanliangyi-dao | 260 |
-| huashan-xinfa | 260 |
-| huashan-quan | 240 |
-| poyu-quan | 240 |
-| huashan-zhang | 240 |
-| hunyuan-zhang | 240 |
-| huashan-shenfa | 240 |
-| martial-cognize | 200 |
+| unarmed (拳脚) | 240 |
+| cuff (拳法) | 240 |
+| strike (掌法) | 240 |
+| sword (剑法) | 260 |
+| blade (刀法) | 260 |
+| force (内功) | 260 |
+| parry (招架) | 240 |
+| dodge (轻功) | 240 |
+| literate (读书写字) | 180 |
+| huashan-jian (华山剑法) | 260 |
+| shunv-jian (淑女剑法) | 260 |
+| fanliangyi-dao (反两仪刀法) | 260 |
+| huashan-xinfa (华山心法) | 260 |
+| huashan-quan (华山拳) | 240 |
+| poyu-quan (破玉拳) | 240 |
+| huashan-zhang (华山掌) | 240 |
+| hunyuan-zhang (混元无极掌) | 240 |
+| huashan-shenfa (华山身法) | 240 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 

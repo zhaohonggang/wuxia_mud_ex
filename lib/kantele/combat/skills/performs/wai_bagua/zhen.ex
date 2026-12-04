@@ -1,8 +1,15 @@
 defmodule Kantele.Combat.Skills.Performs.WaiBagua.Zhen do
   @moduledoc """
-  perform「八卦震」（source wai-bagua/zhen.c，由 translate_perform.py 生成，inherit F_SSERVER）
+  八卦震「zhen」（对照 `kungfu/skill/wai-bagua/zhen.c`）
 
-  门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
+  需空手、内功>=100、外八卦>=60、真气>=100、目标存活。攻击方恒扣 50 真气
+  并忙乱 3；命中判定 `random(force) > 目标force/2`：命中令目标忙乱
+  `random(3)`，伤害 `外八卦/2 + random(外八卦/2)`。
+
+  差异（已核对，按本引擎语义落地）：
+  - 目标死亡在攻击方侧用快照拒绝；目标忙乱与伤害在目标侧
+    `combat/perform-incoming` 结算；
+  - 原始 LPC 源码完整保留在文末，不丢信息。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -63,7 +70,6 @@ defmodule Kantele.Combat.Skills.Performs.WaiBagua.Zhen do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -148,16 +154,17 @@ defmodule Kantele.Combat.Skills.Performs.WaiBagua.Zhen do
     tforce = Stats.skill(stats, "force")
     hit = Engine.rand(rng, max(force, 1)) > div(tforce, 2)
 
-    if hit do
-      combat = character.meta.combat
-      combat = Combat.start_busy(combat, :rand.uniform(3))
-      character = %{character | meta: Map.put(character.meta, :combat, combat)}
+    character =
+      if hit do
+        combat = Combat.start_busy(character.meta.combat, Engine.rand(rng, 3))
+        character = %{character | meta: Map.put(character.meta, :combat, combat)}
 
-      damage = div(lvl, 2) + Engine.rand(rng, div(lvl, 2))
-      vitals = character.meta.vitals
-      vitals = Vitals.damage(vitals, :qi, damage)
-      character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
-    end
+        damage = div(lvl, 2) + Engine.rand(rng, div(lvl, 2))
+        vitals = Vitals.damage(character.meta.vitals, :qi, damage)
+        %{character | meta: Map.put(character.meta, :vitals, vitals)}
+      else
+        character
+      end
 
     msg =
       if hit do
@@ -171,10 +178,7 @@ defmodule Kantele.Combat.Skills.Performs.WaiBagua.Zhen do
     put_character(conn, character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-50"}], "assign_refs": [{"damage", "wai-bagua"}], "busy_lines": ["me->start_busy(3);", "target->start_busy(random(3));", "me->start_busy(3);"], "level_gates": [{"force", "100"}, {"wai-bagua", "60"}], "remote_damage": true, "resource_gates": [{"neili", "100"}]}
-
-  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息）=====
   # #include <ansi.h>
   # #include <combat.h>
   # 

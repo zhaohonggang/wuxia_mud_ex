@@ -20,6 +20,16 @@
 - 定向测试：changeuser_command_test (10/0)、feature_damage_test (10/0)、daub+item+wield (43/0) 全绿。
 - 下一：继续 UG-05 待办队列中首个未实现项；全量回归（UG-12）仍待用户明确授权。
 
+## 新手拜师指南 Stage B / B3 进度（2026-12-04）
+- Stage A（中文标注）+ B0/B1（结构审计）+ B2（行为缺口）已完成；B3 批次 1/2/3 已完成，均未提交。
+- B3 批次 3（Task #1639）：太极剑 `taiji_jian.ex` 招式表核实；`chan`/`sui`/`zhuan` 清 TODO 措辞；`jia`/`zhenwu` 完成门槛、消耗、忙乱、目标侧结算与文案保真迁移。
+- B3 批次 4（Task #1640）：`taiji-quan/{zhen,yin,ji,zhan}` 四门字诀完成空手/准备/目标门、分支内力/忙乱回执、命中与伤害；`dian` 转 #1641（疗伤目标选择架构），`tu` 转 #1642（多目标/10 层授予/eff_msg）。
+- B3 批次 5（Task #1643）：`chongyang-shenzhang/lian`、`jifeng-cixuefa/cang` 复核清 TODO；`lansha-shou/po` 补 `sha_poison`（按条件名落槽，`jiali` 经事件传入）。
+- B3 批次 6（Task #1644）：`wai-bagua/zhen` 忙乱 rng；`baisheng-quan/kai` 与 `bazhen-zhang/yin` 补目标名广播/副手门；`shangjia-dao/juan`、`bagua-dao/{mang,sha}` 补目标死亡门；`jinbiao-jue/huan` 转 #1645。
+- 当前审计：`doc_skill_todo 424`、`doc_perform_todo 107`、`missing_skills 0`、`missing_performs 0`、`npc_data_gaps 0`、`gate_order_gaps 0`、`dead_perform_grants 2`。
+- 回归状态：批次 6 定向 7/0；战斗目录 2320/0；登记 `docs/待全量回归清单.zh-CN.md` #176。
+- 下一：继续指南顺序的下一个 perform（当前最前为 `jinbiao-jue/huan` 之外的 `bazhen-zhang/yin` 后续条目；#1641 疗伤架构、#1642 太极图、#1645 金镖诀暗器仍挂起）；全量回归与 commit/push 仍待用户明确授权。
+
 ## 保真度审计（Task #1497）
 - 已闭合：苗家 `min_shen`；古墓/红花会 directional 文案；少林剃度 E/F/G/H（#1045）；`check_poison` get/wear 路径；`killer` 条件注册；`calc_level` RNG；`find_valid_room/1`；`NAME_D` 集成。
 

@@ -17,6 +17,7 @@ UCL `apprentice` 块：`deny_all = true`，`deny_msg = "对不起，我云龙门
 """
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 yunlong = {e["file"]: e for e in RAW if e["family"] == "云龙门" and e["file"].startswith("yunlong/")}
@@ -196,5 +197,5 @@ for fname in FILE_ORDER:
     lines.append("---")
     lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

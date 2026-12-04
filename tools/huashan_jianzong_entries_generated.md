@@ -19,33 +19,33 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| unarmed | 80 | 0 |
-| sword | 160 | 0 |
-| force | 120 | 0 |
-| parry | 160 | 0 |
-| dodge | 160 | 0 |
-| literate | 50 | 0 |
-| huashan_jian | 160 | 0 |
-| huashan_xinfa | 120 | 0 |
-| huashan_quanfa | 80 | 0 |
-| huashan_zhangfa | 80 | 0 |
-| huashan_shenfa | 160 | 0 |
+| unarmed (拳脚) | 80 | 0 |
+| sword (剑法) | 160 | 0 |
+| force (内功) | 120 | 0 |
+| parry (招架) | 160 | 0 |
+| dodge (轻功) | 160 | 0 |
+| literate (读书写字) | 50 | 0 |
+| huashan_jian (华山剑法) | 160 | 0 |
+| huashan_xinfa (华山心法) | 120 | 0 |
+| huashan_quanfa (华山拳法) | 80 | 0 |
+| huashan_zhangfa (华山掌法) | 80 | 0 |
+| huashan_shenfa (华山身法) | 160 | 0 |
 
 #### 丛不弃 (huashan_cong_buqi) 自身武功 (LPC `huashan/cong-buqi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 80 |
-| sword | 160 |
-| force | 120 |
-| parry | 160 |
-| dodge | 160 |
-| literate | 50 |
-| huashan-jian | 160 |
-| huashan-xinfa | 120 |
-| huashan-quanfa | 80 |
-| huashan-zhangfa | 80 |
-| huashan-shenfa | 160 |
+| unarmed (拳脚) | 80 |
+| sword (剑法) | 160 |
+| force (内功) | 120 |
+| parry (招架) | 160 |
+| dodge (轻功) | 160 |
+| literate (读书写字) | 50 |
+| huashan-jian (华山剑法) | 160 |
+| huashan-xinfa (华山心法) | 120 |
+| huashan-quanfa (华山拳法) | 80 |
+| huashan-zhangfa (华山掌法) | 80 |
+| huashan-shenfa (华山身法) | 160 |
 
 #### 不可学习 (no_teach)
 
@@ -81,43 +81,43 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 300 | 0 |
-| zixia_shengong | 300 | 0 |
-| huashan_xinfa | 280 | 0 |
-| dodge | 300 | 0 |
-| feiyan_huixiang | 300 | 0 |
-| parry | 320 | 0 |
-| sword | 320 | 0 |
-| dugu_jiujian | 320 | 0 |
-| strike | 280 | 0 |
-| hunyuan_zhang | 280 | 0 |
-| cuff | 280 | 0 |
-| poyu_quan | 280 | 0 |
-| literate | 280 | 0 |
-| martial_cognize | 320 | 0 |
+| force (内功) | 300 | 0 |
+| zixia_shengong (紫霞神功) | 300 | 0 |
+| huashan_xinfa (华山心法) | 280 | 0 |
+| dodge (轻功) | 300 | 0 |
+| feiyan_huixiang (飞燕回翔) | 300 | 0 |
+| parry (招架) | 320 | 0 |
+| sword (剑法) | 320 | 0 |
+| dugu_jiujian (独孤九剑) | 320 | 0 |
+| strike (掌法) | 280 | 0 |
+| hunyuan_zhang (混元无极掌) | 280 | 0 |
+| cuff (拳法) | 280 | 0 |
+| poyu_quan (破玉拳) | 280 | 0 |
+| literate (读书写字) | 280 | 0 |
+| martial_cognize (武学修养) | 320 | 0 |
 
 #### 风清扬 (huashan_feng) 自身武功 (LPC `huashan/feng.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 300 |
-| zixia-shengong | 300 |
-| huashan-xinfa | 280 |
-| dodge | 300 |
-| feiyan-huixiang | 300 |
-| parry | 320 |
-| sword | 320 |
-| dugu-jiujian | 320 |
-| strike | 280 |
-| hunyuan-zhang | 280 |
-| cuff | 280 |
-| poyu-quan | 280 |
-| literate | 280 |
-| martial-cognize | 320 |
+| force (内功) | 300 |
+| zixia-shengong (紫霞神功) | 300 |
+| huashan-xinfa (华山心法) | 280 |
+| dodge (轻功) | 300 |
+| feiyan-huixiang (飞燕回翔) | 300 |
+| parry (招架) | 320 |
+| sword (剑法) | 320 |
+| dugu-jiujian (独孤九剑) | 320 |
+| strike (掌法) | 280 |
+| hunyuan-zhang (混元无极掌) | 280 |
+| cuff (拳法) | 280 |
+| poyu-quan (破玉拳) | 280 |
+| literate (读书写字) | 280 |
+| martial-cognize (武学修养) | 320 |
 
 #### 不可学习 (no_teach)
 
-- `dugu_jiujian` — UCL `no_teach` 块 max_level=100，check=feng_lonely_sword：LPC `no_teach` 闭包 `(: teach_lonely_sword :)`（GAP #739）：已会独孤九剑 >100 时拒绝授艺，首次授艺前置 temp + 两句台词。
+- `dugu_jiujian (独孤九剑)` — UCL `no_teach` 块 max_level=100，check=feng_lonely_sword：LPC `no_teach` 闭包 `(: teach_lonely_sword :)`（GAP #739）：已会独孤九剑 >100 时拒绝授艺，首次授艺前置 temp + 两句台词。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`

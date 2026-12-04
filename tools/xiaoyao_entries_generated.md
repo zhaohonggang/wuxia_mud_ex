@@ -19,39 +19,39 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 180 | 0 |
-| xiaoyao_xinfa | 180 | 0 |
-| dodge | 160 | 0 |
-| feiyan_zoubi | 160 | 0 |
-| strike | 160 | 0 |
-| panyang_zhang | 160 | 0 |
-| hand | 160 | 0 |
-| qingyun_shou | 160 | 0 |
-| parry | 160 | 0 |
-| blade | 160 | 0 |
-| ruyi_dao | 160 | 0 |
-| chess | 240 | 0 |
-| literate | 160 | 0 |
-| martial_cognize | 160 | 0 |
+| force (内功) | 180 | 0 |
+| xiaoyao_xinfa (逍遥心法) | 180 | 0 |
+| dodge (轻功) | 160 | 0 |
+| feiyan_zoubi (飞燕走壁) | 160 | 0 |
+| strike (掌法) | 160 | 0 |
+| panyang_zhang (攀阳掌) | 160 | 0 |
+| hand (手法) | 160 | 0 |
+| qingyun_shou (青云手) | 160 | 0 |
+| parry (招架) | 160 | 0 |
+| blade (刀法) | 160 | 0 |
+| ruyi_dao (如意刀) | 160 | 0 |
+| chess (棋艺) | 240 | 0 |
+| literate (读书写字) | 160 | 0 |
+| martial_cognize (武学修养) | 160 | 0 |
 
 #### 范百龄 (xiaoyao_fanbail) 自身武功 (LPC `xiaoyao/fanbail.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| xiaoyao-xinfa | 180 |
-| dodge | 160 |
-| feiyan-zoubi | 160 |
-| strike | 160 |
-| panyang-zhang | 160 |
-| hand | 160 |
-| qingyun-shou | 160 |
-| parry | 160 |
-| blade | 160 |
-| ruyi-dao | 160 |
-| chess | 240 |
-| literate | 160 |
-| martial-cognize | 160 |
+| force (内功) | 180 |
+| xiaoyao-xinfa (逍遥心法) | 180 |
+| dodge (轻功) | 160 |
+| feiyan-zoubi (飞燕走壁) | 160 |
+| strike (掌法) | 160 |
+| panyang-zhang (攀阳掌) | 160 |
+| hand (手法) | 160 |
+| qingyun-shou (青云手) | 160 |
+| parry (招架) | 160 |
+| blade (刀法) | 160 |
+| ruyi-dao (如意刀) | 160 |
+| chess (棋艺) | 240 |
+| literate (读书写字) | 160 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
@@ -84,39 +84,39 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 120 | 0 |
-| xiaoyao_xinfa | 120 | 0 |
-| dodge | 120 | 0 |
-| feiyan_zoubi | 120 | 0 |
-| strike | 100 | 0 |
-| panyang_zhang | 100 | 0 |
-| hand | 100 | 0 |
-| qingyun_shou | 100 | 0 |
-| parry | 120 | 0 |
-| blade | 120 | 0 |
-| ruyi_dao | 120 | 0 |
-| literate | 100 | 0 |
-| qimen_wuxing | 180 | 0 |
-| martial_cognize | 100 | 0 |
+| force (内功) | 120 | 0 |
+| xiaoyao_xinfa (逍遥心法) | 120 | 0 |
+| dodge (轻功) | 120 | 0 |
+| feiyan_zoubi (飞燕走壁) | 120 | 0 |
+| strike (掌法) | 100 | 0 |
+| panyang_zhang (攀阳掌) | 100 | 0 |
+| hand (手法) | 100 | 0 |
+| qingyun_shou (青云手) | 100 | 0 |
+| parry (招架) | 120 | 0 |
+| blade (刀法) | 120 | 0 |
+| ruyi_dao (如意刀) | 120 | 0 |
+| literate (读书写字) | 100 | 0 |
+| qimen_wuxing (奇门五行) | 180 | 0 |
+| martial_cognize (武学修养) | 100 | 0 |
 
 #### 冯阿三 (xiaoyao_fengas) 自身武功 (LPC `xiaoyao/fengas.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| xiaoyao-xinfa | 120 |
-| dodge | 120 |
-| feiyan-zoubi | 120 |
-| strike | 100 |
-| panyang-zhang | 100 |
-| hand | 100 |
-| qingyun-shou | 100 |
-| parry | 120 |
-| blade | 120 |
-| ruyi-dao | 120 |
-| literate | 100 |
-| qimen-wuxing | 180 |
-| martial-cognize | 100 |
+| force (内功) | 120 |
+| xiaoyao-xinfa (逍遥心法) | 120 |
+| dodge (轻功) | 120 |
+| feiyan-zoubi (飞燕走壁) | 120 |
+| strike (掌法) | 100 |
+| panyang-zhang (攀阳掌) | 100 |
+| hand (手法) | 100 |
+| qingyun-shou (青云手) | 100 |
+| parry (招架) | 120 |
+| blade (刀法) | 120 |
+| ruyi-dao (如意刀) | 120 |
+| literate (读书写字) | 100 |
+| qimen-wuxing (奇门五行) | 180 |
+| martial-cognize (武学修养) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -150,37 +150,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 120 | 0 |
-| xiaoyao_xinfa | 120 | 0 |
-| dodge | 100 | 0 |
-| feiyan_zoubi | 100 | 0 |
-| strike | 100 | 0 |
-| panyang_zhang | 100 | 0 |
-| hand | 100 | 0 |
-| qingyun_shou | 100 | 0 |
-| parry | 100 | 0 |
-| blade | 80 | 0 |
-| ruyi_dao | 80 | 0 |
-| literate | 220 | 0 |
-| martial_cognize | 80 | 0 |
+| force (内功) | 120 | 0 |
+| xiaoyao_xinfa (逍遥心法) | 120 | 0 |
+| dodge (轻功) | 100 | 0 |
+| feiyan_zoubi (飞燕走壁) | 100 | 0 |
+| strike (掌法) | 100 | 0 |
+| panyang_zhang (攀阳掌) | 100 | 0 |
+| hand (手法) | 100 | 0 |
+| qingyun_shou (青云手) | 100 | 0 |
+| parry (招架) | 100 | 0 |
+| blade (刀法) | 80 | 0 |
+| ruyi_dao (如意刀) | 80 | 0 |
+| literate (读书写字) | 220 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
 
 #### 苟读 (xiaoyao_goudu) 自身武功 (LPC `xiaoyao/goudu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| xiaoyao-xinfa | 120 |
-| dodge | 100 |
-| feiyan-zoubi | 100 |
-| strike | 100 |
-| panyang-zhang | 100 |
-| hand | 100 |
-| qingyun-shou | 100 |
-| parry | 100 |
-| blade | 80 |
-| ruyi-dao | 80 |
-| literate | 220 |
-| martial-cognize | 80 |
+| force (内功) | 120 |
+| xiaoyao-xinfa (逍遥心法) | 120 |
+| dodge (轻功) | 100 |
+| feiyan-zoubi (飞燕走壁) | 100 |
+| strike (掌法) | 100 |
+| panyang-zhang (攀阳掌) | 100 |
+| hand (手法) | 100 |
+| qingyun-shou (青云手) | 100 |
+| parry (招架) | 100 |
+| blade (刀法) | 80 |
+| ruyi-dao (如意刀) | 80 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -214,41 +214,41 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 180 | 0 |
-| xiaoyao_xinfa | 180 | 0 |
-| dodge | 160 | 0 |
-| feiyan_zoubi | 160 | 0 |
-| strike | 160 | 0 |
-| panyang_zhang | 160 | 0 |
-| hand | 160 | 0 |
-| qingyun_shou | 160 | 0 |
-| parry | 160 | 0 |
-| blade | 180 | 0 |
-| ruyi_dao | 180 | 0 |
-| literate | 140 | 0 |
-| tanqin_jifa | 220 | 0 |
-| qiuyue_lai | 220 | 0 |
-| martial_cognize | 160 | 0 |
+| force (内功) | 180 | 0 |
+| xiaoyao_xinfa (逍遥心法) | 180 | 0 |
+| dodge (轻功) | 160 | 0 |
+| feiyan_zoubi (飞燕走壁) | 160 | 0 |
+| strike (掌法) | 160 | 0 |
+| panyang_zhang (攀阳掌) | 160 | 0 |
+| hand (手法) | 160 | 0 |
+| qingyun_shou (青云手) | 160 | 0 |
+| parry (招架) | 160 | 0 |
+| blade (刀法) | 180 | 0 |
+| ruyi_dao (如意刀) | 180 | 0 |
+| literate (读书写字) | 140 | 0 |
+| tanqin_jifa (弹琴剑法) | 220 | 0 |
+| qiuyue_lai (秋月籁) | 220 | 0 |
+| martial_cognize (武学修养) | 160 | 0 |
 
 #### 康广陵 (xiaoyao_kanggl) 自身武功 (LPC `xiaoyao/kanggl.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| xiaoyao-xinfa | 180 |
-| dodge | 160 |
-| feiyan-zoubi | 160 |
-| strike | 160 |
-| panyang-zhang | 160 |
-| hand | 160 |
-| qingyun-shou | 160 |
-| parry | 160 |
-| blade | 180 |
-| ruyi-dao | 180 |
-| literate | 140 |
-| tanqin-jifa | 220 |
-| qiuyue-lai | 220 |
-| martial-cognize | 160 |
+| force (内功) | 180 |
+| xiaoyao-xinfa (逍遥心法) | 180 |
+| dodge (轻功) | 160 |
+| feiyan-zoubi (飞燕走壁) | 160 |
+| strike (掌法) | 160 |
+| panyang-zhang (攀阳掌) | 160 |
+| hand (手法) | 160 |
+| qingyun-shou (青云手) | 160 |
+| parry (招架) | 160 |
+| blade (刀法) | 180 |
+| ruyi-dao (如意刀) | 180 |
+| literate (读书写字) | 140 |
+| tanqin-jifa (弹琴剑法) | 220 |
+| qiuyue-lai (秋月籁) | 220 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
@@ -281,37 +281,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 80 | 0 |
-| xiaoyao_xinfa | 80 | 0 |
-| dodge | 100 | 0 |
-| feiyan_zoubi | 100 | 0 |
-| strike | 80 | 0 |
-| panyang_zhang | 80 | 0 |
-| hand | 80 | 0 |
-| qingyun_shou | 80 | 0 |
-| parry | 80 | 0 |
-| blade | 80 | 0 |
-| ruyi_dao | 80 | 0 |
-| literate | 120 | 0 |
-| martial_cognize | 80 | 0 |
+| force (内功) | 80 | 0 |
+| xiaoyao_xinfa (逍遥心法) | 80 | 0 |
+| dodge (轻功) | 100 | 0 |
+| feiyan_zoubi (飞燕走壁) | 100 | 0 |
+| strike (掌法) | 80 | 0 |
+| panyang_zhang (攀阳掌) | 80 | 0 |
+| hand (手法) | 80 | 0 |
+| qingyun_shou (青云手) | 80 | 0 |
+| parry (招架) | 80 | 0 |
+| blade (刀法) | 80 | 0 |
+| ruyi_dao (如意刀) | 80 | 0 |
+| literate (读书写字) | 120 | 0 |
+| martial_cognize (武学修养) | 80 | 0 |
 
 #### 石清露 (xiaoyao_shiqingl) 自身武功 (LPC `xiaoyao/shiqingl.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 80 |
-| xiaoyao-xinfa | 80 |
-| dodge | 100 |
-| feiyan-zoubi | 100 |
-| strike | 80 |
-| panyang-zhang | 80 |
-| hand | 80 |
-| qingyun-shou | 80 |
-| parry | 80 |
-| blade | 80 |
-| ruyi-dao | 80 |
-| literate | 120 |
-| martial-cognize | 80 |
+| force (内功) | 80 |
+| xiaoyao-xinfa (逍遥心法) | 80 |
+| dodge (轻功) | 100 |
+| feiyan-zoubi (飞燕走壁) | 100 |
+| strike (掌法) | 80 |
+| panyang-zhang (攀阳掌) | 80 |
+| hand (手法) | 80 |
+| qingyun-shou (青云手) | 80 |
+| parry (招架) | 80 |
+| blade (刀法) | 80 |
+| ruyi-dao (如意刀) | 80 |
+| literate (读书写字) | 120 |
+| martial-cognize (武学修养) | 80 |
 
 #### 不可学习 (no_teach)
 
@@ -345,39 +345,39 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 140 | 0 |
-| xiaoyao_xinfa | 140 | 0 |
-| dodge | 120 | 0 |
-| feiyan_zoubi | 120 | 0 |
-| strike | 120 | 0 |
-| panyang_zhang | 120 | 0 |
-| hand | 120 | 0 |
-| qingyun_shou | 120 | 0 |
-| parry | 120 | 0 |
-| blade | 120 | 0 |
-| ruyi_dao | 120 | 0 |
-| drawing | 240 | 0 |
-| literate | 140 | 0 |
-| martial_cognize | 120 | 0 |
+| force (内功) | 140 | 0 |
+| xiaoyao_xinfa (逍遥心法) | 140 | 0 |
+| dodge (轻功) | 120 | 0 |
+| feiyan_zoubi (飞燕走壁) | 120 | 0 |
+| strike (掌法) | 120 | 0 |
+| panyang_zhang (攀阳掌) | 120 | 0 |
+| hand (手法) | 120 | 0 |
+| qingyun_shou (青云手) | 120 | 0 |
+| parry (招架) | 120 | 0 |
+| blade (刀法) | 120 | 0 |
+| ruyi_dao (如意刀) | 120 | 0 |
+| drawing (绘画) | 240 | 0 |
+| literate (读书写字) | 140 | 0 |
+| martial_cognize (武学修养) | 120 | 0 |
 
 #### 吴领军 (xiaoyao_wulingj) 自身武功 (LPC `xiaoyao/wulingj.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| xiaoyao-xinfa | 140 |
-| dodge | 120 |
-| feiyan-zoubi | 120 |
-| strike | 120 |
-| panyang-zhang | 120 |
-| hand | 120 |
-| qingyun-shou | 120 |
-| parry | 120 |
-| blade | 120 |
-| ruyi-dao | 120 |
-| drawing | 240 |
-| literate | 140 |
-| martial-cognize | 120 |
+| force (内功) | 140 |
+| xiaoyao-xinfa (逍遥心法) | 140 |
+| dodge (轻功) | 120 |
+| feiyan-zoubi (飞燕走壁) | 120 |
+| strike (掌法) | 120 |
+| panyang-zhang (攀阳掌) | 120 |
+| hand (手法) | 120 |
+| qingyun-shou (青云手) | 120 |
+| parry (招架) | 120 |
+| blade (刀法) | 120 |
+| ruyi-dao (如意刀) | 120 |
+| drawing (绘画) | 240 |
+| literate (读书写字) | 140 |
+| martial-cognize (武学修养) | 120 |
 
 #### 不可学习 (no_teach)
 
@@ -411,41 +411,41 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 160 | 0 |
-| xiaoyao_xinfa | 160 | 0 |
-| dodge | 140 | 0 |
-| feiyan_zoubi | 140 | 0 |
-| strike | 160 | 0 |
-| panyang_zhang | 160 | 0 |
-| hand | 160 | 0 |
-| qingyun_shou | 160 | 0 |
-| parry | 160 | 0 |
-| blade | 140 | 0 |
-| ruyi_dao | 140 | 0 |
-| xiaoyao_qixue | 220 | 0 |
-| medical | 220 | 0 |
-| literate | 120 | 0 |
-| martial_cognize | 140 | 0 |
+| force (内功) | 160 | 0 |
+| xiaoyao_xinfa (逍遥心法) | 160 | 0 |
+| dodge (轻功) | 140 | 0 |
+| feiyan_zoubi (飞燕走壁) | 140 | 0 |
+| strike (掌法) | 160 | 0 |
+| panyang_zhang (攀阳掌) | 160 | 0 |
+| hand (手法) | 160 | 0 |
+| qingyun_shou (青云手) | 160 | 0 |
+| parry (招架) | 160 | 0 |
+| blade (刀法) | 140 | 0 |
+| ruyi_dao (如意刀) | 140 | 0 |
+| xiaoyao_qixue (逍遥奇穴) | 220 | 0 |
+| medical (医术) | 220 | 0 |
+| literate (读书写字) | 120 | 0 |
+| martial_cognize (武学修养) | 140 | 0 |
 
 #### 薛慕华 (xiaoyao_xuemuh) 自身武功 (LPC `xiaoyao/xuemuh.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| xiaoyao-xinfa | 160 |
-| dodge | 140 |
-| feiyan-zoubi | 140 |
-| strike | 160 |
-| panyang-zhang | 160 |
-| hand | 160 |
-| qingyun-shou | 160 |
-| parry | 160 |
-| blade | 140 |
-| ruyi-dao | 140 |
-| xiaoyao-qixue | 220 |
-| medical | 220 |
-| literate | 120 |
-| martial-cognize | 140 |
+| force (内功) | 160 |
+| xiaoyao-xinfa (逍遥心法) | 160 |
+| dodge (轻功) | 140 |
+| feiyan-zoubi (飞燕走壁) | 140 |
+| strike (掌法) | 160 |
+| panyang-zhang (攀阳掌) | 160 |
+| hand (手法) | 160 |
+| qingyun-shou (青云手) | 160 |
+| parry (招架) | 160 |
+| blade (刀法) | 140 |
+| ruyi-dao (如意刀) | 140 |
+| xiaoyao-qixue (逍遥奇穴) | 220 |
+| medical (医术) | 220 |
+| literate (读书写字) | 120 |
+| martial-cognize (武学修养) | 140 |
 
 #### 不可学习 (no_teach)
 

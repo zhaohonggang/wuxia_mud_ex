@@ -85,6 +85,16 @@ defmodule Kantele.Combat.SkillTest do
     end
   end
 
+  describe "摘星功 id 别名" do
+    test "指南/UCL 的 zhaixinggong 与 zhaixing-gong 共用实现" do
+      assert Skills.known?("zhaixinggong")
+      assert Skills.get("zhaixinggong") == Skills.get("zhaixing-gong")
+      assert Skills.get("zhaixinggong").id() == "zhaixing-gong"
+      assert Skills.get("zhaixinggong").valid_enable("dodge")
+      assert Skills.get("zhaixinggong").valid_enable("move")
+    end
+  end
+
   describe "柳溪内功" do
     test "只能 enable 到 force 且不可 practice" do
       neigong = Skills.get("liuxi-neigong")

@@ -30,7 +30,13 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
         learned = "你学会了「五丁开山」。"     # 学会文案（缺省用 perform_name）
         msg_one = "$N微微点了点头……"   # LPC msg1 演示文案，向房间广播（UCL 标识符不能含数字）
         emotes = "bored"                  # LPC command("bored") / command("nod") —— NPC 动作广播
+        emotes = ["nod", "heihei"]        # #1634 东方不败：多条 command() 按数组顺序广播
         npc_say = "好了，好了。"          # LPC command("say <text>") —— NPC 台词广播
+        private_msg = "..."               # #1634 LPC tell_object(me, ...) —— 仅提问者可见
+        no_default_msg = true             # #1634 跳过 masterd 默认演示文案广播（东方不败）
+        hostile_gender = "无性"           # #1634 性别不符即 heng + kill_ob（guimai 可免）
+        gender_bypass_skill = "guimai"
+        hostile_emote = "哼了一声"
         gate_order = "lpc_masterd"       # 绝情谷：按 masterd.c 原顺序判门控
         level_order = [ "force", "tanqin-jifa", "kunlun-jian" ]  # 昆仑：逐条固定顺序
         requires_perform = "qiankun-jian/qian"  # 昆仑逆转乾坤的前置绝招
@@ -62,9 +68,10 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   alias Kantele.Character.Family
   alias Kantele.Character.LearnGate
   alias Kantele.Character.Records
+  alias Kantele.Character.SpecialSkills
   alias Kantele.Character.Stats
   alias Kantele.SectMaster
-  alias Kantele.World.NpcActions.Helpers
+  alias Kantele.World.NpcActions.{Helpers, NpcAttack}
   alias Kantele.Communication.Message
 
   def run(conn, config, data) when is_map(config) and is_map(data) do
@@ -90,32 +97,39 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
     # 拒绝路径也要拿到同一敬称，故在分派前回填，成功路径继续复用。
     data = Map.put(data, :respect_title, Helpers.respect(character))
 
-    case SectMaster.inquiry_grant(stats_with_family(character), npc_stats, config) do
-      {:error, msg} ->
-        reply(conn, msg, data)
+    # #1634 东方不败 ask_skill1..5：`special_skill/guimai` 可免「无性」门，
+    # 其余性别一概 `command("heng")` + `kill_ob`，不返回文本（LPC 直接 return 1）。
+    if hostile_gender?(character, config) do
+      hostile_attack(conn, character, config, data)
+    else
+      case SectMaster.inquiry_grant(stats_with_family(character), npc_stats, config) do
+        {:error, msg} ->
+          reply(conn, msg, data)
 
-      {:ok, perform_id, cost} ->
-        conn = broadcast_msg1(conn, config, data)
-        conn = broadcast_emotes(conn, config, data)
-        conn = broadcast_npc_say(conn, config, data)
+        {:ok, perform_id, cost} ->
+          conn = broadcast_msg1(conn, config, data)
+          conn = broadcast_emotes(conn, config, data)
+          conn = broadcast_private_msg(conn, config, data)
+          conn = broadcast_npc_say(conn, config, data)
 
-        stats =
-          character.meta.stats
-          |> Stats.learn_perform(perform_id)
-          |> improve_all(Map.get(config, "improve_skills") || [])
-          |> deduct_gongxian(cost)
+          stats =
+            character.meta.stats
+            |> Stats.learn_perform(perform_id)
+            |> improve_all(Map.get(config, "improve_skills") || [])
+            |> deduct_gongxian(cost)
 
-        character = %{character | meta: %{character.meta | stats: stats}}
-        Records.save(character)
+          character = %{character | meta: %{character.meta | stats: stats}}
+          Records.save(character)
 
-        perform_name = Map.get(data, :perform_name) || perform_id
+          perform_name = Map.get(data, :perform_name) || perform_id
 
-        text = success_text(config, perform_name)
+          text = success_text(config, perform_name)
 
-        conn
-        |> put_character(character)
-        |> render(CommandView, "text", %{text: text})
-        |> prompt(CommandView, "prompt", %{})
+          conn
+          |> put_character(character)
+          |> render(CommandView, "text", %{text: text})
+          |> prompt(CommandView, "prompt", %{})
+      end
     end
   end
 
@@ -223,16 +237,26 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   # 私定演示文案时向房间广播；未配置时按 masterd.c:219-259 的 random(4)
   # 默认演示文案向房间广播；不在房间时静默跳过（老配置零影响）。
   defp broadcast_msg1(conn, config, data) do
-    case {Map.get(config, "msg_one") || Map.get(config, "msg1"), Map.get(data, :npc_room_id)} do
-      {msg, room_id} when is_binary(msg) and byte_size(msg) > 0 and is_binary(room_id) ->
-        Helpers.broadcast(conn, room_id, render_msg1(msg, data))
+    msg = Map.get(config, "msg_one") || Map.get(config, "msg1")
 
-      {nil, room_id} when is_binary(room_id) ->
-        Helpers.broadcast(conn, room_id, render_default_msg1(config, data))
+    cond do
+      is_binary(msg) and byte_size(msg) > 0 and is_binary(Map.get(data, :npc_room_id)) ->
+        Helpers.broadcast(conn, Map.get(data, :npc_room_id), render_msg1(msg, data))
 
-      _ ->
+      # #1634 东方不败的 `tell_object` 片段走 private_msg，不能套用 masterd 默认演示文案。
+      no_default_msg?(config) ->
+        conn
+
+      is_binary(Map.get(data, :npc_room_id)) ->
+        Helpers.broadcast(conn, Map.get(data, :npc_room_id), render_default_msg1(config, data))
+
+      true ->
         conn
     end
+  end
+
+  defp no_default_msg?(config) do
+    Map.get(config, "no_default_msg") in [true, "true"]
   end
 
   # LPC masterd.c:219-259 default 演示文案（random(4) 四分支）：
@@ -270,16 +294,26 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
 
   # LPC `command("bored")` / `command("nod")`：向房间广播 NPC 动作。
   defp broadcast_emotes(conn, config, data) do
-    case {Map.get(config, "emotes"), Map.get(data, :npc_room_id), Map.get(data, :npc_name)} do
-      {emote, room_id, npc_name}
-      when is_binary(emote) and byte_size(emote) > 0 and is_binary(room_id) and
-             is_binary(npc_name) ->
+    case Map.get(config, "emotes") do
+      emotes when is_list(emotes) ->
+        Enum.reduce(emotes, conn, fn emote, acc -> broadcast_emote(acc, emote, data) end)
+
+      emote ->
+        broadcast_emote(conn, emote, data)
+    end
+  end
+
+  defp broadcast_emote(conn, emote, data) when is_binary(emote) and byte_size(emote) > 0 do
+    case {Map.get(data, :npc_room_id), Map.get(data, :npc_name)} do
+      {room_id, npc_name} when is_binary(room_id) and is_binary(npc_name) ->
         Helpers.broadcast(conn, room_id, render_emote(npc_name, emote))
 
       _ ->
         conn
     end
   end
+
+  defp broadcast_emote(conn, _emote, _data), do: conn
 
   @doc false
   # 中文（非 ASCII）动作文案直接原样拼接，不加 "ed"；ASCII 英文动词变过去时
@@ -327,6 +361,74 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
       _ ->
         conn
     end
+  end
+
+  # #1634 LPC `tell_object(me, ...)`：只推给提问者，不走房间广播。
+  # 与 render_msg1 同源处理 ANSI 色码 / {nl} / {respect}。
+  defp broadcast_private_msg(conn, config, data) do
+    case Map.get(config, "private_msg") do
+      text when is_binary(text) and byte_size(text) > 0 ->
+        render(conn, CommandView, "text", %{text: render_msg1(text, data)})
+
+      _ ->
+        conn
+    end
+  end
+
+  # #1634 东方不败 ask_skill1..5 的「无性」门：转世特技 guimai 可免。
+  # 命中后 LPC 只 `command("heng")` + `kill_ob` 并 return 1，不回文本。
+  defp hostile_gender?(character, config) do
+    case Map.get(config, "hostile_gender") do
+      gender when is_binary(gender) and byte_size(gender) > 0 ->
+        not gender_bypassed?(character, Map.get(config, "gender_bypass_skill")) and
+          gender_of(character) != gender
+
+      _ ->
+        false
+    end
+  end
+
+  defp gender_bypassed?(_character, nil), do: false
+
+  defp gender_bypassed?(character, skill) when is_binary(skill) do
+    SpecialSkills.owned?(character.attributes, skill) or
+      SpecialSkills.owned?(character.meta || %{}, skill)
+  end
+
+  defp gender_of(character) do
+    env = Map.get(character.meta || %{}, :env) || %{}
+    Map.get(env, :gender) || Map.get(env, "gender") ||
+      Map.get(character.meta || %{}, :gender) || "男性"
+  end
+
+  defp hostile_attack(conn, character, config, data) do
+    room_id = Map.get(data, :npc_room_id)
+    npc_name = Map.get(data, :npc_name) || "对方"
+    emote = Map.get(config, "hostile_emote") || "哼了一声"
+
+    conn =
+      if is_binary(room_id) do
+        Helpers.broadcast(conn, room_id, "#{npc_name}#{emote}。\n")
+      else
+        conn
+      end
+
+    npc = %{
+      id: Map.get(data, :npc_id),
+      pid: Map.get(data, :npc_pid),
+      name: npc_name,
+      room_id: room_id
+    }
+
+    player = %{
+      id: character.id,
+      pid: self(),
+      name: character.name,
+      room_id: character.room_id
+    }
+
+    NpcAttack.kill_ob(npc, player)
+    conn
   end
 
   @doc """

@@ -152,6 +152,11 @@ defmodule Kantele.Character.Events do
       event("character/hell_zhen_step", :step)
     end
 
+    module(DongfangKuihuaEvent) do
+      # #1634 东方不败 ask_kuihua 演示链（玩家侧 call_out）
+      event("character/dongfang_kuihua_step", :step)
+    end
+
     module(MirrorEvent) do
       event("mirror/give", :give_result)
     end

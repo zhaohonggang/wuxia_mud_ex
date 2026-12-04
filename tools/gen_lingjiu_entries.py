@@ -16,6 +16,7 @@ Tables for `set_skill` (自身武功) are emitted directly from tools/master_ski
 """
 import json
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 lingjiu = {e["file"]: e for e in RAW if e["family"] == "灵鹫宫" and e["file"].startswith("lingjiu/")}
@@ -197,5 +198,5 @@ for fname in FILE_ORDER:
     lines.append("---")
     lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

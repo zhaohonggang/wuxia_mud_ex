@@ -20,58 +20,58 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 160 | 4 |
-| shangjia_neigong | 160 | 4 |
-| parry | 160 | 4 |
-| wai_bagua | 160 | 4 |
-| dodge | 160 | 4 |
-| bagua_bu | 160 | 4 |
-| unarmed | 140 | 4 |
-| tan_tui | 140 | 4 |
-| strike | 160 | 4 |
-| bagua_zhang | 160 | 4 |
-| cuff | 160 | 4 |
-| bagua_quan | 160 | 4 |
-| sword | 140 | 4 |
-| quemen_jian | 140 | 4 |
-| blade | 180 | 4 |
-| bagua_dao | 180 | 4 |
-| shangjia_dao | 160 | 4 |
-| throwing | 160 | 4 |
-| jinbiao_jue | 160 | 4 |
-| literate | 200 | 4 |
-| martial_cognize | 160 | 4 |
+| force (内功) | 160 | 4 |
+| shangjia_neigong (商家内功) | 160 | 4 |
+| parry (招架) | 160 | 4 |
+| wai_bagua (外八卦) | 160 | 4 |
+| dodge (轻功) | 160 | 4 |
+| bagua_bu (八卦步) | 160 | 4 |
+| unarmed (拳脚) | 140 | 4 |
+| tan_tui (弹腿) | 140 | 4 |
+| strike (掌法) | 160 | 4 |
+| bagua_zhang (八卦掌) | 160 | 4 |
+| cuff (拳法) | 160 | 4 |
+| bagua_quan (八卦拳) | 160 | 4 |
+| sword (剑法) | 140 | 4 |
+| quemen_jian (雀门剑) | 140 | 4 |
+| blade (刀法) | 180 | 4 |
+| bagua_dao (八卦刀) | 180 | 4 |
+| shangjia_dao (商家刀) | 160 | 4 |
+| throwing (暗器) | 160 | 4 |
+| jinbiao_jue (金镖诀) | 160 | 4 |
+| literate (读书写字) | 200 | 4 |
+| martial_cognize (武学修养) | 160 | 4 |
 
 #### 商老太 (shang_tai) 自身武功 (LPC `shang/tai.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| shangjia-neigong | 160 |
-| parry | 160 |
-| wai-bagua | 160 |
-| dodge | 160 |
-| bagua-bu | 160 |
-| unarmed | 140 |
-| tan-tui | 140 |
-| strike | 160 |
-| bagua-zhang | 160 |
-| cuff | 160 |
-| bagua-quan | 160 |
-| sword | 140 |
-| quemen-jian | 140 |
-| blade | 180 |
-| bagua-dao | 180 |
-| shangjia-dao | 160 |
-| throwing | 160 |
-| jinbiao-jue | 160 |
-| literate | 200 |
-| martial-cognize | 160 |
+| force (内功) | 160 |
+| shangjia-neigong (商家内功) | 160 |
+| parry (招架) | 160 |
+| wai-bagua (外八卦) | 160 |
+| dodge (轻功) | 160 |
+| bagua-bu (八卦步) | 160 |
+| unarmed (拳脚) | 140 |
+| tan-tui (弹腿) | 140 |
+| strike (掌法) | 160 |
+| bagua-zhang (八卦掌) | 160 |
+| cuff (拳法) | 160 |
+| bagua-quan (八卦拳) | 160 |
+| sword (剑法) | 140 |
+| quemen-jian (雀门剑) | 140 |
+| blade (刀法) | 180 |
+| bagua-dao (八卦刀) | 180 |
+| shangjia-dao (商家刀) | 160 |
+| throwing (暗器) | 160 |
+| jinbiao-jue (金镖诀) | 160 |
+| literate (读书写字) | 200 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
-- `bagua-dao` — LPC `set("no_teach/bagua-dao")`：`"八卦刀需由我夫君亲自传授。"`，逐字拒绝，无条件屏蔽（八卦刀由夫君商剑鸣亲授）。
-- `wai-bagua` — UCL `no_teach` 闭包 unlock（mark=`can_learn/shanglaotai/wai-bagua`，min_exp=100000）：已持 mark 或 combat_exp>100000 放行（替夫君传「外八卦神功」），否则「你此时功力太浅，还是先学一些入门功夫吧。」
+- `bagua-dao (八卦刀)` — LPC `set("no_teach/bagua-dao")`：`"八卦刀需由我夫君亲自传授。"`，逐字拒绝，无条件屏蔽（八卦刀由夫君商剑鸣亲授）。
+- `wai-bagua (外八卦)` — UCL `no_teach` 闭包 unlock（mark=`can_learn/shanglaotai/wai-bagua`，min_exp=100000）：已持 mark 或 combat_exp>100000 放行（替夫君传「外八卦神功」），否则「你此时功力太浅，还是先学一些入门功夫吧。」
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`

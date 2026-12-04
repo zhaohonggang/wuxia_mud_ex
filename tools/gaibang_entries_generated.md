@@ -19,25 +19,25 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 300 |
-| jiaohua-neigong | 280 |
-| huntian-qigong | 300 |
-| dodge | 280 |
-| feiyan-zoubi | 280 |
-| sword | 300 |
-| guanri-jian | 300 |
-| pichen-jian | 300 |
-| parry | 280 |
-| unarmed | 280 |
-| changquan | 280 |
-| staff | 280 |
-| jiaohua-bangfa | 280 |
-| dagou-bang | 280 |
-| strike | 280 |
-| xianglong-zhang | 280 |
-| begging | 200 |
-| checking | 200 |
-| martial-cognize | 300 |
+| force (内功) | 300 |
+| jiaohua-neigong (叫花内功) | 280 |
+| huntian-qigong (混天气功) | 300 |
+| dodge (轻功) | 280 |
+| feiyan-zoubi (飞燕走壁) | 280 |
+| sword (剑法) | 300 |
+| guanri-jian (观日剑法) | 300 |
+| pichen-jian (辟尘剑法) | 300 |
+| parry (招架) | 280 |
+| unarmed (拳脚) | 280 |
+| changquan (太祖长拳) | 280 |
+| staff (杖法) | 280 |
+| jiaohua-bangfa (叫花棒法) | 280 |
+| dagou-bang (打狗棒法) | 280 |
+| strike (掌法) | 280 |
+| xianglong-zhang (降龙十八掌) | 280 |
+| begging (叫化绝活) | 200 |
+| checking (道听途说) | 200 |
+| martial-cognize (武学修养) | 300 |
 
 #### 不可学习 (no_teach)
 
@@ -78,25 +78,25 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| jiaohua-neigong | 180 |
-| huntian-qigong | 220 |
-| dodge | 220 |
-| feiyan-zoubi | 220 |
-| unarmed | 200 |
-| changquan | 200 |
-| jueming-tui | 200 |
-| strike | 200 |
-| tongchui-zhang | 200 |
-| hand | 240 |
-| chansi-shou | 240 |
-| parry | 200 |
-| staff | 220 |
-| jiaohua-bangfa | 220 |
-| begging | 250 |
-| checking | 250 |
-| literate | 180 |
-| martial-cognize | 200 |
+| force (内功) | 220 |
+| jiaohua-neigong (叫花内功) | 180 |
+| huntian-qigong (混天气功) | 220 |
+| dodge (轻功) | 220 |
+| feiyan-zoubi (飞燕走壁) | 220 |
+| unarmed (拳脚) | 200 |
+| changquan (太祖长拳) | 200 |
+| jueming-tui (绝命腿) | 200 |
+| strike (掌法) | 200 |
+| tongchui-zhang (铜锤掌法) | 200 |
+| hand (手法) | 240 |
+| chansi-shou (缠丝擒拿手) | 240 |
+| parry (招架) | 200 |
+| staff (杖法) | 220 |
+| jiaohua-bangfa (叫花棒法) | 220 |
+| begging (叫化绝活) | 250 |
+| checking (道听途说) | 250 |
+| literate (读书写字) | 180 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -129,24 +129,24 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| jiaohua-neigong | 220 |
-| huntian-qigong | 240 |
-| dodge | 220 |
-| feiyan-zoubi | 220 |
-| unarmed | 220 |
-| changquan | 220 |
-| jueming-tui | 220 |
-| strike | 220 |
-| tongchui-zhang | 220 |
-| parry | 220 |
-| staff | 240 |
-| jiaohua-bangfa | 220 |
-| fumo-zhang | 220 |
-| begging | 260 |
-| checking | 260 |
-| literate | 200 |
-| martial-cognize | 200 |
+| force (内功) | 240 |
+| jiaohua-neigong (叫花内功) | 220 |
+| huntian-qigong (混天气功) | 240 |
+| dodge (轻功) | 220 |
+| feiyan-zoubi (飞燕走壁) | 220 |
+| unarmed (拳脚) | 220 |
+| changquan (太祖长拳) | 220 |
+| jueming-tui (绝命腿) | 220 |
+| strike (掌法) | 220 |
+| tongchui-zhang (铜锤掌法) | 220 |
+| parry (招架) | 220 |
+| staff (杖法) | 240 |
+| jiaohua-bangfa (叫花棒法) | 220 |
+| fumo-zhang (二十四路伏魔杖) | 220 |
+| begging (叫化绝活) | 260 |
+| checking (道听途说) | 260 |
+| literate (读书写字) | 200 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -180,29 +180,29 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| huntian-qigong | 140 |
-| jiaohua-neigong | 160 |
-| dodge | 160 |
-| feiyan-zoubi | 160 |
-| staff | 140 |
-| jiaohua-bangfa | 140 |
-| unarmed | 140 |
-| changquan | 140 |
-| jueming-tui | 140 |
-| strike | 160 |
-| shenlong-baiwei | 160 |
-| tongchui-zhang | 160 |
-| parry | 160 |
-| begging | 200 |
-| checking | 200 |
-| literate | 140 |
-| martial-cognize | 160 |
+| force (内功) | 160 |
+| huntian-qigong (混天气功) | 140 |
+| jiaohua-neigong (叫花内功) | 160 |
+| dodge (轻功) | 160 |
+| feiyan-zoubi (飞燕走壁) | 160 |
+| staff (杖法) | 140 |
+| jiaohua-bangfa (叫花棒法) | 140 |
+| unarmed (拳脚) | 140 |
+| changquan (太祖长拳) | 140 |
+| jueming-tui (绝命腿) | 140 |
+| strike (掌法) | 160 |
+| shenlong-baiwei (神龙摆尾) | 160 |
+| tongchui-zhang (铜锤掌法) | 160 |
+| parry (招架) | 160 |
+| begging (叫化绝活) | 200 |
+| checking (道听途说) | 200 |
+| literate (读书写字) | 140 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
-- `shenlong-baiwei` — LPC `set("no_teach/shenlong-baiwei")` 确认（JSON 抽取为 `[]`，已手工校对）。
-- `huntian-qigong` — LPC `set("no_teach/huntian-qigong")` 确认（JSON 抽取为 `[]`，已手工校对）。
+- `shenlong-baiwei (神龙摆尾)` — LPC `set("no_teach/shenlong-baiwei")` 确认（JSON 抽取为 `[]`，已手工校对）。
+- `huntian-qigong (混天气功)` — LPC `set("no_teach/huntian-qigong")` 确认（JSON 抽取为 `[]`，已手工校对）。
 
 
 #### 绝招授予 (`ask_skill1` / `ask_skill2`)
@@ -235,24 +235,24 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| jiaohua-neigong | 220 |
-| huntian-qigong | 240 |
-| dodge | 240 |
-| feiyan-zoubi | 240 |
-| unarmed | 240 |
-| changquan | 220 |
-| jueming-tui | 240 |
-| strike | 240 |
-| tongchui-zhang | 240 |
-| parry | 240 |
-| staff | 240 |
-| dagou-bang | 240 |
-| jiaohua-bangfa | 240 |
-| begging | 280 |
-| checking | 280 |
-| literate | 220 |
-| martial-cognize | 240 |
+| force (内功) | 240 |
+| jiaohua-neigong (叫花内功) | 220 |
+| huntian-qigong (混天气功) | 240 |
+| dodge (轻功) | 240 |
+| feiyan-zoubi (飞燕走壁) | 240 |
+| unarmed (拳脚) | 240 |
+| changquan (太祖长拳) | 220 |
+| jueming-tui (绝命腿) | 240 |
+| strike (掌法) | 240 |
+| tongchui-zhang (铜锤掌法) | 240 |
+| parry (招架) | 240 |
+| staff (杖法) | 240 |
+| dagou-bang (打狗棒法) | 240 |
+| jiaohua-bangfa (叫花棒法) | 240 |
+| begging (叫化绝活) | 280 |
+| checking (道听途说) | 280 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 240 |
 
 #### 不可学习 (no_teach)
 
@@ -287,34 +287,34 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| jiaohua-neigong | 220 |
-| huntian-qigong | 240 |
-| dodge | 240 |
-| feiyan-zoubi | 240 |
-| unarmed | 240 |
-| changquan | 220 |
-| jueming-tui | 240 |
-| strike | 240 |
-| tongchui-zhang | 240 |
-| zhenjing-baili | 200 |
-| qianlong-wuyong | 200 |
-| hongjian-yulu | 200 |
-| parry | 240 |
-| staff | 240 |
-| dagou-bang | 240 |
-| jiaohua-bangfa | 240 |
-| begging | 280 |
-| checking | 280 |
-| literate | 220 |
-| martial-cognize | 240 |
+| force (内功) | 240 |
+| jiaohua-neigong (叫花内功) | 220 |
+| huntian-qigong (混天气功) | 240 |
+| dodge (轻功) | 240 |
+| feiyan-zoubi (飞燕走壁) | 240 |
+| unarmed (拳脚) | 240 |
+| changquan (太祖长拳) | 220 |
+| jueming-tui (绝命腿) | 240 |
+| strike (掌法) | 240 |
+| tongchui-zhang (铜锤掌法) | 240 |
+| zhenjing-baili (震惊百里) | 200 |
+| qianlong-wuyong (潜龙勿用) | 200 |
+| hongjian-yulu (鸿渐于陆) | 200 |
+| parry (招架) | 240 |
+| staff (杖法) | 240 |
+| dagou-bang (打狗棒法) | 240 |
+| jiaohua-bangfa (叫花棒法) | 240 |
+| begging (叫化绝活) | 280 |
+| checking (道听途说) | 280 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 240 |
 
 #### 不可学习 (no_teach)
 
-- `dagou-bang` — LPC `set("no_teach/dagou-bang")` 确认（JSON 抽取为 `[]`，已手工校对）。
-- `zhenjing-baili` — LPC `set("no_teach/zhenjing-baili")` 确认（JSON 抽取为 `[]`，已手工校对）。
-- `qianlong-wuyong` — LPC `set("no_teach/qianlong-wuyong")` 确认（JSON 抽取为 `[]`，已手工校对）。
-- `hongjian-yulu` — LPC `set("no_teach/hongjian-yulu")` 确认（JSON 抽取为 `[]`，已手工校对）。
+- `dagou-bang (打狗棒法)` — LPC `set("no_teach/dagou-bang")` 确认（JSON 抽取为 `[]`，已手工校对）。
+- `zhenjing-baili (震惊百里)` — LPC `set("no_teach/zhenjing-baili")` 确认（JSON 抽取为 `[]`，已手工校对）。
+- `qianlong-wuyong (潜龙勿用)` — LPC `set("no_teach/qianlong-wuyong")` 确认（JSON 抽取为 `[]`，已手工校对）。
+- `hongjian-yulu (鸿渐于陆)` — LPC `set("no_teach/hongjian-yulu")` 确认（JSON 抽取为 `[]`，已手工校对）。
 
 
 #### 绝招授予 / 杂项问询 (`inquiry`)
@@ -346,32 +346,32 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| jiaohua-neigong | 220 |
-| huntian-qigong | 240 |
-| dodge | 240 |
-| feiyan-zoubi | 240 |
-| unarmed | 200 |
-| changquan | 200 |
-| jueming-tui | 200 |
-| claw | 240 |
-| da-qinna | 220 |
-| xiao-qinna | 220 |
-| suohou-gong | 240 |
-| strike | 200 |
-| tongchui-zhang | 200 |
-| parry | 240 |
-| staff | 240 |
-| dagou-bang | 240 |
-| jiaohua-bangfa | 240 |
-| begging | 280 |
-| checking | 280 |
-| literate | 260 |
-| martial-cognize | 240 |
+| force (内功) | 240 |
+| jiaohua-neigong (叫花内功) | 220 |
+| huntian-qigong (混天气功) | 240 |
+| dodge (轻功) | 240 |
+| feiyan-zoubi (飞燕走壁) | 240 |
+| unarmed (拳脚) | 200 |
+| changquan (太祖长拳) | 200 |
+| jueming-tui (绝命腿) | 200 |
+| claw (爪法) | 240 |
+| da-qinna (大擒拿) | 220 |
+| xiao-qinna (小擒拿) | 220 |
+| suohou-gong (锁喉功) | 240 |
+| strike (掌法) | 200 |
+| tongchui-zhang (铜锤掌法) | 200 |
+| parry (招架) | 240 |
+| staff (杖法) | 240 |
+| dagou-bang (打狗棒法) | 240 |
+| jiaohua-bangfa (叫花棒法) | 240 |
+| begging (叫化绝活) | 280 |
+| checking (道听途说) | 280 |
+| literate (读书写字) | 260 |
+| martial-cognize (武学修养) | 240 |
 
 #### 不可学习 (no_teach)
 
-- `dagou-bang` — LPC `set("no_teach/dagou-bang")` 确认（JSON 抽取为 `[]`，已手工校对）。
+- `dagou-bang (打狗棒法)` — LPC `set("no_teach/dagou-bang")` 确认（JSON 抽取为 `[]`，已手工校对）。
 
 
 #### 绝招授予 (`ask_skill1`)
@@ -403,29 +403,29 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| jiaohua-neigong | 180 |
-| huntian-qigong | 220 |
-| dodge | 220 |
-| feiyan-zoubi | 220 |
-| unarmed | 200 |
-| changquan | 200 |
-| jueming-tui | 200 |
-| strike | 200 |
-| tongchui-zhang | 200 |
-| parry | 220 |
-| staff | 240 |
-| jiaohua-bangfa | 220 |
-| fengmo-zhang | 240 |
-| mihun-dafa | 200 |
-| begging | 250 |
-| checking | 250 |
-| literate | 180 |
-| martial-cognize | 220 |
+| force (内功) | 220 |
+| jiaohua-neigong (叫花内功) | 180 |
+| huntian-qigong (混天气功) | 220 |
+| dodge (轻功) | 220 |
+| feiyan-zoubi (飞燕走壁) | 220 |
+| unarmed (拳脚) | 200 |
+| changquan (太祖长拳) | 200 |
+| jueming-tui (绝命腿) | 200 |
+| strike (掌法) | 200 |
+| tongchui-zhang (铜锤掌法) | 200 |
+| parry (招架) | 220 |
+| staff (杖法) | 240 |
+| jiaohua-bangfa (叫花棒法) | 220 |
+| fengmo-zhang (疯魔杖法) | 240 |
+| mihun-dafa (迷魂大法) | 200 |
+| begging (叫化绝活) | 250 |
+| checking (道听途说) | 250 |
+| literate (读书写字) | 180 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
-- `mihun-dafa` — LPC `set("no_teach/mihun-dafa")` 确认（JSON 抽取为 `[]`，已手工校对）。
+- `mihun-dafa (迷魂大法)` — LPC `set("no_teach/mihun-dafa")` 确认（JSON 抽取为 `[]`，已手工校对）。
 
 
 #### 绝招授予 (`ask_skill1`)
@@ -457,26 +457,26 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| jiaohua-neigong | 220 |
-| huntian-qigong | 240 |
-| dodge | 220 |
-| feiyan-zoubi | 220 |
-| unarmed | 180 |
-| changquan | 180 |
-| jueming-tui | 180 |
-| strike | 240 |
-| tongchui-zhang | 220 |
-| liuhe-zhang | 240 |
-| parry | 220 |
-| staff | 180 |
-| jiaohua-bangfa | 180 |
-| blade | 240 |
-| liuhe-dao | 240 |
-| begging | 250 |
-| checking | 250 |
-| literate | 180 |
-| martial-cognize | 220 |
+| force (内功) | 240 |
+| jiaohua-neigong (叫花内功) | 220 |
+| huntian-qigong (混天气功) | 240 |
+| dodge (轻功) | 220 |
+| feiyan-zoubi (飞燕走壁) | 220 |
+| unarmed (拳脚) | 180 |
+| changquan (太祖长拳) | 180 |
+| jueming-tui (绝命腿) | 180 |
+| strike (掌法) | 240 |
+| tongchui-zhang (铜锤掌法) | 220 |
+| liuhe-zhang (六合掌法) | 240 |
+| parry (招架) | 220 |
+| staff (杖法) | 180 |
+| jiaohua-bangfa (叫花棒法) | 180 |
+| blade (刀法) | 240 |
+| liuhe-dao (六合刀法) | 240 |
+| begging (叫化绝活) | 250 |
+| checking (道听途说) | 250 |
+| literate (读书写字) | 180 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -514,25 +514,25 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| jiaohua-neigong | 220 |
-| huntian-qigong | 240 |
-| dodge | 200 |
-| feiyan-zoubi | 200 |
-| unarmed | 220 |
-| changquan | 200 |
-| jueming-tui | 220 |
-| strike | 220 |
-| tongchui-zhang | 220 |
-| liuhe-zhang | 200 |
-| parry | 200 |
-| staff | 240 |
-| jiaohua-bangfa | 220 |
-| fumo-zhang | 240 |
-| begging | 250 |
-| checking | 250 |
-| literate | 180 |
-| martial-cognize | 220 |
+| force (内功) | 240 |
+| jiaohua-neigong (叫花内功) | 220 |
+| huntian-qigong (混天气功) | 240 |
+| dodge (轻功) | 200 |
+| feiyan-zoubi (飞燕走壁) | 200 |
+| unarmed (拳脚) | 220 |
+| changquan (太祖长拳) | 200 |
+| jueming-tui (绝命腿) | 220 |
+| strike (掌法) | 220 |
+| tongchui-zhang (铜锤掌法) | 220 |
+| liuhe-zhang (六合掌法) | 200 |
+| parry (招架) | 200 |
+| staff (杖法) | 240 |
+| jiaohua-bangfa (叫花棒法) | 220 |
+| fumo-zhang (二十四路伏魔杖) | 240 |
+| begging (叫化绝活) | 250 |
+| checking (道听途说) | 250 |
+| literate (读书写字) | 180 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 

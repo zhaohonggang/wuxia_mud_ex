@@ -19,20 +19,20 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| force | 260 | 5 |
-| taiji_shengong | 260 | 5 |
-| unarmed | 240 | 5 |
-| xuangong_quan | 240 | 5 |
-| dodge | 240 | 5 |
-| tiyunzong | 240 | 5 |
-| sword | 240 | 5 |
-| rouyun_jian | 240 | 5 |
-| taiji_jian | 240 | 5 |
-| parry | 240 | 5 |
-| throwing | 240 | 5 |
-| furong_jinzhen | 240 | 5 |
-| martial_cognize | 220 | 5 |
-| literate | 220 | 5 |
+| force (内功) | 260 | 5 |
+| taiji_shengong (太极神功) | 260 | 5 |
+| unarmed (拳脚) | 240 | 5 |
+| xuangong_quan (无极玄功拳) | 240 | 5 |
+| dodge (轻功) | 240 | 5 |
+| tiyunzong (体云纵) | 240 | 5 |
+| sword (剑法) | 240 | 5 |
+| rouyun_jian (柔云剑法) | 240 | 5 |
+| taiji_jian (太极剑) | 240 | 5 |
+| parry (招架) | 240 | 5 |
+| throwing (暗器) | 240 | 5 |
+| furong_jinzhen (芙蓉金针) | 240 | 5 |
+| martial_cognize (武学修养) | 220 | 5 |
+| literate (读书写字) | 220 | 5 |
 
   `recognize` 块：`require_family = "红花会"`、`require_master_ids = ["chen jialuo", "wuchen daozhang", "zhao banshan"]`、`min_shen = 50000`、`allowed_skills = ["sword", "rouyun-jian", "unarmed", "xuangong-quan", "throwing", "furong-jinzhen"]`、`max_skill_levels = { sword = 179, unarmed = 179, throwing = 179 }`、`first_meet_mark = "can_learn/lufeiqing"`。
 
@@ -40,20 +40,20 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| taiji-shengong | 260 |
-| unarmed | 240 |
-| xuangong-quan | 240 |
-| dodge | 240 |
-| tiyunzong | 240 |
-| sword | 240 |
-| rouyun-jian | 240 |
-| taiji-jian | 240 |
-| parry | 240 |
-| throwing | 240 |
-| furong-jinzhen | 240 |
-| martial-cognize | 220 |
-| literate | 220 |
+| force (内功) | 260 |
+| taiji-shengong (太极神功) | 260 |
+| unarmed (拳脚) | 240 |
+| xuangong-quan (无极玄功拳) | 240 |
+| dodge (轻功) | 240 |
+| tiyunzong (体云纵) | 240 |
+| sword (剑法) | 240 |
+| rouyun-jian (柔云剑法) | 240 |
+| taiji-jian (太极剑) | 240 |
+| parry (招架) | 240 |
+| throwing (暗器) | 240 |
+| furong-jinzhen (芙蓉金针) | 240 |
+| martial-cognize (武学修养) | 220 |
+| literate (读书写字) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -95,18 +95,18 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| wudang-xinfa | 120 |
-| dodge | 100 |
-| tiyunzong | 100 |
-| strike | 120 |
-| wudang-zhang | 120 |
-| parry | 120 |
-| sword | 100 |
-| wudang-jian | 100 |
-| taoism | 120 |
-| literate | 100 |
-| martial-cognize | 100 |
+| force (内功) | 120 |
+| wudang-xinfa (武当心法) | 120 |
+| dodge (轻功) | 100 |
+| tiyunzong (体云纵) | 100 |
+| strike (掌法) | 120 |
+| wudang-zhang (武当掌) | 120 |
+| parry (招架) | 120 |
+| sword (剑法) | 100 |
+| wudang-jian (武当剑) | 100 |
+| taoism (道学心法) | 120 |
+| literate (读书写字) | 100 |
+| martial-cognize (武学修养) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -144,55 +144,55 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| force | 180 | 8 |
-| wudang_xinfa | 180 | 8 |
-| taiji_shengong | 160 | 8 |
-| dodge | 180 | 8 |
-| tiyunzong | 180 | 8 |
-| unarmed | 160 | 8 |
-| taiji_quan | 160 | 8 |
-| strike | 160 | 8 |
-| zhenshan_zhang | 160 | 8 |
-| hand | 160 | 8 |
-| paiyun_shou | 160 | 8 |
-| wudang_zhang | 160 | 8 |
-| parry | 180 | 8 |
-| sword | 180 | 8 |
-| wudang_jian | 180 | 8 |
-| taiji_jian | 160 | 8 |
-| taoism | 160 | 8 |
-| literate | 150 | 5 |
-| martial_cognize | 160 | 8 |
+| force (内功) | 180 | 8 |
+| wudang_xinfa (武当心法) | 180 | 8 |
+| taiji_shengong (太极神功) | 160 | 8 |
+| dodge (轻功) | 180 | 8 |
+| tiyunzong (体云纵) | 180 | 8 |
+| unarmed (拳脚) | 160 | 8 |
+| taiji_quan (太极拳) | 160 | 8 |
+| strike (掌法) | 160 | 8 |
+| zhenshan_zhang (震山掌) | 160 | 8 |
+| hand (手法) | 160 | 8 |
+| paiyun_shou (排云推手) | 160 | 8 |
+| wudang_zhang (武当掌) | 160 | 8 |
+| parry (招架) | 180 | 8 |
+| sword (剑法) | 180 | 8 |
+| wudang_jian (武当剑) | 180 | 8 |
+| taiji_jian (太极剑) | 160 | 8 |
+| taoism (道学心法) | 160 | 8 |
+| literate (读书写字) | 150 | 5 |
+| martial_cognize (武学修养) | 160 | 8 |
 
 #### 莫声谷 (wudang_mo) 自身武功 (LPC `wudang/mo.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| wudang-xinfa | 180 |
-| taiji-shengong | 160 |
-| dodge | 180 |
-| tiyunzong | 180 |
-| unarmed | 160 |
-| taiji-quan | 160 |
-| strike | 160 |
-| zhenshan-zhang | 160 |
-| hand | 160 |
-| paiyun-shou | 160 |
-| wudang-zhang | 160 |
-| parry | 180 |
-| sword | 180 |
-| wudang-jian | 180 |
-| taiji-jian | 160 |
-| taoism | 160 |
-| literate | 150 |
-| martial-cognize | 160 |
+| force (内功) | 180 |
+| wudang-xinfa (武当心法) | 180 |
+| taiji-shengong (太极神功) | 160 |
+| dodge (轻功) | 180 |
+| tiyunzong (体云纵) | 180 |
+| unarmed (拳脚) | 160 |
+| taiji-quan (太极拳) | 160 |
+| strike (掌法) | 160 |
+| zhenshan-zhang (震山掌) | 160 |
+| hand (手法) | 160 |
+| paiyun-shou (排云推手) | 160 |
+| wudang-zhang (武当掌) | 160 |
+| parry (招架) | 180 |
+| sword (剑法) | 180 |
+| wudang-jian (武当剑) | 180 |
+| taiji-jian (太极剑) | 160 |
+| taoism (道学心法) | 160 |
+| literate (读书写字) | 150 |
+| martial-cognize (武学修养) | 160 |
 
 #### 不可学习 (no_teach)
 
-- `taiji-shengong` — 要想学习太极神功请向张真人请教。
-- `taiji-jian` — 太极剑必须张真人亲传。
-- `taiji-quan` — 太极拳必须张真人亲传。
+- `taiji-shengong (太极神功)` — 要想学习太极神功请向张真人请教。
+- `taiji-jian (太极剑)` — 太极剑必须张真人亲传。
+- `taiji-quan (太极拳)` — 太极拳必须张真人亲传。
 
 #### 绝招授予 / `inquiry`
 
@@ -227,31 +227,31 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| wudang-xinfa | 220 |
-| taiji-shengong | 200 |
-| dodge | 220 |
-| tiyunzong | 220 |
-| unarmed | 200 |
-| taiji-quan | 180 |
-| strike | 220 |
-| yitian-zhang | 220 |
-| wudang-zhang | 200 |
-| hand | 200 |
-| paiyun-shou | 200 |
-| parry | 200 |
-| sword | 220 |
-| wudang-jian | 220 |
-| taiji-jian | 200 |
-| taoism | 200 |
-| literate | 180 |
-| martial-cognize | 200 |
+| force (内功) | 220 |
+| wudang-xinfa (武当心法) | 220 |
+| taiji-shengong (太极神功) | 200 |
+| dodge (轻功) | 220 |
+| tiyunzong (体云纵) | 220 |
+| unarmed (拳脚) | 200 |
+| taiji-quan (太极拳) | 180 |
+| strike (掌法) | 220 |
+| yitian-zhang (倚天屠龙掌) | 220 |
+| wudang-zhang (武当掌) | 200 |
+| hand (手法) | 200 |
+| paiyun-shou (排云推手) | 200 |
+| parry (招架) | 200 |
+| sword (剑法) | 220 |
+| wudang-jian (武当剑) | 220 |
+| taiji-jian (太极剑) | 200 |
+| taoism (道学心法) | 200 |
+| literate (读书写字) | 180 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
-- `taiji-shengong` — 要想学习太极神功请向张真人请教。
-- `taiji-jian` — 太极剑必须张真人亲传。
-- `taiji-quan` — 太极拳必须张真人亲传。
+- `taiji-shengong (太极神功)` — 要想学习太极神功请向张真人请教。
+- `taiji-jian (太极剑)` — 太极剑必须张真人亲传。
+- `taiji-quan (太极拳)` — 太极拳必须张真人亲传。
 
 #### 绝招授予 / `inquiry`
 
@@ -283,58 +283,58 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| force | 260 | 5 |
-| wudang_xinfa | 260 | 5 |
-| taiji_shengong | 240 | 5 |
-| dodge | 240 | 4 |
-| tiyunzong | 240 | 4 |
-| unarmed | 240 | 4 |
-| taiji_quan | 220 | 4 |
-| strike | 240 | 4 |
-| wudang_zhang | 240 | 4 |
-| parry | 240 | 4 |
-| sword | 260 | 5 |
-| wudang_jian | 260 | 5 |
-| shenmen_jian | 260 | 5 |
-| taiji_jian | 240 | 4 |
-| taoism | 240 | 4 |
-| literate | 220 | 4 |
-| martial_cognize | 240 | 4 |
-| medical | 200 | 4 |
-| wudang_yaoli | 200 | 4 |
+| force (内功) | 260 | 5 |
+| wudang_xinfa (武当心法) | 260 | 5 |
+| taiji_shengong (太极神功) | 240 | 5 |
+| dodge (轻功) | 240 | 4 |
+| tiyunzong (体云纵) | 240 | 4 |
+| unarmed (拳脚) | 240 | 4 |
+| taiji_quan (太极拳) | 220 | 4 |
+| strike (掌法) | 240 | 4 |
+| wudang_zhang (武当掌) | 240 | 4 |
+| parry (招架) | 240 | 4 |
+| sword (剑法) | 260 | 5 |
+| wudang_jian (武当剑) | 260 | 5 |
+| shenmen_jian (神门刺) | 260 | 5 |
+| taiji_jian (太极剑) | 240 | 4 |
+| taoism (道学心法) | 240 | 4 |
+| literate (读书写字) | 220 | 4 |
+| martial_cognize (武学修养) | 240 | 4 |
+| medical (医术) | 200 | 4 |
+| wudang_yaoli (武当药理) | 200 | 4 |
 
 #### 宋远桥 (wudang_song) 自身武功 (LPC `wudang/song.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| wudang-xinfa | 260 |
-| taiji-shengong | 240 |
-| dodge | 240 |
-| tiyunzong | 240 |
-| unarmed | 240 |
-| taiji-quan | 220 |
-| strike | 240 |
-| wudang-zhang | 240 |
-| zhenshan-zhang | 240 |
-| hand | 240 |
-| paiyun-shou | 240 |
-| parry | 240 |
-| sword | 260 |
-| wudang-jian | 260 |
-| shenmen-jian | 260 |
-| taiji-jian | 240 |
-| taoism | 240 |
-| literate | 220 |
-| martial-cognize | 240 |
-| medical | 200 |
-| wudang-yaoli | 200 |
+| force (内功) | 260 |
+| wudang-xinfa (武当心法) | 260 |
+| taiji-shengong (太极神功) | 240 |
+| dodge (轻功) | 240 |
+| tiyunzong (体云纵) | 240 |
+| unarmed (拳脚) | 240 |
+| taiji-quan (太极拳) | 220 |
+| strike (掌法) | 240 |
+| wudang-zhang (武当掌) | 240 |
+| zhenshan-zhang (震山掌) | 240 |
+| hand (手法) | 240 |
+| paiyun-shou (排云推手) | 240 |
+| parry (招架) | 240 |
+| sword (剑法) | 260 |
+| wudang-jian (武当剑) | 260 |
+| shenmen-jian (神门刺) | 260 |
+| taiji-jian (太极剑) | 240 |
+| taoism (道学心法) | 240 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 240 |
+| medical (医术) | 200 |
+| wudang-yaoli (武当药理) | 200 |
 
 #### 不可学习 (no_teach)
 
-- `taiji-shengong` — 要想学习太极神功请向张真人请教。
-- `taiji-jian` — 太极剑必须张真人亲传。
-- `taiji-quan` — 太极拳必须张真人亲传。
+- `taiji-shengong (太极神功)` — 要想学习太极神功请向张真人请教。
+- `taiji-jian (太极剑)` — 太极剑必须张真人亲传。
+- `taiji-quan (太极拳)` — 太极拳必须张真人亲传。
 
 #### 绝招授予 / `inquiry`
 
@@ -370,32 +370,32 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| wudang-xinfa | 220 |
-| taiji-shengong | 200 |
-| dodge | 220 |
-| tiyunzong | 220 |
-| unarmed | 200 |
-| taiji-quan | 180 |
-| strike | 200 |
-| wudang-zhang | 200 |
-| hand | 200 |
-| paiyun-shou | 200 |
-| parry | 200 |
-| sword | 200 |
-| wudang-jian | 200 |
-| blade | 220 |
-| xuanxu-dao | 220 |
-| taiji-jian | 180 |
-| taoism | 220 |
-| literate | 160 |
-| martial-cognize | 200 |
+| force (内功) | 220 |
+| wudang-xinfa (武当心法) | 220 |
+| taiji-shengong (太极神功) | 200 |
+| dodge (轻功) | 220 |
+| tiyunzong (体云纵) | 220 |
+| unarmed (拳脚) | 200 |
+| taiji-quan (太极拳) | 180 |
+| strike (掌法) | 200 |
+| wudang-zhang (武当掌) | 200 |
+| hand (手法) | 200 |
+| paiyun-shou (排云推手) | 200 |
+| parry (招架) | 200 |
+| sword (剑法) | 200 |
+| wudang-jian (武当剑) | 200 |
+| blade (刀法) | 220 |
+| xuanxu-dao (玄虚刀法) | 220 |
+| taiji-jian (太极剑) | 180 |
+| taoism (道学心法) | 220 |
+| literate (读书写字) | 160 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
-- `taiji-shengong` — 要想学习太极神功请向张真人请教。
-- `taiji-jian` — 太极剑必须张真人亲传。
-- `taiji-quan` — 太极拳必须张真人亲传。
+- `taiji-shengong (太极神功)` — 要想学习太极神功请向张真人请教。
+- `taiji-jian (太极剑)` — 太极剑必须张真人亲传。
+- `taiji-quan (太极拳)` — 太极拳必须张真人亲传。
 
 #### 绝招授予 / `inquiry`
 
@@ -428,53 +428,53 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| force | 240 | 8 |
-| wudang_xinfa | 240 | 8 |
-| taiji_shengong | 220 | 8 |
-| dodge | 240 | 8 |
-| tiyunzong | 240 | 8 |
-| unarmed | 240 | 8 |
-| taiji_quan | 220 | 8 |
-| strike | 240 | 8 |
-| wudang_zhang | 240 | 8 |
-| hand | 240 | 8 |
-| paiyun_shou | 240 | 8 |
-| parry | 240 | 8 |
-| sword | 240 | 8 |
-| wudang_jian | 240 | 8 |
-| taiji_jian | 240 | 8 |
-| taoism | 220 | 8 |
-| literate | 200 | 5 |
-| martial_cognize | 200 | 8 |
+| force (内功) | 240 | 8 |
+| wudang_xinfa (武当心法) | 240 | 8 |
+| taiji_shengong (太极神功) | 220 | 8 |
+| dodge (轻功) | 240 | 8 |
+| tiyunzong (体云纵) | 240 | 8 |
+| unarmed (拳脚) | 240 | 8 |
+| taiji_quan (太极拳) | 220 | 8 |
+| strike (掌法) | 240 | 8 |
+| wudang_zhang (武当掌) | 240 | 8 |
+| hand (手法) | 240 | 8 |
+| paiyun_shou (排云推手) | 240 | 8 |
+| parry (招架) | 240 | 8 |
+| sword (剑法) | 240 | 8 |
+| wudang_jian (武当剑) | 240 | 8 |
+| taiji_jian (太极剑) | 240 | 8 |
+| taoism (道学心法) | 220 | 8 |
+| literate (读书写字) | 200 | 5 |
+| martial_cognize (武学修养) | 200 | 8 |
 
 #### 俞岱岩 (wudang_yan) 自身武功 (LPC `wudang/yan.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| wudang-xinfa | 240 |
-| taiji-shengong | 220 |
-| dodge | 240 |
-| tiyunzong | 240 |
-| unarmed | 240 |
-| taiji-quan | 220 |
-| strike | 240 |
-| wudang-zhang | 240 |
-| hand | 240 |
-| paiyun-shou | 240 |
-| parry | 240 |
-| sword | 240 |
-| wudang-jian | 240 |
-| taiji-jian | 240 |
-| taoism | 220 |
-| literate | 200 |
-| martial-cognize | 200 |
+| force (内功) | 240 |
+| wudang-xinfa (武当心法) | 240 |
+| taiji-shengong (太极神功) | 220 |
+| dodge (轻功) | 240 |
+| tiyunzong (体云纵) | 240 |
+| unarmed (拳脚) | 240 |
+| taiji-quan (太极拳) | 220 |
+| strike (掌法) | 240 |
+| wudang-zhang (武当掌) | 240 |
+| hand (手法) | 240 |
+| paiyun-shou (排云推手) | 240 |
+| parry (招架) | 240 |
+| sword (剑法) | 240 |
+| wudang-jian (武当剑) | 240 |
+| taiji-jian (太极剑) | 240 |
+| taoism (道学心法) | 220 |
+| literate (读书写字) | 200 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
-- `taiji-shengong` — 要想学习太极神功请向张真人请教。
-- `taiji-jian` — 太极剑必须张真人亲传。
-- `taiji-quan` — 太极拳必须张真人亲传。
+- `taiji-shengong (太极神功)` — 要想学习太极神功请向张真人请教。
+- `taiji-jian (太极剑)` — 太极剑必须张真人亲传。
+- `taiji-quan (太极拳)` — 太极拳必须张真人亲传。
 
 #### 绝招授予 / `inquiry`
 
@@ -508,31 +508,31 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| wudang-xinfa | 180 |
-| taiji-shengong | 160 |
-| dodge | 180 |
-| tiyunzong | 180 |
-| unarmed | 180 |
-| taiji-quan | 160 |
-| strike | 180 |
-| wudang-zhang | 180 |
-| hand | 180 |
-| paiyun-shou | 180 |
-| parry | 180 |
-| sword | 180 |
-| wudang-jian | 180 |
-| raozhi-roujian | 180 |
-| taiji-jian | 180 |
-| taoism | 180 |
-| literate | 160 |
-| martial-cognize | 180 |
+| force (内功) | 180 |
+| wudang-xinfa (武当心法) | 180 |
+| taiji-shengong (太极神功) | 160 |
+| dodge (轻功) | 180 |
+| tiyunzong (体云纵) | 180 |
+| unarmed (拳脚) | 180 |
+| taiji-quan (太极拳) | 160 |
+| strike (掌法) | 180 |
+| wudang-zhang (武当掌) | 180 |
+| hand (手法) | 180 |
+| paiyun-shou (排云推手) | 180 |
+| parry (招架) | 180 |
+| sword (剑法) | 180 |
+| wudang-jian (武当剑) | 180 |
+| raozhi-roujian (绕指柔剑) | 180 |
+| taiji-jian (太极剑) | 180 |
+| taoism (道学心法) | 180 |
+| literate (读书写字) | 160 |
+| martial-cognize (武学修养) | 180 |
 
 #### 不可学习 (no_teach)
 
-- `taiji-shengong` — 要想学习太极神功请向张真人请教。
-- `taiji-jian` — 太极剑必须张真人亲传。
-- `taiji-quan` — 太极拳必须张真人亲传。
+- `taiji-shengong (太极神功)` — 要想学习太极神功请向张真人请教。
+- `taiji-jian (太极剑)` — 太极剑必须张真人亲传。
+- `taiji-quan (太极拳)` — 太极拳必须张真人亲传。
 
 #### 绝招授予 / `inquiry`
 

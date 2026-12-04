@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Zhuan do
   `attack_time = 5`。`attack_time` 上限 10，扣 `attack_time*20` 真气，
   连出 `attack_time` 击，忙乱 `1 + random(attack_time)`。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - LPC 的 `attack_time` 次 `COMBAT_D->do_attack`（完整管线）折算为逐击命中
     判定 + 伤害（同 `biyan_dao/luo.ex`、`miaojia_jian/qian.ex`）；
   - `living(target)` 门槛由目标侧 `combat/perform-incoming` 的 `dead` 分支兜底。

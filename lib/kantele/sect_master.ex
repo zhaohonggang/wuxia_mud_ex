@@ -1058,6 +1058,16 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         gate_order == "lpc_honghua_yu" ->
           honghua_yu_recruit_gate(student, config, family_name)
 
+        # #1634 段氏家臣/王妃：LPC attempt_apprentice 先走 duan.h permit_recruit，
+        # 随后只 command("say") 并 return，不 command("recruit")。不能用 deny_all
+        # 跳过 permit 三问，故单列门序保留「先 permit 后拒收」原序。
+        gate_order == "lpc_duan_no_recruit" ->
+          duan_no_recruit_gate(student, config, family_name)
+
+        # #1634 日月六位长老：riyue.h permit_recruit → 无条件拒绝；同样单列门序。
+        gate_order == "lpc_riyue_no_recruit" ->
+          riyue_no_recruit_gate(student, config, family_name)
+
         # 性别门控（清无 gate_order="gender_first" 时置于 permit_recruit 之前，对齐 LPC）
         gate_order == "gender_first" and
           gender not in [nil, ""] and
@@ -3890,6 +3900,126 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
 
       nil ->
         {:error, deny_text(config, :deny_msg, "我不收徒，你找其余几位当家的好了。")}
+    end
+  end
+
+  # #1634 段氏 `kungfu/class/duan/duan.h`：permit_recruit 四条顺序为
+  # detach/betrayer → betrayer/times → born_family → 他派。家臣/王妃的
+  # attempt_apprentice 之后只 say + return，不收徒。
+  defp duan_permit_error(student, config, family_name) do
+    required_born = Map.get(config, :required_born_family)
+
+    cond do
+      betrayed_sect?(student, family_name) ->
+        {:error,
+         deny_text(
+           config,
+           :betray_sect_deny,
+           "既然离开了我们段家，就不要回来了"
+         )}
+
+      betrayed_before?(student) ->
+        {:error,
+         deny_text(
+           config,
+           :betray_times_deny,
+           "哼，我们大理段氏最痛恨的就是不忠不义之徒。"
+         )}
+
+      is_binary(required_born) and student_born_family(student) != required_born ->
+        {:error, deny_text(config, :born_family_deny, "我们段家乃皇族出身，不收外人。")}
+
+      other_family?(student, family_name) ->
+        {:error,
+         deny_text(
+           config,
+           :other_family_deny,
+           "你当年跑出去的时候怎么就没想过要回来？"
+         )}
+
+      true ->
+        nil
+    end
+  end
+
+  defp duan_no_recruit_gate(student, config, family_name) do
+    case duan_permit_error(student, config, family_name) do
+      {:error, _reason} = error ->
+        error
+
+      nil ->
+        {:error, no_recruit_deny_text(student, config)}
+    end
+  end
+
+  # #1634 日月神教 `kungfu/class/riyue/riyue.h`：permit_recruit 四条顺序为
+  # detach/betrayer → betrayer/times → 他派 → 任我行弟子。六位长老的
+  # attempt_apprentice 之后均 say + return，不收徒。
+  defp riyue_permit_error(student, config, family_name) do
+    cond do
+      betrayed_sect?(student, family_name) ->
+        {:error,
+         deny_text(
+           config,
+           :betray_sect_deny,
+           "你当年既然已经离开了黑木崖，今日何必又要回来？"
+         )}
+
+      betrayed_before?(student) ->
+        {:error,
+         deny_text(
+           config,
+           :betray_times_deny,
+           "我日月神教即日便一统江湖，可不招收你这样的背信弃义之徒。"
+         )}
+
+      other_family?(student, family_name) ->
+        {:error,
+         deny_text(
+           config,
+           :other_family_deny,
+           "你既然已经有了师承，又来我日月神教来干嘛？"
+         )}
+
+      student_master_name(student) == "任我行" ->
+        {:error,
+         deny_text(
+           config,
+           :ren_disciple_deny,
+           "既然教主慧眼识青，收你为徒，你就应该好好珍惜。\n" <>
+             "你这样不求上进，朝三暮四，岂不辜负了教主的一片苦心？"
+         )}
+
+      true ->
+        nil
+    end
+  end
+
+  defp riyue_no_recruit_gate(student, config, family_name) do
+    case riyue_permit_error(student, config, family_name) do
+      {:error, _reason} = error ->
+        error
+
+      nil ->
+        {:error, no_recruit_deny_text(student, config)}
+    end
+  end
+
+  # LPC 女性分支的追加 say（刀白凤传鞭法 / 古笃诚传斧法等）保留为独立字段，
+  # 未配置时只回主拒绝文案，老配置零回归。
+  defp no_recruit_deny_text(student, config) do
+    base = deny_text(config, :deny_msg, "我不收徒。")
+
+    extra =
+      if student_gender(student) == "女性" do
+        Map.get(config, :female_deny_msg)
+      else
+        nil
+      end
+
+    case extra do
+      text when is_binary(text) and byte_size(text) > 0 -> base <> ensure_lf(text)
+      _ -> base
     end
   end
 

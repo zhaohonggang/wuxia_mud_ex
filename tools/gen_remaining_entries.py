@@ -18,6 +18,7 @@
 import json
 import re
 from pathlib import Path
+from skill_name_zh import annotate_markdown
 
 RAW = json.load(open("tools/master_skills_raw.json", encoding="utf-8"))
 BY = {e["file"]: e for e in RAW}
@@ -276,7 +277,7 @@ NPCS = [
         inq=[
             ('九阴真经', '纯文本回答（「想不到当年我随手写的一本武学心得竟成为危害江湖的不祥之物。」）'),
             ('武学修养', '纯文本回答（「武学修养(martial-cognize)不到家，还谈什么武功呢？」）'),
-            ('摄心大法', 'LPC `accept_ask` 路径：需集齐九阴真经上、下册交还 → 授 `can_perform/jiuyin-shengong/she`；UCL 以 `ultra.msgs.skill_need_books` 呈现（**未落地为 inquiry 授予**）'),
+            ('摄心大法', 'LPC `accept_ask` 路径：需集齐九阴真经上、下册交还 → 授 `can_perform/jiuyin-shengong/xin`；UCL 以 `ultra.msgs.skill_need_books` 呈现，ex 由 `Kantele.NPC.Ultra` 在献书达标时落地该绝招标记。'),
         ],
     ),
 ]
@@ -356,5 +357,5 @@ for meta in NPCS:
     lines.append("---")
     lines.append("")
 
-OUT.write_text("\n".join(lines), encoding="utf-8")
+OUT.write_text(annotate_markdown("\n".join(lines)), encoding="utf-8")
 print(f"Wrote {OUT} ({len(lines)} lines)")

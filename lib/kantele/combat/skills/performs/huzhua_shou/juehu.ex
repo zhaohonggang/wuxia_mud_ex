@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.HuzhuaShou.Juehu do
   扣 200 真气、忙乱 2；未命中则扣 100 真气、忙乱 3。
   两支都扣 3000 正邪值（无条件）。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传；
   - `.c` 的 `userp(me) && me->query("shen") < 10000` 折算为 `stats.shen` 直读

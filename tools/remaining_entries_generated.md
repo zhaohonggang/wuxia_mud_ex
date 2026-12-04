@@ -20,49 +20,49 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| cuff | 240 | 0 |
-| strike | 260 | 0 |
-| sword | 260 | 0 |
-| force | 280 | 0 |
-| parry | 240 | 0 |
-| dodge | 240 | 0 |
-| lingxu_bu | 240 | 0 |
-| songshan_jian | 260 | 0 |
-| lingyun_jian | 260 | 0 |
-| chuanyue_jian | 260 | 0 |
-| jiuqu_jian | 260 | 0 |
-| poyang_jian | 260 | 0 |
-| songshan_xinfa | 280 | 0 |
-| hanbing_zhenqi | 280 | 0 |
-| hanbing_zhang | 260 | 0 |
-| songshan_zhang | 260 | 0 |
-| songshan_quan | 240 | 0 |
-| literate | 220 | 0 |
-| martial_cognize | 200 | 0 |
+| cuff (拳法) | 240 | 0 |
+| strike (掌法) | 260 | 0 |
+| sword (剑法) | 260 | 0 |
+| force (内功) | 280 | 0 |
+| parry (招架) | 240 | 0 |
+| dodge (轻功) | 240 | 0 |
+| lingxu_bu (灵虚步) | 240 | 0 |
+| songshan_jian (嵩山剑) | 260 | 0 |
+| lingyun_jian (凌云剑法) | 260 | 0 |
+| chuanyue_jian (穿月剑法) | 260 | 0 |
+| jiuqu_jian (九曲剑) | 260 | 0 |
+| poyang_jian (破阳冷光剑) | 260 | 0 |
+| songshan_xinfa (嵩山心法) | 280 | 0 |
+| hanbing_zhenqi (寒冰真气) | 280 | 0 |
+| hanbing_zhang (寒冰掌) | 260 | 0 |
+| songshan_zhang (嵩山掌) | 260 | 0 |
+| songshan_quan (嵩山拳) | 240 | 0 |
+| literate (读书写字) | 220 | 0 |
+| martial_cognize (武学修养) | 200 | 0 |
 
 #### 左冷禅 自身武功 (LPC `songshan/zuo.c`)
 
 | 武功 | 等级 |
 |------|------|
-| cuff | 240 |
-| strike | 260 |
-| sword | 260 |
-| force | 280 |
-| parry | 240 |
-| dodge | 240 |
-| lingxu-bu | 240 |
-| songshan-jian | 260 |
-| lingyun-jian | 260 |
-| chuanyue-jian | 260 |
-| jiuqu-jian | 260 |
-| poyang-jian | 260 |
-| songshan-xinfa | 280 |
-| hanbing-zhenqi | 280 |
-| hanbing-zhang | 260 |
-| songshan-zhang | 260 |
-| songshan-quan | 240 |
-| literate | 220 |
-| martial-cognize | 200 |
+| cuff (拳法) | 240 |
+| strike (掌法) | 260 |
+| sword (剑法) | 260 |
+| force (内功) | 280 |
+| parry (招架) | 240 |
+| dodge (轻功) | 240 |
+| lingxu-bu (灵虚步) | 240 |
+| songshan-jian (嵩山剑) | 260 |
+| lingyun-jian (凌云剑法) | 260 |
+| chuanyue-jian (穿月剑法) | 260 |
+| jiuqu-jian (九曲剑) | 260 |
+| poyang-jian (破阳冷光剑) | 260 |
+| songshan-xinfa (嵩山心法) | 280 |
+| hanbing-zhenqi (寒冰真气) | 280 |
+| hanbing-zhang (寒冰掌) | 260 |
+| songshan-zhang (嵩山掌) | 260 |
+| songshan-quan (嵩山拳) | 240 |
+| literate (读书写字) | 220 |
+| martial-cognize (武学修养) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -96,38 +96,38 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| cuff | 60 | 0 |
-| songshan_quan | 60 | 0 |
-| strike | 60 | 0 |
-| songshan_zhang | 60 | 0 |
-| sword | 80 | 0 |
-| songshan_jian | 80 | 0 |
-| force | 80 | 0 |
-| parry | 60 | 0 |
-| dodge | 60 | 0 |
-| lingxu_bu | 60 | 0 |
-| songshan_xinfa | 80 | 0 |
-| literate | 80 | 0 |
-| martial_cognize | 60 | 0 |
+| cuff (拳法) | 60 | 0 |
+| songshan_quan (嵩山拳) | 60 | 0 |
+| strike (掌法) | 60 | 0 |
+| songshan_zhang (嵩山掌) | 60 | 0 |
+| sword (剑法) | 80 | 0 |
+| songshan_jian (嵩山剑) | 80 | 0 |
+| force (内功) | 80 | 0 |
+| parry (招架) | 60 | 0 |
+| dodge (轻功) | 60 | 0 |
+| lingxu_bu (灵虚步) | 60 | 0 |
+| songshan_xinfa (嵩山心法) | 80 | 0 |
+| literate (读书写字) | 80 | 0 |
+| martial_cognize (武学修养) | 60 | 0 |
 
 #### 狄修 自身武功 (LPC `songshan/di.c`)
 
 | 武功 | 等级 |
 |------|------|
-| cuff | 60 |
-| songshan-quan | 60 |
-| strike | 60 |
-| songshan-zhang | 60 |
-| sword | 80 |
-| songshan-jian | 80 |
-| force | 80 |
-| parry | 60 |
-| dodge | 60 |
-| songshan-jian | 80 |
-| lingxu-bu | 60 |
-| songshan-xinfa | 80 |
-| literate | 80 |
-| martial-cognize | 60 |
+| cuff (拳法) | 60 |
+| songshan-quan (嵩山拳) | 60 |
+| strike (掌法) | 60 |
+| songshan-zhang (嵩山掌) | 60 |
+| sword (剑法) | 80 |
+| songshan-jian (嵩山剑) | 80 |
+| force (内功) | 80 |
+| parry (招架) | 60 |
+| dodge (轻功) | 60 |
+| songshan-jian (嵩山剑) | 80 |
+| lingxu-bu (灵虚步) | 60 |
+| songshan-xinfa (嵩山心法) | 80 |
+| literate (读书写字) | 80 |
+| martial-cognize (武学修养) | 60 |
 
 #### 不可学习 (no_teach)
 
@@ -161,43 +161,43 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| cuff | 200 | 0 |
-| strike | 220 | 0 |
-| sword | 220 | 0 |
-| force | 200 | 0 |
-| parry | 200 | 0 |
-| dodge | 200 | 0 |
-| songshan_jian | 220 | 0 |
-| lingyun_jian | 220 | 0 |
-| chuanyue_jian | 220 | 0 |
-| jiuqu_jian | 220 | 0 |
-| songshan_xinfa | 200 | 0 |
-| songyang_zhang | 200 | 0 |
-| songshan_zhang | 200 | 0 |
-| songshan_quan | 200 | 0 |
-| literate | 200 | 0 |
-| martial_cognize | 180 | 0 |
+| cuff (拳法) | 200 | 0 |
+| strike (掌法) | 220 | 0 |
+| sword (剑法) | 220 | 0 |
+| force (内功) | 200 | 0 |
+| parry (招架) | 200 | 0 |
+| dodge (轻功) | 200 | 0 |
+| songshan_jian (嵩山剑) | 220 | 0 |
+| lingyun_jian (凌云剑法) | 220 | 0 |
+| chuanyue_jian (穿月剑法) | 220 | 0 |
+| jiuqu_jian (九曲剑) | 220 | 0 |
+| songshan_xinfa (嵩山心法) | 200 | 0 |
+| songyang_zhang (嵩阳掌) | 200 | 0 |
+| songshan_zhang (嵩山掌) | 200 | 0 |
+| songshan_quan (嵩山拳) | 200 | 0 |
+| literate (读书写字) | 200 | 0 |
+| martial_cognize (武学修养) | 180 | 0 |
 
 #### 费彬 自身武功 (LPC `songshan/fei.c`)
 
 | 武功 | 等级 |
 |------|------|
-| cuff | 200 |
-| strike | 220 |
-| sword | 220 |
-| force | 200 |
-| parry | 200 |
-| dodge | 200 |
-| songshan-jian | 220 |
-| lingyun-jian | 220 |
-| chuanyue-jian | 220 |
-| jiuqu-jian | 220 |
-| songshan-xinfa | 200 |
-| songyang-zhang | 200 |
-| songshan-zhang | 200 |
-| songshan-quan | 200 |
-| literate | 200 |
-| martial-cognize | 180 |
+| cuff (拳法) | 200 |
+| strike (掌法) | 220 |
+| sword (剑法) | 220 |
+| force (内功) | 200 |
+| parry (招架) | 200 |
+| dodge (轻功) | 200 |
+| songshan-jian (嵩山剑) | 220 |
+| lingyun-jian (凌云剑法) | 220 |
+| chuanyue-jian (穿月剑法) | 220 |
+| jiuqu-jian (九曲剑) | 220 |
+| songshan-xinfa (嵩山心法) | 200 |
+| songyang-zhang (嵩阳掌) | 200 |
+| songshan-zhang (嵩山掌) | 200 |
+| songshan-quan (嵩山拳) | 200 |
+| literate (读书写字) | 200 |
+| martial-cognize (武学修养) | 180 |
 
 #### 不可学习 (no_teach)
 
@@ -231,41 +231,41 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| force | 320 | 0 |
-| sword | 320 | 0 |
-| suxin_jian | 320 | 0 |
-| dodge | 320 | 0 |
-| parry | 320 | 0 |
-| unarmed | 320 | 0 |
-| meinv_quan | 320 | 0 |
-| strike | 320 | 0 |
-| tianluo_diwang | 320 | 0 |
-| whip | 320 | 0 |
-| yinsuo_jinling | 320 | 0 |
+| force (内功) | 320 | 0 |
+| sword (剑法) | 320 | 0 |
+| suxin_jian (玉女素心剑) | 320 | 0 |
+| dodge (轻功) | 320 | 0 |
+| parry (招架) | 320 | 0 |
+| unarmed (拳脚) | 320 | 0 |
+| meinv_quan (美女拳) | 320 | 0 |
+| strike (掌法) | 320 | 0 |
+| tianluo_diwang (天罗地网掌) | 320 | 0 |
+| whip (鞭法) | 320 | 0 |
+| yinsuo_jinling (银索金铃) | 320 | 0 |
 
 #### 林朝英 自身武功 (LPC `gumu/lin.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 320 |
-| suxin-jue | 320 |
-| yunv-xinjing | 320 |
-| sword | 320 |
-| yunv-jian | 320 |
-| suxin-jian | 320 |
-| dodge | 320 |
-| yunv-shenfa | 320 |
-| parry | 320 |
-| unarmed | 320 |
-| meinv-quan | 320 |
-| strike | 320 |
-| tianluo-diwang | 320 |
-| whip | 320 |
-| yinsuo-jinling | 320 |
-| literate | 300 |
-| taoism | 300 |
-| throwing | 320 |
-| yufeng-zhen | 320 |
+| force (内功) | 320 |
+| suxin-jue (素心诀) | 320 |
+| yunv-xinjing (玉女心经) | 320 |
+| sword (剑法) | 320 |
+| yunv-jian (玉女剑法) | 320 |
+| suxin-jian (玉女素心剑) | 320 |
+| dodge (轻功) | 320 |
+| yunv-shenfa (玉女身法) | 320 |
+| parry (招架) | 320 |
+| unarmed (拳脚) | 320 |
+| meinv-quan (美女拳) | 320 |
+| strike (掌法) | 320 |
+| tianluo-diwang (天罗地网掌) | 320 |
+| whip (鞭法) | 320 |
+| yinsuo-jinling (银索金铃) | 320 |
+| literate (读书写字) | 300 |
+| taoism (道学心法) | 300 |
+| throwing (暗器) | 320 |
+| yufeng-zhen (玉蜂针) | 320 |
 
 #### 不可学习 (no_teach)
 
@@ -299,54 +299,52 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| force | 390 | 0 |
-| yunv_xinjing | 390 | 0 |
-| surge_force | 390 | 0 |
-| sword | 380 | 0 |
-| yunv_jian | 380 | 0 |
-| quanzhen_jian | 380 | 0 |
-| xuantie_jian | 380 | 0 |
-| dodge | 350 | 0 |
-| yunv_shenfa | 350 | 0 |
-| parry | 385 | 0 |
-| unarmed | 385 | 0 |
-| meinv_quan | 370 | 0 |
-| strike | 380 | 0 |
-| sad_strike | 380 | 0 |
-| fireice_strike | 380 | 0 |
-| tianluo_diwang | 360 | 0 |
-| throwing | 340 | 0 |
-| yufeng_zhen | 340 | 0 |
+| force (内功) | 390 | 0 |
+| yunv_xinjing (玉女心经) | 390 | 0 |
+| surge_force (怒海狂涛) | 390 | 0 |
+| sword (剑法) | 380 | 0 |
+| yunv_jian (玉女剑法) | 380 | 0 |
+| quanzhen_jian (全真剑) | 380 | 0 |
+| xuantie_jian (玄铁剑法) | 380 | 0 |
+| dodge (轻功) | 350 | 0 |
+| yunv_shenfa (玉女身法) | 350 | 0 |
+| parry (招架) | 385 | 0 |
+| unarmed (拳脚) | 385 | 0 |
+| meinv_quan (美女拳) | 370 | 0 |
+| strike (掌法) | 380 | 0 |
+| sad_strike (黯然销魂掌) | 380 | 0 |
+| fireice_strike (烈焰寒冰掌) | 380 | 0 |
+| tianluo_diwang (天罗地网掌) | 360 | 0 |
+| throwing (暗器) | 340 | 0 |
+| yufeng_zhen (玉蜂针) | 340 | 0 |
 
 #### 杨过 自身武功 (LPC `gumu/yang.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 390 |
-| yunv-xinfa | 390 |
-| yunv-xinjing | 390 |
-| surge-force | 390 |
-| sword | 380 |
-| yunv-jian | 380 |
-| quanzhen-jian | 380 |
-| xuantie-jian | 380 |
-| dodge | 350 |
-| yunv-shenfa | 350 |
-| parry | 385 |
-| unarmed | 385 |
-| meinv-quan | 370 |
-| strike | 380 |
-| sad-strike | 380 |
-| fireice-strike | 380 |
-| tianluo-diwang | 360 |
-| literate | 250 |
-| taoism | 300 |
-| medical | 380 |
-| yunv-xinjing | 380 |
-| throwing | 340 |
-| yufeng-zhen | 340 |
-| martial-cognize | 300 |
-| sad-strike | 10 |
+| force (内功) | 390 |
+| yunv-xinjing (玉女心经) | 390 |
+| surge-force (怒海狂涛) | 390 |
+| sword (剑法) | 380 |
+| yunv-jian (玉女剑法) | 380 |
+| quanzhen-jian (全真剑) | 380 |
+| xuantie-jian (玄铁剑法) | 380 |
+| dodge (轻功) | 350 |
+| yunv-shenfa (玉女身法) | 350 |
+| parry (招架) | 385 |
+| unarmed (拳脚) | 385 |
+| meinv-quan (美女拳) | 370 |
+| strike (掌法) | 380 |
+| sad-strike (黯然销魂掌) | 380 |
+| fireice-strike (烈焰寒冰掌) | 380 |
+| tianluo-diwang (天罗地网掌) | 360 |
+| literate (读书写字) | 250 |
+| taoism (道学心法) | 300 |
+| medical (医术) | 380 |
+| throwing (暗器) | 340 |
+| yufeng-zhen (玉蜂针) | 340 |
+| martial-cognize (武学修养) | 300 |
+| sad-strike (黯然销魂掌) | 10 |
 
 #### 不可学习 (no_teach)
 
@@ -380,52 +378,52 @@
 
 | 武功 | 上限 (max) | 贡献 (gongxian) |
 |------|-----------|-----------------|
-| force | 140 | 0 |
-| guixi_gong | 140 | 0 |
-| throwing | 120 | 0 |
-| feixing_shu | 120 | 0 |
-| dodge | 120 | 0 |
-| zhaixing_gong | 120 | 0 |
-| whip | 120 | 0 |
-| chanhun_suo | 120 | 0 |
-| strike | 120 | 0 |
-| chousui_zhang | 120 | 0 |
-| claw | 120 | 0 |
-| sanyin_wugongzhao | 120 | 0 |
-| parry | 120 | 0 |
-| staff | 120 | 0 |
-| tianshan_zhang | 120 | 0 |
-| poison | 140 | 0 |
-| medical | 120 | 0 |
-| xingxiu_qishu | 140 | 0 |
+| force (内功) | 140 | 0 |
+| guixi_gong (归心功) | 140 | 0 |
+| throwing (暗器) | 120 | 0 |
+| feixing_shu (飞星输神) | 120 | 0 |
+| dodge (轻功) | 120 | 0 |
+| zhaixing_gong (绝星掌) | 120 | 0 |
+| whip (鞭法) | 120 | 0 |
+| chanhun_suo (缠魂索) | 120 | 0 |
+| strike (掌法) | 120 | 0 |
+| chousui_zhang (抽髓掌) | 120 | 0 |
+| claw (爪法) | 120 | 0 |
+| sanyin_wugongzhao (三阴蜘掌) | 120 | 0 |
+| parry (招架) | 120 | 0 |
+| staff (杖法) | 120 | 0 |
+| tianshan_zhang (天山杖法) | 120 | 0 |
+| poison (用毒) | 140 | 0 |
+| medical (医术) | 120 | 0 |
+| xingxiu_qishu (星宿奇术) | 140 | 0 |
 
 #### 摘星子 自身武功 (LPC `xingxiu/zhaixing.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| huagong-dafa | 140 |
-| guixi-gong | 140 |
-| throwing | 120 |
-| feixing-shu | 120 |
-| dodge | 120 |
-| zhaixing-gong | 120 |
-| whip | 120 |
-| chanhun-suo | 120 |
-| strike | 120 |
-| chousui-zhang | 120 |
-| claw | 120 |
-| sanyin-wugongzhao | 120 |
-| parry | 120 |
-| staff | 120 |
-| tianshan-zhang | 120 |
-| poison | 140 |
-| medical | 120 |
-| xingxiu-qishu | 140 |
+| force (内功) | 140 |
+| huagong-dafa (化功大法) | 140 |
+| guixi-gong (归心功) | 140 |
+| throwing (暗器) | 120 |
+| feixing-shu (飞星输神) | 120 |
+| dodge (轻功) | 120 |
+| zhaixing-gong (绝星掌) | 120 |
+| whip (鞭法) | 120 |
+| chanhun-suo (缠魂索) | 120 |
+| strike (掌法) | 120 |
+| chousui-zhang (抽髓掌) | 120 |
+| claw (爪法) | 120 |
+| sanyin-wugongzhao (三阴蜘掌) | 120 |
+| parry (招架) | 120 |
+| staff (杖法) | 120 |
+| tianshan-zhang (天山杖法) | 120 |
+| poison (用毒) | 140 |
+| medical (医术) | 120 |
+| xingxiu-qishu (星宿奇术) | 140 |
 
 #### 不可学习 (no_teach)
 
-- `huagong-dafa` — 化功大法要老仙亲自传授。
+- `huagong-dafa (化功大法)` — 化功大法要老仙亲自传授。
 
 #### 绝招授予 / `inquiry`
 
@@ -464,20 +462,20 @@
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 500 |
-| sword | 500 |
-| blade | 500 |
-| staff | 500 |
-| hammer | 500 |
-| club | 500 |
-| whip | 500 |
-| dagger | 500 |
-| throwing | 500 |
-| parry | 500 |
-| dodge | 500 |
-| force | 500 |
-| never-defeated | 500 |
-| martial-cognize | 500 |
+| unarmed (拳脚) | 500 |
+| sword (剑法) | 500 |
+| blade (刀法) | 500 |
+| staff (杖法) | 500 |
+| hammer (锤法) | 500 |
+| club (基本棍法) | 500 |
+| whip (鞭法) | 500 |
+| dagger (匕首) | 500 |
+| throwing (暗器) | 500 |
+| parry (招架) | 500 |
+| dodge (轻功) | 500 |
+| force (内功) | 500 |
+| never-defeated (不败神功) | 500 |
+| martial-cognize (武学修养) | 500 |
 
 #### 不可学习 (no_teach)
 
@@ -520,15 +518,15 @@
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 500 |
-| finger | 500 |
-| parry | 500 |
-| dodge | 500 |
-| force | 500 |
-| sword | 500 |
-| kuihua-mogong | 500 |
-| martial-cognize | 500 |
-| literate | 220 |
+| unarmed (拳脚) | 500 |
+| finger (指法) | 500 |
+| parry (招架) | 500 |
+| dodge (轻功) | 500 |
+| force (内功) | 500 |
+| sword (剑法) | 500 |
+| kuihua-mogong (葵花魔功) | 500 |
+| martial-cognize (武学修养) | 500 |
+| literate (读书写字) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -564,15 +562,15 @@
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 500 |
-| parry | 500 |
-| dodge | 500 |
-| force | 500 |
-| sword | 500 |
-| jiuyang-shengong | 500 |
-| qiankun-danuoyi | 500 |
-| martial-cognize | 500 |
-| literate | 220 |
+| unarmed (拳脚) | 500 |
+| parry (招架) | 500 |
+| dodge (轻功) | 500 |
+| force (内功) | 500 |
+| sword (剑法) | 500 |
+| jiuyang-shengong (九阳神功) | 500 |
+| qiankun-danuoyi (乾坤大挪移) | 500 |
+| martial-cognize (武学修养) | 500 |
+| literate (读书写字) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -608,18 +606,18 @@
 
 | 武功 | 等级 |
 |------|------|
-| unarmed | 500 |
-| finger | 500 |
-| claw | 500 |
-| strike | 500 |
-| hand | 500 |
-| cuff | 500 |
-| parry | 500 |
-| dodge | 500 |
-| force | 500 |
-| jiuyin-shengong | 500 |
-| martial-cognize | 500 |
-| literate | 200 |
+| unarmed (拳脚) | 500 |
+| finger (指法) | 500 |
+| claw (爪法) | 500 |
+| strike (掌法) | 500 |
+| hand (手法) | 500 |
+| cuff (拳法) | 500 |
+| parry (招架) | 500 |
+| dodge (轻功) | 500 |
+| force (内功) | 500 |
+| jiuyin-shengong (九阴神功) | 500 |
+| martial-cognize (武学修养) | 500 |
+| literate (读书写字) | 200 |
 
 #### 不可学习 (no_teach)
 
@@ -629,6 +627,6 @@
 
   1. `九阴真经` → 纯文本回答（「想不到当年我随手写的一本武学心得竟成为危害江湖的不祥之物。」）
   2. `武学修养` → 纯文本回答（「武学修养(martial-cognize)不到家，还谈什么武功呢？」）
-  3. `摄心大法` → LPC `accept_ask` 路径：需集齐九阴真经上、下册交还 → 授 `can_perform/jiuyin-shengong/she`；UCL 以 `ultra.msgs.skill_need_books` 呈现（**未落地为 inquiry 授予**）
+  3. `摄心大法` → LPC `accept_ask` 路径：需集齐九阴真经上、下册交还 → 授 `can_perform/jiuyin-shengong/xin`；UCL 以 `ultra.msgs.skill_need_books` 呈现，ex 由 `Kantele.NPC.Ultra` 在献书达标时落地该绝招标记。
 
 ---

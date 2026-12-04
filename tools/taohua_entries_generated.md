@@ -17,65 +17,65 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 240 | 0 |
-| bibo_shengong | 240 | 0 |
-| luoying_xinfa | 220 | 0 |
-| hand | 240 | 0 |
-| strike | 240 | 0 |
-| pikong_zhang | 220 | 0 |
-| luoying_shenzhang | 240 | 0 |
-| dodge | 240 | 0 |
-| anying_fuxiang | 240 | 0 |
-| parry | 220 | 0 |
-| sword | 220 | 0 |
-| luoying_shenjian | 220 | 0 |
-| yuxiao_jian | 220 | 0 |
-| lanhua_shou | 240 | 0 |
-| staff | 240 | 0 |
-| dagou_bang | 240 | 0 |
-| unarmed | 200 | 0 |
-| xiaoyaoyou | 200 | 0 |
-| throwing | 200 | 0 |
-| mantianhuayu_zhen | 200 | 0 |
-| qimen_wuxing | 280 | 0 |
-| count | 280 | 0 |
-| jingluo_xue | 260 | 0 |
-| literate | 280 | 0 |
-| mathematics | 280 | 0 |
-| cooking | 280 | 0 |
-| martial_cognize | 220 | 0 |
+| force (内功) | 240 | 0 |
+| bibo_shengong (碧波神功) | 240 | 0 |
+| luoying_xinfa (落英心法) | 220 | 0 |
+| hand (手法) | 240 | 0 |
+| strike (掌法) | 240 | 0 |
+| pikong_zhang (劈空掌) | 220 | 0 |
+| luoying_shenzhang (落英神掌) | 240 | 0 |
+| dodge (轻功) | 240 | 0 |
+| anying_fuxiang (暗影浮香) | 240 | 0 |
+| parry (招架) | 220 | 0 |
+| sword (剑法) | 220 | 0 |
+| luoying_shenjian (落英神剑) | 220 | 0 |
+| yuxiao_jian (玉箫剑) | 220 | 0 |
+| lanhua_shou (兰花手) | 240 | 0 |
+| staff (杖法) | 240 | 0 |
+| dagou_bang (打狗棒法) | 240 | 0 |
+| unarmed (拳脚) | 200 | 0 |
+| xiaoyaoyou (逍遥游拳法) | 200 | 0 |
+| throwing (暗器) | 200 | 0 |
+| mantianhuayu_zhen (满天花雨掷金针) | 200 | 0 |
+| qimen_wuxing (奇门五行) | 280 | 0 |
+| count (算术) | 280 | 0 |
+| jingluo_xue (经络学) | 260 | 0 |
+| literate (读书写字) | 280 | 0 |
+| mathematics (数学) | 280 | 0 |
+| cooking (基本厨艺) | 280 | 0 |
+| martial_cognize (武学修养) | 220 | 0 |
 
 #### 黄蓉 (taohua_rong) 自身武功 (LPC `taohua/rong.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 240 |
-| bibo-shengong | 240 |
-| luoying-xinfa | 220 |
-| hand | 240 |
-| strike | 240 |
-| pikong-zhang | 220 |
-| luoying-shenzhang | 240 |
-| dodge | 240 |
-| anying-fuxiang | 240 |
-| parry | 220 |
-| sword | 220 |
-| luoying-shenjian | 220 |
-| yuxiao-jian | 220 |
-| lanhua-shou | 240 |
-| staff | 240 |
-| dagou-bang | 240 |
-| unarmed | 200 |
-| xiaoyaoyou | 200 |
-| throwing | 200 |
-| mantianhuayu-zhen | 200 |
-| qimen-wuxing | 280 |
-| count | 280 |
-| jingluo-xue | 260 |
-| literate | 280 |
-| mathematics | 280 |
-| cooking | 280 |
-| martial-cognize | 220 |
+| force (内功) | 240 |
+| bibo-shengong (碧波神功) | 240 |
+| luoying-xinfa (落英心法) | 220 |
+| hand (手法) | 240 |
+| strike (掌法) | 240 |
+| pikong-zhang (劈空掌) | 220 |
+| luoying-shenzhang (落英神掌) | 240 |
+| dodge (轻功) | 240 |
+| anying-fuxiang (暗影浮香) | 240 |
+| parry (招架) | 220 |
+| sword (剑法) | 220 |
+| luoying-shenjian (落英神剑) | 220 |
+| yuxiao-jian (玉箫剑) | 220 |
+| lanhua-shou (兰花手) | 240 |
+| staff (杖法) | 240 |
+| dagou-bang (打狗棒法) | 240 |
+| unarmed (拳脚) | 200 |
+| xiaoyaoyou (逍遥游拳法) | 200 |
+| throwing (暗器) | 200 |
+| mantianhuayu-zhen (满天花雨掷金针) | 200 |
+| qimen-wuxing (奇门五行) | 280 |
+| count (算术) | 280 |
+| jingluo-xue (经络学) | 260 |
+| literate (读书写字) | 280 |
+| mathematics (数学) | 280 |
+| cooking (基本厨艺) | 280 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 

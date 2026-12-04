@@ -17,33 +17,33 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 140 | 0 |
-| shenghuo_xinfa | 140 | 0 |
-| dodge | 120 | 0 |
-| shenghuo_bu | 120 | 0 |
-| cuff | 140 | 0 |
-| pili_quan | 140 | 0 |
-| parry | 140 | 0 |
-| strike | 140 | 0 |
-| sword | 140 | 0 |
-| literate | 120 | 0 |
-| martial_cognize | 100 | 0 |
+| force (内功) | 140 | 0 |
+| shenghuo_xinfa (圣火心法) | 140 | 0 |
+| dodge (轻功) | 120 | 0 |
+| shenghuo_bu (圣火步) | 120 | 0 |
+| cuff (拳法) | 140 | 0 |
+| pili_quan (霹雳拳) | 140 | 0 |
+| parry (招架) | 140 | 0 |
+| strike (掌法) | 140 | 0 |
+| sword (剑法) | 140 | 0 |
+| literate (读书写字) | 120 | 0 |
+| martial_cognize (武学修养) | 100 | 0 |
 
 #### 冷谦 (mingjiao_lengqian) 自身武功 (LPC `mingjiao/lengqian.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| shenghuo-xinfa | 140 |
-| dodge | 120 |
-| shenghuo-bu | 120 |
-| cuff | 140 |
-| pili-quan | 140 |
-| parry | 140 |
-| strike | 140 |
-| sword | 140 |
-| literate | 120 |
-| martial-cognize | 100 |
+| force (内功) | 140 |
+| shenghuo-xinfa (圣火心法) | 140 |
+| dodge (轻功) | 120 |
+| shenghuo-bu (圣火步) | 120 |
+| cuff (拳法) | 140 |
+| pili-quan (霹雳拳) | 140 |
+| parry (招架) | 140 |
+| strike (掌法) | 140 |
+| sword (剑法) | 140 |
+| literate (读书写字) | 120 |
+| martial-cognize (武学修养) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -75,37 +75,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 220 | 0 |
-| dodge | 240 | 0 |
-| strike | 240 | 0 |
-| sword | 220 | 0 |
-| claw | 220 | 0 |
-| sougu_yingzhua | 220 | 0 |
-| parry | 220 | 0 |
-| shenghuo_xinfa | 220 | 0 |
-| qingfu_shenfa | 240 | 0 |
-| shenghuo_bu | 240 | 0 |
-| hanbing_mianzhang | 240 | 0 |
-| literate | 200 | 0 |
-| martial_cognize | 180 | 0 |
+| force (内功) | 220 | 0 |
+| dodge (轻功) | 240 | 0 |
+| strike (掌法) | 240 | 0 |
+| sword (剑法) | 220 | 0 |
+| claw (爪法) | 220 | 0 |
+| sougu_yingzhua (搜骨鹰爪功) | 220 | 0 |
+| parry (招架) | 220 | 0 |
+| shenghuo_xinfa (圣火心法) | 220 | 0 |
+| qingfu_shenfa (青蝠身法) | 240 | 0 |
+| shenghuo_bu (圣火步) | 240 | 0 |
+| hanbing_mianzhang (寒冰绵掌) | 240 | 0 |
+| literate (读书写字) | 200 | 0 |
+| martial_cognize (武学修养) | 180 | 0 |
 
 #### 韦一笑 (mingjiao_weiyixiao) 自身武功 (LPC `mingjiao/weiyixiao.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 220 |
-| dodge | 240 |
-| strike | 240 |
-| sword | 220 |
-| claw | 220 |
-| sougu-yingzhua | 220 |
-| parry | 220 |
-| shenghuo-xinfa | 220 |
-| qingfu-shenfa | 240 |
-| shenghuo-bu | 240 |
-| hanbing-mianzhang | 240 |
-| literate | 200 |
-| martial-cognize | 180 |
+| force (内功) | 220 |
+| dodge (轻功) | 240 |
+| strike (掌法) | 240 |
+| sword (剑法) | 220 |
+| claw (爪法) | 220 |
+| sougu-yingzhua (搜骨鹰爪功) | 220 |
+| parry (招架) | 220 |
+| shenghuo-xinfa (圣火心法) | 220 |
+| qingfu-shenfa (青蝠身法) | 240 |
+| shenghuo-bu (圣火步) | 240 |
+| hanbing-mianzhang (寒冰绵掌) | 240 |
+| literate (读书写字) | 200 |
+| martial-cognize (武学修养) | 180 |
 
 #### 不可学习 (no_teach)
 
@@ -138,35 +138,35 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 280 | 0 |
-| dodge | 260 | 0 |
-| parry | 260 | 0 |
-| hand | 280 | 0 |
-| cuff | 280 | 0 |
-| shenghuo_xinfa | 280 | 0 |
-| shenghuo_bu | 260 | 0 |
-| pili_shou | 280 | 0 |
-| pili_quan | 280 | 0 |
-| qishang_quan | 280 | 0 |
-| literate | 240 | 0 |
-| martial_cognize | 220 | 0 |
+| force (内功) | 280 | 0 |
+| dodge (轻功) | 260 | 0 |
+| parry (招架) | 260 | 0 |
+| hand (手法) | 280 | 0 |
+| cuff (拳法) | 280 | 0 |
+| shenghuo_xinfa (圣火心法) | 280 | 0 |
+| shenghuo_bu (圣火步) | 260 | 0 |
+| pili_shou (混元霹雳手) | 280 | 0 |
+| pili_quan (霹雳拳) | 280 | 0 |
+| qishang_quan (七伤拳) | 280 | 0 |
+| literate (读书写字) | 240 | 0 |
+| martial_cognize (武学修养) | 220 | 0 |
 
 #### 谢逊 (mingjiao_xiexun) 自身武功 (LPC `mingjiao/xiexun.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 280 |
-| dodge | 260 |
-| parry | 260 |
-| hand | 280 |
-| cuff | 280 |
-| shenghuo-xinfa | 280 |
-| shenghuo-bu | 260 |
-| pili-shou | 280 |
-| pili-quan | 280 |
-| qishang-quan | 280 |
-| literate | 240 |
-| martial-cognize | 220 |
+| force (内功) | 280 |
+| dodge (轻功) | 260 |
+| parry (招架) | 260 |
+| hand (手法) | 280 |
+| cuff (拳法) | 280 |
+| shenghuo-xinfa (圣火心法) | 280 |
+| shenghuo-bu (圣火步) | 260 |
+| pili-shou (混元霹雳手) | 280 |
+| pili-quan (霹雳拳) | 280 |
+| qishang-quan (七伤拳) | 280 |
+| literate (读书写字) | 240 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -200,39 +200,39 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 320 | 0 |
-| dodge | 340 | 0 |
-| strike | 340 | 0 |
-| sword | 320 | 0 |
-| parry | 320 | 0 |
-| cuff | 320 | 0 |
-| unarmed | 320 | 0 |
-| pili_quan | 320 | 0 |
-| shenghuo_xinfa | 320 | 0 |
-| shenghuo_bu | 340 | 0 |
-| pomopima_jian | 340 | 0 |
-| xiaoyao_jian | 340 | 0 |
-| literate | 300 | 0 |
-| martial_cognize | 280 | 0 |
+| force (内功) | 320 | 0 |
+| dodge (轻功) | 340 | 0 |
+| strike (掌法) | 340 | 0 |
+| sword (剑法) | 320 | 0 |
+| parry (招架) | 320 | 0 |
+| cuff (拳法) | 320 | 0 |
+| unarmed (拳脚) | 320 | 0 |
+| pili_quan (霹雳拳) | 320 | 0 |
+| shenghuo_xinfa (圣火心法) | 320 | 0 |
+| shenghuo_bu (圣火步) | 340 | 0 |
+| pomopima_jian (泼墨披麻剑) | 340 | 0 |
+| xiaoyao_jian (逍遥剑法) | 340 | 0 |
+| literate (读书写字) | 300 | 0 |
+| martial_cognize (武学修养) | 280 | 0 |
 
 #### 杨逍 (mingjiao_yangxiao) 自身武功 (LPC `mingjiao/yangxiao.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 320 |
-| dodge | 340 |
-| strike | 340 |
-| sword | 320 |
-| parry | 320 |
-| cuff | 320 |
-| unarmed | 320 |
-| pili-quan | 320 |
-| shenghuo-xinfa | 320 |
-| shenghuo-bu | 340 |
-| pomopima-jian | 340 |
-| xiaoyao-jian | 340 |
-| literate | 300 |
-| martial-cognize | 280 |
+| force (内功) | 320 |
+| dodge (轻功) | 340 |
+| strike (掌法) | 340 |
+| sword (剑法) | 320 |
+| parry (招架) | 320 |
+| cuff (拳法) | 320 |
+| unarmed (拳脚) | 320 |
+| pili-quan (霹雳拳) | 320 |
+| shenghuo-xinfa (圣火心法) | 320 |
+| shenghuo-bu (圣火步) | 340 |
+| pomopima-jian (泼墨披麻剑) | 340 |
+| xiaoyao-jian (逍遥剑法) | 340 |
+| literate (读书写字) | 300 |
+| martial-cognize (武学修养) | 280 |
 
 #### 不可学习 (no_teach)
 
@@ -268,37 +268,37 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 280 | 0 |
-| dodge | 260 | 0 |
-| parry | 260 | 0 |
-| strike | 280 | 0 |
-| cuff | 280 | 0 |
-| pili_quan | 280 | 0 |
-| finger | 280 | 0 |
-| shenghuo_xinfa | 280 | 0 |
-| shenghuo_bu | 260 | 0 |
-| yinfeng_dao | 280 | 0 |
-| tougu_zhen | 280 | 0 |
-| literate | 240 | 0 |
-| martial_cognize | 220 | 0 |
+| force (内功) | 280 | 0 |
+| dodge (轻功) | 260 | 0 |
+| parry (招架) | 260 | 0 |
+| strike (掌法) | 280 | 0 |
+| cuff (拳法) | 280 | 0 |
+| pili_quan (霹雳拳) | 280 | 0 |
+| finger (指法) | 280 | 0 |
+| shenghuo_xinfa (圣火心法) | 280 | 0 |
+| shenghuo_bu (圣火步) | 260 | 0 |
+| yinfeng_dao (阴风刀) | 280 | 0 |
+| tougu_zhen (透骨针) | 280 | 0 |
+| literate (读书写字) | 240 | 0 |
+| martial_cognize (武学修养) | 220 | 0 |
 
 #### 殷天正 (mingjiao_yintianzheng) 自身武功 (LPC `mingjiao/yintianzheng.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 280 |
-| dodge | 260 |
-| parry | 260 |
-| strike | 280 |
-| cuff | 280 |
-| pili-quan | 280 |
-| finger | 280 |
-| shenghuo-xinfa | 280 |
-| shenghuo-bu | 260 |
-| yinfeng-dao | 280 |
-| tougu-zhen | 280 |
-| literate | 240 |
-| martial-cognize | 220 |
+| force (内功) | 280 |
+| dodge (轻功) | 260 |
+| parry (招架) | 260 |
+| strike (掌法) | 280 |
+| cuff (拳法) | 280 |
+| pili-quan (霹雳拳) | 280 |
+| finger (指法) | 280 |
+| shenghuo-xinfa (圣火心法) | 280 |
+| shenghuo-bu (圣火步) | 260 |
+| yinfeng-dao (阴风刀) | 280 |
+| tougu-zhen (透骨针) | 280 |
+| literate (读书写字) | 240 |
+| martial-cognize (武学修养) | 220 |
 
 #### 不可学习 (no_teach)
 
@@ -331,49 +331,49 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 360 | 0 |
-| unarmed | 340 | 0 |
-| dodge | 340 | 0 |
-| parry | 340 | 0 |
-| cuff | 340 | 0 |
-| sword | 340 | 0 |
-| jiuyang_shengong | 360 | 0 |
-| shenghuo_shengong | 360 | 0 |
-| shenghuo_xinfa | 360 | 0 |
-| qiankun_danuoyi | 360 | 0 |
-| shenghuo_bu | 340 | 0 |
-| qishang_quan | 340 | 0 |
-| taiji_quan | 340 | 0 |
-| taiji_jian | 340 | 0 |
-| shenghuo_ling | 340 | 0 |
+| force (内功) | 360 | 0 |
+| unarmed (拳脚) | 340 | 0 |
+| dodge (轻功) | 340 | 0 |
+| parry (招架) | 340 | 0 |
+| cuff (拳法) | 340 | 0 |
+| sword (剑法) | 340 | 0 |
+| jiuyang_shengong (九阳神功) | 360 | 0 |
+| shenghuo_shengong (圣火神功) | 360 | 0 |
+| shenghuo_xinfa (圣火心法) | 360 | 0 |
+| qiankun_danuoyi (乾坤大挪移) | 360 | 0 |
+| shenghuo_bu (圣火步) | 340 | 0 |
+| qishang_quan (七伤拳) | 340 | 0 |
+| taiji_quan (太极拳) | 340 | 0 |
+| taiji_jian (太极剑) | 340 | 0 |
+| shenghuo_ling (圣火令法) | 340 | 0 |
 
 #### 张无忌 (mingjiao_zhangwuji) 自身武功 (LPC `mingjiao/zhangwuji.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 360 |
-| unarmed | 340 |
-| dodge | 340 |
-| parry | 340 |
-| cuff | 340 |
-| sword | 340 |
-| jiuyang-shengong | 360 |
-| shenghuo-shengong | 360 |
-| shenghuo-xinfa | 360 |
-| qiankun-danuoyi | 360 |
-| shenghuo-bu | 340 |
-| qishang-quan | 340 |
-| taiji-quan | 340 |
-| taiji-jian | 340 |
-| shenghuo-ling | 340 |
+| force (内功) | 360 |
+| unarmed (拳脚) | 340 |
+| dodge (轻功) | 340 |
+| parry (招架) | 340 |
+| cuff (拳法) | 340 |
+| sword (剑法) | 340 |
+| jiuyang-shengong (九阳神功) | 360 |
+| shenghuo-shengong (圣火神功) | 360 |
+| shenghuo-xinfa (圣火心法) | 360 |
+| qiankun-danuoyi (乾坤大挪移) | 360 |
+| shenghuo-bu (圣火步) | 340 |
+| qishang-quan (七伤拳) | 340 |
+| taiji-quan (太极拳) | 340 |
+| taiji-jian (太极剑) | 340 |
+| shenghuo-ling (圣火令法) | 340 |
 
 #### 不可学习 (no_teach)
 
-- `jiuyang-shengong` — LPC `set("no_teach/jiuyang-shengong")` 确认。
-- `taiji-jian` — LPC `set("no_teach/taiji-jian")` 确认。
-- `taiji-quan` — LPC `set("no_teach/taiji-quan")` 确认。
-- `qishang-quan` — LPC `set("no_teach/qishang-quan")` 确认。
-- `qiankun-danuoyi` — LPC `set("no_teach/qiankun-danuoyi")` 确认。
+- `jiuyang-shengong (九阳神功)` — LPC `set("no_teach/jiuyang-shengong")` 确认。
+- `taiji-jian (太极剑)` — LPC `set("no_teach/taiji-jian")` 确认。
+- `taiji-quan (太极拳)` — LPC `set("no_teach/taiji-quan")` 确认。
+- `qishang-quan (七伤拳)` — LPC `set("no_teach/qishang-quan")` 确认。
+- `qiankun-danuoyi (乾坤大挪移)` — LPC `set("no_teach/qiankun-danuoyi")` 确认。
 
 
 #### 绝招授予 (`accept_ask` / `inquiry` / `sect_master_grant`)

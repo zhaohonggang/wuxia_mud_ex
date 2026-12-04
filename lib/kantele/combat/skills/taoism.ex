@@ -2,12 +2,10 @@ defmodule Kantele.Combat.Skills.Taoism do
   @moduledoc """
   武学实装「taoism」（源 taoism.c，由 translate_skill.exs 生成）
 
-  已自动化：静态招式 0 式、valid_enable、practice_cost。
-  TODO(migrate): 人工迁移中...：
-  - 动态招式 0 式（值含 this_player/query_skill/random，
-    需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
-  - 源码钩子/条件：practice_skill
-  - perform/exert 路由骨架见 tmp/perf_out/taoism/
+  已自动化：静态招式 0 式、valid_enable、valid_learn。
+  LPC `practice_skill(object me)` 只 `notify_fail("天师正道只能靠学习来提高。\n")`：
+  本实现以 `practice_cost() == nil`（practice 命令拒绝）+
+  `practice_check/1`（直接给出同一文案）表达，迁移完成。
   """
 
   use Kantele.Combat.Skill
@@ -19,7 +17,8 @@ defmodule Kantele.Combat.Skills.Taoism do
   @impl true
   def id(), do: "taoism"
 
-  # TODO(migrate) valid_enable 未识别（源可能用变量/组合判断）
+  # LPC `taoism.c` 未定义 valid_enable，且 `type()` 返回 "knowledge"（非武学用法）；
+  # 维持 false 表示不可 enable 到任何战斗/内功槽位。
   @impl true
   def valid_enable(_usage), do: false
 
@@ -37,6 +36,14 @@ defmodule Kantele.Combat.Skills.Taoism do
         :ok
     end
   end
+
+  @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
+  @impl true
+  def practice_cost(), do: nil
+
+  # LPC `practice_skill(object me)`：唯一分支是 notify_fail。
+  @impl true
+  def practice_check(_character), do: {:error, "天师正道只能靠学习来提高。\n"}
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

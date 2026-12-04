@@ -21,22 +21,22 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| tianhuan-shenjue | 180 |
-| riyue-xinfa | 180 |
-| dodge | 180 |
-| juechen-shenfa | 180 |
-| cuff | 180 |
-| zhenyu-quan | 180 |
-| claw | 180 |
-| poyue-zhao | 180 |
-| parry | 180 |
-| blade | 180 |
-| danding-dao | 180 |
-| strike | 180 |
-| qingmang-zhang | 180 |
-| martial-cognize | 180 |
-| literate | 140 |
+| force (内功) | 180 |
+| tianhuan-shenjue (天幻神诀) | 180 |
+| riyue-xinfa (日月心法) | 180 |
+| dodge (轻功) | 180 |
+| juechen-shenfa (绝尘神法) | 180 |
+| cuff (拳法) | 180 |
+| zhenyu-quan (振玉拳) | 180 |
+| claw (爪法) | 180 |
+| poyue-zhao (破岳抓) | 180 |
+| parry (招架) | 180 |
+| blade (刀法) | 180 |
+| danding-dao (丹碇刀法) | 180 |
+| strike (掌法) | 180 |
+| qingmang-zhang (青芒掌) | 180 |
+| martial-cognize (武学修养) | 180 |
+| literate (读书写字) | 140 |
 
 #### 不可学习 (no_teach)
 

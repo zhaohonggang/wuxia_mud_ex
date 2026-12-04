@@ -8372,6 +8372,9 @@ chats = [
         calc_mode = "action"
         weapon_required = false
         opinions = ["unarmed", "finger", "strike", "cuff", "hand", "claw"]
+        # LPC ultra/huang.c 献书达标后授 can_perform/jiuyin-shengong/xin；
+        # ex 由 Kantele.NPC.Ultra 兑现，此处显式登记绝招 id 便于审计与回归。
+        perform_id = "jiuyin-shengong/xin"
         msgs = {
           # LPC huang.c:97-102 init()：ultrap 玩家进屋 → 微笑点头
           init = "{npc}微微一笑，对{name}点了点头。"

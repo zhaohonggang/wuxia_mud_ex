@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Sui do
   秒，到期由 `combat/buff-expire` 回收（负攻击加成同样回收）；战斗中
   忙乱 3；扣 100 内力。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - LPC 要求持剑并激发太极剑法，本版以技能激发门槛为主，武器存在性以
     装备检查近似（skill_type sword）。
   """

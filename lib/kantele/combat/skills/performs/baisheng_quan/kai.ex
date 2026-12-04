@@ -7,13 +7,13 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
   命中判定 `random(cuff) > dodge/2`；命中时伤害
   `cuff/2 + random(cuff*2/3)`；命中扣 100 真气并忙乱 2，失手扣 60 真气并忙乱 3。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，Elixir 侧 Vitals 未建模
     护甲，按同级迁移惯例只做 `Vitals.damage(:qi, damage)`；
   - 前置广播在 .c 中被 `NOR + HIR "混沌初开" NOR + WHT` 拆为三段字面量
     （`+` 阻止 C 侧 join_adjacent 合并），此处按原样拆为三段，运行时再
     `Enum.join` 合一；
-  - `living(target)` 门槛未实现，由目标侧 `combat/perform-incoming` 兜底。
+  - `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -50,7 +50,9 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           damage: damage,
@@ -58,7 +60,7 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target)
     else
       {:error, message} ->
         conn
@@ -94,7 +96,8 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
       Stats.skill(stats, "force") < 140 ->
         {:error, "你的内功修为不够，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -105,7 +108,8 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
       Stats.mapped(stats, "cuff") != "baisheng-quan" ->
         {:error, "你没有激发百胜神拳，难以施展#{@move_name}。\n"}
 
-      Stats.prepared_perform(stats, "cuff") == nil or String.split(Stats.prepared_perform(stats, "cuff"), "/") |> hd() != "baisheng-quan" ->
+      Stats.prepared_perform(stats, "cuff") == nil or
+          String.split(Stats.prepared_perform(stats, "cuff"), "/") |> hd() != "baisheng-quan" ->
         {:error, "你没有准备百胜神拳，难以施展#{@move_name}。\n"}
 
       true ->
@@ -131,7 +135,7 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
     end
   end
 
-  defp apply_effect(conn, character) do
+  defp apply_effect(conn, character, target) do
     # 无条件攻击方效果：仅前置广播。
     # C 的 -100/busy 2（命中）与 -60/busy 3（失手）均为条件消耗，
     # 由 do_resolve_incoming 通过 Performs.feedback 作用于攻击方。
@@ -144,7 +148,7 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
       ]
       |> Enum.join("")
 
-    conn = Broadcast.publish(conn, msg, n1: character.name)
+    conn = Broadcast.publish(conn, msg, n1: character.name, n2: target.name)
 
     conn
     |> put_character(character)
@@ -207,10 +211,7 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-100"}, {"neili", "-60"}], "assign_refs": [{"damage", "cuff"}], "busy_lines": ["me->start_busy(2);", "me->start_busy(3);"], "level_gates": [{"baisheng-quan", "100"}, {"force", "140"}], "map_gates": [{"cuff", "baisheng-quan"}], "prepared_gates": [{"cuff", "baisheng-quan"}], "remote_damage": true, "resource_gates": [{"neili", "200"}]}
-
-  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息）=====
   # #include <ansi.h>
   # #include <combat.h>
   # 

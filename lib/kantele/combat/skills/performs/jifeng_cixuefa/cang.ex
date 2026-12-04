@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.JifengCixuefa.Cang do
   起手广播（含武器名）后连出 5 击（`COMBAT_D->do_attack`）。
   攻击方扣 80 真气并忙乱 `1+random(4)`（均为无条件）。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - LPC 的 5 次 `COMBAT_D->do_attack(me, target, weapon, 0)`（完整 AP/DP/招架/伤害管线）
     折算为每击 `level` 基础判定 + 伤害（与 `huoyan_dao/yan.ex` 同构）；
   - `do_attack` 第 4 参为 0（无自定义文案），命中/失手文案由引擎动作表生成，
@@ -222,6 +222,7 @@ defmodule Kantele.Combat.Skills.Performs.JifengCixuefa.Cang do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

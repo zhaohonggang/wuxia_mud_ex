@@ -17,33 +17,33 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 120 | 0 |
-| lingjiu_xinfa | 120 | 0 |
-| dodge | 120 | 0 |
-| yueying_wubu | 120 | 0 |
-| parry | 120 | 0 |
-| strike | 120 | 0 |
-| piaomiao_zhang | 120 | 0 |
-| sword | 140 | 0 |
-| tianyu_qijian | 140 | 0 |
-| literate | 150 | 0 |
-| martial_cognize | 100 | 0 |
+| force (内功) | 120 | 0 |
+| lingjiu_xinfa (灵鹫心法) | 120 | 0 |
+| dodge (轻功) | 120 | 0 |
+| yueying_wubu (月影无步) | 120 | 0 |
+| parry (招架) | 120 | 0 |
+| strike (掌法) | 120 | 0 |
+| piaomiao_zhang (飘渺掌) | 120 | 0 |
+| sword (剑法) | 140 | 0 |
+| tianyu_qijian (天羽奇剑) | 140 | 0 |
+| literate (读书写字) | 150 | 0 |
+| martial_cognize (武学修养) | 100 | 0 |
 
 #### 程青霜 (lingjiu_cheng) 自身武功 (LPC `lingjiu/cheng.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 120 |
-| lingjiu-xinfa | 120 |
-| dodge | 120 |
-| yueying-wubu | 120 |
-| parry | 120 |
-| strike | 120 |
-| piaomiao-zhang | 120 |
-| sword | 140 |
-| tianyu-qijian | 140 |
-| literate | 150 |
-| martial-cognize | 100 |
+| force (内功) | 120 |
+| lingjiu-xinfa (灵鹫心法) | 120 |
+| dodge (轻功) | 120 |
+| yueying-wubu (月影无步) | 120 |
+| parry (招架) | 120 |
+| strike (掌法) | 120 |
+| piaomiao-zhang (飘渺掌) | 120 |
+| sword (剑法) | 140 |
+| tianyu-qijian (天羽奇剑) | 140 |
+| literate (读书写字) | 150 |
+| martial-cognize (武学修养) | 100 |
 
 #### 不可学习 (no_teach)
 
@@ -75,33 +75,33 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 140 | 0 |
-| lingjiu_xinfa | 140 | 0 |
-| dodge | 160 | 0 |
-| yueying_wubu | 160 | 0 |
-| parry | 140 | 0 |
-| strike | 120 | 0 |
-| piaomiao_zhang | 120 | 0 |
-| sword | 140 | 0 |
-| tianyu_qijian | 140 | 0 |
-| literate | 180 | 0 |
-| martial_cognize | 120 | 0 |
+| force (内功) | 140 | 0 |
+| lingjiu_xinfa (灵鹫心法) | 140 | 0 |
+| dodge (轻功) | 160 | 0 |
+| yueying_wubu (月影无步) | 160 | 0 |
+| parry (招架) | 140 | 0 |
+| strike (掌法) | 120 | 0 |
+| piaomiao_zhang (飘渺掌) | 120 | 0 |
+| sword (剑法) | 140 | 0 |
+| tianyu_qijian (天羽奇剑) | 140 | 0 |
+| literate (读书写字) | 180 | 0 |
+| martial_cognize (武学修养) | 120 | 0 |
 
 #### 符敏仪 (lingjiu_fumingyi) 自身武功 (LPC `lingjiu/fumingyi.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| lingjiu-xinfa | 140 |
-| dodge | 160 |
-| yueying-wubu | 160 |
-| parry | 140 |
-| strike | 120 |
-| piaomiao-zhang | 120 |
-| sword | 140 |
-| tianyu-qijian | 140 |
-| literate | 180 |
-| martial-cognize | 120 |
+| force (内功) | 140 |
+| lingjiu-xinfa (灵鹫心法) | 140 |
+| dodge (轻功) | 160 |
+| yueying-wubu (月影无步) | 160 |
+| parry (招架) | 140 |
+| strike (掌法) | 120 |
+| piaomiao-zhang (飘渺掌) | 120 |
+| sword (剑法) | 140 |
+| tianyu-qijian (天羽奇剑) | 140 |
+| literate (读书写字) | 180 |
+| martial-cognize (武学修养) | 120 |
 
 #### 不可学习 (no_teach)
 
@@ -133,33 +133,33 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| force | 140 | 0 |
-| lingjiu_xinfa | 140 | 0 |
-| dodge | 160 | 0 |
-| yueying_wubu | 160 | 0 |
-| parry | 140 | 0 |
-| strike | 140 | 0 |
-| piaomiao_zhang | 140 | 0 |
-| sword | 160 | 0 |
-| tianyu_qijian | 160 | 0 |
-| literate | 180 | 0 |
-| martial_cognize | 120 | 0 |
+| force (内功) | 140 | 0 |
+| lingjiu_xinfa (灵鹫心法) | 140 | 0 |
+| dodge (轻功) | 160 | 0 |
+| yueying_wubu (月影无步) | 160 | 0 |
+| parry (招架) | 140 | 0 |
+| strike (掌法) | 140 | 0 |
+| piaomiao_zhang (飘渺掌) | 140 | 0 |
+| sword (剑法) | 160 | 0 |
+| tianyu_qijian (天羽奇剑) | 160 | 0 |
+| literate (读书写字) | 180 | 0 |
+| martial_cognize (武学修养) | 120 | 0 |
 
 #### 石嫂 (lingjiu_shisao) 自身武功 (LPC `lingjiu/shisao.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 140 |
-| lingjiu-xinfa | 140 |
-| dodge | 160 |
-| yueying-wubu | 160 |
-| parry | 140 |
-| strike | 140 |
-| piaomiao-zhang | 140 |
-| sword | 160 |
-| tianyu-qijian | 160 |
-| literate | 180 |
-| martial-cognize | 120 |
+| force (内功) | 140 |
+| lingjiu-xinfa (灵鹫心法) | 140 |
+| dodge (轻功) | 160 |
+| yueying-wubu (月影无步) | 160 |
+| parry (招架) | 140 |
+| strike (掌法) | 140 |
+| piaomiao-zhang (飘渺掌) | 140 |
+| sword (剑法) | 160 |
+| tianyu-qijian (天羽奇剑) | 160 |
+| literate (读书写字) | 180 |
+| martial-cognize (武学修养) | 120 |
 
 #### 不可学习 (no_teach)
 

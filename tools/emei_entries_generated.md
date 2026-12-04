@@ -21,34 +21,34 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 320 |
-| emei-xinfa | 300 |
-| emei-jiuyang | 320 |
-| linji-zhuang | 320 |
-| dodge | 300 |
-| zhutian-bu | 300 |
-| finger | 300 |
-| tiangang-zhi | 300 |
-| hand | 300 |
-| jieshou-jiushi | 300 |
-| strike | 320 |
-| jinding-zhang | 300 |
-| piaoxue-zhang | 320 |
-| sixiang-zhang | 300 |
-| sword | 320 |
-| huifeng-jian | 320 |
-| emei-jian | 300 |
-| blade | 300 |
-| yanxing-dao | 300 |
-| parry | 300 |
-| martial-cognize | 300 |
-| literate | 280 |
-| mahayana | 300 |
-| buddhism | 300 |
+| force (内功) | 320 |
+| emei-xinfa (峨嵋心法) | 300 |
+| emei-jiuyang (峨嵋九阳功) | 320 |
+| linji-zhuang (临济十二庄) | 320 |
+| dodge (轻功) | 300 |
+| zhutian-bu (柱天步) | 300 |
+| finger (指法) | 300 |
+| tiangang-zhi (天罡指) | 300 |
+| hand (手法) | 300 |
+| jieshou-jiushi (接手九式) | 300 |
+| strike (掌法) | 320 |
+| jinding-zhang (金顶绵掌) | 300 |
+| piaoxue-zhang (飘雪掌) | 320 |
+| sixiang-zhang (四象掌) | 300 |
+| sword (剑法) | 320 |
+| huifeng-jian (回风剑) | 320 |
+| emei-jian (峨嵋剑) | 300 |
+| blade (刀法) | 300 |
+| yanxing-dao (雁行刀) | 300 |
+| parry (招架) | 300 |
+| martial-cognize (武学修养) | 300 |
+| literate (读书写字) | 280 |
+| mahayana (大乘涅磐功) | 300 |
+| buddhism (佛学) | 300 |
 
 #### 不可学习 (no_teach)
 
-- `emei-jiuyang`（“这峨嵋九阳功乃残缺不全的九阳神功，临济十二庄胜之千倍，你还是学它好了。」）。
+- `emei-jiuyang (峨嵋九阳功)`（“这峨嵋九阳功乃残缺不全的九阳神功，临济十二庄胜之千倍，你还是学它好了。」）。
 
 #### 绝招授予 (`ask_skill1` / `ask_skill2`)
 
@@ -83,30 +83,30 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 320 |
-| emei-xinfa | 300 |
-| emei-jiuyang | 320 |
-| linji-zhuang | 320 |
-| dodge | 300 |
-| zhutian-bu | 300 |
-| finger | 300 |
-| tiangang-zhi | 300 |
-| hand | 300 |
-| jieshou-jiushi | 300 |
-| strike | 320 |
-| jinding-zhang | 300 |
-| piaoxue-zhang | 320 |
-| sixiang-zhang | 300 |
-| sword | 320 |
-| huifeng-jian | 320 |
-| emei-jian | 300 |
-| blade | 300 |
-| yanxing-dao | 300 |
-| parry | 300 |
-| martial-cognize | 300 |
-| literate | 280 |
-| mahayana | 300 |
-| buddhism | 300 |
+| force (内功) | 320 |
+| emei-xinfa (峨嵋心法) | 300 |
+| emei-jiuyang (峨嵋九阳功) | 320 |
+| linji-zhuang (临济十二庄) | 320 |
+| dodge (轻功) | 300 |
+| zhutian-bu (柱天步) | 300 |
+| finger (指法) | 300 |
+| tiangang-zhi (天罡指) | 300 |
+| hand (手法) | 300 |
+| jieshou-jiushi (接手九式) | 300 |
+| strike (掌法) | 320 |
+| jinding-zhang (金顶绵掌) | 300 |
+| piaoxue-zhang (飘雪掌) | 320 |
+| sixiang-zhang (四象掌) | 300 |
+| sword (剑法) | 320 |
+| huifeng-jian (回风剑) | 320 |
+| emei-jian (峨嵋剑) | 300 |
+| blade (刀法) | 300 |
+| yanxing-dao (雁行刀) | 300 |
+| parry (招架) | 300 |
+| martial-cognize (武学修养) | 300 |
+| literate (读书写字) | 280 |
+| mahayana (大乘涅磐功) | 300 |
+| buddhism (佛学) | 300 |
 
 #### 不可学习 (no_teach)
 
@@ -138,261 +138,261 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| emei-xinfa | 180 |
-| linji-zhuang | 150 |
-| dodge | 160 |
-| zhutian-bu | 160 |
-| strike | 160 |
-| sixiang-zhang | 160 |
-| jinding-zhang | 160 |
-| finger | 160 |
-| tiangang-zhi | 160 |
-| hand | 160 |
-| jieshou-jiushi | 160 |
-| parry | 160 |
-| sword | 180 |
-| emei-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| literate | 200 |
-| mahayana | 200 |
-| buddhism | 200 |
-| martial-cognize | 100 |
+| force (内功) | 180 |
+| emei-xinfa (峨嵋心法) | 180 |
+| linji-zhuang (临济十二庄) | 150 |
+| dodge (轻功) | 160 |
+| zhutian-bu (柱天步) | 160 |
+| strike (掌法) | 160 |
+| sixiang-zhang (四象掌) | 160 |
+| jinding-zhang (金顶绵掌) | 160 |
+| finger (指法) | 160 |
+| tiangang-zhi (天罡指) | 160 |
+| hand (手法) | 160 |
+| jieshou-jiushi (接手九式) | 160 |
+| parry (招架) | 160 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 200 |
+| buddhism (佛学) | 200 |
+| martial-cognize (武学修养) | 100 |
 
 #### 静慧师太 (Jing Hui) 自身武功 (LPC `emei/hui.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| emei-xinfa | 180 |
-| linji-zhuang | 150 |
-| dodge | 160 |
-| zhutian-bu | 160 |
-| strike | 160 |
-| sixiang-zhang | 160 |
-| jinding-zhang | 160 |
-| finger | 160 |
-| tiangang-zhi | 160 |
-| hand | 160 |
-| jieshou-jiushi | 160 |
-| parry | 160 |
-| sword | 180 |
-| emei-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| literate | 200 |
-| mahayana | 200 |
-| buddhism | 200 |
-| martial-cognize | 100 |
+| force (内功) | 180 |
+| emei-xinfa (峨嵋心法) | 180 |
+| linji-zhuang (临济十二庄) | 150 |
+| dodge (轻功) | 160 |
+| zhutian-bu (柱天步) | 160 |
+| strike (掌法) | 160 |
+| sixiang-zhang (四象掌) | 160 |
+| jinding-zhang (金顶绵掌) | 160 |
+| finger (指法) | 160 |
+| tiangang-zhi (天罡指) | 160 |
+| hand (手法) | 160 |
+| jieshou-jiushi (接手九式) | 160 |
+| parry (招架) | 160 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 200 |
+| buddhism (佛学) | 200 |
+| martial-cognize (武学修养) | 100 |
 
 #### 静迦师太 (Jing Jia) 自身武功 (LPC `emei/jia.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| emei-xinfa | 180 |
-| linji-zhuang | 150 |
-| dodge | 160 |
-| zhutian-bu | 160 |
-| strike | 160 |
-| sixiang-zhang | 160 |
-| jinding-zhang | 160 |
-| finger | 160 |
-| tiangang-zhi | 160 |
-| hand | 160 |
-| jieshou-jiushi | 160 |
-| parry | 160 |
-| sword | 180 |
-| emei-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| literate | 200 |
-| mahayana | 200 |
-| buddhism | 200 |
-| martial-cognize | 100 |
+| force (内功) | 180 |
+| emei-xinfa (峨嵋心法) | 180 |
+| linji-zhuang (临济十二庄) | 150 |
+| dodge (轻功) | 160 |
+| zhutian-bu (柱天步) | 160 |
+| strike (掌法) | 160 |
+| sixiang-zhang (四象掌) | 160 |
+| jinding-zhang (金顶绵掌) | 160 |
+| finger (指法) | 160 |
+| tiangang-zhi (天罡指) | 160 |
+| hand (手法) | 160 |
+| jieshou-jiushi (接手九式) | 160 |
+| parry (招架) | 160 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 200 |
+| buddhism (佛学) | 200 |
+| martial-cognize (武学修养) | 100 |
 
 #### 静空师太 (Jing Kong) 自身武功 (LPC `emei/kong.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| emei-xinfa | 180 |
-| linji-zhuang | 150 |
-| dodge | 160 |
-| zhutian-bu | 160 |
-| strike | 160 |
-| sixiang-zhang | 160 |
-| jinding-zhang | 160 |
-| finger | 160 |
-| tiangang-zhi | 160 |
-| hand | 160 |
-| jieshou-jiushi | 160 |
-| parry | 160 |
-| sword | 180 |
-| emei-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| literate | 200 |
-| mahayana | 200 |
-| buddhism | 200 |
-| martial-cognize | 100 |
+| force (内功) | 180 |
+| emei-xinfa (峨嵋心法) | 180 |
+| linji-zhuang (临济十二庄) | 150 |
+| dodge (轻功) | 160 |
+| zhutian-bu (柱天步) | 160 |
+| strike (掌法) | 160 |
+| sixiang-zhang (四象掌) | 160 |
+| jinding-zhang (金顶绵掌) | 160 |
+| finger (指法) | 160 |
+| tiangang-zhi (天罡指) | 160 |
+| hand (手法) | 160 |
+| jieshou-jiushi (接手九式) | 160 |
+| parry (招架) | 160 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 200 |
+| buddhism (佛学) | 200 |
+| martial-cognize (武学修养) | 100 |
 
 #### 静闲师太 (Jing Xian) 自身武功 (LPC `emei/xian.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| emei-xinfa | 180 |
-| linji-zhuang | 150 |
-| dodge | 160 |
-| zhutian-bu | 160 |
-| strike | 160 |
-| sixiang-zhang | 160 |
-| jinding-zhang | 160 |
-| finger | 160 |
-| tiangang-zhi | 160 |
-| hand | 160 |
-| jieshou-jiushi | 160 |
-| parry | 160 |
-| sword | 180 |
-| emei-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| literate | 200 |
-| mahayana | 200 |
-| buddhism | 200 |
-| martial-cognize | 100 |
+| force (内功) | 180 |
+| emei-xinfa (峨嵋心法) | 180 |
+| linji-zhuang (临济十二庄) | 150 |
+| dodge (轻功) | 160 |
+| zhutian-bu (柱天步) | 160 |
+| strike (掌法) | 160 |
+| sixiang-zhang (四象掌) | 160 |
+| jinding-zhang (金顶绵掌) | 160 |
+| finger (指法) | 160 |
+| tiangang-zhi (天罡指) | 160 |
+| hand (手法) | 160 |
+| jieshou-jiushi (接手九式) | 160 |
+| parry (招架) | 160 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 200 |
+| buddhism (佛学) | 200 |
+| martial-cognize (武学修养) | 100 |
 
 #### 静心师太 (Jing Xin) 自身武功 (LPC `emei/xin.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| emei-xinfa | 180 |
-| linji-zhuang | 150 |
-| dodge | 160 |
-| zhutian-bu | 160 |
-| strike | 160 |
-| sixiang-zhang | 160 |
-| jinding-zhang | 160 |
-| finger | 160 |
-| tiangang-zhi | 160 |
-| hand | 160 |
-| jieshou-jiushi | 160 |
-| parry | 160 |
-| sword | 180 |
-| emei-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| literate | 200 |
-| mahayana | 200 |
-| buddhism | 200 |
-| martial-cognize | 100 |
+| force (内功) | 180 |
+| emei-xinfa (峨嵋心法) | 180 |
+| linji-zhuang (临济十二庄) | 150 |
+| dodge (轻功) | 160 |
+| zhutian-bu (柱天步) | 160 |
+| strike (掌法) | 160 |
+| sixiang-zhang (四象掌) | 160 |
+| jinding-zhang (金顶绵掌) | 160 |
+| finger (指法) | 160 |
+| tiangang-zhi (天罡指) | 160 |
+| hand (手法) | 160 |
+| jieshou-jiushi (接手九式) | 160 |
+| parry (招架) | 160 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 200 |
+| buddhism (佛学) | 200 |
+| martial-cognize (武学修养) | 100 |
 
 #### 静虚师太 (Jing Xu) 自身武功 (LPC `emei/xu.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| emei-xinfa | 180 |
-| linji-zhuang | 150 |
-| dodge | 160 |
-| zhutian-bu | 160 |
-| strike | 160 |
-| sixiang-zhang | 160 |
-| jinding-zhang | 160 |
-| finger | 160 |
-| tiangang-zhi | 160 |
-| hand | 160 |
-| jieshou-jiushi | 160 |
-| parry | 160 |
-| sword | 180 |
-| emei-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| literate | 200 |
-| mahayana | 200 |
-| buddhism | 200 |
-| martial-cognize | 100 |
+| force (内功) | 180 |
+| emei-xinfa (峨嵋心法) | 180 |
+| linji-zhuang (临济十二庄) | 150 |
+| dodge (轻功) | 160 |
+| zhutian-bu (柱天步) | 160 |
+| strike (掌法) | 160 |
+| sixiang-zhang (四象掌) | 160 |
+| jinding-zhang (金顶绵掌) | 160 |
+| finger (指法) | 160 |
+| tiangang-zhi (天罡指) | 160 |
+| hand (手法) | 160 |
+| jieshou-jiushi (接手九式) | 160 |
+| parry (招架) | 160 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 200 |
+| buddhism (佛学) | 200 |
+| martial-cognize (武学修养) | 100 |
 
 #### 静玄师太 (Jing Xuan) 自身武功 (LPC `emei/xuan.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 180 |
-| emei-xinfa | 180 |
-| linji-zhuang | 150 |
-| dodge | 160 |
-| zhutian-bu | 160 |
-| strike | 160 |
-| sixiang-zhang | 160 |
-| jinding-zhang | 160 |
-| finger | 160 |
-| tiangang-zhi | 160 |
-| hand | 160 |
-| jieshou-jiushi | 160 |
-| parry | 160 |
-| sword | 180 |
-| emei-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| literate | 200 |
-| mahayana | 200 |
-| buddhism | 200 |
-| martial-cognize | 100 |
+| force (内功) | 180 |
+| emei-xinfa (峨嵋心法) | 180 |
+| linji-zhuang (临济十二庄) | 150 |
+| dodge (轻功) | 160 |
+| zhutian-bu (柱天步) | 160 |
+| strike (掌法) | 160 |
+| sixiang-zhang (四象掌) | 160 |
+| jinding-zhang (金顶绵掌) | 160 |
+| finger (指法) | 160 |
+| tiangang-zhi (天罡指) | 160 |
+| hand (手法) | 160 |
+| jieshou-jiushi (接手九式) | 160 |
+| parry (招架) | 160 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 200 |
+| buddhism (佛学) | 200 |
+| martial-cognize (武学修养) | 100 |
 
 #### 静照师太 (Jing Zhao) 自身武功 (LPC `emei/zhao.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| emei-xinfa | 160 |
-| linji-zhuang | 120 |
-| dodge | 140 |
-| zhutian-bu | 140 |
-| strike | 140 |
-| sixiang-zhang | 140 |
-| jinding-zhang | 140 |
-| finger | 140 |
-| tiangang-zhi | 140 |
-| hand | 140 |
-| jieshou-jiushi | 140 |
-| parry | 140 |
-| sword | 160 |
-| emei-jian | 160 |
-| blade | 160 |
-| yanxing-dao | 160 |
-| literate | 180 |
-| mahayana | 180 |
-| buddhism | 180 |
-| martial-cognize | 180 |
+| force (内功) | 160 |
+| emei-xinfa (峨嵋心法) | 160 |
+| linji-zhuang (临济十二庄) | 120 |
+| dodge (轻功) | 140 |
+| zhutian-bu (柱天步) | 140 |
+| strike (掌法) | 140 |
+| sixiang-zhang (四象掌) | 140 |
+| jinding-zhang (金顶绵掌) | 140 |
+| finger (指法) | 140 |
+| tiangang-zhi (天罡指) | 140 |
+| hand (手法) | 140 |
+| jieshou-jiushi (接手九式) | 140 |
+| parry (招架) | 140 |
+| sword (剑法) | 160 |
+| emei-jian (峨嵋剑) | 160 |
+| blade (刀法) | 160 |
+| yanxing-dao (雁行刀) | 160 |
+| literate (读书写字) | 180 |
+| mahayana (大乘涅磐功) | 180 |
+| buddhism (佛学) | 180 |
+| martial-cognize (武学修养) | 180 |
 
 #### 静真师太 (Jing Zhen) 自身武功 (LPC `emei/zhen.c`)
 
 | 武功 | 等级 |
 |------|------|
-| force | 160 |
-| emei-xinfa | 160 |
-| linji-zhuang | 120 |
-| dodge | 140 |
-| zhutian-bu | 140 |
-| strike | 140 |
-| sixiang-zhang | 140 |
-| jinding-zhang | 140 |
-| finger | 140 |
-| tiangang-zhi | 140 |
-| hand | 140 |
-| jieshou-jiushi | 140 |
-| parry | 140 |
-| sword | 160 |
-| emei-jian | 160 |
-| blade | 160 |
-| yanxing-dao | 160 |
-| literate | 180 |
-| mahayana | 180 |
-| buddhism | 180 |
-| martial-cognize | 180 |
+| force (内功) | 160 |
+| emei-xinfa (峨嵋心法) | 160 |
+| linji-zhuang (临济十二庄) | 120 |
+| dodge (轻功) | 140 |
+| zhutian-bu (柱天步) | 140 |
+| strike (掌法) | 140 |
+| sixiang-zhang (四象掌) | 140 |
+| jinding-zhang (金顶绵掌) | 140 |
+| finger (指法) | 140 |
+| tiangang-zhi (天罡指) | 140 |
+| hand (手法) | 140 |
+| jieshou-jiushi (接手九式) | 140 |
+| parry (招架) | 140 |
+| sword (剑法) | 160 |
+| emei-jian (峨嵋剑) | 160 |
+| blade (刀法) | 160 |
+| yanxing-dao (雁行刀) | 160 |
+| literate (读书写字) | 180 |
+| mahayana (大乘涅磐功) | 180 |
+| buddhism (佛学) | 180 |
+| martial-cognize (武学修养) | 180 |
 
 #### 不可学习 (no_teach)
 
@@ -429,35 +429,35 @@
 
 | 武功 | 等级 |
 |------|------|
-| force | 260 |
-| emei-xinfa | 180 |
-| yijin-duangu | 260 |
-| linji-zhuang | 200 |
-| dodge | 260 |
-| shexing-lifan | 260 |
-| zhutian-bu | 180 |
-| finger | 180 |
-| tiangang-zhi | 180 |
-| hand | 180 |
-| jieshou-jiushi | 180 |
-| strike | 260 |
-| jinding-zhang | 180 |
-| sixiang-zhang | 180 |
-| cuixin-zhang | 260 |
-| claw | 260 |
-| jiuyin-baiguzhao | 260 |
-| whip | 260 |
-| yinlong-bian | 260 |
-| sword | 180 |
-| emei-jian | 180 |
-| yitian-jian | 180 |
-| blade | 180 |
-| yanxing-dao | 180 |
-| parry | 260 |
-| martial-cognize | 200 |
-| literate | 200 |
-| mahayana | 100 |
-| buddhism | 100 |
+| force (内功) | 260 |
+| emei-xinfa (峨嵋心法) | 180 |
+| yijin-duangu (易筋锻骨) | 260 |
+| linji-zhuang (临济十二庄) | 200 |
+| dodge (轻功) | 260 |
+| shexing-lifan (蛇行狸翻) | 260 |
+| zhutian-bu (柱天步) | 180 |
+| finger (指法) | 180 |
+| tiangang-zhi (天罡指) | 180 |
+| hand (手法) | 180 |
+| jieshou-jiushi (接手九式) | 180 |
+| strike (掌法) | 260 |
+| jinding-zhang (金顶绵掌) | 180 |
+| sixiang-zhang (四象掌) | 180 |
+| cuixin-zhang (催心掌) | 260 |
+| claw (爪法) | 260 |
+| jiuyin-baiguzhao (九阴白骨爪) | 260 |
+| whip (鞭法) | 260 |
+| yinlong-bian (银龙鞭法) | 260 |
+| sword (剑法) | 180 |
+| emei-jian (峨嵋剑) | 180 |
+| yitian-jian (倚天剑) | 180 |
+| blade (刀法) | 180 |
+| yanxing-dao (雁行刀) | 180 |
+| parry (招架) | 260 |
+| martial-cognize (武学修养) | 200 |
+| literate (读书写字) | 200 |
+| mahayana (大乘涅磐功) | 100 |
+| buddhism (佛学) | 100 |
 
 #### 不可学习 (no_teach)
 

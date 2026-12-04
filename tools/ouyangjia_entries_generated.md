@@ -24,49 +24,49 @@
 
 | 武功 | 可教上限 | 消费贡献度 |
 |------|----------|----------|
-| lingshe_quan | 130 | 0 |
+| lingshe_quan (灵蛇拳) | 130 | 0 |
 
 #### 欧阳克 (ouyang_ouyangke) 自身武功 (LPC `ouyang/ouyangke.c`)
 
 | 武功 | 等级 |
 |------|------|
-| cuff | 130 |
-| dodge | 120 |
-| parry | 140 |
-| force | 130 |
-| staff | 100 |
-| training | 80 |
-| hamagong | 130 |
-| baituo-xinfa | 140 |
-| chanchu-bufa | 120 |
-| lingshe-quan | 130 |
-| baibian-daxue | 120 |
-| poison | 120 |
-| finger | 100 |
-| shedu-qiqiao | 120 |
-| medical | 150 |
-| baituo-michuan | 150 |
-| literate | 100 |
+| cuff (拳法) | 130 |
+| dodge (轻功) | 120 |
+| parry (招架) | 140 |
+| force (内功) | 130 |
+| staff (杖法) | 100 |
+| training (驭兽术) | 80 |
+| hamagong (蛤蟆功) | 130 |
+| baituo-xinfa (白驼心法) | 140 |
+| chanchu-bufa (蟾蜍步法) | 120 |
+| lingshe-quan (灵蛇拳) | 130 |
+| baibian-daxue (百变打穴) | 120 |
+| poison (用毒) | 120 |
+| finger (指法) | 100 |
+| shedu-qiqiao (蛇毒奇巧) | 120 |
+| medical (医术) | 150 |
+| baituo-michuan (白驼秘传) | 150 |
+| literate (读书写字) | 100 |
 
 #### 不可学习 (no_teach)
 
-- `lingshe_quan` — UCL `no_teach` 闭包 unlock（mark=`can_learn/lingshe-quan/ke`，require_mark_only=true，locked="干嘛？没拜师就想向本少爷学东西？"`）：仅已获 mark 的欧阳世家弟子方可学蛇拳。
-- `cuff` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `dodge` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `parry` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `force` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `staff` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `training` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `hamagong` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `baituo_xinfa` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `chanchu_bufa` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `baibian_daxue` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `poison` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `finger` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `shedu_qiqiao` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `medical` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `baituo_michuan` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
-- `literate` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `lingshe_quan (灵蛇拳)` — UCL `no_teach` 闭包 unlock（mark=`can_learn/lingshe-quan/ke`，require_mark_only=true，locked="干嘛？没拜师就想向本少爷学东西？"`）：仅已获 mark 的欧阳世家弟子方可学蛇拳。
+- `cuff (拳法)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `dodge (轻功)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `parry (招架)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `force (内功)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `staff (杖法)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `training (驭兽术)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `hamagong (蛤蟆功)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `baituo_xinfa (白驼心法)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `chanchu_bufa (蟾蜍步法)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `baibian_daxue (百变打穴)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `poison (用毒)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `finger (指法)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `shedu_qiqiao (蛇毒奇巧)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `medical (医术)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `baituo_michuan (白驼秘传)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
+- `literate (读书写字)` — UCL `no_teach` 字符串：`"我可没答应教你其他武功。"`，逐字拒绝。
 
 
 #### 绝招授予 (`ask_skill1`–`ask_skill4`) / `inquiry`
