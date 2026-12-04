@@ -1,0 +1,458 @@
+==========================================================================================
+huashan_linghu
+==========================================================================================
+characters "huashan_linghu" {
+      name = "令狐冲"
+      aliases = ["huashan_linghu", "linghu chong", "linghu", "chong"]
+      description = "他身材较瘦，长的浓眉阔眼，气宇暄昂，在同门中排行老大， 是华山派年轻一代中的顶尖好手。"
+  nickname = "大师兄"
+  gender = "男性"
+  age = 28
+  shen_type = 1
+  score = 150000
+
+  combat = {
+    attitude = "peaceful"
+    combat_exp = 2200000
+    con = 30
+    dex = 30
+    int = 40
+    max_jing = 2400
+    max_neili = 5700
+    max_qi = 4800
+    str = 30
+  }
+
+  inquiries = [
+    { key = "任盈盈" value = "你要干什么？想找麻烦吗？" },
+    { key = "冲灵剑法" value = {
+      kind = "sect_master_teach_skill"
+      skill = "chongling-jian"
+      family = "华山派"
+      gate_order = "known_first"
+      level_source = "huashan-jian"
+      level_divisor = 10
+      min_skill_levels = {
+        huashan_jian = 100
+      }
+      min_skill_deny = {
+        huashan_jian = "你华山剑法修为不够，我还不能传你这招！"
+      }
+      maxed = "你不是已经会了吗？"
+      family_deny = "你说什么，我不明白！"
+      learned = "你学会了「冲灵剑法」！"
+    } },
+    { key = "清心普善咒" value = "这可是莹莹交给我的..." },
+    { key = "琴谱" value = {
+      kind = "give_item"
+      item = "clone_lib:qin"
+      match = "qin"
+      unique = false
+      count = "music_book"
+      vision_name = "令狐冲"
+      success = "你拿去好好学习吧。"
+      exhausted = "我的琴谱已经借出去了。"
+    } },
+    { key = "笑傲江湖" value = "这是曲洋长老和刘正风师叔留下来的...唉！" },
+    { key = "风清扬" value = "唉，已经很久没有见到他老人家了。你问这干嘛？" }
+  ]
+
+  skills = [
+    { skill = "blade" level = 200 },
+    { skill = "cuff" level = 200 },
+    { skill = "feiyan-huixiang" level = 200 },
+    { skill = "strike" level = 200 },
+    { skill = "huashan-zhang" level = 200 },
+    { skill = "unarmed" level = 200 },
+    { skill = "huashan-quan" level = 120 },
+    { skill = "force" level = 200 },
+    { skill = "yijinjing" level = 200 },
+    { skill = "dodge" level = 200 },
+    { skill = "parry" level = 220 },
+    { skill = "sword" level = 240 },
+    { skill = "huashan-jian" level = 240 },
+    { skill = "chongling-jian" level = 240 },
+    { skill = "dugu-jiujian" level = 240 },
+    { skill = "literate" level = 140 },
+    { skill = "tanqin-jifa" level = 240 },
+    { skill = "xiaoao-jianghu" level = 240 },
+    { skill = "qingxin-pushan" level = 240 },
+    { type = "force" skill = "yijinjing" },
+    { type = "unarmed" skill = "huashan-quanfa" },
+    { type = "strike" skill = "huashan-zhangfa" },
+    { type = "dodge" skill = "feiyan-huixiang" },
+    { type = "parry" skill = "huashan-jian" },
+    { type = "sword" skill = "dugu-jiujian" },
+    { type = "tanqin-jifa" skill = "xiaoao-jianghu" }
+  ]
+
+
+  inquiry_state = {
+    music_book = 1
+  }
+
+  teach = {
+    family = "华山派"
+    teach_skills = {
+      blade = {
+        max = 200
+        gongxian = 0
+      }
+      cuff = {
+        max = 200
+        gongxian = 0
+      }
+      feiyan_huixiang = {
+        max = 200
+        gongxian = 0
+      }
+      strike = {
+        max = 200
+        gongxian = 0
+      }
+      huashan_zhang = {
+        max = 200
+        gongxian = 0
+      }
+      unarmed = {
+        max = 200
+        gongxian = 0
+      }
+      huashan_quan = {
+        max = 120
+        gongxian = 0
+      }
+      force = {
+        max = 200
+        gongxian = 0
+      }
+      yijinjing = {
+        max = 200
+        gongxian = 0
+      }
+      dodge = {
+        max = 200
+        gongxian = 0
+      }
+      parry = {
+        max = 220
+        gongxian = 0
+      }
+      sword = {
+        max = 240
+        gongxian = 0
+      }
+      huashan_jian = {
+        max = 240
+        gongxian = 0
+      }
+      chongling_jian = {
+        max = 240
+        gongxian = 0
+      }
+      dugu_jiujian = {
+        max = 240
+        gongxian = 0
+      }
+      literate = {
+        max = 140
+        gongxian = 0
+      }
+      tanqin_jifa = {
+        max = 240
+        gongxian = 0
+      }
+      xiaoao_jianghu = {
+        max = 240
+        gongxian = 0
+      }
+      qingxin_pushan = {
+        max = 240
+        gongxian = 0
+      }
+    }
+    no_teach = {
+      yijinjing = "此乃少林秘传，蒙方正大师传授，我不能擅自教你。"
+      dugu_jiujian = "风老先生传我九剑的时候我立下誓言不得私自传授，你还是学习其他武功吧！"
+    }
+    # LPC linghu.c:90-108 recognize_apprentice（GAP #741）：只认三门琴艺，
+    # 首次写 can_learn/linghu/<skill> 并回一句台词，已持标记则静默放行。
+    recognize = {
+      profile = "huashan_linghu"
+      allowed_skills = ["tanqin-jifa", "xiaoao-jianghu", "qingxin-pushan"]
+      mark_prefix = "can_learn/linghu/"
+      deny_skill = "对不起...我不能传授你这些，你要是想学点操琴技术还差不多。"
+      learn_say = "好吧，你既然对{skill}有兴趣，我就教你一点。"
+      skill_names = {
+        tanqin_jifa = "弹琴技法"
+        xiaoao_jianghu = "笑傲江湖曲"
+        qingxin_pushan = "清心普善咒"
+      }
+    }
+  }
+
+  carry = [
+    { id = items.cloth.id },
+    { id = items.changjian.id }
+  ]
+
+    }
+
+==========================================================================================
+huashan_yue_wife
+==========================================================================================
+characters "huashan_yue_wife" {
+      name = "岳夫人"
+      aliases = ["huashan_yue_wife", "yue wife", "ning", "ning zhongze"]
+      description = "岳夫人原姓宁，闺名宁中则，是岳不群的师妹，也是他的妻子。"
+  nickname = "淑女剑"
+  gender = "女性"
+  age = 50
+  shen_type = 1
+
+  combat = {
+    attitude = "peaceful"
+    combat_exp = 720000
+    con = 23
+    dex = 22
+    int = 25
+    max_jing = 1500
+    max_neili = 3700
+    max_qi = 3000
+    str = 24
+  }
+
+  skills = [
+    { skill = "unarmed" level = 240 },
+    { skill = "cuff" level = 240 },
+    { skill = "strike" level = 240 },
+    { skill = "sword" level = 260 },
+    { skill = "blade" level = 260 },
+    { skill = "force" level = 260 },
+    { skill = "parry" level = 240 },
+    { skill = "dodge" level = 240 },
+    { skill = "literate" level = 180 },
+    { skill = "huashan-jian" level = 260 },
+    { skill = "shunv-jian" level = 260 },
+    { skill = "fanliangyi-dao" level = 260 },
+    { skill = "huashan-xinfa" level = 260 },
+    { skill = "huashan-quan" level = 240 },
+    { skill = "poyu-quan" level = 240 },
+    { skill = "huashan-zhang" level = 240 },
+    { skill = "hunyuan-zhang" level = 240 },
+    { skill = "huashan-shenfa" level = 240 },
+    { skill = "martial-cognize" level = 200 },
+    { type = "sword" skill = "shunv-jian" },
+    { type = "parry" skill = "shunv-jian" },
+    { type = "blade" skill = "fanliangyi-dao" },
+    { type = "force" skill = "huashan-xinfa" },
+    { type = "cuff" skill = "poyu-quan" },
+    { type = "strike" skill = "hunyuan-zhang" },
+    { type = "dodge" skill = "huashan-shenfa" }
+  ]
+
+
+  inquiries = [
+    { key = "宁氏一剑" value = {
+      kind = "sect_master_grant"
+      perform_id = "shunv-jian/ning"
+      skill = "shunv-jian"
+      min_levels = {
+        shunv_jian = 100
+        force = 100
+        dodge = 100
+      }
+      min_gongxian = 600
+      min_shen = 30000
+      cost_gongxian = 600
+      family = "华山派"
+      family_deny = "大侠与我华山派素无渊源，不知此话从何说起。"
+      skill_deny = "你连淑女剑法都未曾学过，何谈绝招可言？"
+      gongxian_deny = "你为华山派作出的贡献不够，这招暂时还不能传你。"
+      shen_deny = "你目前所做的侠义正事不够，这招暂时还不能传你。"
+      level_deny = {
+        shunv_jian = "你对淑女剑法的了解还不够，尚且无法领悟此招。"
+        force = "你目前的内功火候不足，下去练练再来吧。"
+        dodge = "你对轻功的了解还不够，尚且无法领悟此招。"
+      }
+      maxed = "这招你不是已经会了么，还缠着我做甚？"
+      learned = "你学会了「宁氏一剑」。"
+    } },
+    # LPC accept_ask「历练/历炼/锻炼」→ QUEST_D->accept_ask（questd.c:398-468）。
+    # yue-wife.c:20 设 shen_type=1，走 questd.c 正派分支 good_msg。
+    { key = "历练" value = {
+      kind = "quest_lilian"
+      family = "华山派"
+      npc_shen = 0
+      npc_shen_type = 1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } },
+    { key = "历炼" value = {
+      kind = "quest_lilian"
+      family = "华山派"
+      npc_shen = 0
+      npc_shen_type = 1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } },
+    { key = "锻炼" value = {
+      kind = "quest_lilian"
+      family = "华山派"
+      npc_shen = 0
+      npc_shen_type = 1
+      min_combat_exp = 50000
+      min_score = 100
+      family_deny = "你是谁？找我有什么事情么？"
+      out_family_deny = "去吧！{name}，好自为之！"
+      exp_deny = "{npc}叹了一口气，看了看{name}道：你的武功基础还不太好，还是再好好锻炼吧。"
+      score_deny = "{npc}摆摆手道：你的江湖阅历太少，现在不可外出独自行走江湖。"
+      good_msg = "{npc}对{name}欣慰的点了点头，道：看来我们{family}又出了一位人才啊！你记住了，我辈武人，切忌不可好勇争斗，要多做行侠仗义之事！"
+      bad_msg = "{npc}对{name}哈哈大笑道：好！好！好！你可以出去走走看看了，对那些自认所谓大侠之辈可不要手软，去吧！"
+      neutral_msg = "{npc}对{name}叮嘱道：以后你行走江湖常常是孤身一人，记得要敬重前辈，不可狂妄自大，切记了，去吧！"
+      map_msg = "{npc}翻出一本小册子，对{name}道：今后你行走江湖，许多山川地理，世间风情你都可以记录在这本地图册上，以供参考，对你多少也会有些帮助。"
+      map_got = "你获得了师傅赠给你的地图册。"
+      map_help = "请参见帮助(help quest)以获得更详细的信息。"
+      rumor = "听说{name}已经开始闯荡江湖。"
+    } }
+  ]
+
+  teach = {
+    family = "华山派"
+    teach_skills = {
+      unarmed = {
+        max = 240
+        gongxian = 0
+      }
+      cuff = {
+        max = 240
+        gongxian = 0
+      }
+      strike = {
+        max = 240
+        gongxian = 0
+      }
+      sword = {
+        max = 260
+        gongxian = 0
+      }
+      blade = {
+        max = 260
+        gongxian = 0
+      }
+      force = {
+        max = 260
+        gongxian = 0
+      }
+      parry = {
+        max = 240
+        gongxian = 0
+      }
+      dodge = {
+        max = 240
+        gongxian = 0
+      }
+      literate = {
+        max = 180
+        gongxian = 0
+      }
+      huashan_jian = {
+        max = 260
+        gongxian = 0
+      }
+      shunv_jian = {
+        max = 260
+        gongxian = 0
+      }
+      fanliangyi_dao = {
+        max = 260
+        gongxian = 0
+      }
+      huashan_xinfa = {
+        max = 260
+        gongxian = 0
+      }
+      huashan_quan = {
+        max = 240
+        gongxian = 0
+      }
+      poyu_quan = {
+        max = 240
+        gongxian = 0
+      }
+      huashan_zhang = {
+        max = 240
+        gongxian = 0
+      }
+      hunyuan_zhang = {
+        max = 240
+        gongxian = 0
+      }
+      huashan_shenfa = {
+        max = 240
+        gongxian = 0
+      }
+      martial_cognize = {
+        max = 200
+        gongxian = 0
+      }
+    }
+  }
+
+  apprentice = {
+    family = "华山派"
+    permit_recruit = true
+    gender = "女性"
+    gender_deny = "你还是找我师哥去吧。"
+    min_shen = 20000
+    min_shen_deny = "你行侠仗义的事还做得不够，我还不能收你！"
+    min_skills = {
+      huashan_xinfa = 140
+      huashan_jian = 140
+    }
+    min_skills_deny = {
+      huashan_xinfa = "我华山派以修气为主，你连本门心法都还不熟练，我不能收你！"
+      huashan_jian = "你华山剑法还不够熟练，下去多练习练习再来找我吧！"
+    }
+    # LPC yue-wife.c:34,93-100,143-146 attempt_apprentice（GAP #744）：
+    # 名额 3（reset 时重设）+ 2 秒延迟收徒；名额耗尽时「今天好累哟。」
+    apprentice_available = 3
+    recruit_delay_ms = 2000
+    busy_say = "慢著，一个一个来。"
+    quota_deny = "今天好累哟。"
+  }
+
+  carry = [
+    { id = items.changjian.id },
+    { id = items.cloth.id }
+  ]
+
+  prepared = {
+    cuff = "poyu-quan"
+    strike = "hunyuan-zhang"
+  }
+
+    }
+

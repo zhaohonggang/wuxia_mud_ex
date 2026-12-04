@@ -1,0 +1,1706 @@
+[
+  {
+    "file": "gaibang/ada.c",
+    "name": "阿大",
+    "family": "丐帮",
+    "gen": "17",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/bai.c",
+    "name": "白世镜",
+    "family": "丐帮",
+    "gen": "18",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/jian.c",
+    "name": "简长老",
+    "family": "丐帮",
+    "gen": "18",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/li.c",
+    "name": "黎生",
+    "family": "丐帮",
+    "gen": "19",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/liang.c",
+    "name": "梁长老",
+    "family": "丐帮",
+    "gen": "18",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/lu.c",
+    "name": "鲁有脚",
+    "family": "丐帮",
+    "gen": "18",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/ma.c",
+    "name": "马大元",
+    "family": "丐帮",
+    "gen": "18",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/peng.c",
+    "name": "彭有敬",
+    "family": "丐帮",
+    "gen": "18",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/wu.c",
+    "name": "吴长风",
+    "family": "丐帮",
+    "gen": "18",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gaibang/xi.c",
+    "name": "奚长老",
+    "family": "丐帮",
+    "gen": "18",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "yunlong/ma.c",
+    "name": "马超兴",
+    "family": "云龙门",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "yunlong/xuanzhen.c",
+    "name": "玄贞道长",
+    "family": "云龙门",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudu/cenqisi.c",
+    "name": "岑其斯",
+    "family": "五毒教",
+    "gen": "12",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudu/daoshi.c",
+    "name": "游方道人",
+    "family": "五毒教",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudu/hetieshou.c",
+    "name": "何铁手",
+    "family": "五毒教",
+    "gen": "11",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudu/jiaotou.c",
+    "name": "沙千里",
+    "family": "五毒教",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudu/panxiuda.c",
+    "name": "潘秀达",
+    "family": "五毒教",
+    "gen": "12",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudu/qiyunao.c",
+    "name": "齐云敖",
+    "family": "五毒教",
+    "gen": "11",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/hao.c",
+    "name": "郝大通",
+    "family": "全真教",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/ji.c",
+    "name": "姬清虚",
+    "family": "全真教",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/li.c",
+    "name": "李志常",
+    "family": "全真教",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/ma.c",
+    "name": "马钰",
+    "family": "全真教",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/pi.c",
+    "name": "皮清玄",
+    "family": "全真教",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/qi.c",
+    "name": "祁志诚",
+    "family": "全真教",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/qiu.c",
+    "name": "丘处机",
+    "family": "全真教",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/sun.c",
+    "name": "孙不二",
+    "family": "全真教",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/tan.c",
+    "name": "谭处端",
+    "family": "全真教",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/wang.c",
+    "name": "王重阳",
+    "family": "全真教",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/wangchuyi.c",
+    "name": "王处一",
+    "family": "全真教",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/yin.c",
+    "name": "尹志平",
+    "family": "全真教",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "quanzhen/zhou.c",
+    "name": "周伯通",
+    "family": "全真教",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "zhenyuan/wangjianjie.c",
+    "name": "王剑杰",
+    "family": "八卦门",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "zhenyuan/wangjianying.c",
+    "name": "王剑英",
+    "family": "八卦门",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "zhenyuan/wangweiyang.c",
+    "name": "王维扬",
+    "family": "八卦门",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/baizizai.c",
+    "name": "白自在",
+    "family": "凌霄城",
+    "gen": "5",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/gengwanzhong.c",
+    "name": "耿万钟",
+    "family": "凌霄城",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/huawanzi.c",
+    "name": "花万紫",
+    "family": "凌霄城",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/huyanwanshan.c",
+    "name": "呼延万善",
+    "family": "凌霄城",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/kewanjun.c",
+    "name": "柯万钧",
+    "family": "凌霄城",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/luwantong.c",
+    "name": "陆万通",
+    "family": "凌霄城",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/shipopo.c",
+    "name": "史婆婆",
+    "family": "凌霄城",
+    "gen": "5",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/wangwanren.c",
+    "name": "王万仞",
+    "family": "凌霄城",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/wenwanfu.c",
+    "name": "闻万夫",
+    "family": "凌霄城",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingxiao/zhangwanfeng.c",
+    "name": "张万风",
+    "family": "凌霄城",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/cong-buqi.c",
+    "name": "丛不弃",
+    "family": "华山剑宗",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/feng.c",
+    "name": "风清扬",
+    "family": "华山剑宗",
+    "gen": "0",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/ai-laozhe.c",
+    "name": "矮老者",
+    "family": "华山派",
+    "gen": "12",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/cheng-buyou.c",
+    "name": "成不忧",
+    "family": "华山派",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/feng-buping.c",
+    "name": "封不平",
+    "family": "华山派",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/gao-laozhe.c",
+    "name": "高老者",
+    "family": "华山派",
+    "gen": "12",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/lao.c",
+    "name": "劳德诺",
+    "family": "华山派",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/linghu.c",
+    "name": "令狐冲",
+    "family": "华山派",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "huashan/yue-wife.c",
+    "name": "岳夫人",
+    "family": "华山派",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gumu/lin.c",
+    "name": "林朝英",
+    "family": "古墓派",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "gumu/yang.c",
+    "name": "杨过",
+    "family": "古墓派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shang/tai.c",
+    "name": "商老太",
+    "family": "商家堡",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "tianlongsi/kurong.c",
+    "name": "枯荣大师",
+    "family": "大理段家",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xueshan/daerba.c",
+    "name": "达尔巴",
+    "family": "大轮寺",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xueshan/huodu.c",
+    "name": "霍都",
+    "family": "大轮寺",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xueshan/jiamu.c",
+    "name": "嘉木活佛",
+    "family": "大轮寺",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xueshan/lazhang.c",
+    "name": "拉章活佛",
+    "family": "大轮寺",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xueshan/samu.c",
+    "name": "萨木活佛",
+    "family": "大轮寺",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "tianlongsi/jiumozhi.c",
+    "name": "鸠摩智",
+    "family": "密宗",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-guan.c",
+    "name": "澄观",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-he.c",
+    "name": "澄和",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-ji.c",
+    "name": "澄寂",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-jian.c",
+    "name": "澄坚",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-jing.c",
+    "name": "澄净",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-ling.c",
+    "name": "澄灵",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-mie.c",
+    "name": "澄灭",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-ming.c",
+    "name": "澄明",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-shang.c",
+    "name": "澄尚",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-shi.c",
+    "name": "澄识",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-si.c",
+    "name": "澄思",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-xin.c",
+    "name": "澄心",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-xin2.c",
+    "name": "澄信",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-xing.c",
+    "name": "澄行",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-yi.c",
+    "name": "澄意",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-yu.c",
+    "name": "澄欲",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-zhi.c",
+    "name": "澄知",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/cheng-zhi2.c",
+    "name": "澄志",
+    "family": "少林派",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/da-mo.c",
+    "name": "达摩老祖",
+    "family": "少林派",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/dao-chen.c",
+    "name": "道尘禅师",
+    "family": "少林派",
+    "gen": "39",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/dao-cheng.c",
+    "name": "道成禅师",
+    "family": "少林派",
+    "gen": "39",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/dao-guo.c",
+    "name": "道果禅师",
+    "family": "少林派",
+    "gen": "39",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/dao-jue.c",
+    "name": "道觉禅师",
+    "family": "少林派",
+    "gen": "39",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/dao-pin.c",
+    "name": "道品禅师",
+    "family": "少林派",
+    "gen": "39",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/dao-xiang.c",
+    "name": "道相禅师",
+    "family": "少林派",
+    "gen": "39",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/dao-xiang2.c",
+    "name": "道象禅师",
+    "family": "少林派",
+    "gen": "39",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/dao-zheng.c",
+    "name": "道正禅师",
+    "family": "少林派",
+    "gen": "39",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/du-jie.c",
+    "name": "渡劫",
+    "family": "少林派",
+    "gen": "35",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/du-nan.c",
+    "name": "渡难",
+    "family": "少林派",
+    "gen": "35",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/du-yuan.c",
+    "name": "渡元禅师",
+    "family": "少林派",
+    "gen": "35",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-he.c",
+    "name": "慧合尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-jie.c",
+    "name": "慧洁尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-kong.c",
+    "name": "慧空尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-ming.c",
+    "name": "慧名尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-ru.c",
+    "name": "慧如尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-se.c",
+    "name": "慧色尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-xiu.c",
+    "name": "慧修尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-xu.c",
+    "name": "慧虚尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/hui-zhen.c",
+    "name": "慧真尊者",
+    "family": "少林派",
+    "gen": "38",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/wuming.c",
+    "name": "无名老僧",
+    "family": "少林派",
+    "gen": "0",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/xuan-ji.c",
+    "name": "玄寂大师",
+    "family": "少林派",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/xuan-ku.c",
+    "name": "玄苦大师",
+    "family": "少林派",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/xuan-nan.c",
+    "name": "玄难大师",
+    "family": "少林派",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shaolin/xuan-tong.c",
+    "name": "玄痛大师",
+    "family": "少林派",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/fengling.c",
+    "name": "风陵师太",
+    "family": "峨嵋派",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/guoxiang.c",
+    "name": "郭襄",
+    "family": "峨嵋派",
+    "gen": "0",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/he.c",
+    "name": "静和师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/hui.c",
+    "name": "静慧师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/jia.c",
+    "name": "静迦师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/kong.c",
+    "name": "静空师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/xian.c",
+    "name": "静闲师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/xin.c",
+    "name": "静心师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/xu.c",
+    "name": "静虚师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/xuan.c",
+    "name": "静玄师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/zhao.c",
+    "name": "静照师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/zhen.c",
+    "name": "静真师太",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "emei/zhou.c",
+    "name": "周芷若",
+    "family": "峨嵋派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "songshan/di.c",
+    "name": "狄修",
+    "family": "嵩山派",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "songshan/fei.c",
+    "name": "费彬",
+    "family": "嵩山派",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "songshan/zuo.c",
+    "name": "左冷禅",
+    "family": "嵩山派",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "murong/murongbo.c",
+    "name": "慕容博",
+    "family": "慕容世家",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "murong/murongfu.c",
+    "name": "慕容复",
+    "family": "慕容世家",
+    "gen": "16",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/dongfang/dongfang.c",
+    "name": null,
+    "family": "日月神教",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/fan.c",
+    "name": "范松",
+    "family": "日月神教",
+    "gen": "7",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/feng.c",
+    "name": "张乘风",
+    "family": "日月神教",
+    "gen": "7",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/jia.c",
+    "name": "贾布",
+    "family": "日月神教",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/qin.c",
+    "name": "秦伟邦",
+    "family": "日月神教",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/ren.c",
+    "name": "任我行",
+    "family": "日月神教",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/shangguan.c",
+    "name": "上官云",
+    "family": "日月神教",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/tong.c",
+    "name": "童百熊",
+    "family": "日月神教",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/wang.c",
+    "name": "王诚",
+    "family": "日月神教",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/xiang.c",
+    "name": "向问天",
+    "family": "日月神教",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/ying.c",
+    "name": "任盈盈",
+    "family": "日月神教",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/yun.c",
+    "name": "张乘云",
+    "family": "日月神教",
+    "gen": "7",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/zhao.c",
+    "name": "赵鹤",
+    "family": "日月神教",
+    "gen": "7",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "kunlun/banshuxian.c",
+    "name": "班淑娴",
+    "family": "昆仑派",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "kunlun/hezudao.c",
+    "name": "何足道",
+    "family": "昆仑派",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "kunlun/weisiniang.c",
+    "name": "卫四娘",
+    "family": "昆仑派",
+    "gen": "5",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "kunlun/xihuazi.c",
+    "name": "西华子",
+    "family": "昆仑派",
+    "gen": "5",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "mingjiao/lengqian.c",
+    "name": "冷谦",
+    "family": "明教",
+    "gen": "37",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "mingjiao/weiyixiao.c",
+    "name": "韦一笑",
+    "family": "明教",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "mingjiao/xiexun.c",
+    "name": "谢逊",
+    "family": "明教",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "mingjiao/yangxiao.c",
+    "name": "杨逍",
+    "family": "明教",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "mingjiao/yintianzheng.c",
+    "name": "殷天正",
+    "family": "明教",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "mingjiao/zhangwuji.c",
+    "name": "张无忌",
+    "family": "明教",
+    "gen": "36",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xingxiu/zhaixing.c",
+    "name": "摘星子",
+    "family": "星宿派",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "taohua/rong.c",
+    "name": "黄蓉",
+    "family": "桃花岛",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "meizhuang/ding.c",
+    "name": "丁坚",
+    "family": "梅庄",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "meizhuang/heibai.c",
+    "name": "黑白子",
+    "family": "梅庄",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "meizhuang/huang.c",
+    "name": "黄钟公",
+    "family": "梅庄",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "meizhuang/tubi.c",
+    "name": "秃笔翁",
+    "family": "梅庄",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "ouyang/ouyangke.c",
+    "name": "欧阳克",
+    "family": "欧阳世家",
+    "gen": "6",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/lu.c",
+    "name": "陆菲青",
+    "family": "武当派",
+    "gen": "17",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudang/guxu.c",
+    "name": "谷虚道长",
+    "family": "武当派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudang/mo.c",
+    "name": "莫声谷",
+    "family": "武当派",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudang/shan.c",
+    "name": "张翠山",
+    "family": "武当派",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudang/song.c",
+    "name": "宋远桥",
+    "family": "武当派",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudang/xi.c",
+    "name": "张松溪",
+    "family": "武当派",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudang/yan.c",
+    "name": "俞岱岩",
+    "family": "武当派",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "wudang/yin.c",
+    "name": "殷梨亭",
+    "family": "武当派",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/chu.c",
+    "name": "褚万里",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/daobf.c",
+    "name": "刀白凤",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/duanzc.c",
+    "name": "段正淳",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/duanzm.c",
+    "name": "段正明",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/fan.c",
+    "name": "范骅",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/fu.c",
+    "name": "傅思归",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/gao.c",
+    "name": "高升泰",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/gu.c",
+    "name": "古笃诚",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/hua.c",
+    "name": "华赫艮",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/yideng.c",
+    "name": "一灯大师",
+    "family": "段氏皇族",
+    "gen": "11",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "duan/zhu.c",
+    "name": "朱丹臣",
+    "family": "段氏皇族",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingjiu/cheng.c",
+    "name": "程青霜",
+    "family": "灵鹫宫",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingjiu/fumingyi.c",
+    "name": "符敏仪",
+    "family": "灵鹫宫",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "lingjiu/shisao.c",
+    "name": "石嫂",
+    "family": "灵鹫宫",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xuanming/he.c",
+    "name": "鹤笔翁",
+    "family": "玄冥谷",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xuanming/lu.c",
+    "name": "鹿杖客",
+    "family": "玄冥谷",
+    "gen": "2",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shenlong/lu.c",
+    "name": "陆高轩",
+    "family": "神龙教",
+    "gen": "0",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shenlong/shou.c",
+    "name": "瘦头陀",
+    "family": "神龙教",
+    "gen": "0",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shenlong/su.c",
+    "name": "苏荃",
+    "family": "神龙教",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shenlong/yin.c",
+    "name": "殷锦",
+    "family": "神龙教",
+    "gen": "0",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "shenlong/zhang.c",
+    "name": "张淡月",
+    "family": "神龙教",
+    "gen": "0",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/chang1.c",
+    "name": "常赫志",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/chang2.c",
+    "name": "常伯志",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/jiang.c",
+    "name": "蒋四根",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/luo.c",
+    "name": "骆冰",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/shi.c",
+    "name": "石双英",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/wen.c",
+    "name": "文泰来",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/wuchen.c",
+    "name": "无尘道长",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/yang.c",
+    "name": "杨成协",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/yu.c",
+    "name": "余鱼同",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "honghua/zhao.c",
+    "name": "赵半山",
+    "family": "红花会",
+    "gen": "4",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "henshan/lu.c",
+    "name": "鲁连荣",
+    "family": "衡山派",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "henshan/mi.c",
+    "name": "米为义",
+    "family": "衡山派",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "henshan/mo.c",
+    "name": "莫大",
+    "family": "衡山派",
+    "gen": "13",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "henshan/xiang.c",
+    "name": "向大年",
+    "family": "衡山派",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xiaoyao/fanbail.c",
+    "name": "范百龄",
+    "family": "逍遥派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xiaoyao/fengas.c",
+    "name": "冯阿三",
+    "family": "逍遥派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xiaoyao/goudu.c",
+    "name": "苟读",
+    "family": "逍遥派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xiaoyao/kanggl.c",
+    "name": "康广陵",
+    "family": "逍遥派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xiaoyao/shiqingl.c",
+    "name": "石清露",
+    "family": "逍遥派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xiaoyao/wulingj.c",
+    "name": "吴领军",
+    "family": "逍遥派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "xiaoyao/xuemuh.c",
+    "name": "薛慕华",
+    "family": "逍遥派",
+    "gen": "3",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "misc/shangguan.c",
+    "name": "上官银票",
+    "family": "金钱帮",
+    "gen": "1",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "tiezhang/qiuqianren.c",
+    "name": "裘千仞",
+    "family": "铁掌帮",
+    "gen": "14",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "tiezhang/qiuqianzhang.c",
+    "name": "裘千丈",
+    "family": "铁掌帮",
+    "gen": "15",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "riyue/huang.c",
+    "name": "黄伯流",
+    "family": "黄河帮",
+    "gen": "7",
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "ultra/dugu.c",
+    "name": "独孤求败",
+    "family": null,
+    "gen": null,
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "ultra/kuihua.c",
+    "name": "葵花太监",
+    "family": null,
+    "gen": null,
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "ultra/huoshan.c",
+    "name": "霍山",
+    "family": null,
+    "gen": null,
+    "class": null,
+    "require_class": null
+  },
+  {
+    "file": "ultra/huang.c",
+    "name": "黄裳",
+    "family": null,
+    "gen": null,
+    "class": null,
+    "require_class": null
+  }
+]

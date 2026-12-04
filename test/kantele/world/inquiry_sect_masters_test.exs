@@ -1525,6 +1525,71 @@ defmodule Kantele.World.InquirySectMastersTest do
       assert cfg.accept_msg =~ "又觅得一个可塑之才"
     end
 
+    # Task #1624 复核：武当 guxu/shan/xi/yin 四位的 `apprentice` 块在
+    # `data/world/wudang.ucl`（zone 文件，room_characters 实际加载源）中早已存在，
+    # `clone_lib.ucl` 的角色模板不含它们。此处按加载结果逐字段核对，防止后续回归。
+    test "武当 4 位 apprentice 门控经 loader 归一（guxu/shan/xi/yin，Task #1624）", %{world: world} do
+      find = fn name -> Enum.find(world.characters, &(&1.name == name)) end
+
+      guxu = find.("谷虚道长")
+      assert guxu, "谷虚道长应随世界加载"
+      assert guxu.meta.apprentice.gate_order == "lpc_wudang"
+      assert guxu.meta.apprentice.recruit_profile == "guxu"
+      assert guxu.meta.apprentice.permit_recruit == true
+      assert guxu.meta.apprentice.min_shen == 0
+      assert guxu.meta.apprentice.shen_deny =~ "堂堂名门正派"
+      assert guxu.meta.apprentice.accept_msg =~ "勿忘行善"
+
+      shan = find.("张翠山")
+      assert shan, "张翠山应随世界加载"
+      assert shan.meta.apprentice.gate_order == "lpc_wudang"
+      assert shan.meta.apprentice.recruit_profile == "shan"
+      assert shan.meta.apprentice.permit_recruit == true
+      assert shan.meta.apprentice.hard_min_int == 30
+      assert shan.meta.apprentice.min_shen == 8000
+      assert shan.meta.apprentice.min_skills == %{"wudang-xinfa" => 70, "taoism" => 70}
+      assert shan.meta.apprentice.int_deny =~ "铁划银钩"
+      # 注：LPC shan.c 收徒后不 set("class")，但 wudang.ucl 写了 class = "taoist"；
+      # 属既有数据多余应用，已记录在案（不改数据，避免影响既有存档职业）。
+
+      xi = find.("张松溪")
+      assert xi, "张松溪应随世界加载"
+      assert xi.meta.apprentice.gate_order == "lpc_wudang"
+      assert xi.meta.apprentice.recruit_profile == "standard"
+      assert xi.meta.apprentice.permit_recruit == true
+      assert xi.meta.apprentice.min_shen == 8000
+      assert xi.meta.apprentice.min_skills == %{"wudang-xinfa" => 60, "taoism" => 60}
+      assert xi.meta.apprentice.class == "taoist"
+
+      yin = find.("殷梨亭")
+      assert yin, "殷梨亭应随世界加载"
+      assert yin.meta.apprentice.gate_order == "lpc_wudang"
+      assert yin.meta.apprentice.recruit_profile == "standard"
+      assert yin.meta.apprentice.min_shen == 8000
+      assert yin.meta.apprentice.min_skills == %{"wudang-xinfa" => 70, "taoism" => 70}
+      assert yin.meta.apprentice.class == "taoist"
+    end
+
+    # Task #1627 复核：莫声谷等 8 位的落位来自 zone 文件（wudang.ucl / kaifeng.ucl）
+    # 的 room_characters（点号形式 characters.<id>.id），而非 clone_lib.ucl 模板。
+    # 按「名字 + room_id」逐位锁定，防止后续只查模板或只按名字定位造成误判。
+    test "武当 8 位 room_id 落位经 loader 加载（Task #1627）", %{world: world} do
+      expected = [
+        {"谷虚道长", "wudang:sanqingdian"},
+        {"莫声谷", "wudang:nanyanfeng"},
+        {"张翠山", "wudang:jiejianyan"},
+        {"宋远桥", "wudang:sanqingdian"},
+        {"张松溪", "wudang:donglang1"},
+        {"俞岱岩", "wudang:gaotai"},
+        {"殷梨亭", "wudang:caolianfang"},
+        {"陆菲青", "kaifeng:road4"}
+      ]
+
+      for {name, room_id} <- expected do
+        assert npc(world, name, room_id), "#{name} 应随世界加载（#{room_id}）"
+      end
+    end
+
     # ---- 九阳功 no_teach unlock + 问询链 ----
 
     test "张三丰：wudang-jiuyang no_teach 为 master_only unlock map（GAP #789）", %{world: world} do
