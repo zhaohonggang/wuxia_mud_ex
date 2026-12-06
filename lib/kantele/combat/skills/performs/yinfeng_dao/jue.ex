@@ -29,8 +29,8 @@ defmodule Kantele.Combat.Skills.Performs.YinfengDao.Jue do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "yinfeng-dao")
-    ap = (Stats.skill(stats, "strike") + Stats.skill(stats, "force"))
-    damage = (ap + Engine.rand(rng, div(ap, 2)))
+    ap = Stats.skill(stats, "strike") + Stats.skill(stats, "force")
+    damage = ap + Engine.rand(rng, div(ap, 2))
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.YinfengDao.Jue do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -83,7 +85,9 @@ defmodule Kantele.Combat.Skills.Performs.YinfengDao.Jue do
 
       Stats.skill(stats, "force") < 260 ->
         {:error, "你内功火候不够，难以施展「绝杀」绝技！\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -93,7 +97,9 @@ defmodule Kantele.Combat.Skills.Performs.YinfengDao.Jue do
     cond do
       Stats.mapped(stats, "strike") != "yinfeng-dao" ->
         {:error, "你没有激发阴风刀，无法使用「绝杀」绝技！\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -110,7 +116,6 @@ defmodule Kantele.Combat.Skills.Performs.YinfengDao.Jue do
   defp check_weapon(character) do
     # 核对说明 武器检查需人工核对（自动提取的文案仅供参考）：
     :ok
-
   end
 
   defp apply_effect(conn, character) do
@@ -159,17 +164,21 @@ defmodule Kantele.Combat.Skills.Performs.YinfengDao.Jue do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 350, 3)
+
     msg =
       if hit,
         do: "结果只听$n一声惨嚎，全身几处要穴同时被阴风寒劲砍中，疼若刮骨，鲜血狂泄而出！",
         else: "可是$n急忙退闪，连消带打躲开了这一击。"
+
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

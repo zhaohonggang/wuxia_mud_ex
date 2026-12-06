@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.YuanshiJian.Gui do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -121,8 +123,11 @@ defmodule Kantele.Combat.Skills.Performs.YuanshiJian.Gui do
     combat = Combat.start_busy(combat, 2)
     combat = Combat.start_busy(combat, 3)
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
+
     conn =
-      Broadcast.publish(conn, "$N运转内劲，手中" <> weapon_name(character.meta.combat) <> "顿时青光闪烁，出剑嗤然有声，朝$n电射而去！",
+      Broadcast.publish(
+        conn,
+        "$N运转内劲，手中" <> weapon_name(character.meta.combat) <> "顿时青光闪烁，出剑嗤然有声，朝$n电射而去！",
         n1: character.name
       )
 
@@ -167,8 +172,9 @@ defmodule Kantele.Combat.Skills.Performs.YuanshiJian.Gui do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
@@ -179,7 +185,9 @@ defmodule Kantele.Combat.Skills.Performs.YuanshiJian.Gui do
       if hit,
         do: "只见$N" <> weapon_name <> "剑芒暴长，$p霎时只觉一股热流穿心而过，呕出一口鲜血。",
         else: "可是$n猛地向前一跃，跳出了$N的攻击范围。"
+
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

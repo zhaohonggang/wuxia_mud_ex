@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.YoushenZhang.Fan do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -89,7 +91,8 @@ defmodule Kantele.Combat.Skills.Performs.YoushenZhang.Fan do
       Stats.mapped(stats, "unarmed") != "youshen-zhang" ->
         {:error, "你没有激发游身八卦掌，难以施展「翻卦连环掌」。\n"}
 
-      Stats.prepared_perform(stats, "unarmed") == nil or String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "youshen-zhang" ->
+      Stats.prepared_perform(stats, "unarmed") == nil or
+          String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "youshen-zhang" ->
         {:error, "你没有准备游身八卦掌，难以施展「翻卦连环掌」。\n"}
 
       true ->
@@ -164,6 +167,7 @@ defmodule Kantele.Combat.Skills.Performs.YoushenZhang.Fan do
       end
 
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

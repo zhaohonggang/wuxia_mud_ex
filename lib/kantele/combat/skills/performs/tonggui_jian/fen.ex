@@ -290,7 +290,7 @@ defmodule Kantele.Combat.Skills.Performs.TongguiJian.Fen do
   # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"max_neili", "-50"}], "assign_refs": [{"ap", "sword"}, {"damage", "force"}, {"dp", "force"}], "busy_lines": ["me->start_busy(6);", "target->start_busy(2 + random(6));", "me->start_busy(8);"], "level_gates": [{"force", "150"}, {"tonggui-jian", "120"}], "map_gates": [{"sword", "tonggui-jian"}], "remote_damage": true, "resource_gates": [{"max_neili", "1500"}, {"neili", "200"}], "set_flags": [{"neili", "0"}], "temp_set": ["die_reason"]}
 
-# ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>
   # 

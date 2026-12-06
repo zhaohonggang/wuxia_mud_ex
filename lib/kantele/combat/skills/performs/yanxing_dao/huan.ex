@@ -37,7 +37,9 @@ defmodule Kantele.Combat.Skills.Performs.YanxingDao.Huan do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -87,7 +89,9 @@ defmodule Kantele.Combat.Skills.Performs.YanxingDao.Huan do
     cond do
       Stats.mapped(stats, "blade") != "yanxing-dao" ->
         {:error, "你没有激发雁行刀法，难以施展「无形幻影」。\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -151,6 +155,7 @@ defmodule Kantele.Combat.Skills.Performs.YanxingDao.Huan do
     Performs.feedback(attacker, 80, 1)
     msg = "$n被$N击中！"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

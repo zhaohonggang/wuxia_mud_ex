@@ -39,7 +39,9 @@ defmodule Kantele.Combat.Skills.Performs.YinyangZhang.Qian do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -87,7 +89,8 @@ defmodule Kantele.Combat.Skills.Performs.YinyangZhang.Qian do
     stats = character.meta.stats
 
     cond do
-      Stats.prepared_perform(stats, "strike") == nil or String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "yinyang-zhang" ->
+      Stats.prepared_perform(stats, "strike") == nil or
+          String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "yinyang-zhang" ->
         {:error, "你没有准备阴阳掌，难以施展「千掌环」。\n"}
 
       true ->
@@ -142,8 +145,10 @@ defmodule Kantele.Combat.Skills.Performs.YinyangZhang.Qian do
     cond do
       character.meta.combat.dead ->
         Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+
       character.meta.combat.busy > 0 ->
         Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。", n1: attacker.name, n2: character.name)
+
       true ->
         do_resolve_incoming(conn, character, attacker, data)
     end
@@ -165,6 +170,7 @@ defmodule Kantele.Combat.Skills.Performs.YinyangZhang.Qian do
         else: "$n看清$N这几招的来路，但内劲所至，掌风犀利，也只得小心抵挡。\n"
 
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

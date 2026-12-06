@@ -23,9 +23,24 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Die do
 
   # 18 acupuncture points from LPC xue_name array
   @xue_name [
-    "劳宫穴", "膻中穴", "曲池穴", "关元穴", "曲骨穴", "中极穴",
-    "承浆穴", "天突穴", "百会穴", "幽门穴", "章门穴", "大横穴",
-    "紫宫穴", "冷渊穴", "天井穴", "极泉穴", "清灵穴", "至阳穴"
+    "劳宫穴",
+    "膻中穴",
+    "曲池穴",
+    "关元穴",
+    "曲骨穴",
+    "中极穴",
+    "承浆穴",
+    "天突穴",
+    "百会穴",
+    "幽门穴",
+    "章门穴",
+    "大横穴",
+    "紫宫穴",
+    "冷渊穴",
+    "天井穴",
+    "极泉穴",
+    "清灵穴",
+    "至阳穴"
   ]
 
   @impl true
@@ -44,7 +59,9 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Die do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -97,7 +114,8 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Die do
       Stats.mapped(stats, "finger") != "yiyang-zhi" ->
         {:error, "你没有激发一阳指诀，难以施展「阳关三叠」。\n"}
 
-      Stats.prepared_perform(stats, "finger") == nil or String.split(Stats.prepared_perform(stats, "finger"), "/") |> hd() != "yiyang-zhi" ->
+      Stats.prepared_perform(stats, "finger") == nil or
+          String.split(Stats.prepared_perform(stats, "finger"), "/") |> hd() != "yiyang-zhi" ->
         {:error, "你没有准备一阳指诀，难以施展「阳关三叠」。\n"}
 
       true ->
@@ -207,9 +225,12 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Die do
       if div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp do
         damage = ap + Engine.rand(rng, max(div(ap, 2), 1))
         msg = "结果$n被$N一指点中" <> xue1 <> "，全身真气逆流而上，登时呕出一大口鲜血。\n"
-        {Broadcast.publish(conn, Messages.interpolate(msg, bindings)), true, Vitals.damage(character.meta.vitals, :qi, damage)}
+
+        {Broadcast.publish(conn, Messages.interpolate(msg, bindings)), true,
+         Vitals.damage(character.meta.vitals, :qi, damage)}
       else
-        {Broadcast.publish(conn, "可是$p镇定自如，全力化解了$P这精妙的一指。\n", bindings), false, character.meta.vitals}
+        {Broadcast.publish(conn, "可是$p镇定自如，全力化解了$P这精妙的一指。\n", bindings), false,
+         character.meta.vitals}
       end
 
     conn = Broadcast.publish(conn, "接着踏前一步，体内真气迸发，隔空一指劲点而去，指气纵横，嗤然作响！\n", bindings)
@@ -219,7 +240,9 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Die do
       if div(ap, 2) + Engine.rand(rng, max(ap, 1)) > Stats.skill(stats, "dodge") do
         damage = ap + Engine.rand(rng, max(div(ap, 2), 1))
         msg = "结果$n被$N一指点中" <> xue2 <> "，全身真气逆流而上，登时呕出一大口鲜血。\n"
-        {Broadcast.publish(conn, Messages.interpolate(msg, bindings)), true, Vitals.damage(vitals, :qi, damage)}
+
+        {Broadcast.publish(conn, Messages.interpolate(msg, bindings)), true,
+         Vitals.damage(vitals, :qi, damage)}
       else
         {Broadcast.publish(conn, "可是$p镇定自如，全力化解了$P这精妙的一指。\n", bindings), false, vitals}
       end
@@ -231,7 +254,9 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Die do
       if div(ap, 2) + Engine.rand(rng, max(ap, 1)) > Stats.skill(stats, "force") do
         damage = ap + Engine.rand(rng, max(div(ap, 2), 1))
         msg = "结果$n被$N一指点中" <> xue3 <> "，全身真气逆流而上，登时呕出一大口鲜血。\n"
-        {Broadcast.publish(conn, Messages.interpolate(msg, bindings)), true, Vitals.damage(vitals, :qi, damage)}
+
+        {Broadcast.publish(conn, Messages.interpolate(msg, bindings)), true,
+         Vitals.damage(vitals, :qi, damage)}
       else
         {Broadcast.publish(conn, "可是$p镇定自如，全力化解了$P这精妙的一指。\n", bindings), false, vitals}
       end

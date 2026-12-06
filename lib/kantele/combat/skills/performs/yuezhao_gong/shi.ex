@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.YuezhaoGong.Shi do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -91,7 +93,8 @@ defmodule Kantele.Combat.Skills.Performs.YuezhaoGong.Shi do
       Stats.mapped(stats, "claw") != "yuezhao-gong" ->
         {:error, "你没有激发越爪功，难以施展「弑元诀」。\n"}
 
-      Stats.prepared_perform(stats, "claw") == nil or String.split(Stats.prepared_perform(stats, "claw"), "/") |> hd() != "yuezhao-gong" ->
+      Stats.prepared_perform(stats, "claw") == nil or
+          String.split(Stats.prepared_perform(stats, "claw"), "/") |> hd() != "yuezhao-gong" ->
         {:error, "你没有准备越爪功，难以施展「弑元诀」。\n"}
 
       true ->
@@ -163,14 +166,16 @@ defmodule Kantele.Combat.Skills.Performs.YuezhaoGong.Shi do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 50, 3)
     msg = if hit, do: "只听$n一声惨嚎，竟被$N的五指抓破气门，鲜血登时四处飞溅！", else: "可是$p身手敏捷，身形急转，巧妙的躲过了$P的攻击。"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

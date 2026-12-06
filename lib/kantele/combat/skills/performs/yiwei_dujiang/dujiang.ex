@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.YiweiDujiang.Dujiang do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -107,7 +109,6 @@ defmodule Kantele.Combat.Skills.Performs.YiweiDujiang.Dujiang do
   defp check_weapon(character) do
     # 核对说明 武器检查需人工核对（自动提取的文案仅供参考）：
     :ok
-
   end
 
   defp check_other(character) do
@@ -126,7 +127,9 @@ defmodule Kantele.Combat.Skills.Performs.YiweiDujiang.Dujiang do
     combat = character.meta.combat
     combat = Combat.start_busy(combat, 2)
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
-    conn = Broadcast.publish(conn, "$N运起少林高深内功，施展「一苇渡江」绝技,身形一展，整个人顿时凌空飘起，身体变得越来越轻。", n1: character.name)
+
+    conn =
+      Broadcast.publish(conn, "$N运起少林高深内功，施展「一苇渡江」绝技,身形一展，整个人顿时凌空飘起，身体变得越来越轻。", n1: character.name)
 
     Process.send_after(
       self(),
@@ -167,6 +170,7 @@ defmodule Kantele.Combat.Skills.Performs.YiweiDujiang.Dujiang do
     Performs.feedback(attacker, 200, 2)
     msg = "$n被$N击中！"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

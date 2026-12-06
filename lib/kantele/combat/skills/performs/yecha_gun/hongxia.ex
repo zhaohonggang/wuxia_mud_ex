@@ -31,7 +31,7 @@ defmodule Kantele.Combat.Skills.Performs.YechaGun.Hongxia do
     lvl = Stats.skill(stats, "yecha-gun")
     skill = Stats.skill(stats, "yecha-gun")
     ap = Stats.skill(stats, "club")
-    damage = (div(ap, 6) + Engine.rand(rng, div(ap, 6)))
+    damage = div(ap, 6) + Engine.rand(rng, div(ap, 6))
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -39,7 +39,9 @@ defmodule Kantele.Combat.Skills.Performs.YechaGun.Hongxia do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -90,7 +92,9 @@ defmodule Kantele.Combat.Skills.Performs.YechaGun.Hongxia do
     cond do
       Stats.mapped(stats, "club") != "yecha-gun" ->
         {:error, "你没有激发夜叉棍法，难以施展「红霞贯日」。\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -106,7 +110,6 @@ defmodule Kantele.Combat.Skills.Performs.YechaGun.Hongxia do
   defp check_weapon(character) do
     # 核对说明 武器检查需人工核对（自动提取的文案仅供参考）：
     :ok
-
   end
 
   defp apply_effect(conn, character) do
@@ -143,8 +146,10 @@ defmodule Kantele.Combat.Skills.Performs.YechaGun.Hongxia do
     cond do
       character.meta.combat.dead ->
         Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+
       character.meta.combat.busy > 0 ->
         Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。", n1: attacker.name, n2: character.name)
+
       true ->
         do_resolve_incoming(conn, character, attacker, data)
     end
@@ -159,14 +164,16 @@ defmodule Kantele.Combat.Skills.Performs.YechaGun.Hongxia do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 80, 3)
     msg = if hit, do: "$n只觉$N棍影重重，无所不在，自己无处躲闪，顿时身上连中数棍，被攻了个措手不及。", else: "$n只见$N看破了棍法中的虚实，凝神化解开来。"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

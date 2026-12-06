@@ -30,7 +30,7 @@ defmodule Kantele.Combat.Skills.Performs.YitianJian.Fumo do
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "yitian-jian")
     ap = Stats.skill(stats, "sword")
-    damage = (div(ap, 2) + Engine.rand(rng, div(ap, 2)))
+    damage = div(ap, 2) + Engine.rand(rng, div(ap, 2))
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.YitianJian.Fumo do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -80,7 +82,9 @@ defmodule Kantele.Combat.Skills.Performs.YitianJian.Fumo do
     cond do
       Stats.skill(stats, "yitian-jian") < 120 ->
         {:error, "你的倚天剑法不够娴熟，无法施展「伏魔剑诀」。\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -90,7 +94,9 @@ defmodule Kantele.Combat.Skills.Performs.YitianJian.Fumo do
     cond do
       Stats.mapped(stats, "sword") != "yitian-jian" ->
         {:error, "你没有激发倚天剑法，无法施展「伏魔剑诀」。\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -163,17 +169,21 @@ defmodule Kantele.Combat.Skills.Performs.YitianJian.Fumo do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 150, 3)
+
     msg =
       if hit,
         do: "只听$n一声惨叫，被这一剑穿胸而入，顿时鲜血四处飞溅。\n",
         else: "可$n却是镇定逾恒，一丝不乱，全神将此招化解开来。"
+
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

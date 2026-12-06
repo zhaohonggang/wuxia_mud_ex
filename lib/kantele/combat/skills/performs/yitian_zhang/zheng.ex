@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.YitianZhang.Zheng do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -78,7 +80,9 @@ defmodule Kantele.Combat.Skills.Performs.YitianZhang.Zheng do
     cond do
       Stats.skill(stats, "yitian-zhang") < 120 ->
         {:error, "你的倚天屠龙掌不够娴熟，难以施展「谁与争锋」。\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -151,8 +155,11 @@ defmodule Kantele.Combat.Skills.Performs.YitianZhang.Zheng do
   defp do_resolve_incoming(conn, character, attacker, data) do
     rng = Map.get(data, :rng, &:rand.uniform/1)
     stats = character.meta.stats
-    hit = Engine.rand(rng, max(Stats.skill(stats, "force") + Stats.skill(stats, "strike"), 1)) >
-            Stats.skill(stats, "force")
+
+    hit =
+      Engine.rand(rng, max(Stats.skill(stats, "force") + Stats.skill(stats, "strike"), 1)) >
+        Stats.skill(stats, "force")
+
     vitals = character.meta.vitals
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 150, 1)
@@ -163,6 +170,7 @@ defmodule Kantele.Combat.Skills.Performs.YitianZhang.Zheng do
         else: "$n深吸一口气，凝神抵挡，犹如轻舟立于惊涛骇浪之中，左右颠簸，却是不倒。\n"
 
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

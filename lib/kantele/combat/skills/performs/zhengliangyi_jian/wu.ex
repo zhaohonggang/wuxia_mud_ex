@@ -238,7 +238,6 @@ defmodule Kantele.Combat.Skills.Performs.ZhengliangyiJian.Wu do
     intro <> mid <> outro
   end
 
-
   # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-200"}], "assign_refs": [{"ap", "sword"}, {"dp", "parry"}], "busy_lines": ["me->start_busy(2);"], "level_gates": [{"dodge", "220"}, {"zhengliangyi-jian", "160"}], "map_gates": [{"sword", "zhengliangyi-jian"}], "remote_damage": true, "resource_gates": [{"neili", "200"}]}
 

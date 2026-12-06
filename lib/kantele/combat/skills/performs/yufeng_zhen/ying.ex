@@ -117,8 +117,11 @@ defmodule Kantele.Combat.Skills.Performs.YufengZhen.Ying do
       weapon == nil or weapon.skill_type != "throwing" ->
         {:error, "你现在手中并没有拿着针，怎么施展「无影针」？\n"}
 
-      weapon.amount < 1 -> {:error, "你手中没有针，无法施展「无影针」。\n"}
-      true -> {:ok, weapon}
+      weapon.amount < 1 ->
+        {:error, "你手中没有针，无法施展「无影针」。\n"}
+
+      true ->
+        {:ok, weapon}
     end
   end
 
