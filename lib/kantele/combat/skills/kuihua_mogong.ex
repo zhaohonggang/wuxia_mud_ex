@@ -266,6 +266,21 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
     end
   end
 
+  # LPC `query_effect_dodge(object attacker, object me)`：读自身葵花魔功等级。
+  # 注意首段是 `lvl <= 200`（含 200），与常见 `<` 写法不同。
+  @impl true
+  def query_effect_dodge(stats) do
+    lvl = Stats.skill(stats, "kuihua-mogong")
+
+    cond do
+      lvl <= 200 -> 70
+      lvl < 250 -> 90
+      lvl < 300 -> 100
+      lvl < 350 -> 115
+      true -> 130
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

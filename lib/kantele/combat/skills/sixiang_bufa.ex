@@ -11,6 +11,8 @@ defmodule Kantele.Combat.Skills.SixiangBufa do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Stats
+
   @actions []
 
   @impl true
@@ -32,6 +34,21 @@ defmodule Kantele.Combat.Skills.SixiangBufa do
         {:error, "你的内力太差了，不能练习四象步法。\n"}
 
       true -> :ok
+    end
+  end
+
+  # LPC `query_effect_dodge(object attacker, object me)`：读自身四象步法等级，attacker 不参与。
+  @impl true
+  def query_effect_dodge(stats) do
+    lvl = Stats.skill(stats, "sixiang-bufa")
+
+    cond do
+      lvl < 50 -> 0
+      lvl < 100 -> 10
+      lvl < 150 -> 20
+      lvl < 200 -> 30
+      lvl < 250 -> 40
+      true -> 50
     end
   end
 

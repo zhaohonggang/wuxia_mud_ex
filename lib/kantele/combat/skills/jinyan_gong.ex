@@ -54,6 +54,21 @@ defmodule Kantele.Combat.Skills.JinyanGong do
     end
   end
 
+  # LPC `query_effect_dodge(object attacker, object me)`：读自身金雁功等级，attacker 不参与。
+  @impl true
+  def query_effect_dodge(stats) do
+    lvl = Stats.skill(stats, "jinyan-gong")
+
+    cond do
+      lvl < 30 -> 0
+      lvl < 50 -> 10
+      lvl < 100 -> 20
+      lvl < 150 -> 30
+      lvl < 200 -> 40
+      true -> 50
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

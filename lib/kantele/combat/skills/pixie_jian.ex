@@ -274,6 +274,23 @@ defmodule Kantele.Combat.Skills.PixieJian do
     end
   end
 
+  # LPC `query_effect_dodge(object attacker, object me)`：读自身辟邪剑法等级，attacker 不参与。
+  @impl true
+  def query_effect_dodge(stats) do
+    lvl = Stats.skill(stats, "pixie-jian")
+
+    cond do
+      lvl < 50 -> 0
+      lvl < 100 -> 30
+      lvl < 150 -> 40
+      lvl < 200 -> 60
+      lvl < 250 -> 80
+      lvl < 300 -> 100
+      lvl < 350 -> 120
+      true -> 130
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

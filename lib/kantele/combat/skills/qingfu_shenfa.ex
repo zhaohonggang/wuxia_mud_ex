@@ -87,6 +87,23 @@ defmodule Kantele.Combat.Skills.QingfuShenfa do
     end
   end
 
+  # LPC `query_effect_dodge(object attacker, object me)`：读自身青蝠身法等级，attacker 不参与。
+  @impl true
+  def query_effect_dodge(stats) do
+    lvl = Stats.skill(stats, "qingfu-shenfa")
+
+    cond do
+      lvl < 50 -> 0
+      lvl < 100 -> 10
+      lvl < 150 -> 20
+      lvl < 200 -> 30
+      lvl < 250 -> 40
+      lvl < 300 -> 50
+      lvl < 350 -> 60
+      true -> 80
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
