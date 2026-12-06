@@ -10,6 +10,9 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 
 ## 当前状态（B3 批次 1–55 已提交推送，HEAD == origin/kalevala）
 - 最近提交：批 54 `66b7f202`、55 `ac7b6888`。审计基线全 0（dead_perform_grants 2 为预期）。
+- **F4 perform 迁移已全量收尾（2026-12-06）**：ex 侧 728 个 perform 文件 = c 侧 728 视图，一一对应零孤儿；`protected_performs.txt` 728 条 = 全部，已无未保护项；受保护复核 PASS 727 / FAIL 1（唯一 FAIL = beiming_shengong/suck 的 `.c` 乱码字节例外）。Plan A 283 / B 283 / C 88 / E 60 全完成，Plan D 无条目。详见 `docs/F4-protected-review.zh-CN.md`。
+- F4 验收关键操作细节：`build_c_map()` 键带 `.ex` 后缀，`check_one` 两侧都要 `.ex`（只传裸 rel 会静默 `NO_LPC` 误判）；`mix format --check-formatted` 必须对 `git cat-file blob HEAD:` 的纯 LF 内容跑（工作区 CRLF 会假阳性）；`mix format` 不动中文文案与 LPC 注释块，可安全批量；`<>` 在两个纯字面量间会链式合并成一条（Counter 判据下变 MISSING），须用 `Enum.join([...], "")`。
+
 - 已全量实装：`practice_check/1` 514（余 218 跳过）、「极意」25、`query_effect_dodge/1` 8/8、`query_neili_improve/2` 72/72、`query_effect_parry/1` 12/12、`query_dodge_msg/1` 67/67、`query_parry_msg/1` 10/10、`difficult_level` 26/26；`hit_ob/5` 首批 8。清单见日志与 git log。
 - 回归登记 `docs/待全量回归清单.zh-CN.md` #177–#185。`tmp/perf_out/` 574 个骨架与 lib 重复，待定去留。
 - 挂起（等授权/架构）：#1641 疗伤目标选择；#1642 taiji-quan/tu 多目标10层；#1647 多段 do_attack 桥接；#1687 research 研修公式 7 项（计划 `docs/research-研修速度移植计划.zh-CN.md`）；UG-12/#168 全量回归待授权。
