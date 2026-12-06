@@ -90,6 +90,20 @@ defmodule Kantele.Combat.Skills.LiuxinJian do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 38}
 
+  # LPC `practice_skill`（源 d/minimal_world/skill/liuxin-jian.c）
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练柳心剑法。\n"}
+
+      true -> :ok
+    end
+  end
+
   @doc "按等级加权随机选一式（招式表 + NewRandom）"
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
