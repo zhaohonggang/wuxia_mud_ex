@@ -75,6 +75,16 @@ defmodule Kantele.Combat.Skills.FiveAvoid do
   def practice_cost(), do: %{qi: 65, neili: 0}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的气力不够,不能修炼五行遁。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

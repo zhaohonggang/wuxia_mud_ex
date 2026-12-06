@@ -24,6 +24,16 @@ defmodule Kantele.Combat.Skills.GuanglingSan do
   @impl true
   def practice_cost(), do: %{qi: 10, neili: 0}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 30 ->
+        {:error, "你现在口干舌燥，实在是太累了。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 guangling-san.c）
   @impl true
   def valid_learn(stats, _character) do

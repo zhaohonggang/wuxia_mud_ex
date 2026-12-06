@@ -34,6 +34,16 @@ defmodule Kantele.Combat.Skills.Gun do
   @impl true
   def practice_cost(), do: %{qi: 1, neili: 0}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 10 ->
+        {:error, "你的体力太低了。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 gun.c）
   @impl true
   def valid_learn(_stats, character) do
