@@ -138,6 +138,22 @@ defmodule Kantele.Combat.Skills.LeitingFu do
   def practice_cost(), do: %{qi: 100, neili: 150}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "hammer" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 130 ->
+        {:error, "你的体力不够，练不了雷霆斧法。\n"}
+
+      character.meta.vitals.neili < 200 ->
+        {:error, "你的内力不够，练不了雷霆斧法。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

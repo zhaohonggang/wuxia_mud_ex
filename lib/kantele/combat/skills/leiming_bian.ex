@@ -80,6 +80,19 @@ defmodule Kantele.Combat.Skills.LeimingBian do
   @impl true
   def valid_enable(usage), do: usage in ["parry", "whip"]
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "whip" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练雷鸣鞭法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 leiming-bian.c）
   @impl true
   def valid_learn(stats, character) do
