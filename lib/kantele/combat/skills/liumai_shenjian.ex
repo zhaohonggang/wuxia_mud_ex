@@ -317,6 +317,20 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
     end
   end
 
+  # LPC `query_parry_msg` 的 switch(random(N)) 分支文案，剥离纯色码。
+  @parry_msgs [
+    "$n随意挥洒，道道剑气纵横交错，宛若天网，$N唯有望洋兴叹，徒呼奈何。\n",
+    "$n不闪不避，一招中冲剑直袭$N的胸前大穴，迫得$N只有回身自救。\n",
+    "$n六剑连出，剑气回荡，直割得$N眉毛削落，脸面生通，再也不能前进半分！\n",
+    "$n一声长笑，无形剑气四处散开，将$N层层裹住，惟有勉强支撑。才约略摆脱了$n的反击。\n",
+  ]
+
+  @impl true
+  def query_parry_msg(_armed?), do: Enum.random(@parry_msgs)
+
+  @doc "LPC parry_msg 表（供测试与审计）"
+  def parry_msgs(), do: @parry_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

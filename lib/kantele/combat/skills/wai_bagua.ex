@@ -120,6 +120,30 @@ defmodule Kantele.Combat.Skills.WaiBagua do
 
   def query_effect_parry(_), do: 0
 
+  # LPC `string query_parry_msg(...)` 文案表（剥离纯色码，保留占位符/换行）。
+  @parry_msgs [
+    "可是却被$n利用八卦四方的巧劲轻轻御开，化解了$N这一击。\n",
+    "但是被$n手中兵刃利用八卦劲巧妙地卸开。\n",
+    "但是$n按照八卦方位，随手转动手中的$p，让$N只感无从下手。\n",
+  ]
+
+  @unarmed_parry_msgs [
+    "可是却被$n利用八卦四方的巧劲轻轻御开，化解了$N这一击。\n",
+    "$n身形一转，双手按照八卦方位打出，使得$N所有的攻势全部落空。\n",
+    "但是$N感觉像打到棉花上一样，力道已全被$n利用八卦劲卸去。\n",
+  ]
+
+  @impl true
+  def query_parry_msg(armed?) do
+    if armed?, do: Enum.random(@parry_msgs), else: Enum.random(@unarmed_parry_msgs)
+  end
+
+  @doc "LPC parry_msg 表（供测试与审计）"
+  def parry_msgs(), do: @parry_msgs
+
+  @doc "LPC unarmed_parry_msg 表"
+  def unarmed_parry_msgs(), do: @unarmed_parry_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

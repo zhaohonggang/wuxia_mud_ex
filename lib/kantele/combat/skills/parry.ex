@@ -37,6 +37,12 @@ defmodule Kantele.Combat.Skills.Parry do
   def query_parry_msg(true), do: Enum.random(@parry_msgs)
   def query_parry_msg(false), do: Enum.random(@unarmed_parry_msgs)
 
+  @doc "LPC parry_msg 表（供测试与审计）"
+  def parry_msgs(), do: @parry_msgs
+
+  @doc "LPC unarmed_parry_msg 表"
+  def unarmed_parry_msgs(), do: @unarmed_parry_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

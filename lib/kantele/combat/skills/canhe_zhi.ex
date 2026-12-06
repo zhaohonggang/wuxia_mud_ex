@@ -148,6 +148,19 @@ defmodule Kantele.Combat.Skills.CanheZhi do
     end
   end
 
+  # LPC `query_parry_msg` 的 switch(random(N)) 分支文案，剥离纯色码。
+  @parry_msgs [
+    "$n不退反进，右手食指径直指向$N胸前大穴，$N一惊，连忙回身自救。\n",
+    "$n双指连连点出，迅捷有力，无数道钢劲的参合剑气护出周身，令$N无从下手。\n",
+    "$n长啸一声，但见无数剑气自$N双指而出，笼罩在$P周围，犹如一张网一般，毫无破绽。\n",
+  ]
+
+  @impl true
+  def query_parry_msg(_armed?), do: Enum.random(@parry_msgs)
+
+  @doc "LPC parry_msg 表（供测试与审计）"
+  def parry_msgs(), do: @parry_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

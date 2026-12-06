@@ -106,6 +106,30 @@ defmodule Kantele.Combat.Skills.DouzhuanXingyi do
     end
   end
 
+  # LPC `string query_parry_msg(...)` 文案表（剥离纯色码，保留占位符/换行）。
+  @parry_msgs [
+    "只听见「锵」一声，$n用兵刃轻轻一托，化解了$N这一击。\n",
+    "但是被$n用手中兵刃卸开。\n",
+    "但是$n身子一侧，随手转动手中的兵刃，让$N感觉到有力难施。\n",
+  ]
+
+  @unarmed_parry_msgs [
+    "但是被$p双掌一推，$N的攻势顿时变了方向。\n",
+    "$n身形一转，$N只觉得的所有的力道全部都落到了空处。\n",
+    "但是$N感觉像打到棉花上一样，说不出的怪异。\n",
+  ]
+
+  @impl true
+  def query_parry_msg(armed?) do
+    if armed?, do: Enum.random(@parry_msgs), else: Enum.random(@unarmed_parry_msgs)
+  end
+
+  @doc "LPC parry_msg 表（供测试与审计）"
+  def parry_msgs(), do: @parry_msgs
+
+  @doc "LPC unarmed_parry_msg 表"
+  def unarmed_parry_msgs(), do: @unarmed_parry_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

@@ -172,6 +172,26 @@ defmodule Kantele.Combat.Skills.JinsheZhang do
     end
   end
 
+  # LPC `string query_parry_msg(...)` 文案表（剥离纯色码，保留占位符/换行）。
+  @parry_msgs [
+    "$n使出「粘」字诀，双掌一划，引偏了$N的$w。\n",
+  ]
+
+  @unarmed_parry_msgs [
+    "$n施展出金蛇游身掌，轻描淡写的化解了$N的攻势。\n",
+  ]
+
+  @impl true
+  def query_parry_msg(armed?) do
+    if armed?, do: Enum.random(@parry_msgs), else: Enum.random(@unarmed_parry_msgs)
+  end
+
+  @doc "LPC parry_msg 表（供测试与审计）"
+  def parry_msgs(), do: @parry_msgs
+
+  @doc "LPC unarmed_parry_msg 表"
+  def unarmed_parry_msgs(), do: @unarmed_parry_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

@@ -130,6 +130,20 @@ defmodule Kantele.Combat.Skills.BoyunSuowu do
 
   def query_effect_parry(_), do: 0
 
+  # LPC `string query_parry_msg(...)` 文案表（剥离纯色码，保留占位符/换行）。
+  @parry_msgs [
+    "$N一招击在$n身上，却被$n随手破去。\n",
+    "$n轻轻一带，$N发现自己招数尽数落空。\n",
+    "$n左牵右引，$N如身处漩流，连续转了好几个圈。\n",
+    "$n轻轻一转，$N一招击在地上，只打得尘土飞扬。\n",
+  ]
+
+  @impl true
+  def query_parry_msg(_armed?), do: Enum.random(@parry_msgs)
+
+  @doc "LPC parry_msg 表（供测试与审计）"
+  def parry_msgs(), do: @parry_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)

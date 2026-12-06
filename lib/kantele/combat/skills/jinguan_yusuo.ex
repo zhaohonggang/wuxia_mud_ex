@@ -115,6 +115,19 @@ defmodule Kantele.Combat.Skills.JinguanYusuo do
     end
   end
 
+  # LPC `string query_parry_msg(...)` 文案表（剥离纯色码，保留占位符/换行）。
+  @parry_msgs [
+    "却见$n双手轮转，护住周身，顿时将$N的招数全全封锁。\n",
+    "但是$n身形急变，内劲迸发，将$N的攻势阻隔开来。\n",
+    "但是$n身子微侧，双手同时一拨，已将$N的招数卸于无形。\n",
+  ]
+
+  @impl true
+  def query_parry_msg(_armed?), do: Enum.random(@parry_msgs)
+
+  @doc "LPC parry_msg 表（供测试与审计）"
+  def parry_msgs(), do: @parry_msgs
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 
