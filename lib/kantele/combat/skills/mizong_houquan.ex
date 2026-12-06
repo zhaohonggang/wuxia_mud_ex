@@ -100,6 +100,23 @@ defmodule Kantele.Combat.Skills.MizongHouquan do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 78}
 
+  @doc "练招门槛：LPC practice_skill 检查空手，qi>=60，neili>=90"
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练迷踪猴拳必须空手。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 90 ->
+        {:error, "你的内力不够练迷踪猴拳。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 mizong-houquan.c）
   @impl true
   def valid_learn(stats, character) do
