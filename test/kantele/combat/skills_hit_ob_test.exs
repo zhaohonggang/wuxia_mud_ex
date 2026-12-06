@@ -14,14 +14,23 @@ defmodule Kantele.Combat.SkillsHitObTest do
 
   本批只覆盖「纯额外创伤」族（无 affect_by 上毒 / 无 temp 激活态 / 无自伤 /
   无 userp 门）。`qishang-quan`（自伤反噬）与 `shenlong-baiwei`（`userp` 门）
-  本批跳过；`gun`（巫师专用火枪，`valid_learn` 要 `wizardp`）亦跳过。
+  仍跳过；`gun`（巫师专用火枪）已在后续批次补上——它的 `hit_ob` 本身无任何
+  门槛（`wizardp` 只卡在 `valid_learn`），故可忠实实装。
   """
 
   use ExUnit.Case, async: true
 
   alias Kantele.Combat.Engine
   alias Kantele.Combat.Fighter
+  alias Kantele.Combat.Skills.BaihuaCuoquan
   alias Kantele.Combat.Skills.BizhenQingzhang
+  alias Kantele.Combat.Skills.CanheZhi
+  alias Kantele.Combat.Skills.Gun
+  alias Kantele.Combat.Skills.ShenghuoLing
+  alias Kantele.Combat.Skills.WushenJian
+  alias Kantele.Combat.Skills.XiaoyaoJian
+  alias Kantele.Combat.Skills.XuantieJian
+  alias Kantele.Combat.Skills.YipaiLiangsan
   alias Kantele.Combat.Skills.DabeiZhang
   alias Kantele.Combat.Skills.GuanchongSword
   alias Kantele.Combat.Skills.JiuquZhegufa
@@ -564,6 +573,141 @@ defmodule Kantele.Combat.SkillsHitObTest do
       assert YunvXinjing.hit_ob(atk(%{"yunv-xinjing" => 300, "force" => 300}, mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"}, neili: 500, weapon_name: nil, weapon_skill_type: nil, id: "x"), v, 200, 0, min_rng()) == {0, nil}
       assert YunvXinjing.hit_ob(base, v, 200, 0, max_rng()) == {0, nil}
       assert YunvXinjing.hit_ob(atk(%{"yunv-xinjing" => 300, "force" => 300}, mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"}, neili: 500, weapon_name: "刀", weapon_skill_type: "blade", id: "x"), v, 200, 0, min_rng()) == {0, nil}
+    end
+  end
+
+  describe "后续批次：gun / baihua-cuoquan / canhe-zhi / xiaoyao-jian" do
+    test "gun：无门槛，三倍创伤 + 固定文案" do
+      assert {300, msg} = Gun.hit_ob(atk(%{}), vic(), 100, 0, min_rng())
+      assert msg =~ "火焰已穿透"
+      assert {3, _} = Gun.hit_ob(atk(%{}), vic(), 1, 0, min_rng())
+    end
+
+    test "baihua-cuoquan：damage>=150 且 skill>=150 且 damage/6 > 对方 con" do
+      a = atk(%{"baihua-cuoquan" => 200})
+      v = vic(%{}, con: 20)
+
+      assert {33, msg} = BaihuaCuoquan.hit_ob(a, v, 200, 0, min_rng())
+      assert msg =~ "肋骨断折"
+
+      assert BaihuaCuoquan.hit_ob(a, v, 149, 0, min_rng()) == {0, nil}
+      assert BaihuaCuoquan.hit_ob(atk(%{"baihua-cuoquan" => 149}), v, 200, 0, min_rng()) == {0, nil}
+      assert BaihuaCuoquan.hit_ob(a, vic(%{}, con: 100), 200, 0, min_rng()) == {0, nil}
+    end
+
+    test "canhe-zhi：damage>=220 且 skill>=140 且 damage/5 > 对方 dex 且 random(5)==0 且 neili>65" do
+      a = atk(%{"canhe-zhi" => 200}, neili: 200)
+      v = vic(%{}, dex: 20)
+
+      assert {73, msg, [], %{attacker_neili: 80}} = CanheZhi.hit_ob(a, v, 300, 0, min_rng())
+      assert msg =~ "血滴"
+
+      # random(5) != 0
+      assert CanheZhi.hit_ob(a, v, 300, 0, max_rng()) == {0, nil}
+      assert CanheZhi.hit_ob(atk(%{"canhe-zhi" => 200}, neili: 65), v, 300, 0, min_rng()) == {0, nil}
+      assert CanheZhi.hit_ob(a, v, 219, 0, min_rng()) == {0, nil}
+      assert CanheZhi.hit_ob(atk(%{"canhe-zhi" => 139}, neili: 200), v, 300, 0, min_rng()) == {0, nil}
+      assert CanheZhi.hit_ob(a, vic(%{}, dex: 100), 300, 0, min_rng()) == {0, nil}
+    end
+
+    test "xiaoyao-jian：六道门 + 对方 busy(2+random(skill/30)) + 自耗 80" do
+      a = atk(%{"xiaoyao-jian" => 200, "dodge" => 200, "force" => 200}, neili: 200)
+      v = vic(%{"dodge" => 20})
+
+      assert {0, msg, [{"busy", %{"rounds" => 2}}], %{attacker_neili: 80, plain_damage: 1}} =
+               XiaoyaoJian.hit_ob(a, v, 200, 0, min_rng())
+
+      assert msg =~ "封死"
+
+      assert {0, _, [{"busy", %{"rounds" => 7}}], _} =
+               XiaoyaoJian.hit_ob(a, v, 200, 0, max_rng())
+
+      assert XiaoyaoJian.hit_ob(atk(%{"xiaoyao-jian" => 129, "dodge" => 200, "force" => 200}, neili: 200), v, 200, 0, min_rng()) == {0, nil}
+      assert XiaoyaoJian.hit_ob(atk(%{"xiaoyao-jian" => 200, "dodge" => 179, "force" => 200}, neili: 200), v, 200, 0, min_rng()) == {0, nil}
+      assert XiaoyaoJian.hit_ob(atk(%{"xiaoyao-jian" => 200, "dodge" => 200, "force" => 149}, neili: 200), v, 200, 0, min_rng()) == {0, nil}
+      assert XiaoyaoJian.hit_ob(atk(%{"xiaoyao-jian" => 200, "dodge" => 200, "force" => 200}, neili: 149), v, 200, 0, min_rng()) == {0, nil}
+      assert XiaoyaoJian.hit_ob(a, vic(%{"dodge" => 20}, busy: 2), 200, 0, min_rng()) == {0, nil}
+    end
+  end
+
+  describe "后续批次：xuantie-jian / shenghuo-ling / wushen-jian / yipai-liangsan" do
+    test "xuantie-jian：首道门失败加 1/4 伤害；全过且过 parry 比较则创伤 4/5" do
+      a =
+        atk(%{"xuantie-jian" => 200},
+          neili: 600,
+          mapped: %{"sword" => "xuantie-jian"}
+        )
+
+      v = vic(%{"parry" => 20})
+
+      assert {160, msg, [], %{attacker_neili: 120}} = XuantieJian.hit_ob(a, v, 200, 0, min_rng())
+      assert msg =~ "气势恢弘"
+
+      # 首道门失败 → plain_damage = damage/4
+      assert {0, nil, [], %{plain_damage: 25}} = XuantieJian.hit_ob(a, v, 100, 0, min_rng())
+      assert {0, nil, [], %{plain_damage: 25}} =
+               XuantieJian.hit_ob(atk(%{"xuantie-jian" => 159}, neili: 600, mapped: %{"sword" => "xuantie-jian"}), v, 100, 0, min_rng())
+      assert {0, nil, [], %{plain_damage: 25}} =
+               XuantieJian.hit_ob(atk(%{"xuantie-jian" => 200}, neili: 499, mapped: %{"sword" => "xuantie-jian"}), v, 100, 0, min_rng())
+      assert {0, nil, [], %{plain_damage: 25}} =
+               XuantieJian.hit_ob(atk(%{"xuantie-jian" => 200}, neili: 600, mapped: %{"sword" => "other"}), v, 100, 0, min_rng())
+      assert {0, nil, [], %{plain_damage: 50}} = XuantieJian.hit_ob(a, v, 200, 0, max_rng())
+
+      # 门全过但 parry 比较未过 → 不加伤
+      assert XuantieJian.hit_ob(a, vic(%{"parry" => 999}), 200, 0, min_rng()) == {0, nil}
+    end
+
+    test "shenghuo-ling：plain_damage = random(shenghuo-shengong/2) + damage" do
+      a = atk(%{"shenghuo-shengong" => 200})
+
+      assert {0, msg, [], %{plain_damage: 200}} = ShenghuoLing.hit_ob(a, vic(), 200, 0, min_rng())
+      assert msg =~ "鲜血"
+
+      assert {0, _, [], %{plain_damage: 299}} = ShenghuoLing.hit_ob(a, vic(), 200, 0, max_rng())
+    end
+
+    test "wushen-jian：只建模 case 1（damage/5 > 对方 con → 创伤 (damage-54)/2）" do
+      a = atk(%{"wushen-jian" => 200}, neili: 600, mapped: %{"sword" => "wushen-jian"})
+      v = vic(%{}, con: 20)
+
+      # n=2 取 2（random=1，过 random(2)==1 门）；n=4 取 2（random=1，落 case 1）
+      rng = fn
+        2 -> 2
+        4 -> 2
+        n -> n
+      end
+
+      assert {73, msg, [], %{attacker_neili: 100}} = WushenJian.hit_ob(a, v, 200, 0, rng)
+      assert msg =~ "剑气横飞"
+
+      assert WushenJian.hit_ob(a, v, 134, 0, rng) == {0, nil}
+      assert WushenJian.hit_ob(atk(%{"wushen-jian" => 200}, neili: 499, mapped: %{"sword" => "wushen-jian"}), v, 200, 0, rng) == {0, nil}
+      assert WushenJian.hit_ob(atk(%{"wushen-jian" => 200}, neili: 600, mapped: %{"sword" => "other"}), v, 200, 0, rng) == {0, nil}
+      # random(2) != 1
+      assert WushenJian.hit_ob(a, v, 200, 0, min_rng()) == {0, nil}
+      # case 0
+      assert WushenJian.hit_ob(a, v, 200, 0, fn
+               2 -> 2
+               _ -> 1
+             end) == {0, nil}
+      # case 1 但 con 过高
+      assert WushenJian.hit_ob(a, vic(%{}, con: 100), 200, 0, rng) == {0, nil}
+    end
+
+    test "yipai-liangsan：plain_damage = damage；对方 neili<200 清零否则 -100" do
+      a = atk(%{}, jiali: 100, neili: 400)
+
+      assert {0, msg, [], %{plain_damage: 200, victim_neili: 50}} =
+               YipaiLiangsan.hit_ob(a, vic(%{}, neili: 50), 200, 0, min_rng())
+
+      assert msg =~ "浑身乏力"
+
+      assert {0, _, [], %{plain_damage: 200, victim_neili: 100}} =
+               YipaiLiangsan.hit_ob(a, vic(%{}, neili: 500), 200, 0, min_rng())
+
+      assert YipaiLiangsan.hit_ob(a, vic(%{}, neili: 500), 99, 0, min_rng()) == {0, nil}
+      assert YipaiLiangsan.hit_ob(atk(%{}, jiali: 49, neili: 400), vic(%{}, neili: 500), 200, 0, min_rng()) == {0, nil}
+      assert YipaiLiangsan.hit_ob(atk(%{}, jiali: 100, neili: 299), vic(%{}, neili: 500), 200, 0, min_rng()) == {0, nil}
     end
   end
 end

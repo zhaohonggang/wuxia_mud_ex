@@ -274,6 +274,35 @@ defmodule Kantele.Combat.Skills.BaihuaCuoquan do
     }
   end
 
+  @doc """
+  命中回调（LPC `hit_ob`）
+
+  门槛：`damage >= 150` 且 `skill >= 150`；再过 `damage / 6 > 对方 con`，
+  命中则追加创伤 `(damage - 100) / 3`。
+
+  LPC 前置还有一段 `query_craze() > 2000 && query("jianu")` 的加伤
+  （狂怒体系），本引擎快照无 craze / jianu 字段，故未建模。
+  """
+  @impl true
+  def hit_ob(attacker, victim, damage_bonus, _factor, _rng) do
+    skill = Map.get(attacker.skills, "baihua-cuoquan", 0)
+    con = Map.get(victim, :con, 0)
+
+    cond do
+      damage_bonus < 150 ->
+        {0, nil}
+
+      skill < 150 ->
+        {0, nil}
+
+      div(damage_bonus, 6) > con ->
+        {div(damage_bonus - 100, 3), "只听$n前胸「咔嚓」一声脆响，竟像是肋骨断折的声音。\n"}
+
+      true ->
+        {0, nil}
+    end
+  end
+
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 

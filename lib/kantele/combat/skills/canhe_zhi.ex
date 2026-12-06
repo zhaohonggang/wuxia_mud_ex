@@ -191,6 +191,45 @@ defmodule Kantele.Combat.Skills.CanheZhi do
     }
   end
 
+  @doc """
+  命中回调（LPC `hit_ob`）—— 只建模主分支
+
+  门槛：`damage >= 220` 且 `skill >= 140`；再过
+  `damage / 5 > 对方 dex && random(5) == 0 && 自身 neili > 65`，
+  命中则自耗内力 80、追加创伤 `(damage - 80) / 3`。
+
+  LPC 前置还有一段「对方身负六脉神剑绝技可折回剑气」的反噬分支：需要读对方
+  **已准备的 finger 技能**并对**攻击方自身**造成创伤。`hit_ob` 契约拿不到对方
+  prepared 映射、也不能对攻击方自身结算创伤，故未建模。
+  """
+  @impl true
+  def hit_ob(attacker, victim, damage_bonus, _factor, rng) do
+    skill = Map.get(attacker.skills, "canhe-zhi", 0)
+    neili = Map.get(attacker, :neili, 0)
+    dex = Map.get(victim, :dex, 0)
+
+    cond do
+      damage_bonus < 220 ->
+        {0, nil}
+
+      skill < 140 ->
+        {0, nil}
+
+      div(damage_bonus, 5) <= dex ->
+        {0, nil}
+
+      Skill.lpc_random(rng, 5) != 0 ->
+        {0, nil}
+
+      neili <= 65 ->
+        {0, nil}
+
+      true ->
+        {div(damage_bonus - 80, 3), "你只听「嗤嗤嗤」破空声骤响，脸上竟溅到一些血滴！\n", [],
+         %{attacker_neili: 80}}
+    end
+  end
+
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 

@@ -143,6 +143,61 @@ defmodule Kantele.Combat.Skills.WushenJian do
     }
   end
 
+  @doc """
+  命中回调（LPC `hit_ob`）—— 只建模 case 1
+
+  门槛：`damage >= 135` / `neili >= 500` / 映射 sword 为本技能 /
+  `random(2) == 1`。随后 `switch(random(4))`：
+
+  - **case 1（本实现）**：`damage / 5 > 对方 con` 时自耗内力 100、
+    追加创伤 `(damage - 54) / 2`，文案二分；
+  - case 2：需要**攻击方自身** `start_busy(1)`，`hit_ob` 契约只能给防守方
+    上 busy，未建模；
+  - case 3：需要连打 5 次 `COMBAT_D->do_attack`，属多段攻击桥接
+    （Task #1647），未建模；
+  - case 0：LPC 直接 `return 0`。
+  """
+  @impl true
+  def hit_ob(attacker, victim, damage_bonus, _factor, rng) do
+    neili = Map.get(attacker, :neili, 0)
+    mapped = Map.get(attacker.mapped, "sword")
+    con = Map.get(victim, :con, 0)
+
+    cond do
+      damage_bonus < 135 ->
+        {0, nil}
+
+      neili < 500 ->
+        {0, nil}
+
+      mapped != "wushen-jian" ->
+        {0, nil}
+
+      Skill.lpc_random(rng, 2) != 1 ->
+        {0, nil}
+
+      true ->
+        case Skill.lpc_random(rng, 4) do
+          1 ->
+            if div(damage_bonus, 5) > con do
+              msg =
+                if Skill.lpc_random(rng, 2) == 1 do
+                  "$N一剑攻出，刹那间剑气横飞，$n身上顿时鲜血狂涌。\n"
+                else
+                  "$N剑锋一转，一剑平平刺向$n要害，看似普通的一招其中却蕴藏着极大的杀着。\n"
+                end
+
+              {div(damage_bonus - 54, 2), msg, [], %{attacker_neili: 100}}
+            else
+              {0, nil}
+            end
+
+          _ ->
+            {0, nil}
+        end
+    end
+  end
+
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 

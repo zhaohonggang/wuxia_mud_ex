@@ -11,7 +11,6 @@ defmodule Kantele.Combat.Skills.Gun do
   """
 
   use Kantele.Combat.Skill
-
   @actions [
     %{
       "action" => "",
@@ -59,6 +58,18 @@ defmodule Kantele.Combat.Skills.Gun do
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
+  end
+
+  @doc """
+  命中回调（LPC `hit_ob`）
+
+  LPC 无任何门槛，直接 `victim->receive_wound("qi", damage_bonus * 3, me)`
+  后返回固定文案。`gun` 是巫师专用枪械技能（`valid_learn` 要求 `wizardp`），
+  999 属性属设定原样，不做平衡调整。
+  """
+  @impl true
+  def hit_ob(_attacker, _victim, damage_bonus, _factor, _rng) do
+    {damage_bonus * 3, "只听“轰”的一声巨响，一团火焰已穿透$n的胸膛，鲜血顿时狂涌而出。\n"}
   end
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"

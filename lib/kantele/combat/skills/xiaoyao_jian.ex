@@ -211,6 +211,52 @@ defmodule Kantele.Combat.Skills.XiaoyaoJian do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end
 
+  @doc """
+  命中回调（LPC `hit_ob`）
+
+  门槛：`skill >= 130` / `skill / 2 + random(skill) >= 对方 dodge` /
+  自身 neili >= 150 / 自身 dodge >= 180 / 自身 force >= 150 / 对方未 busy。
+  命中则自耗内力 80、对方 `start_busy(2 + random(skill / 30))`。
+
+  LPC 末尾 `return 1` 在 combatd 里是 `damage += 1`，此处以
+  `plain_damage: 1` 等价表达。
+  """
+  @impl true
+  def hit_ob(attacker, victim, damage_bonus, _factor, rng) do
+    skill = Map.get(attacker.skills, "xiaoyao-jian", 0)
+    neili = Map.get(attacker, :neili, 0)
+    my_dodge = Map.get(attacker.skills, "dodge", 0)
+    my_force = Map.get(attacker.skills, "force", 0)
+    victim_dodge = Map.get(victim.skills, "dodge", 0)
+
+    cond do
+      skill < 130 ->
+        {0, nil}
+
+      div(skill, 2) + Skill.lpc_random(rng, skill) < victim_dodge ->
+        {0, nil}
+
+      neili < 150 ->
+        {0, nil}
+
+      my_dodge < 180 ->
+        {0, nil}
+
+      my_force < 150 ->
+        {0, nil}
+
+      Map.get(victim, :busy, 0) > 0 ->
+        {0, nil}
+
+      true ->
+        rounds = 2 + Skill.lpc_random(rng, div(skill, 30))
+
+        {0, "\n$N右手$w猛然旋转，剑光突现，刹那间已将$n退路全部封死。\n",
+         [{"busy", %{"rounds" => rounds}}],
+         %{attacker_neili: 80, plain_damage: 1}}
+    end
+  end
+
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
   @doc "当前等级对应的最高招式名（query_skill_name）"

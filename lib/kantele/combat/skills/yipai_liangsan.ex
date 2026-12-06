@@ -96,6 +96,41 @@ defmodule Kantele.Combat.Skills.YipaiLiangsan do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end
 
+  @doc """
+  命中回调（LPC `hit_ob`）
+
+  门槛：`damage >= 100` / `jiali >= 50` / 自身 neili >= 300。
+  效果：无创伤气血伤害 `damage_bonus`（`plain_damage`，对应
+  `victim->receive_damage("qi", damage_bonus)`）+ 削减对方内力
+  （对方 neili < 200 则清零，否则 -100）。
+
+  LPC 另有 `me->start_busy(2)`（**攻击方自身**忙碌），`hit_ob` 契约只能给
+  防守方上 busy，故未建模。
+  """
+  @impl true
+  def hit_ob(attacker, victim, damage_bonus, _factor, _rng) do
+    jiali = Map.get(attacker, :jiali, 0)
+    neili = Map.get(attacker, :neili, 0)
+    victim_neili = Map.get(victim, :neili, 0)
+
+    cond do
+      damage_bonus < 100 ->
+        {0, nil}
+
+      jiali < 50 ->
+        {0, nil}
+
+      neili < 300 ->
+        {0, nil}
+
+      true ->
+        drain = if victim_neili < 200, do: victim_neili, else: 100
+
+        {0, "$n接下$N这一掌，一时间只觉得浑身乏力。\n", [],
+         %{plain_damage: damage_bonus, victim_neili: drain}}
+    end
+  end
+
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 

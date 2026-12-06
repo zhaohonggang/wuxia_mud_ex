@@ -151,6 +151,50 @@ defmodule Kantele.Combat.Skills.XuantieJian do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end
 
+  @doc """
+  命中回调（LPC `hit_ob`）
+
+  首道门（`damage < 120` / `skill < 160` / `random(2) != 0` / `neili < 500` /
+  映射 sword 非本技能）任一成立时，LPC 是 `return damage_bonus / 4` ——
+  combatd 里即 `damage += damage_bonus / 4`，故以 `plain_damage` 等价表达。
+
+  首道门全过、且 `skill / 2 + random(skill) > 对方 parry` 时，自耗内力 120、
+  追加创伤 `damage * 4 / 5`；若 parry 比较未过则 LPC 隐式 `return 0`（不加伤）。
+  """
+  @impl true
+  def hit_ob(attacker, victim, damage_bonus, _factor, rng) do
+    skill = Map.get(attacker.skills, "xuantie-jian", 0)
+    neili = Map.get(attacker, :neili, 0)
+    mapped = Map.get(attacker.mapped, "sword")
+    victim_parry = Map.get(victim.skills, "parry", 0)
+    quarter = %{plain_damage: div(damage_bonus, 4)}
+
+    cond do
+      damage_bonus < 120 ->
+        {0, nil, [], quarter}
+
+      skill < 160 ->
+        {0, nil, [], quarter}
+
+      Skill.lpc_random(rng, 2) != 0 ->
+        {0, nil, [], quarter}
+
+      neili < 500 ->
+        {0, nil, [], quarter}
+
+      mapped != "xuantie-jian" ->
+        {0, nil, [], quarter}
+
+      div(skill, 2) + Skill.lpc_random(rng, skill) > victim_parry ->
+        {div(damage_bonus * 4, 5),
+         "$N手中$w犹如神助，从天而下，威不可挡地劈向$n，气势恢弘之极。\n", [],
+         %{attacker_neili: 120}}
+
+      true ->
+        {0, nil}
+    end
+  end
+
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 

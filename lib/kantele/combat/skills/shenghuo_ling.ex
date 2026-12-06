@@ -203,6 +203,24 @@ defmodule Kantele.Combat.Skills.ShenghuoLing do
     }
   end
 
+  @doc """
+  命中回调（LPC `hit_ob`）
+
+  无创伤气血伤害 `random(shenghuo-shengong / 2) + damage_bonus`
+  （以 `plain_damage` 表达，对应 `victim->receive_damage("qi", count)`）。
+
+  LPC 另有 `me->query_temp("shenghuo-ling/max_hit")` 为真时追加
+  `receive_wound("qi", damage_bonus)`；该 temp 由 perform 置位，
+  `hit_ob` 快照读不到，故未建模。
+  """
+  @impl true
+  def hit_ob(attacker, _victim, damage_bonus, _factor, rng) do
+    shengong = Map.get(attacker.skills, "shenghuo-shengong", 0)
+    count = Skill.lpc_random(rng, div(shengong, 2)) + damage_bonus
+
+    {0, "只听“噗嗤”一声，一股鲜血至$n胸前射出！\n", [], %{plain_damage: count}}
+  end
+
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 
