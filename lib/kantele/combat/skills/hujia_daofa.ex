@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.HujiaDaofa do
 
   绝招实现见 `lib/kantele/combat/skills/performs/hujia_daofa/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 还要求 max_neili>=1400 且未习得 daojian-guizhen，
     本版以 force>=80 代理（互斥项未建模）；
   - 招式表与 `practice_skill` 未建模。

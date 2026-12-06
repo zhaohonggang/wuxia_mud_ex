@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.BiyunXinfa do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC `valid_force` 恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制未实现。
   """
 

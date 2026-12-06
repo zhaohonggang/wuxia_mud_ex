@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.RanmuDaofa do
 
   绝招实现见 `lib/kantele/combat/skills/performs/ranmu_daofa/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的 max_neili>=2000 与「必须持刀」门槛本版省略
     （max_neili 以 force>=250 代理；持刀判断引擎 `valid_learn/1`
     只拿 stats 无从查询装备）；

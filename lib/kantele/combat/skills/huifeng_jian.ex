@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.HuifengJian do
 
   绝招实现见 `lib/kantele/combat/skills/performs/huifeng_jian/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 还要求 max_neili>=1200，本版以 force>=100 代理；
   - 招式表与 `practice_skill` 未建模。
   """

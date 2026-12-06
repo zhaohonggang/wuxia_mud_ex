@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.YunlongShengong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC 未声明 `valid_force`，故恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制按 `meta.env[:gender]` 实装（>49 级拒绝）；
     引擎无 LPC `::valid_learn` 的父类附加检查（`can_learn` 系列），此层未迁移。
   - LPC powerup 中 `me->add("force", -100)` 误扣 `force` 技能等级（应扣内力）；

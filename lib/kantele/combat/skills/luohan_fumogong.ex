@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.LuohanFumogong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC 未声明 `valid_force`，故恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的性格/性别/`max_neili` 检查未实现。
   - powerup 的门派/物品门槛与分档文案未建模。
   - `fireice`（冰火九重天）需饮玄冰碧火酒/少林派、max_neili>=4000 等门槛，

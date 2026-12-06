@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.FreezingForce do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 龟息功/化功大法 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 学习时删除已学的易筋经（副作用）未接入。
   - `hit_ob` 冰蚕寒劲被动（无兵器 + jiali + 目标 force 判定）→ 已迁移（combatd.c:707
     攻击方内功钩子，经 `Engine.apply_force_hit_ob` 触发，上 `freezingbc` 寒毒）。

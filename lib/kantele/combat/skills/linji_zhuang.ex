@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.LinjiZhuang do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 武当心法/峨眉心法/太极神功 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `mahayana` 等级与 `np <= nh` 判定、以及分层名称（天地/之心/龙鹏/风云/大小/幽冥庄）未实现。
   - powerup 中 `di` 计算依赖性别与 `mahayana`（`me->query("sex")` 判定），
     本模型简化为 `di = skill/2 + skill2/10`（封顶 100）。

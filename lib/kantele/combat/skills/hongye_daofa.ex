@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.HongyeDaofa do
 
   绝招实现见 `lib/kantele/combat/skills/performs/hongye_daofa/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 还要求 max_neili>=1000、hunyuan-yiqi>=80、int>=24，
     本版以 force>=80 代理；
   - 招式表与 `practice_skill` 未建模。

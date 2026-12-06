@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
 
   绝招实现见 `lib/kantele/combat/skills/performs/daojian_guizhen/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 已迁移：性格须为「光明磊落」或「国士无双」/ int>=35 / dex>=25 /
     martial-cognize>=250 / max_neili>=4500 / sword>=250 且 blade>=250 /
     「刀剑均低于本技能」/「其一低于本技能」两道根基门；

@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.DuanshiXinfa do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 先天功/全真心法/玄门内功/枯荣禅功 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性 & 等级 > 49」性别限制按 `meta.env[:gender]` 实装；
     引擎无 LPC `::valid_learn` 的父类附加检查（如 `can_learn` 系列），此层未迁移。
   """

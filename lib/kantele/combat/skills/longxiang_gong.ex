@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.LongxiangGong do
   内功载体：`valid_enable("force")`，高层解锁 `parry`/`unarmed`；仅可学不可练。
   `valid_force` 接受 密宗内功/小无相/血刀大法 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `hit_ob` 被动（十龙十象/分层伤害）未接入。
   - powerup 中 `add_temp("str", layer*6)` 非 apply 键，本引擎未建模（保留状态与到期回收）。
   """

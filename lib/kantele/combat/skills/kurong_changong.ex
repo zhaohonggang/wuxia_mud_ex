@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.KurongChangong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 先天功/全真心法/玄门内功/段氏心法 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制（**无条件**拒绝）按 `meta.env[:gender]` 实装；
     引擎无 LPC `::valid_learn` 的父类附加检查（如 `can_learn` 系列），此层未迁移。
   """

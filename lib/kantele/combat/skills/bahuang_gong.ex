@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.BahuangGong do
   内功载体：`valid_enable("force")`；仅可学不可练（LPC `practice_skill` 拒绝）。
   `valid_force` 接受 逍遥心法/灵鹫心法/北冥神功/小无相功 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制按 `meta.env[:gender]` 实装（>49 级拒绝）；
     引擎无 LPC `::valid_learn` 的父类附加检查（`can_learn` 系列），此层未迁移。
   - LPC `query_neili_improve`（内力上限成长公式）未接入。

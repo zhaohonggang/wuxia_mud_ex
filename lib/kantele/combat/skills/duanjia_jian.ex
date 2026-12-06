@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.DuanjiaJian do
 
   绝招实现见 `lib/kantele/combat/skills/performs/duanjia_jian/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的 max_neili>=300 / 基本剑法>=30 门槛本版以 force 等级代理；
   - LPC `practice_skill` 训练（qi 45 / neili 36）未建模（`practice_cost` 返回 nil）。
   """

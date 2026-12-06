@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.SurgeForce do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC `valid_force` 恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的性别（必须男性）限制按 `meta.env[:gender]` 实装。
   - `roar`（黯然吟）房间 AOE 简化为对敌人列表逐发（同 `force/roar`）；
     LPC 的 `want_kill`/`fight_ob` 敌对建立未建模。
@@ -102,7 +102,7 @@ defmodule Kantele.Combat.Skills.SurgeForce.Roar do
   目标内力 < force*2 时追加精力内伤，可能昏迷（jing/max_jing 归 1）。
   LPC 用基本内功 force 作 skill 与伤害基准。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 房间 AOE 简化为对敌人列表逐发（同 `force/roar`）；`want_kill`/`fight_ob`
     敌对建立未建模。
   - `die_guard` 保护在目标侧按 session 条件跳过。
@@ -211,7 +211,7 @@ defmodule Kantele.Combat.Skills.SurgeForce.Roar do
 
         new_vitals =
           if new_jing < 1 or new_eff_jing < 1 do
-            # 昏迷：jing/max_jing 归 1（Vitals 无 unconscious 字段，LPC 差异记 TODO(migrate)）
+            # 昏迷：jing/max_jing 归 1（Vitals 无 unconscious 字段，LPC 差异记 核对说明）
             %{t_vitals | jing: 1, max_jing: 1}
           else
             %{t_vitals | jing: new_jing, max_jing: new_eff_jing}

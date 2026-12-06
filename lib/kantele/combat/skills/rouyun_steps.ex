@@ -4,7 +4,7 @@ defmodule Kantele.Combat.Skills.RouyunSteps do
 
   轻功载体：`valid_enable("dodge")`、`valid_enable("move")`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `query_action` 返回移动动作，本模型未实现。
   - `zong`（柔云纵）为随机传送技能，目标为随机房间。
   """

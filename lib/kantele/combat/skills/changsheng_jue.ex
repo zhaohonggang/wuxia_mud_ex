@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.ChangshengJue do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 无条件接受其他内功共存（LPC `return 1`）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「性格=狡黠多变」限制未实现（本模型暂无性格字段）。
   - `query_neili_improve` 成长公式未接入。
   """

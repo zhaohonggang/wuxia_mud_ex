@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.SankuShengong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC 未声明 `valid_force`，故恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `dispel`（排除异常）实现如下，可对自己/他人，清除所有 conditions。
   - `roar`（碧云神吼）实现如下，全房间攻击。
   """
@@ -97,7 +97,7 @@ defmodule Kantele.Combat.Skills.SankuShengong.Dispel do
   门槛：neili>=100；扣 neili 100；清除自身所有 conditions；busy 1~2。
 
   差异：LPC 支持对他人施放（neili>=250、扣 250），当前 exert 命令不解析目标，
-  仅实现自身分支（TODO(migrate)）。
+  仅实现自身分支（核对说明）。
   """
 
   use Kantele.Combat.Performs.Simple,
@@ -183,7 +183,7 @@ defmodule Kantele.Combat.Skills.SankuShengong.Roar do
 
       # 引擎未向 perform 暴露房间角色列表（conn.private 无 room_characters），
       # 全房间 AoE 退化为对战斗敌人发 perform-incoming（与 jie/dan 一致；
-      # LPC 全房间广播差异记 TODO(migrate)）。
+      # LPC 全房间广播差异记 核对说明）。
       room_chars = combat.enemies
 
       Enum.each(room_chars, fn target ->

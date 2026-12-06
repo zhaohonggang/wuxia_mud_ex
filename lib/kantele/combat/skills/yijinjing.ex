@@ -105,7 +105,7 @@ defmodule Kantele.Combat.Skills.Yijinjing.Tong do
   内力 >= `skill*5`。耗内力 `skill*4`、**永久扣 max_neili `skill/4`**、
   eff_qi 回复 `skill*8`（上限 max_qi）、qi 重置为 eff_qi；战斗中 busy 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `can_perform/yijinjing/tong` 习得门控以 `Stats.perform_known?`
     表达；`max_neili` 永久扣减直接落在 vitals（持久化语义同 LPC add）。
   """

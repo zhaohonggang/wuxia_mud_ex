@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.HanbingZhenqi do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 华山心法/衡山心法/嵩山心法/紫霞神功/镇岳诀 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的性格/性别/`max_neili` 检查未实现（注：性别/性格本模型已建模，
     见 MEMORY；此处 LPC 源码里性格门被注释掉，性别门亦注释，仅保留 force/max_neili 门，
     已迁移）。

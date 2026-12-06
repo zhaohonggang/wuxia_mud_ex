@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
 
   绝招实现见 `lib/kantele/combat/skills/performs/riyue_lun/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的 max_neili>=1000 门槛本版以 force>=150 代理
     （引擎 `valid_learn/1` 只拿 stats，无 vitals）；
   - LPC 招式表与 `practice_skill` 未建模（`query_action` 返回空、

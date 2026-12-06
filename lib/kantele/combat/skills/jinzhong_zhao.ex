@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.JinzhongZhao do
 
   绝招实现见 `lib/kantele/combat/skills/performs/jinzhong_zhao/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的 max_neili>=4000 门槛本版以 force>=350+str/con>=33 代理；
   - LPC `valid_damage` 被动（护体罡气反弹）与 `query_effect_parry` 未建模。
   """

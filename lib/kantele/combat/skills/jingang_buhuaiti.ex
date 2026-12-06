@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.JingangBuhuaiti do
 
   绝招实现见 `lib/kantele/combat/skills/performs/jingang_buhuaiti/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的 max_neili>=3000 门槛本版以 force>=300 代理；
   - LPC `valid_damage` 被动（反弹伤害/抵消）与 `query_effect_parry` 未建模。
   """

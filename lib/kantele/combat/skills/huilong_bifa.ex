@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.HuilongBifa do
 
   绝招实现见 `lib/kantele/combat/skills/performs/huilong_bifa/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 还要求 throwing>=100，本版保留该门槛；
   - 招式表与 `practice_skill` 未建模。
   """

@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.XiuluoYinshagong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 五毒心法/蛤蟆功/瞬息千里 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制按 `meta.env[:gender]` 实装（>49 级拒绝）；
     引擎无 LPC `::valid_learn` 的父类附加检查（`can_learn` 系列），此层未迁移。
   - `suck`（取毒液练药）依赖 LPC 的毒虫生物（`is_worm`/`query("worm_poison")`）
@@ -102,7 +102,7 @@ defmodule Kantele.Combat.Skills.XiuluoYinshagong.Suck do
   `poison-supply` 条件；amount 不足成丸时只挤出少量，够格则炼成一棵
   虫毒药丸并历练毒技。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 毒虫宿主（`is_worm` + `worm_poison`）与 `clone/misc/chongdu` 物品
     未建模：毒虫需目标快照（`enemies`）携带 `worm_poison` 方触发；虫毒药丸
     不生成物品实例，仅文案表达；`improve_skill` 技能历练未建模。

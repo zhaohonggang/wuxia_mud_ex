@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.SanwuShou do
 
   绝招实现见 `lib/kantele/combat/skills/performs/sanwu_shou/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 已迁移：max_neili>=800 / force>=120 / whip>=100 / whip>=sanwu-shou；
   - LPC 首门「性格须为『心狠手辣』或『国士无双』」为 alignment 门，本仓未建模
     （无 alignment 字段/设定入口），**未迁移**；

@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.XixingDafa do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC `valid_force` 恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 已迁移：性格为「光明磊落」则拒 / con>=30 / force>=100 /
     「未获 `can_learn/xixing-dafa/ren` 且 max_neili>0 且 10<=等级<200」拒
     （散功诀窍门，走 `Skill.mark?/2` 读 `meta.marks`）；
@@ -222,7 +222,7 @@ defmodule Kantele.Combat.Skills.XixingDafa.Suck do
 
   defp check_no_fight(character) do
     # 引擎未向 perform 暴露房间 no_fight 标志（character 仅 room_id），恒通过；
-    # 房间层禁止攻击由 combat_event 兜底（LPC no_fight 差异记 TODO(migrate)）。
+    # 房间层禁止攻击由 combat_event 兜底（LPC no_fight 差异记 核对说明）。
     :ok
   end
 

@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.BeimingShengong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 逍遥心法/小无相/北冥神功 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `suck`（吸功）需空手、等级>=90、目标人类且战斗中、
     内功对抗成功扣目标 max_neili、增自身 max_neili，
     有冷却 temp "sucked"。

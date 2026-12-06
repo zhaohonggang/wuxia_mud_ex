@@ -139,7 +139,7 @@ defmodule Kantele.Combat.Skills.Force.Roar do
 
           new_vitals =
             if new_jing < 1 or new_eff_jing < 1 do
-              # 昏迷：jing/max_jing 归 1（Vitals 无 unconscious 字段，LPC 差异记 TODO(migrate)）
+              # 昏迷：jing/max_jing 归 1（Vitals 无 unconscious 字段，LPC 差异记 核对说明）
               %{t_vitals | jing: 1, max_jing: 1}
             else
               %{t_vitals | jing: new_jing, max_jing: new_eff_jing}

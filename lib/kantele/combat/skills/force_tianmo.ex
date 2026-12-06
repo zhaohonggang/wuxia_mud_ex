@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Force.Tianmo do
 
   LPC 为久效 temp（无 remove_effect/duration），本引擎按 Buff "tianmo" 记录
   （heal 等以此为判定），不设到期时长。
-  TODO(migrate): custom 效果不接受注入 rng，伤害随机用 :rand.uniform；
+  核对说明：custom 效果不接受注入 rng，伤害随机用 :rand.uniform；
   temp 键收敛为 atom 攻防当量 + 技能名（技能键暂未被消费端读取）。
   """
 

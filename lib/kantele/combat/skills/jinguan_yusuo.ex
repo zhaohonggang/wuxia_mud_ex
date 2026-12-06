@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.JinguanYusuo do
 
   绝招实现见 `lib/kantele/combat/skills/performs/jinguan_yusuo/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 已迁移：taoism>=150 / force>=150 / parry>=150 / max_neili>=1800 /
     force>=jinguan-yusuo / parry>=jinguan-yusuo；
   - LPC `practice_skill` 已迁移：qi 80 / neili 90。其**额外一道**「自身等级<200 则拒

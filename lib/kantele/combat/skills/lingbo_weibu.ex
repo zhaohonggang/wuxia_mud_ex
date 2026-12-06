@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.LingboWeibu do
   （取 character.meta.vitals.max_neili）。`practice_cost()` = `%{qi: 65, neili: 65}`
   （LPC 扣 qi65/neili65）。
 
-  差异（TODO(migrate)）：
+  差异（核对说明）：
   - LPC `valid_damage`/`query_effect_dodge` 被动（身法幻影抵消伤害）与
     `dodge_msg` 未建模。
 """

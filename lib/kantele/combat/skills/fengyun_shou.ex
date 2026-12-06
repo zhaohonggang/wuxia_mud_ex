@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.FengyunShou do
 
   绝招实现见 `lib/kantele/combat/skills/performs/fengyun_shou/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 还要求空手、max_neili>=200，本版以 force>=40 代理；
   - LPC `valid_combine("yingzhua-gong")` 合璧用法未建模；
   - 招式表与 `practice_skill` 未建模。

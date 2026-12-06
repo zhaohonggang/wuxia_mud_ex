@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Yujiashu do
   内功载体：`valid_enable("force")` 或 `valid_enable("dodge")`；仅可学不可练。
   `valid_force` 接受 混元一气/少林心法 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的性别（必须男性）限制按 `meta.env[:gender]` 实装。
   - 源文件带 `dodge_msg` 躲闪文案，`valid_enable` 允许 `"dodge"` 用法，此处仅实现 force 用法。
   """

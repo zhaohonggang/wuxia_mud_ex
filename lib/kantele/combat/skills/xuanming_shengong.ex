@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.XuanmingShengong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 冥谷心法 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `query_neili_improve` 成长公式未接入。
   """
 

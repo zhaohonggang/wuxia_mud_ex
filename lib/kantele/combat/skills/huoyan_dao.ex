@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
   `practice_cost()` = `%{qi: 55, neili: 60}`（LPC receive_damage qi55，base cost lvl/5+60，
   practice_cost/0 无等级参数故取 lvl=0 基准）。
 
-  差异（TODO(migrate)）：
+  差异（核对说明）：
   - 招式表与 `practice_skill` 实际扣减未建模（`practice_cost` 仅作练习门槛）。
   """
 

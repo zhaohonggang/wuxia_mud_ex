@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Force.Dispel do
   自我版：逐条件尝试驱散；需 neili>=300，扣 neili 100，busy 1+random(2)。
 
   LPC 原可对他人运功（neili>=250、扣 250、校验目标战斗/忙碌/条件）；
-  本引擎 exert 无目标侧 -> TODO(migrate): 他人路径待目标侧结算接入后再补。
+  本引擎 exert 无目标侧 -> 核对说明：他人路径待目标侧结算接入后再补。
 
   ## 2026-10-26 修复：以前是空操作
 

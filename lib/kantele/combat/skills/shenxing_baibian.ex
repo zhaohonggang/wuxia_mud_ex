@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.ShenxingBaibian do
 
   绝招实现见 `lib/kantele/combat/skills/performs/shenxing_baibian/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 无门槛（return 1），本版同样放行；
   - LPC `practice_skill` 已迁移：qi<50 / neili<30 时拒（由 practice 流程的体力检查把关），
     扣 qi 40；LPC 内力侧写作 `me->add("neill", -14)`（**拼写错误 `neill`**，该键不存在，

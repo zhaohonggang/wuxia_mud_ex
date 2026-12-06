@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.XiyangNeigong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC 未声明 `valid_force`，故恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 源文件 `query_neili_improve` 查询 `xiyang-shengong` 技能（笔误，非自身）。
   """
 

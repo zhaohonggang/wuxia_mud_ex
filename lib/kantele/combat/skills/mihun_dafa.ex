@@ -2,8 +2,7 @@ defmodule Kantele.Combat.Skills.MihunDafa do
   @moduledoc """
   武学实装「mihun-dafa」（源 mihun-dafa.c，由 translate_skill.exs 生成）
 
-  已自动化：静态招式 0 式、valid_enable、practice_cost。
-  TODO(migrate): 人工迁移中...：
+  核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
   - 源码钩子/条件：（无）

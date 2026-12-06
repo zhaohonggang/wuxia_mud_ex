@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.FurongJinzhen do
   暗器载体：`valid_enable("throwing")`；
   `valid_force` 接受 基本暗器/芙蓉金针 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `xian`（金针现影）需暗器、芙蓉金针>=80、force>=120、neili>=150、目标存活且战斗中。
     内力对抗，成功造成 ap/5+random 伤害。
   """

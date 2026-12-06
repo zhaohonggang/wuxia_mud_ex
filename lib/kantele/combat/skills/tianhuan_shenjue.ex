@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.TianhuanShenjue do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 无嗔心法/玄天无极功/日月心法 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制按 `meta.env[:gender]` 实装（>99 级拒绝，
     日月神教内功故阈值放宽）；
     引擎无 LPC `::valid_learn` 的父类附加检查（`can_learn` 系列），此层未迁移。

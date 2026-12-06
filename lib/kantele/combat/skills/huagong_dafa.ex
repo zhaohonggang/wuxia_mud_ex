@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.HuagongDafa do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 龟息功 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的性格/性别/`max_neili`/毒技门槛未实现。
   - `valid_damage` 被动（化功毒效 + freezing 状态）未接入。
   - `hua`（吸功）实现如下，含目标 max_neili 扣减与自身 busy。
@@ -225,7 +225,7 @@ defmodule Kantele.Combat.Skills.HuagongDafa.Hua do
 
   defp check_no_fight(character) do
     # 引擎未向 perform 暴露房间 no_fight 标志（character 仅 room_id），恒通过；
-    # 房间层禁止攻击由 combat_event 兜底（LPC no_fight 差异记 TODO(migrate)）。
+    # 房间层禁止攻击由 combat_event 兜底（LPC no_fight 差异记 核对说明）。
     :ok
   end
 

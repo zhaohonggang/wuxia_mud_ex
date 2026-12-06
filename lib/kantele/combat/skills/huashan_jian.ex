@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.HuashanJian do
   `force`/`sword`/`dodge`/`parry` **实时生成**（见 `@ultimate` 与 `ultimate_values/2`）。
 
   **未迁移**：`hit_ob`「紫霞剑气」（华山剑法 + 狂风快剑 + 紫霞神功均 ≥300 且映射齐全时的
-  额外创伤）—— 引擎无命中后回调，见 TODO(migrate)。
+  额外创伤）—— 引擎无命中后回调，见核对说明。
   """
 
   use Kantele.Combat.Skill

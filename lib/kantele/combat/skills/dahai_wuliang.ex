@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.DahaiWuliang do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 无量心法/灵鹫心法/八荒六合唯我独尊功/五斗米神功 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制按 `meta.env[:gender]` 实装（>49 级拒绝）；
     引擎无 LPC `::valid_learn` 的父类附加检查（`can_learn` 系列），此层未迁移。
   - `query_neili_improve` 成长公式未接入。

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Force.Heal do
   上限 max_qi。LPC 原为 async busy 循环，本引擎做单次版。
 
   eff_qi/max_qi 在本引擎折合 `vitals.max_qi`/`vitals.base_qi`（见 Vitals.wound）
-  TODO(migrate): LPC healing 循环 → 单次回复；`special_skill/divine`、
+  核对说明：LPC healing 循环 → 单次回复；`special_skill/divine`、
   `breakup` 折合 `attributes["special_skills"]`。
   """
 

@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.MiaojiaJian do
 
   绝招实现见 `lib/kantele/combat/skills/performs/miaojia_jian/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 已迁移：已学 `daojian-guizhen` 则拒（刀剑合一互斥）/ max_neili>=1300 /
     force>=150 / sword>=120 / sword>=miaojia-jian；
   - LPC `practice_skill` 已迁移：qi 53 / neili 84，且同样带「已学 `daojian-guizhen` 则拒」与

@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.DuanyunFu do
 
   绝招实现见 `lib/kantele/combat/skills/performs/duanyun_fu/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn`（force>=20 / max_neili>=150）已按 LPC 迁移。
   - LPC `practice_skill` 的「须持斧（`skill_type=="axe"`）」检查由 practice 流程把关，未写入
     `valid_learn`；扣 `qi` 80、`receive_damage("neili", -12)`（**负伤害 = 回 12 点内力**，

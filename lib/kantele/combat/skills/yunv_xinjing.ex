@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.YunvXinjing do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 素心诀/玄门内功/先天功/全真心法 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制与 `max_neili>=2000` 检查
     （`valid_learn/1` 仅有 stats，无 vitals）未实现。
   - `hit_ob` 被动（剑/鞭额外伤害）未接入。

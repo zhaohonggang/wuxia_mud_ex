@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.LengyueShengong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC `valid_force` 恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性 & 等级 > 49」门**原样保真（含 bug）**：LPC 把等级查询误写为
     `lenyue-shengong`（少一个 `g`），该技能不存在、恒返回 0，故门永不触发。此处照抄同一
     错误 id，行为与 LPC 完全一致；若日后修正拼写，需同步放开此门。

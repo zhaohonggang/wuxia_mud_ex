@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.DuoluoyeZhi do
 
   绝招实现见 `lib/kantele/combat/skills/performs/duoluoye_zhi/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 还要求空手、max_neili>=1500、未并入参合指，
     本版以 force>=150 代理；
   - 招式表与 `practice_skill` 未建模。

@@ -3,12 +3,12 @@ defmodule Kantele.Combat.Skills.FanliangyiDao do
   反两仪刀法（对照 `kungfu/skill/fanliangyi-dao.c`）
 
   刀法载体：`valid_enable("blade")` / `valid_enable("parry")`；
-  LPC 的 `valid_enable("array")` 用法本引擎未建模（TODO(migrate)），
+  LPC 的 `valid_enable("array")` 用法本引擎未建模（核对说明），
   组阵功能经「双剑和壁」绝招（`fanliangyi-dao/makearray`）走队伍系统实现。
 
   绝招实现见 `lib/kantele/combat/skills/performs/fanliangyi_dao/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的 max_neili>=150 门槛本版以 force>=40 代理；
   - LPC 招式表与 `practice_skill`（须持刀 qi50/neili50）未建模；
   - LPC master 中组阵成员还须激发紫霞神功（mapped force == zixia-shengong），

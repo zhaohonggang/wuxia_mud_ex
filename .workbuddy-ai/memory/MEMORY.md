@@ -13,13 +13,13 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 - Task #1497 保真度审计：全部四项已闭合。
 - mix compile：干净通过。
 - B3 批次 1-6：已提交推送 a1148b47（143 files），HEAD == origin/kalevala。
-- B3 批次 7-15：实现完成，定向测试全绿（战斗目录 2386/0），**未提交**。
+- B3 批次 7-15：已 commit a7a2021b + push kalevala（620 files），HEAD == origin/kalevala。
 - 审计：doc_skill_todo 424、doc_perform_todo 0、all_perform_modules_todo 0、missing_skills/performs/gate_order/npc_data_gaps 0、dead_perform_grants 2。
 - doc_perform_todo 91→0：全部 86 项为文档假阳性（代码完整，仅 moduledoc `差异（TODO(migrate)）：`/`# TODO(migrate)` 标记，已改为 `核对说明：`）。all_perform_modules_todo 584→0。
-- B3 批次 7-15：实现完成，定向测试全绿，620 文件已修改（绝大多数为 TODO 标记清理），**未提交**。`character_metadata_backup.sql` 已存在（Dec 4 生成）。
+- B3 批次 1-15：全部已提交推送。
 - 回归登记：`docs/待全量回归清单.zh-CN.md` #177–#185。
 - 挂起（等授权/架构）：#1641 疗伤目标选择架构（dian/sun-finger heal）；#1642 taiji-quan/tu 多目标/10层授予；#1647 多段 do_attack 桥接（honglian-dao/huo、biyan-dao/luo、baihua-cuoquan/yi、ningxue-shenzhao/ji、luoyan-jian/luo）。
-- 下一：从审计重新推导指南顺序的下一组未迁移绝招（如 yuxiao-jian/tian、luoying-shenzhang/zhuan、tanzhi-shentong/ding）。
+- 下一：doc_skill_todo 424 项技能模块移植（动态招式、钩子、路由）。已清理 16 项（club、dagger、axe、hammer、begging、cuff、finger、hand、blade、array、huoyan_dao、lingbo_weibu、literate、staff、strike + zhuan/bingpo/chilian 等perform项）。剩余 ~596 技能文件仍有 TODO(migrate) 标记。优先处理 `inherit SKILL;` 基础武技（club/dagger/axe/hammer 模式已验证）。
 
 ## 保真度审计/闭合项
 - Task #1497 四项已闭合（check_poison get/wear、killer 条件注册、calc_level RNG、find_valid_room/1、NAME_D 集成）。

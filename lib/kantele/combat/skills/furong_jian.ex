@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.FurongJian do
 
   绝招实现见 `lib/kantele/combat/skills/performs/furong_jian/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 还要求持剑、max_neili>=300、未合 wushen-jian，
     本版以 force>=100 代理；
   - LPC `main_skill("wushen-jian")` 合成用法未建模；

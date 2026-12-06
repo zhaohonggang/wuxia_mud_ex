@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Force.Inspire do
   LPC 原为 async busy 循环，本引擎做单次版。
 
   eff_jing/max_jing 在本引擎折合 `vitals.max_jing`/`vitals.base_jing`（见 Vitals.wound）
-  TODO(migrate): LPC inspiring 循环 → 单次回复；`breakup` 折合
+  核对说明：LPC inspiring 循环 → 单次回复；`breakup` 折合
   `attributes["special_skills"]`。
   """
 

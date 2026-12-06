@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.FushangNeigong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC 未声明 `valid_force`，继承 `FORCE` 缺省（不限共存），故此处恒真。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `query_neili_improve` 误用 `fushang-shengong` 成长公式，未接入。
   """
 

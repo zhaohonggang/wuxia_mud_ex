@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.QiulinShiye do
 
   绝招实现见 `lib/kantele/combat/skills/performs/qiulin_shiye/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 为 `return 1`（无门槛），本版同样放行；
   - LPC `practice_skill` 已迁移：qi<40 时拒（由 practice 流程的体力检查把关），扣 qi 30、不耗 neili；
   - 招式表未建模。

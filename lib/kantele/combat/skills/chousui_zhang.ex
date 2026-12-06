@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.ChousuiZhang do
   第 6 式「极意」（lvl 200）的力/攻/闪/架/伤由 `query_action/3` 按出招者的
   `force`/`strike`/`dodge`/`parry` **实时生成**（见 `@ultimate` 与 `ultimate_values/2`）。
 
-  **未迁移**：`valid_combine`（三阴蜈蚣爪）—— 引擎无组合技回调，见 TODO(migrate)。
+  **未迁移**：`valid_combine`（三阴蜈蚣爪）—— 引擎无组合技回调，见核对说明。
   """
 
   use Kantele.Combat.Skill

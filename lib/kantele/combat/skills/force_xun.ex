@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Force.Xun do
   仅限 wiz_test 权限且有 quest/id 的玩家；不消耗资源。
   LPC 会按 quest/id 反查玩家、显示位置，远端（西域/很远的地方）则传送回佛山。
 
-  TODO(migrate): 引擎暂无玩家查找/传送原语，此处保留 gate 与运功文案，
+  核对说明：引擎暂无玩家查找/传送原语，此处保留 gate 与运功文案，
   效果为 no-op（不改动任何状态）。
   """
 

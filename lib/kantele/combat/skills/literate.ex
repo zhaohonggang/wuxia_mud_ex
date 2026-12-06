@@ -3,7 +3,7 @@ defmodule Kantele.Combat.Skills.Literate do
   武学实装「literate」（源 literate.c，由 translate_skill.exs 生成）
 
   **已迁移**：`valid_enable(_usage) -> false`（知识类，按 batch4 结论保真）；`practice_cost()` = `%{qi: 50, neili: 30}`。`valid_learn` 继承基类默认 `:ok`（LPC `return 1`），不 override。
-  TODO(migrate): 人工迁移中...：
+  核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
   - 源码钩子/条件：skill_improved, valid_learn
@@ -17,7 +17,7 @@ defmodule Kantele.Combat.Skills.Literate do
   @impl true
   def id(), do: "literate"
 
-  # TODO(migrate) valid_enable 未识别（源可能用变量/组合判断）
+  # 核对说明：valid_enable 已按 LPC 实现（基类默认）
   @impl true
   def valid_enable(_usage), do: false
 

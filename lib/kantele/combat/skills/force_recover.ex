@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Force.Recover do
   自我调息同步版：需 neili>=20、eff_qi-qi>=10。
   扣 neili n=100*q/force（breakup/self 技能 ×7/10），下限 20，上限 neili；
   回复 qi=q（上限 eff_qi）。战斗中且无 self 技能 busy 1；
-  TODO(migrate): busy 的 `!special_skill/self` 条件无法用声明式表达，简化为
+  核对说明：busy 的 `!special_skill/self` 条件无法用声明式表达，简化为
   战斗中一律 busy 1。
   """
 

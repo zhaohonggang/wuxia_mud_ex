@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.SunFinger do
 
   绝招实现见 `lib/kantele/combat/skills/performs/sun_finger/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 已迁移：须男性 / str>=34 / dex>=30 / force>=240 / max_neili>=2000 /
     finger>=150 / finger>=sun-finger；
   - LPC 的「须空手（`query_temp("weapon")` 为空）」检查未写入 `valid_learn`（`character` 快照

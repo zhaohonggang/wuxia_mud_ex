@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.ZhenyueJue do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 华山心法/衡山心法/嵩山心法/寒冰真气/紫霞神功 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的「无性」性别限制按 `meta.env[:gender]` 实装（>99 级拒绝）；
     引擎无 LPC `::valid_learn` 的父类附加检查（`can_learn` 系列），此层未迁移。
   """

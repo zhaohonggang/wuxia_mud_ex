@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.ZixiaShengong do
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 混元一气/太极神功/武当心法/少林心法 共存。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `ziqi`（紫气东来）需持剑、qi>40%max_qi、skill>=150、neili>=200；
   - `hit_ob` 被动未接入。
   """

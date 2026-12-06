@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.FireiceStrike do
 
   绝招实现见 `lib/kantele/combat/skills/performs/fireice_strike/`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 还要求空手、max_neili>=450，本版以 force>=100 代理；
   - LPC `main_skill("meinv-quan")` / `valid_combine` 合璧用法未建模；
   - 招式表与 `practice_skill` 未建模。

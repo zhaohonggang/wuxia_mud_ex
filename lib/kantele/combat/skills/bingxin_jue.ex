@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.BingxinJue do
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC `valid_force` 恒真（未声明）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `valid_learn` 的性别判定误用 `query("bingxin-jue",1)`（永不触发），未实装。
   - `freeze`（寒气）实现如下，需 skill>=150、neili>=1000、目标存活、在战斗中。
   """
