@@ -24,6 +24,19 @@ defmodule Kantele.Combat.Skills.JinyanGong do
   @impl true
   def practice_cost(), do: %{qi: 58, neili: 55}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太差了，不能练金雁功。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力太差了，不能练金雁功。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 jinyan-gong.c）
   @impl true
   def valid_learn(stats, character) do

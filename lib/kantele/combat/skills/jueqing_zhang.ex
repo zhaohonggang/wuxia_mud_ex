@@ -116,6 +116,22 @@ defmodule Kantele.Combat.Skills.JueqingZhang do
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 60}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练绝情掌必须空手。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练绝情掌。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 jueqing-zhang.c）
   @impl true
   def valid_learn(stats, character) do

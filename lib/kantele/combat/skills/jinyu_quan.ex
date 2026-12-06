@@ -105,6 +105,22 @@ defmodule Kantele.Combat.Skills.JinyuQuan do
   @impl true
   def practice_cost(), do: %{qi: 35, neili: 21}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练金玉拳必须空手。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 30 ->
+        {:error, "你的内力不够练金玉拳。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 jinyu-quan.c）
   @impl true
   def valid_learn(stats, character) do
