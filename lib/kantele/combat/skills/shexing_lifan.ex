@@ -72,6 +72,19 @@ defmodule Kantele.Combat.Skills.ShexingLifan do
   def practice_cost(), do: %{qi: 80, neili: 120}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 150 ->
+        {:error, "你的体力太差了，不能练习蛇行狸翻。\n"}
+
+      character.meta.vitals.neili < 200 ->
+        {:error, "你的内力太差了，不能练习蛇行狸翻。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

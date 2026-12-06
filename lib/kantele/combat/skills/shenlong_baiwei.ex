@@ -36,6 +36,19 @@ defmodule Kantele.Combat.Skills.ShenlongBaiwei do
   @impl true
   def practice_cost(), do: %{qi: 100, neili: 40}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 120 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练降龙十八掌。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 shenlong-baiwei.c）
   @impl true
   def valid_learn(stats, character) do

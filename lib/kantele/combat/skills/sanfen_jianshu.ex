@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.SanfenJianshu do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N面露微笑，手中$w一抖，剑光暴长，洒向$n的$l",
@@ -135,6 +137,22 @@ defmodule Kantele.Combat.Skills.SanfenJianshu do
 
   @impl true
   def practice_cost(), do: %{qi: 0, neili: 62}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力目前没有办法练习三分剑术。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，无法练习三分剑术。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 sanfen-jianshu.c）
   @impl true

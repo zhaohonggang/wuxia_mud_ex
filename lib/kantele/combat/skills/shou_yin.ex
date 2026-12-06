@@ -119,6 +119,22 @@ defmodule Kantele.Combat.Skills.ShouYin do
   @impl true
   def practice_cost(), do: %{qi: 300, neili: 300}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练手印法必须空手。\n"}
+
+      character.meta.vitals.qi < 350 ->
+        {:error, "你的体力不够，练不了手印。\n"}
+
+      character.meta.vitals.neili < 500 ->
+        {:error, "你的内力不够，练不了手印。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 shou-yin.c）
   @impl true
   def valid_learn(stats, character) do

@@ -105,6 +105,19 @@ defmodule Kantele.Combat.Skills.SheduQiqiao do
   @impl true
   def practice_cost(), do: %{qi: 52, neili: 44}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 55 ->
+        {:error, "你的内力不够练蛇毒奇巧。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 shedu-qiqiao.c）
   @impl true
   def valid_learn(stats, character) do

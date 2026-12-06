@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.ShenmenJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N身形斜飞，手中$w轻轻点向$n的腕部",
@@ -95,6 +97,22 @@ defmodule Kantele.Combat.Skills.ShenmenJian do
 
   @impl true
   def practice_cost(), do: %{qi: 52, neili: 58}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 65 ->
+        {:error, "你的体力不够练神门十三剑。\n"}
+
+      character.meta.vitals.neili < 65 ->
+        {:error, "你的内力不足以练神门十三剑。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 shenmen-jian.c）
   @impl true

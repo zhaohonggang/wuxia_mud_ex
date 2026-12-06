@@ -23,6 +23,19 @@ defmodule Kantele.Combat.Skills.SixiangBufa do
   def practice_cost(), do: %{qi: 58, neili: 65}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太差了，不能练四象步法。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力太差了，不能练习四象步法。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

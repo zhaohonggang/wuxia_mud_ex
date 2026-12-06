@@ -116,6 +116,22 @@ defmodule Kantele.Combat.Skills.ShenzhangBada do
   @impl true
   def practice_cost(), do: %{qi: 90, neili: 70}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "你必须空手练习！\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练神掌八打。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 shenzhang-bada.c）
   @impl true
   def valid_learn(stats, character) do

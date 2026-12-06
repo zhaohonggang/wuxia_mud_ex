@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.SijiJianfa do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N使一式「春暖花开」，手中$w由左至右横扫向向$n的$l",
@@ -65,6 +67,22 @@ defmodule Kantele.Combat.Skills.SijiJianfa do
 
   @impl true
   def practice_cost(), do: %{qi: 125, neili: 125}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 150 ->
+        {:error, "你的体力不够练四季剑法。\n"}
+
+      character.meta.vitals.neili < 150 ->
+        {:error, "你的内力不够练四季剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 siji-jianfa.c）
   @impl true

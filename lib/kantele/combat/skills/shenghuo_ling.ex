@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.ShenghuoLing do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N踏上一步，忽地在地上一坐，已抱住了$n小腿。十指扣向$n小腿上的中都和",
@@ -85,6 +87,25 @@ defmodule Kantele.Combat.Skills.ShenghuoLing do
 
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 70}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      Stats.skill(character.meta.stats, "shenghuo-ling") < 180 ->
+        {:error, "你还没有掌握圣火令法中所有的奥妙，无法通过锻炼获得提升。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练圣火令法。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练圣火令法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 shenghuo-ling.c）
   @impl true
