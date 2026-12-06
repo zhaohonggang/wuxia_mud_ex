@@ -17,6 +17,8 @@ defmodule Kantele.Combat.Skills.BajiQuan do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "只见$N身形一矮，反手一招「八极翻手势」对直向$n的$l砸了过去",
@@ -87,6 +89,22 @@ defmodule Kantele.Combat.Skills.BajiQuan do
 
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 50}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练八极拳必须空手。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你现在手足酸软，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够了。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
