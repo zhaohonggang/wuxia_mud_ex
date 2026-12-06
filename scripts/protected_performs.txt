@@ -581,8 +581,11 @@ xiantian_gong/shield.ex
 xiaowuxiang/powerup.ex
 xiaowuxiang/shield.ex
 xiuluo_yinshagong/powerup.ex
+xiuluo_yinshagong/suck.ex
 xiuluo_zhi/jueming.ex
 xixing_dafa/powerup.ex
+xixing_dafa/sangong.ex
+xixing_dafa/suck.ex
 xiyang_jian/ci.ex
 xiyang_neigong/powerup.ex
 xuanmen_neigong/powerup.ex
@@ -613,6 +616,7 @@ xueshan_jian/hui.ex
 yijin_duangu/powerup.ex
 yijin_duangu/shield.ex
 yijinjing/powerup.ex
+yijinjing/tong.ex
 yingzhua_gong/chumo.ex
 yinsuo_jinling/dian.ex
 yinsuo_jinling/feng.ex
