@@ -291,6 +291,24 @@ defmodule Kantele.Combat.Skills.PixieJian do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "突然之间，白影急幌，$n向后滑出丈余，立时又回到了原地，躲过了$N这一招。\n",
+    "$n手臂回转，在$N手肘下一推，顺势闪到一旁。\n",
+    "$n右手伸出，在$N手腕上迅速无比的一按，顺势跳到一旁。\n",
+    "$n身形飘忽，有如鬼魅，转了几转，移步到$N的身后，躲过了$N这一招。\n",
+    "$N只觉眼前一花，似乎见到$n身形一幌，但随即又见$n回到原地，却似从未离开。\n",
+    "$N眼睛一花，$n已没了踪影。突然$n从身后拍了一下$N的头，轻轻跃开。\n",
+    "$n嫣然一笑，诡异之极，$N竟不知如何是好，停住了攻击。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

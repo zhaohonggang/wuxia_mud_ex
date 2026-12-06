@@ -69,6 +69,23 @@ defmodule Kantele.Combat.Skills.JinyanGong do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n足尖在地面一点，身形拔地而起，躲开了这一招。\n",
+    "却不料$n身形一转，突然转到了$N的身后。\n",
+    "$n随着$N攻来的招式飘了起来，就如一片微风中的柳絮一般。\n",
+    "$n身形左一晃、右一闪，不知怎么的，从攻击的间隙中钻了出来。\n",
+    "$n足不点地地围绕$N连绕三个大圈，把$N这一招避了开去。\n",
+    "$n连旋数个大圈，跟着又是一个大圈，身形高高地拔了起来。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

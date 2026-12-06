@@ -45,6 +45,24 @@ defmodule Kantele.Combat.Skills.RouyunSteps do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n使一式『云中鹤影』，身形纵离地面数尺，躲过了$N这一招。\n",
+    "$n身形飘飘，使出一式『云彩飘忽』，避过了$N的攻击。\n",
+    "$n使出一式『云雾缭绕』，$N眼前已没了$n的踪影。\n",
+    "$n施展出一式『云雨不定』，身影急幌，在千钧一发间躲过了$N的攻势。\n",
+    "$n衣袂飘飘，一式『云蒸霞蔚』，轻灵地避了开去。\n",
+    "$n立即使出一式『云海浮沉』，沉肩滑步，微晃身影，避开了$N的攻击。\n",
+    "$n立刻使一式『云影万千』，身形忽进忽退，忽左忽右，$N的攻击已然无效。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

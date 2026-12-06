@@ -32,6 +32,24 @@ defmodule Kantele.Combat.Skills.TianshanFeidu do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n一式「龙腾势」，身行一转，猛的跳向一旁,躲过了$N的功势。\n",
+    "$n一式「退马势」，双臂置于身后，不急不缓，昂首从$N眼前跨过。\n",
+    "$n一式「虎跃势」，不退反进，一下子绕到了$N的身后。\n",
+    "$n一式「摆荷势」，缓缓的向后一退，轻松让过了$N的凌厉攻势。\n",
+    "$n一式「插柳势」，左手一扬，身行一晃，便向右飘出丈远。\n",
+    "$n一式「落瀑势」，全身化为一道白影，忽的一个空翻，从左边飘到右边。\n",
+    "$n一式「揽月势」，宛若一条矫矢苍龙，倏的拔地而起，令$N不敢仰视。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

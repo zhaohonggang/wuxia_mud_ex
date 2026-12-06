@@ -15,7 +15,7 @@ defmodule Kantele.Combat.Skills.Dodge do
     "但是被$p机灵地躲开了。\n",
     "但是$n身子一侧，闪了开去。\n",
     "但是被$p及时避开。\n",
-    "但是$n已有准备，不慌不忙的躲开。\n"
+    "但是$n已有准备，不慌不忙的躲开。\n",
   ]
 
   @impl true
@@ -31,6 +31,9 @@ defmodule Kantele.Combat.Skills.Dodge do
   # LPC `query_dodge_msg()`： limb 不参与基础文案选择。
   @impl true
   def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

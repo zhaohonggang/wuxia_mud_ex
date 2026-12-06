@@ -32,6 +32,21 @@ defmodule Kantele.Combat.Skills.JinsheYoushenbu do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n身行如鬼魅般一晃，刹那间已远去数丈之外，$N顿时扑了个空。\n",
+    "$n的身行顿时变得如蛇一般柔软，随着$N的招式左右摆动，竟使得$N招招落空。\n",
+    "$n如一缕青烟般绕着$N飞快旋转，看得$N一阵头晕眼花，急忙收招跳开。\n",
+    "$n怪异的一笑，身行朦胧，$N的凌厉招式竟然透体而过，原来竟是一具幻影。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

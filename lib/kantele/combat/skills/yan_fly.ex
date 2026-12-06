@@ -32,6 +32,22 @@ defmodule Kantele.Combat.Skills.YanFly do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n一个「比翼双飞」，随着$N的攻势飘起，从容躲过这一招。\n",
+    "$n使出一招「巧燕穿云」，猛然纵起丈余，结果$N扑了个空。\n",
+    "$n身形一摇，幻出几个人影，一招「叶底飞燕」躲过了$N的攻势。\n",
+    "$n一招「飞鸟投林」纵身跃起，倏忽已落至$N身后。\n",
+    "$n左一摇，右一晃，一招「紫燕呢喃」已轻松闪过。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

@@ -37,6 +37,21 @@ defmodule Kantele.Combat.Skills.QiulinShiye do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "只见$n略一低头，形似弯腰拾叶，轻而易举的躲过$N这一招。\n",
+    "但是$n目光流转，双肩微动，脚步轻移已避开了$N的攻击。\n",
+    "然而$n微微移步向前，仿佛直走中宫却又飘忽不定，$N的攻势全部落空。\n但是$n身形如竹叶飞舞，随风绕着$N的出招飘动，好象要击中，却若无物。\n",
+    "可是$n身随意转，仿佛闲庭散步，人却已在数丈以外，闪过了这一招。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

@@ -156,6 +156,20 @@ defmodule Kantele.Combat.Skills.XuanfengTui do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n身形微微一晃，双足连环踢出，将$N硬生生迫退。\n",
+    "$n错步上前，单足忽的一抬，将$N的攻势全部挡回，只能自保。\n",
+    "$n双足轻轻点地，猛的拔地而起，躲开了$N的招式。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

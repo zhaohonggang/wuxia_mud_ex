@@ -24,7 +24,7 @@ defmodule Kantele.Combat.Skills.Tiyunzong do
     "$n身随意转，倏地往一旁挪开了三尺，避过了这一招。\n",
     "可是$n侧身一让，$N这一招扑了个空。\n",
     "却见$n足不点地，往旁窜开数尺，躲了开去。\n",
-    "$n身形微晃，有惊无险地避开了$N这一招。\n"
+    "$n身形微晃，有惊无险地避开了$N这一招。\n",
   ]
 
   @impl true
@@ -83,6 +83,9 @@ defmodule Kantele.Combat.Skills.Tiyunzong do
   # LPC `query_dodge_msg(string limb)`：固定七段随机， limb 不参与选择。
   @impl true
   def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

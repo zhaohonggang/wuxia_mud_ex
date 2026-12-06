@@ -32,6 +32,21 @@ defmodule Kantele.Combat.Skills.YanziChuanyun do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n一个「飞燕回翔」，跃起数尺，躲过了$N这一招。\n",
+    "$n身形向后一纵，使出一招「乳燕归巢」，避过了$N的攻击。\n",
+    "$n使出「燕子穿云」，恰好躲过了$N的攻势。\n",
+    "$n一招「灵燕九转」，姿态美妙地躲了开去。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

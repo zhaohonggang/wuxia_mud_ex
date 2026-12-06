@@ -32,6 +32,21 @@ defmodule Kantele.Combat.Skills.ZhuifengSteps do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n一个「随风而舞」，身形飘忽不定，躲过了$N这一招。\n",
+    "$n身形飘飘，使出一招「身随意转」，避过了$N的攻击。\n",
+    "$n使出「移步换形」，在千钧一发间躲过了$N的攻势。\n",
+    "$n衣袂飘飘，一招「事了拂衣去」，潇洒地避了开去。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

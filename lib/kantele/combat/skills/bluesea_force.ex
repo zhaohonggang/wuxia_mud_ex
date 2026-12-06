@@ -222,6 +222,21 @@ defmodule Kantele.Combat.Skills.BlueseaForce do
     div(div(lvl * lvl * 20 * 15, 100), 200)
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n暗运内力，$N的进攻就如击到气墙上，没有半点效果。\n",
+    "$n大喝一声，一股气流直冲而出，硬生生震退了$N。\n",
+    "$n身子一转，一股旋风将$N的招数全部化解。\n",
+    "$n哼然冷笑，微微移动，内力回旋使$N的进攻差之毫厘。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

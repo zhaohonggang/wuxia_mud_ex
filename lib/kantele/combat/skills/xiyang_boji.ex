@@ -32,6 +32,22 @@ defmodule Kantele.Combat.Skills.XiyangBoji do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n身子一扭，恰好躲过了$N这一招。\n",
+    "可是$n突然飞身后退，敏捷的躲过了$N这一招。\n",
+    "$n奋力横移，闪开了$N的追击。\n",
+    "$n身随$N转动，忽快忽慢，让$N无法捕捉到$n的踪影。\n",
+    "$n嗔目大喝，气势异样恢弘，$N手一软，招数全然落空。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

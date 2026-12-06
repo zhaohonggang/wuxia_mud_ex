@@ -128,6 +128,22 @@ defmodule Kantele.Combat.Skills.CaiyanGong do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n身子轻轻一摆，一招「乳燕归巢」，躲开了$N的攻击。\n",
+    "$n一招「蜻蜓点水」，身形微微一抖，向后跳开了数尺。\n",
+    "可是$n一招「平步青云」，双足点地，飘然而起，使$N攻势落空。\n",
+    "$n一招「雪燕南归」，身子向后横移开来，躲开了攻击。\n",
+    "$n使出一招「燕落长空」，整个身体一个盘旋，绕开了$N攻击。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)

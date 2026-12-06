@@ -202,6 +202,13 @@ defmodule Kantele.Combat.Skill do
   @callback query_dodge_msg(String.t()) :: String.t() | nil
 
   @doc """
+  需按防守方状态选文案的技能可用的扩展形态（LPC 在钩子里读 `this_player()`）。
+
+  引擎优先调用此形态；未导出时回落 `query_dodge_msg/1`。
+  """
+  @callback query_dodge_msg(String.t(), term()) :: String.t() | nil
+
+  @doc """
   招架成功时的技能专属文案（对应 LPC `query_parry_msg(weapon)`）
 
   入参为防守方是否持械；返回 `nil` 或空串时由引擎回落到通用
@@ -239,6 +246,7 @@ defmodule Kantele.Combat.Skill do
     query_effect_dodge: 1,
     query_neili_improve: 2,
     query_dodge_msg: 1,
+    query_dodge_msg: 2,
     query_parry_msg: 1,
     skill_improved: 1,
     perform_action_file: 1,

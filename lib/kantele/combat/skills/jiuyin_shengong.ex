@@ -287,6 +287,21 @@ defmodule Kantele.Combat.Skills.JiuyinShengong do
     div(div(lvl * lvl * 22 * 15, 100), 200)
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n动也不动，把$N震到一边。\n",
+    "$n身形微微一抖，将$N迫退。\n",
+    "$n手足忽的一晃，$N竟然无法进击，只能自保。\n",
+    "$n轻轻一格，将天下所有进攻招数全部封死。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

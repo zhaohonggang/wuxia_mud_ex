@@ -327,6 +327,21 @@ defmodule Kantele.Combat.Skills.TaixuanGong do
     div(div(lvl * lvl * 20 * 15, 100), 200)
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n体内太玄真气迸发，忽见$n左手拍出，劲风到处，把$N震到一边。\n",
+    "$n手臂回转，抓住$N手肘一推，将$N远远掷开。\n",
+    "$n默念太玄口诀，两腿轻蹬，激跃而出，竟已落在十数丈外。\n",
+    "$N只觉眼前一花，只见到$n身形一幌，自己的招数居然莫名其妙就落空了。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1), do: query_action(level, rng, nil)
 

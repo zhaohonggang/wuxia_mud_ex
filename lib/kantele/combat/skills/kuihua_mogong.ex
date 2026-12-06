@@ -289,6 +289,21 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
     div(div(lvl * lvl * 18 * 15, 100), 200)
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n微微一动，已然远去，使$N的进攻全然无用。\n",
+    "$n霎时间平移了数步，如鬼如魅，使$N全然无法掌握。\n",
+    "$n忽的一退，闪去天下任何追击。\n",
+    "$n足不离地，腰肢猛摆，居然将$N的进攻全部躲过。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

@@ -258,6 +258,21 @@ defmodule Kantele.Combat.Skills.NeverDefeated do
     div(div(lvl * lvl * 20 * 15, 100), 200)
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n移开数步，恰好躲过了$N的攻击。\n",
+    "$n忽然反击，直指$N的破绽，逼得$N只能回守。\n",
+    "$n轻身闪避，将$N的实招全部躲过。\n",
+    "$n脚下一个跄踉，似乎无意，却刚好躲过$N这一击。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

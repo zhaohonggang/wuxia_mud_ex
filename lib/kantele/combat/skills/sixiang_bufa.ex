@@ -52,6 +52,22 @@ defmodule Kantele.Combat.Skills.SixiangBufa do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "只见$n一招「少阴步」，身体向上笔直地纵起丈余，躲过了$N这一招。\n",
+    "$n一个「乾兑步」，向后纵出数丈之远，避开了$N的凌厉攻势。\n",
+    "$n使出「离震步」，向一旁飘然纵出，轻轻着地。\n但是$n身形飘忽，使出「少阳步」，轻轻一纵，早已避开。\n",
+    "$n身随意转「太阴步」，倏地往一旁挪开了三尺，避过了这一招。\n",
+    "可是$n侧身一让，一个「巽坎步」，$N这一招扑了个空。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

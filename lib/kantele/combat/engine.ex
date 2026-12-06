@@ -374,7 +374,7 @@ defmodule Kantele.Combat.Engine do
   #   dodge: `dp += dp / 100 * SKILL_D(dodge_skill)->query_effect_dodge(...)`（combatd.c:561）
   #   parry: `pp += pp / 100 * SKILL_D(parry_skill)->query_effect_parry(...)`（combatd.c:636）
   # 无映射技能时恒为 0，因此旧的四参调用行为完全不变。
-  defp defense_power(victim, skill, delta, _rng, effect_bonus \\ 0) do
+  defp defense_power(victim, skill, delta, _rng, effect_bonus) do
     power =
       victim
       |> skill_power(skill, :defense)
@@ -447,9 +447,30 @@ defmodule Kantele.Combat.Engine do
   # `dodge` 技能（LPC `if (!dodge_skill) dodge_skill = "dodge"`），两者都
   # 不提供文案时才用引擎通用文案。
   defp dodge_msg(victim, limb) do
-    hook_text(Map.get(victim.mapped, "dodge"), :query_dodge_msg, [limb]) ||
-      hook_text("dodge", :query_dodge_msg, [limb]) ||
+    dodge_hook_text(Map.get(victim.mapped, "dodge"), victim, limb) ||
+      dodge_hook_text("dodge", victim, limb) ||
       Messages.dodge_msg()
+  end
+
+  # five-avoid 的 LPC 钩子用 `this_player()` 取等级再选招式文案，需要防守方上下文。
+  # 优先用 arity 2 形态；其余 67+ 个技能仍走 arity 1 的 limb-only 形态。
+  defp dodge_hook_text(nil, _victim, _limb), do: nil
+
+  defp dodge_hook_text(skill_id, victim, limb) when is_binary(skill_id) do
+    case Skills.get(skill_id) do
+      module when is_atom(module) ->
+        if function_exported?(module, :query_dodge_msg, 2) do
+          case module.query_dodge_msg(limb, victim) do
+            text when is_binary(text) and byte_size(text) > 0 -> text
+            _ -> nil
+          end
+        else
+          hook_text(module, :query_dodge_msg, [limb])
+        end
+
+      _ ->
+        nil
+    end
   end
 
   # 招架文案：映射特技优先，未给字符串时回落基础 `parry`（combatd.c:648-655）。

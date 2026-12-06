@@ -123,6 +123,24 @@ defmodule Kantele.Combat.Skills.LingboWeibu do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "可是$n侧身一让，$N这一招扑了个空。\n",
+    "却见$n足不点地，往旁窜开数尺，躲了开去。\n",
+    "$n身形微晃，有惊无险地避开了$N这一招。\n",
+    "$n跨出几步，落点怪异莫测，让$N这一招没有发挥任何作用。\n",
+    "$n自顾自的走出几步，浑然不理$N出招攻向何处。\n",
+    "$N这一招眼看就要击中，可是$n往旁边一让，去点之妙，实在是匪夷所思。\n",
+    "$n往前一迈，忽然后退，恰恰避开$N这一招，有惊无险。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

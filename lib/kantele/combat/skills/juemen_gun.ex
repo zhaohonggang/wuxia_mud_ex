@@ -106,6 +106,22 @@ defmodule Kantele.Combat.Skills.JuemenGun do
     end
   end
 
+  # LPC `string *dodge_msg` + `query_dodge_msg(string limb)`：
+  # 逐条保真（剥离 HIY/NOR 等纯色码，保留 $n/$N/$p 占位符）。
+  @dodge_msgs [
+    "$n右脚轻轻一点跃开躲过了$N的攻击。\n",
+    "$n向旁边扑出，顺势一滚，闪到一边。\n",
+    "$n斜里冲前一步，身法诡异，$N这一招落到空处。\n",
+    "$n忽然直身飞入半空，很久也不见人影，半响后竟闪到了$N的背后。\n",
+    "$n突然一个急转身，$N的这一招滑到了一边。\n",
+  ]
+
+  @impl true
+  def query_dodge_msg(_limb), do: Enum.random(@dodge_msgs)
+
+  @doc "LPC dodge_msg 表（供测试与审计）"
+  def dodge_msgs(), do: @dodge_msgs
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
