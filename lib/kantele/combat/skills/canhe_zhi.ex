@@ -88,6 +88,19 @@ defmodule Kantele.Combat.Skills.CanheZhi do
   @impl true
   def practice_cost(), do: %{qi: 100, neili: 0}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练参合指必须空手。\n"}
+
+      character.meta.vitals.qi < 130 ->
+        {:error, "你的体力太低了。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 canhe-zhi.c）
   @impl true
   def valid_learn(stats, character) do

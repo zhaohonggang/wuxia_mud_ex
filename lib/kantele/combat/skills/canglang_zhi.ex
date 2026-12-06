@@ -94,6 +94,22 @@ defmodule Kantele.Combat.Skills.CanglangZhi do
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 35}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练沧浪指法必须空手。\n"}
+
+      character.meta.vitals.qi < 30 ->
+        {:error, "你的体力太低了，无法练沧浪指法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够，无法练沧浪指法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 canglang-zhi.c）
   @impl true
   def valid_learn(stats, character) do

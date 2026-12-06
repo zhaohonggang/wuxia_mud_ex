@@ -108,6 +108,22 @@ defmodule Kantele.Combat.Skills.ChansiShou do
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 69}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练缠丝擒拿手必须空手。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练缠丝擒拿手。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 chansi-shou.c）
   @impl true
   def valid_learn(stats, character) do
