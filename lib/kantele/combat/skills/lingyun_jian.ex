@@ -83,6 +83,22 @@ defmodule Kantele.Combat.Skills.LingyunJian do
   def practice_cost(), do: %{qi: 50, neili: 50}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 65 ->
+        {:error, "你的体力不够练凌云剑法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不足，没有办法练习凌云剑法。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

@@ -94,6 +94,19 @@ defmodule Kantele.Combat.Skills.LingboWeibu do
   def practice_cost(), do: %{qi: 65, neili: 65}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太差了，难以练习凌波微步。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够了，无法练习凌波微步。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 
   @impl true

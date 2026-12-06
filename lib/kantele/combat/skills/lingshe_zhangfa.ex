@@ -13,6 +13,7 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skill
 
   @impl true
   def id(), do: "lingshe-zhangfa"
@@ -48,6 +49,22 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
   @doc "练招消耗：LPC practice_skill 扣 qi 60 / neili 69（须持杖，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 60, neili: 69}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练灵蛇杖法。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练灵蛇杖法。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
