@@ -24,7 +24,32 @@ defmodule Kantele.Combat.SkillsUltimateTest do
   alias Kantele.Character.Stats
   alias Kantele.Combat.Fighter
   alias Kantele.Combat.Skill
+  alias Kantele.Combat.Skills.BaihuaCuoquan
+  alias Kantele.Combat.Skills.CanheZhi
   alias Kantele.Combat.Skills.ChousuiZhang
+  alias Kantele.Combat.Skills.GuzhuoZhang
+  alias Kantele.Combat.Skills.KongmingQuan
+  alias Kantele.Combat.Skills.LiuyangZhang
+  alias Kantele.Combat.Skills.PiaoxueZhang
+  alias Kantele.Combat.Skills.PixieJian
+  alias Kantele.Combat.Skills.PoyangJian
+  alias Kantele.Combat.Skills.QianzhuWandushou
+  alias Kantele.Combat.Skills.QishangQuan
+  alias Kantele.Combat.Skills.SadStrike
+  alias Kantele.Combat.Skills.SanyinWugongzhao
+  alias Kantele.Combat.Skills.ShenghuoLing
+  alias Kantele.Combat.Skills.TieZhang
+  alias Kantele.Combat.Skills.WuduShenzhang
+  alias Kantele.Combat.Skills.WushenJian
+  alias Kantele.Combat.Skills.XianglongZhang
+  alias Kantele.Combat.Skills.XuanmingZhang
+  alias Kantele.Combat.Skills.XueDao
+  alias Kantele.Combat.Skills.XuedaoDafa
+  alias Kantele.Combat.Skills.YinsuoJinling
+  alias Kantele.Combat.Skills.YinyangRen
+  alias Kantele.Combat.Skills.YuenvJian
+  alias Kantele.Combat.Skills.YuxiaoJian
+  alias Kantele.Combat.Skills.ZhemeiShou
   alias Kantele.Combat.Skills.DuguJiujian
   alias Kantele.Combat.Skills.HuashanJian
   alias Kantele.Combat.Skills.TaijiQuan
@@ -154,6 +179,140 @@ defmodule Kantele.Combat.SkillsUltimateTest do
 
       assert action["skill_name"] == "极意"
       assert action["force"] == 999
+    end
+  end
+
+  describe "百花错拳（12 静态 + 第 13 式极意 lvl 200）" do
+    test "表长与极意门槛" do
+      assert length(BaihuaCuoquan.actions()) == 12
+      assert BaihuaCuoquan.ultimate()["lvl"] == 200
+      assert BaihuaCuoquan.ultimate()["skill_name"] == "极意"
+      assert BaihuaCuoquan.ultimate()["damage_type"] == "瘀伤"
+    end
+
+    test "level 200 及以下抽不到极意（LPC 是 level > lvl）" do
+      attacker = fighter(%{"force" => 100, "unarmed" => 100})
+
+      for level <- [0, 100, 199, 200] do
+        action = BaihuaCuoquan.query_action(level, hi(), attacker)
+        assert action["skill_name"] != "极意"
+      end
+    end
+
+    test "level 201+ 可抽到极意，五项数值按 LPC 公式（force/unarmed/dodge/parry）" do
+      attacker = fighter(%{"force" => 100, "unarmed" => 100, "dodge" => 100, "parry" => 100})
+      action = BaihuaCuoquan.query_action(300, hi(), attacker)
+
+      assert action["skill_name"] == "极意"
+      # random(n) == 14
+      assert action["force"] == div(100, 2) + 14
+      assert action["attack"] == div(100, 4) + 14
+      assert action["dodge"] == div(100, 6) + 14
+      assert action["parry"] == div(100, 6) + 14
+      assert action["damage"] == div(100, 4) + 14
+      assert action["damage_type"] == "瘀伤"
+    end
+
+    test "random(n) == 0 时抽到的是静态式" do
+      attacker = fighter(%{"force" => 100, "unarmed" => 100, "dodge" => 100, "parry" => 100})
+      action = BaihuaCuoquan.query_action(300, lo(), attacker)
+
+      refute action["skill_name"] == "极意"
+      assert action in BaihuaCuoquan.actions()
+    end
+
+    test "query_action/2（无角色）只用静态 12 式" do
+      for _ <- 1..20 do
+        action = BaihuaCuoquan.query_action(500, hi())
+        assert action in BaihuaCuoquan.actions()
+      end
+    end
+  end
+
+  describe "全量极意末式（24 个技能，LPC 末式动态数值）" do
+    # {模块, 静态招式数, 极意 lvl}
+    @ultimates [
+      {CanheZhi, 6, 200},
+      {GuzhuoZhang, 10, 250},
+      {KongmingQuan, 6, 200},
+      {LiuyangZhang, 10, 200},
+      {PiaoxueZhang, 6, 300},
+      {PixieJian, 12, 300},
+      {PoyangJian, 10, 250},
+      {QianzhuWandushou, 10, 300},
+      {QishangQuan, 8, 200},
+      {SadStrike, 17, 350},
+      {SanyinWugongzhao, 5, 200},
+      {ShenghuoLing, 6, 250},
+      {TieZhang, 9, 300},
+      {WuduShenzhang, 10, 200},
+      {WushenJian, 5, 200},
+      {XianglongZhang, 18, 300},
+      {XuanmingZhang, 10, 250},
+      {XueDao, 8, 200},
+      {XuedaoDafa, 8, 350},
+      {YinsuoJinling, 7, 300},
+      {YinyangRen, 10, 250},
+      {YuenvJian, 10, 350},
+      {YuxiaoJian, 12, 200},
+      {ZhemeiShou, 10, 250}
+    ]
+
+    test "表长与极意门槛与 LPC 一致" do
+      for {mod, nstatic, lvl} <- @ultimates do
+        assert length(mod.actions()) == nstatic, "#{inspect(mod)} 静态招式数"
+        assert mod.ultimate()["lvl"] == lvl, "#{inspect(mod)} 极意 lvl"
+        assert mod.ultimate()["skill_name"] == "极意"
+        assert is_binary(mod.ultimate()["damage_type"])
+        assert is_binary(mod.ultimate()["action"])
+      end
+    end
+
+    test "level <= lvl 抽不到极意，level > lvl 抽得到" do
+      attacker = fighter(%{"force" => 300, "unarmed" => 300, "strike" => 300,
+                           "sword" => 300, "blade" => 300, "whip" => 300,
+                           "finger" => 300, "claw" => 300, "cuff" => 300,
+                           "dodge" => 300, "parry" => 300})
+
+      for {mod, _nstatic, lvl} <- @ultimates do
+        for level <- [0, lvl] do
+          refute mod.query_action(level, hi(), attacker)["skill_name"] == "极意",
+                 "#{inspect(mod)} level=#{level} 不应抽到极意"
+        end
+
+        assert mod.query_action(lvl + 1, hi(), attacker)["skill_name"] == "极意",
+               "#{inspect(mod)} level=#{lvl + 1} 应抽到极意"
+      end
+    end
+
+    test "极意数值全部为正整数且含 force/damage（各类型必有项）" do
+      attacker = fighter(%{"force" => 200, "unarmed" => 200, "strike" => 200,
+                           "sword" => 200, "blade" => 200, "whip" => 200,
+                           "finger" => 200, "claw" => 200, "cuff" => 200,
+                           "dodge" => 200, "parry" => 200})
+
+      for {mod, _nstatic, lvl} <- @ultimates do
+        action = mod.query_action(lvl + 1, hi(), attacker)
+        assert is_integer(action["force"]) and action["force"] > 0, "#{inspect(mod)} force"
+        assert is_integer(action["damage"]) and action["damage"] > 0, "#{inspect(mod)} damage"
+        # 七伤拳无 attack、黯然销魂掌无 parry（LPC 源码未给出）
+        assert is_integer(action["dodge"]) and action["dodge"] > 0, "#{inspect(mod)} dodge"
+      end
+    end
+
+    test "七伤拳极意缺 attack/parry，黯然销魂缺 parry（照 LPC）" do
+      attacker = fighter(%{"force" => 200, "unarmed" => 200, "cuff" => 200,
+                           "dodge" => 200, "parry" => 200})
+
+      qishang = QishangQuan.query_action(201, hi(), attacker)
+      assert qishang["skill_name"] == "极意"
+      refute Map.has_key?(qishang, "attack")
+      refute Map.has_key?(qishang, "parry")
+
+      sad = SadStrike.query_action(351, hi(), attacker)
+      assert sad["skill_name"] == "极意"
+      assert Map.has_key?(sad, "attack")
+      refute Map.has_key?(sad, "parry")
     end
   end
 

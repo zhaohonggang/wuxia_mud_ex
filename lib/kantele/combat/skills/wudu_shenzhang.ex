@@ -4,8 +4,7 @@ defmodule Kantele.Combat.Skills.WuduShenzhang do
 
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
-  - 动态招式 1 式（值含 this_player/query_skill/random，
-    需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
+  - 动态招式 0 式（末式「极意」已按 LPC 公式实装，见 @ultimate + ultimate_values/2）
   - 源码钩子/条件：hit_ob, perform_action_file, practice_skill
   - perform/exert 路由骨架见 tmp/perf_out/wudu_shenzhang/
   """
@@ -15,6 +14,15 @@ defmodule Kantele.Combat.Skills.WuduShenzhang do
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
+
+  # 末式「极意」的静态部分；五项数值由 ultimate_values/2 出招时生成
+  # （LPC `wudu-shenzhang.c` 末式，原文本含 RED/NOR 色码，已按本仓惯例剥离）
+  @ultimate %{
+    "action" => "$N凝神静气，使出极招 五毒神掌之极意 ",
+    "lvl" => 200,
+    "skill_name" => "极意",
+    "damage_type" => "瘀伤"
+  }
 
   @actions [
     %{
@@ -185,6 +193,44 @@ defmodule Kantele.Combat.Skills.WuduShenzhang do
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
+  end
+
+  @doc "末式「极意」的静态部分（动态数值需角色上下文，见 `query_action/3`）"
+  def ultimate(), do: @ultimate
+
+  # LPC `query_action(object me, object weapon)` 末式按 me 的武学等级实时生成数值
+  @impl true
+  def query_action(level, rng, attacker) do
+    Skill.pick_action_with_ultimate(
+      @actions,
+      level,
+      attacker,
+      @ultimate,
+      &ultimate_values/2,
+      rng
+    )
+  end
+
+  # LPC：
+  #   force  = query_skill("force",1)/2  + random(query_skill("force",1))
+  #   attack = query_skill("strike",1)/4    + random(query_skill("strike",1)/2)
+  #   dodge  = query_skill("dodge",1)/6  + random(query_skill("force",1)/3)
+  #   parry  = query_skill("parry",1)/6  + random(query_skill("parry",1)/3)
+  #   damage = query_skill("force",1)/4  + random(query_skill("strike",1)/2)
+  defp ultimate_values(attacker, rng) do
+    force = Skill.skill_of(attacker, "force")
+    atk = Skill.skill_of(attacker, "strike")
+    dodge = Skill.skill_of(attacker, "dodge")
+    parry = Skill.skill_of(attacker, "parry")
+    r = &Skill.lpc_random(rng, &1)
+
+    %{
+      "force" => div(force, 2) + r.(force),
+      "attack" => div(atk, 4) + r.(div(atk, 2)),
+      "dodge" => div(dodge, 6) + r.(div(force, 3)),
+      "parry" => div(parry, 6) + r.(div(parry, 3)),
+      "damage" => div(force, 4) + r.(div(atk, 2))
+    }
   end
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"

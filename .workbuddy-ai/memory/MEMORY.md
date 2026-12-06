@@ -36,6 +36,7 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 - 阴面门派 apprentice 需 no_min_shen=true。
 - 乐器/技艺类技能（琴箫筝、厨艺）LPC `practice_skill` 有 `query("jing")` 绝对阈值门，`character.meta.vitals.jing` 可用 → 必须在 `practice_check/1` 建模；只有 `query_temp("handing")`+`valid_as_qin/xiao/zheng` 这类物件门因拿不到对象才省略（留注释）。批次 46 已回补 12 个模块。
 - `practice_cost() == nil` 会让 `learn_command` 直接返回「只能用学(learn)」，等价于禁练。凡 LPC `practice_skill` 有真实消耗的模块不得留 nil（已修 jingang_buhuaiti、jinzhong_zhao）。
+- 「极意」动态末式范式：`@ultimate` + `ultimate_values/2` + `query_action/3`（`Skill.pick_action_with_ultimate/6`），另需 `ultimate/0` 访问器供测试；`query_action/2` 保留纯静态表。末式是 `@actions` **之外**的独立 map（表长 = LPC entries − 1），文案含 `RED`/`NOR` 色码需剥离。少数技能 LPC 未给全五项（七伤拳无 attack/parry、黯然销魂掌 parry 被注释掉），**不得补全**。24 个模块已全部实装，测试见 `test/kantele/combat/skills_ultimate_test.exs`。
 - LPC && 拒绝 = OR 准入，映射 UCL any_min_skills，非 min_skills。
 - UCL 字符串换行字面量 \n；Loader 不反转义；新文案用 {nl}。
 - UCL key 不允许数字，如 min_skill_levels_2 → 用 _secondary 后缀。
