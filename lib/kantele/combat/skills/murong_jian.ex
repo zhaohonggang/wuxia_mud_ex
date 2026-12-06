@@ -12,6 +12,8 @@ defmodule Kantele.Combat.Skills.MurongJian do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N向前跨上一步，一招「横扫千军」，手中$w自左向右横斩$n的$l",
@@ -111,6 +113,22 @@ defmodule Kantele.Combat.Skills.MurongJian do
 
   @impl true
   def practice_cost(), do: %{qi: 38, neili: 33}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练慕容剑法。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练慕容剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 murong-jian.c）
   @impl true
