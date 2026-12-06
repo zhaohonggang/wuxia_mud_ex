@@ -13,7 +13,6 @@ defmodule Kantele.Combat.Skills.TangmenThrowing do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
   @impl true
   def id(), do: "tangmen-throwing"
 
@@ -52,6 +51,19 @@ defmodule Kantele.Combat.Skills.TangmenThrowing do
   @doc "练招消耗：LPC practice_skill 扣 qi 50 / neili 50"
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 50}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练唐门暗器。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

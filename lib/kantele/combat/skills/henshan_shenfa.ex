@@ -10,7 +10,6 @@ defmodule Kantele.Combat.Skills.HenshanShenfa do
   """
 
   use Kantele.Combat.Skill
-
   @actions []
 
   @impl true
@@ -21,6 +20,16 @@ defmodule Kantele.Combat.Skills.HenshanShenfa do
 
   @impl true
   def practice_cost(), do: %{qi: 35, neili: 0}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 45 ->
+        {:error, "你的体力太差了，不能练衡山身法。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

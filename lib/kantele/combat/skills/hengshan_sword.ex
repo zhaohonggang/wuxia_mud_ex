@@ -116,6 +116,19 @@ defmodule Kantele.Combat.Skills.HengshanSword do
   @impl true
   def practice_cost(), do: %{qi: 30, neili: 18}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 40 ->
+        {:error, "你的内力或气不够，没有办法练习衡山剑法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力或气不够，没有办法练习衡山剑法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 hengshan-sword.c）
   @impl true
   def valid_learn(stats, character) do

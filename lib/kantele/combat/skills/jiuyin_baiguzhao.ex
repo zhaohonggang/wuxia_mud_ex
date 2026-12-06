@@ -104,6 +104,22 @@ defmodule Kantele.Combat.Skills.JiuyinBaiguzhao do
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 250}
 
+  # LPC 另有三道门：房间 `no_fight`、房间 `sleep_room`、以及环境里必须存在
+  # 尸体或完好头盖骨（`CORPSE_OB` / `/clone/misc/head`）。practice_check/1 仅持
+  # character 快照，拿不到房间与同室物件，故只建模 qi/neili 两道。
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 500 ->
+        {:error, "你的内力不够练九阴白骨爪。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 jiuyin-baiguzhao.c）
   @impl true
   def valid_learn(stats, character) do

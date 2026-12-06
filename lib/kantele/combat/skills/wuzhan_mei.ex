@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.WuzhanMei do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N一招“五展梅”「冬梅初吐蕊」，手中$w犹如点点淡黄色的梅蕊刺向$n的$l",
@@ -91,6 +93,19 @@ defmodule Kantele.Combat.Skills.WuzhanMei do
 
   @impl true
   def practice_cost(), do: %{qi: 20, neili: 0}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练五展梅。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 wuzhan-mei.c）
   @impl true

@@ -10,7 +10,6 @@ defmodule Kantele.Combat.Skills.ChineseAnthem do
   """
 
   use Kantele.Combat.Skill
-
   @actions []
 
   @impl true
@@ -21,6 +20,19 @@ defmodule Kantele.Combat.Skills.ChineseAnthem do
 
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 0}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.jing < 80 ->
+        {:error, "你的精神不够好，没法练习了。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你现在实在是太累了。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

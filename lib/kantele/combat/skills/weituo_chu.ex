@@ -12,6 +12,8 @@ defmodule Kantele.Combat.Skills.WeituoChu do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N跃在半空，一招「仙鹤展翅入灵山」，手中$w已化成无数棍影，令$n眼花缭乱，不知所措，连连倒退",
@@ -111,6 +113,22 @@ defmodule Kantele.Combat.Skills.WeituoChu do
 
   @impl true
   def practice_cost(), do: %{qi: 0, neili: 20}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.jingli < 70 ->
+        {:error, "你的体力不够练韦陀杵。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练韦陀杵。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 weituo-chu.c）
   @impl true

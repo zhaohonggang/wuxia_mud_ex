@@ -14,7 +14,6 @@ defmodule Kantele.Combat.Skills.JingangBuhuaiti do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
   @impl true
   def id(), do: "jingang-buhuaiti"
 
@@ -48,9 +47,25 @@ defmodule Kantele.Combat.Skills.JingangBuhuaiti do
   @impl true
   def valid_enable(usage), do: usage == "parry"
 
-  @doc "只能学(learn)不能练（LPC practice_skill 未建模）"
+  # LPC `practice_skill`：receive_damage("qi", 50) / add("neili", -85)
   @impl true
-  def practice_cost(), do: nil
+  def practice_cost(), do: %{qi: 50, neili: 85}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Stats.skill(character.meta.stats, id()) < 100 ->
+        {:error, "你对这门护体神功的了解甚浅，还不足以自行锻炼。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练护体神功。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 jingang-buhuaiti.c）
   @impl true
