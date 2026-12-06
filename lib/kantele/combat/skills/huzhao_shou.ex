@@ -121,4 +121,17 @@ defmodule Kantele.Combat.Skills.HuzhaoShou do
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 100 ->
+        {:error, "你现在手足酸软，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够了。\n"}
+
+      true -> :ok
+    end
+  end
 end

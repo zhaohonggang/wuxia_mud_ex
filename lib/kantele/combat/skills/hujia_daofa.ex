@@ -16,6 +16,8 @@ defmodule Kantele.Combat.Skills.HujiaDaofa do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
 
   @actions [
     %{
@@ -191,4 +193,19 @@ defmodule Kantele.Combat.Skills.HujiaDaofa do
     }
   end
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够，练不了胡家刀法。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够，练不了胡家刀法。\n"}
+
+      true -> :ok
+    end
+  end
 end

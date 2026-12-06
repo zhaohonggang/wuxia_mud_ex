@@ -29,4 +29,14 @@ defmodule Kantele.Combat.Skills.HuashanShenfa do
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太差了，不能练华山身法。\n"}
+
+      true -> :ok
+    end
+  end
 end

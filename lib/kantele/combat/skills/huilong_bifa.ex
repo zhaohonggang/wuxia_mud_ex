@@ -49,4 +49,17 @@ defmodule Kantele.Combat.Skills.HuilongBifa do
   def perform_list() do
     %{"cang" => Kantele.Combat.Skills.Performs.HuilongBifa.Cang}
   end
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的气不够，没有办法练习回龙壁法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够，没有办法练习回龙壁法。\n"}
+
+      true -> :ok
+    end
+  end
 end

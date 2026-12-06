@@ -203,4 +203,19 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
     }
   end
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练火焰刀必须空手。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够，练不了火焰刀。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，练不了火焰刀。\n"}
+
+      true -> :ok
+    end
+  end
 end

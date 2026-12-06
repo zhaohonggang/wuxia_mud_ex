@@ -142,4 +142,20 @@ defmodule Kantele.Combat.Skills.HuashanSword do
     do: max_neili
 
   defp max_neili_of(_), do: nil
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你必须先找一把剑才能练习华山剑法。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低，没有办法练习华山剑法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够，没有办法练习华山剑法。\n"}
+
+      true -> :ok
+    end
+  end
 end
