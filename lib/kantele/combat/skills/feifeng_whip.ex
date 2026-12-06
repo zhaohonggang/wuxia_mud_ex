@@ -8,7 +8,9 @@ defmodule Kantele.Combat.Skills.FeifengWhip do
 
   核对说明：
   - LPC `valid_learn` 还要求女性且持鞭，本版仅以 force>=30 代理；
-  - 招式表与 `practice_skill` 未建模。
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须持鞭（weapon skill_type=="whip"）、
+    qi>=60、neili>=20；
+  - 招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -78,6 +80,26 @@ defmodule Kantele.Combat.Skills.FeifengWhip do
   @doc "只能学(learn)不能练"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC practice_skill(object me)（源 feifeng-whip.c）：
+  #   须持鞭（weapon skill_type=="whip"）；qi<60 或 neili<20 拒绝；
+  #   否则 receive_damage("qi", -12)（LPC 原样负伤害 = 回 12 点体力，由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "whip" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练飞凤鞭法。\n"}
+
+      character.meta.vitals.neili < 20 ->
+        {:error, "你的内力不够练飞凤鞭法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 feifeng-whip.c）
   @impl true

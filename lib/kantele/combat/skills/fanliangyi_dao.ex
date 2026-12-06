@@ -10,7 +10,8 @@ defmodule Kantele.Combat.Skills.FanliangyiDao do
 
   核对说明：
   - LPC `valid_learn` 的 max_neili>=150 门槛本版以 force>=40 代理；
-  - LPC 招式表与 `practice_skill`（须持刀 qi50/neili50）未建模；
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须持刀（weapon skill_type=="blade"）、
+    qi>=50、neili>=50；
   - LPC master 中组阵成员还须激发紫霞神功（mapped force == zixia-shengong），
     本版以 队长触发方本地校验 代偿（见 makearray 模块）。
   """
@@ -79,6 +80,26 @@ defmodule Kantele.Combat.Skills.FanliangyiDao do
   @doc "只能学(learn)不能练（LPC practice_skill 未建模）"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC practice_skill(object me)（源 fanliangyi-dao.c）：
+  #   须持刀（weapon skill_type=="blade"）；qi<50 或 neili<50 拒绝；
+  #   否则扣 qi40/neili41（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练反两仪刀法。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不足，无法练习反两仪刀法，\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 fanliangyi-dao.c）
   @impl true

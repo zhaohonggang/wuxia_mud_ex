@@ -7,10 +7,14 @@ defmodule Kantele.Combat.Skills.HanwangQingdao do
   绝招实现见 `lib/kantele/combat/skills/performs/hanwang_qingdao/`。
 
   学习门槛 `valid_learn/2`（max_neili>=100 / force>=30 / blade>=self）与练招消耗
-  `practice_cost`（qi 55 / neili 58）已按 LPC 迁移（2026-10-30）。须持刀检查由 practice 流程把关；招式表已从 LPC 迁移。
+  `practice_cost`（qi 55 / neili 58）已按 LPC 迁移（2026-10-30）。`practice_check/1` 已实现
+  LPC `practice_skill` 门控：须持刀（weapon skill_type=="blade"）、qi>=60、neili>=60；
+  招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
+
+  alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
 
@@ -129,6 +133,26 @@ defmodule Kantele.Combat.Skills.HanwangQingdao do
   @doc "练招消耗：LPC practice_skill 扣 qi 55 / neili 58（须持刀，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 58}
+
+  # LPC practice_skill(object me)（源 hanwang-qingdao.c）：
+  #   须持刀（weapon skill_type=="blade"）；qi<60 或 neili<60 拒绝；
+  #   否则扣 qi55/neili58（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练韩王青刀。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练韩王青刀。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

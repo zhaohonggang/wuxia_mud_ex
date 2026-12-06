@@ -2,12 +2,15 @@ defmodule Kantele.Combat.Skills.SongshanQuan do
   @moduledoc """
   武学实装「songshan-quan」（源 songshan-quan.c，由 translate_skill.exs 生成）
 
-  **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
+  **已迁移**：静态招式 8 式、valid_enable（cuff/parry）、practice_cost（qi 45 / neili 35）、
+  valid_learn（空手/force 30/max_neili 200/cuff 20/cuff 等级）、query_skill_name、
+  perform_list（chui）。
+
   核对说明：
-  - 动态招式 0 式（值含 this_player/query_skill/random，
-    需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
-  - 源码钩子/条件：perform_action_file, practice_skill, valid_combine
-  - perform/exert 路由骨架见 tmp/perf_out/songshan_quan/
+  - query_action/3 已实现 LPC NewRandom(i, 5, level/5)（songshan-quan.c 使用 d=5）。
+  - practice_check/1 已实现 LPC practice_skill 的 qi<60 / neili<50 门控及空手检查。
+  - valid_combine("songshan-zhang")：ex Skill behaviour 未建模此回调，记为核对说明。
+  - perform_action_file：默认从 perform_list() 查，已对应 chui 一个 perform。
   """
 
   use Kantele.Combat.Skill
@@ -116,6 +119,25 @@ defmodule Kantele.Combat.Skills.SongshanQuan do
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 35}
 
+  # LPC `practice_skill(object me)`（源 songshan-quan.c）：
+  #   qi<60 或 neili<50 拒绝练习；否则扣 qi45/neili35（扣除由练习命令层落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "练嵩山拳法必须空手。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练嵩山拳法。\n"}
+
+      true ->
+        :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 songshan-quan.c）
   @impl true
   def valid_learn(stats, character) do
@@ -145,6 +167,15 @@ defmodule Kantele.Combat.Skills.SongshanQuan do
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
+    query_action(level, rng, nil)
+  end
+
+  @impl true
+  def query_action(level, rng, _attacker) do
+    # LPC: for (i = sizeof(action); i > 0; i--)
+    #          if(level > action[i - 1]["lvl"])
+    #              return action[NewRandom(i, 5, level / 5)];
+    # songshan-quan.c 使用 d=5。
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end
 

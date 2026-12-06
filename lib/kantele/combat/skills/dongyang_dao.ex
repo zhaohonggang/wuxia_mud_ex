@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.DongyangDao do
 
   学习门槛 `valid_learn/2`（max_neili>=100 / force>=30 / blade>=dongyang-dao）与
   练招消耗 `practice_cost`（LPC 扣 qi 60 / neili 42，须持刀）已按 LPC 迁移（2026-10-30）。
-  LPC 的「须持刀（weapon skill_type=="blade"）」检查未在 `valid_learn` 建模
-  （由 practice 流程把关），招式表已从 LPC 迁移。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持刀（weapon skill_type=="blade"）、
+  qi>=75、neili>=55；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -106,6 +106,26 @@ defmodule Kantele.Combat.Skills.DongyangDao do
   @doc "练招消耗：LPC practice_skill 扣 qi 60 / neili 42（须持刀，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 60, neili: 42}
+
+  # LPC practice_skill(object me)（源 dongyang-dao.c）：
+  #   须持刀（weapon skill_type=="blade"）；qi<75 或 neili<55 拒绝；
+  #   否则扣 qi60/neili42（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 75 ->
+        {:error, "你的体力不够练东洋刀法。\n"}
+
+      character.meta.vitals.neili < 55 ->
+        {:error, "你的内力不够练东洋刀法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 dongyang-dao.c）
   @impl true

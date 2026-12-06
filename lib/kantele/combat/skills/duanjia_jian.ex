@@ -9,12 +9,15 @@ defmodule Kantele.Combat.Skills.DuanjiaJian do
 
   核对说明：
   - LPC `valid_learn` 的 max_neili>=300 / 基本剑法>=30 门槛本版以 force 等级代理；
-  - LPC `practice_skill` 训练（qi 45 / neili 36）未建模（`practice_cost` 返回 nil）。
+  - LPC `practice_skill` 训练（qi 45 / neili 36）已按 LPC 迁移（`practice_cost` 返回 nil，因本技能学不能练）；
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须持剑或杖（weapon skill_type=="sword" 或 "staff"）、
+    qi>=50、neili>=40。
   """
 
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skill
 
 
   @actions [
@@ -96,6 +99,28 @@ defmodule Kantele.Combat.Skills.DuanjiaJian do
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC practice_skill(object me)（源 duanjia-jian.c）：
+  #   须持剑或杖（weapon skill_type=="sword" 或 "staff"）；qi<50 或 neili<40 拒绝；
+  #   否则扣 qi45/neili36（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    wtype = Skill.wielded_skill_type(character)
+
+    cond do
+      wtype != "sword" and wtype != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练段家剑。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练段家剑。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 duanjia-jian.c）
   @impl true

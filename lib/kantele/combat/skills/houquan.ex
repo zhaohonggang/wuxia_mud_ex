@@ -7,9 +7,9 @@ defmodule Kantele.Combat.Skills.Houquan do
   绝招实现见 `lib/kantele/combat/skills/performs/houquan/`。
 
   学习门槛 `valid_learn/2`（force>=30 / max_neili>=200）与练招消耗 `practice_cost`
-  （LPC 扣 qi 25 / neili 18，须空手）已按 LPC 迁移（2026-10-30）。LPC 的「须空手
-  （weapon/secondary_weapon）」检查未在 `valid_learn` 建模（空手由 practice 流程把关），
-  招式表已从 LPC 迁移。
+  （LPC 扣 qi 25 / neili 18，须空手）已按 LPC 迁移（2026-10-30）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须空手（无 weapon/secondary_weapon）、
+  qi>=40、neili>=20；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -99,6 +99,26 @@ defmodule Kantele.Combat.Skills.Houquan do
   @doc "练招消耗：LPC practice_skill 扣 qi 25 / neili 18（须空手，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 18}
+
+  # LPC practice_skill(object me)（源 houquan.c）：
+  #   须空手（无 weapon/secondary_weapon）；qi<40 或 neili<20 拒绝；
+  #   否则扣 qi25/neili18（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "练猴拳必须空手。\n"}
+
+      character.meta.vitals.qi < 40 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 20 ->
+        {:error, "你的内力不够练猴拳。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 houquan.c）
   @impl true

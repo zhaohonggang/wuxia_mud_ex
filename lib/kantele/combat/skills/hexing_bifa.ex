@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.HexingBifa do
 
   学习门槛 `valid_learn/2`（max_neili>=300 / dagger>=hexing-bifa）与
   练招消耗 `practice_cost`（LPC 扣 qi 55 / neili 52，须持短兵）已按 LPC 迁移（2026-10-30）。
-  LPC 的「须持短兵（weapon skill_type=="dagger"）」检查未在 `valid_learn` 建模
-  （由 practice 流程把关），招式表已从 LPC 迁移。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持短兵（weapon skill_type=="dagger"）、
+  qi>=70、neili>=70；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -96,6 +96,26 @@ defmodule Kantele.Combat.Skills.HexingBifa do
   @doc "练招消耗：LPC practice_skill 扣 qi 55 / neili 52（须持短兵，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 52}
+
+  # LPC practice_skill(object me)（源 hexing-bifa.c）：
+  #   须持短兵（weapon skill_type=="dagger"）；qi<70 或 neili<70 拒绝；
+  #   否则扣 qi55/neili52（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "dagger" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练鹤形笔法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练鹤形笔法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 hexing-bifa.c）
   @impl true

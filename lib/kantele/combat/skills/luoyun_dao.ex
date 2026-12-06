@@ -77,6 +77,23 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 35}
 
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"blade\"，qi>=50，neili>=40"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练洛云刀法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练洛云刀法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 luoyun-dao.c）
   @impl true
   def valid_learn(stats, character) do

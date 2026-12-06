@@ -7,9 +7,9 @@ defmodule Kantele.Combat.Skills.BaishengDaofa do
   绝招实现见 `lib/kantele/combat/skills/performs/baisheng_daofa/`。
 
   学习门槛 `valid_learn/2`（max_neili>=600 / force>=100 / blade>=60 / blade>=baisheng-daofa）与
-  练招消耗 `practice_cost`（LPC 扣 qi 45 / neili 68，须持刀）已按 LPC 迁移（2026-10-30）。
-  LPC 的「须持刀（weapon skill_type=="blade"）」检查未在 `valid_learn` 建模
-  （由 practice 流程把关），招式表已从 LPC 迁移。
+  练招消耗 `practice_cost`（LPC 扣 qi 45 / neili 68）已按 LPC 迁移（2026-10-30）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持刀（weapon skill_type=="blade"）、
+  qi>=70、neili>=70；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -121,6 +121,26 @@ defmodule Kantele.Combat.Skills.BaishengDaofa do
   @doc "练招消耗：LPC practice_skill 扣 qi 45 / neili 68（须持刀，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 68}
+
+  # LPC practice_skill(object me)（源 baisheng-daofa.c）：
+  #   须持刀（weapon skill_type=="blade"）；qi<70 或 neili<70 拒绝；
+  #   否则扣 qi45/neili68（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够，练不了百胜刀法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，练不了百胜刀法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

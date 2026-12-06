@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.DuanjiaSword do
 
   学习门槛 `valid_learn/2`（max_neili>=100 / duanshi-xinfa>=20 / sword>=duanjia-sword）与
   练招消耗 `practice_cost`（LPC 扣 qi 45 / neili 36，须持剑）已按 LPC 迁移（2026-10-30）。
-  LPC 的「须持剑（weapon skill_type=="sword"）」检查未在 `valid_learn` 建模
-  （由 practice 流程把关），招式表已从 LPC 迁移。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持剑（weapon skill_type=="sword"）、
+  qi>=50、neili>=40；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -118,6 +118,26 @@ defmodule Kantele.Combat.Skills.DuanjiaSword do
   @doc "练招消耗：LPC practice_skill 扣 qi 45 / neili 36（须持剑，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 36}
+
+  # LPC practice_skill(object me)（源 duanjia-sword.c）：
+  #   须持剑（weapon skill_type=="sword"）；qi<50 或 neili<40 拒绝；
+  #   否则扣 qi45/neili36（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练段家剑。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练段家剑。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

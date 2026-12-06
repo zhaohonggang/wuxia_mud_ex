@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.DachengFosuo do
 
   学习门槛 `valid_learn/2`（max_neili>=1000 / shaolin-xinfa>=80）与
   练招消耗 `practice_cost`（LPC 扣 qi 90 / neili 90，须持鞭）已按 LPC 迁移（2026-10-30）。
-  LPC 的「须持鞭（weapon skill_type=="whip"）」检查未在 `valid_learn` 建模
-  （由 practice 流程把关），招式表已从 LPC 迁移。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持鞭（weapon skill_type=="whip"）、
+  qi>=100、neili>=100；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -60,6 +60,26 @@ defmodule Kantele.Combat.Skills.DachengFosuo do
   @doc "练招消耗：LPC practice_skill 扣 qi 90 / neili 90（须持鞭，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 90, neili: 90}
+
+  # LPC practice_skill(object me)（源 dacheng-fosuo.c）：
+  #   须持鞭（weapon skill_type=="whip"）；qi<100 或 neili<100 拒绝；
+  #   否则扣 qi90/neili90（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "whip" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力不够练大乘佛索。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练大乘佛索。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 dacheng-fosuo.c）
   @impl true

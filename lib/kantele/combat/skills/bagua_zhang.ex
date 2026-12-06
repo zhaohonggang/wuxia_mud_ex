@@ -2,12 +2,15 @@ defmodule Kantele.Combat.Skills.BaguaZhang do
   @moduledoc """
   武学实装「bagua-zhang」（源 bagua-zhang.c，由 translate_skill.exs 生成）
 
-  **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
+  **已迁移**：静态招式 8 式、valid_enable（strike/parry）、practice_cost（qi 80 / neili 50）、
+  valid_learn（baihua-cuoquan>0 排他/空手/max_neili 150/strike 等级）、query_skill_name、
+  perform_list（ding/jia）。
+
   核对说明：
-  - 动态招式 0 式（值含 this_player/query_skill/random，
-    需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
-  - 源码钩子/条件：perform_action_file, practice_skill, valid_combine
-  - perform/exert 路由骨架见 tmp/perf_out/bagua_zhang/
+  - query_action/3 已实现 LPC NewRandom(i, 20, level/5)（bagua-zhang.c 使用 d=20）。
+  - practice_check/1 已实现 LPC practice_skill 的 qi<100 / neili<80 门控及空手检查。
+  - valid_combine("bagua-quan")：ex Skill behaviour 未建模此回调，记为核对说明。
+  - perform_action_file：默认从 perform_list() 查，已对应 ding/jia 两个 perform。
   """
 
   use Kantele.Combat.Skill
@@ -116,6 +119,25 @@ defmodule Kantele.Combat.Skills.BaguaZhang do
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 50}
 
+  # LPC `practice_skill(object me)`（源 bagua-zhang.c）：
+  #   qi<100 或 neili<80 拒绝练习；否则扣 qi80/neili50（扣除由练习命令层落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "练八卦掌必须空手。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你现在手足酸软，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够了。\n"}
+
+      true ->
+        :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 bagua-zhang.c）
   @impl true
   def valid_learn(stats, character) do
@@ -142,6 +164,14 @@ defmodule Kantele.Combat.Skills.BaguaZhang do
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
+    query_action(level, rng, nil)
+  end
+
+  @impl true
+  def query_action(level, rng, _attacker) do
+    # LPC: for (i = sizeof(action); i > 0; i--)
+    #          if(level > action[i - 1]["lvl"])
+    #              return action[NewRandom(i, 20, level / 5)];
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end
 

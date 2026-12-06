@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.JingangQuan do
 
   学习门槛 `valid_learn/2`（force>=30 / max_neili>=100 / cuff>=jingang-quan）与
   练招消耗 `practice_cost`（LPC 扣 qi 59 / neili 58，须空手）已按 LPC 迁移（2026-10-30）。
-  LPC 的「须空手（weapon/secondary_weapon）」检查与「cuff/level 低于招式解锁等级」的
-  招式表门槛未在 `valid_learn` 建模（空手由 practice 流程把关，招式表沿用基类占位 TODO）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须空手（无 weapon/secondary_weapon）、
+  qi>=70、neili>=70；招式表沿用基类占位。
   """
 
   use Kantele.Combat.Skill
@@ -103,6 +103,26 @@ defmodule Kantele.Combat.Skills.JingangQuan do
   @doc "练招消耗：LPC practice_skill 扣 qi 59 / neili 58（须空手，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 59, neili: 58}
+
+  # LPC practice_skill(object me)（源 jingang-quan.c）：
+  #   须空手（无 weapon/secondary_weapon）；qi<70 或 neili<70 拒绝；
+  #   否则扣 qi59/neili58（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "你必须空手练习！\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练大金刚拳。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 jingang-quan.c）
   @impl true

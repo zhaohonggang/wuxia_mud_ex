@@ -114,6 +114,23 @@ defmodule Kantele.Combat.Skills.LuohanQuan do
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 6}
 
+  @doc "练招门槛：LPC practice_skill 检查空手，qi>=35，neili>=10"
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "罗汉拳必须空手。\n"}
+
+      character.meta.vitals.qi < 35 ->
+        {:error, "你的体力不够练罗汉拳。\n"}
+
+      character.meta.vitals.neili < 10 ->
+        {:error, "你的内力不够练罗汉拳。\n"}
+
+      true -> :ok
+    end
+  end
+
   @doc "按等级加权随机选一式（招式表 + NewRandom）"
   # LPC `valid_learn(object me)`（源 luohan-quan.c）
   @impl true

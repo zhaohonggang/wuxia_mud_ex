@@ -13,9 +13,9 @@ defmodule Kantele.Combat.Skills.BanruoZhang do
   **已迁移**：`valid_learn` 门槛（LPC 要求空手、force>=30、max_neili>=100、
   strike>=banruo-zhang）—— 已实现 `valid_learn(stats, character)`：force>=30 /
   max_neili>=100（取 character.meta.vitals.max_neili）/ strike>=self 三道门；
-  空手检查因装备状态未接入 skill 回调暂略（与既有迁移一致）。`practice_skill`
+  空手检查已接入 `practice_check/1`（与 `valid_learn` 一致）。`practice_skill`
   已实现 `practice_cost()` = `%{qi: 65, neili: 64}`（LPC 扣 qi65/neili64），
-  qi/neili 下限由 PracticeCommand.check_vitals 统一把关。
+  qi/neili 下限由 `practice_check/1` 把关。
   """
 
   use Kantele.Combat.Skill
@@ -153,6 +153,26 @@ defmodule Kantele.Combat.Skills.BanruoZhang do
   @doc "练习消耗：LPC practice_skill 扣 qi 65 / neili 64"
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 64}
+
+  # LPC practice_skill(object me)（源 banruo-zhang.c）：
+  #   必须空手；qi<70 或 neili<70 拒绝；
+  #   否则扣 qi65/neili64（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "你必须空手练习！\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练般若掌。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @doc "按等级加权随机选一招（招式表 + NewRandom）"
   # LPC `valid_learn(object me)`（源 banruo-zhang.c）

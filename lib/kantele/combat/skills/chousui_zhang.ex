@@ -9,6 +9,7 @@ defmodule Kantele.Combat.Skills.ChousuiZhang do
   `force`/`strike`/`dodge`/`parry` **实时生成**（见 `@ultimate` 与 `ultimate_values/2`）。
 
   **未迁移**：`valid_combine`（三阴蜈蚣爪）—— 引擎无组合技回调，见核对说明。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：qi>=70、neili>=60。
   """
 
   use Kantele.Combat.Skill
@@ -88,6 +89,23 @@ defmodule Kantele.Combat.Skills.ChousuiZhang do
 
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 55}
+
+  # LPC practice_skill(object me)（源 chousui-zhang.c）：
+  #   qi<70 或 neili<60 拒绝；
+  #   否则扣 qi65/neili55（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练抽髓掌。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 chousui-zhang.c）
   @impl true

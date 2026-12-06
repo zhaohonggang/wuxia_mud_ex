@@ -8,7 +8,9 @@ defmodule Kantele.Combat.Skills.FeilongZhang do
 
   核对说明：
   - LPC `valid_learn` 还要求持杖、max_neili>=500，本版以 force>=80 代理；
-  - 招式表与 `practice_skill` 未建模。
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须持杖（weapon skill_type=="staff"）、
+    qi>=80、neili>=75；
+  - 招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -84,6 +86,26 @@ defmodule Kantele.Combat.Skills.FeilongZhang do
   @doc "只能学(learn)不能练"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC practice_skill(object me)（源 feilong-zhang.c）：
+  #   须持杖（weapon skill_type=="staff"）；qi<80 或 neili<75 拒绝；
+  #   否则扣 qi70/neili69（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练飞龙杖法。\n"}
+
+      character.meta.vitals.neili < 75 ->
+        {:error, "你的内力不够练飞龙杖法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 feilong-zhang.c）
   @impl true

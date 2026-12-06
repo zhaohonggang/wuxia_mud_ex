@@ -3,6 +3,8 @@ defmodule Kantele.Combat.Skills.HuashanJian do
   华山剑法（对照 kungfu/skill/huashan-jian.c）
 
   招式表为纯数据（`@actions`，取 LPC `action` 表中的 6 式静态招式）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持剑（weapon skill_type=="sword"）、
+  qi>=60、neili>=40。
   第 7 式「极意」（lvl 200）的力/攻/闪/架/伤由 `query_action/3` 按出招者的
   `force`/`sword`/`dodge`/`parry` **实时生成**（见 `@ultimate` 与 `ultimate_values/2`）。
 
@@ -100,6 +102,26 @@ defmodule Kantele.Combat.Skills.HuashanJian do
 
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 31}
+
+  # LPC practice_skill(object me)（源 huashan-jian.c）：
+  #   须持剑（weapon skill_type=="sword"）；qi<60 或 neili<40 拒绝；
+  #   否则扣 qi50/neili31（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低，没有办法练习华山剑法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够，没有办法练习华山剑法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @doc "按等级加权随机选一式（招式表 + NewRandom）"
   # LPC `valid_learn(object me)`（源 huashan-jian.c）

@@ -7,8 +7,9 @@ defmodule Kantele.Combat.Skills.BaxianJian do
   绝招实现见 `lib/kantele/combat/skills/performs/baxian_jian/`。
 
   学习门槛 `valid_learn/2`（max_neili>=200 / force>=20 / sword>=10 / sword>=baxian-jian）与
-  练招消耗 `practice_cost`（LPC 扣 qi 43 / neili 44，须持剑）已按 LPC 迁移（2026-10-30）。
-  LPC 的须持剑（weapon skill_type=="sword"）检查由 practice 流程把关，未写入 `valid_learn`；招式表已从 LPC 迁移。
+  练招消耗 `practice_cost`（LPC 扣 qi 43 / neili 44）已按 LPC 迁移（2026-10-30）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持剑（weapon skill_type=="sword"）、
+  qi>=50、neili>=50；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -147,6 +148,26 @@ defmodule Kantele.Combat.Skills.BaxianJian do
   @doc "练招消耗：LPC practice_skill 扣 qi 43 / neili 44（须持剑，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 43, neili: 44}
+
+  # LPC practice_skill(object me)（源 baxian-jian.c）：
+  #   须持剑（weapon skill_type=="sword"）；qi<50 或 neili<50 拒绝；
+  #   否则扣 qi43/neili44（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力目前没有办法练习八仙剑法。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够，无法练习八仙剑法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

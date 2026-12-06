@@ -7,9 +7,9 @@ defmodule Kantele.Combat.Skills.ChuangwangDao do
   绝招实现见 `lib/kantele/combat/skills/performs/chuangwang_dao/`。
 
   学习门槛 `valid_learn/2`（max_neili>=50 / force>=10 / blade>=chuangwang-dao）与
-  练招消耗 `practice_cost`（LPC 扣 qi 45 / neili 43，须持刀）已按 LPC 迁移（2026-10-30）。
-  LPC 的「须持刀（weapon skill_type=="blade"）」检查未在 `valid_learn` 建模
-  （由 practice 流程把关），招式表已从 LPC 迁移。
+  练招消耗 `practice_cost`（LPC 扣 qi 45 / neili 43）已按 LPC 迁移（2026-10-30）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持刀（weapon skill_type=="blade"）、
+  qi>=60、neili>=60；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -108,6 +108,26 @@ defmodule Kantele.Combat.Skills.ChuangwangDao do
   @doc "练招消耗：LPC practice_skill 扣 qi 45 / neili 43（须持刀，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 43}
+
+  # LPC practice_skill(object me)（源 chuangwang-dao.c）：
+  #   须持刀（weapon skill_type=="blade"）；qi<60 或 neili<60 拒绝；
+  #   否则扣 qi45/neili43（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练闯王刀法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练闯王刀法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

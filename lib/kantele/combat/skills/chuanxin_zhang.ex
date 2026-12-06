@@ -7,9 +7,9 @@ defmodule Kantele.Combat.Skills.ChuanxinZhang do
   绝招实现见 `lib/kantele/combat/skills/performs/chuanxin_zhang/`。
 
   学习门槛 `valid_learn/2`（max_neili>=200 / strike>=30 / strike>=chuanxin-zhang）与
-  练招消耗 `practice_cost`（LPC 扣 qi 45 / neili 48，空手）已按 LPC 迁移（2026-10-30）。
-  LPC 的「空手（query_temp("weapon")）」检查未在 `valid_learn` 建模
-  （学习/练习本就空手，由 practice 流程把关），招式表已从 LPC 迁移。
+  练招消耗 `practice_cost`（LPC 扣 qi 45 / neili 48）已按 LPC 迁移（2026-10-30）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：必须空手、qi>=80、neili>=80；
+  招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -86,6 +86,26 @@ defmodule Kantele.Combat.Skills.ChuanxinZhang do
   @doc "练招消耗：LPC practice_skill 扣 qi 45 / neili 48（空手）"
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 48}
+
+  # LPC practice_skill(object me)（源 chuanxin-zhang.c）：
+  #   必须空手；qi<80 或 neili<80 拒绝；
+  #   否则扣 qi45/neili48（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "练穿心掌必须空手。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 chuanxin-zhang.c）
   @impl true

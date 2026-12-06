@@ -9,7 +9,8 @@ defmodule Kantele.Combat.Skills.FireiceStrike do
   核对说明：
   - LPC `valid_learn` 还要求空手、max_neili>=450，本版以 force>=100 代理；
   - LPC `main_skill("meinv-quan")` / `valid_combine` 合璧用法未建模；
-  - 招式表与 `practice_skill` 未建模。
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：必须空手、qi>=60、neili>=60；
+    招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -67,6 +68,26 @@ defmodule Kantele.Combat.Skills.FireiceStrike do
   @doc "只能学(learn)不能练"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC practice_skill(object me)（源 fireice-strike.c）：
+  #   必须空手；qi<60 或 neili<60 拒绝；
+  #   否则扣 qi30/50 / neili54（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "练烈焰寒冰掌必须空手。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了，先休息一下吧。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练烈焰寒冰掌。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 fireice-strike.c）
   @impl true

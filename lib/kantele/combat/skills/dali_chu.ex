@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.DaliChu do
 
   学习门槛 `valid_learn/2`（max_neili>=300 / force>=30 / hammer>=20 / hammer>=dali-chu）与
   练招消耗 `practice_cost`（LPC 扣 qi 35 / neili 40，须持锤）已按 LPC 迁移（2026-10-30）。
-  LPC 的「须持锤（weapon skill_type=="hammer"）」检查未在 `valid_learn` 建模
-  （由 practice 流程把关），招式表已从 LPC 迁移。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持锤（weapon skill_type=="hammer"）、
+  qi>=40、neili>=50；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -107,6 +107,26 @@ defmodule Kantele.Combat.Skills.DaliChu do
   @doc "练招消耗：LPC practice_skill 扣 qi 35 / neili 40（须持锤，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 35, neili: 40}
+
+  # LPC practice_skill(object me)（源 dali-chu.c）：
+  #   须持锤（weapon skill_type=="hammer"）；qi<40 或 neili<50 拒绝；
+  #   否则扣 qi35/neili40（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "hammer" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 40 ->
+        {:error, "你的体力不够，练不了无上大力杵。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够，练不了无上大力杵。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

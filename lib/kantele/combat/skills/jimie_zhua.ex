@@ -8,7 +8,8 @@ defmodule Kantele.Combat.Skills.JimieZhua do
 
   核对说明：
   - LPC `valid_learn` 还要求空手与 max_neili>=600，本版以 force>=60 代理；
-  - 招式表与 `practice_skill` 未建模。
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须空手（无 weapon/secondary_weapon）、
+    qi>=50、neili>=40；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -75,9 +76,29 @@ defmodule Kantele.Combat.Skills.JimieZhua do
   @impl true
   def valid_enable(usage), do: usage in ["claw", "parry"]
 
-  @doc "只能学(learn)不能练"
+  @doc "练招消耗：LPC practice_skill 扣 qi 40 / neili 30（须空手，由 practice 流程把关）"
   @impl true
-  def practice_cost(), do: nil
+  def practice_cost(), do: %{qi: 40, neili: 30}
+
+  # LPC practice_skill(object me)（源 jimie-zhua.c）：
+  #   须空手（无 weapon/secondary_weapon）；qi<50 或 neili<40 拒绝；
+  #   否则扣 qi40/neili30（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练寂灭爪必须空手。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练寂灭爪。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 jimie-zhua.c）
   @impl true

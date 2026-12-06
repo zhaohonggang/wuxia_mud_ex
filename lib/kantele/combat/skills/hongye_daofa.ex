@@ -9,10 +9,13 @@ defmodule Kantele.Combat.Skills.HongyeDaofa do
   核对说明：
   - LPC `valid_learn` 还要求 max_neili>=1000、hunyuan-yiqi>=80、int>=24，
     本版以 force>=80 代理；
-  - 招式表与 `practice_skill` 未建模。
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须持刀（weapon skill_type=="blade"）、
+    qi>=50、neili>=80；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
+
+  alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
 
@@ -96,9 +99,29 @@ defmodule Kantele.Combat.Skills.HongyeDaofa do
   @impl true
   def valid_enable(usage), do: usage in ["blade", "parry"]
 
-  @doc "只能学(learn)不能练"
+  @doc "练招消耗：LPC practice_skill 扣 qi 25 / neili 40（须持刀，由 practice 流程把关）"
   @impl true
-  def practice_cost(), do: nil
+  def practice_cost(), do: %{qi: 25, neili: 40}
+
+  # LPC practice_skill(object me)（源 hongye-daofa.c）：
+  #   须持刀（weapon skill_type=="blade"）；qi<50 或 neili<80 拒绝；
+  #   否则扣 qi25/neili40（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练红叶刀法。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练红叶刀法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 hongye-daofa.c）
   @impl true

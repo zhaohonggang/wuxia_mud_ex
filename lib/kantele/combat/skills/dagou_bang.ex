@@ -17,7 +17,8 @@ defmodule Kantele.Combat.Skills.DagouBang do
 
   学习门槛 `valid_learn/2`（LPC dex>=26 / max_neili>=1500 / staff>=100 且
   staff>=dagou-bang）与练招消耗 `practice_cost`（LPC 扣 qi 75 / neili 80）已按
-  LPC 迁移（2026-10-30）。武器（须持棍）由 practice 流程把关，本模块不重复。
+  LPC 迁移（2026-10-30）。`practice_check/1` 已实现 LPC `practice_skill` 门控：
+  须持棍（weapon skill_type=="staff"）、qi>=80、neili>=100；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -151,6 +152,26 @@ defmodule Kantele.Combat.Skills.DagouBang do
   @doc "练招消耗：LPC practice_skill 扣 qi 75 / neili 80（须持棍，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 75, neili: 80}
+
+  # LPC practice_skill(object me)（源 dagou-bang.c）：
+  #   须持棍（weapon skill_type=="staff"）；qi<80 或 neili<100 拒绝；
+  #   否则扣 qi75/neili80（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练打狗棒法。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练打狗棒法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @doc "按等级加权随机选一式（招式表 + NewRandom；前 4 式 lvl 0，level>=1 均可选）"
   @impl true

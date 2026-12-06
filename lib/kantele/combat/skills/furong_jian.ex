@@ -10,7 +10,9 @@ defmodule Kantele.Combat.Skills.FurongJian do
   - LPC `valid_learn` 还要求持剑、max_neili>=300、未合 wushen-jian，
     本版以 force>=100 代理；
   - LPC `main_skill("wushen-jian")` 合成用法未建模；
-  - 招式表与 `practice_skill` 未建模。
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须持剑（weapon skill_type=="sword"）、
+    qi>=65、neili>=60；
+    招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -92,6 +94,26 @@ defmodule Kantele.Combat.Skills.FurongJian do
   @doc "只能学(learn)不能练"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC practice_skill(object me)（源 furong-jian.c）：
+  #   须持剑（weapon skill_type=="sword"）；qi<65 或 neili<60 拒绝；
+  #   否则扣 qi40/neili50（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 65 ->
+        {:error, "你的体力不够练芙蓉剑法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不足，没有办法练习芙蓉剑法。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 furong-jian.c）
   @impl true

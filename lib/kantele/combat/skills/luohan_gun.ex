@@ -138,6 +138,23 @@ defmodule Kantele.Combat.Skills.LuohanGun do
   @impl true
   def practice_cost(), do: %{qi: 62, neili: 61}
 
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"club\"，qi>=70，neili>=70"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "club" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练罗汉棍法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练罗汉棍法。\n"}
+
+      true -> :ok
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)

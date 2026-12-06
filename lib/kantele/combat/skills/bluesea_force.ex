@@ -16,8 +16,9 @@ defmodule Kantele.Combat.Skills.BlueseaForce do
   `valid_force` 恒 1（引擎默认即 true）。
   `valid_combo`（bluesea-force / tanzhi-shentong）引擎暂无 combo 回调，未迁移。
 
-  未迁移：`perform`/`exert` 的具体效果、`difficult_level`、`practice_skill` 门槛
-  （路由骨架已由 `perform_list`/`exert_list` 给出）。
+  未迁移：`perform`/`exert` 的具体效果、`difficult_level`（路由骨架已由
+  `perform_list`/`exert_list` 给出）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：恒拒绝（南海玄功无法通过练习进步）。
   """
 
   use Kantele.Combat.Skill
@@ -204,6 +205,13 @@ defmodule Kantele.Combat.Skills.BlueseaForce do
       true ->
         :ok
     end
+  end
+
+  # LPC practice_skill(object me)（源 bluesea-force.c）：
+  #   恒拒绝：南海玄功博大精深，无法简单的通过练习进步。
+  @impl true
+  def practice_check(_character) do
+    {:error, "南海玄功博大精深，无法简单的通过练习进步。\n"}
   end
 
   @impl true

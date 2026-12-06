@@ -8,9 +8,9 @@ defmodule Kantele.Combat.Skills.BoyunSuowu do
   绝招实现见 `lib/kantele/combat/skills/performs/boyun_suowu/`。
 
   学习门槛 `valid_learn/2`（biyun-xinfa>=10 / max_neili>=100）与
-  练招消耗 `practice_cost`（LPC 扣 qi 25 / neili 100，空手）已按 LPC 迁移（2026-10-30）。
-  LPC 的「空手（query_temp("weapon")）」检查未在 `valid_learn` 建模
-  （学习/练习本就空手，由 practice 流程把关），招式表已从 LPC 迁移。
+  练招消耗 `practice_cost`（LPC 扣 qi 25 / neili 100）已按 LPC 迁移（2026-10-30）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：必须空手、qi>=30、neili>=100；
+  招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -73,6 +73,26 @@ defmodule Kantele.Combat.Skills.BoyunSuowu do
   @doc "练招消耗：LPC practice_skill 扣 qi 25 / neili 100（空手）"
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 100}
+
+  # LPC practice_skill(object me)（源 boyun-suowu.c）：
+  #   必须空手；qi<30 或 neili<100 拒绝；
+  #   否则扣 qi25/neili100（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "练拨云锁雾必需空手。\n"}
+
+      character.meta.vitals.qi < 30 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练拨云锁雾。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 boyun-suowu.c）
   @impl true

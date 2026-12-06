@@ -12,6 +12,8 @@ defmodule Kantele.Combat.Skills.KuangfengJian do
 
   练招消耗 `practice_cost`（LPC 扣 qi 60 / neili 36，须持剑）与学习门槛 `valid_learn/2`
   （含 max_neili>=200；原 /1 版因无 vitals 漏判此项）已按 LPC 迁移（2026-10-30）。
+  `practice_check/1` 已实现 LPC `practice_skill` 门控：须持剑（weapon skill_type=="sword"）、
+  qi>=65、neili>=40。
   """
 
   use Kantele.Combat.Skill
@@ -103,6 +105,26 @@ defmodule Kantele.Combat.Skills.KuangfengJian do
   @doc "练招消耗：LPC practice_skill 扣 qi 60 / neili 36（须持剑，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 60, neili: 36}
+
+  # LPC practice_skill(object me)（源 kuangfeng-jian.c）：
+  #   须持剑（weapon skill_type=="sword"）；qi<65 或 neili<40 拒绝；
+  #   否则扣 qi60/neili36（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 65 ->
+        {:error, "你的体力不够练狂风快剑。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练狂风快剑。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @doc "按等级加权随机选一式（招式表 + NewRandom）"
   @impl true

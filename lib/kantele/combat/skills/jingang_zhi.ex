@@ -9,7 +9,8 @@ defmodule Kantele.Combat.Skills.JingangZhi do
   核对说明：
   - LPC `valid_learn` 还要求空手、str>=30、con>=32、max_neili>=300、
     finger>=jingang-zhi，本版以 force>=60 代理；
-  - 招式表与 `practice_skill` 未建模。
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须空手（无 weapon/secondary_weapon）、
+    qi>=70、neili>=70；招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -108,9 +109,29 @@ defmodule Kantele.Combat.Skills.JingangZhi do
   @impl true
   def valid_enable(usage), do: usage in ["finger", "parry"]
 
-  @doc "只能学(learn)不能练"
+  @doc "练招消耗：LPC practice_skill 扣 qi 60 / neili 64（须空手，由 practice 流程把关）"
   @impl true
-  def practice_cost(), do: nil
+  def practice_cost(), do: %{qi: 60, neili: 64}
+
+  # LPC practice_skill(object me)（源 jingang-zhi.c）：
+  #   须空手（无 weapon/secondary_weapon）；qi<70 或 neili<70 拒绝；
+  #   否则扣 qi60/neili64（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练大力金刚指必须空手。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练大力金刚指。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 jingang-zhi.c）
   @impl true

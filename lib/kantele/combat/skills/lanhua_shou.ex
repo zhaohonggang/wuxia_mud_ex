@@ -2,12 +2,18 @@ defmodule Kantele.Combat.Skills.LanhuaShou do
   @moduledoc """
   武学实装「lanhua-shou」（源 lanhua-shou.c，由 translate_skill.exs 生成）
 
-  **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
+  **已迁移**：静态招式 8 式、valid_enable（hand/parry）、practice_cost（qi 80 / neili 53）、
+  valid_learn（空手/force 150/max_neili 1200/hand 基础/hand 等级）、query_skill_name、
+  perform_list（fei/fu）。
+
   核对说明：
-  - 动态招式 0 式（值含 this_player/query_skill/random，
-    需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
-  - 源码钩子/条件：perform_action_file, practice_skill, valid_combine
-  - perform/exert 路由骨架见 tmp/perf_out/lanhua_shou/
+  - 动态招式：query_action/3 已实现 LPC「兰花指」分支（level>100 且 10% 概率且
+    jingluo-xue>100 且 neili>1000 时施展固定数值动态招式；否则 NewRandom(i, 20,
+    level/5) 从前 i 式中随机）。LPC 中 `me->add("neili", -300)` 的扣内副作用由
+    调用层在 perform 结算时处理，query_action/3 仅负责选招与数值生成。
+  - practice_check/1 已实现 LPC practice_skill 的 qi<100 / neili<60 门控及空手检查。
+  - valid_combine("luoying-shenzhang")：ex Skill behaviour 未建模此回调，记为核对说明。
+  - perform_action_file：默认从 perform_list() 查，已对应 fei/fu 两个 perform。
   """
 
   use Kantele.Combat.Skill
@@ -116,6 +122,25 @@ defmodule Kantele.Combat.Skills.LanhuaShou do
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 53}
 
+  # LPC `practice_skill(object me)`（源 lanhua-shou.c）：
+  #   qi<100 或 neili<60 拒绝练习；否则扣 qi80/neili53（扣除由练习命令层按 practice_cost 落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "练兰花拂穴手必须空手。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了，无法练兰花拂穴手。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的体力太低了，无法练兰花拂穴手。\n"}
+
+      true ->
+        :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 lanhua-shou.c）
   @impl true
   def valid_learn(stats, character) do
@@ -145,7 +170,45 @@ defmodule Kantele.Combat.Skills.LanhuaShou do
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
-    Kantele.Combat.Skill.pick_action(@actions, level, rng)
+    query_action(level, rng, nil)
+  end
+
+  @impl true
+  def query_action(level, rng, attacker) do
+    jingluo = Skill.skill_of(attacker, "jingluo-xue")
+    neili = Map.get(attacker, :neili, 0)
+
+    # LPC: if (level > 100 && random(10) == 1 &&
+    #            me->query_skill("jingluo-xue", 1) > 100 &&
+    #            me->query("neili") > 1000)
+    #     me->add("neili", -300);
+    #     return dynamic 兰花指
+    dynamic? =
+      level > 100 and
+      Skill.lpc_random(rng, 10) == 0 and
+      jingluo > 100 and
+      neili > 1000
+
+    if dynamic? do
+      %{
+        "action" => "$N两臂交叉置于胸前，指形作兰花状陡然翻上，疾点$n胸前诸多要穴",
+        "attack" => 100,
+        "dodge" => 300,
+        "parry" => 300,
+        "damage" => 100,
+        "force" => 200,
+        "lvl" => 0,
+        "damage_type" => "点穴",
+        "skill_name" => "兰花指"
+      }
+    else
+      # LPC: for (i = sizeof(action); i > 0; i--)
+      #          if(level > action[i - 1]["lvl"])
+      #              return action[NewRandom(i, 20, level / 5)];
+      i = Enum.count(@actions, fn action -> level > Map.get(action, "lvl", 0) end)
+      idx = if i > 0, do: Skill.new_random(i, rng), else: 0
+      Enum.at(@actions, idx) || List.first(@actions)
+    end
   end
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"

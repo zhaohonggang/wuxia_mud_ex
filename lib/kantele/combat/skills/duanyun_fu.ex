@@ -9,8 +9,8 @@ defmodule Kantele.Combat.Skills.DuanyunFu do
 
   核对说明：
   - LPC `valid_learn`（force>=20 / max_neili>=150）已按 LPC 迁移。
-  - LPC `practice_skill` 的「须持斧（`skill_type=="axe"`）」检查由 practice 流程把关，未写入
-    `valid_learn`；扣 `qi` 80、`receive_damage("neili", -12)`（**负伤害 = 回 12 点内力**，
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：须持斧（weapon skill_type=="axe"）、
+    qi>=100、neili>=40；扣 `qi` 80、`receive_damage("neili", -12)`（**负伤害 = 回 12 点内力**，
     LPC 原样 bug），`practice_cost` 只能表达非负消耗，故 neili 记 0（实际效果是回内）。
   - 招式表未建模（绝招见 `performs/duanyun_fu/`）。
   """
@@ -117,6 +117,26 @@ defmodule Kantele.Combat.Skills.DuanyunFu do
   @doc "LPC practice_skill 扣 qi 80（neili 侧原样为回内，记 0）"
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 0}
+
+  # LPC practice_skill(object me)（源 duanyun-fu.c）：
+  #   须持斧（weapon skill_type=="axe"）；qi<100 或 neili<40 拒绝；
+  #   否则扣 qi80，neili 侧为 receive_damage("neili", -12)（LPC 原样负伤害回内，由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "axe" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练断云斧。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

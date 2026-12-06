@@ -9,7 +9,8 @@ defmodule Kantele.Combat.Skills.FengyunShou do
   核对说明：
   - LPC `valid_learn` 还要求空手、max_neili>=200，本版以 force>=40 代理；
   - LPC `valid_combine("yingzhua-gong")` 合璧用法未建模；
-  - 招式表与 `practice_skill` 未建模。
+  - `practice_check/1` 已实现 LPC `practice_skill` 门控：必须空手、qi>=70、neili>=80；
+    招式表已从 LPC 迁移。
   """
 
   use Kantele.Combat.Skill
@@ -111,6 +112,26 @@ defmodule Kantele.Combat.Skills.FengyunShou do
   @doc "只能学(learn)不能练"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC practice_skill(object me)（源 fengyun-shou.c）：
+  #   必须空手（无武器和副武器）；qi<70 或 neili<80 拒绝；
+  #   否则扣 qi65/neili69（由 practice 流程落地）
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
+        {:error, "你必须空手练习！\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练风云手。\n"}
+
+      true ->
+        :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 fengyun-shou.c）
   @impl true
