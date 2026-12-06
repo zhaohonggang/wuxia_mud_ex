@@ -116,6 +116,22 @@ defmodule Kantele.Combat.Skills.DacidabeiShou do
   @impl true
   def practice_cost(), do: %{qi: 60, neili: 70}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练大慈大悲手必须空手。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力不够，练不了大慈大悲手。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够，练不了大慈大悲手。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 dacidabei-shou.c）
   @impl true
   def valid_learn(stats, character) do

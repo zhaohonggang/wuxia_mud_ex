@@ -116,6 +116,22 @@ defmodule Kantele.Combat.Skills.DashouYin do
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 61}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练「密宗大手印」必须空手。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够，练不了密宗大手印。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，练不了密宗大手印。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 dashou-yin.c）
   @impl true
   def valid_learn(stats, character) do

@@ -68,6 +68,22 @@ defmodule Kantele.Combat.Skills.DaQinna do
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 50}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练大擒拿手必须空手。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你现在手足酸软，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够了。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 da-qinna.c）
   @impl true
   def valid_learn(stats, character) do

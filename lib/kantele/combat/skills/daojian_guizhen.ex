@@ -24,6 +24,8 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @impl true
   def id(), do: "daojian-guizhen"
 
@@ -81,6 +83,22 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
   @doc "练招消耗：LPC practice_skill 扣 qi 85 / neili 85"
   @impl true
   def practice_cost(), do: %{qi: 85, neili: 85}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) not in ["sword", "blade"] ->
+        {:error, "你必须先找一柄剑或一柄刀才能够练习。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力不够练刀剑归真。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练刀剑归真。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
