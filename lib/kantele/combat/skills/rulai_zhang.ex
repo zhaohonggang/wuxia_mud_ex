@@ -128,6 +128,19 @@ defmodule Kantele.Combat.Skills.RulaiZhang do
   @impl true
   def practice_cost(), do: %{qi: 180, neili: 200}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 200 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 220 ->
+        {:error, "你的内力不够练千手如来掌。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 rulai-zhang.c）
   @impl true
   def valid_learn(stats, character) do

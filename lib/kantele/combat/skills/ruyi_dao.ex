@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.RuyiDao do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N手中$w斜指，一招「阴晴不定」，反身一顿，一刀向$n的$l撩去",
@@ -113,6 +115,22 @@ defmodule Kantele.Combat.Skills.RuyiDao do
 
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 53}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练如意刀。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练如意刀。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 ruyi-dao.c）
   @impl true

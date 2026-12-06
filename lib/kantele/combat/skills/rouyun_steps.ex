@@ -33,6 +33,19 @@ defmodule Kantele.Combat.Skills.RouyunSteps do
   def practice_cost(), do: %{qi: 45, neili: 20}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太差了，不能练柔云步法。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力太差了，不能练柔云步法。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 
   @impl true

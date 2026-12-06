@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.RouyunJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N面露微笑，手中$w一抖，一招「杏花春雨」，剑光顿时暴长，洒向$n的$l",
@@ -146,6 +148,22 @@ defmodule Kantele.Combat.Skills.RouyunJian do
 
   @impl true
   def practice_cost(), do: %{qi: 0, neili: 62}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练习柔云剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 rouyun-jian.c）
   @impl true
