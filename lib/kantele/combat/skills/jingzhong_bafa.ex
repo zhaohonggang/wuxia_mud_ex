@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.JingzhongBafa do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N横立不动，手中$w横推，一招「不攻」，由上至下向$nl慢慢推去",
@@ -105,6 +107,22 @@ defmodule Kantele.Combat.Skills.JingzhongBafa do
 
   @impl true
   def practice_cost(), do: %{qi: 300, neili: 300}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 500 ->
+        {:error, "你的体力不够，练不了井中八法。\n"}
+
+      character.meta.vitals.neili < 500 ->
+        {:error, "你的内力不够，练不了井中八法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 jingzhong-bafa.c）
   @impl true

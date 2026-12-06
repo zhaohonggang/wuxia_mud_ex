@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.JinwuDaofa do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N藏刀内收，一招「开门楫盗」，刀锋自下而上划了个半弧，向$n的$l挥去",
@@ -135,6 +137,22 @@ defmodule Kantele.Combat.Skills.JinwuDaofa do
 
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 70}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练金乌刀法。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练金乌刀法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 jinwu-daofa.c）
   @impl true

@@ -15,6 +15,8 @@ defmodule Kantele.Combat.Skills.JinsheJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @impl true
   def id(), do: "jinshe-jian"
 
@@ -65,6 +67,22 @@ defmodule Kantele.Combat.Skills.JinsheJian do
   @doc "练招消耗：LPC practice_skill 扣 qi 70 / neili 70（须持剑，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 70, neili: 70}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你必须先找一把剑才能练剑法。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的气不够，没有办法练习金蛇剑法。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够，没有办法练习金蛇剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
