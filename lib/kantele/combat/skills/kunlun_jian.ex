@@ -13,6 +13,7 @@ defmodule Kantele.Combat.Skills.KunlunJian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skill
 
   @actions [
     %{
@@ -91,6 +92,22 @@ defmodule Kantele.Combat.Skills.KunlunJian do
 
   @impl true
   def practice_cost(), do: %{qi: 100, neili: 55}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 120 ->
+        {:error, "你的体力不够练昆仑剑法。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练昆仑剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 kunlun-jian.c）
   @impl true
