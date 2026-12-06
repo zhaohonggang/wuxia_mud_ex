@@ -23,6 +23,16 @@ defmodule Kantele.Combat.Skills.FeiyanZoubi do
   def practice_cost(), do: %{qi: 40, neili: 0}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太差了，迈不开丁字步。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

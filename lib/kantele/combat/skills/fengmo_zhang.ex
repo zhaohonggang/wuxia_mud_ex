@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.FengmoZhang do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N微一躬身，$w携带着刺耳的飕飕风声，擦地扫向$n的脚踝",
@@ -85,6 +87,22 @@ defmodule Kantele.Combat.Skills.FengmoZhang do
 
   @impl true
   def practice_cost(), do: %{qi: 70, neili: 69}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练疯魔杖法。\n"}
+
+      character.meta.vitals.neili < 75 ->
+        {:error, "你的内力不够练疯魔杖法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 fengmo-zhang.c）
   @impl true
