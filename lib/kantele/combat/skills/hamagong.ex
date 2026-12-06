@@ -150,6 +150,10 @@ defmodule Kantele.Combat.Skills.Hamagong do
     div(div(lvl * lvl * 15 * 20, 100), 200)
   end
 
+  # LPC `int difficult_level()` → 600（研修速度分母 100 + 本值）。
+  @impl true
+  def difficult_level(_stats), do: 600
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

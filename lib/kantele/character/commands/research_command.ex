@@ -11,6 +11,7 @@ defmodule Kantele.Character.ResearchCommand do
   alias Kantele.Character.Combat
   alias Kantele.Character.Records
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skills
 
   @max_times 100
   @min_skill_level 180
@@ -103,7 +104,10 @@ defmodule Kantele.Character.ResearchCommand do
         related_bonus
       end
 
-    improve = max(div(improve_per, 15 * 100), 1)
+    # LPC `improve = improve / 15 / (100 + SKILL_D(skill)->difficult_level())`：
+    # 逐步整除，不可合并分母；旧端口把难度写死为 100。
+    difficulty = difficulty_level(stats, character, skill_id)
+    improve = max(div(div(improve_per, 15), 100 + difficulty), 1)
 
     # Intelligence bonus
     improve =
@@ -214,6 +218,30 @@ defmodule Kantele.Character.ResearchCommand do
   defp chinese_number(n) when n > 10 and n <= 19, do: "十" <> chinese_number(n - 10)
   defp chinese_number(n) when n >= 20, do: "#{div(n, 10)}十" <> chinese_number(rem(n, 10))
   defp chinese_number(n), do: to_string(n)
+
+  # LPC `difficult_level()` 无显式参数，实现内部读 this_player/this_object；
+  # 优先用带角色上下文的形态，未导出时回落 Stats-only 形态，再回落默认 100。
+  defp difficulty_level(stats, character, skill_id) do
+    case Skills.get(skill_id) do
+      module when is_atom(module) ->
+        cond do
+          function_exported?(module, :difficult_level, 2) ->
+            normalize_difficulty(module.difficult_level(stats, character))
+
+          function_exported?(module, :difficult_level, 1) ->
+            normalize_difficulty(module.difficult_level(stats))
+
+          true ->
+            100
+        end
+
+      _ ->
+        100
+    end
+  end
+
+  defp normalize_difficulty(value) when is_integer(value) and value >= 0, do: value
+  defp normalize_difficulty(_), do: 100
 
   defp fail(conn, text) do
     conn

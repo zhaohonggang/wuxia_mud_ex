@@ -295,6 +295,10 @@ defmodule Kantele.Combat.Skills.LonelySword do
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
 
+  # LPC `int difficult_level()` → 400（研修速度分母 100 + 本值）。
+  @impl true
+  def difficult_level(_stats), do: 400
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

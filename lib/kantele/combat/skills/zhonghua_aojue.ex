@@ -231,6 +231,10 @@ defmodule Kantele.Combat.Skills.ZhonghuaAojue do
   @doc "LPC dodge_msg 表（供测试与审计）"
   def dodge_msgs(), do: @dodge_msgs
 
+  # LPC `int difficult_level()` → 500（研修速度分母 100 + 本值）。
+  @impl true
+  def difficult_level(_stats), do: 500
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

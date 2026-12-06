@@ -308,6 +308,29 @@ defmodule Kantele.Combat.Skills.JiuyangShengong do
 
   def query_effect_parry(_), do: 0
 
+  # LPC `difficult_level()`：liumai-shenjian > 200 且未转世 → 1400，否则 1000。
+  @impl true
+  def difficult_level(stats, character) do
+    if Stats.skill(stats, "liumai-shenjian") > 200 and not reborn?(character),
+      do: 1400,
+      else: 1000
+  end
+
+  @impl true
+  def difficult_level(_stats), do: 1000
+
+  # LPC `me->query("reborn")`：转世记录存在 env.reborn.count 或 stats.reborn。
+  defp reborn?(character) do
+    meta = Map.get(character || %{}, :meta, %{}) || %{}
+    env = Map.get(meta, :env, %{}) || %{}
+    stats = Map.get(meta, :stats, %{}) || %{}
+    count = Map.get(env, :reborn) || Map.get(env, "reborn") || %{}
+    count = if is_map(count), do: Map.get(count, :count) || Map.get(count, "count") || 0, else: count
+    bonus = if is_map(stats), do: Map.get(stats, :reborn) || %{}, else: %{}
+
+    count > 0 or Enum.any?(bonus, fn {_k, v} -> is_number(v) and v > 0 end)
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

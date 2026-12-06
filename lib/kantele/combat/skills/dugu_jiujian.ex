@@ -319,6 +319,15 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
     end
   end
 
+  # LPC `difficult_level()`：`can_learn/dugu-jiujian/nothing` 权限位为 1000，否则 600。
+  @impl true
+  def difficult_level(_stats, character) do
+    if Skill.mark?(character, "can_learn/dugu-jiujian/nothing"), do: 1000, else: 600
+  end
+
+  @impl true
+  def difficult_level(_stats), do: 600
+
   @impl true
   def query_action(_level, rng \\ &:rand.uniform/1), do: pick_uniform(@actions, rng)
 

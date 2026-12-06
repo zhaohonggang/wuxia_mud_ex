@@ -100,6 +100,10 @@ defmodule Kantele.Combat.Skills.WushenJian do
     end
   end
 
+  # LPC `int difficult_level()` → 700（研修速度分母 100 + 本值）。
+  @impl true
+  def difficult_level(_stats), do: 700
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

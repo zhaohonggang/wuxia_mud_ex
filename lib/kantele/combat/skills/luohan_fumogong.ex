@@ -89,6 +89,25 @@ defmodule Kantele.Combat.Skills.LuohanFumogong do
     div(div(lvl * lvl * 15 * k, 100), 200)
   end
 
+  # LPC `difficult_level()`：酒+少林+出家 200 / 少林+出家 400 / 有酒 600 / 其余 800。
+  @impl true
+  def difficult_level(_stats, character) do
+    fam = Family.name(Map.get(character || %{}, :meta, %{}) |> Map.get(:family, %{}))
+    env = Map.get(character || %{}, :meta, %{}) |> Map.get(:env, %{}) || %{}
+    has_item = Map.get(env, "skybook/item/xuanbingjiu") != nil
+    bonze? = class_of(character) == "bonze"
+
+    cond do
+      has_item and fam == "少林派" and bonze? -> 200
+      bonze? and fam == "少林派" -> 400
+      has_item -> 600
+      true -> 800
+    end
+  end
+
+  @impl true
+  def difficult_level(_stats), do: 800
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

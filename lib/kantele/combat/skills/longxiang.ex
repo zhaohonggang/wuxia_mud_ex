@@ -50,6 +50,16 @@ defmodule Kantele.Combat.Skills.Longxiang do
     div(div(lvl * lvl * 15 * 18, 100), 200)
   end
 
+  # LPC `difficult_level()`：有小无相功 → 3000；有九阳神功 → 1000；否则 500。
+  @impl true
+  def difficult_level(stats) do
+    cond do
+      Stats.skill(stats, "xiaowuxiang") > 0 -> 3000
+      Stats.skill(stats, "jiuyang-shengong") > 0 -> 1000
+      true -> 500
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

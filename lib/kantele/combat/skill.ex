@@ -179,6 +179,14 @@ defmodule Kantele.Combat.Skill do
   @doc "学习难度系数（对应 difficult_level/1，越小越容易升级）"
   @callback difficult_level(Stats.t()) :: non_neg_integer()
 
+  @doc """
+  需读取角色状态（门派/转世/权限位）的学习难度钩子。
+
+  LPC `difficult_level()` 无形参，实现内部用 `this_player()`/`this_object()`；
+  引擎优先调本形态，未导出时回落 `difficult_level/1`。
+  """
+  @callback difficult_level(Stats.t(), term()) :: non_neg_integer()
+
   @doc "被动招架加成（对应 query_effect_parry/1，按等级阶梯）"
   @callback query_effect_parry(Stats.t()) :: non_neg_integer()
 
@@ -242,6 +250,7 @@ defmodule Kantele.Combat.Skill do
     hit_ob: 5,
     practice_check: 1,
     difficult_level: 1,
+    difficult_level: 2,
     query_effect_parry: 1,
     query_effect_dodge: 1,
     query_neili_improve: 2,

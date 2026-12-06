@@ -49,6 +49,12 @@ defmodule Kantele.Combat.Skills.ZixiaShengong do
     div(div(lvl * lvl * 15 * k, 100), 200)
   end
 
+  # LPC `difficult_level()`：pixie-jian > 300 → 500，否则 50。
+  @impl true
+  def difficult_level(stats) do
+    if Stats.skill(stats, "pixie-jian") > 300, do: 500, else: 50
+  end
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

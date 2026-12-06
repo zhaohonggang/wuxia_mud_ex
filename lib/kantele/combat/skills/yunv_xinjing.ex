@@ -103,6 +103,10 @@ defmodule Kantele.Combat.Skills.YunvXinjing do
     div(div(lvl * lvl * 15 * 16, 100), 200)
   end
 
+  # LPC `int difficult_level()` → 400（研修速度分母 100 + 本值）。
+  @impl true
+  def difficult_level(_stats), do: 400
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

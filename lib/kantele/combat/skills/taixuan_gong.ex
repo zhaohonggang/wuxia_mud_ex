@@ -342,6 +342,10 @@ defmodule Kantele.Combat.Skills.TaixuanGong do
   @doc "LPC dodge_msg 表（供测试与审计）"
   def dodge_msgs(), do: @dodge_msgs
 
+  # LPC `difficult_level()`：注掉的分支不算，实际 return 1200。
+  @impl true
+  def difficult_level(_stats), do: 1200
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1), do: query_action(level, rng, nil)
 
