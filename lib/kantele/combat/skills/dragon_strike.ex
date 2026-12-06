@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.DragonStrike do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N双掌平平提到胸前，神色沉重的缓缓施出「亢龙有悔」推向$n的$l",
@@ -205,6 +207,22 @@ defmodule Kantele.Combat.Skills.DragonStrike do
 
   @impl true
   def practice_cost(), do: %{qi: 120, neili: 0}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练龙打击必须空手。\n"}
+
+      character.meta.vitals.qi < 150 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练龙打击。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 dragon-strike.c）
   @impl true
