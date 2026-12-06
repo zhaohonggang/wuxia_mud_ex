@@ -44,6 +44,19 @@ defmodule Kantele.Combat.Skills.WuxingJueming do
   def practice_cost(), do: %{qi: 70, neili: 50}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的气不够，没有办法练习无形绝命。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够，没有办法练习无形绝命。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.WeituoGun do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N一招「黄石纳履」，手中$w如蜻蜓点水般，招招向$n的下盘要害点去",
@@ -113,6 +115,22 @@ defmodule Kantele.Combat.Skills.WeituoGun do
 
   @impl true
   def practice_cost(), do: %{qi: 62, neili: 61}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "club" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练韦陀棍。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的体力不够练韦陀棍。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 weituo-gun.c）
   @impl true

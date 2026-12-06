@@ -78,6 +78,21 @@ defmodule Kantele.Combat.Skills.WushenJian do
   def practice_cost(), do: %{qi: 60, neili: 0}
 
   @impl true
+  def practice_check(character) do
+    neili_cost = div(Stats.skill(character.meta.stats, "wushen-jian"), 2) + 60
+
+    cond do
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < neili_cost ->
+        {:error, "你的内力不够练衡山五神剑。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

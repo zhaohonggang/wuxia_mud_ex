@@ -107,6 +107,22 @@ defmodule Kantele.Combat.Skills.WuyueBlade do
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 61}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练巫月刀法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的体力不够练巫月刀法。\n"}
+
+      true -> :ok
+    end
+  end
+
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
 

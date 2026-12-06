@@ -79,6 +79,22 @@ defmodule Kantele.Combat.Skills.WuyunJianfa do
   @impl true
   def practice_cost(), do: %{qi: 40, neili: 38}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练五韵七弦剑。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的体力不够练五韵七弦剑。\n"}
+
+      true -> :ok
+    end
+  end
+
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
 

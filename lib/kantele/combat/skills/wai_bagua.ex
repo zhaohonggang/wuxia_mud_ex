@@ -60,6 +60,22 @@ defmodule Kantele.Combat.Skills.WaiBagua do
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 60}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Stats.skill(character.meta.stats, "wai-bagua") < 100 ->
+        {:error, "你对外八卦神功的了解甚浅，还不足以自行锻炼。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练护体神功。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 wai-bagua.c）
   @impl true
   def valid_learn(stats, _character) do
