@@ -94,6 +94,23 @@ defmodule Kantele.Combat.Skills.QishiJi do
   @impl true
   def practice_cost(), do: %{qi: 70, neili: 40}
 
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"club\"，qi>=80，neili>=50"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "club" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练圣骑士戟。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练圣骑士戟。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 qishi-ji.c）
   @impl true
   def valid_learn(stats, character) do

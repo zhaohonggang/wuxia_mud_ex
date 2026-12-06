@@ -112,6 +112,20 @@ defmodule Kantele.Combat.Skills.QingyunBian do
   @impl true
   def practice_cost(), do: %{qi: 30, neili: 0}
 
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"whip\"，qi>=50（LPC 无 neili 门槛）"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "whip" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练青云鞭法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC valid_learn：
   #   max_neili >= 500
   #   shaolin-xinfa >= 80

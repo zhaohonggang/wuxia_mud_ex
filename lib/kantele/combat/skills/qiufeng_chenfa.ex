@@ -81,7 +81,28 @@ defmodule Kantele.Combat.Skills.QiufengChenfa do
   @impl true
   def practice_cost(), do: %{qi: 35, neili: 10}
 
-  # LPC `valid_learn(object me)`（源 qiufeng-chenfa.c）
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"whip\"，qi>=50，neili>=30"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "whip" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练秋风尘法。\n"}
+
+      character.meta.vitals.neili < 30 ->
+        {:error, "你的体力不够练秋风尘法。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
+  def query_action(level, rng \\ &:rand.uniform/1) do
+    Skill.pick_action(@actions, level, rng)
+  end
+
   @impl true
   def valid_learn(stats, character) do
     lvl = Stats.skill(stats, id())

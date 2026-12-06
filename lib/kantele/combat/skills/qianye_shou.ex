@@ -121,6 +121,23 @@ defmodule Kantele.Combat.Skills.QianyeShou do
   @impl true
   def practice_cost(), do: %{qi: 68, neili: 64}
 
+  @doc "练招门槛：LPC practice_skill 检查空手，qi>=75，neili>=70"
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "你必须空手练习！\n"}
+
+      character.meta.vitals.qi < 75 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练如来千叶手。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 qianye-shou.c）
   @impl true
   def valid_learn(stats, character) do
