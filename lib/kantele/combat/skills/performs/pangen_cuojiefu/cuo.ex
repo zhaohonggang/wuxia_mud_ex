@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.PangenCuojiefu.Cuo do
   无条件扣 30 真气；命中判定 `random(盘根错节斧) > 目标parry/2`：
   命中令目标忙乱 `盘根错节斧/18 + 1` 轮；未命中令攻击方忙乱 2 轮。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` 取引用快照（`%{id,pid,name,room_id}`）的 meta，缺 meta 时按「非忙」处理；
   - 攻击方忙乱经 `Performs.feedback/3` 由目标侧回传。

@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyangJian.Xian do
   `level/2 + random(level) > 目标轻功`：命中则攻击方忙乱 1、
   目标忙乱 `level/26 + 2`；未命中则攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 目标忙乱门槛（`target->is_busy()`）与目标侧忙乱设置都在目标侧结算
     （目标 ref 无 combat，攻击方不可查），命中后的目标忙乱经
     `Combat.start_busy/2` 施加，攻击方忙乱经

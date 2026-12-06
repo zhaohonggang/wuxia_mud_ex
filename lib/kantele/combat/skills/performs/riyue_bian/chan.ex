@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.RiyueBian.Chan do
   攻击方发 `perform-incoming`；目标侧掷 `whip/2 + random(whip)` 对抗其 parry：
   命中则目标 busy `riyue-bian/20+2`、攻击方 busy 1；失手攻击方 busy 2。
 
-  差异（TODO(migrate)）：LPC 在攻击方师兄读 `target->is_busy()` 直接拒绝，
+  核对说明：LPC 在攻击方师兄读 `target->is_busy()` 直接拒绝，
   本版目标 busy 时由目标侧静默忽略；`living(target)` 检查省略。
   """
 

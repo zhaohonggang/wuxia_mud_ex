@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LingxiaoQuan.Jue do
   攻击方忙乱 2、伤害 `cuff/2 + random(cuff/2)`（20% 外伤比例）；
   未命中扣 30 真气、攻击方忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->do_damage(UNARMED_ATTACK, damage, 20, msg)` 折算为
     `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage, 5))`；
   - JUE 宏（`"「" HIW "凌宵总诀" NOR "」"`）在 C 侧展开+去色后合并为单段

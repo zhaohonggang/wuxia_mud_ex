@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.HanbingZhenqi.Powerup do
   扣 100 内力；`attack`=`defense`=`寒冰真气/3`；持续 寒冰真气 秒；
   战斗中忙乱 `1+random(3)`；到期回收加成。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `apply/attack`、`apply/defense` 与 `set_temp("powerup")` 由引擎 buff
     机制承担（真实运行为 `Kantele.Combat.Skills.HanbingZhenqi.Powerup` 的
     `Performs.Simple` spec，见 `skills/hanbing_zhenqi.ex`），本文件为并存的对齐副本；

@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.BoyunSuowu.Dian do
   （ap = hand + dex*10）对抗 `dodge + dex*10`：命中则目标忙乱 `ap/100+2`；
   两分支攻击方均扣 500 内力（回执）。
 
-  差异（TODO(migrate)）：LPC 在 `target->is_busy()` 时不追加忙乱、仍扣内力，
+  核对说明：LPC 在 `target->is_busy()` 时不追加忙乱、仍扣内力，
   本版目标忙乱时整事忽略（与 dagou_bang/chan 同构）；`living(target)` 检查省略
   （敌人列表只存引用快照，由目标侧 `combat/perform-incoming` 死亡检查兜底）。
   """

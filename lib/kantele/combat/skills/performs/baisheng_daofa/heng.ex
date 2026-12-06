@@ -17,7 +17,7 @@ defmodule Kantele.Combat.Skills.Performs.BaishengDaofa.Heng do
     `ap/2>dp` 且目标持械 → `<目标兵器>再也拿捏不住，应声而出。`；
   - 未中：`$n奋力招架，硬生生的挡住了这令天地失色之必杀一击！`，扣 150 内力、忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `final` 分支的 `weapon->move(environment(me))`（缴械落地）本版仅保留文案，
     未实现实际移出（沿用 shenmen_jian/ci 先例）。
   """

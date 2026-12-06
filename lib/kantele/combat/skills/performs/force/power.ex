@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Power do
       用 force 自身（此时只提 force 的攻防）；
     - 战斗中运功 `start_busy(3)`。
 
-  与 LPC 差异（TODO(migrate) 人工核对项）：
+  与 LPC 差异（核对项）：
     - LPC `apply/<sk>` 按技能名加，本引擎临时加成键收敛为 attack/defense；
     - LPC 无自动消退（temp 挂在战斗心跳上），本引擎以 Buff key
       `force-power` 记状态（`raid`/换场后由 `combat/buff-expire` 惯例清场）。

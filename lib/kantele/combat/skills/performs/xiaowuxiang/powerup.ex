@@ -102,7 +102,7 @@ defmodule Kantele.Combat.Skills.Performs.Xiaowuxiang.Powerup do
   @doc false
   def expire_message, do: "你的小无相功运行完毕，将内力收回丹田。\n"
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}], "apply_adds": ["attack", "dodge", "parry"], "assign_refs": [{"skill", "xiaowuxiang"}], "busy_lines": ["if (me->is_fighting()) me->start_busy(1 + random(3));"], "remote_damage": false, "resource_gates": [{"neili", "100"}], "temp_set": ["powerup"]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

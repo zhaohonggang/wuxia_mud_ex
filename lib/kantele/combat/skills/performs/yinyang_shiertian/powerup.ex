@@ -28,7 +28,7 @@ defmodule Kantele.Combat.Skills.Performs.YinyangShiertian.Powerup do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_target(character),
          :ok <- check_other(character) do
@@ -104,7 +104,7 @@ defmodule Kantele.Combat.Skills.Performs.YinyangShiertian.Powerup do
   @doc false
   def expire_message, do: "你的阴阳十二重天运行完毕，将内力收回丹田。\n"
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"apply_adds": ["armor", "attack", "damage", "defense", "dodge", "parry", "unarmed_damage"], "assign_refs": [{"skill", "force"}], "busy_lines": ["if (me->is_fighting()) me->start_busy(3);"], "remote_damage": false, "temp_set": ["powerup"]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

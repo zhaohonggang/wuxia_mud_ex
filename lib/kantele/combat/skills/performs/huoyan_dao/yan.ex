@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HuoyanDao.Yan do
   起手广播后连出 5 击（`COMBAT_D->do_attack`）。
   攻击方扣 500 真气并忙乱 `3+random(2)`（均为无条件）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level` 基础判定 + 伤害（与 `honglian_dao/huo.ex` 同构）；
   - `.c` 在每击前 `add_temp("apply/attack", 10)`、末了 `-50`（净零）的

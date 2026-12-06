@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HuaguMianzhang.Hua do
   附加 huagu 毒（`level = jiali + random(jiali)`，`duration = ap/60 + random(ap/60)`）、
   攻击方忙乱 2；未命中攻击方忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `do_damage(..., 40, (: final, me, target, damage :))` 的 `final` 回调折算为
     命中分支内的毒附着 + 结果文案；

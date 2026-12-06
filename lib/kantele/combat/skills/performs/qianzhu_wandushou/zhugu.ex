@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
   并令目标中 `qianzhu_wandushou` 毒（level/duration 见 LPC），攻击方
   扣 200 真气并忙乱 2；未命中则攻击方扣 80 真气并忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `target->affect_by("qianzhu_wandushou", …)` 折算为
     `ConditionEvent.apply_poison/2`（`.c` 未给毒名，此处补 `"蛛蛊毒"`
     供显示，属信息性补充）；

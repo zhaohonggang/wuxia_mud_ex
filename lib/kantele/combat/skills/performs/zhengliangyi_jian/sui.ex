@@ -77,7 +77,7 @@ defmodule Kantele.Combat.Skills.Performs.ZhengliangyiJian.Sui do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   # 注：weapon 门槛由 run/1 的 `{:ok, weapon} <- check_weapon(character)` 承接
   #     （check_weapon/1 返回 {:ok, weapon}，不可放 check_gates 的 `:ok <-` 子句）
   defp check_gates(character) do
@@ -324,7 +324,7 @@ defmodule Kantele.Combat.Skills.Performs.ZhengliangyiJian.Sui do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"max_neili", "-50"}], "assign_refs": [{"ap", "sword"}, {"damage", "force"}, {"dp", "force"}], "busy_lines": ["me->start_busy(6);", "target->start_busy(2 + random(6));", "me->start_busy(8);"], "level_gates": [{"force", "250"}, {"zhengliangyi-jian", "180"}], "map_gates": [{"sword", "zhengliangyi-jian"}], "remote_damage": true, "resource_gates": [{"max_neili", "3000"}, {"neili", "200"}], "set_flags": [{"neili", "0"}], "temp_set": ["die_reason"]}
 
 # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

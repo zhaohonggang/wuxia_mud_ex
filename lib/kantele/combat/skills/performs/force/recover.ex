@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Recover do
   真气不足时按 `neili/n` 比例缩减回气量）；回气 `q`（上限 `eff_qi`）；
   战斗中且无 `special_skill/self` 忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Recover`（`skills/force_recover.ex`）
     的 `Performs.Simple` spec，本文件为并存的对齐副本（仅供文案对齐）；
   - LPC `eff_qi` 对应本引擎 `vitals.max_qi`（`Vitals.wound/3` 削减 `max_*`，

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.RiyueBian.He do
   `count = whip/5`；失手 `attack_time = 5`、`count = 0`。
   攻击方按 `attack_time*20` 扣内力、busy `1+random(attack_time)`。
 
-  差异（TODO(migrate)）：LPC `do_attack` 逐次连击与 `apply/attack` 临时加成
+  核对说明：LPC `do_attack` 逐次连击与 `apply/attack` 临时加成
   未建模，折算为一次合计伤害；`living(target)` 检查省略。
   """
 

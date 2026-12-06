@@ -2,25 +2,43 @@ defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Lang do
   @moduledoc """
   perform「惊涛骇浪」（source xuanming-zhang/lang.c，inherit F_SSERVER）
 
-  两掌连击：两掌均 `ap/2+random(ap)>dp`；攻击方扣内气 / 忙乱由目标侧经
-  `combat/perform-feedback` 回执。
+  门序按 LPC：已学此招 → 目标在战斗中 → 空手 → 玄冥神功>=180 → 玄冥神掌>=180 →
+  最大内力>=3000 → 激发 `force` 为玄冥神功 → 准备 `strike` 为玄冥神掌 →
+  真气>=800 → 目标存活。
+
+  两掌均以 `ap/2 + random(ap) > dp` 判定，`ap = strike + force`，
+  `dp = 目标 dodge + 目标 force`；命中 `damage = ap + random(ap/2)`。
+
+  核对说明：
+  - LPC 只在两掌前调用一次 `me->start_busy(4)`，回执只随第一掌发送 busy=4，
+    第二掌回执 busy=0；
+  - `do_damage(..., 60, (: final1 ...))` / `do_damage(..., 70, (: final2 ...))`
+    折算为 qi 伤害 + 60%/70% 创伤，并按 `final1/final2` 落 `xuanming_poison`
+    （`level = jiali*3`，`duration = lvl/40 + random(lvl/20)`，`id = 攻击方 id`）；
+  - 空手门按 LPC `query_temp("weapon") || query_temp("secondary_weapon")`
+    同时检查主手与副手；
+  - LPC 起手与两掌文案分别 `message_sort`；本版起手在攻击方广播、两掌在
+    目标侧广播，`$N/$n/$p` 由 `Messages.interpolate/2` 渲染；
+  - `living(target)` 在攻击方无 meta 可查，由目标侧死亡检查兜底。
   """
 
   @behaviour Kantele.Combat.Perform
 
   import Kalevala.Character.Conn
 
-  alias Kantele.Combat.Broadcast
-  alias Kantele.Character.CommandView
-  alias Kantele.Character.Combat
-  alias Kantele.Character.Stats
   alias Kalevala.Event
-  alias Kantele.Combat.Engine
+  alias Kantele.Character.CommandView
+  alias Kantele.Character.ConditionEvent
+  alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
+  alias Kantele.Combat.Broadcast
+  alias Kantele.Combat.Engine
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
+  alias Kantele.Combat.Skill
 
   @perform_id "xuanming-zhang/lang"
+  @move_name "「惊涛骇浪」"
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -33,8 +51,14 @@ defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Lang do
     ap = Stats.skill(stats, "strike") + Stats.skill(stats, "force")
 
     with :ok <- check_perform_known(character),
-         :ok <- check_gates(character),
-         {:ok, target} <- target(combat) do
+         {:ok, target} <- target(combat),
+         :ok <- check_weapon(character),
+         :ok <- check_levels(stats),
+         :ok <- check_max_neili(character),
+         :ok <- check_mapped(stats),
+         :ok <- check_prepared(stats),
+         :ok <- check_neili(character),
+         :ok <- check_target_alive(target) do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
@@ -43,12 +67,14 @@ defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Lang do
           perform_id: @perform_id,
           level: lvl,
           skill: lvl,
+          lvl: lvl,
+          jiali: combat.jiali,
           ap: ap,
           rng: rng
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target)
     else
       {:error, message} ->
         conn
@@ -65,79 +91,93 @@ defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Lang do
     end
   end
 
-  defp check_gates(character) do
-    with :ok <- check_levels(character),
-         :ok <- check_mapped(character),
-         :ok <- check_resources(character),
-         :ok <- check_weapon(character) do
+  defp target(combat) do
+    case combat.enemies do
+      [enemy | _] -> {:ok, enemy}
+      [] -> {:error, "#{@move_name}只能对战斗中的对手使用。\n"}
+    end
+  end
+
+  # LPC: if (me->query_temp("weapon") || me->query_temp("secondary_weapon"))
+  defp check_weapon(character) do
+    if Skill.wielding?(character) or Skill.secondary_wielding?(character) do
+      {:error, "#{@move_name}只能空手施展。\n"}
+    else
       :ok
     end
   end
 
-  defp check_levels(character) do
-    stats = character.meta.stats
-
+  defp check_levels(stats) do
     cond do
-      Stats.skill(stats, "xuanming-shengong") < 180 -> {:error, "你的玄冥神功火候不够，无法施展「惊涛骇浪」。\n"}
-      Stats.skill(stats, "xuanming-zhang") < 180 -> {:error, "你的玄冥神掌不够熟练，无法施展「惊涛骇浪」。\n"}
-      true -> :ok
-    end
-  end
+      Stats.skill(stats, "xuanming-shengong") < 180 ->
+        {:error, "你的玄冥神功火候不够，无法施展#{@move_name}。\n"}
 
-  defp check_mapped(character) do
-    stats = character.meta.stats
-
-    cond do
-      Stats.mapped(stats, "force") != "xuanming-shengong" ->
-        {:error, "你没有激发玄冥神功为内功，无法施展「惊涛骇浪」。\n"}
-
-      Stats.prepared_perform(stats, "strike") == nil or
-          Stats.prepared_perform(stats, "strike") |> String.split("/") |> hd() != "xuanming-zhang" ->
-        {:error, "你没有准备玄冥神掌，无法施展「惊涛骇浪」。\n"}
+      Stats.skill(stats, "xuanming-zhang") < 180 ->
+        {:error, "你的玄冥神掌不够熟练，无法施展#{@move_name}。\n"}
 
       true ->
         :ok
     end
   end
 
-  defp check_resources(character) do
-    vitals = character.meta.vitals
-
-    cond do
-      vitals.max_neili < 3000 -> {:error, "你的内力修为不足，无法施展「惊涛骇浪」。\n"}
-      vitals.neili < 800 -> {:error, "你的真气不够，无法施展「惊涛骇浪」。\n"}
-      true -> :ok
+  defp check_max_neili(character) do
+    if character.meta.vitals.max_neili < 3000 do
+      {:error, "你的内力修为不足，无法施展#{@move_name}。\n"}
+    else
+      :ok
     end
   end
 
-  defp check_weapon(character) do
-    combat = character.meta.combat
-
-    cond do
-      Combat.weapon(combat) != nil -> {:error, "「惊涛骇浪」只能空手施展。\n"}
-      true -> :ok
+  defp check_mapped(stats) do
+    if Stats.mapped(stats, "force") != "xuanming-shengong" do
+      {:error, "你没有激发玄冥神功为内功，无法施展#{@move_name}。\n"}
+    else
+      :ok
     end
   end
 
-  defp apply_effect(conn, character) do
-    # 前置广播：攻击方文案；内力消耗/忙乱由目标侧结算后经 perform-feedback 回执。
-    conn =
-      Broadcast.publish(
-        conn,
-        "\n$N默运玄冥神功，展出绝招「惊涛骇浪」，猛然间欺身向前，双掌齐出，掌风阴寒无比，掌未到，风先至，瞬息间双掌已拍向$n！\n",
-        n1: character.name
-      )
+  defp check_prepared(stats) do
+    case Stats.prepared_perform(stats, "strike") do
+      nil ->
+        {:error, "你没有准备玄冥神掌，无法施展#{@move_name}。\n"}
 
-    conn
-    |> put_character(character)
+      value ->
+        if String.split(value, "/") |> hd() == "xuanming-zhang" do
+          :ok
+        else
+          {:error, "你没有准备玄冥神掌，无法施展#{@move_name}。\n"}
+        end
+    end
+  end
+
+  defp check_neili(character) do
+    if character.meta.vitals.neili < 800 do
+      {:error, "你的真气不够，无法施展#{@move_name}。\n"}
+    else
+      :ok
+    end
+  end
+
+  defp check_target_alive(target) do
+    if not dead?(target) do
+      :ok
+    else
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
+    end
+  end
+
+  defp dead?(%{meta: %{combat: %{dead: dead}}}), do: dead == true
+  defp dead?(_), do: false
+
+  defp apply_effect(conn, character, target) do
+    # LPC: msg = HIW "\n$N" HIW "默运玄冥神功，展出绝招「惊涛骇浪」，……已拍向$n" HIW "！\n" NOR;
+    Broadcast.publish(
+      conn,
+      "\n$N默运玄冥神功，展出绝招「惊涛骇浪」，猛然间欺身向前，双掌齐出，掌风阴寒无比，掌未到，风先至，瞬息间双掌已拍向$n！\n",
+      n1: character.name,
+      n2: target.name
+    )
     |> assign(:prompt, false)
-  end
-
-  defp target(combat) do
-    case combat.enemies do
-      [enemy | _] -> {:ok, enemy}
-      [] -> {:error, "「惊涛骇浪」只能对战斗中的对手使用。\n"}
-    end
   end
 
   defp ref(character) do
@@ -147,7 +187,7 @@ defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Lang do
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
     if character.meta.combat.dead do
-      Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+      conn
     else
       do_resolve_incoming(conn, character, attacker, data)
     end
@@ -155,28 +195,37 @@ defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Lang do
 
   defp do_resolve_incoming(conn, character, attacker, data) do
     stats = character.meta.stats
-    ap = Map.get(data, :ap, 0)
+    ap = max(Map.get(data, :ap, 0), 1)
     rng = Map.get(data, :rng, &:rand.uniform/1)
+    lvl = Map.get(data, :lvl, 0)
+    jiali = Map.get(data, :jiali, 0)
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "force")
 
-    conn = first_strike(conn, character, attacker, ap, dp, rng)
-    character = conn.character
-    second_strike(conn, character, attacker, ap, dp, rng)
+    {conn, character} = first_strike(conn, character, attacker, ap, dp, rng, lvl, jiali)
+    second_strike(conn, character, attacker, ap, dp, rng, lvl, jiali)
   end
 
-  # 第一掌
-  defp first_strike(conn, character, attacker, ap, dp, rng) do
-    hit? = div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp
+  # 第一掌：LPC 命中 150 真气 / 60% 创伤 / final1 寒毒，落空 75 真气。
+  defp first_strike(conn, character, attacker, ap, dp, rng, lvl, jiali) do
+    hit? = div(ap, 2) + Engine.rand(rng, ap) > dp
 
     {conn, character} =
       if hit? do
-        Performs.feedback(attacker, 150, 4)
-        damage = ap + Engine.rand(rng, max(div(ap, 2), 1))
-        vitals = Vitals.damage(character.meta.vitals, :qi, damage)
+        damage = ap + Engine.rand(rng, div(ap, 2))
+
+        vitals =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * 60, 100))
+
         character = %{character | meta: %{character.meta | vitals: vitals}}
+        conn = apply_xuanming_poison(conn, attacker, lvl, jiali, rng)
+
+        # LPC: me->start_busy(4) 在两掌前只调用一次。
+        Performs.feedback(attacker, %{neili_cost: 150, busy: 4})
         {conn, character}
       else
-        Performs.feedback(attacker, 75, 4)
+        Performs.feedback(attacker, %{neili_cost: 75, busy: 4})
         {conn, character}
       end
 
@@ -194,24 +243,28 @@ defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Lang do
         n2: character.name
       )
 
-    conn = Broadcast.publish(conn, body)
-
-    {conn, character}
+    {Broadcast.publish(conn, body), character}
   end
 
-  # 第二掌
-  defp second_strike(conn, character, attacker, ap, dp, rng) do
-    hit? = div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp
+  # 第二掌：LPC 命中 200 真气 / 70% 创伤 / final2 寒毒，落空 100 真气。
+  defp second_strike(conn, character, attacker, ap, dp, rng, lvl, jiali) do
+    hit? = div(ap, 2) + Engine.rand(rng, ap) > dp
 
-    character =
+    {conn, character} =
       if hit? do
-        Performs.feedback(attacker, 200, 4)
-        damage = ap + Engine.rand(rng, max(div(ap, 2), 1))
-        vitals = Vitals.damage(character.meta.vitals, :qi, damage)
-        %{character | meta: %{character.meta | vitals: vitals}}
+        damage = ap + Engine.rand(rng, div(ap, 2))
+
+        vitals =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * 70, 100))
+
+        conn = apply_xuanming_poison(conn, attacker, lvl, jiali, rng)
+        Performs.feedback(attacker, %{neili_cost: 200, busy: 0})
+        {conn, %{character | meta: %{character.meta | vitals: vitals}}}
       else
-        Performs.feedback(attacker, 100, 4)
-        character
+        Performs.feedback(attacker, %{neili_cost: 100, busy: 0})
+        {conn, character}
       end
 
     msg =
@@ -233,6 +286,18 @@ defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Lang do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # LPC final1/final2: target->affect_by("xuanming_poison", ([level: jiali*3,
+  # id: me->query("id"), duration: lvl/40 + random(lvl/20)]))
+  defp apply_xuanming_poison(conn, attacker, lvl, jiali, rng) do
+    para = %{
+      "level" => jiali * 3,
+      "duration" => div(lvl, 40) + Engine.rand(rng, div(lvl, 20)),
+      "id" => attacker.id
+    }
+
+    ConditionEvent.apply_poison_condition(conn, "xuanming_poison", para)
+  end
+
+  # 原始抽取事实（保留供核对）：
   #   %{"add_costs": [{"neili", "-100"}, {"neili", "-150"}, {"neili", "-200"}, {"neili", "-75"}], "affect_by": ["xuanming_poison"], "assign_refs": [{"ap", "strike"}, {"dp", "dodge"}, {"lvl", "xuanming-zhang"}], "busy_lines": ["me->start_busy(4);"], "level_gates": [{"xuanming-shengong", "180"}, {"xuanming-zhang", "180"}], "map_gates": [{"force", "xuanming-shengong"}], "prepared_gates": [{"strike", "xuanming-zhang"}], "remote_damage": true, "resource_gates": [{"max_neili", "3000"}, {"neili", "800"}]}
 end

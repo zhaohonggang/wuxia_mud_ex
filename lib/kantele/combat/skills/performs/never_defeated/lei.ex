@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Lei do
   - 否则 `random(ap) > dp` → 「平生何曾见过这样的招数…颓然倒地！」并**目标即死**；
   - 否则 → 「大吃一惊，连忙胡乱抵挡，居然没有一点伤害，侥幸得脱！」。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分

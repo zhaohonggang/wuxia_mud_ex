@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunJian.Ni do
   两种消耗都依赖命中结果，故经 `Performs.feedback(attacker, neili, busy)`
   在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `improve` 的「最多累加 5 个可用剑类技能」折算为 `stats.skills` 取前 5 项
     等级之和（同 `baihua_cuoquan/hong.ex`、`poyang_jian/long.ex` 先例）；
   - `.c` 起手文案剥色后是**三段**字面量

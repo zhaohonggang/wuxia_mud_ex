@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Bian do
         目标被点中穴道（no_perform），10+random(ap/30) 后自行恢复；
   未命中：扣 150 内力、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `final()` 的 `target->set_temp("no_perform", 1)` 折算为目标侧 combat.temp 标记；
     `call_out("bian_end", …)` 定时清除未建模，恢复文案保留在命中分支内；
   - LPC `can_perform` 的键是 `pixie-jian/po`（葵花魔功源自辟邪剑谱的取巧写法），

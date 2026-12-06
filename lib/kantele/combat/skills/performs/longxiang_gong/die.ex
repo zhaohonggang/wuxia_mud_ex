@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Die do
     连出 5 击（`COMBAT_D->do_attack`），其间 `random(5)<2` 且目标不忙则目标忙乱 1；
   - 攻击方无条件扣 300 真气、忙乱 `1 + random(5)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案中 `NOR + WHT` 的 `+` 使首段与「象跌势」分离，而「象跌势」与其后段
     只隔颜色宏会被 C 侧合并，故起手文案为两段（用 `Enum.join/2` 保持不合并）；
   - 击飞分支与命中分支都依赖目标属性，故全部结算（含起手广播）在目标侧

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Gui do
   （`ap = 辟邪剑法*2`）：命中则目标忙乱 `ap/45 + 2`、攻击方忙乱 1；
   未命中则攻击方忙乱 2。两种情况攻击方均扣 50 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - **目标忙乱门槛**（`target->is_busy()`，文案 `target->name() + "目前正自顾不暇，
     放胆攻击吧。\\n"`——注意此处**无**全角叹号）在攻击方不可得，故移到目标侧
     `resolve_incoming` 判定，文案以 `$n` 绑定目标名（同 `miaojia_jian/zhai.ex`）；

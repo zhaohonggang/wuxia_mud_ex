@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Qi do
   无兵器/针类 86% 外伤、坚硬兵器（damage>180 或锤类）74%、普通兵器 55% 且兵器
   碎裂脱手；命中扣 400 真气。攻击方无条件忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `do_damage(UNARMED_ATTACK, damage, percent, msg)` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, div(damage*percent, 100))`；
   - 三档文案各被 `weapon->name()` 拆成 1/3/3 段，E 侧按原样用 `<>` 拆分；

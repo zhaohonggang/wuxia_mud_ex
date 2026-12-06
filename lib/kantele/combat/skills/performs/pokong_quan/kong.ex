@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.PokongQuan.Kong do
   `start_busy(2 + random(3))`。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `damage` 基数（henshan-quan 等级）在攻击方 `run` 中算出并经 event
     data 传给目标侧，随机部分与命中判定同在目标侧消耗同一 `rng`
     （保持与 LPC 相同的随机消耗顺序）；

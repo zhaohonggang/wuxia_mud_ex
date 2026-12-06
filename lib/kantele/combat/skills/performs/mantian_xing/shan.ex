@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Shan do
   `random(my_exp) > 目标combat_exp`（`my_exp = combat_exp + 满天星³/10`）：
   命中造成 `满天星/3 + random(满天星/3)` 外伤；未命中则被闪过。攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo`/`eff_status_msg` 与 `hit_ob`
     的附加信息未建模，折算为单次 wound 结算；
   - `weapon->query("base_unit")` 未建模，省略该插入段；

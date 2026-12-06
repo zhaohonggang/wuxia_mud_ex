@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Pi do
   `ap/2 + random(ap) > 目标闪避`（`ap = 轻功`）取 `count = ap/4`（命中）或
   `ap/8`（未命中），并连出 9 击，攻击方扣 100 真气、忙乱 `1 + random(7)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `me->add_temp("apply/attack|apply/damage|apply/unarmed_damage", ±count)`
     三组临时加成折入目标侧逐击（attack 类折入命中判定、damage 类折入每击伤害），
     收招的三个 `-count` 不再重复落账（同 `luoyan_jian/luo.ex`）；

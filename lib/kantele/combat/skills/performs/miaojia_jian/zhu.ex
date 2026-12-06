@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Zhu do
   （`ap = sword`）对目标 `parry` 在目标侧结算：命中则攻击方扣 150 真气、忙乱 2，
   目标 qi 伤 `ap/2 + random(ap/2)`、qi 上限伤 60%；未命中则攻击方扣 50 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分
     （起手在攻击方 `apply_effect` 广播，命中/未命中分支在目标侧广播，
     同 `guzhuo_zhang/yu.ex`）；

@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Shi do
   damage/4、jing 创 damage/8、附加 corpse_poison），攻击方扣 300 真气并忙乱 3；
   未命中扣 200 真气并忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `filter_array(all_inventory(environment(me)), …)` 尸体选取在本引擎
     未建模（无 CORPSE_OB / defeated_by，尸体仅由 feature_damage 留钩子），
     尸体门槛恒判「附近有尸体」、尸体名恒取 `"路边的行人"`，且不消耗尸体；

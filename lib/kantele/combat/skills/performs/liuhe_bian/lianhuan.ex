@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuheBian.Lianhuan do
   命中则连出六击【天/地/人/神/鬼/六合】，第 i 击伤害 `hurt/i`（i 自 6 递减到 1）、
   50% 外伤比例，扣 300 真气、忙乱 2；未命中扣 200 真气、忙乱 2+random(3)。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 6 次 `COMBAT_D->do_damage(WEAPON_ATTACK, hurt/i, 50, msg)` 折算为
     逐击 `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage*50, 100))`；
   - 命中后攻击方的 `set_temp("lianhuan",1)` / `add_temp("apply/damage", lvl)`

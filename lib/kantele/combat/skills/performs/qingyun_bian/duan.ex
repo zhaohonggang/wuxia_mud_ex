@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.QingyunBian.Duan do
   `apply/armor`、`apply/dodge` 各 -`power/5`，连击结束即还原；
   攻击方扣 `power` 真气并忙乱 `2 + random(2)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的连击是 2 次必出 `do_attack` 加 5 次概率出招
     （`random(10)>0` 恒真、`>2`、`>4`、`>6`、`>8`）；E 侧按
     `chongyang_shenzhang/lian.ex` 折算为一次累加：先按同样条件抽出连击数

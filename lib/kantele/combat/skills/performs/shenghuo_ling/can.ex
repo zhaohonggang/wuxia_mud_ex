@@ -62,7 +62,7 @@ defmodule Kantele.Combat.Skills.Performs.ShenghuoLing.Can do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -192,7 +192,7 @@ defmodule Kantele.Combat.Skills.Performs.ShenghuoLing.Can do
     put_character(conn, character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-300"}], "apply_adds": ["attack"], "assign_refs": [{"count", "shenghuo-ling"}, {"skill", "shenghuo-ling"}], "busy_lines": ["if (random(3) == 1 && ! target->is_busy())", "target->start_busy(1);", "me->start_busy(1 + random(4));"], "level_gates": [{"force", "350"}], "map_gates": [{"sword", "shenghuo-ling"}], "remote_damage": false, "resource_gates": [{"max_neili", "5000"}, {"neili", "400"}], "var_gates": [{"i", "7"}, {"skill", "220"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LutouZhang.Tong do
   命中造成 `ap + random(ap/2)`（外伤 55%）并扣 180 内力、忙乱 3；
   未命中扣 100 内力、忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 首句用 `message_sort`，本引擎统一走 `Broadcast.publish`；
   - 引子在攻击方广播，命中/落空在目标侧结算。
   """

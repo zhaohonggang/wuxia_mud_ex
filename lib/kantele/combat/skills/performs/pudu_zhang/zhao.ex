@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.PuduZhang.Zhao do
   两种消耗都依赖命中结果，故经 `Performs.feedback(attacker, neili, busy)`
   在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 起手文案 `"…挥动手中的" + wn + "，如泰山一般压向$n" + HIY "，令人叹为观止！\n"`
     是**三段**字面量（剥色后中间两段只被 `+` 分隔，`join_adjacent` 不合并），
     E 侧用 list + `Enum.join("")` 保持同样三段（`<>` 会把相邻纯字面量合成一段）；

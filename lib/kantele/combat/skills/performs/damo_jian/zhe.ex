@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.Zhe do
   `damage = ap/3 + random(ap/3)`、按 50% 计 qi 伤，额外 `damage/3` 精伤（1/6 创伤），
   并给目标挂 `damo_zheyuan` 毒；攻击方扣 200 真气并忙乱 2。未命中扣 100 真气并忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `do_damage(..., WEAPON_ATTACK, damage, 50, (: final, me, target, damage :))`
     折算为命中分支内的 `Vitals.damage(:qi, …)` / `Vitals.wound(:qi, div(damage * 50, 100))`，
     `final` 里的 `receive_damage("jing", damage/3)` / `receive_wound("jing", damage/6)`

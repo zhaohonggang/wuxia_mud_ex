@@ -176,7 +176,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Mie do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-60"}], "assign_refs": [{"ap", "bluesea-force"}], "busy_lines": ["me->start_busy(1 + random(2));"], "level_gates": [{"bluesea-force", "150"}], "remote_damage": false, "resource_gates": [{"neili", "300"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

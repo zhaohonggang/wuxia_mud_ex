@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wanshi do
   （50% 外伤比例）并附 final() 的 jing 伤害（damage/4 伤、damage/8 创）与拐杖文案；
   未命中扣 100 真气、化解文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->do_damage(WEAPON_ATTACK, damage, 50, final)` 折算为
     `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage, 2))`；
   - final() 的 `receive_damage("jing", damage/4)` / `receive_wound("jing", damage/8)`

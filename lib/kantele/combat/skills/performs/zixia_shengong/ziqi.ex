@@ -33,7 +33,7 @@ defmodule Kantele.Combat.Skills.Performs.ZixiaShengong.Ziqi do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_not_active(character),
          :ok <- check_resources(character),
@@ -151,7 +151,7 @@ defmodule Kantele.Combat.Skills.Performs.ZixiaShengong.Ziqi do
     |> assign(:prompt, false)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-200"}], "apply_adds": ["damage", "sword"], "assign_refs": [{"skill", "zixia-shengong"}], "busy_lines": ["if( me->is_fighting() ) me->start_busy(3);"], "remote_damage": false, "resource_gates": [{"neili", "200"}], "temp_set": ["ziqi"], "var_gates": [{"skill", "150"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

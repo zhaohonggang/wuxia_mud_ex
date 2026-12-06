@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Reserve do
   扣 100 真气；临时提升 `dodge`/`parry` 各 `蛤蟆功/3`、`armor`/`dispel_poison`
   各 `蛤蟆功/2`；战斗中忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `set_temp("hmg_dzjm", skill)` 折算为引擎 buff
     （`Buff{key: "hmg_dzjm", applies: 各加成的负值}`），既作 `hui` 的回收依据，
     也作「是否已倒转经脉」的门槛；`.c` 无 `start_call_out`，该 buff 不自动到期；

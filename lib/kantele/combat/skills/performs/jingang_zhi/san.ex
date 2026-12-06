@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.JingangZhi.San do
   （qi 伤 + 150% 外伤），并从 18 处穴道中随机取一处播报；目标忙乱 `大力金刚指/30`。
   未命中播报化解文案。攻击方无条件忙乱 `3+random(3)` 并扣 800 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 命中判定需目标 `parry`，故命中/失手两支的文案与伤害均在目标侧结算；
   - `.c` 起手式为 `msg = HIW "突然间"; msg += ...`（两段字面量），

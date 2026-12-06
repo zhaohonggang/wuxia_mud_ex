@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Zhen do
   qi 伤与 `50/60/70 + random(蛤蟆功/30)`% 的 qi 上限伤。
   最后攻击方忙乱 `3+random(4)`、扣 `400+random(400)` 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., UNARMED_ATTACK, damage, N, 文案)` 折算为
     目标侧 `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*N/100)`；
   - `.c` 在攻击方连续 `message_combatd` 三段起手文案、其间穿插 `do_damage`；

@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.PoxuDaxuefa.Tong do
   攻击方扣 100 真气并忙乱 3，且目标真气受阻（`no_exert`，
   `10 + random(ap/25)` 秒后恢复）；否则攻击方扣 50 真气并忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 「目标真气受阻滞」门槛（`target->query_temp("no_exert")`）在攻击方不可得，
     故移到目标侧 `resolve_incoming` 判定，以 `Combat.buff_active?/2` 检查本招
     造成的 buff 为代理（LPC 的 `no_exert` 是共享 temp）；

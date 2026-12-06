@@ -1,8 +1,22 @@
 defmodule Kantele.Combat.Skills.Performs.YuxiaoJian.Tian do
   @moduledoc """
-  perform「天外清音」（source yuxiao-jian/tian.c，由 translate_perform.py 生成，inherit F_SSERVER）
+  perform「天外清音」（source yuxiao-jian/tian.c，inherit F_SSERVER）
 
-  门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
+  门序按 LPC：已学此招 → 目标在战斗中 → 兵器为 sword → 激发 `sword` 为玉箫剑法 →
+  玉箫剑法>=120 → 碧波神功>=120 → 真气>=1000 → 目标存活。
+
+  `ap = sword`，`dp = 目标 force`（下限 1）；
+  `ap/2 + random(ap) > dp` 时：攻击方扣 120 真气、忙乱 1+random(3)，
+  目标受 qi 伤害 `qi_wound`（`qi_wound = sword + bibo-shengong`，再 `qi_wound/2 + random(qi_wound/2)`）；
+  否则攻击方扣 50 真气、忙乱 2。
+
+  核对说明：
+  - 起手文案在攻击方广播；命中/失手文案与 qi 伤害在目标侧 `resolve_incoming/4` 结算；
+  - `qi_wound` 需攻击方 sword/碧波神功等级，攻击方进程在 `run/1` 算出基数随事件下发，
+    目标侧再按 LPC 公式掷随机数并扣 qi；
+  - 攻击方消耗/忙乱经 `combat/perform-feedback` 回执；
+  - `living(target)` 由目标侧死亡检查兜底；
+  - LPC `random(n)`=0..n-1 已用 `Engine.rand/2` 对齐（同返回 0..n-1）。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -29,25 +43,32 @@ defmodule Kantele.Combat.Skills.Performs.YuxiaoJian.Tian do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "yuxiao-jian")
-    skill = Stats.skill(stats, "yuxiao-jian")
     ap = Stats.skill(stats, "sword")
-    dp = 1
+    # LPC: qi_wound = sword + bibo-shengong（攻击方侧仅此处可取两技能等级）
+    qi_wound = ap + Stats.skill(stats, "bibo-shengong")
 
     with :ok <- check_perform_known(character),
-         :ok <- check_gates(character),
-         {:ok, target} <- target(combat) do
+         {:ok, target} <- target(combat),
+         :ok <- check_weapon(character),
+         :ok <- check_mapped(character),
+         :ok <- check_levels(character),
+         :ok <- check_neili(character),
+         :ok <- check_target_alive(target) do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
+          qi_wound: qi_wound,
           rng: rng
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target)
     else
       {:error, message} ->
         conn
@@ -64,13 +85,23 @@ defmodule Kantele.Combat.Skills.Performs.YuxiaoJian.Tian do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
-  defp check_gates(character) do
-    with :ok <- check_levels(character),
-         :ok <- check_mapped(character),
-         :ok <- check_resources(character),
-         :ok <- check_weapon(character) do
+  # LPC: if (! objectp(weapon = me->query_temp("weapon")) ||
+  #           (string)weapon->query("skill_type") != "sword")
+  defp check_weapon(character) do
+    weapon = Combat.weapon(character.meta.combat)
+
+    if weapon != nil and Map.get(weapon, :skill_type) == "sword" do
       :ok
+    else
+      {:error, "你所使用的武器不对，难以施展「天外清音」。\n"}
+    end
+  end
+
+  defp check_mapped(character) do
+    if Stats.mapped(character.meta.stats, "sword") == "yuxiao-jian" do
+      :ok
+    else
+      {:error, "你没有激发玉箫剑法，难以施展「天外清音」。\n"}
     end
   end
 
@@ -78,62 +109,49 @@ defmodule Kantele.Combat.Skills.Performs.YuxiaoJian.Tian do
     stats = character.meta.stats
 
     cond do
-      Stats.skill(stats, "yuxiao-jian") < 120 -> {:error, "你玉箫剑法等级不够，难以施展「天外清音」。\n"}
-      Stats.skill(stats, "bibo-shengong") < 120 -> {:error, "你碧波神功修为不够，难以施展「天外清音」。\n"}
-      true -> :ok
+      Stats.skill(stats, "yuxiao-jian") < 120 ->
+        {:error, "你玉箫剑法等级不够，难以施展「天外清音」。\n"}
+
+      Stats.skill(stats, "bibo-shengong") < 120 ->
+        {:error, "你碧波神功修为不够，难以施展「天外清音」。\n"}
+
+      true ->
+        :ok
     end
   end
 
-  defp check_mapped(character) do
-    stats = character.meta.stats
-
-    cond do
-      Stats.mapped(stats, "sword") != "yuxiao-jian" -> {:error, "你没有激发玉箫剑法，难以施展「天外清音」。\n"}
-      true -> :ok
+  # LPC: if (me->query("neili") < 1000)
+  defp check_neili(character) do
+    if character.meta.vitals.neili < 1000 do
+      {:error, "你现在的真气不足，难以施展「天外清音」。\n"}
+    else
+      :ok
     end
   end
 
-  defp check_resources(character) do
-    vitals = character.meta.vitals
-
-    cond do
-      vitals.neili < 1000 -> {:error, "你现在的真气不足，难以施展「天外清音」。\n"}
-      true -> :ok
+  defp check_target_alive(target) do
+    if not dead?(target) do
+      :ok
+    else
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
     end
   end
 
-  defp check_weapon(character) do
-    combat = character.meta.combat
+  defp dead?(%{meta: %{combat: %{dead: dead}}}), do: dead == true
+  defp dead?(_), do: false
 
-    cond do
-      Combat.weapon(combat) == nil -> {:error, "你所使用的武器不对，难以施展「天外清音」。\n"}
-      true -> :ok
-    end
-  end
-
-  defp apply_effect(conn, character) do
-    # 无条件攻击方效果：消耗/Busy/Apply/暗器数量 + 前置广播
-    vitals = character.meta.vitals
-    vitals = %{vitals | neili: vitals.neili - 120}
-    vitals = %{vitals | neili: vitals.neili - 50}
-    character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
-    combat = character.meta.combat
-    combat = Combat.start_busy(combat, 2)
-    character = %{character | meta: Map.put(character.meta, :combat, combat)}
+  defp apply_effect(conn, character, target) do
     weapon = Combat.weapon(character.meta.combat)
     weapon_name = if weapon, do: Map.get(weapon, :name, ""), else: ""
 
     # LPC: msg = HIC "$N" HIC "一声清啸，手中" + weapon->name() +
     #            HIC "剑发琴音，闪动不止，剑影如夜幕般扑向$n" HIC "。\n" NOR;
-    conn =
-      Broadcast.publish(
-        conn,
-        "一声清啸，手中" <> weapon_name <> "剑发琴音，闪动不止，剑影如夜幕般扑向$n。\n",
-        n1: character.name
-      )
-
     conn
-    |> put_character(character)
+    |> Broadcast.publish(
+      "一声清啸，手中" <> weapon_name <> "剑发琴音，闪动不止，剑影如夜幕般扑向$n。\n",
+      n1: character.name,
+      n2: target.name
+    )
     |> assign(:prompt, false)
   end
 
@@ -148,13 +166,10 @@ defmodule Kantele.Combat.Skills.Performs.YuxiaoJian.Tian do
     %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
   end
 
-  # TODO(migrate) 目标侧结算：命中/闪避/伤害公式与文案需按原始源码（见文末）补齐。
-  #   target->receive_damage("qi", qi_wound)  # UNSUPPORTED: unknown ident qi_wound
-
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
     if character.meta.combat.dead do
-      Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+      conn
     else
       do_resolve_incoming(conn, character, attacker, data)
     end
@@ -162,32 +177,45 @@ defmodule Kantele.Combat.Skills.Performs.YuxiaoJian.Tian do
 
   defp do_resolve_incoming(conn, character, attacker, data) do
     stats = character.meta.stats
-    ap = Map.get(data, :ap, 0)
+    ap = max(Map.get(data, :ap, 0), 1)
+    qi_wound_base = Map.get(data, :qi_wound, 0)
     rng = Map.get(data, :rng, &:rand.uniform/1)
     # LPC: dp = target->query_skill("force"); if (dp < 1) dp = 1;
-    #      if (ap / 2 + random(ap) > dp)
     dp = max(Stats.skill(stats, "force"), 1)
-    hit = div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp
-    vitals = character.meta.vitals
-    character = %{character | meta: %{character.meta | vitals: vitals}}
-    Performs.feedback(attacker, 50, 2)
+    bindings = [n1: attacker.name, n2: character.name]
 
-    # LPC hit:  HIR "$n" HIR "顿时觉得眼前金光乱闪动，双耳嗡嗡" "内鸣，全身便如针扎一般！\n" NOR
-    # LPC else: CYN "可是$n" CYN "宁心静气，随手挥洒，将$N" CYN "的招数撇在一边。\n"NOR
-    msg =
-      if hit do
-        "$n顿时觉得眼前金光乱闪动，双耳嗡嗡内鸣，全身便如针扎一般！\n"
-      else
-        "可是$n宁心静气，随手挥洒，将$N的招数撇在一边。\n"
-      end
+    # LPC: if (ap / 2 + random(ap) > dp)
+    if div(ap, 2) + Engine.rand(rng, ap) > dp do
+      # LPC: me->add("neili", -120);
+      #      qi_wound = qi_wound / 2 + random(qi_wound / 2);
+      #      do_damage(me, target, WEAPON_ATTACK, qi_wound, 66, ...);
+      #      me->start_busy(1 + random(3));
+      qi_wound = div(qi_wound_base, 2) + Engine.rand(rng, div(qi_wound_base, 2))
 
-    result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
-    conn
-    |> Broadcast.publish(result)
-    |> put_character(character)
+      vitals = Vitals.damage(character.meta.vitals, :qi, qi_wound)
+      character = %{character | meta: %{character.meta | vitals: vitals}}
+
+      Performs.feedback(attacker, 120, 1 + Engine.rand(rng, 3))
+
+      conn
+      |> Broadcast.publish(
+        "$n顿时觉得眼前金光乱闪动，双耳嗡嗡内鸣，全身便如针扎一般！\n",
+        bindings
+      )
+      |> put_character(character)
+    else
+      # LPC: me->add("neili", -50); me->start_busy(2);
+      Performs.feedback(attacker, 50, 2)
+
+      Broadcast.publish(
+        conn,
+        "可是$n宁心静气，随手挥洒，将$N的招数撇在一边。\n",
+        bindings
+      )
+    end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 原始抽取事实（保留供核对）：
   #   %{"add_costs": [{"neili", "-120"}, {"neili", "-50"}], "assign_refs": [{"ap", "sword"}, {"dp", "force"}, {"qi_wound", "sword"}, {"skill", "yuxiao-jian"}], "busy_lines": ["me->start_busy(1 + random(3));", "me->start_busy(2);"], "level_gates": [{"bibo-shengong", "120"}], "map_gates": [{"sword", "yuxiao-jian"}], "remote_damage": true, "resource_gates": [{"neili", "1000"}], "var_gates": [{"dp", "1"}, {"skill", "120"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

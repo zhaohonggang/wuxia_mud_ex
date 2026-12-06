@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.MizongHouquan.Zhou do
   每招随机取一句口诀并以 `COMBAT_D->do_attack` 结算；每招扣 50 真气，
   收招忙乱 `random(n)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 无 can_perform 门槛，保留 perform_known 守卫（多 1 条信息性 EXTRA）；
   - `COMBAT_D->do_attack` 无自定义文案，折算为逐招命中判定 + 伤害；
   - `add_temp("apply/attack"|"apply/unarmed_damage")` 的逐招临时增益折算进

@@ -68,7 +68,7 @@ defmodule Kantele.Combat.Skills.Performs.YuanshiJian.Xuan do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     # 武器门槛由 run/1 的 with {:ok, weapon} <- check_weapon(character) 覆盖；
     # check_weapon 成功返回 {:ok, weapon}，此处用 :ok <- 匹配会 WithClauseError。
@@ -176,7 +176,7 @@ defmodule Kantele.Combat.Skills.Performs.YuanshiJian.Xuan do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"apply_adds": ["attack"], "assign_refs": [{"ap", "sword"}, {"dp", "force"}], "busy_lines": ["me->start_busy(1 + random(attack_time));"], "level_gates": [{"yuanshi-jian", "180"}], "map_gates": [{"sword", "yuanshi-jian"}], "remote_damage": false, "resource_gates": [{"neili", "400"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

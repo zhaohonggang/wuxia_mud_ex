@@ -177,7 +177,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Bo do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"assign_refs": [{"ap", "bluesea-force"}, {"dp", "parry"}], "busy_lines": ["if (target->is_busy())", "target->start_busy(ap / 45 + 2);", "me->start_busy(1);"], "level_gates": [{"bluesea-force", "100"}], "remote_damage": false}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.HuntianBaojian.Powerup do
   「浑天宝鉴之「…」心法」中间——按仓库约定拆成 `"…之「" <> name <> "」心法…"`
   两段字面量，与 `.c` 的 `+ name +` 拼接逐段对齐。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `apply/attack`、`apply/defense` 与 `set_temp("powerup")` 由引擎 buff 机制承担
     （`Buff{key: "powerup"}` + `apply_temp/2`），到期自投递 `combat/buff-expire`；

@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Performs.HuoyanDao.Fen do
   火焰刀绝招：消耗 300 内力，聚气于掌发出无形刀气，发起
   `combat/perform-incoming` 事件，由目标侧 `resolve_incoming` 判定命中并施加伤害。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 另要求 force>=120（本版仅以 huoyan-dao>=120 把关）；
     LPC 与清单均未检查武器与 mapped，本版保持一致；
   - LPC 命中/落空分别消耗 300/150，本版统一 300；

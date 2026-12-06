@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunJian.Riyue do
   未命中则 `attack_time = 4`。连出 `attack_time` 击后扣
   `attack_time*20` 真气，忙乱 `1 + random(attack_time)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `attack_time` 次 `COMBAT_D->do_attack`（完整管线）折算为逐击命中
     判定 + 伤害（同 `biyan_dao/luo.ex`）；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；

@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.KuangfengJian.Sao do
   伤害、50% 概率令目标忙乱 1 回合。
   攻击方忙乱 `1+random(6)` 由目标侧 `combat/perform-feedback` 回执。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 每击 `level/3 + random(level/3)` 是对 LPC `COMBAT_D->do_attack` 的**近似**，
     不是 LPC 数值。同类「循环 do_attack」的招式各写各的近似，例如
     `huashan_jian/lian` 用 `level/10`（相差 3.3 倍）。两者**故意不统一**：

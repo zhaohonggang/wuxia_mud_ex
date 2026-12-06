@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.RanmuDaofa.Zhenyan do
   `damage+skill/4`，持续 `skill` 秒，到期由 `combat/buff-expire` 回收；
   战斗中忙乱 2；扣 400 内力。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 要求激发少林内功（hunyuan-yiqi/yijinjing/luohan-fumogong）与
     燃木刀法为刀法、持刀，本版以 mapped/custom 门槛表达，武器存在性
     以装备检查近似（skill_type blade）。

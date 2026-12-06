@@ -1,25 +1,35 @@
 defmodule Kantele.Combat.Skills.Performs.XueshanDao.Kai do
   @moduledoc """
-  perform「冰河开封」（source xueshan-dao/kai.c，由 translate_perform.py 生成，inherit F_SSERVER）
+  perform「冰河开封」（source xueshan-dao/kai.c，inherit F_SSERVER）
 
-  门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
+  门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 手持刀 →
+  基本内功>=100 → 雪山刀法>=80 → 激发 blade 为雪山刀法 → 真气>=150 →
+  目标存活。攻击方不预扣真气/忙乱；命中与失手分别由目标侧回执
+  100 真气 / 忙乱 2 或 50 真气 / 忙乱 3，与 LPC 分支内 `add` /
+  `start_busy` 一一对应。
+
+  命中式严格按 `ap / 2 + random(ap) > dp`（ap=blade，dp=parry），
+  伤害 `ap / 2 + random(ap / 2)`；`do_damage(..., 35, ...)` 折算为
+  qi 伤害 + 35% 创伤。起手文案与命中/失手文案分别在攻击方、目标侧
+  发布，覆盖 LPC 单次 `message_combatd` 的完整内容。
   """
 
   @behaviour Kantele.Combat.Perform
 
   import Kalevala.Character.Conn
 
-  alias Kantele.Combat.Broadcast
+  alias Kalevala.Event
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
   alias Kantele.Character.Stats
-  alias Kalevala.Event
-  alias Kantele.Combat.Engine
   alias Kantele.Character.Vitals
+  alias Kantele.Combat.Broadcast
+  alias Kantele.Combat.Engine
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
 
   @perform_id "xueshan-dao/kai"
+  @move_name "「冰河开封」"
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -30,11 +40,14 @@ defmodule Kantele.Combat.Skills.Performs.XueshanDao.Kai do
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "xueshan-dao")
     ap = Stats.skill(stats, "blade")
-    damage = div(ap, 2) + Engine.rand(rng, div(ap, 2))
 
     with :ok <- check_perform_known(character),
-         :ok <- check_gates(character),
-         {:ok, target} <- target(combat) do
+         {:ok, target} <- target(combat),
+         {:ok, weapon} <- weapon(combat),
+         :ok <- check_levels(stats),
+         :ok <- check_mapped(stats),
+         :ok <- check_resources(character),
+         :ok <- check_target_alive(target) do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
@@ -44,12 +57,11 @@ defmodule Kantele.Combat.Skills.Performs.XueshanDao.Kai do
           level: lvl,
           skill: lvl,
           ap: ap,
-          damage: damage,
           rng: rng
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target, Map.get(weapon, :name))
     else
       {:error, message} ->
         conn
@@ -58,6 +70,7 @@ defmodule Kantele.Combat.Skills.Performs.XueshanDao.Kai do
     end
   end
 
+  # LPC: if (userp(me) && ! me->query("can_perform/xueshan-dao/kai"))
   defp check_perform_known(character) do
     if Stats.perform_known?(character.meta.stats, @perform_id) do
       :ok
@@ -66,81 +79,80 @@ defmodule Kantele.Combat.Skills.Performs.XueshanDao.Kai do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
-  defp check_gates(character) do
-    with :ok <- check_levels(character),
-         :ok <- check_mapped(character),
-         :ok <- check_resources(character),
-         :ok <- check_weapon(character) do
+  # LPC: me->clean_up_enemy(); target = me->select_opponent();
+  #      if (! target || ! me->is_fighting(target))
+  defp target(combat) do
+    case combat.enemies do
+      [enemy | _] -> {:ok, enemy}
+      [] -> {:error, "#{@move_name}只能对战斗中的对手使用。\n"}
+    end
+  end
+
+  # LPC: ! objectp(weapon = me->query_temp("weapon")) ||
+  #      (string)weapon->query("skill_type") != "blade"
+  defp weapon(combat) do
+    case Combat.weapon(combat) do
+      %{skill_type: "blade"} = weapon -> {:ok, weapon}
+      _ -> {:error, "你使用的武器不对，难以施展#{@move_name}。\n"}
+    end
+  end
+
+  # LPC: force < 100 / xueshan-dao < 80
+  defp check_levels(stats) do
+    cond do
+      Stats.skill(stats, "force") < 100 ->
+        {:error, "你的内功火候不够，难以施展#{@move_name}。\n"}
+
+      Stats.skill(stats, "xueshan-dao") < 80 ->
+        {:error, "你的雪山刀法还不到家，难以施展#{@move_name}。\n"}
+
+      true ->
+        :ok
+    end
+  end
+
+  # LPC: me->query_skill_mapped("blade") != "xueshan-dao"
+  defp check_mapped(stats) do
+    if Stats.mapped(stats, "blade") == "xueshan-dao" do
+      :ok
+    else
+      {:error, "你没有激发雪山刀法，难以施展#{@move_name}。\n"}
+    end
+  end
+
+  # LPC: me->query("neili") < 150
+  defp check_resources(character) do
+    if character.meta.vitals.neili < 150 do
+      {:error, "你的真气不够，难以施展#{@move_name}。\n"}
+    else
       :ok
     end
   end
 
-  defp check_levels(character) do
-    stats = character.meta.stats
-
-    cond do
-      Stats.skill(stats, "force") < 100 -> {:error, "你的内功火候不够，难以施展「冰河开封」。\n"}
-      Stats.skill(stats, "xueshan-dao") < 80 -> {:error, "你的雪山刀法还不到家，难以施展「冰河开封」。\n"}
-      true -> :ok
+  # LPC: if (! living(target)) return notify_fail("对方都已经这样了，用不着这么费力吧？\n");
+  defp check_target_alive(target) do
+    if dead?(target) do
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
+    else
+      :ok
     end
   end
 
-  defp check_mapped(character) do
-    stats = character.meta.stats
+  defp dead?(%{meta: %{combat: %{dead: dead}}}), do: dead == true
+  defp dead?(_), do: false
 
-    cond do
-      Stats.mapped(stats, "blade") != "xueshan-dao" -> {:error, "你没有激发雪山刀法，难以施展「冰河开封」。\n"}
-      true -> :ok
-    end
-  end
-
-  defp check_resources(character) do
-    vitals = character.meta.vitals
-
-    cond do
-      vitals.neili < 150 -> {:error, "你的真气不够，难以施展「冰河开封」。\n"}
-      true -> :ok
-    end
-  end
-
-  defp check_weapon(character) do
-    case Combat.weapon(character.meta.combat) do
-      %{skill_type: "blade"} -> :ok
-      _ -> {:error, "你使用的武器不对，难以施展「冰河开封」。\n"}
-    end
-  end
-
-  defp apply_effect(conn, character) do
-    # 无条件攻击方效果：消耗/Busy/Apply/暗器数量 + 前置广播
-    vitals = character.meta.vitals
-    vitals = %{vitals | neili: vitals.neili - 100}
-    vitals = %{vitals | neili: vitals.neili - 50}
-    character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
-    combat = character.meta.combat
-    combat = Combat.start_busy(combat, 2)
-    combat = Combat.start_busy(combat, 3)
-    character = %{character | meta: Map.put(character.meta, :combat, combat)}
-    weapon = Combat.weapon(character.meta.combat)
-    blade_name = (weapon && Map.get(weapon, :name)) || ""
-
-    conn =
-      Broadcast.publish(
-        conn,
-        "只见$N手中的" <> blade_name <> "豪光绽放，嗡嗡作响，刀锋顿时迸出一道寒芒向$n砍落！",
-        n1: character.name
-      )
-
+  # LPC: msg = HIW "只见$N" HIW "手中的" + weapon->name() + HIW
+  #              "豪光绽放，嗡嗡作响，刀锋顿时迸出一道寒芒向$n" HIW "砍落！\n" NOR;
+  defp apply_effect(conn, character, target, weapon_name) do
     conn
+    |> Broadcast.publish(
+      "只见$N手中的" <>
+        weapon_name <> "豪光绽放，嗡嗡作响，刀锋顿时迸出一道寒芒向$n砍落！\n",
+      n1: character.name,
+      n2: target.name
+    )
     |> put_character(character)
     |> assign(:prompt, false)
-  end
-
-  defp target(combat) do
-    case combat.enemies do
-      [enemy | _] -> {:ok, enemy}
-      [] -> {:error, "「冰河开封」只能对战斗中的对手使用。\n"}
-    end
   end
 
   defp ref(character) do
@@ -149,39 +161,45 @@ defmodule Kantele.Combat.Skills.Performs.XueshanDao.Kai do
 
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
-    if character.meta.combat.dead do
-      Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
-    else
-      do_resolve_incoming(conn, character, attacker, data)
-    end
+    if dead?(character), do: conn, else: do_resolve_incoming(conn, character, attacker, data)
   end
 
   defp do_resolve_incoming(conn, character, attacker, data) do
-    _stats = character.meta.stats
     ap = Map.get(data, :ap, 0)
-    damage = Map.get(data, :damage, 0)
     rng = Map.get(data, :rng, &:rand.uniform/1)
-    stats = character.meta.stats
-    dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
-    hit = div(ap, 2) + Engine.rand(rng, ap) > dp
-    vitals = character.meta.vitals
+    dp = Stats.skill(character.meta.stats, "parry")
 
-    if hit do
-      vitals = Vitals.damage(vitals, :qi, damage)
-    end
+    # LPC: ap = me->query_skill("blade"); dp = target->query_skill("parry");
+    #      if (ap / 2 + random(ap) > dp)
+    hit = div(ap, 2) + Engine.rand(rng, ap) > dp
+
+    {vitals, {neili_cost, busy}, msg} =
+      if hit do
+        # LPC: damage = ap / 2 + random(ap / 2);
+        #      me->add("neili", -100); me->start_busy(2);
+        damage = div(ap, 2) + Engine.rand(rng, div(ap, 2))
+
+        vitals =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * 35, 100))
+
+        {vitals, {100, 2}, "$n招架不及，顿时被$N凌厉的刀芒划中要害，鲜血狂溅而出！\n"}
+      else
+        # LPC: me->add("neili", -50); me->start_busy(3);
+        {character.meta.vitals, {50, 3}, "可是$p凝神聚气，护住门户，$P刀芒虽然凌厉，始终奈何不得。\n"}
+      end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
-    Performs.feedback(attacker, 50, 3)
-    msg = if hit, do: "$n招架不及，顿时被$N凌厉的刀芒划中要害，鲜血狂溅而出！", else: "可是$p凝神聚气，护住门户，$P刀芒虽然凌厉，始终奈何不得。"
+
+    Performs.feedback(attacker, neili_cost, busy)
+
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
 
     conn
     |> Broadcast.publish(result)
     |> put_character(character)
   end
-
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-100"}, {"neili", "-50"}], "assign_refs": [{"ap", "blade"}, {"dp", "parry"}], "busy_lines": ["me->start_busy(2);", "me->start_busy(3);"], "level_gates": [{"force", "100"}, {"xueshan-dao", "80"}], "map_gates": [{"blade", "xueshan-dao"}], "remote_damage": true, "resource_gates": [{"neili", "150"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>

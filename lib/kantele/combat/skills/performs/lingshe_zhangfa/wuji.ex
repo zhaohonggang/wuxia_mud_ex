@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wuji do
   命中扣 200 真气、伤害 `ap + random(ap)`（55% 外伤比例）、目标忙乱 1；
   未命中扣 80 真气、攻击方忙乱 4、目标忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->do_damage(WEAPON_ATTACK, damage, 55, msg)` 折算为
     `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage*55, 100))`；
   - LPC 命中/未命中两分支均有 `target->start_busy(1)`，E 侧目标忙乱恒为 1；

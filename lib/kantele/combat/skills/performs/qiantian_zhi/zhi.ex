@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.QiantianZhi.Zhi do
   未命中则攻击方忙乱 3、扣 50 真气。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的重复「只能对战斗中的对手使用」检查按**逐条字面一致**的判据在 E 侧
     保留两份（同 `pixie_jian/duo.ex` 对重复 mapped/prepared 门槛的处理）；
   - 命中判定用的 `me->query_skill("finger")` 与伤害基数同源，经 event data

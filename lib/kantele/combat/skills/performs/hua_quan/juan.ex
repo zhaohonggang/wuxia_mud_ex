@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.HuaQuan.Juan do
   命中判定 `random(cuff)` vs `目标 dodge/2`：命中则伤害 `cuff/2 + random(cuff)`
   （qi 伤 + 45% 外伤），攻击方忙乱 2、扣 250 真气；未命中则忙乱 3、扣 80 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传
     （攻击方 `start_busy` 取 max）。

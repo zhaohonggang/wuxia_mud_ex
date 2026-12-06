@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.SanhuaZhang.San do
   `strike/2 + random(strike/2)`（外伤 40%）并扣 150 真气、忙乱 2；
   未命中扣 50 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 无 `can_perform` 门槛，本引擎保留 `perform_known?` 守卫（多 1 条信息性 EXTRA）；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子在攻击方广播，命中/落空在目标侧结算。

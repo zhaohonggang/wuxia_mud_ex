@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.JinzhongZhao.Zhao do
   `force+skill/4`，持续 `skill` 秒，到期由 `combat/buff-expire` 回收；
   战斗中忙乱 3；扣 300 内力。与金刚不坏/神魔金身互斥。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `apply/force` 键不在引擎 @applies_keys 白名单，本版仅记 buff 状态、
     `force` 加成不参与战力计算；
   - LPC 神魔金身 `special/jinshen` 互斥未建模（引擎无对应 buff 键）；

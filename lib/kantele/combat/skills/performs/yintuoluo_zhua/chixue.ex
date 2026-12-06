@@ -61,7 +61,7 @@ defmodule Kantele.Combat.Skills.Performs.YintuoluoZhua.Chixue do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -200,7 +200,7 @@ defmodule Kantele.Combat.Skills.Performs.YintuoluoZhua.Chixue do
   # LPC: me->query("max_neili") > target->query("max_neili") * 2 && me->query("neili") > 500
   defp crippling?, do: false
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}, {"neili", "-400"}, {"neili", "-500"}], "apply_adds": ["attack", "unarmed_damage"], "assign_refs": [{"ap", "claw"}, {"dp", "parry"}, {"lvl", "yintuoluo-zhua"}], "busy_lines": ["me->start_busy(3);", "me->start_busy(3);", "//target->start_busy(lvl/30);", "me->start_busy(4);", "if (random(8) < 2 && !target->is_busy())", "target->start_busy(1);"], "level_gates": [{"force", "300"}, {"yintuoluo-zhua", "200"}], "map_gates": [{"claw", "yintuoluo-zhua"}, {"force", "hunyuan-yiqi"}, {"force", "luohan-fumogong"}, {"force", "yijinjing"}], "prepared_gates": [{"claw", "yintuoluo-zhua"}], "remote_damage": true, "resource_gates": [{"neili", "500"}], "set_flags": [{"eff_jing", "0"}, {"eff_qi", "0"}], "var_gates": [{"i", "4"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

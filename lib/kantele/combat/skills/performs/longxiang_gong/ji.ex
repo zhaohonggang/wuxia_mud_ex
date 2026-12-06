@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Ji do
     `ap/2 + random(jiali*5)`（外伤 80%），攻击方扣 600 真气、忙乱 4；
   - 否则：攻击方扣 400 真气、忙乱 4，追加「斜斜一跃避开」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案含 `chinese_number(layer)`，且护体/伤害结算依赖目标属性，
     故全部结算（含起手广播）在目标侧 `resolve_incoming/4` 完成；攻击方的
     内力/忙乱经 `combat/perform-feedback` 回执；

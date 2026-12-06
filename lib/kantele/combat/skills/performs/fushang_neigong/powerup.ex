@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.FushangNeigong.Powerup do
   扣 90 内力；`attack`=`defense`=`force/3`；持续 `force` 秒；
   战斗中忙乱 3；到期回收加成。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `apply/attack`、`apply/defense` 临时加成与 `set_temp("powerup")` 由引擎 buff
     机制承担（真实运行为 `Kantele.Combat.Skills.FushangNeigong.Powerup` 的
     `Performs.Simple` spec，见 `skills/fushang_neigong.ex`），本文件为并存的对齐副本；

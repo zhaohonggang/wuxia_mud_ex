@@ -74,7 +74,7 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -259,7 +259,7 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
   # TODO: 该表位于独立头文件，逐条移植待补；当前返回空串以避免引入额外文案。
   defp eff_status_msg(_p), do: ""
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"jingli", "-1000"}, {"neili", "-1000"}, {"neili", "-200"}, {"neili", "-500"}], "assign_refs": [{"ap", "taoism"}, {"dp", "force"}], "busy_lines": ["me->start_busy(4);", "obs[i]->start_busy(3);"], "level_gates": [{"taiji-quan", "250"}, {"taiji-shengong", "300"}, {"taoism", "300"}], "map_gates": [{"force", "taiji-shengong"}, {"unarmed", "taiji-quan"}], "prepared_gates": [{"unarmed", "taiji-quan"}], "remote_damage": false, "resource_gates": [{"jingli", "1000"}, {"neili", "0"}, {"neili", "1000"}], "set_flags": [{"neili", "0"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

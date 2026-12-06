@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HuashanJian.Xian do
   各剑伤害 `ap + random(ap/3)`（第三剑 `ap + random(ap/2)`），
   外伤比例 `40+random(10)` / `50+random(10)` / `60+random(10)`；忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 首句用 `message_sort`，本引擎统一走 `Broadcast.publish`（同
     `chilian_shenzhang/lian.ex` 惯例）。
   """

@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.GuhongZhang.Qian do
   （仅作用于随后的连击）；连击次数 `attack_time = min(3 + random(ap/40), 6)`，
   攻击方扣 `attack_time*20` 真气并忙乱 `1 + random(attack_time)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `attack_time` 在 `.c` 中未初始化（LPC 视为 0），此处按 `0 + 3 + random(ap/40)`
     取值并封顶 6；
   - `COMBAT_D->do_attack(me, target, 0, 0)`（完整 AP/DP/招架/伤害管线）折算为每击

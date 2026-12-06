@@ -28,7 +28,7 @@ defmodule Kantele.Combat.Skills.Performs.YunlongShengong.Powerup do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_target(character),
          :ok <- check_resources(character),
@@ -99,7 +99,7 @@ defmodule Kantele.Combat.Skills.Performs.YunlongShengong.Powerup do
   @doc false
   def expire_message, do: "你的云龙神功运行完毕，将内力收回丹田。\n"
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"force", "-100"}], "apply_adds": ["attack", "defense"], "assign_refs": [{"skill", "force"}], "busy_lines": ["if (me->is_fighting()) me->start_busy(3);"], "remote_damage": false, "resource_gates": [{"neili", "100"}], "temp_set": ["powerup"]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

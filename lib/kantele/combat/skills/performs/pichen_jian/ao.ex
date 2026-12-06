@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.PichenJian.Ao do
   命中造成 `ap/2 + random(ap/2)`（外伤 35%）并扣 150 真气、忙乱 2；
   未命中扣 50 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 首句并入 `message_combatd`，本引擎引子在攻击方广播、命中/落空在目标侧结算；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方真气/忙乱经 `Performs.feedback/3` 由目标侧回传。

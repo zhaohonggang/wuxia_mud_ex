@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.JinyuQuan.Man do
   命中 `damage = cuff/2 + random(cuff/2)`、qi 伤 + 45% 外伤，攻击方扣 150 真气 / 忙乱 2；
   未命中攻击方扣 50 真气 / 忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定与伤害需目标 `dodge`，在目标侧结算；攻击方 `cuff` 等级经事件 data 传入
     （perform_list 指向本模块，真实实现）；
   - 起手式、命中/未命中广播均仅由颜色宏分隔，工具合并为单条字面量，故各自写单字面量；

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.NingxueShenzhao.Ji do
   起手广播后攻击方扣 300 真气，随后连出 7 击（每击 1/3 概率令未忙乱的目标
   忙乱 1 回合），收招忙乱 `1 + random(5)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `delta` 声明后从未赋值（恒 0），故 `add_temp("apply/parry", ±delta)`
     与 `add_temp("apply/dodge", ±delta)` 均为空操作，E 侧不折算（信息保留在
     本注释与文末源码块中）；

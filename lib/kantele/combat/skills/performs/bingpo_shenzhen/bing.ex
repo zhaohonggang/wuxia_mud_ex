@@ -16,7 +16,7 @@ defmodule Kantele.Combat.Skills.Performs.BingpoShenzhen.Bing do
   - 命中但目标 `parry >= throwing`：qi 伤 100、上限伤 40，攻击方忙乱 `1 + random(2)`；
   - 未命中：攻击方忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `weapon->hit_ob` / `clear_ahinfo` / `query_ahinfo` 钩子引擎无对应物，未建模；
   - `target->set_temp("bingpo")` + `add_temp("apply/*")` + `call_out("back", …)`
     折算为 `Buff{key: "bingpo", applies: %{attack: 70, dodge: 70, parry: 20}}` +

@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LonelySword.Jue do
   `improve = 1 + random(int)`，「基本剑法」提升 `improve/2`、
   「独孤九剑」提升 `improve`，并忙乱 `random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 房间 `no_fight` 标记与 `me->query("doing")` 未建模，`check_no_fight/1`
     恒为 :ok，仅保留文案以对齐 .c；
   - `.c` 无 `can_perform` 门槛，故本模块不设 `check_perform_known/1`；

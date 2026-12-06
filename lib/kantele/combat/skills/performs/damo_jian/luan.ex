@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.Luan do
   `damage = ap/3 + random(ap/3)`、按 70% 计 qi 伤，并给目标挂 `damo_luanqi` 毒；
   攻击方扣 200 真气并忙乱 2。未命中扣 100 真气并忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `do_damage(..., WEAPON_ATTACK, damage, 70, (: final, me, target, damage :))`
     折算为命中分支内的 `Vitals.damage(:qi, …)` / `Vitals.wound(:qi, div(damage * 70, 100))`；
   - `target->affect_by("damo_luanqi", …)` 折算为 `ConditionEvent.apply_poison/2`

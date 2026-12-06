@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Dispel do
   全部失败（`still_ill`）播「你调息良久/你运功良久」失败文案；
   无异常则播「结果你没发现…有任何异常」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Dispel`（`skills/force_dispel.ex`）的
     `Performs.Simple` spec（仅自身路），本文件为并存的对齐副本（仅供文案对齐）；
   - 本引擎 exert 无目标参数，故以敌列表首个引用快照代理「他人」；无目标即走自身路；

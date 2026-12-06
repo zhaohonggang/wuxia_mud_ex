@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.HuifengJian.Mie do
   命中造成 `huifeng-jian + random(huifeng-jian)`（外伤 80%）并扣 150 内力、
   忙乱 2；未命中扣 60 内力、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 引子在攻击方广播，命中/落空在目标侧结算；
   - 攻守双方 force/combat_exp 通过事件数据传递。
   """

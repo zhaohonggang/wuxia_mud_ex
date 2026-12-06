@@ -12,7 +12,8 @@ defmodule Kantele.Combat.Skills.Performs.PomopimaJian.Zui do
   两种消耗都依赖命中结果，故经 `Performs.feedback(attacker, neili, busy)`
   在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
+  - 门序按 LPC：目标 → 已学此招 → 兵器 → 内功/剑法 → 真气 → 激发 → 存活；
   - `.c` 起手文案与分支文案累加进同一 `msg` 后一次 `message_combatd`；
     E 侧拆两处——起手在攻击方广播，命中/未命中文案在目标侧广播
     （`dp` 需目标属性）；
@@ -52,8 +53,8 @@ defmodule Kantele.Combat.Skills.Performs.PomopimaJian.Zui do
     # LPC: ap = me->query_skill("sword");
     ap = Stats.skill(stats, "sword")
 
-    with :ok <- check_perform_known(character),
-         {:ok, target} <- target(combat),
+    with {:ok, target} <- target(combat),
+         :ok <- check_perform_known(character),
          :ok <- check_weapon(combat),
          :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -162,14 +163,15 @@ defmodule Kantele.Combat.Skills.Performs.PomopimaJian.Zui do
   #            "身前移去！\n" NOR;
   #      …分支与消耗都在目标侧结算…
   defp apply_effect(conn, character, target) do
-    Broadcast.publish(
-      conn,
+    conn
+    |> Broadcast.publish(
       "$N一声长吟，手中" <>
         weapon_name(character.meta.combat) <>
         "连划三个圆圈，幻作三个光圈，便如是有形之物，缓缓向$n身前移去！\n",
       n1: character.name,
       n2: target.name
     )
+    |> assign(:prompt, false)
   end
 
   defp weapon_name(combat) do
@@ -238,6 +240,7 @@ defmodule Kantele.Combat.Skills.Performs.PomopimaJian.Zui do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

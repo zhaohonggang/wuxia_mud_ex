@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheZhui.Tuwu do
   命中则造成 qi 伤/创伤各 `skill / 3`、扣 200 真气、给目标挂 `skill / 30` 秒
   「血雾遮眼」失明 buff（对应 `set_temp("block_msg/all")` + `tuwu_target_end`）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的自身冷却 `me->set_temp("jinshe/tuwu")` 仅在命中后置、`skill / 30` 秒后由
     `tuwu_me_end` 清除；本版简化为起手即置冷却 buff（命中/失手均进入冷却，同
     `jinshe-zhui/feng.ex` 先例），文案与时限保留；

@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HuashanQuan.Song do
   （qi 伤 + 30% 外伤）、扣 60 真气、忙乱 2；
   未命中则扣 50 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `me->query_str()` / `target->query_str()` 折算为 `Stats.query_str/1`；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传。

@@ -7,9 +7,14 @@ defmodule Kantele.Combat.Skills.Performs.JinbiaoJue.Huan do
   `random(combat_exp + skill*skill/10*skill) > target_combat_exp`，
   命中后创伤 `skill/3 + random(skill/3)` 外伤。
 
-  差异（TODO(migrate)）：
+  差异（已核对，按本引擎语义落地）：
   - LPC 未检查 mapped，本版保持一致；
-  - `reset_action()` 未建模。
+  - `reset_action()` 未建模；
+  - `weapon->hit_ob(me, target, jiali + 100)` 对普通暗器在 LPC 中只走
+    `feature/equip.c` 的耐久/涂抹毒分支，`weapon_hit_ob` 对非 9/10 级打造兵器
+    返回空；本引擎未建模打造兵器 `hit_ob`，故只保留其可见的 `eff_status_msg`
+    状态行；
+  - `COMBAT_D->query_ahinfo()` 对普通暗器为空，本版不额外拼接 ahinfo 文案。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -22,6 +27,7 @@ defmodule Kantele.Combat.Skills.Performs.JinbiaoJue.Huan do
   alias Kantele.Character.CommandView
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
+  alias Kantele.Combat.Messages
 
   @perform_id "jinbiao-jue/huan"
   @move_name "「金莲幻生」"
@@ -175,7 +181,7 @@ defmodule Kantele.Combat.Skills.Performs.JinbiaoJue.Huan do
       #      msg += "( $n" + eff_status_msg(p) + " )\n";
       max_qi = character.meta.vitals.max_qi || character.meta.vitals.qi || 1
       p = div(character.meta.vitals.qi * 100, max(max_qi, 1))
-      conn = Broadcast.publish(conn, "( $n" <> eff_status_msg(p) <> " )\n", bindings)
+      conn = Broadcast.publish(conn, "( $n" <> Messages.eff_status_msg(p) <> " )\n", bindings)
 
       put_character(conn, character)
     else
@@ -185,10 +191,6 @@ defmodule Kantele.Combat.Skills.Performs.JinbiaoJue.Huan do
       Broadcast.publish(conn, miss_msg, bindings)
     end
   end
-
-  # LPC: eff_status_msg(p) —— 定义于 /kungfu/skill/eff_msg.h（状态描述按 qi 百分比）。
-  # TODO: 该表位于独立头文件，逐条移植待补；当前返回空串以避免引入额外文案。
-  defp eff_status_msg(_p), do: ""
 
   defp ref(character),
     do: %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}

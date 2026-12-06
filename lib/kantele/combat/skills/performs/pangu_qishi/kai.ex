@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.PanguQishi.Kai do
   真气并忙乱 3 回合、目标受 `do_damage(WEAPON_ATTACK, damage, 80)`；
   否则攻击方扣 300 真气并忙乱 4 回合、广播「如中败絮」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `ap` 含攻击方 `str`，只能由攻击方计算并经事件 data 传给目标侧；
     `dp` 含目标 `con`，在目标侧计算（同 `riyue_lun/po.ex` 的形状）；
   - 两条分支的 neili 消耗/忙乱为命中相关，故经

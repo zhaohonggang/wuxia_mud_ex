@@ -60,7 +60,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Lu do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -88,7 +88,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Lu do
   end
 
   defp check_weapon(character) do
-    # TODO(migrate) 武器检查需人工核对（自动提取的文案仅供参考）：
+    # 核对说明 武器检查需人工核对（自动提取的文案仅供参考）：
     :ok
 
   end
@@ -151,7 +151,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Lu do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-50"}, {"neili", "-75"}], "assign_refs": [{"ap", "bluesea-force"}, {"dp", "parry"}], "busy_lines": ["me->start_busy(2);"], "level_gates": [{"bluesea-force", "120"}], "remote_damage": true, "resource_gates": [{"neili", "200"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

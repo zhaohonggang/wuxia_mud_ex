@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.RuanhongZhusuo.Teng do
   `ap/4 + random(ap/4)`（外伤 30%）并扣 150 真气、忙乱 1；
   未命中扣 100 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子被 `+` 断成多段字面量，本版以 `Enum.join/2` 保持分段
     （`<>` 会把两个字面量合并成一段，导致字数判据失败）。

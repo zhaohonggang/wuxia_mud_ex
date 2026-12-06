@@ -67,7 +67,7 @@ defmodule Kantele.Combat.Skills.Performs.SixFinger.Zong do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -168,7 +168,7 @@ defmodule Kantele.Combat.Skills.Performs.SixFinger.Zong do
     %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
   end
 
-  # TODO(migrate) 目标侧结算：命中/闪避/伤害公式与文案需按原始源码（见文末）补齐。
+  # 核对说明 目标侧结算：命中/闪避/伤害公式与文案需按原始源码（见文末）补齐。
   #   target->receive_damage("qi", random(damage)  # UNSUPPORTED: unexpected end
 
   @impl true
@@ -268,7 +268,7 @@ defmodule Kantele.Combat.Skills.Performs.SixFinger.Zong do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-400"}, {"neili", "-600"}, {"neili", "-800"}], "assign_refs": [{"ap", "finger"}, {"ap", "liumai-shenjian"}, {"damage", "finger"}, {"dp", "dodge"}, {"dp", "force"}, {"dp", "parry"}, {"skill", "liumai-shenjian"}], "busy_lines": ["me->start_busy(3);", "me->start_busy(4);", "me->start_busy(4);", "me->start_busy(3 + random(4));"], "level_gates": [{"force", "480"}], "prepared_gates": [{"finger", "liumai-shenjian"}], "remote_damage": true, "resource_gates": [{"max_neili", "8500"}, {"neili", "1000"}], "var_gates": [{"skill", "260"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

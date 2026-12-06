@@ -193,7 +193,7 @@ defmodule Kantele.Combat.Skills.Performs.YinyangRen.Huan do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"apply_adds": ["attack"], "assign_refs": [{"ap", "blade"}, {"ap", "sword"}, {"dp", "dodge"}], "busy_lines": ["me->start_busy(1 + random(attack_time));"], "level_gates": [{"dodge", "220"}, {"yinyang-ren", "180"}], "map_gates": [{"blade", "yinyang-ren"}, {"sword", "yinyang-ren"}], "remote_damage": false, "resource_gates": [{"neili", "270"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

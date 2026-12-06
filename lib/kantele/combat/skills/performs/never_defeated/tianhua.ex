@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Tianhua do
   目标侧以 `ap/2 + random(ap)`（`ap = 不败神功*3/2 + 武学修养`）对目标
   `parry + 武学修养`：命中则目标忙乱 `ap/45 + 2`；未命中则攻击方忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
   - **目标忙乱门槛**（`target->is_busy()`）在攻击方不可得（`combat.enemies` 仅存

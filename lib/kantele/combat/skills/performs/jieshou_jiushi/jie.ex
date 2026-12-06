@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.JieshouJiushi.Jie do
   未命中则攻击方扣 100 真气、忙乱 4。
   `damage = 截手九式/2 + random(截手九式/3)`（攻击方侧计算）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传；
   - `.c` 用 `message_combatd(msg, me, target)` 把起手式与结算文案合成一条广播，

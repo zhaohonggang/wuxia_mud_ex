@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.LunhuiJian.Hui do
   六道之后若攻击方 `lunhui-jian > 699`，追加「六道合一」一剑
   （`damage = lunhui-jian + random(lunhui-jian)`，外伤比例 500，附一段「卍」字符画）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 「六道合一」段在 `.c` 里写作 `///* … //*/`：LPC 中 `//` 令 `/*`/`*/` 失效，该段
     实为**生效代码**（与 `longxiang/powerup.c` 里真正的 `/* … */` 块注释不同），
     故本文件照常实现；但验收工具按块注释剥除，其文案会显示为 `+ EXTRA`（仅提示，不判失败）；

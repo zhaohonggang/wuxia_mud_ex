@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuheZhang.Tan do
   `strike/2 + random(strike/3)`（20% 外伤比例）、扣 50 真气、忙乱 2；
   未命中扣 30 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->do_damage(UNARMED_ATTACK, damage, 20, msg)` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, div(damage*20, 100))`；
   - 分支 neili/busy 由目标侧 `combat/perform-feedback` 回执；

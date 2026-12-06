@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.QingyunShou.Zhuo do
   扣 50 真气；未命中则攻击方忙乱 3、扣 30 真气。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `ZHUO` 宏展开后的 `「捕风捉影」` 已并入门槛字面量，E 侧直接写全串；
   - `query_skill_prepared("hand")` 按引擎约定做绝招 ID 前缀比对
     （`Stats.prepared_perform/2` 返回的是绝招 ID，不是技能名）；

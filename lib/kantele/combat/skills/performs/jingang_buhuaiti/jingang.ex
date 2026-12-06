@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.JingangBuhuaiti.Jingang do
   `force+skill/3`，持续 `skill` 秒，到期由 `combat/buff-expire` 回收；
   战斗中忙乱 2；扣 200 内力。与金钟罩/神魔金身互斥。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 源文件 `query_skill("jingang-buhuai", 1)` 笔误（无关技能）、实际只取
     force 当量；本版按意图实现 `force + jingang-buhuaiti/2`；
   - LPC `apply/force` 键不在引擎 @applies_keys 白名单，本版仅记 buff 状态、

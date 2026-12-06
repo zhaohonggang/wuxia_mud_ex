@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.FengleiPanfa.Fenglei do
   攻击方算 `ap`（hammer 技能）与基础 `damage` 并下发 `combat/perform-incoming`，
   由目标侧 `resolve_incoming` 逐式判定并广播，最后回执消耗与忙乱。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `me->query_temp("weapon")` 对应 `combat.equipped[:weapon]`。
   """
 

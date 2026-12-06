@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.GuanriJian.Guan do
   附加「烈炎剑气」；随后 `count = sword`，`apply/attack`/`apply/damage` 各 +count，
   连出 9 击，收招撤除加成。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 150, (: final, …))` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*150/100)`；
     `final` 回调的 `affect_by("zhurong_jian", …)` 折算为

@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PikongZhang.Dai do
   `do_damage(UNARMED_ATTACK, damage, 20)`；否则攻击方忙乱 3、扣 30 真气，
   广播「斜斜一跃避开」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 两条分支的 neili 消耗/忙乱为命中相关，故经
     `Performs.feedback(attacker, neili, busy)` 回授攻击方；
   - `COMBAT_D->do_damage(..., 20, msg)` 折算为

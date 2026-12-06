@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Dan do
   由目标结算；内力消耗分三档（被震灭 -150 / 命中 -220 / 被闪避 -100），
   目标以 `combat/perform-feedback` 回执由本模块补扣，忙乱同理由回执设置。
 
-  TODO(migrate):
+  核对说明：
   - 手中毒药（`query_temp("handing")`）的物品名与消耗：本引擎无 handing 物品，
     缺省以「毒丸」代名（与 `.c` 的 `name = NOR + RED "毒丸"` 分支一致）。
   - 命中后的 `fire_poison` 附加毒与护甲 `consistence` 损耗、`receive_wound("jing", ...)`：

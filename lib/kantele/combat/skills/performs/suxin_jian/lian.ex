@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.SuxinJian.Lian do
   `level/2 + random(level) > dodge` 命中则累计 `level + random(level)`）。
   真气消耗 `attack_time * 20`，忙乱 `1 + random(attack_time)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `me->add_temp("apply/attack", count * 2)`（命中后临时加成）本引擎
     无对应注入点，已略去（moduledoc 记录）；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底，

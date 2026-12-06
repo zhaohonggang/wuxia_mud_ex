@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Feng do
   未命中则攻击方忙乱 1（经 `Performs.feedback(attacker, 0, busy)` 回授）。
   本招不产生伤害。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 目标忙乱门槛（`target->is_busy()`）与命中后的目标忙乱都在目标侧结算
     （目标 ref 无 combat，攻击方不可查）；未命中的攻击方忙乱 1 经
     `Performs.feedback(attacker, 0, 1)` 回授（neili 代价 0，已在 apply_effect

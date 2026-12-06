@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.MurongSword.Qixing do
   忙乱 `1 + random(7)`。目标侧连续 7 击（每击按 `剑法/2 + random(剑法)` 对目标
   `dodge` 判定命中，命中累加 qi 伤害，qi 上限伤为累计值/3）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
   - `me->clean_up_enemy(); target = me->select_opponent();` 折算为取

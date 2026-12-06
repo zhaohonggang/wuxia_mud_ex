@@ -62,7 +62,7 @@ defmodule Kantele.Combat.Skills.Performs.XuantieJian.Xunlei do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_weapon(character),
          :ok <- check_mapped(character),
@@ -192,7 +192,7 @@ defmodule Kantele.Combat.Skills.Performs.XuantieJian.Xunlei do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-350"}], "apply_adds": ["attack", "str"], "assign_refs": [{"j", "xuantie-jian"}, {"z", "surge-force"}], "busy_lines": ["me->start_busy(3);", "if( !target->is_busy() )", "target->start_busy(1);"], "level_gates": [{"force", "200"}, {"surge-force", "160"}, {"xuantie-jian", "160"}], "map_gates": [{"parry", "xuantie-jian"}, {"sword", "xuantie-jian"}], "remote_damage": false, "resource_gates": [{"max_neili", "2000"}, {"neili", "900"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

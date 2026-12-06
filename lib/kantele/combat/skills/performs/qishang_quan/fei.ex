@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.QishangQuan.Fei do
   未命中则攻击方扣 180 真气并忙乱 3。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `PO` 宏展开后的 `「魂魄飞扬」` 已并入门槛字面量，E 侧直接写全串；
     `.c` 的内功/内力上限两条门槛文案结尾**没有句号**（`…无法施展" PO "\n"`），
     按逐字判据保留原样；

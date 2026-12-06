@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Tun do
     攻击方扣 300 真气、忙乱 3；
   - 否则：攻击方扣 200 真气、忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案与命中结算依赖目标属性，故结算（含起手广播）在目标侧
     `resolve_incoming/4` 完成；攻击方的内力/忙乱经 `combat/perform-feedback` 回执；
   - `COMBAT_D->do_damage(..., UNARMED_ATTACK, damage, 80, …)` 折算为

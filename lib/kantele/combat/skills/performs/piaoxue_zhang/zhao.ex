@@ -15,7 +15,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaoxueZhang.Zhao do
     `do_damage(UNARMED_ATTACK, damage, 100)`；
   ③ 否则 → 攻击方扣 400 真气、忙乱 4，广播「躲开了这一击！」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `ap` 含攻击方 `str`、`dp` 含目标 `con`，故 ap 在攻击方算好经事件 data
     下发，dp 与「目标激发 force 为九阳神功」判定在目标侧完成；
   - 三分支的 neili 消耗/忙乱均为分支相关，经 `Performs.feedback/3` 回授攻击方；

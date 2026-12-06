@@ -14,7 +14,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Po do
     未成立则目标忙乱 `4 + random(不败神功/30)` 并广播「只办了个勉力遮挡…」；
   - 未命中则攻击方忙乱 `3 + random(2)` 并广播「不过…没有露出半点破绽。」。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
   - `me->clean_up_enemy(); target = me->select_opponent();` 折算为取

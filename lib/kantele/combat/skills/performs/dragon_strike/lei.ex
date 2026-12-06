@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.DragonStrike.Lei do
   判定 `ap/2 + random(ap) > dp`：命中则 `damage = ap + random(ap/2)`、按 70% 计
   qi 伤，并扣 400 真气；未命中则仅落空文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `do_damage(..., UNARMED_ATTACK, damage, 70, ...)` 折算为
     `Vitals.damage(:qi, damage)` / `Vitals.wound(:qi, div(damage * 70, 100))`；
   - `.c` 的起手广播被 `LEI` 宏与 `+` 拆为两段字面量，此处按原样拆为两段、运行时再合一；

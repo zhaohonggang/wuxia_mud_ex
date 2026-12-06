@@ -4,7 +4,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanGun.Xiangmo do
 
   罗汉棍法单体攻击：消耗 150 内力，对战斗中对手出招。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 仅 `level:luohan-gun>=80`；本版加 `mapped` 与 `neili` 门槛；
   - 命中判定：`ap/2 + rand(ap) > dp`（dp=parry），忙乱 2/3 轮。
   """

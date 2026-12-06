@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.PoguangDao.Yang do
   `start_busy(2)` 并扣真气 180。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 在命中分支内才算 `damage` 与消耗；E 侧目标侧结算时重新取
     `rng`（经 event data 传递）以保证与 LPC 同分布的随机消耗；
   - `message_sort` 起手广播在攻击方发布，命中/未命中文案在目标侧发布

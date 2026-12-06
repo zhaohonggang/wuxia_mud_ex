@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Powerup do
   广播后扣 100 真气，按**内功等级**给 attack/defense 各 +`等级*2/5` 临时加成，
   置 `powerup` 标记；战斗中忙乱 3；`内功` 秒后到期移除加成并提示。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `.c` 的 `skill = me->query_skill("force")`（内功等级），非不败神功等级；
     加成 `skill*2/5`、时长 `skill` 秒、移除量同为 `skill*2/5`；

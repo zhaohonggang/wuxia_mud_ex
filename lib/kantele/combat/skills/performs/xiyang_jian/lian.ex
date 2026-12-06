@@ -63,7 +63,7 @@ defmodule Kantele.Combat.Skills.Performs.XiyangJian.Lian do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -156,7 +156,7 @@ defmodule Kantele.Combat.Skills.Performs.XiyangJian.Lian do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}], "busy_lines": ["if (random(3) == 0 && ! target->is_busy())", "target->start_busy(1);", "me->start_busy(1 + random(5));"], "level_gates": [{"force", "100"}, {"xiyang-jian", "80"}], "map_gates": [{"sword", "xiyang-jian"}], "remote_damage": false, "resource_gates": [{"neili", "100"}], "var_gates": [{"i", "5"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

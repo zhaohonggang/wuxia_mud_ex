@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.SankuShengong.Dispel do
   对他人（LPC 支持，neili>=250、扣 250、目标亦 busy）：当前 exert 命令
   仅解析自身目标，其他-分支文案无条件保留以对齐 .c（零信息丢失）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `me == target` 自/他分支：引擎 exert 恒以自身为目标，其他-分支文案保留在
     `apply_effect` 内（仅对齐；真实运行由
     `Kantele.Combat.Skills.SankuShengong.Dispel` 的 Simple spec 承担）。

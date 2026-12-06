@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.YunheJian.Chong do
   命中造成 `50 + ap/2 + random(ap/2)`（外伤 25%）并扣 80 真气、忙乱 2；
   未命中扣 60 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 引子在攻击方广播，命中/落空在目标侧结算；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的
     `dead` 分支兜底；

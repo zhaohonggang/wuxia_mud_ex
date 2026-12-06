@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.DaojianGuizhen.Daojian do
   左手武器一递）。攻击方算 `ap` 并下发 `combat/perform-incoming`，由目标侧
   `resolve_incoming` 计算 `dp` 并逐式判定命中/伤害，最后回执消耗 300 内力与忙乱。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `me->query_temp("weapon")`/`query_temp("handing")` 双持对应
     `combat.equipped[:weapon]`/`combat.equipped[:secondary_weapon]`。
   - 第二式命中后的「转移武器」动画（`move`/`wield`）无对应动作，略。

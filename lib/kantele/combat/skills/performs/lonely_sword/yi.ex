@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.LonelySword.Yi do
     攻击方真气 -180、忙乱 2；
   - 否则：攻击方真气 -60、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案三选一与命中结算依赖目标属性，故整体在目标侧
     `resolve_incoming/4` 完成；攻击方仅下发 `ap`/兵器名，其真气消耗与忙乱
     经 `combat/perform-feedback` 回执补记；

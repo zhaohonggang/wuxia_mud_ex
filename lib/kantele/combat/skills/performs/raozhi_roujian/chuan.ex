@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.RaozhiRoujian.Chuan do
   `ap/2 + random(ap)`（外伤 30%）并扣 150 真气、忙乱 2；
   未命中扣 60 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子走 `message_sort`，本引擎统一 `Broadcast.publish`；结果段走目标侧结算。
   """

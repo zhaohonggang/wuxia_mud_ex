@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.NingxueZhang.Xue do
   （`attack_time = 4 + random(sword/40)`，上限 6；`COMBAT_D->do_attack`），
   扣 `attack_time*20` 真气并忙乱 `1 + random(attack_time)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `attack_time` 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）
     折算为逐击命中判定 + 伤害（同 `biyan_dao/luo.ex`）；`.c` 的 `dp`
     （目标 dodge）在 LPC 中赋值后未直接使用，折算时作为逐击防御值；

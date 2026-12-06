@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.QuanzhenJian.Chan do
   `ap/2 + random(ap) > 目标force`（ap = sword）：命中令目标忙乱
   `level/28 + 2` 轮（level = 全真剑法）；未命中攻击方忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；
   - 引子在攻击方广播，命中/落空在目标侧结算。

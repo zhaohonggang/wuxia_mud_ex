@@ -64,7 +64,7 @@ defmodule Kantele.Combat.Skills.Performs.TieZhang.Juesha do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -202,7 +202,7 @@ defmodule Kantele.Combat.Skills.Performs.TieZhang.Juesha do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-300"}, {"qi", "-100"}], "apply_adds": ["attack"], "assign_refs": [{"ap", "strike"}, {"dp", "parry"}], "busy_lines": ["if (random(5) < 2 && ! target->is_busy())", "target->start_busy(1);", "me->start_busy(1 + random(5));"], "level_gates": [{"force", "300"}, {"tie-zhang", "200"}], "map_gates": [{"force", "tianlei-shengong"}, {"strike", "tie-zhang"}], "prepared_gates": [{"strike", "tie-zhang"}], "remote_damage": false, "resource_gates": [{"max_neili", "2200"}, {"neili", "500"}], "var_gates": [{"i", "6"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -14,7 +14,7 @@ defmodule Kantele.Combat.Skills.Performs.BaguaBiao.Zhi do
   - 命中：`$p刹时只觉眼前金光万道…接连中了$P<暗器>！`，扣 qi 气血/外伤；
   - 未中：`可是$p眼明手快，躲过了$P发出的所有<暗器>。`
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 以 `combat_exp` 与技能值复合判定命中及段数（`my_exp/ob_exp`、多轮
     `random` 叠加 n、逐枚 `hit_ob`），本版以 `rand(level) > parry/2` 代理并单次结算；
   - LPC 命中后 `receive_damage/receive_wound` 比例为本版 `qi` 气血+外伤近似。

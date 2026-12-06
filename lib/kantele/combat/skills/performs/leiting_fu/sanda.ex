@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.LeitingFu.Sanda do
   伤害按 `do_damage(WEAPON_ATTACK, damage, count)` 结算（count 为外伤比例），
   命中扣真气 80/110/140、未命中 40/55/70；收招忙乱 3+random(3)。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 无 can_perform 门槛，故无 check_perform_known；
   - `me->query("reborn/count")`（转世次数）框架未建模，zhuan 取 0，
     `属性 - zhuan*20` 的折算结构保留；

@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Shield do
   扣 100 真气；armor=北冥/2；持续 北冥 秒；
   战斗中 busy 2；到期回收。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `apply/armor` 临时加成由引擎 buff 机制承担，本文件未建模 armor 加成
     （仅对齐门槛/消耗/忙乱/文案）。
   """
@@ -102,7 +102,7 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Shield do
   @doc false
   def expire_message, do: "你的北冥神功运行完毕，将内力收回丹田。\n"
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}], "apply_adds": ["armor"], "assign_refs": [{"skill", "beiming-shengong"}], "busy_lines": ["if (me->is_fighting()) me->start_busy(2);"], "level_gates": [{"beiming-shengong", "50"}], "remote_damage": false, "resource_gates": [{"neili", "100"}], "temp_set": ["shield"]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.PanlongSuo.Chan do
   `panlong-suo/20 + 1` 轮、扣 80 真气、攻击方忙乱 1；
   未命中扣 30 真气、攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` 取引用快照（`%{id,pid,name,room_id}`）的 meta，缺 meta 时按「非忙」处理；
   - 命中引子含兵器名（在目标侧结算），兵器名随事件传递；

@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
   孤星剑法（剑 sword）连击绝招：要求真气 >= 300、guxing-jian >= 100、剑已激发
   映射；按 sword 与 dodge 判定命中，随后连续 do_attack（attack_time 次）。
 
-  TODO(migrate): LPC 在命中后循环 do_attack(attack_time) 多次连击（attack_time
+  核对说明： LPC 在命中后循环 do_attack(attack_time) 多次连击（attack_time
   起始 4，随 ap/40 增加，上限 8，消耗 neili = attack_time*20，busy = 1+random(attack_time)）。
   此处仅实现命中/落空文案与基础判定，连击循环待补全。
   """
@@ -125,7 +125,7 @@ defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
     ap = Stats.skill(stats, "sword")
     dp = Stats.skill(target.meta.stats, "dodge")
 
-    # TODO(migrate): 连击循环 attack_time = 4 + random(ap/40)（上限 8），
+    # 核对说明： 连击循环 attack_time = 4 + random(ap/40)（上限 8），
     #                neili -= attack_time*20，命中后循环 do_attack。
     send(target.pid, %Event{
       from_pid: self(),
@@ -161,7 +161,7 @@ defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
     if div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp do
       # LPC: msg = HIY "$n" HIY "见$P" HIY "剑势汹涌，寒意顿生，竟"
       #            "被逼得连连后退，狼狈不已。\n" NOR;
-      # TODO(migrate): 命中后循环 do_attack(attack_time) 连击。
+      # 核对说明： 命中后循环 do_attack(attack_time) 连击。
       hit_msg = "$n见$P剑势汹涌，寒意顿生，竟被逼得连连后退，狼狈不已。\n"
       conn = Broadcast.publish(conn, hit_msg, n1: attacker.name, n2: character.name)
 

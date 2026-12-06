@@ -185,7 +185,7 @@ defmodule Kantele.Combat.Skills.Performs.QuanzhenJian.Lian do
     end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-150"}, {"neili", "-50"}, {"neili", "-60"}], "assign_refs": [{"ap", "sword"}, {"dp", "parry"}], "busy_lines": ["me->start_busy(3);"], "level_gates": [{"quanzhen-jian", "180"}], "map_gates": [{"strike", "chongyang-shenzhang"}, {"strike", "haotian-zhang"}, {"sword", "quanzhen-jian"}], "remote_damage": true, "resource_gates": [{"neili", "400"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

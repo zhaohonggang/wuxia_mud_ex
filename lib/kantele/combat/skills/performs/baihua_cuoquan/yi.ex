@@ -9,11 +9,11 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
   加成 `ap/12`；随后连出 6 击，每击 40% 概率令目标忙乱 1 回合。
   攻击方扣 300 内力并忙乱 `1+random(6)`。
 
-  差异（TODO(migrate)）：
-  - LPC 的 6 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
-    每击 `level/10` 基础伤害 + 命中判定（命中时 `apply/attack` 加成并入）；
-  - `living(target)` 门槛未实现，由目标侧 `combat/perform-incoming` 兜底；
-  - `me->query_temp("secondary_weapon")` 副兵器检查未实现。
+  门序按 LPC 对齐：战斗中目标 → 可施展 → 主/副手空手 → 内力上限/内功/
+  百花错拳 → 准备招式 → 当前内力 → 目标存活。LPC 的 6 次
+  `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击 `level/10`
+  基础伤害 + 命中判定（命中时 `apply/attack` 加成并入）；每击前按
+  `random(5) < 2`（40%）判定目标忙乱 1 轮，已忙乱则不重复。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -26,6 +26,7 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
   alias Kantele.Character.Stats
   alias Kalevala.Event
   alias Kantele.Combat.Engine
+  alias Kantele.Combat.Skill
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
@@ -45,12 +46,18 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
     ap = Stats.skill(stats, "unarmed") + stats.str * 10
 
     with :ok <- check_perform_known(character),
-         :ok <- check_gates(character),
-         {:ok, target} <- target(combat) do
+         {:ok, target} <- target(combat),
+         :ok <- check_weapon(character),
+         :ok <- check_levels(character),
+         :ok <- check_prepared(character),
+         :ok <- check_resources(character),
+         :ok <- check_target_alive(target) do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -58,7 +65,7 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target)
     else
       {:error, message} ->
         conn
@@ -75,21 +82,11 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
     end
   end
 
-  defp check_gates(character) do
-    with :ok <- check_weapon(character),
-         :ok <- check_levels(character),
-         :ok <- check_mapped(character),
-         :ok <- check_resources(character) do
-      :ok
-    end
-  end
-
   defp check_weapon(character) do
-    combat = character.meta.combat
-
-    cond do
-      Combat.weapon(combat) != nil -> {:error, "#{@move_name}只能空手施展。\n"}
-      true -> :ok
+    if Skill.wielding?(character) or Skill.secondary_wielding?(character) do
+      {:error, "#{@move_name}只能空手施展。\n"}
+    else
+      :ok
     end
   end
 
@@ -105,11 +102,12 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
     end
   end
 
-  defp check_mapped(character) do
+  defp check_prepared(character) do
     stats = character.meta.stats
 
     cond do
-      Stats.prepared_perform(stats, "unarmed") == nil or String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "baihua-cuoquan" ->
+      Stats.prepared_perform(stats, "unarmed") == nil or
+          String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "baihua-cuoquan" ->
         {:error, "你现在没有准备使用百花错拳，无法使用#{@move_name}。\n"}
 
       true ->
@@ -126,15 +124,29 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
     end
   end
 
-  defp apply_effect(conn, character) do
+  defp check_target_alive(target) do
+    if match?(%{meta: %{combat: %{dead: true}}}, target) or
+         match?(%{meta: %{vitals: %{qi: qi}}} when qi <= 0, target) do
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
+    else
+      :ok
+    end
+  end
+
+  defp apply_effect(conn, character, target) do
     # 无条件攻击方效果（C：message_vision 后 me->add("neili", -300)）
     # start_busy(1 + random(6)) 位于 6 连击之后，由目标侧 feedback 回执。
     vitals = character.meta.vitals
     vitals = %{vitals | neili: vitals.neili - 300}
     character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
 
-    conn = Broadcast.publish(conn, "$N大喝一声，双掌纷飞，擒拿手中夹着鹰爪功，左手查拳，右手绵掌。攻出去是
-八卦掌，收回时已是太极拳，诸家杂陈，毫无规律，铺天盖地向$n狂涌而去。\n\n", n1: character.name)
+    conn =
+      Broadcast.publish(
+        conn,
+        "$N大喝一声，双掌纷飞，擒拿手中夹着鹰爪功，左手查拳，右手绵掌。攻出去是\n八卦掌，收回时已是太极拳，诸家杂陈，毫无规律，铺天盖地向$n狂涌而去。\n\n",
+        n1: character.name,
+        n2: target.name
+      )
 
     conn
     |> put_character(character)
@@ -155,7 +167,7 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
     if character.meta.combat.dead do
-      Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+      conn
     else
       do_resolve_incoming(conn, character, attacker, data)
     end
@@ -179,22 +191,26 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
     per_hit = max(div(level, 10), 1)
     hit_ap = div(ap, 2) + count
 
-    {damage, _hits} =
-      Enum.reduce(1..6, {0, 0}, fn _, {damage_acc, hit_acc} ->
-        if hit_ap + Engine.rand(rng, ap) > dp do
-          {damage_acc + per_hit + Engine.rand(rng, per_hit), hit_acc + 1}
-        else
-          {damage_acc, hit_acc}
-        end
-      end)
+    # LPC 每击先判 random(5) < 2（40%）且目标未忙乱，再执行 do_attack。
+    # Engine.rand/2 返回 1..n，故 0/1 对应 <= 2。
+    {damage, combat} =
+      Enum.reduce(1..6, {0, character.meta.combat}, fn _, {damage_acc, combat_acc} ->
+        combat_acc =
+          if combat_acc.busy <= 0 and Engine.rand(rng, 5) <= 2 do
+            Combat.start_busy(combat_acc, 1)
+          else
+            combat_acc
+          end
 
-    # LPC: 每击前 if (random(5) < 2 && ! target->is_busy()) target->start_busy(1)
-    combat =
-      if character.meta.combat.busy <= 0 and Engine.rand(rng, 5) < 2 do
-        Combat.start_busy(character.meta.combat, 1)
-      else
-        character.meta.combat
-      end
+        damage_acc =
+          if hit_ap + Engine.rand(rng, ap) > dp do
+            damage_acc + per_hit + Engine.rand(rng, per_hit)
+          else
+            damage_acc
+          end
+
+        {damage_acc, combat_acc}
+      end)
 
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
 
@@ -211,8 +227,8 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
     # 命中/失手各一句（与 .c 一致）
     msg =
       if landed,
-        do: "$n只见$N运拳如奔，快拳缤纷递出，顿感头晕目眩，不知该如何抵挡。",
-        else: "$n只见$N运拳如奔，快拳缤纷递出，连忙振作精神勉强抵挡。"
+        do: "$n只见$N运拳如奔，快拳缤纷递出，顿感头晕目眩，不知该如何抵挡。\n",
+        else: "$n只见$N运拳如奔，快拳缤纷递出，连忙振作精神勉强抵挡。\n"
 
     result = Messages.interpolate(msg, bindings)
 
@@ -220,9 +236,6 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Yi do
     |> Broadcast.publish(result)
     |> put_character(character)
   end
-
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-300"}], "apply_adds": ["attack"], "assign_refs": [{"ap", "unarmed"}, {"dp", "parry"}], "busy_lines": ["if (random(5) < 2 && ! target->is_busy())", "target->start_busy(1);", "me->start_busy(1 + random(6));"], "level_gates": [{"baihua-cuoquan", "150"}, {"force", "280"}], "prepared_gates": [{"unarmed", "baihua-cuoquan"}], "remote_damage": false, "resource_gates": [{"max_neili", "3000"}, {"neili", "500"}], "var_gates": [{"i", "6"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // yi.c 百花错易

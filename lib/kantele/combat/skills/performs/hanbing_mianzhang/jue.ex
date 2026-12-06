@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.HanbingMianzhang.Jue do
   `attack_time = min(3 + random(ap/40), 7)`，攻击方扣 `attack_time*30` 真气、
   忙乱 `1 + random(attack_time)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `attack_time` 在 `.c` 中未初始化（LPC 视为 0），此处按 `0 + 3 + random(ap/40)`
     取值并封顶 7；
   - `.c` 的 `add_temp("apply/attack", count)` / `apply/damage, count/2` 只作用于

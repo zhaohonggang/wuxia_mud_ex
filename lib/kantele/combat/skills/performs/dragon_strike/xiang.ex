@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.DragonStrike.Xiang do
   （每击 40% 概率令未忙乱的目标忙乱 1 回合）；攻击方扣 300 真气、100 体力
   并忙乱 `1 + random(5)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack(me, target, 0, 0)`（完整 AP/DP/招架/伤害管线）
     折算为每击 `level/15` 基础伤害 + 命中判定 `level/2 + count`（`count = ap/9`）
     vs 目标 dodge（同 duanjia-jian/lian）；

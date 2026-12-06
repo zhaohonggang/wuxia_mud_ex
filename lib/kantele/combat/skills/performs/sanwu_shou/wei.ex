@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.SanwuShou.Wei do
   `random(自身combat_exp) > 目标combat_exp/2`：命中令目标忙乱
   `三无三不手/20 + 2` 轮。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；
   - 引子两处插入兵器名，按 `.c` 的 `+` 分段以 `<>` 拼接（变量两侧不会合并）。

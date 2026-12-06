@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanFumogong.Powerup do
   扣真气 100；持续 `skill` 秒后由 `remove_effect` 回收（本引擎以 buff 到期回执承担）；
   战斗中忙乱 3 轮。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `userp(me) && fam != "少林派" && ! me->query("skybook/item/xuanbingjiu")`
     含未建模的门派/任务道具门槛；道具是**或**条件，单独按门派判定会误拦「非少林派但持有
     该酒」的玩家 → 整条暂免检（与既有 `Kantele.Combat.Skills.LuohanFumogong` 的取舍一致），

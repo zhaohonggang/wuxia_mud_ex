@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Tian do
   连击数 i = 6 + random(5)（固定 6~10 连），攻击方扣 i*30 内力。
   命中判定：lvl*11/20 + random(lvl) > 目标 dodge（决定分支文案）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 i 次 `COMBAT_D->do_attack(me, target, weapon, 0)`（完整 AP/DP/招架/
     伤害管线）折算为每击 `lvl/15` 基础伤害 + 命中判定 `lvl/2 + random(lvl)` vs
     目标 dodge（同 chongyang-shenzhang/lian、duanjia-sword/jue）；

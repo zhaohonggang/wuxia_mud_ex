@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Lifeheal do
   `eff_qi >= max_qi/5`。扣真气 150；目标 `receive_curing("qi", 10+force/2)`、
   `add("qi", 10+force/3)`（上限 `eff_qi`）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Lifeheal`（`skills/force_lifeheal.ex`），
     本文件为并存的对齐副本（仅供文案对齐）；目标侧回复由真实实现经
     `combat/perform-incoming` 结算；

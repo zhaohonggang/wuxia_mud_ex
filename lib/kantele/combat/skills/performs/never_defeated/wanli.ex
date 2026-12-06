@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Wanli do
   qi 伤 `(ap + 内功)/2 + random((ap + 内功)/2)`、qi 上限伤 50%（命中部位取目标
   个体 `limbs`，缺失时回退「要害」）；未命中则只广播格挡文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分

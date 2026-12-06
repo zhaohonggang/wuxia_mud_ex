@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.CibeiDao.Sheshen do
   （以柔破钢的代价），持续 `skill/4` 秒，到期由 `combat/buff-expire` 回收；
   战斗中忙乱 2；扣 100 内力。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 文案夹带武器名（`weapon->name()`），本版取固定文案；
   - `add_temp("apply/dodge", -skill/5)` 的负闪避加成经 buff 负值表达，
     到期自动回升。

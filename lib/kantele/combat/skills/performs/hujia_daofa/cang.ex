@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.HujiaDaofa.Cang do
   连出 8 击（`COMBAT_D->do_attack`），每击前 `random(3)==1` 且目标非忙时
   令目标忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `add_temp("apply/attack", count)` 折算为命中判定 `ap = 基本刀法 + count`
     （`count` 在目标侧按自身 `parry` 判定后算出）；

@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.DacidabeiShou.Yin do
   （qi 伤，1/3 创伤），并可能击碎目标 cloth 护甲（armor<200 且 damage>500）；
   攻击方命中额外扣 `jiali` 真气，收招统一扣 200 真气并忙乱 `2 + random(2)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `armor->unequip(); move(environment); set("name", …); reset_action()`
     折算为 `Combat.unequip(:cloth)`（本引擎护甲仅存于战斗快照，无地面掉落与
     物品改名模型，`"破碎的"` 前缀文案保留以免信息丢失）；

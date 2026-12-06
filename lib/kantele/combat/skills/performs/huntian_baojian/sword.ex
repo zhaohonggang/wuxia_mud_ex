@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.HuntianBaojian.Sword do
   扣 30 真气；生出一束 `/clone/weapon/jianqi`（`clone_lib:jianqi`）并持为武器；
   战斗中忙乱 1 轮。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `present("jian qi", me)` 按 `item_id == "clone_lib:jianqi"` 判定（引擎无 LPC
     的 id 别名表）；`weapon->wield()` 落在 `:weapon` 槽（`check_weapon` 已保证空槽）；

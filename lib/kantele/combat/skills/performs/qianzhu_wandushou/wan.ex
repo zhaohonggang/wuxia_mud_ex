@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Wan do
   加 `count`（五毒教为 `基本毒技/50*3`，其余门派为 0），持续 5 连击，
   连击结束即还原；收招忙乱 `1 + random(5)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架管线）折算为一次
     五连击累加（同 `chongyang_shenzhang/lian.ex` 的裸 `do_attack` 折算）：
     每击命中判定 `千蛛万毒手/2 + random(千蛛万毒手)` 对 `闪避 - delta`，

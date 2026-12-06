@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.TangmenThrowing.Biao do
   `throwing*3/4` 伤害；命中且为「七子刚镖」本体时令目标重伤；未命中则
   扣目标 1000 内力。攻击方无条件扣 100 内力，命中忙乱 2、未命中忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo`/`eff_status_msg` 与逐枚 `hit_ob`
     的附加信息未建模，折算为单次 damage/wound 结算；
   - `weapon->query("base_unit")`、`me->query("jiali")` 未建模，省略/取 0；

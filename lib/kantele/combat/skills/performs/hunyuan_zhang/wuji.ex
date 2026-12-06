@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HunyuanZhang.Wuji do
   命中则伤害 `ap + random(ap/2)`（qi 伤 + 80% 外伤）、扣 220 真气、
   忙乱 `1+random(2)`；未命中则扣 120 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传；
   - `.c` 用 `message_combatd(msg, me, target)` 把起手式与结算文案合成一条广播，

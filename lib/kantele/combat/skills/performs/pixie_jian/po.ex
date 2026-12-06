@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Po do
   （`no_perform`，`10 + random(ap/30)` 秒后恢复）；否则攻击方扣 150 真气并
   忙乱 3，广播「抽身急退数尺」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 「目标真气被打散」门槛（`target->query_temp("no_perform")`）在攻击方不可得，
     故移到目标侧 `resolve_incoming` 判定，以 `Combat.buff_active?/2` 检查本招
     造成的打散 buff 为代理（LPC 的 `no_perform` 是共享 temp）；

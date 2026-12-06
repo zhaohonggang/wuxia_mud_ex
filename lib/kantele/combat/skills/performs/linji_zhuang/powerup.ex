@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.LinjiZhuang.Powerup do
   战斗中收招忙乱 1~3。起手式固定一句；若手持武器，再按 di 分三档
   （>=95 光华四射 / >=80 闪过一道光华 / >=30 隐隐透出光芒）播一条兵器文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `di = (sex ? 0 : skill/2)`，封顶 100，再 `+ mahayana/10`。
     框架未建模 sex（`Map.get(meta, :sex)` 恒为 nil），走 else 分支 `di = skill/2`；
   - `receive_damage("qi", 0)` 是空操作；

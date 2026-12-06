@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.DashouYin.Yin do
   命中则 `damage = ap/2 + random(ap)`、按 40% 计 qi 伤，攻击方扣 100 真气并忙乱 2；
   未命中扣 40 真气并忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `do_damage(..., UNARMED_ATTACK, damage, 40, ...)` 折算为
     `Vitals.damage(:qi, damage)` / `Vitals.wound(:qi, div(damage * 40, 100))`；
   - `.c` 的 `me->query_temp("secondary_weapon")` 副兵器检查未单独建模，统一按

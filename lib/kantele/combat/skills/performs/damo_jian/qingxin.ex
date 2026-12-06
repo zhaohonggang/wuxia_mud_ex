@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.Qingxin do
   attack/defense 加成并挂 `damo-qingxin` buff，`ap/20` 秒后由
   `combat/buff-expire` 加回（文案「你觉得力气恢复了一些」）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 门槛在攻击侧查目标 `damo_qingxin`，本引擎敌列表只存引用快照，
     叠防改由目标侧幂等处理（重复命中直接再次覆盖）；
   - LPC `remove_effect` 的 `tell_object`（私有）经引擎 `combat/buff-expire`

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.BiluoZhang.Lian do
   连出 6 击，结束后撤除；攻击方扣 `attack_time*20`（=120）真气并忙乱
   `1+random(6)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/10` 基础伤害 + 命中判定（命中文档的 `apply/attack` +50
     并入每击命中基数）；
@@ -235,7 +235,7 @@ defmodule Kantele.Combat.Skills.Performs.BiluoZhang.Lian do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"apply_adds": ["attack"], "assign_refs": [{"ap", "strike"}, {"dp", "parry"}], "busy_lines": ["me->start_busy(1 + random(attack_time));"], "level_gates": [{"biluo-zhang", "100"}, {"force", "120"}], "map_gates": [{"strike", "biluo-zhang"}], "prepared_gates": [{"strike", "biluo-zhang"}], "remote_damage": false, "resource_gates": [{"neili", "200"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

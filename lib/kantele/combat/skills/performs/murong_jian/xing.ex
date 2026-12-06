@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.MurongJian.Xing do
   则先给目标忙乱 1），每击按 `慕容剑法/2 + random(慕容剑法)` 对目标 `dodge`
   判定命中，命中累加 qi 伤害（qi 上限伤为累计值/3）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 用 `message_vision(msg, me, target)` 广播起手；7 击为
     `COMBAT_D->do_attack(me, target, weapon, 13)`（第 4 参为 attack_type、无独立文案），
     本引擎无 per-skill `do_attack` 钩子，折算为目标侧逐击命中判定 + 累加 qi 伤害

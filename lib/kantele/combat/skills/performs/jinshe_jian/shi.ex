@@ -14,7 +14,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Shi do
   否则播报「剑气透体而过」（qi 伤 + 85% 外伤）、攻击方扣 300 真气 / 忙乱 `2+random(3)`。
   未命中播报「以快对快…躲过」、攻击方扣 150 真气 / 忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定与伤害均需目标 `dodge`/`martial-cognize`，故全部在目标侧结算；
   - 攻击方消耗/忙乱分属三个分支，经 `Performs.feedback/3` 由目标侧回传；
   - `.c` 起手式把武器名插在中文串中间，按约定写成 `"A" <> weapon_name <> "B"` 两段；

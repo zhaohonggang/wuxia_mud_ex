@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.Longxiang.Powerup do
   临时加成（attack 另加 `layer*15`），置 `powerup` 标记，扣真气 100；
   战斗中忙乱 3。定时移除（remove_effect，`.c` 内已注释）未做 call_out 自动回收。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `.c` 的 `me->query_temp("powerup")` 以 `combat.temp[:powerup]` 代理；
   - `me->receive_damage("qi", 0)` 为零值空操作，略去。

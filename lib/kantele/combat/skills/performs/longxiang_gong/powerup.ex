@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Powerup do
   战斗中忙乱 `1 + random(3)`。定时移除（remove_effect）未做 call_out 自动回收，
   仅保留其文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `.c` 的 `me->add_temp("str", layer * 6)` 提升先天属性（非 `apply/*` 临时键），
     本引擎未建模 str 临时属性，故无该加成；

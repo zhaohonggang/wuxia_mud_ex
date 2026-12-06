@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.PoguangDao.Bing do
   `sword*2/3 + random(sword) > 目标dodge`：命中令目标忙乱
   `2 + random(sword/24)` 轮、攻击方忙乱 `random(2)`；未命中攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` 取引用快照（`%{id,pid,name,room_id}`）的 meta，缺 meta 时按「非忙」处理；
   - `.c` 的结果用 `message_combatd(msg, target, me)`（双方视角互换，$N=目标、$n=攻击方），

@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Performs.HuntianQigong.Shield do
   门槛（按 `.c` 顺序）：目标为自身 → 真气>=100 → 混天气功>=200 → 未在运功。
   扣 100 真气；持续 混天气功+占验+叫化 秒；战斗中忙乱 2 轮；到期回收。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `.c` 以 `add_temp("str", …)`/`add_temp("dex", …)` 提升先天属性（非 `apply/*`
     临时键），本引擎未建模 str/dex 临时属性，故本 buff 无数值加成，仅保留状态与

@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.FurongJinzhen.Xian do
   dodge+parry（ap = force + throwing）：命中造成 `ap/5 + random(ap/5)`
   伤害并创伤，失手则落空；两种情况攻击方均扣 100 内力并 busy 2（回执）。
 
-  差异（TODO(migrate)）：LPC `living(target)` 检查省略（由分派层
+  核对说明：LPC `living(target)` 检查省略（由分派层
   CombatEvent 在目标进程先行拦截死亡目标）；`hit_ob` 的附加
   （jiali+100 的暗器吸血/毒效）未建模，武器名/量词随事件透传。
   """

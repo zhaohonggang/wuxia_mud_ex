@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyueZhao.Duan do
   起手广播后无条件扣 50 真气，随后连出 4 次普通攻击
   （`.c` 的 `COMBAT_D->do_attack`），收招忙乱 `1 + random(4)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 4 次 `do_attack`（完整 AP/DP/招架/伤害管线）折算为每击
     `level/15 + count` 基础伤害 + 命中判定（`ap/2 + count + random(ap)` vs
     目标 dodge，同 `pobei_tui/kai.ex` 先例）；`do_attack` 无独立命中/失手

@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Suck do
   自身 max_neili 加同值；目标忙乱 2、自身忙乱 4、扣 10 真气。
   失败：目标忙乱 6。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.BeimingShengong.Suck`
     （由 `exert_list`/`perform_list` 双路派发），本文件为并存的对齐副本；
   - `me->want_kill(target)` / `target->kill_ob(me)` 的仇恨建立未实现；

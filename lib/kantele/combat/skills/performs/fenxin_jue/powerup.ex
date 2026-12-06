@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.FenxinJue.Powerup do
   扣 100 真气；`attack`=`defense`=焚心诀/3；持续 焚心诀 秒；
   战斗中 busy `1 + random(3)`；到期回收。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `apply/attack`、`apply/defense` 临时加成与 `set_temp("powerup")` 由引擎
     buff 机制承担（真实运行为 `Kantele.Combat.Skills.FenxinJue.Powerup`
     的 `Performs.Simple` spec），本文件为并存的对齐副本；

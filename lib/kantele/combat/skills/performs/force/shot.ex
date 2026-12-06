@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Shot do
   `force+poison+throwing` 对目标 `dodge+parry+martial-cognize` 判定，
   命中则施加毒药并令目标忙乱 2，否则被避开；最后消耗一枚毒药。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Shot`（`skills/force_shot.ex`），
     本文件为并存的对齐副本（仅供文案对齐）；内力对抗、毒素施加与目标忙乱
     在真实实现的目标侧 `resolve_incoming/4` 结算；

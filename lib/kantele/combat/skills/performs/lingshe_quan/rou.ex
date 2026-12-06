@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.LingsheQuan.Rou do
   命中则目标忙乱 1、伤害 `(force+cuff)/2 + random(同值)`（50% 外伤比例）、
   扣 100 真气、攻击方忙乱 2；未命中扣 50 真气、忙乱 3。
 
-  差异（TODO(migrate)）：LPC 无 can_perform 门槛，故无 check_perform_known；
+  核对说明：LPC 无 can_perform 门槛，故无 check_perform_known；
   内力/忙乱由目标侧 feedback 回执。
   """
 

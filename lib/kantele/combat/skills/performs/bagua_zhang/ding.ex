@@ -191,7 +191,7 @@ defmodule Kantele.Combat.Skills.Performs.BaguaZhang.Ding do
     end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-150"}, {"neili", "-50"}], "assign_refs": [{"damage", "strike"}], "busy_lines": ["me->start_busy(2);", "me->start_busy(3);"], "level_gates": [{"bagua-zhang", "80"}, {"force", "120"}], "map_gates": [{"strike", "bagua-zhang"}], "prepared_gates": [{"strike", "bagua-zhang"}], "remote_damage": true, "resource_gates": [{"neili", "200"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

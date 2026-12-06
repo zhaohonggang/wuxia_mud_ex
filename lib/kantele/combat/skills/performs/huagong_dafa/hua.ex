@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
   目标 busy 2（若非忙），攻击方忙乱 `2+random(2)`、扣 100 真气；
   失手则广播化解文案，攻击方忙乱 `2+random(3)`、扣 100 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 房间 `no_fight` 经 `character.meta.room` 读取（同 `hamagong/tan.ex`）；
   - `me->want_kill(target)` / `target->kill_ob(me)` 的敌对标记未在引擎侧建模；
   - 敌人列表为引用快照（`%{id,pid,name,room_id}`），`meta` 可能缺失；

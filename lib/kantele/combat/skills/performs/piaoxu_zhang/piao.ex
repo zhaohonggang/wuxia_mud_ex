@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaoxuZhang.Piao do
   `count = 飘絮掌法/5`，否则广播「丝毫不受掌影的干扰，。」且 `count = 0`；
   随后连出 3 击（空手），攻击方忙乱 `random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `me->add_temp("apply/attack", ±count)` 的临时加成折入目标侧逐击命中判定
     （攻击方本地 temp 对远程结算无意义），收招的 `-count` 不再重复落账
     （同 `luoyan_jian/luo.ex`、`panlong_suo/sha.ex`）；

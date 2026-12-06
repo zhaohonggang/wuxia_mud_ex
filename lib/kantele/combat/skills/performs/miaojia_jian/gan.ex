@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Gan do
   未命中则攻击方忙乱 4、扣 500 真气。收尾按「苗家剑法 < 260」分两段文案
   （低熟练度武器脱手、高熟练度抄回），在攻击方广播。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 把起手/分支/收尾累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分
     （起手与收尾在攻击方 `apply_effect` 广播，命中/未命中分支在目标侧广播，
     同 `guzhuo_zhang/yu.ex`），跨进程导致三段顺序不保证；

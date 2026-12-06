@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaoxueZhang.Yun do
   起手广播后攻击方扣 100 真气，连出 3 招（依次叠 `apply/attack` 30/90/180），
   收招忙乱 `2 + random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 逐招累加 `me->add_temp("apply/attack", ±30/±60/±90)` 的临时加成折入
     目标侧逐击命中判定（累计 +30/+90/+180；攻击方本地 temp 对远程结算无意义），
     收招的 `-180` 不再重复落账（同 `luoyan_jian/luo.ex`）；

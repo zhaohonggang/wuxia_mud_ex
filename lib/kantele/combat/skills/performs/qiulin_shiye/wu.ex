@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.QiulinShiye.Wu do
   则忙乱 `4 + random(4)` 轮；攻击方恒扣 200 真气、忙乱 1，并自伤
   qi 200 / jing 80（LPC 为 `receive_damage`）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 命中分支末段 `me->move(exits[random])`（随机逃向相邻房间）本引擎无处可建模，
     已略去；该分支的 `receive_damage("qi",200)/("jing",80)` 只能在攻击方侧落账，
     故本版无条件施加（文档化偏差）；

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Zhuo do
   攻击方无条件扣 150 真气。命中判定 `ap/2 + random(ap)`（`ap = strike`）对目标
   `parry`：命中则目标忙乱 `古拙掌法/22 + 2`、攻击方忙乱 1；否则攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target->is_busy()` 门槛读的是目标忙乱；敌人列表只存引用快照
     （%{id,pid,name,room_id}）时无 busy 可查，此处保守恒判未忙乱（文案照留）；
   - 攻击方忙乱依赖目标侧分支（命中 1 / 未中 2），故由目标侧 `Performs.feedback`

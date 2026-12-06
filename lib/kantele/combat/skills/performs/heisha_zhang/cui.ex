@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HeishaZhang.Cui do
   （`level = jiali + random(jiali)`，`duration = lvl/50 + random(lvl/20)`），
   攻击方扣 100 真气；未命中不扣真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->affect_by("sha_poison", …)` 折算为 `ConditionEvent.apply_poison/2`
     （`.c` 未给毒名，此处补 `"name" => "砂毒"`，取自 `kungfu/condition/sha_poison.c`

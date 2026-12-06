@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LeimingBian.Cibei do
   随后 lmt（3~6）次挥鞭连击，攻击方扣 300 内力、忙乱 random(2)+2；
   未命中仅化解文案，扣 200 内力、忙乱 random(2)。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 can_perform 检查被注释掉，故无 check_perform_known（同
     jiuyin_shengong/zhen 先例）；
   - LPC 在未命中分支把起手式 msg 丢弃（只发布化解文案），故起手式仅在命中

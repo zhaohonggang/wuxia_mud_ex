@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HenshanQuan.Lan do
   （qi 伤 + 40% 外伤），攻击方扣 100 真气并忙乱 `2 + random(2)`；
   未命中扣 30 真气并忙乱 `2 + random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传
     （攻击方 `start_busy` 取 max，`busy: 0` 不改动）。

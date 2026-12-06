@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Shield do
   广播后扣 100 真气，按**内功等级**给 armor +`等级/2` 临时加成，置 `shield` 标记；
   战斗中忙乱 2；`内功` 秒后到期移除加成并提示。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `.c` 的 `skill = me->query_skill("force")`（内功等级），非不败神功等级；
     加成 `skill/2`、时长 `skill` 秒、移除量同为 `skill/2`；

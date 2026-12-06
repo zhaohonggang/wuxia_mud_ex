@@ -253,7 +253,7 @@ defmodule Kantele.Combat.Skills.Performs.SheduQiqiao.Liandu do
     %{character | meta: Map.put(character.meta, :bag, new_bag)}
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-50"}], "assign_refs": [{"lvl", "poison"}], "busy_lines": ["me->start_busy(random(3));"], "level_gates": [{"hamagong", "80"}, {"shedu-qiqiao", "80"}], "remote_damage": false, "resource_gates": [{"neili", "200"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

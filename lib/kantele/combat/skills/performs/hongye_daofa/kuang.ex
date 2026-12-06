@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.HongyeDaofa.Kuang do
   兵器为刀 → 真气>=800。攻击方扣 300 真气并忙乱 `2+random(2)`（均为无条件）。
   起手广播后分三组各连出 2 击，共 6 击（`COMBAT_D->do_attack`）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 顶部的 `extra = me->query_skill("hongye-daofa",1)` 全程未被引用（死代码），
     未在 Elixir 侧保留；
   - LPC 的 6 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为

@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.BingxinJue.Powerup do
   扣 100 真气；attack=defense=基本内功/3；持续 基本内功 秒；
   战斗中 busy 3；到期回收。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `apply/attack`、`apply/defense` 临时加成与 `set_temp("powerup")` 由
     引擎 buff 机制承担（真实运行为 `Kantele.Combat.Skills.BingxinJue.Powerup`
     的 `Performs.Simple` spec），本文件为并存的对齐副本。
@@ -96,7 +96,7 @@ defmodule Kantele.Combat.Skills.Performs.BingxinJue.Powerup do
   @doc false
   def expire_message, do: "你的冰心决运行完毕，将内力收回丹田。\n"
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}], "apply_adds": ["attack", "defense"], "assign_refs": [{"skill", "force"}], "busy_lines": ["if (me->is_fighting()) me->start_busy(3);"], "remote_damage": false, "resource_gates": [{"neili", "300"}], "temp_set": ["powerup"]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

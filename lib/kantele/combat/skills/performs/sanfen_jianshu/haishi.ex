@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.SanfenJianshu.Haishi do
   闪避值，又中则 `damage = ap/2 + random(ap/2)`、外伤 80 并追加第二段
   刺中文案；未命中只发避招文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案被 `+ weapon->name() +` 切成两段（`.c` 里 `逼向$n` 与 `！\n\n`
     之间只有颜色宏，抽取器已合并成一体），故起手用 list + `Enum.join("")`；
     第二段刺中文案只有一次名字插入，用 `<>` 即可；

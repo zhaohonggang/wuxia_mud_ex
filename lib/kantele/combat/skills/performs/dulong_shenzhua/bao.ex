@@ -11,13 +11,15 @@ defmodule Kantele.Combat.Skills.Performs.DulongShenzhua.Bao do
     攻击方扣 160 真气、忙乱 1；
   - 否则：目标"看破…大胆反攻"，攻击方扣 60 真气、忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定依赖目标 `dodge`、且结果作用于目标忙乱，故起手广播与结算整体在
     目标侧 `resolve_incoming/4` 完成；攻击方的真气/忙乱经
     `combat/perform-feedback` 回执补记；
+  - 空手门按 LPC `query_temp("weapon") || query_temp("secondary_weapon")`
+    同时检查主手与副手；
   - 目标忙乱门槛（`target->is_busy()`）在攻击方进程无目标忙乱快照
     （敌人引用仅 `%{id,pid,name,room_id}`），若引用带 `meta` 则照常判定，
-    否则跳过（同 canhe-zhi/zhi）；
+    否则由目标侧忙乱兜底跳过（同 canhe-zhi/zhi）；
   - `living(target)` 门槛在攻击方无 meta 可查，由目标侧死亡检查兜底。
   """
 
@@ -32,6 +34,7 @@ defmodule Kantele.Combat.Skills.Performs.DulongShenzhua.Bao do
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
   alias Kantele.Combat.Performs
+  alias Kantele.Combat.Skill
 
   @perform_id "dulong-shenzhua/bao"
   @move_name "「蛟龙抱」"
@@ -99,7 +102,7 @@ defmodule Kantele.Combat.Skills.Performs.DulongShenzhua.Bao do
 
   # LPC: if (me->query_temp("weapon") || me->query_temp("secondary_weapon"))
   defp check_weapon(character) do
-    if Combat.weapon(character.meta.combat) != nil do
+    if Skill.wielding?(character) or Skill.secondary_wielding?(character) do
       {:error, "#{@move_name}只能空手施展。\n"}
     else
       :ok
@@ -190,7 +193,7 @@ defmodule Kantele.Combat.Skills.Performs.DulongShenzhua.Bao do
 
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
-    if character.meta.combat.dead do
+    if character.meta.combat.dead or character.meta.combat.busy > 0 do
       conn
     else
       do_resolve_incoming(conn, character, attacker, data)

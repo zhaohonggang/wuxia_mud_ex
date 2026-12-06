@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.QingliangDaxuefa.Ding do
   再判第二段 `ap/3 + random(ap)` 对目标招架且目标未忙乱时令目标忙乱
   `ap/25 + 1`；未命中则攻击方扣 50 真气并忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案在 `.c` 里被 `+ weapon->name() +` 与一个独立的 `+` 拆成三段
     字面量（`$N侧身将手中` / `斜刺而出，一式「透骨钉` / `」卷带着呼呼风声，将$n包围紧裹。\n`），
     中间无变量的一段不能用 `<>`（判据会合并相邻纯字面量），故用

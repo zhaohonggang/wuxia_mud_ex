@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.BanruoZhang.Feng do
   持续 `skill/4` 秒，到期由 `combat/buff-expire` 回收；战斗中忙乱 2；
   扣 100 内力。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `remove_effect` 有到期文案与加减回卷，本版统一走 buff 到期
     回收（`expire_message` 文本沿用）。
   """

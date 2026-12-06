@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.HonglianDao.Huo do
   为红莲刀法 → 目标存活。起手广播后连出 4 击（`COMBAT_D->do_attack`）。
   攻击方扣 80 真气并忙乱 `1+random(4)`（均为无条件）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 4 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level` 基础判定 + 伤害（与 `biyan_dao/luo.ex` 同构）；
   - `do_attack` 第 4 参为 0（无自定义文案），命中/失手文案由引擎动作表生成，

@@ -11,10 +11,12 @@ defmodule Kantele.Combat.Skills.Performs.DulongShenzhua.Ju do
     攻击方扣 220 真气、忙乱 3；
   - 否则：目标奋力招架化解，攻击方扣 100 真气、忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 把起手与分支文案拼成一条 `message_sort`，本版同样在目标侧
     `resolve_incoming/4` 合并为一条广播（`dp` 需目标 parry/force）；
     攻击方的真气/忙乱经 `combat/perform-feedback` 回执补记；
+  - 空手门按 LPC `query_temp("weapon") || query_temp("secondary_weapon")`
+    同时检查主手与副手；
   - `do_damage(..., UNARMED_ATTACK, damage, 65, ...)` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, div(damage * 65, 100))`；
   - `living(target)` 门槛在攻击方无 meta 可查，由目标侧死亡检查兜底。
@@ -26,12 +28,12 @@ defmodule Kantele.Combat.Skills.Performs.DulongShenzhua.Ju do
 
   alias Kalevala.Event
   alias Kantele.Character.CommandView
-  alias Kantele.Character.Combat
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
   alias Kantele.Combat.Performs
+  alias Kantele.Combat.Skill
 
   @perform_id "dulong-shenzhua/ju"
   @move_name "「真龙聚」"
@@ -98,7 +100,7 @@ defmodule Kantele.Combat.Skills.Performs.DulongShenzhua.Ju do
 
   # LPC: if (me->query_temp("weapon") || me->query_temp("secondary_weapon"))
   defp check_weapon(character) do
-    if Combat.weapon(character.meta.combat) != nil do
+    if Skill.wielding?(character) or Skill.secondary_wielding?(character) do
       {:error, "#{@move_name}只能空手施展。\n"}
     else
       :ok
@@ -194,8 +196,7 @@ defmodule Kantele.Combat.Skills.Performs.DulongShenzhua.Ju do
     # LPC: msg = HIC "\n$N" HIC "运转真气，将体内真气积聚于双爪间，猛然间双爪凌"
     #            "空而下，犹如神龙般划向$n" HIC "，这招正是玄冥谷绝学「" HIM "真"
     #            "龙聚" HIC "」。\n" NOR;
-    opening =
-      "\n$N运转真气，将体内真气积聚于双爪间，猛然间双爪凌空而下，犹如神龙般划向$n，这招正是玄冥谷绝学「真龙聚」。\n"
+    opening = "\n$N运转真气，将体内真气积聚于双爪间，猛然间双爪凌空而下，犹如神龙般划向$n，这招正是玄冥谷绝学「真龙聚」。\n"
 
     # LPC: if (ap / 2 + random(ap) > dp)
     if div(ap, 2) + Engine.rand(rng, ap) > dp do

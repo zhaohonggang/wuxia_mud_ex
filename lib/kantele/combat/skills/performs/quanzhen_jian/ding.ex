@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.QuanzhenJian.Ding do
   `全真剑法 + force + xiantian-gong + random(该值/3)`（外伤 50%）并扣 80 真气；
   未命中扣 30 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `.c` 引子被 `+` 断为两段字面量（`…一式「定阳针` / `」斜斜刺出。`），
     本版以 `Enum.join/2` 保持分段（避免 `<>` 把两个字面量合并成一段）。

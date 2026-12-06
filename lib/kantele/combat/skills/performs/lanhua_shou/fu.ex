@@ -8,9 +8,12 @@ defmodule Kantele.Combat.Skills.Performs.LanhuaShou.Fu do
   命中判定 `hand/2 + random(hand)` > 目标 `parry/2`；命中则点穴令目标忙乱
   `hand/30+2`，攻击方扣 100 真气并忙乱 1；未命中攻击方忙乱 2。无伤害。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `living(target)` 门槛在攻击方无 meta 可查，由目标侧 perform-incoming 的
-    死亡检查兜底；`target->is_busy()` 门槛读敌人引用快照。
+    死亡检查兜底；`target->is_busy()` 门槛读敌人引用快照，引用无 meta 时由
+    目标侧忙乱兜底跳过；
+  - 命中/未命中文案里的 `$p`/`$P` 分别是目标与攻击方（`Messages.interpolate`
+    中 `$n/$p → :n2`、`$N/$P → :n1`）。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -114,8 +117,10 @@ defmodule Kantele.Combat.Skills.Performs.LanhuaShou.Fu do
     cond do
       Stats.skill(stats, "lanhua-shou") < 120 ->
         {:error, "你兰花拂穴手不够娴熟，难以施展#{@move_name}。\n"}
+
       Stats.skill(stats, "jingluo-xue") < 120 ->
         {:error, "你对经络学的了解不够，难以施展#{@move_name}。\n"}
+
       true ->
         :ok
     end
@@ -182,7 +187,7 @@ defmodule Kantele.Combat.Skills.Performs.LanhuaShou.Fu do
 
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
-    if character.meta.combat.dead do
+    if character.meta.combat.dead or character.meta.combat.busy > 0 do
       conn
     else
       do_resolve_incoming(conn, character, attacker, data)
@@ -223,6 +228,7 @@ defmodule Kantele.Combat.Skills.Performs.LanhuaShou.Fu do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

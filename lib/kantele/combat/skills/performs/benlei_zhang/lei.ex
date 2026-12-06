@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.BenleiZhang.Lei do
   `benlei_zhang*3 + random(benlei_zhang*5)`；
   命中扣 300 真气并忙乱 3，失手扣 200 真气并忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，Elixir 侧 Vitals 未建模
     护甲，按同级迁移惯例只做 `Vitals.damage(:qi, damage)`；
   - `living(target)` 门槛未实现，由目标侧 `combat/perform-incoming` 兜底；
@@ -204,7 +204,7 @@ defmodule Kantele.Combat.Skills.Performs.BenleiZhang.Lei do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-200"}, {"neili", "-300"}], "assign_refs": [{"damage", "benlei-zhang"}], "busy_lines": ["me->start_busy(3);", "me->start_busy(2);"], "level_gates": [{"benlei-zhang", "120"}], "map_gates": [{"strike", "benlei-zhang"}], "prepared_gates": [{"strike", "benlei-zhang"}], "remote_damage": true, "resource_gates": [{"neili", "400"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

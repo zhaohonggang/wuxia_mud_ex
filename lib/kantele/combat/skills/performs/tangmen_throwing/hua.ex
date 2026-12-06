@@ -71,7 +71,7 @@ defmodule Kantele.Combat.Skills.Performs.TangmenThrowing.Hua do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_weapon(character),
          :ok <- check_levels(character),
@@ -237,7 +237,7 @@ defmodule Kantele.Combat.Skills.Performs.TangmenThrowing.Hua do
     end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}], "busy_lines": ["me->start_busy(2);", "me->start_busy(3);"], "level_gates": [{"boyun-suowu", "180"}, {"force", "200"}, {"tangmen-throwing", "180"}], "remote_damage": true, "resource_gates": [{"max_neili", "1200"}, {"neili", "150"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

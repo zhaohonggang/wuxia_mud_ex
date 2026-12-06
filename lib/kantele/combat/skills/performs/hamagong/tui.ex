@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tui do
   - 目标会一阳指：攻击方忙乱 2、扣 200 真气；
   - 其余：攻击方扣 200 真气、忙乱 3，目标忙乱 1、扣 200 真气（不足则清零）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., REMOTE_ATTACK, damage, 60, 文案)` 折算为
     目标侧 `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*60/100)`；
   - `.c` 的分支费用/忙乱依赖目标属性，故由目标侧 `Performs.feedback/3` 回执；

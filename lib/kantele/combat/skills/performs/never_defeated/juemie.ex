@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Juemie do
   `.c` 为「ap/2 + random(ap) < dp 则失手」）在目标侧结算：命中则攻击方再扣 70 真气，
   目标 qi 伤 `ap/2 + random(ap/3)`、qi 上限伤 40%。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
   - `me->clean_up_enemy(); target = me->select_opponent();` 折算为取

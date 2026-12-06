@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Xuan do
   命中：连击数 `5 + random(5)`；失手：连击数恒 5。
   攻击方扣 `连击数*20` 真气并忙乱 `1+random(7)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC `me->add_temp("apply/attack", count)`（count=南海玄功/5）为出击期间的临时加成，
     折算为每击命中/伤害基数的一部分（与 `biluo_zhang/lian.ex` 同构），
     循环结束后按 LPC `add_temp("apply/attack", -count)` 的形式自然抵消；
@@ -214,7 +214,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Xuan do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"apply_adds": ["attack"], "assign_refs": [{"count", "bluesea-force"}, {"lvl", "bluesea-force"}], "busy_lines": ["if (i > 4 && ! target->is_busy())", "target->start_busy(1);", "me->start_busy(1 + random(7));"], "level_gates": [{"bluesea-force", "150"}], "map_gates": [{"strike", "bluesea-force"}], "prepared_gates": [{"strike", "bluesea-force"}], "remote_damage": false, "resource_gates": [{"neili", "200"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

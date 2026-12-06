@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.FanliangyiDao.San do
   攻击方算 `ap`（blade 技能）并下发 `combat/perform-incoming`，
   由目标侧 `resolve_incoming` 逐式判定并广播，最后回执忙乱。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 首句用 `message_sort`，本引擎统一走 `Broadcast.publish`（同
     `chilian_shenzhang/lian.ex` 惯例）。
   """

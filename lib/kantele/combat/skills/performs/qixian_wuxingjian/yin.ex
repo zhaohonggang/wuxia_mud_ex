@@ -69,7 +69,7 @@ defmodule Kantele.Combat.Skills.Performs.QixianWuxingjian.Yin do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -211,7 +211,7 @@ defmodule Kantele.Combat.Skills.Performs.QixianWuxingjian.Yin do
     end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}, {"neili", "-400"}], "assign_refs": [{"ap", "force"}, {"dp", "force"}, {"skill", "qixian-wuxingjian"}], "busy_lines": ["me->start_busy(2);", "me->start_busy(2);", "me->start_busy(2);", "me->start_busy(2);"], "level_gates": [{"force", "250"}], "map_gates": [{"sword", "qixian-wuxingjian"}], "prepared_gates": [{"unarmed", "qixian-wuxingjian"}], "remote_damage": false, "resource_gates": [{"max_neili", "10"}, {"neili", "600"}], "var_gates": [{"skill", "160"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

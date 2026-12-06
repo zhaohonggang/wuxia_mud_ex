@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PobeiTui.Kai do
   `count = 破碑腿/5`，否则广播「丝毫不受腿影的干扰，。」且 `count = 0`；
   随后连出 4 击，收招忙乱 `random(4)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `me->add_temp("apply/attack", ±count)` 的临时加成折入目标侧逐击命中判定
     （攻击方本地 temp 对远程结算无意义），收招的 `-count` 不再重复落账
     （同 `luoyan_jian/luo.ex`）；

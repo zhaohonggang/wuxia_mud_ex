@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.SongshanJian.Meng do
   `level + random(level) > 目标dodge`（level = 嵩山剑法）：命中令目标忙乱
   `2 + random(level/26)` 轮，攻击方忙乱 `random(2)`；未命中攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；
   - `.c` 结果段用 `message_vision(msg, target, me)`，**参数顺序与惯例相反**，

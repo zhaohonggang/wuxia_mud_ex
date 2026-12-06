@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
   否则以 `poison/2 + force` 对目标 `dodge*3/2` 判定，命中则施加毒药，
   否则被避开；最后消耗手中毒药。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 在攻击方一处 `message_combatd` 汇总全部文案；引擎把「被震开 / 被避开 /
     中毒」三段分支放在目标侧 `resolve_incoming/4` 结算（与 `force/shot.c` 的真实
     实现 `skills/force_shot.ex` 同构），攻击方只发前置广播；

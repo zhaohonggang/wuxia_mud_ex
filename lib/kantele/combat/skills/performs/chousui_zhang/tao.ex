@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
     （目标忙乱 5），命中则目标 qi 伤 `damage*2`、jing 伤 `damage/2`、
     附加 fire_poison 并忙乱 10（`damage = 1500 + random(lvl*3)`）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `me->query_skill("force, 1")` 系笔误（其上一行注释掉的
     `//me->query_skill("force")` 即原意），此处按原意取 `force` 等级；
   - `call_out("unconcious_me", 1, me)` 折算为 `Performs.feedback` 的

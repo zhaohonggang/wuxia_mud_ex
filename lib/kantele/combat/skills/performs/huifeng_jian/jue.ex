@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.HuifengJian.Jue do
   damage, pct)` 结算（pct 依次 10/10/15/20/20）。收招扣 400+random(100) 内力，
   忙乱 2+random(5)。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 五招的 do_damage 在目标侧依次结算，真力消耗累加后一次性 feedback；
   - 首招引子在攻击方广播，其余四招引子与全部结果在目标侧广播。
   """

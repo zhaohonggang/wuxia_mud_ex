@@ -15,7 +15,7 @@ defmodule Kantele.Combat.Skills.Performs.Sougu.Muyeyingyang do
   `combat_exp`，故由攻击方把 `combat_exp` 随事件下发，在目标侧
   `resolve_incoming/4` 结算（与 `fenglei-zifa/she` 同构）。
 
-  差异（TODO(migrate)）：无。LPC 的 `offensive_target(me)` 在本库
+  核对说明：无。LPC 的 `offensive_target(me)` 在本库
   等价于取 `combat.enemies` 首项（perform 命令无目标参数）。
   """
 
@@ -184,7 +184,7 @@ defmodule Kantele.Combat.Skills.Performs.Sougu.Muyeyingyang do
     }
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-150"}], "busy_lines": ["if (target->is_busy())", "target->start_busy( (int)me->query_skill("sougu",1) / 22 + 1);", "me->start_busy(4);"], "level_gates": [{"sougu", "150"}], "remote_damage": false, "resource_gates": [{"neili", "800"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

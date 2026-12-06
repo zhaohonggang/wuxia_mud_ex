@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LuoyanJian.Luo do
   「只得小心应付。」；随后连出 9 击（每击 1/3 概率令未忙乱的目标忙乱 1 回合）；
   收招忙乱 `1 + random(9)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `ap`/`dp` 判定及其两条分支文案在目标侧结算（目标 dodge 只在自身进程可得），
     故 `message_combatd` 的两条文案由目标侧广播；
   - LPC 的 9 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击

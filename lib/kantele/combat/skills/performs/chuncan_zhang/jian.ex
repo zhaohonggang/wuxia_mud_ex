@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.ChuncanZhang.Jian do
   真气>=200。扣 150 真气；`attack -skill/4`、`dodge +skill/3`，持续
   `skill/2` 秒，到期由 `combat/buff-expire` 回收；战斗中忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `set_temp("ccz_jian")` 临时标记由引擎 buff（key `"ccz_jian"`）承担；
   - `.c` 的 `remove_effect(me, skill/4, skill/3)` 与施加值互为镜像
     （attack `-skill/4` ↔ `+skill/4`、dodge `+skill/3` ↔ `-skill/3`），

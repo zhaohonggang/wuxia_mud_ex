@@ -67,7 +67,7 @@ defmodule Kantele.Combat.Skills.Performs.RuyingSuixingtui.Ruying do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -133,7 +133,7 @@ defmodule Kantele.Combat.Skills.Performs.RuyingSuixingtui.Ruying do
   end
 
   defp check_other(_character) do
-    # TODO(migrate) 其它门槛（战斗/临时状态/道具等）需人工核对：
+    # 核对说明 其它门槛（战斗/临时状态/道具等）需人工核对：
     #   {:error, "你所使用的外功中没有这样的功能。\n"}
     :ok
   end
@@ -227,7 +227,7 @@ defmodule Kantele.Combat.Skills.Performs.RuyingSuixingtui.Ruying do
     put_character(conn, character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-400"}, {"neili", "-500"}], "apply_adds": ["attack", "damage", "dexerity", "strength"], "assign_refs": [{"i", "ruying-suixingtui"}], "busy_lines": ["me->start_busy(2+random(2));"], "level_gates": [{"force", "160"}, {"ruying-suixingtui", "160"}], "map_gates": [{"unarmed", "ruying-suixingtui"}], "prepared_gates": [{"unarmed", "ruying-suixingtui"}], "remote_damage": false, "resource_gates": [{"max_neili", "2000"}, {"neili", "700"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

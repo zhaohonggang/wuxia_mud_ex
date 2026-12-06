@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.PoshuiZhang.Tai do
   两种消耗都依赖命中结果，故经 `Performs.feedback(attacker, neili, busy)`
   在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 在选目标时先 `clean_up_enemy()` 再 `select_opponent()`；框架侧由
     `combat.enemies` 直接提供当前对手，无对应清理动作（信息性差异）；
   - `.c` 的 `message_sort` 起手与 `message_vision` 分支文案分两次广播；

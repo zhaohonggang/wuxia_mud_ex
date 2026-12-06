@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.QujingGunfa.Zhen do
   连出 10 击 `do_attack`；未命中则无加成。
   攻击方扣 200 内力并忙乱 `1+random(9)`（由目标侧 `combat/perform-feedback` 回执）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 10 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/10` 基础伤害 + 与「气势压制」同构的命中判定
     （`ap/2 + random(ap)` vs `parry`，压制成功时另加 `ap/5`）；
@@ -223,7 +223,7 @@ defmodule Kantele.Combat.Skills.Performs.QujingGunfa.Zhen do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-200"}], "apply_adds": ["attack", "damage"], "assign_refs": [{"ap", "club"}, {"dp", "parry"}], "busy_lines": ["me->start_busy(1 + random(9));"], "level_gates": [{"force", "350"}, {"qujing-gunfa", "200"}], "map_gates": [{"club", "qujing-gunfa"}, {"force", "hunyuan-yiqi"}, {"force", "luohan-fumogong"}, {"force", "yijinjing"}], "remote_damage": false, "resource_gates": [{"max_neili", "4000"}, {"max_neili", "4500"}, {"neili", "300"}], "var_gates": [{"i", "10"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

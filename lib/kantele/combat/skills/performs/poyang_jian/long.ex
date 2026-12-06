@@ -15,7 +15,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyangJian.Long do
   `1 + random(2)`。命中/未命中的消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `me->query("real_perform/poyang-jian/long")` 为角色自定义标志（真·绝招），
     框架未建模；以 `character.meta` 的 `:"real_perform/poyang-jian/long"` 键代理，
     缺省为 false（与 LPC 未设置时一致），两套文案与消耗分档全部保留；

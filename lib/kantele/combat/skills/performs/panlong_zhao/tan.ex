@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PanlongZhao.Tan do
   `do_damage(UNARMED_ATTACK, damage, 45)`；否则攻击方扣 50 真气并忙乱
   3 回合、广播「巧妙的招架开来」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 两条分支的 neili 消耗/忙乱为命中相关，故经
     `Performs.feedback(attacker, neili, busy)` 回授攻击方；
   - `COMBAT_D->do_damage(..., 45, msg)` 折算为

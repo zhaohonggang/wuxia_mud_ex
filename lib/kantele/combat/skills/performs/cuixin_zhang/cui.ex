@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.CuixinZhang.Cui do
   `5 + random(count/5)` 秒后由 `combat/buff-expire` 加回；攻击方扣 260 真气
   并忙乱 2。未命中扣 120 真气并忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的攻击侧门槛 `target->query_temp("cuixin")` 需读目标状态，本引擎敌列表
     只存引用快照，改由目标侧幂等处理（重复命中直接覆盖 buff），门槛文案保留；
   - `do_damage(..., random(15)+40, (: final, me, target, count :))` 的 `final`

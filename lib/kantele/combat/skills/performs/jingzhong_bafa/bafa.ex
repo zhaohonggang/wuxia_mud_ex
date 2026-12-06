@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.JingzhongBafa.Bafa do
   随后连出 8 击（`COMBAT_D->do_attack`）。
   攻击方无条件扣 150 真气并忙乱 `1+random(6)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 无 `can_perform` 门槛，故不设「已知此招」检查（调用点由
     `perform_command.ex` 的 `perform_list` 放行）；
   - 命中判定需目标 `parry`，故两支文案与 `count` 加成均在目标侧结算；

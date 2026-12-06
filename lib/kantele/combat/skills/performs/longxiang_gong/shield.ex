@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Shield do
   `skill/2`，扣真气 100，置 `shield` 标记；战斗中忙乱 2。定时移除
   （remove_effect）未做 call_out 自动回收，仅保留其文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `.c` 的 `me->query_temp("shield")` 以 `combat.temp[:shield]` 代理。
   """

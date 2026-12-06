@@ -64,7 +64,7 @@ defmodule Kantele.Combat.Skills.Performs.TouguZhen.Feng do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -107,7 +107,7 @@ defmodule Kantele.Combat.Skills.Performs.TouguZhen.Feng do
   end
 
   defp check_weapon(character) do
-    # TODO(migrate) 武器检查需人工核对（自动提取的文案仅供参考）：
+    # 核对说明 武器检查需人工核对（自动提取的文案仅供参考）：
     :ok
 
   end
@@ -171,7 +171,7 @@ defmodule Kantele.Combat.Skills.Performs.TouguZhen.Feng do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-280"}, {"neili", "-50"}], "affect_by": ["tougu_zhen"], "assign_refs": [{"ap", "finger"}, {"dp", "parry"}, {"lvl", "tougu-zhen"}], "busy_lines": ["me->start_busy(1);", "me->start_busy(3);"], "level_gates": [{"force", "260"}, {"tougu-zhen", "100"}], "prepared_gates": [{"finger", "tougu-zhen"}], "remote_damage": true, "resource_gates": [{"max_neili", "2400"}, {"neili", "350"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

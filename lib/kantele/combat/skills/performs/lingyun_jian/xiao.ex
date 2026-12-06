@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LingyunJian.Xiao do
   > 目标 `parry`，命中伤害 `sword + random(sword/2)`（40% 外伤比例）、扣 200 真气、
   忙乱 `2+random(4)`；未命中扣 180 真气、忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->do_damage(WEAPON_ATTACK, damage, 40, msg)` 折算为
     `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage*40, 100))`；
   - 起手文案在攻击方发出，命中/未命中文案与分支 neili 由目标侧 feedback 回执

@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.JidianJian.Dian do
   真气 >= 250；消耗 180 内力（落空 60），剑光如电，发起
   `combat/perform-incoming` 事件，由目标侧 `resolve_incoming` 判定命中并施加伤害。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 清单与 LPC 均未检查 mapped，本版保持一致；
   - 命中判定：LPC 以 sword 对 parry，本版以 `rand(level) > parry/2` 代理；
   - 忙乱：命中 2 轮、落空 3 轮。

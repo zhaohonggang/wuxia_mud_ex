@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.FiveAvoid.Break do
   脚步」并中断；否则播「身影在$n身旁时隐时现 ...」，随后扣气 10、真气 10。
   循环结束后忙乱 1 回合。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `if (! COMBAT_D->fight(me, target))` —— `COMBAT_D->fight()` 在
     `adm/daemons/combatd.c` 中声明为 `void`，FluffOS 下以 void 调用作表达式取值
     恒为 0，故 `!0` 恒真，该分支**必然执行**（已核对全库 `kungfu/` 仅此一处
@@ -186,7 +186,7 @@ defmodule Kantele.Combat.Skills.Performs.FiveAvoid.Break do
     end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-10"}], "assign_refs": [{"count", "five-avoid"}], "busy_lines": ["me->start_busy(1);"], "level_gates": [{"force", "200"}], "remote_damage": false, "resource_gates": [{"neili", "20"}, {"qi", "20"}, {"qi", "70"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

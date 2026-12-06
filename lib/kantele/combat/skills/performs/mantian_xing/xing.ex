@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
   `2 + random(满天星/15)` 秒后由 `back` 恢复）；否则目标 qi 伤 100、上限伤 40、
   攻击方忙乱 `1 + random(2)`；未命中则攻击方忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案（含两次 `weapon->name()`）在攻击方广播；命中/未命中分支文案在目标侧
     广播（exp/parry 需双方数据，只能在目标侧判定）；`.c` 是累积到 `msg` 后一次
     `message_combatd`，此处按引擎惯例拆分（同 `guzhuo_zhang/yu.ex`）；

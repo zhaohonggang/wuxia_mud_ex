@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PidiShenzhen.Huan do
   `4+random(4)`（末档为 `4+random(8)`），上限为暗器数量；造成
   `辟地神针 + random(辟地神针)` 外伤与 `辟地神针/2 + random(辟地神针/2)` 内伤。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo`/`eff_status_msg` 与 `hit_ob`
     的附加信息未建模，折算为单次伤害结算；
   - `weapon->query("base_unit")` 未建模，省略该插入段；

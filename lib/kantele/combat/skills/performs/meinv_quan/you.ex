@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.MeinvQuan.You do
   命中则攻击方扣 100 真气、忙乱 2，目标 qi 伤 `(unarmed/2 + random(unarmed/2))`、
   qi 上限伤 `damage*45/100`；未命中则攻击方忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_sort`；此处按引擎惯例拆分
     （起手在攻击方 `apply_effect` 广播，分支在目标侧广播，同 `guzhuo_zhang/yu.ex`），
     `message_sort`（按感知排序）→ 房间广播 `Broadcast.publish/3`；

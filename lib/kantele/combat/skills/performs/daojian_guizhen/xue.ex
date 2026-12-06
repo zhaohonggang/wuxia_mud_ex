@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.DaojianGuizhen.Xue do
   攻击方 `apply/attack += count`、`apply/damage += count*2/3`，连出 9 击
   （`do_attack`），收招撤除加成并忙乱 `1 + random(8)`；攻击方扣 300 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 9 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击
     `ap/10` 基础伤害 + `apply/damage` 加成 `count*2/3`，命中判定
     `ap/2 + count`（`apply/attack` 加成）+ `random(ap)` vs 目标 `dodge`；

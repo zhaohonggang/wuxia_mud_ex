@@ -65,7 +65,7 @@ defmodule Kantele.Combat.Skills.Performs.SheduQiqiao.Da do
     %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -127,10 +127,10 @@ defmodule Kantele.Combat.Skills.Performs.SheduQiqiao.Da do
     Broadcast.publish(conn, Messages.interpolate(msg, n1: character.name))
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-50"}], "assign_refs": [{"lvl", "force"}, {"lvl", "shedu-qiqiao"}], "busy_lines": ["me->start_busy(2);"], "level_gates": [{"force", "30"}, {"shedu-qiqiao", "20"}], "remote_damage": false, "resource_gates": [{"neili", "100"}]}
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-50"}], "assign_refs": [{"lvl", "force"}, {"lvl", "shedu-qiqiao"}], "busy_lines": ["me->start_busy(2);"], "level_gates": [{"force", "30"}, {"shedu-qiqiao", "20"}], "remote_damage": false, "resource_gates": [{"neili", "100"}]}
 
   @impl true

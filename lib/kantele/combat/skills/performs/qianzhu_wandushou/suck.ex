@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Suck do
   `skill_count = duli * (50 + random(int))` 用于历练「千蛛万毒手」与
   「基本毒技」；`set_temp("wudu_suck")` 后 3 秒触发 `del_wudusuck`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的目标是玩家指定的毒虫生物；引擎 perform 命令不带目标参数，按
     `shedu_qiqiao/liandu.ex` 的做法从 `rooms:<room_id>` 订阅者里取第一个
     非自身角色快照（`:sys.get_state` 只读副本，异常时退化为空 meta）；

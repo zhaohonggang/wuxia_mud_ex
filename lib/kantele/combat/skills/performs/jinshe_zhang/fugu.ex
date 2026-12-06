@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheZhang.Fugu do
   播报「在「附骨缠身」下，一时竟然无法还手！」；
   未命中则攻击方忙乱 2，播报「识破了这一招…摆脱了对方控制」。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 无 `can_perform` 门槛，故不设「已知此招」检查（调用点由
     `perform_command.ex` 的 `perform_list` 放行）；
   - `.c` 的 `target->is_busy()` 与 `random(strike) vs 目标 parry` 均在目标侧结算

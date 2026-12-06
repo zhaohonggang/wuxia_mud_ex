@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HujiaQuan.Kuai do
   命中则广播「手忙脚乱」并令目标忙乱 `cuff/25 + 2`；
   未命中则广播「避开拳影」并令攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` / `target->query("combat_exp")` 取引用快照
     （`%{id,pid,name,room_id}`）的 meta，缺 meta 时分别按「非忙」「经验 0」处理；

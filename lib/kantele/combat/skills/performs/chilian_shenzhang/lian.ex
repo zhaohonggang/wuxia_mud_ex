@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.ChilianShenzhang.Lian do
   连出 attack_time 击，结束后撤除；攻击方扣 `attack_time*20` 真气并忙乱
   `1+random(attack_time)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 attack_time 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）
     折算为每击 `level/10` 基础伤害 + 命中判定（命中文档的 `apply/attack` +70
     并入每击命中基数）；

@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Heal do
   并扣真气 50；无内功/真气不足时中断，伤愈时播收功文案；
   `halt_healing/1` 为手动中断回调（扣 100 真气）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Heal`（`skills/force_heal.ex`）的
     `Performs.Simple` spec（单次回复版），本文件为并存的对齐副本（仅供文案对齐）；
   - `healing/1`、`halt_healing/1` 是 LPC `start_busy` 回调，引擎未建模该异步循环，

@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Zong do
   `finger/2 + 六脉神剑`（30/30/40/40/60/60% 外伤比例）。攻击方无条件扣 800 真气、
   忙乱 3+random(4)。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 里被注释掉的第一版判定（`/* ... */`）不参与文案比对，其文案只保留在
     文末 LPC 源码块里；
   - `do_damage(UNARMED_ATTACK, damage, percent, msg)` 折算为

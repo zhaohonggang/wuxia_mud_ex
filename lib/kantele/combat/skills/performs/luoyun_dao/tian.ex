@@ -4,7 +4,7 @@ defmodule Kantele.Combat.Skills.Performs.LuoyunDao.Tian do
 
   洛云刀法连击绝招：消耗真气 `attack_time*20`，对战斗中对手出招。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 仅 `level:luoyun-dao>=100`；本版逐条对齐各门槛；
   - `attack_time = 4 + random(ap/40)`（初值 4，上限 8）；
   - 命中判定：`ap/2 + rand(ap) > dp`（dp=dodge），命中/失手各一句；

@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.LuoyingShenzhang.Zhuan do
   攻击方忙乱 2，目标 qi 伤 `(内功+掌法)/4`（再 `+random(该值)`）、qi 上限伤 `damage*30/100`；
   未命中则攻击方忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 30, "…")`（第 6 参为文案字面量）折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*30/100)` 并广播该文案；
   - `ap`/`dp` 判定在目标侧结算（目标 dodge/parry/奇门五行/int 只在自身进程可得），

@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.JinwuGoufa.Duo do
   普通（damage = (ap+攻击方force)/2 + random(...)，40% 外伤）。
   命中攻击方扣 200 真气 / 忙乱 2+random(2)；未命中忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定与伤害需目标 `parry`、缴械/修为碾压需攻击方属性，全部在目标侧结算；
     攻击方 `max_neili`/`sword`/`force`/`weapon_name` 经事件 data 传入；
   - 起手式把武器名插在中文串中间，按约定写成列表 + Enum.join("") 拆两段

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.ChongtianZhang.Zhan do
   目标 `force`：命中则伤害 `strike*3/5 + random(strike*3/5/3)`、按 30% 计伤，
   攻击方再扣 100 真气并忙乱 3；未命中忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `COMBAT_D->do_damage`（含 armor 减免）折算为 `Vitals.damage(:qi, ...)`
     + `Vitals.wound(:qi, damage*30/100)`；
   - `me->query_temp("secondary_weapon")` 副兵器检查未实现；

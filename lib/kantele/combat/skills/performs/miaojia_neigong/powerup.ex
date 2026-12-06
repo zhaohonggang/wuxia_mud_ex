@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaNeigong.Powerup do
   广播后扣 100 真气，按苗家内功等级给 attack/defense 各 +`等级/3` 临时加成，
   置 `powerup` 标记；战斗中忙乱 `1 + random(3)`；`苗家内功` 秒后到期移除加成并提示。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `me->query_temp("powerup")` + `set_temp("powerup", 1)` +
     `start_call_out(remove_effect, skill)` 折算为

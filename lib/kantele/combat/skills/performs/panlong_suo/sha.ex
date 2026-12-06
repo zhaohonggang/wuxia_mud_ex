@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PanlongSuo.Sha do
   真气，随后连出 6 击（每击 1/3 概率令未忙乱的目标忙乱 1 回合），
   收招忙乱 `1 + random(6)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `me->add_temp("apply/attack", ±count)` 的临时加成折入目标侧逐击命中判定
     （攻击方本地 temp 对远程结算无意义），收招的 `-count` 不再重复落账
     （同 `luoyan_jian/luo.ex`）；

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.ShunvJian.Ning do
   `ap + random(ap/2)`（外伤 65%）并扣 220 真气、忙乱 `1 + random(3)`；
   未命中扣 120 真气、忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子走 `message_sort`，本引擎统一 `Broadcast.publish`；结果段走目标侧结算。
   """

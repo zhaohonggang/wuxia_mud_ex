@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Inspire do
   每轮 `receive_curing("jing", 5+force/6)` 并扣真气 100；无内功/真气不足时中断，
   精满时播收功文案；`halt_inspiring/1` 为手动中断回调。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Inspire`（`skills/force_inspire.ex`）的
     `Performs.Simple` spec（单次回复版），本文件为并存的对齐副本（仅供文案对齐）；
   - `inspiring/1`、`halt_inspiring/1` 是 LPC `start_busy` 回调，引擎未建模该异步循环，

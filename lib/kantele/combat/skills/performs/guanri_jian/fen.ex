@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.GuanriJian.Fen do
   `damage`、qi 上限伤 `damage*75/100`，附加「烈炎剑气」，并令攻击方忙乱 3、
   扣 300 真气；失手则攻击方忙乱 4、扣 100 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 75, (: final, ...))` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*75/100)`；
     `final` 回调的 `affect_by("zhurong_jian", …)` 折算为

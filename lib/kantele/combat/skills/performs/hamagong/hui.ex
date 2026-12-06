@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Hui do
   起手广播后回收 `reserve` 的临时加成（`dodge`/`parry` 各减 `蛤蟆功/3`，
   `armor`/`dispel_poison` 各减 `蛤蟆功/2`），并清空真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `query_temp("hmg_dzjm")` / `delete_temp("hmg_dzjm")` 折算为引擎 buff
     （`Buff{key: "hmg_dzjm"}`，由 `reserve` 安装）；回收量直接取自该 buff 的
     `applies`（即 `reserve` 时记录的负值），与 `.c` 存 `skill` 再取负等价；

@@ -174,7 +174,7 @@ defmodule Kantele.Combat.Skills.Performs.Shenzhaojing.Wu do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-200"}], "apply_adds": ["attack"], "assign_refs": [{"ap", "force"}, {"dp", "dodge"}], "busy_lines": ["if (random(3) == 0 && ! target->is_busy())", "target->start_busy(1);", "me->start_busy(1 + random(5));"], "level_gates": [{"shenzhaojing", "200"}, {"unarmed", "200"}], "map_gates": [{"unarmed", "shenzhaojing"}], "prepared_gates": [{"unarmed", "shenzhaojing"}], "remote_damage": false, "resource_gates": [{"max_neili", "5000"}, {"neili", "500"}], "var_gates": [{"i", "6"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

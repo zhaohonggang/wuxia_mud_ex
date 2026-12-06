@@ -199,7 +199,7 @@ defmodule Kantele.Combat.Skills.Performs.ShiguBifa.Feng do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-200"}, {"neili", "-50"}], "assign_refs": [{"ap", "dagger"}, {"dp", "parry"}, {"skill", "shigu-bifa"}], "busy_lines": ["if (target->is_busy())", "me->start_busy(1);", "if (ap / 3 + random(ap) > dp && ! target->is_busy())", "target->start_busy(ap / 25 + 2);", "me->start_busy(3);"], "level_gates": [{"force", "150"}], "map_gates": [{"dagger", "shigu-bifa"}], "remote_damage": true, "resource_gates": [{"neili", "500"}], "var_gates": [{"skill", "100"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaZhang.Dan do
   命中判定 `random(攻击方内功) > 目标内功/2` 在目标侧结算：命中则目标忙乱
   `random(3)`，目标 qi 伤 `内功/3 + random(内功/3)`、qi 上限伤 30%。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分
     （起手在攻击方 `apply_effect` 广播，分支在目标侧广播，同 `guzhuo_zhang/yu.ex`）；
   - 命中条件依赖目标 `force`、伤害依赖攻击方 `force`，均经事件数据传递到目标侧；

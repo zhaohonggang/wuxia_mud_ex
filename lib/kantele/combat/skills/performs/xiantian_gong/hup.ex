@@ -30,7 +30,7 @@ defmodule Kantele.Combat.Skills.Performs.XiantianGong.Hup do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -101,7 +101,7 @@ defmodule Kantele.Combat.Skills.Performs.XiantianGong.Hup do
     |> assign(:prompt, false)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"assign_refs": [{"skill", "force"}], "busy_lines": ["me->start_busy(3);"], "level_gates": [{"xiantian-gong", "200"}], "remote_damage": false, "resource_gates": [{"max_neili", "1000"}, {"neili", "200"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

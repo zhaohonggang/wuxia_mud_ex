@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LanhuaShou.Fei do
   命中则 apply/attack 的 lvl/5 加成折入每击伤害；连续 `do_attack` 6 击，
   收招忙乱 `random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击
     `level/15`（命中分支另加 lvl/5）基础伤害 + 命中判定 `level/2 + random(level)`
     vs 目标 `dodge`（同 chongyang-shenzhang/lian）；

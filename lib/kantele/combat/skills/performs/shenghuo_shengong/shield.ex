@@ -106,7 +106,7 @@ defmodule Kantele.Combat.Skills.Performs.ShenghuoShengong.Shield do
   @doc false
   def expire_message, do: "你的圣火神功运行完毕，将内力收回丹田。\n"
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}], "apply_adds": ["armor"], "assign_refs": [{"skill", "shenghuo-shengong"}], "busy_lines": ["if (me->is_fighting()) me->start_busy(2);"], "level_gates": [{"shenghuo-shengong", "40"}], "remote_damage": false, "resource_gates": [{"neili", "100"}], "temp_set": ["shield"]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

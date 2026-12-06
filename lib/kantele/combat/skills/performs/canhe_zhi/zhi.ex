@@ -230,7 +230,7 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Zhi do
     end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-120"}], "assign_refs": [{"ap", "finger"}, {"dp", "parry"}, {"skill", "canhe-zhi"}], "busy_lines": ["if (target->is_busy())", "me->start_busy(1);", "target->start_busy(ap / 20 + random(4));", "me->start_busy(2);"], "map_gates": [{"finger", "canhe-zhi"}], "prepared_gates": [{"finger", "canhe-zhi"}], "remote_damage": false, "resource_gates": [{"neili", "150"}], "var_gates": [{"skill", "120"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

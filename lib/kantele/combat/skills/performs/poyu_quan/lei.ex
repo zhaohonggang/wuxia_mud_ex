@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Lei do
   战斗中忙乱 2，并置 `lei` 标记；`劈石破玉拳/3` 秒后回收加成并提示
   「你的雷动九天运行完毕，将内力收回丹田。」
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 为单参数 perform（无 target），框架侧同样只在自身生效；
   - `me->add_temp("str", count)` / `add_temp("dex", count)` 与回收：
     str/dex 为天赋属性，不在 `Combat` 的 `@applies_keys` 白名单

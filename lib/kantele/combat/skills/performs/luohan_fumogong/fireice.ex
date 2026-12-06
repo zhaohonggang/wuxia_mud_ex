@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanFumogong.Fireice do
   持续 `skill` 秒后由 `remove_effect` 回收（本引擎以 buff 到期回执承担）；
   战斗中忙乱 3 轮。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target != me` 在 exert 语境下恒为自身，`check_target/1` 恒 `:ok`，仅保留文案；
   - `.c` 的 `userp(me) && ! me->query("skybook/item/xuanbingjiu")`（喝过玄冰碧火酒）
     是未建模的任务道具标记 → 暂免检（与既有 `Kantele.Combat.Skills.LuohanFumogong`

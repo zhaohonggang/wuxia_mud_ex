@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheZhui.Feng do
   攻击方扣 200 真气 / 忙乱 1，播报「点中要穴…瘫倒」；
   未命中攻击方扣 50 真气 / 忙乱 3，播报「看破…拆解」。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `me->set_temp("jinshe/feng",1)`（命中后置 5 秒冷却）此处简化为
     起手即给攻击方加 5 秒冷却 buff（命中/失手均进入冷却），文案与时限保留；
   - 命中判定需目标 `force`，故在目标侧结算；攻击方消耗/忙乱经

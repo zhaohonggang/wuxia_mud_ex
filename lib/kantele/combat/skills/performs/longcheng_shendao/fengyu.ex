@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LongchengShendao.Fengyu do
   命中则给自身 `apply/attack` 临时加成 `lvl/5`，否则无加成；随后无条件扣
   真气 120，连击 5 次 `do_attack`，收招后忙乱 `1 + random(5)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案与命中分支依赖目标招架，故整体在目标侧 `resolve_incoming/4` 完成；
     攻击方无条件的内力消耗与忙乱在 `run` 侧直接结算；
   - `.c` 的 `COMBAT_D->do_attack(me, target, weapon, 0)` 连击（完整 AP/DP/招架/

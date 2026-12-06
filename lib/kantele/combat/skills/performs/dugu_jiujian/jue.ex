@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Jue do
   演练广播后扣 `50 + random(30)` 真气、耗 `jing_cost` 精神；
   令「基本剑法」「独孤九剑」各提升 `10 + random(int)/2`，并忙乱 `random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 房间 `no_fight` 标记与 `me->query("doing")` 未建模，`check_no_fight/1`
     恒为 :ok，仅保留文案以对齐 .c；
   - `.c` 首次 `skill < 60` 门槛与框架 `perform_known?` 合并为 `check_perform_known/1`；

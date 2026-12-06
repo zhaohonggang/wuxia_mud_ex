@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.HuashanZhang.Piao do
   命中则广播「无法施招」并令目标忙乱 `strike/25 + 2`；
   未命中则广播「看破虚实」并令攻击方忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` 取引用快照 meta 的 `combat.busy`（缺 meta 时按非忙处理）；
   - 攻击方忙乱只在失手分支，经 `Performs.feedback/3` 由目标侧回传。

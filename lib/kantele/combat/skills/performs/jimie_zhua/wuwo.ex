@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Performs.JimieZhua.Wuwo do
   寂灭爪单体攻击：消耗 200 内力，双爪分路抓出，发起
   `combat/perform-incoming` 事件，由目标侧 `resolve_incoming` 判定命中并施加伤害。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 仅 `level:jimie-zhua>=80`；本版加 `mapped` 与 `neili` 门槛；
   - LPC 命中/落空分别消耗 200/20，本版统一 200；
   - 命中判定：LPC 以 force+claw 对 parry+dodge，本版以 `rand(level) > parry/2` 代理；

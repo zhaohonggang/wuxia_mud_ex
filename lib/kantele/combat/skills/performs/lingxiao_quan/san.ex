@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LingxiaoQuan.San do
   伤害 `凌霄拳法/2 + random(同值)`（三环共用，攻击方摇定），do_damage 外伤
   比例依次 20/25/30；收招扣 200 真气、忙乱 `2+random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 把三环文案串进单个 msg 后一次 message_combatd；E 侧三环在目标侧
     依次结算，每环先发自己的起手式再发命中/化解文案（三环顺序保持）；
   - damage 的 random 在攻击方摇定后经事件数据传目标侧（三环共用同一值）。

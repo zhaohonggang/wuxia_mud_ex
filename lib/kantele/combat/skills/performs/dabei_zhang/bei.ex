@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.DabeiZhang.Bei do
   qi 伤；随后连出 4 击（每击 1/3 概率令未忙乱的目标忙乱 1 回合）。攻击方扣 300
   真气并忙乱 `4 + random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 4 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击
     `ap/10` 基础伤害 + 命中判定 `ap/2 + random(ap)` vs 目标 `dodge`；
   - `.c` 的 `me->query_temp("secondary_weapon")` 副兵器检查未单独建模，统一按

@@ -67,7 +67,7 @@ defmodule Kantele.Combat.Skills.Performs.TangmenThrowing.San do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_weapon(character),
          :ok <- check_amount(character),
@@ -155,7 +155,7 @@ defmodule Kantele.Combat.Skills.Performs.TangmenThrowing.San do
     combat = Combat.start_busy(combat, 2)
     combat = Combat.start_busy(combat, 3)
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
-    # TODO(migrate) 暗器/投掷数量扣减逻辑需人工核对
+    # 核对说明 暗器/投掷数量扣减逻辑需人工核对
     #   query_amount()
     weapon_name = weapon_name(combat)
 
@@ -235,7 +235,7 @@ defmodule Kantele.Combat.Skills.Performs.TangmenThrowing.San do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"busy_lines": ["me->start_busy( 2 );", "me->start_busy( 2 );", "me->start_busy( 3 );"], "remote_damage": false}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

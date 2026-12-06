@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Zhen do
   `damage*70/100`；随后变招广播，连出 4 击（每击 1/3 概率令未忙乱的目标忙乱 1），
   攻击方扣 400 真气并忙乱 `2 + random(4)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 70, "…")`（第 6 参为文案字面量）折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*70/100)` 并广播该文案；
   - `.c` 的 4 次 `COMBAT_D->do_attack(me, target, 0, 0)`（完整 AP/DP/招架/伤害管线）

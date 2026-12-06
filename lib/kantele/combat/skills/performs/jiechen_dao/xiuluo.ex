@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.JiechenDao.Xiuluo do
   攻击方扣 600 真气（`.c` 的固定 300 + `xiuluo` 标记分支的 300）并忙乱
   `1+random(3)`（均为无条件）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 无 `can_perform` 门槛，故本文件不设「已知此招」检查（`perform_command.ex`
     已在调用点按 `perform_list` 放行）；
   - LPC 的 N 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为

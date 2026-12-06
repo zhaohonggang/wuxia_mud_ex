@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Yuce do
   命中则目标 qi **上限伤** `不败神功/2 + random(不败神功/2)`（仅 wound、无 damage），
   并广播命中文案；未命中则广播闪避文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分

@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.DragonStrike.Hui do
   - 第三掌 `dp = force + con*5`，命中同上、创伤 60%；收掌后攻击方忙乱 `3+random(4)`、
     扣 `400 + random(600)` 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手广播与命中判定依赖目标 `dodge/parry/force` 与 `dex/int/con`，故三掌整体在
     目标侧 `resolve_incoming/4` 完成；攻击方忙乱/扣气经 `combat/perform-feedback` 回执；
   - `do_damage(..., UNARMED_ATTACK, damage, 40/50/60, ...)` 折算为

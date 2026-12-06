@@ -30,7 +30,7 @@ defmodule Kantele.Combat.Skills.Performs.XuedaoDafa.Resurrect do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -109,7 +109,7 @@ defmodule Kantele.Combat.Skills.Performs.XuedaoDafa.Resurrect do
     |> assign(:prompt, false)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"max_neili", "-1"}], "assign_refs": [{"skill", "xuedao-dafa"}], "busy_lines": ["me->start_busy(3);"], "level_gates": [{"xuedao-dafa", "120"}], "remote_damage": false, "resource_gates": [{"max_neili", "1000"}, {"neili", "200"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

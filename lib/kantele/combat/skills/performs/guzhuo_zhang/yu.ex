@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Yu do
   `force + int*10`：命中则目标 qi 伤 `ap + random(ap/2)`、qi 上限伤 `damage*70/100`，
   攻击方扣 300 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 70, "…")`（第 6 参为文案字面量）折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*70/100)` 并广播该文案；
   - `.c` 的 `me->start_busy(3)` 无条件、`me->add("neili", -300)` 在命中分支内，

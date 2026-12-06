@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.MingwangJian.Ruo do
   目标未忙乱且存活。命中判定 `random(战斗经验) > 目标战斗经验/3`：
   命中令目标忙乱 `sword/26 + 2` 轮；未命中令攻击方忙乱 1 轮。LPC 不消耗真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` / 目标战斗经验取引用快照（`%{id,pid,name,room_id}`）的 meta，
     缺 meta 时分别按「非忙」「经验 0」处理；

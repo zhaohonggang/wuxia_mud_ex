@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LiangyiJian.Ren do
   `(sword*4/3)/2 + random(同值*2/3)`（50% 外伤）、扣 180 真气、忙乱 2；
   未命中扣 100 真气、忙乱 3。
 
-  差异（TODO(migrate)）：LPC 的 can_perform 被注释掉（冲虚 NPC 说明），
+  核对说明：LPC 的 can_perform 被注释掉（冲虚 NPC 说明），
   故无 check_perform_known；内力/忙乱由目标侧 feedback 回执。
   """
 

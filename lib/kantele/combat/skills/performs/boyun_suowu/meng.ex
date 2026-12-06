@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.BoyunSuowu.Meng do
   对抗其 force：命中则扣目标 qi `ap*3/5`、创伤减半、攻击方忙乱 2 并扣 300 内力；
   失手攻击方忙乱 3（回执）。
 
-  差异（TODO(migrate)）：目标忙乱时整事忽略（与 dagou_bang/chan 同构）；
+  核对说明：目标忙乱时整事忽略（与 dagou_bang/chan 同构）；
   `living(target)` 检查省略（由目标侧 `combat/perform-incoming` 死亡检查兜底）。
   """
 

@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Po do
   忙乱 2；未命中则攻击方扣 120 真气并忙乱 3。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 起手与分支文案分两次发布（都累加进同一 `msg` 后一次
     `message_combatd`）；E 侧同样拆两处——起手在攻击方发布，分支文案在
     目标侧发布（`dp` 需目标膂力/内功）；

@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.HujiaDaofa.Xian do
   blade 已激发胡家刀法、真气 >= 200；消耗 150 内力（落空 50），双手握刀缓缓推进，
   发起 `combat/perform-incoming` 事件，由目标侧 `resolve_incoming` 判定命中并施加伤害。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定：LPC 以 blade+force 对 force，本版以 `rand(level) > parry/2` 代理；
   - 忙乱：命中 2 轮、落空 3 轮。
   """

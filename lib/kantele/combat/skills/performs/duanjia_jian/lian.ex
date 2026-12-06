@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.DuanjiaJian.Lian do
   命中每击造成 `level/15 + random(level/15)` 伤害（创伤 1/3）。
   攻击方扣 100 内力并忙乱 `1+random(5)`（由目标侧 `combat/perform-feedback` 回执）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/15` 基础伤害 + 「缠字诀」同构的命中判定（`level/2 + random(level)` vs dodge）；
   - `living(target)` 门槛未实现：敌人列表只存引用快照，无 vitals 可查，

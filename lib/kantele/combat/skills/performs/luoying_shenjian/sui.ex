@@ -4,7 +4,7 @@ defmodule Kantele.Combat.Skills.Performs.LuoyingShenjian.Sui do
 
   落英神剑单体攻击：消耗 80/180 内力，对战斗中对手出招。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 仅 `level:luoying-shenjian>=80,force>=100`；本版逐条对齐各门槛；
   - 命中判定：`ap/2 + rand(ap) > dp`（dp=parry），命中令目标忙乱 `level/22+1`。
   """

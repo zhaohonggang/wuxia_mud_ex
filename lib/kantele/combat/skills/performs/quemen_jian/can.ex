@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.QuemenJian.Can do
   攻击方发 `perform-incoming`；连出 4 剑（LPC 4× `COMBAT_D->do_attack`），
   攻击方扣 80 内力并忙乱 `1+random(4)`（由目标侧 `combat/perform-feedback` 回执）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 4 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/10` 基础伤害 + 与「缠字诀」同构的命中判定
     （`level/2 + random(level)` vs `dodge`）；
@@ -74,7 +74,7 @@ defmodule Kantele.Combat.Skills.Performs.QuemenJian.Can do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -206,7 +206,7 @@ defmodule Kantele.Combat.Skills.Performs.QuemenJian.Can do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-80"}], "busy_lines": ["me->start_busy(1 + random(4));"], "level_gates": [{"force", "120"}, {"quemen-jian", "80"}], "map_gates": [{"sword", "quemen-jian"}], "remote_damage": false, "resource_gates": [{"max_neili", "800"}, {"neili", "100"}], "var_gates": [{"i", "4"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

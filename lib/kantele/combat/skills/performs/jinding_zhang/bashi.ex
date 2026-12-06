@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.JindingZhang.Bashi do
   命中则伤害 `(临济庄 + 金顶绵掌)/3 + random(...)`（qi 伤 + 30% 外伤）、
   扣 100 真气、忙乱 2；未命中则忙乱 3（不扣真气）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传；
   - `.c` 用 `message_combatd(msg, me, target)` 把起手式与结算文案合成一条广播，

@@ -64,7 +64,7 @@ defmodule Kantele.Combat.Skills.Performs.SixFinger.Six do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -178,7 +178,7 @@ defmodule Kantele.Combat.Skills.Performs.SixFinger.Six do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-400"}], "apply_adds": ["dodge", "parry"], "assign_refs": [{"ap", "finger"}, {"dp", "force"}, {"skill", "liumai-shenjian"}], "busy_lines": ["if (random(2) == 1 && ! target->is_busy())", "target->start_busy(1);", "me->start_busy(1 + random(5));"], "level_gates": [{"force", "400"}], "prepared_gates": [{"finger", "liumai-shenjian"}], "remote_damage": false, "resource_gates": [{"max_neili", "7000"}, {"neili", "500"}], "var_gates": [{"i", "6"}, {"skill", "220"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

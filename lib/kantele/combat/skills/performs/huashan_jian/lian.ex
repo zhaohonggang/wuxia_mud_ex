@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.HuashanJian.Lian do
   攻击方发 `perform-incoming`；连出 5 击，每击 `random(3)==1` 且目标未忙乱时
   令目标忙乱 1 回合；攻击方扣 120 内力并忙乱 `1+random(3)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线，无自定义文案）
     折算为每击 `level/10 + random(level/10)` 基础伤害 + 命中判定
     （`level/2 + random(level)` vs dodge），创伤 1/3；命中/失手文案由引擎生成，

@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
   `duration = lvl/40 + random(lvl/18)`）、扣 320 真气、忙乱 2；
   未命中则扣 80 真气、忙乱 4。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 房间 `no_fight` 经 `character.meta.room` 读取（同 `hamagong/tan.ex`）；
   - `target->query("not_living")` 取引用快照的 meta（缺 meta 时按存活处理）；
   - `target->affect_by("huanyin_poison", …)` 折算为 `ConditionEvent.apply_poison/2`

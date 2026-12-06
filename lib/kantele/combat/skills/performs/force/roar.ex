@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Roar do
   时再受等量 `eff_jing` 创伤），并随机播三种旁观文案、`jing`/`eff_jing`
   低于 1 时昏迷。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Roar`（`skills/force_roar.ex`），
     本文件为并存的对齐副本（仅供文案对齐）；受害者的伤害/昏迷在真实实现的
     目标侧 `resolve_incoming/4` 结算，本文件以 `@doc false` 函数保留文案；

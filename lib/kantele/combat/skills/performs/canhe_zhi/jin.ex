@@ -250,7 +250,7 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Jin do
 
   defp buddhism_high?(stats), do: Stats.skill(stats, "buddhism") >= 200
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-200"}, {"neili", "-400"}], "assign_refs": [{"ap", "canhe-zhi"}, {"dp", "buddhism"}], "busy_lines": ["me->start_busy(3);", "me->start_busy(4);", "me->start_busy(4);"], "level_gates": [{"canhe-zhi", "160"}], "prepared_gates": [{"finger", "canhe-zhi"}], "remote_damage": true, "resource_gates": [{"max_neili", "2500"}, {"neili", "500"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

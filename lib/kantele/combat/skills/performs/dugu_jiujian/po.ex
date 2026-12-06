@@ -17,7 +17,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
     `1 + random(skill/30)`。
   - 破绽未找到：攻击方忙乱 `3 + random(2)`、目标忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案含目标技击类型（`to_chinese(type)[4..<1]`），命中判定依赖目标
     `query_skill`/兵器/忙乱，故全部结算（含起手广播）在目标侧
     `resolve_incoming/4` 完成；攻击方仅下发 `ap`/`skill`/兵器名，其忙乱经

@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Duo do
   （`block_msg/all`，`10 + random(ap/30)` 秒后恢复）；否则攻击方扣 50 真气并
   忙乱 3，广播「情急智生」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 「目标失明」门槛（`target->query_temp("block_msg/all")`）在攻击方不可得，
     故移到目标侧 `resolve_incoming` 判定，以 `Combat.buff_active?/2` 检查本招
     造成的失明 buff 为代理（LPC 的 `block_msg/all` 是共享 temp，本仓仅由本招

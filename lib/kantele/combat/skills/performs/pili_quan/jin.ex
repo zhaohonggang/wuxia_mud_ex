@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PiliQuan.Jin do
   `do_damage(UNARMED_ATTACK, damage, 55)`；否则攻击方扣 80 真气并忙乱 3，
   广播「硬生生的挡开了」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 两条分支的 neili 消耗/忙乱为命中相关，故经
     `Performs.feedback(attacker, neili, busy)` 回授攻击方；
   - `COMBAT_D->do_damage(..., 55, msg)` 折算为

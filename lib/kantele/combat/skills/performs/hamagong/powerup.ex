@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Powerup do
   扣 90 内力；`attack`=`defense`=`蛤蟆功/3`；持续 蛤蟆功 秒；
   战斗中忙乱 `1+random(3)`；到期回收加成。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `apply/attack`、`apply/defense` 与 `set_temp("powerup")` 由引擎 buff 机制承担
     （`Buff{key: "powerup"}` + `apply_temp/2`），到期自投递 `combat/buff-expire`；

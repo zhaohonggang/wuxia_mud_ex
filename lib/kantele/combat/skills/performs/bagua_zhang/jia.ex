@@ -70,7 +70,7 @@ defmodule Kantele.Combat.Skills.Performs.BaguaZhang.Jia do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   # LPC 门槛顺序：空手 → 手持暗器 → mapped/prepared(strike) → mapped(throwing)
   #               → bagua-zhang<120 → bagua-biao<120 → force<150 → neili<150
   defp check_gates(character) do
@@ -259,7 +259,7 @@ defmodule Kantele.Combat.Skills.Performs.BaguaZhang.Jia do
     end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}], "assign_refs": [{"ap", "strike"}, {"dp", "dodge"}], "busy_lines": ["me->start_busy(2);"], "level_gates": [{"bagua-biao", "120"}, {"bagua-zhang", "120"}, {"force", "150"}], "map_gates": [{"strike", "bagua-zhang"}, {"throwing", "bagua-biao"}], "prepared_gates": [{"strike", "bagua-zhang"}], "remote_damage": false, "resource_gates": [{"neili", "150"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

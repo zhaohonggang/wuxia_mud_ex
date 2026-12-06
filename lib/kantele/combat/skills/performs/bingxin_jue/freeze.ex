@@ -184,7 +184,7 @@ defmodule Kantele.Combat.Skills.Performs.BingxinJue.Freeze do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"assign_refs": [{"ap", "force"}, {"dp", "force"}], "busy_lines": ["me->start_busy(2);", "target->start_busy(1);"], "level_gates": [{"bingxin-jue", "150"}], "remote_damage": false, "resource_gates": [{"neili", "1000"}], "set_flags": [{"neili", "0"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.HuilongZhang.Baiwei do
   （`COMBAT_D->do_attack(me, target, weapon, TYPE_QUICK)`），
   攻击方扣 100 真气并忙乱 `1+random(2)`（均为无条件）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 顶部的 `extra = huilong-zhang + staff` 全程未被引用（死代码），
     未在 Elixir 侧保留；
   - LPC 的 4 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为

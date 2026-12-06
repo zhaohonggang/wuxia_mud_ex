@@ -75,7 +75,7 @@ defmodule Kantele.Combat.Skills.Performs.QufannaoZhi.Lingkong do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -184,7 +184,7 @@ defmodule Kantele.Combat.Skills.Performs.QufannaoZhi.Lingkong do
     end
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"assign_refs": [{"ap", "force"}, {"damage", "qufannao-zhi"}, {"dp", "force"}], "busy_lines": ["me->start_busy(3);", "target->start_busy(random(3));", "me->start_busy(4);"], "level_gates": [{"hunyuan-yiqi", "100"}, {"qufannao-zhi", "100"}], "remote_damage": false, "resource_gates": [{"neili", "300"}], "var_gates": [{"damage", "100"}, {"damage", "300"}, {"damage", "500"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

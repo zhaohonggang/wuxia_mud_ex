@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HaotianZhang.Ju do
   `掌法/2 + random(掌法/2)`、qi 上限伤 50%，攻击方忙乱 2、扣 200 真气；
   失手则攻击方忙乱 3、扣 60 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., UNARMED_ATTACK, damage, 50, 文案)` 折算为
     目标侧 `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*50/100)`；
   - `.c` 的分支费用/忙乱依赖目标属性，故由目标侧 `Performs.feedback/3` 回执；

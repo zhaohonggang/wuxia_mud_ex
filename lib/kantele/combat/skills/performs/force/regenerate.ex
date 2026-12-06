@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Regenerate do
   取当前真气并按 `neili_cost*force/60` 缩减回精量，再夹到下限 20）；
   回精 `heal`（上限 `eff_jing`）；战斗中忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Regenerate`（`skills/force_regenerate.ex`）
     的 `Performs.Simple` spec，本文件为并存的对齐副本（仅供文案对齐）；
   - LPC `eff_jing` 对应本引擎 `vitals.max_jing`；

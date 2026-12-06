@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Six do
   每击一半几率令目标忙乱 1；结束后撤除临时下降。攻击方无条件扣 400 真气、
   忙乱 1+random(5)。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack(me, target, 0, i * 3)`（完整 AP/DP/招架/
     伤害管线）折算为每击 `skill/15` 基础伤害 + 命中判定 `skill/2 + random(skill)`
     vs 目标 dodge（同 feifeng-bian/xi、duanjia-sword/jue）；

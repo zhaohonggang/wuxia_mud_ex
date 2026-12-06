@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.HanbingZhang.Han do
   命中则伤 `寒冰掌 + random(寒冰掌)`、qi 上限伤 60%，攻击方忙乱 3、扣 220 真气；
   失手则攻击方忙乱 4、扣 120 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., UNARMED_ATTACK, damage, 60, 文案)` 折算为
     目标侧 `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*60/100)`；
   - `.c` 的分支费用/忙乱依赖目标属性，故由目标侧 `Performs.feedback/3` 回执；

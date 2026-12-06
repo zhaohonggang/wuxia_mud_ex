@@ -11,6 +11,11 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
   - 命中否则：`damage = ap*2/3 + random(ap)`；
   - 未命中：无伤害。
   攻击方消耗/忙乱随分支不同（命中重创 100/忙2；命中普通 400/忙4；未命中 150/忙5）。
+  命中重创按 LPC `damage = -1` 置目标气血清零并标死亡；普通命中按
+  `do_damage(..., 150)` 追加 150% 创伤。
+
+  `improve` 按 `SKILL_D->valid_enable("unarmed")` 过滤技能再取前 5 项
+  （取序沿用引擎既有 Top5 近似），`lvls` 与 improve 均保持 LPC 整数除法顺序。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -23,6 +28,8 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
   alias Kantele.Character.Stats
   alias Kalevala.Event
   alias Kantele.Combat.Engine
+  alias Kantele.Combat.Skill
+  alias Kantele.Combat.Skills
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
@@ -39,24 +46,32 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "baihua-cuoquan")
 
-    # ap = (unarmed + force) * (1 + improve)
-    # improve ≈ 取战斗经验等级 lvls，累加前 5 项拳法类技能等级再折算
-    lvls = trunc(:math.pow(max(stats.combat_exp, 1) * 10, 1 / 3) * 4 / 5)
+    # LPC: lvls = to_int(pow(combat_exp * 10, 1/3)); lvls = lvls * 4 / 5;
+    #      improve = 前 5 个 valid_enable("unarmed") 技能等级和 * 4 / 100 / lvls;
+    #      ap = (unarmed + force) + (unarmed + force) * improve;
+    lvls = div(trunc(:math.pow(max(stats.combat_exp, 1) * 10, 1 / 3)) * 4, 5)
+
     skill_sum =
       stats.skills
-      |> Map.values()
-      |> Enum.sort(:desc)
+      |> Enum.filter(fn {skill_id, _level} -> unarmed_valid?(skill_id, character) end)
+      |> Enum.sort_by(fn {_skill_id, level} -> -level end)
       |> Enum.take(5)
+      |> Enum.map(fn {_skill_id, level} -> level end)
       |> Enum.sum()
 
-    improve = skill_sum * 4 / (100 * max(lvls, 1))
+    improve = div(div(skill_sum * 4, 100), max(lvls, 1))
     base = Stats.skill(stats, "unarmed") + Stats.skill(stats, "force")
     ap = trunc(base * (1 + improve))
-    damage = div(ap * 2, 3) + Engine.rand(rng, ap)
 
     with :ok <- check_perform_known(character),
-         :ok <- check_gates(character),
-         {:ok, target} <- target(combat) do
+         {:ok, target} <- target(combat),
+         :ok <- check_weapon(character),
+         :ok <- check_levels(character),
+         :ok <- check_max_neili(character),
+         :ok <- check_mapped(character),
+         :ok <- check_prepared(character),
+         :ok <- check_neili(character),
+         :ok <- check_target_alive(target) do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
@@ -66,13 +81,12 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
           level: lvl,
           skill: lvl,
           ap: ap,
-          damage: damage,
           attacker_max_neili: character.meta.vitals.max_neili,
           rng: rng
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target)
     else
       {:error, message} ->
         conn
@@ -89,13 +103,25 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
-  defp check_gates(character) do
-    with :ok <- check_weapon(character),
-         :ok <- check_levels(character),
-         :ok <- check_resources(character),
-         :ok <- check_mapped(character) do
-      :ok
+  defp unarmed_valid?(skill_id, character) do
+    case Skills.get(skill_id) do
+      nil ->
+        false
+
+      module ->
+        cond do
+          not is_atom(module) ->
+            false
+
+          function_exported?(module, :valid_enable, 2) ->
+            module.valid_enable("unarmed", character)
+
+          function_exported?(module, :valid_enable, 1) ->
+            module.valid_enable("unarmed")
+
+          true ->
+            false
+        end
     end
   end
 
@@ -109,6 +135,14 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
     end
   end
 
+  defp check_max_neili(character) do
+    if character.meta.vitals.max_neili < 5000 do
+      {:error, "你的内力修为不足，难以施展#{@move_name}。\n"}
+    else
+      :ok
+    end
+  end
+
   defp check_mapped(character) do
     stats = character.meta.stats
 
@@ -119,36 +153,56 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
       Stats.mapped(stats, "force") != "zhanshen-xinjing" ->
         {:error, "你没有激发战神心经，难以施展#{@move_name}。\n"}
 
-      Stats.prepared_perform(stats, "unarmed") == nil or String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "baihua-cuoquan" ->
-        {:error, "你没有准备百花错拳，难以施展#{@move_name}。\n"}
-
       true ->
         :ok
     end
   end
 
-  defp check_resources(character) do
-    vitals = character.meta.vitals
+  defp check_prepared(character) do
+    stats = character.meta.stats
 
-    cond do
-      vitals.max_neili < 5000 -> {:error, "你的内力修为不足，难以施展#{@move_name}。\n"}
-      vitals.neili < 800 -> {:error, "你的真气不够，难以施展#{@move_name}。\n"}
-      true -> :ok
+    if Stats.prepared_perform(stats, "unarmed") == nil or
+         String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "baihua-cuoquan" do
+      {:error, "你没有准备百花错拳，难以施展#{@move_name}。\n"}
+    else
+      :ok
+    end
+  end
+
+  defp check_neili(character) do
+    if character.meta.vitals.neili < 800 do
+      {:error, "你的真气不够，难以施展#{@move_name}。\n"}
+    else
+      :ok
+    end
+  end
+
+  defp check_target_alive(target) do
+    if match?(%{meta: %{combat: %{dead: true}}}, target) or
+         match?(%{meta: %{vitals: %{qi: qi}}} when qi <= 0, target) do
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
+    else
+      :ok
     end
   end
 
   defp check_weapon(character) do
-    combat = character.meta.combat
-
-    cond do
-      Combat.weapon(combat) != nil -> {:error, "#{@move_name}只能空手施展。\n"}
-      true -> :ok
+    if Skill.wielding?(character) or Skill.secondary_wielding?(character) do
+      {:error, "#{@move_name}只能空手施展。\n"}
+    else
+      :ok
     end
   end
 
-  defp apply_effect(conn, character) do
+  defp apply_effect(conn, character, target) do
     # 前置广播：本招无无条件消耗/Busy（消耗与忙乱随命中分支不同，由反馈回传攻击方）
-    conn = Broadcast.publish(conn, "$N一声怒嚎，将战神心经提运极至，双拳顿时携着雷霆万钧之势猛贯向$n。", n1: character.name)
+    conn =
+      Broadcast.publish(
+        conn,
+        "$N一声怒嚎，将战神心经提运极至，双拳顿时携着雷霆万钧之势猛贯向$n。\n",
+        n1: character.name,
+        n2: target.name
+      )
 
     conn
     |> put_character(character)
@@ -169,7 +223,7 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
     if character.meta.combat.dead do
-      Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+      conn
     else
       do_resolve_incoming(conn, character, attacker, data)
     end
@@ -177,7 +231,6 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
 
   defp do_resolve_incoming(conn, character, attacker, data) do
     ap = Map.get(data, :ap, 0)
-    damage = Map.get(data, :damage, 0)
     rng = Map.get(data, :rng, &:rand.uniform/1)
     attacker_max_neili = Map.get(data, :attacker_max_neili, 0)
     stats = character.meta.stats
@@ -189,9 +242,9 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
     if hit do
       # 命中且修为碾压：直接重创致死（LPC damage = -1 → target->die）
       if attacker_max_neili > character.meta.vitals.max_neili * 2 do
-        vitals = character.meta.vitals
-        vitals = %{vitals | qi: 0}
-        character = %{character | meta: %{character.meta | vitals: vitals}}
+        vitals = %{character.meta.vitals | qi: 0}
+        combat = %{character.meta.combat | dead: true}
+        character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
         Performs.feedback(attacker, 100, 2)
 
         msg =
@@ -204,12 +257,17 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
         |> Broadcast.publish(result)
         |> put_character(character)
       else
-        vitals = character.meta.vitals
-        vitals = Vitals.damage(vitals, :qi, damage)
+        damage = div(ap * 2, 3) + Engine.rand(rng, ap)
+
+        vitals =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * 150, 100))
+
         character = %{character | meta: %{character.meta | vitals: vitals}}
         Performs.feedback(attacker, 400, 4)
 
-        msg = "结果$p闪避不及，$P的拳力掌劲顿时透体而入，口中鲜血狂喷，连退数步。"
+        msg = "结果$p闪避不及，$P的拳力掌劲顿时透体而入，口中鲜血狂喷，连退数步。\n"
         result = Messages.interpolate(msg, bindings)
 
         conn
@@ -218,7 +276,7 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
       end
     else
       Performs.feedback(attacker, 150, 5)
-      msg = "可是$p识破了$P这一招，斜斜一跃避开。"
+      msg = "可是$p识破了$P这一招，斜斜一跃避开。\n"
       result = Messages.interpolate(msg, bindings)
 
       conn
@@ -226,9 +284,6 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Hong do
       |> put_character(character)
     end
   end
-
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-100"}, {"neili", "-150"}, {"neili", "-400"}], "assign_refs": [{"ap", "unarmed"}, {"dp", "parry"}], "busy_lines": ["me->start_busy(2);", "me->start_busy(4);", "me->start_busy(5);"], "level_gates": [{"baihua-cuoquan", "250"}, {"zhanshen-xinjing", "250"}], "map_gates": [{"force", "zhanshen-xinjing"}, {"unarmed", "baihua-cuoquan"}], "prepared_gates": [{"unarmed", "baihua-cuoquan"}], "remote_damage": true, "resource_gates": [{"max_neili", "5000"}, {"neili", "800"}], "var_gates": [{"damage", "0"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>

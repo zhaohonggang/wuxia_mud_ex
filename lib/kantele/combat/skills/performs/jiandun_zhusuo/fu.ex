@@ -6,9 +6,9 @@ defmodule Kantele.Combat.Skills.Performs.JiandunZhusuo.Fu do
   目标未处于忙乱。命中（`random(剑盾珠索) > 目标 parry/2`）则目标忙乱
   `剑盾珠索/20 + 1` 轮，攻击方忙乱 1 轮。
 
-  差异（TODO(migrate)）：
-  - `target->is_busy()` 取引用快照 meta 的 combat.busy（缺 meta 时按未忙处理）；
-  - 命中/落空在目标侧结算。
+  核对说明：`target->is_busy()` 取引用快照 meta 的 combat.busy（缺 meta 时按未忙
+  处理）；命中/落空在目标侧结算，攻击方忙乱 1 经回执落地。LPC
+  `living(target)` 在攻击方以快照拒绝，目标侧另留死亡兜底。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -38,7 +38,8 @@ defmodule Kantele.Combat.Skills.Performs.JiandunZhusuo.Fu do
          {:ok, weapon} <- check_weapon(combat),
          {:ok, level} <- check_skill_level(stats),
          :ok <- check_neili(character),
-         :ok <- check_mapped(stats) do
+         :ok <- check_mapped(stats),
+         :ok <- check_target_alive(target) do
       apply_perform(conn, character, target, level, weapon)
     else
       {:error, message} ->
@@ -112,6 +113,18 @@ defmodule Kantele.Combat.Skills.Performs.JiandunZhusuo.Fu do
     end
   end
 
+  # LPC: if (! living(target)) return notify_fail("对方都已经这样了，用不着这么费力吧？\n");
+  defp check_target_alive(target) do
+    if dead?(target) do
+      {:error, "对方都已经这样了，用不着这么费力吧？\n"}
+    else
+      :ok
+    end
+  end
+
+  defp dead?(%{meta: %{combat: %{dead: dead}}}), do: dead == true
+  defp dead?(_), do: false
+
   defp apply_perform(conn, character, target, level, weapon) do
     weapon_name = Map.get(weapon, :name, "")
 
@@ -141,11 +154,8 @@ defmodule Kantele.Combat.Skills.Performs.JiandunZhusuo.Fu do
 
   @doc false
   def resolve_incoming(conn, character, attacker, data) do
-    if character.meta.combat.dead do
-      Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？\n",
-        n1: attacker.name,
-        n2: character.name
-      )
+    if dead?(character) do
+      conn
     else
       do_resolve_incoming(conn, character, attacker, data)
     end

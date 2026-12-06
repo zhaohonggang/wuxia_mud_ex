@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaQuan.Cuo do
   加成 `lvl/6`（折算入每击命中），连击数 `10 + random(5)`，前 4 击各有概率
   令目标忙乱 1 回合。攻击方扣 300 内力并忙乱 `1+random(6)`。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 10~14 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/10` 基础伤害 + 命中判定（`apply/attack` 加成并入）；
   - 命中文案在 .c 中被 `NOR+HIR"鲜血"NOR+HIW` 拆成三段字面量（`+` 阻止
@@ -230,7 +230,7 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaQuan.Cuo do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-300"}], "apply_adds": ["attack"], "assign_refs": [{"count", "baihua-quan"}, {"lvl", "baihua-quan"}], "busy_lines": ["if (i > 5 && ! target->is_busy())", "target->start_busy(1);", "me->start_busy(1 + random(6));"], "level_gates": [{"baihua-quan", "160"}], "prepared_gates": [{"claw", "baihua-quan"}, {"cuff", "baihua-quan"}, {"hand", "baihua-quan"}, {"strike", "baihua-quan"}, {"unarmed", "baihua-quan"}], "remote_damage": false, "resource_gates": [{"neili", "300"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxingJian.Xian do
   战斗中自我增益：`attack+2`、`dodge+1`、`parry+1`，并在 `apply/xian`
   计数 +1（<50 可叠放，无到期回收）；忙乱 1；扣 100 内力。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 通过 `add_temp("xian", 1)` 计数、上限 50 拒绝连用，本版以
     buff 无到期 + custom 门槛（temp.xian < 50）表达；
   - LPC 要求战斗中（`is_fighting`），本版 custom 门槛保留。

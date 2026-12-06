@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi do
   - 介于两者之间且有其他敌人：招式转向该敌人，随后由目标对其连出
     `2 + random(3)` 次普通攻击。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `ap = 乾坤大挪移 + 内功*2/3`（第三层起再 +`level`）；`dp = 目标内功*2/3 +
     目标轻功`；`ultrap(target)` 时的 `matrial-cognize`（.c 技能名拼写如此）
     加成未建模，略去；

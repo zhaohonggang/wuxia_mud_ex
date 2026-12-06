@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanGun.Shibaluohan do
   阵成后双方挂 `gunzhen` buff，到期（`combat/buff-expire`）收阵并提示
   「各僧众将阵法施展完毕，各自收招。」。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `target` 由 `perform … <对象>` 传入（`present` 任意在场对象）；本引擎
     perform 命令不带对象参数，改取同队队友（同 `fanliangyi_dao/makearray` 先例）。
     队友侧门槛（已结阵、jingli/neili、luohan-gun/club 等级、持棍、激发、未 busy、

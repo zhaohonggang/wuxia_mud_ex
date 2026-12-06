@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.QiufengChenfa.Chan do
   `whip/28 + 2` 轮；未命中攻击方忙乱 4。两者均扣 100 真气
   （LPC 前置 `start_busy(random(1))` 恒为 0，故命中时攻击方不忙乱）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；
   - `.c` 引子与结果同属一条 `message_combatd`，本引擎拆为攻击方/目标侧两段广播。

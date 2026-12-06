@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaofengQuan.Juan do
   `掌法/22`；未命中则攻击方忙乱 1。两种情况攻击方均扣 40 真气
   （`.c` 中该消耗位于目标忙乱门槛之后、命中分支之外）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - **目标忙乱门槛**（`target->is_busy()`，文案 `target->name() + "目前正自顾不暇，
     放胆攻击吧！\\n"`）在攻击方不可得（`combat.enemies` 仅存
     `%{id,pid,name,room_id}` 快照），故移到目标侧 `resolve_incoming` 判定，

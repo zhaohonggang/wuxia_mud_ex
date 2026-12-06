@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.JiashaFumogong.Zhe do
   命中且攻击方 `max_neili > 目标 max_neili * 2` 且攻击方 `neili > 500` 时，
   追加「击飞」文案、额外扣 500 真气、忙乱 3，并把目标 `eff_qi`/`eff_jing` 归零。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 9 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击 `count`
     基础判定 + 伤害（与 `honglian_dao/huo.ex` 同构）；`.c` 的

@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianhuayuZhen.Zheng do
   `n = 1+random(2)` 并可能再叠加三次数，造成 `skill/4 + random(skill/4)`
   外伤；未命中则被躲过。攻击方忙乱 2。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo` 与逐枚 `hit_ob` 的附加信息未建模，
     折算为单次 wound 结算；`weapon->query("base_unit")` 未建模，省略；
   - `chinese_number` 折算为十进制字符串（同 `Kantele.World.Room`）；

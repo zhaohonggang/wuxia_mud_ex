@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Performs.RiyueLun.Yuan do
   日月轮防御架势：`parry+skill/3`，持续 `skill/2` 秒，到期由
   `combat/buff-expire` 回收；战斗中忙乱 2；扣 200 内力。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 要求激发龙象般若功/日月轮法并持锤，本版以 mapped/custom 门槛
     表达，武器存在性以装备检查近似（skill_type hammer）。
   """

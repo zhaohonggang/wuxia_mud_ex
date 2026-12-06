@@ -65,7 +65,7 @@ defmodule Kantele.Combat.Skills.Performs.TianchanZhang.Chan do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -185,7 +185,7 @@ defmodule Kantele.Combat.Skills.Performs.TianchanZhang.Chan do
     put_character(conn, character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}, {"neili", "-150"}], "affect_by": ["tianchan_zhang"], "assign_refs": [{"ap", "strike"}, {"dp", "parry"}, {"lvl", "tianchan-zhang"}, {"poison", "poison"}], "busy_lines": ["me->start_busy(2);", "me->start_busy(3);"], "level_gates": [{"force", "150"}], "map_gates": [{"strike", "tianchan-zhang"}], "prepared_gates": [{"strike", "tianchan-zhang"}], "remote_damage": true, "resource_gates": [{"neili", "300"}], "var_gates": [{"lvl", "120"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

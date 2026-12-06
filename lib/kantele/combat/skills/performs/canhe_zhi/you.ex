@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.You do
   随后连出 6 击（`COMBAT_D->do_attack`），每击 50% 概率在目标未忙乱时
   令其忙乱 1。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击独立命中判定（与 `duanjia_jian/lian.ex` 同构）。
   """
@@ -227,7 +227,7 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.You do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-300"}], "busy_lines": ["me->start_busy(1 + random(5));", "if (random(2) == 1 && ! target->is_busy())", "target->start_busy(1);"], "level_gates": [{"canhe-zhi", "200"}], "map_gates": [{"finger", "canhe-zhi"}], "prepared_gates": [{"finger", "canhe-zhi"}], "remote_damage": false, "resource_gates": [{"max_neili", "2500"}, {"neili", "500"}], "var_gates": [{"i", "6"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Wswd do
   ap/2 + random(ap) < dp 则未命中（再扣 300 内力、忙乱+2）；否则伤害 =
   ap + random(ap/2) - random(100)、100% 外伤（再扣 600 内力、忙乱+1）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的两式分处 `perform()` 与 `call_out("perform2", 0, …)`，本版合并为同一次
     `combat/perform-incoming`：是否已学「无对」与攻击方当前内力随事件数据传入
     目标侧，两式在同一次结算中按 LPC 顺序完成；

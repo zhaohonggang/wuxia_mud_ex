@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.HanbingZhang.Hen do
   （`ap = 寒冰掌 + 轻功/2`）判定：命中则目标忙乱 `ap/40 + 2`、
   攻击方忙乱 1 扣 100 真气；失手则攻击方忙乱 2、扣 30 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 的 `target->is_busy()` 门槛读的是目标忙乱；敌人列表只存引用快照
     （%{id,pid,name,room_id}）时无 busy 可查，此处保守恒判未忙乱（文案照留）；
   - `.c` 的分支费用/忙乱依赖目标属性，故由目标侧 `Performs.feedback/3` 回执；

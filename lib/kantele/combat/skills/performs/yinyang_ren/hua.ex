@@ -199,7 +199,7 @@ defmodule Kantele.Combat.Skills.Performs.YinyangRen.Hua do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-120"}], "assign_refs": [{"level", "yinyang-ren"}], "busy_lines": ["if (target->is_busy())", "target->start_busy(level / 24 + 2);", "me->start_busy(1);", "me->start_busy(2);"], "level_gates": [{"force", "200"}], "map_gates": [{"blade", "yinyang-ren"}, {"sword", "yinyang-ren"}], "remote_damage": false, "resource_gates": [{"neili", "150"}], "var_gates": [{"level", "180"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

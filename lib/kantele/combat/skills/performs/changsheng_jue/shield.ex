@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.ChangshengJue.Shield do
   扣 100 真气；armor=基本内功*3；持续 基本内功 秒；
   战斗中 busy 2；到期回收。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `apply/armor` 临时加成与 `set_temp("shield")` 由引擎 buff 机制承担
     （真实运行为 `Kantele.Combat.Skills.ChangshengJue.Shield` 的
     `Performs.Simple` spec），本文件为并存的对齐副本。

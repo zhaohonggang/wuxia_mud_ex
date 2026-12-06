@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.JinyuanGun.Qian do
   （ap = club = 金猿棍法等级）：命中 `damage = ap/2 + random(ap*2/3)`、qi 伤 + 35% 外伤，
   攻击方扣 150 真气 / 忙乱 2；未命中攻击方扣 100 真气 / 忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定与伤害需目标 `dodge`，在目标侧结算；攻击方 `club` 等级经事件 data 传入
     （perform_list 指向本模块，真实实现）；
   - 起手式把武器名插在中文串中间（变量分隔）→ 列表 + Enum.join("") 拆两段；

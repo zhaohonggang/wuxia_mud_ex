@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.DuanjiaJian.Jing do
   （创伤 50%）、攻击方扣同额内力并忙乱 2；失手攻击方扣 100 内力并忙乱 3
   （由 `combat/perform-feedback` 回执）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 的 `COMBAT_D->do_damage` 折算为一次性 qi 伤害 + 50% 创伤；
   - `living(target)` 门槛未实现：敌人列表只存引用快照，无 vitals 可查，
     改由目标侧 `combat/perform-incoming` 的死亡检查兜底。

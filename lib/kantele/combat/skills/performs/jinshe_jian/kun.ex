@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Kun do
   未命中播报「镇定解招」、攻击方忙乱 2。
   攻击方无条件扣 140 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定需目标 `dodge`，故两支文案与双方忙乱均在目标侧结算
     （攻击方忙乱经 `Performs.feedback/3` 回传）；
   - `.c` 的 `target->is_busy()` 门槛：敌人列表只存引用快照（%{id,pid,name,room_id}）

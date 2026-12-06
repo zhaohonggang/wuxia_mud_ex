@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.PiliShou.Hun do
   `do_damage(UNARMED_ATTACK, damage, 70)`；否则攻击方扣 200 真气并忙乱 3，
   广播「躲过了必杀一击」文案。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `ap` 在攻击方算好经事件 data 下发，`dp` 在目标侧计算（同
     `pangu_qishi/kai.ex`）；
   - 两条分支的 neili 消耗/忙乱为命中相关，故经

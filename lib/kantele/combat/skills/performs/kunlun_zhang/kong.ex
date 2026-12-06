@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.KunlunZhang.Kong do
         忙乱 1，目标忙乱 ap/30+2；
   未命中：扣 80 内力、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 双持武器门槛的副手（`secondary_weapon`）未建模，取 `combat.equipped`
     的副手键，缺键时按未双持处理；
   - `target->is_busy()` 门槛取敌人引用快照 meta 的 combat.busy（缺 meta 时

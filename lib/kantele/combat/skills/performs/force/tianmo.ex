@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Tianmo do
   +count/2（`count = (shen_lvl + skill)/4`，`shen_lvl = int((-shen)^(1/3))`）；
   战斗中忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Tianmo`（`skills/force_tianmo.ex`）
     的 `Performs.Simple` spec，本文件为并存的对齐副本（仅供文案对齐）；
   - `.c` 的 `add_temp` 折合 `Combat.apply_temp/2` + `Buff{key: "tianmo"}`

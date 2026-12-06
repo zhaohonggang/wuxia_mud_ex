@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.LingyuanXinfa.Break do
   `random(攻击方 combat_exp)` > 目标 `combat_exp/3` 判定：成功则兵刃震落
   （卸下 :weapon 装备槽）且目标忙乱 `灵元心法/20` 轮；失败则对手急急拆招闪开。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 目标无兵器时以 notify_fail 打回攻击方；本引擎攻击方只能读到敌人
     引用快照（enemies 携带 meta 时才可查兵器），瘦引用时按有兵刃放行，
     目标侧无兵刃则放弃结算（不产生文案）；

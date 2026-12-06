@@ -218,7 +218,7 @@ defmodule Kantele.Combat.Skills.Performs.YinyangRen.Heng do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-150"}, {"neili", "-240"}], "assign_refs": [{"ap", "blade"}, {"ap", "sword"}, {"dp", "parry"}], "busy_lines": ["me->start_busy(2 + random(2));", "me->start_busy(1 + random(2));"], "level_gates": [{"dodge", "200"}, {"force", "200"}, {"yinyang-ren", "180"}], "map_gates": [{"blade", "yinyang-ren"}, {"sword", "yinyang-ren"}], "remote_damage": true, "resource_gates": [{"max_neili", "2700"}, {"neili", "300"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

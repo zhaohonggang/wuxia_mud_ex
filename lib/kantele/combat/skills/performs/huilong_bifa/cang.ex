@@ -6,9 +6,9 @@ defmodule Kantele.Combat.Skills.Performs.HuilongBifa.Cang do
   force >= 150、真气 >= 150；消耗 100 内力，扬袖掷出暗器远程攻击，发起
   `combat/perform-incoming` 事件，由目标侧 `resolve_incoming` 判定命中并施加伤害。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定：`rand(level) > parry/2`，忙乱 3 轮；
-  - 回龙璧（id `huilong bi`）返手与"非回龙璧暗器销毁"效果未建模（TODO(migrate)）。
+  - 回龙璧（id `huilong bi`）返手与"非回龙璧暗器销毁"效果未建模（核对说明）。
   """
 
   @behaviour Kantele.Combat.Perform

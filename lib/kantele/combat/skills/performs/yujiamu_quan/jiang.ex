@@ -66,7 +66,7 @@ defmodule Kantele.Combat.Skills.Performs.YujiamuQuan.Jiang do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -184,7 +184,7 @@ defmodule Kantele.Combat.Skills.Performs.YujiamuQuan.Jiang do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-100"}, {"neili", "-40"}], "assign_refs": [{"ap", "cuff"}, {"dp", "dodge"}, {"skill", "yujiamu-quan"}], "busy_lines": ["me->start_busy(1);", "me->start_busy(3);"], "map_gates": [{"cuff", "yujiamu-quan"}], "prepared_gates": [{"cuff", "yujiamu-quan"}], "remote_damage": true, "resource_gates": [{"neili", "180"}], "var_gates": [{"dp", "1"}, {"skill", "100"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

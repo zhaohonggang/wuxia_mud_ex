@@ -10,9 +10,9 @@ defmodule Kantele.Combat.Skills.Performs.JingangQuan.Jingang do
   定时 `remove_effect` 回收；否则拼死一击（`str +count*10`、真气清零、
   内力上限 -10、`unconcious`）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `call_out remove_effect` 由 `combat/buff-expire` + `expire_message/0` 承担；
-  - 低气血分支的 `COMBAT_D->do_attack` 与 `unconcious` 未建模（TODO(migrate)）。
+  - 低气血分支的 `COMBAT_D->do_attack` 与 `unconcious` 未建模（核对说明）。
   """
 
   @behaviour Kantele.Combat.Perform

@@ -162,7 +162,7 @@ defmodule Kantele.Combat.Skills.Performs.ShedaoQigong.Chang3 do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"busy_lines": ["me->start_busy(1 + random(5));"], "level_gates": [{"shedao-qigong", "100"}], "remote_damage": false, "resource_gates": [{"neili", "500"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

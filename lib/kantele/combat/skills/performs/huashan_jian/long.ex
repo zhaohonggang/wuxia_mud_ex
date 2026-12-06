@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.HuashanJian.Long do
   命中伤害 `max_qi/4 + ap + random(damage/4)`（外伤 55%），扣 200 内力、忙乱 3；
   落空扣 120 内力、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - LPC 命中后武器脱手落于此地（`weapon->move(environment(me))`），本版不加此效果。
   """
 

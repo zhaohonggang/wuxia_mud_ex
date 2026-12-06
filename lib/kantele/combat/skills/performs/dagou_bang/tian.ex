@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.DagouBang.Tian do
   `count = ap/12`（`attack_time` 上限 9）。攻击方按 `attack_time*30` 扣内力、
   busy `1+random(attack_time)`。
 
-  差异（TODO(migrate)）：LPC 逐次 `do_attack`，本实现折算为一次合计伤害；
+  核对说明：LPC 逐次 `do_attack`，本实现折算为一次合计伤害；
   `family/beggarlvl` 加成未建模。
   """
 

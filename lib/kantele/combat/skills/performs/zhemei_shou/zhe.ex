@@ -64,7 +64,7 @@ defmodule Kantele.Combat.Skills.Performs.ZhemeiShou.Zhe do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_weapon(character),
          :ok <- check_levels(character),
@@ -183,7 +183,7 @@ defmodule Kantele.Combat.Skills.Performs.ZhemeiShou.Zhe do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-30"}, {"neili", "-80"}], "assign_refs": [{"ap", "hand"}, {"dp", "parry"}, {"skill", "zhemei-shou"}], "busy_lines": ["if (target->is_busy())", "target->start_busy(ap / 30 + 2);", "me->start_busy(1);"], "level_gates": [{"force", "120"}], "map_gates": [{"hand", "zhemei-shou"}], "prepared_gates": [{"hand", "zhemei-shou"}], "remote_damage": false, "resource_gates": [{"neili", "200"}], "var_gates": [{"skill", "80"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

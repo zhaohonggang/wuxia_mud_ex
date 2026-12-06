@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.DragonStrike.Qin do
   `ap/3 + random(ap) > dp`：命中则夺械（目标武器脱手），攻击方扣 300 真气、忙乱 2；
   未命中则攻击方扣 200 真气、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手文案含目标兵器名、命中判定依赖目标 `parry/int`，故起手广播与结算整体
     在目标侧 `resolve_incoming/4` 完成；
   - `weapon->move(me, 1)` 的缴械折算为 `Combat.unequip(:weapon)`，不做跨进程

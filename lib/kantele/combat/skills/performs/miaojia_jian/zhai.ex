@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Zhai do
   起手文案在攻击方广播；命中判定 `random(苗家剑法) > 目标 parry/2` 在目标侧结算：
   命中则目标忙乱 `苗家剑法/18 + 2`；未命中则攻击方忙乱 2；两种情况攻击方均扣 30 真气。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - **目标忙乱门槛**（`target->is_busy()`）在攻击方不可得（`combat.enemies` 仅存
     `%{id,pid,name,room_id}` 快照），故移到目标侧 `resolve_incoming` 判定
     （同 `liuyun_zhang/die.ex`）；`.c` 中该门槛先于攻击方熟练度门槛，此处次序相反；

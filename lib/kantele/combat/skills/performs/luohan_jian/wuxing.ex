@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanJian.Wuxing do
   起手广播后攻击方扣 200 真气、忙乱 3；随即连出 5 击（来/去/若/无/形 五字决，
   `COMBAT_D->do_attack`），再补一记 `do_damage(WEAPON_ATTACK, 罗汉剑法, 80)` 收招。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 无 `can_perform` 门槛；本引擎的 `Stats.perform_known?/2` 属框架级守卫
     （全库 79% 的绝招模块均有），此处保留，故验收多 1 条信息性 EXTRA；
   - LPC 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击

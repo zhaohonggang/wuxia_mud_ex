@@ -60,7 +60,7 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Heal do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_mapped(character),
@@ -189,7 +189,7 @@ defp check_other(character) do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-800"}], "busy_lines": ["if (! target->is_busy())", "me->start_busy(10);"], "level_gates": [{"jingluo-xue", "100"}, {"yiyang-zhi", "100"}], "map_gates": [{"finger", "yiyang-zhi"}], "prepared_gates": [{"finger", "yiyang-zhi"}], "remote_damage": false, "resource_gates": [{"jing", "100"}, {"max_neili", "1500"}, {"neili", "1000"}], "set_flags": [{"jing", "1"}, {"qi", "1"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

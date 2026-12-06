@@ -5,7 +5,7 @@ defmodule Kantele.Combat.Skills.Performs.SankuShengong.Roar do
   门槛（按 .c 顺序）：房间非 no_fight → neili>=500 且 sanku-shengong>=50。
   扣 neili 150、qi 10，busy 1；全房间遍历（con 对抗失败者受 jing 伤、可能昏迷）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 全房间 AOE 遍历（`all_inventory` + con 对抗 + `die_protect` + 仇恨标志
     `want_kill`/`fight_ob`/`kill_ob`）未建模，仅保留目标文案以对齐 .c；
     真实运行由 `Kantele.Combat.Skills.SankuShengong.Roar` 承担。

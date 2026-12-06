@@ -169,7 +169,7 @@ defmodule Kantele.Combat.Skills.Performs.ShiguBifa.Shiyi do
     |> put_character(character)
   end
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-80"}], "assign_refs": [{"skill", "shigu-bifa"}], "busy_lines": ["me->start_busy(1 + random(4));"], "level_gates": [{"force", "150"}], "map_gates": [{"dagger", "shigu-bifa"}], "remote_damage": false, "resource_gates": [{"neili", "200"}], "var_gates": [{"i", "4"}, {"skill", "120"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

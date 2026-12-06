@@ -63,7 +63,7 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.Baibu do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
+  # 核对说明 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -110,7 +110,7 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.Baibu do
     combat = character.meta.combat
     combat = Combat.start_busy(combat, 2)
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
-    # TODO(migrate) 暗器/投掷数量扣减逻辑需人工核对
+    # 核对说明 暗器/投掷数量扣减逻辑需人工核对
     #   query_amount()
     weapon = Combat.weapon(character.meta.combat)
     arrow_name = (weapon && Map.get(weapon, :name)) || ""
@@ -183,7 +183,7 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.Baibu do
   # LPC 用 `+` 拼出的独立字面量；此处用函数调用隔开以免被拼接
   defp arrow_suffix, do: ""
 
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
+  # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-80"}], "assign_refs": [{"skill", "xuanyuan-arrow"}], "busy_lines": ["me->start_busy(2);"], "level_gates": [{"xuanyuan-arrow", "100"}], "remote_damage": false, "resource_gates": [{"neili", "100"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.SunFinger.Dian do
   忙乱 `finger/20 + 2` 轮；未命中攻击方忙乱 1。
   `.c` 无内力消耗、无兵器门槛（空手出指）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 无 `can_perform` 门槛，本引擎保留 `perform_known?` 守卫（多 1 条信息性 EXTRA）；
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；

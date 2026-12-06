@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.NianhuaZhi.Fuxue do
   命中令目标忙乱 `nianhua-zhi/19 + 2` 轮并扣 100 真气；
   未命中扣 30 真气、攻击方忙乱 3 轮。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `.c` 无 `can_perform` 门槛，本引擎保留 `perform_known?` 守卫（多 1 条信息性 EXTRA）；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` / 目标战斗经验取引用快照（`%{id,pid,name,room_id}`）的 meta，

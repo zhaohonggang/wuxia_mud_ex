@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Xun do
   目标 `place` 为「西域」或「很远的地方」时传送回 `/d/foshan/street3`；
   最后输出 `%s(%s)现在在%s(%s).\\n`。不消耗资源、不忙乱。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Xun`（`skills/force_xun.ex`）的
     `Performs.Simple` spec，本文件为并存的对齐副本（仅供文案对齐）；
   - 本引擎无 `find_player` / `find_living` / `find_object` 式的跨进程对象反查，

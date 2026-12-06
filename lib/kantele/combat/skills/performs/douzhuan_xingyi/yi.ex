@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.DouzhuanXingyi.Yi do
   - 否则攻击方无其它敌人：招式落空，未酿成大祸；
   - 否则：目标招式转向攻击方另一敌人（连击 `2 + random(3)` 次）。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - `der = me->query_enemy() - {target}` 在攻击方进程选取，随事件下发；
     目标侧结算分支文案，并以目标自身的 `combat/incoming` 快照连攻 `der`
     （`der->start_busy(1)` 需 der 进程状态，未建模）；

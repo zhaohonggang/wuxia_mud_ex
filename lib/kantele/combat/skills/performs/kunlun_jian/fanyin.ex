@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.KunlunJian.Fanyin do
         （WEAPON_ATTACK），扣 200 内力、忙乱 2+random(2)；
   未命中：扣 50 内力、忙乱 3。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 起手式被 weapon->name() 拆成两段字面量（前段含「五指对准」相邻字面量合并），
     E 侧用 <> weapon_name <> 保持拆分；
   - `living(target)` 门槛在攻击方无 meta 可查时恒判存活，由目标侧

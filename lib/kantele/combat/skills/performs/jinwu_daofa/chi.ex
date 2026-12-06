@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.JinwuDaofa.Chi do
   命中 `damage = ap/2 + random(ap/2)`、qi 伤 + 40% 外伤，播报
   `final()`「被这一刀劈个正中…鲜血四处飞溅」；未命中播报「镇定逾恒…化解」。
 
-  差异（TODO(migrate)）：
+  核对说明：
   - 命中判定与伤害需目标 `parry`、雪山剑法克星判定需目标武器/激发，
     故全部在目标侧结算；攻击方消耗/忙乱（无条件）在起手侧处理；
   - `.c` 起手式把武器名插在中文串中间，按约定写成 `"A" <> weapon_name <> "B"`；

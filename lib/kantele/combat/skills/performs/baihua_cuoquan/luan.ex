@@ -1,8 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
   @moduledoc """
-  perform「百花错乱」（source baihua-cuoquan/luan.c，inherit F_SSERVER）
+  百花错拳「百花错乱」（对照 `kungfu/skill/baihua-cuoquan/luan.c`）
 
-  文案与逻辑按原始 LPC 源码逐条字面对齐（见文末参考注释）。
+  按 LPC 门序校验可施展 → 战斗中目标 → 百花错拳/激发/准备 → 目标忙乱/存活，
+  随后广播开场文案并扣 50 内力。命中判定为
+  `ap/2 + random(ap*4/3) > parry`，命中扣 150 内力造成 `ap/8+random(ap/8)`
+  气血伤害（percent=0，无创伤）、攻击方忙乱 1，并有二次判定使目标忙乱
+  `ap/30+2`；落空扣 80 内力、攻击方忙乱 3。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -32,24 +36,25 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "baihua-cuoquan")
     ap = Stats.skill(stats, "unarmed")
-    damage = (div(ap, 8) + Engine.rand(rng, div(ap, 8)))
 
     with :ok <- check_perform_known(character),
+         {:ok, target} <- target(combat),
          :ok <- check_gates(character),
-         {:ok, target} <- target(combat) do
+         :ok <- check_target(target) do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
-          damage: damage,
           rng: rng
         }
       })
 
-      apply_effect(conn, character)
+      apply_effect(conn, character, target)
     else
       {:error, message} ->
         conn
@@ -66,7 +71,6 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
     end
   end
 
-  # TODO(migrate) 门槛由提取器机械生成，文案/查法需按原始源码核对
   defp check_gates(character) do
     with :ok <- check_levels(character),
          :ok <- check_resources(character),
@@ -82,7 +86,8 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
       Stats.skill(stats, "baihua-cuoquan") < 120 ->
         {:error, "你的百花错拳等级不够，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -102,7 +107,8 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
       Stats.mapped(stats, "unarmed") != "baihua-cuoquan" ->
         {:error, "你没有激发百花错拳，难以施展#{@move_name}。\n"}
 
-      Stats.prepared_perform(stats, "unarmed") == nil or String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "baihua-cuoquan" ->
+      Stats.prepared_perform(stats, "unarmed") == nil or
+          String.split(Stats.prepared_perform(stats, "unarmed"), "/") |> hd() != "baihua-cuoquan" ->
         {:error, "你现在没有准备使用百花错拳，无法使用#{@move_name}。\n"}
 
       true ->
@@ -110,14 +116,37 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
     end
   end
 
-  defp apply_effect(conn, character) do
+  defp check_target(target) do
+    cond do
+      target.meta.combat.busy > 0 ->
+        {:error, "#{target.name}目前正自顾不暇，放胆攻击吧。\n"}
+
+      dead?(target) ->
+        {:error, "对方都已经这样了，用不着这么费力吧？\n"}
+
+      true ->
+        :ok
+    end
+  end
+
+  defp dead?(%{meta: %{combat: %{dead: dead}}}), do: dead == true
+  defp dead?(_), do: false
+
+  defp apply_effect(conn, character, target) do
     # 无条件攻击方效果（C：me->add("neili", -50)，紧接广播、命中判定之前）
     # 命中分支的 -150 / busy 1 与失手分支的 -80 / busy 3 均为条件消耗，
     # 由 do_resolve_incoming 通过 Performs.feedback 作用于攻击方。
     vitals = character.meta.vitals
     vitals = %{vitals | neili: vitals.neili - 50}
     character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
-    conn = Broadcast.publish(conn, "$N顿步沉身，双掌朝$n交错打出，掌锋拳影重重叠叠，正是一招「百花错乱」。", n1: character.name)
+
+    conn =
+      Broadcast.publish(
+        conn,
+        "$N顿步沉身，双掌朝$n交错打出，掌锋拳影重重叠叠，正是一招「百花错乱」。\n",
+        n1: character.name,
+        n2: target.name
+      )
 
     conn
     |> put_character(character)
@@ -137,13 +166,10 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
 
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
-    cond do
-      character.meta.combat.dead ->
-        Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
-      character.meta.combat.busy > 0 ->
-        Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。", n1: attacker.name, n2: character.name)
-      true ->
-        do_resolve_incoming(conn, character, attacker, data)
+    if dead?(character) or character.meta.combat.busy > 0 do
+      conn
+    else
+      do_resolve_incoming(conn, character, attacker, data)
     end
   end
 
@@ -183,8 +209,8 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
 
     msg =
       if hit,
-        do: "$n只觉$N拳影重重，顿时眼花缭乱，连中数拳，被攻了个措手不及。",
-        else: "$n只见$N拳势汹涌，不敢轻视，急忙凝神聚气，奋力化解开来。"
+        do: "$n只觉$N拳影重重，顿时眼花缭乱，连中数拳，被攻了个措手不及。\n",
+        else: "$n只见$N拳势汹涌，不敢轻视，急忙凝神聚气，奋力化解开来。\n"
 
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
 
@@ -192,9 +218,6 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaCuoquan.Luan do
     |> Broadcast.publish(result)
     |> put_character(character)
   end
-
-  # TODO(migrate) 原始抽取事实（供核对；完成后删除）：
-  #   %{"add_costs": [{"neili", "-150"}, {"neili", "-50"}, {"neili", "-80"}], "assign_refs": [{"ap", "unarmed"}, {"dp", "parry"}, {"skill", "baihua-cuoquan"}], "busy_lines": ["if (target->is_busy())", "me->start_busy(1);", "if (ap / 2 + random(ap) > dp && ! target->is_busy())", "target->start_busy(ap / 30 + 2);", "me->start_busy(3);"], "map_gates": [{"unarmed", "baihua-cuoquan"}], "prepared_gates": [{"unarmed", "baihua-cuoquan"}], "remote_damage": true, "resource_gates": [{"neili", "200"}], "var_gates": [{"skill", "120"}]}
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
