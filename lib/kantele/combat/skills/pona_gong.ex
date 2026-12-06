@@ -114,6 +114,19 @@ defmodule Kantele.Combat.Skills.PonaGong do
   @impl true
   def practice_cost(), do: %{qi: 30, neili: 10}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 30 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 20 ->
+        {:error, "你的内力不够练破衲功。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 pona-gong.c）
   @impl true
   def valid_learn(_stats, character) do

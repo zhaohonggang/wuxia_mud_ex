@@ -39,6 +39,19 @@ defmodule Kantele.Combat.Skills.PidiShenzhen do
   def practice_cost(), do: %{qi: 70, neili: 50}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的气不够，没有办法练习辟地神针。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够，没有办法练习辟地神针。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 
   @impl true

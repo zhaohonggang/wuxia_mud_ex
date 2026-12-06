@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.PuduZhang do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N使一招「黄牛转角」，手中$w自下而上，沉猛无比地向$n的小腹挑去。",
@@ -113,6 +115,22 @@ defmodule Kantele.Combat.Skills.PuduZhang do
 
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 68}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练普渡杖法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练普渡杖法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 pudu-zhang.c）
   @impl true

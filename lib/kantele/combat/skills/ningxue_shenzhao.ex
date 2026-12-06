@@ -160,6 +160,19 @@ defmodule Kantele.Combat.Skills.NingxueShenzhao do
   @impl true
   def practice_cost(), do: %{qi: 100, neili: 300}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 120 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 350 ->
+        {:error, "你的内力不够练凝血神爪。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 ningxue-shenzhao.c）
   @impl true
   def valid_learn(stats, character) do

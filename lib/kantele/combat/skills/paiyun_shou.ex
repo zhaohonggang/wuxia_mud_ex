@@ -128,6 +128,19 @@ defmodule Kantele.Combat.Skills.PaiyunShou do
   @impl true
   def practice_cost(), do: %{qi: 37, neili: 25}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练排云手。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 paiyun-shou.c）
   @impl true
   def valid_learn(stats, character) do

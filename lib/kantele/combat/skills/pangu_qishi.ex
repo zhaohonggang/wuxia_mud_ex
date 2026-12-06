@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.PanguQishi do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N左手单臂抡起$w，一招「开山」，夹杂着阵阵风声向$n$l砸去",
@@ -102,6 +104,22 @@ defmodule Kantele.Combat.Skills.PanguQishi do
 
   @impl true
   def practice_cost(), do: %{qi: 90, neili: 90}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "hammer" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力不够，练不了盘古七势。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够，练不了盘古七势。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 pangu-qishi.c）
   @impl true

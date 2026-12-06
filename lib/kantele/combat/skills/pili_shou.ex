@@ -138,6 +138,19 @@ defmodule Kantele.Combat.Skills.PiliShou do
   @impl true
   def practice_cost(), do: %{qi: 6, neili: 64}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练混元霹雳手。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 pili-shou.c）
   @impl true
   def valid_learn(stats, character) do

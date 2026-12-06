@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.PoxuDaxuefa do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N身形一展，施出一招「横峰断云势」，$w疾风般刺向$n的$l",
@@ -80,6 +82,22 @@ defmodule Kantele.Combat.Skills.PoxuDaxuefa do
 
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 62}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) not in [nil, "dagger"] ->
+        {:error, "你所持的武器无法练习破虚打穴法。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练破虚打穴法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练破虚打穴法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 poxu-daxuefa.c）
   @impl true

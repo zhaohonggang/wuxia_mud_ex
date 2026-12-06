@@ -45,6 +45,19 @@ defmodule Kantele.Combat.Skills.PomieJinzhen do
   def practice_cost(), do: %{qi: 45, neili: 45}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练破灭金针。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 
   @impl true

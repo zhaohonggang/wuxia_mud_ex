@@ -116,6 +116,22 @@ defmodule Kantele.Combat.Skills.PanlongZhao do
   def practice_cost(), do: %{qi: 60, neili: 69}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "越空盘龙爪必须空手练习！\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练越空盘龙爪。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

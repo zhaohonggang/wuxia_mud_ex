@@ -108,6 +108,22 @@ defmodule Kantele.Combat.Skills.PoshuiZhang do
   @impl true
   def practice_cost(), do: %{qi: 75, neili: 78}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练八十一路泼水杖。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练八十一路泼水杖。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 poshui-zhang.c）
   @impl true
   def valid_learn(stats, character) do

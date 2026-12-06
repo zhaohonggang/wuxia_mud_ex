@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.PixieSword do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N使一招「群邪辟易」，手中$w圈起，倏地刺出，银星点点，剑尖直向$n的$l刺去",
@@ -91,6 +93,22 @@ defmodule Kantele.Combat.Skills.PixieSword do
 
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 2}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你必须先找一把剑才能练剑法。\n"}
+
+      character.meta.vitals.qi < 30 ->
+        {:error, "你的体力太低了，没有办法练习辟邪剑法！\n"}
+
+      character.meta.vitals.neili < 5 ->
+        {:error, "你的内力不够，没有办法练习辟邪剑法！\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 pixie-sword.c）
   @impl true
