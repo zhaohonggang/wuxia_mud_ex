@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.JiechenDao do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N内息转动，运劲于单刀，全身骨节一阵暴响，起手一式「示诞生」向$n劈出，将$n全身笼罩在赤热的刀风下",
@@ -165,4 +167,20 @@ defmodule Kantele.Combat.Skills.JiechenDao do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你先找把刀再说吧！\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够，练不了戒尘刀。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的体力不够，练不了戒尘刀。\n"}
+
+      true -> :ok
+    end
+  end
 end

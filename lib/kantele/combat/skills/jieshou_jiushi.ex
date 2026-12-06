@@ -179,4 +179,20 @@ defmodule Kantele.Combat.Skills.JieshouJiushi do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练截手九式必须空手。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了，无法练截手九式。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，无法练截手九式。\n"}
+
+      true -> :ok
+    end
+  end
 end

@@ -45,4 +45,17 @@ defmodule Kantele.Combat.Skills.JinbiaoJue do
   def perform_list() do
     %{"huan" => Kantele.Combat.Skills.Performs.JinbiaoJue.Huan}
   end
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的气不够，没有办法练习金镖诀。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够，没有办法练习金镖诀。\n"}
+
+      true -> :ok
+    end
+  end
 end

@@ -89,4 +89,17 @@ defmodule Kantele.Combat.Skills.JianlongZaitian do
   # LPC `me->query("character")`：天性/人格（PlayerMeta.character；未设 → nil，等价 LPC 0）
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 120 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练降龙十八掌。\n"}
+
+      true -> :ok
+    end
+  end
 end

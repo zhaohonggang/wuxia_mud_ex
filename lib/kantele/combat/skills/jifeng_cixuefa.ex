@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.JifengCixuefa do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N身形一展，施出一招「蝎尾针」，手中$w疾风般刺向$n的$l",
@@ -130,4 +132,20 @@ defmodule Kantele.Combat.Skills.JifengCixuefa do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "dagger" ->
+        {:error, "你所持的武器无法练习疾风刺穴法。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练疾风刺穴法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练疾风刺穴法。\n"}
+
+      true -> :ok
+    end
+  end
 end
