@@ -108,6 +108,22 @@ defmodule Kantele.Combat.Skills.ZijinbaguaDao do
   def practice_cost(), do: %{qi: 85, neili: 100}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 90 ->
+        {:error, "你的体力不够，练不了紫金八卦刀。\n"}
+
+      character.meta.vitals.neili < 150 ->
+        {:error, "你的内力不够，练不了紫金八卦刀。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

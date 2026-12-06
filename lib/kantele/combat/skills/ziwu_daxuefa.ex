@@ -116,6 +116,22 @@ defmodule Kantele.Combat.Skills.ZiwuDaxuefa do
   def practice_cost(), do: %{qi: 65, neili: 62}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "dagger" ->
+        {:error, "你所持的武器无法练习子午打穴法。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练子午打穴法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练子午打穴法。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

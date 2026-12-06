@@ -88,6 +88,22 @@ defmodule Kantele.Combat.Skills.ZuiquanSanda do
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 20}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "你必须空手练习！\n"}
+
+      character.meta.vitals.qi < 35 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 30 ->
+        {:error, "你的内力不够了。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 zuiquan-sanda.c）
   @impl true
   def valid_learn(stats, character) do

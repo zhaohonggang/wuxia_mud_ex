@@ -23,6 +23,16 @@ defmodule Kantele.Combat.Skills.ZuixianBu do
   def practice_cost(), do: %{qi: 80, neili: 0}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太差了，不能练醉仙望月步。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

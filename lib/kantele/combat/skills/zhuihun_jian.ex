@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.ZhuihunJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N一招「无常抖索」，$w似幻作无数道银索，四面八方的罩向$n",
@@ -157,6 +159,22 @@ defmodule Kantele.Combat.Skills.ZhuihunJian do
 
   @impl true
   def practice_cost(), do: %{qi: 0, neili: 82}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力目前没有办法练习追魂夺命剑。\n"}
+
+      character.meta.vitals.neili < 90 ->
+        {:error, "你的内力不够，无法练习追魂夺命剑。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 zhuihun-jian.c）
   @impl true

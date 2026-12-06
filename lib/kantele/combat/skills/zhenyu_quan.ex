@@ -116,6 +116,19 @@ defmodule Kantele.Combat.Skills.ZhenyuQuan do
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 25}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练镇狱拳法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 zhenyu-quan.c）
   @impl true
   def valid_learn(stats, character) do

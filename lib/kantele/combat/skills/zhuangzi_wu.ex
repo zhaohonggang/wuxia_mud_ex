@@ -63,6 +63,22 @@ defmodule Kantele.Combat.Skills.ZhuangziWu do
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 60}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Stats.skill(character.meta.stats, id()) < 180 and family_name_of(character) != "红花会" ->
+        {:error, "你对庄子舞了解不够，还不足以自行锻炼。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太差了，难以练习庄子舞。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够了，无法练习庄子舞。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 zhuangzi-wu.c）
   # LPC: lvl = query_skill(); if (lvl > 300) lvl = 300; if (family=="红花会") lvl -= 60;
   @impl true
