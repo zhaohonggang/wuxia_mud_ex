@@ -72,6 +72,22 @@ defmodule Kantele.Combat.Skills.TianlongZhi do
   def practice_cost(), do: %{qi: 55, neili: 51}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      Stats.skill(character.meta.stats, "canhe-zhi") > 0 ->
+        {:error, "你已将这种指法融入参合指，不必再分开练习了。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了，无法练大天龙指。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，无法练大天龙指。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

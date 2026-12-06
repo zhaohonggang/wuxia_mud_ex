@@ -149,6 +149,19 @@ defmodule Kantele.Combat.Skills.TianchangZhang do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 62}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练天长掌法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 tianchang-zhang.c）
   @impl true
   def valid_learn(stats, character) do

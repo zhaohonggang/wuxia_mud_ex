@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.TiexueDao do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N一招「黑龙现身」，$w有如黑龙在$n的周身旋游，勿快勿慢，变化若神",
@@ -113,6 +115,22 @@ defmodule Kantele.Combat.Skills.TiexueDao do
 
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 58}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练铁血刀法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练铁血刀法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 tiexue-dao.c）
   @impl true

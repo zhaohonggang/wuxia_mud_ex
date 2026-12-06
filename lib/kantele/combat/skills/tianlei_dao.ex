@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.TianleiDao do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N手持$w一刀劈下，迅即无比，势不可当",
@@ -105,6 +107,22 @@ defmodule Kantele.Combat.Skills.TianleiDao do
 
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 68}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够，练不了天雷绝刀。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，练不了天雷绝刀。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 tianlei-dao.c）
   @impl true

@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.TianshanZhang do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N使出一招「冰河开冻」，手中$w大开大阖扫向$n的$l",
@@ -125,6 +127,22 @@ defmodule Kantele.Combat.Skills.TianshanZhang do
 
   @impl true
   def practice_cost(), do: %{qi: 42, neili: 26}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "staff" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练天山杖法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的体力不够练天山杖法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 tianshan-zhang.c）
   @impl true

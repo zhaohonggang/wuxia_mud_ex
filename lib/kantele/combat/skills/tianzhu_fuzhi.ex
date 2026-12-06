@@ -78,6 +78,22 @@ defmodule Kantele.Combat.Skills.TianzhuFuzhi do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 51}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Stats.skill(character.meta.stats, "canhe-zhi") > 0 ->
+        {:error, "你已将这种指法融入参合指，不必再分开练习了。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了，无法练天竺拂指。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，无法练天竺拂指。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 tianzhu-fuzhi.c）
   @impl true
   def valid_learn(stats, character) do

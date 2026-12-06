@@ -132,6 +132,19 @@ defmodule Kantele.Combat.Skills.TanzhiShentong do
   @impl true
   def practice_cost(), do: %{qi: 68, neili: 67}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练弹指神通。\n"}
+
+      true -> :ok
+    end
+  end
+
   # 源 `string *xue_name`：18 个穴位名（命中文案随机取一）
   @xue_names ~w(劳宫穴 膻中穴 曲池穴 关元穴 曲骨穴 中极穴 承浆穴 天突穴 百会穴
                 幽门穴 章门穴 大横穴 紫宫穴 冷渊穴 天井穴 极泉穴 清灵穴 至阳穴)

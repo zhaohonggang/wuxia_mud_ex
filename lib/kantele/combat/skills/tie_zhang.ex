@@ -148,6 +148,24 @@ defmodule Kantele.Combat.Skills.TieZhang do
   @impl true
   def practice_cost(), do: %{qi: 120, neili: 0}
 
+  @impl true
+  def practice_check(character) do
+    neili_cost = div(Stats.skill(character.meta.stats, "tie-zhang"), 5) + 80
+
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练铁掌掌法必须空手。\n"}
+
+      character.meta.vitals.qi < 150 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < neili_cost ->
+        {:error, "你的内力不够练铁掌掌法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 tie-zhang.c）
   @impl true
   def valid_learn(stats, character) do
