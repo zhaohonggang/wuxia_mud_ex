@@ -94,6 +94,19 @@ defmodule Kantele.Combat.Skills.LiuheZhang do
   @impl true
   def practice_cost(), do: %{qi: 48, neili: 42}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你现在手足酸软，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练六合掌法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 liuhe-zhang.c）
   @impl true
   def valid_learn(stats, character) do

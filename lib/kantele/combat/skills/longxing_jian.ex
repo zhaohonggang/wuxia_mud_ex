@@ -14,6 +14,7 @@ defmodule Kantele.Combat.Skills.LongxingJian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skill
 
   @impl true
   def id(), do: "longxing-jian"
@@ -58,6 +59,19 @@ defmodule Kantele.Combat.Skills.LongxingJian do
   @doc "练招消耗：LPC practice_skill 扣 qi 30 / neili 40（LPC 原文不查武器）"
   @impl true
   def practice_cost(), do: %{qi: 30, neili: 40}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练龙形剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

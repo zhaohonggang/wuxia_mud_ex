@@ -259,6 +259,19 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
   @impl true
   def practice_cost(), do: %{qi: 88, neili: 0}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练六脉神剑。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 liumai-shenjian.c）
   @impl true
   def valid_learn(stats, character) do

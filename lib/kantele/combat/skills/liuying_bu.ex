@@ -10,6 +10,7 @@ defmodule Kantele.Combat.Skills.LiuyingBu do
   """
 
   use Kantele.Combat.Skill
+  alias Kantele.Combat.Skill
 
   @actions []
 
@@ -21,6 +22,16 @@ defmodule Kantele.Combat.Skills.LiuyingBu do
 
   @impl true
   def practice_cost(), do: %{qi: 35, neili: 0}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 45 ->
+        {:error, "你的体力太差了，不能练流影步法。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
