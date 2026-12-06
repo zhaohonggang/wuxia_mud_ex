@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.HonglianDao do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N手中$w斜指，一招「怒火燎原」，反身一顿，一刀向$n的$l撩去",
@@ -163,4 +165,20 @@ defmodule Kantele.Combat.Skills.HonglianDao do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练红莲刀法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练红莲刀法。\n"}
+
+      true -> :ok
+    end
+  end
 end

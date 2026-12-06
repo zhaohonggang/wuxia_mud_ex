@@ -119,4 +119,17 @@ defmodule Kantele.Combat.Skills.HuashanQuan do
       "song" => Kantele.Combat.Skills.Performs.HuashanQuan.Song
     }
   end
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练华山拳法。\n"}
+
+      true -> :ok
+    end
+  end
 end

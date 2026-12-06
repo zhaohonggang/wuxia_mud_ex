@@ -184,4 +184,17 @@ defmodule Kantele.Combat.Skills.HuaguMianzhang do
       "hua" => Kantele.Combat.Skills.Performs.HuaguMianzhang.Hua
     }
   end
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练化骨绵掌。\n"}
+
+      true -> :ok
+    end
+  end
 end

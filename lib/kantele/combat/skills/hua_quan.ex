@@ -201,4 +201,17 @@ defmodule Kantele.Combat.Skills.HuaQuan do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你现在手足酸软，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练习西岳华拳。\n"}
+
+      true -> :ok
+    end
+  end
 end

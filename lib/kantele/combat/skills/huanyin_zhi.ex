@@ -152,4 +152,17 @@ defmodule Kantele.Combat.Skills.HuanyinZhi do
       "huanyin" => Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin
     }
   end
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 75 ->
+        {:error, "你的内力不够练幻阴指法。\n"}
+
+      true -> :ok
+    end
+  end
 end

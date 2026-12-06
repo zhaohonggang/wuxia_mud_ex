@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.HongjianYulu do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N双掌施出一招「鸿渐于陆」，隐隐带着风声拍向$n的$l",
@@ -89,4 +91,17 @@ defmodule Kantele.Combat.Skills.HongjianYulu do
   # 与 LPC 未设定时 `query()` 返回 0 等价（`nil == "X"` 假、`nil != "X"` 真）。
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 120 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练降龙十八掌。\n"}
+
+      true -> :ok
+    end
+  end
 end
