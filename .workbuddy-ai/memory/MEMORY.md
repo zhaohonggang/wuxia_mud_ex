@@ -8,8 +8,8 @@
 ## 环境
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
-## 当前状态（B3 批次 1–50 已提交推送，HEAD == origin/kalevala；批 51 待提交）
-- 最近提交：批 49 `a8c65948`、批 50 `8354a0b9`。审计基线：missing_skills/performs、doc_*_todo、npc_data_gaps、gate_order_gaps、all_*_modules_todo 全 0；dead_perform_grants 2（预期：tiexian-quan/jia、tie-zhang/ying）。
+## 当前状态（B3 批次 1–51 已提交推送，HEAD == origin/kalevala）
+- 最近提交：批 50 `8354a0b9`、批 51 `2202bb6f`。审计基线：missing_skills/performs、doc_*_todo、npc_data_gaps、gate_order_gaps、all_*_modules_todo 全 0；dead_perform_grants 2（预期：tiexian-quan/jia、tie-zhang/ying）。
 - 已全量实装：`practice_check/1` 514（余 218 跳过）、「极意」25、`query_effect_dodge/1` 8/8、`query_neili_improve/2` 72/72；`hit_ob/5` 首批 8。清单见日志与 git log。
 - 回归登记 `docs/待全量回归清单.zh-CN.md` #177–#185。`tmp/perf_out/` 574 个骨架与 lib 重复，待定去留。
 - 挂起（等授权/架构）：#1641 疗伤目标选择；#1642 taiji-quan/tu 多目标10层；#1647 多段 do_attack 桥接；UG-12/#168 全量回归待授权。
