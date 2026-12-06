@@ -26,9 +26,14 @@ defmodule Kantele.Combat.Skills.QiuyueLai do
 
   # LPC 另有「手持琴(handing)」「jing>=80」两道门；与 guangling_san / bihai_chaosheng
   # 同源 tanqin 技能保持一致，本仓 practice_check 仅建模 qi 门。
+  # LPC 另有一道门：`me->query_temp("handing")` 必须是 `valid_as_qin()` 的琴，
+  # practice_check/1 仅持 character 快照、拿不到手持物件对象，故只建模 jing/qi。
   @impl true
   def practice_check(character) do
     cond do
+      character.meta.vitals.jing < 80 ->
+        {:error, "你的精神不够好，没法练习了。\n"}
+
       character.meta.vitals.qi < 30 ->
         {:error, "你现在口干舌燥，实在是太累了。\n"}
 

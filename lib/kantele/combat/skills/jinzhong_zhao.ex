@@ -50,12 +50,20 @@ defmodule Kantele.Combat.Skills.JinzhongZhao do
 
   @doc "只能学(learn)不能练（LPC practice_skill 未建模）"
   @impl true
-  def practice_cost(), do: nil
+  # LPC `practice_skill`：receive_damage("jing", 100) / add("neili", -100)（不扣 qi）
+  @impl true
+  def practice_cost(), do: %{qi: 0, neili: 100}
 
   @impl true
   def practice_check(character) do
     cond do
+      Stats.skill(character.meta.stats, id()) < 100 ->
+        {:error, "你对这门护体神功的了解甚浅，还不足以自行锻炼。\n"}
+
       character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.jing < 100 ->
         {:error, "你的体力太低了。\n"}
 
       character.meta.vitals.neili < 120 ->

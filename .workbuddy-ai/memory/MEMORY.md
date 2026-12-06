@@ -34,6 +34,8 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 ## 易错项（勿“修正”）
 - Loader gate_order 有白名单（lib/kantele/world/loader.ex:~2238），新增值须加入，否则回落 permit_first。
 - 阴面门派 apprentice 需 no_min_shen=true。
+- 乐器/技艺类技能（琴箫筝、厨艺）LPC `practice_skill` 有 `query("jing")` 绝对阈值门，`character.meta.vitals.jing` 可用 → 必须在 `practice_check/1` 建模；只有 `query_temp("handing")`+`valid_as_qin/xiao/zheng` 这类物件门因拿不到对象才省略（留注释）。批次 46 已回补 12 个模块。
+- `practice_cost() == nil` 会让 `learn_command` 直接返回「只能用学(learn)」，等价于禁练。凡 LPC `practice_skill` 有真实消耗的模块不得留 nil（已修 jingang_buhuaiti、jinzhong_zhao）。
 - LPC && 拒绝 = OR 准入，映射 UCL any_min_skills，非 min_skills。
 - UCL 字符串换行字面量 \n；Loader 不反转义；新文案用 {nl}。
 - UCL key 不允许数字，如 min_skill_levels_2 → 用 _secondary 后缀。

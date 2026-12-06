@@ -23,10 +23,14 @@ defmodule Kantele.Combat.Skills.ChuancaiJiyi do
   def practice_cost(), do: %{qi: 40, neili: 0}
 
   @impl true
+  @impl true
   def practice_check(character) do
     cond do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力不够了，无法锻炼手艺。\n"}
+
+      character.meta.vitals.jing < 50 ->
+        {:error, "你的精神不济，无法锻炼手艺。\n"}
 
       true -> :ok
     end

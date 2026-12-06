@@ -26,9 +26,15 @@ defmodule Kantele.Combat.Skills.XiaoaoJianghu do
 
   # LPC 另有「手持箫/琴(handing)」「jing>=80」两道门；与 guangling_san 等乐器类技能保持一致，
   # 本仓 practice_check 仅建模 qi 门。
+  # LPC 另有一道门：`me->query_temp("handing")` 必须是 `valid_as_qin()` 或
+  # `valid_as_xiao()` 的乐器，practice_check/1 仅持 character 快照、
+  # 拿不到手持物件对象，故只建模 jing/qi。
   @impl true
   def practice_check(character) do
     cond do
+      character.meta.vitals.jing < 100 ->
+        {:error, "你的精神不够好，没法练习了。\n"}
+
       character.meta.vitals.qi < 50 ->
         {:error, "你现在实在是太累了，练不动了。\n"}
 
