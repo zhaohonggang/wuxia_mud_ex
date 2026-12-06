@@ -24,7 +24,7 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 - character 目录 11–13 项失败（Equipment/Carry BadBooleanError、Vote/KaoFire 偶发）；HEAD 基线同跑复现，非本批引入。
 
 ## 易错项（勿“修正”）
-- Loader gate_order 有白名单（lib/kantele/world/loader.ex:~2238），新增值须加入，否则回落 permit_first。
+- Loader gate_order 有白名单（loader.ex:~2238），新增值须加入，否则回落 permit_first。
 - 阴面门派 apprentice 要 no_min_shen=true。
 - 乐器/技艺 LPC `query("jing")` 绝对阈值门必须建模；`query_temp("handing")`+`valid_as_*` 物件门可省略（留注释）。`practice_cost()==nil` → learn_command 禁练。
 - 「极意」末式独立于 `@actions`（表长 = LPC entries − 1）；剥离 RED/NOR 色码；LPC 未给字段不得补全；`@impl true` 加 query_action/3 而非 ultimate/0。
