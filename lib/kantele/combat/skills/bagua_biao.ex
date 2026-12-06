@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.BaguaBiao do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @impl true
   def id(), do: "bagua-biao"
 
@@ -37,6 +39,19 @@ defmodule Kantele.Combat.Skills.BaguaBiao do
   @doc "练招消耗：LPC practice_skill 扣 qi 70 / neili 50"
   @impl true
   def practice_cost(), do: %{qi: 70, neili: 50}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的气不够，没有办法练习八卦镖诀。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够，没有办法练习八卦镖诀。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

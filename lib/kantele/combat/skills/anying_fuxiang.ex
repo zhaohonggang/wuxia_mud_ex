@@ -11,6 +11,8 @@ defmodule Kantele.Combat.Skills.AnyingFuxiang do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Combat.Skill
+
   @actions []
 
   @impl true
@@ -21,6 +23,16 @@ defmodule Kantele.Combat.Skills.AnyingFuxiang do
 
   @impl true
   def practice_cost(), do: %{qi: 10, neili: 0}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太差了，不能练暗影浮香。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

@@ -105,6 +105,22 @@ defmodule Kantele.Combat.Skills.BaishengQuan do
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 34}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练百胜神拳必须空手。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你现在手足酸软，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够了。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 baisheng-quan.c）
   @impl true
   def valid_learn(stats, character) do
