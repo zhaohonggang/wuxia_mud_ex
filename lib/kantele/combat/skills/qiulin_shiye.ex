@@ -28,6 +28,16 @@ defmodule Kantele.Combat.Skills.QiulinShiye do
   def practice_cost(), do: %{qi: 30, neili: 0}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 40 ->
+        {:error, "你的体力太差了，不能练秋林拾叶。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 
   @impl true

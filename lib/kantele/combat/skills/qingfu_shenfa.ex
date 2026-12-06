@@ -59,6 +59,19 @@ defmodule Kantele.Combat.Skills.QingfuShenfa do
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 55}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了，不能练青蝠身法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练青蝠身法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 qingfu-shenfa.c）
   @impl true
   def valid_learn(stats, _character) do

@@ -23,6 +23,19 @@ defmodule Kantele.Combat.Skills.QixingBu do
   def practice_cost(), do: %{qi: 35, neili: 0}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 40 ->
+        {:error, "你的体力太差了，不能练倒转七星步。\n"}
+
+      character.meta.vitals.neili < 30 ->
+        {:error, "你的内力太差了，不能练倒转七星步。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

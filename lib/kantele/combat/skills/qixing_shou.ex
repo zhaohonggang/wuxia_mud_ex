@@ -116,6 +116,19 @@ defmodule Kantele.Combat.Skills.QixingShou do
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 53}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了，无法练七星分天手。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的体力太低了，无法练七星分天手。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 qixing-shou.c）
   @impl true
   def valid_learn(stats, character) do

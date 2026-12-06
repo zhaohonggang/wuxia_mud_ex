@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.QixingGun do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N贴地斜飞，一招「雁行斜击」，尚未落地，$w已指向$n的后心",
@@ -125,6 +127,22 @@ defmodule Kantele.Combat.Skills.QixingGun do
 
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 70}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练七星罗刹棍。\n"}
+
+      character.meta.vitals.neili < 90 ->
+        {:error, "你的内力不够练七星罗刹棍。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 qixing-gun.c）
   @impl true

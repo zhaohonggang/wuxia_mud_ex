@@ -16,6 +16,7 @@ defmodule Kantele.Combat.Skills.QixingJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
 
   @actions [
     %{
@@ -127,6 +128,22 @@ defmodule Kantele.Combat.Skills.QixingJian do
   @doc "练招消耗：LPC practice_skill 扣 qi 35 / neili 33（须持剑，由 practice 流程把关）"
   @impl true
   def practice_cost(), do: %{qi: 35, neili: 33}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 40 ->
+        {:error, "你的体力不够练七星剑法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练七星剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

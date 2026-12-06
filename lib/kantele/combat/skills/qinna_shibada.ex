@@ -116,6 +116,19 @@ defmodule Kantele.Combat.Skills.QinnaShibada do
   @impl true
   def practice_cost(), do: %{qi: 0, neili: 35}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力太低了。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练「擒拿十八打」。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 qinna-shibada.c）
   @impl true
   def valid_learn(stats, character) do

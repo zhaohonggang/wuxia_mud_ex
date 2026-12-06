@@ -105,6 +105,19 @@ defmodule Kantele.Combat.Skills.QufannaoZhi do
   @impl true
   def practice_cost(), do: %{qi: 0, neili: 20}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练去烦恼指。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够练去烦恼指。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 qufannao-zhi.c）
   # 源内 `aa`/`bb` 是局部派生量：aa = 混元一气等级、bb = 本技能等级。
   @impl true
