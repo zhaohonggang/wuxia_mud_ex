@@ -183,6 +183,23 @@ defmodule Kantele.Combat.Skills.QuanzhenJian do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 53}
 
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"sword\"，qi>=60，neili>=60"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练全真剑法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练全真剑法。\n"}
+
+      true -> :ok
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)

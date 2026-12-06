@@ -106,6 +106,23 @@ defmodule Kantele.Combat.Skills.RanmuDaofa do
   @impl true
   def practice_cost(), do: nil
 
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"blade\"，qi>=80，neili>=90"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练燃木刀法。\n"}
+
+      character.meta.vitals.neili < 90 ->
+        {:error, "你的内力不够练燃木刀法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 ranmu-daofa.c）
   @impl true
   def valid_learn(stats, character) do

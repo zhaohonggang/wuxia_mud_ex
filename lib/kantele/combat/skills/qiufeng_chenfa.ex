@@ -127,11 +127,6 @@ defmodule Kantele.Combat.Skills.QiufengChenfa do
   end
 
   @impl true
-  def query_action(level, rng \\ &:rand.uniform/1) do
-    Skill.pick_action(@actions, level, rng)
-  end
-
-  @impl true
   def query_action(level, rng, _attacker), do: query_action(level, rng)
 
   @impl true
