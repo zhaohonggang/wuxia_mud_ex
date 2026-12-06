@@ -9,7 +9,7 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态（B3 批次 1–53 已提交推送，HEAD == origin/kalevala）
-- 最近提交：批 52 `c21f078d`；批 53 待提交。审计基线全 0（dead_perform_grants 2 为预期）。
+- 最近提交：批 52 `c21f078d`、53 `dee14d2e`。审计基线全 0（dead_perform_grants 2 为预期）。
 - 已全量实装：`practice_check/1` 514（余 218 跳过）、「极意」25、`query_effect_dodge/1` 8/8、`query_neili_improve/2` 72/72、`query_effect_parry/1` 12/12、`query_dodge_msg/1` 67/67；`hit_ob/5` 首批 8。清单见日志与 git log。
 - 回归登记 `docs/待全量回归清单.zh-CN.md` #177–#185。`tmp/perf_out/` 574 个骨架与 lib 重复，待定去留。
 - 挂起（等授权/架构）：#1641 疗伤目标选择；#1642 taiji-quan/tu 多目标10层；#1647 多段 do_attack 桥接；UG-12/#168 全量回归待授权。
