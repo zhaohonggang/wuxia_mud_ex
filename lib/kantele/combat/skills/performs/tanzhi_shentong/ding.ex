@@ -13,7 +13,11 @@ defmodule Kantele.Combat.Skills.Performs.TanzhiShentong.Ding do
 
   核对说明：
   - `no_perform` 存为目标侧 `combat.temp.no_perform`（与 kuihua-mogong/bian 一致）；
-    `call_out("ding_end", …)` 定时清除未建模，恢复文案不即时广播；
+    `call_out("ding_end", 1 + random(5), …)` 折算为 `Combat.Buff(@ding_key)` +
+    `combat/buff-expire` 定时恢复：到期清标记并沿 `message` 通道拼接
+    `message_combatd` 与 `tell_object` 两条恢复文案（同 pixie_jian/po）；
+  - 「目标已无法控制真气」门槛（`target->query_temp("no_perform")`）以
+    `Combat.buff_active?(target_combat, @ding_key)` 代理 LPC 的共享 temp 标记；
   - 命中/落空的内力消耗与忙乱经 `combat/perform-feedback` 回执，不在 `apply_effect`
     里无条件扣除；
   - `living(target)` 由目标侧死亡检查兜底；
@@ -36,6 +40,7 @@ defmodule Kantele.Combat.Skills.Performs.TanzhiShentong.Ding do
 
   @perform_id "tanzhi-shentong/ding"
   @move_name "「定昆仑」"
+  @ding_key "tanzhi-shentong/ding"
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -107,7 +112,8 @@ defmodule Kantele.Combat.Skills.Performs.TanzhiShentong.Ding do
   end
 
   # LPC: if (target->query_temp("no_perform"))
-  # 目标的 no_perform 状态取引用快照 meta 的 combat.temp（缺 meta 时按未受影响处理）
+  # 目标的 no_perform 状态取引用快照 meta 的 combat（缺 meta 时按未受影响处理）；
+  # 本招用 Combat.Buff(@ding_key) 代理 LPC 的共享 temp 标记（同 pixie_jian/po）。
   defp check_target_no_perform(target) do
     if no_perform?(target) do
       {:error, "对方现在已经无法控制真气，放胆攻击吧。\n"}
@@ -118,7 +124,7 @@ defmodule Kantele.Combat.Skills.Performs.TanzhiShentong.Ding do
 
   defp no_perform?(target) do
     case target do
-      %{meta: %{combat: %{temp: %{no_perform: true}}}} -> true
+      %{meta: %{combat: combat}} -> Combat.buff_active?(combat, @ding_key)
       _ -> false
     end
   end
@@ -235,10 +241,43 @@ defmodule Kantele.Combat.Skills.Performs.TanzhiShentong.Ding do
       vitals = Vitals.damage(character.meta.vitals, :qi, damage)
 
       # LPC: final(): target->set_temp("no_perform", 1);
-      combat = %{character.meta.combat | temp: Map.put(character.meta.combat.temp, :no_perform, true)}
+      #              call_out("ding_end", 1 + random(5), me, target);
+      ding_duration = 1 + Engine.rand(rng, 5)
+
+      combat =
+        character.meta.combat
+        |> Combat.add_buff(%Combat.Buff{key: @ding_key, applies: %{}, duration: ding_duration})
+
       character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
       Performs.feedback(attacker, 200, 2)
+
+      # LPC ding_end(): message_combatd(HIC "$N" HIC "深深吸入一口"
+      #                                "气，脸色由白转红，看起来好"
+      #                                "多了。\n" NOR, target);
+      #                 tell_object(target, HIY "你感到被扰乱的真气"
+      #                                     "慢慢平静了下来。\n" NOR);
+      #                 target->delete_temp("no_perform");
+      Process.send_after(
+        self(),
+        %Event{
+          from_pid: self(),
+          topic: "combat/buff-expire",
+          data: %{
+            key: @ding_key,
+            applies: %{},
+            message:
+              [
+                Messages.interpolate("$N深深吸入一口气，脸色由白转红，看起来好多了。\n",
+                  n1: character.name
+                ),
+                "你感到被扰乱的真气慢慢平静了下来。\n"
+              ]
+              |> Enum.join("")
+          }
+        },
+        ding_duration * 1000
+      )
 
       conn
       |> Broadcast.publish(

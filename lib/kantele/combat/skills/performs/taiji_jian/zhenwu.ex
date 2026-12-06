@@ -239,13 +239,18 @@ defmodule Kantele.Combat.Skills.Performs.TaijiJian.Zhenwu do
         |> Vitals.wound(:jing, div(damage, 8))
         |> Vitals.damage(:qi, damage)
 
-      # LPC final() 返回两部分消息：
+      # LPC final() 返回两部分消息（C 源为两个独立字符串字面量，故此处保持两段）：
       # "结果$n却丝毫未把这招放在眼里，随手应了一招，却见$N剑势\n忽然一变，..."
       # "$n顿时惊慌失措，被$P这一剑击中要害，鲜血崩流，惨不忍睹！\n"
       msg =
-        "结果$n却丝毫未把这招放在眼里，随手应了一招，却见$N剑势\n" <>
-          "忽然一变，气象万千，变幻无穷，极具王者风范！\n" <>
-          "$n顿时惊慌失措，被$P这一剑击中要害，鲜血崩流，惨不忍睹！\n"
+        Enum.join(
+          [
+            "结果$n却丝毫未把这招放在眼里，随手应了一招，却见$N剑势\n" <>
+              "忽然一变，气象万千，变幻无穷，极具王者风范！\n",
+            "$n顿时惊慌失措，被$P这一剑击中要害，鲜血崩流，惨不忍睹！\n"
+          ],
+          ""
+        )
 
       character = %{character | meta: %{character.meta | vitals: vitals}}
 
