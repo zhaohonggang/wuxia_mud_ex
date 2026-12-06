@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.HuntianBaojian do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Stats
+
   @actions [
     %{
       "action" => "$N施出一招",
@@ -135,6 +137,14 @@ defmodule Kantele.Combat.Skills.HuntianBaojian do
 
   @impl true
   def valid_learn(_stats), do: {:error, "%……—（%￥·！·！·*#--\n"}
+
+  # LPC `query_neili_improve(object me)`（源 huntian-baojian.c）：`lvl*lvl*15*50/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "huntian-baojian")
+
+    div(div(lvl * lvl * 15 * 50, 100), 200)
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

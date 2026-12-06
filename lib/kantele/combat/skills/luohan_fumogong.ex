@@ -15,6 +15,7 @@ defmodule Kantele.Combat.Skills.LuohanFumogong do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Family
   alias Kantele.Character.Stats
 
   @impl true
@@ -67,6 +68,27 @@ defmodule Kantele.Combat.Skills.LuohanFumogong do
     end
   end
 
+  # LPC `query_neili_improve(object me)`（源 luohan-fumogong.c）：四档互斥。
+  # 顺序严格照抄：有酒+少林+出家(18) → 少林+出家(15) → 有酒(12) → 普通(4)。
+  @impl true
+  def query_neili_improve(stats, character) do
+    lvl = Stats.skill(stats, "luohan-fumogong")
+    fam = Family.name(Map.get(character || %{}, :meta, %{}) |> Map.get(:family, %{}))
+    env = Map.get(character || %{}, :meta, %{}) |> Map.get(:env, %{}) || %{}
+    has_item = Map.get(env, "skybook/item/xuanbingjiu") != nil
+    bonze? = class_of(character) == "bonze"
+
+    k =
+      cond do
+        has_item and fam == "少林派" and bonze? -> 18
+        bonze? and fam == "少林派" -> 15
+        has_item -> 12
+        true -> 4
+      end
+
+    div(div(lvl * lvl * 15 * k, 100), 200)
+  end
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 
@@ -81,6 +103,11 @@ defmodule Kantele.Combat.Skills.LuohanFumogong do
   # LPC `me->query("gender")`
   defp gender_of(%{meta: %{env: %{gender: gender}}}), do: gender
   defp gender_of(_character), do: "男性"
+
+  # LPC `me->query("class")`：出家状态存在 meta.family.class
+  defp class_of(%{meta: %{family: family}}) when is_map(family),
+    do: Map.get(family, :class) || Map.get(family, "class")
+  defp class_of(_character), do: nil
 
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n

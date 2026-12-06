@@ -35,6 +35,14 @@ defmodule Kantele.Combat.Skills.XiyangNeigong do
   @impl true
   def practice_cost(), do: nil
 
+  # LPC `query_neili_improve(object me)`（源 xiyang-neigong.c）：`lvl*lvl*15*4/100/200`，逐步整除。（LPC 原文查 `xiyang-shengong`，与技能 id 不同，属源笔误，照抄）
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "xiyang-shengong")
+
+    div(div(lvl * lvl * 15 * 4, 100), 200)
+  end
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

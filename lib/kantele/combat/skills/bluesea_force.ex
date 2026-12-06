@@ -214,6 +214,14 @@ defmodule Kantele.Combat.Skills.BlueseaForce do
     {:error, "南海玄功博大精深，无法简单的通过练习进步。\n"}
   end
 
+  # LPC `query_neili_improve(object me)`（源 bluesea-force.c）：`lvl*lvl*20*15/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "bluesea-force")
+
+    div(div(lvl * lvl * 20 * 15, 100), 200)
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

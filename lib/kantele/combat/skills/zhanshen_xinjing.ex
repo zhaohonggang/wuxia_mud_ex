@@ -13,6 +13,7 @@ defmodule Kantele.Combat.Skills.ZhanshenXinjing do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Family
   alias Kantele.Character.Stats
 
   @impl true
@@ -49,6 +50,17 @@ defmodule Kantele.Combat.Skills.ZhanshenXinjing do
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC `query_neili_improve(object me)`（源 zhanshen-xinjing.c）：
+  # 红花会 20 档，其余（含无门派）15 档。
+  @impl true
+  def query_neili_improve(stats, character) do
+    lvl = Stats.skill(stats, "zhanshen-xinjing")
+    fam = Family.name(Map.get(character || %{}, :meta, %{}) |> Map.get(:family, %{}))
+    k = if fam == "红花会", do: 20, else: 15
+
+    div(div(lvl * lvl * 15 * k, 100), 200)
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

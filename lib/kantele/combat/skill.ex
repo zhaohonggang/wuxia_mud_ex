@@ -186,6 +186,14 @@ defmodule Kantele.Combat.Skill do
   @callback query_effect_dodge(Stats.t()) :: non_neg_integer()
 
   @doc """
+  特殊内功的内力上限成长贡献（对应 LPC `query_neili_improve(object me)`）
+
+  `stats` 提供技能等级/根骨，`character` 提供性别、门派、出家状态、sex 记录等
+  仅角色快照可得的字段。默认 0（绝大多数技能没有该钩子）。
+  """
+  @callback query_neili_improve(Stats.t(), term()) :: non_neg_integer()
+
+  @doc """
   闪避成功时的技能专属文案（对应 LPC `query_dodge_msg(limb)`）
 
   入参为受击部位；返回 `nil` 或空串时由引擎回落到通用 `Messages.dodge_msg()`。
@@ -229,6 +237,7 @@ defmodule Kantele.Combat.Skill do
     difficult_level: 1,
     query_effect_parry: 1,
     query_effect_dodge: 1,
+    query_neili_improve: 2,
     query_dodge_msg: 1,
     query_parry_msg: 1,
     skill_improved: 1,
@@ -299,6 +308,9 @@ defmodule Kantele.Combat.Skill do
       @doc false
       def query_effect_dodge(_stats), do: 0
 
+      @doc false
+      def query_neili_improve(_stats, _character), do: 0
+
       # 技能专属闪避文案默认缺席：引擎回落通用文案。
       @doc false
       def query_dodge_msg(_limb), do: nil
@@ -327,6 +339,7 @@ defmodule Kantele.Combat.Skill do
                      difficult_level: 1,
                      query_effect_parry: 1,
                      query_effect_dodge: 1,
+                     query_neili_improve: 2,
                      query_dodge_msg: 1,
                      query_parry_msg: 1,
                      skill_improved: 1,

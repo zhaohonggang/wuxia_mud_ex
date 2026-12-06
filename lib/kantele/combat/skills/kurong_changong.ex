@@ -12,6 +12,8 @@ defmodule Kantele.Combat.Skills.KurongChangong do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Stats
+
   @impl true
   def id(), do: "kurong-changong"
 
@@ -37,6 +39,14 @@ defmodule Kantele.Combat.Skills.KurongChangong do
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC `query_neili_improve(object me)`（源 kurong-changong.c）：`lvl*lvl*15*15/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "kurong-changong")
+
+    div(div(lvl * lvl * 15 * 15, 100), 200)
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

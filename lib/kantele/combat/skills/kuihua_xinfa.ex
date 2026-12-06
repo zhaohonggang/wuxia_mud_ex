@@ -11,6 +11,8 @@ defmodule Kantele.Combat.Skills.KuihuaXinfa do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Stats
+
   @actions []
 
   @impl true
@@ -18,6 +20,14 @@ defmodule Kantele.Combat.Skills.KuihuaXinfa do
 
   @impl true
   def valid_enable(usage), do: usage in ["force"]
+
+  # LPC `query_neili_improve(object me)`（源 kuihua-xinfa.c）：`lvl*lvl*15*10/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "kuihua-xinfa")
+
+    div(div(lvl * lvl * 15 * 10, 100), 200)
+  end
 
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

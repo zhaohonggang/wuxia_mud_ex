@@ -275,7 +275,7 @@ defmodule Kantele.Character.SkillsEvent do
       |> prompt(CommandView, "prompt", %{})
     else
       stats = maybe_unlock_perform(skill, stats)
-      vitals = Kantele.Character.Vitals.recalculate_max_neili(vitals, stats)
+      vitals = Kantele.Character.Vitals.recalculate_max_neili(vitals, stats, character)
 
       meta =
         character.meta

@@ -69,6 +69,22 @@ defmodule Kantele.Combat.Skills.HanbingZhenqi do
     end
   end
 
+  # LPC `query_neili_improve(object me)`（源 hanbing-zhenqi.c）：
+  # 辟邪剑法 >300 取 5 档；否则根骨 <24 取 10 档；其余取 18 档。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "hanbing-zhenqi")
+
+    k =
+      cond do
+        Stats.skill(stats, "pixie-jian") > 300 -> 5
+        Stats.con(stats) < 24 -> 10
+        true -> 18
+      end
+
+    div(div(lvl * lvl * 15 * k, 100), 200)
+  end
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

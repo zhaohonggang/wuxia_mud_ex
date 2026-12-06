@@ -142,6 +142,14 @@ defmodule Kantele.Combat.Skills.Hamagong do
     end
   end
 
+  # LPC `query_neili_improve(object me)`（源 hamagong.c）：`lvl*lvl*15*20/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "hamagong")
+
+    div(div(lvl * lvl * 15 * 20, 100), 200)
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

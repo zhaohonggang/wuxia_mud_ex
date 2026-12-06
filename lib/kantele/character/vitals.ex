@@ -148,10 +148,10 @@ defmodule Kantele.Character.Vitals do
 
   force base + special force bonus; called after meditation/training.
   """
-  def recalculate_max_neili(%__MODULE__{} = vitals, stats) do
+  def recalculate_max_neili(%__MODULE__{} = vitals, stats, character \\ nil) do
     alias Kantele.Character.NeiliLimit
 
-    new_max = NeiliLimit.current(stats)
+    new_max = NeiliLimit.current(stats, character)
 
     # Meditation can store up to 2x max, recalculation clamps current value to new max x2
     neili = min(vitals.neili, new_max * 2)

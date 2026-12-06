@@ -100,6 +100,14 @@ defmodule Kantele.Combat.Skills.YunvXinfa do
     do: max_neili
   defp max_neili_of(_), do: nil
 
+  # LPC `query_neili_improve(object me)`（源 yunv-xinfa.c）：`lvl*lvl*15*16/100/200`，逐步整除。（LPC 原文查 `yunv-xinjing`，与技能 id 不同，属源笔误，照抄）
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "yunv-xinjing")
+
+    div(div(lvl * lvl * 15 * 16, 100), 200)
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

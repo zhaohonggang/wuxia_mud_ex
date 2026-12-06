@@ -380,7 +380,7 @@ defmodule Kantele.Character.Records do
       |> Map.put(:neili, metadata.max_neili)
       |> Map.put(:max_jingli, metadata.max_jingli || 0)
       |> Map.put(:jingli, metadata.max_jingli || 0)
-      |> Kantele.Character.Vitals.recalculate_max_neili(stats)
+      |> Kantele.Character.Vitals.recalculate_max_neili(stats, character)
 
     inventory = restore_inventory(character.inventory, metadata.inventory)
     combat = restore_equipment(Kantele.Character.Combat.new(), metadata.equipment)

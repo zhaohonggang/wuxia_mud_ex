@@ -54,6 +54,14 @@ defmodule Kantele.Combat.Skills.JinChenxi do
   @impl true
   def valid_enable(usage), do: usage in ["force", "parry", "unarmed"]
 
+  # LPC `query_neili_improve(object me)`（源 jin-chenxi.c）：`lvl*lvl*15*20/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "jin-chenxi")
+
+    div(div(lvl * lvl * 15 * 20, 100), 200)
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

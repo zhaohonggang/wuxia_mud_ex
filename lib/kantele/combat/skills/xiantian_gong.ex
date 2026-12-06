@@ -95,6 +95,15 @@ defmodule Kantele.Combat.Skills.XiantianGong do
   defp gender_of(%{meta: %{env: %{gender: gender}}}) when is_binary(gender), do: gender
   defp gender_of(_), do: "男性"
 
+  # LPC `me->query("sex")`：`env` 里的 %{名字 => 次数} 记录，非空即真。
+  defp sex_recorded?(%{meta: %{env: env}}) when is_map(env) do
+    case Map.get(env, "sex") || Map.get(env, :sex) do
+      map when is_map(map) -> map_size(map) > 0
+      _ -> false
+    end
+  end
+  defp sex_recorded?(_), do: false
+
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
   defp max_neili_of(_), do: nil
@@ -149,6 +158,18 @@ defmodule Kantele.Combat.Skills.XiantianGong do
 
       true ->
         :ok
+    end
+  end
+
+  # LPC `query_neili_improve(object me)`（源 xiantian-gong.c）：
+  # `query("sex")` 非空（已有房事记录）→ 0；否则按 22 档计算。
+  @impl true
+  def query_neili_improve(stats, character) do
+    if sex_recorded?(character) do
+      0
+    else
+      lvl = Stats.skill(stats, "xiantian-gong")
+      div(div(lvl * lvl * 15 * 22, 100), 200)
     end
   end
 

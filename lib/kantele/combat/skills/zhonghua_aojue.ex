@@ -208,6 +208,14 @@ defmodule Kantele.Combat.Skills.ZhonghuaAojue do
     end
   end
 
+  # LPC `query_neili_improve(object me)`（源 zhonghua-aojue.c）：`lvl*lvl*15*22/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "zhonghua-aojue")
+
+    div(div(lvl * lvl * 15 * 22, 100), 200)
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

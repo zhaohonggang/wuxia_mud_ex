@@ -50,6 +50,14 @@ defmodule Kantele.Combat.Skills.ChangshengJue do
     end
   end
 
+  # LPC `query_neili_improve(object me)`（源 changsheng-jue.c）：`lvl*lvl*15*22/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "changsheng-jue")
+
+    div(div(lvl * lvl * 15 * 22, 100), 200)
+  end
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

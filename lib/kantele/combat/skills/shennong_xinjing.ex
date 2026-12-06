@@ -49,6 +49,14 @@ defmodule Kantele.Combat.Skills.ShennongXinjing do
   defp gender_of(%{meta: %{env: %{gender: gender}}}) when is_binary(gender), do: gender
   defp gender_of(_), do: "男性"
 
+  # LPC `query_neili_improve(object me)`（源 shennong-xinjing.c）：`lvl*lvl*15*21/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "shennong-xinjing")
+
+    div(div(lvl * lvl * 15 * 21, 100), 200)
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

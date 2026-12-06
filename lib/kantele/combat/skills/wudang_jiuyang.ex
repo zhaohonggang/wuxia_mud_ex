@@ -73,6 +73,14 @@ defmodule Kantele.Combat.Skills.WudangJiuyang do
     end
   end
 
+  # LPC `query_neili_improve(object me)`（源 wudang-jiuyang.c）：`lvl*lvl*15*15/100/200`，逐步整除。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "wudang-jiuyang")
+
+    div(div(lvl * lvl * 15 * 15, 100), 200)
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

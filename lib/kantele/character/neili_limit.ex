@@ -7,9 +7,13 @@ defmodule Kantele.Character.NeiliLimit do
   硬天花板取 valid_enable 最高者的加法式，只有一门内功时两者等价。
 
   百分比加成（improve/neili%、breakup 任督等）本期不做，留待后续。
+
+  `query_neili_improve` 贡献通过技能模块的 `query_neili_improve/2` 回调分发；
+  `character` 可为 nil（只传入 stats 的旧调用点会得到与「无角色额外状态」一致的结果）。
   """
 
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skills
 
   @doc """
   当前内力上限
@@ -17,7 +21,7 @@ defmodule Kantele.Character.NeiliLimit do
   - force 基本内功未映射特技时：`force/2 × 10`
   - 已映射时：基本线 + 特殊内功等级 × 10 + improve 贡献
   """
-  def current(%Stats{} = stats) do
+  def current(%Stats{} = stats, character \\ nil) do
     base = div(Stats.skill(stats, "force"), 2) * 10
 
     special =
@@ -26,13 +30,18 @@ defmodule Kantele.Character.NeiliLimit do
           0
 
         skill_id ->
-          Stats.skill(stats, skill_id) * 10 + improve(stats, skill_id)
+          Stats.skill(stats, skill_id) * 10 + improve(stats, skill_id, character)
       end
 
     base + special
   end
 
-  # 特殊内功的 improve 贡献钩子（LPC query_neili_improve）。
-  # 现有技能模块无此字段，一律计 0；后续接入时按 skill_id 分发
-  defp improve(_stats, _skill_id), do: 0
+  # LPC `SKILL_D(force)->query_neili_improve(me)`：按当前启用内功分发。
+  # 未登记的技能模块或未实装该钩子的技能按 0 处理（Skill 的默认值）。
+  defp improve(stats, skill_id, character) do
+    case Skills.get(skill_id) do
+      nil -> 0
+      module -> module.query_neili_improve(stats, character)
+    end
+  end
 end

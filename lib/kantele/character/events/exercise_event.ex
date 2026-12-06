@@ -79,7 +79,7 @@ defmodule Kantele.Character.ExerciseEvent do
 
   defp finish(conn, character) do
     vitals = character.meta.vitals
-    limit = NeiliLimit.current(character.meta.stats)
+    limit = NeiliLimit.current(character.meta.stats, character)
 
     {vitals, text} =
       cond do

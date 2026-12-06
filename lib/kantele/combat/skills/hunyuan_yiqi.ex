@@ -76,9 +76,30 @@ defmodule Kantele.Combat.Skills.HunyuanYiqi do
   defp gender_of(%{meta: %{env: %{gender: gender}}}) when is_binary(gender), do: gender
   defp gender_of(_), do: "男性"
 
+  # LPC `me->query("sex")`：`env` 里的 %{名字 => 次数} 记录，非空即真。
+  defp sex_recorded?(%{meta: %{env: env}}) when is_map(env) do
+    case Map.get(env, "sex") || Map.get(env, :sex) do
+      map when is_map(map) -> map_size(map) > 0
+      _ -> false
+    end
+  end
+  defp sex_recorded?(_), do: false
+
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true
   def practice_cost(), do: nil
+
+  # LPC `query_neili_improve(object me)`（源 hunyuan-yiqi.c）：
+  # `query("sex")` 非空（已有房事记录）→ 童男之体已破，不给成长贡献。
+  @impl true
+  def query_neili_improve(stats, character) do
+    if sex_recorded?(character) do
+      0
+    else
+      lvl = Stats.skill(stats, "hunyuan-yiqi")
+      div(div(lvl * lvl * 15 * 21, 100), 200)
+    end
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

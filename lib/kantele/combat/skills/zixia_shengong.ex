@@ -39,6 +39,16 @@ defmodule Kantele.Combat.Skills.ZixiaShengong do
   @impl true
   def practice_cost(), do: nil
 
+  # LPC `query_neili_improve(object me)`（源 zixia-shengong.c）：
+  # 辟邪剑法 >300 取 5 档，否则 14 档。
+  @impl true
+  def query_neili_improve(stats, _character) do
+    lvl = Stats.skill(stats, "zixia-shengong")
+    k = if Stats.skill(stats, "pixie-jian") > 300, do: 5, else: 14
+
+    div(div(lvl * lvl * 15 * k, 100), 200)
+  end
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 
