@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.YuxiaoJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N漫步提腰，一招「英雄潇洒我独行」，飘然来至$n面前，随即手中$w微微\\n",
@@ -157,6 +159,22 @@ defmodule Kantele.Combat.Skills.YuxiaoJian do
 
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 66}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练玉箫剑法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的体力不够练玉箫剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 yuxiao-jian.c）
   @impl true

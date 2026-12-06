@@ -83,6 +83,19 @@ defmodule Kantele.Combat.Skills.YunuSword do
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 1}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 40 ->
+        {:error, "你的体力不够，没有办法练习玉女金针十三剑。\n"}
+
+      character.meta.vitals.neili < 10 ->
+        {:error, "你的内力不够，没有办法练习玉女金针十三剑。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 yunu-sword.c）
   @impl true
   def valid_learn(stats, character) do

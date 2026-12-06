@@ -138,6 +138,22 @@ defmodule Kantele.Combat.Skills.YinyangRen do
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 100}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) not in ["sword", "blade"] ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力不够练阴阳刃法。\n"}
+
+      character.meta.vitals.neili < 130 ->
+        {:error, "你的内力不够练阴阳刃法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 yinyang-ren.c）
   @impl true
   def valid_learn(stats, character) do

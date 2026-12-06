@@ -88,6 +88,22 @@ defmodule Kantele.Combat.Skills.YechaGun do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 45}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "club" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 yecha-gun.c）
   @impl true
   def valid_learn(stats, character) do

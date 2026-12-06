@@ -98,6 +98,19 @@ defmodule Kantele.Combat.Skills.YingzhaoShou do
   def practice_cost(), do: %{qi: 80, neili: 50}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 100 ->
+        {:error, "你现在手足酸软，休息一下再练吧。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够了。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

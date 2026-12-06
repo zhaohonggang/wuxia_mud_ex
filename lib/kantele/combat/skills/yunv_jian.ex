@@ -98,6 +98,22 @@ defmodule Kantele.Combat.Skills.YunvJian do
   @impl true
   def practice_cost(), do: %{qi: 25, neili: 20}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 35 ->
+        {:error, "你的体力不够练玉女剑法。\n"}
+
+      character.meta.vitals.neili < 30 ->
+        {:error, "你的内力不足以练玉女剑法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 yunv-jian.c）
   @impl true
   def valid_learn(stats, character) do

@@ -72,6 +72,22 @@ defmodule Kantele.Combat.Skills.YizhiChan do
   @impl true
   def practice_cost(), do: %{qi: 62, neili: 68}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "你必须空手练习！\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的内力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练一指禅。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 yizhi-chan.c）
   @impl true
   def valid_learn(stats, character) do

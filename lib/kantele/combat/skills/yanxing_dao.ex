@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.YanxingDao do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N使出「让字诀」，上身侧过，手中$w斜斜砍出，一道白光劈向$n",
@@ -135,6 +137,22 @@ defmodule Kantele.Combat.Skills.YanxingDao do
 
   @impl true
   def practice_cost(), do: %{qi: 53, neili: 51}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练雁行刀。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练雁行刀。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 yanxing-dao.c）
   @impl true

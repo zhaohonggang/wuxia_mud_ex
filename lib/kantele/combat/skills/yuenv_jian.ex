@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.YuenvJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N手中$w轻轻点向$n的$l，迅疾无比",
@@ -125,6 +127,22 @@ defmodule Kantele.Combat.Skills.YuenvJian do
 
   @impl true
   def practice_cost(), do: %{qi: 64, neili: 65}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力不够练越女剑术。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不足以练越女剑术。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 yuenv-jian.c）
   @impl true

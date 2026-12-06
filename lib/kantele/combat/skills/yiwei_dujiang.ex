@@ -24,6 +24,16 @@ defmodule Kantele.Combat.Skills.YiweiDujiang do
   @impl true
   def practice_cost(), do: %{qi: 40, neili: 0}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太差了，不能练一苇渡江。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 yiwei-dujiang.c）
   @impl true
   def valid_learn(stats, _character) do
