@@ -309,6 +309,23 @@ defmodule Kantele.Combat.Skills.SuxinJian do
   @impl true
   def practice_cost(), do: %{qi: 60, neili: 60}
 
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"sword\"，qi>=75，neili>=70"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 75 ->
+        {:error, "你的体力不够练玉女素心剑。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不足以练玉女素心剑。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 suxin-jian.c）
   @impl true
   def valid_learn(stats, character) do

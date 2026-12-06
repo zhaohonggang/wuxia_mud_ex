@@ -89,6 +89,23 @@ defmodule Kantele.Combat.Skills.Sougu do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 57}
 
+  @doc "练招门槛：LPC practice_skill 检查空手，qi>=70，neili>=70"
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练搜骨鹰爪功必须空手。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练鹰爪功。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 sougu.c）
   @impl true
   def valid_learn(stats, character) do

@@ -118,6 +118,23 @@ defmodule Kantele.Combat.Skills.ShangjiaDao do
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 35}
 
+  @doc "练招门槛：LPC practice_skill 检查 weapon skill_type==\"blade\"，qi>=60，neili>=40"
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练商家刀法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够练商家刀法。\n"}
+
+      true -> :ok
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)

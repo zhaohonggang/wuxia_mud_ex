@@ -129,6 +129,23 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 51}
 
+  @doc "练招门槛：LPC practice_skill 检查空手，qi>=70，neili>=70"
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练天罡指穴法必须空手。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了，无法练天罡指穴法。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，无法练天罡指穴法。\n"}
+
+      true -> :ok
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)

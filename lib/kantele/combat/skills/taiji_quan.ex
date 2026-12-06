@@ -304,6 +304,23 @@ defmodule Kantele.Combat.Skills.TaijiQuan do
   @impl true
   def practice_cost(), do: %{qi: 35, neili: 59}
 
+  @doc "练招门槛：LPC practice_skill 检查空手，qi>=70，neili>=70"
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练太极拳必须空手。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够练太极拳。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 taiji-quan.c）
   @impl true
   def valid_learn(stats, character) do

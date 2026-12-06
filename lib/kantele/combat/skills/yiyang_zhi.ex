@@ -255,6 +255,23 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
   @impl true
   def practice_cost(), do: %{qi: 60, neili: 100}
 
+  @doc "练招门槛：LPC practice_skill 检查空手，qi>=70，neili>=120"
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练一阳指必须空手。\n"}
+
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 120 ->
+        {:error, "你的内力不够练一阳指!\n"}
+
+      true -> :ok
+    end
+  end
+
   # 源 `string *xue_name`：18 个穴位名（命中文案随机取一）
   @xue_names ~w(劳宫穴 膻中穴 曲池穴 关元穴 曲骨穴 中极穴 承浆穴 天突穴 百会穴
                 幽门穴 章门穴 大横穴 紫宫穴 冷渊穴 天井穴 极泉穴 清灵穴 至阳穴)
