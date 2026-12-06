@@ -105,6 +105,19 @@ defmodule Kantele.Combat.Skills.Xiaoyaoyou do
   @impl true
   def practice_cost(), do: %{qi: 60, neili: 45}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 70 ->
+        {:error, "你的体力太差了，不能练逍遥游拳法。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力太差了，不能练逍遥游拳法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 xiaoyaoyou.c）
   @impl true
   def valid_learn(stats, character) do

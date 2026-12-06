@@ -28,6 +28,16 @@ defmodule Kantele.Combat.Skills.XuanyuanArrow do
   @impl true
   def practice_cost(), do: %{qi: 70, neili: 0}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不足，拉不开弓！\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 xuanyuan-arrow.c）
   @impl true
   def valid_learn(stats, _character) do

@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.XuanxuDao do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N一式「黄云万里动风色，白波九道流雪山」，脚踏「巽」位，手中$w劈出九道光影扑向\\n",
@@ -85,6 +87,22 @@ defmodule Kantele.Combat.Skills.XuanxuDao do
 
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 43}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练玄虚刀法。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练玄虚刀法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 xuanxu-dao.c）
   @impl true

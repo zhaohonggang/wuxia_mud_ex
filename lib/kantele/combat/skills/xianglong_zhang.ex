@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.XianglongZhang do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N双掌平平提到胸前，神色沉重的缓缓施出「亢龙有悔」推向$n",
@@ -225,6 +227,23 @@ defmodule Kantele.Combat.Skills.XianglongZhang do
 
   @impl true
   def practice_cost(), do: %{qi: 120, neili: 0}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+        {:error, "练降龙十八掌必须空手。\n"}
+
+      character.meta.vitals.qi < 150 ->
+        {:error, "你的体力太低了。\n"}
+
+      # LPC：cost = me->query_skill("xianglong-zhang", 1) / 5 + 90
+      character.meta.vitals.neili < div(Stats.skill(character.meta.stats, "xianglong-zhang"), 5) + 90 ->
+        {:error, "你的内力不够练降龙十八掌。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 xianglong-zhang.c）
   @impl true

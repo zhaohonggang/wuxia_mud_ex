@@ -23,6 +23,16 @@ defmodule Kantele.Combat.Skills.XiyangBoji do
   def practice_cost(), do: %{qi: 40, neili: 0}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力太差了，无法练习西洋搏击术。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

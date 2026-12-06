@@ -44,6 +44,16 @@ defmodule Kantele.Combat.Skills.XuwenQixingding do
   def practice_cost(), do: %{qi: 100, neili: 0}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 110 ->
+        {:error, "你的体力不足练习虚蚊七星钉。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end

@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.XiangmoChu do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N高举起手中$w，使出一招「金刚在世」，直直劈向$n的$l处",
@@ -113,6 +115,22 @@ defmodule Kantele.Combat.Skills.XiangmoChu do
 
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 60}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "hammer" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力不够，练不了金刚降魔杵。\n"}
+
+      character.meta.vitals.neili < 70 ->
+        {:error, "你的内力不够，练不了金刚降魔杵。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 xiangmo-chu.c）
   @impl true

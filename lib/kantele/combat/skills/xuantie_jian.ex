@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.XuantieJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N手中的$w荡出，就如大江东去，威力势不可挡",
@@ -85,6 +87,24 @@ defmodule Kantele.Combat.Skills.XuantieJian do
 
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 70}
+
+  # LPC 另有「房间 can_practice_xiantie-jian」与「武器 id 必须是 xuantie jian」两道门，
+  # practice_check/1 仅持 character 快照、拿不到房间与武器对象 id，故仅建模剑类 + qi/neili。
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 80 ->
+        {:error, "你的体力不够练玄铁剑法。\n"}
+
+      character.meta.vitals.neili < 80 ->
+        {:error, "你的内力不够练玄铁剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 xuantie-jian.c）
   @impl true

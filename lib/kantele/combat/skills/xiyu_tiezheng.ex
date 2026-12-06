@@ -24,6 +24,18 @@ defmodule Kantele.Combat.Skills.XiyuTiezheng do
   @impl true
   def practice_cost(), do: %{qi: 20, neili: 0}
 
+  # LPC 另有「手持筝(handing)」「jing>=80」两道门；与 guangling_san 等乐器类技能保持一致，
+  # 本仓 practice_check 仅建模 qi 门。
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 30 ->
+        {:error, "你现在实在是太疲惫了。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 xiyu-tiezheng.c）
   @impl true
   def valid_learn(stats, _character) do

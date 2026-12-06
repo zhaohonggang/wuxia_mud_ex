@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.XunleiJian do
 
   alias Kantele.Character.Stats
 
+  alias Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "$N剑尖向右，绕身一周，一式「仙人指路」，$w突然向$n的$l刺去，",
@@ -190,6 +192,22 @@ defmodule Kantele.Combat.Skills.XunleiJian do
 
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 45}
+
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练迅雷剑法。\n"}
+
+      character.meta.vitals.neili < 50 ->
+        {:error, "你的内力不够练迅雷剑法。\n"}
+
+      true -> :ok
+    end
+  end
 
   # LPC `valid_learn(object me)`（源 xunlei-jian.c）
   @impl true

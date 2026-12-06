@@ -181,6 +181,22 @@ defmodule Kantele.Combat.Skills.XuanmingZhang do
   @impl true
   def practice_cost(), do: %{qi: 80, neili: 80}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Stats.query_con(character.meta.stats) < 34 ->
+        {:error, "你先天根骨不足，无法修炼玄冥神掌。\n"}
+
+      character.meta.vitals.qi < 100 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 100 ->
+        {:error, "你的内力不够练玄冥神掌。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 xuanming-zhang.c）
   @impl true
   def valid_learn(stats, character) do

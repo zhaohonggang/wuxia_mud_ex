@@ -117,6 +117,19 @@ defmodule Kantele.Combat.Skills.XuanfengLeg do
   @impl true
   def practice_cost(), do: %{qi: 45, neili: 51}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低了。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练旋风扫叶腿。\n"}
+
+      true -> :ok
+    end
+  end
+
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
 
