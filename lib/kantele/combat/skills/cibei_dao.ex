@@ -145,6 +145,22 @@ defmodule Kantele.Combat.Skills.CibeiDao do
   @impl true
   def practice_cost(), do: %{qi: 55, neili: 58}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "blade" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力不够练慈悲刀。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够练慈悲刀。\n"}
+
+      true -> :ok
+    end
+  end
+
   @doc "按等级加权随机选一招（招式表 + NewRandom）"
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do

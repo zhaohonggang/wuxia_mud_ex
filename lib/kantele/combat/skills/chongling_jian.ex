@@ -72,6 +72,19 @@ defmodule Kantele.Combat.Skills.ChonglingJian do
   @impl true
   def practice_cost(), do: %{qi: 50, neili: 31}
 
+  @impl true
+  def practice_check(character) do
+    cond do
+      character.meta.vitals.qi < 60 ->
+        {:error, "你的体力太低，没有办法练习冲灵剑法。\n"}
+
+      character.meta.vitals.neili < 40 ->
+        {:error, "你的内力不够，没有办法练习冲灵剑法。\n"}
+
+      true -> :ok
+    end
+  end
+
   # LPC `valid_learn(object me)`（源 chongling-jian.c）
   @impl true
   def valid_learn(stats, character) do

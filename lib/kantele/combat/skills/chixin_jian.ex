@@ -204,6 +204,22 @@ defmodule Kantele.Combat.Skills.ChixinJian do
   def practice_cost(), do: %{qi: 40, neili: 55}
 
   @impl true
+  def practice_check(character) do
+    cond do
+      Skill.wielded_skill_type(character) != "sword" ->
+        {:error, "你使用的武器不对。\n"}
+
+      character.meta.vitals.qi < 50 ->
+        {:error, "你的体力目前没有办法练习痴心情长剑。\n"}
+
+      character.meta.vitals.neili < 60 ->
+        {:error, "你的内力不够，无法练习痴心情长剑。\n"}
+
+      true -> :ok
+    end
+  end
+
+  @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end
