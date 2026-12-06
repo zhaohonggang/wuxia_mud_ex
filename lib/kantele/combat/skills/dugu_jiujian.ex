@@ -334,8 +334,16 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
   defp pick_uniform([], _rng), do: %{}
   defp pick_uniform(table, rng), do: Enum.at(table, Skill.lpc_random(rng, length(table)))
 
+  # LPC query_effect_parry：只在使用 sword 类武器时生效。
   @impl true
-  def query_effect_parry(level) do
+  def query_effect_parry(%{weapon_skill_type: type}) when type != "sword", do: 0
+
+  def query_effect_parry(stats) when is_map(stats) and not is_map_key(stats, :weapon_skill_type),
+    do: 0
+
+  def query_effect_parry(stats) when is_map(stats) do
+    level = Stats.skill(stats, "dugu-jiujian")
+
     cond do
       level < 90 -> 0
       level < 100 -> 50
@@ -351,6 +359,8 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
       true -> 120
     end
   end
+
+  def query_effect_parry(_), do: 0
 
   @impl true
   def valid_damage(attacker, victim, damage, _action, rng) do

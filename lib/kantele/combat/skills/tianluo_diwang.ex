@@ -124,6 +124,26 @@ defmodule Kantele.Combat.Skills.TianluoDiwang do
     end
   end
 
+  # LPC query_effect_parry：持械时直接返回 0（空手专属）。
+  @impl true
+  def query_effect_parry(%{weapon_name: name})
+      when is_binary(name) and name != "",
+      do: 0
+
+  def query_effect_parry(stats) when is_map(stats) do
+    level = Stats.skill(stats, "tianluo-diwang")
+
+    cond do
+      level < 60 -> 0
+      level < 160 -> 40
+      level < 240 -> 60
+      level < 320 -> 80
+      true -> 100
+    end
+  end
+
+  def query_effect_parry(_), do: 0
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

@@ -88,6 +88,25 @@ defmodule Kantele.Combat.Skills.JingangBuhuaiti do
     end
   end
 
+  # LPC query_effect_parry(object attacker, object me)：被动招架加成阶梯。
+  @impl true
+  def query_effect_parry(stats) when is_map(stats) do
+    level = Stats.skill(stats, "jingang-buhuaiti")
+
+    cond do
+      level < 100 -> 0
+      level < 150 -> 50
+      level < 200 -> 60
+      level < 250 -> 70
+      level < 300 -> 80
+      level < 350 -> 90
+      level < 400 -> 100
+      true -> 120
+    end
+  end
+
+  def query_effect_parry(_), do: 0
+
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
 

@@ -128,6 +128,26 @@ defmodule Kantele.Combat.Skills.DafumoQuan do
     end
   end
 
+  # LPC query_effect_parry：持械时直接返回 0（空手专属）。
+  @impl true
+  def query_effect_parry(%{weapon_name: name})
+      when is_binary(name) and name != "",
+      do: 0
+
+  def query_effect_parry(stats) when is_map(stats) do
+    level = Stats.skill(stats, "dafumo-quan")
+
+    cond do
+      level < 80 -> 0
+      level < 200 -> 50
+      level < 280 -> 80
+      level < 350 -> 100
+      true -> 120
+    end
+  end
+
+  def query_effect_parry(_), do: 0
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

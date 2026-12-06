@@ -290,6 +290,24 @@ defmodule Kantele.Combat.Skills.JiuyangShengong do
     div(div(lvl * lvl * 15 * 25, 100), 200)
   end
 
+  # LPC query_effect_parry(object attacker, object me)：被动招架加成阶梯。
+  @impl true
+  def query_effect_parry(stats) when is_map(stats) do
+    level = Stats.skill(stats, "jiuyang-shengong")
+
+    cond do
+      level < 150 -> 0
+      level < 200 -> 50
+      level < 250 -> 60
+      level < 300 -> 70
+      level < 350 -> 80
+      level < 400 -> 90
+      true -> 100
+    end
+  end
+
+  def query_effect_parry(_), do: 0
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action_for(@actions, @actions_weapon, level, nil, rng)

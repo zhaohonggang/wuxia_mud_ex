@@ -114,6 +114,22 @@ defmodule Kantele.Combat.Skills.BoyunSuowu do
     end
   end
 
+  # LPC query_effect_parry(object attacker, object me)：被动招架加成阶梯。
+  @impl true
+  def query_effect_parry(stats) when is_map(stats) do
+    level = Stats.skill(stats, "boyun-suowu")
+
+    cond do
+      level < 80 -> 0
+      level < 200 -> 50
+      level < 280 -> 80
+      level < 350 -> 100
+      true -> 120
+    end
+  end
+
+  def query_effect_parry(_), do: 0
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)

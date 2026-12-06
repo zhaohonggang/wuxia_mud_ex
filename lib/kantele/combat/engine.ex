@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Fighter do
     :weapon_name,
     :weapon_skill_type,
     :marks,
-    :freezing_buff
+    :freezing_buff,
+    :family_name
   ]
 
   def new() do
@@ -55,7 +56,8 @@ defmodule Kantele.Combat.Fighter do
       weapon_name: nil,
       weapon_skill_type: nil,
       marks: %{},
-      freezing_buff: false
+      freezing_buff: false,
+      family_name: nil
     }
   end
 
@@ -114,9 +116,18 @@ defmodule Kantele.Combat.Fighter do
       marks: Map.get(character.meta, :marks) || %{},
       # LPC `query_temp("freezing")`：寒冰真气运功后挂的 `freezing` buff（combatd
       # :707 / hanbing-zhenqi.c 的 `hit_ob` 门控）。快照携带，便于跨进程在命中结算里判门。
-      freezing_buff: Enum.any?(combat.buffs, &(&1.key == "freezing"))
+      freezing_buff: Enum.any?(combat.buffs, &(&1.key == "freezing")),
+      # LPC `me->query("family/family_name")`：qiankun-danuoyi 的
+      # `query_effect_parry` 只对明教弟子生效，故快照必须带门派名。
+      family_name: family_name_of(character)
     }
   end
+
+  # LPC `me->query("family/family_name")`；无门派时 LPC 返回 0，nil 判定等价。
+  defp family_name_of(%{meta: %{family: family}}) when is_map(family),
+    do: Map.get(family, :name) || Map.get(family, "name")
+
+  defp family_name_of(_character), do: nil
 
   # 有效等级展开：每个映射用法叠加特技等级（sword+liuxin-jian、parry+liuxin-jian、
   # force+liuxi-neigong……）。无映射的 NPC 快照原样保留。
@@ -263,7 +274,14 @@ defmodule Kantele.Combat.Engine do
   end
 
   defp parry_check(attacker, victim, round, ap, rng) do
-    pp = defense_power(victim, "parry", weapon_delta(attacker, victim), rng)
+    pp =
+      defense_power(
+        victim,
+        "parry",
+        weapon_delta(attacker, victim),
+        rng,
+        effect_parry(victim)
+      )
 
     if rand(rng, ap + pp) < pp do
       # (4) AP/(AP+PP)：招架成功；映射特技 / 基础 parry 文案优先（LPC query_parry_msg）。
@@ -352,15 +370,17 @@ defmodule Kantele.Combat.Engine do
 
   # 防守当量：busy 时除三（heart_beat 的 dp/3），下限 1。
   #
-  # `dodge_bonus` 对应 LPC `dp += dp / 100 * SKILL_D(dodge_skill)->query_effect_dodge(...)`；
+  # `effect_bonus` 对应 LPC 的两处被动加成：
+  #   dodge: `dp += dp / 100 * SKILL_D(dodge_skill)->query_effect_dodge(...)`（combatd.c:561）
+  #   parry: `pp += pp / 100 * SKILL_D(parry_skill)->query_effect_parry(...)`（combatd.c:636）
   # 无映射技能时恒为 0，因此旧的四参调用行为完全不变。
-  defp defense_power(victim, skill, delta, _rng, dodge_bonus \\ 0) do
+  defp defense_power(victim, skill, delta, _rng, effect_bonus \\ 0) do
     power =
       victim
       |> skill_power(skill, :defense)
       |> Kernel.+(delta)
 
-    power = power + div(power, 100) * dodge_bonus
+    power = power + div(power, 100) * effect_bonus
 
     power =
       case victim.busy > 0 do
@@ -391,6 +411,37 @@ defmodule Kantele.Combat.Engine do
   end
 
   defp effect_dodge(_victim), do: 0
+
+  # 防守方映射的 parry 特技的被动招架加成（combatd.c:634-636）。
+  # 与 dodge 不同，LPC 钩子还读防守方武器/门派，故回调上下文带这些字段。
+  # 缺省 / 未导出 / 非整数一律按 0 处理。
+  defp effect_parry(%Fighter{} = victim) do
+    skill_id = Map.get(victim.mapped, "parry")
+
+    case skill_id && Skills.get(skill_id) do
+      skill_module when is_atom(skill_module) ->
+        if function_exported?(skill_module, :query_effect_parry, 1) do
+          context = %{
+            skills: victim.skills,
+            weapon_name: victim.weapon_name,
+            weapon_skill_type: victim.weapon_skill_type,
+            family_name: victim.family_name
+          }
+
+          case skill_module.query_effect_parry(context) do
+            bonus when is_integer(bonus) and bonus >= 0 -> bonus
+            _ -> 0
+          end
+        else
+          0
+        end
+
+      _ ->
+        0
+    end
+  end
+
+  defp effect_parry(_victim), do: 0
 
   # 闪避文案：防守方映射特技优先（combatd.c:590），未映射时回落到基础
   # `dodge` 技能（LPC `if (!dodge_skill) dodge_skill = "dodge"`），两者都

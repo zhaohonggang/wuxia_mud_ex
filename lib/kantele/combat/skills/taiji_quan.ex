@@ -428,9 +428,14 @@ defmodule Kantele.Combat.Skills.TaijiQuan do
     end
   end
 
+  # LPC query_effect_parry：持械时直接返回 0（空手专属）。
   @impl true
-  def query_effect_parry(%{skills: skills} = stats) when map_size(skills) > 0 do
-    level = Map.get(stats.skills, "taiji-quan", 0)
+  def query_effect_parry(%{weapon_name: name})
+      when is_binary(name) and name != "",
+      do: 0
+
+  def query_effect_parry(stats) when is_map(stats) do
+    level = Stats.skill(stats, "taiji-quan")
 
     cond do
       level < 80 -> 0

@@ -131,6 +131,22 @@ defmodule Kantele.Combat.Skills.QiankunDanuoyi do
     end
   end
 
+  # LPC query_effect_parry：仅明教弟子享受该加成。
+  @impl true
+  def query_effect_parry(%{family_name: "明教"} = stats) when is_map(stats) do
+    level = Stats.skill(stats, "qiankun-danuoyi")
+
+    cond do
+      level < 80 -> 0
+      level < 200 -> 40
+      level < 280 -> 60
+      level < 350 -> 80
+      true -> 100
+    end
+  end
+
+  def query_effect_parry(_), do: 0
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

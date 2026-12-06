@@ -376,6 +376,27 @@ defmodule Kantele.Combat.Skills.TaijiJian do
     end
   end
 
+  # LPC query_effect_parry：非 sword 武器或无武器时返回 0。
+  @impl true
+  def query_effect_parry(%{weapon_skill_type: type}) when type != "sword", do: 0
+
+  def query_effect_parry(stats) when is_map(stats) and not is_map_key(stats, :weapon_skill_type),
+    do: 0
+
+  def query_effect_parry(stats) when is_map(stats) do
+    level = Stats.skill(stats, "taiji-jian")
+
+    cond do
+      level < 80 -> 0
+      level < 200 -> 50
+      level < 280 -> 80
+      level < 350 -> 100
+      true -> 120
+    end
+  end
+
+  def query_effect_parry(_), do: 0
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)
