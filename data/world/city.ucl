@@ -631,6 +631,15 @@ item_desc = {
   x = 3
   y = -1
   z = 0
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "caihuashe" weight = 100000 },
+          { key = "dushe" weight = 50000 },
+          { key = "lang" weight = 20000 }
+        ]
+      }
     }
 
   room_exits "jiaowai1" {

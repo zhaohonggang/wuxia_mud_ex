@@ -7,8 +7,11 @@ defmodule Kantele.Combat.Skills.WusheQuTest do
   - 内力：< 50 时清零并提示；否则扣 20 + random(10)
   - 房间 `quarrys` 缺失 → 「但是没有一条蛇出来」
   - `quarrys` 权重和为 0 → 「似乎没有什么蛇出来」
-  - 有权重 → 按权重选蛇；ex 侧尚无 `/clone/beast/*` 模板，走 LPC 的
-    `new()` 失败分支「似乎没有什么蛇出来」
+  - 有权重 → 按权重选蛇；模板缺失/非蛇 → 「似乎没有什么蛇出来」，
+    模板命中 → 「一条<蛇名>从草丛中窜了出来」
+
+  召蛇链路的成功分支需要真实房间 GenServer + CharacterSupervisor，见
+  `test/kantele/world/integration_wushe_qu_spawn_test.exs`。
   """
 
   use ExUnit.Case, async: false
@@ -171,13 +174,99 @@ defmodule Kantele.Combat.Skills.WusheQuTest do
       assert Enum.any?(self_texts(result), &(&1 =~ "你弹了半天，但是似乎没有什么蛇出来。"))
     end
 
-    test "quarrys 有权重 → 选中蛇但模板未移植，走 LPC new() 失败分支" do
+    test "quarrys 有权重 → 选中蛇但世界未装载模板，走 LPC new() 失败分支" do
       character = character(room: %{quarrys: %{"jinshe" => 100000, "dushe" => 50000}})
       conn = build_conn(character)
 
       result = WusheQu.do_effect(conn, character)
 
       assert Enum.any?(self_texts(result), &(&1 =~ "你弹了半天，但是似乎没有什么蛇出来。"))
+    end
+  end
+
+  # ---------------------------------------------------------------------------
+  # 召蛇：模板查找 / is_snake 判定 / 毒液等级 / 文案
+  # ---------------------------------------------------------------------------
+
+  describe "spawn_snake/4" do
+    test "spawn_hook 返回 {:ok, name} → 原样透出" do
+      hook = fn key, lvl -> {:ok, "蛇(#{key}/#{lvl})"} end
+
+      assert WusheQu.spawn_snake("dushe", 120, @room, spawn_hook: hook) ==
+               {:ok, "蛇(dushe/120)"}
+    end
+
+    test "spawn_hook 返回 :error → :error" do
+      assert WusheQu.spawn_snake("dushe", 120, @room, spawn_hook: fn _, _ -> :error end) ==
+               :error
+    end
+
+    test "spawn_hook 返回非契约值 → 归一为 :error" do
+      assert WusheQu.spawn_snake("dushe", 120, @room, spawn_hook: fn _, _ -> :nope end) ==
+               :error
+    end
+
+    test "世界未装载 clone_lib 模板 → :error（落 LPC 失败文案）" do
+      assert WusheQu.spawn_snake("dushe", 120, @room) == :error
+    end
+
+    test "key / room_id 非字符串 → :error" do
+      assert WusheQu.spawn_snake(nil, 120, @room) == :error
+      assert WusheQu.spawn_snake("dushe", 120, nil) == :error
+    end
+  end
+
+  describe "snake?/1（LPC snake->is_snake()）" do
+    test "env 带 is_snake=1 → true" do
+      proto = %Character{meta: %{env: %{"is_snake" => 1}}}
+
+      assert WusheQu.snake?(proto)
+    end
+
+    test "env 无 is_snake（非蛇类猎物如 tu/ji）→ false" do
+      proto = %Character{meta: %{env: %{}}}
+
+      refute WusheQu.snake?(proto)
+    end
+
+    test "meta 无 env → false（不抛异常）" do
+      proto = %Character{meta: %{}}
+
+      refute WusheQu.snake?(proto)
+    end
+  end
+
+  describe "boost_poison/2（LPC snake->add(\"snake_poison/level\" + random(lvl/5))）" do
+    test "lvl=100 → 加 0..19" do
+      env = WusheQu.boost_poison(%{"snake_poison/level" => 80}, 100)
+
+      assert env["snake_poison/level"] in 80..99
+    end
+
+    test "lvl<5 → div(lvl,5)==0，LPC random(0) 取 0，等级不变" do
+      assert WusheQu.boost_poison(%{"snake_poison/level" => 80}, 4) == %{
+               "snake_poison/level" => 80
+             }
+    end
+
+    test "等级键缺失时按 add 语义写入（LPC add 对缺失键从 0 起算）" do
+      env = WusheQu.boost_poison(%{}, 100)
+
+      assert env["snake_poison/level"] in 0..19
+    end
+
+    test "其它键原样保留" do
+      env = WusheQu.boost_poison(%{"is_snake" => 1, "snake_poison/perhit" => 10}, 4)
+
+      assert env["is_snake"] == 1
+      assert env["snake_poison/perhit"] == 10
+    end
+  end
+
+  describe "spawn_message/1" do
+    test "逐字对 LPC write(HIR \"你弹了一曲...一条\" + name + \"从草丛中窜了出来。\\n\")" do
+      assert WusheQu.spawn_message("毒蛇") ==
+               "你弹了一曲，只听一阵嗤嗤做响，一条毒蛇从草丛中窜了出来。\n"
     end
   end
 

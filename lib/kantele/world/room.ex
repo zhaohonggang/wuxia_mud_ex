@@ -829,6 +829,29 @@ defmodule Kantele.World.Room do
 
   def get_state_by_id(_room_id, _key), do: nil
 
+  @doc """
+  运行期：房间是否带某个 flag（对应 LPC `environment(me)->query("<flag>")`）。
+
+  房间 flags 由 UCL 的 `flags = [ "no_fight" ... ]` 声明（loader `parse_flags/1`），
+  与 `state`（`set("xxx", N)` 的数值属性）分属两条通道。技能/物品动作在
+  `do_effect` 里判 `no_fight` 时走本函数；房间进程不存在时返回 `false`
+  （安全降级，与 `get_state_by_id/2` 一致）。
+  """
+  def flag?(room_id, flag) when is_binary(room_id) and is_binary(flag) do
+    case :global.whereis_name({Kalevala.World.Room, room_id}) do
+      pid when is_pid(pid) ->
+        case Map.get(:sys.get_state(pid), :data) do
+          %{flags: flags} when is_list(flags) -> flag in flags
+          _ -> false
+        end
+
+      _ ->
+        false
+    end
+  end
+
+  def flag?(_room_id, _flag), do: false
+
   @doc "运行期：设置房间临时状态（对应 LPC `set_temp/2`）；无进程返回 `:error`。"
   def put_state_by_id(room_id, key, value) when is_binary(room_id) and is_binary(key) do
     update_room_data(room_id, fn room ->

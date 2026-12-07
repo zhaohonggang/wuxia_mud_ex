@@ -11,7 +11,9 @@ defmodule Kantele.Combat.Skills.WusheQu do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.NPCConfig
   alias Kantele.Character.Stats
+  alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers
 
   import Kalevala.Character.Conn, only: [put_character: 2]
@@ -75,17 +77,25 @@ defmodule Kantele.Combat.Skills.WusheQu do
   #
   # 舞蛇曲：按房间 `quarrys`（蛇类权重表）随机召出一条蛇。
   #
-  # ## 已知缺口（ex 侧未移植）
+  # ## 数据来源
   #
-  # LPC 的召唤物来自 `/clone/beast/<key>.c`（11 个蛇类 NPC 模板：caihuashe /
-  # dushe / jinshe / qingshe / yanjingshe / mangshe / fushe / wangshe /
-  # wubushe / xuanmang / jinshewang），ex 尚无这些 NPC 模板，也没有运行时
-  # 从模板实例化 NPC 的通道（现有 NPC 只能由 zone 加载或 `move_npc` 搬移）。
-  # 因此 `spawn_snake/2` 恒返回 `:error`，落到 LPC 自身的 `new()` 失败分支文案
-  # 「你弹了半天，但是似乎没有什么蛇出来。」——与 LPC 中模板加载失败的
-  # 表现完全一致，不属简化。房间 `quarrys` 属性同样未随房间数据迁移
-  # （`tmp/lost_key_triage.json` 记录 14 个房间丢失），故生产路径同样落到
-  # 「但是没有一条蛇出来」。
+  # - `quarrys`：UCL 房间的 `state.quarrys`（14 个 LPC 房间的回填，见
+  #   `data/world/{baituo,city,hengyang,huanghe,shenfeng}.ucl`）。装载期
+  #   `Loader.parse_state_value/1` 把 UCL 的对象数组还原成 `%{"键" => 权重}`
+  #   ——LPC `mapp(env->query("quarrys"))` 的形态。
+  # - 蛇模板：`/clone/beast/<key>.c` 的 11 份移植落在 `clone_lib` 区的
+  #   `characters`（无 `room_characters`，故不会被世界启动流程实例化，只作模板库），
+  #   运行时用 `Kantele.World.find_npc_definition("clone_lib:<key>")` 取原型。
+  #
+  # ## 仍未移植（LPC 侧存在、ex 侧缺口）
+  #
+  # 1. `inherit/char/snake.c` 的 `hit_ob()` 蛇毒注入（`affect_by("poison", ...)`、
+  #    `apply_condition("poison-supply", ...)`）与 `init()` 的自动 `kill_ob`
+  #    （`shedu-qiqiao < 100` 且身上无雄黄）。毒液表已随模板落进
+  #    `meta.env["snake_poison/*"]`（`do_effect` 的 `+random(lvl/5)` 也写在这里），
+  #    但咬中判定链尚未接通——属独立的「蛇毒/中毒」计划。
+  # 2. `snake.c die()` 的 `GIFT_D->delay_bonus` 经验/潜能奖励：`power` 已回填到
+  #    `meta.power`，掉落走 `CombatEvent.hunting_drops/2`，奖励公式仍缺。
   # ---------------------------------------------------------------------------
   @impl true
   def do_effect(conn, character) do
@@ -99,7 +109,7 @@ defmodule Kantele.Combat.Skills.WusheQu do
     room = Map.get(character.meta, :room, %{})
 
     # LPC: if ((env = environment(me))->query("no_fight")) return;
-    if Map.get(room, :no_fight, false) do
+    if no_fight?(character, room) do
       conn
     else
       cond do
@@ -121,7 +131,7 @@ defmodule Kantele.Combat.Skills.WusheQu do
           character = %{character | meta: %{character.meta | vitals: %{vitals | neili: vitals.neili - cost}}}
           conn = put_character(conn, character)
 
-          quarrys = Map.get(room, :quarrys)
+          quarrys = quarrys_for(character, room)
 
           # LPC: if (! mapp(env->query("quarrys"))) { write(HIY "你弹了半天，但是没有一条蛇出来。\n"); return; }
           if not is_map(quarrys) do
@@ -150,14 +160,9 @@ defmodule Kantele.Combat.Skills.WusheQu do
                   end
                 end)
 
-              case spawn_snake(snake_key, lvl) do
+              case spawn_snake(snake_key, lvl, character.room_id) do
                 {:ok, snake_name} ->
-                  # LPC: write(HIR "你弹了一曲，只听一阵嗤嗤做响，一条" + snake->name() +
-                  #              HIR "从草丛中窜了出来。\n" NOR);
-                  Helpers.render_to_player(
-                    conn,
-                    "你弹了一曲，只听一阵嗤嗤做响，一条#{snake_name}从草丛中窜了出来。\n"
-                  )
+                  Helpers.render_to_player(conn, spawn_message(snake_name))
 
                 :error ->
                   # LPC: if (! objectp(snake) || ! snake->is_snake()) { write("...似乎没有什么蛇出来。\n"); return; }
@@ -169,13 +174,123 @@ defmodule Kantele.Combat.Skills.WusheQu do
     end
   end
 
+  # LPC `env->query("no_fight")`：房间 flags 里的 no_fight（`Room.flag?/2`）。
+  # 单测可注入 `meta.room = %{no_fight: true}` 免造真房间进程。
+  defp no_fight?(character, room) do
+    Map.get(room, :no_fight) == true or Room.flag?(character.room_id, "no_fight")
+  end
+
+  # LPC `env->query("quarrys")`：房间 `state.quarrys`（装载期已归一为 map）。
+  defp quarrys_for(character, room) do
+    case Map.get(room, :quarrys) do
+      nil -> Room.get_state_by_id(character.room_id, "quarrys")
+      value -> value
+    end
+  end
+
   # LPC: catch(snake = new("/clone/beast/" + st[i]));
+  #      if (! objectp(snake) || ! snake->is_snake()) { ...失败文案... }
   #      snake->add("snake_poison/level" + random(lvl / 5));
   #      snake->move(env);
+  #      write(HIR "你弹了一曲，只听一阵嗤嗤做响，一条" + snake->name() +
+  #            HIR "从草丛中窜了出来。\n" NOR);
   #
-  # ex 侧尚无 `/clone/beast/*` 蛇类 NPC 模板与运行时实例化通道，恒返回 :error，
-  # 由调用方落到 LPC 的失败分支文案（见 moduledoc「已知缺口」）。
-  defp spawn_snake(_key, _lvl), do: :error
+  # `opts[:spawn_hook]`（`(key, lvl) -> {:ok, name} | :error`）供单测替身，
+  # 与 `Kantele.World.XiakedaoHiredHelper.spawn/3` 同一约定。
+  @doc false
+  def spawn_snake(key, lvl, room_id, opts \\ []) do
+    case Keyword.get(opts, :spawn_hook) do
+      fun when is_function(fun, 2) -> normalize_spawn(fun.(key, lvl))
+      _ -> do_spawn_snake(key, lvl, room_id)
+    end
+  end
+
+  defp normalize_spawn({:ok, name}) when is_binary(name), do: {:ok, name}
+  defp normalize_spawn(_), do: :error
+
+  defp do_spawn_snake(key, lvl, room_id) do
+    with true <- is_binary(key) and key != "",
+         true <- is_binary(room_id) and room_id != "",
+         %Kalevala.Character{} = proto <- Kantele.World.find_npc_definition("clone_lib:" <> key),
+         true <- snake?(proto),
+         {:ok, snake} <- start_snake(proto, room_id, lvl) do
+      {:ok, snake.name}
+    else
+      _ -> :error
+    end
+  end
+
+  # LPC `snake->is_snake()`（inherit/char/snake.c）。模板侧落成 env 标记
+  # `"is_snake" => 1`：非蛇类猎物（tu/ji/pao/hu/...）因此被拒，与 LPC 一致。
+  @doc false
+  def snake?(proto) do
+    Map.get(Map.get(proto.meta, :env) || %{}, "is_snake") == 1
+  end
+
+  defp start_snake(proto, room_id, lvl) do
+    zone_id = room_id |> String.split(":") |> hd()
+
+    with sup when is_pid(sup) <-
+           GenServer.whereis(Kalevala.World.CharacterSupervisor.global_name(zone_id)) do
+      snake = clone_snake(proto, room_id, zone_id, lvl)
+
+      case start_character(snake, sup) do
+        {:ok, _pid} -> {:ok, snake}
+        _ -> :error
+      end
+    else
+      _ -> :error
+    end
+  end
+
+  # `new()` 出一个新实例：换唯一 id、落房间、写毒液等级。
+  # 保留原型的 `meta.combat`（`set_temp("apply/...")` 在装载期已折进
+  # `combat.temp`，重置成 `Combat.new/0` 会把蛇的 apply 全丢掉）。
+  defp clone_snake(proto, room_id, zone_id, lvl) do
+    combat_config =
+      case Map.get(proto.meta, :combat_config) do
+        %NPCConfig{} = cfg -> %{cfg | spawn_room_id: room_id}
+        _ -> %NPCConfig{attitude: "aggressive", spawn_room_id: room_id}
+      end
+
+    %{
+      proto
+      | id: Kalevala.Character.generate_id(),
+        room_id: room_id,
+        meta: %{
+          proto.meta
+          | zone_id: zone_id,
+            combat_config: combat_config,
+            env: boost_poison(Map.get(proto.meta, :env) || %{}, lvl)
+        }
+    }
+  end
+
+  # LPC `snake->add("snake_poison/level" + random(lvl / 5))`。
+  # LPC 的 `random(0)` 取 0，故 `div(lvl, 5) == 0` 时不加。
+  @doc false
+  def boost_poison(env, lvl) do
+    add = if div(lvl, 5) > 0, do: :rand.uniform(div(lvl, 5)) - 1, else: 0
+    Map.update(env, "snake_poison/level", add, &(&1 + add))
+  end
+
+  defp start_character(snake, supervisor) do
+    Kalevala.World.start_character(snake,
+      supervisor_name: supervisor,
+      communication_module: Kantele.Communication,
+      initial_controller: Kantele.Character.SpawnController,
+      quit_view: {Kantele.Character.QuitView, "disconnected"}
+    )
+  rescue
+    _ -> :error
+  catch
+    _, _ -> :error
+  end
+
+  @doc false
+  def spawn_message(snake_name) do
+    "你弹了一曲，只听一阵嗤嗤做响，一条#{snake_name}从草丛中窜了出来。\n"
+  end
 
   @impl true
   def perform_list() do

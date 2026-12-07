@@ -372,10 +372,27 @@ defmodule Kantele.World.Loader do
   defp parse_room_state(nil), do: %{}
 
   defp parse_room_state(state) when is_map(state) do
-    Map.new(state, fn {key, value} -> {keyword_to_string(key), value} end)
+    Map.new(state, fn {key, value} -> {keyword_to_string(key), parse_state_value(value)} end)
   end
 
   defp parse_room_state(_), do: %{}
+
+  # 房间 state 里「键不能写成 UCL 键」的子表：LPC `set("quarrys", ([key : weight]))`
+  # 的键含数字（`lang2`），elias 的 UCL 键只允许 word + digit 之外的纯标识符，
+  # 故 UCL 侧写成对象数组 `[ { key = "lang2" weight = 50000 } ... ]`
+  # （与 `item_desc_dynamic` 同一先例）。装载时还原成 `%{"lang2" => 50000}`，
+  # 保持 LPC `mapp()` 的形态，消费方（wushe-qu）无需感知 UCL 编码细节。
+  defp parse_state_value(entries) when is_list(entries) and entries != [] do
+    if Enum.all?(entries, &match?(%{key: _, weight: _}, &1)) do
+      Map.new(entries, fn entry ->
+        {to_string(Map.get(entry, :key)), Map.get(entry, :weight)}
+      end)
+    else
+      entries
+    end
+  end
+
+  defp parse_state_value(value), do: value
 
   # P5-1：房间级 verb→handler 映射（LPC add_action("verb","handler") 的回源回填结果）。
   # UCL: actions = { convert = "bian"  climb = "pan" }。缺省 %{}（无行为变化，P7）。

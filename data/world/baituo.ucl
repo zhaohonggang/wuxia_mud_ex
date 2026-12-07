@@ -35,6 +35,18 @@ zones "baituo" {
   x = -3
   y = 5
   z = 3
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "caihuashe" weight = 100000 },
+          { key = "dushe" weight = 50000 },
+          { key = "jinshe" weight = 40000 },
+          { key = "qingshe" weight = 40000 },
+          { key = "yanjingshe" weight = 5000 },
+          { key = "mangshe" weight = 3000 }
+        ]
+      }
     }
 
   room_characters "cao1" {
@@ -67,6 +79,18 @@ zones "baituo" {
   x = -3
   y = 6
   z = 3
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "caihuashe" weight = 100000 },
+          { key = "dushe" weight = 50000 },
+          { key = "jinshe" weight = 40000 },
+          { key = "qingshe" weight = 40000 },
+          { key = "yanjingshe" weight = 5000 },
+          { key = "mangshe" weight = 3000 }
+        ]
+      }
     }
 
   room_characters "cao2" {
@@ -124,6 +148,16 @@ zones "baituo" {
   x = 1
   y = 1
   z = 1
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "caihuashe" weight = 100000 },
+          { key = "dushe" weight = 20000 },
+          { key = "jinshe" weight = 20000 },
+          { key = "qingshe" weight = 20000 }
+        ]
+      }
     }
 
   room_characters "caoping" {
@@ -883,6 +917,20 @@ item_desc = {
   x = -1
   y = 2
   z = 0
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "tu" weight = 100000 },
+          { key = "ji" weight = 80000 },
+          { key = "pao" weight = 50000 },
+          { key = "caihuashe" weight = 50000 },
+          { key = "dushe" weight = 20000 },
+          { key = "hu" weight = 5000 },
+          { key = "bao" weight = 2000 },
+          { key = "laohu" weight = 2000 }
+        ]
+      }
     }
 
   room_exits "shulin" {
@@ -900,6 +948,20 @@ item_desc = {
   x = -2
   y = 2
   z = 0
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "tu" weight = 100000 },
+          { key = "ji" weight = 80000 },
+          { key = "pao" weight = 50000 },
+          { key = "caihuashe" weight = 50000 },
+          { key = "dushe" weight = 20000 },
+          { key = "hu" weight = 5000 },
+          { key = "bao" weight = 2000 },
+          { key = "laohu" weight = 2000 }
+        ]
+      }
     }
 
   room_exits "shulin1" {
@@ -1182,6 +1244,18 @@ direction = "west"
   x = -3
   y = 7
   z = 3
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "caihuashe" weight = 100000 },
+          { key = "dushe" weight = 50000 },
+          { key = "jinshe" weight = 40000 },
+          { key = "qingshe" weight = 40000 },
+          { key = "yanjingshe" weight = 5000 },
+          { key = "mangshe" weight = 3000 }
+        ]
+      }
     }
 
   room_characters "zhulin" {
@@ -2731,6 +2805,7 @@ chats = [
       aliases = [ "mangshe", "mang she", "mang", "she" ]
       description = "这是一只昂首直立，吐着长舌芯的大蟒蛇。"
       age = 6
+      power = 45
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup()
@@ -2749,7 +2824,8 @@ chats = [
       #   inherit SNAKE -> mud/include/globals.h: #define SNAKE "/inherit/char/snake"
       #                     该基类 setup() 里 attitude="aggressive"、race="野兽"、
       #                     verbs={"bite"}，故 combat.attitude 取 aggressive。
-      #   set("power", ...) 未移植；无 set_skill。
+      #   set("power", 45) -> 顶层 power（loader 已解析，狩猎奖励用）。
+      #   无 set_skill。
 
   # LPC clone/beast/mangshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2761,6 +2837,7 @@ chats = [
       aliases = ["caihuashe", "caihua she", "caihua", "she"]
       description = "这是一只青幽幽的菜花蛇，头部呈椭圆形。"
       age = 1
+      power = 8
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup() 里是 aggressive
@@ -2777,7 +2854,8 @@ chats = [
       #                     该基类 setup()：set("race","野兽")、set("attitude","aggressive")、
       #                     set("verbs",({"bite"}))
       #   无 set_skill
-      #   set("snake_poison", ...)、set("power", ...) 的蛇毒机制未移植
+      #   set("power", 8) -> 顶层 power（loader 已解析，狩猎奖励用）
+      #   set("snake_poison", ...) 的蛇毒机制仍未移植
 
   # LPC clone/beast/caihuashe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2789,6 +2867,7 @@ chats = [
       aliases = ["dushe", "du she", "du", "she"]
       description = "一支昂首吐信的毒蛇正虎视眈眈地盯著你。"
       age = 1
+      power = 12
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup() 里是 aggressive
@@ -2804,7 +2883,8 @@ chats = [
       #                     该基类 setup()：set("race","野兽")、set("attitude","aggressive")、
       #                     set("verbs",({"bite"}))
       #   无 set_skill
-      #   set("snake_poison", ...)、set("power", ...) 的蛇毒机制未移植
+      #   set("power", 12) -> 顶层 power（loader 已解析，狩猎奖励用）
+      #   set("snake_poison", ...) 的蛇毒机制仍未移植
 
   # LPC clone/beast/dushe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2816,6 +2896,7 @@ chats = [
       aliases = ["fushe", "fu she", "fu", "she"]
       description = "只见它全身血红，头呈三角，长蛇吞吐，嗤嗤做响。"
       age = 3
+      power = 22
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup() 里是 aggressive
@@ -2831,7 +2912,8 @@ chats = [
       #                     该基类 setup()：set("race","野兽")、set("attitude","aggressive")、
       #                     set("verbs",({"bite"}))
       #   无 set_skill
-      #   set("snake_poison", ...)、set("power", ...) 的蛇毒机制未移植
+      #   set("power", 22) -> 顶层 power（loader 已解析，狩猎奖励用）
+      #   set("snake_poison", ...) 的蛇毒机制仍未移植
 
   # LPC clone/beast/fushe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2843,6 +2925,7 @@ chats = [
       aliases = ["jinshe", "jinhuan she", "jinhuan", "she"]
       description = "这是一只让人看了起毛骨悚然的金环蛇。"
       age = 1
+      power = 10
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup() 里是 aggressive
@@ -2860,7 +2943,8 @@ chats = [
       #                     该基类 setup()：set("race","野兽")、set("attitude","aggressive")、
       #                     set("verbs",({"bite"}))
       #   无 set_skill
-      #   set("snake_poison", ...)、set("power", ...) 的蛇毒机制未移植
+      #   set("power", 10) -> 顶层 power（loader 已解析，狩猎奖励用）
+      #   set("snake_poison", ...) 的蛇毒机制仍未移植
 
   # LPC clone/beast/jinshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2872,6 +2956,7 @@ chats = [
       aliases = ["qingshe", "qing she", "qing", "she"]
       description = "这是一只让人看了起鸡皮疙瘩的竹叶青蛇。"
       age = 1
+      power = 10
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup() 里是 aggressive
@@ -2887,7 +2972,8 @@ chats = [
       #                     该基类 setup()：set("race","野兽")、set("attitude","aggressive")、
       #                     set("verbs",({"bite"}))
       #   无 set_skill
-      #   set("snake_poison", ...)、set("power", ...) 的蛇毒机制未移植
+      #   set("power", 10) -> 顶层 power（loader 已解析，狩猎奖励用）
+      #   set("snake_poison", ...) 的蛇毒机制仍未移植
 
   # LPC clone/beast/qingshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2899,6 +2985,7 @@ chats = [
       aliases = ["yanjing wangshe", "yanjing", "wangshe", "she"]
       description = "这是一条五彩斑斓的眼镜王蛇，毒性为万蛇之最。"
       age = 3
+      power = 35
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup() 里是 aggressive
@@ -2914,7 +3001,8 @@ chats = [
       #                     该基类 setup()：set("race","野兽")、set("attitude","aggressive")、
       #                     set("verbs",({"bite"}))
       #   无 set_skill
-      #   set("snake_poison", ...)、set("power", ...) 的蛇毒机制未移植
+      #   set("power", 35) -> 顶层 power（loader 已解析，狩猎奖励用）
+      #   set("snake_poison", ...) 的蛇毒机制仍未移植
 
   # LPC clone/beast/wangshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2926,6 +3014,7 @@ chats = [
       aliases = ["wubushe", "wubu she", "wubu", "she"]
       description = "五步蛇是福建地方毒蛇，相传中毒行路五步即行倒毙。"
       age = 1
+      power = 20
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup() 里是 aggressive
@@ -2941,7 +3030,8 @@ chats = [
       #                     该基类 setup()：set("race","野兽")、set("attitude","aggressive")、
       #                     set("verbs",({"bite"}))
       #   无 set_skill
-      #   set("snake_poison", ...)、set("power", ...) 的蛇毒机制未移植
+      #   set("power", 20) -> 顶层 power（loader 已解析，狩猎奖励用）
+      #   set("snake_poison", ...) 的蛇毒机制仍未移植
 
   # LPC clone/beast/wubushe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2953,6 +3043,7 @@ chats = [
       aliases = ["yanjingshe", "yanjing she", "yanjing", "she"]
       description = "这是一条五彩斑斓的眼镜蛇，毒性猛烈之极。"
       age = 3
+      power = 28
 
       combat = {
         # inherit SNAKE -> mud/inherit/char/snake.c 的 setup() 里是 aggressive
@@ -2968,7 +3059,8 @@ chats = [
       #                     该基类 setup()：set("race","野兽")、set("attitude","aggressive")、
       #                     set("verbs",({"bite"}))
       #   无 set_skill
-      #   set("snake_poison", ...)、set("power", ...) 的蛇毒机制未移植
+      #   set("power", 28) -> 顶层 power（loader 已解析，狩猎奖励用）
+      #   set("snake_poison", ...) 的蛇毒机制仍未移植
 
   # LPC clone/beast/yanjingshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }

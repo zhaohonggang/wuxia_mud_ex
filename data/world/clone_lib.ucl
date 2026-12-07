@@ -65300,3 +65300,528 @@ chats = [
       }
       # LPC skill_name = "基本鞭法" skill_type = "whip" power_point = 30000 need_exp = 100000 min_lvl = 100 max_lvl = 300
     }
+
+# ===== LPC /clone/beast/*.c 蛇类 NPC 模板（11 个）=====
+# 这些是 wushe-qu「舞蛇曲」运行时 new("/clone/beast/<key>") 的模板来源；
+# 同时也是各房间 set("objects", ...) 静态蛇的同一个原型。
+# 本区只做模板库，不写 room_characters —— 故它们不会被世界启动流程实例化，
+# 只供 Kantele.World.find_npc_definition("clone_lib:<key>") 取原型。
+
+# Source: C:/files/git/mud/clone/beast/caihuashe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   create() 无 set("snake_poison")，毒液表取 inherit/char/snake.c setup() 的缺省值。
+#   set("max_jing", 200) 直接生效。
+  characters "caihuashe" {
+    name = "菜花蛇"
+    aliases = ["caihuashe", "caihua she", "caihua", "she"]
+    description = "这是一只青幽幽的菜花蛇，头部呈椭圆形。"
+    age = 1
+    power = 8
+
+    combat = {
+      attitude = "aggressive"
+      str = 15
+      dex = 16
+      max_qi = 200
+      max_jing = 200
+      combat_exp = 1000
+      apply = {
+        dodge = 80
+        defense = 80
+        unarmed_damage = 50
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 30 },
+      { key = "snake_poison/perhit" value = 10 },
+      { key = "snake_poison/maximum" value = 20 },
+      { key = "snake_poison/remain" value = 20 },
+      { key = "snake_poison/supply" value = 1 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }
+# Source: C:/files/git/mud/clone/beast/dushe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC 原文是 set("max_ging", 500)（g/j 笔误），引擎读 max_jing，故不落 max_jing。
+  characters "dushe" {
+    name = "毒蛇"
+    aliases = ["dushe", "du she", "du", "she"]
+    description = "一支昂首吐信的毒蛇正虎视眈眈地盯著你。"
+    age = 1
+    power = 12
+
+    combat = {
+      attitude = "aggressive"
+      str = 15
+      dex = 50
+      max_qi = 500
+      combat_exp = 8000
+      apply = {
+        dodge = 100
+        defense = 100
+        unarmed_damage = 50
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 80 },
+      { key = "snake_poison/remain" value = 20 },
+      { key = "snake_poison/maximum" value = 20 },
+      { key = "snake_poison/perhit" value = 10 },
+      { key = "snake_poison/supply" value = 1 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }
+# Source: C:/files/git/mud/clone/beast/fushe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC 原文是 set("max_ging", 1500)（g/j 笔误），引擎读 max_jing，故不落 max_jing。
+  characters "fushe" {
+    name = "腹蛇"
+    aliases = ["fushe", "fu she", "fu", "she"]
+    description = "只见它全身血红，头呈三角，长蛇吞吐，嗤嗤做响。"
+    age = 3
+    power = 22
+
+    combat = {
+      attitude = "aggressive"
+      str = 35
+      dex = 50
+      max_qi = 1500
+      combat_exp = 150000
+      apply = {
+        parry = 100
+        dodge = 100
+        attack = 80
+        defense = 100
+        unarmed_damage = 80
+        armor = 100
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 120 },
+      { key = "snake_poison/perhit" value = 10 },
+      { key = "snake_poison/remain" value = 50 },
+      { key = "snake_poison/maximum" value = 50 },
+      { key = "snake_poison/supply" value = 1 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }
+# Source: C:/files/git/mud/clone/beast/jinshe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC 原文是 set("max_ging", 300)（g/j 笔误），引擎读 max_jing，故不落 max_jing。
+  characters "jinshe" {
+    name = "金环蛇"
+    aliases = ["jinshe", "jinhuan she", "jinhuan", "she"]
+    description = "这是一只让人看了起毛骨悚然的金环蛇。"
+    age = 1
+    power = 10
+
+    combat = {
+      attitude = "aggressive"
+      str = 15
+      dex = 40
+      max_qi = 300
+      combat_exp = 5000
+      apply = {
+        dodge = 80
+        defense = 80
+        unarmed_damage = 35
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 40 },
+      { key = "snake_poison/perhit" value = 20 },
+      { key = "snake_poison/remain" value = 40 },
+      { key = "snake_poison/maximum" value = 40 },
+      { key = "snake_poison/supply" value = 2 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }
+# Source: C:/files/git/mud/clone/beast/jinshewang.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC 另有 unconcious() { this_object()->die(); }：昏迷即死（掉落照 die()）。
+  characters "jinshewang" {
+    name = "金蛇"
+    aliases = ["jinshewang", "jin she", "jin", "she"]
+    description = "这是一条几寸长的小蛇，通体金黄。"
+    age = 15
+    power = 200
+
+    combat = {
+      attitude = "aggressive"
+      str = 30
+      dex = 50
+      con = 30
+      max_qi = 3000
+      max_jing = 3000
+      neili = 5000
+      max_neili = 5000
+      combat_exp = 3000000
+      skills = {
+        unarmed = 300
+        dodge = 300
+        parry = 300
+        force = 300
+      }
+      apply = {
+        attack = 300
+        unarmed_damage = 200
+        defense = 600
+        armor = 200
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 300 },
+      { key = "snake_poison/perhit" value = 100 },
+      { key = "snake_poison/remain" value = 250 },
+      { key = "snake_poison/maximum" value = 250 },
+      { key = "snake_poison/supply" value = 50 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }
+# Source: C:/files/git/mud/clone/beast/mangshe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   create() 无 set("snake_poison")，毒液表取 inherit/char/snake.c setup() 的缺省值。
+#   item2 是 /clone/quarry/item/shepi（蛇皮），不是 shedan。
+  characters "mangshe" {
+    name = "蟒蛇"
+    aliases = ["mangshe", "mang she", "mang", "she"]
+    description = "这是一只昂首直立，吐着长舌芯的大蟒蛇。"
+    age = 6
+    power = 45
+
+    combat = {
+      attitude = "aggressive"
+      str = 50
+      dex = 20
+      con = 50
+      max_qi = 5000
+      max_jing = 5000
+      neili = 3000
+      max_neili = 3000
+      combat_exp = 300000
+      apply = {
+        force = 200
+        parry = 200
+        dodge = 200
+        attack = 180
+        defense = 180
+        unarmed_damage = 220
+        armor = 220
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 30 },
+      { key = "snake_poison/perhit" value = 10 },
+      { key = "snake_poison/maximum" value = 20 },
+      { key = "snake_poison/remain" value = 20 },
+      { key = "snake_poison/supply" value = 1 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shepi" }
+  }
+# Source: C:/files/git/mud/clone/beast/qingshe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC 原文是 set("max_ging", 400)（g/j 笔误），引擎读 max_jing，故不落 max_jing。
+  characters "qingshe" {
+    name = "竹叶青蛇"
+    aliases = ["qingshe", "qing she", "qing", "she"]
+    description = "这是一只让人看了起鸡皮疙瘩的竹叶青蛇。"
+    age = 1
+    power = 10
+
+    combat = {
+      attitude = "aggressive"
+      str = 15
+      dex = 40
+      max_qi = 400
+      combat_exp = 6000
+      apply = {
+        dodge = 90
+        defense = 90
+        unarmed_damage = 40
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 45 },
+      { key = "snake_poison/perhit" value = 25 },
+      { key = "snake_poison/remain" value = 45 },
+      { key = "snake_poison/maximum" value = 45 },
+      { key = "snake_poison/supply" value = 2 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }
+# Source: C:/files/git/mud/clone/beast/wangshe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC 原文是 set("max_ging", 2200)（g/j 笔误），引擎读 max_jing，故不落 max_jing。
+  characters "wangshe" {
+    name = "眼镜王蛇"
+    aliases = ["wangshe", "yanjing wangshe", "yanjing", "she"]
+    description = "这是一条五彩斑斓的眼镜王蛇，毒性为万蛇之最。"
+    age = 3
+    power = 35
+
+    combat = {
+      attitude = "aggressive"
+      str = 35
+      dex = 50
+      max_qi = 2200
+      combat_exp = 500000
+      apply = {
+        parry = 150
+        dodge = 150
+        attack = 150
+        defense = 180
+        unarmed_damage = 180
+        armor = 180
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 200 },
+      { key = "snake_poison/perhit" value = 60 },
+      { key = "snake_poison/remain" value = 100 },
+      { key = "snake_poison/maximum" value = 100 },
+      { key = "snake_poison/supply" value = 5 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }
+# Source: C:/files/git/mud/clone/beast/wubushe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC 原文是 set("max_ging", 700)（g/j 笔误），引擎读 max_jing，故不落 max_jing。
+  characters "wubushe" {
+    name = "五步蛇"
+    aliases = ["wubushe", "wubu she", "wubu", "she"]
+    description = "五步蛇是福建地方毒蛇，相传中毒行路五步即行倒毙。"
+    age = 1
+    power = 20
+
+    combat = {
+      attitude = "aggressive"
+      str = 15
+      dex = 40
+      max_qi = 700
+      combat_exp = 10000
+      apply = {
+        dodge = 120
+        defense = 120
+        unarmed_damage = 80
+        armor = 120
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 50 },
+      { key = "snake_poison/perhit" value = 25 },
+      { key = "snake_poison/remain" value = 50 },
+      { key = "snake_poison/maximum" value = 50 },
+      { key = "snake_poison/supply" value = 2 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }
+# Source: C:/files/git/mud/clone/beast/xuanmang.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC set_name 是 HIW "玄冰" HIR "赤" HIW "蟒" NOR -> 玄冰赤蟒。
+#   LPC 另有 unconcious() { this_object()->die(); }：昏迷即死（掉落照 die()）。
+  characters "xuanmang" {
+    name = "玄冰赤蟒"
+    aliases = ["xuanmang", "xuanbing chimang", "xuan", "bing", "xuanbing", "chimang", "mang", "snake"]
+    description = "这是一只雪山怪蛇，只见它通体雪白，眼如烈\n炎。看来这个冰洞是它的巢穴。\n"
+    age = 15
+    power = 300
+
+    combat = {
+      attitude = "aggressive"
+      str = 50
+      dex = 50
+      con = 100
+      max_qi = 20000
+      max_jing = 20000
+      neili = 6000
+      max_neili = 6000
+      combat_exp = 5000000
+      skills = {
+        unarmed = 500
+        dodge = 500
+        parry = 500
+        force = 500
+      }
+      apply = {
+        attack = 500
+        unarmed_damage = 300
+        defense = 500
+        armor = 300
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 300 },
+      { key = "snake_poison/perhit" value = 200 },
+      { key = "snake_poison/remain" value = 300 },
+      { key = "snake_poison/maximum" value = 300 },
+      { key = "snake_poison/supply" value = 30 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+    drop_c = { id = "blood" }
+  }
+# Source: C:/files/git/mud/clone/beast/yanjingshe.c
+# Zone: clone_lib
+# inherit SNAKE -> mud/inherit/char/snake.c：setup() 里 set("race","野兽")、
+#   set("unit","条")、set("limbs",({"头部","身体","七寸","尾巴"}))、
+#   set("verbs",({"bite"}))、set("attitude","aggressive")。
+# is_snake() 是 snake.c 的方法（返回 1），此处落成 env 的 "is_snake" 标记，
+# 供 wushe-qu 复现 LPC 的 `! snake->is_snake()` 判定。
+#   LPC 原文是 set("max_ging", 1800)（g/j 笔误），引擎读 max_jing，故不落 max_jing。
+  characters "yanjingshe" {
+    name = "眼镜蛇"
+    aliases = ["yanjingshe", "yanjing she", "yanjing", "she"]
+    description = "这是一条五彩斑斓的眼镜蛇，毒性猛烈之极。"
+    age = 3
+    power = 28
+
+    combat = {
+      attitude = "aggressive"
+      str = 35
+      dex = 50
+      max_qi = 1800
+      combat_exp = 200000
+      apply = {
+        parry = 120
+        dodge = 120
+        attack = 120
+        defense = 180
+        unarmed_damage = 180
+        armor = 180
+      }
+    }
+
+    # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
+    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    env = [
+      { key = "is_snake" value = 1 },
+      { key = "snake_poison/level" value = 150 },
+      { key = "snake_poison/perhit" value = 50 },
+      { key = "snake_poison/remain" value = 80 },
+      { key = "snake_poison/maximum" value = 80 },
+      { key = "snake_poison/supply" value = 3 }
+    ]
+
+    # LPC inherit SNAKE die() 的 item1/item2/item3
+    drop_a = { id = "sherou" }
+    drop_b = { id = "shedan" }
+  }

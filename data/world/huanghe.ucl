@@ -821,6 +821,20 @@ item_desc = {
   x = -1
   y = -4
   z = 0
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "tu" weight = 100000 },
+          { key = "ji" weight = 80000 },
+          { key = "pao" weight = 50000 },
+          { key = "caihuashe" weight = 50000 },
+          { key = "dushe" weight = 20000 },
+          { key = "hu" weight = 5000 },
+          { key = "bao" weight = 2000 },
+          { key = "laohu" weight = 2000 }
+        ]
+      }
     }
 
   room_exits "shulin2" {
@@ -856,6 +870,20 @@ item_desc = {
   x = -1
   y = -3
   z = 0
+      # LPC 同名房间的 set("quarrys", ([...]))：舞蛇曲(wushe-qu)按此权重表召蛇。
+      # 用对象数组而非 map，因为 elias 的 UCL 键不能含数字（如 lang2）。
+      state = {
+        quarrys = [
+          { key = "tu" weight = 100000 },
+          { key = "ji" weight = 80000 },
+          { key = "pao" weight = 50000 },
+          { key = "caihuashe" weight = 50000 },
+          { key = "dushe" weight = 20000 },
+          { key = "hu" weight = 5000 },
+          { key = "bao" weight = 2000 },
+          { key = "laohu" weight = 2000 }
+        ]
+      }
     }
 
   room_exits "shulin4" {
