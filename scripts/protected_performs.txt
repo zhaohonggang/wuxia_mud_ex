@@ -204,6 +204,7 @@ huzhua_shou/juehu.ex
 jiandun_zhusuo/fu.ex
 jiandun_zhusuo/qian.ex
 jiasha_fumogong/zhe.ex
+jian-jia.ex
 jidian_jian/dian.ex
 jiechen_dao/xiuluo.ex
 jieshou_jiushi/jie.ex

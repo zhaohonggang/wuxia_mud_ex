@@ -85,6 +85,7 @@ defmodule Kantele.Combat.Skills do
     "damo-jian" => Kantele.Combat.Skills.DamoJian,
     "fanliangyi-dao" => Kantele.Combat.Skills.FanliangyiDao,
     "jingang-buhuaiti" => Kantele.Combat.Skills.JingangBuhuaiti,
+    "jian-jia" => Kantele.Combat.Skills.JianJia,
     "jidian-jian" => Kantele.Combat.Skills.JidianJian,
     "jimie-zhua" => Kantele.Combat.Skills.JimieZhua,
     "jingang-zhi" => Kantele.Combat.Skills.JingangZhi,

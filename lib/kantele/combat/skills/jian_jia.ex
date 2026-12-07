@@ -12,6 +12,12 @@ defmodule Kantele.Combat.Skills.JianJia do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.Combat.Broadcast
+  alias Kantele.World.Room
+
+  import Kalevala.Character.Conn, only: [put_character: 2]
+
   @actions []
 
   @impl true
@@ -60,4 +66,97 @@ defmodule Kantele.Combat.Skills.JianJia do
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
+
+  # ---------------------------------------------------------------------------
+  # 歌谱技能效果钩子：do_effect/2
+  # 对应 LPC jian-jia.c do_effect(object me)
+  # 由 ItemActions.Play.maybe_do_effect/3 调用，对房间内所有目标广播琴韵文案。
+  # 无伤害、无 lvl 门栓（对照 LPC 源码，do_effect 直接遍历房间角色）。
+  # ---------------------------------------------------------------------------
+  @impl true
+  def do_effect(conn, character) do
+    # LPC: obs = all_inventory(environment(me));
+    targets = Room.characters_for_conn(conn)
+
+    conn =
+      Enum.reduce(targets, conn, fn target, acc ->
+        # LPC: if (! obs[i]->is_character() || obs[i] == me || ! living(obs[i]))
+        #               continue;
+        if target.id == character.id or target.meta.combat.dead do
+          acc
+        else
+          # LPC: tell_object(obs[i], HIC "但听琴韵中奏着「" HIW "蒹葭苍苍，白露为霜，所谓伊"
+          #                            "人，在天一方……" HIC "」\n却不知琴韵何以如此缠绵，竟"
+          #                            "似充满了思慕之情。\n" NOR);
+          acc =
+            Broadcast.publish(
+              acc,
+              "但听琴韵中奏着「蒹葭苍苍，白露为霜，所谓伊人，在天一方……」\n却不知琴韵何以如此缠绵，竟似充满了思慕之情。\n",
+              n2: target.name
+            )
+
+          # LPC: if (obs[i]->query_temp("love") == me->query("id"))
+          if PlayerMeta.get_temp(target.meta, "love") == character.id do
+            # LPC: tell_object(obs[i], HIM "你心中蓦地一动：他琴中所提的「伊人」难道"
+            #                            "是我么？\n" NOR);
+            acc =
+              Broadcast.publish(
+                acc,
+                "你心中蓦地一动：他琴中所提的「伊人」难道是我么？\n",
+                n2: target.name
+              )
+
+            # LPC: message("vision", HIM "\n只见" HIM + obs[i]->name() + HIM "的脸微"
+            #                          "微一红。\n" NOR, environment(obs[i]), ({obs[i]}));
+            Broadcast.publish(
+              acc,
+              "\n只见#{target.name}的脸微微一红。\n",
+              n1: character.name,
+              n2: target.name
+            )
+          else
+            acc
+          end
+        end
+      end)
+
+    # 恢复行动方作为 conn 的更新角色
+    conn = put_character(conn, character)
+
+    conn
+  end
+
+  @impl true
+  def perform_list() do
+    %{}
+  end
+
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # void do_effect(object me)
+  # {
+  #         object *obs;
+  #         int i;
+  #
+  #         obs = all_inventory(environment(me));
+  #         for (i = 0; i < sizeof(obs); i++)
+  #         {
+  #                 if (! obs[i]->is_character() || obs[i] == me || ! living(obs[i]))
+  #                         continue;
+  #
+  #                 tell_object(obs[i], HIC "但听琴韵中奏着「" HIW "蒹葭苍苍，白露为霜，所谓伊"
+  #                                     "人，在天一方……" HIC "」\n却不知琴韵何以如此缠绵，竟"
+  #                                     "似充满了思慕之情。\n" NOR);
+  #
+  #                 if (obs[i]->query_temp("love") == me->query("id"))
+  #                 {
+  #                         tell_object(obs[i], HIM "你心中蓦地一动：他琴中所提的「伊人」难道"
+  #                                             "是我么？\n" NOR);
+  #
+  #                         message("vision", HIM "\n只见" HIM + obs[i]->name() + HIM "的脸微"
+  #                                           "微一红。\n" NOR, environment(obs[i]), ({obs[i]}));
+  #
+  #                         continue;
+  #                 }
+  #         }
+  # }
 end
