@@ -9,6 +9,7 @@ defmodule Kantele.Character.ResearchCommand do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
+  alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Records
   alias Kantele.Character.SpecialSkills
   alias Kantele.Character.Stats
@@ -40,12 +41,45 @@ defmodule Kantele.Character.ResearchCommand do
     zuoyou-hubo
   )
 
+  # LPC research.c 第 55 行 `SKILL_D(skill)->type() == "knowledge"` 的提前拒绝。
+  # 从 `kungfu/skill/*.c` 的 `string type() { return "knowledge"; }` 逐条抄录（65 项）；
+  # technic（calligraphy/certosina/chess/drawing/driving/higgling/liquor）不在其中，
+  # 它们可研究。与上面 knowledge+technic 合表不同，此表只含会触发「只能靠学习」的技能。
+  @knowledge_skills ~w(
+    array baicao-jue baituo-michuan bencao-changshi bencao-shuli bihai-chaosheng
+    buddhism chinese-anthem chuancai-jiyi chuixiao-jifa cooking count
+    craft-cognize feed-power guangling-san guzheng-jifa hunting idle-force
+    japanese jian-jia jingluo-xue jueqing-yaoli lamaism liandan-shu literate
+    magic mahayana mathematics muslim persuading pretending qimen-wuxing
+    qingxin-pushan qiuyue-lai qufeng russian sanscrit shaolin-yishu
+    shenlong-mixin tadpole tanqin-jifa taohua-yaoli taohua-yuan taoism
+    tianmo-jue tieqin-yin training wudang-yaoli wudu-qishu wushe-qu
+    xiaoao-jianghu xiaoxiang-yeyu xiaoyao-qixue xingxiu-qishu xiyu-tiezheng
+    yangyan-shu yaowang-miaoshu yaowang-shenxin yunlong-xinfa zhengqi-jue
+    zhenjiu-shu zhenxin-fa zhenxin-yimaifa zuoyou-hubo
+  )
+
   def run(conn, %{"arg" => arg}) do
     character = conn.character
 
     cond do
+      # LPC research.c 第 27 行：`where->query("pigging")`。
+      pigging?(conn, character) ->
+        fail(conn, "你还是专心拱猪吧！\n")
+
       Combat.busy?(character.meta.combat) ->
         fail(conn, "你现在正忙着呢。\n")
+
+      # LPC 第 33 行：`t == me->query_temp("time/research")`（同一秒内连续研究）。
+      same_second?(character) ->
+        fail(
+          conn,
+          "你刚刚才研究过（如果你要连续研究，可以指明研究的次数）。\n"
+        )
+
+      # LPC 第 37 行：`where->query("no_fight") && me->query("doing") != "scheme"`。
+      no_fight_and_not_scheme?(conn, character) ->
+        fail(conn, "这里太纷杂，你没法作研究。\n")
 
       true ->
         case parse_args(arg) do
@@ -99,6 +133,18 @@ defmodule Kantele.Character.ResearchCommand do
       skill_level = Stats.skill(stats, skill_id)
 
       cond do
+        # LPC 第 48 行：`me->is_fighting()`。
+        Combat.fighting?(character.meta.combat) ->
+          fail(conn, "临阵磨枪？来不及啦。\n")
+
+        # LPC 第 52 行：`!(lvl = me->query_skill(skill, 1))`。
+        skill_level < 1 ->
+          fail(conn, "这项技能你还不会，研究什么？\n")
+
+        # LPC 第 55-56 行：`SKILL_D(skill)->type() == "knowledge"`。
+        skill_id in @knowledge_skills ->
+          fail(conn, "#{chinese_skill(skill_id)}只能靠你学习才能提高的。\n")
+
         skill_level < @min_skill_level ->
           fail(conn, "你对#{chinese_skill(skill_id)}的掌握程度还未到研究的程度。\n")
 
@@ -114,6 +160,35 @@ defmodule Kantele.Character.ResearchCommand do
     jing_cost_per = max(div(@base_jing_cost_per_int, max(stats.int, 1)), 10)
     skill_level = Stats.skill(stats, skill_id)
 
+    # LPC 第 62-72 行：`SKILL_D(skill)->valid_learn(me)` / `valid_research(me)` /
+    # `XUE_CMD->can_learn(me, skill)` 任一为 0 则静默 `return 0`（无文案）。
+    # 三门在 EX 无精确对应：skill behaviour 的 `valid_learn/2` 是「学习/练习资格」
+    # （含持械/最大内力等门，如 bagua-quan 必须空手），与 LPC research 调用的
+    # 「研究资格」语义不同；`valid_research` 与 `XUE_CMD->can_learn` 完全无对应。
+    # 直接复用 valid_learn/2 会误伤合法研究（实测 bagua-quan 被静默吞掉），故不接入，
+    # 三门均登记为架构缺口（见 docs/research-研修速度移植计划.zh-CN.md），不静默丢弃。
+    do_research_after_valid(
+      conn,
+      character,
+      skill_id,
+      requested_times,
+      stats,
+      vitals,
+      jing_cost_per,
+      skill_level
+    )
+  end
+
+  defp do_research_after_valid(
+         conn,
+         character,
+         skill_id,
+         requested_times,
+         stats,
+         vitals,
+         jing_cost_per,
+         skill_level
+       ) do
     cond do
       # LPC 第 170-171 行：`eff_jing < jing_cost` 直接拒。
       vitals.jing < jing_cost_per ->
@@ -128,7 +203,13 @@ defmodule Kantele.Character.ResearchCommand do
         |> prompt(CommandView, "prompt", %{})
 
       true ->
-        research_with_gates(conn, character, skill_id, requested_times, stats, vitals,
+        research_with_gates(
+          conn,
+          character,
+          skill_id,
+          requested_times,
+          stats,
+          vitals,
           jing_cost_per,
           skill_level
         )
@@ -145,10 +226,16 @@ defmodule Kantele.Character.ResearchCommand do
          jing_cost_per,
          skill_level
        ) do
+    # LPC 第 180 行 `me->set_temp("time/research", t)`：在 can_improve 门通过后、
+    # 研究循环前写入当前秒，下一秒内再次 research 会在 run/1 被 same_second? 拒绝。
+    character = %{
+      character
+      | meta: PlayerMeta.put_temp(character.meta, "time/research", :erlang.system_time(:second))
+    }
+
     related_bonus = compute_related_bonus(stats, skill_id)
 
-    improve_per =
-      if skill_level >= 500, do: div(related_bonus, 2), else: related_bonus
+    improve_per = if skill_level >= 500, do: div(related_bonus, 2), else: related_bonus
 
     # LPC 第 142 行：`improve = improve / 15 / (100 + difficult_level)`，逐步整除。
     difficulty = difficulty_level(stats, character, skill_id)
@@ -168,13 +255,16 @@ defmodule Kantele.Character.ResearchCommand do
 
     # LPC 第 160-167 行：六阴鬼脉（只限内功）、武星转世、房间 research_improve。
     attrs = Map.get(character, :attributes) || %{}
-    improve = if SpecialSkills.owned?(attrs, "guimai") and valid_enable?(skill_id, "force"),
-                do: improve + div(improve * 30, 100),
-                else: improve
 
-    improve = if SpecialSkills.owned?(attrs, "wuxing"),
-                do: improve + div(improve * 20, 100),
-                else: improve
+    improve =
+      if SpecialSkills.owned?(attrs, "guimai") and valid_enable?(skill_id, "force"),
+        do: improve + div(improve * 30, 100),
+        else: improve
+
+    improve =
+      if SpecialSkills.owned?(attrs, "wuxing"),
+        do: improve + div(improve * 20, 100),
+        else: improve
 
     improve = improve + div(improve * room_research_improve(conn), 100)
 
@@ -234,12 +324,12 @@ defmodule Kantele.Character.ResearchCommand do
          _skill_id,
          times,
          _jing_cost_per,
-       _improve,
-       _stats,
-       _vitals,
-       acc
-     )
-     when acc >= times,
+         _improve,
+         _stats,
+         _vitals,
+         acc
+       )
+       when acc >= times,
        do: {conn, acc}
 
   defp research_loop(
@@ -350,6 +440,31 @@ defmodule Kantele.Character.ResearchCommand do
         end
       end
     end)
+  end
+
+  # LPC research.c 第 27 行 `where->query("pigging")`：拱猪桌房间标志。
+  defp pigging?(conn, character) do
+    "pigging" in research_room_flags(conn, character)
+  end
+
+  # LPC research.c 第 37 行 `where->query("no_fight") && me->query("doing") != "scheme"`。
+  defp no_fight_and_not_scheme?(conn, character) do
+    "no_fight" in research_room_flags(conn, character) and
+      PlayerMeta.get_temp(character.meta, "doing") != "scheme"
+  end
+
+  # 房间标志：优先 conn.private.room_flags（单测注入），生产走 Kantele.World.room_flags/1。
+  defp research_room_flags(conn, character) do
+    case Map.get(Map.get(conn, :private) || %{}, :room_flags) do
+      flags when is_list(flags) -> flags
+      _ -> Kantele.World.room_flags(character.room_id)
+    end
+  end
+
+  # LPC research.c 第 33 行 `t == me->query_temp("time/research")`：同一秒连续研究。
+  # `t = time()` 为秒级整数；temp 键沿用 LPC 原名 "time/research"。
+  defp same_second?(character) do
+    PlayerMeta.get_temp(character.meta, "time/research") == :erlang.system_time(:second)
   end
 
   # LPC `F_SKILL::can_improve_skill/1`（feature/skill.c:255）：

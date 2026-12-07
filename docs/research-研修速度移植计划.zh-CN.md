@@ -61,7 +61,11 @@ Task #1687 的 7 项已闭合，但逐行复核 `research.c` 后发现以下既�
 
 ## 实施顺序（Task #1689）
 
-1. 先补纯前置门与 knowledge 类型拒绝（改动面小，独立测试）。
+1. ✅ **已闭合**：纯前置门与 knowledge 类型拒绝。
+   - `pigging` 房间标志（第 27 行）、`time/research` 同秒连续研究（第 33 行，并在通过 can_improve 门后写回 temp，第 180 行）、`no_fight && doing != "scheme"`（第 37 行）、`is_fighting`（第 48 行）、`!lvl`（第 52 行）、`type()=="knowledge"` 拒绝（第 55 行）。
+   - knowledge 表按 `kungfu/skill/*.c` 的 `string type() { return "knowledge"; }` 逐条抄录 65 项；technic（calligraphy/certosina/chess/drawing/driving/higgling/liquor）不在拒绝表内，可研究。
+   - **未接入的三门（架构缺口，不静默丢弃）**：第 62-72 行的 `SKILL_D(skill)->valid_learn(me)` / `valid_research(me)` / `XUE_CMD->can_learn(me, skill)`。EX 的 `valid_learn/2` 是「学习/练习资格」语义（含持械/最大内力门，如 bagua-quan 必须空手），与 LPC research 的「研究资格」语义不同——直接复用会误伤合法研究（实测 bagua-quan 被静默吞掉）；`valid_research` 与 `XUE_CMD->can_learn` 完全无 EX 对应。需新增 research 专用资格回调后再接入。
+   - 验证：`mix compile` 通过（仅余既有 `yanjiu_run/2 @impl` 告警）；定向 **25 tests / 0 failures**（原 16 + 新增 9 项前置门）。
 2. 再补开局文案与 vision 广播。
 3. 最后补相关技能 `valid_enable` / `query_action` / `query_scale` 完整计算；保留 LPC 整除顺序。
 4. 每步必须：`mix compile`、定向测试、`python tools/audit_doc_impl.py`、更新本文件与工作记忆。

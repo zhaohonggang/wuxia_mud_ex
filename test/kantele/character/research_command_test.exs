@@ -233,4 +233,80 @@ defmodule Kantele.Character.ResearchCommandTest do
       assert meta.vitals.jing == 150
     end
   end
+
+  describe "research.c 前置门（Task #1689 第1步）" do
+    test "rooms pigging 标志拒绝" do
+      p = player(skills: %{"sword" => 200})
+      conn = build_conn(p)
+      conn = %{conn | private: Map.put(conn.private, :room_flags, ["pigging"])}
+
+      conn = ResearchCommand.run(conn, %{"arg" => "sword 1"})
+      assert output_text(conn) =~ "你还是专心拱猪吧！"
+    end
+
+    test "同一秒连续研究拒绝" do
+      p = player(skills: %{"sword" => 200})
+      meta = PlayerMeta.put_temp(p.meta, "time/research", :erlang.system_time(:second))
+      p = %{p | meta: meta}
+
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 1"})
+      assert output_text(conn) =~ "你刚刚才研究过"
+    end
+
+    test "no_fight 房间且 doing != scheme 拒绝" do
+      p = player(skills: %{"sword" => 200})
+      conn = build_conn(p)
+      conn = %{conn | private: Map.put(conn.private, :room_flags, ["no_fight"])}
+
+      conn = ResearchCommand.run(conn, %{"arg" => "sword 1"})
+      assert output_text(conn) =~ "这里太纷杂，你没法作研究。"
+    end
+
+    test "no_fight 房间但 doing == scheme 放行" do
+      p = player(skills: %{"sword" => 200})
+      meta = PlayerMeta.put_temp(p.meta, "doing", "scheme")
+      conn = build_conn(%{p | meta: meta})
+      conn = %{conn | private: Map.put(conn.private, :room_flags, ["no_fight"])}
+
+      conn = ResearchCommand.run(conn, %{"arg" => "sword 1"})
+      refute output_text(conn) =~ "这里太纷杂"
+    end
+
+    test "战斗中拒绝" do
+      combat = %{Combat.new() | enemies: [%{id: "npc-1"}]}
+      p = player(skills: %{"sword" => 200}, combat: combat)
+
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 1"})
+      assert output_text(conn) =~ "临阵磨枪？来不及啦。"
+    end
+
+    test "技能不会时拒绝" do
+      p = player(skills: %{"sword" => 200})
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "unarmed 1"})
+      assert output_text(conn) =~ "这项技能你还不会，研究什么？"
+    end
+
+    test "knowledge 类型技能提前拒绝" do
+      p = player(skills: %{"literate" => 200})
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "literate 1"})
+      assert output_text(conn) =~ "读书只能靠你学习才能提高的。"
+    end
+
+    test "technic 类型技能可研究（不被 knowledge 门拦）" do
+      p = player(skills: %{"calligraphy" => 200})
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "calligraphy 1"})
+      refute output_text(conn) =~ "只能靠你学习才能提高的。"
+    end
+
+    test "研究成功后写入 time/research" do
+      p = player(skills: %{"sword" => 200})
+      before = :erlang.system_time(:second)
+
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 1"})
+      stored = PlayerMeta.get_temp(updated_meta(conn), "time/research")
+
+      assert is_integer(stored)
+      assert stored >= before
+    end
+  end
 end
