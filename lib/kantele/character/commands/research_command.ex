@@ -234,7 +234,8 @@ defmodule Kantele.Character.ResearchCommand do
       | meta: PlayerMeta.put_temp(character.meta, "time/research", :erlang.system_time(:second))
     }
 
-    related_bonus = compute_related_bonus(stats, skill_id)
+    related_bonus =
+      compute_related_bonus(stats, skill_id, &:rand.uniform/1, research_context(character, stats))
 
     improve_per = if skill_level >= 500, do: div(related_bonus, 2), else: related_bonus
 
@@ -450,12 +451,13 @@ defmodule Kantele.Character.ResearchCommand do
   # 本函数返回「未乘 500 级 /2 系数、未除 15/(100+difficulty)」的原始 improve，
   # 与 LPC 第 133 行末尾一致；/2 与整除在外层 research_with_gates 完成。
   #
-  # 一处已知保真缺口（EX 无对应，见 docs/research-研修速度移植计划.zh-CN.md）：
-  # LPC 第 105-113 行 `query_action(me,0)` 的 force/damage/attack/parry/dodge
-  # 加权加成——EX 的 query_action/3 是 (level, rng, attacker) 语义，传 0 取首招
-  # 不等价于 LPC 的「当前匹配招式」，暂不加成。
+  # 第 107-118 行：反向相关技能先调 `SKILL_D(ks[i])->query_action(me, 0)`，
+  # 再把选中招式的 force/damage/attack/parry/dodge 之和按 eff/1000 加成。
+  # EX 侧的 `query_action(level, rng, attacker)` 用角色快照里的技能等级选招，
+  # weapon 字段为 nil 对应 LPC 的 `weapon == 0`（空手表）。rng 参数供单测固定
+  # NewRandom 序列；生产路径传进程随机数，与 LPC `random()` 的消耗顺序对齐。
   @doc false
-  def compute_related_bonus(stats, skill_id) do
+  def compute_related_bonus(stats, skill_id, rng \\ &:rand.uniform/1, context \\ %{}) do
     is_force_skill = valid_enable?(skill_id, "force")
     scale = query_scale(skill_id)
 
@@ -473,7 +475,7 @@ defmodule Kantele.Character.ResearchCommand do
           backward =
             if valid_enable?(other_id, skill_id) or
                  (is_force_skill and valid_enable?(other_id, "force")),
-               do: [other_level],
+               do: [action_boosted_level(other_id, other_level, rng, context)],
                else: []
 
           forward ++ backward
@@ -485,6 +487,69 @@ defmodule Kantele.Character.ResearchCommand do
     |> Enum.sort(:desc)
     |> Enum.zip(scale)
     |> Enum.reduce(0, fn {level, factor}, acc -> acc + level * factor end)
+  end
+
+  # LPC research.c 第 107-118 行：
+  #   action = SKILL_D(ks[i])->query_action(me, 0);
+  #   eff = (int)me->query_skill(ks[i], 1);
+  #   if (action)
+  #       eff += (action["force"] + action["damage"] + action["attack"] +
+  #               action["parry"] + action["dodge"]) * eff / 1000;
+  # `query_action/3` 优先（极意式动态招式 / actionw 分表需要角色快照），
+  # 未覆写者由 Skill.__using__/1 的默认实现回落 query_action/2。
+  defp action_boosted_level(skill_id, level, rng, context) do
+    action =
+      case Skills.get(skill_id) do
+        module when is_atom(module) and not is_nil(module) ->
+          cond do
+            function_exported?(module, :query_action, 3) ->
+              module.query_action(level, rng, context)
+
+            function_exported?(module, :query_action, 2) ->
+              module.query_action(level, rng)
+
+            true ->
+              nil
+          end
+
+        _ ->
+          nil
+      end
+
+    if is_map(action) and map_size(action) > 0 do
+      weight =
+        Enum.reduce(["force", "damage", "attack", "parry", "dodge"], 0, fn key, acc ->
+          acc + (Map.get(action, key, 0) || 0)
+        end)
+
+      level + div(weight * level, 1000)
+    else
+      level
+    end
+  end
+
+  # LPC query_action(me, 0) 的 me 快照：skills 用于选招，mapped/marks/vitals
+  # 供少数「极意」与门派限定式 query_action 读取；weapon 字段为 nil 对应
+  # research.c 传入的 `0`（空手）。
+  defp research_context(character, stats) do
+    meta = character.meta || %{}
+    vitals = Map.get(meta, :vitals) || %{}
+
+    %{
+      id: character.id,
+      name: character.name,
+      skills: stats.skills || %{},
+      mapped: stats.mapped || %{},
+      marks: Map.get(meta, :marks) || %{},
+      meta: meta,
+      neili: Map.get(vitals, :neili, 0) || 0,
+      max_neili: Map.get(vitals, :max_neili, 0) || 0,
+      jiali: Map.get(stats, :jiali, 0) || 0,
+      busy: 0,
+      weapon_name: nil,
+      weapon_skill_type: nil,
+      attack_skill: nil
+    }
   end
 
   # LPC research.c 第 92-94 行：

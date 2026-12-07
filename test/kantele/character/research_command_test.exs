@@ -386,19 +386,47 @@ defmodule Kantele.Character.ResearchCommandTest do
 
     test "main_skill 已学会时跳过子技能（LPC 第92-94行）" do
       base = %Stats{int: 20, combat_exp: 100_000_000}
+      rng = fn _ -> 1 end
 
-      # bagua-zhang 的 main_skill 是 baihua-cuoquan；主技能未学会时子技能仍贡献
+      # bagua-zhang 的 main_skill 是 baihua-cuoquan；主技能未学会时子技能仍贡献。
+      # 200 级 query_action 选中第 3 招，权重和 167：
+      # eff = 200 + 167*200/1000 = 233；parry scale[0]=5 → 1165。
       stats_without_main = %{base | skills: %{"parry" => 200, "bagua-zhang" => 200}}
-      assert ResearchCommand.compute_related_bonus(stats_without_main, "parry") == 1000
+      assert ResearchCommand.compute_related_bonus(stats_without_main, "parry", rng) == 1165
 
       # 主技能已学会（>0）时子技能 bagua-zhang 被跳过；主技能 baihua-cuoquan
-      # 自身 valid_enable("parry") 为真，仍贡献 100 * scale[0](parry)=5 → 500。
+      # 自身 valid_enable("parry") 为真，100 级选中第 7 式、权重和 860 → eff=186。
+      # ls=[186]，乘 parry scale[0]=5 → 930。
       stats_with_main = %{
         base
         | skills: %{"parry" => 200, "bagua-zhang" => 200, "baihua-cuoquan" => 100}
       }
 
-      assert ResearchCommand.compute_related_bonus(stats_with_main, "parry") == 500
+      assert ResearchCommand.compute_related_bonus(stats_with_main, "parry", rng) == 930
+    end
+
+    test "query_action 选中招式的五项权重进入相关技能加成（LPC 第107-118行）" do
+      stats = %Stats{
+        int: 20,
+        skills: %{"parry" => 200, "bagua-quan" => 200},
+        combat_exp: 100_000_000
+      }
+
+      # rng 恒 1 → NewRandom(8) 取 index 2，权重和 191：
+      # eff = 200 + 191*200/1000 = 238；parry scale[0]=5 → 1190。
+      assert ResearchCommand.compute_related_bonus(stats, "parry", fn _ -> 1 end) == 1190
+    end
+
+    test "query_action 的不同随机选招改变加权加成" do
+      stats = %Stats{
+        int: 20,
+        skills: %{"parry" => 200, "bagua-quan" => 200},
+        combat_exp: 100_000_000
+      }
+
+      # rng 恒 15 → NewRandom(8) 取 index 7，权重和 482：
+      # eff = 200 + 482*200/1000 = 296；parry scale[0]=5 → 1480。
+      assert ResearchCommand.compute_related_bonus(stats, "parry", fn _ -> 15 end) == 1480
     end
 
     test "各门派代表技能的 main_skill 与 LPC 一致" do
