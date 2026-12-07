@@ -415,6 +415,7 @@ qishi_ji/juan.ex
 qiufeng_chenfa/chan.ex
 qiulin_shiye/wu.ex
 qiuyue-lai.ex
+qixian-wuxingjian.ex
 qixian_wuxingjian/shan.ex
 qixian_wuxingjian/yin.ex
 qixian_wuxingjian/zhu.ex

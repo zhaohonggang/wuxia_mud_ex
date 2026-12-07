@@ -28,7 +28,13 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Character.Vitals
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Skill
+  alias Kantele.World.Room
+
+  import Kalevala.Character.Conn, only: [put_character: 2]
 
   @action_unarmed [
     %{
@@ -355,6 +361,139 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
 
   @doc "持械招式表（供 score/look 与测试）"
   def sword_actions(), do: @action_sword
+
+  # ---------------------------------------------------------------------------
+  # 歌谱技能效果钩子：do_effect/2
+  # 对应 LPC qixian-wuxingjian.c do_effect(object me)
+  # 由 ItemActions.Play.maybe_do_effect/3 调用，对房间内所有目标施加
+  # 精气（jing+qi）范围伤害与创伤。
+  # ---------------------------------------------------------------------------
+  @impl true
+  def do_effect(conn, character) do
+    stats = character.meta.stats
+    vitals = character.meta.vitals
+
+    # LPC: lvl = me->query_skill("tanqin-jifa", 1) / 2 +
+    #             me->query_skill("qixian-wuxingjian", 1);
+    lvl = div(Stats.skill(stats, "tanqin-jifa"), 2) + Stats.skill(stats, id())
+
+    # LPC: if (environment(me)->query("no_fight")
+    #          || environment(me)->query("skybook")
+    #          || lvl < 150) return;
+    room = Map.get(character.meta, :room, %{})
+    if Map.get(room, :no_fight, false) or
+         Map.get(room, :skybook, false) or
+         lvl < 150 do
+      conn
+    else
+      # LPC: lvl = lvl / 5 + me->query_skill("force");
+      #      lvl /= 2;
+      lvl = div(div(lvl, 5) + Stats.skill(stats, "force"), 2)
+
+      my_max_neili = vitals.max_neili
+      my_qixian = Stats.skill(stats, id())
+
+      # LPC: obs = all_inventory(environment(me));
+      targets = Room.characters_for_conn(conn)
+
+      conn =
+        Enum.reduce(targets, conn, fn target, acc ->
+          # LPC: if (! obs[i]->is_character() || obs[i] == me || ! living(obs[i]))
+          #               continue;
+          if target.id == character.id or target.meta.combat.dead do
+            acc
+          else
+            # LPC: if (me->query_skill("qixian-wuxingjian") * 2 / 3 <
+            #             obs[i]->query_skill("qixian-wuxingjian"))
+            #         continue;
+            if div(my_qixian * 2, 3) <
+                 Stats.skill(target.meta.stats, "qixian-wuxingjian") do
+              acc
+            else
+              # LPC: if ((int)obs[i]->query_condition("die_guard")) continue;
+              if PlayerMeta.get_temp(target.meta, "guard_death") == 1 do
+                acc
+              else
+                # LPC: if (obs[i]->query("max_neili") < 10)
+                #         { tell_object(...); continue; }
+                if target.meta.vitals.max_neili < 10 do
+                  Broadcast.publish(
+                    acc,
+                    "你听后只觉得这首曲子平平常常，没半点特殊之处。\n",
+                    n2: target.name
+                  )
+                else
+                  # LPC: if (obs[i]->query("max_neili") + 500 > me->query("max_neili"))
+                  #         { tell_object(...); continue; }
+                  if target.meta.vitals.max_neili + 500 > my_max_neili do
+                    Broadcast.publish(
+                      acc,
+                      "你听后只觉心头一紧，可是自己内力深厚，丝毫不受影响。\n",
+                      n2: target.name
+                    )
+                  else
+                    # LPC: if (lvl + random(lvl) < obs[i]->query("skill("force")))
+                    #         { tell_object(...); continue; }
+                    if lvl + :rand.uniform(lvl) <
+                         Stats.skill(target.meta.stats, "force") do
+                      Broadcast.publish(
+                        acc,
+                        "你听了心中不禁微微一动，发现这曲子颇有奥妙之处。\n",
+                        n2: target.name
+                      )
+                    else
+                      # LPC: damage = me->query("max_neili") - obs[i]->query("max_neili");
+                      damage = my_max_neili - target.meta.vitals.max_neili
+
+                      # LPC: if (damage < 500) { tell_object(...); continue; }
+                      if damage < 500 do
+                        Broadcast.publish(
+                          acc,
+                          "你忽然觉得一阵迷乱，连忙运了一口气，才清醒过来。\n",
+                          n2: target.name
+                        )
+                      else
+                        # LPC: damage /= 10;
+                        damage = div(damage, 10)
+
+                        # LPC: obs[i]->receive_damage("jing", damage / 2, me);
+                        #      obs[i]->receive_wound("jing", damage / 2, me);
+                        #      obs[i]->receive_damage("qi", damage * 2, me);
+                        #      obs[i]->receive_wound("qi", damage * 2, me);
+                        target_vitals =
+                          target.meta.vitals
+                          |> Vitals.damage(:jing, div(damage, 2))
+                          |> Vitals.wound(:jing, div(damage, 2))
+                          |> Vitals.damage(:qi, damage * 2)
+                          |> Vitals.wound(:qi, damage * 2)
+
+                        target =
+                          %{target | meta: %{target.meta | vitals: target_vitals}}
+
+                        acc = put_character(acc, target)
+
+                        # LPC: tell_object(obs[i], ...心神不定...)
+                        Broadcast.publish(
+                          acc,
+                          "你听得心神不定，只感呼吸不畅，鼓膜轰鸣，目不视物，几欲晕倒。\n",
+                          n2: target.name
+                        )
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end)
+
+    # 恢复行动方作为 conn 的更新角色（do_play 期望 conn.private.update_character
+    # 为行动方本人）
+    conn = put_character(conn, character)
+
+    conn
+  end
+  end
 
   @impl true
   def perform_list() do
