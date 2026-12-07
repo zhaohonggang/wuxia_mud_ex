@@ -14,6 +14,7 @@ defmodule Kantele.Combat.Skills.DamoJian do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Combat.Skill
   alias Kantele.Character.Stats
 
 

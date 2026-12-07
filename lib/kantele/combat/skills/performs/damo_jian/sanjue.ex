@@ -5,21 +5,29 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.Sanjue do
   达摩剑法（剑 sword）连击绝技：三次 do_attack（apply/attack 0/100/200 后回退
   -300）；要求 dex>=30、force>=200、dodge>=200、sword>=200、neili>=150、
   sword 已激发映射 damo-jian。消耗内力 75，出招后忙乱 1+random(3)。
+  三次连击在目标侧经 `Engine.attack_round/3` 结算，每轮 carry 累加的
+  apply/attack 加成（0/100/300 相对基础值）。
   """
 
   @behaviour Kantele.Combat.Perform
 
   import Kalevala.Character.Conn
 
+  alias Kalevala.Event
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
+  alias Kantele.Combat.Fighter
+  alias Kantele.Combat.Messages
+  alias Kantele.Combat.Performs
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
   alias Kantele.Character.Stats
+  alias Kantele.Character.Vitals
 
   @perform_id "damo-jian/sanjue"
 
   @impl true
+  @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
   def run(conn) do
     character = conn.character
     stats = character.meta.stats
@@ -112,19 +120,80 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.Sanjue do
     start_msg = "$N使出达摩剑的绝技「达摩三绝剑」，攻速陡然加快！\n"
     conn = Broadcast.publish(conn, start_msg, n1: character.name)
 
-    # LPC: me->add("neili", -75); me->start_busy(1 + random(3));
-    #      me->add_temp("apply/attack", 0/100/200); COMBAT_D->do_attack(me, target, weapon, 0);
-    #      me->add_temp("apply/attack", -300);
+    # LPC: me->add("neili", -75);
     vitals = %{character.meta.vitals | neili: character.meta.vitals.neili - 75}
-    combat = Combat.start_busy(character.meta.combat, 1 + Engine.rand(&:rand.uniform/1, 3))
-    character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
+    character = %{character | meta: %{character.meta | vitals: vitals}}
 
-    # TODO: 三次连击（apply/attack 0/100/200 回退 -300）对应 Engine.attack_round/3，
-    #       需将 character/target 转为 Fighter 后调用，跨进程补全。
-    _ = target
+    # 把攻击方 Fighter 快照发给目标，由目标侧 resolve_incoming 结算三次 do_attack
+    attacker_fighter = Fighter.from_character(character)
+
+    send(target.pid, %Event{
+      from_pid: self(),
+      topic: "combat/perform-incoming",
+      data: %{
+        attacker: ref(character),
+        perform_id: @perform_id,
+        fighter: attacker_fighter,
+        rng: &:rand.uniform/1
+      }
+    })
 
     conn
     |> put_character(character)
     |> assign(:prompt, false)
+  end
+
+  @impl true
+  def resolve_incoming(conn, character, attacker, data) do
+    if character.meta.combat.dead do
+      conn
+    else
+      do_resolve_incoming(conn, character, attacker, data)
+    end
+  end
+
+  defp do_resolve_incoming(conn, character, attacker, data) do
+    rng = Map.get(data, :rng, &:rand.uniform/1)
+    attacker_fighter = Map.get(data, :fighter)
+    victim_fighter = Fighter.from_character(character)
+
+    # 三次 do_attack，apply/attack 累加加成：0 / 100 / 300（相对基础值）
+    # LPC: add_temp("apply/attack", 0) -> do_attack -> add_temp(100) -> do_attack
+    #      -> add_temp(200) -> do_attack -> add_temp(-300) 恢复
+    base_attack = Map.get(attacker_fighter.applies, :attack, 0)
+
+    {total_damage, total_wounded, all_segments} =
+      Enum.reduce([0, 100, 300], {0, 0, []}, fn attack_bonus, {dmg_acc, wound_acc, seg_acc} ->
+        round_attacker =
+          %Fighter{attacker_fighter | applies: Map.put(attacker_fighter.applies, :attack, base_attack + attack_bonus)}
+
+        round = Engine.attack_round(round_attacker, victim_fighter, rng: rng)
+
+        {dmg_acc + round.damage, wound_acc + round.wounded, seg_acc ++ round.segments}
+      end)
+
+    # 应用伤害到受击方
+    vitals =
+      character.meta.vitals
+      |> Vitals.damage(:qi, total_damage)
+      |> Vitals.wound(:qi, total_wounded)
+
+    character = %{character | meta: %{character.meta | vitals: vitals}}
+
+    # 攻击方忙乱 1+random(3)（经 perform-feedback 回传，对应 LPC start_busy 在连击之后）
+    busy = 1 + Engine.rand(rng, 3)
+    Performs.feedback(attacker, 0, busy)
+
+    # 广播三段攻击文案（$N/$n/$l/$w 已在 Round.segments 中，interpolate 替换为真实名字）
+    bindings = [n1: attacker.name, n2: character.name]
+    text = all_segments |> IO.iodata_to_binary() |> Messages.interpolate(bindings)
+    conn = Broadcast.publish(conn, text)
+
+    conn
+    |> put_character(character)
+  end
+
+  defp ref(character) do
+    %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
   end
 end
