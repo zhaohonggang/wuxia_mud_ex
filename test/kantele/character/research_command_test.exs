@@ -8,10 +8,14 @@ defmodule Kantele.Character.ResearchCommandTest do
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Character.Combat
+  alias Kantele.Combat.Skills
+
+  @seed {1, 2, 3}
 
   defp player(opts \\ []) do
     vitals = %Vitals{
       jing: Keyword.get(opts, :jing, 2000),
+      max_jing: Keyword.get(opts, :max_jing, 2000),
       jingli: Keyword.get(opts, :jingli, 2000),
       neili: Keyword.get(opts, :neili, 9000),
       max_neili: Keyword.get(opts, :max_neili, 10000),
@@ -21,6 +25,7 @@ defmodule Kantele.Character.ResearchCommandTest do
     stats = %Stats{
       int: Keyword.get(opts, :int, 20),
       skills: Keyword.get(opts, :skills, %{"sword" => 200}),
+      combat_exp: Keyword.get(opts, :combat_exp, 100_000_000),
       potential: Keyword.get(opts, :potential, 100),
       learned_points: Keyword.get(opts, :learned_points, 0)
     }
@@ -31,12 +36,32 @@ defmodule Kantele.Character.ResearchCommandTest do
       pid: self(),
       room_id: "test:room",
       inventory: [],
+      attributes: Keyword.get(opts, :attributes, %{}),
       meta: %PlayerMeta{
         vitals: vitals,
         stats: stats,
-        combat: Keyword.get(opts, :combat, Combat.new())
+        combat: Keyword.get(opts, :combat, Combat.new()),
+        env: Keyword.get(opts, :env, %{})
       }
     }
+  end
+
+  defp conn_for(player, opts) do
+    conn = build_conn(player)
+
+    case Keyword.get(opts, :room) do
+      nil -> conn
+      room -> %{conn | private: %{conn.private | room: room}}
+    end
+  end
+
+  # LPC `random(n)` 与 EX `:rand.uniform(n)` 都按进程随机种子取值；
+  # 先算期望值再重置同一种子，可精确断言 gain 而不是仅断言范围。
+  defp seeded_gain(improve, seed \\ @seed) do
+    :rand.seed(:exsss, seed)
+    expected = if improve > 0, do: :rand.uniform(improve) - 1, else: 0
+    :rand.seed(:exsss, seed)
+    expected
   end
 
   defp output_text(conn) do
@@ -94,19 +119,118 @@ defmodule Kantele.Character.ResearchCommandTest do
       assert output_text(conn) =~ "潜能"
     end
 
-    test "精力不足时只研究一次" do
-      p = player(skills: %{"sword" => 200}, jing: 5, potential: 100, learned_points: 0)
-      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 10"})
-      text = output_text(conn)
-      assert text =~ "累了" or text =~ "研究"
-    end
-
-    test "研究成功提升技能" do
-      p = player(skills: %{"sword" => 200, "force" => 200}, potential: 50, learned_points: 0)
+    test "can_improve_skill 实战经验门拒绝研究" do
+      p = player(skills: %{"sword" => 200}, combat_exp: 0)
       conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 1"})
 
+      assert output_text(conn) =~ "缺乏实战经验"
+      assert Stats.skill(updated_meta(conn).stats, "sword") == 200
+    end
+
+    test "eff_jing 低于单次消耗时按 LPC 直接拒绝" do
+      p = player(skills: %{"sword" => 200}, jing: 5)
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 10"})
+
+      assert output_text(conn) =~ "精力不济"
+      assert Stats.skill(updated_meta(conn).stats, "sword") == 200
+    end
+
+    test "精力只够一次时中途停止并把 jing 清零" do
+      p = player(skills: %{"sword" => 200}, jing: 60)
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 3"})
+      meta = updated_meta(conn)
+
+      assert output_text(conn) =~ "累了"
+      assert meta.vitals.jing == 0
+      assert meta.stats.learned_points == 1
+    end
+
+    test "improve 被 random(improve) 消费而非固定 +1" do
+      # sword 200 / int 20 / related 0 / difficulty 100：
+      # improve = 0 + div(200, 50) + trunc((20/12)^2) = 4 + 2 = 6
+      p = player(skills: %{"sword" => 200}, jing: 2000)
+      base_conn = build_conn(p)
+      expected_gain = seeded_gain(6)
+
+      conn = ResearchCommand.run(base_conn, %{"arg" => "sword 1"})
+      meta = updated_meta(conn)
+
+      assert Stats.skill(meta.stats, "sword") == 200 + expected_gain
+      assert meta.stats.learned_points == 1
+      assert meta.vitals.jing == 1950
+      assert output_text(conn) =~ "有些新的领悟"
+    end
+
+    test "悟性平方项按 lvl=499/500 分支精确计算" do
+      # 499: div(499,50) + trunc((12/12)^2) = 9 + 1 = 10
+      # 500: div(500,50) + trunc((12/6)^2)  = 10 + 4 = 14
+      p499 = player(skills: %{"sword" => 499}, int: 12)
+      conn499_base = build_conn(p499)
+      gain_499 = seeded_gain(10)
+      conn499 = ResearchCommand.run(conn499_base, %{"arg" => "sword 1"})
+      assert Stats.skill(updated_meta(conn499).stats, "sword") == 499 + gain_499
+
+      p500 = player(skills: %{"sword" => 500}, int: 12)
+      conn500_base = build_conn(p500)
+      gain_500 = seeded_gain(14)
+      conn500 = ResearchCommand.run(conn500_base, %{"arg" => "sword 1"})
+      assert Stats.skill(updated_meta(conn500).stats, "sword") == 500 + gain_500
+    end
+
+    test "guimai / wuxing / 房间 research_improve 依次叠加" do
+      # force 200 / int 20：base = 4 + 2 = 6
+      # guimai(+30%) -> 7；wuxing(+20%) -> 8；room(+100%) -> 16
+      attrs = %{
+        "special_skill/guimai" => true,
+        "special_skill/wuxing" => true
+      }
+
+      p = player(skills: %{"force" => 200}, attributes: attrs)
+      base_conn = conn_for(p, room: %{attrs: %{"research_improve" => 100}})
+      expected_gain = seeded_gain(16)
+
+      conn = ResearchCommand.run(base_conn, %{"arg" => "force 1"})
+
+      assert Stats.skill(updated_meta(conn).stats, "force") == 200 + expected_gain
+    end
+
+    test "guimai 只对 valid_enable(force) 的技能生效" do
+      # sword 不 valid_enable("force")：improve 仍为 4
+      p = player(skills: %{"sword" => 200}, attributes: %{"special_skill/guimai" => true})
+      base_conn = build_conn(p)
+      expected_gain = seeded_gain(6)
+
+      conn = ResearchCommand.run(base_conn, %{"arg" => "sword 1"})
+      assert Stats.skill(updated_meta(conn).stats, "sword") == 200 + expected_gain
+    end
+
+    test "首次研究输出 query_skill_name 招式名" do
+      p = player(skills: %{"bagua-quan" => 200})
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "bagua-quan 1"})
+      skill_name = Skills.get("bagua-quan").query_skill_name(200)
+
+      assert is_binary(skill_name)
+      assert output_text(conn) =~ "对「#{skill_name}」这一招"
+    end
+
+    test "auto_regenerate 成功时同一次研究继续" do
+      p =
+        player(
+          skills: %{"sword" => 200, "force" => 200},
+          jing: 60,
+          max_jing: 200,
+          neili: 9000,
+          env: %{"auto_regenerate" => 1}
+        )
+
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 2"})
+      meta = updated_meta(conn)
       text = output_text(conn)
-      assert text =~ "领悟" or text =~ "研究"
+
+      assert text =~ "继续进行研究"
+      refute text =~ "累了"
+      assert meta.stats.learned_points == 2
+      assert meta.vitals.jing == 150
     end
   end
 end

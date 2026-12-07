@@ -3,52 +3,71 @@
 ## 范围
 
 - LPC 源：`C:\files\git\mud\cmds\skill\research.c`
-- EX 现状：`lib/kantele/character/commands/research_command.ex`
-- 已闭合（B3 批次 55）：`SKILL_D(skill)->difficult_level()` 已由 26 个技能模块实装，研修命令经 `Skills.get/1` 优先取 arity 2（带角色上下文）、回落 arity 1、再回落默认 100；分母 `100 + difficulty` 按 LPC 逐步整除。
+- EX 实现：`lib/kantele/character/commands/research_command.ex`
+- 定向测试：`test/kantele/character/research_command_test.exs`
 
-## 真实缺口（本批未改，严禁静默丢信息）
+## 已闭合（B3 批次 56 / Task #1687）
 
-1. **`improve` 结果未被消费**
-   - LPC：`me->improve_skill(skill, random(improve))`（第 213 行），LPC `random(n)` 为 `0..n-1`。
-   - EX：`Stats.improve_skill(stats, skill_id)` 固定 `+1`，`improve` 作为 `_improve` 被丢弃。
-   - 影响：难度 9000 的技能（`huntian-baojian`）在 EX 仍按 1 级/次成长，LPC 应几乎不成长。
+1. **`improve` 被真实消费（LPC 第 213 行）**
+   - `gain = lpc_random(improve)`，其中 `lpc_random(n) = :rand.uniform(n) - 1`，严格对应 LPC `random(n)` 的 `0..n-1`。
+   - 技能等级通过 `Stats.set_skill/3` 写入；`Stats.spend_potential/1` 保留（见第 5 项）。
+   - 验证：固定 `:rand.seed` 后精确断言 gain，而不是仅断言「有成长」。
 
-2. **悟性加成公式不同**
-   - LPC：`improve += lvl / 50 + to_int(pow(int / 6.0, 2))`（`lvl>=500`）；否则 `lvl / 50 + to_int(pow(int / 12.0, 2))`。
-   - EX：`improve + div(lvl, 50) + :rand.uniform(div(int, 6))`（`lvl>=500`）；否则 `div(lvl,50) + :rand.uniform(div(int,12))`。
-   - 差异：LPC 是确定性平方项且 500 级仍是 `lvl/50`（EX 误写 `lvl/50` 相同但随机项不同）；需按 LPC 精确改写并去掉 `:rand`。
+2. **悟性平方项精确建模（LPC 第 153-158 行）**
+   - `lvl >= 500`：`div(lvl, 50) + trunc(:math.pow(int / 6.0, 2))`。
+   - `lvl < 500`：`div(lvl, 50) + trunc(:math.pow(int / 12.0, 2))`。
+   - 删除旧的 `:rand.uniform(div(int, 6/12))` 随机项。
+   - 验证：`lvl=499/500`、`int=12` 分别得到 improve 10/14，固定种子断言 gain。
 
-3. **转世 / 房间加成未建模**
-   - `special_skill/guimai` 且 `valid_enable("force")` → `improve += improve * 30 / 100`（第 160 行）。
-   - `special_skill/wuxing` → `improve += improve * 20 / 100`（第 163 行）。
-   - `where->query("research_improve")` → `improve += improve * n / 100`（第 166 行）。
+3. **转世 / 房间加成按 LPC 顺序叠加（第 160-167 行）**
+   - `guimai` 且 `valid_enable("force")` → `improve + div(improve * 30, 100)`。
+   - `wuxing` → `improve + div(improve * 20, 100)`。
+   - 房间 `research_improve` → `improve + div(improve * room_value, 100)`。
+   - 验证：`force 200` 基底 6 → guimai 7 → wuxing 8 → room 100% 16；并验证 `guimai` 对 `sword` 不生效。
 
-4. **`can_improve_skill(skill)` 门缺失**
-   - LPC 第 173 行：不满足时输出「也许是缺乏实战经验…」并直接返回。
-   - EX 无对应检查。
+4. **`can_improve_skill` 门（第 173-178 行）**
+   - 对应 LPC `feature/skill.c:255`：`knowledge`/`technic` 恒 1；`martial`/`poison` 要求 `lvl^3/10 <= combat_exp`。
+   - 逐条抄录 `kungfu/skill/*.c` 中显式 `string type()` 为 knowledge/technic 的技能 id（含 `array`、`axe`、`bencao-changshi`、`jingluo-xue`、`magic`、`training`、两处唐门技能等）；未列出者按 SKILL 基类默认 `"martial"` 处理。
+   - 验证：`combat_exp=0` 且 `sword=200` 时输出「缺乏实战经验」且不成长。
 
-5. **潜能/悟性点数方向不符**
-   - LPC 第 214 行：`me->add("learned_points", 1)`（增加）。
-   - EX：`Stats.spend_potential(stats, 1)`（减少 potential）；`learned_points` 未变动。
-   - 需核对 EX 的 potential/learned_points 语义后决定是双写还是替换。
+5. **潜能 / learned_points 方向（第 214 行）**
+   - 复核后确认是**误报**：EX `Stats.spend_potential/2` 的语义就是 `learned_points += cost`，而 `available_potential = potential - learned_points`，与 LPC `add("learned_points", 1)` 一致。无需双写。
+   - 同时修正 `save/1`：保存 `conn.private.update_character || conn.character`，避免把研究前快照写回数据库。
 
-6. **首研招式提示缺失**
-   - LPC 第 200-208 行：`SKILL_D(skill)->query_skill_name(lvl)` 有结果时输出专属提示。
-   - EX 固定输出「有些新的领悟」。
+6. **首研招式提示（第 201-212 行）**
+   - 改为优先调用 `SKILL_D(skill)->query_skill_name(lvl)` 的 EX 对应 `query_skill_name/1`；未实现的技能返回 nil 并走「有些新的领悟」。
+   - 验证：`bagua-quan` 在 `lvl=200` 输出 `query_skill_name(200)` 的招式名。
 
-7. **自动回气续研缺失**
-   - LPC 第 184-192 行：`env/auto_regenerate` 且 `force/regenerate->exert(me, me)` 成功时 `i--` 继续。
-   - EX 精力不足即停止。
+7. **自动回气续研（第 184-192 行）**
+   - 研究循环改为递归：精力不足时若 `meta.env.auto_regenerate` 开启，调用 `Kantele.Combat.Skills.Force.Regenerate` 的 spec；成功则打印「你觉得精神好了一些，继续进行研究。」并让同一轮继续，失败则按 LPC 把 `jing` 置 0 并停止。
+   - 调用前同步 `conn.character` 并清除上一轮 `update_character`，否则 exert 会基于旧快照回血并覆盖已获得的技能成长。
+   - 验证：`jing=60`、`max_jing=200`、两次研究时成功续研，`learned_points=2`，最终 `jing=150`。
 
-## 实施顺序
+## 本批验证
 
-1. 先补 4/5 的纯门与点数语义（改动面小，可独立测试）。
-2. 再补 2/3 的公式项，保留 LPC 整除顺序（`div(div(a,b),c)` 不可合并）。
-3. 最后补 1/6/7（需要 `Stats.improve_skill/3` 或等价的 `set_skill` 路径，以及技能招式名查询、force/regenerate exert 调用）。
-4. 每步必须：`mix compile`、定向测试、`mix test test/kantele/character/research_command_test.exs`、`python tools/audit_doc_impl.py`。
+- `mix compile`：通过（仅余既有 `@impl true for yanjiu_run/2` 警告）。
+- `mix test test/kantele/character/research_command_test.exs`：**16/0**。
+- `mix test test/kantele/character`：**2737 tests / 12 failures**，12 项均为既有 Equipment/Carry（`BadBooleanError` / Ecto sandbox）基线红，非本批引入。
+- `python tools/audit_doc_impl.py`：审计基线与批次 55 一致（`missing_skills=0`、`missing_performs=0`、`dead_perform_grants=2` 为预期、其余均为 0）。
+
+## 新发现：仍待迁移（Task #1689）
+
+Task #1687 的 7 项已闭合，但逐行复核 `research.c` 后发现以下既有简化尚未建模，已登记为 Task #1689，禁止静默丢弃：
+
+1. 第 27-38 行：`where->query("pigging")`、第 33-35 行 `time/research` 连续研究间隔、`where->query("no_fight")` 且 `doing != "scheme"`。
+2. 第 52-72 行：`is_fighting()`、knowledge 类型提前拒绝（`type()=="knowledge"` → 「只能靠你学习才能提高的」）、`valid_learn`、`valid_research`、`XUE_CMD->can_learn`。
+3. 第 79-81 行：开局「你开始研究 N 次有关「技能」的奥秘。」与 `message("vision", ... 在冥神思索。)`。
+4. 第 87-141 行：相关技能选择需按 `valid_enable` 双向判定、子技能 `main_skill()` 去重、`query_action(me, 0)` 的 `force/damage/attack/parry/dodge` 加成、降序排序，以及 `query_scale(skill)` 逐项相乘；当前 `compute_related_bonus/2` 仅把全部技能等级简单求和，是保真缺口。
+
+## 实施顺序（Task #1689）
+
+1. 先补纯前置门与 knowledge 类型拒绝（改动面小，独立测试）。
+2. 再补开局文案与 vision 广播。
+3. 最后补相关技能 `valid_enable` / `query_action` / `query_scale` 完整计算；保留 LPC 整除顺序。
+4. 每步必须：`mix compile`、定向测试、`python tools/audit_doc_impl.py`、更新本文件与工作记忆。
 
 ## 验收标准
 
-- 上述 7 项全部实装或有明确的架构阻塞说明（并在本文件登记）。
-- 每个公式项有 LPC 逐行对照与边界测试（`lvl=499/500`、`int=1/6/12`、转世特技组合）。
-- 不引入无注释的简化；任何省略都写明原因与对应 LPC 行号。
+- Task #1687 的 7 项：全部实装并通过固定种子边界测试（`lvl=499/500`、`int=12`、转世特技组合）。
+- Task #1689 的 4 组：实装或写明架构阻塞；任何省略都必须写明 LPC 行号。
+- 不引入无注释的简化。

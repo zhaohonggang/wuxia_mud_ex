@@ -10,12 +10,35 @@ defmodule Kantele.Character.ResearchCommand do
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
   alias Kantele.Character.Records
+  alias Kantele.Character.SpecialSkills
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Performs.Simple
   alias Kantele.Combat.Skills
+  alias Kantele.Combat.Skills.Force.Regenerate
 
   @max_times 100
   @min_skill_level 180
   @base_jing_cost_per_int 1000
+
+  # LPC `F_SKILL::can_improve_skill/1`：type() 为 knowledge/technic 的技能恒可提升，
+  # 只有 martial/poison 才受 `lvl^3/10 <= combat_exp` 门限制。
+  # 这里逐条抄录 `kungfu/skill/*.c` 里显式 `string type()` 返回这两类的技能 id；
+  # 未列出者走 SKILL 基类默认 "martial"。
+  @knowledge_or_technic_skills ~w(
+    array axe baicao-jue baituo-michuan bencao-changshi bencao-shuli
+    bihai-chaosheng buddhism calligraphy certosina chess chinese-anthem
+    chuancai-jiyi chuixiao-jifa cooking count craft-cognize drawing driving
+    feed-power guangling-san guzheng-jifa higgling hunting idle-force japanese
+    jian-jia jingluo-xue jueqing-yaoli lamaism liandan-shu liquor literate magic
+    mahayana mathematics muslim persuading pretending qimen-wuxing
+    qingxin-pushan qiuyue-lai qufeng russian sanscrit shaolin-yishu
+    shenlong-mixin tadpole tangmen-medical tangmen-poison tanqin-jifa
+    taohua-yaoli taohua-yuan taoism tianmo-jue tieqin-yin training wudang-yaoli
+    wudu-qishu wushe-qu xiaoao-jianghu xiaoxiang-yeyu xiaoyao-qixue
+    xingxiu-qishu xiyu-tiezheng yangyan-shu yaowang-miaoshu yaowang-shenxin
+    yunlong-xinfa zhengqi-jue zhenjiu-shu zhenxin-fa zhenxin-yimaifa
+    zuoyou-hubo
+  )
 
   def run(conn, %{"arg" => arg}) do
     character = conn.character
@@ -68,7 +91,6 @@ defmodule Kantele.Character.ResearchCommand do
 
   defp start_research(conn, character, skill_name, times) do
     stats = character.meta.stats
-    vitals = character.meta.vitals
 
     if times < 1 or times > @max_times do
       fail(conn, "研究次数最少一次，最多也不能超过一百次。\n")
@@ -90,79 +112,225 @@ defmodule Kantele.Character.ResearchCommand do
     stats = character.meta.stats
     vitals = character.meta.vitals
     jing_cost_per = max(div(@base_jing_cost_per_int, max(stats.int, 1)), 10)
-
-    # Related skill bonuses
-    related_bonus = compute_related_bonus(stats, skill_id)
-
-    # Scale formula
     skill_level = Stats.skill(stats, skill_id)
 
+    cond do
+      # LPC 第 170-171 行：`eff_jing < jing_cost` 直接拒。
+      vitals.jing < jing_cost_per ->
+        fail(conn, "你觉得你精力不济，实在没有办法进行研究。\n")
+
+      # LPC 第 173-178 行：`can_improve_skill(skill)` 门。
+      not can_improve_skill?(stats, skill_id) ->
+        conn
+        |> render(CommandView, "text", %{
+          text: "也许是缺乏实战经验，你感到难以继续研究#{chinese_skill(skill_id)}的问题了。\n"
+        })
+        |> prompt(CommandView, "prompt", %{})
+
+      true ->
+        research_with_gates(conn, character, skill_id, requested_times, stats, vitals,
+          jing_cost_per,
+          skill_level
+        )
+    end
+  end
+
+  defp research_with_gates(
+         conn,
+         character,
+         skill_id,
+         requested_times,
+         stats,
+         vitals,
+         jing_cost_per,
+         skill_level
+       ) do
+    related_bonus = compute_related_bonus(stats, skill_id)
+
     improve_per =
-      if skill_level >= 500 do
-        div(related_bonus, 2)
-      else
-        related_bonus
-      end
+      if skill_level >= 500, do: div(related_bonus, 2), else: related_bonus
 
-    # LPC `improve = improve / 15 / (100 + SKILL_D(skill)->difficult_level())`：
-    # 逐步整除，不可合并分母；旧端口把难度写死为 100。
+    # LPC 第 142 行：`improve = improve / 15 / (100 + difficult_level)`，逐步整除。
     difficulty = difficulty_level(stats, character, skill_id)
-    improve = max(div(div(improve_per, 15), 100 + difficulty), 1)
+    base_improve = div(div(improve_per, 15), 100 + difficulty)
 
-    # Intelligence bonus
-    improve =
+    # LPC 第 153-158 行：确定性平方项，旧端口误用 `:rand.uniform(div(int, 6))`。
+    int = Map.get(stats, :int) || 0
+
+    int_square =
       if skill_level >= 500 do
-        improve + div(skill_level, 50) + :rand.uniform(div(stats.int, 6))
+        trunc(:math.pow(int / 6.0, 2))
       else
-        improve + div(skill_level, 50) + :rand.uniform(div(stats.int, 12))
+        trunc(:math.pow(int / 12.0, 2))
       end
 
-    # Cap at learned_points availability
-    available = Stats.available_potential(stats)
+    improve = base_improve + div(skill_level, 50) + int_square
 
+    # LPC 第 160-167 行：六阴鬼脉（只限内功）、武星转世、房间 research_improve。
+    attrs = Map.get(character, :attributes) || %{}
+    improve = if SpecialSkills.owned?(attrs, "guimai") and valid_enable?(skill_id, "force"),
+                do: improve + div(improve * 30, 100),
+                else: improve
+
+    improve = if SpecialSkills.owned?(attrs, "wuxing"),
+                do: improve + div(improve * 20, 100),
+                else: improve
+
+    improve = improve + div(improve * room_research_improve(conn), 100)
+
+    available = Stats.available_potential(stats)
     times = min(requested_times, available)
 
     if times < 1 do
       fail(conn, "你的潜能不够研究这么多次了。\n")
     else
-      {stats, vitals, times_done, _improve} =
-        Enum.reduce_while(1..times, {stats, vitals, 0, improve}, fn _i,
-                                                                    {stats, vitals, acc, imp} ->
-          jing = vitals.jing
+      # LPC 第 201-212 行：首次研究的专属招式名（LPC 取 action["skill_name"]）。
+      first_text =
+        case first_skill_name(skill_id, skill_level) do
+          nil -> "你研究了一会，似乎对「#{chinese_skill(skill_id)}」有些新的领悟。\n"
+          name -> "你研究了一会，对「#{name}」这一招似乎想通了些什么。\n"
+        end
 
-          if jing < jing_cost_per do
-            {:halt, {stats, vitals, acc, imp}}
-          else
-            vitals = %{vitals | jing: jing - jing_cost_per}
-            stats = Stats.spend_potential(stats, 1)
-            {stats, _} = Stats.improve_skill(stats, skill_id)
-            {:cont, {stats, vitals, acc + 1, imp}}
-          end
-        end)
-
-      new_character = %{character | meta: %{character.meta | stats: stats, vitals: vitals}}
-      new_conn = put_character(conn, new_character)
+      # LPC 第 182-215 行：逐次研究；auto_regenerate 成功时同一 i 重试。
+      {conn, times_done} =
+        research_loop(
+          conn,
+          character,
+          skill_id,
+          times,
+          jing_cost_per,
+          improve,
+          stats,
+          vitals,
+          0
+        )
 
       cond do
         times_done == 0 ->
           fail(conn, "你今天太累了，结果什么也没有研究成。\n")
 
         times_done < requested_times ->
-          text = "你觉得太累了，研究了#{chinese_number(times_done)}次后只好停下来休息。\n"
+          text =
+            first_text <>
+              "你觉得太累了，研究了#{chinese_number(times_done)}次后只好停下来休息。\n"
 
-          new_conn
+          conn
           |> render(CommandView, "text", %{text: text})
           |> prompt(CommandView, "prompt", %{})
           |> save()
 
         true ->
-          text = "你研究了一会儿，似乎对「#{chinese_skill(skill_id)}」有些新的领悟。\n"
-
-          new_conn
-          |> render(CommandView, "text", %{text: text})
+          conn
+          |> render(CommandView, "text", %{text: first_text})
           |> prompt(CommandView, "prompt", %{})
           |> save()
       end
+    end
+  end
+
+  defp research_loop(
+         conn,
+         _character,
+         _skill_id,
+         times,
+         _jing_cost_per,
+       _improve,
+       _stats,
+       _vitals,
+       acc
+     )
+     when acc >= times,
+       do: {conn, acc}
+
+  defp research_loop(
+         conn,
+         character,
+         skill_id,
+         times,
+         jing_cost_per,
+         improve,
+         stats,
+         vitals,
+         acc
+       ) do
+    if vitals.jing < jing_cost_per do
+      case auto_regenerate(conn, character, stats, vitals) do
+        {:ok, conn, character, stats, vitals} ->
+          conn =
+            render(conn, CommandView, "text", %{
+              text: "你觉得精神好了一些，继续进行研究。\n"
+            })
+
+          research_loop(
+            conn,
+            character,
+            skill_id,
+            times,
+            jing_cost_per,
+            improve,
+            stats,
+            vitals,
+            acc
+          )
+
+        {:error, conn, character, stats, vitals} ->
+          vitals = %{vitals | jing: 0}
+          character = %{character | meta: %{character.meta | stats: stats, vitals: vitals}}
+          {put_character(conn, character), acc}
+      end
+    else
+      # LPC 第 213-214 行：`improve_skill(skill, random(improve))` + `add("learned_points", 1)`。
+      # EX 的 `Stats.spend_potential/2` 就是增加 learned_points（potential - learned_points 为可用量）。
+      gain = lpc_random(improve)
+      new_level = Stats.skill(stats, skill_id) + gain
+      stats = stats |> Stats.set_skill(skill_id, new_level) |> Stats.spend_potential(1)
+      vitals = %{vitals | jing: vitals.jing - jing_cost_per}
+      character = %{character | meta: %{character.meta | stats: stats, vitals: vitals}}
+      conn = put_character(conn, character)
+
+      research_loop(
+        conn,
+        character,
+        skill_id,
+        times,
+        jing_cost_per,
+        improve,
+        stats,
+        vitals,
+        acc + 1
+      )
+    end
+  end
+
+  # LPC 第 184-192 行：`env/auto_regenerate` 且 force/regenerate exert 成功时
+  # 打印提示并让同一轮研究继续。失败时保留 exert 的失败文案并把 jing 置 0。
+  defp auto_regenerate(conn, character, stats, vitals) do
+    env = Map.get(character.meta, :env) || %{}
+    enabled = Map.get(env, "auto_regenerate") || Map.get(env, :auto_regenerate) || false
+
+    if enabled do
+      current = %{character | meta: %{character.meta | stats: stats, vitals: vitals}}
+
+      # Simple.run/4 读的是 conn.character；先同步当前角色并清掉上一轮留下的
+      # update_character，否则 exert 会基于旧快照回血并覆盖已获得的技能成长。
+      regen_conn = %{
+        conn
+        | character: current,
+          private: %{conn.private | update_character: nil}
+      }
+
+      regen_conn = Simple.run(regen_conn, Regenerate.spec())
+      regen_character = regen_conn.private.update_character || regen_conn.character
+      regen_stats = regen_character.meta.stats
+      regen_vitals = regen_character.meta.vitals
+
+      if regen_vitals.jing > vitals.jing do
+        {:ok, regen_conn, regen_character, regen_stats, regen_vitals}
+      else
+        {:error, regen_conn, regen_character, regen_stats, regen_vitals}
+      end
+    else
+      {:error, conn, character, stats, vitals}
     end
   end
 
@@ -183,6 +351,64 @@ defmodule Kantele.Character.ResearchCommand do
       end
     end)
   end
+
+  # LPC `F_SKILL::can_improve_skill/1`（feature/skill.c:255）：
+  # knowledge/technic 恒 1；martial/poison 要求 lvl^3/10 <= combat_exp。
+  defp can_improve_skill?(stats, skill_id) do
+    if skill_id in @knowledge_or_technic_skills do
+      true
+    else
+      level = Stats.skill(stats, skill_id)
+      div(level * level * level, 10) <= (Map.get(stats, :combat_exp) || 0)
+    end
+  end
+
+  # LPC `SKILL_D(skill)->valid_enable(usage)`。
+  defp valid_enable?(skill_id, usage) do
+    case Skills.get(skill_id) do
+      module when is_atom(module) ->
+        function_exported?(module, :valid_enable, 1) and module.valid_enable(usage) == true
+
+      _ ->
+        false
+    end
+  end
+
+  # LPC `environment(me)->query("research_improve")`：房间快照可注入，生产数据缺省 0。
+  defp room_research_improve(conn) do
+    room = Map.get(conn, :room) || Map.get(Map.get(conn, :private) || %{}, :room)
+    attrs = if is_map(room), do: Map.get(room, :attrs) || Map.get(room, "attrs") || %{}, else: %{}
+
+    value =
+      if is_map(attrs),
+        do: Map.get(attrs, "research_improve") || Map.get(attrs, :research_improve),
+        else: nil
+
+    if is_integer(value) and value > 0, do: value, else: 0
+  end
+
+  # LPC 第 203 行：`SKILL_D(skill)->query_skill_name(lvl)`。
+  # 未实现该钩子的技能（如基本 sword）返回 nil，走「有些新的领悟」分支。
+  defp first_skill_name(skill_id, level) do
+    case Skills.get(skill_id) do
+      module when is_atom(module) ->
+        if function_exported?(module, :query_skill_name, 1) do
+          case module.query_skill_name(level) do
+            name when is_binary(name) and name != "" -> name
+            _ -> nil
+          end
+        else
+          nil
+        end
+
+      _ ->
+        nil
+    end
+  end
+
+  # LPC `random(n)` 为 0..n-1；n<=0 时 LPC 也返回 0。
+  defp lpc_random(n) when is_integer(n) and n > 0, do: :rand.uniform(n) - 1
+  defp lpc_random(_), do: 0
 
   defp canonical_skill_name(name) do
     String.downcase(String.trim(name))
@@ -250,7 +476,7 @@ defmodule Kantele.Character.ResearchCommand do
   end
 
   defp save(conn) do
-    Records.save(conn.character)
+    Records.save(conn.private.update_character || conn.character)
     conn
   end
 end
