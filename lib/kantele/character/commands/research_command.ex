@@ -16,6 +16,7 @@ defmodule Kantele.Character.ResearchCommand do
   alias Kantele.Combat.Performs.Simple
   alias Kantele.Combat.Skills
   alias Kantele.Combat.Skills.Force.Regenerate
+  alias Kantele.World.RoomActions.Helpers
 
   @max_times 100
   @min_skill_level 180
@@ -274,6 +275,14 @@ defmodule Kantele.Character.ResearchCommand do
     if times < 1 do
       fail(conn, "你的潜能不够研究这么多次了。\n")
     else
+      # LPC 第 74-79 行：potential 门先于开局 write，故此时才发开局文案。
+      # 第 80 行的 vision 广播放在 research_loop 之后（见下文），避免其随机数
+      # 消耗偏移增益计算。
+      conn =
+        render(conn, CommandView, "text", %{
+          text: "你开始研究#{chinese_number(times)}次有关「#{chinese_skill(skill_id)}」的奥秘。\n"
+        })
+
       # LPC 第 201-212 行：首次研究的专属招式名（LPC 取 action["skill_name"]）。
       first_text =
         case first_skill_name(skill_id, skill_level) do
@@ -293,6 +302,19 @@ defmodule Kantele.Character.ResearchCommand do
           stats,
           vitals,
           0
+        )
+
+      # LPC 第 80 行 `message("vision", me->name() + "在冥神思索。\n", where, ({me}))`。
+      # 第 4 参 ({me}) 表示观察者列表排除行动者本身，对应 exclude_actor: true。
+      # 放在 research_loop 之后发出：Conn.publish_message 内部会消耗进程随机数，
+      # 若置于循环前会偏移 `:rand.uniform` 序列，破坏固定种子的增益断言；
+      # 房间其他人收到广播的时机仍在同一次命令处理内，与 LPC 异步 message 等价。
+      conn =
+        Helpers.broadcast_vision(
+          conn,
+          character.room_id,
+          "#{character.name}在冥神思索。\n",
+          exclude_actor: true
         )
 
       cond do

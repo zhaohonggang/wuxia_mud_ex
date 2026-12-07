@@ -75,6 +75,20 @@ defmodule Kantele.Character.ResearchCommandTest do
 
   defp updated_meta(conn), do: (conn.private.update_character || conn.character).meta
 
+  # 从频道变更队列取出 vision 广播文本（Helpers.broadcast_vision 的产物）
+  defp vision_text(conn) do
+    conn.private.channel_changes
+    |> Enum.flat_map(fn
+      {:publish, _channel, %Kalevala.Event{topic: Kalevala.Event.Message, data: data}, _opts,
+       _fun} ->
+        [data.text]
+
+      _ ->
+        []
+    end)
+    |> Enum.join("")
+  end
+
   describe "路由解析" do
     test "research 路由解析" do
       {:ok, parsed} = Kantele.Character.Commands.parse("research sword 1")
@@ -307,6 +321,30 @@ defmodule Kantele.Character.ResearchCommandTest do
 
       assert is_integer(stored)
       assert stored >= before
+    end
+  end
+
+  describe "research.c 开局文案与 vision（Task #1689 第2步）" do
+    test "开局文案给玩家本人（chinese_number + to_chinese）" do
+      p = player(skills: %{"sword" => 200})
+
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 3"})
+      assert output_text(conn) =~ "你开始研究三次有关「剑法」的奥秘。"
+    end
+
+    test "vision 广播给房间其他人且排除行动者" do
+      p = player(skills: %{"sword" => 200})
+
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 1"})
+      assert vision_text(conn) =~ "张三在冥神思索。"
+    end
+
+    test "潜能耗尽时不发开局文案与 vision" do
+      p = player(skills: %{"sword" => 200}, potential: 0, learned_points: 0)
+
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 1"})
+      refute output_text(conn) =~ "你开始研究"
+      refute vision_text(conn) =~ "在冥神思索"
     end
   end
 end

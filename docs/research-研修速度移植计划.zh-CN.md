@@ -66,7 +66,11 @@ Task #1687 的 7 项已闭合，但逐行复核 `research.c` 后发现以下既�
    - knowledge 表按 `kungfu/skill/*.c` 的 `string type() { return "knowledge"; }` 逐条抄录 65 项；technic（calligraphy/certosina/chess/drawing/driving/higgling/liquor）不在拒绝表内，可研究。
    - **未接入的三门（架构缺口，不静默丢弃）**：第 62-72 行的 `SKILL_D(skill)->valid_learn(me)` / `valid_research(me)` / `XUE_CMD->can_learn(me, skill)`。EX 的 `valid_learn/2` 是「学习/练习资格」语义（含持械/最大内力门，如 bagua-quan 必须空手），与 LPC research 的「研究资格」语义不同——直接复用会误伤合法研究（实测 bagua-quan 被静默吞掉）；`valid_research` 与 `XUE_CMD->can_learn` 完全无 EX 对应。需新增 research 专用资格回调后再接入。
    - 验证：`mix compile` 通过（仅余既有 `yanjiu_run/2 @impl` 告警）；定向 **25 tests / 0 failures**（原 16 + 新增 9 项前置门）。
-2. 再补开局文案与 vision 广播。
+2. ✅ **已闭合**：开局文案与 vision 广播（LPC 第 79-80 行）。
+   - `write` → `render` 给玩家本人："你开始研究N次有关「技能」的奥秘。"，其中 N 用 `chinese_number(times)`（times 已被 potential 门限制为实际次数）；放在 potential 门之后，潜能不足时不发（与 LPC 第 74-79 行顺序一致）。
+   - `message("vision", me->name()+"在冥神思索。\n", where, ({me}))` → `Helpers.broadcast_vision(..., exclude_actor: true)`；第 4 参 `({me})` 即排除行动者。
+   - **实现细节**：vision 广播放在 `research_loop` 之后发出——`Conn.publish_message` 内部消耗进程随机数，若放在循环前会偏移 `:rand.uniform` 序列，破坏固定种子的增益断言；房间其他人收到广播的时机仍在同一次命令处理内，与 LPC 异步 message 等价。
+   - 验证：定向 **28 tests / 0 failures**（原 25 + 新增 3 项开局文案/vision/潜能耗尽）。
 3. 最后补相关技能 `valid_enable` / `query_action` / `query_scale` 完整计算；保留 LPC 整除顺序。
 4. 每步必须：`mix compile`、定向测试、`python tools/audit_doc_impl.py`、更新本文件与工作记忆。
 
