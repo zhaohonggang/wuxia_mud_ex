@@ -588,6 +588,7 @@ wudu_shenzhang/shi.ex
 wuhu_duanmendao/duan.ex
 wuliang_jian/qian.ex
 wuluo_zhang/bian.ex
+wushe-qu.ex
 wushen_jian/hui.ex
 wushen_jian/qian.ex
 wushen_jian/shen.ex

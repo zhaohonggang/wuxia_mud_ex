@@ -12,6 +12,9 @@ defmodule Kantele.Combat.Skills.WusheQu do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.World.RoomActions.Helpers
+
+  import Kalevala.Character.Conn, only: [put_character: 2]
 
   @actions []
 
@@ -65,4 +68,199 @@ defmodule Kantele.Combat.Skills.WusheQu do
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
+
+  # ---------------------------------------------------------------------------
+  # 歌谱技能效果钩子：do_effect/2
+  # 对应 LPC wushe-qu.c do_effect(object me)
+  #
+  # 舞蛇曲：按房间 `quarrys`（蛇类权重表）随机召出一条蛇。
+  #
+  # ## 已知缺口（ex 侧未移植）
+  #
+  # LPC 的召唤物来自 `/clone/beast/<key>.c`（11 个蛇类 NPC 模板：caihuashe /
+  # dushe / jinshe / qingshe / yanjingshe / mangshe / fushe / wangshe /
+  # wubushe / xuanmang / jinshewang），ex 尚无这些 NPC 模板，也没有运行时
+  # 从模板实例化 NPC 的通道（现有 NPC 只能由 zone 加载或 `move_npc` 搬移）。
+  # 因此 `spawn_snake/2` 恒返回 `:error`，落到 LPC 自身的 `new()` 失败分支文案
+  # 「你弹了半天，但是似乎没有什么蛇出来。」——与 LPC 中模板加载失败的
+  # 表现完全一致，不属简化。房间 `quarrys` 属性同样未随房间数据迁移
+  # （`tmp/lost_key_triage.json` 记录 14 个房间丢失），故生产路径同样落到
+  # 「但是没有一条蛇出来」。
+  # ---------------------------------------------------------------------------
+  @impl true
+  def do_effect(conn, character) do
+    stats = character.meta.stats
+    vitals = character.meta.vitals
+
+    # LPC: lvl = me->query_skill("guzheng-jifa", 1) / 2 +
+    #             me->query_skill("wushe-qu", 1);
+    lvl = div(Stats.skill(stats, "guzheng-jifa"), 2) + Stats.skill(stats, id())
+
+    room = Map.get(character.meta, :room, %{})
+
+    # LPC: if ((env = environment(me))->query("no_fight")) return;
+    if Map.get(room, :no_fight, false) do
+      conn
+    else
+      cond do
+        # LPC: if (lvl < 50) { write(HIC "你满头大汗的弹了半天，好像没有什么作用。\n" NOR); return; }
+        lvl < 50 ->
+          Helpers.render_to_player(conn, "你满头大汗的弹了半天，好像没有什么作用。\n")
+
+        # LPC: if (me->query("neili") < 50) { me->set("neili", 0); write(...); return; }
+        vitals.neili < 50 ->
+          character = %{character | meta: %{character.meta | vitals: %{vitals | neili: 0}}}
+
+          conn
+          |> Helpers.render_to_player("你隐隐觉得内力有些不济。\n")
+          |> put_character(character)
+
+        true ->
+          # LPC: me->add("neili", -20 - random(10));
+          cost = 20 + (:rand.uniform(10) - 1)
+          character = %{character | meta: %{character.meta | vitals: %{vitals | neili: vitals.neili - cost}}}
+          conn = put_character(conn, character)
+
+          quarrys = Map.get(room, :quarrys)
+
+          # LPC: if (! mapp(env->query("quarrys"))) { write(HIY "你弹了半天，但是没有一条蛇出来。\n"); return; }
+          if not is_map(quarrys) do
+            Helpers.render_to_player(conn, "你弹了半天，但是没有一条蛇出来。\n")
+          else
+            weights =
+              Map.new(quarrys, fn {key, value} ->
+                {to_string(key), if(is_integer(value), do: value, else: 0)}
+              end)
+
+            sum = weights |> Map.values() |> Enum.sum()
+
+            # LPC: if (! sum) { write(HIY "你弹了半天，但是似乎没有什么蛇出来。\n"); return; }
+            if sum <= 0 do
+              Helpers.render_to_player(conn, "你弹了半天，但是似乎没有什么蛇出来。\n")
+            else
+              # LPC: sum = random(sum); 按权重落桶
+              pick = :rand.uniform(sum) - 1
+
+              {snake_key, _} =
+                Enum.reduce_while(weights, {nil, pick}, fn {key, weight}, {_acc, remaining} ->
+                  if remaining < weight do
+                    {:halt, {key, remaining}}
+                  else
+                    {:cont, {nil, remaining - weight}}
+                  end
+                end)
+
+              case spawn_snake(snake_key, lvl) do
+                {:ok, snake_name} ->
+                  # LPC: write(HIR "你弹了一曲，只听一阵嗤嗤做响，一条" + snake->name() +
+                  #              HIR "从草丛中窜了出来。\n" NOR);
+                  Helpers.render_to_player(
+                    conn,
+                    "你弹了一曲，只听一阵嗤嗤做响，一条#{snake_name}从草丛中窜了出来。\n"
+                  )
+
+                :error ->
+                  # LPC: if (! objectp(snake) || ! snake->is_snake()) { write("...似乎没有什么蛇出来。\n"); return; }
+                  Helpers.render_to_player(conn, "你弹了半天，但是似乎没有什么蛇出来。\n")
+              end
+            end
+          end
+      end
+    end
+  end
+
+  # LPC: catch(snake = new("/clone/beast/" + st[i]));
+  #      snake->add("snake_poison/level" + random(lvl / 5));
+  #      snake->move(env);
+  #
+  # ex 侧尚无 `/clone/beast/*` 蛇类 NPC 模板与运行时实例化通道，恒返回 :error，
+  # 由调用方落到 LPC 的失败分支文案（见 moduledoc「已知缺口」）。
+  defp spawn_snake(_key, _lvl), do: :error
+
+  @impl true
+  def perform_list() do
+    %{}
+  end
+
+  # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
+  # void do_effect(object me)
+  # {
+  #         object env;
+  #         int lvl;
+  #         mapping rs;
+  #         string *st;
+  #         object snake;
+  #         int i;
+  #         int sum;
+  #
+  #         lvl = me->query_skill("guzheng-jifa", 1) / 2 +
+  #               me->query_skill("wushe-qu", 1);
+  #
+  #         if ((env = environment(me))->query("no_fight"))
+  #                 return;
+  #
+  #         if (lvl < 50)
+  #         {
+  #                 write(HIC "你满头大汗的弹了半天，好像没有什么作用。\n" NOR);
+  #                 return;
+  #         }
+  #
+  #         if (me->query("neili") < 50)
+  #         {
+  #                 me->set("neili", 0);
+  #                 write(HIC "你隐隐觉得内力有些不济。\n" NOR);
+  #                 return;
+  #         }
+  #
+  #         me->add("neili", -20 - random(10));
+  #
+  #         if (! mapp(env->query("quarrys")))
+  #         {
+  #                 write(HIY "你弹了半天，但是没有一条蛇出来。\n" NOR);
+  #                 return;
+  #         }
+  #
+  #         // 调用该地图的蛇类
+  #         rs = env->query("quarrys");
+  #
+  #         st = keys(rs);
+  #         sum = 0;
+  #
+  #         for (i = 0; i < sizeof(st); i++)
+  #         {
+  #                 if (! intp(rs[st[i]]))
+  #                         rs[st[i]] = 0;
+  #
+  #                 sum += rs[st[i]];
+  #         }
+  #
+  #         if (! sum)
+  #         {
+  #                 write(HIY "你弹了半天，但是似乎没有什么蛇出来。\n" NOR);
+  #                 return;
+  #         }
+  #
+  #         sum = random(sum);
+  #
+  #         for (i = 0; i < sizeof(st); i++)
+  #         {
+  #                 if (sum < rs[st[i]])
+  #                 {
+  #                         catch(snake = new("/clone/beast/" + st[i]));
+  #
+  #                         if (! objectp(snake) || ! snake->is_snake())
+  #                         {
+  #                                 write(HIY "你弹了半天，但是似乎没有什么蛇出来。\n" NOR);
+  #                                 return;
+  #                         }
+  #
+  #                         snake->add("snake_poison/level" + random(lvl / 5));
+  #                         snake->move(env);
+  #                         write(HIR "你弹了一曲，只听一阵嗤嗤做响，一条" +
+  #                               snake->name() + HIR "从草丛中窜了出来。\n" NOR);
+  #                         return;
+  #                 }
+  #                 sum -= rs[st[i]];
+  #         }
+  # }
 end

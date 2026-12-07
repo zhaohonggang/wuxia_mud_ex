@@ -277,6 +277,7 @@ defmodule Kantele.Combat.Skills do
     "wudang-xinfa" => Kantele.Combat.Skills.WudangXinfa,
     "wudu-xinfa" => Kantele.Combat.Skills.WuduXinfa,
     "wuliang-xinfa" => Kantele.Combat.Skills.WuliangXinfa,
+    "wushe-qu" => Kantele.Combat.Skills.WusheQu,
     "wuzheng-xinfa" => Kantele.Combat.Skills.WuzhengXinfa,
     "xiaoyao-xinfa" => Kantele.Combat.Skills.XiaoyaoXinfa,
     "xueshan-neigong" => Kantele.Combat.Skills.XueshanNeigong,
