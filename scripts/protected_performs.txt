@@ -525,6 +525,7 @@ taiji_quan/tu.ex
 taiji_quan/yin.ex
 taiji_quan/zhan.ex
 taiji_quan/zhen.ex
+tieqin-yin.ex
 taiji_shengong/dian.ex
 taiji_shengong/powerup.ex
 taiji_shengong/shield.ex
