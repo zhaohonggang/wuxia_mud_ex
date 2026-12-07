@@ -90,10 +90,11 @@ defmodule Kantele.Combat.Skills.WusheQu do
   # ## 仍未移植（LPC 侧存在、ex 侧缺口）
   #
   # 1. `inherit/char/snake.c` 的 `hit_ob()` 蛇毒注入（`affect_by("poison", ...)`、
-  #    `apply_condition("poison-supply", ...)`）与 `init()` 的自动 `kill_ob`
-  #    （`shedu-qiqiao < 100` 且身上无雄黄）。毒液表已随模板落进
+  #    `apply_condition("poison-supply", ...)`）。毒液表已随模板落进
   #    `meta.env["snake_poison/*"]`（`do_effect` 的 `+random(lvl/5)` 也写在这里），
   #    但咬中判定链尚未接通——属独立的「蛇毒/中毒」计划。
+  #    `init()` 的自动 `kill_ob`（`shedu-qiqiao < 100` 且身上无雄黄）已由
+  #    `Kantele.World.SnakeInit` 接通。
   # 2. `snake.c die()` 的 `GIFT_D->delay_bonus` 经验/潜能奖励：`power` 已回填到
   #    `meta.power`，掉落走 `CombatEvent.hunting_drops/2`，奖励公式仍缺。
   # ---------------------------------------------------------------------------

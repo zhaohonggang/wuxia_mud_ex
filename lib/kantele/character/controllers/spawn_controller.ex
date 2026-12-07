@@ -35,6 +35,24 @@ defmodule Kantele.Character.SpawnController do
     |> subscribe("rooms:#{character.room_id}", [], &MoveEvent.subscribe_error/2)
     |> register_and_subscribe_character_channel(character)
     |> event("room/look", %{})
+    |> schedule_snake_init()
+  end
+
+  # LPC `inherit/char/snake.c init()`：蛇 move 进玩家所在房间时也要自动开战，
+  # 不只「玩家进屋、蛇收到 notice」那条路径（MoveEvent.npc_init/2）。
+  # 0 拍回调从蛇进程发出，扫描房间里符合条件的玩家；首帧无玩家时为空操作。
+  defp schedule_snake_init(conn) do
+    case conn.character do
+      npc when is_map(npc) and npc != %{} ->
+        if Kantele.World.SnakeInit.snake?(npc) do
+          _ = Kantele.World.SnakeInit.schedule(npc)
+        end
+
+      _ ->
+        :ok
+    end
+
+    conn
   end
 
   # #967 LPC `reset()`：仅显式配置的 NPC 在出生时排第一拍，之后由

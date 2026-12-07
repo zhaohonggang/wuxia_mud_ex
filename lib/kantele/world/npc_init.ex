@@ -70,6 +70,10 @@ defmodule Kantele.World.NpcInit do
         trigger_ding_kill(npc, player)
         :skip
 
+      snake_init?(npc, player) ->
+        trigger_snake_init(npc, player)
+        :skip
+
       zhuangyu_init?(npc, player) ->
         trigger_zhuangyu_init(npc, player)
 
@@ -82,6 +86,23 @@ defmodule Kantele.World.NpcInit do
           _ -> :skip
         end
     end
+  end
+
+  # ---- inherit/char/snake.c init()：无雄黄且蛇毒奇巧 < 100 的玩家自动开战 ----
+  #
+  # LPC 的 `call_out("kill_ob", 0, me)` 投回蛇自己；走 CallOut + SnakeInit
+  # 让双向 combat/start 从蛇进程发出。NpcInit 本身在玩家进程侧，不能直接
+  # 替蛇发事件。
+  defp snake_init?(npc, player) do
+    Kantele.World.SnakeInit.snake?(npc) and
+      is_map(player) and
+      is_binary(Map.get(player, :id)) and
+      String.starts_with?(Map.get(player, :id), "player:")
+  end
+
+  defp trigger_snake_init(npc, player) do
+    _ = Kantele.World.SnakeInit.schedule(npc, player)
+    :ok
   end
 
   # ---- #1492 道果 init()：同房间有木人则排 repairing_1 ----
