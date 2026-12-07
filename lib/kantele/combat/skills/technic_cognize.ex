@@ -25,6 +25,12 @@ defmodule Kantele.Combat.Skills.TechnicCognize do
   @impl true
   def valid_learn(_stats), do: {:error, "技能修养是你工艺技能方面的体会，无法通过简单学习获得提升。\n"}
 
+  # LPC technic-cognize.c:11-15 `int valid_research(object me)`：无条件拒绝。
+  @impl true
+  def valid_research(_stats, _character) do
+    {:error, "技能修养来自你对工艺技术精髓的熟悉运用，无法通过研究提升。\n"}
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

@@ -9,6 +9,7 @@ defmodule Kantele.Character.ResearchCommand do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
+  alias Kantele.Character.LearnGate
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Records
   alias Kantele.Character.SpecialSkills
@@ -21,6 +22,10 @@ defmodule Kantele.Character.ResearchCommand do
   @max_times 100
   @min_skill_level 180
   @base_jing_cost_per_int 1000
+
+  # LPC research.c:65 的 notify_fail 默认文案：三道资格门若返回 0 但自己没有
+  # notify_fail 覆盖，learn 命令最终会把这条默认失败文案发给玩家。
+  @research_gate_failure "依你目前的能力，没有办法研究这种技能。\n"
 
   # LPC `F_SKILL::can_improve_skill/1`：type() 为 knowledge/technic 的技能恒可提升，
   # 只有 martial/poison 才受 `lvl^3/10 <= combat_exp` 门限制。
@@ -161,23 +166,118 @@ defmodule Kantele.Character.ResearchCommand do
     jing_cost_per = max(div(@base_jing_cost_per_int, max(stats.int, 1)), 10)
     skill_level = Stats.skill(stats, skill_id)
 
-    # LPC 第 62-72 行：`SKILL_D(skill)->valid_learn(me)` / `valid_research(me)` /
-    # `XUE_CMD->can_learn(me, skill)` 任一为 0 则静默 `return 0`（无文案）。
-    # 三门在 EX 无精确对应：skill behaviour 的 `valid_learn/2` 是「学习/练习资格」
-    # （含持械/最大内力等门，如 bagua-quan 必须空手），与 LPC research 调用的
-    # 「研究资格」语义不同；`valid_research` 与 `XUE_CMD->can_learn` 完全无对应。
-    # 直接复用 valid_learn/2 会误伤合法研究（实测 bagua-quan 被静默吞掉），故不接入，
-    # 三门均登记为架构缺口（见 docs/research-研修速度移植计划.zh-CN.md），不静默丢弃。
-    do_research_after_valid(
-      conn,
-      character,
-      skill_id,
-      requested_times,
-      stats,
-      vitals,
-      jing_cost_per,
-      skill_level
-    )
+    # LPC 第 65-72 行：先设默认失败文案，再依次过
+    # `valid_research(me)` / `XUE_CMD->can_learn(me, skill)`；任一返回 0 时
+    # 该钩子若 notify_fail 过自己的文案就显示它，否则显示第 65 行的默认文案。
+    #
+    # 注意：LPC research.c 同样会调 `SKILL_D(skill)->valid_learn(me)`，但
+    # EX 的 `valid_learn/2` 带练习/学习专用门槛（空手、max_neili、基础技能
+    # 火候等，如 bagua-quan 要求 cuff >= bagua-quan 等级），直接复用会把研究
+    # 误判为不可学（见袖注：research 不应继承练习门槛）。故这里只保留
+    # `valid_research` 与 `can_learn` 两道研究资格门。
+    case research_gate(character, stats, skill_id) do
+      :ok ->
+        do_research_after_valid(
+          conn,
+          character,
+          skill_id,
+          requested_times,
+          stats,
+          vitals,
+          jing_cost_per,
+          skill_level
+        )
+
+      {:error, message} ->
+        fail(conn, message)
+    end
+  end
+
+  @doc false
+  def research_gate(character, stats, skill_id) do
+    with :ok <- skill_gate(:valid_research, stats, character, skill_id),
+         :ok <- can_learn_gate(character, stats, skill_id) do
+      :ok
+    else
+      {:error, message} -> {:error, message}
+      :error -> {:error, @research_gate_failure}
+    end
+  end
+
+  # LPC `SKILL_D(skill)->valid_research(me)`（research.c:67）。
+  # EX 的 Skill 宏为所有技能提供 /2 默认实现（valid_research 默认 :ok），
+  # 这里只调用实际导出者（三类 cognize 技能）；false/0 且无文案时回落到
+  # LPC 第 65 行默认文案。
+  defp skill_gate(callback, stats, character, skill_id) do
+    case Skills.get(skill_id) do
+      module when is_atom(module) and not is_nil(module) ->
+        if function_exported?(module, callback, 2) do
+          case apply(module, callback, [stats, character]) do
+            :ok -> :ok
+            true -> :ok
+            {:error, message} when is_binary(message) -> {:error, message}
+            false -> :error
+            _ -> :error
+          end
+        else
+          :ok
+        end
+
+      _ ->
+        :ok
+    end
+  end
+
+  # LPC cmds/skill/learn.c:208-253 `can_learn(me, skill)`，由 research.c:71 调用。
+  # 顺序与 LPC 一致：main_skill 重复学习 → env/no_learn → 内功 valid_force 冲突。
+  defp can_learn_gate(character, stats, skill_id) do
+    with :ok <- main_skill_gate(stats, skill_id),
+         :ok <- no_learn_gate(character, skill_id),
+         :ok <- force_conflict_gate(stats, skill_id) do
+      :ok
+    end
+  end
+
+  defp main_skill_gate(stats, skill_id) do
+    case main_skill_of(skill_id) do
+      main when is_binary(main) and main != skill_id ->
+        if Stats.skill(stats, main) > 0 do
+          {:error, "你现在没有必要再单独学习#{chinese_skill(skill_id)}了。\n"}
+        else
+          :ok
+        end
+
+      _ ->
+        :ok
+    end
+  end
+
+  defp no_learn_gate(character, skill_id) do
+    env = Map.get(character.meta || %{}, :env) || %{}
+    no_learn = Map.get(env, "env/no_learn") || Map.get(env, :"env/no_learn")
+
+    if is_binary(no_learn) and String.contains?(no_learn, skill_id) do
+      {:error, "你已设置禁止学习『#{chinese_skill(skill_id)}』。\n"}
+    else
+      :ok
+    end
+  end
+
+  defp force_conflict_gate(stats, skill_id) do
+    case LearnGate.force_conflict(stats, skill_id) do
+      nil -> :ok
+      other_id -> {:error, LearnGate.conflict_message(other_id, skill_id)}
+    end
+  end
+
+  defp main_skill_of(skill_id) do
+    case Skills.get(skill_id) do
+      module when is_atom(module) and not is_nil(module) ->
+        if function_exported?(module, :main_skill, 0), do: module.main_skill(), else: nil
+
+      _ ->
+        nil
+    end
   end
 
   defp do_research_after_valid(

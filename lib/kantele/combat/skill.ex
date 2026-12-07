@@ -67,6 +67,15 @@ defmodule Kantele.Combat.Skill do
   @callback valid_learn(Stats.t(), term()) :: :ok | {:error, String.t()}
 
   @doc """
+  研究门槛校验（valid_research/2，LPC research.c:67）
+
+  LPC 全库只有 culture-cognize / martial-cognize / technic-cognize 覆写
+  `int valid_research(object me)`，三者均无条件 `notify_fail` 拒绝研究。
+  其余技能沿用基类默认放行；默认实现返回 `:ok`。
+  """
+  @callback valid_research(Stats.t(), term()) :: :ok | {:error, String.t()}
+
+  @doc """
   内功共存校验（valid_force/1，b5/P10）
 
   入参为另一门内功的 skill id；返回自身是否接受与其共存。
@@ -272,6 +281,7 @@ defmodule Kantele.Combat.Skill do
     main_skill: 0,
     query_action: 3,
     valid_enable: 2,
+    valid_research: 2,
     prepare_skill: 2
   ]
 
@@ -292,6 +302,11 @@ defmodule Kantele.Combat.Skill do
       # me->query_temp("weapon")）才覆盖本回调。
       @doc false
       def valid_learn(stats, _character), do: valid_learn(stats)
+
+      # LPC research.c:67 的 SKILL_D(skill)->valid_research(me)：基类无此钩子，
+      # 只有三类 cognize 技能覆写；默认无条件放行。
+      @doc false
+      def valid_research(_stats, _character), do: :ok
 
       # 带角色上下文的 valid_enable：默认忽略角色，回落到 valid_enable/1。
       # 只有 LPC 里读 `this_player()` 的技能（如 jiuyin-shengong 的 reborn 门控）才覆盖。
@@ -358,6 +373,7 @@ defmodule Kantele.Combat.Skill do
       defoverridable main_skill: 0,
                      valid_learn: 1,
                      valid_learn: 2,
+                     valid_research: 2,
                      valid_enable: 2,
                      valid_force: 1,
                      query_action: 3,

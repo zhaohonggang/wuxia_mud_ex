@@ -324,6 +324,36 @@ defmodule Kantele.Character.ResearchCommandTest do
     end
   end
 
+  describe "research.c 资格门控（Task #1689 第2步：valid_research / can_learn）" do
+    test "valid_research 拒绝三类 cognize 技能研究" do
+      for skill_id <- ~w(culture-cognize martial-cognize technic-cognize) do
+        p = player(skills: %{skill_id => 200})
+        conn = ResearchCommand.run(build_conn(p), %{"arg" => "#{skill_id} 1"})
+        assert output_text(conn) =~ "无法通过研究提升"
+      end
+    end
+
+    test "can_learn：主技能已学会时子技能不再单独研究" do
+      # bagua-zhang 的 main_skill 是 baihua-cuoquan；主技能已会时子技能不贡献/不重复研究
+      p = player(skills: %{"bagua-zhang" => 200, "baihua-cuoquan" => 100})
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "bagua-zhang 1"})
+      assert output_text(conn) =~ "没有必要再单独学习"
+    end
+
+    test "can_learn：env/no_learn 禁止学习的技能拒绝研究" do
+      p = player(skills: %{"sword" => 200}, env: %{"env/no_learn" => "sword"})
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "sword 1"})
+      assert output_text(conn) =~ "禁止学习"
+    end
+
+    test "can_learn：内功 valid_force 冲突拒绝研究" do
+      # zixia-shengong 的 valid_force 不包含 bagua-xinfa，已学 bagua-xinfa 时研究 zixia-shengong 冲突
+      p = player(skills: %{"bagua-xinfa" => 100, "zixia-shengong" => 200})
+      conn = ResearchCommand.run(build_conn(p), %{"arg" => "zixia-shengong 1"})
+      assert output_text(conn) =~ "冲突不已，根本没办法并存"
+    end
+  end
+
   describe "research.c 开局文案与 vision（Task #1689 第2步）" do
     test "开局文案给玩家本人（chinese_number + to_chinese）" do
       p = player(skills: %{"sword" => 200})

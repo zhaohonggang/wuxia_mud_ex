@@ -25,6 +25,12 @@ defmodule Kantele.Combat.Skills.CultureCognize do
   @impl true
   def valid_learn(_stats), do: {:error, "文学修养是你文化方面的体会，无法通过简单学习获得提升。\n"}
 
+  # LPC culture-cognize.c:11-15 `int valid_research(object me)`：无条件拒绝。
+  @impl true
+  def valid_research(_stats, _character) do
+    {:error, "文学修养来自你对文化精髓的汲取吸收，无法通过研究提升。\n"}
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
