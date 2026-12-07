@@ -179,23 +179,39 @@ defmodule Kantele.World.ItemActions.Play do
       conn
       |> broadcast(item, template)
       |> start_busy(character, 3 + :rand.uniform(3))
+
+    # do_effect 末尾会 put_character 恢复行动方，必须传「已计入忙乱」的角色快照，
+    # 否则会用旧快照覆盖 start_busy 的结果（忙乱丢失，可无限连弹）。
+    character = conn.private.update_character || character
+
+    conn =
+      conn
       # LPC: SKILL_D(arg)->do_effect(me) —— 曲目技能效果。
       # 守卫：歌谱技能未登记（Skills.get 返回 nil）或未导出 do_effect/2 时
       # 为空操作；P9 迁移后真实实现自动接通（见 maybe_do_effect/3）。
-      |> maybe_do_effect(character, arg)
+      |> maybe_do_effect(character, arg, jifa)
 
     conn
   end
 
   # LPC `SKILL_D(arg)->do_effect(me)`：曲名 arg 即歌谱技能 id。
   # 仅当技能已登记且导出 do_effect/2 才调用；否则原样返回 conn（空操作）。
-  defp maybe_do_effect(conn, character, song) do
+  #
+  # 部分曲目需要知道「是哪种乐器技法触发的」（LPC `previous_object()`，如
+  # 笑傲江湖曲区分箫/琴合奏），故优先调用 do_effect/3(conn, character, jifa)，
+  # 未导出时回退 do_effect/2。
+  defp maybe_do_effect(conn, character, song, jifa \\ nil) do
     case Skills.get(song) do
       module when is_atom(module) ->
-        if :erlang.function_exported(module, :do_effect, 2) do
-          module.do_effect(conn, character)
-        else
-          conn
+        cond do
+          :erlang.function_exported(module, :do_effect, 3) ->
+            module.do_effect(conn, character, jifa)
+
+          :erlang.function_exported(module, :do_effect, 2) ->
+            module.do_effect(conn, character)
+
+          true ->
+            conn
         end
 
       _ ->

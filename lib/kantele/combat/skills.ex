@@ -21,6 +21,7 @@ defmodule Kantele.Combat.Skills do
     "hunyuan-yiqi" => Kantele.Combat.Skills.HunyuanYiqi,
     "taiji-shengong" => Kantele.Combat.Skills.TaijiShengong,
     "xiaowuxiang" => Kantele.Combat.Skills.Xiaowuxiang,
+    "xiaoao-jianghu" => Kantele.Combat.Skills.XiaoaoJianghu,
     "xuanming-shengong" => Kantele.Combat.Skills.XuanmingShengong,
     "zhanshen-xinjing" => Kantele.Combat.Skills.ZhanshenXinjing,
     "xuantian-wujigong" => Kantele.Combat.Skills.XuantianWujigong,

@@ -86,7 +86,10 @@ defmodule Kantele.World.ItemActions.PlayEffectTest do
 
   describe "do_effect 守卫钩子" do
     test "歌谱技能未登记 → 空操作（只播文案 + 忙乱，不崩）" do
-      # guangling-san 当前未进 Skills 注册表（Skills.get 返回 nil）
+      # guangling-san 已在批次 1 登记，本用例覆盖「未登记」分支需临时摘除注册表
+      Skills.unregister(@song)
+      on_exit(fn -> Skills.register(@song, Kantele.Combat.Skills.GuanglingSan) end)
+
       c = conn(player(%{@song => 100}))
       c2 = Play.run(c, params(@song, item(@item_name)))
 
