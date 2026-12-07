@@ -13,6 +13,8 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
   alias Kantele.Character.Stats
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.Combat.Skills
   alias Kalevala.Event
   alias Kantele.Combat.Engine
   alias Kantele.Character.Vitals
@@ -20,6 +22,8 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
   alias Kantele.Combat.Performs
 
   @perform_id "taiji-quan/tu"
+  @counter_key "can_perform/taiji-quan/tu"
+  @max_count 10
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -28,34 +32,53 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
     combat = character.meta.combat
     stats = character.meta.stats
     rng = &:rand.uniform/1
-    lvl = Stats.skill(stats, "taiji-quan")
-    improve = 0
-    n = 0
-    m = 0
+
+    # lvl = to_int(pow(combat_exp * 10, 1/3)) * 4/5  （LPC tu.c:329-330）
+    lvl = div(floor(:math.pow((stats.combat_exp || 0) * 10, 1.0 / 3.0)) * 4, 5)
+
+    # improve：最多 5 个 valid_enable("unarmed") 技能等级之和，
+    #   improve = improve * 4 / 100 / lvl；ap += ap * improve  （LPC tu.c:331-354）
+    improve =
+      (stats.skills || %{})
+      |> Enum.filter(fn {name, _} ->
+        case Skills.get(name) do
+          nil -> false
+          skill -> skill.valid_enable("unarmed")
+        end
+      end)
+      |> Enum.take(5)
+      |> Enum.map(fn {_, level} -> level end)
+      |> Enum.sum()
+
+    improve = if lvl > 0, do: improve * 4.0 / 100.0 / lvl, else: 0.0
 
     ap =
       Stats.skill(stats, "taoism") + Stats.skill(stats, "taiji-quan") +
         Stats.skill(stats, "taiji-shengong")
 
-    damage = div(ap, 3) + Engine.rand(rng, div(ap, 3))
-    flag = 1
+    ap = trunc(ap + ap * improve)
 
-    with :ok <- check_perform_known(character),
-         :ok <- check_gates(character),
-         {:ok, target} <- target(combat) do
-      send(target.pid, %Event{
-        from_pid: self(),
-        topic: "combat/perform-incoming",
-        data: %{
-          attacker: ref(character),
-          perform_id: @perform_id,
-          level: lvl,
-          skill: lvl,
-          ap: ap,
-          damage: damage,
-          rng: rng
-        }
-      })
+    damage = div(ap, 3) + Engine.rand(rng, div(ap, 3))
+
+    with :ok <- check_counter(character),
+         :ok <- check_perform_known(character),
+         :ok <- check_gates(character) do
+      # 对每个战斗中的对手发送 perform-incoming 事件（LPC 遍历 query_enemy()）
+      Enum.each(combat.enemies, fn enemy ->
+        send(enemy.pid, %Event{
+          from_pid: self(),
+          topic: "combat/perform-incoming",
+          data: %{
+            attacker: ref(character),
+            perform_id: @perform_id,
+            level: lvl,
+            skill: lvl,
+            ap: ap,
+            damage: damage,
+            rng: rng
+          }
+        })
+      end)
 
       apply_effect(conn, character)
     else
@@ -63,6 +86,17 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
         conn
         |> render(CommandView, "text", %{text: message})
         |> assign(:prompt, false)
+    end
+  end
+
+  # LPC: if (userp(me) && me->query("can_perform/taiji-quan/tu") < 10)
+  #          return notify_fail("你所使用的外功中没有这种功能。\n");
+  defp check_counter(character) do
+    counter = PlayerMeta.mark(character.meta, @counter_key) || 0
+    if counter >= @max_count do
+      :ok
+    else
+      {:error, "你所使用的外功中没有这种功能。\n"}
     end
   end
 
@@ -134,11 +168,13 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
     end
   end
 
+  # LPC: if (! me->is_fighting()) return notify_fail(TU "只能对战斗中的对手使用。\n");
+  # 原 EX 反向（fighting? 时报错），已按 LPC 修正为「不在战斗中时报错」。
   defp check_state(character) do
     combat = character.meta.combat
 
     cond do
-      Combat.fighting?(combat) -> {:error, "「太极图」只能对战斗中的对手使用。\n"}
+      not Combat.fighting?(combat) -> {:error, "「太极图」只能对战斗中的对手使用。\n"}
       true -> :ok
     end
   end
@@ -161,13 +197,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
     |> assign(:prompt, false)
   end
 
-  defp target(combat) do
-    case combat.enemies do
-      [enemy | _] -> {:ok, enemy}
-      [] -> {:error, "这里没有可供攻击的对手。\n"}
-    end
-  end
-
   defp ref(character) do
     %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
   end
@@ -180,7 +209,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
     _stats = character.meta.stats
     vitals = character.meta.vitals
     combat = character.meta.combat
-    character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 500, 4)
 
     # 命中判定: ap / 2 + random(ap) > dp
@@ -189,70 +217,66 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
 
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
 
-    if hit do
-      damage = div(ap, 3) + Engine.rand(rng, div(ap, 3))
+    conn =
+      if hit do
+        damage = div(ap, 3) + Engine.rand(rng, div(ap, 3))
 
-      # 受击者伤害
-      vitals = Vitals.damage(vitals, :qi, damage)
-      vitals = Vitals.damage(vitals, :qi, div(damage, 2))
-      vitals = Vitals.damage(vitals, :jing, div(damage, 3))
-      vitals = Vitals.damage(vitals, :jing, div(damage, 6))
+        # 受击者伤害
+        vitals = Vitals.damage(vitals, :qi, damage)
+        vitals = Vitals.damage(vitals, :qi, div(damage, 2))
+        vitals = Vitals.damage(vitals, :jing, div(damage, 3))
+        vitals = Vitals.damage(vitals, :jing, div(damage, 6))
 
-      # 受击者 Busy 3
-      combat = Combat.start_busy(combat, 3)
-      character = %{character | meta: Map.put(character.meta, :combat, combat)}
+        # 受击者 Busy 3
+        combat = Combat.start_busy(combat, 3)
+        character = %{character | meta: Map.put(character.meta, :combat, combat)}
 
-      # 受击者 neili -500
-      vitals = %{vitals | neili: max(vitals.neili - 500, 0)}
+        # 受击者 neili -500
+        vitals = %{vitals | neili: max(vitals.neili - 500, 0)}
+        character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
 
-      # 受击者第一人称随机消息
-      incoming_msg =
-        Enum.random([
-          "恍惚之间你似乎回到了过去的世界，竟然再无法控制自我，忽然眼前的一切\n又全然不见，你心头一乱，浑身一阵剧痛，内力紊乱难以控制！",
-          "你眼前一切渐渐的模糊起来，好像是到了仙境，然而你却觉得内息越来越乱，\n四肢一阵酸痛，几乎要站立不住。",
-          "你耳边忽然响起一个霹雳，眼见雷神挥舞电锤向你打来，你不禁大吃一惊，\n浑身上下都不听使唤，只有高声呼救。"
-        ])
+        # 受击者第一人称随机消息
+        incoming_msg =
+          Enum.random([
+            "恍惚之间你似乎回到了过去的世界，竟然再无法控制自我，忽然眼前的一切\n又全然不见，你心头一乱，浑身一阵剧痛，内力紊乱难以控制！",
+            "你眼前一切渐渐的模糊起来，好像是到了仙境，然而你却觉得内息越来越乱，\n四肢一阵酸痛，几乎要站立不住。",
+            "你耳边忽然响起一个霹雳，眼见雷神挥舞电锤向你打来，你不禁大吃一惊，\n浑身上下都不听使唤，只有高声呼救。"
+          ])
 
-      conn = Broadcast.publish(conn, incoming_msg)
+        conn = Broadcast.publish(conn, incoming_msg)
 
-      # 第三人称消息随机
-      # LPC: msg = HIR "只见" + obs[i]->name() + HIR "手舞足蹈，忘乎所以，忽"
-      #                 "然大叫一声，吐血不止！\n" NOR;   （却见/呆立两支同理，
-      #      名字位于两个字面量之间，用 <> 保持分段）
-      p = div(vitals.qi * 100, max(vitals.max_qi, 1))
-      status_suffix = "\n( $n#{eff_status_msg(p)} )\n"
+        # 第三人称消息随机
+        # LPC: msg = HIR "只见" + obs[i]->name() + HIR "手舞足蹈，忘乎所以，忽"
+        #                 "然大叫一声，吐血不止！\n" NOR;   （却见/呆立两支同理，
+        #      名字位于两个字面量之间，用 <> 保持分段）
+        p = div(vitals.qi * 100, max(vitals.max_qi, 1))
+        status_suffix = "\n( $n#{eff_status_msg(p)} )\n"
 
-      third_msg =
-        Enum.random([
-          "只见" <> character.name <> "手舞足蹈，忘乎所以，忽然大叫一声，吐血不止！",
-          "却见" <> character.name <> "容貌哀戚，似乎想起了什么伤心之事，身子一晃，呕出数口鲜血！",
-          "$n呆立当场，一动不动，有如中邪，七窍都迸出鲜血来。"
-        ]) <> status_suffix
+        third_msg =
+          Enum.random([
+            "只见" <> character.name <> "手舞足蹈，忘乎所以，忽然大叫一声，吐血不止！",
+            "却见" <> character.name <> "容貌哀戚，似乎想起了什么伤心之事，身子一晃，呕出数口鲜血！",
+            "$n呆立当场，一动不动，有如中邪，七窍都迸出鲜血来。"
+          ]) <> status_suffix
 
-      conn =
-        Broadcast.publish(
-          conn,
-          Messages.interpolate(third_msg, n1: attacker.name, n2: character.name)
-        )
-    else
-      # 未命中分支
-      vitals = %{vitals | neili: max(vitals.neili - 200, 0)}
-      combat = Combat.start_busy(combat, 3)
-      character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
-      character = %{character | meta: Map.put(character.meta, :combat, combat)}
+        conn =
+          Broadcast.publish(
+            conn,
+            Messages.interpolate(third_msg, n1: attacker.name, n2: character.name)
+          )
 
-      conn = Broadcast.publish(conn, "你发现眼前的景物似幻似真，连忙默运内功，不受困扰。")
+        conn |> put_character(character)
+      else
+        # 未命中分支（逐目标：私发提示，不再在每个目标处重复「无人命中」房间广播）
+        vitals = %{vitals | neili: max(vitals.neili - 200, 0)}
+        combat = Combat.start_busy(combat, 3)
+        character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
+        character = %{character | meta: Map.put(character.meta, :combat, combat)}
 
-      # 无人命中时的广播消息
-      conn =
-        Broadcast.publish(
-          conn,
-          Messages.interpolate("然而没有任何人受了$N的影响。\n\n", n1: attacker.name)
-        )
-    end
+        conn = Broadcast.publish(conn, "你发现眼前的景物似幻似真，连忙默运内功，不受困扰。")
 
-    conn
-    |> put_character(character)
+        conn |> put_character(character)
+      end
   end
 
   # LPC: eff_status_msg(p) —— 定义于 /kungfu/skill/eff_msg.h（状态描述按 qi 百分比）。
