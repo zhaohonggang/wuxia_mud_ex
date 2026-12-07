@@ -533,6 +533,7 @@ taixuan_gong/po.ex
 taixuan_gong/powerup.ex
 taixuan_gong/shield.ex
 taixuan_gong/xuan.ex
+taohua-yuan.ex
 tan_tui/wang.ex
 tangmen_throwing/biao.ex
 tangmen_throwing/hua.ex
