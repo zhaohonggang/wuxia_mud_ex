@@ -604,6 +604,7 @@ xiantian_gong/jian.ex
 xiantian_gong/powerup.ex
 xiantian_gong/shield.ex
 xiaoli_feidao/fei.ex
+xiaoxiang-yeyu.ex
 xiaowuxiang/powerup.ex
 xiaowuxiang/shield.ex
 xiaoyao_jian/fei.ex
