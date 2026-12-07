@@ -16,6 +16,7 @@ defmodule Kantele.Combat.Skills.Performs.SunFinger.Heal do
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
+  alias Kantele.World.Room
 
   @perform_id "sun-finger/heal"
 
@@ -23,9 +24,10 @@ defmodule Kantele.Combat.Skills.Performs.SunFinger.Heal do
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
   def run(conn) do
     character = conn.character
+    target_name = Map.get(conn.params || %{}, "target")
 
     with :ok <- check_perform_known(character),
-         {:ok, target} <- target(character),
+         {:ok, target} <- resolve_target(character, target_name),
          :ok <- check_gates(character, target) do
       apply_effect(conn, character, target)
     else
@@ -44,10 +46,25 @@ defmodule Kantele.Combat.Skills.Performs.SunFinger.Heal do
     end
   end
 
-  defp target(character) do
-    case character.meta.combat.enemies do
-      [enemy | _] -> {:ok, enemy}
-      [] -> {:error, "你要用真气为谁疗伤？\n"}
+  # LPC heal.c：`if (! target) return notify_fail("你要用真气为谁疗伤？\n");`
+  # 目标由玩家在 `perform sun-finger.heal <目标名>` 中显式指定，
+  # 绝不从 combat.enemies（敌方）中默认选取——疗伤对象是受伤的同伴，而非对手。
+  defp resolve_target(character, nil) do
+    {:error, "你要用真气为谁疗伤？\n"}
+  end
+
+  defp resolve_target(character, target_name) do
+    room = Room.snapshot(character.room_id)
+    characters = Map.get(room.private, :characters, [])
+
+    target =
+      Enum.find(characters, fn char ->
+        char.id == target_name or char.name == target_name
+      end)
+
+    case target do
+      nil -> {:error, "这里没有这个人。\n"}
+      _target -> {:ok, target}
     end
   end
 

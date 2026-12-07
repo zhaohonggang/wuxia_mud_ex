@@ -195,7 +195,12 @@ defmodule Kantele.Character.PerformCommand do
         {:error, render_error(conn, "你并没有使用这项武功。\n")}
 
       true ->
-        case Map.get(module.perform_list(), move) do
+        # 解析动作串中的可选目标名：`perform sun-finger.heal <目标名>`
+        # 目标名写入 conn.params，供绝招模块在 run/1 中读取（如疗伤需指定受疗者）。
+        {move_name, target_name} = split_move_target(move)
+        conn = maybe_set_target_param(conn, target_name)
+
+        case Map.get(module.perform_list(), move_name) do
           nil ->
             {:error, render_error(conn, "这项武功中没有这一招。\n")}
 
@@ -265,5 +270,23 @@ defmodule Kantele.Character.PerformCommand do
     conn
     |> render(CommandView, "text", %{text: message})
     |> prompt(CommandView, "prompt", %{})
+  end
+
+  # 将 `move` 串拆分为招式名与可选目标名。
+  # `"heal"`            → {"heal", nil}
+  # `"heal zhangsan"`   → {"heal", "zhangsan"}
+  # `"heal  zhangsan "` → {"heal", "zhangsan"}
+  defp split_move_target(move) do
+    case String.split(move, " ", parts: 2) do
+      [move_name] -> {String.trim(move_name), nil}
+      [move_name, target_name] -> {String.trim(move_name), String.trim(target_name)}
+    end
+  end
+
+  # 将目标名写入 conn.params，供绝招模块在 run/1 中读取。
+  defp maybe_set_target_param(conn, nil), do: conn
+  defp maybe_set_target_param(conn, target_name) do
+    params = Map.put(conn.params || %{}, "target", target_name)
+    %{conn | params: params}
   end
 end
