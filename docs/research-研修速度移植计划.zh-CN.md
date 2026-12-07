@@ -71,7 +71,13 @@ Task #1687 的 7 项已闭合，但逐行复核 `research.c` 后发现以下既�
    - `message("vision", me->name()+"在冥神思索。\n", where, ({me}))` → `Helpers.broadcast_vision(..., exclude_actor: true)`；第 4 参 `({me})` 即排除行动者。
    - **实现细节**：vision 广播放在 `research_loop` 之后发出——`Conn.publish_message` 内部消耗进程随机数，若放在循环前会偏移 `:rand.uniform` 序列，破坏固定种子的增益断言；房间其他人收到广播的时机仍在同一次命令处理内，与 LPC 异步 message 等价。
    - 验证：定向 **28 tests / 0 failures**（原 25 + 新增 3 项开局文案/vision/潜能耗尽）。
-3. 最后补相关技能 `valid_enable` / `query_action` / `query_scale` 完整计算；保留 LPC 整除顺序。
+3. ✅ **部分闭合**：相关技能 `valid_enable` / `query_scale` 已按 LPC 实装；`main_skill` / `query_action` 登记为架构缺口。
+   - `query_scale/1`（LPC 第 226-244 行）逐行移植：force/parry/dodge/默认四组数组；`valid_enable("force")` 为真时先折算为 force 再取表。
+   - `compute_related_bonus/2`（LPC 第 84-133 行）改为：排除自身、跳过 0 级、双向 `valid_enable`（第 96 行 `SKILL_D(skill)->valid_enable(ks[i])` 与第 98 行 `SKILL_D(ks[i])->valid_enable(skill) || is_force_skill && ...valid_enable("force")` 是**两个独立 if**，同一技能双向命中会贡献两次）、降序排序、与 scale 逐项相乘；外层保留 500 级 /2 与 `div(...,15)/(100+difficulty)` 整除顺序。
+   - **未实装的两处（已登记，不静默丢弃）**：
+     - LPC 第 92-94 行 `SKILL_D(ks[i])->main_skill()` 子技能去重：EX skill behaviour 无 `main_skill/0` 回调，71 个 LPC 技能定义了它。需新增回调并逐模块实装后才能接入。
+     - LPC 第 105-113 行 `query_action(me, 0)` 的 `force/damage/attack/parry/dodge` 加权加成：EX 的 `query_action/3` 是 `(level, rng, attacker)` 语义，传 0 取首招不等价于 LPC 的「当前匹配招式」。需设计研究专用的确定性招式查询回调。
+   - 验证：定向 **32 tests / 0 failures**（原 28 + 新增 4 项 query_scale/双向 valid_enable）；审计基线全零。
 4. 每步必须：`mix compile`、定向测试、`python tools/audit_doc_impl.py`、更新本文件与工作记忆。
 
 ## 验收标准

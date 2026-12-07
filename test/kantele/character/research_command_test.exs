@@ -347,4 +347,41 @@ defmodule Kantele.Character.ResearchCommandTest do
       refute vision_text(conn) =~ "在冥神思索"
     end
   end
+
+  describe "research.c 相关技能计算（Task #1689 第3步）" do
+    test "query_scale 四组表（force / parry / dodge / 默认）" do
+      assert ResearchCommand.query_scale("force") == [150, 120, 50, 40, 20, 8, 5, 2, 1]
+      assert ResearchCommand.query_scale("parry") == [5, 20, 140, 70, 50, 30, 10, 5, 4, 3, 2, 1]
+      assert ResearchCommand.query_scale("dodge") == [80, 100, 30, 10, 8, 5, 2, 1]
+      assert ResearchCommand.query_scale("sword") == [80, 120, 90, 55, 30, 15, 5, 2, 1]
+    end
+
+    test "valid_enable(\"force\") 的技能按 force 表取 scale" do
+      assert ResearchCommand.query_scale("bagua-xinfa") ==
+               ResearchCommand.query_scale("force")
+    end
+
+    test "双向 valid_enable 收集相关技能并乘 scale" do
+      # 研究 force：bagua-xinfa 的 valid_enable("force") 为真 → 反向命中；
+      # ls=[200]，scale[0]=150 → 200*150=30000。
+      stats = %Stats{
+        int: 20,
+        skills: %{"force" => 200, "bagua-xinfa" => 200},
+        combat_exp: 100_000_000
+      }
+
+      assert ResearchCommand.compute_related_bonus(stats, "force") == 30_000
+    end
+
+    test "无关技能不贡献（简单求和的旧行为已替换）" do
+      stats = %Stats{
+        int: 20,
+        skills: %{"sword" => 200, "throwing" => 200},
+        combat_exp: 100_000_000
+      }
+
+      # throwing 的 valid_enable("throwing") 为真，但研究 sword 时双向都不命中
+      assert ResearchCommand.compute_related_bonus(stats, "sword") == 0
+    end
+  end
 end

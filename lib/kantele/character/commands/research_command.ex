@@ -446,22 +446,61 @@ defmodule Kantele.Character.ResearchCommand do
     end
   end
 
-  defp compute_related_bonus(stats, skill_id) do
-    skill_ids = Map.keys(stats.skills)
+  # LPC research.c 第 84-133 行：收集相关技能等级 ls、降序排序、乘 query_scale 逐项累加。
+  # 本函数返回「未乘 500 级 /2 系数、未除 15/(100+difficulty)」的原始 improve，
+  # 与 LPC 第 133 行末尾一致；/2 与整除在外层 research_with_gates 完成。
+  #
+  # 两处已知保真缺口（EX 无对应，见 docs/research-研修速度移植计划.zh-CN.md）：
+  # 1. LPC 第 92-94 行 `SKILL_D(ks[i])->main_skill()` 子技能去重——EX skill behaviour
+  #    无 main_skill/0 回调，71 个 LPC 技能定义了它，暂不跳过子技能。
+  # 2. LPC 第 105-113 行 `query_action(me,0)` 的 force/damage/attack/parry/dodge
+  #    加权加成——EX 的 query_action/3 是 (level, rng, attacker) 语义，传 0 取首招
+  #    不等价于 LPC 的「当前匹配招式」，暂不加成。
+  @doc false
+  def compute_related_bonus(stats, skill_id) do
+    is_force_skill = valid_enable?(skill_id, "force")
+    scale = query_scale(skill_id)
 
-    Enum.reduce(skill_ids, 0, fn other_id, acc ->
-      if other_id == skill_id do
-        acc
-      else
+    ls =
+      Enum.flat_map(Map.keys(stats.skills), fn other_id ->
         other_level = Stats.skill(stats, other_id)
 
-        if other_level > 0 do
-          acc + other_level
+        if other_id == skill_id or other_level <= 0 do
+          []
         else
-          acc
+          # LPC 第 96 与 98 行是两个独立的 if，同一技能双向 valid_enable 均成立时
+          # 会向 ls 追加两次；这里保持该多重集语义，不用 cond 合并。
+          forward = if valid_enable?(skill_id, other_id), do: [other_level], else: []
+
+          backward =
+            if valid_enable?(other_id, skill_id) or
+                 (is_force_skill and valid_enable?(other_id, "force")),
+               do: [other_level],
+               else: []
+
+          forward ++ backward
         end
-      end
-    end)
+      end)
+
+    # LPC 第 115 行 `ls = sort_array(ls, -1)`（降序）。
+    ls
+    |> Enum.sort(:desc)
+    |> Enum.zip(scale)
+    |> Enum.reduce(0, fn {level, factor}, acc -> acc + level * factor end)
+  end
+
+  # LPC research.c 第 226-244 行 `query_scale(string skill)`：
+  # valid_enable("force") 的技能先折算为 "force" 再取表；四组固定比例数组。
+  @doc false
+  def query_scale(skill) do
+    key = if valid_enable?(skill, "force"), do: "force", else: skill
+
+    case key do
+      "parry" -> [5, 20, 140, 70, 50, 30, 10, 5, 4, 3, 2, 1]
+      "dodge" -> [80, 100, 30, 10, 8, 5, 2, 1]
+      "force" -> [150, 120, 50, 40, 20, 8, 5, 2, 1]
+      _ -> [80, 120, 90, 55, 30, 15, 5, 2, 1]
+    end
   end
 
   # LPC research.c 第 27 行 `where->query("pigging")`：拱猪桌房间标志。
