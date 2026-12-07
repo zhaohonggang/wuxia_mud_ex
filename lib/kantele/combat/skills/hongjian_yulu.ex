@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.HongjianYulu do
 
   use Kantele.Combat.Skill
 
+  # LPC hongjian-yulu.c: string main_skill() { return "xianglong-zhang"; }
+  @impl true
+  def main_skill, do: "xianglong-zhang"
+
+
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill

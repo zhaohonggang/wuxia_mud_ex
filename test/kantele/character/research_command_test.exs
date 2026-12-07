@@ -383,5 +383,42 @@ defmodule Kantele.Character.ResearchCommandTest do
       # throwing 的 valid_enable("throwing") 为真，但研究 sword 时双向都不命中
       assert ResearchCommand.compute_related_bonus(stats, "sword") == 0
     end
+
+    test "main_skill 已学会时跳过子技能（LPC 第92-94行）" do
+      base = %Stats{int: 20, combat_exp: 100_000_000}
+
+      # bagua-zhang 的 main_skill 是 baihua-cuoquan；主技能未学会时子技能仍贡献
+      stats_without_main = %{base | skills: %{"parry" => 200, "bagua-zhang" => 200}}
+      assert ResearchCommand.compute_related_bonus(stats_without_main, "parry") == 1000
+
+      # 主技能已学会（>0）时子技能 bagua-zhang 被跳过；主技能 baihua-cuoquan
+      # 自身 valid_enable("parry") 为真，仍贡献 100 * scale[0](parry)=5 → 500。
+      stats_with_main = %{
+        base
+        | skills: %{"parry" => 200, "bagua-zhang" => 200, "baihua-cuoquan" => 100}
+      }
+
+      assert ResearchCommand.compute_related_bonus(stats_with_main, "parry") == 500
+    end
+
+    test "各门派代表技能的 main_skill 与 LPC 一致" do
+      # LPC 66 个 main_skill() 实现的代表样本（覆盖 10 个不同返回值中的 5 个）
+      expected = %{
+        "bagua-zhang" => "baihua-cuoquan",
+        "canhe-zhi" => "canhe-zhi",
+        "lianhua-zhi" => "canhe-zhi",
+        "guanchong-sword" => "six-finger",
+        "emei-jiuyang" => "jiuyang-shengong"
+      }
+
+      Enum.each(expected, fn {skill_id, main} ->
+        module = Skills.get(skill_id)
+
+        assert is_atom(module) and function_exported?(module, :main_skill, 0),
+               "#{skill_id} 缺少 main_skill/0"
+
+        assert module.main_skill() == main, "#{skill_id} 的 main_skill 与 LPC 不一致"
+      end)
+    end
   end
 end

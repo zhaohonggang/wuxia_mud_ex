@@ -17,6 +17,11 @@ defmodule Kantele.Combat.Skills.MiaojiaJian do
 
   use Kantele.Combat.Skill
 
+  # LPC miaojia-jian.c: string main_skill() { return "daojian-guizhen"; }
+  @impl true
+  def main_skill, do: "daojian-guizhen"
+
+
   alias Kantele.Character.Stats
 
 

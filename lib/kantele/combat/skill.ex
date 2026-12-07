@@ -34,6 +34,15 @@ defmodule Kantele.Combat.Skill do
   @callback valid_enable(String.t()) :: boolean()
 
   @doc """
+  主技能 id（对应 LPC `string main_skill()`）。
+
+  research.c 用它跳过子技能：`main_skill() && main_skill()!=ks[i] &&
+  query_skill(main_skill(),1)>0` 时不让子技能贡献研究加成。
+  默认 nil（非子技能）；66 个 LPC 技能定义了它，返回值见各模块。
+  """
+  @callback main_skill() :: String.t() | nil
+
+  @doc """
   带角色上下文的 `valid_enable`（对应 LPC 里读 `this_player()` 的实现）
 
   极少数技能的 LPC `valid_enable` 依赖角色状态（如 `jiuyin-shengong` 的
@@ -260,6 +269,7 @@ defmodule Kantele.Combat.Skill do
     skill_improved: 1,
     perform_action_file: 1,
     do_effect: 2,
+    main_skill: 0,
     query_action: 3,
     valid_enable: 2,
     prepare_skill: 2
@@ -270,6 +280,9 @@ defmodule Kantele.Combat.Skill do
       @behaviour Kantele.Combat.Skill
 
       import Kantele.Combat.Skill, only: [new_random: 1, new_random: 2]
+
+      @doc false
+      def main_skill, do: nil
 
       @doc false
       def valid_learn(_stats), do: :ok
@@ -342,7 +355,8 @@ defmodule Kantele.Combat.Skill do
       @doc false
       def perform_action_file(name), do: Map.get(perform_list(), name)
 
-      defoverridable valid_learn: 1,
+      defoverridable main_skill: 0,
+                     valid_learn: 1,
                      valid_learn: 2,
                      valid_enable: 2,
                      valid_force: 1,

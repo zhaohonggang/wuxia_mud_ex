@@ -450,12 +450,10 @@ defmodule Kantele.Character.ResearchCommand do
   # 本函数返回「未乘 500 级 /2 系数、未除 15/(100+difficulty)」的原始 improve，
   # 与 LPC 第 133 行末尾一致；/2 与整除在外层 research_with_gates 完成。
   #
-  # 两处已知保真缺口（EX 无对应，见 docs/research-研修速度移植计划.zh-CN.md）：
-  # 1. LPC 第 92-94 行 `SKILL_D(ks[i])->main_skill()` 子技能去重——EX skill behaviour
-  #    无 main_skill/0 回调，71 个 LPC 技能定义了它，暂不跳过子技能。
-  # 2. LPC 第 105-113 行 `query_action(me,0)` 的 force/damage/attack/parry/dodge
-  #    加权加成——EX 的 query_action/3 是 (level, rng, attacker) 语义，传 0 取首招
-  #    不等价于 LPC 的「当前匹配招式」，暂不加成。
+  # 一处已知保真缺口（EX 无对应，见 docs/research-研修速度移植计划.zh-CN.md）：
+  # LPC 第 105-113 行 `query_action(me,0)` 的 force/damage/attack/parry/dodge
+  # 加权加成——EX 的 query_action/3 是 (level, rng, attacker) 语义，传 0 取首招
+  # 不等价于 LPC 的「当前匹配招式」，暂不加成。
   @doc false
   def compute_related_bonus(stats, skill_id) do
     is_force_skill = valid_enable?(skill_id, "force")
@@ -465,7 +463,7 @@ defmodule Kantele.Character.ResearchCommand do
       Enum.flat_map(Map.keys(stats.skills), fn other_id ->
         other_level = Stats.skill(stats, other_id)
 
-        if other_id == skill_id or other_level <= 0 do
+        if other_id == skill_id or other_level <= 0 or subskill_of_known?(stats, other_id) do
           []
         else
           # LPC 第 96 与 98 行是两个独立的 if，同一技能双向 valid_enable 均成立时
@@ -487,6 +485,27 @@ defmodule Kantele.Character.ResearchCommand do
     |> Enum.sort(:desc)
     |> Enum.zip(scale)
     |> Enum.reduce(0, fn {level, factor}, acc -> acc + level * factor end)
+  end
+
+  # LPC research.c 第 92-94 行：
+  #   if (SKILL_D(ks[i])->main_skill() &&
+  #       SKILL_D(ks[i])->main_skill() != ks[i] &&
+  #       me->query_skill(SKILL_D(ks[i])->main_skill(), 1) > 0) continue;
+  # 即：子技能且主技能已学会时不贡献研究加成。
+  defp subskill_of_known?(stats, skill_id) do
+    case Skills.get(skill_id) do
+      module when is_atom(module) ->
+        if function_exported?(module, :main_skill, 0) do
+          main = module.main_skill()
+
+          is_binary(main) and main != skill_id and Stats.skill(stats, main) > 0
+        else
+          false
+        end
+
+      _ ->
+        false
+    end
   end
 
   # LPC research.c 第 226-244 行 `query_scale(string skill)`：

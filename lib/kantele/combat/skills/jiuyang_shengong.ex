@@ -23,6 +23,11 @@ defmodule Kantele.Combat.Skills.JiuyangShengong do
   """
 
   use Kantele.Combat.Skill
+
+  # LPC jiuyang-shengong.c: string main_skill() { return "jiuyang-shengong"; }
+  @impl true
+  def main_skill, do: "jiuyang-shengong"
+
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats

@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.ShenlongBaiwei do
 
   use Kantele.Combat.Skill
 
+  # LPC shenlong-baiwei.c: string main_skill() { return "xianglong-zhang"; }
+  @impl true
+  def main_skill, do: "xianglong-zhang"
+
+
   alias Kantele.Character.Stats
 
   @actions [

@@ -10,6 +10,11 @@ defmodule Kantele.Combat.Skills.TuruQilai do
   """
 
   use Kantele.Combat.Skill
+
+  # LPC turu-qilai.c: string main_skill() { return "xianglong-zhang"; }
+  @impl true
+  def main_skill, do: "xianglong-zhang"
+
   alias Kantele.Character.Stats
 
   @actions [

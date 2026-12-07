@@ -15,6 +15,11 @@ defmodule Kantele.Combat.Skills.BajiQuan do
 
   use Kantele.Combat.Skill
 
+  # LPC baji-quan.c: string main_skill() { return "baihua-cuoquan"; }
+  @impl true
+  def main_skill, do: "baihua-cuoquan"
+
+
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill

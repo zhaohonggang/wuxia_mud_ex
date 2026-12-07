@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.XiaoQinna do
 
   use Kantele.Combat.Skill
 
+  # LPC xiao-qinna.c: string main_skill() { return "baihua-cuoquan"; }
+  @impl true
+  def main_skill, do: "baihua-cuoquan"
+
+
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill

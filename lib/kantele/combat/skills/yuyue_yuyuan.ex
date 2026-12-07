@@ -10,6 +10,11 @@ defmodule Kantele.Combat.Skills.YuyueYuyuan do
   """
 
   use Kantele.Combat.Skill
+
+  # LPC yuyue-yuyuan.c: string main_skill() { return "xianglong-zhang"; }
+  @impl true
+  def main_skill, do: "xianglong-zhang"
+
   alias Kantele.Character.Stats
 
   @actions [

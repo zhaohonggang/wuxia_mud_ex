@@ -14,6 +14,11 @@ defmodule Kantele.Combat.Skills.HuzhaoShou do
 
   use Kantele.Combat.Skill
 
+  # LPC huzhao-shou.c: string main_skill() { return "baihua-cuoquan"; }
+  @impl true
+  def main_skill, do: "baihua-cuoquan"
+
+
   alias Kantele.Character.Stats
 
   @actions [

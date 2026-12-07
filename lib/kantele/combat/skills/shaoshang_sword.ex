@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.ShaoshangSword do
 
   use Kantele.Combat.Skill
 
+  # LPC shaoshang-sword.c: string main_skill() { return "six-finger"; }
+  @impl true
+  def main_skill, do: "six-finger"
+
+
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill

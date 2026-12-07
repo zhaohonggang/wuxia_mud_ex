@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.YingzhaoShou do
 
   use Kantele.Combat.Skill
 
+  # LPC yingzhao-shou.c: string main_skill() { return "baihua-cuoquan"; }
+  @impl true
+  def main_skill, do: "baihua-cuoquan"
+
+
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skill
 

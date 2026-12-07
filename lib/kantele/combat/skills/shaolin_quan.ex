@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.ShaolinQuan do
 
   use Kantele.Combat.Skill
 
+  # LPC shaolin-quan.c: string main_skill() { return "baihua-cuoquan"; }
+  @impl true
+  def main_skill, do: "baihua-cuoquan"
+
+
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill

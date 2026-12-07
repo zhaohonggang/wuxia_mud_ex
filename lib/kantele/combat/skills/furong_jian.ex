@@ -17,6 +17,11 @@ defmodule Kantele.Combat.Skills.FurongJian do
 
   use Kantele.Combat.Skill
 
+  # LPC furong-jian.c: string main_skill() { return "wushen-jian"; }
+  @impl true
+  def main_skill, do: "wushen-jian"
+
+
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats

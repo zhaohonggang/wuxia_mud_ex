@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.WudangJiuyang do
 
   use Kantele.Combat.Skill
 
+  # LPC wudang-jiuyang.c: string main_skill() { return "jiuyang-shengong"; }
+  @impl true
+  def main_skill, do: "jiuyang-shengong"
+
+
   alias Kantele.Character.Stats
 
   @actions [

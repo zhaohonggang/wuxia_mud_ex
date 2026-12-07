@@ -22,6 +22,11 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
 
   use Kantele.Combat.Skill
 
+  # LPC daojian-guizhen.c: string main_skill() { return "daojian-guizhen"; }
+  @impl true
+  def main_skill, do: "daojian-guizhen"
+
+
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill

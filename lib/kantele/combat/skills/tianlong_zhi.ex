@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.TianlongZhi do
 
   use Kantele.Combat.Skill
 
+  # LPC tianlong-zhi.c: string main_skill() { return "canhe-zhi"; }
+  @impl true
+  def main_skill, do: "canhe-zhi"
+
+
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skill
 

@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.DragonStrike do
 
   use Kantele.Combat.Skill
 
+  # LPC dragon-strike.c: string main_skill() { return "dragon-strike"; }
+  @impl true
+  def main_skill, do: "dragon-strike"
+
+
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill

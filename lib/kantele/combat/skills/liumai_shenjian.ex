@@ -12,6 +12,11 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
 
   use Kantele.Combat.Skill
 
+  # LPC liumai-shenjian.c: string main_skill() { return "liumai-shenjian"; }
+  @impl true
+  def main_skill, do: "liumai-shenjian"
+
+
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
