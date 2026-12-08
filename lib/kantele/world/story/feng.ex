@@ -15,7 +15,7 @@ defmodule Kantele.World.Story.Feng do
 
   @behaviour Kantele.World.Story.Behaviour
 
-  alias Kantele.World.Story.{Lines, PlayerEffect}
+  alias Kantele.World.Story.{Gift, Lines, PlayerEffect}
 
   @attr :dex
   @mark "gift/feng"
@@ -46,11 +46,15 @@ defmodule Kantele.World.Story.Feng do
 
   def step(index, inner) do
     lines = [
-      "一阵狂风吹了起来，街边的纸鸢“呼”的一声便被卷上了半天。",
-      "$N的衣服被吹得猎猎作响，几乎睁不开眼。",
-      "狂风怒号，黄沙蔽日，风伯路过烟尘儿，卷起的风沙呼啸而出，街市上行人纷纷躲避。",
-      "风声渐歇，风沙散去，天地复归清明。",
-      "你低头一看，沙堆里居然埋着一样亮晶晶的东西。",
+      "路人：这位大哥，这附近最近有什么奇怪的事情发生吗？",
+      "樵夫：听说最近东边的湖畔经常会飞来一只凤凰。",
+      "路人：原来真有这事....",
+      "樵夫：唉！又是个来送死的。",
+      "路人：听说上回老五看到了凤凰起舞，结果身法大涨，现在寻常人都打不过他了。",
+      "......",
+      "湖边，凤凰看着水中的倒影，陶醉在自己的美丽中，翩翩起舞。",
+      "周围随着凤舞刮起了旋风。",
+      "呼~~~~~~~~",
       {:action, fn -> grant(inner) end}
     ]
 
@@ -74,18 +78,17 @@ defmodule Kantele.World.Story.Feng do
   defp grant(inner) do
     {effects, text} = outcome(inner)
 
-    case PlayerEffect.dispatch(inner[:id], effects) do
-      :sent ->
-        case text do
-          nil -> :ok
-          t -> PlayerEffect.dispatch(inner[:id], [{:text, t}])
+    case PlayerEffect.find_player(inner[:id]) do
+      nil ->
+        nil
+
+      _player ->
+        if effects != [] do
+          PlayerEffect.dispatch(inner[:id], effects)
         end
 
-      :offline ->
-        :ok
+        text
     end
-
-    nil
   end
 
   @doc false
@@ -93,6 +96,7 @@ defmodule Kantele.World.Story.Feng do
     kar = to_int(inner[:kar])
     marks = Map.get(inner, :marks) || %{}
     already = marked?(marks, @mark)
+    name = inner[:name]
 
     cond do
       # 外层：gift/feng 已持 或 !random(kar)
@@ -105,13 +109,13 @@ defmodule Kantele.World.Story.Feng do
               {:set_vitals, %{qi: 10, max_qi: 10, jing: 1, max_jing: 1}},
               {:faint}
             ],
-            nil
+            "{color foreground=\"red\"}#{name}一声惨叫，软软的倒了下去。{/color}"
           }
         else
           # 「有惊无险」
           {
             [],
-            "{color foreground=\"yellow\"}有惊无险{/color}\n"
+            "{color foreground=\"red\"}#{name}有惊无险的避过了天灾，毫发无损。{/color}"
           }
         end
 
@@ -119,7 +123,7 @@ defmodule Kantele.World.Story.Feng do
         # 外层 else：dex+1 + gift/feng+1
         {
           [{:add, @attr, 1}, {:set_mark, @mark, 1}],
-          nil
+          "{color foreground=\"green\"}听说#{name}无意中看到了凤凰起舞。{/color}"
         }
     end
   end

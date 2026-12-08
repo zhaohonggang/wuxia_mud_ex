@@ -125,7 +125,7 @@ defmodule Kantele.World.Story.FengTest do
 
       assert {:add, :dex, 1} in effects
       assert {:set_mark, "gift/feng", 1} in effects
-      assert text == nil
+      assert text =~ "无意中看到了凤凰起舞"
     end
 
     test "kar=0 时 !random(0) 视为真，进入内层；qi>=1000 且 !random(0) 真 → 昏倒" do
@@ -153,12 +153,12 @@ defmodule Kantele.World.Story.FengTest do
       inner = %{name: "张三", id: "player:1", room_id: "hangzhou:huifang"}
 
       assert {:text, first, _} = Feng.step(0, inner)
-      assert first =~ "一阵狂风吹了起来"
+      assert first =~ "路人：这位大哥"
 
-      assert {:action, fun, _} = Feng.step(5, inner)
+      assert {:action, fun, _} = Feng.step(9, inner)
       assert is_function(fun, 0)
 
-      assert {:done, _} = Feng.step(6, inner)
+      assert {:done, _} = Feng.step(10, inner)
     end
   end
 end

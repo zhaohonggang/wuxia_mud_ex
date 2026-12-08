@@ -15,7 +15,7 @@ defmodule Kantele.World.Story.Water do
 
   @behaviour Kantele.World.Story.Behaviour
 
-  alias Kantele.World.Story.{Lines, PlayerEffect}
+  alias Kantele.World.Story.{Gift, Lines, PlayerEffect}
 
   @attr :int
   @mark "gift/water"
@@ -46,10 +46,15 @@ defmodule Kantele.World.Story.Water do
 
   def step(index, inner) do
     lines = [
-      "黄河忽然间怒吼起来，浊浪滔天，转眼间便淹了半条官道。",
-      "$N避之不及，一个浪头卷来，人已被推了个趔趄，满身泥水。",
-      "浪涛之中，影影绰绰浮着一物，随波逐流到了$N脚边。",
-      "你定睛一看，竟是一颗被河水浸得透亮的仙丹。",
+      "红孩儿：菩萨！大事不好了！唐僧他们又惹祸了。",
+      "观音：哦？他们现在应该在五庄观，出了什么事？",
+      "红孩儿：他…他们在五庄观里偷吃了镇元大仙的人参果！",
+      "观音：啊！有这等事？真是岂有此理！",
+      "红孩儿：他…他们还掀翻了镇元大仙的人参果树！",
+      "观音：我不要活啦！你下次汇报工作的时候能否把重要的事情排在前面？",
+      "红孩儿：哦。",
+      "观音：不必担心，只要我这圣水一落地，枯木也可以回春。",
+      "「滴答」",
       {:action, fn -> grant(inner) end}
     ]
 
@@ -75,20 +80,26 @@ defmodule Kantele.World.Story.Water do
   #         ob->add("gift/water", 1);
   #     }
   defp grant(inner) do
-    {effects, _text} = outcome(inner)
+    {effects, text} = outcome(inner)
 
-    case PlayerEffect.dispatch(inner[:id], effects) do
-      :sent -> :ok
-      :offline -> :ok
+    case PlayerEffect.find_player(inner[:id]) do
+      nil ->
+        nil
+
+      _player ->
+        if effects != [] do
+          PlayerEffect.dispatch(inner[:id], effects)
+        end
+
+        text
     end
-
-    nil
   end
 
   @doc false
   def outcome(inner, rng \\ &:rand.uniform/1) do
     marks = Map.get(inner, :marks) || %{}
     already = marked?(marks, @mark)
+    name = inner[:name]
 
     cond do
       # 外层：gift/water 或 random(5) 为真
@@ -120,14 +131,14 @@ defmodule Kantele.World.Story.Water do
                water: max_water
              }}
           ],
-          nil
+          "{color foreground=\"white\"}只见#{name}全身白芒闪耀，神采奕奕。{/color}"
         }
 
       true ->
         # 外层 else：int+1 + gift/water+1
         {
           [{:add, @attr, 1}, {:set_mark, @mark, 1}],
-          nil
+          "{color foreground=\"cyan\"}霎那间#{name}全身被紫芒笼罩，灵台间光华闪烁，如获重生。{/color}"
         }
     end
   end

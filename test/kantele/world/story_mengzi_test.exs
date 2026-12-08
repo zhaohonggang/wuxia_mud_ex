@@ -55,12 +55,12 @@ defmodule Kantele.World.Story.MengziTest do
       inner = %{name: "张三", id: "player:1", room_id: "hangzhou:huifang"}
 
       assert {:text, first, _} = Mengzi.step(0, inner)
-      assert first =~ "一名穿灰袍的老者"
+      assert first =~ "大旱，民饥"
 
-      assert {:action, fun, _} = Mengzi.step(4, inner)
+      assert {:action, fun, _} = Mengzi.step(18, inner)
       assert is_function(fun, 0)
 
-      assert {:done, _} = Mengzi.step(6, inner)
+      assert {:done, _} = Mengzi.step(19, inner)
     end
   end
 end

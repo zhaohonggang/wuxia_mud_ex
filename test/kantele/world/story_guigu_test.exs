@@ -69,12 +69,12 @@ defmodule Kantele.World.Story.GuiguTest do
       inner = %{name: "张三", id: "player:1", room_id: "hangzhou:huifang"}
 
       assert {:text, first, _} = Guigu.step(0, inner)
-      assert first =~ "是谁留下这本宋朝的"
+      assert first =~ "三军蜿蜒而行"
 
-      assert {:action, fun, _} = Guigu.step(6, inner)
+      assert {:action, fun, _} = Guigu.step(24, inner)
       assert is_function(fun, 0)
 
-      assert {:done, _} = Guigu.step(8, inner)
+      assert {:done, _} = Guigu.step(25, inner)
     end
   end
 end

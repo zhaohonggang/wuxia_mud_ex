@@ -82,19 +82,19 @@ defmodule Kantele.World.Story.Challenge do
         {:text, "一个神秘的人来到了中原……\n", inner}
 
       index == 2 ->
-        {:action, fn -> create_challenger() end}
+        {:action, fn -> create_challenger() end, inner}
 
       index == 3 ->
-        {:action, fn -> master_opinion(1, inner) end}
+        {:action, fn -> master_opinion(1, inner) end, inner}
 
       index == 4 ->
-        {:action, fn -> master_opinion(2, inner) end}
+        {:action, fn -> master_opinion(2, inner) end, inner}
 
       index == 5 ->
-        {:action, fn -> master_opinion(3, inner) end}
+        {:action, fn -> master_opinion(3, inner) end, inner}
 
       index == 6 ->
-        {:action, fn -> master_opinion(4, inner) end}
+        {:action, fn -> master_opinion(4, inner) end, inner}
 
       # ---- LPC continue_story（challenge.c:205-298）----
 

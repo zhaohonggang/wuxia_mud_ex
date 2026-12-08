@@ -115,7 +115,7 @@ defmodule Kantele.World.Story.LightingTest do
 
       assert {:add, :con, 1} in effects
       assert {:set_mark, "gift/lighting", 1} in effects
-      assert text == nil
+      assert text =~ "浑身火花四射"
     end
 
     test "kar=0 时 !random(0) 视为真 → 昏倒" do
@@ -143,12 +143,12 @@ defmodule Kantele.World.Story.LightingTest do
       inner = %{name: "张三", id: "player:1", room_id: "hangzhou:huifang"}
 
       assert {:text, first, _} = Lighting.step(0, inner)
-      assert first =~ "本来好好的天"
+      assert first =~ "电母：这...这是啥？"
 
-      assert {:action, fun, _} = Lighting.step(4, inner)
+      assert {:action, fun, _} = Lighting.step(9, inner)
       assert is_function(fun, 0)
 
-      assert {:done, _} = Lighting.step(5, inner)
+      assert {:done, _} = Lighting.step(10, inner)
     end
   end
 end

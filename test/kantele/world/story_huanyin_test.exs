@@ -102,12 +102,12 @@ defmodule Kantele.World.Story.HuanyinTest do
       inner = %{name: "张三", id: "player:1", room_id: "hangzhou:huifang"}
 
       assert {:text, first, _} = Huanyin.step(0, inner)
-      assert first =~ "江湖上有一门失传已久的功夫"
+      assert first =~ "谢逊：成昆！"
 
-      assert {:action, fun, _} = Huanyin.step(5, inner)
+      assert {:action, fun, _} = Huanyin.step(22, inner)
       assert is_function(fun, 0)
 
-      assert {:done, _} = Huanyin.step(6, inner)
+      assert {:done, _} = Huanyin.step(23, inner)
     end
   end
 end

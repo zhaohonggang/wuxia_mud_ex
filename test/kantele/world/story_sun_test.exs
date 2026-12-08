@@ -115,7 +115,7 @@ defmodule Kantele.World.Story.SunTest do
 
       assert {:add, :str, 1} in effects
       assert {:set_mark, "gift/sun", 1} in effects
-      assert text == nil
+      assert text =~ "浑身金光闪闪"
     end
 
     test "kar=0 时 !random(0) 视为真 → 昏倒" do
@@ -143,12 +143,12 @@ defmodule Kantele.World.Story.SunTest do
       inner = %{name: "张三", id: "player:1", room_id: "hangzhou:huifang"}
 
       assert {:text, first, _} = Sun.step(0, inner)
-      assert first =~ "晴空万里"
+      assert first =~ "后羿：哪里跑！"
 
-      assert {:action, fun, _} = Sun.step(5, inner)
+      assert {:action, fun, _} = Sun.step(11, inner)
       assert is_function(fun, 0)
 
-      assert {:done, _} = Sun.step(6, inner)
+      assert {:done, _} = Sun.step(12, inner)
     end
   end
 end

@@ -72,12 +72,12 @@ defmodule Kantele.World.Story.BizhenTest do
       inner = %{name: "张三", id: "player:1", room_id: "hangzhou:huifang"}
 
       assert {:text, first, _} = Bizhen.step(0, inner)
-      assert first =~ "摩天崖下的小镇"
+      assert first =~ "只听那那黑衣高个儿"
 
-      assert {:action, fun, _} = Bizhen.step(5, inner)
+      assert {:action, fun, _} = Bizhen.step(25, inner)
       assert is_function(fun, 0)
 
-      assert {:done, _} = Bizhen.step(6, inner)
+      assert {:done, _} = Bizhen.step(26, inner)
     end
   end
 end

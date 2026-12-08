@@ -14,7 +14,7 @@ defmodule Kantele.World.Story.Lighting do
 
   @behaviour Kantele.World.Story.Behaviour
 
-  alias Kantele.World.Story.{Lines, PlayerEffect}
+  alias Kantele.World.Story.{Gift, Lines, PlayerEffect}
 
   @attr :con
   @mark "gift/lighting"
@@ -45,10 +45,15 @@ defmodule Kantele.World.Story.Lighting do
 
   def step(index, inner) do
     lines = [
-      "本来好好的天，忽然间紫电横空，一连串巨雷在头顶炸响。",
-      "$N只觉得天旋地转，一道闪电直直劈向身前三步之处！",
-      "雷光过处，焦黑的地上竟嵌着一块其貌不扬的石头，隐隐有雷纹流转。",
-      "你走近细看，那分明是一颗被雷洗练过的丹药。",
+      "电母：这...这是啥？",
+      "雷公：怎么了你？",
+      "电母杏目圆睁：岂有此理！快说，你背地里都瞒着我干些什么？",
+      "雷公：变态！",
+      "电母：你...",
+      "...",
+      "嘿...",
+      "哎呦...",
+      "噼哑！！！！！！！！！！！~~~~~~~~~~",
       {:action, fn -> grant(inner) end}
     ]
 
@@ -59,18 +64,17 @@ defmodule Kantele.World.Story.Lighting do
   defp grant(inner) do
     {effects, text} = outcome(inner)
 
-    case PlayerEffect.dispatch(inner[:id], effects) do
-      :sent ->
-        case text do
-          nil -> :ok
-          t -> PlayerEffect.dispatch(inner[:id], [{:text, t}])
+    case PlayerEffect.find_player(inner[:id]) do
+      nil ->
+        nil
+
+      _player ->
+        if effects != [] do
+          PlayerEffect.dispatch(inner[:id], effects)
         end
 
-      :offline ->
-        :ok
+        text
     end
-
-    nil
   end
 
   @doc false
@@ -78,6 +82,7 @@ defmodule Kantele.World.Story.Lighting do
     kar = to_int(inner[:kar])
     marks = Map.get(inner, :marks) || %{}
     already = marked?(marks, @mark)
+    name = inner[:name]
 
     cond do
       already or random_falsy?(rng, kar) ->
@@ -88,13 +93,13 @@ defmodule Kantele.World.Story.Lighting do
               {:set_vitals, %{qi: 10, max_qi: 10, jing: 1, max_jing: 1}},
               {:faint}
             ],
-            nil
+            "{color foreground=\"red\"}#{name}一声惨叫，软软的倒了下去。{/color}"
           }
         else
           # 「有惊无险」
           {
             [],
-            "{color foreground=\"yellow\"}有惊无险{/color}\n"
+            "{color foreground=\"red\"}#{name}有惊无险的避过了天灾，毫发无损。{/color}"
           }
         end
 
@@ -102,7 +107,7 @@ defmodule Kantele.World.Story.Lighting do
         # 外层 else：con+1 + gift/lighting+1
         {
           [{:add, @attr, 1}, {:set_mark, @mark, 1}],
-          nil
+          "{color foreground=\"cyan\"}霎那间#{name}浑身火花四射，犹如天神一般，神威凛凛。{/color}"
         }
     end
   end

@@ -163,12 +163,12 @@ defmodule Kantele.World.Story.WaterTest do
       inner = %{name: "张三", id: "player:1", room_id: "hangzhou:huifang"}
 
       assert {:text, first, _} = Water.step(0, inner)
-      assert first =~ "黄河忽然间怒吼起来"
+      assert first =~ "红孩儿：菩萨！"
 
-      assert {:action, fun, _} = Water.step(4, inner)
+      assert {:action, fun, _} = Water.step(9, inner)
       assert is_function(fun, 0)
 
-      assert {:done, _} = Water.step(5, inner)
+      assert {:done, _} = Water.step(10, inner)
     end
   end
 end

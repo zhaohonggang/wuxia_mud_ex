@@ -14,7 +14,7 @@ defmodule Kantele.World.Story.Sun do
 
   @behaviour Kantele.World.Story.Behaviour
 
-  alias Kantele.World.Story.{Lines, PlayerEffect}
+  alias Kantele.World.Story.{Gift, Lines, PlayerEffect}
 
   @attr :str
   @mark "gift/sun"
@@ -45,11 +45,17 @@ defmodule Kantele.World.Story.Sun do
 
   def step(index, inner) do
     lines = [
-      "晴空万里，忽然间天上竟多出了九个太阳，烤得大地滋滋冒烟。",
-      "$N抬头望去，只见一轮烈阳越滚越大，猛地朝头顶坠了下来！",
-      "后羿弯弓搭箭，「嗖」的一声，射落其中一枚火弹，余火残光洒落人间。",
-      "火光收歇，/$N脚边的焦土里，却透出一点温润的光。",
-      "你俯身看去，竟是一颗被烈火淬炼过的丹药。",
+      "后羿：哪里跑！",
+      "金乌：糟糕，这下避无可避，该怎么办？",
+      "后羿：看箭！",
+      "「嗖----」",
+      "金乌：天杀的，今天就和你拼了！",
+      "后羿：早该如此，看我的「百步穿阳」！",
+      "金乌：「毁灭之光」！",
+      "「嗖----嗖----」",
+      "金乌：哎呦……",
+      "「哧啦----哧啦----」",
+      "后羿抹了抹汗：好险！",
       {:action, fn -> grant(inner) end}
     ]
 
@@ -60,18 +66,17 @@ defmodule Kantele.World.Story.Sun do
   defp grant(inner) do
     {effects, text} = outcome(inner)
 
-    case PlayerEffect.dispatch(inner[:id], effects) do
-      :sent ->
-        case text do
-          nil -> :ok
-          t -> PlayerEffect.dispatch(inner[:id], [{:text, t}])
+    case PlayerEffect.find_player(inner[:id]) do
+      nil ->
+        nil
+
+      _player ->
+        if effects != [] do
+          PlayerEffect.dispatch(inner[:id], effects)
         end
 
-      :offline ->
-        :ok
+        text
     end
-
-    nil
   end
 
   @doc false
@@ -79,6 +84,7 @@ defmodule Kantele.World.Story.Sun do
     kar = to_int(inner[:kar])
     marks = Map.get(inner, :marks) || %{}
     already = marked?(marks, @mark)
+    name = inner[:name]
 
     cond do
       already or random_falsy?(rng, kar) ->
@@ -89,13 +95,13 @@ defmodule Kantele.World.Story.Sun do
               {:set_vitals, %{qi: 10, max_qi: 10, jing: 1, max_jing: 1}},
               {:faint}
             ],
-            nil
+            "{color foreground=\"red\"}#{name}一声惨叫，软软的倒了下去。{/color}"
           }
         else
           # 「有惊无险」
           {
             [],
-            "{color foreground=\"yellow\"}有惊无险{/color}\n"
+            "{color foreground=\"red\"}#{name}有惊无险的避过了天灾，毫发无损。{/color}"
           }
         end
 
@@ -103,7 +109,7 @@ defmodule Kantele.World.Story.Sun do
         # 外层 else：str+1 + gift/sun+1
         {
           [{:add, @attr, 1}, {:set_mark, @mark, 1}],
-          nil
+          "{color foreground=\"yellow\"}霎那间#{name}浑身金光闪闪，如沐金涛，神威凛凛。{/color}"
         }
     end
   end
