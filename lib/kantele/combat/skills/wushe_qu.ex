@@ -95,8 +95,9 @@ defmodule Kantele.Combat.Skills.WusheQu do
   #    ex 按同仓 `shedu_qiqiao/liandu.ex` 先例只落 `meta.temp` 标记，不发明定时器。
   #    `hit_ob()` 蛇毒注入已由 `Kantele.Combat.SnakeVenom` 接通，`init()` 的自动
   #    `kill_ob`（`shedu-qiqiao < 100` 且身上无雄黄）由 `Kantele.World.SnakeInit` 接通。
-  # 2. `snake.c die()` 的 `GIFT_D->delay_bonus` 经验/潜能奖励：`power` 已回填到
-  #    `meta.power`，掉落走 `CombatEvent.hunting_drops/2`，奖励公式仍缺。
+  # 2. `snake.c die()` 的 `GIFT_D->delay_bonus` 经验/潜能奖励已由
+  #    `Kantele.Combat.SnakeReward` 计算，并经 `combat/enemy-died` 与常规击杀
+  #    奖励同通道落地；仍严格保留 LPC 的 owner / combat_exp <= 500000 门槛。
   # ---------------------------------------------------------------------------
   @impl true
   def do_effect(conn, character) do

@@ -35,6 +35,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.Combat.Fighter
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
+  alias Kantele.Combat.SnakeReward
   alias Kantele.Combat.SnakeVenom
   alias Kantele.Character.Combat
   alias Kantele.Character.Combat.StatusTracker
@@ -914,9 +915,18 @@ defmodule Kantele.Character.CombatEvent do
     victim_id = Map.get(character, :id)
     victim_shen = Map.get(Map.get(character.meta, :stats) || %{}, :shen, 0) || 0
 
+    # LPC `snake.c die()` 的 GIFT_D 猎取奖励：只在蛇且 owner == killer.id、
+    # killer.combat_exp <= 500000 时返回 exp/potential/score/bonus_prompt；
+    # 与常规奖励合并后经同一 `combat/enemy-died` 事件在击杀者进程落地。
+    snake_bonus = SnakeReward.bonus(character, killer)
+    base_reward = reward_for(character.meta.stats)
+
     reward =
-      character.meta.stats
-      |> reward_for()
+      base_reward
+      |> Map.merge(Map.take(snake_bonus, [:score, :bonus_prompt]))
+      |> Map.put(:exp, base_reward.exp + Map.get(snake_bonus, :exp, 0))
+      |> Map.put(:potential, base_reward.potential + Map.get(snake_bonus, :potential, 0))
+      |> Map.put(:score, Map.get(base_reward, :score, 0) + Map.get(snake_bonus, :score, 0))
       |> Map.put(:coins, coin_reward())
       |> Map.put(:gongxian, 1)
       |> Map.put(:drops, Map.get(character.meta, :loot) || [])
@@ -1673,7 +1683,12 @@ defmodule Kantele.Character.CombatEvent do
 
     conn
     |> finish_help(character, combat)
-    |> render(CommandView, "kill-reward", %{exp: exp, potential: potential})
+    |> render(CommandView, "kill-reward", %{
+      exp: exp,
+      potential: potential,
+      score: Map.get(reward, :score, 0),
+      bonus_prompt: Map.get(reward, :bonus_prompt)
+    })
     |> prompt(CommandView, "prompt", %{})
   end
 
