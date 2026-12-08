@@ -55,6 +55,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.World.Items
   alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers
+  alias Kantele.World.Story.{ChallengeCombat, Gift}
   alias Kantele.Feature.Damage
   alias Kantele.Quest
 
@@ -275,6 +276,11 @@ defmodule Kantele.Character.CombatEvent do
       # 攻击者已不在同一房间（死亡重生/逃跑后的残留心跳）：忽略并移除
       Map.get(attacker, :room_id) != character.room_id ->
         notify_left(conn, character, attacker)
+
+      # LPC inherit/char/challenger.c::receive_damage：摆擂期间只接受 competitor
+      # 的伤害，围观者/助战者的攻击一律无效（返回 0）。
+      challenger_ignores_attacker?(character, attacker) ->
+        conn
 
       true ->
         resolve_incoming(conn, character, attacker, attacker_fighter, data)
@@ -758,7 +764,13 @@ defmodule Kantele.Character.CombatEvent do
     competitor_id = attack.competitor
 
     if not is_nil(competitor_id) and not is_nil(killer) and killer.id == competitor_id do
-      clean_duel_competitor(conn, character, killer)
+      case Map.get(killer, :challenge_class) do
+        nil ->
+          clean_duel_competitor(conn, character, killer)
+
+        class ->
+          challenger_win(conn, character, killer, class)
+      end
     else
       conn
     end
@@ -804,7 +816,48 @@ defmodule Kantele.Character.CombatEvent do
 
   defp clean_duel_competitor(conn, _character, _killer), do: conn
 
+  # LPC inherit/char/challenger.c::win()：摆擂者击败应战者。
+  defp challenger_win(conn, character, killer, class) do
+    name = Map.get(killer, :name) || "神秘挑战者"
+    player_name = character.name
+
+    old_weiwang = Map.get(character.meta.stats, :weiwang, 0) || 0
+    stats = %{character.meta.stats | weiwang: ChallengeCombat.win_weiwang(old_weiwang)}
+    meta = %{character.meta | stats: stats}
+    character = %{character | meta: meta}
+
+    Communication.announce("chat", "#{name}：「哈哈哈」大笑几声。")
+    Communication.announce("chat", "#{name}：#{ChallengeCombat.chat_win(class)}")
+    Communication.announce("rumor", ChallengeCombat.win_rumor(player_name, name))
+
+    conn = clean_duel_competitor(conn, character, killer)
+    finish_challenger(%{id: Map.get(killer, :id)})
+    put_character(conn, character)
+  end
+
   # ---- 死亡与重生 ----
+
+  # LPC inherit/char/challenger.c:20-26：
+  #   if (!objectp(with_ob) || objectp(who) && who != with_ob) return 0;
+  # ex 以 duel 建立的 `meta.combat.competitor` 表达 with_ob；未开赛或无对手时
+  # 同样忽略一切伤害，避免围观玩家把摆擂 NPC 提前打死。
+  defp challenger_ignores_attacker?(
+         %{
+           meta: %Kantele.Character.NonPlayerMeta{
+             env: env,
+             combat: %Combat{competitor: competitor}
+           }
+         },
+         attacker
+       ) do
+    case {Map.get(env || %{}, "challenge_class"), Map.get(attacker, :id), competitor} do
+      {nil, _attacker_id, _competitor} -> false
+      {_class, nil, _competitor} -> true
+      {_class, attacker_id, competitor} -> is_nil(competitor) or competitor != attacker_id
+    end
+  end
+
+  defp challenger_ignores_attacker?(_character, _attacker), do: false
 
   # #968 LPC feature/damage.c:200-206：倒地时若对手是 competitor 且不是 killer，
   # 先走 win()/lost() 竞争结算，不进入死亡/尸体流程。周伯通 lost() 在此发奖励。
@@ -822,7 +875,26 @@ defmodule Kantele.Character.CombatEvent do
   def resolve_competition_lost(conn, character, attacker),
     do: competition_lost(conn, character, attacker)
 
+  @doc false
+  # 供定向测试与后续 NPC win 钩子复用；生产路径由 announce_duel_result/3 调用。
+  def resolve_challenger_win(conn, killer) do
+    challenger_win(conn, conn.character, killer, Map.get(killer, :challenge_class) || "european")
+  end
+
   defp competition_lost(conn, character, attacker) do
+    case challenge_class(character) do
+      nil -> zhou_competition_lost(conn, character, attacker)
+      class -> challenger_competition_lost(conn, character, attacker, class)
+    end
+  end
+
+  defp challenge_class(%{meta: %{env: env}}) when is_map(env),
+    do: Map.get(env, "challenge_class")
+
+  defp challenge_class(_character), do: nil
+
+  # 周伯通专属的左右互搏教学结算（保持原路径不变）。
+  defp zhou_competition_lost(conn, character, attacker) do
     exp = 20_000 + :rand.uniform(10_000) - 1
     pot = 2_000 + :rand.uniform(1_000) - 1
     sc = 800 + :rand.uniform(300) - 1
@@ -857,6 +929,94 @@ defmodule Kantele.Character.CombatEvent do
       })
     end
 
+    reset_competition_character(conn, character)
+  end
+
+  # LPC inherit/char/challenger.c::lost() + kungfu/class/generate/<nation>.c::lost()：
+  # 顺序为 base chat/rumor/奖励 → 国籍专属赠礼 → ::lost() → unconcious() 覆写。
+  defp challenger_competition_lost(conn, character, attacker, class) do
+    name = character.name
+    player_name = Map.get(attacker, :name) || "无名侠士"
+    reward = ChallengeCombat.lost_reward(Map.get(character.meta.stats, :combat_exp, 0) || 0)
+
+    Communication.announce("chat", "#{name}：#{ChallengeCombat.chat_lost(class)}")
+    Communication.announce("rumor", ChallengeCombat.lost_rumor(player_name, name))
+
+    reward_data = %{
+      id: character.id,
+      name: name,
+      exp: reward.exp,
+      potential: reward.potential,
+      score: reward.score,
+      weiwang: reward.weiwang,
+      mark: "state/challenge_win",
+      competition: true,
+      competition_text: ChallengeCombat.reward_text(reward)
+    }
+
+    {reward_data, conn} =
+      case ChallengeCombat.lost_gift(class, nil) do
+        nil ->
+          {reward_data, conn}
+
+        %{mode: :give} = gift ->
+          announce_challenger_gift(character, class, gift)
+          {Map.put(reward_data, :drops, [gift.item_id]), conn}
+
+        %{mode: :drop} = gift ->
+          announce_challenger_gift(character, class, gift)
+          _ = Gift.drop_to_room(character.room_id, gift.item_id)
+          {reward_data, conn}
+      end
+
+    {chat, _die?} = ChallengeCombat.unconcious(class)
+
+    if is_binary(chat) and chat != "" do
+      Communication.announce("chat", "#{name}：#{chat}")
+    end
+
+    if is_pid(Map.get(attacker, :pid)) do
+      send(attacker.pid, %Event{
+        from_pid: self(),
+        topic: "combat/enemy-died",
+        data: reward_data
+      })
+    end
+
+    finish_challenger(character)
+    reset_competition_character(conn, character)
+  end
+
+  defp announce_challenger_gift(character, class, gift) do
+    case ChallengeCombat.lost_vision(character.name, class, gift) do
+      nil -> :ok
+      text when is_binary(text) -> Room.tell_room(%Room{id: character.room_id}, text)
+    end
+  end
+
+  # LPC `set("finished", 1); call_out("destruct", 0, this_object())`。
+  # 延迟到本次事件处理完再清场，避免在 apply_hit 的写回路径里把自身进程关掉。
+  defp finish_challenger(%{id: id}) when is_binary(id) and byte_size(id) > 0 do
+    if String.starts_with?(id, "challenge-") do
+      Kantele.World.Story.Challenger.set_state(:finished)
+
+      Scheduler.schedule_once(50, fn ->
+        try do
+          Kantele.World.Story.Challenger.despawn_silent()
+        rescue
+          _e -> :ok
+        catch
+          :exit, _reason -> :ok
+        end
+      end)
+    else
+      :ok
+    end
+  end
+
+  defp finish_challenger(_character), do: :ok
+
+  defp reset_competition_character(conn, character) do
     v = character.meta.vitals
 
     vitals = %Vitals{
@@ -872,8 +1032,7 @@ defmodule Kantele.Character.CombatEvent do
         status: ""
     }
 
-    character = put_vitals(character, vitals)
-    put_character(conn, character)
+    put_character(conn, put_vitals(character, vitals))
   end
 
   # ultra 大宗师不可被击杀：LPC dugu/huang/huoshan/kuihua 的 die/unconcious
@@ -908,6 +1067,9 @@ defmodule Kantele.Character.CombatEvent do
   defp die(conn, character, killer) do
     # 决斗结算：倒在 competitor 手下即败者，清理自身决斗状态（胜负广播在胜者端）
     conn = announce_duel_result(conn, character, killer)
+    # 摆擂 win() 会改 weiwang；必须用暂存后的角色继续后续奖励/落盘，
+    # 否则旧快照会在 put_character 时把威望惩罚覆盖掉。
+    character = current_character(conn)
     conn = Broadcast.publish(conn, Messages.death_msg(), n1: character.name)
 
     # 击杀奖励：经验/潜能之外顺带掉落少量铜钱（A10/N2）与门派贡献（A11/N5）
@@ -1939,6 +2101,12 @@ defmodule Kantele.Character.CombatEvent do
       name: character.name,
       room_id: character.room_id
     }
+
+    base =
+      case challenge_class(character) do
+        nil -> base
+        class -> Map.put(base, :challenge_class, class)
+      end
 
     case Map.get(character, :rude) do
       nil -> base

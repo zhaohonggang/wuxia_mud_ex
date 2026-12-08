@@ -84,6 +84,11 @@ defmodule Kantele.Character.AcceptCommand do
                 conn
                 |> render(CommandView, "text", %{text: msg})
                 |> prompt(CommandView, "prompt", %{})
+
+              {:error, :finished, msg} ->
+                conn
+                |> render(CommandView, "text", %{text: msg})
+                |> prompt(CommandView, "prompt", %{})
             end
         end
     end

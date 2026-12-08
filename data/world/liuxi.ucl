@@ -498,6 +498,48 @@ items "gift/kardan" {
   }
 }
 
+items "etc/prize1" {
+  name = "獨角獸之角 Dujiaoshou Zhijiao"
+  description = "獨角獸的角，似乎可以賣個好價錢。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+  meta = {
+    value = 700000
+    weight = 1000
+    unit = "根"
+  }
+}
+
+items "etc/prize2" {
+  name = "聖騎士勳章 Shengqishi Xunzhang"
+  description = "英國女王頒發的獎章，似乎可以賣個好價錢。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+  meta = {
+    value = 500000
+    weight = 1000
+    unit = "枚"
+  }
+}
+
+items "etc/prize3" {
+  name = "赤龍之瞳 Chilong Zhitong"
+  description = "傳説中赤龍的眼珠，似乎可以服用。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+  meta = {
+    value = 500000
+    weight = 1000
+    unit = "顆"
+  }
+}
+
 items "etc/prize4" {
   name = "聖杯 Shengbei"
   description = "純銀所制的聖杯，杯內盛著滿滿一瓶聖水，似乎可以賣個好價錢。"

@@ -32,7 +32,7 @@ defmodule Kantele.World.Story.Challenger do
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Communication
-  alias Kantele.World.Story.PlayerEffect
+  alias Kantele.World.Story.{ChallengeCombat, PlayerEffect}
 
   @default_challenge_room "liuxi:guangchang"
   @default_name "神秘挑战者"
@@ -197,8 +197,14 @@ defmodule Kantele.World.Story.Challenger do
 
                 announce_chat("#{player.name}说道：#{challenger.name}少要猖狂，我来了！")
                 announce_rumor(accept_rumor(challenger, player))
+                PlayerEffect.dispatch(player.id, effects)
 
-                if effects != [], do: PlayerEffect.dispatch(player.id, effects)
+                # LPC generate 类 `competition_with(ob)` 的 `command("say ...")`：
+                # 位于应战瞬移/rumor 之后，`::competition_with(ob)` 之前。
+                broadcast_vision(
+                  challenger.room_id,
+                  ChallengeCombat.competition_vision(challenger.name, challenger.generate_class)
+                )
 
                 {:reply, :ok, %{state | challenger: new_challenger}}
             end
@@ -248,7 +254,7 @@ defmodule Kantele.World.Story.Challenger do
       %{id: ^challenger_id} = challenger ->
         announce(
           "{color foreground=\"red\"}【 挑  战 】{/color} " <>
-            "#{killer_name(killer)} 击败了不可一世的神秘挑战者，赢得满堂喝彩！\n" <>
+            "#{killer_name(killer)} 击败了不可一世的#{challenger.name}，赢得满堂喝彩！\n" <>
             "据说战胜者从其身上得到了一枚玄铁令。\n"
         )
 
@@ -288,6 +294,9 @@ defmodule Kantele.World.Story.Challenger do
         |> Map.get(:stats)
         |> Map.get(:combat_exp, 0)
 
+      nation = Map.get(character.meta, :nation) || Keyword.get(opts, :nation, "中原")
+      generate_class = Keyword.get(opts, :generate_class, ChallengeCombat.generate_class(nation))
+
       challenger = %{
         id: character.id,
         name: character.name,
@@ -301,11 +310,16 @@ defmodule Kantele.World.Story.Challenger do
         accepted_room_id: nil,
         accepted_weiwang: 0,
         combat_exp: combat_exp,
-        nation: Map.get(character.meta, :nation) || Keyword.get(opts, :nation, "中原"),
+        nation: nation,
+        generate_class: generate_class,
+        chat_lost: ChallengeCombat.chat_lost(generate_class),
+        chat_win: ChallengeCombat.chat_win(generate_class),
         opinion: Keyword.get(opts, :opinion, []),
         challenge_line: Keyword.get(opts, :challenge_line, @default_challenge_line),
         state: :spawned,
-        too_cheap: 0
+        too_cheap: 0,
+        with_ob: nil,
+        killer_intent: false
       }
 
       {:ok, challenger}
@@ -351,6 +365,15 @@ defmodule Kantele.World.Story.Challenger do
 
   defp build_character(room_id, zone_id, opts) do
     nation = Keyword.get(opts, :nation, "中原")
+    generate_class = Keyword.get(opts, :generate_class, ChallengeCombat.generate_class(nation))
+
+    # LPC generate 类 `set("chat_lost"/"chat_win")` 与战斗回调分支存在 NPC 自身
+    # 属性上；ex 的 `meta.env` 即 LPC set() 仓库（且已在 Meta.trim 保留清单中）。
+    challenge_env = %{
+      "challenge_class" => generate_class,
+      "chat_lost" => ChallengeCombat.chat_lost(generate_class),
+      "chat_win" => ChallengeCombat.chat_win(generate_class)
+    }
 
     %Kalevala.Character{
       id: "challenge-#{System.unique_integer([:positive])}",
@@ -361,6 +384,7 @@ defmodule Kantele.World.Story.Challenger do
       meta: %NonPlayerMeta{
         zone_id: zone_id,
         nation: nation,
+        env: challenge_env,
         initial_events: [],
         vitals: %Vitals{
           qi: 900,
@@ -465,6 +489,9 @@ defmodule Kantele.World.Story.Challenger do
       not is_nil(challenger.accepted_by) ->
         {:error, :accepted_by_other, "这次挑战已经被#{accepted_name(challenger)}接下了。"}
 
+      challenger.state == :finished ->
+        {:error, :finished, "人家刚比完武，你上去打算干什么？"}
+
       challenger.state != :waiting ->
         {:error, :not_waiting, "你等会儿，在大宗师面前抢什么茬儿？"}
 
@@ -522,7 +549,11 @@ defmodule Kantele.World.Story.Challenger do
         accepted_respect: Map.get(player, :respect_title),
         accepted_room_id: Map.get(player, :room_id),
         accepted_weiwang: Map.get(player, :weiwang, 0) || 0,
-        state: :fighting
+        state: :fighting,
+        # LPC base challenger.c:15 `ob->add("state/challenge", 1)`。
+        # 日本类随后 `kill_ob(ob)`，仅影响杀戮意图，不覆盖 competitor 关系。
+        with_ob: player.id,
+        killer_intent: challenger.generate_class == "japanese"
     }
 
     {accepted, accept_effects(challenger, player)}
@@ -531,15 +562,19 @@ defmodule Kantele.World.Story.Challenger do
   defp accept_effects(challenger, player) do
     player_room = Map.get(player, :room_id)
 
+    # LPC `ob->add("state/challenge", 1)` 无条件执行，与是否异房瞬移无关。
+    mark_effect = {:add_mark, "state/challenge", 1}
+
     if is_binary(player_room) and player_room != challenger.room_id do
       [
+        mark_effect,
         {:text, "{color foreground=\"green\"}你飞也似的赶到了#{challenger.room_name}。{/color}"},
         {:force_move, challenger.room_id},
         {:vision, "#{player.name}突然急急忙忙的走了。\n", exclude_actor: true},
         {:vision, "#{player.name}急急忙忙的赶了过来。\n", exclude_actor: true}
       ]
     else
-      []
+      [mark_effect]
     end
   end
 

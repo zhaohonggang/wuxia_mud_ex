@@ -54,8 +54,12 @@
    LPC `message("vision", ..., u)` → `PlayerEffect` 文本 + 房间通道 announcement。
    文案逐字保留，仅承载通道不同。
 3. **`competition_with`**：ex 走 `combat/attack "duel"` 建立双方 competitor；
-   LPC 各 generate 类的 `competition_with` 专属台词与 `lost()` 掉落尚未逐条移植
-   （属 generate 类文件，不在 `challenge.c` 385 行范围内）。
+   LPC 各 generate 类（japanese/indian/european/english）的 `competition_with`
+   专属台词、`unconcious()`、失者奖励与赠礼/掉落、胜者 `weiwang` 惩罚已通过
+   `lib/kantele/world/story/challenge_combat.ex` 逐项移植（见批次 #188）；
+   属 generate 类文件，不在 `challenge.c` 385 行范围内，故不计入本报告主矩阵。
+   姓名生成仍为后续独立数据批次（姓名池未移植，挑战者仍叫「神秘挑战者」，
+   不影响国籍分支判定）。
 4. **全量回归**：本批按 `AGENTS.md` §0.4 登记 `docs/待全量回归清单.zh-CN.md` #187，
    等待用户授权。
 

@@ -200,6 +200,16 @@ defmodule Kantele.Character.TrapEventTest do
       assert meta.marks["story/bizhen"] == 1
       refute Map.has_key?(meta.env, "story/bizhen")
     end
+
+    test "add_mark 累加 state/challenge（LPC ob->add）" do
+      conn =
+        player_conn()
+        |> run([{:add_mark, "state/challenge", 1}, {:add_mark, "state/challenge", 1}])
+
+      meta = applied(conn).meta
+
+      assert PlayerMeta.mark(meta, "state/challenge") == 2
+    end
   end
 
   # 剧情天象 `water.c` 的「满血满精」：一次写齐 qi/jing/jingli/neili/food/water

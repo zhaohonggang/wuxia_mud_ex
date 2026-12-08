@@ -265,6 +265,8 @@ defmodule Kantele.World.Story.ChallengerTest do
     assert challenger.accepted_respect == "壮士"
     assert challenger.accepted_room_id == room_id
     assert challenger.accepted_weiwang == 100
+    assert challenger.generate_class == "japanese"
+    assert challenger.with_ob == "p-zhang"
   end
 
   test "set_state 与大宗师候选池按 LPC 顺序工作" do

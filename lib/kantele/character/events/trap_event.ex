@@ -18,6 +18,7 @@ defmodule Kantele.Character.TrapEvent do
     * `{:set_guilty, n}`         -> LPC `me->set("guilty", n)`（少林戒律院分支）
     * `{:set_env, key, value}`   -> LPC `me->set("combat/K_record", ...)` 等 set() 属性
     * `{:set_mark, key, value}`  -> LPC `me->set("story/sanfenjian", 1)`（剧情标记）
+  * `{:add_mark, key, delta}`  -> LPC `me->add("state/challenge", 1)`（累加计数标记）
     * `{:set_vitals, map}`       -> LPC 一次性写气/精/内力/食水（如天象剧情「满血满精」）
     * `{:vision, template, opts}` -> LPC `message("vision", ..., env, ({me}))`（可排除行动者）
     * `{:duel_lost}`             -> LPC `ob->lost()` 的玩家侧 competitor 清理
@@ -155,6 +156,15 @@ defmodule Kantele.Character.TrapEvent do
   defp apply_effect(conn, {:set_mark, key, value}, texts) when is_binary(key) do
     meta = PlayerMeta.put_mark(current(conn).meta, key, value)
     {stage(conn, %{current(conn) | meta: meta}), texts}
+  end
+
+  # LPC `me->add("state/challenge", 1)`：摆擂应战次数须累加而非覆盖。
+  defp apply_effect(conn, {:add_mark, key, delta}, texts)
+       when is_binary(key) and is_integer(delta) do
+    meta = current(conn).meta
+    current_value = PlayerMeta.mark(meta, key) || 0
+    new_meta = PlayerMeta.put_mark(meta, key, current_value + delta)
+    {stage(conn, %{current(conn) | meta: new_meta}), texts}
   end
 
   # 剧情天象（`water.c` 的 random_gift）：LPC 一次性写
