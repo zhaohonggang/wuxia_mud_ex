@@ -9,7 +9,7 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态（B3 1–55 + F4 收尾已提交；批 56、挂起项 #1641/#1642/#1647/#1688/#1689 均已完成并推送）
-- 最近提交：批54 `66b7f202`、55 `ac7b6888`、批56 `8b7045e4`、F4 `5eb8658b`、#1642 `8cdb8afb`（taiji-quan/tu eff_status_msg）、`f6e0dcbf`（hufei 姓名门 reject_name_groups + da_mo no_teach shaolin-jiuyang）、`d7916007`（文档 §7.3 行37 + §2.x 胡斐 note GAP 标记闭合）。审计基线全0（dead_perform_grants 2 预期）。
+- 最近提交：批54 `66b7f202`、55 `ac7b6888`、批56 `8b7045e4`、F4 `5eb8658b`、#1642 `8cdb8afb`（taiji-quan/tu eff_status_msg）、`f6e0dcbf`（hufei 姓名门 reject_name_groups + da_mo no_teach shaolin-jiuyang）、`d7916007`（文档 §7.3 行37 + §2.x 胡斐 note GAP 标记闭合）、`432111c6`（文档 §2.43 百胜刀法 inquiry 已落地标记）。审计基线全0（dead_perform_grants 2 预期）。
 - F4 perform 728/728 全覆盖；protected 728 条；复核 PASS 727/FAIL 1（beiming_shengong/suck `.c` 乱码例外）。Plan A283/B283/C88/E60 完成。详见 `docs/F4-protected-review.zh-CN.md`。
 - 已全量实装：practice_check 514（余218跳过）、极意25、query_effect_dodge 8/8、query_neili_improve 72/72、query_effect_parry 12/12、query_dodge_msg 67/67、query_parry_msg 10/10、difficult_level 26/26、research 公式7项；hit_ob/5 首批8。
 - 回归登记 #177–#185。`tmp/perf_out/` 574 骨架已全部与 `lib/` 重复且为 gitignored scratch，用户已删除，不保留。
