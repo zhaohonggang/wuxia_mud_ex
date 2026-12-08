@@ -29,7 +29,10 @@ defmodule Kantele.Combat.Fighter do
     :weapon_skill_type,
     :marks,
     :freezing_buff,
-    :family_name
+    :family_name,
+    # LPC `query("snake_poison")`（inherit/char/snake.c）：蛇咬命中回调
+    # 读这张毒液表（level/perhit/remain/supply），普通角色为 nil。
+    :snake_poison
   ]
 
   def new() do
@@ -57,7 +60,8 @@ defmodule Kantele.Combat.Fighter do
       weapon_skill_type: nil,
       marks: %{},
       freezing_buff: false,
-      family_name: nil
+      family_name: nil,
+      snake_poison: nil
     }
   end
 
@@ -119,9 +123,24 @@ defmodule Kantele.Combat.Fighter do
       freezing_buff: Enum.any?(combat.buffs, &(&1.key == "freezing")),
       # LPC `me->query("family/family_name")`：qiankun-danuoyi 的
       # `query_effect_parry` 只对明教弟子生效，故快照必须带门派名。
-      family_name: family_name_of(character)
+      family_name: family_name_of(character),
+      # LPC `query("snake_poison")` 是斜杠键仓库（snake_poison/level ...），
+      # 由 UCL `env = [ { key = ... value = ... } ]` 落在 meta.env。
+      snake_poison: snake_poison_of(character)
     }
   end
+
+  defp snake_poison_of(%{meta: %{env: env}}) when is_map(env) do
+    poison =
+      Enum.reduce(env, %{}, fn
+        {"snake_poison/" <> key, value}, acc -> Map.put(acc, key, value)
+        _, acc -> acc
+      end)
+
+    if map_size(poison) > 0, do: poison, else: nil
+  end
+
+  defp snake_poison_of(_), do: nil
 
   # LPC `me->query("family/family_name")`；无门派时 LPC 返回 0，nil 判定等价。
   defp family_name_of(%{meta: %{family: family}}) when is_map(family),

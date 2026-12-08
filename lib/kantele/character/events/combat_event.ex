@@ -35,6 +35,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.Combat.Fighter
   alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
+  alias Kantele.Combat.SnakeVenom
   alias Kantele.Character.Combat
   alias Kantele.Character.Combat.StatusTracker
   alias Kantele.Character.CombatChat
@@ -302,6 +303,11 @@ defmodule Kantele.Character.CombatEvent do
     victim_fighter = Fighter.from_character(character)
     round = Engine.attack_round(attacker_fighter, victim_fighter)
 
+    # LPC `hit_ob()` 的蛇毒分支（inherit/char/snake.c）：依赖本轮 damage 与
+    # 防守方完整 vitals/skills/applies，故在防守方进程里算，再按 Round 同路径落地。
+    venom =
+      SnakeVenom.strike(attacker_fighter, victim_fighter, character, round.outcome, round.damage)
+
     bindings = [
       n1: attacker.name,
       n2: character.name,
@@ -309,13 +315,14 @@ defmodule Kantele.Character.CombatEvent do
       weapon: attacker_fighter.weapon_name || "拳头"
     ]
 
-    text = round.segments |> IO.iodata_to_binary() |> Messages.interpolate(bindings)
+    raw_text = IO.iodata_to_binary(round.segments) <> (venom.text || "")
+    text = Messages.interpolate(raw_text, bindings)
     conn = Broadcast.publish(conn, text)
 
     # 命中附带的持续状态（LPC `victim->affect_by(cnd, para)`，由攻击技能
     # `hit_ob` 返回）：在伤害落地**之前**落条件，与 LPC `do_attack` 里
-    # affect_by 先于 receive_damage 的顺序一致。
-    conn = apply_round_conditions(conn, round.conditions)
+    # affect_by 先于 receive_damage 的顺序一致。蛇毒的 `poison` 条件同路。
+    conn = apply_round_conditions(conn, round.conditions ++ venom.conditions)
 
     # hit_ob 第 4 元素 `extra` 的两项防守方效果：
     #   victim_neili  —— LPC `victim->add("neili", -n)`（本进程即防守方，直接落地）
@@ -324,15 +331,21 @@ defmodule Kantele.Character.CombatEvent do
     # 注意 `put_character/2` 只写 `private.update_character`、不改 `conn.character`，
     # 故此处必须以局部 `character`（已含本回合 add_enemy 结果）为准，
     # 绝不能用 `conn.character` 重取——那会回退到入战前的旧快照。
-    character = apply_victim_neili(character, round.victim_neili)
+    character = apply_victim_neili(character, round.victim_neili + venom.victim_neili)
+    character = apply_victim_jing(character, venom.victim_jing)
     conn = put_character(conn, character)
 
     # 纯副作用（只发事件给攻击方进程），不改本进程 conn
-    notify_attacker_cost(attacker, round.attacker_neili)
+    notify_attacker_cost(
+      attacker,
+      round.attacker_neili,
+      venom.env_updates,
+      venom.temp_updates
+    )
 
     # plain_damage 是「无创伤」气血伤害（LPC `receive_damage("qi", n)`），
     # 叠加进本次 damage 一并结算（仍走 apply_hit 的死亡/点到即止判定）。
-    damage = round.damage + round.plain_damage
+    damage = round.damage + round.plain_damage + venom.plain_damage
 
     case {round.outcome, damage > 0 or round.wounded > 0} do
       {:hit, true} ->
@@ -354,17 +367,35 @@ defmodule Kantele.Character.CombatEvent do
 
   defp apply_victim_neili(character, _amount), do: character
 
+  # 防守方精神削减（蛇毒 hit_ob 运功化解成功分支的 `receive_damage("jing", 10)`）
+  defp apply_victim_jing(character, amount) when is_integer(amount) and amount > 0 do
+    vitals = character.meta.vitals
+    put_vitals(character, %{vitals | jing: max((vitals.jing || 0) - amount, 0)})
+  end
+
+  defp apply_victim_jing(character, _amount), do: character
+
   # 攻击方内力自耗（hit_ob `extra[:attacker_neili]`，LPC `me->add("neili", -n)`）：
   # 结算发生在防守方进程，拿不到攻击方状态，故回传一条事件让攻击方自己扣。
   # 与 `combat/enemy-died` 同为「防守方 -> 攻击方」方向的单向后通知。
-  defp notify_attacker_cost(_attacker, amount) when not (is_integer(amount) and amount > 0),
-    do: :ok
+  defp notify_attacker_cost(_attacker, amount, env_updates, temp_updates)
+       when not (is_integer(amount) and amount > 0) and map_size(env_updates) == 0 and
+              map_size(temp_updates) == 0,
+       do: :ok
 
-  defp notify_attacker_cost(attacker, amount) do
+  defp notify_attacker_cost(attacker, amount, env_updates, temp_updates) do
     if Process.alive?(attacker.pid) do
       send(
         attacker.pid,
-        %Event{from_pid: self(), topic: "combat/attacker-cost", data: %{neili: amount}}
+        %Event{
+          from_pid: self(),
+          topic: "combat/attacker-cost",
+          data: %{
+            neili: max(amount, 0),
+            env_updates: env_updates,
+            temp_updates: temp_updates
+          }
+        }
       )
     end
 
@@ -377,14 +408,52 @@ defmodule Kantele.Character.CombatEvent do
   对应 LPC `hit_ob` 里的 `me->add("neili", -n)`——结算在防守方进程执行，
   故经事件回传到攻击方自己的进程扣减。
   """
-  def attacker_cost(conn, %{data: %{neili: amount}}) when is_integer(amount) and amount > 0 do
-    character = conn.character
-    vitals = character.meta.vitals
-    vitals = %{vitals | neili: max(vitals.neili - amount, 0)}
-    put_character(conn, put_vitals(character, vitals))
+  def attacker_cost(conn, %{data: data}) when is_map(data) do
+    amount = Map.get(data, :neili, 0)
+    env_updates = Map.get(data, :env_updates, %{})
+    temp_updates = Map.get(data, :temp_updates, %{})
+
+    if (not is_integer(amount) or amount <= 0) and map_size(env_updates) == 0 and
+         map_size(temp_updates) == 0 do
+      conn
+    else
+      apply_attacker_cost(conn, amount, env_updates, temp_updates)
+    end
   end
 
   def attacker_cost(conn, _event), do: conn
+
+  defp apply_attacker_cost(conn, amount, env_updates, temp_updates) do
+    character = conn.character
+
+    character =
+      if is_integer(amount) and amount > 0 do
+        vitals = character.meta.vitals
+        put_vitals(character, %{vitals | neili: max(vitals.neili - amount, 0)})
+      else
+        character
+      end
+
+    # 蛇毒命中回写：扣 snake_poison/remain、打 poison-supply 标记。
+    # 只有毒蛇会收到这两张表，普通 hit_ob 的 attacker-cost 事件仍走原路。
+    meta = character.meta
+
+    meta =
+      if is_map(env_updates) and map_size(env_updates) > 0 do
+        %{meta | env: Map.merge(Map.get(meta, :env) || %{}, env_updates)}
+      else
+        meta
+      end
+
+    meta =
+      if is_map(temp_updates) and map_size(temp_updates) > 0 do
+        %{meta | temp: Map.merge(Map.get(meta, :temp) || %{}, temp_updates)}
+      else
+        meta
+      end
+
+    put_character(conn, %{character | meta: meta})
+  end
 
   # 把 `Round.conditions` 逐条落到防守方 session（`[{cnd, para}]`）
   #

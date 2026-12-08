@@ -42,7 +42,8 @@ defmodule Kantele.Combat.Skills.WusheQu do
       character.meta.vitals.qi < 30 ->
         {:error, "你现在实在是太疲惫了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -89,12 +90,11 @@ defmodule Kantele.Combat.Skills.WusheQu do
   #
   # ## 仍未移植（LPC 侧存在、ex 侧缺口）
   #
-  # 1. `inherit/char/snake.c` 的 `hit_ob()` 蛇毒注入（`affect_by("poison", ...)`、
-  #    `apply_condition("poison-supply", ...)`）。毒液表已随模板落进
-  #    `meta.env["snake_poison/*"]`（`do_effect` 的 `+random(lvl/5)` 也写在这里），
-  #    但咬中判定链尚未接通——属独立的「蛇毒/中毒」计划。
-  #    `init()` 的自动 `kill_ob`（`shedu-qiqiao < 100` 且身上无雄黄）已由
-  #    `Kantele.World.SnakeInit` 接通。
+  # 1. `poison-supply` 条件守护进程的「过一段时间恢复 supply 毒液」定时器：
+  #    LPC 侧源码不在可读 LPC 中（仅 snake.c / worm.c 两处 apply_condition 调用点），
+  #    ex 按同仓 `shedu_qiqiao/liandu.ex` 先例只落 `meta.temp` 标记，不发明定时器。
+  #    `hit_ob()` 蛇毒注入已由 `Kantele.Combat.SnakeVenom` 接通，`init()` 的自动
+  #    `kill_ob`（`shedu-qiqiao < 100` 且身上无雄黄）由 `Kantele.World.SnakeInit` 接通。
   # 2. `snake.c die()` 的 `GIFT_D->delay_bonus` 经验/潜能奖励：`power` 已回填到
   #    `meta.power`，掉落走 `CombatEvent.hunting_drops/2`，奖励公式仍缺。
   # ---------------------------------------------------------------------------
@@ -129,7 +129,12 @@ defmodule Kantele.Combat.Skills.WusheQu do
         true ->
           # LPC: me->add("neili", -20 - random(10));
           cost = 20 + (:rand.uniform(10) - 1)
-          character = %{character | meta: %{character.meta | vitals: %{vitals | neili: vitals.neili - cost}}}
+
+          character = %{
+            character
+            | meta: %{character.meta | vitals: %{vitals | neili: vitals.neili - cost}}
+          }
+
           conn = put_character(conn, character)
 
           quarrys = quarrys_for(character, room)
