@@ -25566,8 +25566,7 @@ chats = [
   }
 
   # LPC hu.h permit_recruit + born_family=关外胡家 + 拒绝胡一刀/胡斐/胡子/胡臭。
-  # 姓名门当前 loader/sect_master 无字段承载，按 LPC 原文保留于此（GAP）；
-  # #843 已落地 hu.h 三条 permit_recruit 与 born_family 硬门。
+  # #843 已落地 hu.h 三条 permit_recruit 与 born_family 硬门；reject_name_groups 姓名门现已由引擎承载。
   apprentice = {
     family = "关外胡家"
     permit_recruit = true
@@ -25576,6 +25575,12 @@ chats = [
     born_family_deny = "我关外胡家虽然人丁稀少，但也不收纳族外之人。"
     other_family_deny = "你既然已经离家拜师，就应有所作为，又跑回来作甚？"
     family_deny = "我关外胡家虽然人丁稀少，但也不收纳族外之人。"
+    # LPC hufei.c attempt_apprentice：拒绝胡一刀/胡斐/胡子/胡臭四名，各自逐字文案。
+    reject_name_groups = [
+      { names = ["胡一刀"] msg = "我操！你想做我的老子啊？" },
+      { names = ["胡斐"] msg = "他奶奶的！你咋也起这个名字？" },
+      { names = ["胡子", "胡臭"] msg = "你给换起个名字，现在这个名字也太龌龊了。" }
+    ]
   }
 
   carry = [
@@ -45298,8 +45303,12 @@ chats = [
 
   # 达摩祖师收徒（LPC kungfu/class/shaolin/da-mo.c attempt_apprentice，少林移植 #626）
   # 11 项门槛逐条配置，保留「int<35 只提示不 return」原版行为（min_int + int_deny）。
+  # LPC da-mo.c:131-132 no_teach: shaolin-jiuyang 不便外传。
   teach = {
     family = "少林派"
+    no_teach = [
+      "shaolin-jiuyang"
+    ]
   }
 
   apprentice = {
