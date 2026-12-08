@@ -325,6 +325,12 @@ characters "qingyangzi" {
     纹身 = "青陽子抬头看了看你，点头道：先把你打算纹刺的图腾拿给我看(show)看，让我估算一下价钱，如果觉得合适就交钱。"
   }
 
+  # 拜师门槛：青阳门青阳子，无门槛，任何人均可拜师
+  apprentice = {
+    family = "青阳门"
+    permit_recruit = true
+  }
+
   combat = {
     no_kill = true
     max_qi = 8000

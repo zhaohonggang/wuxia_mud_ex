@@ -1525,6 +1525,12 @@ characters "wangshifu" {
     ]
   }
 
+  # 拜师门槛：柳溪派王重九，无门槛，任何人均可拜师
+  apprentice = {
+    family = "柳溪派"
+    permit_recruit = true
+  }
+
   # 任务发布配置（A11/N6 v1）
   quest = {
     file = "song-yupai"
