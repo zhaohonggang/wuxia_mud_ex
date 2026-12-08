@@ -459,7 +459,40 @@ defmodule Kantele.Character.CombatEvent do
         meta
       end
 
+    # 蛇咬中后在蛇自身开启 poison-supply 条件计时器，每 tick 恢复 supply 毒液、
+    # 恢满后到期（对应 LPC `me->apply_condition("poison-supply", 1)`）。
+    # 只有 env_updates 带 snake_poison/remain 且 meta.env 里有完整 snake_poison 数据时才落条件。
+    conn = maybe_grant_poison_supply(conn, meta, env_updates)
+
     put_character(conn, %{character | meta: meta})
+  end
+
+  # 蛇自身的 poison-supply 条件：由 SnakeVenom.strike/6 在命中时透出
+  # env_updates（snake_poison/remain）与 temp_updates（condition/poison-supply 标记）。
+  # 在 attacker_cost 里把完整的 snake_poison map 落到蛇的 session.conditions，
+  # 开启 condition/tick 心跳；PoisonSupply.update_condition/1 每 tick 恢复 remain。
+  defp maybe_grant_poison_supply(conn, meta, env_updates) do
+    cond do
+      is_nil(Map.get(env_updates, "snake_poison/remain")) ->
+        conn
+
+      not is_integer(Map.get(Map.get(meta, :env) || %{}, "snake_poison/level")) ->
+        conn
+
+      true ->
+        env = Map.get(meta, :env) || %{}
+
+        snake_poison = %{
+          "level" => Map.fetch!(env, "snake_poison/level"),
+          "perhit" => Map.get(env, "snake_poison/perhit") || 0,
+          "maximum" => Map.get(env, "snake_poison/maximum") || 0,
+          "remain" => Map.fetch!(env, "snake_poison/remain"),
+          "supply" => Map.get(env, "snake_poison/supply") || 0,
+          "id" => Map.get(env, "snake_poison/id") || "nature snake"
+        }
+
+        ConditionEvent.grant(conn, "poison-supply", snake_poison)
+    end
   end
 
   # 把 `Round.conditions` 逐条落到防守方 session（`[{cnd, para}]`）
@@ -1091,7 +1124,10 @@ defmodule Kantele.Character.CombatEvent do
       |> Map.put(:score, Map.get(base_reward, :score, 0) + Map.get(snake_bonus, :score, 0))
       |> Map.put(:coins, coin_reward())
       |> Map.put(:gongxian, 1)
-      |> Map.put(:drops, Map.get(character.meta, :loot) || [])
+      |> Map.put(
+        :drops,
+        (Map.get(character.meta, :loot) || []) ++ SnakeReward.drops(character, killer)
+      )
       # Task #1411 条件掉落（四神兽药引）：LPC `wang_get/*` 门控 + 掉后删标记。
       # 门控要在**杀手侧**判定（任务进度在杀手身上），故整段 cfg 随 reward 传过去。
       |> Map.put(:death_items, death_items_cfg(character))

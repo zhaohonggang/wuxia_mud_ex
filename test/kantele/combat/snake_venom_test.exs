@@ -164,6 +164,64 @@ defmodule Kantele.Combat.SnakeVenomTest do
 
       assert CombatEvent.attacker_cost(conn, %{data: %{neili: 0}}) == conn
     end
+
+    test "蛇咬中后在蛇自身落 poison-supply 条件（开启补毒计时器）" do
+      character = %Character{
+        id: "snake-1",
+        meta: %{
+          env: %{
+            "snake_poison/level" => 80,
+            "snake_poison/perhit" => 10,
+            "snake_poison/maximum" => 20,
+            "snake_poison/remain" => 10,
+            "snake_poison/supply" => 1,
+            "snake_poison/id" => "nature snake"
+          },
+          temp: %{},
+          vitals: %{neili: 500}
+        }
+      }
+
+      conn = build_conn(character)
+
+      result =
+        CombatEvent.attacker_cost(conn, %{
+          data: %{
+            neili: 0,
+            env_updates: %{"snake_poison/remain" => 9},
+            temp_updates: %{"condition/poison-supply" => 1}
+          }
+        })
+
+      assert result.session["conditions"]["poison-supply"] == %{
+               "level" => 80,
+               "perhit" => 10,
+               "maximum" => 20,
+               "remain" => 9,
+               "supply" => 1,
+               "id" => "nature snake"
+             }
+    end
+
+    test "非毒蛇 attacker-cost 不落 poison-supply 条件（env 无 snake_poison 数据）" do
+      character = %Character{
+        id: "player-1",
+        meta: %{env: %{}, temp: %{}, vitals: %{neili: 500}}
+      }
+
+      conn = build_conn(character)
+
+      result =
+        CombatEvent.attacker_cost(conn, %{
+          data: %{
+            neili: 0,
+            env_updates: %{"snake_poison/remain" => 9},
+            temp_updates: %{"condition/poison-supply" => 1}
+          }
+        })
+
+      refute Map.has_key?(result.session, "conditions")
+    end
   end
 
   describe "force 抵抗" do

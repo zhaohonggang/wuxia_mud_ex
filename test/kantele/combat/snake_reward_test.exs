@@ -218,4 +218,51 @@ defmodule Kantele.Combat.SnakeRewardTest do
     assert data.exp == 50
     assert data.potential == 25
   end
+
+  describe "drops/3（蛇类死亡掉落）" do
+    defp max_rng_minus_one, do: fn n -> n - 1 end
+    defp zero_rng, do: fn _ -> 0 end
+
+    defp snake_with_drops(env \\ %{"is_snake" => 1}) do
+      victim = victim(env: env)
+      %{victim | meta: Map.put(Map.put(victim.meta, :drop_a, "sherou"), :drop_b, "shedan")}
+    end
+
+    test "非蛇：不掉落" do
+      assert SnakeReward.drops(%{name: "野猪", meta: %{env: %{}}}, killer()) == []
+    end
+
+    test "蛇无 drop_a/b/c：不掉落" do
+      victim = victim(env: %{"is_snake" => 1})
+      assert SnakeReward.drops(victim, killer()) == []
+    end
+
+    test "hunting=0：random(0)=0 <= 10，不掉落" do
+      victim = snake_with_drops()
+      assert SnakeReward.drops(victim, killer(), zero_rng()) == []
+    end
+
+    test "hunting 高，掷出最大值：掉落 item1+sherou 和 item2=shedan" do
+      victim = snake_with_drops()
+      killer = Map.put(killer(), :skills, %{"hunting" => 100})
+
+      assert SnakeReward.drops(victim, killer, max_rng_minus_one()) == ["sherou", "shedan"]
+    end
+
+    test "hunting 仅够过 item1 门槛：只掉落 sherou" do
+      victim = snake_with_drops()
+      killer = Map.put(killer(), :skills, %{"hunting" => 15})
+
+      assert SnakeReward.drops(victim, killer, max_rng_minus_one()) == ["sherou"]
+    end
+
+    test "缺省 rng：按 LPC random 语义掷骰（不崩溃，返回列表）" do
+      victim = snake_with_drops()
+      killer = Map.put(killer(), :skills, %{"hunting" => 100})
+
+      result = SnakeReward.drops(victim, killer)
+      assert is_list(result)
+      assert Enum.all?(result, &is_binary/1)
+    end
+  end
 end

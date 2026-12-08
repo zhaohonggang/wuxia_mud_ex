@@ -35,9 +35,10 @@ defmodule Kantele.Character.ConditionRegistry do
                "flower_poison" => Kantele.FlowerPoison,
                "nishui" => Kantele.Nishui,
                "duyan" => Kantele.Duyan,
-              "drunk" => Kantele.Drunk,
-              "killer" => Kantele.Character.Killer,
-              "wuguan_job" => Kantele.WuguanJob
+               "drunk" => Kantele.Drunk,
+               "killer" => Kantele.Character.Killer,
+               "wuguan_job" => Kantele.WuguanJob,
+               "poison-supply" => Kantele.PoisonSupply
              },
              Map.merge(
                Map.new(@poison_family, &{&1, Kantele.Poison}),
