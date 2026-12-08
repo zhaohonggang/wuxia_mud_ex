@@ -58,8 +58,11 @@
    专属台词、`unconcious()`、失者奖励与赠礼/掉落、胜者 `weiwang` 惩罚已通过
    `lib/kantele/world/story/challenge_combat.ex` 逐项移植（见批次 #188）；
    属 generate 类文件，不在 `challenge.c` 385 行范围内，故不计入本报告主矩阵。
-   姓名生成仍为后续独立数据批次（姓名池未移植，挑战者仍叫「神秘挑战者」，
-   不影响国籍分支判定）。
+   姓名生成：`lib/kantele/world/story/challenge_name_generator.ex` 已按
+   `include/npc/{japanese,indian,european}.c` 逐国籍移植 `generate_jp_name` /
+   `generate_in_name` / `generate_e_name`（英吉利及法兰西/西班牙/葡萄牙/
+   比利时/荷兰共用欧洲表），`challenge.ex::create_challenger/0` 在 spawn 时
+   生成实际姓名替换「神秘挑战者」默认值（见批次 #188 子项）。
 4. **全量回归**：本批按 `AGENTS.md` §0.4 登记 `docs/待全量回归清单.zh-CN.md` #187，
    等待用户授权。
 

@@ -26,7 +26,7 @@ defmodule Kantele.World.Story.Challenge do
   alias Kantele.Util.ChineseNumber
   alias Kantele.World.GameTime
   alias Kantele.World.GameTime.Calendar
-  alias Kantele.World.Story.{Challenger, PlayerEffect}
+  alias Kantele.World.Story.{ChallengeNameGenerator, Challenger, PlayerEffect}
 
   # ---- LPC 常量（challenge.c:44-92）----
 
@@ -365,10 +365,11 @@ defmodule Kantele.World.Story.Challenge do
 
   defp create_challenger() do
     nation = random_nation()
+    name = ChallengeNameGenerator.generate_name(nation)
     opinion = opinion_lines(nation) |> Enum.map(&Enum.random/1)
-    challenge_line = Enum.random(challenge_lines(Challenger.default_name(), nation))
+    challenge_line = Enum.random(challenge_lines(name, nation))
 
-    opts = [nation: nation, opinion: opinion, challenge_line: challenge_line]
+    opts = [nation: nation, name: name, opinion: opinion, challenge_line: challenge_line]
 
     case Challenger.spawn(__MODULE__, @default_challenge_room, opts) do
       {:ok, challenger} ->
