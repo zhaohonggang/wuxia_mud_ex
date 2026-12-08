@@ -280,8 +280,22 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
   end
 
   # LPC: eff_status_msg(p) —— 定义于 /kungfu/skill/eff_msg.h（状态描述按 qi 百分比）。
-  # TODO: 该表位于独立头文件，逐条移植待补；当前返回空串以避免引入额外文案。
-  defp eff_status_msg(_p), do: ""
+  # 阶梯与 LPC 一一对应：ratio==100 优先，随后 >95 / >90 / ... / >15，其余落入末兜底。
+  # EX 运行时文案为纯文本（EX 不叠加 ANSI 色码），文字内容与 LPC 逐字一致。
+  defp eff_status_msg(p) when is_integer(p) do
+    cond do
+      p == 100 -> "看起来充满活力，一点也不累。"
+      p > 95 -> "似乎有些疲惫，但是仍然十分有活力。"
+      p > 90 -> "看起来可能有些累了。"
+      p > 80 -> "动作似乎有点不太灵光，但仍然有条不紊。"
+      p > 65 -> "气喘嘘嘘，看起来状况并不太好。"
+      p > 50 -> "似乎十分疲惫，看来需要好好休息了。"
+      p > 40 -> "招架已然散乱，正勉力支撑著不倒下去。"
+      p > 30 -> "看起来已经力不从心了。"
+      p > 15 -> "歪歪斜斜地站都站立不稳，眼看就要倒地。"
+      true -> "已经陷入半昏迷状态，随时都可能摔倒晕去。"
+    end
+  end
 
   # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"jingli", "-1000"}, {"neili", "-1000"}, {"neili", "-200"}, {"neili", "-500"}], "assign_refs": [{"ap", "taoism"}, {"dp", "force"}], "busy_lines": ["me->start_busy(4);", "obs[i]->start_busy(3);"], "level_gates": [{"taiji-quan", "250"}, {"taiji-shengong", "300"}, {"taoism", "300"}], "map_gates": [{"force", "taiji-shengong"}, {"unarmed", "taiji-quan"}], "prepared_gates": [{"unarmed", "taiji-quan"}], "remote_damage": false, "resource_gates": [{"jingli", "1000"}, {"neili", "0"}, {"neili", "1000"}], "set_flags": [{"neili", "0"}]}
