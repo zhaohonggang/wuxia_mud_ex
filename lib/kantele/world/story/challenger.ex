@@ -32,13 +32,22 @@ defmodule Kantele.World.Story.Challenger do
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Communication
-  alias Kantele.World.Story.Gift
+  alias Kantele.World.Story.PlayerEffect
 
   @default_challenge_room "liuxi:guangchang"
   @default_name "神秘挑战者"
+  @default_challenge_line "阅尽中原，罕逢敌手，特在此摆擂，求教高人！"
   @reward_loot ["liuxi:misc/xuantie-ling"]
 
-  defstruct [:challenger]
+  # LPC npcd.c:614-620 `query_ultra_master()` 的 4 位大宗师，顺序与 LPC 一致。
+  @master_profiles [
+    %{name: "黄裳", gender: "男性", age: 92, class: nil},
+    %{name: "独孤求败", gender: "男性", age: 48, class: nil},
+    %{name: "葵花太监", gender: "男性", age: 99, class: nil},
+    %{name: "霍山", gender: "男性", age: 91, class: "fighter"}
+  ]
+
+  defstruct [:challenger, masters_remaining: [], default_masters: []]
 
   # ---- API ----
 
@@ -81,8 +90,38 @@ defmodule Kantele.World.Story.Challenger do
   def on_died(server \\ __MODULE__, challenger_id, killer),
     do: GenServer.cast(server, {:on_died, challenger_id, killer})
 
-  @doc "手工收摊（运维/测试）"
-  def despawn(server \\ __MODULE__), do: GenServer.call(server, :despawn)
+  @doc "手工收摊（运维/测试）；对应 LPC `remove()` 的房间告别广播 + destruct"
+  def despawn(server \\ __MODULE__), do: GenServer.call(server, {:despawn, true})
+
+  @doc "静默清场（大宗师劈杀后 destruct，不发 `remove()` 的告别 vision）"
+  def despawn_silent(server \\ __MODULE__), do: GenServer.call(server, {:despawn, false})
+
+  @doc "设置摆擂状态（Story.Challenge 的 NO_USER_CAN_RESPOND/KILLED 等分支）"
+  def set_state(state, server \\ __MODULE__), do: GenServer.cast(server, {:set_state, state})
+
+  @doc "重置大宗师候选池（LPC `master_opinion(1)` 的 `query_ultra_master()`）"
+  def reset_masters(masters, server \\ __MODULE__),
+    do: GenServer.cast(server, {:reset_masters, masters})
+
+  @doc "取一位大宗师（LPC `ultra[random(sizeof(ultra))]` 并从池中移除）"
+  def take_master(server \\ __MODULE__), do: GenServer.call(server, :take_master)
+
+  @doc "LPC `query_ultra_master()` 的 ex 原型表"
+  def master_profiles(), do: @master_profiles
+
+  @doc "挑战者默认名（供 Story.Challenge 生成国籍文案）"
+  def default_name(), do: @default_name
+
+  @doc "无 conn 的服务端房间广播（LPC `message(\"vision\", ..., environment(ob))`）"
+  def broadcast_vision(room_id, text) when is_binary(room_id) and is_binary(text) do
+    Communication.announce("rooms:#{room_id}", text)
+  rescue
+    _e -> :ok
+  catch
+    :exit, _reason -> :ok
+  end
+
+  def broadcast_vision(_room_id, _text), do: :ok
 
   # ---- GenServer ----
 
@@ -116,13 +155,28 @@ defmodule Kantele.World.Story.Challenger do
     do_spawn_and_reply(room_id, opts, state)
   end
 
+  def handle_call(:take_master, _from, state) do
+    {master, remaining} =
+      case state.masters_remaining do
+        [m | rest] ->
+          {m, rest}
+
+        [] ->
+          pool = if state.default_masters == [], do: @master_profiles, else: state.default_masters
+          [m | rest] = Enum.shuffle(pool)
+          {m, rest}
+      end
+
+    {:reply, master, %{state | masters_remaining: remaining}}
+  end
+
   def handle_call({:accept, player}, _from, state) do
     case state.challenger do
       nil ->
         {:reply, {:error, :no_challenger, "现在还没有挑战者！"}, state}
 
       challenger ->
-        case cannot_accept(state, challenger, player) do
+        case cannot_accept(challenger, player) do
           {:error, reason, msg} ->
             {:reply, {:error, reason, msg}, state}
 
@@ -139,16 +193,12 @@ defmodule Kantele.World.Story.Challenger do
                 {:reply, {:error, :not_qualified, "你的武功和挑战者相比差的太远，还是不要丢我们中国人的脸了！"}, state}
 
               :ok ->
-                new_challenger =
-                  challenger
-                  |> Map.put(:accepted_by, player.id)
-                  |> Map.put(:state, :fighting)
+                {new_challenger, effects} = accepted_challenger(challenger, player)
 
-                announce(
-                  "{color foreground=\"red\"}【 挑  战 】{/color} #{player.name} 朗声道：我来领教！话音未落已纵身跃上擂台。\n"
-                )
+                announce_chat("#{player.name}说道：#{challenger.name}少要猖狂，我来了！")
+                announce_rumor(accept_rumor(challenger, player))
 
-                announce_rumor("听说#{player.name}挺身而出，接下了#{challenger.name}的挑战！\n")
+                if effects != [], do: PlayerEffect.dispatch(player.id, effects)
 
                 {:reply, :ok, %{state | challenger: new_challenger}}
             end
@@ -156,11 +206,33 @@ defmodule Kantele.World.Story.Challenger do
     end
   end
 
-  def handle_call(:despawn, _from, state) do
-    {:reply, state.challenger != nil, %{state | challenger: nil}}
+  def handle_call({:despawn, announce?}, _from, state) do
+    case state.challenger do
+      nil ->
+        {:reply, false, state}
+
+      challenger ->
+        if announce? do
+          broadcast_vision(challenger.room_id, "#{challenger.name}耸耸肩，哈哈大笑，飘然而去。\n")
+        end
+
+        stop_npc(challenger.pid)
+        {:reply, true, %{state | challenger: nil}}
+    end
   end
 
   @impl true
+  def handle_cast({:reset_masters, masters}, state) when is_list(masters) do
+    {:noreply, %{state | default_masters: masters, masters_remaining: Enum.shuffle(masters)}}
+  end
+
+  def handle_cast({:set_state, state_name}, %{challenger: challenger} = state)
+      when not is_nil(challenger) do
+    {:noreply, %{state | challenger: Map.put(challenger, :state, state_name)}}
+  end
+
+  def handle_cast({:set_state, _state_name}, state), do: {:noreply, state}
+
   def handle_cast({:set_waiting, _nil}, state) do
     case state.challenger do
       %{state: :spawned} = challenger ->
@@ -220,20 +292,21 @@ defmodule Kantele.World.Story.Challenger do
         id: character.id,
         name: character.name,
         room_id: room_id,
+        room_name: room_name(room_id),
         pid: pid,
         accepted_by: nil,
+        accepted_name: nil,
+        accepted_gender: nil,
+        accepted_respect: nil,
+        accepted_room_id: nil,
+        accepted_weiwang: 0,
         combat_exp: combat_exp,
-        nation: Map.get(character.meta, :nation) || "中原",
+        nation: Map.get(character.meta, :nation) || Keyword.get(opts, :nation, "中原"),
+        opinion: Keyword.get(opts, :opinion, []),
+        challenge_line: Keyword.get(opts, :challenge_line, @default_challenge_line),
         state: :spawned,
         too_cheap: 0
       }
-
-      announce(
-        "{color foreground=\"red\"}【 挑  战 】{/color} 一个黑衣蒙面的神秘人在 #{room_id} 摆下擂台，" <>
-          "朗声道：但使天下英雄，胜我一招半式，这枚玄铁令拱手相让！\n"
-      )
-
-      announce_rumor("听说从#{challenger.nation}来了一名名叫#{challenger.name}的人，在#{room_id}摆下擂台！\n")
 
       {:ok, challenger}
     else
@@ -241,6 +314,23 @@ defmodule Kantele.World.Story.Challenger do
         Logger.warn("challenger spawn failed - #{inspect(reason)}")
         {:error, reason}
     end
+  end
+
+  # LPC `environment(cob)->short()`：取房间短名，失败时退回 room_id。
+  defp room_name(room_id) do
+    case :global.whereis_name({Kalevala.World.Room, room_id}) do
+      pid when is_pid(pid) ->
+        room = :sys.get_state(pid)
+        data = Map.get(room, :data) || room
+        Map.get(data, :name) || Map.get(data, "name") || room_id
+
+      _ ->
+        room_id
+    end
+  rescue
+    _e -> room_id
+  catch
+    :exit, _reason -> room_id
   end
 
   defp room_zone_id(room_id) do
@@ -260,6 +350,8 @@ defmodule Kantele.World.Story.Challenger do
   end
 
   defp build_character(room_id, zone_id, opts) do
+    nation = Keyword.get(opts, :nation, "中原")
+
     %Kalevala.Character{
       id: "challenge-#{System.unique_integer([:positive])}",
       name: Keyword.get(opts, :name, @default_name),
@@ -268,6 +360,7 @@ defmodule Kantele.World.Story.Challenger do
       room_id: room_id,
       meta: %NonPlayerMeta{
         zone_id: zone_id,
+        nation: nation,
         initial_events: [],
         vitals: %Vitals{
           qi: 900,
@@ -287,7 +380,7 @@ defmodule Kantele.World.Story.Challenger do
           dex: 45,
           con: 40,
           int: 30,
-          combat_exp: 200_000,
+          combat_exp: Keyword.get(opts, :combat_exp, 200_000),
           potential: 0,
           learned_points: 0,
           score: 0,
@@ -360,7 +453,8 @@ defmodule Kantele.World.Story.Challenger do
 
   # ---- 应战校验（LPC cannot_accept/1，G-3）----
 
-  defp cannot_accept(_state, challenger, player) do
+  # LPC challenge.c:322-344 `cannot_accept/1`：判定顺序与文案逐字对齐。
+  defp cannot_accept(challenger, player) do
     cond do
       is_nil(challenger) ->
         {:error, :no_challenger, "现在还没有挑战者！"}
@@ -373,6 +467,13 @@ defmodule Kantele.World.Story.Challenger do
 
       challenger.state != :waiting ->
         {:error, :not_waiting, "你等会儿，在大宗师面前抢什么茬儿？"}
+
+      player_combat_exp(player) > (challenger.combat_exp || 0) * 3 ->
+        {:error, :not_qualified, "挑战者的水平太低了，你要是出手实在是有失身份！"}
+
+      player_combat_exp(player) > 0 and
+          player_combat_exp(player) < div(challenger.combat_exp || 0, 2) ->
+        {:error, :not_qualified, "你的武功和挑战者相比差的太远，还是不要丢我们中国人的脸了！"}
 
       true ->
         :ok
@@ -410,7 +511,70 @@ defmodule Kantele.World.Story.Challenger do
 
   defp player_combat_exp(_), do: 0
 
-  defp accepted_name(%{accepted_by: nil}), do: "无名"
+  # LPC challenge.c:347-372 `accept_for_challenge/1`：
+  # 家族前缀、chat/rumor、异房间瞬移与两段 vision、competition_with。
+  defp accepted_challenger(challenger, player) do
+    accepted = %{
+      challenger
+      | accepted_by: player.id,
+        accepted_name: player.name,
+        accepted_gender: Map.get(player, :gender),
+        accepted_respect: Map.get(player, :respect_title),
+        accepted_room_id: Map.get(player, :room_id),
+        accepted_weiwang: Map.get(player, :weiwang, 0) || 0,
+        state: :fighting
+    }
+
+    {accepted, accept_effects(challenger, player)}
+  end
+
+  defp accept_effects(challenger, player) do
+    player_room = Map.get(player, :room_id)
+
+    if is_binary(player_room) and player_room != challenger.room_id do
+      [
+        {:text, "{color foreground=\"green\"}你飞也似的赶到了#{challenger.room_name}。{/color}"},
+        {:force_move, challenger.room_id},
+        {:vision, "#{player.name}突然急急忙忙的走了。\n", exclude_actor: true},
+        {:vision, "#{player.name}急急忙忙的赶了过来。\n", exclude_actor: true}
+      ]
+    else
+      []
+    end
+  end
+
+  defp accept_rumor(challenger, player) do
+    fam = family_prefix(player)
+    "听说" <> fam <> Map.get(player, :name, "无名") <> "挺身而出，接下了" <> challenger.name <> "的挑战！"
+  end
+
+  defp family_prefix(%{family_name: name}) when is_binary(name) and name != "",
+    do: name <> "高手"
+
+  defp family_prefix(%{meta: %{family: %{name: name}}}) when is_binary(name) and name != "",
+    do: name <> "高手"
+
+  defp family_prefix(_player), do: ""
+
+  defp announce_chat(text) do
+    Communication.announce("general", text)
+  rescue
+    _e -> :ok
+  catch
+    :exit, _reason -> :ok
+  end
+
+  defp stop_npc(pid) when is_pid(pid) do
+    if Process.alive?(pid), do: Process.exit(pid, :shutdown)
+  rescue
+    _e -> :ok
+  catch
+    :exit, _reason -> :ok
+  end
+
+  defp stop_npc(_pid), do: :ok
+
+  defp accepted_name(%{accepted_name: name}) when is_binary(name), do: name
   defp accepted_name(%{accepted_by: id}) when is_binary(id), do: id
   defp accepted_name(_), do: "无名"
 

@@ -1,7 +1,7 @@
 defmodule Kantele.World.Story.ChallengerTest do
   use ExUnit.Case, async: false
 
-  alias Kantele.World.Story.Challenger
+  alias Kantele.World.Story.{Challenge, Challenger}
 
   @server :test_challenger_server
 
@@ -83,7 +83,7 @@ defmodule Kantele.World.Story.ChallengerTest do
 
     assert :ok = Challenger.accept(@server, %{id: "p1", name: "甲", combat_exp: 150_000})
 
-    assert {:error, :accepted_by_other, _msg} =
+    assert {:error, :accepted_by_other, "这次挑战已经被甲接下了。"} =
              Challenger.accept(@server, %{id: "p2", name: "乙", combat_exp: 150_000})
   end
 
@@ -145,6 +145,147 @@ defmodule Kantele.World.Story.ChallengerTest do
     assert {:ok, _challenger} = Challenger.spawn(@server, room_id)
     assert Challenger.despawn(@server) == true
     assert Challenger.current(room_id, @server) == nil
+  end
+
+  test "S-05 国籍权重与 LPC opinion/msg、challenge() 文案逐字落位" do
+    assert Challenge.challenge_nations() == [
+             "日本",
+             "日本",
+             "日本",
+             "天竺",
+             "英吉利",
+             "法兰西",
+             "西班牙",
+             "葡萄牙",
+             "比利时",
+             "荷兰"
+           ]
+
+    assert Challenge.opinion_lines("日本") == [
+             [
+               "此人来自东洋扶桑，据说那里的东洋刀法极其怪异。",
+               "东洋扶桑远在东海之外，那里的武士擅长使用窄刃长刀。"
+             ],
+             ["是啊，东洋忍术也是诡秘得很。", "没错，不过东洋刀造型奇特，配合忍术还是颇有威力。"],
+             [
+               "哼！此人气焰如此嚣张，实为习武者大忌！",
+               "此人可谓鼠目寸光，须知武道无穷，一丝也马虎不得！"
+             ]
+           ]
+
+    assert Challenge.challenge_lines("田中", "日本") == [
+             "我！大和武士田中，来向你们中原武人挑战！谁敢出来迎战？",
+             "我就是东洋扶桑国的田中，你们中原有没有人是我的对手？",
+             "我田中代表大和武士来向你们挑战，有种的就给我滚出来！"
+           ]
+
+    assert Challenge.challenge_lines("张三", "英吉利") == [
+             "我来自英吉利，听说你们中原武术高明，特地前来切磋切磋！",
+             "我是英吉利皇家骑士团的张三，中原有谁愿意和我一较高低？"
+           ]
+  end
+
+  test "S-05 show_time 按 NATURE_D->game_time 格式生成两种文案" do
+    assert Challenge.show_time(1, "二千零二十六年冬三月一日零时") ==
+             "不知不觉之间，时间到了二千零二十六年冬三月一日零时。"
+
+    assert Challenge.show_time(2, "二千零二十六年冬三月一日零时") ==
+             "岁月如梭，说话间就到了二千零二十六年冬三月一日零时。"
+
+    assert String.match?(Challenge.show_time(), ~r/年.*月.*日.*时。/)
+  end
+
+  test "S-05 太差/等待/战斗喊话文案与概率判定逐字落位" do
+    assert Challenge.too_cheap_line("田中", 0) == "田中怒道：谁敢这么说？你算是什么人？"
+    assert Challenge.too_cheap_line("田中", 1) == "“砰”的一声，田中被打得飞了出去，眼看是活不成了。"
+    assert Challenge.too_cheap_line("田中", 2) == "达摩祖师：罪过！罪过！"
+    assert Challenge.too_cheap_line("田中", 3) == nil
+
+    assert Challenge.waiting_line("田中", 0, 1) == nil
+    assert Challenge.waiting_line("田中", 7, 1) == "田中摇摇头，又叹叹气，一副不屑的样子。”"
+    assert Challenge.waiting_line("田中", 9, 2) == "田中：我也算是来过了，看来还是不要在这浪费时间了。"
+
+    assert Challenge.taunt_line("男性", "张三", "壮士", 1, 3) ==
+             "王语嫣大声喊道：壮士，加油！壮士加油！"
+
+    assert Challenge.taunt_line("女性", "张三", "姑娘", 2, 1) ==
+             "苗人凤大声喊道：张三，不要怕，往上攻！"
+
+    # LPC random(3) 2/3 静默，只有掷出 0 才喊话。
+    refute Challenge.fighting_silence?(1)
+    assert Challenge.fighting_silence?(2)
+    assert Challenge.fighting_silence?(3)
+  end
+
+  test "S-05 大宗师 query_self 逐字落位" do
+    assert Challenge.self_title(%{gender: "男性", age: 91, class: "fighter"}) == "老头子"
+    assert Challenge.self_title(%{gender: "男性", age: 92, class: nil}) == "老头子"
+    assert Challenge.self_title(%{gender: "男性", age: 48, class: nil}) == "在下"
+  end
+
+  test "spawn 保留国籍、opinion 与 challenge 文案" do
+    room_id = start_test_room()
+    opinion = ["东洋刀法怪异。", "忍术诡秘。", "气焰嚣张。"]
+    line = "我！大和武士田中，来向你们中原武人挑战！谁敢出来迎战？"
+
+    assert {:ok, challenger} =
+             Challenger.spawn(@server, room_id,
+               nation: "日本",
+               opinion: opinion,
+               challenge_line: line
+             )
+
+    assert challenger.nation == "日本"
+    assert challenger.opinion == opinion
+    assert challenger.challenge_line == line
+  end
+
+  test "accept 保存门派前缀所需的应战者信息并进入 fighting" do
+    room_id = start_test_room()
+    assert {:ok, _challenger} = Challenger.spawn(@server, room_id, nation: "日本")
+    assert :ok = Challenger.set_waiting(@server)
+
+    player = %{
+      id: "p-zhang",
+      name: "张三",
+      combat_exp: 150_000,
+      family_name: "少林派",
+      gender: "男性",
+      respect_title: "壮士",
+      room_id: room_id,
+      weiwang: 100
+    }
+
+    assert :ok = Challenger.accept(@server, player)
+
+    challenger = Challenger.current(room_id, @server)
+    assert challenger.state == :fighting
+    assert challenger.accepted_name == "张三"
+    assert challenger.accepted_gender == "男性"
+    assert challenger.accepted_respect == "壮士"
+    assert challenger.accepted_room_id == room_id
+    assert challenger.accepted_weiwang == 100
+  end
+
+  test "set_state 与大宗师候选池按 LPC 顺序工作" do
+    room_id = start_test_room()
+    assert {:ok, _challenger} = Challenger.spawn(@server, room_id)
+
+    Challenger.reset_masters(Challenger.master_profiles())
+    selected = Challenger.take_master(@server)
+    assert selected.name in ["黄裳", "独孤求败", "葵花太监", "霍山"]
+
+    Challenger.set_state(:too_cheap, @server)
+    assert Challenger.current(room_id, @server).state == :too_cheap
+  end
+
+  test "despawn_silent 清场但不保留登记" do
+    room_id = start_test_room()
+    assert {:ok, challenger} = Challenger.spawn(@server, room_id)
+
+    assert Challenger.despawn_silent(@server) == true
+    assert Challenger.current(room_id, @server) == nil
+    refute Process.alive?(challenger.pid)
   end
 
   # ---- 测试房间 ----

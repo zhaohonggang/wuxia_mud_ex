@@ -19,9 +19,11 @@ defmodule Kantele.Character.TrapEvent do
     * `{:set_env, key, value}`   -> LPC `me->set("combat/K_record", ...)` 等 set() 属性
     * `{:set_mark, key, value}`  -> LPC `me->set("story/sanfenjian", 1)`（剧情标记）
     * `{:set_vitals, map}`       -> LPC 一次性写气/精/内力/食水（如天象剧情「满血满精」）
+    * `{:vision, template, opts}` -> LPC `message("vision", ..., env, ({me}))`（可排除行动者）
+    * `{:duel_lost}`             -> LPC `ob->lost()` 的玩家侧 competitor 清理
 
   `{:add, field, delta}` 除 `:neili`/`:combat_exp` 外，还接受 LPC `add()` 的四个先天属性
-  `:str`/`:dex`/`:con`/`:int`（剧情 `add("dex", 1)` 等）。
+  `:str`/`:dex`/`:con`/`:int`（剧情 `add("dex", 1)` 等）与 `:weiwang`（摆擂临阵脱逃惩罚）。
 
   为什么必须由角色进程执行：meta 只有它能安全地改并落盘
   （`Kantele.Character.Records.save/1`）。房间进程只发事件。
@@ -197,6 +199,12 @@ defmodule Kantele.Character.TrapEvent do
           s = meta.stats
           %{meta | stats: Map.put(s, attr, max(0, Map.get(s, attr, 0) + delta))}
 
+        :weiwang ->
+          # LPC 摆擂临阵脱逃：`rob->add("weiwang", -rob->query("weiwang") / 10)`。
+          # 威望可以为负（LPC add 不钳制），这里保留原值语义。
+          s = meta.stats
+          %{meta | stats: Map.put(s, :weiwang, Map.get(s, :weiwang, 0) + delta)}
+
         other ->
           Logger.warning("陷阱副作用未知的 add 字段：#{inspect(other)}")
           meta
@@ -240,20 +248,34 @@ defmodule Kantele.Character.TrapEvent do
   # `$N` 由 `broadcast_vision/4` 换成 `{npc}`，VisionView 按接收者渲染
   # （行动者看到「你」，旁观者看到姓名）。
   defp apply_effect(conn, {:vision, template}, texts) when is_binary(template) do
-    room_id = Map.get(current(conn), :room_id)
+    apply_vision_effect(conn, template, [], texts)
+  end
 
-    conn =
-      if is_binary(room_id) do
-        Kantele.World.RoomActions.Helpers.broadcast_vision(conn, room_id, template)
-      else
-        conn
-      end
+  defp apply_effect(conn, {:vision, template, opts}, texts)
+       when is_binary(template) and is_list(opts) do
+    apply_vision_effect(conn, template, opts, texts)
+  end
 
-    {conn, texts}
+  # LPC `rob->lost()`：清空玩家侧 competitor，走与决斗落败相同的结算路径。
+  defp apply_effect(conn, {:duel_lost}, texts) do
+    {stage(conn, Kantele.Feature.Attack.lost(current(conn))), texts}
   end
 
   defp apply_effect(conn, effect, texts) do
     Logger.warning("未知的陷阱副作用：#{inspect(effect)}")
+    {conn, texts}
+  end
+
+  defp apply_vision_effect(conn, template, opts, texts) do
+    room_id = Map.get(current(conn), :room_id)
+
+    conn =
+      if is_binary(room_id) do
+        Kantele.World.RoomActions.Helpers.broadcast_vision(conn, room_id, template, opts)
+      else
+        conn
+      end
+
     {conn, texts}
   end
 

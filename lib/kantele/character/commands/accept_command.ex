@@ -33,15 +33,31 @@ defmodule Kantele.Character.AcceptCommand do
             stats = character.meta.stats
             combat_exp = if stats, do: stats.combat_exp, else: 0
 
+            family =
+              case Map.get(character.meta, :family) do
+                %{name: name} when is_binary(name) -> name
+                %{"name" => name} when is_binary(name) -> name
+                _ -> nil
+              end
+
+            env = character.meta.env || %{}
+            gender = Map.get(env, :gender) || Map.get(env, "gender")
+
             case Challenger.accept(%{
                    id: character.id,
                    name: character.name,
-                   combat_exp: combat_exp
+                   combat_exp: combat_exp,
+                   family_name: family,
+                   gender: gender,
+                   respect_title: Kantele.World.NpcActions.Helpers.respect(character),
+                   room_id: character.room_id,
+                   weiwang: Map.get(character.meta.stats, :weiwang, 0) || 0
                  }) do
               :ok ->
+                # LPC `cob->competition_with(me)`：ex 的 combat/attack "duel" 会
+                # 双方互记 competitor，并走决斗胜负结算，等价于 LPC 竞赛关系。
                 conn
-                |> render(CommandView, "text", %{text: "你纵身跃上擂台，对着挑战者抱拳一礼。\n"})
-                |> event("combat/attack", %{name: challenger.name, type: "fight"})
+                |> event("combat/attack", %{name: challenger.name, type: "duel"})
                 |> prompt(CommandView, "prompt", %{})
 
               {:error, :no_challenger, msg} ->

@@ -391,6 +391,9 @@ defmodule Kantele.Character.NonPlayerMeta do
     :age,
     :title,
     :nickname,
+    # LPC `set("nation", ...)`（摆擂挑战者的日本/天竺/西洋分支所需）。
+    # 只放在 NPC meta：玩家国籍不在本移植范围，避免无谓 payload。
+    :nation,
     # `temp` 会话态（如 guarded 列表）：room.ex `guard/cancel` 遍历
     # context.characters 时读 `meta.temp["guarded"]`，NPC 也可能是守护目标，
     # 故 NonPlayerMeta 也需此字段（默认 %{}，避免 KeyError）。
