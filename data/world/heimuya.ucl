@@ -3498,6 +3498,15 @@ item_desc = {
     { type = "parry" skill = "kuihua-mogong" }
   ]
 
+  teach = {
+    family = "日月神教"
+    teach_skills = {
+      pixie_jian = {
+        max = 450
+        gongxian = 3
+      }
+    }
+  }
 
   carry = [
     { id = heimuya.items.zhen.id },

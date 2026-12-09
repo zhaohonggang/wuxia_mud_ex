@@ -430,6 +430,11 @@ defmodule Kantele.Character.GiveEvent do
     if item.id == "xuedao", do: {:xuedao_laozu}, else: :miss
   end
 
+  # 觉远大师收「楞伽经」：id 匹配即交给 ShaolinLengjiaAccept 处理。
+  defp rule_hit(%{kind: "shaolin_lengjia"} = rule, item) do
+    if rule.id == item.id, do: {:shaolin_lengjia, rule}, else: :miss
+  end
+
   defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）
   defp take_item(npc, %{item_id: item_id} = item_instance) do
@@ -1297,6 +1302,81 @@ defmodule Kantele.Character.GiveEvent do
       |> prompt(CommandView, "prompt", %{})
     else
       conn
+    end
+  end
+
+  # ---- 觉远大师收「楞伽经」回执（NPC 进程 → 玩家进程）----
+  # LPC jue-yuan.c accept_object：
+  #   始终 destruct(ob) 经书；
+  #   持 can_learn/jiuyang-shengong/kunlun 且未持 can_learn/jiuyang-shengong/shaolin：
+  #     置 can_learn/jiuyang-shengong/shaolin，tell_object「觉远同意传授你「少林九阳功」」，
+  #     improve_skill(martial-cognize, 1500000) = 本引擎 +1 级
+  #   持 kunlun 且已持 shaolin：仅收书，无额外动作
+  #   未持 kunlun：仍收书，不置 shaolin mark
+  def shaolin_lengjia_give(conn, %{
+        data: %{
+          item_id: _item_id,
+          instance_id: instance_id,
+          from_id: from_id
+        }
+      }) do
+    character = conn.character
+
+    if from_id != character.id do
+      conn
+    else
+      marks = Map.get(character.meta, :marks) || %{}
+      has_kunlun = Map.get(marks, "can_learn/jiuyang-shengong/kunlun") not in [nil, 0, false]
+      has_shaolin = Map.get(marks, "can_learn/jiuyang-shengong/shaolin") not in [nil, 0, false]
+
+      # 始终移除经书实例（LPC destruct(ob)）
+      inventory = Enum.reject(character.inventory, fn inst -> inst.id == instance_id end)
+      character = %{character | inventory: inventory}
+
+      cond do
+        has_kunlun and not has_shaolin ->
+          # 置位 can_learn/jiuyang-shengong/shaolin，通知玩家可从觉远学少林九阳功
+          meta =
+            character.meta
+            |> PlayerMeta.put_mark("can_learn/jiuyang-shengong/shaolin", 1)
+
+          # improve_skill("martial-cognize", 1500000) → 本引擎 +1 级
+          stats =
+            case Kantele.Character.Stats.improve_skill(character.meta.stats, "martial-cognize") do
+              {new_stats, _} -> new_stats
+              _ -> character.meta.stats
+            end
+
+          character =
+            character
+            |> Map.put(:meta, %{character.meta | marks: meta, stats: stats})
+
+          Records.save(character)
+
+          conn
+          |> put_character(character)
+          |> render(CommandView, "text", %{
+            text: "你把「楞伽经」交给了觉远大师。\n觉远大师满脸欢喜地对你道：施主宅心仁厚，日后必有大成，贫僧多谢了。\n无数好事之人贪图于此，乃是为了这本经书里所记载的一门武功。\n施主为人忠厚正直，倘若不嫌弃，贫僧倒是可以将这门武功的一部分传授于你。\n{HIC}觉远同意传授你「少林九阳功」。{NOR}\n"
+          })
+          |> prompt(CommandView, "prompt", %{})
+
+        has_kunlun and has_shaolin ->
+          conn
+          |> put_character(character)
+          |> render(CommandView, "text", %{
+            text: "你把「楞伽经」交给了觉远大师。\n觉远大师 nods：多谢，多谢。\n"
+          })
+          |> prompt(CommandView, "prompt", %{})
+
+        true ->
+          # 未持 kunlun mark：仍收书，不置 shaolin mark
+          conn
+          |> put_character(character)
+          |> render(CommandView, "text", %{
+            text: "你把「楞伽经」交给了觉远大师。\n觉远大师 nods：多谢，多谢。\n"
+          })
+          |> prompt(CommandView, "prompt", %{})
+      end
     end
   end
 

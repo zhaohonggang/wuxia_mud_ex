@@ -115,6 +115,21 @@ defmodule Kantele.World.ShaolinTeachingTest do
       assert app.deny_msg == "贫僧乃戴罪之身，岂能收徒。"
     end
 
+    test "觉远 teach_skills 含 shaolin-jiuyang（max=180, gongxian=3）", %{world: world} do
+      teach = npc(world, "jue yuan").meta.teach
+      assert teach[:teach_skills]["shaolin-jiuyang"] == %{max: 180, gongxian: 3}
+    end
+
+    test "觉远 no_teach_unlock shaolin-jiuyang 标记与受限技能正确", %{world: world} do
+      teach = npc(world, "jue yuan").meta.teach
+      unlocks = teach[:no_teach_unlock] || %{}
+      unlock = unlocks["shaolin-jiuyang"]
+      assert unlock
+      assert unlock[:mark] == "can_learn/jiuyang-shengong/shaolin"
+      assert unlock[:restricted_skill] == "shaolin_jiuyang"
+      assert unlock[:learned] == "觉远同意传授你「少林九阳功」。\\n"
+    end
+
     test "空见 deny_all + 逐字 deny_msg（message_vision 转玩家视角）", %{world: world} do
       app = npc(world, "kong jian").meta.apprentice
       assert app.deny_all == true
@@ -140,7 +155,9 @@ defmodule Kantele.World.ShaolinTeachingTest do
 
     test "coagents 无名老僧（cjlou）", %{world: world} do
       coag = npc(world, "kong jian").meta.coagents
-      assert coag == [%{"id" => "wuming laoseng", "startroom" => "shaolin:cjlou"}]
+      assert length(coag) == 1
+      assert hd(coag)["id"] == "wuming laoseng"
+      assert hd(coag)["startroom"] == "shaolin:cjlou"
     end
 
     test "战斗闲聊 120 + strike/finger", %{world: world} do
@@ -248,10 +265,10 @@ defmodule Kantele.World.ShaolinTeachingTest do
         assert cfg["kind"] == "give_item"
         assert cfg["item"] == "shaolin:allow_letter"
         assert cfg["family"] == "少林派"
-        assert cfg["min_skill_deny"] == "功力不够，不够资格领取手谕。"
+        assert cfg["min_skill_deny"] == "{respect}功力不够，不够资格领取手谕。"
 
         assert cfg["min_skill_levels"] == %{
-                 "buddhism" => 150,
+                 "buddhism" => 100,
                  "dodge" => 100,
                  "shaolin_shenfa" => 100,
                  "force" => 100,

@@ -47648,7 +47648,7 @@ chats = [
 
 
   accept = [
-    { kind = "item_id" id = "lengjia jing" accept = true msg = ["多谢，多谢。", "{npc}满脸欢喜的对{name}道：施主宅心仁厚，日后必有大成，贫僧多谢了。", "sigh"] },
+    { kind = "shaolin_lengjia" id = "lengjia jing" accept = true msg = ["多谢，多谢。", "{npc}满脸欢喜的对{name}道：施主宅心仁厚，日后必有大成，贫僧多谢了。", "sigh"] },
     { kind = "any" accept = false msg = ["多谢，多谢。", "{npc}满脸欢喜的对{name}道：施主宅心仁厚，日后必有大成，贫僧多谢了。", "sigh"] }
   ]
 
@@ -47702,6 +47702,16 @@ chats = [
       literate = {
         max = 100
         gongxian = 2
+      }
+    }
+    no_teach = {
+      shaolin_jiuyang = {
+        unlock = {
+          mark = "can_learn/jiuyang-shengong/shaolin"
+          restricted_skill = "shaolin_jiuyang"
+          learned = "觉远同意传授你「少林九阳功」。\n"
+          locked = "觉远大师摇了摇头：「施主言重了，贫僧本事低微，何谈“指点”二字。」\n"
+        }
       }
     }
   }

@@ -121,6 +121,9 @@ defmodule Kantele.Character.Events do
       # 猎人收捕兽夹回执（猎人进程 → 玩家进程，置位 marks/hunter 放行捕猎教学）
       event("hunter/give-trap", :hunter_give_trap)
 
+      # 觉远大师收「楞伽经」回执（NPC 进程 → 玩家进程，置位 can_learn/jiuyang-shengong/shaolin）
+      event("shaolin_lengjia/give", :shaolin_lengjia_give)
+
       # 少林三老收黑索/赐物回执（NPC 进程 → 玩家进程，移除实例并提示「甚好，甚好。」）
       event("shaolin_du/destruct-item", :shaolin_du_destruct_item)
 

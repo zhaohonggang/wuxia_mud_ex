@@ -50,6 +50,17 @@ defmodule Kantele.World.DongfangBubaiTest do
            ))
   end
 
+  test "teach_skills 含 pixie-jian（max=450, gongxian=3）", %{npc: npc} do
+    teach = npc.meta.teach
+    assert teach[:teach_skills]["pixie-jian"] == %{max: 450, gongxian: 3}
+  end
+
+  test "无 no_teach 针对 pixie-jian（recognize_apprentice 放行本技能）", %{npc: npc} do
+    teach = npc.meta.teach
+    no_teach = if is_map(teach[:no_teach]), do: teach[:no_teach], else: %{}
+    refute Map.has_key?(no_teach, "pixie-jian"), "pixie-jian 不应在 no_teach 中"
+  end
+
   test "ask_kuihua 门槛：guimai 免性别门，未学/已学分两种拒绝", %{npc: npc} do
     config = npc.meta.inquiries["葵花魔功"]
 
