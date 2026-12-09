@@ -8,10 +8,10 @@
 ## 环境
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
-## 当前状态（B3 1–59 + F4 收尾已提交；批 60 hit_ob 多段待提交）
+## 当前状态（B3 1–60 + F4 收尾已提交；批 61 hit_ob 收尾待提交）
 - 最近提交：批54 `66b7f202`、55 `ac7b6888`、批56 `8b7045e4`、F4 `5eb8658b`、#1642 `8cdb8afb`（taiji-quan/tu eff_status_msg）、`f6e0dcbf`（hufei 姓名门 reject_name_groups + da_mo no_teach shaolin-jiuyang）、`d7916007`（文档 §7.3 行37 + §2.x 胡斐 note GAP 标记闭合）、`432111c6`（文档 §2.43 百胜刀法 inquiry 已落地标记）、`116a7521`（文档 王重九 apprentice 已补齐 + §9.7 少林表格 GAP 标记闭合）、`df350275`（feat: 实现 shaolin_jiuyang/pixie-jian 替代学习路径，33 tests 0 failures）、`docs/新手拜师门派指南.zh-CN.md`（第2022/2095行 ❌→✅ 标记 shaolin_jiuyang/pixie-jian 替代路径已实现）。审计基线全0（dead_perform_grants 2 预期）。
 - F4 perform 728/728 全覆盖；protected 728 条；复核 PASS 727/FAIL 1（beiming_shengong/suck `.c` 乱码例外）。Plan A283/B283/C88/E60 完成。详见 `docs/F4-protected-review.zh-CN.md`。
-- 已全量实装：practice_check 514（余218跳过）、极意25、query_effect_dodge 8/8、query_neili_improve 72/72、query_effect_parry 12/12、query_dodge_msg 67/67、query_parry_msg 10/10、difficult_level 26/26、research 公式7项；hit_ob 73/79（批57 4 项、批58 4 项 + gender/is_npc/victim_jing_wound、批59 3 项卸兵刃 + 武器实例快照/Round.disarm、批60 7 项多段 do_attack + Round.extra_attacks/逐轮重放/attacker-cost busy 回写）。
+- 已全量实装：practice_check 514（余218跳过）、极意25、query_effect_dodge 8/8、query_neili_improve 72/72、query_effect_parry 12/12、query_dodge_msg 67/67、query_parry_msg 10/10、difficult_level 26/26、research 公式7项；hit_ob **77/77 活跃项全覆盖**（旧 79 口径含 2 个注释块死代码 jiechen-dao/qufannao-zhi；批57 +4、58 +4、59 +3、60 +7 多段 do_attack + Round.extra_attacks、61 +4 自伤/怒气/私有文案通道）。
 - 回归登记 #177–#185。`tmp/perf_out/` 574 骨架已全部与 `lib/` 重复且为 gitignored scratch，用户已删除，不保留。
 - 五项挂起均已按 LPC 完成并推送 `origin/kalevala`：#1641（heal 目标显式指定，`42c668e4`）、#1642（taiji-quan/tu eff_status_msg 10 阶 qi 表，`8cdb8afb`）、#1647（多段 do_attack：baihua_cuoquan/yi、honglian_dao/huo、biyan_dao/luo、ningxue_shenzhao/ji、luoyan_jian/luo、damo_jian/sanjue，`ab683da0` 等）、#1688（曲目 do_effect 13/13 全部实现，bihai-chaosheng/xiaoao-jianghu/chinese-anthem/jian-jia/wushe-qu/xiyu-tiezheng/guangling-san/qingxin-pushan/qiuyue-lai/qixian-wuxingjian/taohua-yuan/tieqin-yin/xiaoxiang-yeyu）、#1689（research.c 前置门/knowledge/query_scale/query_action 4 组全部闭合，`d1e8c333`）。（UG-12/#168 全量回归已于 2026-12-08 完成，0 新增失败，详见 docs/archived/待全量回归清单.zh-CN.md.archived）
 
@@ -49,7 +49,8 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 - 阴面门派 apprentice 要 no_min_shen=true。
 - 乐器/技艺 LPC `query("jing")` 绝对阈值门必须建模；`query_temp("handing")`+`valid_as_*` 物件门可省略（留注释）。`practice_cost()==nil` → learn_command 禁练。
 - 「极意」末式独立于 `@actions`（表长=LPC entries−1）；剥离色码；未给字段不补；`@impl true` 加 query_action/3。
-- `hit_ob/5` 返回 `{追加创伤,文案,affects,extra}`；extra 含 plain_damage/victim_neili/attacker_neili/victim_jing_wound/victim_disarm/extra_attacks；`"busy"` 只给防守方；LPC `return 整数`→plain_damage。剩余 6 个（LPC 79/EX 73）见 `docs/skill-hit_ob-移植计划.zh-CN.md` §2.5/§2.6，另有 §2.7 action_flag/double_attack/guarding 与 §2.8 interrupt_me 两项引擎 GAP（Task #1692/#1693）。
+- `hit_ob/5` 返回 `{追加创伤,文案,affects,extra}`；extra 含 plain_damage/victim_neili/attacker_neili/attacker_busy/attacker_wound/attacker_heal/attacker_craze/attacker_msg/victim_jing_wound/victim_disarm/extra_attacks；`"busy"` affect 只给防守方；LPC `return 整数`→plain_damage。活跃 hit_ob 77/77 已全覆盖（§2.10 口径纠正：79 是含注释死代码的旧数）；遗留引擎 GAP 见 §2.7 action_flag/double_attack/guarding 与 §2.8 interrupt_me（Task #1692/#1693）。
+- LPC 里有 `hit_ob` 字样不等于活跃实现：`jiechen-dao`/`qufannao-zhi`/`jinshe-jian` arity-3 版本都在 `/* … */` 内。统计必须**先剥 C 注释再扫**。NPC 快照的 vitals 是精简 map，`Vitals.wound/3` 要求完整 struct，跨进程落地自伤时须分 struct/map 两路。
 - 多段 do_attack：`extra[:extra_attacks]` = `%{count, attack, damage, busy, neili, victim_busy}`（或列表），`CombatEvent` 逐轮重放；`is_attacking` 防递归。`action_flag`（LPC `fight()` 第二击）未建模，Fighter 恒 0，三个技能分支门未开——不要图省事把它当恒真，会放大实战强度。
 - `Fighter.skills` 是**有效等级**（usage 键叠 enable 特技）；LPC `query_skill("sword"/"dodge")` 读基本技能原始等级，必须用 `Skill.raw_skill_of/2` + `Fighter.raw_skills`。`resolve_incoming` 顶层返回 conn，重放 helper 返回 `{conn, character}`，别把元组直接往上传。
 - dodge/parry 引擎实调（combatd.c:561/636）；parry 上下文带 weapon_name/weapon_skill_type/family_name；持械/非剑/非明教门返回 0。

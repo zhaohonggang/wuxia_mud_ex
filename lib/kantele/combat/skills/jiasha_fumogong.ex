@@ -135,6 +135,29 @@ defmodule Kantele.Combat.Skills.JiashaFumogong do
   @impl true
   def valid_enable(usage), do: usage in ["parry", "unarmed"]
 
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/jiasha-fumogong.c:154）
+  #
+  # 七道门：`damage<150` / 技能<180 / neili<300 / 持主手或副手兵刃 /
+  # 映射内功不是 yijinjing / `query_skill_prepared("unarmed")` 不是本技能。
+  # 注意最后一项是 **`query_skill_prepared`（预备绝招）**，与
+  # `query_skill_prepare()`（组合键）不是同一张表；EX 用 `Fighter.prepared`。
+  # 过门：自耗 30 内力 + `(damage-100)/4` 气血创伤 + 文案（LPC 原文「的的」照抄）。
+  @impl true
+  def hit_ob(attacker, _victim, damage, _factor, _rng) do
+    prepared = Map.get(attacker, :prepared) || %{}
+
+    if damage < 150 or Skill.skill_of(attacker, id()) < 180 or
+         (Map.get(attacker, :neili) || 0) < 300 or
+         is_binary(Map.get(attacker, :weapon_name)) or
+         is_binary(Map.get(attacker, :secondary_weapon_name)) or
+         Map.get(attacker.mapped || %{}, "force") != "yijinjing" or
+         Map.get(prepared, "unarmed") != id() do
+      {0, nil}
+    else
+      {div(damage - 100, 4), "$N内力猛催，突然间一股浑厚无比的的内力透体而入，只听$n一声闷哼！\n", [], %{attacker_neili: 30}}
+    end
+  end
+
   @impl true
   def practice_cost(), do: %{qi: 65, neili: 59}
 
@@ -145,7 +168,7 @@ defmodule Kantele.Combat.Skills.JiashaFumogong do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练袈裟伏魔功必须空手。\n"}
 
       Stats.str(stats) < 30 ->
@@ -206,7 +229,7 @@ defmodule Kantele.Combat.Skills.JiashaFumogong do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练袈裟伏魔功必须空手。\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -215,7 +238,8 @@ defmodule Kantele.Combat.Skills.JiashaFumogong do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练袈裟伏魔功。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 end

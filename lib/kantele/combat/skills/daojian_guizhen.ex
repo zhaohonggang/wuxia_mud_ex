@@ -26,13 +26,37 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
   @impl true
   def main_skill, do: "daojian-guizhen"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
 
   @impl true
   def id(), do: "daojian-guizhen"
+
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/daojian-guizhen.c:271）
+  #
+  # 三道门：`damage<150` / `damage/4 < 对手 int` / 没有
+  # `query_temp("daojian-guizhen/max_pfm")` 标记。标记由绝招「天下有血」
+  # （`daojian-guizhen/xue.c:67`）在 9 击期间 set、打完 delete；EX 的
+  # xue.ex 经 `combat/perform-feedback` 写 `meta.temp`，由 `Fighter.temp` 带到
+  # 防守方进程的 hit_ob。门未过时 LPC 无 return（mixed 默认 0）→ 无任何效果。
+  @msg_a "只听「噗嗤」一声，一股鲜血至$n胸前射出。\n"
+  @msg_b "霎时只见寒光一闪，一柱鲜血至$n胸前射出。\n"
+
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    temp = Map.get(attacker, :temp) || %{}
+
+    if damage < 150 or div(damage, 4) < (Map.get(victim, :int) || 0) or
+         not truthy_temp?(Map.get(temp, "daojian-guizhen/max_pfm")) do
+      {0, nil}
+    else
+      text = if Skill.lpc_random(rng, 2) == 1, do: @msg_a, else: @msg_b
+      {div(damage - 80, 2), text, [], %{}}
+    end
+  end
+
+  defp truthy_temp?(value), do: value not in [nil, false, 0]
 
   @impl true
   def valid_enable(usage), do: usage in ["blade", "sword", "parry"]
@@ -101,7 +125,8 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够练刀剑归真。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

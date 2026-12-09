@@ -16,8 +16,9 @@ defmodule Kantele.Combat.Skills.Performs.DaojianGuizhen.Xue do
     `ap/2 + count`（`apply/attack` 加成）+ `random(ap)` vs 目标 `dodge`；
     加成/撤除折算进该判定与伤害，不写入 `combat.temp`；
   - `me->set_temp("daojian-guizhen/max_pfm", 1)` 供 `hit_ob` 追加创伤与文案
-    （`daojian-guizhen.c`），本引擎无 per-skill `hit_ob` 钩子，未建模（无文案，
-    不影响文案比对）；
+    （`daojian-guizhen.c`）：批 61 已经 `combat/perform-feedback` 写到攻击方
+    `meta.temp`（命中时置 1、1 秒后清），`Fighter.temp` 带到防守方进程供
+    `hit_ob` 读取；9 击折叠伤害本身仍不走 hit_ob（perform 管线差异）；
   - `.c` 文案因显式 `+`（`weapon->name()` 两侧、`NOR + WHT`）被切成 4 段，
     E 侧用列表 + `Enum.join("")` 保持同粒度；
   - `to_chinese(type)` 折算为 `type_name/1`（sword→剑法、blade→刀法）；
@@ -257,7 +258,32 @@ defmodule Kantele.Combat.Skills.Performs.DaojianGuizhen.Xue do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     # LPC: me->add("neili", -300); … me->start_busy(1 + random(8));
-    Performs.feedback(attacker, 300, 1 + Engine.rand(rng, 8))
+    #
+    # LPC 命中分支还会 `set_temp("daojian-guizhen/max_pfm", 1)`，让 9 击期间
+    # `daojian-guizhen.c#hit_ob` 每击追加 (damage-80)/2 创伤，打完 delete_temp。
+    # EX 的 9 击折叠为下面一次性 damage（不经过 hit_ob），故这里把标记写到
+    # 攻击方 meta.temp，1 秒后清除——命中后的短暂窗口内普通攻击也会带上该
+    # 追加创伤。折叠伤害本身不含 hit_ob 的追加创伤（属既有的 perform 管线差异）。
+    feedback = %{neili_cost: 300, busy: 1 + Engine.rand(rng, 8)}
+
+    feedback =
+      if hit,
+        do: Map.put(feedback, :temp_updates, %{"daojian-guizhen/max_pfm" => 1}),
+        else: feedback
+
+    Performs.feedback(attacker, feedback)
+
+    if hit do
+      Process.send_after(
+        attacker.pid,
+        %Event{
+          from_pid: self(),
+          topic: "combat/perform-feedback",
+          data: %{temp_updates: %{"daojian-guizhen/max_pfm" => nil}}
+        },
+        1000
+      )
+    end
 
     msg =
       if hit,
@@ -272,65 +298,65 @@ defmodule Kantele.Combat.Skills.Performs.DaojianGuizhen.Xue do
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>
-  # 
+  #
   # #define XUE "「" HIW "天下有" HIR "血" NOR "」"
-  # 
+  #
   # inherit F_SSERVER;
-  # 
+  #
   # int perform(object me, object target)
   # {
   #         string type, msg;
   #         object weapon;
   #         int i, count;
   #         int ap, dp;
-  # 
+  #
   #         if (me->query_skill("daojian-guizhen", 1) < 200)
   #                 return notify_fail("你所使用的外功中没有这种功能。\n");
-  # 
+  #
   #         if (! target)
   #         {
   #                 me->clean_up_enemy();
   #                 target = me->select_opponent();
   #         }
-  # 
+  #
   #         if (! me->is_fighting(target))
   #                 return notify_fail(XUE "只能对战斗中的对手使用。\n");
-  # 
+  #
   #         if (! objectp(weapon = me->query_temp("weapon"))
   #            || (string)weapon->query("skill_type") != "sword"
   #            && (string)weapon->query("skill_type") != "blade" )
   #                 return notify_fail("你所使用的武器不对，难以施展" XUE "。\n");
-  # 
+  #
   #         type = weapon->query("skill_type");
-  # 
+  #
   #         if (me->query_skill(type, 1) < 250)
   #                 return notify_fail("你的" + to_chinese(type) + "太差，"
   #                                    "难以施展" XUE "。\n");
-  # 
+  #
   #         if (me->query_skill_mapped(type) != "daojian-guizhen")
   #                 return notify_fail("你没有激发刀剑归真，难以施展" XUE "。\n");
-  # 
+  #
   #         if (me->query_skill("daojian-guizhen", 1) < 250)
   #                 return notify_fail("你的刀剑归真等级不够，难以施展" XUE "。\n");
-  # 
+  #
   #         if (me->query("neili") < 500)
   #                 return notify_fail("你现在的真气不够，难以施展" XUE "。\n");
-  # 
+  #
   #         if (! living(target))
   #                 return notify_fail("对方都已经这样了，用不着这么费力吧？\n");
-  # 
+  #
   #         msg = HIW "$N" HIW "手中" + weapon->name() + HIW "蓦地一抖"
   #               "，将「" NOR + WHT "胡家刀法" HIW "」并「" NOR + WHT
   #               "苗家剑法" HIW "」连环施出。霎时寒\n光点点，犹如夜陨"
   #               "划空，铺天盖地罩向$n" HIW "，正是一招「" HIW "天下"
   #               "有" HIR "血" HIW "」。\n" NOR;
-  # 
+  #
   #         ap = me->query_skill("daojian-guizhen", 1) * 3 / 2 +
   #              me->query_skill("martial-cognize", 1);
-  # 
+  #
   #         dp = target->query_skill("parry") +
   #              target->query_skill("martial-cognize", 1);
-  # 
+  #
   #         if (ap / 2 + random(ap) > dp)
   #         {
   #                 msg += HIW "$n" HIW "只见无数刀光剑影向自己逼"
@@ -344,16 +370,16 @@ defmodule Kantele.Combat.Skills.Performs.DaojianGuizhen.Xue do
   #                 count = ap / 12;
   #         }
   #         message_combatd(msg, me, target);
-  # 
+  #
   #         me->add("neili", -300);
   #         me->add_temp("apply/attack", count);
   #         me->add_temp("apply/damage", count * 2 / 3);
-  # 
+  #
   #         for (i = 0; i < 9; i++)
   #         {
   #                 if (! me->is_fighting(target))
   #                         break;
-  # 
+  #
   #                 COMBAT_D->do_attack(me, target, weapon, 0);
   #         }
   #         me->add_temp("apply/attack", -count);

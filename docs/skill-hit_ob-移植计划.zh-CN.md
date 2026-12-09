@@ -1,11 +1,13 @@
 # skill hit_ob 移植计划（LPC → EX）
 
 > 状态入口：本文件 + `.workbuddy-ai/memory/MEMORY.md`。
-> 判据：LPC `kungfu/skill/*.c` 中含 `hit_ob` 的技能共 **79** 个；EX 已实装
-> **73** 个（批 57 +4、批 58 +4、批 59 +3、批 60 +7），剩余 **6** 个因缺少引擎通道而阻塞。
-> 禁止静默简化：每个剩余项都在 §2 写明 LPC 行号、阻塞原因与解锁所需改造。
-> 批 60 收尾用脚本重扫 LPC 79 个 `hit_ob` 与 EX 实装清单，发现 §2 此前漏记的
-> `jiasha-fumogong`，已补 §2.9（Task #1694）。
+> 判据：LPC `kungfu/skill/*.c` 中含 `hit_ob` 字样的文件有 **79** 个，但其中
+> `jiechen-dao` / `qufannao-zhi` 的 `hit_ob` 整段位于 `/* … */` 注释块内，是
+> **死代码**；实际活跃 `hit_ob` 共 **77** 个。EX 已实装 **77** 个（批 57 +4、
+> 批 58 +4、批 59 +3、批 60 +7、批 61 +4），**活跃 hit_ob 已 100% 覆盖**。
+> 禁止静默简化：每个历史阻塞项都在 §2 保留 LPC 行号、阻塞原因与解锁改造记录。
+> 批 60 收尾脚本重扫发现 §2 此前漏记的 `jiasha-fumogong`（§2.9）；批 61
+> 又用「剥掉 C 注释后再扫」的口径纠正了 79 → 77（§2.10）。
 
 ## 1. 已完成
 
@@ -18,6 +20,7 @@
 | **58** | **kunlun-jian / yuxiao-jian / wudu-shenzhang / shenlong-baiwei** | 见 `skills_hit_ob_batch58_test.exs`；同时补 `Fighter.gender` / `Fighter.is_npc` / `Round.victim_jing_wound` |
 | **59** | **leiming-bian / shenfeng-bian / shenmen-jian** | 见 `skills_hit_ob_batch59_test.exs`；同时补武器槽完整实例快照 + `Round.disarm` / `Combat.disarm/1` / `CombatEvent.apply_disarm/1` |
 | **60** | **liumai-shenjian / six-finger / rulai-zhang / liuyang-zhang / zhemei-shou / xuedao-dafa / yuenv-jian** | 见 `skills_hit_ob_batch60_test.exs`；同时补 `Round.extra_attacks` / `Fighter.is_attacking`+`action_flag`+气血+`raw_skills` / `CombatEvent` 逐轮重放与 `busy` 回写 |
+| **61** | **daojian-guizhen / jiasha-fumogong / jinshe-jian / qishang-quan** | 见 `skills_hit_ob_batch61_test.exs`；同时补 `Fighter.prepared`/`handing`/`temp`/`alignment` 与 `attacker_busy`/`attacker_wound`/`attacker_heal`/`attacker_craze`/`attacker_msg` 通道 |
 
 批 57 明细：
 
@@ -90,7 +93,26 @@
   `add_temp("apply/attack", count)`（应为 `-count`）会永久累积攻击加成，
   本引擎按本意回滚，属有意不复现的 LPC 缺陷（见 §2.8）。**
 
-## 2. 剩余 6 个与阻塞原因
+批 61 明细：
+
+- 引擎通道：`Round` 新增 `attacker_busy` / `attacker_wound` / `attacker_heal` /
+  `attacker_craze` / `attacker_msg`，经 `combat/attacker-cost` 回传攻击方进程；
+  `Fighter` 新增 `:prepared` / `:handing` / `:secondary_weapon_name` / `:temp` /
+  `:alignment`；`combat/perform-feedback` 支持 `temp_updates`（供绝招写临时标记）。
+- `daojian-guizhen`：`damage<150` / `damage/4<对手 int` / 缺
+  `query_temp("daojian-guizhen/max_pfm")` 三道门；过门追加 `(damage-80)/2` 创伤 +
+  二分文案。标记由 xue.ex 命中时经 feedback 写下、1 秒后清除；9 击折叠伤害
+  本身仍不走 hit_ob（perform 管线差异）。
+- `jiasha-fumogong`：七道门（含 `query_skill_prepared("unarmed")`，**不是**
+  `query_skill_prepare()` 组合键）；过门自耗 30 + `(damage-100)/4` 创伤。
+- `jinshe-jian`：源码里 arity-3 的 9 连击版本整段在 `/* … */` 内，是死代码；
+  活跃 arity-2 版本要求手持 throwing 金蛇锥且 `jinshe-zhui>=100`，`random(10)==1`
+  令双方忙乱，`random(6)==1` 追加 `(lvl2-80)/2` 创伤，固定自耗 50。
+- `qishang-quan`：`damage<150` 门 + `random(3)==1`；反噬分支按人格
+  （光明磊落 5000 / 心狠手辣 4000 / 国士无双 6000）`improve_craze` 并自伤
+  `lvl*8000/max_neili` + `tell_object` 私有文案；否则自愈 `random(lvl/3)`。
+
+## 2. 历史阻塞项（均已闭合）
 
 ### 2.1 需要「hit_ob 内再次 do_attack」（7 个）—— ✅ 批 60 已闭合
 
@@ -144,7 +166,7 @@ LPC 在命中回调里直接调 `COMBAT_D->do_attack(me, victim, 0, 0)` 追加�
 | `wudu-shenzhang` | `victim->query("gender")`（Fighter 无 `:gender`）；过门后追加整份 damage |
 | `shenlong-baiwei` | `userp(me)` 门（Fighter 无 `:is_npc`）；**仅 NPC 生效** |
 
-### 2.5 需要「临时状态 / buff 通道」（2 个）
+### 2.5 需要「临时状态 / buff 通道」（2 个）—— ✅ 批 61 已闭合
 
 | 技能 | 缺什么 |
 |---|---|
@@ -153,7 +175,7 @@ LPC 在命中回调里直接调 `COMBAT_D->do_attack(me, victim, 0, 0)` 追加�
 
 `yuenv-jian` 的 `is_attacking` 防递归 temp 已随批 60 落地并闭合，不再列在这里。
 
-### 2.6 需要「condition daemon / 自伤」（3 个）
+### 2.6 需要「condition daemon / 自伤」（3 个）—— ✅ 批 61 已闭合（2 项为 LPC 死代码，见 §2.10）
 
 | 技能 | 缺什么 |
 |---|---|
@@ -187,7 +209,7 @@ LPC `feature/attack.c:1344-1389` 的 `fight()` 决策尚未建模：
   （打断忙乱目标的当前动作）尚未建模；这是**核心 do_attack** 缺口，不是
   `hit_ob` 缺口，登记在此供后续引擎批次处理。
 
-### 2.9 审计新发现：`jiasha-fumogong`（Task #1694）
+### 2.9 审计新发现：`jiasha-fumogong`（Task #1694）—— ✅ 批 61 已闭合
 
 `kungfu/skill/jiasha-fumogong.c:154` 的 `hit_ob` 此前未进入本清单（批 60
 收尾脚本重扫 LPC 79 个文件与 EX 73 个 `def hit_ob/5` 后补记）：
@@ -200,14 +222,32 @@ LPC `feature/attack.c:1344-1389` 的 `fight()` 决策尚未建模：
 **不是同一张表**：前者是 `Stats.prepared_perform/2` 已建模的「某用法预备的绝招」，
 只需把 prepared 表带进 `Fighter` 快照即可实装，不受 §2.7 阻塞。
 
+### 2.10 统计口径纠正：79 → 77 个活跃 `hit_ob`
+
+批 61 用「先剥掉 `/* … */` 与 `//` 注释、再扫 `hit_ob`」的口径重跑全量对比：
+
+| 口径 | 数量 | 说明 |
+|---|---|---|
+| 文件里出现 `hit_ob` 字样 | 79 | 历次计划采用的旧口径（含注释块） |
+| 剥注释后仍有活跃 `hit_ob` | **77** | 真实需要移植的集合 |
+| EX 已实装 `def hit_ob/5` | **77** | 与活跃集合完全相等，0 缺项 |
+
+两处死代码（`jiechen-dao.c:121-127`、`qufannao-zhi.c:147-158`）整段被
+`/* … */` 包住，LPC 运行时不会编译进对象，**不需要也不应该移植**：
+`jiechen-dao` 的 `set_temp("xiuluo", 1)`、`qufannao-zhi` 的
+`hh_damage` condition 都不存在可观测行为。此前 §2.6 把它们列为阻塞项属口径错误。
+
+另：`jinshe-jian.c:109-179` 的 arity-3 九连击 `hit_ob` 也在 `/* … */` 内，
+活跃的是 183 行起的 arity-2 金蛇锥版本；批 61 只移植活跃版本。
+
 ## 3. 建议批次顺序
 
 1. ~~**批 58**：§2.3 + §2.4 → kunlun-jian、yuxiao-jian、wudu-shenzhang、shenlong-baiwei。~~ ✅
 2. ~~**批 59**：§2.2 卸兵刃 → leiming-bian、shenfeng-bian、shenmen-jian。~~ ✅
 3. ~~**批 60**：§2.1 多段 `do_attack`（递归保护 + 临时 apply）→ 7 个。~~ ✅
-4. **批 61**：§2.5 + §2.6 + §2.9 剩余 6 个（jinshe-jian 所需通道已随批 60 补齐；
-   jiasha-fumogong 只需给 Fighter 带 prepared 表）。
-5. **引擎批**：§2.7 `action_flag` / `double_attack` / `guarding`，闭合三个已实装技能的最后一道门。
+4. ~~**批 61**：§2.5 + §2.6 + §2.9 → 4 个活跃项；另纠正 §2.10 统计口径。~~ ✅
+5. **引擎批**：§2.7 `action_flag` / `double_attack` / `guarding`（三个已实装技能
+   的最后一道门）与 §2.8 `interrupt_me`。**hit_ob 覆盖本身已全部完成。**
 
 ## 4. 验证口径
 

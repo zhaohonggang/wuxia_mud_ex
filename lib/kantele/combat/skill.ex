@@ -167,6 +167,11 @@ defmodule Kantele.Combat.Skill do
     | `:plain_damage` | 追加**无创伤**气血伤害（叠加进 `round.damage`） | `victim->receive_damage("qi", n)` |
     | `:victim_neili` | 削减防守方内力（本进程即防守方，直接落地） | `victim->add("neili", -n)` / `set("neili", 0)` |
     | `:attacker_neili` | 攻击方内力自耗（跨进程，经 `combat/attacker-cost` 回传） | `me->add("neili", -n)` |
+    | `:attacker_busy` | 攻击方忙乱（独立键，无需伴随 `:extra_attacks`） | `me->start_busy(n)` |
+    | `:attacker_wound` | 攻击方自伤气血（跨进程回传） | `me->receive_wound("qi", n)` |
+    | `:attacker_heal` | 攻击方自愈气血（跨进程回传） | `me->receive_heal("qi", n)` |
+    | `:attacker_craze` | 攻击方怒气增长（跨进程回传，按人格上限钳制） | `me->improve_craze(n)` |
+    | `:attacker_msg` | 只发给攻击方自己的私有文案（跨进程回传） | `tell_object(me, msg)` |
     | `:victim_jing_wound` | 防守方**精神上限**创伤（削 max_jing，非当前 jing） | `victim->receive_wound("jing", n)` |
     | `:victim_disarm` | 卸下防守方主手武器并掉落回房间（保留 item_id 与自定义属性） | `weap->move(environment(me))` + `reset_action()` |
     | `:extra_attacks` | 追加攻击：`%{count:, attack:, damage:, busy:, neili:, victim_busy:}` 或其列表（见下） | `hit_ob` 内直接 `COMBAT_D->do_attack(me, victim, …)` |

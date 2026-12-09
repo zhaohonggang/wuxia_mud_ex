@@ -20,6 +20,47 @@ defmodule Kantele.Combat.Skills.JinsheJian do
   @impl true
   def id(), do: "jinshe-jian"
 
+  # LPC `hit_ob(me, victim)`（kungfu/skill/jinshe-jian.c:183，**活跃版本**）
+  #
+  # 源码里还有一个 arity-3 的 9 连击 `hit_ob`（109-179 行），但它整段在
+  # `/* … */` 注释块内，是死代码，不实装。活跃版读 `query_temp("handing")`
+  # （手持金蛇锥，EX 为 `Fighter.handing`），要求 throwing 且 jinshe-zhui≥100。
+  # 过门后固定自耗 50 内力；`random(10)==1` → 攻击方忙 1、对手忙
+  # `1+random(lvl2/50)`；否则 `random(6)==1` → 追加 `(lvl2-80)/2` 创伤 + 文案。
+  # 两处文案 LPC 用 `weapon->name()` / `victim->name()` 显式拼接，这里同形。
+  @coil_prefix "\n$N剑锋一转，手中"
+  @coil_suffix "犹如灵蛇般地舞动着，竟将$n周身缠绕。\n"
+  @wound_prefix "只见"
+  @wound_suffix "脸色一变，皱了一下眉头！\n"
+
+  @impl true
+  def hit_ob(attacker, victim, _damage, _factor, rng) do
+    weapon = Map.get(attacker, :weapon_name)
+    handing = Map.get(attacker, :handing)
+    lvl2 = Skill.skill_of(attacker, "jinshe-zhui")
+
+    if (Map.get(attacker, :neili) || 0) < 300 or
+         Map.get(attacker.mapped || %{}, "sword") != id() or
+         not is_binary(weapon) or Map.get(attacker, :weapon_skill_type) != "sword" or
+         not is_map(handing) or Map.get(handing, :skill_type) != "throwing" or lvl2 < 100 do
+      {0, nil}
+    else
+      if Skill.lpc_random(rng, 10) == 1 do
+        victim_busy = 1 + Skill.lpc_random(rng, div(lvl2, 50))
+
+        {0, @coil_prefix <> weapon <> @coil_suffix, [{"busy", %{"rounds" => victim_busy}}],
+         %{attacker_neili: 50, attacker_busy: 1}}
+      else
+        if Skill.lpc_random(rng, 6) == 1 do
+          {div(lvl2 - 80, 2), @wound_prefix <> (Map.get(victim, :name) || "") <> @wound_suffix,
+           [], %{attacker_neili: 50}}
+        else
+          {0, nil, [], %{attacker_neili: 50}}
+        end
+      end
+    end
+  end
+
   @impl true
   def valid_enable(usage), do: usage in ["sword", "parry"]
 
@@ -80,7 +121,8 @@ defmodule Kantele.Combat.Skills.JinsheJian do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够，没有办法练习金蛇剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

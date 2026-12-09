@@ -49,6 +49,9 @@ defmodule Kantele.Combat.Fighter do
     # `userp(me)`（shenlong-baiwei 仅 NPC 生效）需要的基础快照字段。
     :gender,
     :is_npc,
+    # LPC `query("character")`（人格）：`query_max_craze()` 按此返回
+    # 5000/4000/6000，qishang-quan 的自伤分支据此决定是否 `improve_craze`。
+    :alignment,
     :attack_skill,
     :weapon_name,
     :weapon_skill_type,
@@ -57,7 +60,18 @@ defmodule Kantele.Combat.Fighter do
     :family_name,
     # LPC `query("snake_poison")`（inherit/char/snake.c）：蛇咬命中回调
     # 读这张毒液表（level/perhit/remain/supply），普通角色为 nil。
-    :snake_poison
+    :snake_poison,
+    # LPC `query_skill_prepared(usage)`（**不是** `query_skill_prepare()` 组合键）：
+    # 某用法当前预备的绝招，EX 的 `Stats.prepared/1`。jiasha-fumogong 的
+    # `hit_ob` 据此判定（`query_skill_prepared("unarmed")`）。
+    :prepared,
+    # LPC `query_temp("handing")`：手持的投掷物（金蛇锥），按武器快照同形；
+    # 副手兵刃名对应 `query_temp("secondary_weapon")`。
+    :handing,
+    :secondary_weapon_name,
+    # LPC `query_temp(key)` 整表快照：绝招临时标记（如
+    # `daojian-guizhen/max_pfm`）须在攻击方进程写、防守方进程的 hit_ob 读。
+    :temp
   ]
 
   def new() do
@@ -88,13 +102,18 @@ defmodule Kantele.Combat.Fighter do
       action_flag: 0,
       gender: nil,
       is_npc: false,
+      alignment: nil,
       attack_skill: "unarmed",
       weapon_name: nil,
       weapon_skill_type: nil,
       marks: %{},
       freezing_buff: false,
       family_name: nil,
-      snake_poison: nil
+      snake_poison: nil,
+      prepared: %{},
+      handing: nil,
+      secondary_weapon_name: nil,
+      temp: %{}
     }
   end
 
@@ -157,6 +176,7 @@ defmodule Kantele.Combat.Fighter do
       gender: gender_of(character),
       # LPC `userp(me)`：NonPlayerMeta 即 NPC。
       is_npc: match?(%Kantele.Character.NonPlayerMeta{}, character.meta),
+      alignment: Map.get(character.meta, :character),
       attack_skill: attack_skill,
       weapon_name: weapon && Map.get(weapon, :name),
       # LPC `query_action(me, weapon)` 里少数技能按 `weapon->query("skill_type")` 分表
@@ -174,7 +194,15 @@ defmodule Kantele.Combat.Fighter do
       family_name: family_name_of(character),
       # LPC `query("snake_poison")` 是斜杠键仓库（snake_poison/level ...），
       # 由 UCL `env = [ { key = ... value = ... } ]` 落在 meta.env。
-      snake_poison: snake_poison_of(character)
+      snake_poison: snake_poison_of(character),
+      prepared: Kantele.Character.Stats.prepared(stats),
+      handing: Map.get(combat.equipped, :handing),
+      secondary_weapon_name:
+        case Map.get(combat.equipped, :secondary_weapon) do
+          nil -> nil
+          snapshot -> Map.get(snapshot, :name)
+        end,
+      temp: Map.get(character.meta, :temp) || %{}
     }
   end
 
@@ -285,6 +313,15 @@ defmodule Kantele.Combat.Round do
     plain_damage: 0,
     victim_neili: 0,
     attacker_neili: 0,
+    # LPC `me->start_busy(n)` 且不伴随追加 do_attack 的情形（jinshe-jian）
+    attacker_busy: 0,
+    # LPC `me->receive_wound("qi", n)` / `me->receive_heal("qi", n)`（qishang-quan）
+    attacker_wound: 0,
+    attacker_heal: 0,
+    # LPC `me->improve_craze(n)`（qishang-quan 的自伤分支）
+    attacker_craze: 0,
+    # LPC `tell_object(me, msg)`：只发给攻击方自己的私有文案（qishang-quan）
+    attacker_msg: nil,
     # LPC `victim->receive_wound("jing", n)`：削减防守方 max_jing（非当前 jing）
     victim_jing_wound: 0,
     # LPC `weap->move(environment(me))`：卸下防守方主手武器（含掉落回房间）
@@ -724,6 +761,16 @@ defmodule Kantele.Combat.Engine do
         disarm: extra_flag(hit_extra, :victim_disarm) or extra_flag(force_extra, :victim_disarm),
         attacker_neili:
           extra_int(hit_extra, :attacker_neili) + extra_int(force_extra, :attacker_neili),
+        attacker_busy:
+          extra_int(hit_extra, :attacker_busy) + extra_int(force_extra, :attacker_busy),
+        attacker_wound:
+          extra_int(hit_extra, :attacker_wound) + extra_int(force_extra, :attacker_wound),
+        attacker_heal:
+          extra_int(hit_extra, :attacker_heal) + extra_int(force_extra, :attacker_heal),
+        attacker_craze:
+          extra_int(hit_extra, :attacker_craze) + extra_int(force_extra, :attacker_craze),
+        attacker_msg:
+          extra_text(hit_extra, :attacker_msg) || extra_text(force_extra, :attacker_msg),
         extra_attacks:
           normalize_extra_attacks(Map.get(hit_extra, :extra_attacks)) ++
             normalize_extra_attacks(Map.get(force_extra, :extra_attacks)),
@@ -774,6 +821,16 @@ defmodule Kantele.Combat.Engine do
       _ -> 0
     end
   end
+
+  # `hit_ob` 第 4 元素 `extra` 里的私有文案（非 binary 视为缺失）
+  defp extra_text(extra, key) when is_map(extra) do
+    case Map.get(extra, key) do
+      text when is_binary(text) and text != "" -> text
+      _ -> nil
+    end
+  end
+
+  defp extra_text(_extra, _key), do: nil
 
   # `hit_ob` 第 4 元素 `extra` 里的布尔开关（如 `:victim_disarm`）
   defp extra_flag(extra, key) when is_map(extra), do: Map.get(extra, key) in [true, 1]

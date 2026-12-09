@@ -372,7 +372,12 @@ defmodule Kantele.Character.CombatEvent do
       attacker,
       round.attacker_neili,
       venom.env_updates,
-      venom.temp_updates
+      venom.temp_updates,
+      round.attacker_busy,
+      round.attacker_wound,
+      round.attacker_heal,
+      round.attacker_craze,
+      round.attacker_msg
     )
 
     # plain_damage 是「无创伤」气血伤害（LPC `receive_damage("qi", n)`），
@@ -512,12 +517,38 @@ defmodule Kantele.Character.CombatEvent do
   # 攻击方内力自耗（hit_ob `extra[:attacker_neili]`，LPC `me->add("neili", -n)`）：
   # 结算发生在防守方进程，拿不到攻击方状态，故回传一条事件让攻击方自己扣。
   # 与 `combat/enemy-died` 同为「防守方 -> 攻击方」方向的单向后通知。
-  defp notify_attacker_cost(_attacker, amount, env_updates, temp_updates)
+  defp notify_attacker_cost(attacker, amount, env_updates, temp_updates) do
+    notify_attacker_cost(attacker, amount, env_updates, temp_updates, 0, 0, 0, 0, nil)
+  end
+
+  defp notify_attacker_cost(
+         _attacker,
+         amount,
+         env_updates,
+         temp_updates,
+         busy,
+         wound,
+         heal,
+         craze,
+         msg
+       )
        when not (is_integer(amount) and amount > 0) and map_size(env_updates) == 0 and
-              map_size(temp_updates) == 0,
+              map_size(temp_updates) == 0 and not (is_integer(busy) and busy > 0) and
+              not (is_integer(wound) and wound > 0) and not (is_integer(heal) and heal > 0) and
+              not (is_integer(craze) and craze > 0) and (not is_binary(msg) or msg == ""),
        do: :ok
 
-  defp notify_attacker_cost(attacker, amount, env_updates, temp_updates) do
+  defp notify_attacker_cost(
+         attacker,
+         amount,
+         env_updates,
+         temp_updates,
+         busy,
+         wound,
+         heal,
+         craze,
+         msg
+       ) do
     if Process.alive?(attacker.pid) do
       send(
         attacker.pid,
@@ -527,7 +558,12 @@ defmodule Kantele.Character.CombatEvent do
           data: %{
             neili: max(amount, 0),
             env_updates: env_updates,
-            temp_updates: temp_updates
+            temp_updates: temp_updates,
+            busy: max(busy, 0),
+            wound: max(wound, 0),
+            heal: max(heal, 0),
+            craze: max(craze, 0),
+            msg: msg
           }
         }
       )
@@ -561,31 +597,42 @@ defmodule Kantele.Character.CombatEvent do
   def attacker_cost(conn, %{data: data}) when is_map(data) do
     amount = Map.get(data, :neili, 0)
     busy = Map.get(data, :busy, 0)
+    wound = Map.get(data, :wound, 0)
+    heal = Map.get(data, :heal, 0)
+    craze = Map.get(data, :craze, 0)
     env_updates = Map.get(data, :env_updates, %{})
     temp_updates = Map.get(data, :temp_updates, %{})
+    msg = Map.get(data, :msg)
 
     if (not is_integer(amount) or amount <= 0) and
          (not is_integer(busy) or busy <= 0) and
+         (not is_integer(wound) or wound <= 0) and
+         (not is_integer(heal) or heal <= 0) and
+         (not is_integer(craze) or craze <= 0) and
          map_size(env_updates) == 0 and
-         map_size(temp_updates) == 0 do
+         map_size(temp_updates) == 0 and
+         (not is_binary(msg) or msg == "") do
       conn
     else
-      apply_attacker_cost(conn, amount, busy, env_updates, temp_updates)
+      apply_attacker_cost(conn, amount, busy, wound, heal, craze, env_updates, temp_updates, msg)
     end
   end
 
   def attacker_cost(conn, _event), do: conn
 
-  defp apply_attacker_cost(conn, amount, busy, env_updates, temp_updates) do
+  defp apply_attacker_cost(conn, amount, busy, wound, heal, craze, env_updates, temp_updates, msg) do
     character = conn.character
 
-    character =
-      if is_integer(amount) and amount > 0 do
-        vitals = character.meta.vitals
-        put_vitals(character, %{vitals | neili: max(vitals.neili - amount, 0)})
-      else
-        character
-      end
+    amount = if is_integer(amount), do: amount, else: 0
+    wound = if is_integer(wound), do: wound, else: 0
+    heal = if is_integer(heal), do: heal, else: 0
+
+    vitals = character.meta.vitals
+    vitals = %{vitals | neili: max(vitals.neili - amount, 0)}
+    # LPC `me->receive_wound("qi", n)` / `me->receive_heal("qi", n)`
+    # （qishang-quan 的自伤/自愈分支）：在攻击方自己的进程落地。
+    vitals = apply_attacker_vitals(vitals, wound, heal)
+    character = put_vitals(character, vitals)
 
     # LPC `me->start_busy(n)`：追加攻击前把攻击方自己按住的轮数
     character =
@@ -613,13 +660,64 @@ defmodule Kantele.Character.CombatEvent do
         meta
       end
 
+    # LPC `me->improve_craze(damage)`（qishang-quan）：按人格上限
+    # （query_max_craze：光明磊落 5000 / 心狠手辣 4000 / 国士无双 6000）钳制。
+    meta =
+      if is_integer(craze) and craze > 0 and Map.has_key?(meta, :damage) and
+           max_craze(Map.get(meta, :character)) > 0 do
+        damage = Map.get(meta, :damage) || %{}
+        current = Map.get(damage, :craze) || 0
+
+        %{
+          meta
+          | damage:
+              Map.put(damage, :craze, min(current + craze, max_craze(Map.get(meta, :character))))
+        }
+      else
+        meta
+      end
+
     # 蛇咬中后在蛇自身开启 poison-supply 条件计时器，每 tick 恢复 supply 毒液、
     # 恢满后到期（对应 LPC `me->apply_condition("poison-supply", 1)`）。
     # 只有 env_updates 带 snake_poison/remain 且 meta.env 里有完整 snake_poison 数据时才落条件。
     conn = maybe_grant_poison_supply(conn, meta, env_updates)
+    conn = put_character(conn, %{character | meta: meta})
 
-    put_character(conn, %{character | meta: meta})
+    # LPC `tell_object(me, msg)`：只发给攻击方自己的私有文案
+    if is_binary(msg) and msg != "" do
+      render(conn, CommandView, "text", text: msg)
+    else
+      conn
+    end
   end
+
+  # NPC 快照常用精简 vitals（如 `%{neili: 0}`，见 Fighter.from_character 注释），
+  # 故自伤/自愈不能无条件调 `Vitals.*/3`（它要求完整 struct）。
+  defp apply_attacker_vitals(%Vitals{} = vitals, wound, heal) do
+    vitals |> Vitals.wound(:qi, wound) |> Vitals.heal(:qi, heal)
+  end
+
+  defp apply_attacker_vitals(vitals, wound, heal) when is_map(vitals) do
+    vitals =
+      if is_integer(wound) and wound > 0 and Map.has_key?(vitals, :max_qi) do
+        max_qi = max((Map.get(vitals, :max_qi) || 0) - wound, 1)
+        %{vitals | max_qi: max_qi, qi: min(Map.get(vitals, :qi) || 0, max_qi)}
+      else
+        vitals
+      end
+
+    if is_integer(heal) and heal > 0 and Map.has_key?(vitals, :qi) do
+      %{vitals | qi: Map.get(vitals, :qi) + heal}
+    else
+      vitals
+    end
+  end
+
+  # LPC `clone/user/user.c#query_max_craze()`：人格决定怒气上限，其余人格为 0
+  defp max_craze("光明磊落"), do: 5000
+  defp max_craze("心狠手辣"), do: 4000
+  defp max_craze("国士无双"), do: 6000
+  defp max_craze(_alignment), do: 0
 
   # 蛇自身的 poison-supply 条件：由 SnakeVenom.strike/6 在命中时透出
   # env_updates（snake_poison/remain）与 temp_updates（condition/poison-supply 标记）。
@@ -709,6 +807,7 @@ defmodule Kantele.Character.CombatEvent do
     gain_max_neili = Map.get(data, :gain_max_neili, 0)
     wound_qi = Map.get(data, :wound_qi, 0)
     unconcious = Map.get(data, :unconcious, false)
+    temp_updates = Map.get(data, :temp_updates, %{})
 
     character = conn.character
 
@@ -730,10 +829,19 @@ defmodule Kantele.Character.CombatEvent do
 
       combat = Combat.start_busy(character.meta.combat, busy)
 
+      # 绝招临时标记（LPC `set_temp("…", n)`）：在攻击方进程写，
+      # 由 `Fighter.temp` 带到防守方进程的 hit_ob 读（daojian-guizhen/max_pfm）。
+      meta =
+        if is_map(temp_updates) and map_size(temp_updates) > 0 do
+          %{character.meta | temp: Map.merge(Map.get(character.meta, :temp) || %{}, temp_updates)}
+        else
+          character.meta
+        end
+
       conn =
         put_character(conn, %{
           character
-          | meta: %{character.meta | vitals: vitals, combat: combat}
+          | meta: %{meta | vitals: vitals, combat: combat}
         })
 
       if unconcious do

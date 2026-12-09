@@ -118,6 +118,56 @@ defmodule Kantele.Combat.Skills.QishangQuan do
   @impl true
   def id(), do: "qishang-quan"
 
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/qishang-quan.c:133）
+  #
+  # `damage<150` → 0；否则先算 `damage = lvl*8000/max_neili`，再掷 `random(3)==1`：
+  #   · 反噬分支（max_neili<8000 且无九阳神功且佛法<400）：若人格允许怒气
+  #     （query_max_craze>0）则 `improve_craze(damage)`，再自伤 `receive_wound("qi", damage)`
+  #     并 `tell_object` 私有文案；
+  #   · 否则自愈 `receive_heal("qi", random(lvl/3))`。
+  # 自伤/自愈/怒气/私有文案分别经 `extra[:attacker_wound|attacker_heal|
+  # attacker_craze|attacker_msg]` 跨进程回传攻击方（批 61 新增通道）。
+  @backlash_msg "七伤拳的反噬愈来愈强！\n"
+
+  @impl true
+  def hit_ob(attacker, _victim, damage, _factor, rng) do
+    if damage < 150 do
+      {0, nil}
+    else
+      max_neili = Map.get(attacker, :max_neili) || 0
+      lvl = Skill.skill_of(attacker, id())
+
+      if Skill.lpc_random(rng, 3) == 1 do
+        backlash? =
+          max_neili < 8000 and Skill.skill_of(attacker, "jiuyang-shengong") == 0 and
+            Skill.skill_of(attacker, "buddhism") < 400
+
+        if backlash? do
+          wound = if max_neili > 0, do: div(lvl * 8000, max_neili), else: 0
+          craze = if max_craze(Map.get(attacker, :alignment)) > 0, do: wound, else: 0
+
+          # `tell_object` 是私有文案，只走 attacker_msg，不进房间广播
+          {0, nil, [],
+           %{
+             attacker_wound: wound,
+             attacker_craze: craze,
+             attacker_msg: @backlash_msg
+           }}
+        else
+          {0, nil, [], %{attacker_heal: Skill.lpc_random(rng, div(lvl, 3))}}
+        end
+      else
+        {0, nil}
+      end
+    end
+  end
+
+  # 与 `CombatEvent.max_craze/1` 同义（clone/user/user.c CRAZE_LIMIT_1/2/3）
+  defp max_craze("光明磊落"), do: 5000
+  defp max_craze("心狠手辣"), do: 4000
+  defp max_craze("国士无双"), do: 6000
+  defp max_craze(_alignment), do: 0
+
   @impl true
   def valid_enable(usage), do: usage in ["cuff", "parry"]
 
@@ -133,7 +183,8 @@ defmodule Kantele.Combat.Skills.QishangQuan do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练七伤拳。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -144,7 +195,7 @@ defmodule Kantele.Combat.Skills.QishangQuan do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练七伤拳必须空手。\n"}
 
       Stats.skill(stats, "force") < 120 ->
