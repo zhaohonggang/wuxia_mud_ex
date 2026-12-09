@@ -165,6 +165,9 @@ defmodule Kantele.Character.StudyCommand do
         end
       end)
 
+    # 技能升级回调产生的 tell_object 文案侧载在 stats.skill_notices，取走后拼进研读回显。
+    {stats, skill_notices} = Stats.take_notices(stats)
+
     new_meta =
       character.meta
       |> Map.put(:stats, stats)
@@ -176,7 +179,7 @@ defmodule Kantele.Character.StudyCommand do
     if times_done == 0 do
       fail(conn, "你现在太累了，结果一行也没有看下去。\n")
     else
-      text = "你研读了#{chinese_number(times_done)}行有关#{skill_title(skill_id)}的技巧，似乎有点心得。\n"
+      text = "你研读了#{chinese_number(times_done)}行有关#{skill_title(skill_id)}的技巧，似乎有点心得。\n#{Kantele.Character.SkillUpgrade.notices_text(skill_notices)}"
 
       if times_done < times do
         text = text <> "你现在已经过于疲倦，无法继续研读新知。\n"

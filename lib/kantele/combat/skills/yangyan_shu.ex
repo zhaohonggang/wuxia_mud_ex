@@ -12,6 +12,8 @@ defmodule Kantele.Combat.Skills.YangyanShu do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Stats
+
   @actions []
 
   @impl true
@@ -24,6 +26,25 @@ defmodule Kantele.Combat.Skills.YangyanShu do
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
+  end
+
+  # LPC `skill_improved`：10 的倍数且 per<30 时 per+1，播「颜值要爆表」（HIG）；
+  # 其余播「颜值有所提升」（HIM）。
+  @impl true
+  def skill_improved(stats, _context) do
+    lvl = Stats.skill(stats, "yangyan-shu")
+    {stats, notices} =
+      if rem(lvl, 10) == 0 and Stats.per(stats) < 30 do
+        {Stats.add_per(stats, 1), ["\e[1;32m你感觉自己的颜值要爆表了。\e[0m\n"]}
+      else
+        notices = if rem(lvl, 10) == 0 do
+          ["\e[1;32m你感觉自己的颜值要爆表了。\e[0m\n"]
+        else
+          ["\e[1;35m你用心学习养颜术，感觉自己的颜值有所提升。\e[0m\n"]
+        end
+        {stats, notices}
+      end
+    {stats, notices}
   end
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"

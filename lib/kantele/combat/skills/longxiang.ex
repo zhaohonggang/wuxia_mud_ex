@@ -79,4 +79,20 @@ defmodule Kantele.Combat.Skills.Longxiang do
   # LPC `me->query("gender")`
   defp gender_of(%{meta: %{env: %{gender: gender}}}), do: gender
   defp gender_of(_character), do: "男性"
+
+  # LPC `skill_improved`：每级都提示，30 的倍数为「炼成第 N 层」，其余为「第 N 层又增进一层」（HIY/HIR）。
+  @impl true
+  def skill_improved(stats, _context) do
+    lvl = Stats.skill(stats, "longxiang")
+    layer = div(lvl, 30) + 1
+    {stats, longxiang_notices(lvl, layer)}
+  end
+
+  defp longxiang_notices(lvl, layer) when rem(lvl, 30) == 0 do
+    ["\e[1;33m你修炼成了第#{Kantele.Util.ChineseNumber.to_chinese(layer)}层龙象般若功！\e[0m\n"]
+  end
+
+  defp longxiang_notices(_lvl, layer) do
+    ["\e[1;31m你的第#{Kantele.Util.ChineseNumber.to_chinese(layer)}层龙象般若功又增进了一层。\e[0m\n"]
+  end
 end

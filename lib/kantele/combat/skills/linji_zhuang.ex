@@ -90,6 +90,21 @@ defmodule Kantele.Combat.Skills.LinjiZhuang do
   def exert_list() do
     %{"powerup" => Kantele.Combat.Skills.LinjiZhuang.Powerup}
   end
+
+  # LPC `skill_improved`：30/60/90/120/150/180 级分层播「已练成 N 庄」文案（HIG）。
+  @impl true
+  def skill_improved(stats, _context) do
+    lvl = Stats.skill(stats, "linji-zhuang")
+    {stats, linji_notices(lvl)}
+  end
+
+  defp linji_notices(30), do: ["\e[1;32m你已经把天地庄练成了！\e[0m\n"]
+  defp linji_notices(60), do: ["\e[1;32m你已经把之心庄练成了！\e[0m\n"]
+  defp linji_notices(90), do: ["\e[1;32m你已经把龙鹏庄练成了！\e[0m\n"]
+  defp linji_notices(120), do: ["\e[1;32m你已经把风云庄练成了！\e[0m\n"]
+  defp linji_notices(150), do: ["\e[1;32m你已经把大小庄练成了！\e[0m\n"]
+  defp linji_notices(180), do: ["\e[1;32m你已经把幽冥庄练成了！\e[0m\n"]
+  defp linji_notices(_), do: []
 end
 
 defmodule Kantele.Combat.Skills.LinjiZhuang.Powerup do
@@ -122,4 +137,4 @@ defmodule Kantele.Combat.Skills.LinjiZhuang.Powerup do
       expire_message: "你的临济庄运行完毕，将内力收回丹田。\n",
       message: "$N微一凝神，运起临济庄，一声娇喝，四周的空气仿佛都凝固了！\n"
     }
-end
+  end

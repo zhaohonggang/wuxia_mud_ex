@@ -12,6 +12,8 @@ defmodule Kantele.Combat.Skills.ZhengqiJue do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Stats
+
   @actions []
 
   @impl true
@@ -24,6 +26,14 @@ defmodule Kantele.Combat.Skills.ZhengqiJue do
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
+  end
+
+  # LPC `skill_improved`：tell_object 侠义之气文案（HIR），shen += sklv^2。
+  @impl true
+  def skill_improved(stats, _context) do
+    lvl = Stats.skill(stats, "zhengqi-jue")
+    notices = ["\e[1;31m你心里鼓荡着一股侠义之气！\e[0m\n"]
+    {Stats.add_shen(stats, lvl * lvl), notices}
   end
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"

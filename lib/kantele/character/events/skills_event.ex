@@ -267,6 +267,9 @@ defmodule Kantele.Character.SkillsEvent do
 
     {vitals, stats, learned} = learn_levels(vitals0, stats0, skill, times, 0)
 
+    # 技能升级回调产生的 tell_object 文案侧载在 stats.skill_notices，取走后拼进授艺回显。
+    {stats, skill_notices} = Stats.take_notices(stats)
+
     if learned == 0 do
       {:halt, message} = halt_reason(vitals0, stats0, skill)
 
@@ -298,7 +301,7 @@ defmodule Kantele.Character.SkillsEvent do
       conn
       |> put_character(character)
       |> render(CommandView, "text", %{
-        text: "你的#{skill_title(skill)}进步了！#{qty_text}#{tail}#{extra}"
+        text: "你的#{skill_title(skill)}进步了！#{qty_text}#{tail}#{extra}#{Kantele.Character.SkillUpgrade.notices_text(skill_notices)}"
       })
       |> prompt(CommandView, "prompt", %{})
     end

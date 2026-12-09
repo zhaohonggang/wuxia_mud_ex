@@ -12,6 +12,8 @@ defmodule Kantele.Combat.Skills.TianmoJue do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Character.Stats
+
   @actions []
 
   @impl true
@@ -24,6 +26,14 @@ defmodule Kantele.Combat.Skills.TianmoJue do
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
+  end
+
+  # LPC `skill_improved`：tell_object 杀戮欲望文案（HIR），shen -= sklv^2。
+  @impl true
+  def skill_improved(stats, _context) do
+    lvl = Stats.skill(stats, "tianmo-jue")
+    notices = ["\e[1;31m你感觉自己内心充满了杀戮的欲望！\e[0m\n"]
+    {Stats.add_shen(stats, -(lvl * lvl)), notices}
   end
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"

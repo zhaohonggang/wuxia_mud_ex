@@ -111,6 +111,8 @@ defmodule Kantele.Character.PracticeCommand do
          :ok <- check_vitals(vitals, cost),
          :ok <- check_available_potential(stats) do
       {stats, _gained?} = Kantele.Character.SkillUpgrade.improve(stats, skill_id)
+      # 技能升级回调产生的 tell_object 文案侧载在 stats.skill_notices，取走后拼进演练回显。
+      {stats, skill_notices} = Stats.take_notices(stats)
       # b1：潜能消耗记入 learned_points 池（可用潜能 = potential - learned_points）
       stats = Stats.spend_potential(stats, LearnGate.learn_cost())
       {stats, extra} = maybe_unlock_perform(skill_id, stats)
@@ -129,7 +131,7 @@ defmodule Kantele.Character.PracticeCommand do
       character = %{character | meta: meta}
       Records.save(character)
 
-      message = "你演练了一遍#{skill_title(skill_id)}，似乎又精进了一分。#{extra}"
+      message = "你演练了一遍#{skill_title(skill_id)}，似乎又精进了一分。#{extra}#{Kantele.Character.SkillUpgrade.notices_text(skill_notices)}"
 
       conn
       |> put_character(character)

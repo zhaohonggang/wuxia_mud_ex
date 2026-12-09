@@ -73,6 +73,25 @@ defmodule Kantele.Combat.Skills.ZuoyouHubo do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)
   end
 
+  # LPC `skill_improved`：LEVEL_PER_LAYER=30，MAX_LAYER=10，分层文案（HIM）。
+  # layer=0 时播「潜心领悟」，30 的倍数播「领悟了第 N 层」，其余播「对第 N 层又加深了解」。
+  @impl true
+  def skill_improved(stats, _context) do
+    lvl = Stats.skill(stats, "zuoyou-hubo")
+    layer = min(div(lvl, 30), 10)
+    {stats, zuoyou_notices(lvl, layer)}
+  end
+
+  defp zuoyou_notices(_lvl, 0), do: ["\e[1;35m你潜心领悟左右互博，若有所悟。\e[0m\n"]
+
+  defp zuoyou_notices(lvl, layer) when rem(lvl, 30) == 0 do
+    ["\e[1;35m你领悟了第#{Kantele.Util.ChineseNumber.to_chinese(layer)}层境界的左右互博的奥妙。\e[0m\n"]
+  end
+
+  defp zuoyou_notices(_lvl, layer) do
+    ["\e[1;35m你对第#{Kantele.Util.ChineseNumber.to_chinese(layer)}层境界的左右互博又加深了一点了解。\e[0m\n"]
+  end
+
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 end

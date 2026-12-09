@@ -275,6 +275,17 @@ defmodule Kantele.Combat.Skill do
   @doc "技能升级回调（对应 skill_improved/1），可在升级时改属性/解锁，返回新 stats"
   @callback skill_improved(Stats.t()) :: Stats.t()
 
+  @doc """
+  带角色上下文的技能升级回调（对应 LPC `skill_improved(object me)`）。
+
+  LPC 的回调能读 `me` 的 vitals/marks/conditions 并 `tell_object`；引擎的
+  `skill_improved/1` 只拿 Stats，故需要这些能力的技能实现 `/2`：
+  返回 `{stats, notices}`，其中 `notices` 为 `tell_object/write` 的私有文案，
+  由 `Kantele.Character.SkillUpgrade` 侧载到 `stats.skill_notices`。
+  默认实现回落到 `/1` 且无文案；未实现 `/2` 的技能不受影响。
+  """
+  @callback skill_improved(Stats.t(), term()) :: {Stats.t(), [String.t()]}
+
   @doc "技艺菜单（对应 LPC `query_menu(object me)`），目前只有 chuancai-jiyi 定义"
   @callback query_menu(term()) :: map()
 
@@ -309,6 +320,7 @@ defmodule Kantele.Combat.Skill do
     query_dodge_msg: 2,
     query_parry_msg: 1,
     skill_improved: 1,
+    skill_improved: 2,
     query_menu: 1,
     perform_action_file: 1,
     do_effect: 2,
@@ -407,6 +419,9 @@ defmodule Kantele.Combat.Skill do
       def skill_improved(stats), do: stats
 
       @doc false
+      def skill_improved(stats, _context), do: {skill_improved(stats), []}
+
+      @doc false
       def perform_action_file(name), do: Map.get(perform_list(), name)
 
       defoverridable main_skill: 0,
@@ -430,6 +445,7 @@ defmodule Kantele.Combat.Skill do
                      query_dodge_msg: 1,
                      query_parry_msg: 1,
                      skill_improved: 1,
+                     skill_improved: 2,
                      perform_action_file: 1,
                      prepare_skill: 2
     end

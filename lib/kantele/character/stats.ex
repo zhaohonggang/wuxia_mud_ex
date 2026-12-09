@@ -65,7 +65,8 @@ defmodule Kantele.Character.Stats do
     :per,
     :kar,
     :jiali,
-    :money
+    :money,
+    :skill_notices
   ]
 
   def new() do
@@ -102,9 +103,29 @@ defmodule Kantele.Character.Stats do
       per: 20,
       kar: 0,
       jiali: 0,
-      money: 0
+      money: 0,
+      # skill_improved 的 tell_object 文案侧载；不入库、不进 JSON，由命令层取用后清空。
+      skill_notices: []
     }
   end
+
+  @doc """
+  侧载 `skill_improved` 产生的私有文案（对应 LPC `tell_object/write`）。
+
+  `skill_notices` 不入库、不进 JSON；命令/事件层在渲染前用 `take_notices/1` 取走并清空。
+  """
+  def take_notices(%__MODULE__{} = stats) do
+    {%{stats | skill_notices: []}, List.wrap(stats.skill_notices)}
+  end
+
+  def take_notices(stats) when is_map(stats), do: {stats, []}
+
+  @doc "追加一批升级文案（顺序与 LPC 调用顺序一致）。"
+  def append_notices(%__MODULE__{} = stats, notices) when is_list(notices) do
+    %{stats | skill_notices: List.wrap(stats.skill_notices) ++ notices}
+  end
+
+  def append_notices(stats, _notices), do: stats
 
   @doc """
   查询技能等级，未习得为 0
@@ -137,6 +158,14 @@ defmodule Kantele.Character.Stats do
   def con(%__MODULE__{} = stats), do: stats.con
   def con(%{con: con}) when is_integer(con), do: con
   def con(_stats), do: 0
+
+  def per(%__MODULE__{} = stats), do: stats.per
+  def per(%{per: per}) when is_integer(per), do: per
+  def per(_stats), do: 0
+
+  def kar(%__MODULE__{} = stats), do: stats.kar
+  def kar(%{kar: kar}) when is_integer(kar), do: kar
+  def kar(_stats), do: 0
 
   @doc """
   查询某用法的有效等级（对应 LPC `feature/skill.c query_skill(skill)` 不带 raw）
@@ -226,6 +255,14 @@ defmodule Kantele.Character.Stats do
 
   def add_potential(%__MODULE__{} = stats, delta) when delta < 0,
     do: %{stats | learned_points: (stats.learned_points || 0) + abs(delta)}
+
+  @doc "正邪值增减（对应 LPC `me->add(\"shen\", n)`）。"
+  def add_shen(%__MODULE__{} = stats, delta) when is_integer(delta),
+    do: %{stats | shen: (stats.shen || 0) + delta}
+
+  @doc "悟性增减（对应 LPC `me->add(\"per\", n)`）。"
+  def add_per(%__MODULE__{} = stats, delta) when is_integer(delta),
+    do: %{stats | per: (stats.per || 0) + delta}
 
   @doc """
   提升潜能（对应 LPC improve_potential/2）：发放可用潜能
