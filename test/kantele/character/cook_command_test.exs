@@ -66,6 +66,15 @@ defmodule Kantele.Character.CookCommandTest do
     %{id: "cailiao-1", item_id: "cai_liao", amount: amount}
   end
 
+  defp visual_width(line) do
+    line
+    |> String.graphemes()
+    |> Enum.reduce(0, fn g, acc ->
+      cp = g |> String.to_charlist() |> List.first()
+      acc + if(cp > 127, do: 2, else: 1)
+    end)
+  end
+
   describe "cook 命令" do
     test "未激发菜艺提示" do
       p = player()
@@ -93,10 +102,14 @@ defmodule Kantele.Character.CookCommandTest do
       p = player(attributes: %{"cooking" => "chuancai-jiyi"})
       text = CookCommand.run(build_conn(p), %{}) |> output_text()
 
-      assert text =~ "川菜技艺"
-      assert text =~ "香酥花生"
-      assert text =~ "麻婆豆腐"
-      assert text =~ "粉蒸肉"
+      compact = String.replace(text, "\n", "")
+
+      assert compact =~ "川菜技艺"
+      assert compact =~ "香酥花生"
+      assert compact =~ "麻婆豆腐"
+      assert compact =~ "粉蒸肉"
+      assert String.trim_trailing(text) =~ "\n"
+      assert Enum.all?(String.split(String.trim_trailing(text), "\n"), &(visual_width(&1) <= 64))
     end
 
     test "未定义 query_menu 的技艺给出不会做菜提示" do
@@ -171,7 +184,7 @@ defmodule Kantele.Character.CookCommandTest do
         CookCommand.run(build_conn(p), %{"dish_name" => "不存在"})
         |> output_text()
 
-      assert text =~ "还不知道怎么做『不存在』这味菜"
+      assert text =~ "还不知道怎么做『\e[1;32m不存在\e[0m』这味菜"
     end
   end
 

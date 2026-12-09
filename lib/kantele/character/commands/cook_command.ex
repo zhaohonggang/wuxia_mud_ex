@@ -12,6 +12,16 @@ defmodule Kantele.Character.CookCommand do
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skills
 
+  # LPC mud/mudcore/include/ansi.h: HIG = SGR("1;32"), NOR = SGR("0")
+  @hig "\e[1;32m"
+  @nor "\e[0m"
+
+  # LPC sort_string() 不折行的尾随标点（含中英文半角符号）。
+  @no_break_graphemes [
+    "’", "”", "、", "。", "！", "）", "，", "：", "；", "？",
+    " ", "!", "\"", "'", ")", ",", ".", ":", ";", "?"
+  ]
+
   def run(conn, %{"dish_name" => dish_name}) do
     character = conn.character
 
@@ -45,7 +55,7 @@ defmodule Kantele.Character.CookCommand do
         msg = "你现在使用#{to_chinese(cooking_skill)}会做#{dish_list}这些菜肴。"
 
         conn
-        |> render(CommandView, "text", %{text: msg <> "\n"})
+        |> render(CommandView, "text", %{text: sort_string(msg, 64)})
         |> prompt(CommandView, "prompt", %{})
       end
     end
@@ -114,7 +124,9 @@ defmodule Kantele.Character.CookCommand do
 
   defp unknown_dish(conn, dish_arg) do
     conn
-    |> render(CommandView, "text", %{text: "你现在还不知道怎么做『#{dish_arg}』这味菜。\n"})
+    |> render(CommandView, "text", %{
+      text: "你现在还不知道怎么做『#{@hig}#{dish_arg}#{@nor}』这味菜。\n"
+    })
     |> prompt(CommandView, "prompt", %{})
   end
 
@@ -200,6 +212,39 @@ defmodule Kantele.Character.CookCommand do
       },
       verbs: ["eat"]
     }
+  end
+
+  # LPC simul_efun sort_string/2（宽度 64，中文按 2 列计）。
+  # 只在行宽已达上限且当前字符不是「不可行首」标点时折行。
+  defp sort_string(text, width) do
+    {lines, _len, current} =
+      String.graphemes(text)
+      |> Enum.reduce({[], 0, []}, fn grapheme, {lines, len, acc} ->
+        {lines, len, acc} =
+          if len >= width and grapheme != "\n" and grapheme not in @no_break_graphemes do
+            {[Enum.reverse(acc) |> Enum.join() | lines], 0, []}
+          else
+            {lines, len, acc}
+          end
+
+        if grapheme == "\n" do
+          {[Enum.reverse(acc) |> Enum.join() | lines], 0, []}
+        else
+          {lines, len + display_width(grapheme), [grapheme | acc]}
+        end
+      end)
+
+    tail = Enum.reverse(current) |> Enum.join()
+    lines = if tail == "", do: lines, else: [tail | lines]
+
+    Enum.join(Enum.reverse(lines), "\n") <> "\n"
+  end
+
+  defp display_width(grapheme) do
+    case String.to_charlist(grapheme) do
+      [cp] when cp > 127 -> 2
+      _ -> 1
+    end
   end
 
   defp to_chinese(skill) do

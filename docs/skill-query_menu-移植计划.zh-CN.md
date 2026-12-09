@@ -58,12 +58,26 @@
 
 ## 4. 验证结果
 
-- `mix compile`：通过（本批新增代码无 warning）。
+- `mix compile`：通过（本批新增代码无新增 warning）。
+- `mix test test/kantele/character/cook_command_test.exs`：`10 tests, 0 failures`。
 - `mix test test/kantele/character/cook_command_test.exs test/kantele/character/commands test/kantele/combat`：
   `2990 tests, 0 failures`。
 - `python tools/audit_doc_impl.py`：审计基线与既有基线一致（全 0，`dead_perform_grants: 2` 为预期）。
 
-## 5. 已知非阻塞偏差
+## 5. 输出格式补完（Task #1702，批 69）
 
-- LPC 菜单展示调用 `sort_string(msg, 64)` 做中文宽度换行；EX 当前只输出单行文本，内容一致但折行未复刻。
-- LPC 未知菜名文案带 `HIG`/`NOR` 色码；EX 输出纯文本。两处均不影响玩法与数据，登记为后续输出格式精修项。
+- `CookCommand` 内实现 `sort_string/2`：按 LPC `simul_efun/util.c:98` 的规则以 64 列折行，
+  中文/全角按 2 列、ASCII 按 1 列，`’ ” 、 。 ！ ）， ， ： ； ？` 等标点不作行首；
+  末尾补换行，与 LPC `write(sort_string(msg, 64))` 一致。
+- 未知菜名文案按 `mudcore/include/ansi.h` 恢复 `HIG = \e[1;32m`、`NOR = \e[0m`，
+  仅包裹玩家输入的菜名，不改文案其余部分。
+- 顺手修正 `ChuancaiJiyi` 中重复的 `@impl true`，并把 `query_menu/1` 标记为回调实现。
+- 测试扩展为：压缩换行后校验 12 道菜名、断言存在折行、逐行可视宽度 <= 64，
+  以及未知菜名 ANSI 色码断言。
+
+## 6. 验证结果（批 69）
+
+- `mix compile`：通过。
+- `mix test test/kantele/character/cook_command_test.exs`：`10 tests, 0 failures`。
+- `mix test test/kantele/character/cook_command_test.exs test/kantele/character/commands test/kantele/combat`：
+  `2990 tests, 0 failures`；`audit_doc_impl.py` 基线全 0（`dead_perform_grants: 2` 预期）。

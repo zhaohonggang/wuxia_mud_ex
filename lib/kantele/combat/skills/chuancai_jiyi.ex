@@ -33,6 +33,7 @@ defmodule Kantele.Combat.Skills.ChuancaiJiyi do
     "粉蒸肉" => ["fenzheng rou"]
   }
 
+  @impl true
   @doc "LPC query_menu/1：正式菜名 -> 别名表"
   def query_menu(_character), do: @menu
 
@@ -42,7 +43,6 @@ defmodule Kantele.Combat.Skills.ChuancaiJiyi do
   @impl true
   def practice_cost(), do: %{qi: 40, neili: 0}
 
-  @impl true
   @impl true
   def practice_check(character) do
     cond do
