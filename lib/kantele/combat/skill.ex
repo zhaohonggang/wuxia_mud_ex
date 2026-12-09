@@ -167,6 +167,7 @@ defmodule Kantele.Combat.Skill do
     | `:plain_damage` | 追加**无创伤**气血伤害（叠加进 `round.damage`） | `victim->receive_damage("qi", n)` |
     | `:victim_neili` | 削减防守方内力（本进程即防守方，直接落地） | `victim->add("neili", -n)` / `set("neili", 0)` |
     | `:attacker_neili` | 攻击方内力自耗（跨进程，经 `combat/attacker-cost` 回传） | `me->add("neili", -n)` |
+    | `:victim_jing_wound` | 防守方**精神上限**创伤（削 max_jing，非当前 jing） | `victim->receive_wound("jing", n)` |
 
   绝大多数技能不实现（回落 `{0, nil}`）。
   """

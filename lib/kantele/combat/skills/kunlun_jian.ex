@@ -133,6 +133,40 @@ defmodule Kantele.Combat.Skills.KunlunJian do
     end
   end
 
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/kunlun-jian.c）：
+  #   damage<120 || lvl<160 || random(2) || neili<500 || mapped sword != 昆仑剑 → 0
+  #   lvl/2 + random(lvl) > 对手 parry 时：
+  #     弹琴技法<200 → 自耗 80、追加 damage/2 气血创伤；
+  #     琴艺大成 → 自耗 60、追加 damage/2 + random(弹琴/2) 的**精神**创伤。
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    lvl = Skill.skill_of(attacker, id())
+    mapped = Map.get(attacker, :mapped) || %{}
+
+    if damage < 120 or lvl < 160 or Skill.lpc_random(rng, 2) == 1 or
+         Map.get(attacker, :neili, 0) < 500 or Map.get(mapped, "sword") != id() do
+      {0, nil}
+    else
+      if div(lvl, 2) + Skill.lpc_random(rng, lvl) > Skill.skill_of(victim, "parry") do
+        weapon = Map.get(attacker, :weapon_name) || ""
+        tanqin = Skill.skill_of(attacker, "tanqin-jifa")
+
+        if tanqin < 200 do
+          {div(damage, 2),
+           "$N手中#{weapon}犹如神助，从天而下，威不可挡地劈向$n，气势恢弘之极。\n", [],
+           %{attacker_neili: 80}}
+        else
+          jing_wound = div(damage, 2) + Skill.lpc_random(rng, div(tanqin, 2))
+
+          {0, "$N手中#{weapon}犹如神助，伴随渺渺琴音，不可挡地劈向$n，气势恢弘之极。\n", [],
+           %{attacker_neili: 60, victim_jing_wound: jing_wound}}
+        end
+      else
+        {0, nil}
+      end
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

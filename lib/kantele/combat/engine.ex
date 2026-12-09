@@ -24,6 +24,10 @@ defmodule Kantele.Combat.Fighter do
     :max_neili,
     :shen,
     :no_kill,
+    # LPC `me->query("gender")`（wudu-shenzhang 的「非女性」门）与
+    # `userp(me)`（shenlong-baiwei 仅 NPC 生效）需要的基础快照字段。
+    :gender,
+    :is_npc,
     :attack_skill,
     :weapon_name,
     :weapon_skill_type,
@@ -55,6 +59,8 @@ defmodule Kantele.Combat.Fighter do
       max_neili: 0,
       shen: 0,
       no_kill: false,
+      gender: nil,
+      is_npc: false,
       attack_skill: "unarmed",
       weapon_name: nil,
       weapon_skill_type: nil,
@@ -109,6 +115,11 @@ defmodule Kantele.Combat.Fighter do
       # （qingyun-bian 的 `damage = shen / 1500`）。
       shen: Map.get(stats, :shen) || 0,
       no_kill: no_kill?(character),
+      # LPC `query("gender")`：DB gender 由 Records.apply_to_character 写进 meta.env；
+      # 旧存档也可能落在 meta.gender。未设时保持 nil（等价 LPC 返回 0，`!= "女性"` 为真）。
+      gender: gender_of(character),
+      # LPC `userp(me)`：NonPlayerMeta 即 NPC。
+      is_npc: match?(%Kantele.Character.NonPlayerMeta{}, character.meta),
       attack_skill: attack_skill,
       weapon_name: weapon && Map.get(weapon, :name),
       # LPC `query_action(me, weapon)` 里少数技能按 `weapon->query("skill_type")` 分表
@@ -147,6 +158,20 @@ defmodule Kantele.Combat.Fighter do
     do: Map.get(family, :name) || Map.get(family, "name")
 
   defp family_name_of(_character), do: nil
+
+  # LPC `me->query("gender")`：Records.apply_to_character 写 meta.env["gender"]，
+  # 旧存档可能只有 meta.gender；都没有时返回 nil（LPC 未设定时 query() 为 0）。
+  defp gender_of(%{meta: meta}) when is_map(meta) do
+    env = Map.get(meta, :env) || %{}
+
+    cond do
+      is_map(env) and is_binary(Map.get(env, "gender")) -> Map.get(env, "gender")
+      is_map(env) and is_binary(Map.get(env, :gender)) -> Map.get(env, :gender)
+      true -> Map.get(meta, :gender)
+    end
+  end
+
+  defp gender_of(_character), do: nil
 
   # 有效等级展开：每个映射用法叠加特技等级（sword+liuxin-jian、parry+liuxin-jian、
   # force+liuxi-neigong……）。无映射的 NPC 快照原样保留。
@@ -195,7 +220,9 @@ defmodule Kantele.Combat.Round do
     # 无创伤气血伤害 / 防守方内力削减 / 攻击方内力自耗
     plain_damage: 0,
     victim_neili: 0,
-    attacker_neili: 0
+    attacker_neili: 0,
+    # LPC `victim->receive_wound("jing", n)`：削减防守方 max_jing（非当前 jing）
+    victim_jing_wound: 0
   ]
 end
 
@@ -621,6 +648,8 @@ defmodule Kantele.Combat.Engine do
         conditions: List.wrap(affects) ++ List.wrap(force_affects),
         plain_damage: extra_int(hit_extra, :plain_damage) + extra_int(force_extra, :plain_damage),
         victim_neili: extra_int(hit_extra, :victim_neili) + extra_int(force_extra, :victim_neili),
+        victim_jing_wound:
+          extra_int(hit_extra, :victim_jing_wound) + extra_int(force_extra, :victim_jing_wound),
         attacker_neili:
           extra_int(hit_extra, :attacker_neili) + extra_int(force_extra, :attacker_neili),
         segments: segments

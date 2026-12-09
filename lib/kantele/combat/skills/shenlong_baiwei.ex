@@ -18,6 +18,7 @@ defmodule Kantele.Combat.Skills.ShenlongBaiwei do
 
 
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skill
 
   @actions [
     %{
@@ -88,6 +89,25 @@ defmodule Kantele.Combat.Skills.ShenlongBaiwei do
 
       true ->
         :ok
+    end
+  end
+
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/shenlong-baiwei.c）：
+  #   `userp(me)`（玩家）或 damage<150 → 0 —— 该效果**只对 NPC 生效**；
+  #   否则追加 (damage-80)/2 气血创伤并返回二分文案。
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    if Map.get(attacker, :is_npc, false) and damage >= 150 do
+      {div(damage - 80, 2), shenlong_msg(rng)}
+    else
+      {0, nil}
+    end
+  end
+
+  defp shenlong_msg(rng) do
+    case Skill.lpc_random(rng, 2) do
+      0 -> "只听$n前胸「咔嚓」一声脆响，竟像是肋骨断折的声音。\n"
+      _ -> "$n一声惨叫，胸前「咔嚓咔嚓」几声脆响，口中鲜血狂喷。\n"
     end
   end
 

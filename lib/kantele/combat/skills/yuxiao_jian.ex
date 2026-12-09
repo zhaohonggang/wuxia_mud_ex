@@ -208,6 +208,31 @@ defmodule Kantele.Combat.Skills.YuxiaoJian do
     end
   end
 
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/yuxiao-jian.c）：
+  #   damage<120 || lvl<160 || random(2) || neili<500 || mapped sword != 玉箫剑 → 0
+  #   damage/6 > 对手 con 时：自耗 60、追加 damage*2/3 + random(吹箫/2) 的**精神**创伤。
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    lvl = Skill.skill_of(attacker, id())
+    mapped = Map.get(attacker, :mapped) || %{}
+
+    if damage < 120 or lvl < 160 or Skill.lpc_random(rng, 2) == 1 or
+         Map.get(attacker, :neili, 0) < 500 or Map.get(mapped, "sword") != id() do
+      {0, nil}
+    else
+      if div(damage, 6) > Map.get(victim, :con, 0) do
+        weapon = Map.get(attacker, :weapon_name) || ""
+        chuixiao = Skill.skill_of(attacker, "chuixiao-jifa")
+        jing_wound = div(damage * 2, 3) + Skill.lpc_random(rng, div(chuixiao, 2))
+
+        {0, "$N手中#{weapon}发出阵阵箫音，让$n感到难受至极。\n", [],
+         %{attacker_neili: 60, victim_jing_wound: jing_wound}}
+      else
+        {0, nil}
+      end
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

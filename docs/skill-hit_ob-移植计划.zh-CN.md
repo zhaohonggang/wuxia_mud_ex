@@ -2,7 +2,7 @@
 
 > 状态入口：本文件 + `.workbuddy-ai/memory/MEMORY.md`。
 > 判据：LPC `kungfu/skill/*.c` 中含 `hit_ob` 的技能共 **79** 个；EX 已实装
-> **59** 个（含批 57 的 4 个），剩余 **20** 个因缺少引擎通道或快照字段而阻塞。
+> **63** 个（含批 57 的 4 个与批 58 的 4 个），剩余 **16** 个因缺少引擎通道或快照字段而阻塞。
 > 禁止静默简化：每个剩余项都在 §2 写明 LPC 行号、阻塞原因与解锁所需改造。
 
 ## 1. 已完成
@@ -13,6 +13,7 @@
 | 后续 | gun / xiaoyao-jian / xuantie-jian / yipai-liangsan / pingshui 等 | 同上 |
 | 中毒系 | 14 个 `hit_ob` + condition daemon | 见 `skills_poison_hit_ob_test.exs` |
 | **57** | **huoyan-dao / huashan-jian / sun-finger / sanwu-shou** | 见 `skills_hit_ob_batch57_test.exs` |
+| **58** | **kunlun-jian / yuxiao-jian / wudu-shenzhang / shenlong-baiwei** | 见 `skills_hit_ob_batch58_test.exs`；同时补 `Fighter.gender` / `Fighter.is_npc` / `Round.victim_jing_wound` |
 
 批 57 明细：
 
@@ -28,7 +29,23 @@
 - `sanwu-shou`：neili<200 或技能<120 门；对手 `shen>0` 且 `random(2)` 命中时
   自耗 30、追加整份 `damage`；落空时 LPC `return 1` → `plain_damage: 1`。
 
-## 2. 剩余 20 个与阻塞原因
+批 58 明细：
+
+- 引擎改造：`Fighter` 加 `:gender` / `:is_npc`；`Round` 加 `victim_jing_wound`；
+  `hit_ob` extra 新增 `:victim_jing_wound`（`receive_wound("jing", n)`）；
+  `CombatEvent.apply_hit/4` 落 `Vitals.wound(:jing, n)`，且「只有 jing 创伤、
+  无气血伤害」时仍进入结算分支。
+- `kunlun-jian`：五道门（damage 120 / lvl 160 / `random(2)` / neili 500 /
+  mapped sword）→ `lvl/2 + random(lvl) > 对手 parry`；弹琴<200 走 `damage/2`
+  气血创伤，否则走 `damage/2 + random(弹琴/2)` 精神创伤（自耗 80 / 60）。
+- `yuxiao-jian`：同五道门 + `damage/6 > 对手 con` → `damage*2/3 +
+  random(吹箫/2)` 精神创伤，自耗 60。
+- `wudu-shenzhang`：neili 200 / 技能 120 门；对手非女性且 `random(2)` 命中 →
+  整份 damage + 自耗 30；否则 `return 1` → `plain_damage: 1`。
+- `shenlong-baiwei`：**仅 NPC**（`userp(me)` 取反）+ damage>=150 →
+  `(damage-80)/2` 气血创伤，文案二分。
+
+## 2. 剩余 16 个与阻塞原因
 
 ### 2.1 需要「hit_ob 内再次 do_attack」（7 个）
 
@@ -58,17 +75,21 @@ LPC `weap->move(environment(me))` + `victim->reset_action()`：EX 需要在战�
 | `shenfeng-bian` | 鞭法门 + `random(5)>2`；parry 对抗决定卸兵刃或对手 `receive_damage`；无兵刃分支另算 |
 | `shenmen-jian` | `max_neili/2 < 对手 max_neili` 等七门；命中后 `start_busy(2)` + `(damage-100)/4` + 卸兵刃 |
 
-### 2.3 需要「jing 创伤通道」（2 个）
+### 2.3 需要「jing 创伤通道」（2 个）—— ✅ 批 58 已闭合
 
-现有 `Round.wounded` 只结算 `Vitals.wound(:qi, n)`。需新增 `victim_jing` 字段，
-由 `CombatEvent` 落到 `Vitals.wound(:jing, n)`。
+已新增 `Round.victim_jing_wound` + `hit_ob` extra `:victim_jing_wound`，
+由 `CombatEvent.apply_hit/4` 落到 `Vitals.wound(:jing, n)`（削 `max_jing`，
+与蛇毒的「当前 jing 削减」通道 `apply_victim_jing/2` 区分）。
 
 | 技能 | LPC 行为 |
 |---|---|
 | `kunlun-jian` | `tanqin-jifa<200` → 扣 qi；否则 `damage/2 + random(tanqin/2)` 扣 **jing** |
 | `yuxiao-jian` | `damage*2/3 + random(chuixiao-jifa/2)` 扣 **jing** |
 
-### 2.4 需要「快照字段」（2 个）
+### 2.4 需要「快照字段」（2 个）—— ✅ 批 58 已闭合
+
+`Fighter` 新增 `:gender`（`meta.env["gender"]` / `meta.gender`）与
+`:is_npc`（`match?(%NonPlayerMeta{}, meta)`）。
 
 | 技能 | 缺什么 |
 |---|---|
@@ -93,8 +114,8 @@ LPC `weap->move(environment(me))` + `victim->reset_action()`：EX 需要在战�
 
 ## 3. 建议批次顺序
 
-1. **批 58**：§2.3 + §2.4（`victim_jing` + `:gender` + `:is_npc`）→ kunlun-jian、
-   yuxiao-jian、wudu-shenzhang、shenlong-baiwei。
+1. ~~**批 58**：§2.3 + §2.4（`victim_jing` + `:gender` + `:is_npc`）→ kunlun-jian、
+   yuxiao-jian、wudu-shenzhang、shenlong-baiwei。~~ ✅ 已完成
 2. **批 59**：§2.2 卸兵刃（`Combat.unequip` + 房间回投 + `reset_action`）→
    leiming-bian、shenfeng-bian、shenmen-jian。
 3. **批 60**：§2.1 多段 `do_attack`（递归保护 + 临时 apply）→ 7 个。

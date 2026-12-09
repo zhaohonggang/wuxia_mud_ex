@@ -354,11 +354,12 @@ defmodule Kantele.Character.CombatEvent do
     # 叠加进本次 damage 一并结算（仍走 apply_hit 的死亡/点到即止判定）。
     damage = round.damage + round.plain_damage + venom.plain_damage
 
-    case {round.outcome, damage > 0 or round.wounded > 0} do
+    case {round.outcome, damage > 0 or round.wounded > 0 or round.victim_jing_wound > 0} do
       {:hit, true} ->
         apply_hit(conn, character, attacker, %{
           damage: damage,
-          wounded: round.wounded
+          wounded: round.wounded,
+          jing_wound: round.victim_jing_wound
         })
 
       _ ->
@@ -598,11 +599,13 @@ defmodule Kantele.Character.CombatEvent do
   defp apply_hit(conn, character, attacker, data) do
     damage = Map.get(data, :damage, 0)
     wounded = Map.get(data, :wounded, 0)
+    jing_wound = Map.get(data, :jing_wound, 0)
 
     vitals =
       character.meta.vitals
       |> Vitals.damage(:qi, damage)
       |> Vitals.wound(:qi, wounded)
+      |> Vitals.wound(:jing, jing_wound)
 
     character = put_vitals(character, vitals)
 
