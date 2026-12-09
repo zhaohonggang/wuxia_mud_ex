@@ -275,6 +275,9 @@ defmodule Kantele.Combat.Skill do
   @doc "技能升级回调（对应 skill_improved/1），可在升级时改属性/解锁，返回新 stats"
   @callback skill_improved(Stats.t()) :: Stats.t()
 
+  @doc "技艺菜单（对应 LPC `query_menu(object me)`），目前只有 chuancai-jiyi 定义"
+  @callback query_menu(term()) :: map()
+
   @doc "绝招文件路由（对应 perform_action_file/2）：招式名 -> 实现 module"
   @callback perform_action_file(String.t()) :: module() | nil
 
@@ -306,6 +309,7 @@ defmodule Kantele.Combat.Skill do
     query_dodge_msg: 2,
     query_parry_msg: 1,
     skill_improved: 1,
+    query_menu: 1,
     perform_action_file: 1,
     do_effect: 2,
     main_skill: 0,
