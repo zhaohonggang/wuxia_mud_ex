@@ -257,6 +257,10 @@ defmodule Kantele.Combat.Skills.SixFinger do
   @impl true
   def id(), do: "six-finger"
 
+  # LPC six-finger.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   @impl true
   def valid_enable(usage), do: usage in ["finger", "parry"]
 

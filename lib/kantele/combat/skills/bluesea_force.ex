@@ -153,6 +153,10 @@ defmodule Kantele.Combat.Skills.BlueseaForce do
   @impl true
   def id(), do: "bluesea-force"
 
+  # LPC bluesea-force.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   @impl true
   def valid_enable(usage), do: usage in ["finger", "strike", "staff", "dodge", "parry", "force"]
 

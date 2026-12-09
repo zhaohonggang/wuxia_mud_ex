@@ -257,6 +257,10 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
   @impl true
   def id(), do: "liumai-shenjian"
 
+  # LPC liumai-shenjian.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   @impl true
   def valid_enable(usage), do: usage in ["finger", "parry"]
 

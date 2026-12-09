@@ -151,6 +151,10 @@ defmodule Kantele.Combat.Skills.JiuyangShengong do
   @impl true
   def id(), do: "jiuyang-shengong"
 
+  # LPC jiuyang-shengong.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   # LPC hit_ob（combatd.c:707 force 路径）：damage_bonus>=150、自身>=150、
   # neili>=300、force 与 unarmed 都映射到本技能时，若 damage_bonus/5 > 对手 con，
   # 则给对手追加 (damage_bonus-80)/2 的 qi 创伤并出文案（随机两句之一）。

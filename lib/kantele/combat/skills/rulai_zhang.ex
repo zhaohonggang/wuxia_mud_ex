@@ -122,6 +122,10 @@ defmodule Kantele.Combat.Skills.RulaiZhang do
   @impl true
   def id(), do: "rulai-zhang"
 
+  # LPC rulai-zhang.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   @impl true
   def valid_enable(usage), do: usage in ["parry", "strike"]
 

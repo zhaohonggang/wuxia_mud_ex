@@ -132,6 +132,10 @@ defmodule Kantele.Combat.Skills.HuntianBaojian do
   @impl true
   def id(), do: "huntian-baojian"
 
+  # LPC huntian-baojian.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   @impl true
   def valid_enable(usage), do: usage in ["force", "parry", "unarmed"]
 

@@ -30,6 +30,7 @@ defmodule Kantele.Character.CombatEvent do
   import Kalevala.Character.Conn
 
   alias Kalevala.Event
+  alias Kantele.Combat.AttackPlan
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
   alias Kantele.Combat.Fighter
@@ -266,7 +267,7 @@ defmodule Kantele.Character.CombatEvent do
 
   # ---- 受击结算（防守方以自身完整状态执行）----
 
-  def incoming(conn, %{data: %{attacker: attacker, fighter: attacker_fighter} = data}) do
+  def incoming(conn, %{data: %{attacker: attacker, fighter: attacker_fighter}}) do
     character = conn.character
 
     cond do
@@ -283,11 +284,26 @@ defmodule Kantele.Character.CombatEvent do
         conn
 
       true ->
-        resolve_incoming(conn, character, attacker, attacker_fighter, data)
+        # LPC `fight()` 在攻击方进程读 `victim->is_busy()/query_str()`；本引擎
+        # 的防守方状态在本进程，故把三项实时值喂给纯决策模块。RNG 顺序与
+        # `combatd.c:1357/1377/1395` 一致（dex → 力量对抗 → 守卫文案）。
+        plan =
+          AttackPlan.decide(
+            attacker_fighter,
+            %{
+              str: Map.get(character.meta.stats, :str),
+              busy: Map.get(character.meta.combat, :busy),
+              dead: dead?(character)
+            },
+            &:rand.uniform/1
+          )
+
+        {conn, character} = register_incoming(conn, character, attacker)
+        apply_fight_plan(conn, character, attacker, attacker_fighter, plan)
     end
   end
 
-  defp resolve_incoming(conn, character, attacker, attacker_fighter, _data) do
+  defp register_incoming(conn, character, attacker) do
     # 记仇（A9/P11）：把打过我的人记入 attacked_by，aggressive 重开战时优先寻仇
     combat = Kantele.Character.Combat.record_attacked_by(character.meta.combat, attacker.id)
 
@@ -307,9 +323,47 @@ defmodule Kantele.Character.CombatEvent do
       schedule_self("combat/tick", %{}, @tick_interval)
     end
 
-    {conn, _character} = settle_round(conn, character, attacker, attacker_fighter, 0)
-    conn
+    {conn, character}
   end
+
+  # LPC `fight()` 的三分支落地：强攻/常规攻击（可追加第二击）或守卫回合并广播。
+  # `guarding` / `action_flag` 属于攻击方 temp，跨进程经 `combat/attacker-cost`
+  # 回写；消息顺序由同一种子进程保证，第二击前 1、结算后 0。
+  defp apply_fight_plan(conn, character, attacker, attacker_fighter, plan) do
+    cond do
+      plan.attack ->
+        notify_attacker_state(attacker, %{"guarding" => 0})
+
+        first = AttackPlan.fighter_for(attacker_fighter, plan.types, 0)
+        {conn, character} = settle_round(conn, character, attacker, first, 0)
+
+        {conn, _character} =
+          if plan.double_attack and still_fighting?(character, attacker) do
+            notify_attacker_state(attacker, %{"action_flag" => 1})
+            second = AttackPlan.fighter_for(attacker_fighter, plan.types, 1)
+            {conn, character} = settle_round(conn, character, attacker, second, 0)
+            notify_attacker_state(attacker, %{"action_flag" => 0})
+            {conn, character}
+          else
+            {conn, character}
+          end
+
+        conn
+
+      plan.guard_msg != nil ->
+        conn = Broadcast.publish(conn, plan.guard_msg, n1: attacker.name, n2: character.name)
+        notify_attacker_state(attacker, %{"guarding" => 1})
+        conn
+
+      # 已守卫且力量对抗失败：LPC 直接 return，既不攻击也不重复广播。
+      true ->
+        conn
+    end
+  end
+
+  defp notify_attacker_state(attacker, temp_updates),
+    do: notify_attacker_cost(attacker, 0, %{}, temp_updates)
+
 
   # 一轮攻击的完整结算（含该轮 `hit_ob` 要求的追加攻击）。
   #
@@ -869,6 +923,20 @@ defmodule Kantele.Character.CombatEvent do
       |> Vitals.wound(:jing, jing_wound)
 
     character = put_vitals(character, vitals)
+
+    # LPC `combatd.c:1004`：`if (damage > 0 && victim->is_busy())`
+    #     victim->interrupt_me(me, 8 + random(4));
+    # `mudcore/inherit/action.c:60` 在 `who != this_object()` 时提前返回，
+    # 但返回前已把 `busy` 清零——即被打断者的忙乱直接取消。第二个调用点
+    # （combatd.c:1156 传 who=target）在默认整数 interrupt=0 下是 no-op，
+    # 故净效果就是这里的清 busy。
+    character =
+      if damage > 0 and Combat.busy?(character.meta.combat) do
+        put_combat(character, Combat.interrupt(character.meta.combat))
+      else
+        character
+      end
+
     character = if Map.get(data, :disarm, false), do: apply_disarm(character), else: character
 
     ratio = div(vitals.qi * 100, max(vitals.max_qi, 1))

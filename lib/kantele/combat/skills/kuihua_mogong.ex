@@ -153,6 +153,10 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
   @impl true
   def id(), do: "kuihua-mogong"
 
+  # LPC kuihua-mogong.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   # LPC hit_ob（combatd.c:707 force 路径）：门控 busy、random(2)==0、对手非活物、
   # damage_bonus<120、neili<300、action_flag==0、skill<200 → 不触发。
   # 本引擎无 busy/action_flag/living 通道，按「非 busy、action_flag 已置、对手存活」近似。

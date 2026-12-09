@@ -162,6 +162,10 @@ defmodule Kantele.Combat.Skills.PixieJian do
   @impl true
   def id(), do: "pixie-jian"
 
+  # LPC pixie-jian.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   # LPC hit_ob：damage_bonus>80、random(10)>=5、且（有 guimai 特技或本技能>=200 级）
   # 时追加出血创伤。`special_skill/guimai` 未建模，仅按等级门；LPC 另有
   # `receive_wound("jing", …)`，本模型 Round 只结算 qi 创伤，故仅保留 qi 部分。

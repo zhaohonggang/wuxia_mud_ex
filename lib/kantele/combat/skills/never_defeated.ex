@@ -193,6 +193,10 @@ defmodule Kantele.Combat.Skills.NeverDefeated do
   @impl true
   def id(), do: "never-defeated"
 
+  # LPC never-defeated.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   @impl true
   def valid_enable(usage) do
     usage in ["sword", "blade", "dagger", "staff", "hammer", "club", "whip", "dodge", "parry", "force", "throwing"]

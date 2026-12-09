@@ -119,8 +119,8 @@
 LPC 在命中回调里直接调 `COMBAT_D->do_attack(me, victim, 0, 0)` 追加多段攻击，
 并临时改 `apply/attack`、`apply/damage`、`start_busy`、`is_attacking` 防递归。
 批 60 已补：逐轮重放结算、临时 apply 叠加、递归深度保护。
-**遗留**：`action_flag` 由 `fight()` 第二击设置，本引擎尚未建模（见 §2.7），
-故 liumai / six-finger / rulai-zhang 的追加分支「已实装但门未开」。
+`action_flag` 已由 §2.7 的 `AttackPlan` 在 `fight()` 第二击设置，
+liumai / six-finger / rulai-zhang 的追加分支门已开（实战生效）。
 
 | 技能 | LPC 行为 |
 |---|---|
@@ -183,31 +183,43 @@ LPC 在命中回调里直接调 `COMBAT_D->do_attack(me, victim, 0, 0)` 追加�
 | `qishang-quan` | 攻击方自伤 `receive_wound("qi")` / 自愈 `receive_heal` / `improve_craze`，三通道都无 |
 | `jiechen-dao` | 仅 `set_temp("xiuluo", 1)`，且判定 `me->query("blade", 1)` 语义待考（疑为 `query_skill` 笔误） |
 
-### 2.7 引擎级遗留：`action_flag` / `double_attack` / `guarding`（Task #1692）
+### 2.7 ✅ 已落地：`action_flag` / `double_attack` / `guarding`（Task #1692）
 
-LPC `feature/attack.c:1344-1389` 的 `fight()` 决策尚未建模：
+新增纯函数模块 `Kantele.Combat.AttackPlan`，按 `combatd.c:1332-1400` 的**求值顺序**
+复刻 `fight()`：
 
-- `query_skill_prepare()` 组合键（0/1/2 个基本攻击类型）与 `prepare` 双持；
-- `SKILL_D(askill)->double_attack()`（14 个技能返回 1，含 liumai / six-finger /
-  rulai-zhang / kuihua-mogong / jiuyang-shengong 等）；
-- `random(dex) >= 8` 的第二次出招概率门；
-- 第二击前 `me->set_temp("action_flag", 1)`，打完 `set_temp(..., 0)`；
-- `guarding` 分支（弱者收势不出招）——EX 目前每次 tick 都出招。
+- `query_skill_prepare()` 组合键只取 `Stats.prepared/1` 中六种空手 usage
+  （`finger/hand/cuff/claw/strike/unarmed`），D4 预备绝招键不参与；持械时
+  武器 `skill_type` 优先，`pin` 归一为 `sword`，空手无组合为 `unarmed`。
+  `Fighter.from_character/1` 的 `attack_skill` 也改走此口径，故 `prepare`
+  双持首次真正影响出招技能（此前忽略组合）。
+- `double_attack/0` 加入 `Skill` behaviour（默认 `false`）并给 LPC 恒返回 1
+  的 14 个技能全部补上 `true`。外层门 `askill && random(dex) >= 8` 严格
+  短路：无映射技能时不掷随机数，也不因双组合放行。
+- 第二击前经 `combat/attacker-cost` 回写 `meta.temp["action_flag"]=1`，
+  结算后回写 `0`；首击快照恒 `0`。三个批 60 技能（liumai / six-finger /
+  rulai-zhang）的 `hit_ob` 追加分支因此自动生效，未把 `action_flag` 做成恒真。
+- `guarding` 分支按 LPC 力量对抗 `str > random(victim.str*3/4)`：失败且未
+  守卫时广播五条 `guard_msg` 之一并回写 `guarding=1`，已守卫则直接 return；
+  防守方忙/非活物走 `TYPE_QUICK` 强攻并清 `guarding=0`。
 
-影响：`Fighter.action_flag` 目前恒为 0（只有 `meta.temp["action_flag"]` 手工
-设置才非零），故 `liumai-shenjian` / `six-finger` / `rulai-zhang` 的
-`hit_ob` 追加分支虽然逐条实装并有定向测试覆盖（夹具显式置 1），实战中门未开。
-不把 `action_flag` 当成恒真是为了**不放大**这些技能的实战强度；待本项落地后
-三个技能自动生效。`kuihua-mogong` 的同族分支（force 路径）此前按「action_flag
-已置」近似，仅还原文案，可在同一批统一改为走 `extra_attacks`。
+决策放在防守方进程的 `CombatEvent.incoming/2`：这里能实时读到
+`victim->is_busy()/query_str()/living(victim)`，等价于 LPC 的单进程读取；
+攻击方 temp 由既有跨进程事件回写。定向测试见 `attack_plan_test.exs`（18 项）。
+
+仍未处理：`kuihua-mogong` 的 force 路径 `hit_ob` 仍按「action_flag 已置」
+近似，只还原文案，未改走 `extra_attacks`；不属于 #1692 的 `fight()` 决策本身。
 
 ### 2.8 有意不复现的 LPC 缺陷
 
 - `yuenv-jian.c:215` 收尾写 `me->add_temp("apply/attack", count)`（应为
   `-count`），照抄会让攻击方 `apply/attack` 永久累积。本引擎按本意回滚。
-- `combatd.c:1102` 的 `if (target->is_busy()) target->interrupt_me(target, 4+random(4))`
-  （打断忙乱目标的当前动作）尚未建模；这是**核心 do_attack** 缺口，不是
-  `hit_ob` 缺口，登记在此供后续引擎批次处理。
+- `combatd.c:1004` / `:1156` 的 `interrupt_me`（Task #1693）—— ✅ 已落地。
+  `mudcore/inherit/action.c:60` 在 `who != this_object()` 分支是**先把 `busy=0`
+  再 return**，因此 1004（`who=me`）净效果为清忙；1156（`who=target`）在默认
+  整数 `interrupt=0` 下恢复原 busy，为 no-op。`CombatEvent.apply_hit/4` 现按
+  `damage > 0 && victim->is_busy()` 调 `Combat.interrupt/1`；定向测试见
+  `flow_test.exs`「命中忙乱目标时按 LPC interrupt_me 清 busy」。
 
 ### 2.9 审计新发现：`jiasha-fumogong`（Task #1694）—— ✅ 批 61 已闭合
 
@@ -246,8 +258,9 @@ LPC `feature/attack.c:1344-1389` 的 `fight()` 决策尚未建模：
 2. ~~**批 59**：§2.2 卸兵刃 → leiming-bian、shenfeng-bian、shenmen-jian。~~ ✅
 3. ~~**批 60**：§2.1 多段 `do_attack`（递归保护 + 临时 apply）→ 7 个。~~ ✅
 4. ~~**批 61**：§2.5 + §2.6 + §2.9 → 4 个活跃项；另纠正 §2.10 统计口径。~~ ✅
-5. **引擎批**：§2.7 `action_flag` / `double_attack` / `guarding`（三个已实装技能
-   的最后一道门）与 §2.8 `interrupt_me`。**hit_ob 覆盖本身已全部完成。**
+5. ~~**引擎批**：§2.7 `action_flag` / `double_attack` / `guarding`（三个已实装技能
+   的最后一道门）。~~    ✅ 已落地；§2.8 `interrupt_me`（Task #1693）亦已落地。
+   **hit_ob 覆盖与两项引擎缺口均已完成。**
 
 ## 4. 验证口径
 

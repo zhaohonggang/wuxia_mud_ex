@@ -102,6 +102,10 @@ defmodule Kantele.Combat.Skills.ShouYin do
   @impl true
   def id(), do: "shou-yin"
 
+  # LPC shou-yin.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   # LPC hit_ob：damage_bonus>=100 且 bonus/5 > 对手 str 时追加掌印创伤
   @impl true
   def hit_ob(_attacker, victim, damage_bonus, _factor, _rng) do

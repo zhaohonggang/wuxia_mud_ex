@@ -95,6 +95,10 @@ defmodule Kantele.Combat.Skills.CanheZhi do
   @impl true
   def id(), do: "canhe-zhi"
 
+  # LPC canhe-zhi.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   @impl true
   def valid_enable(usage), do: usage in ["finger", "parry"]
 

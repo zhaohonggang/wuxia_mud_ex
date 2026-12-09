@@ -159,6 +159,10 @@ defmodule Kantele.Combat.Skills.TaixuanGong do
   @impl true
   def id(), do: "taixuan-gong"
 
+  # LPC taixuan-gong.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   # LPC hit_ob（combatd.c:707 force 路径）：不识字(learned_literate) 禁用；
   # damage_bonus>=150、自身>=140、neili>=300、force 映射本技能；
   # can_learned/enable_weapon 未建模→按「已学会驾御兵器」：空手按

@@ -83,6 +83,14 @@ defmodule Kantele.Combat.Skill do
   """
   @callback valid_force(String.t()) :: boolean()
 
+  @doc """
+  是否允许一次 `fight()` 连出两击（对应 LPC `int double_attack()`）。
+
+  LPC `combatd.c:1357` 在 `random(dex) >= 8` 通过后调用本钩子；全库 14 个技能
+  恒返回 1，其余继承基类默认 0。引擎默认 `false`，故只有明确实现者才开放。
+  """
+  @callback double_attack() :: boolean()
+
   @doc "练习一次的消耗（practice_skill 的 qi/neili 消耗）"
   @callback practice_cost() :: %{qi: non_neg_integer(), neili: non_neg_integer()}
 
@@ -304,7 +312,8 @@ defmodule Kantele.Combat.Skill do
     query_action: 3,
     valid_enable: 2,
     valid_research: 2,
-    prepare_skill: 2
+    prepare_skill: 2,
+    double_attack: 0
   ]
 
   defmacro __using__(_opts) do
@@ -342,6 +351,10 @@ defmodule Kantele.Combat.Skill do
 
       @doc false
       def valid_force(_other), do: true
+
+      # LPC 基类 `int double_attack() { return 0; }`：只有 14 个技能覆写为 1。
+      @doc false
+      def double_attack, do: false
 
       @doc false
       def practice_cost(), do: %{qi: 50, neili: 30}
@@ -398,6 +411,7 @@ defmodule Kantele.Combat.Skill do
                      valid_research: 2,
                      valid_enable: 2,
                      valid_force: 1,
+                     double_attack: 0,
                      query_action: 3,
                      practice_cost: 0,
                      perform_list: 0,

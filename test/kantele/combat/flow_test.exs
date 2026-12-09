@@ -161,6 +161,37 @@ defmodule Kantele.Combat.FlowTest do
     assert current_vitals(final_boar).qi < current_vitals(final_boar).max_qi or all_text =~ "结果"
   end
 
+  test "incoming：命中忙乱目标时按 LPC interrupt_me 清 busy（Task #1693）" do
+    a =
+      player(
+        stats: [
+          str: 30,
+          dex: 30,
+          con: 20,
+          int: 20,
+          skills: %{"sword" => 200, "force" => 60, "dodge" => 60, "parry" => 60},
+          mapped: %{"sword" => "liuxin-jian"},
+          potential: 100
+        ]
+      )
+
+    base = boar()
+    busy_combat = Combat.start_busy(base.meta.combat, 3)
+    b = %{base | meta: %{base.meta | combat: busy_combat}}
+    assert Combat.busy?(b.meta.combat)
+
+    f = Kantele.Combat.Fighter.from_character(a)
+
+    conn =
+      CombatEvent.incoming(build_conn(b), %{
+        topic: "combat/incoming",
+        data: %{attacker: ref(a), fighter: f}
+      })
+
+    assert current_vitals(current_character(conn)).qi < current_vitals(b).qi
+    refute Combat.busy?(current_character(conn).meta.combat)
+  end
+
   test "death：气血归零触发尸体文案、奖励通知与原地装死" do
     a = player()
     initial_boar = boar(vitals: [qi: 8, max_qi: 150])

@@ -149,6 +149,10 @@ defmodule Kantele.Combat.Skills.JiuyinShengong do
   @impl true
   def id(), do: "jiuyin-shengong"
 
+  # LPC jiuyin-shengong.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   # LPC hit_ob（combatd.c:707 force 路径）：空手、未 busy、random(2)!=0、damage_bonus>=120、
   # neili>=200、自身>=250 且 damage_bonus/4 > 对手 con 时，给对手追加
   # (damage_bonus-88)/2 的 qi 创伤并出文案（随机两句之一）。

@@ -151,6 +151,10 @@ defmodule Kantele.Combat.Skills.ZhonghuaAojue do
   @impl true
   def id(), do: "zhonghua-aojue"
 
+  # LPC zhonghua-aojue.c: int double_attack() { return 1; }
+  @impl true
+  def double_attack, do: true
+
   @impl true
   def valid_enable(usage), do: usage in ["unarmed", "strike", "sword", "dodge", "parry", "force"]
 

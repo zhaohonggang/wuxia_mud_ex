@@ -38,12 +38,10 @@ defmodule Kantele.Combat.Fighter do
     # （liumai-shenjian / liuyang-zhang / xuedao-dafa …）用它防止追加攻击
     # 无限递归（`COMBAT_D->do_attack` 重入自身 `hit_ob`）。
     :is_attacking,
-    # LPC `me->query_temp("action_flag")`：出招位（`combatd.c:1369` 只在
+    # LPC `me->query_temp("action_flag")`：出招位（`combatd.c:1369/1383` 只在
     # `fight()` 的第二击前 set 1、打完 delete）。liumai-shenjian / six-finger /
     # rulai-zhang 的 `hit_ob` 用它限定「只在双招的第二击触发」。
-    # 本引擎的 `prepare` 双持 / `double_attack` 尚未建模（见
-    # `docs/skill-hit_ob-移植计划.zh-CN.md` §2.7），故该字段目前恒为 0，
-    # 三个技能的追加攻击分支处于「已实装但门未开」状态。
+    # 该字段由 `AttackPlan` 建模的双招/组合拳路径写入第二击快照，首击恒为 0。
     :action_flag,
     # LPC `me->query("gender")`（wudu-shenzhang 的「非女性」门）与
     # `userp(me)`（shenlong-baiwei 仅 NPC 生效）需要的基础快照字段。
@@ -131,12 +129,15 @@ defmodule Kantele.Combat.Fighter do
     applies = Kantele.Character.Combat.effective_applies(combat)
     weapon = Kantele.Character.Combat.weapon(combat)
 
-    attack_skill =
-      case weapon && Map.get(weapon, :skill_type) do
-        nil -> "unarmed"
-        "pin" -> "sword"
-        type -> type
-      end
+    # LPC `combatd.c#fight()` / `reset_action()`：持械时武器 skill_type 优先，
+    # 空手则读 `query_skill_prepare()` 的组合键（EX 的 `Stats.prepared/1`，
+    # 需过滤掉 D4 预备绝招键），再按 `action_flag` 选当前出招位。
+    {attack_skill, _second_attack_skill} =
+      Kantele.Combat.AttackPlan.attack_types(%{
+        prepared: Kantele.Character.Stats.prepared(stats),
+        weapon_skill_type: weapon && Map.get(weapon, :skill_type),
+        action_flag: temp_int(character, "action_flag")
+      })
 
     %__MODULE__{
       id: character.id,
