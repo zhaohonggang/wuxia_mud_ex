@@ -217,6 +217,44 @@ defmodule Kantele.Combat.Skills.SunFinger do
     end
   end
 
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/sun-finger.c）：
+  #   穴位名先抽（`random(sizeof(xue_name))`，18 项）——即使随后返回 0 也已消耗随机数。
+  #   victim busy → 0；damage<150 → 0；
+  #   neili>300 且本技能>100 时：封招 2 轮、自耗内力 50、追加 (damage-100)/3 创伤，
+  #   并按 damage/4 削减对手内力（对手内力 <= damage/4+50 时直接清零）。
+  @xue_names ~w(
+    劳宫穴 膻中穴 曲池穴 关元穴 曲骨穴 中极穴 承浆穴 天突穴 百会穴
+    幽门穴 章门穴 大横穴 紫宫穴 冷渊穴 天井穴 极泉穴 清灵穴 至阳穴
+  )
+
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    xue = Enum.at(@xue_names, Skill.lpc_random(rng, length(@xue_names)))
+
+    cond do
+      Map.get(victim, :busy, 0) > 0 ->
+        {0, nil}
+
+      damage < 150 ->
+        {0, nil}
+
+      Map.get(attacker, :neili, 0) > 300 and Skill.skill_of(attacker, id()) > 100 ->
+        drain = div(damage, 4)
+        victim_neili = Map.get(victim, :neili, 0)
+
+        victim_neili =
+          if victim_neili <= drain + 50, do: victim_neili, else: drain
+
+        {div(damage - 100, 3),
+         "只听“嗤”的一声，$n被$N凌空一指点中#{xue}，真气不由得一滞。\n",
+         [{"busy", %{"rounds" => 2}}],
+         %{attacker_neili: 50, victim_neili: victim_neili}}
+
+      true ->
+        {0, nil}
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Skill.pick_action(@actions, level, rng)

@@ -123,6 +123,41 @@ defmodule Kantele.Combat.Skills.HuashanJian do
     end
   end
 
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/huashan-jian.c）：
+  #   九道门任一成立 → 返回 damage/4（LPC 整数返回＝`damage += foo`，不追加创伤）：
+  #   damage<100 / 华山剑<300 / 狂风快剑<300 / 紫霞神功<300 / random(2)
+  #   / neili<500 / 三处 mapped 不是 huashan-jian·kuangfeng-jian·zixia-shengong。
+  #   过门后 random(lvlh/2)+random(lvlk/2)+random(lvlz/2) > 对手 force 时，
+  #   自耗内力 60 并追加 damage*4/5 创伤（失败则两者都不发生）。
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    lvlh = Skill.skill_of(attacker, id())
+    lvlk = Skill.skill_of(attacker, "kuangfeng-jian")
+    lvlz = Skill.skill_of(attacker, "zixia-shengong")
+    mapped = Map.get(attacker, :mapped) || %{}
+
+    if damage < 100 or lvlh < 300 or lvlk < 300 or lvlz < 300 or
+         Skill.lpc_random(rng, 2) == 1 or Map.get(attacker, :neili, 0) < 500 or
+         Map.get(mapped, "sword") != id() or
+         Map.get(mapped, "parry") != "kuangfeng-jian" or
+         Map.get(mapped, "force") != "zixia-shengong" do
+      {0, nil, [], %{plain_damage: div(damage, 4)}}
+    else
+      roll =
+        Skill.lpc_random(rng, div(lvlh, 2)) + Skill.lpc_random(rng, div(lvlk, 2)) +
+          Skill.lpc_random(rng, div(lvlz, 2))
+
+      if roll > Skill.skill_of(victim, "force") do
+        weapon = Map.get(attacker, :weapon_name) || ""
+
+        {div(damage * 4, 5), "$N手中#{weapon}突然紫色剑气迸发,疾如闪电向$n冲去。\n", [],
+         %{attacker_neili: 60}}
+      else
+        {0, nil}
+      end
+    end
+  end
+
   @doc "按等级加权随机选一式（招式表 + NewRandom）"
   # LPC `valid_learn(object me)`（源 huashan-jian.c）
   @impl true

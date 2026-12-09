@@ -19,6 +19,7 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
 
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skill
+  alias Kantele.Combat.Skill
 
 
   @actions [
@@ -201,6 +202,39 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
       "parry" => div(parry, 6) + r.(div(parry, 3)),
       "damage" => div(force, 4) + r.(div(force, 2))
     }
+  end
+
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/huoyan-dao.c）：
+  #   lvl = query_skill("huoyan-dao"); lvl2 = victim->query_skill("force") / 2
+  #   damage_bonus < 150 || lvl < 150 → 0
+  #   lvl + damage_bonus/10 > lvl2 + victim->query_con() 时追加 (damage-80)/3 创伤；
+  #   若杀气足够邪恶（shen < -lvl^3）伤害再叠 random(lvl)。文案二分。
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    lvl = Skill.skill_of(attacker, id())
+    victim_force = div(Skill.skill_of(victim, "force"), 2)
+
+    if damage < 150 or lvl < 150 or
+         lvl + div(damage, 10) <= victim_force + Map.get(victim, :con, 0) do
+      {0, nil}
+    else
+      wound =
+        if Map.get(attacker, :shen, 0) < -lvl * lvl * lvl do
+          damage + Skill.lpc_random(rng, lvl)
+        else
+          damage
+        end
+
+      {div(wound - 80, 3), huoyan_hit_msg(rng)}
+    end
+  end
+
+  # LPC `random(2) ? "肋骨断折" : "鲜血狂喷"`。
+  defp huoyan_hit_msg(rng) do
+    case Skill.lpc_random(rng, 2) do
+      0 -> "只听$n前胸「咔嚓」一声脆响，竟像是肋骨断折的声音。\n"
+      _ -> "$n一声惨叫，胸前「咔嚓咔嚓」几声脆响，口中鲜血狂喷。\n"
+    end
   end
 
   @impl true
