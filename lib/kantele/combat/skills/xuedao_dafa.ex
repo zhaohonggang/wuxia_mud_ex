@@ -128,15 +128,48 @@ defmodule Kantele.Combat.Skills.XuedaoDafa do
   @impl true
   def practice_cost(), do: nil
 
-  # LPC hit_ob 为「血量越低越易触发追加攻击（COMBAT_D->do_attack）」机制，
-  # 本引擎无跨进程二次出招基础设施，故暂不迁移；引擎以 function_exported? 守卫，
-  # 缺失 hit_ob 时安全回退 {0, nil, []}。
+  # LPC `hit_ob(me, victim, damage_bonus, factor)`（kungfu/skill/xuedao-dafa.c:163）
+  #
+  # 「血越低越猛」：先按已损气血比例算出临时攻/伤加成
+  #   att_p = (max_qi - qi) * 100 / max_qi        （当前气血损耗百分比）
+  #   dam_p = (max_qi - eff_qi) * 100 / max_qi    （气血上限损耗百分比）
+  #   att = random(skill * (max_qi - qi) / max_qi)
+  #   dam = random(skill * (max_qi - eff_qi) / max_qi)
+  # **这两个 random 在门之前求值**（LPC 源码如此，故即使不触发也消耗随机数）。
+  # 门：`random(4) == 1 && att_p > 20 && dam_p > 10 && !is_attacking`。
+  # 过门后临时 `apply/attack += att` / `apply/damage += dam`，追加**一击**
+  # `do_attack(me, victim, me->query_temp("weapon"), random(2) ? 10 : 30)`，
+  # 然后回滚临时加成。LPC 函数无 `return`（`mixed` 默认 0）→ 不追加创伤。
+  # 第 4 参 10/30 非 `combat.h` 常量，只影响未建模的还手分支，故不落地。
+  @multi_msg "血刀大法-->天神下凡-->愈战愈勇！\n"
+
+  @impl true
+  def hit_ob(attacker, victim, _damage, _factor, rng) do
+    qi = Map.get(attacker, :qi) || 0
+    eff_qi = Map.get(attacker, :eff_qi) || 0
+    max_qi = max(Map.get(attacker, :max_qi) || 0, 1)
+    skill = Skill.skill_of(attacker, id())
+
+    att_p = div((max_qi - qi) * 100, max_qi)
+    dam_p = div((max_qi - eff_qi) * 100, max_qi)
+
+    att = Skill.lpc_random(rng, div(skill * (max_qi - qi), max_qi))
+    dam = Skill.lpc_random(rng, div(skill * (max_qi - eff_qi), max_qi))
+
+    if Skill.lpc_random(rng, 4) == 1 and att_p > 20 and dam_p > 10 and
+         not Map.get(attacker, :is_attacking, false) do
+      {0, @multi_msg, [], %{extra_attacks: %{count: 1, attack: att, damage: dam}}}
+    else
+      {0, nil}
+    end
+  end
 
   defp gender_of(%{meta: %{env: %{gender: gender}}}) when is_binary(gender), do: gender
   defp gender_of(_), do: "男性"
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
   # LPC `valid_learn(object me)`（源 xuedao-dafa.c）
@@ -148,7 +181,7 @@ defmodule Kantele.Combat.Skills.XuedaoDafa do
     personality = personality_of(character)
 
     cond do
-      (personality == "光明磊落") or (personality == "狡黠多变") ->
+      personality == "光明磊落" or personality == "狡黠多变" ->
         {:error, "你心中暗道：这血刀大法邪气太重，甚过诡异，莫不是专门设来害人的？\n"}
 
       Stats.str(stats) < 28 ->
@@ -157,7 +190,7 @@ defmodule Kantele.Combat.Skills.XuedaoDafa do
       Stats.dex(stats) < 26 ->
         {:error, "你先天身法太差，无法修炼血刀大法。\n"}
 
-      (gender == "无性") and (Stats.skill(stats, "xuedao-dafa") > 29) ->
+      gender == "无性" and Stats.skill(stats, "xuedao-dafa") > 29 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的血刀大法。\n"}
 
       Stats.skill(stats, "force") < 120 ->
@@ -169,7 +202,7 @@ defmodule Kantele.Combat.Skills.XuedaoDafa do
       Stats.skill(stats, "force") < lvl ->
         {:error, "你的基本内功水平不够，难以锻炼更深厚的血刀大法。\n"}
 
-      (lvl > 120) and (Stats.skill(stats, "blade") < lvl) ->
+      lvl > 120 and Stats.skill(stats, "blade") < lvl ->
         {:error, "你的基本刀法水平不够，难以锻炼更深厚的血刀大法。\n"}
 
       true ->
@@ -267,5 +300,4 @@ defmodule Kantele.Combat.Skills.XuedaoDafa do
   # 与 LPC 未设定时 `query()` 返回 0 等价（`nil == "X"` 假、`nil != "X"` 真）。
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
-
 end

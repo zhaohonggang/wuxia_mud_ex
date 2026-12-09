@@ -143,6 +143,63 @@ defmodule Kantele.Combat.Skills.LiuyangZhang do
   @impl true
   def valid_enable(usage), do: usage in ["parry", "strike", "throwing"]
 
+  # LPC `hit_ob(me, target)`（kungfu/skill/liuyang-zhang.c:175）
+  #
+  # 仅逍遥派/灵鹫宫弟子生效；`random(2)` 非零、内力 > 200、且**不在追加攻击中**
+  # （`query_temp("is_attacking")`，引擎在重放期间置 `Fighter.is_attacking`）时：
+  # `n = 1`，`random(zhemei-shou) > 100` 再加 1 段；自耗 `n*30` 内力；
+  # 若映射内功是北冥/八荒则临时 `apply/damage += beiming/10 + bahuang/10`；
+  # 若映射轻功是凌波微步则临时 `apply/attack += lingbo/5`；随后打 n 次
+  # `do_attack(me, target, 0, 0)`，打完回滚临时加成。
+  #
+  # LPC 该函数无 `return`（`mixed` 默认 0）→ 不追加创伤、不叠 `plain_damage`。
+  @multi_msg "\n天山六阳掌,炉火纯青！\n"
+
+  @impl true
+  def hit_ob(attacker, victim, _damage, _factor, rng) do
+    family = Map.get(attacker, :family_name)
+
+    cond do
+      family not in ["逍遥派", "灵鹫宫"] ->
+        {0, nil}
+
+      # 门派门在外层：非逍遥/灵鹫弟子**不消耗**任何随机数（LPC 同构）
+      true ->
+        roll = Skill.lpc_random(rng, 2)
+
+        if roll == 0 or (Map.get(attacker, :neili) || 0) <= 200 or
+             Map.get(attacker, :is_attacking, false) do
+          {0, nil}
+        else
+          zm = Skill.skill_of(attacker, "zhemei-shou")
+          count = if Skill.lpc_random(rng, zm) > 100, do: 2, else: 1
+
+          {0, @multi_msg, [],
+           %{
+             attacker_neili: count * 30,
+             extra_attacks: %{
+               count: count,
+               damage: if(beiming_force?(attacker), do: count_damage(attacker), else: 0),
+               attack: if(lingbo_dodge?(attacker), do: count_attack(attacker), else: 0)
+             }
+           }}
+        end
+    end
+  end
+
+  defp beiming_force?(attacker) do
+    Map.get(attacker.mapped || %{}, "force") in ["beiming-shengong", "bahuang-gong"]
+  end
+
+  defp lingbo_dodge?(attacker), do: Map.get(attacker.mapped || %{}, "dodge") == "lingbo-weibu"
+
+  defp count_damage(attacker) do
+    div(Skill.skill_of(attacker, "beiming-shengong"), 10) +
+      div(Skill.skill_of(attacker, "bahuang-gong"), 10)
+  end
+
+  defp count_attack(attacker), do: div(Skill.skill_of(attacker, "lingbo-weibu"), 5)
+
   @impl true
   def practice_cost(), do: %{qi: 81, neili: 73}
 
@@ -155,7 +212,8 @@ defmodule Kantele.Combat.Skills.LiuyangZhang do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练天山六阳掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -166,7 +224,7 @@ defmodule Kantele.Combat.Skills.LiuyangZhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练天山六阳掌必须空手。\n"}
 
       Stats.str(stats) < 30 ->

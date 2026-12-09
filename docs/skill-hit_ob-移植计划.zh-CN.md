@@ -2,7 +2,7 @@
 
 > 状态入口：本文件 + `.workbuddy-ai/memory/MEMORY.md`。
 > 判据：LPC `kungfu/skill/*.c` 中含 `hit_ob` 的技能共 **79** 个；EX 已实装
-> **66** 个（批 57 +4、批 58 +4、批 59 +3），剩余 **13** 个因缺少引擎通道而阻塞。
+> **73** 个（批 57 +4、批 58 +4、批 59 +3、批 60 +7），剩余 **6** 个因缺少引擎通道而阻塞。
 > 禁止静默简化：每个剩余项都在 §2 写明 LPC 行号、阻塞原因与解锁所需改造。
 
 ## 1. 已完成
@@ -15,6 +15,7 @@
 | **57** | **huoyan-dao / huashan-jian / sun-finger / sanwu-shou** | 见 `skills_hit_ob_batch57_test.exs` |
 | **58** | **kunlun-jian / yuxiao-jian / wudu-shenzhang / shenlong-baiwei** | 见 `skills_hit_ob_batch58_test.exs`；同时补 `Fighter.gender` / `Fighter.is_npc` / `Round.victim_jing_wound` |
 | **59** | **leiming-bian / shenfeng-bian / shenmen-jian** | 见 `skills_hit_ob_batch59_test.exs`；同时补武器槽完整实例快照 + `Round.disarm` / `Combat.disarm/1` / `CombatEvent.apply_disarm/1` |
+| **60** | **liumai-shenjian / six-finger / rulai-zhang / liuyang-zhang / zhemei-shou / xuedao-dafa / yuenv-jian** | 见 `skills_hit_ob_batch60_test.exs`；同时补 `Round.extra_attacks` / `Fighter.is_attacking`+`action_flag`+气血+`raw_skills` / `CombatEvent` 逐轮重放与 `busy` 回写 |
 
 批 57 明细：
 
@@ -62,14 +63,40 @@
 - `shenmen-jian`：八道门（含 `max_neili/2` 与 `random(2)==1`）→ 封招 2 轮、
   `(damage-100)/4` 创伤、卸兵刃。
 
-## 2. 剩余 13 个与阻塞原因
+批 60 明细：
 
-### 2.1 需要「hit_ob 内再次 do_attack」（7 个）
+- 引擎通道：`Round.extra_attacks`（每项 `count/attack/damage/busy/neili/victim_busy`）
+  由 `hit_ob` extra 的 `:extra_attacks` 提供；`CombatEvent.settle_round/5` 在首轮
+  结算后逐轮重放，每轮重算 `Fighter.from_character/1`（对应 LPC `do_attack`
+  同步落地后下一轮看到已更新防守方），带 `is_attacking` 防递归与深度上限 2；
+  攻击方 `start_busy` / 内力自耗经 `combat/attacker-cost` 回传（新增 `busy` 键）。
+  `Fighter` 新增 `:is_attacking` / `:action_flag` / `:qi` / `:eff_qi` / `:max_qi` /
+  `:raw_skills`；`Skill.raw_skill_of/2` 供「基本技能原始等级」门使用。
+- `liumai-shenjian` / `six-finger`：`attack_time = liumai/50`（玩家，上限 6）或
+  `/25`（NPC），自耗 `attack_time*50`，玩家 `start_busy(1+|2+random(attack_time))`；
+  溅血分支 `damage/5 > 对手 dex && damage>150` → `(damage-80)/2` 创伤 + 二分文案；
+  两分支可同时成立。`six-finger` 读 **liumai-shenjian** 等级（LPC copy-paste，照抄）。
+- `rulai-zhang`：C 短路门序（busy 不消耗 `random(2)`）→ `start_busy(1+random(3))`、
+  自耗 200、固定 4 段；`damage/6 > 对手 con` 时再耗 80 + `(damage-120)/2` 创伤。
+- `liuyang-zhang` / `zhemei-shou`：逍遥/灵鹫门派门 + `random(2)` + `neili>200` +
+  非 `is_attacking`；`n = 1 + (random(对方技能)>100)`，北冥/八荒映射加
+  `apply/damage=(bm+bh)/10`、凌波映射加 `apply/attack=lb/5`。
+- `xuedao-dafa`：`att/dam` 两个 random **在门之前求值**；`random(4)==1 &&
+  att_p>20 && dam_p>10 && !is_attacking` → 临时攻/伤加成 + 追加 1 击。
+- `yuenv-jian`：`attack_time=lvl/40`（上限 7）、峨嵋 `count=lvl/10`、每轮前
+  `!victim->is_busy() && random(2)` → 对手忙 1 轮。**LPC 收尾
+  `add_temp("apply/attack", count)`（应为 `-count`）会永久累积攻击加成，
+  本引擎按本意回滚，属有意不复现的 LPC 缺陷（见 §2.8）。**
+
+## 2. 剩余 6 个与阻塞原因
+
+### 2.1 需要「hit_ob 内再次 do_attack」（7 个）—— ✅ 批 60 已闭合
 
 LPC 在命中回调里直接调 `COMBAT_D->do_attack(me, victim, 0, 0)` 追加多段攻击，
 并临时改 `apply/attack`、`apply/damage`、`start_busy`、`is_attacking` 防递归。
-EX 的 `hit_ob` 在 `Engine.damage_calc` 内同步执行，重入 `do_attack` 需要：
-跨进程二次结算、临时 apply 叠加/回滚、递归深度保护。
+批 60 已补：逐轮重放结算、临时 apply 叠加、递归深度保护。
+**遗留**：`action_flag` 由 `fight()` 第二击设置，本引擎尚未建模（见 §2.7），
+故 liumai / six-finger / rulai-zhang 的追加分支「已实装但门未开」。
 
 | 技能 | LPC 行为 |
 |---|---|
@@ -115,13 +142,14 @@ EX 的 `hit_ob` 在 `Engine.damage_calc` 内同步执行，重入 `do_attack` �
 | `wudu-shenzhang` | `victim->query("gender")`（Fighter 无 `:gender`）；过门后追加整份 damage |
 | `shenlong-baiwei` | `userp(me)` 门（Fighter 无 `:is_npc`）；**仅 NPC 生效** |
 
-### 2.5 需要「临时状态 / buff 通道」（3 个）
+### 2.5 需要「临时状态 / buff 通道」（2 个）
 
 | 技能 | 缺什么 |
 |---|---|
 | `daojian-guizhen` | `me->query_temp("daojian-guizhen/max_pfm")` —— perform `xue.ex` 里该 `set_temp` 仍是注释状态，需先落地 |
-| `jinshe-jian` | 攻击方 `start_busy(1)` + 对手 `start_busy(1+random(lvl/20))`；无 temp，但需 attacker busy 回写 |
-| `yuenv-jian` | `is_attacking` 防递归 temp（与 §2.1 同一改造） |
+| `jinshe-jian` | 攻击方 `start_busy(1)` + 对手 `start_busy(1+random(lvl/20))`；批 60 已补 attacker busy 回写与 victim busy affect，本批可直接实装 |
+
+`yuenv-jian` 的 `is_attacking` 防递归 temp 已随批 60 落地并闭合，不再列在这里。
 
 ### 2.6 需要「condition daemon / 自伤」（3 个）
 
@@ -131,12 +159,39 @@ EX 的 `hit_ob` 在 `Engine.damage_calc` 内同步执行，重入 `do_attack` �
 | `qishang-quan` | 攻击方自伤 `receive_wound("qi")` / 自愈 `receive_heal` / `improve_craze`，三通道都无 |
 | `jiechen-dao` | 仅 `set_temp("xiuluo", 1)`，且判定 `me->query("blade", 1)` 语义待考（疑为 `query_skill` 笔误） |
 
+### 2.7 引擎级遗留：`action_flag` / `double_attack` / `guarding`（Task #1692）
+
+LPC `feature/attack.c:1344-1389` 的 `fight()` 决策尚未建模：
+
+- `query_skill_prepare()` 组合键（0/1/2 个基本攻击类型）与 `prepare` 双持；
+- `SKILL_D(askill)->double_attack()`（14 个技能返回 1，含 liumai / six-finger /
+  rulai-zhang / kuihua-mogong / jiuyang-shengong 等）；
+- `random(dex) >= 8` 的第二次出招概率门；
+- 第二击前 `me->set_temp("action_flag", 1)`，打完 `set_temp(..., 0)`；
+- `guarding` 分支（弱者收势不出招）——EX 目前每次 tick 都出招。
+
+影响：`Fighter.action_flag` 目前恒为 0（只有 `meta.temp["action_flag"]` 手工
+设置才非零），故 `liumai-shenjian` / `six-finger` / `rulai-zhang` 的
+`hit_ob` 追加分支虽然逐条实装并有定向测试覆盖（夹具显式置 1），实战中门未开。
+不把 `action_flag` 当成恒真是为了**不放大**这些技能的实战强度；待本项落地后
+三个技能自动生效。`kuihua-mogong` 的同族分支（force 路径）此前按「action_flag
+已置」近似，仅还原文案，可在同一批统一改为走 `extra_attacks`。
+
+### 2.8 有意不复现的 LPC 缺陷
+
+- `yuenv-jian.c:215` 收尾写 `me->add_temp("apply/attack", count)`（应为
+  `-count`），照抄会让攻击方 `apply/attack` 永久累积。本引擎按本意回滚。
+- `combatd.c:1102` 的 `if (target->is_busy()) target->interrupt_me(target, 4+random(4))`
+  （打断忙乱目标的当前动作）尚未建模；这是**核心 do_attack** 缺口，不是
+  `hit_ob` 缺口，登记在此供后续引擎批次处理。
+
 ## 3. 建议批次顺序
 
 1. ~~**批 58**：§2.3 + §2.4 → kunlun-jian、yuxiao-jian、wudu-shenzhang、shenlong-baiwei。~~ ✅
 2. ~~**批 59**：§2.2 卸兵刃 → leiming-bian、shenfeng-bian、shenmen-jian。~~ ✅
-3. **批 60**：§2.1 多段 `do_attack`（递归保护 + 临时 apply）→ 7 个。
-4. **批 61**：§2.5 + §2.6 剩余 6 个。
+3. ~~**批 60**：§2.1 多段 `do_attack`（递归保护 + 临时 apply）→ 7 个。~~ ✅
+4. **批 61**：§2.5 + §2.6 剩余 6 个（jinshe-jian 所需通道已随批 60 补齐）。
+5. **引擎批**：§2.7 `action_flag` / `double_attack` / `guarding`，闭合三个已实装技能的最后一道门。
 
 ## 4. 验证口径
 

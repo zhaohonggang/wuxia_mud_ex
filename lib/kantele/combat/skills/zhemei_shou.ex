@@ -143,6 +143,60 @@ defmodule Kantele.Combat.Skills.ZhemeiShou do
   @impl true
   def valid_enable(usage), do: usage in ["hand", "parry"]
 
+  # LPC `hit_ob(me, target)`（kungfu/skill/zhemei-shou.c:168）
+  #
+  # 与 `liuyang-zhang` 同构（同一套临时 `apply/damage`/`apply/attack` 加成、
+  # 同一 `is_attacking` 防递归、同样无 `return` → 不追加创伤），差异只在：
+  # 文案不同，且第二段的判定源是 **`random(liuyang-zhang)`**（折梅手读六阳掌等级，
+  # LPC 源码如此，勿"修正"）。
+  @multi_msg "\n$N一声轻喝，逍遥折梅手连绵不绝的攻向$n！\n"
+
+  @impl true
+  def hit_ob(attacker, victim, _damage, _factor, rng) do
+    family = Map.get(attacker, :family_name)
+
+    cond do
+      family not in ["逍遥派", "灵鹫宫"] ->
+        {0, nil}
+
+      # 门派门在外层：非逍遥/灵鹫弟子**不消耗**任何随机数（LPC 同构）
+      true ->
+        roll = Skill.lpc_random(rng, 2)
+
+        if roll == 0 or (Map.get(attacker, :neili) || 0) <= 200 or
+             Map.get(attacker, :is_attacking, false) do
+          {0, nil}
+        else
+          # LPC 读 liuyang-zhang 等级（源码如此）
+          ly = Skill.skill_of(attacker, "liuyang-zhang")
+          count = if Skill.lpc_random(rng, ly) > 100, do: 2, else: 1
+
+          {0, @multi_msg, [],
+           %{
+             attacker_neili: count * 30,
+             extra_attacks: %{
+               count: count,
+               damage: if(beiming_force?(attacker), do: count_damage(attacker), else: 0),
+               attack: if(lingbo_dodge?(attacker), do: count_attack(attacker), else: 0)
+             }
+           }}
+        end
+    end
+  end
+
+  defp beiming_force?(attacker) do
+    Map.get(attacker.mapped || %{}, "force") in ["beiming-shengong", "bahuang-gong"]
+  end
+
+  defp lingbo_dodge?(attacker), do: Map.get(attacker.mapped || %{}, "dodge") == "lingbo-weibu"
+
+  defp count_damage(attacker) do
+    div(Skill.skill_of(attacker, "beiming-shengong"), 10) +
+      div(Skill.skill_of(attacker, "bahuang-gong"), 10)
+  end
+
+  defp count_attack(attacker), do: div(Skill.skill_of(attacker, "lingbo-weibu"), 5)
+
   @impl true
   def practice_cost(), do: %{qi: 85, neili: 72}
 
@@ -155,7 +209,8 @@ defmodule Kantele.Combat.Skills.ZhemeiShou do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练逍遥折梅手。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -166,7 +221,7 @@ defmodule Kantele.Combat.Skills.ZhemeiShou do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练逍遥折梅手必须空手。\n"}
 
       Stats.dex(stats) < 30 ->

@@ -16,14 +16,35 @@ defmodule Kantele.Combat.Fighter do
     :int,
     :combat_exp,
     :skills,
+    # LPC `query_skill("sword")` / `query_skill("dodge")` 等**基本**技能原始等级
+    # （不含 `enable` 映射叠加）。`skills` 是「有效等级」（usage 键已叠加特技），
+    # 少数 `hit_ob` 的门（如 yuenv-jian 的 `sword*3/5 + random(sword) < dodge`）
+    # 读的是基本技能，故另存一份原始表。
+    :raw_skills,
     :mapped,
     :applies,
     :busy,
     :jiali,
     :neili,
     :max_neili,
+    # LPC `me->query("qi"/"eff_qi"/"max_qi")`：xuedao-dafa 的 `hit_ob` 按
+    # 「已损气血比例」算临时攻/伤加成，故攻击方快照必须带三项气血。
+    :qi,
+    :eff_qi,
+    :max_qi,
     :shen,
     :no_kill,
+    # LPC `me->query_temp("is_attacking")`：`hit_ob` 里「再打一轮」类技能
+    # （liumai-shenjian / liuyang-zhang / xuedao-dafa …）用它防止追加攻击
+    # 无限递归（`COMBAT_D->do_attack` 重入自身 `hit_ob`）。
+    :is_attacking,
+    # LPC `me->query_temp("action_flag")`：出招位（`combatd.c:1369` 只在
+    # `fight()` 的第二击前 set 1、打完 delete）。liumai-shenjian / six-finger /
+    # rulai-zhang 的 `hit_ob` 用它限定「只在双招的第二击触发」。
+    # 本引擎的 `prepare` 双持 / `double_attack` 尚未建模（见
+    # `docs/skill-hit_ob-移植计划.zh-CN.md` §2.7），故该字段目前恒为 0，
+    # 三个技能的追加攻击分支处于「已实装但门未开」状态。
+    :action_flag,
     # LPC `me->query("gender")`（wudu-shenzhang 的「非女性」门）与
     # `userp(me)`（shenlong-baiwei 仅 NPC 生效）需要的基础快照字段。
     :gender,
@@ -51,14 +72,20 @@ defmodule Kantele.Combat.Fighter do
       int: 20,
       combat_exp: 0,
       skills: %{},
+      raw_skills: %{},
       mapped: %{},
       applies: %{},
       busy: 0,
       jiali: 0,
       neili: 0,
       max_neili: 0,
+      qi: 0,
+      eff_qi: 0,
+      max_qi: 0,
       shen: 0,
       no_kill: false,
+      is_attacking: false,
+      action_flag: 0,
       gender: nil,
       is_npc: false,
       attack_skill: "unarmed",
@@ -103,6 +130,7 @@ defmodule Kantele.Combat.Fighter do
       int: Map.get(stats, :int, 0),
       combat_exp: Map.get(stats, :combat_exp, 0),
       skills: effective_skills(stats),
+      raw_skills: Map.get(stats, :skills) || %{},
       mapped: Map.get(stats, :mapped) || %{},
       applies: applies,
       busy: combat.busy,
@@ -111,10 +139,19 @@ defmodule Kantele.Combat.Fighter do
       # 用 Map.get 兼容两种形状：缺 max_neili 时按 0，不再抛 KeyError 打断 yitian 结算。
       neili: Map.get(character.meta.vitals, :neili, 0),
       max_neili: Map.get(character.meta.vitals, :max_neili, 0),
+      # LPC `query("qi")` / `query("eff_qi")` / `query("max_qi")`：
+      # xuedao-dafa 的 `hit_ob` 按已损气血比例算追加攻/伤，故一并快照。
+      qi: Map.get(character.meta.vitals, :qi, 0),
+      eff_qi: Map.get(character.meta.vitals, :eff_qi, 0),
+      max_qi: Map.get(character.meta.vitals, :max_qi, 0),
       # LPC `me->query("shen")`：正邪值。少数技能招式表用它算动态伤害
       # （qingyun-bian 的 `damage = shen / 1500`）。
       shen: Map.get(stats, :shen) || 0,
       no_kill: no_kill?(character),
+      # LPC `query_temp("is_attacking")`：追加攻击期间为真，`hit_ob` 据此不再递归。
+      is_attacking: temp_flag(character, "is_attacking"),
+      # LPC `query_temp("action_flag")`：出招位（0 = 首击，1 = 双招第二击）
+      action_flag: temp_int(character, "action_flag"),
       # LPC `query("gender")`：DB gender 由 Records.apply_to_character 写进 meta.env；
       # 旧存档也可能落在 meta.gender。未设时保持 nil（等价 LPC 返回 0，`!= "女性"` 为真）。
       gender: gender_of(character),
@@ -187,6 +224,33 @@ defmodule Kantele.Combat.Fighter do
     do: no_kill
 
   defp no_kill?(_), do: false
+
+  # LPC `query_temp(key)`：临时变量表落在 `meta.temp`（`Records` 存盘时不持久化）。
+  # 缺失、非 map、或值为 nil/0/false 时一律视为假（与 LPC `if (query_temp(...))` 同义）。
+  defp temp_flag(%{meta: meta}, key) when is_map(meta) do
+    case Map.get(meta, :temp) do
+      temp when is_map(temp) -> Map.get(temp, key) not in [nil, false, 0]
+      _ -> false
+    end
+  end
+
+  defp temp_flag(_character, _key), do: false
+
+  # LPC `query_temp(key)` 的整数形态（缺失/非数值按 0）
+  defp temp_int(%{meta: meta}, key) when is_map(meta) do
+    case Map.get(meta, :temp) do
+      temp when is_map(temp) ->
+        case Map.get(temp, key) do
+          n when is_integer(n) -> n
+          _ -> 0
+        end
+
+      _ ->
+        0
+    end
+  end
+
+  defp temp_int(_character, _key), do: 0
 end
 
 defmodule Kantele.Combat.Round do
@@ -224,7 +288,12 @@ defmodule Kantele.Combat.Round do
     # LPC `victim->receive_wound("jing", n)`：削减防守方 max_jing（非当前 jing）
     victim_jing_wound: 0,
     # LPC `weap->move(environment(me))`：卸下防守方主手武器（含掉落回房间）
-    disarm: false
+    disarm: false,
+    # LPC `hit_ob` 内直接调用 `COMBAT_D->do_attack(me, victim, …)` 的追加攻击。
+    # 引擎自身不能重入结算（伤害落地在 CombatEvent），故这里只把「要再打几轮、
+    # 期间叠加多少 apply/attack|damage、攻击方忙几轮、耗多少内力」交回给
+    # CombatEvent 逐轮重放。每项形状见 `normalize_extra_attacks/1`。
+    extra_attacks: []
   ]
 end
 
@@ -652,13 +721,51 @@ defmodule Kantele.Combat.Engine do
         victim_neili: extra_int(hit_extra, :victim_neili) + extra_int(force_extra, :victim_neili),
         victim_jing_wound:
           extra_int(hit_extra, :victim_jing_wound) + extra_int(force_extra, :victim_jing_wound),
-        disarm:
-          extra_flag(hit_extra, :victim_disarm) or extra_flag(force_extra, :victim_disarm),
+        disarm: extra_flag(hit_extra, :victim_disarm) or extra_flag(force_extra, :victim_disarm),
         attacker_neili:
           extra_int(hit_extra, :attacker_neili) + extra_int(force_extra, :attacker_neili),
+        extra_attacks:
+          normalize_extra_attacks(Map.get(hit_extra, :extra_attacks)) ++
+            normalize_extra_attacks(Map.get(force_extra, :extra_attacks)),
         segments: segments
     }
   end
+
+  # `hit_ob` 第 4 元素 `extra` 的 `:extra_attacks`（LPC `hit_ob` 内直接调
+  # `COMBAT_D->do_attack` 的追加攻击）。允许单个 map 或 map 列表，每项归一为：
+  #
+  #   %{count: 轮数, attack: 临时 apply/attack, damage: 临时 apply/damage,
+  #     busy: 攻击方 start_busy 轮数, neili: 攻击方内力自耗, victim_busy: bool}
+  #
+  # `count` 缺失或 ≤ 0 的项直接丢弃（等价于没有追加攻击）。
+  defp normalize_extra_attacks(specs) when is_map(specs), do: normalize_extra_attacks([specs])
+
+  defp normalize_extra_attacks(specs) when is_list(specs) do
+    specs
+    |> Enum.map(&normalize_extra_attack/1)
+    |> Enum.reject(&is_nil/1)
+  end
+
+  defp normalize_extra_attacks(_specs), do: []
+
+  defp normalize_extra_attack(spec) when is_map(spec) do
+    case extra_int(spec, :count) do
+      0 ->
+        nil
+
+      count ->
+        %{
+          count: count,
+          attack: extra_int(spec, :attack),
+          damage: extra_int(spec, :damage),
+          busy: extra_int(spec, :busy),
+          neili: extra_int(spec, :neili),
+          victim_busy: extra_flag(spec, :victim_busy)
+        }
+    end
+  end
+
+  defp normalize_extra_attack(_spec), do: nil
 
   # `hit_ob` 第 4 元素 `extra` 里的整数值（缺失/非法按 0）
   defp extra_int(extra, key) when is_map(extra) do

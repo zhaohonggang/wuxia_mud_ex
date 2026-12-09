@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
   @impl true
   def main_skill, do: "liumai-shenjian"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -261,6 +260,79 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
   @impl true
   def valid_enable(usage), do: usage in ["finger", "parry"]
 
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/liumai-shenjian.c:414）
+  #
+  # ① 追加攻击（`COMBAT_D->do_attack` 循环）：`attack_time = lvl/50`（玩家，
+  #    上限 6）/ `lvl/25`（NPC）。七道门（非 busy / damage>120 / neili>400 /
+  #    `action_flag != 0` / martial-cognize≥220 / liumai≥180 / jingluo-xue≥200）
+  #    全过才进；玩家再过 `random(3)!=1` 一道——**该随机失败时直接 `return 0`，
+  #    连 ② 溅血分支一起跳过**。过门后 `start_busy(1+random(attack_time))`
+  #    （NPC 固定 1）、自耗 `attack_time*50` 内力，再循环打 `attack_time` 次。
+  # ② 溅血：`damage/5 > 对手 dex && damage>150 && neili>200`（+ 三技能门）时
+  #    自耗 50、追加 `(damage-80)/2` 创伤，返回二分文案。
+  #
+  # 两分支可同时成立；② 未成立时末尾 `return 1` → `plain_damage: 1`。
+  # 未建模：`query_temp("liumai-shenjian/hit_msg")` 去重标志（按每次展示）；
+  # `action_flag` 由 `Fighter.action_flag` 提供（见该字段注释）。
+  @multi_msg "\n霎时间$N只觉思绪狂涌，六脉剑谱中的六路剑法交替展现，登时十指纷弹，此去彼来，连绵无尽。\n"
+  @splash_msgs [
+    "你听到「嗤啦」一声轻响，脸上竟飞溅到了一些血滴！\n",
+    "你只听「噗嗤」一声轻响，一股血柱至$n身上溅出！\n"
+  ]
+
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    lvl = Skill.skill_of(attacker, id())
+    is_npc = Map.get(attacker, :is_npc, false)
+    neili = Map.get(attacker, :neili) || 0
+
+    attack_time = if is_npc, do: div(lvl, 25), else: min(div(lvl, 50), 6)
+
+    multi? =
+      (Map.get(attacker, :busy) || 0) == 0 and damage > 120 and neili > 400 and
+        (Map.get(attacker, :action_flag) || 0) != 0 and
+        Skill.skill_of(attacker, "martial-cognize") >= 220 and lvl >= 180 and
+        Skill.skill_of(attacker, "jingluo-xue") >= 200
+
+    if multi? and not is_npc and Skill.lpc_random(rng, 3) != 1 do
+      {0, nil}
+    else
+      {count, busy, cost, multi_msg} =
+        if multi? and attack_time > 0 do
+          busy = if is_npc, do: 1, else: 1 + Skill.lpc_random(rng, attack_time)
+          {attack_time, busy, attack_time * 50, if(is_npc, do: nil, else: @multi_msg)}
+        else
+          {0, 0, 0, nil}
+        end
+
+      splash? =
+        div(damage, 5) > (Map.get(victim, :dex) || 0) and damage > 150 and neili > 200 and
+          Skill.skill_of(attacker, "martial-cognize") >= 220 and lvl >= 160 and
+          Skill.skill_of(attacker, "jingluo-xue") >= 180
+
+      {wound, text, extra} =
+        if splash? do
+          splash = Enum.at(@splash_msgs, Skill.lpc_random(rng, 2))
+          {div(damage - 80, 2), join_msg(multi_msg, splash), %{attacker_neili: cost + 50}}
+        else
+          {0, multi_msg, %{attacker_neili: cost, plain_damage: 1}}
+        end
+
+      extra =
+        if count > 0 do
+          Map.put(extra, :extra_attacks, %{count: count, busy: busy})
+        else
+          extra
+        end
+
+      {wound, text, [], extra}
+    end
+  end
+
+  defp join_msg(nil, b), do: b
+  defp join_msg(a, nil), do: a
+  defp join_msg(a, b), do: a <> b
+
   @impl true
   def practice_cost(), do: %{qi: 88, neili: 0}
 
@@ -273,7 +345,8 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够练六脉神剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -284,7 +357,7 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练六脉神剑必须空手。\n"}
 
       Stats.int(stats) < 36 ->
@@ -327,7 +400,7 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
     "$n随意挥洒，道道剑气纵横交错，宛若天网，$N唯有望洋兴叹，徒呼奈何。\n",
     "$n不闪不避，一招中冲剑直袭$N的胸前大穴，迫得$N只有回身自救。\n",
     "$n六剑连出，剑气回荡，直割得$N眉毛削落，脸面生通，再也不能前进半分！\n",
-    "$n一声长笑，无形剑气四处散开，将$N层层裹住，惟有勉强支撑。才约略摆脱了$n的反击。\n",
+    "$n一声长笑，无形剑气四处散开，将$N层层裹住，惟有勉强支撑。才约略摆脱了$n的反击。\n"
   ]
 
   @impl true
@@ -353,7 +426,10 @@ defmodule Kantele.Combat.Skills.LiumaiShenjian do
     env = Map.get(meta, :env, %{}) || %{}
     stats = Map.get(meta, :stats, %{}) || %{}
     count = Map.get(env, :reborn) || Map.get(env, "reborn") || %{}
-    count = if is_map(count), do: Map.get(count, :count) || Map.get(count, "count") || 0, else: count
+
+    count =
+      if is_map(count), do: Map.get(count, :count) || Map.get(count, "count") || 0, else: count
+
     bonus = if is_map(stats), do: Map.get(stats, :reborn) || %{}, else: %{}
 
     count > 0 or Enum.any?(bonus, fn {_k, v} -> is_number(v) and v > 0 end)

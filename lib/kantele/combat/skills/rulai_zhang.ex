@@ -125,6 +125,56 @@ defmodule Kantele.Combat.Skills.RulaiZhang do
   @impl true
   def valid_enable(usage), do: usage in ["parry", "strike"]
 
+  # LPC `hit_ob(me, victim, i, damage_bonus)`（kungfu/skill/rulai-zhang.c:135）
+  #
+  # 门（C 短路求值顺序原样保留）：`me->is_busy()` 为真直接 0、**不消耗随机数**；
+  # 否则先掷 `random(2)==0` 拒绝，再看对手 busy / damage<150 / neili<600 /
+  # `action_flag==0` / buddhism<300 / rulai-zhang<180。
+  # 过门后：`start_busy(1+random(3))`、自耗 200，固定打 4 段
+  # `do_attack(me, victim, 0, 20)`（第 4 参 20 非 `combat.h` 常量，LPC 原样传入，
+  # 仅影响 `attack_type == TYPE_REGULAR` 的还手分支——本引擎未建模 guarding/还手，
+  # 故不落地）。
+  # 之后 `damage/6 > 对手 con` 时再自耗 80、追加 `(damage-120)/2` 创伤并返回文案；
+  # 否则末尾 `return 1` → `plain_damage: 1`。
+  #
+  # 未建模：`!living(victim)`（引擎只对活着的防守方调 hit_ob）、
+  # `query_temp("rulai-zhang/hit_msg")` 去重（按每次展示）、
+  # `RANK_D->query_respect/query_self` 动态敬称（GAP #758，此处用固定称谓）。
+  @multi_msg "\n$N忽然喝道：「大侠，接在下一掌。」说罢轻飘飘拍出一掌，招式甚为寻常。但掌到中途，忽然微微摇晃，登时一掌变两掌，两掌又变四掌，四势连环，尽数笼罩$n周身。\n"
+  @wound_msgs [
+    "$n被$N凌厉的掌风划中气门，只感内息窒滞，“哇”的喷出一口鲜血！\n",
+    "$N一掌拍出，只听$n胸前“喀嚓喀嚓”几声脆响，竟似断了数根肋骨！\n"
+  ]
+
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    neili = Map.get(attacker, :neili) || 0
+    lvl = Skill.skill_of(attacker, id())
+
+    cond do
+      (Map.get(attacker, :busy) || 0) > 0 ->
+        {0, nil}
+
+      # 非 busy 才消耗这次 random(2)（LPC `random(2) == 0` 为拒绝）
+      Skill.lpc_random(rng, 2) == 0 or
+        (Map.get(victim, :busy) || 0) > 0 or damage < 150 or neili < 600 or
+        (Map.get(attacker, :action_flag) || 0) == 0 or
+        Skill.skill_of(attacker, "buddhism") < 300 or lvl < 180 ->
+        {0, nil}
+
+      true ->
+        busy = 1 + Skill.lpc_random(rng, 3)
+        attacks = %{count: 4, busy: busy}
+
+        if div(damage, 6) > (Map.get(victim, :con) || 0) do
+          text = @multi_msg <> Enum.at(@wound_msgs, Skill.lpc_random(rng, 2))
+          {div(damage - 120, 2), text, [], %{attacker_neili: 280, extra_attacks: attacks}}
+        else
+          {0, @multi_msg, [], %{attacker_neili: 200, plain_damage: 1, extra_attacks: attacks}}
+        end
+    end
+  end
+
   @impl true
   def practice_cost(), do: %{qi: 180, neili: 200}
 
@@ -137,7 +187,8 @@ defmodule Kantele.Combat.Skills.RulaiZhang do
       character.meta.vitals.neili < 220 ->
         {:error, "你的内力不够练千手如来掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -148,7 +199,7 @@ defmodule Kantele.Combat.Skills.RulaiZhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练千手如来掌必须空手。\n"}
 
       Stats.con(stats) < 32 ->

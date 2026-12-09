@@ -133,6 +133,65 @@ defmodule Kantele.Combat.Skills.YuenvJian do
   @impl true
   def valid_enable(usage), do: usage in ["parry", "sword"]
 
+  # LPC `hit_ob(me, victim, damage_bonus, i, attack_time)`（kungfu/skill/yuenv-jian.c:165）
+  #
+  # `attack_time = lvl/40`（上限 7）。七道门（busy / neili<200 /
+  # `sword*3/5 + random(sword) < 对手 dodge` / `is_attacking` /
+  # 映射剑法不是 yuenv-jian / lvl<120）任一成立 → 0。
+  # 过门后：峨嵋弟子 `count = lvl/10`（**非峨嵋 count 保持 0**）；临时
+  # `apply/attack` 与 `apply/damage` 各加 `count`；`start_busy(1+random(attack_time/2))`、
+  # 自耗 `attack_time*20` 内力；循环 `attack_time` 次 `do_attack(me, victim, weapon, 0)`，
+  # 每轮开打前若对手不忙且 `random(2)` 成立则令其忙 1 轮。末尾 `return 1`。
+  #
+  # **LPC 缺陷（有意不复现）**：收尾写的是 `add_temp("apply/attack", count)`（应为
+  # `-count`），照抄会让攻击加成永久累积。本引擎的临时加成只作用于追加轮次，
+  # 故按**本意**回滚，差异已登记在 `docs/skill-hit_ob-移植计划.zh-CN.md` §2.1。
+  @multi_msg_prefix "\n霎那间，只见$N手中"
+  @multi_msg_suffix "轻盈灵动，优美华丽，不带一丝尘俗之气，却将$n攻得无暇反击！\n"
+
+  @impl true
+  def hit_ob(attacker, victim, _damage, _factor, rng) do
+    lvl = Skill.skill_of(attacker, id())
+    neili = Map.get(attacker, :neili) || 0
+    # LPC 读的是基本技能原始等级（不含 enable 映射叠加）
+    sword = Skill.raw_skill_of(attacker, "sword")
+    dodge = Skill.raw_skill_of(victim, "dodge")
+
+    attack_time = min(div(lvl, 40), 7)
+
+    cond do
+      (Map.get(attacker, :busy) || 0) > 0 ->
+        {0, nil}
+
+      true ->
+        # LPC `ap*3/5 + random(ap) < dp`：random 在 neili/mapped 两道门之前求值
+        roll = Skill.lpc_random(rng, sword)
+
+        if neili < 200 or div(sword * 3, 5) + roll < dodge or
+             Map.get(attacker, :is_attacking, false) or
+             Map.get(attacker.mapped || %{}, "sword") != id() or lvl < 120 or
+             attack_time < 1 do
+          {0, nil}
+        else
+          count = if Map.get(attacker, :family_name) == "峨嵋派", do: div(lvl, 10), else: 0
+          busy = 1 + Skill.lpc_random(rng, div(attack_time, 2))
+          weapon = Map.get(attacker, :weapon_name) || "长剑"
+
+          {0, @multi_msg_prefix <> weapon <> @multi_msg_suffix, [],
+           %{
+             attacker_neili: attack_time * 20,
+             extra_attacks: %{
+               count: attack_time,
+               attack: count,
+               damage: count,
+               busy: busy,
+               victim_busy: true
+             }
+           }}
+        end
+    end
+  end
+
   @impl true
   def practice_cost(), do: %{qi: 64, neili: 65}
 
@@ -148,7 +207,8 @@ defmodule Kantele.Combat.Skills.YuenvJian do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不足以练越女剑术。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

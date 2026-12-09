@@ -169,6 +169,21 @@ defmodule Kantele.Combat.Skill do
     | `:attacker_neili` | 攻击方内力自耗（跨进程，经 `combat/attacker-cost` 回传） | `me->add("neili", -n)` |
     | `:victim_jing_wound` | 防守方**精神上限**创伤（削 max_jing，非当前 jing） | `victim->receive_wound("jing", n)` |
     | `:victim_disarm` | 卸下防守方主手武器并掉落回房间（保留 item_id 与自定义属性） | `weap->move(environment(me))` + `reset_action()` |
+    | `:extra_attacks` | 追加攻击：`%{count:, attack:, damage:, busy:, neili:, victim_busy:}` 或其列表（见下） | `hit_ob` 内直接 `COMBAT_D->do_attack(me, victim, …)` |
+
+  `:extra_attacks` 各字段（全部可省略，`count` 必填且 ≤ 0 时该项丢弃）：
+
+    | 字段 | 含义 | 对应 LPC |
+    |---|---|---|
+    | `count` | 追加攻击**轮数**（`do_attack` 循环次数） | `for (i = 0; i < n; i++) do_attack(...)` |
+    | `attack` | 追加期间临时 `apply/attack` 加成 | `add_temp("apply/attack", n)` |
+    | `damage` | 追加期间临时 `apply/damage`（拳脚为 `apply/unarmed_damage`）加成 | `add_temp("apply/damage", n)` |
+    | `busy` | 攻击方 `start_busy` 轮数（只施加一次） | `me->start_busy(n)` |
+    | `neili` | 攻击方内力自耗（只施加一次，跨进程回传） | `me->add("neili", -n)` |
+    | `victim_busy` | 每轮开打前若防守方不忙且 `random(2)` 成立则令其忙 1 轮 | `victim->start_busy(1)` |
+
+  引擎在追加期间自动置 `is_attacking`（对应 `set_temp("is_attacking", 1)`），
+  技能侧可据入参第 1 个 map 的 `:is_attacking` 阻断递归。
 
   绝大多数技能不实现（回落 `{0, nil}`）。
   """
@@ -546,6 +561,24 @@ defmodule Kantele.Combat.Skill do
   # 角色形状（`valid_enable/2` 收到的是角色而非 Fighter）
   def skill_of(%{meta: %{stats: stats}}, name), do: Kantele.Character.Stats.skill(stats, name)
   def skill_of(_attacker, _name), do: 0
+
+  @doc """
+  LPC `query_skill(name)` 的**原始**等级（不含 `enable` 映射叠加）
+
+  `skill_of/2` 读的是 `Fighter.skills` —— 那是「有效等级」，usage 键
+  （sword / dodge / parry / force …）已叠加映射的特技等级，适合攻防当量计算。
+  但少数 `hit_ob` 门读的是基本技能原始等级（yuenv-jian 的
+  `query_skill("sword")`、`victim->query_skill("dodge")`），必须用本函数。
+  快照缺 `:raw_skills`（旧测试夹具）时回落 `skill_of/2`。
+  """
+  def raw_skill_of(%{raw_skills: raw}, name) when is_map(raw) and map_size(raw) > 0 do
+    case Map.get(raw, name, 0) do
+      n when is_integer(n) and n > 0 -> n
+      _ -> 0
+    end
+  end
+
+  def raw_skill_of(attacker, name), do: skill_of(attacker, name)
 
   @doc """
   LPC `random(n)`：返回 `0..n-1`（`n <= 0` 时为 0）

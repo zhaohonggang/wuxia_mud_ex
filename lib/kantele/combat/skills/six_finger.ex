@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.SixFinger do
   @impl true
   def main_skill, do: "six-finger"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -261,6 +260,73 @@ defmodule Kantele.Combat.Skills.SixFinger do
   @impl true
   def valid_enable(usage), do: usage in ["finger", "parry"]
 
+  # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/six-finger.c:409）
+  #
+  # 与 `liumai-shenjian` 同族（文案、七道门、② 溅血分支逐字相同），两处差异
+  # 均为 LPC 原样保留：
+  #   1. `attack_time` 与两道技能门读的是 **liumai-shenjian**（不是 six-finger）——
+  #      LPC 源码 copy-paste 遗留，照抄不改。
+  #   2. 玩家 `start_busy(2 + random(attack_time))`（多 1 轮）；NPC 仍固定 1。
+  @multi_msg "\n霎时间$N只觉思绪狂涌，六脉剑谱中的六路剑法交替展现，登时十指纷弹，此去彼来，连绵无尽。\n"
+  @splash_msgs [
+    "你听到「嗤啦」一声轻响，脸上竟飞溅到了一些血滴！\n",
+    "你只听「噗嗤」一声轻响，一股血柱至$n身上溅出！\n"
+  ]
+
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    # LPC 此处读 liumai-shenjian（源码如此，勿"修正"）
+    lvl = Skill.skill_of(attacker, "liumai-shenjian")
+    is_npc = Map.get(attacker, :is_npc, false)
+    neili = Map.get(attacker, :neili) || 0
+
+    attack_time = if is_npc, do: div(lvl, 25), else: min(div(lvl, 50), 6)
+
+    multi? =
+      (Map.get(attacker, :busy) || 0) == 0 and damage > 120 and neili > 400 and
+        (Map.get(attacker, :action_flag) || 0) != 0 and
+        Skill.skill_of(attacker, "martial-cognize") >= 220 and lvl >= 180 and
+        Skill.skill_of(attacker, "jingluo-xue") >= 200
+
+    if multi? and not is_npc and Skill.lpc_random(rng, 3) != 1 do
+      {0, nil}
+    else
+      {count, busy, cost, multi_msg} =
+        if multi? and attack_time > 0 do
+          busy = if is_npc, do: 1, else: 2 + Skill.lpc_random(rng, attack_time)
+          {attack_time, busy, attack_time * 50, if(is_npc, do: nil, else: @multi_msg)}
+        else
+          {0, 0, 0, nil}
+        end
+
+      splash? =
+        div(damage, 5) > (Map.get(victim, :dex) || 0) and damage > 150 and neili > 200 and
+          Skill.skill_of(attacker, "martial-cognize") >= 220 and lvl >= 160 and
+          Skill.skill_of(attacker, "jingluo-xue") >= 180
+
+      {wound, text, extra} =
+        if splash? do
+          splash = Enum.at(@splash_msgs, Skill.lpc_random(rng, 2))
+          {div(damage - 80, 2), join_msg(multi_msg, splash), %{attacker_neili: cost + 50}}
+        else
+          {0, multi_msg, %{attacker_neili: cost, plain_damage: 1}}
+        end
+
+      extra =
+        if count > 0 do
+          Map.put(extra, :extra_attacks, %{count: count, busy: busy})
+        else
+          extra
+        end
+
+      {wound, text, [], extra}
+    end
+  end
+
+  defp join_msg(nil, b), do: b
+  defp join_msg(a, nil), do: a
+  defp join_msg(a, b), do: a <> b
+
   @impl true
   def practice_cost(), do: %{qi: 88, neili: 0}
 
@@ -270,7 +336,8 @@ defmodule Kantele.Combat.Skills.SixFinger do
       character.meta.vitals.qi < 100 ->
         {:error, "你的体力太低了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -280,7 +347,7 @@ defmodule Kantele.Combat.Skills.SixFinger do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练六脉神剑必须空手。\n"}
 
       Stats.int(stats) < 36 ->
@@ -323,7 +390,7 @@ defmodule Kantele.Combat.Skills.SixFinger do
     "$n随意挥洒，道道剑气纵横交错，宛若天网，$N唯有望洋兴叹，徒呼奈何。\n",
     "$n不闪不避，一招中冲剑直袭$N的胸前大穴，迫得$N只有回身自救。\n",
     "$n六剑连出，剑气回荡，直割得$N眉毛削落，脸面生通，再也不能前进半分！\n",
-    "$n一声长笑，无形剑气四处散开，将$N层层裹住，惟有勉强支撑。才约略摆脱了$n的反击。\n",
+    "$n一声长笑，无形剑气四处散开，将$N层层裹住，惟有勉强支撑。才约略摆脱了$n的反击。\n"
   ]
 
   @impl true

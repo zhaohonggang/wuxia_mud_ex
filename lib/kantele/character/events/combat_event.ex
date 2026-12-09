@@ -307,8 +307,33 @@ defmodule Kantele.Character.CombatEvent do
       schedule_self("combat/tick", %{}, @tick_interval)
     end
 
+    {conn, _character} = settle_round(conn, character, attacker, attacker_fighter, 0)
+    conn
+  end
+
+  # 一轮攻击的完整结算（含该轮 `hit_ob` 要求的追加攻击）。
+  #
+  # LPC 的 `COMBAT_D->do_attack` 是同步的：打完全部落地（affect_by /
+  # receive_damage / start_busy）才返回，所以 `hit_ob` 里再调 `do_attack`
+  # 时，被重入的那一轮看到的是**已更新**的防守方（可能已死、已忙、内力已扣）。
+  # 这里逐轮重算 `Fighter.from_character/1` 复现该语义。
+  #
+  # `depth` 是重放深度上限，纯防御性兜底：技能侧的 `is_attacking` 已能阻断
+  # 递归，但技能若误报该状态也不该把进程打爆。
+  @max_extra_attack_depth 2
+
+  defp settle_round(conn, character, attacker, attacker_fighter, depth) do
+    round = Engine.attack_round(attacker_fighter, Fighter.from_character(character))
+    {conn, character} = apply_round(conn, character, attacker, attacker_fighter, round)
+
+    Enum.reduce(round.extra_attacks, {conn, character}, fn spec, {conn, character} ->
+      replay_extra_attacks(conn, character, attacker, attacker_fighter, spec, depth)
+    end)
+  end
+
+  # 单轮结算（伤害尚未落地前的全部步骤，顺序与 LPC do_attack 一致）
+  defp apply_round(conn, character, attacker, attacker_fighter, round) do
     victim_fighter = Fighter.from_character(character)
-    round = Engine.attack_round(attacker_fighter, victim_fighter)
 
     # LPC `hit_ob()` 的蛇毒分支（inherit/char/snake.c）：依赖本轮 damage 与
     # 防守方完整 vitals/skills/applies，故在防守方进程里算，再按 Round 同路径落地。
@@ -354,20 +379,95 @@ defmodule Kantele.Character.CombatEvent do
     # 叠加进本次 damage 一并结算（仍走 apply_hit 的死亡/点到即止判定）。
     damage = round.damage + round.plain_damage + venom.plain_damage
 
-    case {round.outcome,
-          damage > 0 or round.wounded > 0 or round.victim_jing_wound > 0 or round.disarm} do
-      {:hit, true} ->
-        apply_hit(conn, character, attacker, %{
-          damage: damage,
-          wounded: round.wounded,
-          jing_wound: round.victim_jing_wound,
-          disarm: round.disarm
-        })
+    conn =
+      case {round.outcome,
+            damage > 0 or round.wounded > 0 or round.victim_jing_wound > 0 or round.disarm} do
+        {:hit, true} ->
+          apply_hit(conn, character, attacker, %{
+            damage: damage,
+            wounded: round.wounded,
+            jing_wound: round.victim_jing_wound,
+            disarm: round.disarm
+          })
 
-      _ ->
-        conn
+        _ ->
+          conn
+      end
+
+    # `apply_hit` 可能写回角色（气血/卸兵刃/死亡/点到即止），故以
+    # `private.update_character` 为准继续后续轮次。
+    {conn, current_character(conn)}
+  end
+
+  # 重放 `hit_ob` 要求的追加攻击（LPC `hit_ob` 内直接调 `COMBAT_D->do_attack`）。
+  #
+  # LPC 里这些调用被 `if (! me->is_fighting(victim)) break;` 夹住，且攻击方的
+  # `start_busy` / `add("neili", -n)` 只在进循环**前**做一次——故这里同样一次性
+  # 回传忙乱与内力，循环内只逐轮结算。
+  defp replay_extra_attacks(conn, character, attacker, attacker_fighter, spec, depth) do
+    if depth >= @max_extra_attack_depth or not still_fighting?(character, attacker) do
+      {conn, character}
+    else
+      notify_attacker_busy(attacker, Map.get(spec, :busy, 0))
+      notify_attacker_cost(attacker, Map.get(spec, :neili, 0), %{}, %{})
+      fighter = extra_fighter(attacker_fighter, spec)
+
+      Enum.reduce_while(1..spec.count, {conn, character}, fn _, {conn, character} ->
+        if still_fighting?(character, attacker) do
+          {:cont, extra_round(conn, character, attacker, fighter, spec, depth)}
+        else
+          {:halt, {conn, character}}
+        end
+      end)
     end
   end
+
+  defp extra_round(conn, character, attacker, fighter, spec, depth) do
+    # LPC yuenv-jian：每轮开打前，若防守方不忙且 random(2) 成立则 `start_busy(1)`
+    character =
+      if Map.get(spec, :victim_busy, false) and not busy?(character) and :rand.uniform(2) == 1 do
+        put_combat(character, Combat.start_busy(character.meta.combat, 1))
+      else
+        character
+      end
+
+    settle_round(put_character(conn, character), character, attacker, fighter, depth + 1)
+  end
+
+  # 追加攻击期间的攻击方快照：叠加临时 `apply/attack` 与 `apply/damage`
+  # （LPC `add_temp("apply/attack", n)` / `add_temp("apply/damage", n)`），
+  # 扣掉本轮内力自耗，并置 `is_attacking`（LPC `set_temp("is_attacking", 1)`）
+  # 阻断 `hit_ob` 递归。
+  defp extra_fighter(fighter, spec) do
+    attack = Map.get(spec, :attack, 0)
+    damage = Map.get(spec, :damage, 0)
+    neili = Map.get(spec, :neili, 0)
+
+    applies =
+      fighter.applies
+      |> Map.update(:attack, attack, &((&1 || 0) + attack))
+      |> Map.update(extra_damage_key(fighter.attack_skill), damage, &((&1 || 0) + damage))
+
+    %{
+      fighter
+      | applies: applies,
+        neili: max((fighter.neili || 0) - neili, 0),
+        is_attacking: true
+    }
+  end
+
+  # 与 `Engine.damage_key/1` 同义：拳脚走 `unarmed_damage`，兵器走 `damage`
+  defp extra_damage_key("unarmed"), do: :unarmed_damage
+  defp extra_damage_key(_skill), do: :damage
+
+  defp still_fighting?(%{meta: %{combat: %Combat{} = combat}}, attacker) do
+    not combat.dead and Combat.enemy?(combat, attacker.id)
+  end
+
+  defp still_fighting?(_character, _attacker), do: false
+
+  defp busy?(%{meta: %{combat: %Combat{} = combat}}), do: combat.busy > 0
+  defp busy?(_character), do: false
 
   # 防守方内力削减（hit_ob `extra[:victim_neili]`，LPC `victim->add("neili", -n)`）
   defp apply_victim_neili(character, amount) when is_integer(amount) and amount > 0 do
@@ -436,6 +536,22 @@ defmodule Kantele.Character.CombatEvent do
     :ok
   end
 
+  # 攻击方忙乱回写（LPC `me->start_busy(n)`，n 由 `hit_ob` 的追加攻击给出）。
+  # 与内力自耗同向：结算在防守方进程，只能经事件让攻击方自己落忙乱。
+  defp notify_attacker_busy(_attacker, rounds) when not (is_integer(rounds) and rounds > 0),
+    do: :ok
+
+  defp notify_attacker_busy(attacker, rounds) do
+    if Process.alive?(attacker.pid) do
+      send(
+        attacker.pid,
+        %Event{from_pid: self(), topic: "combat/attacker-cost", data: %{busy: rounds}}
+      )
+    end
+
+    :ok
+  end
+
   @doc """
   攻击方内力自耗结算（`combat/attacker-cost`，由防守方的 `incoming` 发来）
 
@@ -444,26 +560,37 @@ defmodule Kantele.Character.CombatEvent do
   """
   def attacker_cost(conn, %{data: data}) when is_map(data) do
     amount = Map.get(data, :neili, 0)
+    busy = Map.get(data, :busy, 0)
     env_updates = Map.get(data, :env_updates, %{})
     temp_updates = Map.get(data, :temp_updates, %{})
 
-    if (not is_integer(amount) or amount <= 0) and map_size(env_updates) == 0 and
+    if (not is_integer(amount) or amount <= 0) and
+         (not is_integer(busy) or busy <= 0) and
+         map_size(env_updates) == 0 and
          map_size(temp_updates) == 0 do
       conn
     else
-      apply_attacker_cost(conn, amount, env_updates, temp_updates)
+      apply_attacker_cost(conn, amount, busy, env_updates, temp_updates)
     end
   end
 
   def attacker_cost(conn, _event), do: conn
 
-  defp apply_attacker_cost(conn, amount, env_updates, temp_updates) do
+  defp apply_attacker_cost(conn, amount, busy, env_updates, temp_updates) do
     character = conn.character
 
     character =
       if is_integer(amount) and amount > 0 do
         vitals = character.meta.vitals
         put_vitals(character, %{vitals | neili: max(vitals.neili - amount, 0)})
+      else
+        character
+      end
+
+    # LPC `me->start_busy(n)`：追加攻击前把攻击方自己按住的轮数
+    character =
+      if is_integer(busy) and busy > 0 do
+        put_combat(character, Combat.start_busy(character.meta.combat, busy))
       else
         character
       end
