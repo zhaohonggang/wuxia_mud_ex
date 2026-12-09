@@ -267,7 +267,7 @@ defmodule Kantele.World.ItemStudy do
     defp parse_arg(_), do: {nil, nil}
 
     defp improve(stats, skill) do
-      {stats, _} = Stats.improve_skill(stats, skill)
+      {stats, _} = Kantele.Character.SkillUpgrade.improve(stats, skill)
       stats
     end
 
@@ -377,7 +377,7 @@ defmodule Kantele.World.ItemStudy do
 
     # 简化模型：每次研读升 1 级（与 StudyCommand 一致）
     defp apply_gain(stats, _gain) do
-      {stats, _} = Stats.improve_skill(stats, "liangyi-jian")
+      {stats, _} = Kantele.Character.SkillUpgrade.improve(stats, "liangyi-jian")
       stats
     end
 
@@ -436,7 +436,7 @@ defmodule Kantele.World.ItemStudy do
     end
 
     defp apply_gain(stats, _gain) do
-      {stats, _} = Stats.improve_skill(stats, "parry")
+      {stats, _} = Kantele.Character.SkillUpgrade.improve(stats, "parry")
       stats
     end
 

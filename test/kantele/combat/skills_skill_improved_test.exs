@@ -1,6 +1,7 @@
 defmodule Kantele.Combat.SkillsSkillImprovedTest do
   use ExUnit.Case, async: true
 
+  alias Kantele.Character.SkillUpgrade
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skills
 
@@ -44,6 +45,22 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
 
     assert result.skills == %{"beta" => 20}
     assert stats.skills == %{"alpha" => 10, "beta" => 20}
+  end
+
+  test "SkillUpgrade.improve/2 fires skill_improved/1 after a successful level-up" do
+    stats = %Stats{skills: %{"canhe-zhi" => 5, "lianhua-zhi" => 100}}
+
+    {result, improved?} = SkillUpgrade.improve(stats, "canhe-zhi")
+
+    assert improved?
+    assert Stats.skill(result, "canhe-zhi") == 6
+    refute Map.has_key?(result.skills, "lianhua-zhi")
+  end
+
+  test "SkillUpgrade.apply_skill_improved/2 leaves unknown skills untouched" do
+    stats = %Stats{skills: %{"unknown" => 9}}
+
+    assert SkillUpgrade.apply_skill_improved("no-such-skill", stats) == stats
   end
 
   test "sub_skill family deletes every LPC sub_skill on improvement" do

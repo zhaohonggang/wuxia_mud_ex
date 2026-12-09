@@ -110,7 +110,7 @@ defmodule Kantele.Character.PracticeCommand do
          :ok <- check_jing(vitals),
          :ok <- check_vitals(vitals, cost),
          :ok <- check_available_potential(stats) do
-      {stats, _gained?} = Stats.improve_skill(stats, skill_id)
+      {stats, _gained?} = Kantele.Character.SkillUpgrade.improve(stats, skill_id)
       # b1：潜能消耗记入 learned_points 池（可用潜能 = potential - learned_points）
       stats = Stats.spend_potential(stats, LearnGate.learn_cost())
       {stats, extra} = maybe_unlock_perform(skill_id, stats)

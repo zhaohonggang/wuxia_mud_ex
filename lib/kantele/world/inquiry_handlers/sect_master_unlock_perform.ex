@@ -112,7 +112,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
 
   defp improve_all(stats, skills) when is_list(skills) do
     Enum.reduce(skills, stats, fn skill, acc ->
-      {acc, _improved?} = Stats.improve_skill(acc, skill)
+      {acc, _improved?} = Kantele.Character.SkillUpgrade.improve(acc, skill)
       acc
     end)
   end

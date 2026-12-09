@@ -150,9 +150,9 @@ defmodule Kantele.Character.StudyCommand do
             if Stats.skill(stats, skill_id) == 0 do
               # 首次学习：初始化为 0 级再提升
               stats = %{stats | skills: Map.put(stats.skills, skill_id, 0)}
-              Stats.improve_skill(stats, skill_id)
+              Kantele.Character.SkillUpgrade.improve(stats, skill_id)
             else
-              Stats.improve_skill(stats, skill_id)
+              Kantele.Character.SkillUpgrade.improve(stats, skill_id)
             end
 
           # 消耗 learned_points（潜能已用）

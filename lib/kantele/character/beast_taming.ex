@@ -526,7 +526,7 @@ defmodule Kantele.Character.BeastTaming do
     case Map.get(character.meta || %{}, :stats) do
       %Stats{} = stats ->
         if int(character) > 0 and LearnGate.can_improve?(stats, @skill) do
-          {new_stats, _} = Stats.improve_skill(stats, @skill)
+          {new_stats, _} = Kantele.Character.SkillUpgrade.improve(stats, @skill)
           put_character(conn, %{character | meta: Map.put(character.meta, :stats, new_stats)})
         else
           conn

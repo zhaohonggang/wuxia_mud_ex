@@ -110,7 +110,7 @@ defmodule Kantele.World.InquiryHandlers.WudangJiuyang do
   defp mark_set?(_marks, _mark), do: false
 
   defp improve(%Stats{} = stats, skill) when is_binary(skill) and byte_size(skill) > 0 do
-    {updated, _improved?} = Stats.improve_skill(stats, skill)
+    {updated, _improved?} = Kantele.Character.SkillUpgrade.improve(stats, skill)
     updated
   end
 

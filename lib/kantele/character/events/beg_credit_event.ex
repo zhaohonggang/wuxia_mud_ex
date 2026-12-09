@@ -22,7 +22,7 @@ defmodule Kantele.Character.BegCreditEvent do
     case result do
       :success ->
         stats = character.meta.stats || %Stats{}
-        {stats, _improved} = Stats.improve_skill(stats, "begging")
+        {stats, _improved} = Kantele.Character.SkillUpgrade.improve(stats, "begging")
 
         stats =
           %{stats |

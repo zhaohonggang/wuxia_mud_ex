@@ -176,7 +176,11 @@ defmodule Kantele.Combat.FlowTest do
       )
 
     base = boar()
-    busy_combat = Combat.start_busy(base.meta.combat, 3)
+
+    # 高护甲让 wound_split 恒为 0 创伤：气血下降只可能来自 `damage > 0`，
+    # 才能稳定验证 LPC `combatd.c:1001-1004` 的「damage>0 才打断忙乱」。
+    armored = %{base.meta.combat | temp: Map.put(base.meta.combat.temp, :armor, 1000)}
+    busy_combat = Combat.start_busy(armored, 3)
     b = %{base | meta: %{base.meta | combat: busy_combat}}
     assert Combat.busy?(b.meta.combat)
 

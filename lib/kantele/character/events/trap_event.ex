@@ -122,7 +122,9 @@ defmodule Kantele.Character.TrapEvent do
     meta = current(conn).meta
 
     stats =
-      Enum.reduce(1..levels, meta.stats, fn _, acc -> elem(Stats.improve_skill(acc, skill), 0) end)
+      Enum.reduce(1..levels, meta.stats, fn _, acc ->
+        elem(Kantele.Character.SkillUpgrade.improve(acc, skill), 0)
+      end)
 
     {stage(conn, %{current(conn) | meta: %{meta | stats: stats}}), texts}
   end

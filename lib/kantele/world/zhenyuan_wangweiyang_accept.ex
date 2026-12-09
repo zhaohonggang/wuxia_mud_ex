@@ -178,7 +178,7 @@ defmodule Kantele.World.ZhenyuanWangweiyangAccept do
       stats =
         @improve_skills
         |> Enum.reduce(stats, fn skill, acc ->
-          {acc, _improved?} = Stats.improve_skill(acc, skill)
+          {acc, _improved?} = Kantele.Character.SkillUpgrade.improve(acc, skill)
           acc
         end)
         |> Stats.learn_perform(@perform_id)

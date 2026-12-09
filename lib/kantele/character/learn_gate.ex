@@ -22,6 +22,7 @@ defmodule Kantele.Character.LearnGate do
       config :ex_venture, enable_exp_gate: true
   """
 
+  alias Kantele.Character.SkillUpgrade
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skills
 
@@ -76,7 +77,7 @@ defmodule Kantele.Character.LearnGate do
   """
   def improve_skill(%Stats{} = stats, skill_id) when is_binary(skill_id) do
     if can_improve_skill?(stats, skill_id) do
-      Stats.improve_skill(stats, skill_id)
+      SkillUpgrade.improve(stats, skill_id)
     else
       {stats, false}
     end

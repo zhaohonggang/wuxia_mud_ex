@@ -1342,7 +1342,7 @@ defmodule Kantele.Character.GiveEvent do
 
           # improve_skill("martial-cognize", 1500000) → 本引擎 +1 级
           stats =
-            case Kantele.Character.Stats.improve_skill(character.meta.stats, "martial-cognize") do
+            case Kantele.Character.SkillUpgrade.improve(character.meta.stats, "martial-cognize") do
               {new_stats, _} -> new_stats
               _ -> character.meta.stats
             end

@@ -66,17 +66,32 @@ EX 实现：每个模块新增 `@sub_skills` 与 `skill_improved/1`，用 `Stats
 
 这些项保持 Task #1698 的后续范围，不在批 65 内静默处理。
 
-### 2.4 后续引擎收口（新发现，未闭合）
+### 2.4 引擎收口（已落地）
 
 LPC `feature/skill.c:342` 在**任意**技能升级路径上都调用 `SKILL_D(skill)->skill_improved`。
-EX 目前只有 `SkillsEvent.learn_levels/5` 在「学习」路径调用该回调；`Stats.improve_skill/2`
-直调点（秘籍、授予、绝招加级等）尚未统一触发。这不影响本批回调本身的正确性，
-但会让子技能清理在那些路径上不生效。需另立批次把升级入口统一到共享 helper
-（助手函数先 `Stats.improve_skill/2`，再按技能 id 调 `skill_improved/1`），不得只改单条路径。
+新增 `Kantele.Character.SkillUpgrade.improve/2`：先 `Stats.improve_skill/2`，成功时再按
+技能 id 调 `skill_improved/1`。`SkillsEvent`、`LearnGate.improve_skill/2` 以及所有
+真正使用返回值的直调点（学习/研习/秘籍/授予/绝招加级/驯兽等）已改走统一入口，
+避免只对单条路径生效。
+
+### 2.5 既有副作用丢失路径（本批未改，需另案）
+
+以下三处 LPC `improve_skill` 在 EX 中**连返回值都未使用**，属于既有实现缺陷，
+不是 `skill_improved` 回调能单独修好的，本批保持原样并登记：
+
+- `lib/kantele/item/qianzhumiji.ex:193`（`qianzhu-wandushou`）
+- `lib/kantele/item/yinzhen.ex:151`（`zhenjiu-shu`）
+- `lib/kantele/world/room/wudu_liandu.ex:239-240`（`poison` / `wudu-qishu`；
+  同段 exp/score/potential 的 `add_*` 返回值也未写回）
 
 ## 3. 验证
 
 - `mix compile` 必过。
-- 定向测试：`test/kantele/combat/skills_skill_improved_test.exs`。
-- 回归：`test/kantele/combat` + `test/kantele/character/commands/research_command_test.exs`。
+- 定向测试：`test/kantele/combat/skills_skill_improved_test.exs`（4 tests / 0 failures）。
+- 回归：`test/kantele/combat` + `research_command` + 学习/研习/驯兽/陷阱/乞讨/
+  赠礼/秘籍/镇远授艺等 13 组相关测试，共 **2926 tests / 0 failures**。
+- 加固 `flow_test.exs` #1693 用例：旧 fixture 用「qi 下降」判定命中，
+  在只有 `wounded` 而无 `damage` 的回合会误判；现给靶子高护甲使 `wound_split`
+  恒为 0，确保 qi 下降只来自 `damage > 0`，与 LPC `combatd.c:1001-1004` 同门。
+  seed `407266` / `172831` 复测均绿。
 - `python tools/audit_doc_impl.py` 基线保持全 0（`dead_perform_grants: 2` 预期）。
