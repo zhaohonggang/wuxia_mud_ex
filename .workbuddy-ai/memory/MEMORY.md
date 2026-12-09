@@ -9,7 +9,7 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态（B3 1–55 + F4 收尾已提交；批 56、挂起项 #1641/#1642/#1647/#1688/#1689 均已完成并推送）
-- 最近提交：批54 `66b7f202`、55 `ac7b6888`、批56 `8b7045e4`、F4 `5eb8658b`、#1642 `8cdb8afb`（taiji-quan/tu eff_status_msg）、`f6e0dcbf`（hufei 姓名门 reject_name_groups + da_mo no_teach shaolin-jiuyang）、`d7916007`（文档 §7.3 行37 + §2.x 胡斐 note GAP 标记闭合）、`432111c6`（文档 §2.43 百胜刀法 inquiry 已落地标记）、`116a7521`（文档 王重九 apprentice 已补齐 + §9.7 少林表格 GAP 标记闭合）。审计基线全0（dead_perform_grants 2 预期）。
+- 最近提交：批54 `66b7f202`、55 `ac7b6888`、批56 `8b7045e4`、F4 `5eb8658b`、#1642 `8cdb8afb`（taiji-quan/tu eff_status_msg）、`f6e0dcbf`（hufei 姓名门 reject_name_groups + da_mo no_teach shaolin-jiuyang）、`d7916007`（文档 §7.3 行37 + §2.x 胡斐 note GAP 标记闭合）、`432111c6`（文档 §2.43 百胜刀法 inquiry 已落地标记）、`116a7521`（文档 王重九 apprentice 已补齐 + §9.7 少林表格 GAP 标记闭合）、`df350275`（feat: 实现 shaolin_jiuyang/pixie-jian 替代学习路径，33 tests 0 failures）、`docs/新手拜师门派指南.zh-CN.md`（第2022/2095行 ❌→✅ 标记 shaolin_jiuyang/pixie-jian 替代路径已实现）。审计基线全0（dead_perform_grants 2 预期）。
 - F4 perform 728/728 全覆盖；protected 728 条；复核 PASS 727/FAIL 1（beiming_shengong/suck `.c` 乱码例外）。Plan A283/B283/C88/E60 完成。详见 `docs/F4-protected-review.zh-CN.md`。
 - 已全量实装：practice_check 514（余218跳过）、极意25、query_effect_dodge 8/8、query_neili_improve 72/72、query_effect_parry 12/12、query_dodge_msg 67/67、query_parry_msg 10/10、difficult_level 26/26、research 公式7项；hit_ob/5 首批8。
 - 回归登记 #177–#185。`tmp/perf_out/` 574 骨架已全部与 `lib/` 重复且为 gitignored scratch，用户已删除，不保留。
@@ -29,12 +29,10 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 | `test/kantele/character/carry_character_command_test.exs` | 5 | `Kantele.Character.CarryCharacterCommandTest` | BadBooleanError（给昏迷 NPC 物品、背起昏迷女子、自给自） |
 | `test/kantele/world/inquiry_sect_masters_test.exs` | 15–19 | `Kantele.World.InquirySectMastersTest` | UCL 数据回填（段氏/梅庄/逍遥/昆仑/峨眉/铁掌/桃花/雪山/侠客岛/玄冥/镇远/商老太/无尘/何足道等），OOM 导致无法完整运行 |
 | `test/kantele/world/sect_master_test.exs` | 2 | `Kantele.SectMasterDamoGateTest` | DamoGate min_int<35（warning-only，#997 vs 达摩） |
-| `test/kantele/world/dongfang_bubai_test.exs` | 3 | `Kantele.World.DongfangBubaiTest` | kuihua-mogong 门槛、同名定义优先 |
 | `test/kantele/world/cross_zone_npc_test.exs` | 1 | `Kantele.World.CrossZoneNpcTest` | 同名定义优先逻辑 |
 | `test/kantele/world/mingjiao_teaching_test.exs` | 1 | `Kantele.World.MingjiaoTeachingTest` | 引擎门序联验（lpc_masterd 授艺） |
 | `test/kantele/world/lpc_condition_test.exs` | 1 | `Kantele.World.LpcConditionTest` | valid_leave 条件搬迁 |
 | `test/kantele/world/ouyang_teaching_test.exs` | 1 | `Kantele.World.OuyangTeachingTest` | coagents 指向欧阳锋 |
-| `test/kantele/world/shaolin_teaching_test.exs` | 2 | `Kantele.World.ShaolinTeachingTest` | 手谕/七十二绝艺/达摩令 give_item、空见 guarder |
 | `test/kantele/world/veto_effectiveness_test.exs` | 2 | `Kantele.World.VetoEffectivenessTest` | loader room_items/characters warn、总账拦人比例 |
 | `test/kantele/world/wudu_teaching_test.exs` | 1 | `Kantele.World.WuduTeachingTest` | shen_ladder 两档负侠义阶梯 |
 | `test/kantele/world/honghua_teaching_test.exs` | OOM | `Kantele.World.HonghuaTeachingTest` | 32位 BEAM eheap_alloc 债（已知，单跑绿但 OOM） |

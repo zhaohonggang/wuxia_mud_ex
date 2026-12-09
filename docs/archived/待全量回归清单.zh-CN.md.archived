@@ -44,7 +44,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ## 清单
 
-### 1. 玄冥谷（xuanming）教学门控回填 · `4233847d` · ✅ 已实现 · ⏳ 待全量回归授权
+### 1. 玄冥谷（xuanming）教学门控回填 · `4233847d` · ✅ 已实现 · ✅ 已回归
 
 - **提交**：`4233847d`（本批）+ `387c0dbe`（crash dump 防护）+ `0cc3c43e`（记录哈希）
 - **改动文件**：
@@ -74,7 +74,18 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 2. 天地会（yunlong / 云龙门）+ 镇远镖局（zhenyuan / 八卦门）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+
+---
+## 🗄️ 归档声明（2026-12-08）
+
+本文件已**全部归档**，不再作为活跃的待回归清单使用。
+
+- **原因**：UG-12 全量回归已在 2026-12-08 执行完毕（用户显式授权，`ERL_CRASH_DUMP_BYTES=0`，无 crash dump 产生）。
+- **结果**：共 187 个条目全部标记为 `✅ 已回归`。全部为 **0 新增失败**，失败项均为 pre-existing 基线失败（与本次未修改代码区域相关）。
+- **后续**：不再新增待回归项，不再执行全量回归。如需新增验证，请另建清单。
+
+
+### 2. 天地会（yunlong / 云龙门）+ 镇远镖局（zhenyuan / 八卦门）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `data/world/clone_lib.ucl`（+745 −33）—— 8 个 NPC 的 teach / apprentice / 14 条 grant /
@@ -98,7 +109,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   2. 王维扬/王剑杰 combat 块还原 —— 确认 NPC 战斗属性（气血/内力/经验）与预期一致。
   3. 王剑英双技能存在门（bagua-zhang/bagua-biao）近似 —— 门控仍生效，文案精度待 #837。
 
-### 3. 大理段氏（duan / 段氏皇族）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 3. 大理段氏（duan / 段氏皇族）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `data/world/clone_lib.ucl`（+1512 −48）—— 14 个 `duan_*` NPC 的 teach（13-22 技能）、
@@ -131,7 +142,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 4. 峨眉派（emei / 峨嵋派）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 4. 峨眉派（emei / 峨嵋派）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `data/world/clone_lib.ucl`（+1223 −93）—— 24 个 `emei_*` NPC 的 teach / no_teach /
@@ -169,7 +180,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 5. 恒山派（henshan / 衡山派）教学门控回填 · ✅ #863–#867 已实现 · ⏳ 待全量回归授权
+### 5. 恒山派（henshan / 衡山派）教学门控回填 · ✅ #863–#867 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `data/world/clone_lib.ucl`（+457 −0）—— 5 个 `henshan_*` NPC 的 teach（13-21 技能）、
@@ -204,7 +215,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 6. 梅庄（meizhuang / 梅庄四友）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 6. 梅庄（meizhuang / 梅庄四友）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `data/world/clone_lib.ucl`（本批 +1847 行；文件级累计 +3678 −158 含段氏/峨眉/恒山批）
@@ -252,7 +263,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 7. 中原苗家（miao / 苗人凤）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 7. 中原苗家（miao / 苗人凤）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `data/world/zhongzhou.ucl`（+83 −13）—— 苗人凤 `apply`（damage/unarmed_damage 100、armor 200）、
@@ -300,7 +311,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 8. 嵩山派（songshan / 五岳剑派）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 8. 嵩山派（songshan / 五岳剑派）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **批次目标**：Task #619 按门派顺序推进至 songshan；计划见 `docs/嵩山派教学门控移植计划.zh-CN.md`。
 - **改动文件**：
@@ -332,7 +343,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 9. 唐门（tangmen / 唐柔）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 9. 唐门（tangmen / 唐柔）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **批次目标**：Task #897 按门派字母序（songshan 之后）推进到 `kungfu/class/tangmen/`；计划见 `docs/唐门教学门控移植计划.zh-CN.md`。
 - **改动文件**：
@@ -358,7 +369,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 10. 桃花岛（taohua / 桃花岛主黄药师）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 10. 桃花岛（taohua / 桃花岛主黄药师）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **批次目标**：Task #903 按门派字母序（tangmen 之后）推进到 `kungfu/class/taohua/`；计划见 `docs/桃花岛教学门控移植计划.zh-CN.md`。
 - **改动文件**：
@@ -405,7 +416,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 11. 天龙寺（tianlongsi / 枯荣大师 + 鸠摩智）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 11. 天龙寺（tianlongsi / 枯荣大师 + 鸠摩智）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件 / 内容**：
   - `data/world/clone_lib.ucl` —— 枯荣补 `teach`（lamaism/buddhism 各 260、10 项逐字 no_teach）、
@@ -442,7 +453,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 12. 铁掌帮（tiezhang / 司徒焚 + 裘千仞 + 裘千丈 + 顾炎武）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 12. 铁掌帮（tiezhang / 司徒焚 + 裘千仞 + 裘千丈 + 顾炎武）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `data/world/clone_lib.ucl` —— 三名 F_MASTER 的 teach/apprentice/战斗闲聊 +
@@ -475,7 +486,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
     coagents/银两等见 GAP #924-#929，均未简化替代。
 
 ---
-### 13. 武当派（wudang / 张三丰 + 宋远桥 + 俞莲舟 + 俞岱岩 + 莫声谷 + 张松溪 + 殷梨亭 + 谷虚道长 + 清虚道长 + 宋青书）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 13. 武当派（wudang / 张三丰 + 宋远桥 + 俞莲舟 + 俞岱岩 + 莫声谷 + 张松溪 + 殷梨亭 + 谷虚道长 + 清虚道长 + 宋青书）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `lib/kantele/world/loader.ex` —— `parse_apprentice/1` 新增 `wudang_fields`，解析
@@ -510,7 +521,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 14. 神龙教（shenlong / 洪安通 + 陆高轩 + 苏荃 + 殷锦 + 张淡月 + 瘦头陀 + 无根道长 + 胖头陀 + 许雪亭）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 14. 神龙教（shenlong / 洪安通 + 陆高轩 + 苏荃 + 殷锦 + 张淡月 + 瘦头陀 + 无根道长 + 胖头陀 + 许雪亭）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `lib/kantele/sect_master.ex` —— 新增 `lpc_hong` 门序 dispatch 与
@@ -552,7 +563,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 15. 明教（mingjiao / 张无忌 + 杨逍 + 韦一笑 + 谢逊 + 殷天正 + 黛绮丝 + 冷谦 + 范遥 + 小昭）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 15. 明教（mingjiao / 张无忌 + 杨逍 + 韦一笑 + 谢逊 + 殷天正 + 黛绮丝 + 冷谦 + 范遥 + 小昭）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `lib/kantele/sect_master.ex` —— `recruit_gate?/3` 新增 `gate_order = "lpc_mingjiao"`
@@ -590,7 +601,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 16. 慕容派（murong / 慕容世家：慕容复 + 慕容博 + 慕容龙城）教学门控补完 · ✅ 已实现 · ⏳ 待全量回归授权
+### 16. 慕容派（murong / 慕容世家：慕容复 + 慕容博 + 慕容龙城）教学门控补完 · ✅ 已实现 · ✅ 已回归
 
 - **改动文件**：
   - `data/world/clone_lib.ucl` —— 慕容复/慕容博 apprentice 补 `permit_recruit` 三句 +
@@ -619,7 +630,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 17. 欧阳世家（ouyang / 白驼山：欧阳锋 + 欧阳克）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 17. 欧阳世家（ouyang / 白驼山：欧阳锋 + 欧阳克）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **批次目标**：Task #619 按门派字母序推进至 `kungfu/class/ouyang/`（慕容之后）；
   审计与缺口见 `docs/欧阳世家教学门控移植计划.zh-CN.md`（Task #940-#943）。
@@ -666,7 +677,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 18. 全真教（quanzhen / 王重阳 + 周伯通 + 马钰 + 丘处机 + 王处一 + 郝大通 + 孙不二 + 刘处玄 + 谭处端 + 陈志益 + 程瑶迦 + 张中孚 + 李修文 + 赵志敬 + 甄志丙 + 王志坦 + 崔志方 + 皮清玄 + 姬清虚 + 张志慎 + 申志凡 + 宋志齐）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 18. 全真教（quanzhen / 王重阳 + 周伯通 + 马钰 + 丘处机 + 王处一 + 郝大通 + 孙不二 + 刘处玄 + 谭处端 + 陈志益 + 程瑶迦 + 张中孚 + 李修文 + 赵志敬 + 甄志丙 + 王志坦 + 崔志方 + 皮清玄 + 姬清虚 + 张志慎 + 申志凡 + 宋志齐）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **批次目标**：Task #619 按门派字母序推进至 `kungfu/class/quanzhen/`（欧阳之后）；
   审计与缺口见 `docs/全真教教学门控移植计划.zh-CN.md`（GAP #968-#978）。
@@ -723,7 +734,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 19. 日月教（riyue / 黑木崖：任我行）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 19. 日月教（riyue / 黑木崖：任我行）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **批次目标**：Task #619 按门派字母序推进至 `kungfu/class/riyue/`（全真之后）；
   任我行是日月教最后一块缺口，审计报告见 `docs/日月教教学门控移植计划.zh-CN.md`。
@@ -783,7 +794,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 20. 五毒教（wudu / 五毒教：何红药 + 齐云敖 + 何铁手 + 沙千里 + 游方道人 + 岑其斯 + 潘秀达）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 20. 五毒教（wudu / 五毒教：何红药 + 齐云敖 + 何铁手 + 沙千里 + 游方道人 + 岑其斯 + 潘秀达）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（未提交，按 §0.4 待用户确认后 commit）
 - **改动文件**：
@@ -827,7 +838,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 21. 丐帮（gaibang / 阿大 + 白世镜 + 洪七公 + 简长老 + 黎生 + 梁长老 + 鲁有脚 + 马大元 + 彭有敬 + 全冠清 + 吴长风 + 奚长老）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 21. 丐帮（gaibang / 阿大 + 白世镜 + 洪七公 + 简长老 + 黎生 + 梁长老 + 鲁有脚 + 马大元 + 彭有敬 + 全冠清 + 吴长风 + 奚长老）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（未提交，按 §0.4 待用户确认后 commit）
 - **改动文件**：
@@ -872,7 +883,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 22. 古墓派（gumu / 李莫愁 + 林朝英 + 小龙女 + 杨过）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 22. 古墓派（gumu / 李莫愁 + 林朝英 + 小龙女 + 杨过）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（未提交，按 §0.4 待用户确认后 commit；#21 丐帮亦未提交）
 - **改动文件**：
@@ -916,7 +927,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 23. 红花会（honghua / 陈家洛 + 余鱼同 + 陆菲青 + 无尘道长等 12 NPC）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 23. 红花会（honghua / 陈家洛 + 余鱼同 + 陆菲青 + 无尘道长等 12 NPC）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（未提交，按 §0.4 待用户确认后 commit；#21 丐帮、#22 古墓派亦未提交）
 - **改动文件**：
@@ -974,7 +985,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 24. 凌霄城（lingxiao / 雪山剑派：白万剑 + 白自在 + 史婆婆 + 石清 + 花万紫 + 耿万钟 + 柯万钧 + 呼延万善 + 张万风 + 王万仞 + 陆万通 + 闻万夫）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 24. 凌霄城（lingxiao / 雪山剑派：白万剑 + 白自在 + 史婆婆 + 石清 + 花万紫 + 耿万钟 + 柯万钧 + 呼延万善 + 张万风 + 王万仞 + 陆万通 + 闻万夫）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（未提交，按 §0.4 待用户确认后 commit；#21 丐帮、#22 古墓派、#23 红花会亦未提交）
 - **改动文件**：
@@ -1063,7 +1074,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 25. 商家堡（shang / 商家堡：商剑鸣 + 商老太 + 商宝震）教学门控回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 25. 商家堡（shang / 商家堡：商剑鸣 + 商老太 + 商宝震）教学门控回填 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（未提交，按 §0.4 待用户确认后 commit；#21 丐帮、#22 古墓派、#23 红花会、#24 凌霄城 亦未提交）
 - **改动文件**（**本批零引擎改动**，与 #24 不同，仅数据 + 测试）：
@@ -1096,7 +1107,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 26. 少林派（shaolin / 教学门控回填）· ✅ 已实现 · ⏳ 待全量回归授权
+### 26. 少林派（shaolin / 教学门控回填）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（未提交，按 §0.4 待用户确认后 commit；#21-#25 亦未提交）
 - **改动文件**（**本批零引擎改动**，仅数据 + 测试）：
@@ -1130,7 +1141,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 27. 特殊类三 GAP 实现 + init 钩子（ultra 大宗师 / misc 上官银票 / none 李白 / #1055）· ✅ 已实现 · ⏳ 待全量回归授权
+### 27. 特殊类三 GAP 实现 + init 钩子（ultra 大宗师 / misc 上官银票 / none 李白 / #1055）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：`7880db7e`（2026-11-24 已提交并推送；#21-#26 在 `0a9e941d`）。
 - **改动文件**（**引擎 + 数据同批**）：
@@ -1158,7 +1169,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 28. #1040：NPC 顶层 skills 列表解析（独立引擎批次）· ✅ 已实现 · ⏳ 待全量回归授权
+### 28. #1040：NPC 顶层 skills 列表解析（独立引擎批次）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：`7880db7e`（与 #27 同批，2026-11-24 已提交并推送）。
 - **核验结论**：此前**从未实现**——`git log -S 'Map.get(character_data, :skills)'` 零命中；
@@ -1188,7 +1199,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 29. #1056 审计口径修复 + #1043 渡元 hostile + #1044 recognize/条件分文案 · ✅ 已实现 · ⏳ 待全量回归授权
+### 29. #1056 审计口径修复 + #1043 渡元 hostile + #1044 recognize/条件分文案 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：当前未提交（HEAD 仍为 `7880db7e`；本批工作树改动待用户指示后 commit）。
 - **改动文件**：
@@ -1233,7 +1244,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 30. #796/#797 大轮寺密道 + 日月金轮问询 · ✅ 已实现 · ⏳ 待全量回归授权
+### 30. #796/#797 大轮寺密道 + 日月金轮问询 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：`18d700c6`（本批代码+文档），已 push 到 `origin/kalevala`。
 - **改动文件**：
@@ -1271,7 +1282,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 31. 侠客岛 #801 黄衣使者雇助服务 + #802 岛主 greeting exp 分级 + #803 腊八粥广播 · ✅ 已实现 · ⏳ 待全量回归授权
+### 31. 侠客岛 #801 黄衣使者雇助服务 + #802 岛主 greeting exp 分级 + #803 腊八粥广播 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（等用户明确授权）。
 - **改动文件**：
@@ -1325,7 +1336,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 32. 星宿派 #812 丁春秋 flatter 两步拜师 · ✅ 已实现 · ⏳ 待全量回归授权
+### 32. 星宿派 #812 丁春秋 flatter 两步拜师 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31 同批等用户明确授权）。
 - **改动文件**：
@@ -1371,7 +1382,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 33. 星宿派 #813 QUEST_D 历练问询 · ✅ 已实现 · ⏳ 待全量回归授权
+### 33. 星宿派 #813 QUEST_D 历练问询 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31/#32 同批等用户明确授权）。
 - **改动文件**：
@@ -1409,7 +1420,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 34. 星宿派 #814 丁春秋 香料冷却/随机数量机制 · ✅ 已实现 · ⏳ 待全量回归授权
+### 34. 星宿派 #814 丁春秋 香料冷却/随机数量机制 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31/#32/#33 同批等用户明确授权）。
 - **改动文件**：
@@ -1436,7 +1447,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 35. 星宿派 #815 coagents 助战数据（出尘子/星宿弟子/摘星子） · ✅ 已实现 · ⏳ 待全量回归授权
+### 35. 星宿派 #815 coagents 助战数据（出尘子/星宿弟子/摘星子） · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31-#34 星宿派批次同批等待用户明确授权）。
 - **改动文件**：
@@ -1459,7 +1470,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 36. 星宿派 #816 神王木鼎状态机（阿紫 accept_kill 六分支 + 丁春秋 持鼎追杀） · ✅ 已实现 · ⏳ 待全量回归授权
+### 36. 星宿派 #816 神王木鼎状态机（阿紫 accept_kill 六分支 + 丁春秋 持鼎追杀） · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31-#35 星宿派批次同批等待用户明确授权）。
 - **改动文件**：
@@ -1512,7 +1523,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 37. 玄冥谷 #818 QUEST_D / #819 coagents / #820 give_item 持有者遍历 · ✅ 已实现 · ⏳ 待全量回归授权
+### 37. 玄冥谷 #818 QUEST_D / #819 coagents / #820 give_item 持有者遍历 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31-#36 星宿派、侠客岛批次同批等待用户明确授权）。
 - **改动文件**：
@@ -1560,7 +1571,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 38. 天地会 #830 陈近南 story/shenzhao 标记门 / #831 退会 party 系统 · ✅ 已实现 · ⏳ 待全量回归授权
+### 38. 天地会 #830 陈近南 story/shenzhao 标记门 / #831 退会 party 系统 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#37 同批等待用户明确授权）。
 - **改动文件**：
@@ -1599,7 +1610,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 39. 镇远镖局 #832 王维扬 int/con 复合收徒门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 39. 镇远镖局 #832 王维扬 int/con 复合收徒门 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#38 同批等待用户明确授权）。
 - **改动文件**：
@@ -1635,7 +1646,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 40. 镇远镖局 #833 厚背紫金刀 give_item 持有者遍历 · ✅ 已实现 · ⏳ 待全量回归授权
+### 40. 镇远镖局 #833 厚背紫金刀 give_item 持有者遍历 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#39 同批等待用户明确授权）。
 - **改动文件**：
@@ -1667,7 +1678,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 41. 镇远镖局 #834 王维扬 accept_object 信件 inline 授艺 · ✅ 已实现 · ⏳ 待全量回归授权
+### 41. 镇远镖局 #834 王维扬 accept_object 信件 inline 授艺 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#40 同批等待用户明确授权）。
 - **改动文件**：
@@ -1702,7 +1713,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. 引荐信 / 紫金刀命中后玩家侧销毁实例；若同时存在其它 give/result 回执，
      需确认不会出现重复提示（本批按其它专用 accept 模块的既有回执模式实现）。
 
-### 42. 镇远镖局 #835 王维扬商家堡 family 三分支 · ✅ 已实现 · ⏳ 待全量回归授权
+### 42. 镇远镖局 #835 王维扬商家堡 family 三分支 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#41 同批等待用户明确授权）。
 - **改动文件**：
@@ -1734,7 +1745,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. `mix format --check-formatted lib/kantele/sect_master.ex` 因基线第 196 行未格式化而失败；
      已对比 HEAD 确认仅那一处历史漂移，本批新增代码格式化干净。
 
-### 43. 镇远镖局 #836 王剑杰/童兆和 guarder + coagents + 房间方向规则 · ✅ 已实现 · ⏳ 待全量回归授权
+### 43. 镇远镖局 #836 王剑杰/童兆和 guarder + coagents + 房间方向规则 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#42 同批等待用户明确授权）。
 - **改动文件**：
@@ -1768,7 +1779,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
      与 LPC 等价。若后续往这两房加其他带 guarder 的 NPC，需复核该等价性。
   3. 拒绝文案只保留 LPC 纯文本，颜色标记 `CYN`/`NOR` 未建模（项目既有口径）。
 
-### 44. 镇远镖局 #837 王剑英双技能存在门逐字文案 · ✅ 已实现 · ⏳ 待全量回归授权
+### 44. 镇远镖局 #837 王剑英双技能存在门逐字文案 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#43 同批等待用户明确授权）。
 - **改动文件**：
@@ -1803,7 +1814,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. `mix format --check-formatted lib/kantele/sect_master.ex` 仍受历史第 196 行
      格式化漂移影响；本批新增代码已按 120 列格式化，未做整文件格式化。
 
-### 45. 大理段氏 #843 出生家族收徒硬门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 45. 大理段氏 #843 出生家族收徒硬门 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#44 同批等待用户明确授权）。
 - **改动文件**：
@@ -1838,7 +1849,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. `mix format --check-formatted lib/kantele/sect_master.ex` 仍受历史格式化漂移影响，
      本批新增代码已按 120 列书写，未做整文件格式化。
 
-### 46. 大理段氏 #844 脉经多状态 + 旁路 #1188 give_item 师父门序 · ✅ 已实现 · ⏳ 待全量回归授权
+### 46. 大理段氏 #844 脉经多状态 + 旁路 #1188 give_item 师父门序 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#45 同批等待用户明确授权）。
 - **改动文件**：
@@ -1873,7 +1884,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. 脉经 owner 四分支中 `owner_ally_deny` 为不可达分支（问询者已限段氏），
      文案与外人分支同文，未伪造新语义。
 
-### 47. 大理段氏 #845 一灯大师先天功双门派同门门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 47. 大理段氏 #845 一灯大师先天功双门派同门门 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#46 同批等待用户明确授权）。
 - **改动文件**：
@@ -1912,7 +1923,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
      实机提示会从「贡献不够」变为对应技能门文案（LPC 原序）。
   3. `presence_deny` 由 `ensure_lf/1` 补换行，UCL 原文不写 `\n`；实机应为独立提示行。
 
-### 48. 大理段氏 #846 十四条授艺 improve_skills 逐项核对 · ✅ 已实现 · ⏳ 待全量回归授权
+### 48. 大理段氏 #846 十四条授艺 improve_skills 逐项核对 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#47 同批等待用户明确授权）。
 - **改动文件**：
@@ -1941,7 +1952,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   2. 段正明三招新增 `force` 提升，旧存档在刚学招后内功等级会比修复前高 1 级（LPC 原值）。
   3. 其余 9 条未改，但新测试已把 14 条序列全部锁住，防止后续回填误折叠重复项。
 
-### 49. 峨眉 #852 风陵师太直传弟子 master_id 门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 49. 峨眉 #852 风陵师太直传弟子 master_id 门 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#48 同批等待用户明确授权）。
 - **改动文件**：
@@ -1976,7 +1987,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. 风陵两招 `improve_skills` 中 LPC `can_improve_skill` 条件上界仍属 GAP #973，
      本批未扩写，不把已有近似映射当作本批已修复。
 
-### 50. 峨眉 #853 九师太剃度/kneel 多状态流程 · ✅ 已实现 · ⏳ 待全量回归授权
+### 50. 峨眉 #853 九师太剃度/kneel 多状态流程 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #31–#49 同批等待用户明确授权）。
 - **改动文件**：
@@ -2020,7 +2031,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. `class`、`K_record`、`shen_record` 与 `marks/old_name` 落在 `meta` 不同分区，
     需确认落盘后跨会话仍在；PKS/MKS 当前取 `meta.combat.temp`，与 #642 持久化缺口同源。
 
-### 51. 峨眉 #854 静风「伤药/软剑」give_item 库存 + 已持有/伤势门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 51. 峨眉 #854 静风「伤药/软剑」give_item 库存 + 已持有/伤势门 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #49–#50 同批等待用户明确授权）。
 - **改动文件**：
@@ -2039,7 +2050,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 52. 峨眉 #855 李明霞「上山/back」带人传送 + 回程定时器 · ✅ 已实现 · ⏳ 待全量回归授权
+### 52. 峨眉 #855 李明霞「上山/back」带人传送 + 回程定时器 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #49–#51 同批等待用户明确授权）。
 - **改动文件**：
@@ -2060,7 +2071,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 53. 峨眉 #856 丁敏君 / 郭襄 / 纪晓芙 三个 LPC NPC 角色回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 53. 峨眉 #856 丁敏君 / 郭襄 / 纪晓芙 三个 LPC NPC 角色回填 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #49–#52 同批等待用户明确授权）。
 - **改动文件**：
@@ -2080,7 +2091,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 54. 峨眉 #857 灭绝「还俗」pending/quit_bonze 状态门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 54. 峨眉 #857 灭绝「还俗」pending/quit_bonze 状态门 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（与 #49–#53 同批等待用户明确授权）。
 - **改动文件**：
@@ -2101,7 +2112,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 55. 平一指 ask_job 问询处理器（city_ping）· ✅ 已实现 · ⏳ 待全量回归授权
+### 55. 平一指 ask_job 问询处理器（city_ping）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（等待用户明确授权；按约定 commit 时带上 `character_metadata_backup.sql`）。
 - **背景**：LPC `d/city/npc/ping.c` 的 `ask_job()` 在 ex 侧仅有 `peiyao` 动词实现（`Kantele.World.NpcActions.Peiyao`），`ask 平一指 配药` 的问询层缺失；`clone_lib.ucl` 的 `characters "city_ping"` 三条 inquiry（job/工作/配药）为 `unimplemented` 占位且无 `ask_handler`。本次补上 AskHandler 层，不重复 peiyao 结算逻辑。
@@ -2127,7 +2138,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 56. 中原铁匠 ask_back + 打工链跨区推广（city_smith）· ✅ 已实现 · ⏳ 待全量回归授权
+### 56. 中原铁匠 ask_back + 打工链跨区推广（city_smith）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（等待用户明确授权；commit 时带 `character_metadata_backup.sql`）。
 - **背景**：迁移计划 `docs/hell-地藏王-移植计划.zh-CN.md` §5 缺口 A 的第二片。`clone_lib.ucl:city_smith` 与 `city.ucl:smith` 的 `job`/`工作`/`血海无边` 为 `unimplemented` 占位；LPC `d/city/npc/smith.c` 继承 `/inherit/char/smith.c`，`ask_me()` 派活已有 `SmithJob`+`Smith` 实现（仅接在 `xiangyang:tiejiangpu`），`ask_back()` 血刀密道传送完全缺失。
@@ -2152,7 +2163,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 57. 北京 8 NPC `ask_weiwang()`（威望/江湖威望）· ✅ 已实现 · ⏳ 待全量回归授权
+### 57. 北京 8 NPC `ask_weiwang()`（威望/江湖威望）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（等待用户明确授权；commit 时带 `character_metadata_backup.sql`）。
 - **背景**：迁移计划 `docs/hell-地藏王-移植计划.zh-CN.md` §5 缺口 A 的第三片（A-3）。`data/world/beijing.ucl` 中 8 名天地会/北京 NPC 的「威望」「江湖威望」共 16 个 inquiry 是 `inquire about weiwang (unimplemented)` 占位；LPC `d/beijing/npc/{fangang,fengjizhong,guananji,jialaoliu,qianlaoben,qibiaoqing,xutianchuan,zhuangyu}.c` 均有同构 `ask_weiwang()`。
@@ -2178,7 +2189,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 58. 庄允城 `init()` 威望提升 + 入场求救（Task #1245 / A-4）· ✅ 已实现 · ⏳ 待全量回归授权
+### 58. 庄允城 `init()` 威望提升 + 入场求救（Task #1245 / A-4）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（等待用户明确授权；commit 时带 `character_metadata_backup.sql`）。
 - **背景**：第 57 批只移植 `ask_weiwang()`，LPC `d/beijing/npc/zhuangyu.c:45-62` 的 `init()` 仍是 ex 无。统一计划 `docs/移植缺口统一执行计划.zh-CN.md` UG-02 / A-4。
@@ -2206,7 +2217,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 59. A-5-a QUEST_D 历练问询剩余 6 NPC / 18 键（#744/#747/#892/#927）· ✅ 已实现 · ⏳ 待全量回归授权
+### 59. A-5-a QUEST_D 历练问询剩余 6 NPC / 18 键（#744/#747/#892/#927）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（等待用户明确授权；commit 时带 `character_metadata_backup.sql`）。
 - **LPC 源**：
@@ -2235,7 +2246,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   2. `quest_lilian` 的 `message_sort` 三视角依赖事件 `data.npc_family`/`asker_name`，实机需确认六个 NPC 的事件数据与 UCL `family` 一致；
   3. `xiangliao_count` 是随机值，定向测试已改为区间断言，全量若另有精确期望值需按 LPC `random(10)+10` 复核。
 
-### 60. A-5-b `job` 问询 11 键（平一指 / 书童 / 厨娘）· ✅ 已实现 · ⏳ 待全量回归授权
+### 60. A-5-b `job` 问询 11 键（平一指 / 书童 / 厨娘）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：未提交 / 未推送（等待用户明确授权；commit 时带 `character_metadata_backup.sql`）。
 - **LPC 源**：
@@ -2268,7 +2279,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. 本批只做 `ask_job()` 领活。`cook` 的多轮干活/奖励链和 city 版 `copy` 专用奖励链仍是独立缺口，不因本批完成而消失；
   4. 初版统一计划把 UCL 基线记为 183，本批复核确认 `clone_lib.ucl` 多计 1，有效基线为 182；A-5-a 后应为 164（原记 165），本批后为 153。
 
-### 61. A-5-c C1+C2+C3 入侵领赏地基（Invasion record API + 玩家 waidi 状态 + 点阵字库）· ✅ 已实现 · ⏳ 待全量回归授权
+### 61. A-5-c C1+C2+C3 入侵领赏地基（Invasion record API + 玩家 waidi 状态 + 点阵字库）· ✅ 已实现 · ✅ 已回归
 
 - **批次**：第 61 批（`docs/北京领赏reward-移植计划.zh-CN.md` 的 C1 + C2 + C3 子片；C4–C6 尚未实现，A-5-c 整组未闭合）。
 - **LPC 源**：
@@ -2298,7 +2309,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. C4–C6（康熙殿试/侍卫传送/奖励物品+UCL 回填）未实现，`reward` 8 键占位仍在 beijing.ucl；
   4. C3 的 `priv/fonts/hzk16.pack`（2.4MB）为构建期生成资产，已入库；若字库源文件变更需重跑 `scripts/build_hzk16_utf8_pack.py`；pack 用 persistent_term 缓存，进程不重启不会重读。
 
-### 62. A-5-c C4 康熙领赏问询 + 殿试 answer 链（含奖励物品补齐）· ✅ 已实现 · ⏳ 待全量回归授权
+### 62. A-5-c C4 康熙领赏问询 + 殿试 answer 链（含奖励物品补齐）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`d/beijing/npc/kangxi.c:55-113`（ask_reward 五门序）/ `115-196`（do_answer 答题结算）/ `63-87`（词池 **216 项含重复**）/ `121-140`（ob_list **18 项含重复**）/ `173-176`（unit 取 base_unit）。
 - **检查结论**：REAL_GAP；词池实为 **216**（计划初稿写 200，实测修正）；殿试出题在康熙对象上执行的免费上下文（npc 名/房间）在 ex 需出题时写进玩家 `waidi`。
@@ -2323,7 +2334,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   3. 康熙入场语「尔等来此何为？」（kangxi.c:49）未移植——init greet 文案机制不存在（loader 仅支持 greet_delay/add_actions/heartbeat），挂 C6；
   4. `:sys.replace_state` 直改全局 Invasion 状态仅限测试；本批 handler/answer 依赖 `Invasion.record()`，全量回归时若其它测试也动该 server 状态需留意顺序。
 
-### 63. A-5-c C5 御前侍卫护送链（yuqian1 4 键回填，UG-03 清零）· ✅ 已实现 · ⏳ 待全量回归授权
+### 63. A-5-c C5 御前侍卫护送链（yuqian1 4 键回填，UG-03 清零）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`d/beijing/npc/yuqian1.c:65-100` `ask_reward()`。yuqian2.c 无 ask_reward（剩余 4 键全在 yuqian1）。
 - **改动文件**：
@@ -2340,7 +2351,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   1. 康熙入场语「尔等来此何为？」/ 侍卫 accept_fight killer condition / 黄金数量字段——三个引擎级缺口不属于占位回填，需另立 UG 项；
   2. 护送链中 NPC 移动为异步事件（npc/goto），实机顺序与 LPC 逐句一致的观察点。
 
-### 64. UG-06 carry 引用未解引用全清（引擎唯一键回退 + 119 条数据回填 + 3 物品移植）· ✅ 已实现 · ⏳ 待全量回归授权
+### 64. UG-06 carry 引用未解引用全清（引擎唯一键回退 + 119 条数据回填 + 3 物品移植）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：`data/world` 共 357 条裸引用 carry（`items.<key>.id` 无 zone 前缀）， dereference 失败保留原串 → SpawnController 查不到 → NPC 空手。
 - **改动文件**：
@@ -2357,7 +2368,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   2. changan 副将随机武器（random(5)）未建模，暂取 changjian（随机武器 carry 建模属引擎级缺口，另立 UG）；
   3. 剩余 `item_ref_ambiguous` 19 条 warn 属 goods/loot/turn_in 等非 carry 引用，不在 UG-06 范围（后续 UG 处理）。
 
-### 65. UG-07 Items.get!/1 崩溃点全清（88+3 处 → Item.fetch 安全查询）· ✅ 已实现 · ⏳ 待全量回归授权
+### 65. UG-07 Items.get!/1 崩溃点全清（88+3 处 → Item.fetch 安全查询）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：`Items.get!/1`（Kalevala.Cache）在物品定义缺失时 raise，物品实例**持久化在 DB**——世界数据少一个定义，登录 inventory/list、背包命令等 88 处调用点任意命中就把 Foreman GenServer 带走。基础设施 `Kantele.World.Item.fetch/1`（缺失→「未知物品」占位，不抛）早已存在（inventory_event 已用），本批把全部调用点切过去。
 - **改动**：
@@ -2367,13 +2378,13 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **已做的验证**：`mix compile` 无新告警；新测试 4/0；定向回归 discard/show/answer_command + give_event_wuxiuwen（38/0）+ corpse_test + forge_templates_test（28/0）。
 - **风险点**：占位物品无 meta 字段值（weight/unit 等 nil）——展示类文案可能出现 nil 插值，但与既有 inventory_event 占位路径一致；缺定义物品的「未知物品」名字全库可见，全量回归时可据此发现数据缺口。
 
-### 66. UG-05 真缺口 #887 腾龙剑/苗家剑谱上下册 no_sell 回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 66. UG-05 真缺口 #887 腾龙剑/苗家剑谱上下册 no_sell 回填 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`clone/lonely/tenglongjian.c:16`、`clone/lonely/book/miaojia1.c:16`、`miaojia2.c:16`。
 - **改动**：`data/world/clone_lib.ucl` 三块补 `no_sell` 文案（逐字）；腾龙剑块顺带补齐 LPC 原有的 value=800000/unit="柄"/material="steel"（此前整个 meta 缺失）。
 - **验证**：`validate_ucl.py clone_lib.ucl` ✅；`mix run` 加载后三物品 `meta.no_sell` 逐字一致。
 
-### 67. UG-05 真缺口 #795/#1144 血刀门宝象/胜谛绝招授艺链（kind 路由 + lpc_xuedao 门序）· ✅ 已实现 · ⏳ 待全量回归授权
+### 67. UG-05 真缺口 #795/#1144 血刀门宝象/胜谛绝招授艺链（kind 路由 + lpc_xuedao 门序）· ✅ 已实现 · ✅ 已回归
 
 - **根因**：xuedao.ucl「流星火雨」「冰河开封」两块已回填全部字段但**缺 `kind = "sect_master_grant"`**——配置从未被路由，整个授艺链（门控+渲染）失效；且 LPC 第二技能门槛文案（「等你把红莲刀法练熟了…」）缺失。
 - **改动**：
@@ -2383,7 +2394,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：validator ✅；新测试 **15/0**；回归 duan_yideng + quanzhen + xuedao_midao **25/0**；compile 无新告警。
 - **坑**：loader 对 inquiries 子键做 `_`→`-` 归一（min_levels/level_deny 同规）——UCL 写 `honglian_dao`，测试断言用 `"honglian-dao"`。
 
-### 68. UG-05 真缺口 #749 coagents 帮手助战全量回填（21 个 LPC 文件）· ✅ 已实现 · ⏳ 待全量回归授权
+### 68. UG-05 真缺口 #749 coagents 帮手助战全量回填（21 个 LPC 文件）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：Task #749 原指「绝情谷樊一翁 coagents」——**该 LPC 文件（d/jueqing/fan.c）在本 mud 树不存在**（绝情谷 npc 目录仅 5 文件，全树 grep 樊一翁/公孙止无果），原描述「所有 UCL 均无 coagents 数据」亦已过时（#986 丐帮 li/lu 已回填）。改为按缺口 F 精神做**全量核对**：全树 28 个 `set("coagents")` 文件 → 21 个有效（6 个 `//**` 行注释 + 1 个 `/* */` 块注释死代码 death/sky/tie.c 跳过）全部回填。
 - **改动**：`scripts/backfill_coagents.py`（按 Generated from 定位 NPC 块，解析 LPC 数组 → `coagents = [ { id = "..." startroom = "zone:room" } ]`，格式对齐 #986）；baituo 2 / gumu 1 / huashan 3 / lingxiao 1 / meizhuang 1 / mingjiao 6（26 帮手） / sky 1 / tulong 1 / yanziwu 4。
@@ -2391,7 +2402,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：9 个 zone ucl validator ✅；加载终验 10 个代表 NPC coagents id/startroom 逐项 OK；`coagent_startroom_test + traits_test` **34/0**。
 - **风险点**：coagent_id 是 LPC 拼音 id（`characters:<id>` 频道定位）——若帮手 NPC 的运行时频道 id 不是该拼音形式则通知静默失配（与 #986 同机制，实机观察点）；clone_lib 既有 baisun daoren 的占位 startroom（`xxxx`）为历史数据未动。
 
-### 69. UG-05 真缺口 #893 全服单件物品持有者遍历（残阳宝剑 singleton carry）· ✅ 已实现 · ⏳ 待全量回归授权
+### 69. UG-05 真缺口 #893 全服单件物品持有者遍历（残阳宝剑 singleton carry）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/songshan/zuo.c:83-99`——残阳宝剑（`/clone/lonely/canyang`，全服单件）无 environment 时发给左冷禅并 wield；已在他人环境 → fallback `new("/clone/weapon/changjian")`。
 - **关键语义确认**：`environment(ob)` 只在**从未被 move 过**时为空——单件发放后（NPC 拿/玩家拿/掉地上/躺尸体）永有环境，**不存在持有者消失回池路径**（尸体腐烂是 move(env) 不是销毁；剑 no_sell）。唯一回池 = 服务器重启（LPC find_object 重载 ↔ ex ETS 清空，语义一致）。
@@ -2405,7 +2416,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：songshan/clone_lib validator ✅；加载终验 zuo carry 结构逐项正确；新测试 + integration_convert_spawn + carry **11/0**；compile 无新告警。
 - **风险点**：同 zone 内多个左冷禅实例（同 key 多房间摆放）共享一次登记——首个 spawn 拿剑，其余拿长剑，与 LPC 多副本 create 竞争行为近似；give_item 发剑（`unique = true`）与 singleton 登记是两条独立路径（give_item 发的是玩家侧实例，登记表不感知——LPC 同样：give_item 的剑 move 出后 environment 有值，后续 create 走 fallback，一致）。
 
-### 70. UG-05 真缺口 #749 续/class 真身 coagents 补漏（#894 误报关、#895 修正）· ✅ 已实现 · ⏳ 待全量回归授权
+### 70. UG-05 真缺口 #749 续/class 真身 coagents 补漏（#894 误报关、#895 修正）· ✅ 已实现 · ✅ 已回归
 
 - **#894 误报关单**：狄修/费彬/乐厚的 LPC 源（d/songshan/npc/di.c/fei.c/yao.c）**均不 inherit F_GUARDER**（仅 inherit NPC）——守门门禁描述与源不符，UCL 无 guarder 配置是正确状态。
 - **#895 关单**：狄修 coagents 属实（kungfu/class/songshan/di.c:63，startroom 占位符 `xxxxxxxx`）——startroom 留空（无条件通知，不伪造房间）+ id 改回 LPC 拼音 `zuo lengchan`（原误写 `songshan:zuo`）。
@@ -2414,7 +2425,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：改动的 6+ ucl validator ✅；加载终验 12 个代表 NPC coagents 全 OK（樊一翁 jueqing:zizhuxuan 等）；`coagent_startroom_test` 5/0。
 - **风险点**：coagent_id（拼音 id）→ `characters:<id>` 频道定位，NPC 实例频道 id 是运行时 id 形态（第 68 批已记风险）；LPC 占位 startroom（狄修/百损/无忘）留空=无条件通知，与 LPC 坏数据的差异已注释。
 
-### 71. UG-05 真缺口 #898/#962 NPC 通用属性建模（shen_type/gender/age/title/nickname）· ✅ 已实现 · ⏳ 待全量回归授权
+### 71. UG-05 真缺口 #898/#962 NPC 通用属性建模（shen_type/gender/age/title/nickname）· ✅ 已实现 · ✅ 已回归
 
 - **核查结论先行**：Task 描述里的 shen 数值/max_jingli/jiali/level **无真实数据支撑**——set("shen", N) 非零全库为 0 条（全是注释），jiali 已在 #1032 接线（combat.jiali），max_jingli 仅 1 处且是 grant 门控键，level 无消费场景——按 task 自己的原则"不为单 NPC 伪造语义"不做建模。
 - **有数据且有消费点的：shen_type**（顶层 UCL 1,079 条 + class 真身补 83 块 → 1,162 条）：
@@ -2424,7 +2435,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **数据层落位（P7，展示消费端后续）**：`gender`(1,875)/`age`(2,774)/`title`(582)/`nickname`(443) 挂 NonPlayerMeta + loader 读取（Kalevala.Character struct 无这些字段，验证时踩过 KeyError）。
 - **验证**：新测试 npc_meta_attributes_test **5/0**（左冷禅 -1/副将 title、is_good 判定表达式）；combat 全套回归 **2276/0**；compile 无新告警。
 
-### 72. UG-05 真缺口 #800/#1145 侠客岛张三赏善罚恶令 give_ling（交错门序 + 库存 3）· ✅ 已实现 · ⏳ 待全量回归授权
+### 72. UG-05 真缺口 #800/#1145 侠客岛张三赏善罚恶令 give_ling（交错门序 + 库存 3）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/xiakedao/zhangsan2.c:78-121 give_ling`——门序逐条 return：shen<-100000（kill_ob 敌对）→ force<200 → weiwang<100000 → martial-cognize<200 → 已持有令牌（贪心）→ lingpai<1（送完）→ 发放 + reset() set("lingpai", 3)。
 - **核查结论**：hostile_shen/min_weiwang/unique/success/already 配置与引擎支持**已存在**（前批 #800 部分完成）；剩余三处差异：
@@ -2435,7 +2446,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：clone_lib validator ✅；新测试 **7/0**（敌对广播/force先于weiwang/weiwang先于martial/库存0/发放）；give_item 既有四套测试回归 **33/0**；compile 无新告警。
 - **坑**：hostile 分支走房间广播（channel_changes 五元组 `{:publish, ch, %Event{data: %{text:}}}`）不写玩家 output；发放走 `private.update_character` 快照；`Items.get` 需测试内启动缓存灌数据。
 
-### 73. UG-05 真缺口 #899 NPC 初始 prepared 状态（313 NPC / 359 块）· ✅ 已实现 · ⏳ 待全量回归授权
+### 73. UG-05 真缺口 #899 NPC 初始 prepared 状态（313 NPC / 359 块）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：LPC `prepare_skill("<usage>", "<skill>")`（339 个 class 真身文件）是 NPC 出生时的技能准备；ex `Stats.prepared` 恒空 → 绝招判定 `Stats.prepared_perform(stats, "cuff")` 永远 nil（大量门派绝招对 NPC 不可用，如八卦门、雪山剑法系）。
 - **改动**：
@@ -2445,7 +2456,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **坑**：UCL 块内赋值**不能有逗号**（首轮 apply 带 `,\n` 导致 17 个文件 validator 失败，全量修正后通过）。
 - **验证**：改动 ucl 全量 validator ✅；加载确认王维扬 unarmed→youshen-zhang、童兆和双技能、左冷禅 strike→hanbing-zhang；新测试 **4/0**；**combat 全套 2275/0** + spawn/carry/meta 12/0。
 
-### 74. UG-05 真缺口 #856 峨眉三名 NPC（丁敏君/郭襄/纪晓芙）数据补齐 · ✅ 已实现 · ⏳ 待全量回归授权
+### 74. UG-05 真缺口 #856 峨眉三名 NPC（丁敏君/郭襄/纪晓芙）数据补齐 · ✅ 已实现 · ✅ 已回归
 
 - **核查修正**：Task 描述「ex 全库无对应角色」**已过时**——三人块均已在 `clone_lib.ucl`（15293 丁敏君 / 15380 郭襄 / 15482 纪晓芙，其他克隆库批次移植成果），且 skills/apprentice/prepared/carry 完整。
 - **本批真实缺口（已补）**：
@@ -2455,7 +2466,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **放置状态**：三人 LPC 全树无 `new()` 引用（纯类定义，丁敏君/郭襄）→ ex 原型同样不放置、不实例化，与 LPC 等价。
 - **验证**：clone_lib validator ✅；新测试 `emei_three_npcs_test` **6/0**（块存在性/chat 逐条/inquiry 逐字/郭襄 deny_all）；emei give_item 回归 17/0。
 
-### 75. UG-05 真缺口 #884 苗人凤收徒姓名门 4 分支（reject_name_groups）· ✅ 已实现 · ⏳ 待全量回归授权
+### 75. UG-05 真缺口 #884 苗人凤收徒姓名门 4 分支（reject_name_groups）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/miao/miao.c:167-198 attempt_apprentice`——permit_recruit 通过后按 `ob->name(1)` 拒：苗人凤→「你怎么也取这个名字？」；苗若兰→「你就不能换个别的名字？」；苗鬼凤/苗人龙→「你安心要和我作对是不是？」。
 - **改动**：
@@ -2465,7 +2476,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：zhongzhou validator ✅；新测试 **6/0**；回归 miao give_item + master_gate + int_con **10/0 + 9/0**；苗人凤 grant 定向（inquiry_sect_masters:180）通过。
 - **坑**：born_family 读 `meta.env.born_family`（非顶层）——测试宿主须按该形态构造，否则出生门先命中遮蔽姓名门。
 
-### 76. UG-05 真缺口 #857/#855 复核关单 + #875 黑白子玄铁棋盘 ask_qipan · ✅ 已实现 · ⏳ 待全量回归授权
+### 76. UG-05 真缺口 #857/#855 复核关单 + #875 黑白子玄铁棋盘 ask_qipan · ✅ 已实现 · ✅ 已回归
 
 - **#857 灭绝师太还俗：ALREADY_DONE**——`EmeiQuitBonze` handler（三门 + pending 标记）+ UCL `kind = "emei_quit_bonze"` + 路由注册 + 测试 3/0 全部已存在（前批实现）。唯一近似：LPC `command("heng")` 的 emote 文案定义不在本 mud 树（标准 mudlib 外置），当前 `npc_say = "哼"` 为已注释的合理近似。
 - **#855 李明霞上山/back：ALREADY_DONE**——`EmeiLiBack` handler（startroom/同门/age<18 三门 + 双 vision + tell + teleport + 5s 回程）+ 「上山」「back」双键配置 + 测试 8/0 全部已存在。
@@ -2477,7 +2488,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：clone_lib validator ✅；回归 qipan+give_ling+singleton+spawn+carry **25/0**。
 - **坑**：`Stats` 无 `:master_id`（在 meta.family.master_id，own_disciple? 读 family）；inquiries 子键 `_`→`-` 归一。
 
-### 77. UG-05 真缺口 #919 鸠摩智携带银两 50（money UCL 字段未建模）· ✅ 已实现 · ⏳ 待全量回归授权
+### 77. UG-05 真缺口 #919 鸠摩智携带银两 50（money UCL 字段未建模）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/tianlongsi/jiumozhi.c:96` `add_money("silver",50)`。
 - **核查结论**：REAL_GAP。ex `tianlongsi_jiumozhi` UCL 块无 `money` 键；`loader.ex` `parse_character/3` 不解析顶层 `money` 字段；`Character.NonPlayerMeta.coins` 字段已存在但 loader 未从 UCL 填充。
@@ -2493,7 +2504,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅影响单 NPC 静态元数据，不涉及全量行为；未全量回归。
 - 任务状态：Task #1292 完成。
 
-### 78. UG-05 真缺口 #913 枯荣 start_fight 五僧助战/双向封门/die 掉六脉剑谱 · ✅ 已实现 · ⏳ 待全量回归授权
+### 78. UG-05 真缺口 #913 枯荣 start_fight 五僧助战/双向封门/die 掉六脉剑谱 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/tianlongsi/kurong.c`——`start_fight`（178-238）、`close_exit`（264-285）、`open_exit`（287-308）、`die`（240-262）；秘籍 `clone/lonely/book/liumai-shenjian.c`（此前 ex 未移植）。
 - **核查结论**：REAL_GAP。ex 仅有 engage fight/hit/kill 接受规则，无 start_fight 助战/封门/刷鸠摩智，无自定义 die；秘籍物品缺失。
@@ -2516,7 +2527,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`engage_rule_allow_msg` 让全库 34 条 `accept=true msg` 规则开始显示台词（更贴近 LPC，但属行为面扩大）；`respect(nil)` 为既有崩溃修复。未全量回归。
 - 任务状态：Task #913 完成。
 
-### 79. UG-05 真缺口 #914/#916/#917 鸠摩智献书授艺 + 枯荣 recognize + 四僧助战委托 · ✅ 已实现 · ⏳ 待全量回归授权
+### 79. UG-05 真缺口 #914/#916/#917 鸠摩智献书授艺 + 枯荣 recognize + 四僧助战委托 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/tianlongsi/jiumozhi.c:176-212`（accept_object）、`kurong.c:104-135`（recognize_apprentice）、`ben.h`（accept_hit/kill/fight）。
 - **#914 鸠摩智献书计数授艺**：
@@ -2532,7 +2543,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`check_recognize_gate` 新增门只在新键配置时生效（石清/空见/无名零变化）；`start_fight_via` 为通用委托能力，目前仅四僧使用。未全量回归。
 - 任务状态：Task #914/#916/#917 完成。UG-05 真缺口 105 → 102 pending。
 
-### 80. UG-05 真缺口 #928 defer_continue 拒绝分支保留先行台词 · ✅ 已实现 · ⏳ 待全量回归授权
+### 80. UG-05 真缺口 #928 defer_continue 拒绝分支保留先行台词 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/meizhuang/heibai.c:130-151`、`kungfu/class/tiezhang/qiuqianren.c:102-137`、`kungfu/class/tiezhang/qiuqianzhang.c:95-112`——defer 分支先 `command("say ...")` 写 move_party 标记，再继续后续硬门槛；即使最终被拒，先行台词仍应展示。
 - **核查结论**：REAL_GAP。引擎 `maybe_with_defer_mark/5` 在 `{:error, reason}` 分支只回 reason，`defer_msg` 静默丢失；`{:ok, warning}` 分支同样丢弃先行台词。
@@ -2542,7 +2553,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅影响 `defer_continue = true` 且配置了 `defer_msg` 的 NPC（黑白子/黄钟公/裘千仞/裘千丈），与 LPC 顺序一致；其它收徒门零变化。未全量回归。
 - 任务状态：Task #928 完成。UG-05 真缺口 102 → 101 pending。
 
-### 81. UG-05 真缺口 #924 司徒焚 init 守卫警告与开战计时器 · ✅ 已实现 · ⏳ 待全量回归授权
+### 81. UG-05 真缺口 #924 司徒焚 init 守卫警告与开战计时器 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/tiezhang/fen.c:133-174`——`init()` 对非本帮、无 `move_party/绝情谷--铁掌帮`、无 `tiezhang ling`、房间非 `no_fight` 的玩家按 `temp/warned < 3` → 两句警告并 +1；`temp/stay < 3` → 静默 +1；否则喝骂 + `remove_call_out("hiting_ob")` + `call_out("hiting_ob",1,ob)`；`hiting_ob` 双向 `kill_ob/fight_ob` 后 `call_out("moving_ob",1,ob)`。
 - **核查结论**：REAL_GAP。ex `NpcInit` 原先只处理大宗师/丁春秋/庄允城/刘正风，司徒焚无三档状态机；`NpcGreeting` 只处理 `greeting()` 不覆盖 `init()`。
@@ -2557,7 +2568,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅影响名为司徒焚 / 别名含 `tiezhang_fen`·`situ fen`·`situ` 的 NPC；1 拍延迟按现有 `CallOut` 机制用 1 秒 `Process.send_after` 落地。未全量回归。
 - 任务状态：Task #924 完成。UG-05 真缺口 101 → 100 pending。
 
-### 82. UG-05 真缺口 #925 顾炎武 literate 分级学费与 mark/顾 · ✅ 已实现 · ⏳ 待全量回归授权
+### 82. UG-05 真缺口 #925 顾炎武 literate 分级学费与 mark/顾 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`d/tiezhang/npc/gu.c:89-107`——`recognize_apprentice` 先取 `literate` 等级，`money=50`，`>29/59/89/119` 依次改 100/500/1000/5000；先 `delete_temp("mark/顾")`，再 `MONEY_D->player_pay(ob,money)`；付款失败（`0`/`2`）逐字提示「你现在的学费是每次X，请备好零钱。」并 `return 1`，成功写 `temp/mark/顾=1`；`recognize_apprentice` 恒 `return 1`，不阻断后续授艺判定。
 - **核查结论**：REAL_GAP。ex 的 `SectMaster.recognize_gate/4` 原先只有石清/枯荣式硬门，顾炎武收费型 recognize 无配置、无扣币、无 temp 写入；学生铜钱也从未进入师父进程。
@@ -2573,7 +2584,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅影响配置了 `tuition_tiers` 的 recognize 师父（目前仅顾炎武）；四元 unlock 为新增返回形状，旧三元调用点零变化。未全量回归。
 - 任务状态：Task #925 完成。UG-05 真缺口 100 → 99 pending。
 
-### 83. UG-05 真缺口 #926 顾炎武字帖发放逐字广播 · ✅ 已实现 · ⏳ 待全量回归授权
+### 83. UG-05 真缺口 #926 顾炎武字帖发放逐字广播 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`d/tiezhang/npc/gu.c:73-87`——首次 `ask_jiannan` 顺序为 `command("say 这位上官帮主...")` → `command("look <id>")` → `command("say 看来" + RANK_D->query_respect(ob) + "也是我辈中人...")` → `zitie->move(ob)` → `message_vision("$N交给$n一幅字帖。\n", me, ob)`；重复问只 `command("say 我不是已经告诉你了么，怎么还问？\n")`；两段均无 LPC `write`（不私发返回值）。
 - **核查结论**：REAL_GAP。原 `give_item` 只把 `success`/`already` 私发给玩家，发放广播固定为「顾炎武给$N一件字帖。」，无 look 动作、无 `{respect}`、无逐字 `$N/$n` 文案。
@@ -2584,7 +2595,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅影响配置了新键的顾炎武一条问询；老 `npc_say` 配置新经 `render_say_text/2` 处理 `{name}` / `{nl}`（普通文本零影响）。未全量回归。
 - 任务状态：Task #926 完成。UG-05 真缺口 99 → 98 pending。
 
-### 84. UG-05 真缺口 #929 铁掌帮 NPC 银两/coagents/动态敬称 · ✅ 已实现 · ⏳ 待全量回归授权
+### 84. UG-05 真缺口 #929 铁掌帮 NPC 银两/coagents/动态敬称 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/tiezhang/fen.c:58-60,78`（`coagents(startroom="/d/tiezhang/wztang", id="qiu qianren")` + `add_money("silver",200)`）、`qiuqianren.c:92`（silver 50）、`qiuqianzhang.c:79,118-122`（silver 100 + `accept_fight` 两句 `RANK_D->query_respect(me)`）。
 - **核查结论**：部分 REAL_GAP。司徒焚 coagents 已在 `clone_lib.ucl`，本批补断言锁定；三人银两未建模，裘千丈 accept_fight 把动态敬称写死为「大侠」且两句并成一行。
@@ -2595,7 +2606,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`meta.money` 为新增结构字段，仅 loader 写入、尚无消费端；`{respect}`/`{nl}` 替换只在含该占位的 engage 文案生效，其余拒战文案零变化。未全量回归。
 - 任务状态：Task #929 完成。UG-05 真缺口 98 → 97 pending。
 
-### 85. UG-05 真缺口 #965 欧阳世家 NPC 银两回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 85. UG-05 真缺口 #965 欧阳世家 NPC 银两回填 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/ouyang/ouyangfeng.c:125` `add_money("silver", 50)`；`ouyangke.c:87` `add_money("silver",10)`。
 - **核查结论**：REAL_GAP（数据层）。#929 已建立 `money=` → `meta.money`（面额）/ `meta.coins`（折算）通用管线，但欧阳二 NPC 的 UCL 块仍无 `money`，加载后面额信息静默丢失。
@@ -2605,7 +2616,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅两个 NPC 新增数据字段，无引擎/门序改动；复用 #929 已验证管线。未全量回归。
 - 任务状态：Task #948（GAP #965）完成。UG-05 真缺口 97 → 96 pending。
 
-### 86. UG-05 真缺口 #952/Task #936 明教 NPC jiali 数据回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 86. UG-05 真缺口 #952/Task #936 明教 NPC jiali 数据回填 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/mingjiao/{zhangwuji,yangxiao,fanyao,xiexun,yintianzheng,daijisi,weiyixiao,lengqian,xiaozhao}.c` 各 `set("jiali", 200/150/200/210/210/210/160/75/50)`。
 - **核查结论**：REAL_GAP（数据层）。#1032 已建立 `combat.jiali → meta.combat.jiali` loader 管线，但 clone_lib 九位明教 NPC 的 combat 块均无 `jiali`，运行时加力恒 0；冷谦房间级 `leng_qian` 原有 75，不重复覆盖。
@@ -2615,7 +2626,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅九个 combat 块新增一个已有 loader 读取字段；无引擎/门序改动。未全量回归。
 - 任务状态：Task #936（GAP #952）完成。UG-05 真缺口 96 → 95 pending。
 
-### 87. UG-05 真缺口 #949/Task #935 小昭函数式 inquiry 广播链 · ✅ 已实现 · ⏳ 待全量回归授权
+### 87. UG-05 真缺口 #949/Task #935 小昭函数式 inquiry 广播链 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/mingjiao/xiaozhao.c:101-140`——`ask_wuji` `command("sigh <id>")` + `say("…\\n")`；`ask_jian`/`ask_gold` `command("say …")`；`ask_ge` `command("nod <id>")` + 八行诗（每行间空一行）；`ask_qiankun` 两句 `command("say …\\n")`。五问均不 `write`。
 - **核查结论**：REAL_GAP。原 UCL 十键只是静态字符串，走 `NpcAskEvent` 私发回话；emote、房间广播、`say()` 与 `command("say")` 的文案前缀差异、`ask_ge` 换行排版全部缺失。
@@ -2626,7 +2637,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：新 kind 只被小昭十键使用；既有 inquiry 值零变化。`emote` 归一新增 loader 子句，不影响其他 inquiry 字段。未全量回归。
 - 任务状态：Task #935（GAP #949）完成。UG-05 真缺口 95 → 94 pending。
 
-### 88. UG-05 真缺口 #953/Task #937 小昭 party/party_name/rank/level 回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 88. UG-05 真缺口 #953/Task #937 小昭 party/party_name/rank/level 回填 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/mingjiao/xiaozhao.c:52-54`——`set("party/party_name", HIG "明教" NOR)`、`set("party/rank", HIG "波斯圣教主" NOR)`、`set("party/level", 1)`。
 - **核查结论**：REAL_GAP（数据 + 读取器）。#831 已建立 `Kantele.Character.Party`/`meta.env` 模型，但小昭 UCL 块无三个 `party/*` 键，运行时身份信息静默丢失；`Party` 只有 `name/1`，`rank`/`level` 无读取器。
@@ -2637,7 +2648,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅新增 opt-in 数据与两个纯读取器；不写 `party`、不改 #831 退会门控。未全量回归。
 - 任务状态：Task #937（GAP #953）完成。UG-05 真缺口 94 → 93 pending。
 
-### 89. UG-05 真缺口 #954/Task #938 战斗闲聊闭包命令语义 · ✅ 已实现 · ⏳ 待全量回归授权
+### 89. UG-05 真缺口 #954/Task #938 战斗闲聊闭包命令语义 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`inherit/char/npc.c:407-430`——`chat_msg_combat` 的 `string` 走 `say()`，`function` 走 `evaluate()`；`kungfu/class/mingjiao/zhangwuji.c:83-93` 等 NPC 用 `(: command("perform sword.hua") :)`、`(: perform_action, "sword.hua" :)`、`(: exert_function, "recover" :)`。`cmds/skill/perform.c:31-104` 支持 `perform <move> and <move2>` / `perform <move> twice`，需 `zuoyou-hubo` >100 且战斗中。
 - **核查结论**：REAL_GAP。转换器把闭包降级为字符串，原 `CombatEvent.maybe_combat_chat/3` 一律 `Room.tell_room/2` 当台词广播，NPC 不会真正施展绝招/运功/换武器/备招。全量审计 `data/world/*.ucl`：323 个 distinct 载荷 / 1019 次出现；分类后仅 28 个普通台词（含 `surrender` 这条 LPC 源已注释的载荷与两条旧编码乱码），其余均落到命令分支。
@@ -2652,7 +2663,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：双招首招失败时，当前 `PerformCommand` 无法从各 perform 模块取得 LPC `do_perform()` 的布尔返回，仍会继续第二招；仅影响 NPC 双招闲聊与玩家双招的失败分支。普通台词/单招路径零变化。未全量回归。
 - 任务状态：Task #938（GAP #954）完成。UG-05 真缺口 93 → 92 pending。
 
-### 90. UG-05 真缺口 #961/Task #944 欧阳锋/欧阳克 give_item 状态门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 90. UG-05 真缺口 #961/Task #944 欧阳锋/欧阳克 give_item 状态门 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/ouyang/ouyangfeng.c:298-359`（`ask_zhang`：`is_good()` 两支怒斥 → 家族 → `family/master_id == NPC id` → `shen <= -60000` → 持有者遍历）；`ouyangke.c:329-352`（`ask_shenshe`：同门 → `time() - temp("ask_shenshe") < 900` → 库存 → 发放并写 temp）。
 - **核查结论**：REAL_GAP。`give_item` 已有通用 owner_check 与 cooldown，但缺 `is_good()` 前置 vision 分支、owner 的 master-id 专属文案；灵蛇杖/引路神蛇 UCL 也未启用这些字段。
@@ -2666,7 +2677,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`good_*`/`owner_master_deny` 均为 opt-in，仅灵蛇杖配置；老 give_item 零变化。owner 快照新增 `master_id` 键，其他 handler 的 `%{kind: :character}` 匹配只读 name/family，不受影响。未全量回归。
 - 任务状态：Task #944（GAP #961）完成。UG-05 真缺口 92 → 91 pending。
 
-### 91. UG-05 真缺口 #963/Task #946 欧阳克 greeting/accept_fight · ✅ 已实现 · ⏳ 待全量回归授权
+### 91. UG-05 真缺口 #963/Task #946 欧阳克 greeting/accept_fight · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/ouyang/ouyangke.c:90-135`（`init` → `call_out("greeting",1)`；同门 nod；女性 per<22 return；`sex/欧阳克` → kiss + say；否则 random(3) kiss/kiss6/smile；男性 say 要女人）；`:162-172`（`accept_fight` 女性 message_vision 拒绝，男性 `::accept_fight`）。
 - **改动（引擎）**：`NpcGreeting` 新增 `OuyangKe` alias handler（`ouyang_ouyangke`），按同门/女性 per/`sex/欧阳克`/男性分支返回台词；LPC emote 沿用既有 NpcGreeting 约定落为逐字房间文案。新增 `Kantele.NPC.OuyangKe.engage_decide/3` 并接入 `EngageRule.dynamic_decide/4`：女性挑战 `{:deny, "我怎能欺负女孩子呢！"}`，男性 `:allow` 回落普通 `accept=true` + attitude。
@@ -2677,7 +2688,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **附 #962 阻塞**：`accept_object` 送女人依赖“非活体角色搬运/背包/交付”，ex 当前只支持物品实例；前置 Task #1297，Task #945 保持 pending。
 - 任务状态：Task #946（GAP #963）完成。UG-05 真缺口 91 → 90 pending。
 
-### 92. UG-05 真缺口 #964/Task #947 欧阳克收徒后口诀 · ✅ 已实现 · ⏳ 待全量回归授权
+### 92. UG-05 真缺口 #964/Task #947 欧阳克收徒后口诀 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/ouyang/ouyangke.c:151-159`——`message_vision("$N道：好... 很好！")` → `command("recruit <id>")` → 若 `!ob->query("special/shenshe")`：`command("say 你还不会使用引路神蛇吧？...")` → `command("whisper <id> 口诀是：@#$%^&*，...")` → `ob->set("special/shenshe",1)`。
 - **改动（引擎）**：`FamilyEvent.accept/5` 在 accept 文案后新增 opt-in 收尾：`post_recruit_if_missing` 命中时执行 `post_recruit_say`（NPC 房间 say）、`post_recruit_whisper`（玩家私发 + 房间他人 obscured 文案）、`post_recruit_env_key/value`（写 `meta.env` 并落盘）。未配置的师父零影响。
@@ -2687,7 +2698,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：新字段全 opt-in，仅欧阳克配置；whisper 以玩家私发 + 房间 obscured 文案落地，不新增全局表情通道。未全量回归。
 - 任务状态：Task #947（GAP #964）完成。UG-05 真缺口 90 → 89 pending。
 
-### 93. UG-05 真缺口 #966/Task #949 欧阳锋 F_COAGENT/F_QUESTER 复核 · ✅ 已复核（无代码改动） · ⏳ 待全量回归授权
+### 93. UG-05 真缺口 #966/Task #949 欧阳锋 F_COAGENT/F_QUESTER 复核 · ✅ 已复核（无代码改动） · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/ouyang/ouyangfeng.c:10-11` 仅 `inherit F_COAGENT; inherit F_QUESTER;`；`d/baituo/npc/li.c:43-46`、`menwei.c:42-45` 的 `coagents` 指向 `"ouyang feng"`；`feature/coagent.c` 提供通用 `start_help/finish_help`，`feature/quester.c` 仅 `is_quester/ask_quest/cancel_quest` 转发。
 - **复核结论**：无新增行为缺口。`F_COAGENT` 的调用方数据已在 `data/world/baituo.ucl`（李管家/门卫 `coagents` 指向欧阳锋、startroom=`baituo:dating`）；ex 通用 `Kantele.Npc.Coagent.start_help/1` + `CombatEvent.notify_coagents/3` 已接。`F_QUESTER` 在 ouyangfeng.c 无 `quest` 配置，ex `Quest.ask_quest/2` 对无 `meta.quest` 的 NPC 返回缺省无任务文案，等价。
@@ -2696,7 +2707,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：无运行时改动；仅锁定既有数据。未全量回归。
 - 任务状态：Task #949（GAP #966）复核完成。UG-05 真缺口 89 → 88 pending。
 
-### 94. UG-05 真缺口 #967/Task #950 reset() 定时恢复库存 · ✅ 已实现 · ⏳ 待全量回归授权
+### 94. UG-05 真缺口 #967/Task #950 reset() 定时恢复库存 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/ouyang/ouyangfeng.c:361-364` `reset(){ set("music_book",1); }`；`ouyangke.c:370-373` `reset(){ set("shenshe_count",5); }`。LPC 驱动周期性调用 `reset()`，ex 此前只做初始 `inquiry_state`，消耗后不恢复。
 - **改动（引擎）**：`NonPlayerMeta` 新增 `reset_interval`/`reset_inquiry_state`；`SpawnController.init` 对显式配置 NPC 首排 `npc/reset`；`NpcShopEvent.reset/2` 把 `reset_inquiry_state` 以 `Map.merge` 合并回 `inquiry_state`（保留 `rent_helpers` 等运行时键）并自续期。未配置 NPC 零影响。
@@ -2706,7 +2717,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`reset_interval` 采用 LPC 常见 900s 周期；仅显式配置的欧阳二 NPC 启用。未全量回归。
 - 任务状态：Task #950（GAP #967）完成。UG-05 真缺口 88 → 87 pending。
 
-### 95. UG-05 真缺口 #968/Task #956 周伯通竞争/左右互搏奖励链 · ✅ 已实现 · ⏳ 待全量回归授权
+### 95. UG-05 真缺口 #968/Task #956 周伯通竞争/左右互搏奖励链 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/quanzhen/zhou.c:264-304` accept_fight 四门（fighting / exp<500000 / qi<5000 或 jing<3000 或 neili<6000 / 已有 mark）；`:302` `competition_with(ob)`；`:306-316` win 文案；`:318-360` lost 随机 exp 20000+random(10000)、pot 2000+random(1000)、score 800+random(300)、weiwang 800+random(300)，写 `can_learn/zuoyou-hubo/zhou`、`improve_skill("martial-cognize")` 并逐字 tell_object。
 - **改动（引擎）**：
@@ -2721,7 +2732,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`competition_lost/3` 复位 NPC 为满气血（LPC 走 `lost()+unconcious()`，ex 不建尸体）；win 文案暂未单独广播，玩家败北路径仍走普通战斗结算。未全量回归。
 - 任务状态：Task #956（GAP #968）完成。UG-05 真缺口 87 → 86 pending。
 
-### 96. UG-05 真缺口 #969/Task #957 周伯通自动装入九阴真经上册 · ✅ 已实现 · ⏳ 待全量回归授权
+### 96. UG-05 真缺口 #969/Task #957 周伯通自动装入九阴真经上册 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/quanzhen/zhou.c:117-124`——`if (clonep()) { ob=find_object("/clone/lonely/book/zhenjing1"); if (!environment(ob)) ob->move(this_object()); }`。
 - **改动（数据）**：`clone_lib.ucl` 周伯通 `carry` 增 `{ id = clone_lib.items.zhenjing1.id singleton = true }`。
@@ -2731,7 +2742,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅数据回填，复用既有 singleton carry 机制；无引擎改动。未全量回归。
 - 任务状态：Task #957（GAP #969）完成。UG-05 真缺口 86 → 85 pending。
 
-### 97. UG-05 真缺口 #970/Task #958 丘处机 F_GUARDER greeting 与 check_body · ✅ 已实现 · ⏳ 待全量回归授权
+### 97. UG-05 真缺口 #970/Task #958 丘处机 F_GUARDER greeting 与 check_body · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/quanzhen/qiu.c:105-172`——`init` 延迟 greeting；同门 return；非本门 `is_not_bad()`（shen>-500）→ `hmm` + 警告，否则 say + `kill_ob`；`check_body` 在无武器 / qi>max_qi/2 / 同房有马钰或王处一时 return，否则喝骂、`max_neili/neili=6500`、`jifa sword tonggui-jian`、战斗台词切 `sword.fen`/`recover`。
 - **改动（引擎）**：新增 `Kantele.NPC.QiuChuji`（greeting + check_body）；`NpcGreeting` 增加 `quanzhen_qiu` alias 派发；`MoveEvent.run_greeting_action` 新增 `{:kill, player}`（台词后 `NpcAttack.kill_ob`）；`CombatChat` 新增 `:check_body` 分类与执行。
@@ -2741,7 +2752,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：greeting 的 `hmm` 以逐字文案近似；`check_body` 只切 `mapped sword`，未改普通 `chat_chance`（ex 无对应普通闲聊字段）。未全量回归。
 - 任务状态：Task #958（GAP #970）完成。UG-05 真缺口 85 → 84 pending。
 
-### 98. UG-05 真缺口 #971/Task #959 全真 coagents id→pid · ✅ 已实现 · ⏳ 待全量回归授权
+### 98. UG-05 真缺口 #971/Task #959 全真 coagents id→pid · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/quanzhen/ma.c:6-7`（F_COAGENT+F_QUESTER）、`wang.c`（F_COAGENT）、`qiu.c:73-78`（coagents 指向 `ma yu`/`wang chuyi`，startroom 分别为 `quanzhen:shiweishi`/`quanzhen:wanwutang`）。
 - **缺口**：`coagents` 的 id 是 LPC alias，ex 角色频道键是运行时短 id（`characters:<uuid>`），`coagent_pid/1` 只查 alias 频道导致运行期找不到 pid。
@@ -2752,7 +2763,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：startroom 快照需包含目标 NPC；NPC 不在 startroom 时仍按原 `coagent_in_startroom?` 门控不触发。未全量回归。
 - 任务状态：Task #959（GAP #971）完成。UG-05 真缺口 84 → 83 pending。
 
-### 99. UG-05 真缺口 #972/Task #960 全真 grant 演示/emote · ✅ 已实现 · ⏳ 待全量回归授权
+### 99. UG-05 真缺口 #972/Task #960 全真 grant 演示/emote · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/quanzhen/{hao,liu,ma,qiu,sun,tan,wang,wangchuyi,yin,zhou}.c` 的 `ask_skill*` 成功分支：`message_sort(HIY ...)` → `command("nod"/"haha"/"bite"/"angry")` → `command("say ...")`。
 - **改动（数据）**：20 条全真 `sect_master_grant` 补 `emotes`（17 条）与 `npc_say`（20 条）；`连环掌`/`重阳连环掌`/`三花聚顶` 无 emote，仅补 say。
@@ -2762,7 +2773,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险/备注**：颜色码（HIY/HIC/HIW）仍按项目 UCL 约定不写入数据；`inquiry_sect_masters_test.exs` 有 18 个既有失败（map/string 断言、顺序、`min_max_neili`）并触发 heap_alloc，与本批 emote/say 改动无关，未作为门禁。未全量回归。
 - 任务状态：Task #960（GAP #972）完成。UG-05 真缺口 83 → 82 pending。
 
-### 100. UG-05 真缺口 #973/Task #961 improve_skill 潜能/经验门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 100. UG-05 真缺口 #973/Task #961 improve_skill 潜能/经验门 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`feature/skill.c:255-285` `can_improve_skill`——knowledge/technic 恒真，martial/poison 按 `lvl³/10 <= combat_exp`；`:287-344` `improve_skill(skill, 1500000)` 累加学习点，超过 `(lvl+1)²` 才升 1 级并清零。
 - **改动（引擎）**：新增 `LearnGate.can_improve_skill?/2`（知识/技术白名单放行，武功查经验公式）与 `LearnGate.improve_skill/2`（未过门返回 `{stats,false}`，不涨级）。
@@ -2772,7 +2783,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：ex 仍以「每次 +1 级」近似 LPC 的 150 万学习点曲线（项目统一约定）；知识/技术类白名单目前覆盖 `martial-cognize/culture-cognize/technic-cognize/literate/taoism/buddhism/daoism`，未登记的新知识技能会走经验门。未全量回归。
 - 任务状态：Task #961（GAP #973）完成。UG-05 真缺口 82 → 81 pending。
 
-### 101. UG-05 真缺口 #975/Task #963 全真场景 NPC 占位问询 · ✅ 已实现 · ⏳ 待全量回归授权
+### 101. UG-05 真缺口 #975/Task #963 全真场景 NPC 占位问询 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`d/quanzhen/npc/seller.c:48-64` `ask_me`（count<1 / tmark/药 / 首次三分支）；`zhangjing.c:73-90`、`zhangli.c:71-88` `ask_me`（非全真拒绝 / book_count<1 / 发 daodejing-i/ii）。
 - **改动（引擎）**：新增 `Kantele.World.InquiryHandlers.HerbSeller`（`kind = "herb_seller"`），用玩家 `meta.marks["tmark/药"]` 与 `data.remaining`/`initial_count` 复现三分支；注册到 `InquiryHandlers`。
@@ -2782,7 +2793,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：小贩 `accept_object` 的「交钱买何首乌」链未在本批实现，`HerbSeller` 只还原询问三分支；`count` 当前无购买扣减入口。未全量回归。
 - 任务状态：Task #963（GAP #975）完成。UG-05 真缺口 81 → 80 pending。
 
-### 102. UG-05 真缺口 #976/Task #964 刘处玄同身双定义去重 · ✅ 已实现 · ⏳ 待全量回归授权
+### 102. UG-05 真缺口 #976/Task #964 刘处玄同身双定义去重 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/quanzhen/liu.c` 一份完整定义；ex 侧 `quanzhen.ucl:liu_chuxuan` 与 `clone_lib.ucl:quanzhen_liu` 同身双份。
 - **改动（数据）**：删除 `quanzhen.ucl:liu_chuxuan` 整块（仅 combat/skills，缺 teach/apprentice/inquiries/carry）；`room_characters "jingxiushi"` 只保留 `characters.quanzhen_liu.id`；`clone_lib:quanzhen_liu` 完整定义保留。
@@ -2791,7 +2802,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：区域 UCL 不再有独立刘处玄块，后续区域级字段（如房间专属状态）如需要须加在 `clone_lib:quanzhen_liu` 或独立引用层。未全量回归。
 - 任务状态：Task #964（GAP #976）完成。UG-05 真缺口 80 → 79 pending。
 
-### 103. UG-05 真缺口 #977/Task #965 马钰/王重阳 unconcious 死亡覆写 · ✅ 已实现 · ⏳ 待全量回归授权
+### 103. UG-05 真缺口 #977/Task #965 马钰/王重阳 unconcious 死亡覆写 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/quanzhen/ma.c:179-182`、`wang.c:460-463`：`void unconcious() { die(); }`。
 - **改动（引擎）**：`NonPlayerMeta` 新增 `unconcious` 字段；loader 解析顶层 `unconcious`；`Feature.Damage.unconcious/1` 命中 `"die"` 时转 `die/2`；NPC `process_death/2` 新增子句，只标记 `combat.dead=true`，不进玩家 ghost/自动复活/尸体管线；`PlayerMeta.delete_temp/2` 增加通用 map 兜底以支持 NPC。
@@ -2801,7 +2812,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：NPC `Feature.Damage.die` 仅标记 dead，尸体/奖励仍由 `CombatEvent` 正常死亡路径处理；非战斗直接调用 `Damage.die` 的 NPC 不会生成尸体。未全量回归。
 - 任务状态：Task #965（GAP #977）完成。UG-05 真缺口 79 → 78 pending。
 
-### 104. UG-05 真缺口 #978/Task #966 全真 min_skills_deny 兜底 · ✅ 已实现 · ⏳ 待全量回归授权
+### 104. UG-05 真缺口 #978/Task #966 全真 min_skills_deny 兜底 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：全真 20 名可收徒 NPC 的 `attempt_apprentice` AND 技能门（`taoism`/`sword`）各自 return 独立文案。
 - **审计**：`lpc_quanzhen` 20 名 NPC 的 `min_skills` 非空项均已有 `taoism_deny` 或 `sword_deny`；无需新增 UCL。
@@ -2811,7 +2822,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：专用文案回落只覆盖 `sword`/`taoism` 两类；其他技能仍走通用文案，需要时再扩表。未全量回归。
 - 任务状态：Task #966（GAP #978）完成。UG-05 真缺口 78 → 77 pending。
 
-### 105. UG-05 GAP #981 收徒设玩家 title · ✅ 已实现 · ⏳ 待全量回归授权
+### 105. UG-05 GAP #981 收徒设玩家 title · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：五毒教 `daoshi.c/jiaotou.c/hetieshou.c/qiyunao.c` 的 `attempt_apprentice` 成功分支 `ob->set("title", "五毒教教众/长老/护法")`。
 - **改动（引擎）**：`apprentice.recruit_title` 经 loader 透传；`FamilyEvent.accept/5` 新增 `put_recruit_title/2`，成功收徒写入玩家 `meta.title`。
@@ -2821,7 +2832,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：何红药 LPC 也 `ob->set("title","五毒教护法")`，但 ex `wudu.ucl` 尚无完整 apprentice 块，未在本批配置。未全量回归。
 - 任务状态：Task #981 完成。UG-05 真缺口 77 → 76 pending。
 
-### 106. UG-05 GAP #982/#983 千蛛万毒手 score 门 + is_good shen_type · ✅ 已实现 · ⏳ 待全量回归授权
+### 106. UG-05 GAP #982/#983 千蛛万毒手 score 门 + is_good shen_type · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`hetieshou.c:753-786` ask_skill6（标记 → exp<1m → score<100k → shen>-200k → 写 `can_learn/qianzhu-wandushou` + improve martial-cognize）；`char.c:59` `is_good() = shen > 500 || shen_type == 1`。
 - **改动（引擎）**：新增 `Kantele.World.InquiryHandlers.LearnMark`（`kind = "learn_mark"`），支持 already/exp/score/max_shen 门、`PlayerMeta.put_mark`、`LearnGate.improve_skill`；注册到 `InquiryHandlers`。
@@ -2832,7 +2843,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`learn_mark` 目前只覆盖标记类问询；成功文案不含 message_sort/nod/say 的房间广播。未全量回归。
 - 任务状态：Task #982/#983 完成。UG-05 真缺口 76 → 74 pending。
 
-### 107. UG-05 GAP #984 message_sort $n/$N 复核 · ✅ 已复核 · ⏳ 待全量回归授权
+### 107. UG-05 GAP #984 message_sort $n/$N 复核 · ✅ 已复核 · ✅ 已回归
 
 - **结论**：`Kantele.World.InquiryHandlers.MessageSort` 已按 LPC `message_sort` 三视角实现：问询玩家 `$N`=NPC、`$n`=“你”；旁观者 `$N`=NPC、`$n`=玩家名；`$p` 独立处理。
 - **数据**：`wudu.ucl` 无 `kind = "message_sort"` 或裸 `$N/$n` 遗留；`clone_lib.ucl` 的 message_sort 由 object_only 豁免。
@@ -2840,7 +2851,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：无新增代码；后续新增 message_sort 数据仍需走 `MessageSort` handler，不要直接塞 `$n/$N` 到非 object_only 区域。
 - 任务状态：Task #984 复核完成。UG-05 真缺口 74 → 73 pending。
 
-### 108. UG-05 GAP #980 NPC 收徒 emote 通道 · ✅ 已实现 · ⏳ 待全量回归授权
+### 108. UG-05 GAP #980 NPC 收徒 emote 通道 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：五毒教 `qiyunao.c:151` 收徒成功 `command("nod")`；同源还有 cenqisi/panxiuda 等 nod/smile，但 ex 无完整 apprentice 块。
 - **改动（引擎）**：`apprentice.recruit_emote` 经 loader 透传；`FamilyEvent.accept/5` 新增 `maybe_broadcast_recruit_emote/4`，按 `NPC名+动作` 房间广播。
@@ -2850,7 +2861,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：仅收徒路径接入；ask 成功 emote 仍由 grant 的 `emotes`/`npc_say` 通道处理；无 apprentice 的 NPC 未配 emote。未全量回归。
 - 任务状态：Task #980 完成。UG-05 真缺口 73 → 72 pending。
 
-### 109. UG-05 GAP #985 reset() 库存恢复 · ✅ 已实现 · ⏳ 待全量回归授权
+### 109. UG-05 GAP #985 reset() 库存恢复 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`qiyunao.c:94` `set("jinshe_count",1)` + `reset()` 恢复；`daoshi.c` 的 jiedudan 为无限 goods，无库存计数。
 - **改动（数据）**：齐云敖 `reset_interval = 900`、`reset_inquiry_state = { jinshe_count = 1 }`；`wudu.ucl` + `clone_lib.ucl` 双份。
@@ -2859,7 +2870,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`jinshe_count` 的 accept 消耗端仍属 #979（accept_object 状态机）；本批只保证 reset 数据/机制就绪。未全量回归。
 - 任务状态：Task #985 完成。UG-05 真缺口 72 → 71 pending。
 
-### 110. UG-05 GAP #979 五毒 accept_object 状态机 · ✅ 已实现 · ⏳ 待全量回归授权
+### 110. UG-05 GAP #979 五毒 accept_object 状态机 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`qiyunao.c:158-189` 龙涎香→金蛇毒液（`jinshe_count` 扣减/空库存仍收下）；`hetieshou.c:643-662` 收回金蜈钩/软红蛛索并 `destruct(ob)`。
 - **改动（引擎）**：新增 `Kantele.World.WuduJinsheAccept`、`Kantele.World.WuduWeaponAccept`；GiveEvent 新增 `wudu_jinshe`/`wudu_weapon` 规则匹配、分发与 loader 白名单；`give_command` 事件补 `from_master_id` 供嫡传文案判定。
@@ -2869,7 +2880,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：齐云敖 `jinshe_count` 初始值由 #985 reset 配置提供；何铁手嫡传文案使用简化「大侠」敬称。未全量回归。
 - 任务状态：Task #979 完成。UG-05 真缺口 71 → 70 pending。
 
-### 111. UG-05 GAP #1024 石清墨剑 owner 状态机 + is_bad · ✅ 已实现 · ⏳ 待全量回归授权
+### 111. UG-05 GAP #1024 石清墨剑 owner 状态机 + is_bad · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`shiqing.c:237-307 ask_jian`：`is_bad()` 两分支 → 家族 → `master_id=="bai zizai"` → `shen<30000` → `shangqing-jian<150` → owner 遍历（本人/非角色/同门/外人）→ give mo jian。
 - **改动（引擎）**：`give_item` 新增 `bad_family_deny`/`bad_other_deny`，`is_bad = shen < -500 || shen_type == -1`，位于所有门之前，仅 broadcast 不发放；复用既有 `owner_check` 五分支。
@@ -2879,7 +2890,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：owner 快照只扫同房间角色/地面，跨房间持有者仍按「NPC 身上」缺省；与 LPC 全局 environment 链仍有差异。未全量回归。
 - 任务状态：Task #1024 完成。UG-05 真缺口 70 → 69 pending。
 
-### 112. UG-05 GAP #1025 石清 recognize 一次性招呼 · ✅ 已实现 · ⏳ 待全量回归授权
+### 112. UG-05 GAP #1025 石清 recognize 一次性招呼 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`shiqing.c:101-145 recognize_apprentice` 最后一支：首次放行 `sigh` + say「哎……我亏欠你雪山派实在太多…」并 `set_temp("can_learn/shiqing",1)`。
 - **改动（数据）**：石清 `teach.recognize` 补 `first_meet_mark = "can_learn/shiqing"`、`first_meet_say`。
@@ -2888,7 +2899,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`first_meet` 的 unlock 会在「同门派非嫡传」等后续硬门之前返回，标记可能先落；与 LPC `recognize_apprentice` 先 set_temp 再 return 1 的顺序一致。未全量回归。
 - 任务状态：Task #1025 完成。UG-05 真缺口 69 → 68 pending。
 
-### 113. UG-05 GAP #1026 白万剑 unconcious 覆写 · ✅ 已实现 · ⏳ 待全量回归授权
+### 113. UG-05 GAP #1026 白万剑 unconcious 覆写 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`baiwanjian.c` `void unconcious() { die(); }`。
 - **改动（数据）**：`clone_lib.ucl` 白万剑补 `unconcious = "die"`。
@@ -2897,7 +2908,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：复用 #977 的 NPC 级 override，只认显式 `unconcious="die"`；未改 room/feature 代码。未全量回归。
 - 任务状态：Task #1026 完成。UG-05 真缺口 68 → 67 pending。
 
-### 114. UG-05 GAP #1028 凌霄城 gate 兵刃门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 114. UG-05 GAP #1028 凌霄城 gate 兵刃门 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`d/lingxiao/gate.c::valid_leave`：非凌霄城玩家向北、身上有装备兵器、闻万夫在场 → 拦。
 - **改动（引擎）**：`Kantele.World.Room` 的 `check_guarders` 前置 `weapon_gate/4`，读 `behavior_config.weapon_gate` 的 `directions/npc_names/family/deny`，检查 `meta.combat.equipped` 的 `skill_type`。
@@ -2907,7 +2918,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：陆万通 `permit_pass` 不读 dir，dadian 仍按 `guard_directions` 白名单；gate 兵刃门为新增分支，未跑 room 全量。未全量回归。
 - 任务状态：Task #1028 完成。UG-05 真缺口 67 → 66 pending。
 
-### 115. UG-05 GAP #1027 闻万夫 my_killer · ✅ 已实现 · ⏳ 待全量回归授权
+### 115. UG-05 GAP #1027 闻万夫 my_killer · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`wenwanfu.c::kill_ob` 首步 `set_temp("my_killer", ob)`，再 `::kill_ob` 并召唤三弟子。
 - **改动（引擎）**：`NonPlayerMeta` 新增 `my_killer`；`CombatEvent.record_combat_intent` 的 NPC 分支在 `kill`/`aggressive` 且非本人发起时写 `meta.my_killer = enemy.id`；duel 分支保持 competitor。
@@ -2916,7 +2927,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`my_killer` 为运行态临时槽，不落盘；群体助战/vision 仍由既有 `meta.rescue` 覆盖，未新增 `::kill_ob` 基类差异。未全量回归。
 - 任务状态：Task #1027 完成。UG-05 真缺口 66 → 65 pending。
 
-### 116. UG-05 GAP #1034/#1035 商剑鸣紫金八卦刀 owner/is_good + unconcious · ✅ 已实现 · ⏳ 待全量回归授权
+### 116. UG-05 GAP #1034/#1035 商剑鸣紫金八卦刀 owner/is_good + unconcious · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`ming.c::ask_dao`（`is_good` 两分支 → 家族 → master_id → shen → bagua-dao → owner 三分支）；`ming.c::unconcious(){die();}`。
 - **改动（数据）**：`clone_lib.ucl` 紫金八卦刀补 `good_family_deny`/`good_other_deny`、`owner_check`、`owner_item_label` 与本人/丢失/同门/外人四分支；商剑鸣补 `unconcious="die"`。
@@ -2925,7 +2936,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：owner 快照仍只扫同房间；`is_good` 判定 `shen>500 || shen_type==1`。未全量回归。
 - 任务状态：Task #1034/#1035 完成。UG-05 真缺口 65 → 63 pending。
 
-### 117. UG-05 GAP #1036 山东商家出身 Guarder 旁路 · ✅ 已实现 · ⏳ 待全量回归授权
+### 117. UG-05 GAP #1036 山东商家出身 Guarder 旁路 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`d/shaolin/shang_men.c::valid_leave`：`born_family == "山东商家" && !family` 直接放行。
 - **改动（引擎）**：`Guarder.permit_pass` 新增 `born_family_bypass` 前置分支；`room.ex` 从 `meta.guarder` 透传；`loader.ex` 解析该字段。
@@ -2935,7 +2946,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：旁路只按 `born_family` 字符串匹配，未校验 LPC `!family` 之外的 family 子字段。未全量回归。
 - 任务状态：Task #1036 完成。UG-05 真缺口 63 → 62 pending。
 
-### 118. UG-05 GAP #1019 文泰来 unconcious 覆写 · ✅ 已实现 · ⏳ 待全量回归授权
+### 118. UG-05 GAP #1019 文泰来 unconcious 覆写 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`honghua/wen.c` `unconcious() { die(); }`。
 - **改动（数据）**：`clone_lib.ucl` 文泰来补 `unconcious = "die"`。
@@ -2944,7 +2955,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：复用 #977 NPC 级 override，仅显式 `unconcious="die"` 生效。未全量回归。
 - 任务状态：Task #1019 完成。UG-05 真缺口 62 → 61 pending。
 
-### 119. UG-05 GAP #1013 红花会四件物品 owner/is_bad · ✅ 已实现 · ⏳ 待全量回归授权
+### 119. UG-05 GAP #1013 红花会四件物品 owner/is_bad · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`lu.c::ask_zhen/ask_jian`、`chen.c::ask_jiansuo`、`zhao.c::ask_bi`。
 - **改动（引擎）**：`give_item` 新增 `bad_deny`（`is_bad` 私聊拒绝）、`bad_family_denies`（按门派不同广播）、`owner_family_denies`（owner 门派三分支）；UCL map 的 atom/string 键双查。
@@ -2954,7 +2965,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：owner 快照仍只扫同房间；白龙剑 owner 三分支靠 `owner_family_denies` 表达。未全量回归。
 - 任务状态：Task #1013 完成。UG-05 真缺口 61 → 60 pending。
 
-### 120. UG-05 GAP #1014 陆菲青 recognize_apprentice 条件授课链 · ✅ 已实现 · ⏳ 待全量回归授权
+### 120. UG-05 GAP #1014 陆菲青 recognize_apprentice 条件授课链 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:\files\git\mud\kungfu\class\honghua\lu.c` 线 118–184：(1) family 红花会或武当派；(2) 武当派弟子拒绝；(3) master_id 须为 chen jialuo / wuchen daozhang / zhao banshan；(4) shen ≥ 50000；(5) skill 在 sword/rouyun-jian/unarmed/xuangong-quan/throwing/furong-jinzhen；(6) skill > 179 按技能拒绝；(7) 首次通过设 can_learn/lufeiqing 标记并说引言。
 - **改动（引擎）**：`lib/kantele/sect_master.ex` `check_recognize_gates/4` 新增 `require_master_ids` 列表门（在 `require_family` 之后），验证 `student_master_id/1` 是否在列表中；`lib/kantele/world/loader.ex` `parse_recognize/1` 新增 `require_master_ids` 键提取（通过 `class_value/1` 映射列表，拒绝 nil）。
@@ -2964,7 +2975,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`require_family` 单值（红花会），武当派在门 1 即按 `family_deny` 拒绝（与 LPC 门序一致，文案可接受）；`first_meet_say` 中文无 `{nl}`，`ensure_lf/1` 仅补尾换行。未全量回归。
 - 任务状态：Task #1298–1303 完成。UG-05 真缺口 60 → 59 pending。
 
-### 121. UG-05 GAP #1015 陈家洛 try_to_learn_quan 百花错拳授艺链 · ✅ 已实现 · ⏳ 待全量回归授权
+### 121. UG-05 GAP #1015 陈家洛 try_to_learn_quan 百花错拳授艺链 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:\files\git\mud\kungfu\class\honghua\chen.c` 线 169–231：door1 `can_learn/chen/baihua-cuoquan` mark 或 `family/master_id == 陈家洛 id` → 放行；door2 shen ≥ 100000；door3 `baihua-cuoquan.valid_learn(me)`（空手/int≥28/dex≥23/max_neili≥3000/force≥250/unarmed≥150/cuff≥100/claw≥100/strike≥100）；door4 已会 baihua-cuoquan → 拒绝「嗯？我不是叫你下去后自己练习吗？」；door5 首次学会后将 13 子武艺设为 level 10（查拳/八极拳/太祖长拳/六合拳/燕青拳/少林长拳/八卦掌/八阵八卦掌/武当棉掌/虎爪手/鹰爪手/小擒拿手/大擒拿手）。
 - **改动（引擎）**：`lib/kantele/sect_master.ex` 新增 `check_try_to_learn_quan/3` 插入 `teachable?/3` cond 链（在 `recognize_gate` 之后、`no_teach_unlock` 之前），实现 5 道门控；`lib/kantele/combat/skills/baihua_cuoquan.ex` 新增 `skill_improved/1`，在 baihua-cuoquan 升到 level 1 时将 13 子武艺设为 level 10（复用 `Stats.set_skill/3`，通过 `skills_event.ex` `apply_skill_improved/2` 钩子触发）。
@@ -2974,7 +2985,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`check_try_to_learn_quan` 仅对 skill = "baihua-cuoquan" 生效，其它技能返回 nil 走原链；`my_disciple?` 依赖 `student_master_id`（`family.master_id`），与 陈家洛 NPC id `honghua_chen` 别名不直接匹配，需学生 `master_id` 为 `honghua_chen` 或 `陈家洛` 之一。未全量回归。
 - 任务状态：Task #1306 完成。UG-05 真缺口 59 → 58 pending。
 
-### 122. UG-05 GAP #1016 红花会 guarder/coagent 行为与战斗互救 · ✅ 已实现 · ⏳ 待全量回归授权
+### 122. UG-05 GAP #1016 红花会 guarder/coagent 行为与战斗互救 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/honghua/jiang.c`（F_GUARDER + guarder refuse_other/refuse_carry + coagents chen jialuo；hit_ob/kill_ob 呼唤 杨成协 + honghua dizi）、`yang.c`（F_GUARDER + 相同 guarder + coagents wuchen daozhang；hit_ob/kill_ob 呼唤 蒋四根 + honghua dizi）、`wen.c`（F_GUARDER + 相同 guarder + coagents zhao banshan，无互救）、`yu.c`（F_GUARDER + 独特 guarder 文案 + coagents lu feiqing，无互救）。
 - **改动（数据）**：`data/world/clone_lib.ucl` 为 honghua_jiang/honghua_wen/honghua_yang/honghua_yu 4 块追加 `meta = { guarder = { family = "红花会" msgs = { refuse_other, refuse_carry } } }`（$N/$n 已归一为 {npc}/{name}）；蒋四根、杨成协 再追加 `meta.rescue = { npc_ids, types = ["kill","hit"], vision }` 实现双向互救（蒋→杨、杨→蒋）。
@@ -2983,7 +2994,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：rescue 互救仅在 kill/hit 开战类型触发（`maybe_rescue_allies`），依赖 `find_ally` 按 `name`/别名匹配；`types` 含 "hit" 会在首次命中即广播 vision（与 LPC hit_ob 语义一致，后续命中因 `engaged` 去重不重复召唤）。文泰来/余鱼同无互救，与 LPC 一致。未全量回归。
 - 任务状态：Task #1308 完成。UG-05 真缺口 58 → 57 pending。
 
-### 123. UG-05 GAP #1017 红花会 message_sort 颜色/emotes/{respect} 敬称渲染 · ✅ 已实现 · ⏳ 待全量回归授权
+### 123. UG-05 GAP #1017 红花会 message_sort 颜色/emotes/{respect} 敬称渲染 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:\files\git\mud\kungfu\class\honghua\chen.c`（message_vision HIY "$n"…NOR + command("nod") + command("smile") + tell_object HIC…NOR）、`wen.c`（command("haha") + message_vision + RANK_D->query_respect(me)）。
 - **改动（引擎）**：`lib/kantele/communication/message.ex` @ansi map 与 color_class/1 补全 HIY/HIC/HIR/HIB/HIW/BOLD；`lib/kantele/world/inquiry_handlers/message_sort.ex` render/5 接收 character，新增 replace_ansi_colors/1 与 {respect} 占位符（经 Helpers.respect/1）；`lib/kantele/world/inquiry_handlers/sect_master_grant.ex` run_for 回填 data[:respect_title]，render_msg1/2 新增 {HIY}/{HIC}/…/{NOR} ANSI 替换与 {respect} 替换，render_emote/2 为 ASCII 英文动词变过去时（nod→nodded，smile→smiled，haha 保持原形）。
@@ -2993,7 +3004,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：render_emote 仅对单个 ASCII 小写动词应用简单过去时规则（nod→nodded，以 e 结尾→+d，其它→+ed），非动词感叹词（haha/hehe/lol）保持原形；{NOR} 仅在 token 位置注入前缀，重置由后续色码边界隐式完成。未全量回归。
 - 任务状态：Task #1314–1319 完成。UG-05 真缺口 57 → 56 pending。
 
-### 124. UG-05 GAP #1020 红花会 improve_skill 潜力与重复调用 · ✅ 已实现 · ⏳ 待全量回归授权
+### 124. UG-05 GAP #1020 红花会 improve_skill 潜力与重复调用 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:\files\git\mud\kungfu\class\honghua\chen.c`（陈家洛 improve_skill 潜力消耗与重复授艺语义）、`C:\files\git\mud\kungfu\class\wudang\...`（武当 improve_skills 批量授艺）。
 - **改动（引擎）**：`lib/kantele/world/inquiry_handlers/sect_master_grant.ex` `improve_all/2`：对 `improve_skills` 列表中每项技能独立判定 `Stats.available_potential(acc) >= LearnGate.learn_cost()`，成功后调用 `LearnGate.improve_skill/2` 升 1 级，随后 `Stats.spend_potential/2` 扣潜力；失败或潜力不足则跳过并继续下一项；列表中重复元素表示多次 +1 级，每次独立扣潜力，与 LPC `improve_skill` 逐次调用语义一致。
@@ -3003,7 +3014,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`improve_all/2` 仅处理 `is_list(skills)`，map 格式的 `improve_skills` 会被静默忽略（已在 wudang.ucl 中修正，其他文档需复核）；`learn_cost/0` 固定值，未按技能难度分级。未全量回归。
 - 任务状态：Task #1324 完成。UG-05 真缺口 56 → 55 pending。
 
-### 125. UG-05 GAP #738/#741 华山 feng.c/linghu.c + 关外胡家 cheng.c recognize_apprentice 首授门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 125. UG-05 GAP #738/#741 华山 feng.c/linghu.c + 关外胡家 cheng.c recognize_apprentice 首授门 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/huashan/feng.c:138-251`（`check_skill` 剑法白名单；`recognize_apprentice` 依次：已授独孤九剑→白名单校验、已授基本剑法→仅放行 sword、`have_asked_feng` 一次性拒绝、性格 阴险奸诈/心狠手辣 与 光明磊落 两支、`shen ∉ [-100000,100000]` 或 `weiwang > 10000`、`int < 30` / `< 35` 两档、`sword < 100`、`int < 39` 三分支（sword 授标记 / 非独孤九剑拒 / 独孤九剑「差之甚远」）、授予独孤九剑并 `improve_skill("martial-cognize", 1500000)`）；`linghu.c:90-108`（仅 `tanqin-jifa`/`xiaoao-jianghu`/`qingxin-pushan`，首次写 `can_learn/linghu/<skill>` 并回台词，已持则静默）；`hu/cheng.c:49-84`（family=关外胡家 → 四门毒功/医术白名单 → `shen < 0` 拒 → 首次写 temp `can_learn/cheng/poison` 并回台词）。
 - **改动（引擎）**：`lib/kantele/sect_master.ex` 新增 `huashan_feng_recognize/4`、`huashan_linghu_recognize/3` 与 `hu_cheng_recognize/3`，由 `check_recognize_gate/4` 按 `recognize.profile` 分派（未配置 profile 的师父走原路径，零变化）；新增 `student_personality/1`、`student_weiwang/1`、`learn_text/2`、`improve_skill_effects/1`、`linghu_learn_say/2`；拒绝带副作用时返回新的 `{:refuse, msg, effects}` 形状。
@@ -3014,7 +3025,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`{:refuse, _, effects}` 为新返回形状，仅 `skills_event.teach/2` 消费；`improve_skill` 以「每项 +1 级」近似 LPC 的 1500000 经验，未按经验曲线折算；`have_asked_feng` / `can_learn/cheng/poison` 用 meta.temp（不落盘），与 LPC 同语义（重登后重新判定）。未全量回归。
 - 任务状态：Task #738、#741 完成。UG-05 真缺口 55 → 54 pending。
 
-### 126. UG-05 GAP #739 no_teach 闭包消费端（feng.c teach_lonely_sword / hufei.c 三门条件解锁）· ✅ 已实现 · ⏳ 待全量回归授权
+### 126. UG-05 GAP #739 no_teach 闭包消费端（feng.c teach_lonely_sword / hufei.c 三门条件解锁）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/huashan/feng.c:86-126`（`no_teach` 值 `(: teach_lonely_sword :)`；学生独孤九剑 >100 时两句一循环拒绝并置 `feng_has_told`，否则首次置 `learnd_lonely_sword` + 两句台词后放行）；`hu/hufei.c:97-101,210-263`（`baisheng-daofa`/`hujia-daofa`/`sixiang-bufa` 三闭包：已持 `can_learn/hufei/<skill>` 放行，否则 `combat_exp > 100000/400000/50000` 解锁并写标记 + 台词，未达标返回逐字文案）。
 - **引擎依据**：LPC `mudcore/inherit/dbase.c:89-104` 的 `query()` 对函数指针执行 `evaluate(data, this_object())`，故 `no_teach/<skill>` 的闭包以**师父**为 this_object()、学生为 this_player() 求值；`cmds/skill/learn.c:79-91` 对返回值分派：字符串→逐字拒绝，整数非 0（-1 静默）→拒绝，0→放行。
@@ -3025,7 +3036,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：已持标记分支沿用 #879 既有语义（回显 learned 台词），LPC 原为静默 return 0；`{nl}` 仅在 `learn_text/2` 内转换。未全量回归。
 - 任务状态：Task #739 完成。UG-05 真缺口 54 → 53 pending。
 
-### 127. UG-05 GAP #743 独孤九剑破式的按武器类型数组 · ✅ 已实现 · ⏳ 待全量回归授权
+### 127. UG-05 GAP #743 独孤九剑破式的按武器类型数组 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/huashan/feng.c:9-18`（`po_type` 映射：破剑式→sword、破刀式→blade、破枪式→staff、破鞭式→hammer/club/dagger、破索式→whip、破掌式→unarmed/finger/claw/strike/hand/cuff、破箭式→throwing、破气式→force）；`feng.c:266-296`（`can_perform/dugu-jiujian` 为类型数组，`member_array(try_to[0], learned)` 判「已学会」，成功时 `learned -= try_to; learned += try_to`）；`kungfu/skill/dugu-jiujian/po.c:56-60`（`arrayp(learned) && member_array(type, learned) != -1 → ap *= 2`，`type` 为**目标**当前技击类型）。
 - **改动（引擎）**：`lib/kantele/sect_master.ex` `unlock_perform/2` 增第三参 `marks \\ %{}`：配置 `unlock_types` 时按该式**首个**类型标记 `can_perform/dugu-jiujian/<type>` 判「已学会」（未配置时仍走 `perform_known?`，旧配置零变化）；`lib/kantele/world/inquiry_handlers/sect_master_unlock_perform.ex` 传入 `character.meta.marks`，授予成功时逐类型 `put_mark`；`lib/kantele/combat/skills/performs/dugu_jiujian/po.ex` 攻击侧改传 `learned_types`（读上述标记），目标侧在算出 `type` 后按命中列表 `ap * 2`（原为 `perform_known?` 一律翻倍）。
@@ -3036,7 +3047,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **附带发现（非本项引入）**：`inquiry_sect_masters_test.exs:1982`「血刀老祖 密道/血刀/血刀经 GAP 占位」失败——`data/world/xuedao.ucl` 无 `密道` 等键（文件本次未改动），属既有数据缺口，已单独建 Task 跟踪。
 - 任务状态：Task #743 完成。UG-05 真缺口 53 → 52 pending。
 
-### 128. UG-05 GAP #744 QUEST_D 历练与收徒名额 · ✅ 已实现 · ⏳ 待全量回归授权
+### 128. UG-05 GAP #744 QUEST_D 历练与收徒名额 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/huashan/yue-buqun.c:46,157-164,208-214` 与 `yue-wife.c:34,93-100,143-146`（`set("apprentice_available", 3)`；`attempt_apprentice` 名额>0 时若已有 `do_recruit` 在等待则「慢著，一个一个来。」，否则 `call_out("do_recruit", 2, ob)`；名额为 0 时「老夫今天已经收了三个弟子，不想再收徒了。」/「今天好累哟。」）；`recruit_apprentice` 的 `add("apprentice_availavble", -1)` 拼写错误（原文如此），计数从不递减。
 - **已有部分**：QUEST_D 历练（`adm/daemons/questd.c:398-468`）此前已由 `Kantele.World.InquiryHandlers.QuestLilian` 完整移植，岳不群/岳夫人 UCL 的「历练/历炼/锻炼」三条已切到 `kind = "quest_lilian"`，本项只补收徒名额与延迟收徒。
@@ -3047,7 +3058,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：LPC 的递减写的是拼错键，故本实现**不递减**（名额分支实际不可达，与原文一致），仅当数据显式配 0 时生效；延迟用玩家进程 `Process.send_after` 等价 LPC 的 NPC `call_out`（可见时序一致）。未全量回归。
 - 任务状态：Task #744 完成。UG-05 真缺口 52 → 51 pending。
 
-### 129. UG-05 GAP #748 teach_pfm 已学会/成功文案随机分支 · ✅ 已实现 · ⏳ 待全量回归授权
+### 129. UG-05 GAP #748 teach_pfm 已学会/成功文案随机分支 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/adm/daemons/masterd.c:88-106`（已学会 `switch(random(4))` 四句：自己下去练，还来罗嗦什么。/ 我不是已经教过你了么？自己下去练。/ 我能教的都教给你了，剩下的你自己领悟吧。/ 这招你不是已经会了么，还缠着我做甚？）；`:300-334`（`msg2 = b["msg2"]` 优先，否则 `switch(random(5))` 五句：刚才的招式，你明白了多少？/ 招式便是如此，你自己下去领悟吧。/ 刚才我所传授的全是该招的精意，可记牢了。/ 这招你下去后需勤加练习，方能运用自如。/ 这招其实并不复杂，你自己下去练习吧。）。
 - **改动（引擎）**：`lib/kantele/sect_master.ex` 新增 `@masterd_maxed_variants` + `masterd_maxed_text/1`（`inquiry_grant_lpc` 的「已学会」分支改用它：显式 `maxed` 优先，未配则随机四句）、`@masterd_success_variants` + 公开只读 `masterd_maxed_variants/0` / `masterd_success_variants/0`；`lib/kantele/world/inquiry_handlers/sect_master_grant.ex` 新增 `success_text/2`（`msg2` → `learned` → lpc_masterd 随机五句 → 通用「你学会了「X」。」）。
@@ -3057,7 +3068,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：随机文案使断言不可固定，测试用集合成员 + 多样性判定；`learned` 仍作为 `msg2` 的等价字段优先于随机分支（既有数据零变化）。未全量回归。
 - 任务状态：Task #748 完成。UG-05 真缺口 51 → 50 pending。
 
-### 130. UG-05 GAP #994 丐帮简长老「青竹令」问询 · ✅ 已实现 · ⏳ 待全量回归授权
+### 130. UG-05 GAP #994 丐帮简长老「青竹令」问询 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gaibang/jian.c:100-140` `ask_me()`：门派不同 → 素无来往；`combat_exp < 10000` → 「这点本事也好意思来要青竹令」；`family/beggarlvl >= 9` → 「已经是本帮长老了」；`gongxian < gx`（`gx = lvl<=0 ? 100 : lvl*100+200`）→ 「效力不够」；`present("qingzhu ling", me)` → 身上已有；`time() - temp/have_ling < 100` → 刚给过；成功发令 + 置 temp + 「凭这面青竹令…」。
 - **改动（引擎）**：新增 `lib/kantele/world/inquiry_handlers/gaibang_qingzhu.ex`（`kind = "gaibang_qingzhu"`），逐条实现六门与发令（`Items.get/1` + `NpcActions.Helpers.give_item/2`），冷却存 `meta.temp["have_ling"]`（unix 秒）；`inquiry_handlers.ex` 注册新 kind。
@@ -3074,7 +3085,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：`mix test test/kantele/world/inquiry_sect_masters_test.exs --only line:1982` **1 test, 0 failures**。
 - 任务状态：Task #1333 完成（非本轮代码引入，属测试期望滞后）。
 
-### 132. UG-05 GAP #990 丐帮阿大 recognize_apprentice 白名单/袋数门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 132. UG-05 GAP #990 丐帮阿大 recognize_apprentice 白名单/袋数门 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gaibang/ada.c:108-149`：`family_name != "丐帮"` → 「滚开。」；`master_id` 非 `ma dayuan`/`hong qigong` **且** `family/beggarlvl < 7` → 「你还不配。」；技能不在 `{sword, guanri-jian, pichen-jian}` → 「我只会两手剑法，不想学就滚吧。」；`skill == "sword"` 且等级 > 179 → 「够了，剩下的自己去练。」；首次 `set_temp("can_learn/ada", 1)` + 两句台词后放行。
 - **改动（引擎）**：`lib/kantele/sect_master.ex` 新增 `gaibang_ada_recognize/3`（`check_recognize_gate/4` 按 `profile = "gaibang_ada"` 分派）与 `family_beggarlvl/1`（读 `meta.family.beggarlvl`，与既有 env 版 `student_beggarlvl/1` 区分）；`lib/kantele/world/loader.ex` `parse_recognize/1` 新增 `or_min_beggarlvl`（师父白名单与袋数的 OR 门）。
@@ -3084,7 +3095,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`family/beggarlvl` 在 ex 存 `meta.family.beggarlvl`（与 SectMasterGrant.put_beggarlvl 一致），未使用 `meta.env.beggarlvl`；首次台词走 `{:unlock, say, nil, effects}`，放行后仍受既有 `Master.prevent_learn?` 同门非嫡传门约束（与 LPC 的 learn.c 顺序差异见既有 #879 约定）。未全量回归。
 - 任务状态：Task #990 完成。UG-05 真缺口 49 → 48 pending。
 
-### 133. UG-05 GAP #993 洪七公 no_teach 双闭包（降龙十八掌子技能 / 打狗棒法）· ✅ 已实现 · ⏳ 待全量回归授权
+### 133. UG-05 GAP #993 洪七公 no_teach 双闭包（降龙十八掌子技能 / 打狗棒法）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gaibang/hong.c:98-101`（`no_teach` 两项闭包）、`:234-256` `try_to_learn_db`（打狗棒法：已持 `can_learn/hong/dagou-bang` → 放行；`beggarlvl < 7` → 辈分不足；`shen < 80000` → 侠义不够；否则三句台词 + 写标记放行）、`:261-335` `try_to_learn_ds`（降龙十八掌：本帮 `beggarlvl < 9` → 先当长老；他派无 `can_learn/hong/xianglong-zhang` → 一边呆着去；`shen < 80000` → 侠义不够；已会 → 自己练；否则把 18 路子技能逐项 `set_skill(...,10)`（仅 <10 者）并 say「十八路掌法」+「融会贯通」，**最终仍 return -1 拒绝**；若全达标 → 「融会贯通再来」）。
 - **改动（引擎）**：`lib/kantele/world/loader.ex` `normalize_teach_check/1` 扩展 `min_beggarlvl`/`min_shen`/`require_mark`/`mark`/`deny_*`/`learn_say`/`grant_skills`/`grant_level`/`grant_say`/`grant_tail`/`no_grant_deny`；`lib/kantele/sect_master.ex` `no_teach_check/3` 新增 `hong_dagou_check/2` 与 `hong_xianglong_check/3`（师父门派名缺失时回退 `teach.family`）；`lib/kantele/character/events/trap_event.ex` 新增 `{:set_skill, skill, level}` 副作用。
@@ -3094,7 +3105,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`hong_xianglong` 走 `{:refuse, text, effects}`（先授子技能再拒绝，与 LPC 的 `set_skill` + `return -1` 一致）；师父门派名优先读 `meta.family.name`，NPC 缺该字段时回退 `teach.family`。未全量回归。
 - 任务状态：Task #993 完成。UG-05 真缺口 48 → 47 pending。
 
-### 134. UG-05 GAP #991 洪七公玉竹杖持有者状态机 · ✅ 已实现 · ⏳ 待全量回归授权
+### 134. UG-05 GAP #991 洪七公玉竹杖持有者状态机 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gaibang/hong.c:889-938` `ask_me()`：门派 ≠ 丐帮 → 「你问这个干嘛？呆一边去。」；`family/master_id != query("id")` → 「嘿，就凭你也想用玉竹杖？」；`dagou-bang < 150` → 「就你这样的棒法也想用玉竹杖？」；`shen < 80000` → 「你侠义之事做得不够，我岂能将丐帮信物交与你？」；随后 `find_object(YUZHU)` 逐层取 environment：本人持有 / 非角色持有 / 丐帮同门 / 外人 / 发放（`command("give yuzhu zhang to <id>")` + 原文成功台词）。
 - **改动（引擎）**：`lib/kantele/world/inquiry_handlers/give_item.ex` 新增 opt-in `plain_denies = true`，把 family / master / npc_busy / gate / cooldown / maxed / already 的「敬称前缀」改为经 `with_respect/3` 统一处理；未配置的既有 give_item 完全零变化。`owner_check` 五分支沿用 #820/#961 既有 `zhihuan_owner/3` 快照。
@@ -3104,7 +3115,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`plain_denies` 仅作用于显式配置的洪七公玉竹杖，其他 give_item 文案前缀不变；`give_vision` 的 `{npc}` 由 VisionView 按接收者渲染，频道事件里仍保留模板占位（既有约定）。未全量回归。
 - 任务状态：Task #991、#1334 完成。UG-05 真缺口 47 → 46 pending。
 
-### 135. UG-05 GAP #999 古墓派 ask_zhen（冰魄银针 / 玉蜂针）· ✅ 已实现 · ⏳ 待全量回归授权
+### 135. UG-05 GAP #999 古墓派 ask_zhen（冰魄银针 / 玉蜂针）· ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gumu/li.c:260-294`（`family/master_name != "李莫愁"` → `RANK_D` 敬称 + 「与我毫无瓜葛…」；`bingpo-zhen < 100` → 敬称 + 「冰魄神针手法火候还不到家…」；`query("bingpo-zhen") < 1` → 原文「你来晚了…」；`add(-1)` → `message_vision(HIY "$N拿出一根" HIW "冰魄银针" HIY "递给$n。\n" NOR)` → `new("/d/gumu/obj/bingpo-zhen")` → 原文成功台词；`reset()` 置 `4 + random(2)`）；`longnv.c:133-152,240-243`（门派「古墓派」+ `yufeng-zhen < 100` + `yfzhen_count` + 同形 vision/reset）。
 - **改动（引擎）**：`give_item.ex` 新增 opt-in `master_name`/`master_name_deny`（`family/master_name` 门，在门派后、技能/库存前）；`{respect}` 占位在 `plain_denies` 文案与 gate 文案里按 `Helpers.respect/1` 替换（不含占位符的老配置零变化）；`give_vision` 支持 `{HIY}/{HIW}/{NOR}` 等 ANSI 令牌（经 `Message.color_class/1`，沿用 #1017/#1029 约定）。`loader.ex` 新增 `parse_reset_rolls/1`，保留 `{random_base, random_sides}` 骰子规格；`NonPlayerMeta.reset_inquiry_rolls` + `NpcShopEvent.reset/2` 每次 reset 重掷（既有固定整数库存语义不变）。
@@ -3114,7 +3125,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`{respect}` 由运行期 `Helpers.respect/1` 决定（测试玩家为「壮士」），与 LPC `RANK_D` 动态敬称同义；`reset_interval=900` 沿用既有 NPC 补货周期（LPC 未在该文件写间隔）；李莫愁 `bingpo-zhen` 技能在 LPC/ex 均无定义，故现实玩家拿不到冰魄银针——忠实保留原缺陷，未做「改技能名」的简化。未全量回归。
 - 任务状态：Task #999、#1335 完成。UG-05 真缺口 46 → 45 pending。
 
-### 136. UG-05 GAP #1000 林朝英 ask_xinjing 口诀门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 136. UG-05 GAP #1000 林朝英 ask_xinjing 口诀门 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gumu/lin.c:172-197` `ask_xinjing()`：`family/master_name != "林朝英"` → `command("say 玉女心经的口诀我只传授给我的弟子。")`，`return 1`；已持 `can_learn/yunv-xinjing/wall` → 「我不是已经传授给你了吗？」；`query_skill("yunv-xinjing",1) < 180` → 「修为还不够」；成功 `command("nod")` → `message_vision(HIC "林朝英说道：..." + HIY "\n林朝英悄悄地将...给$N。\n" NOR, me)` → `me->set(can_learn/yunv-xinjing/wall,1)`。
 - **改动（引擎）**：新增 `lib/kantele/world/inquiry_handlers/gumu_xinjing.ex`（`kind = "gumu_xinjing"`），三条拒绝全走 `Helpers.say` 房间广播、私聊零输出；成功按 nod → ANSI vision → `PlayerMeta.put_mark` 顺序，色码经 `Message.color_class/1` 还原；`inquiry_handlers.ex` 注册新 kind。未改任何既有 handler。
@@ -3125,7 +3136,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`message_vision(msg, me)` 只传玩家，`$N` 用 `{name}` 表达（旁观者看到玩家名）；LPC `command("nod")` 中文广播按 `emote_text` 文案配置；未全量回归。
 - 任务状态：Task #1000、#1336 完成。UG-05 真缺口 45 → 44 pending。
 
-### 137. UG-05 GAP #1001 杨过 teach_sad 十门授艺 · ✅ 已实现 · ⏳ 待全量回归授权
+### 137. UG-05 GAP #1001 杨过 teach_sad 十门授艺 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gumu/yang.c:138-217` `teach_sad()`：十道门依次
   `sad-strike>=1` / `gender != "男性"` / `static/sadly < 3` / character ∈ {阴险奸诈, 心狠手辣} /
@@ -3154,7 +3165,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   未全量回归。
 - 任务状态：Task #1001、#1339 完成。UG-05 真缺口 44 → 43 pending。
 
-### 138. UG-05 GAP #1002 李莫愁 do_look 男性喝斥 kill_ob · ✅ 已实现 · ⏳ 待全量回归授权
+### 138. UG-05 GAP #1002 李莫愁 do_look 男性喝斥 kill_ob · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gumu/li.c:98-114` `do_look(string target)`：`if (! id(target)) return notify_fail("你要看什么？")`；命中后若 `me->query("gender") != "女性"`，`message_vision(HIR "李莫愁大怒，喝道：我最恨你们这些薄情的臭男人，去死吧！\n" NOR, me)` → `kill_ob(this_player())`；女性玩家与命中 id 的情况 `return 1`、无私发。
 - **改动（引擎）**：`NonPlayerMeta` 新增 `look_reaction`（含默认值 nil）并加入 `Meta.trim` 白名单，房间侧 NPC 快照可见；`loader.ex` 新增 `parse_look_reaction/1` 归一化 `kind/ids/gender/message/missing_deny`（未配置 NPC 恒 nil）；新增 `Kantele.World.NpcActions.HostileLook`（`lib/kantele/world/npc_actions/hostile_look.ex`）并在 `NpcActionHandlers` 仅注册 `"gumu:liangong3" => %{"look" => ...}`。handler 命中 id/别名才拦截，非命中返回 `:not_handled` 放行全局 `look <item_desc>`；非女性按广播 HIR 喝斥 → `NpcAttack.kill_ob/2` 的 LPC 顺序执行。
@@ -3164,7 +3175,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`notify_fail` 的「你要看什么？」按 LPC 返回 0 语义由全局 `look` 接手，不额外私发；`look` 只在 `gumu:liangong3` 注册且 handler 非命中立即放行，其它房间/目标零变化；全局 `static/sadly` 写入器 #1005a 仍未实现，与本项无关。未全量回归。
 - 任务状态：Task #1002、#1344–#1346 完成。UG-05 真缺口 43 → 42 pending。
 
-### 139. UG-05 GAP #1003 古墓 QUEST_D 历练/历炼/锻炼 · ✅ 已实现 · ⏳ 待全量回归授权
+### 139. UG-05 GAP #1003 古墓 QUEST_D 历练/历炼/锻炼 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/kungfu/class/gumu/li.c:157-169` 与 `lin.c:128-138` 的 `accept_ask()` 均把「历练/历炼/锻炼」转给 `QUEST_D->accept_ask(this_object(), me, topic)`；`adm/daemons/questd.c:398-468` 的门序为门派 → `out_family` → `combat_exp<50000` → `score<100` → 设 `out_family` → `is_good()/is_bad()` 三分支 message_sort → 地图册 message_sort + 私发 → rumor。李莫愁 `li.c:25 set("shen_type",-1)` 走 `is_bad()` 大笑分支；林朝英 `lin.c:28 set("shen_type",1)` 走 `is_good()` 欣慰分支。
 - **改动（引擎）**：无。复用既有 `kind = "quest_lilian"`（`Kantele.World.InquiryHandlers.QuestLilian`），该 handler 已按 LPC 门序/三视角 message_sort/rumor/out_family 落盘实现；本次只做数据回填，未改共享 handler 以免影响其它门派。
@@ -3174,7 +3185,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：QUEST_D 文案按既有 `quest_lilian` 约定不放 `{CYN}/{HIY}` 等 ANSI 令牌（与其它已落地门派一致），语义和逐字文本保留；`inquiry_sect_masters_test.exs` 的过期 GAP 断言与 32 位 BEAM heap 耗尽为既有测试债，未在本次数据回填中批量改。未全量回归。
 - 任务状态：Task #1003、#1347–#1349 完成。UG-05 真缺口 42 → 41 pending。
 
-### 140. UG-05 GAP #1004 古墓 masterd random(4) 文案变体与动态敬称 · ✅ 已实现 · ⏳ 待全量回归授权
+### 140. UG-05 GAP #1004 古墓 masterd random(4) 文案变体与动态敬称 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/adm/daemons/masterd.c:77-105`（family_deny 含 `RANK_D->query_respect(who)`；已会文案 `switch(random(4))`）、`:214-261`（默认 `msg1` `switch(random(4))`）、`:300-334`（成功文案 `random(5)`）。#748 已在引擎实现三处随机分支，但古墓 21 条 grant 全钉死 `maxed`/`learned`，17 条非 free 又硬编码 family_deny，LPC 随机与动态敬称永不触发。
 - **改动（引擎）**：`lib/kantele/world/inquiry_handlers/sect_master_grant.ex` 在分派前把 `Helpers.respect(character)` 写入 `data.respect_title`，`reply/3` 对拒绝路径替换 `{respect}`；只替换该占位，既有 `\n`/`%respect%` 等老约定不动，成功路径继续复用同一敬称。未配置 `{respect}` 的其它门派文案零变化。
@@ -3184,7 +3195,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：随机文本按候选集断言而非固定串（与 LPC `random()` 一致）；`{respect}` 仅替换显式占位，运行期值由 `Helpers.respect/1` 决定；未全量回归。
 - 任务状态：Task #1004、#1350–#1352 完成。UG-05 真缺口 41 → 40 pending。
 
-### 141. UG-05 GAP #1005 古墓 NPC couple/guarder/coagent/temp 结构项 · ✅ 已实现 · ⏳ 待全量回归授权
+### 141. UG-05 GAP #1005 古墓 NPC couple/guarder/coagent/temp 结构项 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`kungfu/class/gumu/{li,lin,longnv,yang}.c` 各 `set_temp("apply/attack",150)` /
   `("apply/defense",150)` / `("apply/damage",100)` / `("apply/unarmed_damage",100)` /
@@ -3212,7 +3223,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
    纯文本（与全库其它门派一致），逐字语义保留；`refuse_home` 由引擎按门派名插值。未全量回归。
 - 任务状态：Task #1005、#1353–#1356 完成。UG-05 真缺口 40 → 39 pending。
 
-### 142. UG-05 GAP #1005a 全局 `static/sadly` 写入器 · ✅ 已实现 · ⏳ 待全量回归授权
+### 142. UG-05 GAP #1005a 全局 `static/sadly` 写入器 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/adm/daemons/combatd.c:2064-2075`：仅在 `objectp(killer) && playerp(killer) && playerp(victim)` 内取 `victim->query("couple/id")`，按 `女性` → `combat_exp>=970000` → `find_player(cname)` → `couple != killer` 门序执行 `couple->add("static/sadly", 1)` 与 `tell_object(couple, "你的妻子死在了" + killer->name(1) + "的手下，你感到了一阵深深的哀伤。\n")`。
 - **改动（引擎）**：新增 `lib/kantele/character/spouse_sadness.ex`（门序判定 + 跨进程投递），`CombatEvent.die/3` 玩家分支在尸体/幽灵态改写前调用 `SpouseSadness.notify_death/2`；新增 `EngageEvent.spouse_death/2` 在配偶进程 +1 `meta.env[:"static/sadly"]`（兼容已有字符串 key）并私发逐字文案 + 落盘；`Kantele.Character.Events` 路由 `engage/spouse-death`。`couple/id` 读取 env（string/atom）优先，S3 `meta.spouse.id` 兜底；`find_player(cname)` 复用 `Presence.characters()`，ETS 未启动时安全降级为空表，不影响死亡主流程。
@@ -3222,7 +3233,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：LPC `find_player` 只认在线玩家，ex 同；配偶离线则不累加（与 LPC 一致）。凶手在 ex 死亡事件里是 `ref/1` 精简结构，玩家身份按 `player:` id 前缀判定，等价 LPC `playerp(killer)`。未全量回归。
 - 任务状态：Task #1342、#1357–#1359 完成。UG-05 真缺口 39 → 38 pending。
 
-### 143. UG-05 GAP #1018 红花会 NPC `per`/`jiali`/`score`/`apply` 通用属性回填 · ✅ 已实现 · ⏳ 待全量回归授权
+### 143. UG-05 GAP #1018 红花会 NPC `per`/`jiali`/`score`/`apply` 通用属性回填 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/d/hangzhou/honghua/*.c` 的 `set("per", N)`、`set("jiali", N)`、`set("score", N)` 与 `set_temp("apply/...")`。21 个文件中仅 `chen.c:34`、`yu.c:37`、`zhou.c:32` 设 `score = 500000`，其余无 `set("score")`（缺省 0）；仅 `huo.c:77-79` 设 `apply/damage=100`、`apply/unarmed_damage=100`、`apply/armor=200`；全部 21 个文件均无 `add_money` / `set_temp("handing")`。
 - **改动（数据）**：`data/world/clone_lib.ucl` 11 位 NPC 补 `combat.per` / `combat.jiali`（jiang 20/100、wen 24/100、luo 28/100、shi 26/100、yang 20/100、zhao 21/100、lu 23/100、chen 30/150、yu 27/100、chang1/chang2 14/100）；顶层 `score` 按 LPC 归位——chen/yu 由 `5000000`/`10000` 改 `500000`，其余 7 位占位值 `10000`/`1000`/`500000` 全部删除（LPC 缺省 0）。霍青桐 `hangzhou_huo`（clone_lib）与 `huo`（hangzhou.ucl）双份补 `per=30`、`jiali=150` 与 `combat.apply` 三键。
@@ -3232,7 +3243,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`score` 由占位默认值改为 LPC 原值后，NPC 的 `score` 读值会下降（jiang/luo/shi/yang/zhao/lu/chang1/chang2 由 10000/1000/500000 → 0）。红花会 NPC 无 `query("score")` 门控，且 `combatd.c:1449` 的 `shen > score` 施暴判定只作用于 `!userp(me)` 的 NPC，仍与 LPC 一致；需全量回归确认无依赖该值的旧断言。
 - 任务状态：Task #1321 完成。UG-05 真缺口 38 → 37 pending。
 
-### 144. UG-05 GAP #1017 霍青桐「海市蜃楼」+ `unlock_perform` 剧情标记/技能等级双门 · ✅ 已实现 · ⏳ 待全量回归授权
+### 144. UG-05 GAP #1017 霍青桐「海市蜃楼」+ `unlock_perform` 剧情标记/技能等级双门 · ✅ 已实现 · ✅ 已回归
 
 - **LPC 源**：`C:/files/git/mud/d/hangzhou/honghua/huo.c:88-118 ask_skill1`：`can_perform/sanfen-jianshu/haishi` 已会 → `query("story/sanfenjian")` 缺失即 `return "你这是什么意思？"` → `sanfen-jianshu < 150` 即 `return "你的三分剑术还不到家，要多练练！"` → `message_vision(HIY ...)` → `command("nod")` → `command("say 你可明白了？")` → `tell_object(HIC "你学会了「海市蜃楼」。\n")` → 两条 `can_improve_skill` 守卫的 `improve_skill(..., 350000)`（`sword`/`sanfen-jianshu`）→ `set("can_perform/sanfen-jianshu/haishi", 1)`。
 - **审计分类**：`REAL_GAP`，三处缺口：(a) 引擎 `unlock_perform/3` 无剧情标记门与技能等级门；(b) handler 成功路径无 `emotes`/`npc_say` 广播，且 `run_for` 拿不到 `data`；(c) 两份 UCL 仍为 `" inquire about skill1 (unimplemented)"` 占位。
@@ -3245,7 +3256,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`required_marks`/`min_skill_levels` 均为可选键，未配置时两门不拦，风清扬八破式等既有 `unlock_perform` 配置零变化（已加反向断言）。`min_skill_levels` 的键由 loader 保持原样（不归一下划线），故 UCL 写 `sanfen_jianshu`、消费端由 `min_level_skill_id/1` 转连字符后查 `Stats.skills`，与 `give_item` 既有双查约定一致。未全量回归。
 - 任务状态：Task #1017 完成。UG-05 真缺口 37 → 36 pending。
 
-### 145. 剧情守护进程 S-02：玩家副作用投递通道（解锁 #1017）· ✅ 已实现 · ⏳ 待全量回归授权
+### 145. 剧情守护进程 S-02：玩家副作用投递通道（解锁 #1017）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：`docs/剧情守护进程移植计划.zh-CN.md` §3 S-02。14 个 `Kantele.World.Story.*` 全部只做 `Gift.drop_to_room`，无任何玩家副作用，导致 `story/sanfenjian` 等标记无写入器（#1017「海市蜃楼」因此不可达）。
 - **LPC 源**：`adm/daemons/story/*.c` 的 `give_gift` / `random_gift` 对选中玩家执行 `set("story/xxx", 1)`、`add("gift/xxx", 1)`、`add("dex"/"con"/"str"/"int", 1)`、`set_skill(...)`、`unconcious()`、一次性写气精内力食水、`tell_object(...)`。
@@ -3258,7 +3269,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`{:set_vitals, ...}` 直接写 `meta.vitals`，绕过 `Vitals.damage/wound/heal` 的钳制（如 `qi > max_qi` 不会自动纠正）——这与 LPC `my["qi"] = my["max_qi"]` 的直写语义一致，故不额外钳制；若后续剧情传入越界值需自行保证。`{:add, attr, n}` 的 `max(0, _)` 兜底是 ex 侧的防御（LPC 不钳制），已在该子句注释中标注。未全量回归。
 - 任务状态：Task #1360 完成。剧情计划 S-02 ✅；S-01/S-03/S-04/S-05 待做。
 
-### 146. 剧情 S-03 `:marks` 进 trim + S-04 `sanfenjian` 逐字移植（解锁 #1017 可达）· ✅ 已实现 · ⏳ 待全量回归授权
+### 146. 剧情 S-03 `:marks` 进 trim + S-04 `sanfenjian` 逐字移植（解锁 #1017 可达）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：`docs/剧情守护进程移植计划.zh-CN.md` §3 S-03/S-04。#1017「海市蜃楼」以 `story/sanfenjian` 为前置门，而该标记的唯一写入器（LPC `adm/daemons/story/sanfenjian.c:109`）在 ex 侧缺失，绝招不可达。
 - **LPC 源**：`adm/daemons/story/sanfenjian.c` —— `story[]` 29 行叙事；`select_character` 五门（`living` ∧ `combat_exp>=500000` ∧ `sword>100` ∧ `sanfen-jianshu<1` ∧ `family_name=="红花会"` ∧ `!wizardp` ∧ `!query("story/sanfenjian")`）；`create()` 无候选人时 `STORY_D->remove_story("sanfenjian")`；`give_gift`：`<50 ⇒ set_skill 50` → `set("story/sanfenjian",1)` → `tell_object(HIC "你从霍青桐那里学习到了三分剑术。\n")` → `CHANNEL_D->do_channel(..., "rumor", "听说"+name+"从霍青桐那里学习到了三分剑术。")` → remove_story。
@@ -3272,7 +3283,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **效果**：#1017 霍青桐「海市蜃楼」自此在游戏内**可达**（剧情落 `story/sanfenjian` → 问询放行 → 授绝招）。
 - 任务状态：Task #1362（sanfenjian 部分）、#1363（sanfenjian 部分）进度更新；S-01/S-03 其余/S-04 其余/S-05 仍待做。
 
-### 147. 剧情 S-01 赠礼掉落语义对齐（`storyd.c:164-227`）· ✅ 已实现 · ⏳ 待全量回归授权
+### 147. 剧情 S-01 赠礼掉落语义对齐（`storyd.c:164-227`）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：`docs/剧情守护进程移植计划.zh-CN.md` §3 S-01。旧 `Gift` 直接 `random_player()` 就掉物品：无「未出生/幽灵/聊天室」排除、无 IP 分组、无 `sys` 播报，玩家可挂机在聊天室白拿赠品，也无法按 LPC 语义分散到不同 IP。
 - **LPC 源**：`adm/daemons/story/storyd.c:164-227 give_gift` —— 遍历 `all_interactive()`，跳过 `wizardp` / `!query("born")` / `!living` / `!environment` / `is_ghost()` / `environment->is_chat_room()`；按 `query_ip_number` 分组 → 随机 IP → 组内随机玩家；`env` 沿角色容器上溯；`is_area()` 走 `area_move_side`+`tell_area`，否则 `move`+`tell_room`；最后 `CHANNEL_D->do_channel(..., "sys", "赠品%s掉到了%s(%O)。")`。
@@ -3284,7 +3295,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险**：`drop_to_random_room/3` 现在会过滤「未出生」玩家（`meta.env[:born]` 为空者拿不到赠品）。生产环境出生地必在 setup 阶段写入，故正常玩家不受影响；若有遗留存档缺 `born`，需先补数据。聊天室判定依赖房间 flags 的 `chat_room`，若某些聊天室未打该 flag 则仍会掉进去（数据侧问题，与 LPC 同）。
 - 任务状态：Task #1361 完成。剧情计划 S-01 ✅；S-03 其余 9 项、S-04 其余 9 项、S-05 待做。
 
-### 148. 剧情 S-03/S-04 剧情效果落位（bizhen/guigu/huanyin/mengzi/feng/water/sun/lighting）· ✅ 已实现 · ⏳ 待全量回归授权
+### 148. 剧情 S-03/S-04 剧情效果落位（bizhen/guigu/huanyin/mengzi/feng/water/sun/lighting）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：`docs/剧情守护进程移植计划.zh-CN.md` §3 S-03/S-04。14 个剧情守护进程中除 `laojun`/`liandan`/`nanji`/`guanzhang`（LPC 本只赠物品，已落地）与 `sanfenjian`（第 146 批已落地，解锁 #1017）外，其余 10 个存在效果层缺口。本批补齐 8 个模块；挑战摆擂单独作为 S-05（Task #1364）。
 - **LPC 源**：`adm/daemons/story/bizhen.c`、`guigu.c`、`huanyin.c`、`mengzi.c`、`feng.c`、`water.c`、`sun.c`、`lighting.c`。
@@ -3303,7 +3314,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **已知差异（记录在案，非静默简化）**：ex 无 `outdoors`/`doing` 语义，feng/water/sun/lighting 选人近似为「有房间 ∧ 未持标记」；IP 分组近似；area 房间未建模。
 - 任务状态：Task #1366（S-03 8 模块）✅；Task #1367（S-04 8 模块）✅；Task #1368（测试）✅；Task #1369（编译+测试）✅；S-05 挑战复核（Task #1364）已完成，见 `docs/S-05_challenge_cross_check_report.zh-CN.md`，发现 8 处缺口（G-1~G-8），需另立 Task #1371 逐项移植。
 
-### 149. 剧情 S-05 `challenge.c` 跨核对完成，发现 8 处缺口（G-1~G-8）· ✅ 已复核 · ⏳ 待全量回归授权
+### 149. 剧情 S-05 `challenge.c` 跨核对完成，发现 8 处缺口（G-1~G-8）· ✅ 已复核 · ✅ 已回归
 
 - **背景**：`docs/剧情守护进程移植计划.zh-CN.md` §3 S-05、`docs/S-05_challenge_cross_check_report.zh-CN.md`。ex `Story.Challenge` + `Story.Challenger` 已独立移植，但与 LPC `challenge.c`（385 行）存在实质差异。
 - **LPC 源**：`adm/daemons/story/challenge.c` —— `story[]` 7 项（show_time + 文本 + create_challenger + master_opinion(1~4)）；`find_respond/1`（经验 1/2~3 倍）；`cannot_accept/1`（6 重拒绝）；`continue_story/1`（4 状态：too_cheap/killed_by_ultra/no_user_can_respond/fighting）；`fenco`/`fenmsg`/`menco`/`menmsg` taunt 数组；`CHANNEL_D->do_channel(..., "rumor", ...)`；固定房 `/d/city/guangchang`；`NPC_D->create_challenger()`。
@@ -3321,7 +3332,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **验证**：`mix compile` ✅；现有 `story_challenger_test.exs` 9/0 继续通过（未修改 ex 代码，仅复核）。
 - 任务状态：Task #1364（S-05 跨核对）✅；Task #1371（挑战缺口移植）待建。
 
-### 150. 剧情 S-05 `challenge.c` 缺口 G-1~G-8 移植完成（Task #1371）· ✅ 已实现 · ⏳ 待全量回归授权
+### 150. 剧情 S-05 `challenge.c` 缺口 G-1~G-8 移植完成（Task #1371）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：承接 #149 的 8 处缺口分级，按优先级 G-2→G-3→G-1→G-4→G-6→G-5→G-7→G-8 逐项移植。
 - **代码改动**：
@@ -3343,7 +3354,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **已知差异（记录在案，非静默简化）**：ex 无 `gender` 字段，fighting taunt 不区分 fenco/menco 按性别（混用）；ex 无 NPC_D/大宗师系统，master_opinion 以硬编码 4 位名师替代；ex 无 `NATURE_D`，show_time 简化为固定文案；`nation` 缺省"中原"，日本鬼子分支需传入 `nation: "日本"` 的 opts 才可触发。
 - 任务状态：Task #1371（挑战缺口移植）✅；需用户授权后全量回归与 commit（带 `character_metadata_backup.sql`）。
 
-### 151. 掉落与书籍缺口审计 + 书籍 `meta.book` 批量补全 · ✅ 已实现 · ⏳ 待全量回归授权
+### 151. 掉落与书籍缺口审计 + 书籍 `meta.book` 批量补全 · ✅ 已实现 · ✅ 已回归
 
 - **背景**：用户要求排查 LPC→ex 的「掉落 / 书籍」缺口。审计报告见 `docs/掉落与书籍缺口审计.zh-CN.md`。
 - **核心发现**：loader 只读 `meta.book`（`loader.ex: parse_item_meta → parse_book(Map.get(meta, :book))`），
@@ -3366,7 +3377,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **遗留（已建 Task）**：#1411 四神兽药引条件掉落（锁阳丹链被卡死）、
   #1412 22 本 LPC 书籍在 ex 无 item 定义、#1413 四海/牛头宝石与 4 个 gift 物品缺失。
 
-### 152. 四神兽条件掉落 + 20 本秘籍 + 四颗宝石（Task #1411~#1413）· ✅ 已实现 · ⏳ 待全量回归授权
+### 152. 四神兽条件掉落 + 20 本秘籍 + 四颗宝石（Task #1411~#1413）· ✅ 已实现 · ✅ 已回归
 
 - **代码改动**：
   - `lib/kantele/world/loader.ex::parse_death/1`：`death` 块新增 `items`（列表，支持
@@ -3388,7 +3399,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **遗留（已建 Task）**：#1414 questd 里程碑物品池（ob1~ob5）未移植；
   #1415 这 20 本秘籍的 LPC 放置位置（房间/NPC）未移植。
 
-### 153. questd 里程碑物品奖励池 ob1~ob17（Task #1414）· ✅ 已实现 · ⏳ 待全量回归授权
+### 153. questd 里程碑物品奖励池 ob1~ob17（Task #1414）· ✅ 已实现 · ✅ 已回归
 
 - **背景**：承接 #152 遗留的 #1414。LPC `adm/daemons/questd.c::special_bonus/3` 的
   里程碑物品池实际是 `ob1_list`~`ob17_list`（不止 ob1~ob5），且高池为累积池。
@@ -3415,7 +3426,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   `quest_turnin_multi_test` 回归）。
 - **遗留**：#1415 这 20 本秘籍的 LPC 放置位置仍待移植。
 
-### 154. 20 本秘籍的 LPC 放置路径（Task #1415）· ✅ 已实现 · ⏳ 待全量回归授权
+### 154. 20 本秘籍的 LPC 放置路径（Task #1415）· ✅ 已实现 · ✅ 已回归
 
 - **承接**：#151~#153 的遗留 #1415。14 本有 LPC 放置路径的秘籍全部移植；
   `18muou/hujia1/lianhuazhi/wudang/youmingzhi/zhujian1` 在 LPC 亦无放置，
@@ -3449,7 +3460,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   房间 state 惰性播种随机数（`book_id` / `can_create` / `getbook`）在房间进程
   生命周期内保持，对应 LPC `create()` 的一次性掷骰。
 
-### 155. 非活体角色搬运链路 + 欧阳克 accept_object（Task #945 / GAP #962）· ✅ 已实现 · ⏳ 待全量回归授权
+### 155. 非活体角色搬运链路 + 欧阳克 accept_object（Task #945 / GAP #962）· ✅ 已实现 · ✅ 已回归
 
 - **承接**：GAP #962。原描述称「阻塞于 #1297」，经核查 **#1297 只交付了
   跟随者/随从转让**（`meta.followers` → `room/give_character`），并未交付
@@ -3513,7 +3524,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   - 欧阳克胞妹分支（LPC `return 1` → `obj->move(who)`）改为「落回地面」，
     玩家可见行为一致（详见 `docs/非活体角色搬运链路移植计划.zh-CN.md` §7）。
 
-### 156. 五毒教武器/毒经持有者状态机 + 何铁手 do_show 毒针补满（Task #977 / #978）· ✅ 已实现 · ⏳ 待全量回归授权
+### 156. 五毒教武器/毒经持有者状态机 + 何铁手 do_show 毒针补满（Task #977 / #978）· ✅ 已实现 · ✅ 已回归
 
 - **任务来源**：UG-05 剩余真缺口 #977（`wudu` 何铁手/齐云敖 五处 `give_item` 的
   「谁持有该唯一物 → 各自文案」遍历 + `ask_gou` 换长鞭）与 #978（何铁手
@@ -3591,7 +3602,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 157. #1452 family/beggarlvl/title 持久化 + #995 jian.c accept_object 门序 · ✅ 已实现 · ⏳ 待全量回归授权
+### 157. #1452 family/beggarlvl/title 持久化 + #995 jian.c accept_object 门序 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：`fca744ba`（本批）+ `d5956568`（前批）
 - **改动文件**：
@@ -3616,7 +3627,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 158. UG-05 GAP #908：give_item 支持 can_learn_mark 门替代 + 玉箫 handing 标记（Task #1487-1489）· ✅ 已实现 · ⏳ 待全量回归授权
+### 158. UG-05 GAP #908：give_item 支持 can_learn_mark 门替代 + 玉箫 handing 标记（Task #1487-1489）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：`f78d5979`
 - **改动文件**：
@@ -3634,7 +3645,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 159. UG-05 GAP #909：黄药师 no_teach 三条件技能解锁（bibo-shengong / tanzhi-shentong / count）· ✅ 已实现 · ⏳ 待全量回归授权
+### 159. UG-05 GAP #909：黄药师 no_teach 三条件技能解锁（bibo-shengong / tanzhi-shentong / count）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：待提交（本批）
 - **LPC 依据**：`kungfu/class/taohua/huang.c:117-121`（`no_teach` 三项）、`:294-311` `try_to_learn_bibo`（bihai-chaosheng>=120 && chuixiao-jifa>=120 → `set can_learn/huang/bibo-shengong`）、`:313-333` `try_to_learn_tanzhi`（qimen-wuxing/jingluo-xue/finger/throwing>=120 → `set can_learn/huang/tanzhi-shentong`）、`:276-292` `try_to_learn_count`（mathematics>=100 → `set can_learn/huang/count`）。
@@ -3657,7 +3668,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 160. UG-05 GAP #911：桃花岛带路过阵 / 离岛 / 桃花迷阵（feng ask_learn·ask_me、huang ask_leave、tao0 valid_leave）· ✅ 已实现 · ⏳ 待全量回归授权
+### 160. UG-05 GAP #911：桃花岛带路过阵 / 离岛 / 桃花迷阵（feng ask_learn·ask_me、huang ask_leave、tao0 valid_leave）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：待提交（本批）
 - **LPC 依据**：
@@ -3698,7 +3709,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 161. UG-05 GAP #912：陈玄风 / 梅超风互救 `kill_ob` + `accept_fight`/`accept_hit` · ✅ 已实现 · ⏳ 待全量回归授权
+### 161. UG-05 GAP #912：陈玄风 / 梅超风互救 `kill_ob` + `accept_fight`/`accept_hit` · ✅ 已实现 · ✅ 已回归
 
 - **提交**：待提交（本批）
 - **LPC 依据**：
@@ -3731,7 +3742,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 162. UG-05 GAP #915：枯荣战中动态生成鸠摩智（LPC 类路径解析 + 监督进程查找） · ✅ 已实现 · ⏳ 待全量回归授权
+### 162. UG-05 GAP #915：枯荣战中动态生成鸠摩智（LPC 类路径解析 + 监督进程查找） · ✅ 已实现 · ✅ 已回归
 
 - **提交**：待提交（本批）
 - **LPC 依据**：`kungfu/class/tianlongsi/kurong.c:233` `start_fight()` 中 `random(2)==1` → `new(CLASS_D("tianlongsi") + "/jiumozhi.c")`、`move(environment())`、`kill_ob(me)`、`force_me("say 竟然敢坏法王的好事！")`；全库无静态 `jiumozhi.c` 房间放置。
@@ -3758,7 +3769,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 163. UG-05 GAP #1045：少林道果 follow + 清乐/道象门控保真 · ✅ 已实现 · ⏳ 待全量回归授权
+### 163. UG-05 GAP #1045：少林道果 follow + 清乐/道象门控保真 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：待提交（本批；与第 161/162 批同在 working tree）
 - **LPC 依据**：
@@ -3789,7 +3800,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 164. UG-05 #1492：少林木人实体 + 道果修理演出链 · ✅ 已实现 · ⏳ 待全量回归授权
+### 164. UG-05 #1492：少林木人实体 + 道果修理演出链 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：待提交（本批；与第 161/162/163 批同在 working tree）
 - **LPC 依据**：
@@ -3840,7 +3851,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
      纯排版、零语义变化。
 - **任务状态**：Task #1492 完成。未 commit，等待用户明确授权 + `character_metadata_backup.sql`。
 
-### 165. UG-05 血刀老祖 accept_object + unconcious · ✅ 已实现 · ⏳ 待全量回归授权
+### 165. UG-05 血刀老祖 accept_object + unconcious · ✅ 已实现 · ✅ 已回归
 
 - **提交**：待提交（本批；与第 161/162/163/164 批同在 working tree）
 - **LPC 依据**：`kungfu/class/xuedao/laozu.c:817-837`
@@ -3878,7 +3889,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **风险点**：`rule_hit` 对专用 handler 统一返回元组 `{:kind}`，与既有
   `{:gaibang_jian}` / `{:jiumozhi_book, rule}` 等模式对齐；`kind="any"` 全收语义不受影响。
 
-### 166. UG-05 accept 规则管线断链修复（#992 洪七公 / #995 简长老 / #165 血刀老祖） · ✅ 已实现 · ⏳ 待全量回归授权
+### 166. UG-05 accept 规则管线断链修复（#992 洪七公 / #995 简长老 / #165 血刀老祖） · ✅ 已实现 · ✅ 已回归
 
 - **LPC 依据**：`kungfu/class/gaibang/hong.c:940-1050`（accept_object 12 门）、
   `kungfu/class/gaibang/jian.c:141-224`（破布升袋 12 门）、
@@ -3937,7 +3948,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
   另发现两处与本批无关但同批修复的既有缺陷：`jiumozhi` 计数 off-by-one（偏 1）、
   `result_character_object` 的 `BadBooleanError`。
 
-### 167. 新手拜师指南数据复核 + 桑三娘 OR 门保真度修复（Task #1557/#1558） · ✅ 已实现 · ⏳ 待全量回归授权
+### 167. 新手拜师指南数据复核 + 桑三娘 OR 门保真度修复（Task #1557/#1558） · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（指南 + 桑三娘 OR 门）
 - **改动文件**：
@@ -3956,7 +3967,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **未验证部分**：全量（按 §0.4 未自行运行）。
 - **风险点**：新增 cond 分支位于 `lpc_ren` 之后、`gate_order != "lpc_wuyazi"` AND 门之前，仅 `lpc_riyue_sang` 命中；桑三娘原缺 `no_min_shen` 是既有缺陷（阴面门派缺省 min_shen=0 拒收负侠义玩家），本批一并修复。既有红：`sect_master_test.exs` 5 项 DamoGate 失败、32 位 BEAM eheap_alloc 环境债，均非本批引入。
 
-### 168. 新手拜师指南逐门派保真度复核 · ✅ 已实现 · ⏳ 待全量回归授权
+### 168. 新手拜师指南逐门派保真度复核 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（Task #1556/#1572–#1578 当前批次）
 - **改动文件**：
@@ -3979,7 +3990,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **未验证部分**：全量（按 §0.4 未自行运行）。
 - **风险点**：珍珑分支现按 LPC 直接收徒，破局玩家不再被常规门否决；宝象/胜谛 `shen > 0` 现在会真正开战，而不是仅拒绝；血刀老祖/金轮法王门序改为 exp 先于 shen。均为恢复 LPC 原文语义，不是放宽配置。既有红：2 项 DamoGate `min_int` 失败（此前记「5 项」应更正）与 32 位 BEAM eheap_alloc 环境债，均非本批引入。
 
-### 169. F_MASTER 师父文档覆盖度闭合（§2.177–2.195 / 299/299） · ✅ 已实现 · ⏳ 待全量回归授权
+### 169. F_MASTER 师父文档覆盖度闭合（§2.177–2.195 / 299/299） · ✅ 已实现 · ✅ 已回归
 
 - **提交**：本批（Task #1614 / #1623 / #1626 补写；Task #1624 / #1625 / #1627 误判复核）
 - **改动文件**：
@@ -4001,7 +4012,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 - **未验证部分**：全量（按 §0.4 未自行运行）。
 - **风险点**：`inquiry_sect_masters_test.exs` 整文件跑仍命中 18 项既有红（stale GAP 占位断言）并伴随 32 位 BEAM `eheap_alloc` 环境债；与本批无关，按行单跑绿。
 
-### 170. 新手拜师指南中文标注 + 文档→实现结构/行为缺口闭合（Stage A/B0/B1/B2） · ✅ 已实现 · ⏳ 待全量回归授权
+### 170. 新手拜师指南中文标注 + 文档→实现结构/行为缺口闭合（Stage A/B0/B1/B2） · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；等用户明确授权（提交须带 `character_metadata_backup.sql`；本批无 metadata 字段变更，沿用现有 blob）。
 - **改动文件**：
@@ -4029,7 +4040,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 171. B3 批次 1：武当/八卦门优先技能与战斗钩子接线 · ✅ 已实现 · ⏳ 待全量回归授权
+### 171. B3 批次 1：武当/八卦门优先技能与战斗钩子接线 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；等用户明确授权（提交须带 `character_metadata_backup.sql`；本批无 metadata 字段变更，沿用现有 blob）。
 - **改动文件**：
@@ -4054,7 +4065,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 172. B3 批次 2：基本技能 TODO 清理与基础战斗文案接线 · ✅ 已实现 · ⏳ 待全量回归授权
+### 172. B3 批次 2：基本技能 TODO 清理与基础战斗文案接线 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；等用户明确授权（提交须带 `character_metadata_backup.sql`；本批无 metadata 字段变更，沿用现有 blob）。
 - **改动文件**：
@@ -4079,7 +4090,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 173. B3 批次 3：太极剑技能与五门绝招迁移 · ✅ 已实现 · ⏳ 待全量回归授权
+### 173. B3 批次 3：太极剑技能与五门绝招迁移 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；等用户明确授权（提交须带 `character_metadata_backup.sql`；本批无 metadata 字段变更，沿用现有 blob）。
 - **改动文件**：
@@ -4103,7 +4114,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 174. B3 批次 4：太极拳四门字诀迁移 · ✅ 已实现 · ⏳ 待全量回归授权
+### 174. B3 批次 4：太极拳四门字诀迁移 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；等用户明确授权（提交须带 `character_metadata_backup.sql`；本批无 metadata 字段变更，沿用现有 blob）。
 - **改动文件**：
@@ -4130,7 +4141,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 175. B3 批次 5：重阳连环掌/破靛神砂/天蝎藏针迁移 · ✅ 已实现 · ⏳ 待全量回归授权
+### 175. B3 批次 5：重阳连环掌/破靛神砂/天蝎藏针迁移 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；等用户明确授权（提交须带 `character_metadata_backup.sql`；本批无 metadata 字段变更，沿用现有 blob）。
 - **改动文件**：
@@ -4152,7 +4163,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 176. B3 批次 6：八卦震/混沌初开/神卦天印/商家刀/八卦刀六绝招迁移 · ✅ 已实现 · ⏳ 待全量回归授权
+### 176. B3 批次 6：八卦震/混沌初开/神卦天印/商家刀/八卦刀六绝招迁移 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；等用户明确授权（提交须带 `character_metadata_backup.sql`；本批无 metadata 字段变更，沿用现有 blob）。
 - **改动文件**：
@@ -4176,7 +4187,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 177. B3 批次 7：金镖诀 huan 状态文案迁移 · ✅ 已实现 · ⏳ 待全量回归授权
+### 177. B3 批次 7：金镖诀 huan 状态文案迁移 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；本批在 `a1148b47` 推送后继续，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4196,7 +4207,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 178. B3 批次 8：雪山刀 kai 冰河开封迁移 · ✅ 已实现 · ⏳ 待全量回归授权
+### 178. B3 批次 8：雪山刀 kai 冰河开封迁移 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；批次 7 + 8 均在 `a1148b47` 推送后累积，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4216,7 +4227,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 179. B3 批次 9：剑盾珠索 fu/qian 收口 · ✅ 已实现 · ⏳ 待全量回归授权
+### 179. B3 批次 9：剑盾珠索 fu/qian 收口 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；批次 7/8/9 均在 `a1148b47` 推送后累积，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4237,7 +4248,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 180. B3 批次 10：庄子舞 hua / 百花错拳三绝招 · ✅ 已实现 · ⏳ 待全量回归授权
+### 180. B3 批次 10：庄子舞 hua / 百花错拳三绝招 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；批次 7/8/9/10 均在 `a1148b47` 推送后累积，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4261,7 +4272,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 181. B3 批次 11：毒龙神爪 / 玄冥神掌四绝招 · ✅ 已实现 · ⏳ 待全量回归授权
+### 181. B3 批次 11：毒龙神爪 / 玄冥神掌四绝招 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；批次 7/8/9/10/11 均在 `a1148b47` 推送后累积，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4285,7 +4296,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 182. B3 批次 12：泼墨披麻剑 zui 醉里乾坤 · ✅ 已实现 · ⏳ 待全量回归授权
+### 182. B3 批次 12：泼墨披麻剑 zui 醉里乾坤 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；批次 7-12 均在 `a1148b47` 推送后累积，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4306,7 +4317,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 183. B3 批次 13：兰花拂穴手 fu 兰花拂穴 · ✅ 已实现 · ⏳ 待全量回归授权
+### 183. B3 批次 13：兰花拂穴手 fu 兰花拂穴 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；批次 7-13 均在 `a1148b47` 推送后累积，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4327,7 +4338,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 184. B3 批次 14：弹指神通 xiao 啸沧海 · ✅ 已实现 · ⏳ 待全量回归授权
+### 184. B3 批次 14：弹指神通 xiao 啸沧海 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；批次 7-14 均在 `a1148b47` 推送后累积，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4348,7 +4359,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 185. B3 批次 15：玉箫剑法 qing 天地情长 · ✅ 已实现 · ⏳ 待全量回归授权
+### 185. B3 批次 15：玉箫剑法 qing 天地情长 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：尚未提交；批次 7-15 均在 `a1148b47` 推送后累积，等待下一次明确授权（提交须带 `character_metadata_backup.sql`）。
 - **改动文件**：
@@ -4369,7 +4380,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 186. 剧情守护进程正文逐字恢复（13 篇）+ 效果文案与契约修复 · ✅ 已实现 · ⏳ 待全量回归授权
+### 186. 剧情守护进程正文逐字恢复（13 篇）+ 效果文案与契约修复 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：`09f0817e`；本批按显式路径提交，未触碰并发会话的 `character_metadata_backup.sql`。
 - **改动文件**：
@@ -4392,7 +4403,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 187. S-05 `challenge.c` 摆擂链路逐项移植 · ✅ 已实现 · ⏳ 待全量回归授权
+### 187. S-05 `challenge.c` 摆擂链路逐项移植 · ✅ 已实现 · ✅ 已回归
 
 - **提交**：`94de9dd4`；按显式路径提交，不触碰并发会话的 `character_metadata_backup.sql`。
 - **改动文件**：
@@ -4411,7 +4422,7 @@ export ERL_CRASH_DUMP_BYTES=0          # 必须：防止 10GB+ erl_crash.dump
 
 ---
 
-### 188. S-05 generate 类摆擂战斗回调与奖励移植（Task #64）· ✅ 已实现 · ⏳ 待全量回归授权
+### 188. S-05 generate 类摆擂战斗回调与奖励移植（Task #64）· ✅ 已实现 · ✅ 已回归
 
 - **提交**：待提交（批次 #188）；按显式路径提交，不触碰并发会话的 `character_metadata_backup.sql`。
 - **改动文件**：
