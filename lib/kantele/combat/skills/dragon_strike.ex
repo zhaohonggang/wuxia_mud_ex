@@ -207,6 +207,20 @@ defmodule Kantele.Combat.Skills.DragonStrike do
   @impl true
   def id(), do: "dragon-strike"
 
+  # LPC dragon-strike.c mapping sub_skills：技能升级时整表失效，需重新演练合成。
+  @sub_skills ~w(
+    kanglong-youhui feilong-zaitian jianlong-zaitian hongjian-yulu
+    qianlong-wuyong lishe-dachuan turu-qilai zhenjing-baili
+    huoyue-zaiyuan shuanglong-qushui yuyue-yuyuan shicheng-liulong
+    miyun-buyu sunze-youfu longzhan-yuye lvshuang-bingzhi
+    diyang-chufan shenlong-baiwei
+  )
+
+  @impl true
+  def skill_improved(stats) do
+    Enum.reduce(@sub_skills, stats, fn name, acc -> Stats.delete_skill(acc, name) end)
+  end
+
   @impl true
   def valid_enable(usage), do: usage in ["parry", "strike"]
 

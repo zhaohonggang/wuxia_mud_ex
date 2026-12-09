@@ -33,6 +33,14 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
   @impl true
   def id(), do: "daojian-guizhen"
 
+  # LPC daojian-guizhen.c mapping sub_skills：技能升级时整表失效，需重新演练合成。
+  @sub_skills ~w(miaojia-jian hujia-daofa)
+
+  @impl true
+  def skill_improved(stats) do
+    Enum.reduce(@sub_skills, stats, fn name, acc -> Stats.delete_skill(acc, name) end)
+  end
+
   # LPC `hit_ob(me, victim, damage_bonus)`（kungfu/skill/daojian-guizhen.c:271）
   #
   # 三道门：`damage<150` / `damage/4 < 对手 int` / 没有

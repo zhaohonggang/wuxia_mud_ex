@@ -95,6 +95,17 @@ defmodule Kantele.Combat.Skills.CanheZhi do
   @impl true
   def id(), do: "canhe-zhi"
 
+  # LPC canhe-zhi.c mapping sub_skills：技能升级时整表失效，需重新演练合成。
+  @sub_skills ~w(
+    lianhua-zhi tianlong-zhi qilian-zhi tianzhu-fuzhi
+    qixing-zhi youming-zhi xiuluo-zhi duoluoye-zhi
+  )
+
+  @impl true
+  def skill_improved(stats) do
+    Enum.reduce(@sub_skills, stats, fn name, acc -> Stats.delete_skill(acc, name) end)
+  end
+
   # LPC canhe-zhi.c: int double_attack() { return 1; }
   @impl true
   def double_attack, do: true

@@ -215,6 +215,20 @@ defmodule Kantele.Combat.Skills.XianglongZhang do
   @impl true
   def id(), do: "xianglong-zhang"
 
+  # LPC xianglong-zhang.c mapping sub_skills：技能升级时整表失效，需重新演练合成。
+  @sub_skills ~w(
+    kanglong-youhui feilong-zaitian jianlong-zaitian hongjian-yulu
+    qianlong-wuyong lishe-dachuan turu-qilai zhenjing-baili
+    huoyue-zaiyuan shuanglong-qushui yuyue-yuyuan shicheng-liulong
+    miyun-buyu sunze-youfu longzhan-yuye lvshuang-bingzhi
+    diyang-chufan shenlong-baiwei
+  )
+
+  @impl true
+  def skill_improved(stats) do
+    Enum.reduce(@sub_skills, stats, fn name, acc -> Stats.delete_skill(acc, name) end)
+  end
+
   # LPC hit_ob：damage_bonus>=150、自身>=150 级、bonus/6 > 对手 con 时追加断肋创伤
   @impl true
   def hit_ob(attacker, victim, damage_bonus, _factor, rng) do

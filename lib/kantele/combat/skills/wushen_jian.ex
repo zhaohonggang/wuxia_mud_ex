@@ -84,6 +84,14 @@ defmodule Kantele.Combat.Skills.WushenJian do
   @impl true
   def id(), do: "wushen-jian"
 
+  # LPC wushen-jian.c mapping sub_skills：技能升级时整表失效，需重新演练合成。
+  @sub_skills ~w(zigai-jian furong-jian shilin-jian zhurong-jian tianzhu-jian)
+
+  @impl true
+  def skill_improved(stats) do
+    Enum.reduce(@sub_skills, stats, fn name, acc -> Stats.delete_skill(acc, name) end)
+  end
+
   @impl true
   def valid_enable(usage), do: usage in ["parry", "sword"]
 

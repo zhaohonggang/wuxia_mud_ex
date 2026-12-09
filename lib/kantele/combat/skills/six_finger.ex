@@ -257,6 +257,17 @@ defmodule Kantele.Combat.Skills.SixFinger do
   @impl true
   def id(), do: "six-finger"
 
+  # LPC six-finger.c mapping sub_skills：技能升级时整表失效，需重新演练合成。
+  @sub_skills ~w(
+    shaoshang-sword shangyang-sword zhongchong-sword
+    guanchong-sword shaoze-sword shaochong-sword
+  )
+
+  @impl true
+  def skill_improved(stats) do
+    Enum.reduce(@sub_skills, stats, fn name, acc -> Stats.delete_skill(acc, name) end)
+  end
+
   # LPC six-finger.c: int double_attack() { return 1; }
   @impl true
   def double_attack, do: true

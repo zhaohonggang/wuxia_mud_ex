@@ -342,6 +342,15 @@ defmodule Kantele.Character.Stats do
     %{stats | skills: Map.put(stats.skills, skill_name, level)}
   end
 
+  @doc """
+  删除技能键（对应 LPC `me->delete_skill(skill_name)`）。
+
+  仅从 `stats.skills` 移除该键；不改写 `mapped`（LPC 的 `delete_skill` 也只删技能表）。
+  """
+  def delete_skill(%__MODULE__{} = stats, skill_name) do
+    %{stats | skills: Map.delete(stats.skills, skill_name)}
+  end
+
   # ============================================================================
   # 派生属性查询（对应 LPC attribute.c）
   #
