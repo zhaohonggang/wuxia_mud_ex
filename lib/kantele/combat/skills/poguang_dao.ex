@@ -27,6 +27,7 @@ defmodule Kantele.Combat.Skills.PoguangDao do
       "parry" => 25,
       "damage" => 22,
       "lvl" => 0,
+      "skill_name" => "破空式",
       "damage_type" => "刺伤"
     },
     %{
@@ -37,6 +38,7 @@ defmodule Kantele.Combat.Skills.PoguangDao do
       "parry" => 28,
       "damage" => 25,
       "lvl" => 25,
+      "skill_name" => "横空式",
       "damage_type" => "刺伤"
     },
     %{
@@ -47,6 +49,7 @@ defmodule Kantele.Combat.Skills.PoguangDao do
       "parry" => 31,
       "damage" => 38,
       "lvl" => 50,
+      "skill_name" => "冷光式",
       "damage_type" => "刺伤"
     },
     %{
@@ -57,6 +60,7 @@ defmodule Kantele.Combat.Skills.PoguangDao do
       "parry" => 35,
       "damage" => 50,
       "lvl" => 75,
+      "skill_name" => "穿阳式",
       "damage_type" => "刺伤"
     },
     %{
@@ -67,6 +71,7 @@ defmodule Kantele.Combat.Skills.PoguangDao do
       "parry" => 38,
       "damage" => 63,
       "lvl" => 100,
+      "skill_name" => "回旋式",
       "damage_type" => "刺伤"
     },
     %{
@@ -77,6 +82,7 @@ defmodule Kantele.Combat.Skills.PoguangDao do
       "parry" => 40,
       "damage" => 80,
       "lvl" => 120,
+      "skill_name" => "狂风式",
       "damage_type" => "刺伤"
     }
   ]
@@ -156,5 +162,8 @@ defmodule Kantele.Combat.Skills.PoguangDao do
     }
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

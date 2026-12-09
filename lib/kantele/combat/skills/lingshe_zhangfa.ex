@@ -15,6 +15,19 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skill
 
+  # LPC `query_skill_name/1` 从 action 表随机取招式名（lingshe-zhangfa.c:82）。
+  # EX 的招式动作表仍为基类占位，这里单列 LPC 表中的 name 数据。
+  @skill_names [
+    %{"lvl" => 0, "skill_name" => "灵蛇出洞"},
+    %{"lvl" => 0, "skill_name" => "摇头摆尾"},
+    %{"lvl" => 0, "skill_name" => "灵蛇下涧"},
+    %{"lvl" => 0, "skill_name" => "灵蛇挺身"},
+    %{"lvl" => 0, "skill_name" => "蛇游蟒走"},
+    %{"lvl" => 0, "skill_name" => "蛇缠左右"},
+    %{"lvl" => 0, "skill_name" => "巨蟒下山"},
+    %{"lvl" => 0, "skill_name" => "灵蛇出洞"}
+  ]
+
   @impl true
   def id(), do: "lingshe-zhangfa"
 
@@ -65,6 +78,9 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
       true -> :ok
     end
   end
+
+  @doc "LPC query_skill_name：随机返回灵蛇杖招式名"
+  def query_skill_name(_level), do: Skill.skill_name_random(@skill_names)
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

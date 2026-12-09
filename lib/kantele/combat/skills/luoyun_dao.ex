@@ -26,6 +26,7 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
       "dodge" => 28,
       "damage" => 20,
       "lvl" => 0,
+      "skill_name" => "万里乌云",
       "damage_type" => "刺伤"
     },
     %{
@@ -34,6 +35,7 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
       "dodge" => 24,
       "damage" => 25,
       "lvl" => 30,
+      "skill_name" => "云深雾锁",
       "damage_type" => "砍伤"
     },
     %{
@@ -42,6 +44,7 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
       "dodge" => 24,
       "damage" => 30,
       "lvl" => 60,
+      "skill_name" => "五雷轰顶",
       "damage_type" => "刺伤"
     },
     %{
@@ -50,6 +53,7 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
       "dodge" => 30,
       "damage" => 35,
       "lvl" => 90,
+      "skill_name" => "风声萧萧",
       "damage_type" => "刺伤"
     },
     %{
@@ -58,6 +62,7 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
       "dodge" => 40,
       "damage" => 40,
       "lvl" => 120,
+      "skill_name" => "力劈群山",
       "damage_type" => "刺伤"
     }
   ]
@@ -134,5 +139,8 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
     %{"tian" => Kantele.Combat.Skills.Performs.LuoyunDao.Tian}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

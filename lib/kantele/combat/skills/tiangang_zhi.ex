@@ -23,6 +23,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       "dodge" => 5,
       "damage" => 15,
       "lvl" => 0,
+      "skill_name" => "浪起湖心",
       "damage_type" => "瘀伤"
     },
     %{
@@ -33,6 +34,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       "parry" => 5,
       "damage" => 20,
       "lvl" => 40,
+      "skill_name" => "瀑落清潭",
       "damage_type" => "瘀伤"
     },
     %{
@@ -43,6 +45,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       "parry" => 10,
       "damage" => 30,
       "lvl" => 60,
+      "skill_name" => "龟蛇竞渡",
       "damage_type" => "内伤"
     },
     %{
@@ -53,6 +56,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       "parry" => 15,
       "damage" => 40,
       "lvl" => 80,
+      "skill_name" => "倒索攀山",
       "damage_type" => "瘀伤"
     },
     %{
@@ -63,6 +67,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       "parry" => 20,
       "damage" => 50,
       "lvl" => 100,
+      "skill_name" => "闪现雷鸣",
       "damage_type" => "瘀伤"
     },
     %{
@@ -73,6 +78,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       "parry" => 25,
       "damage" => 55,
       "lvl" => 120,
+      "skill_name" => "地动山摇",
       "damage_type" => "瘀伤"
     },
     %{
@@ -83,6 +89,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       "parry" => 20,
       "damage" => 60,
       "lvl" => 140,
+      "skill_name" => "水拍云崖",
       "damage_type" => "内伤"
     },
     %{
@@ -93,6 +100,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       "parry" => 25,
       "damage" => 70,
       "lvl" => 160,
+      "skill_name" => "泰山压顶",
       "damage_type" => "内伤"
     }
   ]
@@ -159,5 +167,8 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
     %{"ling" => Kantele.Combat.Skills.Performs.TiangangZhi.Ling}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

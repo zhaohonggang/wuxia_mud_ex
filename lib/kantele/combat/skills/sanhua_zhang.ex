@@ -18,6 +18,15 @@ defmodule Kantele.Combat.Skills.SanhuaZhang do
 
   alias Kantele.Character.Stats
 
+  # LPC `query_skill_name/1` 从 action 表随机取招式名（sanhua-zhang.c:65）。
+  # EX 的招式动作表仍为基类占位，这里单列 LPC 表中的 name 数据。
+  @skill_names [
+    %{"lvl" => 0, "skill_name" => "春深芳草尽"},
+    %{"lvl" => 0, "skill_name" => "夏闲独兰馨"},
+    %{"lvl" => 0, "skill_name" => "秋酣菊霜清"},
+    %{"lvl" => 0, "skill_name" => "冬卧听梅吟"}
+  ]
+
   @impl true
   def id(), do: "sanhua-zhang"
 
@@ -75,6 +84,9 @@ defmodule Kantele.Combat.Skills.SanhuaZhang do
         :ok
     end
   end
+
+  @doc "LPC query_skill_name：随机返回三花掌招式名"
+  def query_skill_name(_level), do: Skill.skill_name_random(@skill_names)
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

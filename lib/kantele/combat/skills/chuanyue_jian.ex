@@ -28,6 +28,7 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
       "parry" => 25,
       "damage" => 22,
       "lvl" => 0,
+      "skill_name" => "月挂长空",
       "damage_type" => "刺伤"
     },
     %{
@@ -38,6 +39,7 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
       "parry" => 28,
       "damage" => 25,
       "lvl" => 25,
+      "skill_name" => "剑气纵横",
       "damage_type" => "刺伤"
     },
     %{
@@ -48,6 +50,7 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
       "parry" => 31,
       "damage" => 38,
       "lvl" => 50,
+      "skill_name" => "晴空万里",
       "damage_type" => "刺伤"
     },
     %{
@@ -58,6 +61,7 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
       "parry" => 35,
       "damage" => 50,
       "lvl" => 75,
+      "skill_name" => "月下山头",
       "damage_type" => "刺伤"
     },
     %{
@@ -68,6 +72,7 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
       "parry" => 38,
       "damage" => 63,
       "lvl" => 100,
+      "skill_name" => "穿月无限",
       "damage_type" => "刺伤"
     },
     %{
@@ -78,6 +83,7 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
       "parry" => 40,
       "damage" => 80,
       "lvl" => 120,
+      "skill_name" => "皓月穿空",
       "damage_type" => "刺伤"
     }
   ]
@@ -160,5 +166,8 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
     %{"hao" => Kantele.Combat.Skills.Performs.ChuanyueJian.Hao}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

@@ -23,6 +23,7 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       "parry" => -10,
       "damage" => 30,
       "lvl" => 0,
+      "skill_name" => "开天辟地",
       "damage_type" => "砍伤"
     },
     %{
@@ -32,6 +33,7 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       "parry" => -10,
       "damage" => 40,
       "lvl" => 10,
+      "skill_name" => "气冲霄汉",
       "damage_type" => "割伤"
     },
     %{
@@ -41,6 +43,7 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       "parry" => -15,
       "damage" => 50,
       "lvl" => 20,
+      "skill_name" => "横扫千军",
       "damage_type" => "砍伤"
     },
     %{
@@ -50,6 +53,7 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       "parry" => -10,
       "damage" => 60,
       "lvl" => 30,
+      "skill_name" => "以退为进",
       "damage_type" => "砸伤"
     },
     %{
@@ -59,6 +63,7 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       "parry" => -20,
       "damage" => 70,
       "lvl" => 42,
+      "skill_name" => "金斧撞钟",
       "damage_type" => "内伤"
     },
     %{
@@ -68,6 +73,7 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       "parry" => -20,
       "damage" => 90,
       "lvl" => 55,
+      "skill_name" => "回风转云",
       "damage_type" => "割伤"
     },
     %{
@@ -77,6 +83,7 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       "parry" => -40,
       "damage" => 110,
       "lvl" => 68,
+      "skill_name" => "五斧夺命",
       "damage_type" => "砍伤"
     },
     %{
@@ -86,6 +93,7 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       "parry" => -30,
       "damage" => 150,
       "lvl" => 80,
+      "skill_name" => "一斧断云",
       "damage_type" => "砍伤"
     }
   ]
@@ -155,5 +163,8 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
     %{"cuo" => Kantele.Combat.Skills.Performs.PangenCuojiefu.Cuo}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

@@ -36,6 +36,7 @@ defmodule Kantele.Combat.Skills.FurongJian do
       "parry" => 20,
       "damage" => 20,
       "lvl" => 0,
+      "skill_name" => "芙蓉花开",
       "damage_type" => "刺伤"
     },
     %{
@@ -46,6 +47,7 @@ defmodule Kantele.Combat.Skills.FurongJian do
       "parry" => 40,
       "damage" => 35,
       "lvl" => 25,
+      "skill_name" => "花开花谢",
       "damage_type" => "刺伤"
     },
     %{
@@ -56,6 +58,7 @@ defmodule Kantele.Combat.Skills.FurongJian do
       "parry" => 40,
       "damage" => 40,
       "lvl" => 50,
+      "skill_name" => "泉鸣芙蓉",
       "damage_type" => "刺伤"
     },
     %{
@@ -66,6 +69,7 @@ defmodule Kantele.Combat.Skills.FurongJian do
       "parry" => 42,
       "damage" => 48,
       "lvl" => 75,
+      "skill_name" => "花香四溢",
       "damage_type" => "刺伤"
     },
     %{
@@ -76,6 +80,7 @@ defmodule Kantele.Combat.Skills.FurongJian do
       "parry" => 60,
       "damage" => 60,
       "lvl" => 100,
+      "skill_name" => "借花献佛",
       "damage_type" => "刺伤"
     },
     %{
@@ -86,6 +91,7 @@ defmodule Kantele.Combat.Skills.FurongJian do
       "parry" => 68,
       "damage" => 70,
       "lvl" => 120,
+      "skill_name" => "芙蓉出水",
       "damage_type" => "刺伤"
     }
   ]
@@ -168,5 +174,8 @@ defmodule Kantele.Combat.Skills.FurongJian do
   defp max_neili_of(_character), do: nil
 
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

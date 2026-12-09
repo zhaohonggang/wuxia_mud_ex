@@ -67,6 +67,41 @@ defmodule Kantele.Combat.SkillsQueryNameTest do
     {Kantele.Combat.Skills.YunheJian, "百鹤鸣晓", "鹤舞十二天"},
   ]
 
+  @batch64_cases [
+    {Kantele.Combat.Skills.BaibianDaxue, "指点江山", "奇采迭出"},
+    {Kantele.Combat.Skills.ChuanyueJian, "月挂长空", "皓月穿空"},
+    {Kantele.Combat.Skills.DuanyunFu, "开天辟地", "一斧断云"},
+    {Kantele.Combat.Skills.FurongJian, "芙蓉花开", "芙蓉出水"},
+    {Kantele.Combat.Skills.HenshanJian, nil, "岁岁青苍"},
+    {Kantele.Combat.Skills.Houquan, "横空出世", "落地摘星"},
+    {Kantele.Combat.Skills.JiuquJian, "千沟万壑", "神风式"},
+    {Kantele.Combat.Skills.LongxingJian, "狄青降龙", "狄青降龙"},
+    {Kantele.Combat.Skills.LuoyunDao, "万里乌云", "力劈群山"},
+    {Kantele.Combat.Skills.MizongHouquan, "仙猴摘桃", "落地摘星"},
+    {Kantele.Combat.Skills.PangenCuojiefu, "开天辟地", "一斧断云"},
+    {Kantele.Combat.Skills.PoguangDao, "破空式", "狂风式"},
+    {Kantele.Combat.Skills.Sougu, "推爪式", "千爪式"},
+    {Kantele.Combat.Skills.TiangangZhi, "浪起湖心", "泰山压顶"}
+  ]
+
+  @jinshe_names ["金光蛇影", "蛇影万道", "雪地飞蛇", "金蛇吞信", "金蛇狂舞", "灵蛇电闪", "蛇困愁城",
+                 "金蛇化龙", "极意"]
+  @lingshe_names ["灵蛇出洞", "摇头摆尾", "灵蛇下涧", "灵蛇挺身", "蛇游蟒走", "蛇缠左右", "巨蟒下山"]
+  @sanhua_names ["春深芳草尽", "夏闲独兰馨", "秋酣菊霜清", "冬卧听梅吟"]
+
+  @no_skill_name_modules [
+    Kantele.Combat.Skills.ChonglingJian,
+    Kantele.Combat.Skills.GuanchongSword,
+    Kantele.Combat.Skills.HuashanSword,
+    Kantele.Combat.Skills.LiumaiShenjian,
+    Kantele.Combat.Skills.ShangyangSword,
+    Kantele.Combat.Skills.ShaochongSword,
+    Kantele.Combat.Skills.ShaoshangSword,
+    Kantele.Combat.Skills.ShaozeSword,
+    Kantele.Combat.Skills.SixFinger,
+    Kantele.Combat.Skills.ZhongchongSword
+  ]
+
   @tanzhi_names ["划天裂地", "我心悠悠", "千夫所指", "弹指人生", "笑指天南", "擎天一指", "极意"]
 
   test "shared helpers mirror LPC query_skill_name table semantics" do
@@ -91,6 +126,31 @@ defmodule Kantele.Combat.SkillsQueryNameTest do
         assert mod.query_skill_name(0) == low, "#{inspect(mod)} low"
         assert mod.query_skill_name(9999) == high, "#{inspect(mod)} high"
       end
+    end
+  end
+
+  test "batch 64 closes the remaining 14 table-backed query_skill_name gaps" do
+    for {mod, low, high} <- @batch64_cases do
+      assert function_exported?(mod, :query_skill_name, 1), "#{inspect(mod)}"
+      assert mod.query_skill_name(0) == low, "#{inspect(mod)} low"
+      assert mod.query_skill_name(9999) == high, "#{inspect(mod)} high"
+    end
+  end
+
+  test "batch 64 random-name skills preserve LPC random action tables" do
+    assert Kantele.Combat.Skills.JinsheJian.query_skill_name(0) in @jinshe_names
+    assert Kantele.Combat.Skills.JinsheJian.query_skill_name(9999) in @jinshe_names
+    assert Kantele.Combat.Skills.LingsheZhangfa.query_skill_name(0) in @lingshe_names
+    assert Kantele.Combat.Skills.LingsheZhangfa.query_skill_name(9999) in @lingshe_names
+    assert Kantele.Combat.Skills.SanhuaZhang.query_skill_name(0) in @sanhua_names
+    assert Kantele.Combat.Skills.SanhuaZhang.query_skill_name(9999) in @sanhua_names
+  end
+
+  test "LPC tables with name but no skill_name return nil" do
+    for mod <- @no_skill_name_modules do
+      assert function_exported?(mod, :query_skill_name, 1), "#{inspect(mod)}"
+      assert mod.query_skill_name(0) == nil, "#{inspect(mod)} low"
+      assert mod.query_skill_name(9999) == nil, "#{inspect(mod)} high"
     end
   end
 end

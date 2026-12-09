@@ -24,6 +24,7 @@ defmodule Kantele.Combat.Skills.Sougu do
       "dodge" => 5,
       "damage" => 15,
       "lvl" => 0,
+      "skill_name" => "推爪式",
       "damage_type" => "抓伤"
     },
     %{
@@ -32,6 +33,7 @@ defmodule Kantele.Combat.Skills.Sougu do
       "dodge" => 20,
       "damage" => 25,
       "lvl" => 40,
+      "skill_name" => "盖爪式",
       "damage_type" => "抓伤"
     },
     %{
@@ -40,6 +42,7 @@ defmodule Kantele.Combat.Skills.Sougu do
       "dodge" => 20,
       "damage" => 35,
       "lvl" => 80,
+      "skill_name" => "掏爪式",
       "damage_type" => "抓伤"
     },
     %{
@@ -48,6 +51,7 @@ defmodule Kantele.Combat.Skills.Sougu do
       "dodge" => 5,
       "damage" => 40,
       "lvl" => 100,
+      "skill_name" => "托爪式",
       "damage_type" => "抓伤"
     },
     %{
@@ -56,6 +60,7 @@ defmodule Kantele.Combat.Skills.Sougu do
       "dodge" => 25,
       "damage" => 45,
       "lvl" => 120,
+      "skill_name" => "撩爪式",
       "damage_type" => "抓伤"
     },
     %{
@@ -64,6 +69,7 @@ defmodule Kantele.Combat.Skills.Sougu do
       "dodge" => 35,
       "damage" => 50,
       "lvl" => 140,
+      "skill_name" => "锁爪式",
       "damage_type" => "抓伤"
     },
     %{
@@ -72,6 +78,7 @@ defmodule Kantele.Combat.Skills.Sougu do
       "dodge" => 40,
       "damage" => 55,
       "lvl" => 160,
+      "skill_name" => "千爪式",
       "damage_type" => "抓伤"
     }
   ]
@@ -142,5 +149,8 @@ defmodule Kantele.Combat.Skills.Sougu do
     %{"muyeyingyang" => Kantele.Combat.Skills.Performs.Sougu.Muyeyingyang}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

@@ -16,6 +16,18 @@ defmodule Kantele.Combat.Skills.LongxingJian do
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skill
 
+  # LPC `query_skill_name/1` 按 lvl 倒序查 action 表（longxing-jian.c:92）。
+  # EX 的招式动作表仍为基类占位，这里单列 LPC 表中的 name/lvl 数据。
+  @skill_names [
+    %{"lvl" => 0, "skill_name" => "苍龙无形"},
+    %{"lvl" => 0, "skill_name" => "飞龙擎天"},
+    %{"lvl" => 0, "skill_name" => "龙形万裂"},
+    %{"lvl" => 100, "skill_name" => "神龙初现"},
+    %{"lvl" => 0, "skill_name" => "金龙腾空"},
+    %{"lvl" => 0, "skill_name" => "龙飞凤舞"},
+    %{"lvl" => 0, "skill_name" => "狄青降龙"}
+  ]
+
   @impl true
   def id(), do: "longxing-jian"
 
@@ -72,6 +84,9 @@ defmodule Kantele.Combat.Skills.LongxingJian do
       true -> :ok
     end
   end
+
+  @doc "LPC query_skill_name：按等级取龙形剑最高招式名"
+  def query_skill_name(level), do: Skill.skill_name_from(@skill_names, level)
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

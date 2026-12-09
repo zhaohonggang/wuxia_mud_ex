@@ -99,16 +99,9 @@ defmodule Kantele.Combat.Skills.ShangyangSword do
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
-  @doc "当前等级对应的最高招式名（query_skill_name）"
-  def query_skill_name(level) do
-    @actions
-    |> Enum.reverse()
-    |> Enum.find(fn action -> level >= Map.get(action, "lvl", 0) end)
-    |> case do
-      nil -> nil
-      action -> Map.get(action, "skill_name")
-    end
-  end
+  # LPC action 表使用 "name" 键，而 query_skill_name 读取 "skill_name"，LPC 实际返回 nil。
+  @doc "LPC query_skill_name：action 表无 skill_name 键，返回 nil"
+  def query_skill_name(_level), do: nil
 
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n

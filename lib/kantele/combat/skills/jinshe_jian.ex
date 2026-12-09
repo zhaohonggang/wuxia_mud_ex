@@ -17,6 +17,20 @@ defmodule Kantele.Combat.Skills.JinsheJian do
 
   alias Kantele.Combat.Skill
 
+  # LPC `query_skill_name/1` 从 action 表随机取招式名（kungfu/skill/jinshe-jian.c:99）。
+  # EX 的招式动作表仍为基类占位，这里单列 LPC 表中的 name 数据。
+  @skill_names [
+    %{"lvl" => 0, "skill_name" => "金光蛇影"},
+    %{"lvl" => 0, "skill_name" => "蛇影万道"},
+    %{"lvl" => 0, "skill_name" => "雪地飞蛇"},
+    %{"lvl" => 0, "skill_name" => "金蛇吞信"},
+    %{"lvl" => 0, "skill_name" => "金蛇狂舞"},
+    %{"lvl" => 0, "skill_name" => "灵蛇电闪"},
+    %{"lvl" => 0, "skill_name" => "蛇困愁城"},
+    %{"lvl" => 0, "skill_name" => "金蛇化龙"},
+    %{"lvl" => 300, "skill_name" => "极意"}
+  ]
+
   @impl true
   def id(), do: "jinshe-jian"
 
@@ -125,6 +139,9 @@ defmodule Kantele.Combat.Skills.JinsheJian do
         :ok
     end
   end
+
+  @doc "LPC query_skill_name：随机返回金蛇剑招式名"
+  def query_skill_name(_level), do: Skill.skill_name_random(@skill_names)
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

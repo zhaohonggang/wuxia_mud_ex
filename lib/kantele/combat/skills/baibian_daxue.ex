@@ -24,6 +24,7 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
       "dodge" => 20,
       "damage" => 22,
       "lvl" => 0,
+      "skill_name" => "指点江山",
       "damage_type" => "刺伤"
     },
     %{
@@ -32,6 +33,7 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
       "dodge" => 15,
       "damage" => 28,
       "lvl" => 9,
+      "skill_name" => "银钩铁划",
       "damage_type" => "刺伤"
     },
     %{
@@ -40,6 +42,7 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
       "dodge" => 10,
       "damage" => 32,
       "lvl" => 19,
+      "skill_name" => "灵蛇吐雾",
       "damage_type" => "刺伤"
     },
     %{
@@ -48,6 +51,7 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
       "dodge" => 8,
       "damage" => 38,
       "lvl" => 29,
+      "skill_name" => "千变万化",
       "damage_type" => "刺伤"
     },
     %{
@@ -56,6 +60,7 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
       "dodge" => 15,
       "damage" => 44,
       "lvl" => 39,
+      "skill_name" => "千蛇出洞",
       "damage_type" => "刺伤"
     },
     %{
@@ -64,6 +69,7 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
       "dodge" => 12,
       "damage" => 49,
       "lvl" => 59,
+      "skill_name" => "灵台观景",
       "damage_type" => "刺伤"
     },
     %{
@@ -72,6 +78,7 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
       "dodge" => 5,
       "damage" => 53,
       "lvl" => 79,
+      "skill_name" => "神蛇引路",
       "damage_type" => "刺伤"
     },
     %{
@@ -80,6 +87,7 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
       "dodge" => 15,
       "damage" => 58,
       "lvl" => 99,
+      "skill_name" => "奇采迭出",
       "damage_type" => "刺伤"
     }
   ]
@@ -152,5 +160,8 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
     %{"dian" => Kantele.Combat.Skills.Performs.BaibianDaxue.Dian}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

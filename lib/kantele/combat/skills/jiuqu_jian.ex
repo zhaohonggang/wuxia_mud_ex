@@ -28,6 +28,7 @@ defmodule Kantele.Combat.Skills.JiuquJian do
       "parry" => 20,
       "damage" => 20,
       "lvl" => 0,
+      "skill_name" => "千沟万壑",
       "damage_type" => "刺伤"
     },
     %{
@@ -38,6 +39,7 @@ defmodule Kantele.Combat.Skills.JiuquJian do
       "parry" => 40,
       "damage" => 35,
       "lvl" => 25,
+      "skill_name" => "峰回路转",
       "damage_type" => "刺伤"
     },
     %{
@@ -48,6 +50,7 @@ defmodule Kantele.Combat.Skills.JiuquJian do
       "parry" => 40,
       "damage" => 40,
       "lvl" => 50,
+      "skill_name" => "天外飞凤",
       "damage_type" => "刺伤"
     },
     %{
@@ -58,6 +61,7 @@ defmodule Kantele.Combat.Skills.JiuquJian do
       "parry" => 45,
       "damage" => 48,
       "lvl" => 75,
+      "skill_name" => "千山暮雪",
       "damage_type" => "刺伤"
     },
     %{
@@ -68,6 +72,7 @@ defmodule Kantele.Combat.Skills.JiuquJian do
       "parry" => 66,
       "damage" => 60,
       "lvl" => 100,
+      "skill_name" => "神风式",
       "damage_type" => "刺伤"
     }
   ]
@@ -150,5 +155,8 @@ defmodule Kantele.Combat.Skills.JiuquJian do
     %{"wan" => Kantele.Combat.Skills.Performs.JiuquJian.Wan}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

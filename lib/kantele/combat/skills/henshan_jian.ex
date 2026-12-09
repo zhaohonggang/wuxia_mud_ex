@@ -40,6 +40,7 @@ defmodule Kantele.Combat.Skills.HenshanJian do
       "dodge" => 24,
       "damage" => 28,
       "lvl" => 35,
+      "skill_name" => "百变千幻",
       "damage_type" => "刺伤"
     },
     %{
@@ -48,6 +49,7 @@ defmodule Kantele.Combat.Skills.HenshanJian do
       "dodge" => 30,
       "damage" => 35,
       "lvl" => 50,
+      "skill_name" => "剑发琴音",
       "damage_type" => "刺伤"
     },
     %{
@@ -56,6 +58,7 @@ defmodule Kantele.Combat.Skills.HenshanJian do
       "dodge" => 38,
       "damage" => 45,
       "lvl" => 75,
+      "skill_name" => "岁岁青苍",
       "damage_type" => "刺伤"
     }
   ]
@@ -135,5 +138,8 @@ defmodule Kantele.Combat.Skills.HenshanJian do
     %{"huan" => Kantele.Combat.Skills.Performs.HenshanJian.Huan}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end

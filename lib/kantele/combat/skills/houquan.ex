@@ -28,6 +28,7 @@ defmodule Kantele.Combat.Skills.Houquan do
       "parry" => 35,
       "damage" => 28,
       "lvl" => 0,
+      "skill_name" => "横空出世",
       "damage_type" => "抓伤"
     },
     %{
@@ -38,6 +39,7 @@ defmodule Kantele.Combat.Skills.Houquan do
       "parry" => 45,
       "damage" => 36,
       "lvl" => 30,
+      "skill_name" => "灵猴攀枝",
       "damage_type" => "瘀伤"
     },
     %{
@@ -48,6 +50,7 @@ defmodule Kantele.Combat.Skills.Houquan do
       "parry" => 53,
       "damage" => 42,
       "lvl" => 60,
+      "skill_name" => "猿臂轻舒",
       "damage_type" => "瘀伤"
     },
     %{
@@ -58,6 +61,7 @@ defmodule Kantele.Combat.Skills.Houquan do
       "parry" => 61,
       "damage" => 52,
       "lvl" => 90,
+      "skill_name" => "八方幻影",
       "damage_type" => "内伤"
     },
     %{
@@ -68,6 +72,7 @@ defmodule Kantele.Combat.Skills.Houquan do
       "parry" => 65,
       "damage" => 58,
       "lvl" => 120,
+      "skill_name" => "水中揽月",
       "damage_type" => "瘀伤"
     },
     %{
@@ -78,6 +83,7 @@ defmodule Kantele.Combat.Skills.Houquan do
       "parry" => 69,
       "damage" => 65,
       "lvl" => 150,
+      "skill_name" => "落地摘星",
       "damage_type" => "抓伤"
     }
   ]
@@ -153,5 +159,8 @@ defmodule Kantele.Combat.Skills.Houquan do
     %{"zhen" => Kantele.Combat.Skills.Performs.Houquan.Zhen}
   end
   def actions(), do: @actions
+
+  @doc "当前等级对应的招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
 
 end
