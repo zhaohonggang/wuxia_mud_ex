@@ -460,6 +460,10 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
   @doc "招式名 -> 招式数据（指法表；杖法表见 `staff_actions/0`）"
   def actions(), do: @action_finger
 
+  @doc "当前等级对应的最高招式名（query_skill_name）"
+  def query_skill_name(level),
+    do: Kantele.Combat.Skill.skill_name_from(actions() ++ [@ultimate], level)
+
   @doc "杖法招式表（供 score/look 与测试）"
   def staff_actions(), do: @action_staff
 

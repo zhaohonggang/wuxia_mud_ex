@@ -27,6 +27,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "parry" => 40,
       "damage" => 62,
       "lvl" => 0,
+      "skill_name" => "破竹势",
       "damage_type" => "挫伤"
     },
     %{
@@ -37,6 +38,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "parry" => 45,
       "damage" => 66,
       "lvl" => 35,
+      "skill_name" => "隐山谷势",
       "damage_type" => "挫伤"
     },
     %{
@@ -47,6 +49,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "parry" => 47,
       "damage" => 70,
       "lvl" => 70,
+      "skill_name" => "隐微势",
       "damage_type" => "挫伤"
     },
     %{
@@ -57,6 +60,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "parry" => 50,
       "damage" => 75,
       "lvl" => 100,
+      "skill_name" => "擒纵势",
       "damage_type" => "挫伤"
     },
     %{
@@ -67,6 +71,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "parry" => 55,
       "damage" => 80,
       "lvl" => 120,
+      "skill_name" => "圆满势",
       "damage_type" => "挫伤"
     },
     %{
@@ -77,6 +82,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "parry" => 60,
       "damage" => 85,
       "lvl" => 140,
+      "skill_name" => "月重辉势",
       "damage_type" => "挫伤"
     },
     %{
@@ -87,6 +93,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "parry" => 68,
       "damage" => 95,
       "lvl" => 150,
+      "skill_name" => "捉月势",
       "damage_type" => "挫伤"
     },
     %{
@@ -97,6 +104,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "parry" => 75,
       "damage" => 110,
       "lvl" => 160,
+      "skill_name" => "显吉祥",
       "damage_type" => "挫伤"
     }
   ]
@@ -193,6 +201,10 @@ defmodule Kantele.Combat.Skills.RiyueLun do
   defp max_neili_of(_character), do: nil
 
   def actions(), do: @actions
+
+  @doc "当前等级对应的最高招式名（query_skill_name）"
+  def query_skill_name(level),
+    do: Kantele.Combat.Skill.skill_name_from(actions() ++ [@ultimate], level)
 
   defp ultimate_values(attacker, rng) do
     dodge = Skill.skill_of(attacker, "dodge")

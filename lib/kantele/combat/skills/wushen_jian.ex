@@ -210,6 +210,10 @@ defmodule Kantele.Combat.Skills.WushenJian do
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 
+  @doc "当前等级对应的最高招式名（query_skill_name）"
+  def query_skill_name(level),
+    do: Kantele.Combat.Skill.skill_name_from(actions() ++ [@ultimate], level)
+
     @doc """
   学习门槛（对照 `wushen-jian.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """

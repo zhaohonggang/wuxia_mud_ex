@@ -189,6 +189,10 @@ defmodule Kantele.Combat.Skills.ChousuiZhang do
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 
+  @doc "当前等级对应的最高招式名（query_skill_name）"
+  def query_skill_name(level),
+    do: Kantele.Combat.Skill.skill_name_from(actions() ++ [@ultimate], level)
+
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil

@@ -54,6 +54,7 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 - 多段 do_attack：`extra[:extra_attacks]` = `%{count, attack, damage, busy, neili, victim_busy}`（或列表），`CombatEvent` 逐轮重放；`is_attacking` 防递归。`action_flag` 由 `AttackPlan` 只在 `fight()` 第二击置 1、结算后回 0；14 个技能 `double_attack/0` 返回 true，其余默认 false——不要图省事把它当恒真，会放大实战强度。
 - `AttackPlan` 的 `query_skill_prepare()` 只读 `Stats.prepared/1` 的六种空手 usage，D4 预备绝招键（如 `"sword"`）必须过滤；持械时武器 skill_type 优先且组合双持不成立。第二击的 `action_flag` 经 `combat/attacker-cost` 的 `temp_updates` 跨进程回写。
 - LPC `hit_ob` 里先算文案再过门的技能（kuihua-mogong 的 `finger_name[random(6)]`），随机必须在门判定**之前**掷；空手/持械掷数不同，直接影响 RNG 序列。`attack_time=min(lvl/40,9)`，自耗 `attack_time*30` 内力走 `attacker_neili`，多段走 `extra_attacks`；`hit_msg` 这种 temp 去重标记 LPC 全库无写入点，按恒展示处理。
+- `query_skill_name(level)` 共用 `Skill.skill_name_from/2`（倒序按 lvl 选 `skill_name`）；16 个技能把「极意」放 `@ultimate`，其中 15 个查名需 `actions() ++ [@ultimate]`，`kongming-quan` 因 LPC `action[i-1]` 越界跳过末式不加；`tanzhi-shentong` 用随机表变体 `skill_name_random/1`。详见 `docs/skill-query_skill_name-移植计划.zh-CN.md`（Task #1696，批 63 闭合 61，批 64 剩 82）。
 - `Fighter.skills` 是**有效等级**（usage 键叠 enable 特技）；LPC `query_skill("sword"/"dodge")` 读基本技能原始等级，必须用 `Skill.raw_skill_of/2` + `Fighter.raw_skills`。`resolve_incoming` 顶层返回 conn，重放 helper 返回 `{conn, character}`，别把元组直接往上传。
 - dodge/parry 引擎实调（combatd.c:561/636）；parry 上下文带 weapon_name/weapon_skill_type/family_name；持械/非剑/非明教门返回 0。
 - Skill 新回调必须同时进 `@optional_callbacks` 和 `defoverridable`，否则 use 宏默认值使实现不可达。LPC 真实换行写 Elixir 字符串须转 `\n`。

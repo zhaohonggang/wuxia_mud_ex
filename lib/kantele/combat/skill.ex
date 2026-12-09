@@ -600,6 +600,32 @@ defmodule Kantele.Combat.Skill do
   def raw_skill_of(attacker, name), do: skill_of(attacker, name)
 
   @doc """
+  LPC `query_skill_name(int level)` 的共用实现：招式表按 `lvl` 倒序，
+  取当前等级能达到的最后一式 `skill_name`。表中无 `skill_name` 时返回 nil。
+  """
+  @spec skill_name_from([map()], non_neg_integer()) :: String.t() | nil
+  def skill_name_from(actions, level) when is_list(actions) do
+    actions
+    |> Enum.reverse()
+    |> Enum.find(fn action -> level >= Map.get(action, "lvl", 0) end)
+    |> case do
+      nil -> nil
+      action -> Map.get(action, "skill_name")
+    end
+  end
+
+  @doc """
+  LPC `query_skill_name` 的随机表变体（如 `tanzhi-shentong.c:102`）：
+  `action_finger[random(sizeof(action_finger))]["skill_name"]`。
+  """
+  @spec skill_name_random([map()]) :: String.t() | nil
+  def skill_name_random(actions) when is_list(actions) and actions != [] do
+    Map.get(Enum.at(actions, lpc_random(&:rand.uniform/1, length(actions))), "skill_name")
+  end
+
+  def skill_name_random(_actions), do: nil
+
+  @doc """
   LPC `random(n)`：返回 `0..n-1`（`n <= 0` 时为 0）
 
   `rng` 遵循本模块约定 —— 返回 `1..n`（`&:rand.uniform/1`），故内部减一。

@@ -168,4 +168,7 @@ defmodule Kantele.Combat.Skills.HongyeDaofa do
 
   def actions(), do: @actions
 
+  @doc "当前等级对应的最高招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
+
 end

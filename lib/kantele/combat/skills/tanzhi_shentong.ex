@@ -283,6 +283,10 @@ defmodule Kantele.Combat.Skills.TanzhiShentong do
   @doc "招式名 -> 招式数据（供 score/look 展示；「极意」动态字段需 `query_action/3`）"
   def actions(), do: @actions
 
+  @doc "LPC query_skill_name：随机取 action_finger 式的 skill_name"
+  def query_skill_name(_level),
+    do: Kantele.Combat.Skill.skill_name_random(actions() ++ [@ultimate])
+
   @doc "第 7 式「极意」的静态部分"
   def ultimate(), do: @ultimate
 

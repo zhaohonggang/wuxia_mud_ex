@@ -359,6 +359,9 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
   @doc "招式名 -> 招式数据（空手表；持械表见 `sword_actions/0`）"
   def actions(), do: @action_unarmed
 
+  @doc "当前等级对应的最高招式名（query_skill_name）"
+  def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
+
   @doc "持械招式表（供 score/look 与测试）"
   def sword_actions(), do: @action_sword
 
