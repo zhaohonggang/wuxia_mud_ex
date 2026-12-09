@@ -7,8 +7,8 @@ defmodule Kantele.Character.PrepareCommand do
      - `<拳术1>`/`<拳术2>` 为拳术种类（finger/hand/cuff/claw/strike/unarmed），
        需先通过 `enable` 将对应技能映射到该种类。
      - 组合合法性由 `Kantele.Combat.SkillCombos.valid_combine?/2` 判定（LPC
-       `SKILL_D(skill)->valid_combine(other)` 等价），当前仅 `taiji-quan` 声明
-       可与 `wudang-zhang`、`paiyun-shou` 组合。
+       `SKILL_D(skill)->valid_combine(other)` 等价），组合表已按 LPC 全部
+       `valid_combine` 声明回填（91 技能 / 103 条有向关系）。
   2. 预备绝招（D4 prepare_skill，对照 LPC `prepare <skill>`）：
      - `prepare <技能>` 查看当前预备
      - `prepare <技能> <绝招>` 预备指定绝招
