@@ -13,6 +13,8 @@ defmodule Kantele.Combat.Skills.LongxiangGong do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skill
+  alias Kantele.Util.ChineseNumber
 
   @impl true
   def id(), do: "longxiang-gong"
@@ -113,6 +115,41 @@ defmodule Kantele.Combat.Skills.LongxiangGong do
   # LPC `int difficult_level()` → 600（研修速度分母 100 + 本值）。
   @impl true
   def difficult_level(_stats), do: 600
+
+  # LPC `skill_improved`（longxiang-gong.c:148）：lvl > 400 时解锁
+  # can_perform/longxiang-gong/zhen（HIR 文案）；每 30 级播分层炼成文案（HIY）。
+  # lvl 为 Stats.improve_skill 之后的新等级，与 LPC 调用时机一致。
+  @impl true
+  def skill_improved(stats, %{meta: meta} = character) do
+    lvl = Stats.skill(stats, id())
+    layer = div(lvl, 30)
+    marks = Map.get(meta, :marks, %{})
+
+    {marks, notices, character} =
+      if lvl > 400 and not Skill.mark?(character, "can_perform/longxiang-gong/zhen") do
+        new_marks = Map.put(marks, "can_perform/longxiang-gong/zhen", 1)
+        character = %{character | meta: %{character.meta | marks: new_marks}}
+        {new_marks,
+         ["\e[1;31m你突然灵犀一动，领悟出数百年无人练成的真·般若极秘诀！\e[0m\n"],
+         character}
+      else
+        {marks, [], character}
+      end
+
+    layer_notices =
+      cond do
+        rem(lvl, 30) == 0 and layer > 13 ->
+          ["\e[1;33m你的龙象般若功又进了一层。\e[0m\n"]
+
+        rem(lvl, 30) == 0 ->
+          ["\e[1;33m你炼成了第#{ChineseNumber.to_chinese(layer)}层的龙象般若功。\e[0m\n"]
+
+        true ->
+          []
+      end
+
+    {stats, notices ++ layer_notices, character}
+  end
 
   @impl true
   def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}

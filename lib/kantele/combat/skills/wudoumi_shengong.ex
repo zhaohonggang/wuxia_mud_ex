@@ -129,6 +129,39 @@ defmodule Kantele.Combat.Skills.WudoumiShengong do
     }
   end
 
+  # LPC `skill_improved`（wudoumi-shengong.c:131）：`exception/wudoumi-count` += 等级+1，
+  # 然后调用 check_count：若 max_neili>=3000 且 count>1000，施加 wudoumi-fanshi
+  # 条件（时长 += count/10）并删除 exception/wudoumi-count。
+  @impl true
+  def skill_improved(stats, %{meta: meta} = character) do
+    lvl = Stats.skill(stats, id())
+    marks = Map.get(meta, :marks, %{})
+    count = Map.get(marks, "exception/wudoumi-count", 0) + lvl + 1
+    new_marks = Map.put(marks, "exception/wudoumi-count", count)
+    character = %{character | meta: %{character.meta | marks: new_marks}}
+
+    should_delete =
+      Map.get(character.meta.vitals, :max_neili, 0) >= 3000 and count > 1000
+
+    conditions =
+      if should_delete do
+        conds = Map.get(character, :conditions, %{})
+        current = Map.get(conds, "wudoumi-fanshi", 0)
+        Map.put(conds, "wudoumi-fanshi", current + div(count, 10))
+      else
+        Map.get(character, :conditions, %{})
+      end
+
+    new_marks =
+      if should_delete, do: Map.delete(new_marks, "exception/wudoumi-count"), else: new_marks
+
+    new_meta = %{character.meta | marks: new_marks}
+    character = %{character | meta: new_meta}
+    character = Map.put(character, :conditions, conditions)
+
+    {stats, [], character}
+  end
+
   @impl true
   def exert_list() do
     %{

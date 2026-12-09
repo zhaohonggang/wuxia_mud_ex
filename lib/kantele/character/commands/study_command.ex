@@ -146,13 +146,13 @@ defmodule Kantele.Character.StudyCommand do
           literate = Stats.skill(stats, "literate")
           gain = div(literate, 5) + 1
 
-          {stats, _leveled} =
+          {stats, character, _leveled, _notices} =
             if Stats.skill(stats, skill_id) == 0 do
               # 首次学习：初始化为 0 级再提升
               stats = %{stats | skills: Map.put(stats.skills, skill_id, 0)}
-              Kantele.Character.SkillUpgrade.improve(stats, skill_id)
+              Kantele.Character.SkillUpgrade.improve(stats, skill_id, character)
             else
-              Kantele.Character.SkillUpgrade.improve(stats, skill_id)
+              Kantele.Character.SkillUpgrade.improve(stats, skill_id, character)
             end
 
           # 消耗 learned_points（潜能已用）

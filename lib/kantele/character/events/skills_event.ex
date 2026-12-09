@@ -265,7 +265,7 @@ defmodule Kantele.Character.SkillsEvent do
     vitals0 = character.meta.vitals
     stats0 = character.meta.stats
 
-    {vitals, stats, learned} = learn_levels(vitals0, stats0, skill, times, 0)
+    {vitals, stats, character, learned} = learn_levels(vitals0, stats0, character, skill, times, 0)
 
     # 技能升级回调产生的 tell_object 文案侧载在 stats.skill_notices，取走后拼进授艺回显。
     {stats, skill_notices} = Stats.take_notices(stats)
@@ -322,20 +322,21 @@ defmodule Kantele.Character.SkillsEvent do
   def unlock_mark(conn, _event), do: conn
 
   # 逐级学习：潜能池(b1)/耗精(b3)/经验门(b4) 任一不过即停，已学部分保留
-  defp learn_levels(vitals, stats, _skill, remaining, n) when remaining < 1,
-    do: {vitals, stats, n}
+defp learn_levels(vitals, stats, character, _skill, remaining, n) when remaining < 1,
+  do: {vitals, stats, character, n}
 
-  defp learn_levels(vitals, stats, skill, remaining, n) do
-    case LearnGate.level_gate(vitals, stats, skill) do
-      :ok ->
-        {vitals, stats} = LearnGate.pay_level(vitals, stats, skill)
-        {stats, _gained?} = Kantele.Character.SkillUpgrade.improve(stats, skill)
-        learn_levels(vitals, stats, skill, remaining - 1, n + 1)
+defp learn_levels(vitals, stats, character, skill, remaining, n) do
+  case LearnGate.level_gate(vitals, stats, skill) do
+    :ok ->
+      {vitals, stats} = LearnGate.pay_level(vitals, stats, skill)
+      {stats, character, _gained?, _notices} =
+        Kantele.Character.SkillUpgrade.improve(stats, skill, character)
+      learn_levels(vitals, stats, character, skill, remaining - 1, n + 1)
 
-      {:halt, _message} ->
-        {vitals, stats, n}
-    end
+    {:halt, _message} ->
+      {vitals, stats, character, n}
   end
+end
 
   # 全部没学成时给出具体原因（与 level_gate 同源）
   defp halt_reason(vitals, stats, skill) do

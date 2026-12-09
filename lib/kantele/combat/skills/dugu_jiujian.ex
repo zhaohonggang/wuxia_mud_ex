@@ -408,6 +408,56 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
   @impl true
   def hit_ob(_attacker, _victim, _damage_bonus, _factor, _rng), do: {0, nil}
 
+  # LPC `skill_improved`（dugu-jiujian.c:602）：int/3 作随机上限，分别递进
+  # can_perform/dugu/qi（>120 级，破气式）与 can_perform/dugu/po（>150 级，总破式）；
+  # 标记达到 100 后通晓，并三次 improve_skill("martial-cognize")。HIC/HIW 色码。
+  @impl true
+  def skill_improved(stats, %{meta: meta} = character) do
+    lvl = Stats.skill(stats, id())
+    i = div(Stats.int(stats), 3)
+    marks = Map.get(meta, :marks, %{})
+
+    {marks, notices, stats, character} =
+      dugu_improve(stats, character, marks, "can_perform/dugu/qi", "破气式", lvl, 120, i)
+
+    {marks, notices2, stats, character} =
+      dugu_improve(stats, character, marks, "can_perform/dugu/po", "总破式", lvl, 150, i)
+
+    {stats, notices ++ notices2, character}
+  end
+
+  defp dugu_improve(stats, character, marks, _key, _style, lvl, threshold, _i)
+       when lvl <= threshold,
+  do: {marks, [], stats, character}
+
+  defp dugu_improve(stats, character, marks, key, style, _lvl, _threshold, i) do
+    cond do
+      Map.get(marks, key, 0) > 100 ->
+        {marks, [], stats, character}
+
+      Skill.mark?(character, "can_learn/dugu-jiujian/nothing") ->
+        {marks, [], stats, character}
+
+      true ->
+        increment = if i > 0, do: :rand.uniform(i) - 1, else: 0
+        current = Map.get(marks, key, 0)
+        new_value = current + increment
+        new_marks = Map.put(marks, key, new_value)
+        character = %{character | meta: %{character.meta | marks: new_marks}}
+
+        if new_value < 100 do
+          notices = ["\e[1;36m你对独孤九剑「\e[1;37m#{style}\e[1;36m」有了新的领悟。\e[0m\n"]
+          {new_marks, notices, stats, character}
+        else
+          {stats, _} = Stats.improve_skill(stats, "martial-cognize")
+          {stats, _} = Stats.improve_skill(stats, "martial-cognize")
+          {stats, _} = Stats.improve_skill(stats, "martial-cognize")
+          notices = ["\e[1;36m你通晓了独孤九剑「\e[1;37m#{style}\e[1;36m」的奥秘。\e[0m\n"]
+          {new_marks, notices, stats, character}
+        end
+    end
+  end
+
   @impl true
   def perform_list() do
     %{

@@ -195,4 +195,256 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
     {_stats2, notices2} = Stats.take_notices(cleared)
     assert notices2 == []
   end
+
+  # ========================================================================
+  # 批次 1705：stateful skill_improved（读写 marks/conditions/vitals 的 character 上下文）
+  # ========================================================================
+
+  alias Kantele.Combat.Skills.DuguJiujian
+  alias Kantele.Combat.Skills.LongxiangGong
+  alias Kantele.Combat.Skills.QiankunDanuoyi
+  alias Kantele.Combat.Skills.WudoumiShengong
+  alias Kantele.Combat.Skills.XixingDafa
+  alias Kalevala.Character
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Vitals
+
+  # ---- dugu-jiujian fixture ------------------------------------------------
+  defp dugu_char(marks \\ %{}, dugu_lvl \\ 1, int \\ 30) do
+    %Character{
+      id: "dugu-t", name: "独测", pid: self(), room_id: "t:r",
+      meta: %PlayerMeta{
+        stats: %Stats{skills: %{"dugu-jiujian" => dugu_lvl}, int: int},
+        marks: marks
+      }
+    }
+  end
+
+  test "dugu-jiujian skill_improved 等级<=阈值不产生标记与文案" do
+    char = dugu_char(%{}, 120, 30)
+    stats = char.meta.stats
+    {_stats, notices, character} = DuguJiujian.skill_improved(stats, char)
+    assert notices == []
+    assert Map.get(character.meta.marks, "can_perform/dugu/qi", 0) == 0
+  end
+
+  test "dugu-jiujian skill_improved can_learn/nothing 标记存在时跳过" do
+    char = dugu_char(%{"can_learn/dugu-jiujian/nothing" => 1}, 200, 30)
+    stats = char.meta.stats
+    {_stats, notices, character} = DuguJiujian.skill_improved(stats, char)
+    assert notices == []
+    assert Map.get(character.meta.marks, "can_perform/dugu/qi", 0) == 0
+  end
+
+  test "dugu-jiujian skill_improved 累加 can_perform/dugu/qi 并播新的领悟" do
+    char = dugu_char(%{}, 200, 30)
+    stats = char.meta.stats
+    {_stats, notices, character} = DuguJiujian.skill_improved(stats, char)
+    mark = Map.get(character.meta.marks, "can_perform/dugu/qi", 0)
+    assert mark >= 0
+    assert Enum.any?(notices, &String.contains?(&1, "新的领悟"))
+  end
+
+  test "dugu-jiujian skill_improved 标记达100 通晓并三次 improve martial-cognize" do
+    char = dugu_char(%{"can_perform/dugu/qi" => 100}, 200, 30)
+    stats = %Stats{skills: %{"dugu-jiujian" => 200, "martial-cognize" => 10}, int: 30}
+    {result_stats, notices, _character} = DuguJiujian.skill_improved(stats, char)
+    assert Enum.any?(notices, &String.contains?(&1, "通晓"))
+    assert Stats.skill(result_stats, "martial-cognize") == 13
+  end
+
+  # ---- longxiang-gong fixture ----------------------------------------------
+  defp longxiang_char(marks \\ %{}, lvl \\ 1) do
+    %Character{
+      id: "lx-t", name: "龙测", pid: self(), room_id: "t:r",
+      meta: %PlayerMeta{
+        stats: %Stats{skills: %{"longxiang-gong" => lvl}},
+        marks: marks
+      }
+    }
+  end
+
+  test "longxiang-gong skill_improved lvl>400 解锁 zhen 并播真·般若极秘诀" do
+    char = longxiang_char(%{}, 401)
+    stats = %Stats{skills: %{"longxiang-gong" => 401}}
+    {_stats, notices, character} = LongxiangGong.skill_improved(stats, char)
+    assert Map.get(character.meta.marks, "can_perform/longxiang-gong/zhen", 0) == 1
+    assert Enum.any?(notices, &String.contains?(&1, "真·般若极秘诀"))
+  end
+
+  test "longxiang-gong skill_improved zhen 标记已存在不重复设置" do
+    char = longxiang_char(%{"can_perform/longxiang-gong/zhen" => 1}, 401)
+    stats = %Stats{skills: %{"longxiang-gong" => 401}}
+    {_stats, notices, character} = LongxiangGong.skill_improved(stats, char)
+    assert Map.get(character.meta.marks, "can_perform/longxiang-gong/zhen", 0) == 1
+    refute Enum.any?(notices, &String.contains?(&1, "真·般若极秘诀"))
+  end
+
+  test "longxiang-gong skill_improved 30 的倍数 layer<=13 播炼成第 N 层" do
+    char = longxiang_char(%{}, 30)
+    stats = %Stats{skills: %{"longxiang-gong" => 30}}
+    {_stats, notices, _character} = LongxiangGong.skill_improved(stats, char)
+    assert notices == ["\e[1;33m你炼成了第一层的龙象般若功。\e[0m\n"]
+  end
+
+  test "longxiang-gong skill_improved 30 的倍数 layer>13 播又进了一层" do
+    char = longxiang_char(%{"can_perform/longxiang-gong/zhen" => 1}, 420)
+    stats = %Stats{skills: %{"longxiang-gong" => 420}}
+    {_stats, notices, _character} = LongxiangGong.skill_improved(stats, char)
+    assert notices == ["\e[1;33m你的龙象般若功又进了一层。\e[0m\n"]
+  end
+
+  test "longxiang-gong skill_improved 非 30 的倍数不产生层文案" do
+    char = longxiang_char(%{}, 31)
+    stats = %Stats{skills: %{"longxiang-gong" => 31}}
+    {_stats, notices, _character} = LongxiangGong.skill_improved(stats, char)
+    refute Enum.any?(notices, &(String.contains?(&1, "层")))
+  end
+
+  # ---- qiankun-danuoyi fixture ---------------------------------------------
+  defp qiankun_char(ql \\ 1, fl \\ 100, mn \\ 5000) do
+    %Character{
+      id: "qk-t", name: "乾测", pid: self(), room_id: "t:r",
+      meta: %PlayerMeta{
+        stats: %Stats{skills: %{"qiankun-danuoyi" => ql, "force" => fl}, int: 50},
+        vitals: %Vitals{max_neili: mn},
+        marks: %{}
+      }
+    }
+  end
+
+  test "qiankun-danuoyi skill_improved layer==0 播潜心若有所悟" do
+    char = qiankun_char(1, 100, 5000)
+    stats = %Stats{skills: %{"qiankun-danuoyi" => 1, "force" => 100}}
+    {_stats, notices, _character} = QiankunDanuoyi.skill_improved(stats, char)
+    assert notices == ["\e[1;35m你潜心修炼乾坤大挪移心法，若有所悟。\e[0m\n"]
+  end
+
+  test "qiankun-danuoyi skill_improved lvl%50==0 播修炼成了第 N 层" do
+    char = qiankun_char(50, 100, 5000)
+    stats = %Stats{skills: %{"qiankun-danuoyi" => 50, "force" => 100}}
+    {_stats, notices, _character} = QiankunDanuoyi.skill_improved(stats, char)
+    assert notices == ["\e[1;35m你修炼成了第一层的乾坤大挪移心法。\e[0m\n"]
+  end
+
+  test "qiankun-danuoyi skill_improved 非50倍数 播对第 N 层又加深了解" do
+    char = qiankun_char(51, 100, 5000)
+    stats = %Stats{skills: %{"qiankun-danuoyi" => 51, "force" => 100}}
+    {_stats, notices, _character} = QiankunDanuoyi.skill_improved(stats, char)
+    assert notices == ["\e[1;35m你对第一层的乾坤大挪移心法又加深了一层了解。\e[0m\n"]
+  end
+
+  test "qiankun-danuoyi skill_improved 轻度走火(HIG)不施 qiankun-except" do
+    # force=100 => 阈值 div(200,3)=66；lvl=67 在 (66, 76) 区间，轻度走火
+    char = qiankun_char(67, 100, 5000)
+    stats = %Stats{skills: %{"qiankun-danuoyi" => 67, "force" => 100}}
+    {_stats, notices, character} = QiankunDanuoyi.skill_improved(stats, char)
+    assert Enum.any?(notices, &String.contains?(&1, "内息一阵紊乱"))
+    refute Map.has_key?(Map.get(character, :conditions, %{}), "qiankun-except")
+  end
+
+  test "qiankun-danuoyi skill_improved 重度走火(HIB)施加 qiankun-except" do
+    # force=100 => 阈值 66；lvl=80 >= 76，重度走火，施加条件 = lvl = 80
+    char = qiankun_char(80, 100, 5000)
+    stats = %Stats{skills: %{"qiankun-danuoyi" => 80, "force" => 100}}
+    {_stats, notices, character} = QiankunDanuoyi.skill_improved(stats, char)
+    assert Enum.any?(notices, &String.contains?(&1, "四肢百赅"))
+    assert Map.get(Map.get(character, :conditions, %{}), "qiankun-except", 0) == 80
+  end
+
+  test "qiankun-danuoyi skill_improved 内力不足轻度(HIR)不施 qiankun-except" do
+    # lvl=79, force=200 => 阈值 div(400,3)=133，lvl<=133 不走火；lvl<350；
+    # 79*15+4000=5185 > 5000 且 5185 < 5200 => 轻度内力不足
+    char = qiankun_char(79, 200, 5000)
+    stats = %Stats{skills: %{"qiankun-danuoyi" => 79, "force" => 200}}
+    {_stats, notices, character} = QiankunDanuoyi.skill_improved(stats, char)
+    assert Enum.any?(notices, &String.contains?(&1, "内力不济"))
+    refute Map.has_key?(Map.get(character, :conditions, %{}), "qiankun-except")
+  end
+
+  test "qiankun-danuoyi skill_improved qiankun-except 条件累加" do
+    char = Map.put(qiankun_char(80, 100, 5000), :conditions, %{"qiankun-except" => 50})
+    stats = %Stats{skills: %{"qiankun-danuoyi" => 80, "force" => 100}}
+    {_stats, _notices, character} = QiankunDanuoyi.skill_improved(stats, char)
+    assert Map.get(Map.get(character, :conditions, %{}), "qiankun-except", 0) == 80 + 50
+  end
+
+  # ---- wudoumi-shengong fixture --------------------------------------------
+  defp wudoumi_char(marks \\ %{}, wm_lvl \\ 1, mn \\ 5000) do
+    %Character{
+      id: "wd-t", name: "五测", pid: self(), room_id: "t:r",
+      meta: %PlayerMeta{
+        stats: %Stats{skills: %{"wudoumi-shengong" => wm_lvl}},
+        vitals: %Vitals{max_neili: mn},
+        marks: marks
+      }
+    }
+  end
+
+  test "wudoumi-shengong skill_improved 累加 exception/wudoumi-count" do
+    char = wudoumi_char(%{"exception/wudoumi-count" => 100}, 10, 5000)
+    stats = %Stats{skills: %{"wudoumi-shengong" => 10}}
+    {_stats, _notices, character} = WudoumiShengong.skill_improved(stats, char)
+    assert Map.get(character.meta.marks, "exception/wudoumi-count", 0) == 111
+  end
+
+  test "wudoumi-shengong skill_improved max_neili>=3000 且 count>1000 施加 wudoumi-fanshi 并删 count" do
+    char = wudoumi_char(%{"exception/wudoumi-count" => 1000}, 10, 3000)
+    stats = %Stats{skills: %{"wudoumi-shengong" => 10}}
+    {_stats, _notices, character} = WudoumiShengong.skill_improved(stats, char)
+    # count = 1000 + 10 + 1 = 1011 > 1000，max_neili=3000 >= 3000
+    assert Map.get(character.meta.marks, "exception/wudoumi-count", 0) == 0  # 已删除
+    assert Map.get(Map.get(character, :conditions, %{}), "wudoumi-fanshi", 0) == div(1011, 10)
+  end
+
+  test "wudoumi-shengong skill_improved max_neili<3000 不施加条件且保留 count" do
+    char = wudoumi_char(%{"exception/wudoumi-count" => 1000}, 10, 2999)
+    stats = %Stats{skills: %{"wudoumi-shengong" => 10}}
+    {_stats, _notices, character} = WudoumiShengong.skill_improved(stats, char)
+    assert Map.get(character.meta.marks, "exception/wudoumi-count", 0) == 1011
+    refute Map.has_key?(Map.get(character, :conditions, %{}), "wudoumi-fanshi")
+  end
+
+  # ---- xixing-dafa fixture -------------------------------------------------
+  defp xixing_char(marks \\ %{}, xx_lvl \\ 1, mn \\ 5000) do
+    %Character{
+      id: "xx-t", name: "吸测", pid: self(), room_id: "t:r",
+      meta: %PlayerMeta{
+        stats: %Stats{skills: %{"xixing-dafa" => xx_lvl}},
+        vitals: %Vitals{max_neili: mn},
+        marks: marks
+      }
+    }
+  end
+
+  test "xixing-dafa skill_improved 累加 exception/xixing-count" do
+    char = xixing_char(%{"exception/xixing-count" => 100}, 10, 5000)
+    stats = %Stats{skills: %{"xixing-dafa" => 10}}
+    {_stats, _notices, character} = XixingDafa.skill_improved(stats, char)
+    assert Map.get(character.meta.marks, "exception/xixing-count", 0) == 111
+  end
+
+  test "xixing-dafa skill_improved 未获 ren 且 max_neili>=3000 且 count>1000 施加 xixing-fanshi 并删 count" do
+    char = xixing_char(%{"exception/xixing-count" => 1000}, 10, 3000)
+    stats = %Stats{skills: %{"xixing-dafa" => 10}}
+    {_stats, _notices, character} = XixingDafa.skill_improved(stats, char)
+    assert Map.get(character.meta.marks, "exception/xixing-count", 0) == 0  # 已删除
+    assert Map.get(Map.get(character, :conditions, %{}), "xixing-fanshi", 0) == div(1011, 10)
+  end
+
+  test "xixing-dafa skill_improved 已获 can_learn/ren 不施加条件" do
+    char = xixing_char(%{"can_learn/xixing-dafa/ren" => 1, "exception/xixing-count" => 1000}, 10, 3000)
+    stats = %Stats{skills: %{"xixing-dafa" => 10}}
+    {_stats, _notices, character} = XixingDafa.skill_improved(stats, char)
+    assert Map.get(character.meta.marks, "exception/xixing-count", 0) == 1011
+    refute Map.has_key?(Map.get(character, :conditions, %{}), "xixing-fanshi")
+  end
+
+  test "xixing-dafa skill_improved max_neili<3000 不施加条件且保留 count" do
+    char = xixing_char(%{"exception/xixing-count" => 1000}, 10, 2999)
+    stats = %Stats{skills: %{"xixing-dafa" => 10}}
+    {_stats, _notices, character} = XixingDafa.skill_improved(stats, char)
+    assert Map.get(character.meta.marks, "exception/xixing-count", 0) == 1011
+    refute Map.has_key?(Map.get(character, :conditions, %{}), "xixing-fanshi")
+  end
 end

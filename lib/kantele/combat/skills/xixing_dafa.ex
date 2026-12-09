@@ -19,6 +19,7 @@ defmodule Kantele.Combat.Skills.XixingDafa do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Combat.Skill
 
   @impl true
   def id(), do: "xixing-dafa"
@@ -120,6 +121,42 @@ defmodule Kantele.Combat.Skills.XixingDafa do
     %{
       "suck" => Kantele.Combat.Skills.XixingDafa.Suck
     }
+  end
+
+  # LPC `skill_improved`（xixing-dafa.c:111）：`exception/xixing-count` += 等级+1，
+  # 然后调用 check_count：若未获 can_learn/xixing-dafa/ren 且 max_neili>=3000 且
+  # count>1000，施加 xixing-fanshi 条件（时长 += count/10）并删除
+  # exception/xixing-count。
+  @impl true
+  def skill_improved(stats, %{meta: meta} = character) do
+    lvl = Stats.skill(stats, id())
+    marks = Map.get(meta, :marks, %{})
+    count = Map.get(marks, "exception/xixing-count", 0) + lvl + 1
+    new_marks = Map.put(marks, "exception/xixing-count", count)
+    character = %{character | meta: %{character.meta | marks: new_marks}}
+
+    should_delete =
+      not Skill.mark?(character, "can_learn/xixing-dafa/ren") and
+      Map.get(character.meta.vitals, :max_neili, 0) >= 3000 and
+      count > 1000
+
+    conditions =
+      if should_delete do
+        conds = Map.get(character, :conditions, %{})
+        current = Map.get(conds, "xixing-fanshi", 0)
+        Map.put(conds, "xixing-fanshi", current + div(count, 10))
+      else
+        Map.get(character, :conditions, %{})
+      end
+
+    new_marks =
+      if should_delete, do: Map.delete(new_marks, "exception/xixing-count"), else: new_marks
+
+    new_meta = %{character.meta | marks: new_marks}
+    character = %{character | meta: new_meta}
+    character = Map.put(character, :conditions, conditions)
+
+    {stats, [], character}
   end
 end
 

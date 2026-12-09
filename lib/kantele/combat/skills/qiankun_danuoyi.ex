@@ -13,6 +13,7 @@ defmodule Kantele.Combat.Skills.QiankunDanuoyi do
 
   alias Kantele.Character.Conditions
   alias Kantele.Character.Stats
+  alias Kantele.Util.ChineseNumber
 
   @actions []
 
@@ -178,6 +179,107 @@ defmodule Kantele.Combat.Skills.QiankunDanuoyi do
     %{
       "nuoyi" => Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi
     }
+  end
+
+  # LPC `skill_improved`（qiankun-danuoyi.c:181）：
+  #   - 分层文案（HIM）：layer = min(lvl/50, 7)；layer==0 播「潜心...若有所悟」，
+  #     lvl%50==0 播「修炼成了第 N 层」，其余「对第 N 层又加深了一层了解」。
+  #   - 走火分支：lvl > force*2/3 时进入；lvl 在阈值+10 以内播 HIG 轻度走火并 return；
+  #     否则播 HIB 重度走火并继续施 qiankun-except；lvl<350 且 lvl*15+4000 > max_neili
+  #     时按 HIR 轻度/重度内力不足分支，轻度 return，重度施 qiankun-except。
+  #   - 施加条件：apply_condition("qiankun-except", lvl + query_condition("qiankun-except")).
+  #   # 注意：LPC 中的 message("vision", ...) 房间广播需 room/conn 上下文，
+  #   # skill_improved/2 仅持 stats+character，暂不在此层广播（与核对说明保持一致）。
+  @impl true
+  def skill_improved(stats, %{meta: meta} = character) do
+    lvl = Stats.skill(stats, id())
+    layer = min(div(lvl, 50), 7)
+    force_lvl = Stats.skill(stats, "force")
+    force_threshold = div(force_lvl * 2, 3)
+    max_neili = Map.get(character.meta.vitals, :max_neili, 0)
+
+    notices = []
+
+    # ---- 分层文案（HIM）----
+    layer_notices =
+      cond do
+        layer == 0 ->
+          ["\e[1;35m你潜心修炼乾坤大挪移心法，若有所悟。\e[0m\n"]
+
+        rem(lvl, 50) == 0 ->
+          ["\e[1;35m你修炼成了第#{ChineseNumber.to_chinese(layer)}层的乾坤大挪移心法。\e[0m\n"]
+
+        true ->
+          ["\e[1;35m你对第#{ChineseNumber.to_chinese(layer)}层的乾坤大挪移心法又加深了一层了解。\e[0m\n"]
+      end
+
+    notices = notices ++ layer_notices
+
+    # ---- 走火分支：{notices, character, apply_condition?} ----
+    {notices, character, apply_condition?} =
+      cond do
+        # 轻度走火：返回，不施 qiankun-except
+        lvl > force_threshold and lvl < force_threshold + 10 ->
+          {
+            notices ++ [
+              "\e[1;32m你觉得内息一阵紊乱，丹田时冷时热，不由得大吃一惊。\n" <>
+                "心想莫非是走火入魔？丹田越来越是寒冷，极为难受。\n\e[0m\n"
+            ],
+            character,
+            false
+          }
+
+        # 重度走火：继续施 qiankun-except
+        lvl > force_threshold ->
+          {
+            notices ++ [
+              "\e[1;34m你忽然觉得丹田腾起一阵寒意，霎时间四肢百赅一起变得寒冷无比，" <>
+                "忍不住大声呻吟。\n\e[0m\n"
+            ],
+            character,
+            true
+          }
+
+        # 内力不足（轻度）：返回，不施 qiankun-except
+        lvl < 350 and (lvl * 15 + 4000) > max_neili and
+            (lvl * 15 + 4000) < max_neili + 200 ->
+          {
+            notices ++ [
+              "\e[1;31m你试着运转了一下内息，一时觉得内力不济，看来还是不要贸然" <>
+                "修炼大挪移神功。\n\e[0m\n"
+            ],
+            character,
+            false
+          }
+
+        # 内力不足（重度）：继续施 qiankun-except
+        lvl < 350 and (lvl * 15 + 4000) > max_neili ->
+          {
+            notices ++ [
+              "\e[1;31m你试着运转了一下内息，忽然觉得一口气竟然转不过来，顿时心中绞痛，" <>
+                "接连吐了几口鲜血。\n\e[0m\n"
+            ],
+            character,
+            true
+          }
+
+        true ->
+          {notices, character, false}
+      end
+
+    # ---- 施加 qiankun-except 条件（仅当未提前返回）----
+    {notices, character} =
+      if apply_condition? do
+        conditions = Map.get(character, :conditions, %{})
+        current = Map.get(conditions, "qiankun-except", 0)
+        new_conditions = Map.put(conditions, "qiankun-except", lvl + current)
+        character = Map.put(character, :conditions, new_conditions)
+        {notices, character}
+      else
+        {notices, character}
+      end
+
+    {stats, notices, character}
   end
 
   # LPC `me->query("gender")`

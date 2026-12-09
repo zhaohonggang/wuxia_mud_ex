@@ -110,7 +110,7 @@ defmodule Kantele.Character.PracticeCommand do
          :ok <- check_jing(vitals),
          :ok <- check_vitals(vitals, cost),
          :ok <- check_available_potential(stats) do
-      {stats, _gained?} = Kantele.Character.SkillUpgrade.improve(stats, skill_id)
+      {stats, character, _gained?, _notices} = Kantele.Character.SkillUpgrade.improve(stats, skill_id, character)
       # 技能升级回调产生的 tell_object 文案侧载在 stats.skill_notices，取走后拼进演练回显。
       {stats, skill_notices} = Stats.take_notices(stats)
       # b1：潜能消耗记入 learned_points 池（可用潜能 = potential - learned_points）
