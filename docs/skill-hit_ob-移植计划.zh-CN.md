@@ -4,6 +4,8 @@
 > 判据：LPC `kungfu/skill/*.c` 中含 `hit_ob` 的技能共 **79** 个；EX 已实装
 > **73** 个（批 57 +4、批 58 +4、批 59 +3、批 60 +7），剩余 **6** 个因缺少引擎通道而阻塞。
 > 禁止静默简化：每个剩余项都在 §2 写明 LPC 行号、阻塞原因与解锁所需改造。
+> 批 60 收尾用脚本重扫 LPC 79 个 `hit_ob` 与 EX 实装清单，发现 §2 此前漏记的
+> `jiasha-fumogong`，已补 §2.9（Task #1694）。
 
 ## 1. 已完成
 
@@ -185,12 +187,26 @@ LPC `feature/attack.c:1344-1389` 的 `fight()` 决策尚未建模：
   （打断忙乱目标的当前动作）尚未建模；这是**核心 do_attack** 缺口，不是
   `hit_ob` 缺口，登记在此供后续引擎批次处理。
 
+### 2.9 审计新发现：`jiasha-fumogong`（Task #1694）
+
+`kungfu/skill/jiasha-fumogong.c:154` 的 `hit_ob` 此前未进入本清单（批 60
+收尾脚本重扫 LPC 79 个文件与 EX 73 个 `def hit_ob/5` 后补记）：
+
+- 门：`damage<150` / `lvl<180` / `neili<300` / 持主手或副手兵器 /
+  `mapped force != "yijinjing"` / `query_skill_prepared("unarmed") != "jiasha-fumogong"`；
+- 过门：自耗 30 内力、`victim->receive_wound("qi", (damage-100)/4)`、返回浑厚内力文案。
+
+`query_skill_prepared("unarmed")` 与 §2.7 的 `query_skill_prepare()`（组合键）
+**不是同一张表**：前者是 `Stats.prepared_perform/2` 已建模的「某用法预备的绝招」，
+只需把 prepared 表带进 `Fighter` 快照即可实装，不受 §2.7 阻塞。
+
 ## 3. 建议批次顺序
 
 1. ~~**批 58**：§2.3 + §2.4 → kunlun-jian、yuxiao-jian、wudu-shenzhang、shenlong-baiwei。~~ ✅
 2. ~~**批 59**：§2.2 卸兵刃 → leiming-bian、shenfeng-bian、shenmen-jian。~~ ✅
 3. ~~**批 60**：§2.1 多段 `do_attack`（递归保护 + 临时 apply）→ 7 个。~~ ✅
-4. **批 61**：§2.5 + §2.6 剩余 6 个（jinshe-jian 所需通道已随批 60 补齐）。
+4. **批 61**：§2.5 + §2.6 + §2.9 剩余 6 个（jinshe-jian 所需通道已随批 60 补齐；
+   jiasha-fumogong 只需给 Fighter 带 prepared 表）。
 5. **引擎批**：§2.7 `action_flag` / `double_attack` / `guarding`，闭合三个已实装技能的最后一道门。
 
 ## 4. 验证口径
