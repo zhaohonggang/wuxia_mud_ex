@@ -49979,13 +49979,27 @@ chats = [
     }
   }
 
+  inquiry_state = {
+    book_count = 1
+  }
+
   inquiries = [
     { key = "入教" value = "一般人是入不了我神龙教的(join shenlongjiao)." },
     { key = "口号" value = "万年不老！永享仙福！寿与天齐！文武仁圣！" },
     { key = "教主" value = "教主脾气不好,要讨他欢心才好。" },
     { key = "洪安通" value = "教主脾气不好,要讨他欢心才好。" },
     { key = "神龙教" value = "一般人是入不了我神龙教的(join shenlongjiao)." },
-    { key = "秘籍" value = " inquire about me (unimplemented)" }
+    { key = "秘籍" value = {
+      kind = "shenlong_secret_book"
+      family = "神龙教"
+      items = ["clone_lib:shoufa", "clone_lib:bufa"]
+      count = "book_count"
+      success = "好吧，这本「{item_name}」你拿回去好好钻研。"
+      exhausted = "你来晚了，本教的秘籍不在此处。"
+      family_deny = "与本教素无来往，不知此话从何谈起？"
+      vision_name = "陆高轩"
+      vision = "{npc}从怀中摸出一本秘籍，交给{name}。"
+    } }
   ]
 
   skills = [
@@ -53998,8 +54012,24 @@ chats = [
     str = 22
   }
 
+  inquiry_state = {
+    book_count = 1
+  }
+
   inquiries = [
-    { key = "道德经" value = " inquire about me (unimplemented)" }
+    { key = "道德经" value = {
+      kind = "give_item"
+      family = "武当派"
+      item = "clone_lib:daodejing_i"
+      match = "daodejing i"
+      count = "book_count"
+      unique = true
+      success = "好吧，这本「道德经」你拿回去好好钻研。"
+      no_item = "你来晚了，本派的道德真经不在此处。"
+      family_deny = "与本派素无来往，不知此话从何谈起？"
+      vision_name = "谷虚道长"
+      vision_msg = "$N拿出道德经「上卷」(jing)给$n。"
+    } }
   ]
 
   skills = [

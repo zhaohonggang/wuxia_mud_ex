@@ -55,6 +55,8 @@ defmodule Kantele.World.InquiryHandlers do
     "wudang_jiuyang" => Kantele.World.InquiryHandlers.WudangJiuyang,
     "luohan_zhen" => Kantele.World.InquiryHandlers.LuohanZhen,
     "npc_item_grant" => Kantele.World.InquiryHandlers.NpcItemGrant,
+    # #1688 陆高轩「秘籍」：book_count 库存门 + 门派门 + 随机发放手法/步法
+    "shenlong_secret_book" => Kantele.World.InquiryHandlers.BookGrant,
     "herb_seller" => Kantele.World.InquiryHandlers.HerbSeller,
     "learn_mark" => Kantele.World.InquiryHandlers.LearnMark,
     "npc_reply" => Kantele.World.InquiryHandlers.NpcReply,
