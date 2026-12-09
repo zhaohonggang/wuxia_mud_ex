@@ -85,7 +85,7 @@ defmodule Kantele.Item.Qianzhumiji do
 
       case attempt_unlock(player, tech) do
         :success ->
-          grant_perform(player, tech)
+          player = grant_perform(player, tech)
           {:ok, %{type: :unlock, technique: tech.name, message: "Technique unlocked!"}}
 
         :fail ->
@@ -189,7 +189,9 @@ defmodule Kantele.Item.Qianzhumiji do
   end
 
   defp grant_perform(player, tech) do
-    Kantele.Character.Stats.learn_perform(player.meta.stats, "qianzhu-wandushou/#{tech.name}")
-    Kantele.Character.Stats.improve_skill(player.meta.stats, "qianzhu-wandushou")
+    {stats, _} = Kantele.Character.Stats.learn_perform(player.meta.stats, "qianzhu-wandushou/#{tech.name}")
+    player = %{player | meta: %{player.meta | stats: stats}}
+    {stats, _} = Kantele.Character.Stats.improve_skill(player.meta.stats, "qianzhu-wandushou")
+    %{player | meta: %{player.meta | stats: stats}}
   end
 end

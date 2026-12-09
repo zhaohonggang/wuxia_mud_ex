@@ -148,7 +148,8 @@ defmodule Kantele.Item.Yinzhen do
     Kantele.Character.Vitals.heal(target.meta.vitals, :qi, heal_amount)
     Kantele.Character.Vitals.curing(target.meta.vitals, :qi, div(heal_amount, 2))
 
-    Kantele.Character.Stats.improve_skill(player.meta.stats, "zhenjiu-shu")
+    {stats, _} = Kantele.Character.Stats.improve_skill(player.meta.stats, "zhenjiu-shu")
+    player = %{player | meta: %{player.meta | stats: stats}}
 
     {:ok,
      %{

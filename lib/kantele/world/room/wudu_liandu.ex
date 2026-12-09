@@ -236,8 +236,10 @@ defmodule Kantele.World.Room.WuduLiandu do
         player = Kantele.Character.Stats.add_score(player.meta.stats, score_gain)
         player = Kantele.Character.Stats.add_potential(player.meta.stats, 50 + :rand.uniform(50))
 
-        Stats.improve_skill(player.meta.stats, "poison")
-        Stats.improve_skill(player.meta.stats, "wudu-qishu")
+        {stats, _} = Stats.improve_skill(player.meta.stats, "poison")
+        player = %{player | meta: %{player.meta | stats: stats}}
+        {stats, _} = Stats.improve_skill(player.meta.stats, "wudu-qishu")
+        player = %{player | meta: %{player.meta | stats: stats}}
 
         # Wusheng San 额外奖励
         if Kantele.Character.PlayerMeta.get_temp(player.meta, "liandu/recipe") == "wusheng san" do
