@@ -67,7 +67,14 @@ EX 的 `hit_ob` 在 `Engine.damage_calc` 内同步执行，重入 `do_attack` �
 ### 2.2 需要「卸下对手兵刃」（3 个）
 
 LPC `weap->move(environment(me))` + `victim->reset_action()`：EX 需要在战斗结算里
-把防守方装备卸回房间（`Combat.unequip` + 掉落/入房间），并刷新其 `attack_skill`。
+把防守方装备卸回房间（`Combat.unequip` + `掉落/入房间`），并刷新其 `attack_skill`。
+
+**前置阻塞（2026-12-09 复核）**：`Combat.equip(:weapon, snapshot)` 里存的
+snapshot 只有 `%{name, skill_type, damage, prop, flag}`（见 `wield_command.ex`
+`weapon_snapshot/1`），**没有 `item_id`，也没有锻造自定义属性**。直接卸下只能
+凭名字重建物品，会丢失物品 id、自定义名/描述/伤害等 —— 违反「零信息丢失」。
+故批 59 必须先做：让武器槽携带**完整物品实例**（或 `item_id` + 全部自定义
+meta），再实现 `Combat.disarm/1` 与 `extra[:victim_disarm]`。
 
 | 技能 | LPC 行为 |
 |---|---|
