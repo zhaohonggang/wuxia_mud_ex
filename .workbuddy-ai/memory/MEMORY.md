@@ -11,7 +11,7 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 ## 当前状态（B3 1–56 + F4 收尾已提交；批 57 hit_ob 4 项）
 - 最近提交：批54 `66b7f202`、55 `ac7b6888`、批56 `8b7045e4`、F4 `5eb8658b`、#1642 `8cdb8afb`（taiji-quan/tu eff_status_msg）、`f6e0dcbf`（hufei 姓名门 reject_name_groups + da_mo no_teach shaolin-jiuyang）、`d7916007`（文档 §7.3 行37 + §2.x 胡斐 note GAP 标记闭合）、`432111c6`（文档 §2.43 百胜刀法 inquiry 已落地标记）、`116a7521`（文档 王重九 apprentice 已补齐 + §9.7 少林表格 GAP 标记闭合）、`df350275`（feat: 实现 shaolin_jiuyang/pixie-jian 替代学习路径，33 tests 0 failures）、`docs/新手拜师门派指南.zh-CN.md`（第2022/2095行 ❌→✅ 标记 shaolin_jiuyang/pixie-jian 替代路径已实现）。审计基线全0（dead_perform_grants 2 预期）。
 - F4 perform 728/728 全覆盖；protected 728 条；复核 PASS 727/FAIL 1（beiming_shengong/suck `.c` 乱码例外）。Plan A283/B283/C88/E60 完成。详见 `docs/F4-protected-review.zh-CN.md`。
-- 已全量实装：practice_check 514（余218跳过）、极意25、query_effect_dodge 8/8、query_neili_improve 72/72、query_effect_parry 12/12、query_dodge_msg 67/67、query_parry_msg 10/10、difficult_level 26/26、research 公式7项；hit_ob 63/79（批57：huoyan-dao/huashan-jian/sun-finger/sanwu-shou；批58：kunlun-jian/yuxiao-jian/wudu-shenzhang/shenlong-baiwei + gender/is_npc/victim_jing_wound）。
+- 已全量实装：practice_check 514（余218跳过）、极意25、query_effect_dodge 8/8、query_neili_improve 72/72、query_effect_parry 12/12、query_dodge_msg 67/67、query_parry_msg 10/10、difficult_level 26/26、research 公式7项；hit_ob 66/79（批57 4 项、批58 4 项 + gender/is_npc/victim_jing_wound、批59 3 项卸兵刃 + 武器实例快照/Round.disarm）。
 - 回归登记 #177–#185。`tmp/perf_out/` 574 骨架已全部与 `lib/` 重复且为 gitignored scratch，用户已删除，不保留。
 - 五项挂起均已按 LPC 完成并推送 `origin/kalevala`：#1641（heal 目标显式指定，`42c668e4`）、#1642（taiji-quan/tu eff_status_msg 10 阶 qi 表，`8cdb8afb`）、#1647（多段 do_attack：baihua_cuoquan/yi、honglian_dao/huo、biyan_dao/luo、ningxue_shenzhao/ji、luoyan_jian/luo、damo_jian/sanjue，`ab683da0` 等）、#1688（曲目 do_effect 13/13 全部实现，bihai-chaosheng/xiaoao-jianghu/chinese-anthem/jian-jia/wushe-qu/xiyu-tiezheng/guangling-san/qingxin-pushan/qiuyue-lai/qixian-wuxingjian/taohua-yuan/tieqin-yin/xiaoxiang-yeyu）、#1689（research.c 前置门/knowledge/query_scale/query_action 4 组全部闭合，`d1e8c333`）。（UG-12/#168 全量回归已于 2026-12-08 完成，0 新增失败，详见 docs/archived/待全量回归清单.zh-CN.md.archived）
 
@@ -49,10 +49,11 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 - 阴面门派 apprentice 要 no_min_shen=true。
 - 乐器/技艺 LPC `query("jing")` 绝对阈值门必须建模；`query_temp("handing")`+`valid_as_*` 物件门可省略（留注释）。`practice_cost()==nil` → learn_command 禁练。
 - 「极意」末式独立于 `@actions`（表长=LPC entries−1）；剥离色码；未给字段不补；`@impl true` 加 query_action/3。
-- `hit_ob/5` 返回 `{追加创伤,文案,affects,extra}`；extra 含 plain_damage/victim_neili/attacker_neili/victim_jing_wound；`"busy"` 只给防守方；LPC `return 整数`→plain_damage。剩余 16 个（LPC 79/EX 63）分类与阻塞见 `docs/skill-hit_ob-移植计划.zh-CN.md`：多段 do_attack 7、卸兵刃 3、temp/buff 3、condition/自伤 3。
+- `hit_ob/5` 返回 `{追加创伤,文案,affects,extra}`；extra 含 plain_damage/victim_neili/attacker_neili/victim_jing_wound/victim_disarm；`"busy"` 只给防守方；LPC `return 整数`→plain_damage。剩余 13 个（LPC 79/EX 66）见 `docs/skill-hit_ob-移植计划.zh-CN.md`：多段 do_attack 7、temp/buff 3、condition/自伤 3。
 - dodge/parry 引擎实调（combatd.c:561/636）；parry 上下文带 weapon_name/weapon_skill_type/family_name；持械/非剑/非明教门返回 0。
 - Skill 新回调必须同时进 `@optional_callbacks` 和 `defoverridable`，否则 use 宏默认值使实现不可达。LPC 真实换行写 Elixir 字符串须转 `\n`。
 - `query_neili_improve`：`me->query("sex")` 是房事记录映射（`meta.env.sex`），非空即真；逐步整除 `div(div(lvl*lvl*a*b,100),200)`；3 处 id 笔误照抄。
 - LPC && 拒绝 = OR 准入 → UCL any_min_skills；换行 {nl}；key 不许数字（`_secondary`）；CallOut.schedule 回调须 public。
+- 直接构造 `%Fighter{}` 未赋值的字段是 `nil`，Elixir 中 `nil > 0` 为真 → 数值读取一律 `(Map.get(x, :k) || 0)`；同理 `nil < 1` 为假。
 - LPC random(n)=0..n-1；ex `:rand.uniform(n)`=1..n；`build_conn/1` 消耗 16 次随机生成 request_id，固定种子须在建 conn 之后；put_character 后读 meta.carrying 用 `conn.private.update_character || conn.character`，但 `Simple.run/4` 读 `conn.character`，调 exert 前须同步并清 `update_character`。
 - NPC 数据双源：clone_lib.ucl 模板 + <zone>.ucl；补数据只补 zone 文件；查落位用 `{ id = characters.<id>.id }`。

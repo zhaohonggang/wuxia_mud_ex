@@ -222,7 +222,9 @@ defmodule Kantele.Combat.Round do
     victim_neili: 0,
     attacker_neili: 0,
     # LPC `victim->receive_wound("jing", n)`：削减防守方 max_jing（非当前 jing）
-    victim_jing_wound: 0
+    victim_jing_wound: 0,
+    # LPC `weap->move(environment(me))`：卸下防守方主手武器（含掉落回房间）
+    disarm: false
   ]
 end
 
@@ -650,6 +652,8 @@ defmodule Kantele.Combat.Engine do
         victim_neili: extra_int(hit_extra, :victim_neili) + extra_int(force_extra, :victim_neili),
         victim_jing_wound:
           extra_int(hit_extra, :victim_jing_wound) + extra_int(force_extra, :victim_jing_wound),
+        disarm:
+          extra_flag(hit_extra, :victim_disarm) or extra_flag(force_extra, :victim_disarm),
         attacker_neili:
           extra_int(hit_extra, :attacker_neili) + extra_int(force_extra, :attacker_neili),
         segments: segments
@@ -663,6 +667,10 @@ defmodule Kantele.Combat.Engine do
       _ -> 0
     end
   end
+
+  # `hit_ob` 第 4 元素 `extra` 里的布尔开关（如 `:victim_disarm`）
+  defp extra_flag(extra, key) when is_map(extra), do: Map.get(extra, key) in [true, 1]
+  defp extra_flag(_extra, _key), do: false
 
   # 命中后调用攻击方映射特技的 valid_damage 钩子；无特技或未实现该回调则原样返回
   defp apply_valid_damage(attacker, victim, damage, action, rng) do

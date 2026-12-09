@@ -2,7 +2,7 @@
 
 > 状态入口：本文件 + `.workbuddy-ai/memory/MEMORY.md`。
 > 判据：LPC `kungfu/skill/*.c` 中含 `hit_ob` 的技能共 **79** 个；EX 已实装
-> **63** 个（含批 57 的 4 个与批 58 的 4 个），剩余 **16** 个因缺少引擎通道或快照字段而阻塞。
+> **66** 个（批 57 +4、批 58 +4、批 59 +3），剩余 **13** 个因缺少引擎通道而阻塞。
 > 禁止静默简化：每个剩余项都在 §2 写明 LPC 行号、阻塞原因与解锁所需改造。
 
 ## 1. 已完成
@@ -14,6 +14,7 @@
 | 中毒系 | 14 个 `hit_ob` + condition daemon | 见 `skills_poison_hit_ob_test.exs` |
 | **57** | **huoyan-dao / huashan-jian / sun-finger / sanwu-shou** | 见 `skills_hit_ob_batch57_test.exs` |
 | **58** | **kunlun-jian / yuxiao-jian / wudu-shenzhang / shenlong-baiwei** | 见 `skills_hit_ob_batch58_test.exs`；同时补 `Fighter.gender` / `Fighter.is_npc` / `Round.victim_jing_wound` |
+| **59** | **leiming-bian / shenfeng-bian / shenmen-jian** | 见 `skills_hit_ob_batch59_test.exs`；同时补武器槽完整实例快照 + `Round.disarm` / `Combat.disarm/1` / `CombatEvent.apply_disarm/1` |
 
 批 57 明细：
 
@@ -45,7 +46,23 @@
 - `shenlong-baiwei`：**仅 NPC**（`userp(me)` 取反）+ damage>=150 →
   `(damage-80)/2` 气血创伤，文案二分。
 
-## 2. 剩余 16 个与阻塞原因
+批 59 明细：
+
+- 前置改造：`wield_command.ex` 的武器槽快照新增 `item_id` 与完整 `instance`
+  （原先只有 name/skill_type/damage/prop/flag，卸兵刃会丢物品 id 与锻造属性）。
+- 引擎：`Round.disarm` + `extra[:victim_disarm]` + `Combat.disarm/1`
+  （清槽 + 扣 `Equip.unequip_state`）+ `CombatEvent.apply_disarm/1`
+  （背包移除 + `Room.add_item` 投放；旧存档无 `instance` 时只清槽不删背包）。
+- `leiming-bian`：技能>60 / neili>100 / 对手持械 / `random(10)>5`；str 对抗
+  决定卸兵刃或对手自损 50，攻击方固定自耗 50；无条件 `return 1`。
+- `shenfeng-bian`：进入即抽 `body_name`（12 项）；外层 `random(本技能)>60`；
+  持械分支 `random(5)>2` + parry 对抗 → 卸兵刃 / 对手 -50 内力，均封招 1 轮；
+  空手分支 parry 对抗 + `random(4)==0` → 封招 `random(whip/60+1)+1` 并追加
+  无创伤伤害（枯荣禅功/2 + damage/2）。
+- `shenmen-jian`：八道门（含 `max_neili/2` 与 `random(2)==1`）→ 封招 2 轮、
+  `(damage-100)/4` 创伤、卸兵刃。
+
+## 2. 剩余 13 个与阻塞原因
 
 ### 2.1 需要「hit_ob 内再次 do_attack」（7 个）
 
@@ -64,17 +81,12 @@ EX 的 `hit_ob` 在 `Engine.damage_calc` 内同步执行，重入 `do_attack` �
 | `xuedao-dafa` | 按 `(max_qi-qi)/max_qi` 比例算临时攻/伤，`do_attack(..., weapon, 10/30)` |
 | `yuenv-jian` | `attack_time = lvl/40`（上限 7），峨嵋派 `count = lvl/10` 临时攻/伤，循环内可 `victim->start_busy(1)` |
 
-### 2.2 需要「卸下对手兵刃」（3 个）
+### 2.2 需要「卸下对手兵刃」（3 个）—— ✅ 批 59 已闭合
 
-LPC `weap->move(environment(me))` + `victim->reset_action()`：EX 需要在战斗结算里
-把防守方装备卸回房间（`Combat.unequip` + `掉落/入房间`），并刷新其 `attack_skill`。
-
-**前置阻塞（2026-12-09 复核）**：`Combat.equip(:weapon, snapshot)` 里存的
-snapshot 只有 `%{name, skill_type, damage, prop, flag}`（见 `wield_command.ex`
-`weapon_snapshot/1`），**没有 `item_id`，也没有锻造自定义属性**。直接卸下只能
-凭名字重建物品，会丢失物品 id、自定义名/描述/伤害等 —— 违反「零信息丢失」。
-故批 59 必须先做：让武器槽携带**完整物品实例**（或 `item_id` + 全部自定义
-meta），再实现 `Combat.disarm/1` 与 `extra[:victim_disarm]`。
+批 59 先补齐了前置能力：`wield` 的武器槽快照新增 `item_id` 与完整 `instance`
+（锻造自定义名/描述/属性随之保留），并新增 `Combat.disarm/1`（清槽 + 扣武器
+`apply/*` 加成）、`Round.disarm` / `extra[:victim_disarm]`、
+`CombatEvent.apply_disarm/1`（背包移除 + `Room.add_item` 投放）。
 
 | 技能 | LPC 行为 |
 |---|---|
@@ -121,10 +133,8 @@ meta），再实现 `Combat.disarm/1` 与 `extra[:victim_disarm]`。
 
 ## 3. 建议批次顺序
 
-1. ~~**批 58**：§2.3 + §2.4（`victim_jing` + `:gender` + `:is_npc`）→ kunlun-jian、
-   yuxiao-jian、wudu-shenzhang、shenlong-baiwei。~~ ✅ 已完成
-2. **批 59**：§2.2 卸兵刃（`Combat.unequip` + 房间回投 + `reset_action`）→
-   leiming-bian、shenfeng-bian、shenmen-jian。
+1. ~~**批 58**：§2.3 + §2.4 → kunlun-jian、yuxiao-jian、wudu-shenzhang、shenlong-baiwei。~~ ✅
+2. ~~**批 59**：§2.2 卸兵刃 → leiming-bian、shenfeng-bian、shenmen-jian。~~ ✅
 3. **批 60**：§2.1 多段 `do_attack`（递归保护 + 临时 apply）→ 7 个。
 4. **批 61**：§2.5 + §2.6 剩余 6 个。
 

@@ -354,12 +354,14 @@ defmodule Kantele.Character.CombatEvent do
     # 叠加进本次 damage 一并结算（仍走 apply_hit 的死亡/点到即止判定）。
     damage = round.damage + round.plain_damage + venom.plain_damage
 
-    case {round.outcome, damage > 0 or round.wounded > 0 or round.victim_jing_wound > 0} do
+    case {round.outcome,
+          damage > 0 or round.wounded > 0 or round.victim_jing_wound > 0 or round.disarm} do
       {:hit, true} ->
         apply_hit(conn, character, attacker, %{
           damage: damage,
           wounded: round.wounded,
-          jing_wound: round.victim_jing_wound
+          jing_wound: round.victim_jing_wound,
+          disarm: round.disarm
         })
 
       _ ->
@@ -382,6 +384,30 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   defp apply_victim_jing(character, _amount), do: character
+
+  # LPC 卸兵刃（`weap->move(environment(me))`）：清空防守方武器槽、扣掉该武器
+  # 的 `apply/*` 临时加成，并把物品实例从背包移除后放入房间。
+  # 物品实例由 `wield` 写进武器快照（含 `item_id` 与锻造自定义属性），
+  # 因此掉落不会丢信息；旧存档快照没有 `instance` 时只卸槽、不动背包
+  # （宁可不掉落，也不能把玩家物品凭空删掉）。
+  defp apply_disarm(character) do
+    {combat, snapshot} = Combat.disarm(character.meta.combat)
+    character = %{character | meta: %{character.meta | combat: combat}}
+
+    case snapshot && Map.get(snapshot, :instance) do
+      %{} = instance ->
+        character = %{
+          character
+          | inventory: Enum.reject(List.wrap(character.inventory), &(&1 == instance))
+        }
+
+        Room.add_item(character.room_id, instance)
+        character
+
+      _ ->
+        character
+    end
+  end
 
   # 攻击方内力自耗（hit_ob `extra[:attacker_neili]`，LPC `me->add("neili", -n)`）：
   # 结算发生在防守方进程，拿不到攻击方状态，故回传一条事件让攻击方自己扣。
@@ -608,6 +634,7 @@ defmodule Kantele.Character.CombatEvent do
       |> Vitals.wound(:jing, jing_wound)
 
     character = put_vitals(character, vitals)
+    character = if Map.get(data, :disarm, false), do: apply_disarm(character), else: character
 
     ratio = div(vitals.qi * 100, max(vitals.max_qi, 1))
     status_text = Messages.eff_status_msg(ratio)

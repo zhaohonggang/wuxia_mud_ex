@@ -168,6 +168,7 @@ defmodule Kantele.Combat.Skill do
     | `:victim_neili` | 削减防守方内力（本进程即防守方，直接落地） | `victim->add("neili", -n)` / `set("neili", 0)` |
     | `:attacker_neili` | 攻击方内力自耗（跨进程，经 `combat/attacker-cost` 回传） | `me->add("neili", -n)` |
     | `:victim_jing_wound` | 防守方**精神上限**创伤（削 max_jing，非当前 jing） | `victim->receive_wound("jing", n)` |
+    | `:victim_disarm` | 卸下防守方主手武器并掉落回房间（保留 item_id 与自定义属性） | `weap->move(environment(me))` + `reset_action()` |
 
   绝大多数技能不实现（回落 `{0, nil}`）。
   """

@@ -22,6 +22,7 @@ defmodule Kantele.Character.Combat do
 
   alias Kantele.Character.Combat.Buff
   alias Kantele.Character.Vitals
+  alias Kantele.Item.Equip
 
   defstruct enemies: [],
             busy: 0,
@@ -205,6 +206,32 @@ defmodule Kantele.Character.Combat do
 
   @doc "武器快照（无则 nil）"
   def weapon(%__MODULE__{} = combat), do: Map.get(combat.equipped, :weapon)
+
+  @doc """
+  卸下主手武器（LPC 卸兵刃 `weap->move(environment(me))` 的装备侧）
+
+  返回 `{combat, snapshot}`：`snapshot` 是被卸下的武器快照（含 `item_id` 与
+  完整 `instance`，由 `wield` 写入），无武器时为 `{combat, nil}`。
+  同时扣减该武器带来的 `apply/*` 临时加成，与 `unwield` 命令的
+  `subtract_weapon_prop` 等价；掉落回房间由调用方（战斗结算）负责。
+  """
+  def disarm(%__MODULE__{} = combat) do
+    case weapon(combat) do
+      nil ->
+        {combat, nil}
+
+      snapshot ->
+        combat = unequip(combat, :weapon)
+
+        combat =
+          case Map.get(snapshot, :prop) do
+            nil -> combat
+            prop -> apply_temp(combat, Equip.unequip_state(%{}, prop))
+          end
+
+        {combat, snapshot}
+    end
+  end
 
   def busy?(%__MODULE__{busy: busy}), do: busy > 0
 

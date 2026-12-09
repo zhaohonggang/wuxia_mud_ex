@@ -232,15 +232,15 @@ defmodule Kantele.Combat.Skills.SunFinger do
     xue = Enum.at(@xue_names, Skill.lpc_random(rng, length(@xue_names)))
 
     cond do
-      Map.get(victim, :busy, 0) > 0 ->
+      (Map.get(victim, :busy) || 0) > 0 ->
         {0, nil}
 
       damage < 150 ->
         {0, nil}
 
-      Map.get(attacker, :neili, 0) > 300 and Skill.skill_of(attacker, id()) > 100 ->
+      (Map.get(attacker, :neili) || 0) > 300 and Skill.skill_of(attacker, id()) > 100 ->
         drain = div(damage, 4)
-        victim_neili = Map.get(victim, :neili, 0)
+        victim_neili = (Map.get(victim, :neili) || 0)
 
         victim_neili =
           if victim_neili <= drain + 50, do: victim_neili, else: drain

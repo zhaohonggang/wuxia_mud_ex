@@ -196,7 +196,7 @@ defmodule Kantele.Combat.Skills.WuduShenzhang do
   #   否则 LPC `return 1`（整数返回＝`damage += 1`，无创伤）。
   @impl true
   def hit_ob(attacker, victim, damage, _factor, rng) do
-    if Map.get(attacker, :neili, 0) < 200 or Skill.skill_of(attacker, id()) < 120 do
+    if (Map.get(attacker, :neili) || 0) < 200 or Skill.skill_of(attacker, id()) < 120 do
       {0, nil}
     else
       if Map.get(victim, :gender) != "女性" and Skill.lpc_random(rng, 2) == 1 do

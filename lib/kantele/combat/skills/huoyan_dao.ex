@@ -215,11 +215,11 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
     victim_force = div(Skill.skill_of(victim, "force"), 2)
 
     if damage < 150 or lvl < 150 or
-         lvl + div(damage, 10) <= victim_force + Map.get(victim, :con, 0) do
+         lvl + div(damage, 10) <= victim_force + (Map.get(victim, :con) || 0) do
       {0, nil}
     else
       wound =
-        if Map.get(attacker, :shen, 0) < -lvl * lvl * lvl do
+        if (Map.get(attacker, :shen) || 0) < -lvl * lvl * lvl do
           damage + Skill.lpc_random(rng, lvl)
         else
           damage

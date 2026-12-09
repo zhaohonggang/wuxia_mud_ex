@@ -137,7 +137,7 @@ defmodule Kantele.Combat.Skills.HuashanJian do
     mapped = Map.get(attacker, :mapped) || %{}
 
     if damage < 100 or lvlh < 300 or lvlk < 300 or lvlz < 300 or
-         Skill.lpc_random(rng, 2) == 1 or Map.get(attacker, :neili, 0) < 500 or
+         Skill.lpc_random(rng, 2) == 1 or (Map.get(attacker, :neili) || 0) < 500 or
          Map.get(mapped, "sword") != id() or
          Map.get(mapped, "parry") != "kuangfeng-jian" or
          Map.get(mapped, "force") != "zixia-shengong" do

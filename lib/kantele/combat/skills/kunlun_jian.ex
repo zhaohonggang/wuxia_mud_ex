@@ -144,7 +144,7 @@ defmodule Kantele.Combat.Skills.KunlunJian do
     mapped = Map.get(attacker, :mapped) || %{}
 
     if damage < 120 or lvl < 160 or Skill.lpc_random(rng, 2) == 1 or
-         Map.get(attacker, :neili, 0) < 500 or Map.get(mapped, "sword") != id() do
+         (Map.get(attacker, :neili) || 0) < 500 or Map.get(mapped, "sword") != id() do
       {0, nil}
     else
       if div(lvl, 2) + Skill.lpc_random(rng, lvl) > Skill.skill_of(victim, "parry") do

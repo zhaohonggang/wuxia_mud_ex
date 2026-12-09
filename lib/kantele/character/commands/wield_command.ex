@@ -162,7 +162,7 @@ defmodule Kantele.Character.WieldCommand do
   defp equip_weapon(conn, item_name) do
     character = conn.character
 
-    with_item(conn, character, item_name, fn item, _item_instance ->
+    with_item(conn, character, item_name, fn item, item_instance ->
       flag = Map.get(item.meta, :flag, 1)
       damage = Map.get(item.meta, :damage)
 
@@ -181,7 +181,7 @@ defmodule Kantele.Character.WieldCommand do
               # 装备到主手：需先清空原主手/副手/handing
               combat =
                 clear_weapon_slots(character.meta.combat)
-                |> put_weapon_snapshot(item, :weapon)
+                |> put_weapon_snapshot(item, item_instance, :weapon)
                 |> apply_weapon_prop(item)
 
               conn
@@ -196,7 +196,7 @@ defmodule Kantele.Character.WieldCommand do
               # 装备到副手
               combat =
                 character.meta.combat
-                |> put_weapon_snapshot(item, :secondary_weapon)
+                |> put_weapon_snapshot(item, item_instance, :secondary_weapon)
                 |> apply_weapon_prop(item)
 
               conn
@@ -211,7 +211,7 @@ defmodule Kantele.Character.WieldCommand do
                 character.meta.combat
                 |> Combat.unequip(:weapon)
                 |> subtract_weapon_prop(old_weapon)
-                |> put_weapon_snapshot(item, :weapon)
+                |> put_weapon_snapshot(item, item_instance, :weapon)
                 |> apply_weapon_prop(item)
 
               conn
@@ -317,13 +317,18 @@ defmodule Kantele.Character.WieldCommand do
     |> Combat.unequip(:handing)
   end
 
-  defp put_weapon_snapshot(combat, item, slot) do
+  # 武器槽快照：除战斗公式要用的 name/skill_type/damage/prop/flag 外，还必须带
+  # `item_id` 与**完整物品实例**（`instance`）—— LPC 卸兵刃是 `weap->move(room)`，
+  # 要保留物品 id、锻造自定义名/描述/属性；只凭 name 重建会丢信息。
+  defp put_weapon_snapshot(combat, item, item_instance, slot) do
     snapshot = %{
       name: item.name,
       skill_type: Map.get(item.meta, :skill_type, "sword"),
       damage: Map.get(item.meta, :damage) || 0,
       prop: Map.get(item.meta, :weapon_prop),
-      flag: Map.get(item.meta, :flag, 1)
+      flag: Map.get(item.meta, :flag, 1),
+      item_id: item_instance && item_instance.item_id,
+      instance: item_instance
     }
 
     Combat.equip(combat, slot, snapshot)

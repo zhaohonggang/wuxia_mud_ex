@@ -177,6 +177,70 @@ defmodule Kantele.Combat.Skills.ShenfengBian do
     end
   end
 
+  # LPC shenfeng-bian.c 的 `body_name`（12 项，`random(sizeof(body_name))` 抽取）。
+  @body_names ~w(
+    左手腕 左胳膊 脖子 头部 腰部 左腿 小腿 左脚脚腕
+    右手腕 右胳膊 右腿 右脚脚腕
+  )
+
+  # LPC `hit_ob(me, victim, damage_bonus, factor)`（kungfu/skill/shenfeng-bian.c）：
+  #   进入即抽 `body_name`（即使随后返回 0 也已消耗随机数）。
+  #   外层：`random(本技能) > 60` 且 neili>100；不成立则隐式返回 0。
+  #   对手持械：`random(5)>2` → 封招 1 轮；parry 对抗成功 → **卸兵刃**，
+  #     失败 → 对手 neili-50；两种都自耗 30。
+  #   对手空手：parry 对抗成功且 `random(4)==0` → 封招 random(whip/60+1)+1、
+  #     自耗 80、`receive_damage` 追加 (枯荣禅功/2 + damage/2) 无创伤伤害。
+  #   外层成立时 LPC `return 1` → `plain_damage: 1`。
+  @impl true
+  def hit_ob(attacker, victim, damage, _factor, rng) do
+    body = Enum.at(@body_names, Skill.lpc_random(rng, length(@body_names)))
+    victim_weapon = Map.get(victim, :weapon_name)
+    weapon = Map.get(attacker, :weapon_name) || ""
+    times = div(Skill.skill_of(attacker, "whip"), 60) + 1
+
+    if Skill.lpc_random(rng, Skill.skill_of(attacker, id())) > 60 and
+         (Map.get(attacker, :neili) || 0) > 100 do
+      if is_binary(victim_weapon) do
+        if Skill.lpc_random(rng, 5) > 2 do
+          head =
+            "只见$N急速挥舞#{weapon}，转出无数个大小圈子，以阴柔之劲缠住对方的#{victim_weapon}！\n"
+
+          if Skill.lpc_random(rng, Skill.skill_of(attacker, "parry")) >
+               div(Skill.skill_of(victim, "parry"), 3) do
+            {0,
+             head <>
+               "$N气运手臂用力一拽，#{victim_weapon}却无法从#{weapon}的缠绕中脱开，情急之下只好放弃了手中的兵刃。\n",
+             [{"busy", %{"rounds" => 1}}],
+             %{attacker_neili: 30, victim_disarm: true, plain_damage: 1}}
+          else
+            {0,
+             head <>
+               "$N暗运巧劲，#{victim_weapon}顺着方向快速旋转数下，解开了#{weapon}的缠绕。\n",
+             [{"busy", %{"rounds" => 1}}],
+             %{attacker_neili: 30, victim_neili: 50, plain_damage: 1}}
+          end
+        else
+          {0, nil, [], %{plain_damage: 1}}
+        end
+      else
+        if Skill.lpc_random(rng, Skill.skill_of(attacker, "parry")) >
+             div(Skill.skill_of(victim, "parry"), 3) and Skill.lpc_random(rng, 4) == 0 do
+          busy_rounds = Skill.lpc_random(rng, times) + 1
+          plain = div(Skill.skill_of(attacker, "kurong-changong"), 2) + div(damage, 2)
+
+          {0,
+           "只见$N的鞭式灵动异常,#{weapon}转出无数个大小圈子，以阴柔之劲缠住了对方的#{body}！\n" <>
+             "$N身形一缓,似乎受了点伤。\n", [{"busy", %{"rounds" => busy_rounds}}],
+           %{attacker_neili: 80, plain_damage: plain}}
+        else
+          {0, nil, [], %{plain_damage: 1}}
+        end
+      end
+    else
+      {0, nil}
+    end
+  end
+
   @impl true
   def query_action(level, rng \\ &:rand.uniform/1) do
     Kantele.Combat.Skill.pick_action(@actions, level, rng)

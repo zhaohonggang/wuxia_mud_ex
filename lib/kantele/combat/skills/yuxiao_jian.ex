@@ -217,10 +217,10 @@ defmodule Kantele.Combat.Skills.YuxiaoJian do
     mapped = Map.get(attacker, :mapped) || %{}
 
     if damage < 120 or lvl < 160 or Skill.lpc_random(rng, 2) == 1 or
-         Map.get(attacker, :neili, 0) < 500 or Map.get(mapped, "sword") != id() do
+         (Map.get(attacker, :neili) || 0) < 500 or Map.get(mapped, "sword") != id() do
       {0, nil}
     else
-      if div(damage, 6) > Map.get(victim, :con, 0) do
+      if div(damage, 6) > (Map.get(victim, :con) || 0) do
         weapon = Map.get(attacker, :weapon_name) || ""
         chuixiao = Skill.skill_of(attacker, "chuixiao-jifa")
         jing_wound = div(damage * 2, 3) + Skill.lpc_random(rng, div(chuixiao, 2))

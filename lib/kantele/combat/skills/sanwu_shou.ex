@@ -176,10 +176,10 @@ defmodule Kantele.Combat.Skills.SanwuShou do
   #   文案带手中兵刃名；否则 LPC `return 1`（整数返回＝`damage += 1`，无创伤）。
   @impl true
   def hit_ob(attacker, victim, damage, _factor, rng) do
-    if Map.get(attacker, :neili, 0) < 200 or Skill.skill_of(attacker, id()) < 120 do
+    if (Map.get(attacker, :neili) || 0) < 200 or Skill.skill_of(attacker, id()) < 120 do
       {0, nil}
     else
-      if Map.get(victim, :shen, 0) > 0 and Skill.lpc_random(rng, 2) == 1 do
+      if (Map.get(victim, :shen) || 0) > 0 and Skill.lpc_random(rng, 2) == 1 do
         weapon = Map.get(attacker, :weapon_name) || ""
 
         {damage, "$N手中的#{weapon}抽尽天下的伪君子。\n", [], %{attacker_neili: 30}}
