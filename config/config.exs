@@ -30,6 +30,12 @@ config :ex_venture, Web.Endpoint,
   render_errors: [view: Web.ErrorView, accepts: ~w(html json)],
   pubsub_server: ExVenture.PubSub
 
+# 禁用 tzdata 时区数据库自动更新进程。
+# 它会在 /app/_build/dev/lib/tzdata/priv/latest_remote_poll.txt 写入轮询时间，
+# Docker 环境下该目录可能不存在，导致 File.Error 反复刷屏；对游戏功能无影响，
+# 故直接关闭。
+config :tzdata, :update, false
+
 # Configures Elixir's Logger
 config :logger, :console,
   format: "$time $metadata[$level] $message\n",
