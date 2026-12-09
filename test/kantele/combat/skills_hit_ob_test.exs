@@ -500,18 +500,67 @@ defmodule Kantele.Combat.SkillsHitObTest do
       assert {62, _msg, []} = TaixuanGong.hit_ob(a_blade, v, 200, 0, min_rng())
     end
 
-    test "kuihua-mogong 触发（多段连击，仅还原文案）：rand(2)!=0 + db>=120 + neili>=300 + lvl>=200" do
-      a = atk(%{"kuihua-mogong" => 250}, neili: 500, weapon_name: nil, id: "x")
-      assert {0, msg, []} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
-      assert msg =~ "化分为无数身影"
+    test "kuihua-mogong 触发：七门全过 → finger_name 文案 + 自耗/多段 do_attack" do
+      a =
+        atk(%{"kuihua-mogong" => 250},
+          neili: 500, weapon_name: nil, id: "x", action_flag: 1)
+
+      assert {0, msg, [], extra} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
+      # max_rng 下 finger_name 取最后一式「右手食指」
+      assert msg =~ "化分为无数身影，右手食指宛若流星"
+      assert extra.attacker_neili == 6 * 30
+      assert extra.plain_damage == 1
+      assert extra.extra_attacks == %{count: 6, busy: 6}
     end
 
-    test "kuihua-mogong 负门：rand(2)==0 / db<120 / neili<300 / lvl<200" do
-      a = atk(%{"kuihua-mogong" => 250}, neili: 500, weapon_name: nil, id: "x")
-      assert KuihuaMogong.hit_ob(a, vic(), 200, 0, min_rng()) == {0, nil}
-      assert KuihuaMogong.hit_ob(atk(%{"kuihua-mogong" => 250}, neili: 500, weapon_name: nil, id: "x"), vic(), 100, 0, max_rng()) == {0, nil}
-      assert KuihuaMogong.hit_ob(atk(%{"kuihua-mogong" => 250}, neili: 200, weapon_name: nil, id: "x"), vic(), 200, 0, max_rng()) == {0, nil}
-      assert KuihuaMogong.hit_ob(atk(%{"kuihua-mogong" => 100}, neili: 500, weapon_name: nil, id: "x"), vic(), 200, 0, max_rng()) == {0, nil}
+    test "kuihua-mogong 持械时用「手中<兵器>」，不掷 finger_name 随机" do
+      a =
+        atk(%{"kuihua-mogong" => 250},
+          neili: 500, weapon_name: "长剑", id: "x", action_flag: 1)
+
+      assert {0, msg, [], _extra} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
+      assert msg =~ "化分为无数身影，手中长剑宛若流星"
+    end
+
+    test "kuihua-mogong 负门：busy / rand(2)==0 / dead / db<120 / neili<300 / action_flag==0 / lvl<200" do
+      base = fn attrs ->
+        atk(%{"kuihua-mogong" => 250},
+          Map.merge(
+            %{neili: 500, weapon_name: nil, id: "x", action_flag: 1},
+            Map.new(attrs)
+          ))
+      end
+
+      assert KuihuaMogong.hit_ob(base.(busy: 1), vic(), 200, 0, max_rng()) == {0, nil}
+      assert KuihuaMogong.hit_ob(base.([]), vic(), 200, 0, min_rng()) == {0, nil}
+      assert KuihuaMogong.hit_ob(base.([]), vic(%{}, dead: true), 200, 0, max_rng()) == {0, nil}
+      assert KuihuaMogong.hit_ob(base.([]), vic(), 100, 0, max_rng()) == {0, nil}
+      assert KuihuaMogong.hit_ob(base.(neili: 200), vic(), 200, 0, max_rng()) == {0, nil}
+      assert KuihuaMogong.hit_ob(base.(action_flag: 0), vic(), 200, 0, max_rng()) == {0, nil}
+      assert KuihuaMogong.hit_ob(
+               atk(%{"kuihua-mogong" => 100}, neili: 500, weapon_name: nil, id: "x", action_flag: 1),
+               vic(), 200, 0, max_rng()
+             ) == {0, nil}
+    end
+
+    test "kuihua-mogong hit_msg 临时标记已置 → 无文案但多段仍触发" do
+      a =
+        atk(%{"kuihua-mogong" => 250},
+          neili: 500, weapon_name: nil, id: "x", action_flag: 1,
+          temp: %{"kuihua-mogong/hit_msg" => 1})
+
+      assert {0, nil, [], extra} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
+      assert extra.extra_attacks.count == 6
+    end
+
+    test "kuihua-mogong attack_time 上限 9（skill>=360）" do
+      a =
+        atk(%{"kuihua-mogong" => 500},
+          neili: 500, weapon_name: nil, id: "x", action_flag: 1)
+
+      assert {0, _msg, [], extra} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
+      assert extra.attacker_neili == 9 * 30
+      assert extra.extra_attacks == %{count: 9, busy: 9}
     end
 
     test "shenghuo-shengong 触发：全门通过 + lvl/2+random(lvl)>对手force → 还原文案" do

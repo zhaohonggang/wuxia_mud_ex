@@ -182,11 +182,24 @@ defmodule Kantele.Combat.FlowTest do
 
     f = Kantele.Combat.Fighter.from_character(a)
 
+    # 单轮可能因闪避/招架/身法卸力而不造成伤害；重复到命中为止，
+    # 每轮重新置 busy，验证「命中」这一前提下的 interrupt_me。
     conn =
-      CombatEvent.incoming(build_conn(b), %{
-        topic: "combat/incoming",
-        data: %{attacker: ref(a), fighter: f}
-      })
+      Enum.reduce_while(1..30, build_conn(b), fn _, acc ->
+        current = current_character(acc)
+        rebusy = %{current | meta: %{current.meta | combat: Combat.start_busy(current.meta.combat, 3)}}
+        next =
+          CombatEvent.incoming(
+            build_conn(rebusy),
+            %{topic: "combat/incoming", data: %{attacker: ref(a), fighter: f}}
+          )
+
+        if current_vitals(current_character(next)).qi < current_vitals(b).qi do
+          {:halt, next}
+        else
+          {:cont, next}
+        end
+      end)
 
     assert current_vitals(current_character(conn)).qi < current_vitals(b).qi
     refute Combat.busy?(current_character(conn).meta.combat)

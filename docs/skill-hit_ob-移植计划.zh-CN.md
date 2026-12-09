@@ -207,8 +207,13 @@ liumai / six-finger / rulai-zhang 的追加分支门已开（实战生效）。
 `victim->is_busy()/query_str()/living(victim)`，等价于 LPC 的单进程读取；
 攻击方 temp 由既有跨进程事件回写。定向测试见 `attack_plan_test.exs`（18 项）。
 
-仍未处理：`kuihua-mogong` 的 force 路径 `hit_ob` 仍按「action_flag 已置」
-近似，只还原文案，未改走 `extra_attacks`；不属于 #1692 的 `fight()` 决策本身。
+`kuihua-mogong` 的 force 路径 `hit_ob` 原按「action_flag 已置」近似、只还原文案；
+现已在 #1692 落地后补齐（批 62）：空手 `finger_name[random(6)]` 在七道门判定
+**之前**取（LPC 求值顺序），门全过后回传 `attacker_neili=attack_time*30`、
+`extra_attacks=%{count: attack_time, busy: 1+random(attack_time)}` 与
+`plain_damage=1`（LPC `return 1`）。`attack_time=min(skill/40, 9)`；
+`hit_msg` 去重标记从 attacker.temp 读（LPC 全库无写入点）。定向测试见
+`skills_hit_ob_test.exs` 的 5 项 kuihua 用例。
 
 ### 2.8 有意不复现的 LPC 缺陷
 
@@ -260,7 +265,8 @@ liumai / six-finger / rulai-zhang 的追加分支门已开（实战生效）。
 4. ~~**批 61**：§2.5 + §2.6 + §2.9 → 4 个活跃项；另纠正 §2.10 统计口径。~~ ✅
 5. ~~**引擎批**：§2.7 `action_flag` / `double_attack` / `guarding`（三个已实装技能
    的最后一道门）。~~    ✅ 已落地；§2.8 `interrupt_me`（Task #1693）亦已落地。
-   **hit_ob 覆盖与两项引擎缺口均已完成。**
+6. ~~**批 62**：kuihua-mogong force 路径 `hit_ob` 最后近似收口。~~ ✅
+   **hit_ob 覆盖、两项引擎缺口与 kuihua 多段近似均已完成，无遗留项。**
 
 ## 4. 验证口径
 

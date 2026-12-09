@@ -13,8 +13,14 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
   —— 注意**两张表长度不同时用 `sizeof(actionw)` 索引 `actionf` 是源里的 off-by-one**，
   这里按各自表的长度选（`Kantele.Combat.Skill.pick_action_for/5`），不照抄该缺陷。
 
+  `hit_ob`（LPC `kungfu/skill/kuihua-mogong.c:294`）已按源实装：七道门全部建模，
+  空手时的 `finger_name` 随机在门判定**之前**取（LPC 求值顺序），过门后回传
+  自耗内力 / 自身忙乱 / `extra_attacks` 多段 `do_attack`。`action_flag != 0`
+  由 `AttackPlan` 的双招第二击提供；追加轮次用 `is_attacking` 阻断递归
+  （对应 LPC 循环前 `start_busy` 后 `me->is_busy()` 为真）。
+
   `valid_combo(combo) == "kuihua-mogong"` 引擎暂无 combo 回调，未迁移。
-  `valid_force` 恒 1、`double_attack` 恒 1（引擎默认）。
+  `valid_force` 恒 1、`double_attack` 恒 1（已显式声明）。
 
   未迁移：`perform`/`exert` 的具体效果、`difficult_level`、`practice_skill` 门槛
   （路由骨架已由 `perform_list`/`exert_list` 给出）。
@@ -22,7 +28,18 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
 
   use Kantele.Combat.Skill
 
+  alias Kantele.Combat.Skill
   alias Kantele.Character.Stats
+
+  # LPC `string *finger_name`（kungfu/skill/kuihua-mogong.c:13）
+  @finger_names [
+    "左手中指",
+    "左手无名指",
+    "左手食指",
+    "右手中指",
+    "右手无名指",
+    "右手食指"
+  ]
 
   @actions [
     %{
@@ -157,27 +174,66 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
   @impl true
   def double_attack, do: true
 
-  # LPC hit_ob（combatd.c:707 force 路径）：门控 busy、random(2)==0、对手非活物、
-  # damage_bonus<120、neili<300、action_flag==0、skill<200 → 不触发。
-  # 本引擎无 busy/action_flag/living 通道，按「非 busy、action_flag 已置、对手存活」近似。
-  # LPC 实际效果是多段 COMBAT_D->do_attack 递归连击，单轮无此通道，仅还原文案
-  # 「化分为无数身影」（hit_msg 去重标志未建模，按首次展示）。自耗内力未建模。
+  # LPC hit_ob（kungfu/skill/kuihua-mogong.c:294，combatd.c:707 force 路径）：
+  # ① 先取武器名 / finger_name（**在门判定前掷 random(6)**）；
+  # ② attack_time = min(skill/40, 9)；
+  # ③ 七道门：busy / random(2)==0 / 对手非活物 / db<120 / neili<300 /
+  #    action_flag==0 / skill<200 → 返回 0；
+  # ④ hit_msg 临时标记未置时播「化分为无数身影」；
+  # ⑤ start_busy(1+random(attack_time))、自耗 attack_time*30 内力、置
+  #    action_flag=1 后循环 attack_time 次 do_attack（is_fighting 中断）；
+  # ⑥ 收尾 delete_temp("action_flag")、return 1。
+  #
+  # EX 对应：busy/action_flag 由 Fighter 快照提供（action_flag 由 AttackPlan 的
+  # 双招第二击置 1）；`extra_attacks` 重放多段 do_attack；自耗内力/自身忙乱
+  # 走 extra 的 attacker_neili / extra_attacks.busy；return 1 → plain_damage。
+  # `living(victim)` 无独立通道（死亡在 incoming 已过滤）；hit_msg 去重标记
+  # 从 attacker.temp 读，但 LPC 全库无写入点，故实际恒展示。
   @impl true
   def hit_ob(attacker, victim, db, _factor, rng) do
-    lvl = Map.get(attacker.skills, id(), 0)
+    lvl = Skill.raw_skill_of(attacker, id())
 
-    if Kantele.Combat.Engine.rand(rng, 2) == 0 or db < 120 or
-         attacker.neili < 300 or lvl < 200 do
+    # LPC 求值顺序：name 在门判定之前算，空手时消耗一次 random(6)。
+    {name, attack_time} =
+      if is_nil(attacker.weapon_name) do
+        {Enum.at(@finger_names, Skill.lpc_random(rng, length(@finger_names))),
+         min(div(lvl, 40), 9)}
+      else
+        {"手中" <> attacker.weapon_name, min(div(lvl, 40), 9)}
+      end
+
+    if gated?(attacker, victim, db, lvl, rng) do
       {0, nil}
     else
-      name = if is_nil(attacker.weapon_name), do: "手指", else: "手中" <> attacker.weapon_name
-
       msg =
-        "\n霎时间只见$N身子猛摆，顿时化分为无数身影，#{name}宛若流星般分从不同的方位同时刺向$n！\n"
+        if truthy_temp?(Map.get(Map.get(attacker, :temp) || %{}, "kuihua-mogong/hit_msg")) do
+          nil
+        else
+          "\n霎时间只见$N身子猛摆，顿时化分为无数身影，#{name}宛若流星般分从不同的方位同时刺向$n！\n"
+        end
 
-      {0, msg, []}
+      busy = 1 + Skill.lpc_random(rng, attack_time)
+
+      {0, msg, [],
+       %{
+         attacker_neili: attack_time * 30,
+         plain_damage: 1,
+         extra_attacks: %{count: attack_time, busy: busy}
+       }}
     end
   end
+
+  defp gated?(attacker, victim, db, lvl, rng) do
+    (Map.get(attacker, :busy) || 0) > 0 or Skill.lpc_random(rng, 2) == 0 or
+      victim_dead?(victim) or db < 120 or (Map.get(attacker, :neili) || 0) < 300 or
+      (Map.get(attacker, :action_flag) || 0) == 0 or lvl < 200
+  end
+
+  # LPC `!living(victim)`：EX 的 Fighter 无 living 字段；死亡在 CombatEvent.incoming
+  # 已过滤。调用方若显式给 `:dead` 快照则按 LPC 拒绝。
+  defp victim_dead?(victim), do: Map.get(victim, :dead, false)
+
+  defp truthy_temp?(value), do: value not in [nil, false, 0]
 
   @impl true
   def valid_damage(attacker, victim, damage, _action, rng) do

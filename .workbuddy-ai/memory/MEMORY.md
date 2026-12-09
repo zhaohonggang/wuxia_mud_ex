@@ -49,10 +49,11 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 - 阴面门派 apprentice 要 no_min_shen=true。
 - 乐器/技艺 LPC `query("jing")` 绝对阈值门必须建模；`query_temp("handing")`+`valid_as_*` 物件门可省略（留注释）。`practice_cost()==nil` → learn_command 禁练。
 - 「极意」末式独立于 `@actions`（表长=LPC entries−1）；剥离色码；未给字段不补；`@impl true` 加 query_action/3。
-- `hit_ob/5` 返回 `{追加创伤,文案,affects,extra}`；extra 含 plain_damage/victim_neili/attacker_neili/attacker_busy/attacker_wound/attacker_heal/attacker_craze/attacker_msg/victim_jing_wound/victim_disarm/extra_attacks；`"busy"` affect 只给防守方；LPC `return 整数`→plain_damage。活跃 hit_ob 77/77 已全覆盖（§2.10 口径纠正：79 是含注释死代码的旧数）；§2.7 action_flag/double_attack/guarding（AttackPlan）与 §2.8 interrupt_me 均已落地。
+- `hit_ob/5` 返回 `{追加创伤,文案,affects,extra}`；extra 含 plain_damage/victim_neili/attacker_neili/attacker_busy/attacker_wound/attacker_heal/attacker_craze/attacker_msg/victim_jing_wound/victim_disarm/extra_attacks；`"busy"` affect 只给防守方；LPC `return 整数`→plain_damage。活跃 hit_ob 77/77 已全覆盖（§2.10 口径纠正：79 是含注释死代码的旧数）；§2.7 action_flag/double_attack/guarding（AttackPlan）、§2.8 interrupt_me 与 kuihua-mogong force 路径多段（批 62）均已落地，`docs/skill-hit_ob-移植计划.zh-CN.md` 无遗留项。
 - LPC 里有 `hit_ob` 字样不等于活跃实现：`jiechen-dao`/`qufannao-zhi`/`jinshe-jian` arity-3 版本都在 `/* … */` 内。统计必须**先剥 C 注释再扫**。NPC 快照的 vitals 是精简 map，`Vitals.wound/3` 要求完整 struct，跨进程落地自伤时须分 struct/map 两路。
 - 多段 do_attack：`extra[:extra_attacks]` = `%{count, attack, damage, busy, neili, victim_busy}`（或列表），`CombatEvent` 逐轮重放；`is_attacking` 防递归。`action_flag` 由 `AttackPlan` 只在 `fight()` 第二击置 1、结算后回 0；14 个技能 `double_attack/0` 返回 true，其余默认 false——不要图省事把它当恒真，会放大实战强度。
 - `AttackPlan` 的 `query_skill_prepare()` 只读 `Stats.prepared/1` 的六种空手 usage，D4 预备绝招键（如 `"sword"`）必须过滤；持械时武器 skill_type 优先且组合双持不成立。第二击的 `action_flag` 经 `combat/attacker-cost` 的 `temp_updates` 跨进程回写。
+- LPC `hit_ob` 里先算文案再过门的技能（kuihua-mogong 的 `finger_name[random(6)]`），随机必须在门判定**之前**掷；空手/持械掷数不同，直接影响 RNG 序列。`attack_time=min(lvl/40,9)`，自耗 `attack_time*30` 内力走 `attacker_neili`，多段走 `extra_attacks`；`hit_msg` 这种 temp 去重标记 LPC 全库无写入点，按恒展示处理。
 - `Fighter.skills` 是**有效等级**（usage 键叠 enable 特技）；LPC `query_skill("sword"/"dodge")` 读基本技能原始等级，必须用 `Skill.raw_skill_of/2` + `Fighter.raw_skills`。`resolve_incoming` 顶层返回 conn，重放 helper 返回 `{conn, character}`，别把元组直接往上传。
 - dodge/parry 引擎实调（combatd.c:561/636）；parry 上下文带 weapon_name/weapon_skill_type/family_name；持械/非剑/非明教门返回 0。
 - Skill 新回调必须同时进 `@optional_callbacks` 和 `defoverridable`，否则 use 宏默认值使实现不可达。LPC 真实换行写 Elixir 字符串须转 `\n`。
