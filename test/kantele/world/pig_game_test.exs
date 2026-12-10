@@ -592,6 +592,50 @@ defmodule Kantele.World.PigGameTest do
       assert Enum.any?(events, &match?({:room, "P1是一头猪！\n"}, &1))
       # 有人当猪 → 总分清零
       assert game.tscore == %{"north" => 0, "west" => 0, "south" => 0, "east" => 0}
+
+      # 非猪玩家收到 improve_feed_power 事件（10000 * pig_count = 10000）
+      assert {:improve_feed_power, "p2", 10000} in events
+      assert {:improve_feed_power, "p3", 10000} in events
+      assert {:improve_feed_power, "p4", 10000} in events
+      # 猪自己不收到
+      refute Enum.any?(events, &match?({:improve_feed_power, "p1", _}, &1))
+    end
+
+    test "无人当猪时不产生 improve_feed_power 事件" do
+      game =
+        game_with(
+          %{"north" => [0, 4], "west" => [13, 17], "south" => [26, 30], "east" => [39, 43]},
+          round_no: 12,
+          tscore: %{"north" => -500, "west" => 0, "south" => 0, "east" => 0}
+        )
+
+      {:ok, game, _} = PigGame.play(game, player("p1"), "s2")
+      {:ok, game, _} = PigGame.play(game, player("p2"), "h2")
+      {:ok, game, _} = PigGame.play(game, player("p3"), "d2")
+      {:ok, _game, events} = PigGame.play(game, player("p4"), "c2")
+
+      refute Enum.any?(events, &match?({:improve_feed_power, _, _}, &1))
+    end
+
+    test "两人当猪时非猪玩家得 20000 feed-power" do
+      game =
+        game_with(
+          %{"north" => [0, 4], "west" => [13, 17], "south" => [26, 30], "east" => [39, 43]},
+          round_no: 12,
+          tscore: %{"north" => -1000, "west" => -1000, "south" => 0, "east" => 0}
+        )
+
+      {:ok, game, _} = PigGame.play(game, player("p1"), "s2")
+      {:ok, game, _} = PigGame.play(game, player("p2"), "h2")
+      {:ok, game, _} = PigGame.play(game, player("p3"), "d2")
+      {:ok, _game, events} = PigGame.play(game, player("p4"), "c2")
+
+      # 两头猪 → 10000 * 2 = 20000
+      assert {:improve_feed_power, "p3", 20000} in events
+      assert {:improve_feed_power, "p4", 20000} in events
+      # 猪自己不收到
+      refute Enum.any?(events, &match?({:improve_feed_power, "p1", _}, &1))
+      refute Enum.any?(events, &match?({:improve_feed_power, "p2", _}, &1))
     end
   end
 

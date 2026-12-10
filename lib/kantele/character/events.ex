@@ -333,6 +333,7 @@ defmodule Kantele.Character.Events do
     # （meta 只有本进程能安全修改；见 Kantele.Character.PigEvent）。
     module(PigEvent) do
       event("pig/seat", :seat)
+      event("pig/feed_power", :feed_power)
     end
 
     # 赌场赢钱落地：房间进程结算后发 `casino/payout`，角色进程加扁平铜钱

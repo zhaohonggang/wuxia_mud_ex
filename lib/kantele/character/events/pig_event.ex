@@ -25,6 +25,7 @@ defmodule Kantele.Character.PigEvent do
   import Kalevala.Character.Conn, only: [put_character: 2]
 
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.SkillUpgrade
 
   @doc "topic: pig/seat -> seat/2"
   def seat(conn, %{data: %{seat: seat}}) do
@@ -39,4 +40,13 @@ defmodule Kantele.Character.PigEvent do
 
     put_character(conn, %{character | meta: meta})
   end
+
+  @doc "topic: pig/feed_power -> feed_power/2：非猪玩家获得 feed-power 熟练度提升"
+  def feed_power(conn, %{data: %{amount: amount}}) when is_integer(amount) do
+    character = conn.private.update_character || conn.character
+    {stats, _improved?} = SkillUpgrade.improve(character.meta.stats, "feed-power")
+    put_character(conn, %{character | meta: %{character.meta | stats: stats}})
+  end
+
+  def feed_power(conn, _data), do: conn
 end

@@ -832,11 +832,28 @@ defmodule Kantele.World.PigGame do
         Map.has_key?(game.pl, seat) and Map.get(game.tscore, seat, 0) <= -1000
       end)
 
+    pig_count = length(pigs)
+
     events = events ++ Enum.map(pigs, fn seat -> {:room, name_of(game, seat) <> "是一头猪！\n"} end)
 
     # LPC 只有「有人当了猪」（tscore <= -1000）时才 `score_reset()` 把总分清零；
     # 没人当猪时总分要一直累加（成绩表的「总分」列就是这个累计值）。
-    # LPC 同时在此时给其余人 `improve_skill("feed-power", 10000 * pig)`，见 TODO。
+    # LPC after_hand: 给其余人 improve_skill("feed-power", 10000 * pig_count)，
+    # 仅限可提升者（skill < 500，由 Stats.improve_skill/2 内部门控）。
+    feed_power_events =
+      if pig_count > 0 do
+        Enum.filter_map(@seats, fn seat ->
+          Map.has_key?(game.pl, seat) and not seat in pigs
+        end, fn seat ->
+          %{id: player_id} = Map.get(game.pl, seat)
+          {:improve_feed_power, player_id, 10000 * pig_count}
+        end)
+      else
+        []
+      end
+
+    events = events ++ feed_power_events
+
     game =
       if pigs == [] do
         %{game | stage: :dealing}

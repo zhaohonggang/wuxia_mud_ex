@@ -54,6 +54,7 @@ defmodule Kantele.World.RoomActions.City.PigRoom do
   import Kalevala.Character.Conn, only: [put_character: 2]
 
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.SkillUpgrade
   alias Kantele.World.PigGame
   alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers
@@ -151,6 +152,22 @@ defmodule Kantele.World.RoomActions.City.PigRoom do
   end
 
   defp apply_event(conn, _room_id, {:temp, player_id, seat}), do: sync_seat(conn, player_id, seat)
+
+  defp apply_event(conn, _room_id, {:improve_feed_power, player_id, amount}) do
+    character = current(conn)
+
+    if character.id == player_id do
+      {stats, _improved?} = SkillUpgrade.improve(character.meta.stats, "feed-power")
+      put_character(conn, %{character | meta: %{character.meta | stats: stats}})
+    else
+      send_to_character(player_id, %Kalevala.Event{
+        from_pid: self(),
+        topic: "pig/feed_power",
+        data: %{amount: amount}
+      })
+      conn
+    end
+  end
 
   # ---- 座位 temp 同步 ----
 
