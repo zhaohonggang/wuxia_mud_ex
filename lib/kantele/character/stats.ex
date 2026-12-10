@@ -1,4 +1,6 @@
 defmodule Kantele.Character.Stats do
+  alias Kantele.Combat.Skills
+
   @moduledoc """
   角色的成长属性（对应 LPC dbase 中的 str/dex/con/int/combat_exp/potential/skills）
 
@@ -307,9 +309,20 @@ defmodule Kantele.Character.Stats do
         {:error, "你尚未激活 #{usage} 的特技。无法预备绝招。\n"}
 
       true ->
-        # TODO: 验证 perform_id 的 valid_enable 包含 usage。需查 Skills 注册表
-        # 该处本任时仪记录。运行时由 perform 门栈再次校验
-        {:ok, %{stats | prepared: Map.put(prepared(stats), usage, perform_id)}}
+        skill_id = String.split(perform_id, "/", parts: 2) |> List.first()
+        case Skills.get(skill_id) do
+          mod when is_atom(mod) ->
+            if Code.ensure_loaded?(mod) and
+               function_exported?(mod, :valid_enable, 1) and
+               not mod.valid_enable(usage) do
+              {:error, "#{perform_id} 不能预备到 #{usage}。\n"}
+            else
+              {:ok, %{stats | prepared: Map.put(prepared(stats), usage, perform_id)}}
+            end
+
+          _ ->
+            {:ok, %{stats | prepared: Map.put(prepared(stats), usage, perform_id)}}
+        end
     end
   end
 
