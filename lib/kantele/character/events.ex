@@ -336,6 +336,12 @@ defmodule Kantele.Character.Events do
       event("pig/feed_power", :feed_power)
     end
 
+    # 独孤九剑「破气式」no_exert 恢复：战斗进程置位后以 Process.send_after
+    # 投递，角色进程落地清除 no_exert 并播报恢复文案（见 Kantele.Character.PoqiEndEvent）。
+    module(PoqiEndEvent) do
+      event("poqi/end", :poqi_end)
+    end
+
     # 赌场赢钱落地：房间进程结算后发 `casino/payout`，角色进程加扁平铜钱
     # （meta 只有本进程能安全修改；见 Kantele.Character.CasinoPayoutEvent）。
     module(CasinoPayoutEvent) do

@@ -6,7 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Qi do
   命中判定 `ap/2 + random(ap) > dp`，其中 `ap = sword + parry`，
   `dp = force + parry`；命中伤害 `damage = ap + random(ap)`（外伤 85%）。
   LPC 通过 `final()` 令目标 `no_exert`，并在 10+random(ap/30) 秒后由
-  `poqi_end()` 恢复——此处保留其文案，跨进程延时回调待补。
+  `poqi_end()` 恢复（EX 以 `Process.send_after` 投递 `poqi/end` 事件到目标进程）。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -105,7 +105,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Qi do
 
   # LPC: if (target->query_temp("no_exert"))
   #          return notify_fail("对方现在已经无法控制真气，放胆攻击吧。\n");
-  # TODO: no_exert 由 final() 置位、poqi_end() 清除（跨进程状态待补）。
+  # no_exert 由 do_resolve_incoming 置位，poqi_end/end 事件在 delay 后清除。
   defp check_target_no_exert(target) do
     if Map.get(target.meta, :no_exert) do
       {:error, "对方现在已经无法控制真气，放胆攻击吧。\n"}
@@ -186,8 +186,20 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Qi do
 
       # LPC: final() 返回消息，并 target->set_temp("no_exert", 1);
       #      call_out("poqi_end", 10 + random(ap / 30), me, target);
-      # TODO: 置位 no_exert + 10+random(ap/30) 秒后 poqi_end 恢复（跨进程待补）。
       character = Map.put(character, :meta, Map.put(character.meta, :no_exert, true))
+
+      # LPC random(n)=0..n-1，ex :rand.uniform(n)=1..n；用 9 + :rand.uniform(max(div(ap,30),1))
+      # 使延时范围与 LPC 一致（10..10+ap/30-1 秒）。
+      delay_ms = (9 + :rand.uniform(max(div(ap, 30), 1))) * 1000
+      Process.send_after(
+        character.pid,
+        %Kalevala.Event{
+          from_pid: self(),
+          topic: "poqi/end",
+          data: %{target_id: character.id}
+        },
+        delay_ms
+      )
 
       hit_msg = "$n被$N一剑划过气门，登感一阵锥心的刺痛，全身真气源源而泻！\n"
       conn = Broadcast.publish(conn, hit_msg, n1: attacker.name, n2: character.name)
@@ -225,7 +237,8 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Qi do
   #                 target->delete_temp("no_exert");
   #         }
   # }
-  # TODO: 延时回调（Process.send_after / handle_info）补全。
+  # EX 实际恢复逻辑已移至 `Kantele.Character.PoqiEndEvent`（`poqi/end` 事件），
+  # 本函数仅保留 LPC 原文案供参考。
   @doc false
   def poqi_end do
     {
