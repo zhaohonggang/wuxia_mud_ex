@@ -8,7 +8,8 @@ defmodule Kantele.Combat.Skills.LongxingJian do
 
   学习门槛 `valid_learn/2`（str>=24 / int>=30 / max_neili>=2000 / hunyuan-yiqi>=200 / sword>=200 / sword>=longxing-jian）与
   练招消耗 `practice_cost`（LPC 扣 qi 30 / neili 40）已按 LPC 迁移（2026-10-30）。
-  LPC `practice_skill` 不检查武器（无持械门控）；招式表沿用基类占位 TODO。
+  LPC `practice_skill` 不检查武器（无持械门控）；招式动作表已从 `kungfu/skill/longxing-jian.c` 全量迁移（7 式，
+  神龙初现 lvl=100，其余 lvl=0）。
   """
 
   use Kantele.Combat.Skill
@@ -17,15 +18,15 @@ defmodule Kantele.Combat.Skills.LongxingJian do
   alias Kantele.Combat.Skill
 
   # LPC `query_skill_name/1` 按 lvl 倒序查 action 表（longxing-jian.c:92）。
-  # EX 的招式动作表仍为基类占位，这里单列 LPC 表中的 name/lvl 数据。
-  @skill_names [
-    %{"lvl" => 0, "skill_name" => "苍龙无形"},
-    %{"lvl" => 0, "skill_name" => "飞龙擎天"},
-    %{"lvl" => 0, "skill_name" => "龙形万裂"},
-    %{"lvl" => 100, "skill_name" => "神龙初现"},
-    %{"lvl" => 0, "skill_name" => "金龙腾空"},
-    %{"lvl" => 0, "skill_name" => "龙飞凤舞"},
-    %{"lvl" => 0, "skill_name" => "狄青降龙"}
+  # LPC `query_action/2` 随机选表中任意一式。EX 用 skill_name_from/pick_action 对齐。
+  @actions [
+    %{"action" => "$N使一招「苍龙无形」手中$w一提，插向$n的$l", "force" => 150, "attack" => 0, "dodge" => 0, "parry" => 40, "damage" => 40, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "苍龙无形"},
+    %{"action" => "$N使出「飞龙擎天」，身形微弓,手中$w倏的向$n的$l戳去", "force" => 250, "attack" => 0, "dodge" => 80, "parry" => 10, "damage" => 50, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "飞龙擎天"},
+    %{"action" => "$N身子微曲，左足反踢，乘势转身，使一招「龙形万裂」，右手$w已戳向$n$l", "force" => 250, "attack" => 0, "dodge" => 80, "parry" => 20, "damage" => 60, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "龙形万裂"},
+    %{"action" => "$N使一式「神龙初现」，身子往下一缩,$w掠过其咽喉,急奔$n急射而来", "force" => 450, "attack" => 0, "dodge" => 90, "parry" => 0, "damage" => 170, "lvl" => 100, "damage_type" => "刺伤", "skill_name" => "神龙初现"},
+    %{"action" => "$N忽的在地上一个筋斗,使一招「金龙腾空」,从$n胯下钻过,手中$w直击$n", "force" => 350, "attack" => 0, "dodge" => 80, "parry" => 70, "damage" => 180, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "金龙腾空"},
+    %{"action" => "$N双腿一缩，似欲跪拜，一招「龙飞凤舞」左手抓向$n右脚足踝，右手$w直击$n小腹", "force" => 400, "attack" => 0, "dodge" => 80, "parry" => -10, "damage" => 80, "lvl" => 0, "damage_type" => "内伤", "skill_name" => "龙飞凤舞"},
+    %{"action" => "$N突然一个倒翻筋斗，一招「狄青降龙」，双腿一分，跨在肩头，双掌直击$n", "force" => 400, "attack" => 0, "dodge" => 90, "parry" => 30, "damage" => 90, "lvl" => 0, "damage_type" => "内伤", "skill_name" => "狄青降龙"}
   ]
 
   @impl true
@@ -86,10 +87,13 @@ defmodule Kantele.Combat.Skills.LongxingJian do
   end
 
   @doc "LPC query_skill_name：按等级取龙形剑最高招式名"
-  def query_skill_name(level), do: Skill.skill_name_from(@skill_names, level)
+  def query_skill_name(level), do: Skill.skill_name_from(@actions, level)
 
   @impl true
-  def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
+  def query_action(level, rng \\ &:rand.uniform/1), do: Skill.pick_action(@actions, level, rng)
+
+  @impl true
+  def query_action(level, rng, _attacker), do: query_action(level, rng)
 
   @impl true
   def perform_list() do
@@ -98,4 +102,7 @@ defmodule Kantele.Combat.Skills.LongxingJian do
       "kong" => Kantele.Combat.Skills.Performs.LongxingJian.Kong
     }
   end
+
+  @doc "招式表数据（供 score/look/准备门槛等消费）"
+  def actions(), do: @actions
 end

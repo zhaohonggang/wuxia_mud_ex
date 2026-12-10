@@ -16,10 +16,13 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Wan do
   alias Kalevala.Event
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
+  alias Kantele.Combat.Fighter
+  alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
   alias Kantele.Character.Stats
+  alias Kantele.Character.Vitals
 
   @perform_id "jinshe-jian/wan"
   @move_name "「蛇影万道」"
@@ -136,12 +139,15 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Wan do
     ap = Stats.skill(stats, "sword")
     attack_time = min(4 + Engine.rand(&:rand.uniform/1, max(div(ap, 35), 1)), 9)
 
+    attacker_fighter = Fighter.from_character(character)
+
     send(target.pid, %Event{
       from_pid: self(),
       topic: "combat/perform-incoming",
       data: %{
         attacker: ref(character),
         perform_id: @perform_id,
+        fighter: attacker_fighter,
         ap: ap,
         attack_time: attack_time,
         rng: &:rand.uniform/1
@@ -166,12 +172,15 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Wan do
     ap = max(Map.get(data, :ap, 0), 1)
     attack_time = max(Map.get(data, :attack_time, 1), 1)
     rng = Map.get(data, :rng, &:rand.uniform/1)
+    attacker_fighter = Map.get(data, :fighter)
     dodge = Stats.skill(character.meta.stats, "dodge")
 
-    # LPC: if (ap / 2 + random(ap * 2) > dp)
-    # TODO: 多段攻击循环（COMBAT_D->do_attack）跨进程补全；此处仅结算文案与消耗。
+    # LPC: if (ap / 2 + random(ap * 2) > dp) ... count = ap / 5 ... else count = 0
+    hit? = div(ap, 2) + Engine.rand(rng, ap * 2) > dodge
+    count = if hit?, do: div(ap, 5), else: 0
+
     conn =
-      if div(ap, 2) + Engine.rand(rng, ap * 2) > dodge do
+      if hit? do
         # LPC: msg = HIR "结果$n" HIR "被$N" HIR "攻了个措手不及，$n"
         #            HIR "慌忙招架，心中叫苦。\n" NOR;
         hit_msg = "结果$n被$N攻了个措手不及，$n慌忙招架，心中叫苦。\n"
@@ -183,14 +192,67 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Wan do
         Broadcast.publish(conn, miss_msg, n1: attacker.name, n2: character.name)
       end
 
-    # LPC: me->add("neili", -attack_time * 30); me->start_busy(1 + random(attack_time / 2));
-    Performs.feedback(
-      attacker,
-      attack_time * 30,
-      1 + Engine.rand(rng, max(div(attack_time, 2), 1))
-    )
+    # LPC: me->set_temp("jinshe-jian/lian", 1);
+    #      me->add_temp("apply/attack", count);
+    #      me->add_temp("apply/damage", count / 2);
+    base_attack = Map.get(attacker_fighter.applies, :attack, 0)
+    base_damage = Map.get(attacker_fighter.applies, :damage, 0)
+    round_attacker =
+      %Fighter{attacker_fighter
+        | applies:
+            Map.put(attacker_fighter.applies, :attack, base_attack + count)
+            |> Map.put(:damage, base_damage + div(count, 2))}
 
-    put_character(conn, character)
+    # LPC: for (i = 0; i < attack_time; i++) {
+    #        if (! me->is_fighting(target)) break;
+    #        if (! target->is_busy() && random(3) == 1) target->start_busy(1);
+    #        COMBAT_D->do_attack(me, target, weapon, 0);
+    #      }
+    {total_damage, total_wounded, all_segments} =
+      Enum.reduce(1..attack_time, {0, 0, []}, fn _, {dmg_acc, wound_acc, seg_acc} ->
+        cond do
+          # LPC: if (! me->is_fighting(target)) break;
+          character.meta.combat.dead or not Combat.enemy?(character.meta.combat, attacker.id) ->
+            {dmg_acc, wound_acc, seg_acc}
+
+          true ->
+            # LPC: if (! target->is_busy() && random(3) == 1) target->start_busy(1);
+            character =
+              if character.meta.combat.busy == 0 and Engine.rand(rng, 3) == 0 do
+                %{character | meta: %{character.meta | combat: Combat.start_busy(character.meta.combat, 1)}}
+              else
+                character
+              end
+
+            round = Engine.attack_round(round_attacker, Fighter.from_character(character), rng: rng)
+            {dmg_acc + round.damage, wound_acc + round.wounded, seg_acc ++ round.segments}
+        end
+      end)
+
+    # LPC: me->delete_temp("jinshe-jian/lian");
+    #      me->add_temp("apply/attack", -count);
+    #      me->add_temp("apply/damage", -count / 2);
+    # (temp applies lived only in round_attacker, no cleanup needed on real character)
+
+    # LPC: me->add("neili", -attack_time * 30); me->start_busy(1 + random(attack_time / 2));
+    busy = 1 + Engine.rand(rng, max(div(attack_time, 2), 1))
+    Performs.feedback(attacker, attack_time * 30, busy)
+
+    # Apply damage to target (vitals)
+    vitals =
+      character.meta.vitals
+      |> Vitals.damage(:qi, total_damage)
+      |> Vitals.wound(:qi, total_wounded)
+
+    character = %{character | meta: %{character.meta | vitals: vitals}}
+
+    # 广播累积的多段攻击文案（$N/$n/$l/$w 已在 Round.segments 中，interpolate 替换为真实名字）
+    bindings = [n1: attacker.name, n2: character.name]
+    text = all_segments |> IO.iodata_to_binary() |> Messages.interpolate(bindings)
+    conn = Broadcast.publish(conn, text)
+
+    conn
+    |> put_character(character)
   end
 
   defp ref(character),

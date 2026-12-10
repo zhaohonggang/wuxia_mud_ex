@@ -66,6 +66,10 @@ defmodule ExVenture.Characters.Metadata do
     field(:kar, :integer, default: 0)
     # setup_done: 注册问答是否完成（首登判定）；迁移前既有行回填 true
     field(:setup_done, :boolean, default: false)
+    # 拱猪持久统计（inherit/room/pigroom.c after_hand）：
+    field(:pig_played, :integer, default: 0)
+    field(:pig_score, :integer, default: 0)
+    field(:pig_head, :integer, default: 0)
     # 击杀计数（对应 LPC combatd.c combat/PKS/MKS/WPK）：
     # - pks：杀害的玩家数目
     # - mks：杀死的 NPC 数目
@@ -126,6 +130,9 @@ defmodule ExVenture.Characters.Metadata do
       :per,
       :kar,
       :setup_done,
+      :pig_played,
+      :pig_score,
+      :pig_head,
       :pks,
       :mks,
       :wpk,
@@ -244,6 +251,10 @@ defmodule Kantele.Character.Records do
           personality: meta.character,
           guilty: meta.guilty || 0,
           gender: Map.get(meta.env, :gender),
+          # 拱猪持久统计（after_hand 写入，重登恢复）：
+          pig_played: meta.pig_played || 0,
+          pig_score: meta.pig_score || 0,
+          pig_head: meta.pig_head || 0,
           # setup_done: 注册问答完成标志（首登判定）；新玩家问答结束置 true
           setup_done: meta.setup_done,
           # 击杀计数（对应 LPC combatd.c combat/PKS/MKS/WPK）
@@ -423,6 +434,10 @@ defmodule Kantele.Character.Records do
       |> Map.put(:character, metadata.personality)
       # guilty: 戒律违犯计数（杀僧/食肉等破戒，0=清净）；重登经 apply_to_character 恢复
       |> Map.put(:guilty, metadata.guilty || 0)
+      # 拱猪持久统计（after_hand 写入，重登恢复）：
+      |> Map.put(:pig_played, metadata.pig_played || 0)
+      |> Map.put(:pig_score, metadata.pig_score || 0)
+      |> Map.put(:pig_head, metadata.pig_head || 0)
       # setup_done：注册问答完成标志（首登判定，决定登录落点/控制器）
       |> Map.put(:setup_done, metadata.setup_done)
       |> Map.put(:coins, max(metadata.coins || 0, 0))

@@ -17,6 +17,8 @@ defmodule Kantele.Combat.Skills.Performs.FeifengWhip.Wu do
   alias Kalevala.Event
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
+  alias Kantele.Combat.Fighter
+  alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
@@ -130,12 +132,15 @@ defmodule Kantele.Combat.Skills.Performs.FeifengWhip.Wu do
     whip = Stats.skill(stats, "whip")
     base = div(force + whip, 8)
 
+    attacker_fighter = Fighter.from_character(character)
+
     send(target.pid, %Event{
       from_pid: self(),
       topic: "combat/perform-incoming",
       data: %{
         attacker: ref(character),
         perform_id: @perform_id,
+        fighter: attacker_fighter,
         ap: whip,
         dp: Stats.skill(target.meta.stats, "force"),
         base: base,
@@ -164,12 +169,11 @@ defmodule Kantele.Combat.Skills.Performs.FeifengWhip.Wu do
     base = Map.get(data, :base, 0)
     weapon_name = Map.get(data, :weapon_name)
     rng = Map.get(data, :rng, &:rand.uniform/1)
+    attacker_fighter = Map.get(data, :fighter)
 
     if Engine.rand(rng, max(ap, 1)) > div(dp, 2) do
       # LPC: damage += random(damage);
-      #      msg += COMBAT_D->do_damage(me, target, WEAPON_ATTACK, damage, 30,
-      #        HIR "$n" HIR "只觉得浑身一震，内息有如"
-      #        "潮涌，一时不由全身乏力，向后退了一步。\n" NOR);
+      #      msg += COMBAT_D->do_damage(me, target, WEAPON_ATTACK, damage, 30, ...);
       damage = base + Engine.rand(rng, max(base, 1))
       vitals = Vitals.damage(character.meta.vitals, :qi, damage)
       vitals = Vitals.wound(vitals, :qi, div(damage * 30, 100))
@@ -180,15 +184,39 @@ defmodule Kantele.Combat.Skills.Performs.FeifengWhip.Wu do
 
       # LPC: msg += HIY "\n$N" HIY "见状，手中" + weapon->name() + HIY +
       #            "急挥，一连数招攻向$n" HIY "！\n" NOR;
-      # NOTE: weapon->name() 把追加文案拆成两段字面量。
       f1 = "\n$N见状，手中"
       f2 = "急挥，一连数招攻向$n！\n"
       follow_msg = f1 <> (weapon_name || "") <> f2
       conn = Broadcast.publish(conn, follow_msg, n1: attacker.name, n2: character.name)
 
-      # LPC: for (i = 0; i < 3; i++) ... COMBAT_D->do_attack(me, target, weapon, 0);
-      #      me->start_busy(1 + random(3)); me->add("neili", -50);
-      # TODO: 三次 do_attack 连击对应 Engine.attack_round/3，需 Fighter 转换后调用。
+      # LPC: for (i = 0; i < 3; i++) { if (! me->is_fighting(target)) break;
+      #      COMBAT_D->do_attack(me, target, weapon, 0); }
+      {total_damage, total_wounded, all_segments} =
+        Enum.reduce(1..3, {0, 0, []}, fn _, {dmg_acc, wound_acc, seg_acc} ->
+          cond do
+            character.meta.combat.dead or not Combat.enemy?(character.meta.combat, attacker.id) ->
+              {dmg_acc, wound_acc, seg_acc}
+
+            true ->
+              round = Engine.attack_round(attacker_fighter, Fighter.from_character(character), rng: rng)
+              {dmg_acc + round.damage, wound_acc + round.wounded, seg_acc ++ round.segments}
+          end
+        end)
+
+      # Apply 3× do_attack damage to target (vitals)
+      vitals =
+        character.meta.vitals
+        |> Vitals.damage(:qi, total_damage)
+        |> Vitals.wound(:qi, total_wounded)
+
+      character = %{character | meta: %{character.meta | vitals: vitals}}
+
+      # 广播3连击文案
+      bindings = [n1: attacker.name, n2: character.name]
+      text = all_segments |> IO.iodata_to_binary() |> Messages.interpolate(bindings)
+      conn = Broadcast.publish(conn, text)
+
+      # LPC: me->start_busy(1 + random(3)); me->add("neili", -50);
       Performs.feedback(attacker, 50, 1 + Engine.rand(rng, 3))
 
       conn

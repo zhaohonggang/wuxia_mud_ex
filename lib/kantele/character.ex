@@ -77,6 +77,11 @@ defmodule Kantele.Character.PlayerMeta do
     guilty: 0,
     marks: %{},
     pill_cooldowns: %{},
+    # 拱猪持久统计（inherit/room/pigroom.c after_hand）：
+    # pig_played：参与局数；pig_score：累计盘分；pig_head：当猪次数。
+    pig_played: 0,
+    pig_score: 0,
+    pig_head: 0,
     # 注册问答是否完成（首登判定，决定登录落点/控制器）；从 DB setup_done 恢复
     setup_done: false
   ]

@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.Performs.LongchengShendao.Feng do
   alias Kalevala.Event
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
+  alias Kantele.Combat.Fighter
+  alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
@@ -131,12 +133,15 @@ defmodule Kantele.Combat.Skills.Performs.LongchengShendao.Feng do
     ap = Stats.skill(stats, "blade")
     dp = Stats.skill(target.meta.stats, "dodge")
 
+    attacker_fighter = Fighter.from_character(character)
+
     send(target.pid, %Event{
       from_pid: self(),
       topic: "combat/perform-incoming",
       data: %{
         attacker: ref(character),
         perform_id: @perform_id,
+        fighter: attacker_fighter,
         ap: ap,
         dp: dp,
         rng: &:rand.uniform/1
@@ -161,31 +166,59 @@ defmodule Kantele.Combat.Skills.Performs.LongchengShendao.Feng do
     ap = Map.get(data, :ap, 0)
     dp = Map.get(data, :dp, 0)
     rng = Map.get(data, :rng, &:rand.uniform/1)
+    attacker_fighter = Map.get(data, :fighter)
 
-    # LPC: attack_time = 3 + random(ap/40)（上限 7）；命中后循环 do_attack。
-    #      hit 文案对应 ap/2+random(ap) > dp。
-    # TODO: 多段攻击循环（Engine.attack_round）跨进程补全。
-    if div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp do
-      # LPC: msg += HIR "$n" HIR "见$P" HIR "这招来势汹涌，势不可"
-      #            "挡，被$N" HIR "攻得连连后退。\n" NOR;
-      hit_msg = "$n见$P这招来势汹涌，势不可挡，被$N攻得连连后退。\n"
-      conn = Broadcast.publish(conn, hit_msg, n1: attacker.name, n2: character.name)
+    # LPC: attack_time = 3 + random(ap / 40)（上限 7）
+    attack_time = min(3 + Engine.rand(rng, max(div(ap, 40), 1)), 7)
 
-      Performs.feedback(attacker, 0, 1)
+    # LPC: if (ap / 2 + random(ap) > dp) ... hit ... else miss ...
+    hit? = div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp
 
-      conn
-      |> put_character(character)
-    else
-      # LPC: msg += CYN "$n" CYN "见$N" CYN "这几刀来势迅猛无比，毫"
-      #            "无破绽，只得小心应付。\n" NOR;
-      miss_msg = "$n见$N这几刀来势迅猛无比，毫无破绽，只得小心应付。\n"
-      conn = Broadcast.publish(conn, miss_msg, n1: attacker.name, n2: character.name)
+    conn =
+      if hit? do
+        # LPC: msg += HIR "$n" HIR "见$P" HIR "这招来势汹涌，势不可挡，被$N" HIR
+        #            "攻得连连后退。\n" NOR;
+        hit_msg = "$n见$P这招来势汹涌，势不可挡，被$N攻得连连后退。\n"
+        Broadcast.publish(conn, hit_msg, n1: attacker.name, n2: character.name)
+      else
+        # LPC: msg += CYN "$n" CYN "见$N" CYN "这几刀来势迅猛无比，毫无破绽，只得小心应付。\n" NOR;
+        miss_msg = "$n见$N这几刀来势迅猛无比，毫无破绽，只得小心应付。\n"
+        Broadcast.publish(conn, miss_msg, n1: attacker.name, n2: character.name)
+      end
 
-      Performs.feedback(attacker, 0, 1)
+    # LPC: for (i = 0; i < attack_time; i++) { if (! me->is_fighting(target)) break;
+    #      COMBAT_D->do_attack(me, target, weapon, 20); }
+    {total_damage, total_wounded, all_segments} =
+      Enum.reduce(1..attack_time, {0, 0, []}, fn _, {dmg_acc, wound_acc, seg_acc} ->
+        cond do
+          character.meta.combat.dead or not Combat.enemy?(character.meta.combat, attacker.id) ->
+            {dmg_acc, wound_acc, seg_acc}
 
-      conn
-      |> put_character(character)
-    end
+          true ->
+            round = Engine.attack_round(attacker_fighter, Fighter.from_character(character), rng: rng)
+            {dmg_acc + round.damage, wound_acc + round.wounded, seg_acc ++ round.segments}
+        end
+      end)
+
+    # LPC: me->add("neili", -attack_time * 25); me->start_busy(1 + random(attack_time));
+    busy = 1 + Engine.rand(rng, attack_time)
+    Performs.feedback(attacker, attack_time * 25, busy)
+
+    # Apply damage to target (vitals)
+    vitals =
+      character.meta.vitals
+      |> Vitals.damage(:qi, total_damage)
+      |> Vitals.wound(:qi, total_wounded)
+
+    character = %{character | meta: %{character.meta | vitals: vitals}}
+
+    # 广播累积的多段攻击文案（$N/$n/$l/$w 已在 Round.segments 中，interpolate 替换为真实名字）
+    bindings = [n1: attacker.name, n2: character.name]
+    text = all_segments |> IO.iodata_to_binary() |> Messages.interpolate(bindings)
+    conn = Broadcast.publish(conn, text)
+
+    conn
+    |> put_character(character)
   end
 
   defp ref(character),

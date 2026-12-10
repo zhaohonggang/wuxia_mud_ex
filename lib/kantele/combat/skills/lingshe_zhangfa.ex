@@ -7,7 +7,8 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
   绝招实现见 `lib/kantele/combat/skills/performs/lingshe_zhangfa/`。
 
   学习门槛 `valid_learn/2`（max_neili>=1000 / force>=150 / staff>=100 / staff>=self）与练招消耗
-  `practice_cost`（qi 60 / neili 69）已按 LPC 迁移（2026-10-30）。须持杖检查由 practice 流程把关；招式表沿用基类占位 TODO。
+  `practice_cost`（qi 60 / neili 69）已按 LPC 迁移（2026-10-30）。须持杖检查由 practice 流程把关；
+  招式动作表已从 `kungfu/skill/lingshe-zhangfa.c` 全量迁移（8 式，均 lvl=0，damage_type 挫伤）。
   """
 
   use Kantele.Combat.Skill
@@ -16,16 +17,16 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
   alias Kantele.Combat.Skill
 
   # LPC `query_skill_name/1` 从 action 表随机取招式名（lingshe-zhangfa.c:82）。
-  # EX 的招式动作表仍为基类占位，这里单列 LPC 表中的 name 数据。
-  @skill_names [
-    %{"lvl" => 0, "skill_name" => "灵蛇出洞"},
-    %{"lvl" => 0, "skill_name" => "摇头摆尾"},
-    %{"lvl" => 0, "skill_name" => "灵蛇下涧"},
-    %{"lvl" => 0, "skill_name" => "灵蛇挺身"},
-    %{"lvl" => 0, "skill_name" => "蛇游蟒走"},
-    %{"lvl" => 0, "skill_name" => "蛇缠左右"},
-    %{"lvl" => 0, "skill_name" => "巨蟒下山"},
-    %{"lvl" => 0, "skill_name" => "灵蛇出洞"}
+  # LPC `query_action/2` 亦随机选表中任意一式。EX 用 pick_action/skill_name_random 对齐。
+  @actions [
+    %{"action" => "$N使出一招「灵蛇出洞」，手中$w大开大阖扫向$n的$l", "force" => 380, "attack" => 85, "dodge" => 35, "parry" => 50, "damage" => 85, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "灵蛇出洞"},
+    %{"action" => "$N手中$w阵阵风响，一招「摇头摆尾」向$n的$l攻去", "force" => 370, "attack" => 87, "dodge" => 25, "parry" => 45, "damage" => 88, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "摇头摆尾"},
+    %{"action" => "$N举起$w，居高临下使一招「灵蛇下涧」砸向$n的$l", "force" => 365, "attack" => 80, "dodge" => 35, "parry" => 43, "damage" => 80, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "灵蛇下涧"},
+    %{"action" => "$N一招「灵蛇挺身」，手中$w猛烈扫向$n的$l", "force" => 410, "attack" => 85, "dodge" => 35, "parry" => 40, "damage" => 100, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "灵蛇挺身"},
+    %{"action" => "$N使出一招「蛇游蟒走」，$w左右迂回向$n的$l扫去", "force" => 350, "attack" => 89, "dodge" => 35, "parry" => 50, "damage" => 95, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "蛇游蟒走"},
+    %{"action" => "$N手中$w一挥，使出一招「蛇缠左右」，忽左忽右扫向$n的$l", "force" => 340, "attack" => 90, "dodge" => 45, "parry" => 35, "damage" => 110, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "蛇缠左右"},
+    %{"action" => "$N使出一招「巨蟒下山」，高举手中$w，劈头砸向$n的$l", "force" => 390, "attack" => 97, "dodge" => 40, "parry" => 45, "damage" => 115, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "巨蟒下山"},
+    %{"action" => "$N使出一招「灵蛇出洞」，手中$w猛一探，直扫$n的$l", "force" => 410, "attack" => 105, "dodge" => 45, "parry" => 45, "damage" => 135, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "灵蛇出洞"}
   ]
 
   @impl true
@@ -80,10 +81,13 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
   end
 
   @doc "LPC query_skill_name：随机返回灵蛇杖招式名"
-  def query_skill_name(_level), do: Skill.skill_name_random(@skill_names)
+  def query_skill_name(_level), do: Skill.skill_name_random(@actions)
 
   @impl true
-  def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
+  def query_action(level, rng \\ &:rand.uniform/1), do: Skill.pick_action(@actions, level, rng)
+
+  @impl true
+  def query_action(level, rng, _attacker), do: query_action(level, rng)
 
   @impl true
   def perform_list() do
@@ -94,4 +98,7 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
       "wuji" => Kantele.Combat.Skills.Performs.LingsheZhangfa.Wuji
     }
   end
+
+  @doc "招式表数据（供 score/look/准备门槛等消费）"
+  def actions(), do: @actions
 end

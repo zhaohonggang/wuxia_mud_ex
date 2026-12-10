@@ -49,4 +49,23 @@ defmodule Kantele.Character.PigEvent do
   end
 
   def feed_power(conn, _data), do: conn
+
+  @doc "topic: pig/stat -> stat/2：累加拱猪持久统计（pig_played/pig_score/pig_head）"
+  def stat(conn, %{data: deltas}) when is_map(deltas) do
+    character = conn.private.update_character || conn.character
+    meta = apply_pig_stat_deltas(character.meta, deltas)
+    put_character(conn, %{character | meta: meta})
+  end
+
+  def stat(conn, _data), do: conn
+
+  # 将 pig_stat 的增量累加到角色 meta 的三个持久字段（pig_played/pig_score/pig_head）。
+  defp apply_pig_stat_deltas(meta, deltas) do
+    %{
+      meta
+      | pig_played: meta.pig_played + (Map.get(deltas, :pig_played, 0) || 0),
+        pig_score: meta.pig_score + (Map.get(deltas, :pig_score, 0) || 0),
+        pig_head: meta.pig_head + (Map.get(deltas, :pig_head, 0) || 0)
+    }
+  end
 end

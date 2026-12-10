@@ -34,7 +34,9 @@ defmodule Kantele.World.RoomActions.City.PigRoom do
   - LPC `do_sit` 的「同 IP 不能同桌」检查（`query_ip_number`）未移植：本移植的
     角色结构里没有连接 IP，且该限制只影响防作弊，不影响牌局正确性。
   - LPC `after_hand` 会给玩家累加 `pig_played` / `pig_score` / `pig_head` 并
-    `improve_skill("feed-power", ...)`；本移植暂无这三个持久字段，见 TODO。
+    `improve_skill("feed-power", ...)`；本移植已通过 `{:pig_stat, ...}` 事件落地
+    三个持久字段（见 `after_hand` 与 `apply_event`），feed-power 通过
+    `{:improve_feed_power, ...}` 事件落地。
 
   ## ⚠️ `sell` 的双重身份
 
@@ -167,6 +169,32 @@ defmodule Kantele.World.RoomActions.City.PigRoom do
       })
       conn
     end
+  end
+
+  defp apply_event(conn, _room_id, {:pig_stat, player_id, deltas}) when is_map(deltas) do
+    character = current(conn)
+
+    if character.id == player_id do
+      meta = apply_pig_stat_deltas(character.meta, deltas)
+      put_character(conn, %{character | meta: meta})
+    else
+      send_to_character(player_id, %Kalevala.Event{
+        from_pid: self(),
+        topic: "pig/stat",
+        data: deltas
+      })
+      conn
+    end
+  end
+
+  # 将 pig_stat 的增量累加到角色 meta 的三个持久字段（pig_played/pig_score/pig_head）。
+  defp apply_pig_stat_deltas(meta, deltas) do
+    %{
+      meta
+      | pig_played: meta.pig_played + (Map.get(deltas, :pig_played, 0) || 0),
+        pig_score: meta.pig_score + (Map.get(deltas, :pig_score, 0) || 0),
+        pig_head: meta.pig_head + (Map.get(deltas, :pig_head, 0) || 0)
+    }
   end
 
   # ---- 座位 temp 同步 ----

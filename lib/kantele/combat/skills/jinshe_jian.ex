@@ -17,18 +17,20 @@ defmodule Kantele.Combat.Skills.JinsheJian do
 
   alias Kantele.Combat.Skill
 
-  # LPC `query_skill_name/1` 从 action 表随机取招式名（kungfu/skill/jinshe-jian.c:99）。
-  # EX 的招式动作表仍为基类占位，这里单列 LPC 表中的 name 数据。
-  @skill_names [
-    %{"lvl" => 0, "skill_name" => "金光蛇影"},
-    %{"lvl" => 0, "skill_name" => "蛇影万道"},
-    %{"lvl" => 0, "skill_name" => "雪地飞蛇"},
-    %{"lvl" => 0, "skill_name" => "金蛇吞信"},
-    %{"lvl" => 0, "skill_name" => "金蛇狂舞"},
-    %{"lvl" => 0, "skill_name" => "灵蛇电闪"},
-    %{"lvl" => 0, "skill_name" => "蛇困愁城"},
-    %{"lvl" => 0, "skill_name" => "金蛇化龙"},
-    %{"lvl" => 300, "skill_name" => "极意"}
+  # LPC 动作表（kungfu/skill/jinshe-jian.c:14-97）：8 式常规招式 + lvl=300 极意。
+  # LPC `query_action` 为 action[random(sizeof(action))]（全表随机），`query_skill_name`
+  # 亦随机取 skill_name。EX 按 codebase 约定用 pick_action/skill_name_random，
+  # 极意（lvl 300）仅在等级 > 300 时进入选拔池，动态数值取高等级典型值。
+  @actions [
+    %{"action" => "$N使一招「金光蛇影」，手中的$w在一弹指间已向$n的$l连刺数剑", "force" => 190, "attack" => 95, "dodge" => 170, "parry" => 90, "damage" => 155, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "金光蛇影"},
+    %{"action" => "$N使一招「蛇影万道」，手中$w狂风骤雨般地向$n的$l连攻数剑", "force" => 220, "attack" => 122, "dodge" => 210, "parry" => 120, "damage" => 177, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "蛇影万道"},
+    %{"action" => "$N身形一转，陡地贴地跃起，手中$w灵动夭跃，一招「雪地飞蛇」疾刺$n的$l", "force" => 180, "attack" => 56, "dodge" => 160, "parry" => 70, "damage" => 105, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "雪地飞蛇"},
+    %{"action" => "$N身形一转，一招「金蛇吞信」，手中的$w从左肋下向$n的$l戳了过去", "force" => 210, "attack" => 88, "dodge" => 180, "parry" => 90, "damage" => 112, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "金蛇吞信"},
+    %{"action" => "$N手腕一抖，一招「金蛇狂舞」，$w挟著闪闪剑光，变幻无方逼向$n的$l", "force" => 240, "attack" => 82, "dodge" => 180, "parry" => 90, "damage" => 125, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "金蛇狂舞"},
+    %{"action" => "$N心念电闪手腕疾振处，一招「灵蛇电闪」，$w以无法形容的速度直射$n的$l", "force" => 260, "attack" => 95, "dodge" => 180, "parry" => 100, "damage" => 130, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "灵蛇电闪"},
+    %{"action" => "$N身形一矮，一招「蛇困愁城」，手中的$w由下往上刺向$n的$l", "force" => 300, "attack" => 102, "dodge" => 200, "parry" => 120, "damage" => 165, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "蛇困愁城"},
+    %{"action" => "$N手中$w剑光暴长，一招「金蛇化龙」，如千年蛇蝎往$n$l咬去", "force" => 320, "attack" => 120, "dodge" => 220, "parry" => 140, "damage" => 200, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "金蛇化龙"},
+    %{"action" => "$N凝神静气，使出极招「金蛇剑之极意」", "force" => 250, "attack" => 150, "dodge" => 100, "parry" => 100, "damage" => 150, "lvl" => 300, "damage_type" => "刺伤", "skill_name" => "极意"}
   ]
 
   @impl true
@@ -141,10 +143,13 @@ defmodule Kantele.Combat.Skills.JinsheJian do
   end
 
   @doc "LPC query_skill_name：随机返回金蛇剑招式名"
-  def query_skill_name(_level), do: Skill.skill_name_random(@skill_names)
+  def query_skill_name(_level), do: Skill.skill_name_random(@actions)
 
   @impl true
-  def query_action(_level, _rng \\ &:rand.uniform/1), do: %{}
+  def query_action(level, rng \\ &:rand.uniform/1), do: Skill.pick_action(@actions, level, rng)
+
+  @impl true
+  def query_action(level, rng, _attacker), do: query_action(level, rng)
 
   @impl true
   def perform_list() do
@@ -154,4 +159,7 @@ defmodule Kantele.Combat.Skills.JinsheJian do
       "wan" => Kantele.Combat.Skills.Performs.JinsheJian.Wan
     }
   end
+
+  @doc "招式表数据（供 score/look/准备门槛等消费）"
+  def actions(), do: @actions
 end

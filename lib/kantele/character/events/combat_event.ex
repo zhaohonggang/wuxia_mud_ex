@@ -2457,6 +2457,11 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   defp dead?(%{meta: %{combat: %Combat{dead: dead}}}), do: dead
+
+  # 兜底：房间角色快照可能滞后（NPC 已死亡但 room 侧 snapshot 未刷新），
+  # 此时 StatusTracker 的 ETS 记录是唯一可信来源（对应 status_tracker.ex 的 TODO）。
+  defp dead?(%{id: id}) when is_binary(id), do: StatusTracker.dead?(id)
+
   defp dead?(_), do: false
 
   # GAP #912：`rude` 是发起方进程按 `RANK_D->query_rude` 算好的贬称（见 room.ex

@@ -14,6 +14,8 @@ defmodule Kantele.Combat.Skills.Performs.LongxingJian.Kong do
   alias Kalevala.Event
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
+  alias Kantele.Combat.Fighter
+  alias Kantele.Combat.Messages
   alias Kantele.Combat.Performs
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
@@ -122,12 +124,15 @@ defmodule Kantele.Combat.Skills.Performs.LongxingJian.Kong do
     ap = Stats.skill(stats, "sword")
     dp = Stats.skill(target.meta.stats, "parry")
 
+    attacker_fighter = Fighter.from_character(character)
+
     send(target.pid, %Event{
       from_pid: self(),
       topic: "combat/perform-incoming",
       data: %{
         attacker: ref(character),
         perform_id: @perform_id,
+        fighter: attacker_fighter,
         ap: ap,
         dp: dp,
         rng: &:rand.uniform/1
@@ -152,31 +157,70 @@ defmodule Kantele.Combat.Skills.Performs.LongxingJian.Kong do
     ap = Map.get(data, :ap, 0)
     dp = Map.get(data, :dp, 0)
     rng = Map.get(data, :rng, &:rand.uniform/1)
+    attacker_fighter = Map.get(data, :fighter)
 
-    # LPC: attack_time = 7 + random(ap/45)（上限 10），命中后循环 do_attack
-    #      并临时 add_temp("apply/attack", count = ap/6)。
-    # TODO: 多段攻击循环（Engine.attack_round）及 apply/attack 临时加成跨进程补全。
-    if div(ap, 2) + Engine.rand(rng, max(ap, 1)) > dp do
-      # LPC: msg += HIR "结果$p" HIR "被$P" HIR
-      #            "攻了个措手不及，连连后退不暇！\n" NOR;
+    # LPC: attack_time = 7; if (ap / 2 + random(ap * 2) > dp) { count = ap / 6;
+    #      add_temp("apply/attack", count); attack_time += random(ap / 45); }
+    #      else count = 0;  if (attack_time > 10) attack_time = 10;
+    attack_time = 7
+    count = 0
+
+    hit? = div(ap, 2) + Engine.rand(rng, max(ap * 2, 1)) > dp
+
+    if hit? do
+      count = div(ap, 6)
+      attack_time = min(attack_time + Engine.rand(rng, max(div(ap, 45), 1)), 10)
+
+      # LPC: msg += HIR "结果$p" HIR "被$P" HIR "攻了个措手不及，连连后退不暇！\n" NOR;
       hit_msg = "结果$p被$P攻了个措手不及，连连后退不暇！\n"
       conn = Broadcast.publish(conn, hit_msg, n1: attacker.name, n2: character.name)
-
-      Performs.feedback(attacker, 0, 1)
-
-      conn
-      |> put_character(character)
     else
-      # LPC: msg += HIC "$n" HIC "见$N" HIC "这几剑并无破绽"
-      #            "，不敢大意，小心应付。\n" NOR;
+      # LPC: msg += HIC "$n" HIC "见$N" HIC "这几剑并无破绽，不敢大意，小心应付。\n" NOR;
       miss_msg = "$n见$N这几剑并无破绽，不敢大意，小心应付。\n"
       conn = Broadcast.publish(conn, miss_msg, n1: attacker.name, n2: character.name)
-
-      Performs.feedback(attacker, 0, 1)
-
-      conn
-      |> put_character(character)
     end
+
+    # LPC: me->add_temp("apply/attack", count);
+    base_attack = Map.get(attacker_fighter.applies, :attack, 0)
+    round_attacker =
+      %Fighter{attacker_fighter | applies: Map.put(attacker_fighter.applies, :attack, base_attack + count)}
+
+    # LPC: for (i = 0; i < attack_time; i++) { if (! me->is_fighting(target)) break;
+    #      COMBAT_D->do_attack(me, target, weapon, 0); }
+    {total_damage, total_wounded, all_segments} =
+      Enum.reduce(1..attack_time, {0, 0, []}, fn _, {dmg_acc, wound_acc, seg_acc} ->
+        cond do
+          character.meta.combat.dead or not Combat.enemy?(character.meta.combat, attacker.id) ->
+            {dmg_acc, wound_acc, seg_acc}
+
+          true ->
+            round = Engine.attack_round(round_attacker, Fighter.from_character(character), rng: rng)
+            {dmg_acc + round.damage, wound_acc + round.wounded, seg_acc ++ round.segments}
+        end
+      end)
+
+    # LPC: me->add_temp("apply/attack", -count);
+    # (temp applies lived only in round_attacker, no cleanup needed on real character)
+
+    # LPC: me->add("neili", -attack_time * 20); me->start_busy(1 + random(attack_time));
+    busy = 1 + Engine.rand(rng, attack_time)
+    Performs.feedback(attacker, attack_time * 20, busy)
+
+    # Apply damage to target (vitals)
+    vitals =
+      character.meta.vitals
+      |> Vitals.damage(:qi, total_damage)
+      |> Vitals.wound(:qi, total_wounded)
+
+    character = %{character | meta: %{character.meta | vitals: vitals}}
+
+    # 广播累积的多段攻击文案（$N/$n/$l/$w 已在 Round.segments 中，interpolate 替换为真实名字）
+    bindings = [n1: attacker.name, n2: character.name]
+    text = all_segments |> IO.iodata_to_binary() |> Messages.interpolate(bindings)
+    conn = Broadcast.publish(conn, text)
+
+    conn
+    |> put_character(character)
   end
 
   defp ref(character),
