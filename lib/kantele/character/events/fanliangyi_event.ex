@@ -26,36 +26,54 @@ defmodule Kantele.Character.FanliangyiEvent do
     character = conn.character
     combat = character.meta.combat
 
-    if valid?(character, combat) do
-      buff = %Combat.Buff{
-        key: @array_key,
-        applies: %{attack: -n, defense: -n, damage: -n, armor: -n}
-      }
+    case valid_reason(character, combat) do
+      :ok ->
+        buff = %Combat.Buff{
+          key: @array_key,
+          applies: %{attack: -n, defense: -n, damage: -n, armor: -n}
+        }
 
-      combat =
-        combat
-        |> Combat.apply_temp(%{attack: n, defense: n, damage: n, armor: n})
-        |> Combat.add_buff(buff)
+        combat =
+          combat
+          |> Combat.apply_temp(%{attack: n, defense: n, damage: n, armor: n})
+          |> Combat.add_buff(buff)
 
-      conn
-      |> put_character(%{character | meta: %{character.meta | combat: combat}})
-      |> render(CommandView, "text", %{
-        text: "[反两仪刀阵] 你与#{leader_name}站定两仪方位，顿时两人之间显得浑然天成、毫无破绽。\n"
-      })
-      |> prompt(CommandView, "prompt", %{})
-    else
-      conn
+        conn
+        |> put_character(%{character | meta: %{character.meta | combat: combat}})
+        |> render(CommandView, "text", %{
+          text: "[反两仪刀阵] 你与#{leader_name}站定两仪方位，顿时两人之间显得浑然天成、毫无破绽。\n"
+        })
+        |> prompt(CommandView, "prompt", %{})
+
+      {:error, reason} ->
+        conn
+        |> render(CommandView, "text", %{text: reason})
+        |> prompt(CommandView, "prompt", %{})
     end
   end
 
-  defp valid?(character, combat) do
+  defp valid_reason(character, combat) do
     stats = character.meta.stats
     vitals = character.meta.vitals
 
-    Stats.skill(stats, "fanliangyi-dao") >= 30 &&
-      Stats.mapped(stats, "blade") == "fanliangyi-dao" &&
-      match?(%{skill_type: "blade"}, Combat.weapon(combat)) &&
-      vitals.max_neili >= 50 &&
-      not Combat.buff_active?(combat, @array_key)
+    cond do
+      Stats.skill(stats, "fanliangyi-dao") < 30 ->
+        {:error, "你的反两仪刀法等级不足（需 >= 30），无法加入刀阵。\n"}
+
+      Stats.mapped(stats, "blade") != "fanliangyi-dao" ->
+        {:error, "你未将刀法映射到反两仪刀法，无法加入刀阵。\n"}
+
+      not match?(%{skill_type: "blade"}, Combat.weapon(combat)) ->
+        {:error, "你没有持刀，无法加入刀阵。\n"}
+
+      vitals.max_neili < 50 ->
+        {:error, "你的内力上限不足（需 >= 50），无法加入刀阵。\n"}
+
+      Combat.buff_active?(combat, @array_key) ->
+        {:error, "你已经在刀阵中了，无法重复加入。\n"}
+
+      true ->
+        :ok
+    end
   end
 end
