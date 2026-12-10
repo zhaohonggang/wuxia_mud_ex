@@ -6,6 +6,7 @@ defmodule Kantele.Combat.Skills.Performs.ChansiShou.Qin do
   未命中：扣 20 真气、busy 3。
   `final/3`（do_damage 回调）在目标侧追加后半段文案：2/3 概率让对方
   busy damage/15，否则鲜血狂喷。
+  `do_damage` 的第 5 参 `percent`（35）为护甲穿透比例，已用 `Vitals.damage_pierce/5` 实现。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -196,12 +197,8 @@ defmodule Kantele.Combat.Skills.Performs.ChansiShou.Qin do
       #      COMBAT_D->do_damage(me, target, UNARMED_ATTACK, damage, 35, final)
       #      me->start_busy(2);
       vitals = character.meta.vitals
-
-      vitals =
-        vitals
-        |> Vitals.damage(:qi, damage)
-        # LPC: wound = (damage - random(armor)) * percent / 100（armor 未建模）
-        |> Vitals.wound(:qi, div(damage * 35, 100))
+      armor = Map.get(Combat.effective_applies(character.meta.combat), :armor, 0)
+      vitals = Vitals.damage_pierce(vitals, :qi, damage, 35, armor)
 
       character = %{character | meta: %{character.meta | vitals: vitals}}
 

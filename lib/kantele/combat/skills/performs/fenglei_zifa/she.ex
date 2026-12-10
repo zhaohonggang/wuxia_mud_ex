@@ -170,7 +170,22 @@ defmodule Kantele.Combat.Skills.Performs.FengleiZifa.She do
   end
 
   # LPC: eff_status_msg(p) —— 定义于 /kungfu/skill/eff_msg.h（状态描述按 qi 百分比）。
-  # TODO: 该表位于独立头文件，逐条移植待补；当前返回空串以避免引入额外文案。
+  # 色码 HIG/HIY/HIR/RED/NOR 已剥离，保留纯中文文案，与 ex 现有文案风格一致。
+  defp eff_status_msg(p) when is_integer(p) do
+    cond do
+      p == 100 -> "看起来充满活力，一点也不累。"
+      p > 95 -> "似乎有些疲惫，但是仍然十分有活力。"
+      p > 90 -> "看起来可能有些累了。"
+      p > 80 -> "动作似乎有点不太灵光，但仍然有条不紊。"
+      p > 65 -> "气喘嘘嘘，看起来状况并不太好。"
+      p > 50 -> "似乎十分疲惫，看来需要好好休息了。"
+      p > 40 -> "招架已然散乱，正勉力支撑著不倒下去。"
+      p > 30 -> "看起来已经力不从心了。"
+      p > 15 -> "歪歪斜斜地站都站立不稳，眼看就要倒地。"
+      true -> "已经陷入半昏迷状态，随时都可能摔倒晕去。"
+    end
+  end
+
   defp eff_status_msg(_p), do: ""
 
   defp ref(character) do

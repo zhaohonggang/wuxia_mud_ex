@@ -9,8 +9,8 @@ defmodule Kantele.Combat.Skills.Performs.BenleiZhang.Lei do
   命中扣 300 真气并忙乱 3，失手扣 200 真气并忙乱 2。
 
   核对说明：
-  - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，Elixir 侧 Vitals 未建模
-    护甲，按同级迁移惯例只做 `Vitals.damage(:qi, damage)`；
+  - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，已用 `Vitals.damage_pierce/5`
+    实现（percent=25，目标 `effective_applies[:armor]` 参与伤害衰减）；
   - `living(target)` 门槛未实现，由目标侧 `combat/perform-incoming` 兜底；
   - `me->query_temp("secondary_weapon")` 副兵器检查未实现。
   """
@@ -179,8 +179,10 @@ defmodule Kantele.Combat.Skills.Performs.BenleiZhang.Lei do
     vitals =
       if hit do
         # C: damage = damage * 3 + random(damage * 5)
+        #      COMBAT_D->do_damage(me, target, UNARMED_ATTACK, damage, 25, ...)
         dmg = base * 3 + Engine.rand(rng, base * 5)
-        Vitals.damage(character.meta.vitals, :qi, dmg)
+        armor = Map.get(Combat.effective_applies(character.meta.combat), :armor, 0)
+        Vitals.damage_pierce(character.meta.vitals, :qi, dmg, 25, armor)
       else
         character.meta.vitals
       end

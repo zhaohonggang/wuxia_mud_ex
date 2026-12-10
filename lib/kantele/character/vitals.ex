@@ -94,6 +94,29 @@ defmodule Kantele.Character.Vitals do
   end
 
   @doc """
+  Direct damage with armor pierce (LPC COMBAT_D->do_damage percent).
+
+  `percent` is the armor-pierce ratio (0-100): `damage * percent / 100` pierces
+  armor and deals full damage; the remaining `damage * (100 - percent) / 100`
+  is reduced by `armor` before applying. Armor cannot reduce below 0 damage.
+  """
+  def damage_pierce(%__MODULE__{} = vitals, :qi, damage, percent, armor)
+      when damage >= 0 and percent >= 0 and percent <= 100 and armor >= 0 do
+    pierce = div(damage * percent, 100)
+    normal = damage - pierce
+    actual = pierce + max(normal - armor, 0)
+    %{vitals | qi: max(vitals.qi - actual, 0)}
+  end
+
+  def damage_pierce(%__MODULE__{} = vitals, :jing, damage, percent, armor)
+      when damage >= 0 and percent >= 0 and percent <= 100 and armor >= 0 do
+    pierce = div(damage * percent, 100)
+    normal = damage - pierce
+    actual = pierce + max(normal - armor, 0)
+    %{vitals | jing: max(vitals.jing - actual, 0)}
+  end
+
+  @doc """
   Healing effect (LPC receive_heal/3): raise current value toward max_*, not exceeding cap
 
   Opposite of damage, only raises current value, doesn't move wound cap.

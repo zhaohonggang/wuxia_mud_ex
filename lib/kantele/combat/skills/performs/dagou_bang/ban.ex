@@ -15,6 +15,7 @@ defmodule Kantele.Combat.Skills.Performs.DagouBang.Ban do
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
   alias Kantele.Combat.Performs
+  alias Kantele.Feature.Damage
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
   alias Kantele.Character.Stats
@@ -191,8 +192,16 @@ defmodule Kantele.Combat.Skills.Performs.DagouBang.Ban do
         kill_msg = "$n全身一颤，立足不稳，被$N这招击得飞起，重重的跌落在地上。\n"
         conn = Broadcast.publish(conn, kill_msg, n1: attacker.name, n2: character.name)
 
-        # TODO: 跨进程击晕（unconcious）补全
-        Performs.feedback(attacker, 50, 1)
+    # LPC: target->set("eff_qi", 1); target->set("eff_jing", 1); target->unconcious(me)
+    vitals = %{character.meta.vitals | qi: 1, jing: 1}
+    character = %{character | meta: %{character.meta | vitals: vitals}}
+    character =
+      case Damage.unconcious(character) do
+        {:ok, c} -> c
+        _ -> character
+      end
+
+    Performs.feedback(attacker, 50, 1)
 
         conn
         |> put_character(character)

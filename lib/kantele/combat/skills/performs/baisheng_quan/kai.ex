@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
   `cuff/2 + random(cuff*2/3)`；命中扣 100 真气并忙乱 2，失手扣 60 真气并忙乱 3。
 
   差异（已核对，按本引擎语义落地）：
-  - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，Elixir 侧 Vitals 未建模
-    护甲，按同级迁移惯例只做 `Vitals.damage(:qi, damage)`；
+  - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，已用 `Vitals.damage_pierce/5`
+    实现（percent=50，目标 `effective_applies[:armor]` 参与伤害衰减）；
   - 前置广播在 .c 中被 `NOR + HIR "混沌初开" NOR + WHT` 拆为三段字面量
     （`+` 阻止 C 侧 join_adjacent 合并），此处按原样拆为三段，运行时再
     `Enum.join` 合一；
@@ -186,8 +186,10 @@ defmodule Kantele.Combat.Skills.Performs.BaishengQuan.Kai do
     vitals =
       if hit do
         # C: damage = damage / 2 + random(damage * 2 / 3)
+        #      COMBAT_D->do_damage(me, target, UNARMED_ATTACK, damage, 50, ...)
         dmg = div(skill, 2) + Engine.rand(rng, div(skill * 2, 3))
-        Vitals.damage(character.meta.vitals, :qi, dmg)
+        armor = Map.get(Combat.effective_applies(character.meta.combat), :armor, 0)
+        Vitals.damage_pierce(character.meta.vitals, :qi, dmg, 50, armor)
       else
         character.meta.vitals
       end

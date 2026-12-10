@@ -7,7 +7,7 @@ defmodule Kantele.Combat.Skills.Performs.FeifengWhip.Wu do
   `random(whip) > target_force/2`，命中伤害 `(force+whip)/8` 后
   `+random(damage)`（外伤 30%）。
   注意：LPC 门禁文案写的是「段家剑法」（原文如此，非笔误迁移）。
-  命中后追加一次 `do_attack` × 3 连击（TODO）。
+  命中后追加一次 `do_attack` × 3 连击（已按 LPC `for (i = 0; i < 3; i++) COMBAT_D->do_attack(me, target, weapon, 0)` 迁移）。
   """
 
   @behaviour Kantele.Combat.Perform

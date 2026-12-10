@@ -11,7 +11,8 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Dan do
   - 手中毒药（`query_temp("handing")`）的物品名与消耗：本引擎无 handing 物品，
     缺省以「毒丸」代名（与 `.c` 的 `name = NOR + RED "毒丸"` 分支一致）。
   - 命中后的 `fire_poison` 附加毒与护甲 `consistence` 损耗、`receive_wound("jing", ...)`：
-    条件宿主（NPC）/jing 创伤/装备耐久未接，见目标侧 TODO。
+    已接通（目标侧 `do_resolve_incoming`：`Vitals.damage/wound(:jing)`、`ConditionEvent.apply_poison`、
+    `wear_armor` 三者均落地；NPC/玩家共用同一条件落地与心跳通道）。
   """
 
   @behaviour Kantele.Combat.Perform

@@ -132,7 +132,12 @@ defmodule Kantele.Combat.Skills.Performs.YufengZhen.Ying do
     combat = character.meta.combat
     combat = Combat.start_busy(combat, 2 + :rand.uniform(2))
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
-    # TODO: 减少暗器数量 weapon.amount - 1
+    # LPC: weapon->add_amount(-1)
+    handing = Map.get(character.meta.temp || %{}, "handing")
+    if handing and Map.get(handing, :amount, 0) > 0 do
+      handing = %{handing | amount: handing.amount - 1}
+      character = %{character | meta: %{character.meta | temp: Map.put(character.meta.temp || %{}, "handing", handing)}}
+    end
 
     conn = Broadcast.publish(conn, "$N身不慌，足不移，手掌只是轻轻一抖，只见一点寒光闪过，闪电般的射向$n！", n1: character.name)
 

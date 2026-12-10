@@ -5,6 +5,7 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Canhe do
   三段剑气：每段先判对手六脉神剑格反分支（剑气被折返，反伤攻击方），否则按该段
   各自的 ap/dp 公式调用 `COMBAT_D->do_damage`（直接伤害 + percent 比例外伤）或结算
   闪避文案。攻击方扣内力 / 忙乱 / 反伤经 `combat/perform-feedback` 事件回执。
+  `do_damage` 的第 5 参 `percent` 为护甲穿透比例，已用 `Vitals.damage_pierce/5` 实现。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -342,11 +343,8 @@ miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击
 
       if hit do
         vitals = character.meta.vitals
-
-        vitals =
-          vitals
-          |> Vitals.damage(:qi, damage)
-          |> Vitals.wound(:qi, div(damage * percent, 100))
+        armor = Map.get(Combat.effective_applies(character.meta.combat), :armor, 0)
+        vitals = Vitals.damage_pierce(vitals, :qi, damage, percent, armor)
 
         character = %{character | meta: %{character.meta | vitals: vitals}}
         conn = Broadcast.publish(conn, opts.hit_msg, bindings)

@@ -46,20 +46,23 @@ EX 实现：每个模块新增 `@sub_skills` 与 `skill_improved/1`，用 `Stats
 | `wushen-jian` | 5 |
 | `xianglong-zhang` | 18 |
 
-### 2.3 后续批次（未闭合，5 项）
+### 2.3 后续批次（已闭合，5 项 — batch 1705）
 
-以下 LPC `skill_improved` 涉及角色 marks/conditions/vitals 超出 Stats 数据，需在
-`SkillUpgrade.improve/3` 传入完整 character 上下文后另案迁移（Task #1698 批次 1705）：
+以下 5 项 LPC `skill_improved` 涉及角色 marks/conditions/vitals，已通过 `SkillUpgrade.improve/3`
+传入完整 character 上下文迁移，并已在 `test/kantele/combat/skills_skill_improved_test.exs`
+第 200-449 行覆盖（41 tests / 0 failures）：
 
-| 技能 | LPC 副作用摘要 |
-|---|---|
-| `dugu-jiujian` | 等级/悟性随机提升 `can_perform/dugu/*`，播领悟文案，满值加 `martial-cognize` |
-| `longxiang-gong` | 400 级解锁 `can_perform/longxiang-gong/zhen`，分层文案 |
-| `qiankun-danuoyi` | 分层文案 + 内功差距走火入魔分支 |
-| `wudoumi-shengong` | 写 `exception/wudoumi-count` 后 `check_count` |
-| `xixing-dafa` | 写 `exception/xixing-count` 后 `check_count` |
+| 技能 | LPC 副作用摘要 | 实现位置 |
+|---|---|---|
+| `dugu-jiujian` | 等级/悟性随机提升 `can_perform/dugu/*`，播领悟文案，满值加 `martial-cognize` | `lib/kantele/combat/skills/dugu_jiujian.ex:415` `skill_improved/2` |
+| `longxiang-gong` | 400 级解锁 `can_perform/longxiang-gong/zhen`，分层文案 | `lib/kantele/combat/skills/longxiang_gong.ex:123` `skill_improved/2` |
+| `qiankun-danuoyi` | 分层文案 + 内功差距走火入魔分支 | `lib/kantele/combat/skills/qiankun_danuoyi.ex:194` `skill_improved/2` |
+| `wudoumi-shengong` | 写 `exception/wudoumi-count` 后 `check_count` | `lib/kantele/combat/skills/wudoumi_shengong.ex:136` `skill_improved/2` |
+| `xixing-dafa` | 写 `exception/xixing-count` 后 `check_count` | `lib/kantele/combat/skills/xixing_dafa.ex:131` `skill_improved/2` |
 
-这些项保持 Task #1698 的后续范围，不在批 70 内静默处理。
+`SkillUpgrade.improve/3` 返回 `{stats, character, improved?, notices}`，`apply_skill_improved/3`
+优先 `skill_improved/2`，回落 `skill_improved/1`。所有调用方（learn_command/study_command/skills_event）
+已改走统一入口。
 
 ### 2.4 引擎收口（已落地）
 

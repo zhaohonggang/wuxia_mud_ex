@@ -8,8 +8,8 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
   命中扣 250 真气并忙乱 2，失手扣 100 真气并忙乱 3。
 
   差异（已核对，按本引擎语义落地）：
-  - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，Elixir 侧 Vitals 未建模
-    护甲，按同级迁移惯例只做 `Vitals.damage(:qi, damage)`；
+  - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，已用 `Vitals.damage_pierce/5`
+    实现（percent=45，目标 `effective_applies[:armor]` 参与伤害衰减）；
   - `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 副兵器检查由 `Skill.secondary_wielding?/1` 落地。
   """
@@ -181,8 +181,10 @@ defmodule Kantele.Combat.Skills.Performs.BazhenZhang.Yin do
     vitals =
       if hit do
         # C: damage = damage / 2 + random(damage)
+        #      COMBAT_D->do_damage(me, target, UNARMED_ATTACK, damage, 45, ...)
         dmg = div(skill, 2) + Engine.rand(rng, skill)
-        Vitals.damage(character.meta.vitals, :qi, dmg)
+        armor = Map.get(Combat.effective_applies(character.meta.combat), :armor, 0)
+        Vitals.damage_pierce(character.meta.vitals, :qi, dmg, 45, armor)
       else
         character.meta.vitals
       end

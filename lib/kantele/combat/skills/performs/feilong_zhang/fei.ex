@@ -20,6 +20,7 @@ defmodule Kantele.Combat.Skills.Performs.FeilongZhang.Fei do
   alias Kantele.Character.Combat
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
+  alias Kantele.World.Room
 
   @perform_id "feilong-zhang/fei"
   @move_name "「龙飞势」"
@@ -153,8 +154,14 @@ defmodule Kantele.Combat.Skills.Performs.FeilongZhang.Fei do
       }
     })
 
-    # LPC: weapon->move(environment(me)); —— 武器脱手，TODO: 落点房间/物品迁移。
-    _ = combat
+    # LPC: weapon->move(environment(me)); 武器脱手，飞向攻击者所在房间。
+    {combat_after_disarm, snapshot} = Combat.disarm(combat)
+    case snapshot && Map.get(snapshot, :instance) do
+      %{} = instance ->
+        Room.add_item(character.room_id, instance)
+      _ -> :ok
+    end
+    character = %{character | meta: %{character.meta | combat: combat_after_disarm}}
 
     conn
     |> put_character(character)
