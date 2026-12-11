@@ -135,9 +135,9 @@ defmodule Kantele.World.Invasion.NPC do
           shen: -1000,
           skills: skills,
           mapped: %{
-            "force" => nation_cfg.skills.force,
-            "dodge" => nation_cfg.skills.dodge,
-            "parry" => nation_cfg.skills.parry
+            "force" => nation_cfg.skills["force"],
+            "dodge" => nation_cfg.skills["dodge"],
+            "parry" => nation_cfg.skills["parry"]
           },
           performs: MapSet.new(),
           tattoo: nil,
