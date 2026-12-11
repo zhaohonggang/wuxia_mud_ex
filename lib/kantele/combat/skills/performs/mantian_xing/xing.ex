@@ -17,8 +17,10 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
   - 起手文案（含两次 `weapon->name()`）在攻击方广播；命中/未命中分支文案在目标侧
     广播（exp/parry 需双方数据，只能在目标侧判定）；`.c` 是累积到 `msg` 后一次
     `message_combatd`，此处按引擎惯例拆分（同 `guzhuo_zhang/yu.ex`）；
-  - `weapon->hit_ob` 的逐次附加伤害（`clear_ahinfo`/`query_ahinfo` 钩子引擎无对应物）
-    折算为附加 qi 伤害 `n` 次 `jiali + 100 + i*10`，其累积文案未建模（无固定字面量）；
+  - `weapon->hit_ob` 的逐次附加伤害已建模：`hit_vital` 先 `Combat.clear_ahinfo/1`
+    重置缓冲区，再 `Combat.put_ahinfo/2` 写入 hit_ob 特殊文案，由
+    `Broadcast.publish` 在消息末尾拼接后自动清空；附加 qi 伤害 `n` 次
+    `jiali + 100 + i*10` 折算为 `extra` 合并进 `Vitals.damage/3`；
   - `target->set_temp("feixing")` + `add_temp("apply/*")` + `call_out("back", …)`
     折算为 `Buff{key: "feixing", applies: %{attack: 70, dodge: 70, parry: 20}}` +
     `apply_temp(%{attack: -70, dodge: -70, parry: -20})`，到期由 `combat/buff-expire`
@@ -26,7 +28,9 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
   - `target->query_temp("feixing")` 门槛在目标侧复验（目标 combat 远程不可得），
     故该文案渲染给目标；`tell_object(me, …)` 无跨进程私有通道，以房间广播替代
     （同 `force/dispel.ex`）；`tell_object(target, …)` 为对目标的私有渲染；
-  - `me->want_kill(target)` / `target->kill_ob(me)` 的敌对标记引擎未建模（同既有先例）；
+  - `me->want_kill(target)` 已建模：攻击方在 `run` 中通过 `Combat.want_kill/2`
+    标记敌意；`target->kill_ob(me)` 已建模：`hit_vital` 与 `light_wound` 分支
+    均通过 `Combat.kill_ob/2` 在目标 combat 上建立对攻击方的敌对关系；
   - `eff_status_msg(p)` 折算为 `Messages.eff_status_msg/1`；`chinese_number(n)` 以
     `@cn_digits` + 本地 `chinese_number/1` 复现（`~w` 签名不含字符串字面量）；
   - `living(target)` 门槛在攻击方无 meta 可查，由目标侧 `combat/perform-incoming`
@@ -75,6 +79,11 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
          :ok <- check_max_neili(character),
          :ok <- check_neili(character),
          :ok <- check_target_alive(target) do
+      # LPC: me->want_kill(target)，攻击方标记对目标的敌意
+      combat = Combat.want_kill(combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+      conn = put_character(conn, character)
+
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
@@ -285,7 +294,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
     if div(my_exp, 2) + Engine.rand(rng, div(my_exp * 3, 2)) > ob_exp do
       # LPC: if (target->query_skill("parry") < me->query_skill("throwing"))
       if Stats.skill(stats, "parry") < throwing do
-        hit_vital(conn, character, bindings, rng, skill, my_exp, ob_exp, jiali, anqi_name, anqi_unit)
+        hit_vital(conn, character, attacker, bindings, rng, skill, my_exp, ob_exp, jiali, anqi_name, anqi_unit)
       else
         light_wound(conn, character, attacker, bindings, rng)
       end
@@ -298,7 +307,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
   end
 
   # 命中要穴：枚数随机链 → n；qi 伤 150 + hit_ob 折算；挂 feixing 减益。
-  defp hit_vital(conn, character, bindings, rng, skill, my_exp, ob_exp, jiali, anqi_name, anqi_unit) do
+  defp hit_vital(conn, character, attacker, bindings, rng, skill, my_exp, ob_exp, jiali, anqi_name, anqi_unit) do
     # LPC: n = 2 + random(2);
     #      if (random(my_exp) > ob_exp) n += 1 + random(2);
     #      if (random(my_exp / 2) > ob_exp) n += 1 + random(2);
@@ -324,10 +333,18 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
 
     combat =
       character.meta.combat
+      # LPC: COMBAT_D->clear_ahinfo()，重置 ahinfo 缓冲区
+      |> Combat.clear_ahinfo()
+      # LPC: weapon->hit_ob 累积特殊文案到 ahinfo，由 message_combatd 一次性拼接发出
+      |> Combat.put_ahinfo("暗器连续命中，伤势叠加，再造成 #{extra} 点伤害。\n")
       |> Combat.apply_temp(%{attack: -70, dodge: -70, parry: -20})
       |> Combat.add_buff(buff)
+      # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+      |> Combat.kill_ob(attacker)
 
     character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
+    # 先把更新后的角色（带 ahinfo 和 kill_ob 关系）写入 conn
+    conn = put_character(conn, character)
     schedule_expire(buff, 2 + Engine.rand(rng, div(skill, 15)))
 
     # LPC: p = target->query("qi") * 100 / target->query("max_qi");
@@ -347,7 +364,6 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
       text: "你现在要穴受到重损，乃至全身乏力，提不上半点力道！\n"
     )
     |> Broadcast.publish("你心知刚才这招已打中对方要寒，不禁暗自冷笑。\n", bindings)
-    |> put_character(character)
   end
 
   # 被拨开要害：轻伤 + 攻击方忙乱 1 + random(2)。
@@ -370,12 +386,16 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
     # LPC: me->start_busy(1 + random(2));
     Performs.feedback(attacker, 0, 1 + Engine.rand(rng, 2))
 
+    # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+    combat = Combat.kill_ob(character.meta.combat, attacker)
+    character = %{character | meta: %{character.meta | combat: combat}}
+    conn = put_character(conn, character)
+
     conn
     |> Broadcast.publish(text, bindings)
     |> render(CommandView, "text",
       text: "你只觉全身几处一阵刺痛，知道自己虽被击中，但却是避开了要穴。\n"
     )
-    |> put_character(character)
   end
 
   # LPC: call_out("back", …) 到期恢复 add_temp 并 tell_object。

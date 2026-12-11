@@ -35,7 +35,12 @@ defmodule Kantele.Character.Combat do
             helping: false,
             # #968 LPC F_ATTACK competitor：NPC 侧竞争对象 id（玩家侧仍用
             # PlayerMeta.attack_competitor）。duel/competition_with 写入。
-            competitor: nil
+            competitor: nil,
+            # 引擎增强：LPC COMBAT_D->clear_ahinfo()/query_ahinfo() 全局攻击信息缓冲区，
+            # 武器 hit_ob 回调可向其中写入额外文案，由 Broadcast.publish 拼接后清空。
+            ahinfo: "",
+            # 引擎增强：LPC me->want_kill(target) 单向敌意标记，记录角色想杀死的目标 id。
+            wants_to_kill: MapSet.new()
 
   defimpl Jason.Encoder do
     # Encodes Kantele.Character.Combat for websocket transmission.
@@ -56,7 +61,9 @@ defmodule Kantele.Character.Combat do
         "temp" => combat.temp,
         "attacked_by" => MapSet.to_list(combat.attacked_by) |> Enum.sort(),
         "helping" => combat.helping,
-        "competitor" => combat.competitor
+        "competitor" => combat.competitor,
+        "ahinfo" => combat.ahinfo,
+        "wants_to_kill" => MapSet.to_list(combat.wants_to_kill) |> Enum.sort()
       }
 
       Jason.Encode.map(encoded, opts)
@@ -108,6 +115,17 @@ defmodule Kantele.Character.Combat do
     %{combat | attacked_by: MapSet.put(combat.attacked_by, id)}
   end
 
+  # 引擎增强：LPC COMBAT_D->clear_ahinfo()，清空 ahinfo 缓冲区。
+  def clear_ahinfo(%__MODULE__{} = combat), do: %{combat | ahinfo: ""}
+
+  # 引擎增强：LPC COMBAT_D->query_ahinfo()，读取 ahinfo 缓冲区内容。
+  def query_ahinfo(%__MODULE__{} = combat), do: combat.ahinfo
+
+  # 引擎增强：向 ahinfo 缓冲区追加文案（武器 hit_ob 回调调用）。
+  def put_ahinfo(%__MODULE__{} = combat, text) when is_binary(text) do
+    %{combat | ahinfo: combat.ahinfo <> text}
+  end
+
   @doc "仇恨 id 列表（aggressive 重开战时优先找这些人）"
   def attacked_by_ids(%__MODULE__{} = combat),
     do: MapSet.to_list(combat.attacked_by)
@@ -126,6 +144,26 @@ defmodule Kantele.Character.Combat do
 
   def remove_enemy(%__MODULE__{} = combat, id) do
     %{combat | enemies: Enum.reject(combat.enemies, &(&1.id == id))}
+  end
+
+  # 引擎增强：LPC me->want_kill(target)，将目标 id 加入单向敌意标记。
+  # target_id 在 EX 中为字符串（如 "npc:1"），故不加类型限制，直接接收任意 term。
+  def want_kill(%__MODULE__{} = combat, target_id) do
+    %{combat | wants_to_kill: MapSet.put(combat.wants_to_kill, target_id)}
+  end
+
+  # 引擎增强：LPC target->kill_ob(me)，在目标 combat 上建立对攻击方的
+  # 战斗关系（等价 add_enemy）。attacker_ref 为 %{id, pid, name, room_id}。
+  # 返回新的目标 combat；调用方需另在攻击方 combat 上调用 want_kill/2。
+  def kill_ob(%__MODULE__{} = combat, attacker_ref) when is_map(attacker_ref) do
+    {combat, _is_new} = add_enemy(combat, attacker_ref)
+    combat
+  end
+
+  # 引擎增强：判断是否在 wants_to_kill 集合中（LPC is_killing(me) 的对应查询）。
+  # target_id 在 EX 中为字符串（如 "npc:1"），故不加类型限制，直接接收任意 term。
+  def is_killing?(%__MODULE__{} = combat, target_id) do
+    MapSet.member?(combat.wants_to_kill, target_id)
   end
 
   def fighting?(%__MODULE__{} = combat), do: not Enum.empty?(combat.enemies)

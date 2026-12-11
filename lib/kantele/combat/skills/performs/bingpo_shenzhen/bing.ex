@@ -17,7 +17,9 @@ defmodule Kantele.Combat.Skills.Performs.BingpoShenzhen.Bing do
   - 未命中：攻击方忙乱 3。
 
   核对说明：
-  - `weapon->hit_ob` / `clear_ahinfo` / `query_ahinfo` 钩子引擎无对应物，未建模；
+  - `weapon->hit_ob` / `clear_ahinfo` / `query_ahinfo` 已建模：`hit_vital` 通过
+    `Combat.put_ahinfo/2` 将 hit_ob 特殊文案写入 ahinfo 缓冲区，由
+    `Broadcast.publish` 在消息末尾拼接后自动清空（对应 LPC `message_combatd`）；
   - `target->set_temp("bingpo")` + `add_temp("apply/*")` + `call_out("back", …)`
     折算为 `Buff{key: "bingpo", applies: %{attack: 70, dodge: 70, parry: 20}}` +
     `apply_temp(%{attack: -70, dodge: -70, parry: -20})`，到期由 `combat/buff-expire`
@@ -307,8 +309,12 @@ defmodule Kantele.Combat.Skills.Performs.BingpoShenzhen.Bing do
       character.meta.combat
       |> Combat.apply_temp(%{attack: -70, dodge: -70, parry: -20})
       |> Combat.add_buff(buff)
+      # LPC: weapon->hit_ob 向 ahinfo 缓冲区写入特殊文案，由 Broadcast.publish 一次性拼接发出
+      |> Combat.put_ahinfo("只感伤口处透处阵阵寒意，顿觉全身软弱无力。\n")
 
     character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
+    # 先把更新后的角色（带 ahinfo）写入 conn，以便 Broadcast.publish 能读取到 ahinfo
+    conn = put_character(conn, character)
     schedule_expire(buff, 2 + Engine.rand(rng, max(div(skill, 15), 1)))
 
     # LPC: p = target->query("qi") * 100 / target->query("max_qi");
@@ -317,17 +323,17 @@ defmodule Kantele.Combat.Skills.Performs.BingpoShenzhen.Bing do
     suffix = "( $n" <> Messages.eff_status_msg(p) <> " )\n"
 
     # LPC: msg += HIR "只听$n" HIR "惨叫一声，" + weapon->name() + HIR
-    #      "已经射中要害，只感伤口处透处阵阵寒意，顿觉全身软弱无力。\n" NOR;
+    #      "已经射中要害。\n" NOR;
+    #      hit_ob 特殊文案通过 ahinfo 缓冲区在 Broadcast.publish 中追加
     text =
       "只听$n惨叫一声，" <>
-        anqi_name <> "已经射中要害，只感伤口处透处阵阵寒意，顿觉全身软弱无力。\n" <> suffix
+        anqi_name <> "已经射中要害。\n" <> suffix
 
     # LPC: me->start_busy 无（要穴命中不加攻击方忙乱）
     conn
     |> Broadcast.publish(text, bindings)
     |> render(CommandView, "text", text: "你现在要穴受到重损，乃至全身乏力，提不上半点力道！\n")
     |> Broadcast.publish("你心知刚才这招已打中对方要害，不禁暗自冷笑。\n", bindings)
-    |> put_character(character)
   end
 
   # 被避开要害：qi 伤 100、上限伤 40 + 攻击方忙乱 1 + random(2)。
