@@ -16,8 +16,9 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
   - `target->affect_by("qianzhu_wandushou", …)` 折算为
     `ConditionEvent.apply_poison/2`（`.c` 未给毒名，此处补 `"蛛蛊毒"`
     供显示，属信息性补充）；
-  - `me->want_kill(target)` / `target->kill_ob(me)` 的仇恨标志本引擎未建模，
-    战斗关系由 `combat.enemies` 表达，故不落代码（仅在此说明）；
+  - `me->want_kill(target)` / `target->kill_ob(me)` 的仇恨标志已在
+    `run/1`（攻击方 `want_kill`）与 `do_resolve_incoming/4`（目标方 `kill_ob`，
+    命中/未命中两分支）中落地；
   - `target->query("not_living")` 未建模，目标侧
     `combat/perform-incoming` 的死亡检查兜底（同 `living(target)` 门槛）；
   - `query_skill_mapped("hand")` 直接比对 `Stats.mapped/2`（技能 ID）；
@@ -34,6 +35,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
   alias Kalevala.Event
   alias Kantele.Character.CommandView
   alias Kantele.Character.ConditionEvent
+  alias Kantele.Character.Combat
   alias Kantele.Character.Family
   alias Kantele.Character.Vitals
   alias Kantele.Character.Stats
@@ -99,6 +101,11 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
          :ok <- check_levels(character),
          :ok <- check_mapped(character),
          :ok <- check_resources(character) do
+      # LPC: me->want_kill(target)，攻击方标记对目标的敌意
+      combat = Combat.want_kill(character.meta.combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+      conn = put_character(conn, character)
+
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
@@ -262,6 +269,10 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
       # LPC: me->add("neili", -200); me->start_busy(2);
       Performs.feedback(attacker, 200, 2)
 
+      # LPC: target->kill_ob(me)，受害者对攻击方建立战斗关系
+      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      conn = put_character(conn, character)
+
       conn
       |> Broadcast.publish(
         "$p只觉得一股如山的劲力顺指尖猛攻过来，只觉得全身毒气狂窜，“哇”的一声吐出一口黑血！\n",
@@ -272,6 +283,10 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
       # LPC: me->start_busy(4); me->add("neili", -80);
       #      msg += CYN "可是$p" CYN "运足内力，以深厚的内功"
       #             "化解了这一指的毒劲。\n" NOR;
+      # LPC: target->kill_ob(me)，受害者对攻击方建立战斗关系
+      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      conn = put_character(conn, character)
+
       Performs.feedback(attacker, 80, 4)
 
       conn
