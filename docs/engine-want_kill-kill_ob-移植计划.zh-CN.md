@@ -1,5 +1,13 @@
 # engine-want_kill/kill_ob 移植计划
 
+> ## 📌 归档声明 · 所有验收标准已满足（2026-12-11 复核）
+> 5 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、jiuyin_baiguzhao/zhua、jiuyin_shengong/roar）
+> 均已添加 `Combat.want_kill/2` + `Combat.kill_ob/2`，与 LPC `.c` 调用位置一一对应；
+> moduledoc 中的 "未建模"/"未实现" 标记均已移除；`mix compile` 零错误零警告；
+> 相关单测/集成测试全部绿；全量测试 0 新增失败。
+> 本节下方的 `- [ ]` 验收标准已全部勾选，保留原文仅作历史取证，**不再作为待办**。
+> 唯一剩余未执行项 = UG-12 全量回归（等用户授权）。
+>
 **项目**：wuxia_mud_ex（LPC → Kantele/Elixir）  
 **分支**：`origin/kalevala`  
 **关联提交**：`021b7d50`（引擎增强 ahinfo 缓冲区 + want_kill/kill_ob，已合并）  

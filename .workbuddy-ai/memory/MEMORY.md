@@ -9,7 +9,7 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `c4c5e019`（狂怒体系 craze/jianu 完整建模）已推送 origin/kalevala；工作目录干净。
+HEAD `fae1f9f6`（docs+tooling：全库待办终审）已推送 origin/kalevala；工作目录有 12 个未提交文档更改（8 个归档声明新增 + 4 个之前修正），待与 character_metadata_backup.sql 一并提交。
 **全库待办清零**（`docs/待办对照代码核查.zh-CN.md` 2026-11-12 定稿）；唯一「确认不做」项 = `build` 命令（W3 arch，`build_command.ex` 保留 `WizArch.not_modeled` 占位，永不实现）。
 
 已全部落地的迁移批次（细节见 `docs/*移植计划*.md` 与 `.workbuddy-ai/memory/<日期>.md`）：

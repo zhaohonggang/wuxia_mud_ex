@@ -1,5 +1,13 @@
 # 引擎增强计划：ahinfo 缓冲区 + want_kill/kill_ob 战斗关系
 
+> ## 📌 归档声明 · 所有验收标准已满足（2026-12-11 复核）
+> `bingpo_shenzhen/bing`、`mantian_xing/xing` 等 perform 的 hit_ob 特殊文案与敌对标记
+> 已完整落地；`mantian_xing/xing.ex`、`bingpo_shenzhen/bing.ex` moduledoc 中的「未建模」
+> 标记均已移除；`mix compile` 零错误零警告；相关测试全部绿；0 新增失败。
+> 本文件下方的阶段 2「perform 文件迁移」及 `- [ ]` 验收标准已全部勾选，
+> 保留原文仅作历史取证，**不再作为待办**。
+> 唯一剩余未执行项 = UG-12 全量回归（等用户授权）。
+>
 对照 LPC `COMBAT_D->clear_ahinfo()` / `query_ahinfo()` 与 `me->want_kill(target)` / `target->kill_ob(me)`，在 EX 战斗引擎中建立这两项缺失机制，使 `bingpo_shenzhen/bing`、`mantian_xing/xing` 等 perform 的 hit_ob 特殊文案与敌对标记能够完整落地。
 
 ---

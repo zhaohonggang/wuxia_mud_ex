@@ -4,6 +4,14 @@
 > 回源：`C:\files\git\mud`
 > 触发：2026-12-11 记忆/文档审计时，`docs/combat-system.zh-CN.md:92` 仍写
 > 「毒、狂怒值(jianu)、团队/仇杀系统未移植」，逐项回源核实后确认真实缺口。
+>
+> ## 📌 归档声明 · 全库待办清零（2026-12-11 复核）
+> G1–G8 为移植前的「缺口」快照，均已在 §2「实施项（全部落地）」中逐项闭合：
+> Craze.max_craze/1 + current/put_current/improve/cost 已落地；jianu 存 meta.env（落盘）；
+> combatd.c:684-696 主加伤已接入 damage_calc；baihua-cuoquan 加伤已补；hp 已显示愤怒；
+> pique_command 已逐行对齐 LPC cmds/skill/pique.c。
+> 下方 §1.3「EX 侧现状（缺口）」表为历史快照，**不再作为待办**。
+> 唯一剩余未执行项 = UG-12 全量回归（等用户授权）。
 
 ## 一、回源结论
 
