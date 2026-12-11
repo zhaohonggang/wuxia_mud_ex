@@ -70,8 +70,13 @@ defmodule Kantele.Combat.Skills.Force.Roar do
 
       targets = combat.enemies
 
-      Enum.each(targets, fn target ->
+      {_sent, conn, character} = Enum.reduce(targets, {[], conn, character}, fn target, {sent, conn, character} ->
         if target.id != character.id and Process.alive?(target.pid) do
+          # LPC: me->want_kill(ob[i])，攻击方标记对每个受害者的敌意
+          combat = Combat.want_kill(character.meta.combat, target.id)
+          character = %{character | meta: %{character.meta | combat: combat}}
+          conn = put_character(conn, character)
+
           send(target.pid, %Event{
             from_pid: self(),
             topic: "combat/perform-incoming",
@@ -82,6 +87,9 @@ defmodule Kantele.Combat.Skills.Force.Roar do
               rng: &:rand.uniform/1
             }
           })
+          {[target | sent], conn, character}
+        else
+          {sent, conn, character}
         end
       end)
 
@@ -122,9 +130,14 @@ defmodule Kantele.Combat.Skills.Force.Roar do
       con = Stats.skill(character.meta.stats, "con") || character.meta.stats.con || 20
 
       if div(skill, 2) + Engine.rand(rng, max(div(skill, 2), 1)) < con * 2 do
+        # con 对抗通过，受害者未受影响，不建立敌对关系
         Performs.feedback(attacker, %{neili_cost: 0, busy: 0})
         conn
       else
+        # LPC: ob[i]->kill_ob(me)，受害者对攻击方建立战斗关系（无论是否造成伤害）
+        character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+        conn = put_character(conn, character)
+
         max_neili = character.meta.vitals.max_neili
         damage = skill - div(max_neili, 10)
 
