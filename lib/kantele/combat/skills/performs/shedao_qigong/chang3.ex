@@ -12,6 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.ShedaoQigong.Chang3 do
   alias Kantele.Combat.Broadcast
   alias Kantele.Character.CommandView
   alias Kantele.Character.Stats
+  alias Kantele.Character.Combat
   alias Kalevala.Event
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Messages
@@ -43,6 +44,12 @@ defmodule Kantele.Combat.Skills.Performs.ShedaoQigong.Chang3 do
           rng: rng
         }
       })
+
+      # LPC: me->want_kill(target); me->kill_ob(target);
+      combat = Combat.want_kill(combat, target.id)
+      combat = Combat.kill_ob(combat, ref(target))
+      character = %{character | meta: Map.put(character.meta, :combat, combat)}
+      conn = put_character(conn, character)
 
       apply_effect(conn, character)
     else

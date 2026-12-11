@@ -9,9 +9,9 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `f438c3fe`（fix: invasion NPC build_invader KeyError :force on string-keyed map）已推送 origin/kalevala。
-工作目录干净，无未提交修改。
-已全部落地：F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705；xuanyuan_arrow/baibu；五项挂起 #1641/#1642/#1647/#1688/#1689；引擎增强 ahinfo+want_kill/kill_ob（4 阶段完毕）；want_kill/kill_ob 迁移 9 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua、sanku_shengong/roar、force/roar、qianzhu_wandushou/zhugu、jiuyin_shengong/roar，moduledoc "未建模" 标记已移除，docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立）。
+HEAD `eeb581e6`（fix: batch 1705 — dugu-jiujian martial-cognize/jue improve 迁移至 SkillUpgrade.improve/3）已推送 origin/kalevala。
+工作目录有未提交修改（Phase 4 want_kill/kill_ob 迁移）：bluesea_force/mie.ex、jinwu_goufa/duo.ex、jiuyin_shengong/shou.ex、jiuyin_shengong/zhua.ex、kuihua_mogong/qiong.ex、zhuihun_jian/zhu.ex（6 个，want_kill 仅，已编译通过）；shedao_qigong/chang3.ex、shedu_qiqiao/da.ex、tonggui_jian/fen.ex、zhengliangyi_jian/sui.ex、zhengliangyi_jian/wu.ex（5 个，want_kill+kill_ob，已编译通过）。huagong_dafa/hua.ex、never_defeated/lei.ex、xixing_dafa/suck.ex、force/shot.ex 为前序已完成项。
+已全部落地：F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705（dugu-jiujian 3×martial-cognize + jue.ex 自定义 improve_skill/3 均已迁移）；xuanyuan_arrow/baibu；五项挂起均已闭合（#1641 heal 目标显式指定 `42c668e4`；#1642 taiji-quan/tu eff_status_msg 10 阶 qi 表 `8cdb8afb`；#1647 多段 do_attack 6 技能 `ab683da0`；#1688 曲目 do_effect 13/13 `d1e8c333`；#1689 research.c 资格门/knowledge/query_scale/query_action 4 组 `d1e8c333`）；引擎增强 ahinfo+want_kill/kill_ob（4 阶段完毕）；want_kill/kill_ob 迁移 25 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua、sanku_shengong/roar、force/roar、qianzhu_wandushou/zhugu、jiuyin_shengong/roar、force/shot、huagong_dafa/hua、never_defeated/lei、xixing_dafa/suck、mantian_xing/xing、bluesea_force/mie、jinwu_goufa/duo、jiuyin_shengong/shou、jiuyin_shengong/zhua、kuihua_mogong/qiong、zhuihun_jian/zhu、shedao_qigong/chang3、shedu_qiqiao/da、tonggui_jian/fen、zhengliangyi_jian/sui、zhengliangyi_jian/wu，moduledoc "未建模" 标记已移除，docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立）。
 
 ## 保真度审计/闭合项
 - #1497 四项闭合；#1584/85/82 F_MASTER 299/299 可查，异常不自动修。

@@ -60,6 +60,11 @@ defmodule Kantele.Combat.Skills.Performs.ZhengliangyiJian.Sui do
         }
       })
 
+      # LPC: me->want_kill(target);
+      combat = Combat.want_kill(combat, target.id)
+      character = %{character | meta: Map.put(character.meta, :combat, combat)}
+      conn = put_character(conn, character)
+
       apply_effect(conn, character, weapon_name)
     else
       {:error, message} ->
@@ -310,6 +315,10 @@ defmodule Kantele.Combat.Skills.Performs.ZhengliangyiJian.Sui do
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
+
+    # LPC: target->kill_ob(me);
+    combat = Combat.kill_ob(character.meta.combat, ref(attacker))
+    character = %{character | meta: Map.put(character.meta, :combat, combat)}
 
     # LPC: 命中 me->start_busy(6) + me->set("neili", 0)；失手 me->start_busy(8)
     #      （命中另有 me->add("max_neili", -random(50))，feedback 不支持攻击方

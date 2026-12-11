@@ -164,6 +164,11 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
         n2: target.name
       )
 
+    # LPC: me->want_kill(target)，攻击方标记对目标的敌意（在 taixuan 检查之后）
+    combat = Combat.want_kill(character.meta.combat, target.id)
+    character = %{character | meta: %{character.meta | combat: combat}}
+    conn = put_character(conn, character)
+
     # LPC: if (target->query_skill("taixuan-gong", 1)) { message_sort(HIG …); return 1; }
     if taixuan?(target) do
       conn
@@ -237,6 +242,9 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
 
       character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
+      # LPC: if (! target->is_killing(me)) target->kill_ob(me);
+      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+
       # LPC: me->start_busy(2 + random(2)); me->add("neili", -100);
       Performs.feedback(attacker, 100, 2 + Engine.rand(rng, 2))
 
@@ -248,6 +256,9 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
       #                "了开去。\n" NOR, me, target);
       #      me->start_busy(2 + random(3)); me->add("neili", -100);
       Performs.feedback(attacker, 100, 2 + Engine.rand(rng, 3))
+
+      # LPC: if (! target->is_killing(me)) target->kill_ob(me);
+      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
 
       conn
       |> Broadcast.publish(

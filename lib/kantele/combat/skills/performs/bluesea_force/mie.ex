@@ -49,6 +49,10 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Mie do
         }
       })
 
+      # LPC: me->want_kill(target)
+      combat = Combat.want_kill(character.meta.combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+
       # LPC: me->add("neili", -60); me->start_busy(1 + random(2));（皆为无条件）
       vitals = character.meta.vitals
       vitals = %{vitals | neili: max(vitals.neili - 60, 0)}

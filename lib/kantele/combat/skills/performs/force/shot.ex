@@ -29,6 +29,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Shot do
 
   import Kalevala.Character.Conn
 
+  alias Kalevala.Event
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
   alias Kantele.Character.Stats
@@ -246,13 +247,46 @@ defmodule Kantele.Combat.Skills.Performs.Force.Shot do
     vitals = %{vitals | neili: max(vitals.neili - 100, 0)}
     character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
+    # LPC: me->start_busy(1 + random(3)); me->add("neili", -100);
+    combat = Combat.start_busy(character.meta.combat, 1 + :rand.uniform(3))
+    vitals = %{vitals | neili: max(vitals.neili - 100, 0)}
+    character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
+
+    # LPC: me->want_kill(target)，攻击方标记对目标的敌意
+    combat = Combat.want_kill(character.meta.combat, target.id)
+    character = %{character | meta: %{character.meta | combat: combat}}
+
+    # 发送 perform-incoming 事件到目标，由目标侧 resolve_incoming 处理 kill_ob
+    send(target.pid, %Event{
+      from_pid: self(),
+      topic: "combat/perform-incoming",
+      data: %{
+        attacker: ref(character),
+        perform_id: "force/shot",
+        rng: &:rand.uniform/1
+      }
+    })
+
     # LPC: message_combatd(msg, me, target);
-    # 内力对抗、毒素施加、目标忙乱 2 在真实实现的目标侧结算；
-    # 三段分支文案见 target_resisted_message/0 等（`@doc false`）。
     conn
     |> Broadcast.publish(message, n1: character.name, n2: Map.get(target, :name))
     |> put_character(character)
     |> assign(:prompt, false)
+  end
+
+  # LPC: if (! target->is_killing(me)) target->kill_ob(me);
+  @impl true
+  def resolve_incoming(conn, character, attacker, data) do
+    if character.meta.combat.dead do
+      conn
+    else
+      do_resolve_incoming(conn, character, attacker, data)
+    end
+  end
+
+  defp do_resolve_incoming(conn, character, attacker, data) do
+    character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+    conn |> put_character(character)
   end
 
   # LPC: if (an / 2 + random(an) < dn * 2 / 3)
@@ -272,6 +306,10 @@ defmodule Kantele.Combat.Skills.Performs.Force.Shot do
   @doc false
   def target_evaded_message,
     do: "可是$n见势不妙，急忙腾挪身形，终于避开了$N的弹毒攻击。\n"
+
+  defp ref(character) do
+    %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
+  end
 
   defp du_name(du), do: Map.get(du.item, :name, "")
 

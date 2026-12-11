@@ -65,6 +65,10 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Lei do
         }
       })
 
+      # LPC: me->want_kill(target)
+      combat = Combat.want_kill(character.meta.combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+
       apply_effect(conn, character, target, wn, rng)
     else
       {:error, message} ->

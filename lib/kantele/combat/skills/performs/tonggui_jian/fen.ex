@@ -61,6 +61,11 @@ defmodule Kantele.Combat.Skills.Performs.TongguiJian.Fen do
         }
       })
 
+      # LPC: me->want_kill(target);
+      combat = Combat.want_kill(combat, target.id)
+      character = %{character | meta: Map.put(character.meta, :combat, combat)}
+      conn = put_character(conn, character)
+
       apply_effect(conn, character, target)
     else
       {:error, message} ->
@@ -170,6 +175,10 @@ defmodule Kantele.Combat.Skills.Performs.TongguiJian.Fen do
   end
 
   defp do_resolve_incoming(conn, character, attacker, data) do
+    # LPC: target->kill_ob(me);
+    combat = Combat.kill_ob(character.meta.combat, ref(attacker))
+    character = %{character | meta: Map.put(character.meta, :combat, combat)}
+
     stats = character.meta.stats
     ap = Map.get(data, :ap, 0)
     damage = Map.get(data, :damage, 0)

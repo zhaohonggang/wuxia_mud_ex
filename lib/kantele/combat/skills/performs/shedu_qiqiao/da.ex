@@ -181,6 +181,10 @@ defmodule Kantele.Combat.Skills.Performs.SheduQiqiao.Da do
 
     Performs.feedback(attacker, 50, 2)
 
+    # LPC: target->kill_ob(me);
+    combat = Combat.kill_ob(character.meta.combat, ref(attacker))
+    character = %{character | meta: Map.put(character.meta, :combat, combat)}
+
     put_character(conn, character)
   end
 
