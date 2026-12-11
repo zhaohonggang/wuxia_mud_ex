@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
     B) 修为碾压（max_neili > 目标 2 倍）：damage = -1 → target->die，即死；
     C) 常规：目标忙乱 1+random(3)，damage = (ap+force)/2 + random((ap+force)/2)，
        70% 外伤，命中部位取目标 limbs 随机（无则“要害”）。
-  未命中忙乱 2。命中后令目标 kill_ob（框架内战斗关系已建立，不另建模）。
+  未命中忙乱 2。命中/未命中后均建立 me->want_kill(target) 与 target->kill_ob(me)。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -48,6 +48,11 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
          :ok <- check_prepared(character),
          :ok <- check_resources(character),
          :ok <- check_target_alive(target) do
+      # LPC: me->want_kill(target)，攻击方标记对目标的敌意
+      combat = Combat.want_kill(character.meta.combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+      conn = put_character(conn, character)
+
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
@@ -189,6 +194,9 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
         # LPC: if (me->query("max_neili") < target->query("max_neili") * 4 / 5 &&
         #          me->query_skill("force") < target->query_skill("force"))
         attacker_max_neili < div(target_max_neili * 4, 5) and attacker_force < target_force ->
+          # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+          character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+
           conn
           |> Broadcast.publish(
             Messages.interpolate(
@@ -252,6 +260,9 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
             ]
             |> Enum.join("")
 
+          # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+          character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+
           conn
           |> Broadcast.publish(Messages.interpolate(msg, bindings))
           |> put_character(character)
@@ -259,6 +270,9 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
     else
       # LPC: 未命中：me->start_busy(2)
       Performs.feedback(attacker, 0, 2)
+
+      # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
 
       conn
       |> Broadcast.publish(

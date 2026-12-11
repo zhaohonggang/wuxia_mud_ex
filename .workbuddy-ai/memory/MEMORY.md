@@ -10,8 +10,8 @@ PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.1
 
 ## 当前状态
 HEAD `021b7d50`（feat: 引擎增强 ahinfo 缓冲区 + want_kill/kill_ob 战斗关系）已推送 origin/kalevala。
-工作目录干净，仅 `.workbuddy-ai/memory/MEMORY.md` 与 `2026-12-10.md` 有未提交修改。
-已全部落地：F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705；xuanyuan_arrow/baibu；五项挂起 #1641/#1642/#1647/#1688/#1689；引擎增强 ahinfo+want_kill/kill_ob（4 阶段完毕）。
+工作目录干净，无未提交修改。
+已全部落地：F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705；xuanyuan_arrow/baibu；五项挂起 #1641/#1642/#1647/#1688/#1689；引擎增强 ahinfo+want_kill/kill_ob（4 阶段完毕）；want_kill/kill_ob 迁移 5 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua，moduledoc "未建模" 标记已移除，docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立）。
 
 ## 保真度审计/闭合项
 - #1497 四项闭合；#1584/85/82 F_MASTER 299/299 可查，异常不自动修。

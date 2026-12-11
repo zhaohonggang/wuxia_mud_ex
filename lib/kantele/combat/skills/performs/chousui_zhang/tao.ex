@@ -17,8 +17,9 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
     `//me->query_skill("force")` 即原意），此处按原意取 `force` 等级；
   - `call_out("unconcious_me", 1, me)` 折算为 `Performs.feedback` 的
     `:unconcious` 键（`Kantele.Feature.Damage.unconcious/1` 承接）；
-  - `me->want_kill(target)` / `target->kill_ob(me)` 的仇恨建立未实现
-    （同 `beiming_shengong/suck.ex`）；
+  - `me->want_kill(target)` / `target->kill_ob(me)` 已建模：`run` 中通过
+    `Combat.want_kill/2` 标记攻击方敌意，`do_resolve_incoming` 结算末尾
+    通过 `Combat.kill_ob/2` 在目标 combat 上建立对攻击方的敌对关系；
   - `target->affect_by("fire_poison", …)` 折算为 `ConditionEvent.apply_poison/2`
     （`.c` 未给毒名，此处补 `"name"` 供显示）；
   - `if (objectp(du)) destruct(du)` 手中毒药的析构未实现（无毒药物品模型）；
@@ -67,6 +68,11 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
          :ok <- check_powerup(character),
          :ok <- check_handing(character),
          :ok <- check_target_alive(target) do
+      # LPC: me->want_kill(target)，攻击方标记对目标的敌意
+      combat = Combat.want_kill(character.meta.combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+      conn = put_character(conn, character)
+
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
@@ -272,11 +278,18 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
       |> Broadcast.publish(
         Messages.interpolate("$N一声惨笑，长叹一声，眼前一黑，倒在了地上。\n\n", bindings)
       )
+      # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+      |> put_character(%{
+        character
+        | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+      })
     else
       # LPC: if (ap + random(ap) < target->query_skill("dodge"))
       if ap + Engine.rand(rng, ap) < Stats.skill(stats, "dodge") do
         # LPC: if (! target->is_busy()) target->start_busy(5);
         character = start_busy_unless(character, 5)
+        # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+        character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
 
         conn
         |> Broadcast.publish(
@@ -310,6 +323,8 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
 
         # LPC: if (! target->is_busy()) target->start_busy(10);
         character = start_busy_unless(character, 10)
+        # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+        character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
 
         conn
         |> Broadcast.publish(

@@ -15,7 +15,9 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Suck do
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.BeimingShengong.Suck`
     （由 `exert_list`/`perform_list` 双路派发），本文件为并存的对齐副本；
-  - `me->want_kill(target)` / `target->kill_ob(me)` 的仇恨建立未实现；
+  - `me->want_kill(target)` / `target->kill_ob(me)` 已建模：吸取成功后通过
+    `Combat.want_kill/2` 标记攻击方对目标敌意，通过 `Combat.kill_ob/2`
+    在目标 combat 上建立对攻击方的敌对关系；
   - 目标 `not_living`/`race` 判定依赖 `character.meta`，以 `.dead` 近似。
   """
 
@@ -36,6 +38,11 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Suck do
     with {:ok, target} <- check_target(character),
          {:ok, conn} <- check_gates(conn, character, target),
          {:ok, character, target} <- apply_perform(character, target) do
+      # LPC: me->want_kill(target)，攻击方标记对目标的敌意
+      combat = Combat.want_kill(character.meta.combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+      conn = put_character(conn, character)
+
       conn
       |> resolve_suck(character, target)
     else
@@ -241,12 +248,16 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Suck do
     conn =
       conn
       |> Broadcast.publish(message, n1: character.name, n2: target.name)
+      # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
       |> put_character(%{
         target
         | meta: %{
             target.meta
             | vitals: %{target.meta.vitals | max_neili: max(target.meta.vitals.max_neili - sucked, 0)},
-              combat: Combat.start_busy(target.meta.combat, 2)
+              combat:
+              target.meta.combat
+              |> Combat.kill_ob(%{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id})
+              |> Combat.start_busy(2)
           }
       })
 

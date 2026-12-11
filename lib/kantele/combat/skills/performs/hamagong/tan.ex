@@ -18,7 +18,9 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
     `inventory` 中 `meta.handing` 的物件近似（同 `force/shot.ex` 约定）；
   - `du->name()` 缺省为空串，避免引入 `.c` 之外的文案；
   - 毒药数量扣减（`destruct`）折算为移出 `inventory`；
-  - `want_kill` / `kill_ob` 敌对关系建立引擎未建模。
+  - `me->want_kill(target)` / `target->kill_ob(me)` 已建模：`run` 中通过
+    `Combat.want_kill/2` 标记攻击方敌意，`do_resolve_incoming` 结算末尾通过
+    `Combat.kill_ob/2` 在目标 combat 上建立对攻击方的敌对关系。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -50,6 +52,11 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
          {:ok, du} <- find_handing_poison(character),
          :ok <- check_du_is_poison(du),
          :ok <- check_target_alive(target) do
+      # LPC: me->want_kill(target)，攻击方标记对目标的敌意
+      combat = Combat.want_kill(character.meta.combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+      conn = put_character(conn, character)
+
       apply_effect(conn, character, du, target, rng)
     else
       {:error, message} ->
@@ -229,11 +236,16 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
     # LPC: if (me->query("neili") / 2 + random(me->query("neili")) < target->query("neili"))
     if div(neili, 2) + Engine.rand(rng, max(neili, 1)) < character.meta.vitals.neili do
       # LPC: msg += WHT "然而$n轻轻一抖，将$N射过来的" + du->name() + WHT "悉数震开。\n" NOR;
-      Broadcast.publish(
-        conn,
+      conn
+      |> Broadcast.publish(
         Enum.join(["然而$n轻轻一抖，将$N射过来的", du_name, "悉数震开。\n"], ""),
         bindings
       )
+      # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+      |> put_character(%{
+        character
+        | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+      })
     else
       # LPC: ap = me->query_skill("poison", 1) / 2 + me->query_skill("force");
       ap = div(poison_skill, 2) + force_skill
@@ -242,7 +254,13 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
       # LPC: if (ap / 2 + random(ap) < target->query_skill("dodge") * 3 / 2)
       if div(ap, 2) + Engine.rand(rng, max(ap, 1)) < div(dodge * 3, 2) do
         # LPC: msg += WHT "$n见势不妙，急忙腾挪身形，避开了$N的攻击。\n" NOR;
-        Broadcast.publish(conn, "$n见势不妙，急忙腾挪身形，避开了$N的攻击。\n", bindings)
+        conn
+        |> Broadcast.publish("$n见势不妙，急忙腾挪身形，避开了$N的攻击。\n", bindings)
+        # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+        |> put_character(%{
+          character
+          | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+        })
       else
         # LPC: msg += GRN "$n连忙躲闪，结果仍然觉得微微一阵酸麻。\n" NOR;
         #      target->affect_by(du->query("poison_type"), du->query("poison"));
@@ -258,7 +276,13 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
               put_session(conn, "conditions", conditions)
           end
 
-        Broadcast.publish(conn, "$n连忙躲闪，结果仍然觉得微微一阵酸麻。\n", bindings)
+        conn
+        |> Broadcast.publish("$n连忙躲闪，结果仍然觉得微微一阵酸麻。\n", bindings)
+        # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+        |> put_character(%{
+          character
+          | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+        })
       end
     end
   end

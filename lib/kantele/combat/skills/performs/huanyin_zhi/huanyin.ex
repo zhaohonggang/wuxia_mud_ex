@@ -17,7 +17,9 @@ defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
   - `target->affect_by("huanyin_poison", …)` 折算为 `ConditionEvent.apply_poison/2`
     （`.c` 未给毒名，此处补 `"name" => "幻阴寒毒"`，取自
     `kungfu/condition/huanyin_poison.c` 的 `chinese_name()`，仅供显示）；
-  - `me->want_kill(target)` / `target->kill_ob(me)` 的敌对标记未在引擎侧建模。
+  - `me->want_kill(target)` / `target->kill_ob(me)` 已建模：`run` 中通过
+    `Combat.want_kill/2` 标记攻击方敌意，`do_resolve_incoming` 结算末尾通过
+    `Combat.kill_ob/2` 在目标 combat 上建立对攻击方的敌对关系。
   """
 
   @behaviour Kantele.Combat.Perform
@@ -54,6 +56,11 @@ defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
          :ok <- check_mapped(character),
          :ok <- check_resources(character),
          :ok <- check_target_alive(target) do
+      # LPC: me->want_kill(target)，攻击方标记对目标的敌意
+      combat = Combat.want_kill(character.meta.combat, target.id)
+      character = %{character | meta: %{character.meta | combat: combat}}
+      conn = put_character(conn, character)
+
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
@@ -228,6 +235,9 @@ defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
 
       Performs.feedback(attacker, 320, 2)
 
+      # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+
       conn
       |> Broadcast.publish(
         Messages.interpolate(
@@ -240,6 +250,9 @@ defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
       # LPC: msg += CYN "可是$p" CYN "运足内力，以深厚的内功化解了这一指的阴寒内力。\n" NOR;
       #      me->start_busy(4); me->add("neili", -80);
       Performs.feedback(attacker, 80, 4)
+
+      # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
+      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
 
       conn
       |> Broadcast.publish(
