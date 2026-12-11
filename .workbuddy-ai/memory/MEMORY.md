@@ -9,9 +9,9 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `021b7d50`（feat: 引擎增强 ahinfo 缓冲区 + want_kill/kill_ob 战斗关系）已推送 origin/kalevala。
+HEAD `f438c3fe`（fix: invasion NPC build_invader KeyError :force on string-keyed map）已推送 origin/kalevala。
 工作目录干净，无未提交修改。
-已全部落地：F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705；xuanyuan_arrow/baibu；五项挂起 #1641/#1642/#1647/#1688/#1689；引擎增强 ahinfo+want_kill/kill_ob（4 阶段完毕）；want_kill/kill_ob 迁移 5 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua，moduledoc "未建模" 标记已移除，docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立）。
+已全部落地：F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705；xuanyuan_arrow/baibu；五项挂起 #1641/#1642/#1647/#1688/#1689；引擎增强 ahinfo+want_kill/kill_ob（4 阶段完毕）；want_kill/kill_ob 迁移 9 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua、sanku_shengong/roar、force/roar、qianzhu_wandushou/zhugu、jiuyin_shengong/roar，moduledoc "未建模" 标记已移除，docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立）。
 
 ## 保真度审计/闭合项
 - #1497 四项闭合；#1584/85/82 F_MASTER 299/299 可查，异常不自动修。
