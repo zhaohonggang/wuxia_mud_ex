@@ -30,6 +30,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Combat
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Skill
   alias Kantele.World.Room
@@ -475,6 +476,13 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
 
                         acc = put_character(acc, target)
 
+                        # LPC: me->want_kill(obs[i]); me->fight_ob(obs[i]); obs[i]->kill_ob(me);
+                        combat = Combat.want_kill(character.meta.combat, target.id)
+                        combat = Combat.add_enemy(combat, ref(target))
+                        combat = Combat.kill_ob(target.meta.combat, ref(character))
+                        character = %{character | meta: %{character.meta | combat: combat}}
+                        acc = put_character(acc, character)
+
                         # LPC: tell_object(obs[i], ...心神不定...)
                         Broadcast.publish(
                           acc,
@@ -504,6 +512,16 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       "shan" => Kantele.Combat.Skills.Performs.QixianWuxingjian.Shan,
       "yin" => Kantele.Combat.Skills.Performs.QixianWuxingjian.Yin,
       "zhu" => Kantele.Combat.Skills.Performs.QixianWuxingjian.Zhu
+    }
+  end
+
+  # 构建攻击者 ref，供 Combat.kill_ob / add_enemy 使用（与 LPC previous_object/this_object 语义对齐）
+  defp ref(character) do
+    %{
+      id: character.id,
+      pid: character.pid,
+      name: character.name,
+      room_id: character.room_id
     }
   end
 end

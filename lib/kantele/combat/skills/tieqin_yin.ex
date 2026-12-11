@@ -14,6 +14,7 @@ defmodule Kantele.Combat.Skills.TieqinYin do
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Combat
   alias Kantele.Combat.Broadcast
   alias Kantele.World.Room
 
@@ -162,6 +163,13 @@ defmodule Kantele.Combat.Skills.TieqinYin do
 
                     acc = put_character(acc, target)
 
+                    # LPC: me->want_kill(obs[i]); me->fight_ob(obs[i]); obs[i]->kill_ob(me);
+                    combat = Combat.want_kill(character.meta.combat, target.id)
+                    combat = Combat.add_enemy(combat, ref(target))
+                    combat = Combat.kill_ob(target.meta.combat, ref(character))
+                    character = %{character | meta: %{character.meta | combat: combat}}
+                    acc = put_character(acc, character)
+
                     # LPC: tell_object(obs[i],
                     #              "你听得心神不定，只感呼吸不畅，鼓膜受震，几欲晕倒。\n");
                     Broadcast.publish(
@@ -187,6 +195,16 @@ defmodule Kantele.Combat.Skills.TieqinYin do
   @impl true
   def perform_list() do
     %{}
+  end
+
+  # 构建攻击者 ref，供 Combat.kill_ob / add_enemy 使用（与 LPC previous_object/this_object 语义对齐）
+  defp ref(character) do
+    %{
+      id: character.id,
+      pid: character.pid,
+      name: character.name,
+      room_id: character.room_id
+    }
   end
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====

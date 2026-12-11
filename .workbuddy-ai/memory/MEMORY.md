@@ -9,12 +9,50 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `eeb581e6`（fix: batch 1705 — dugu-jiujian martial-cognize/jue improve 迁移至 SkillUpgrade.improve/3）已推送 origin/kalevala。
-工作目录有未提交修改（Phase 4 want_kill/kill_ob 迁移）：bluesea_force/mie.ex、jinwu_goufa/duo.ex、jiuyin_shengong/shou.ex、jiuyin_shengong/zhua.ex、kuihua_mogong/qiong.ex、zhuihun_jian/zhu.ex（6 个，want_kill 仅，已编译通过）；shedao_qigong/chang3.ex、shedu_qiqiao/da.ex、tonggui_jian/fen.ex、zhengliangyi_jian/sui.ex、zhengliangyi_jian/wu.ex（5 个，want_kill+kill_ob，已编译通过）。huagong_dafa/hua.ex、never_defeated/lei.ex、xixing_dafa/suck.ex、force/shot.ex 为前序已完成项。
+HEAD `1596c58f`（feat: complete surge_force/force_roar want_kill/fight_ob/kill_ob; fix zhugu is_killing?; update moduledocs）已推送 origin/kalevala。
+工作目录干净（git status 无未提交修改）。
+Phase 4 want_kill/kill_ob/fight_ob 迁移全部落地：
+- 25 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua、sanku_shengong/roar、force/roar、qianzhu_wandushou/zhugu、jiuyin_shengong/roar、force/shot、huagong_dafa/hua、never_defeated/lei、xixing_dafa/suck、mantian_xing/xing、bluesea_force/mie、jinwu_goufa/duo、jiuyin_shengong/shou、jiuyin_shengong/zhua、kuihua_mogong/qiong、zhuihun_jian/zhu、shedao_qigong/chang3、shedu_qiqiao/da、tonggui_jian/fen、zhengliangyi_jian/sui、zhengliangyi_jian/wu）moduledoc "未建模" 标记已移除；
+- 2 个 exert（surge_force/roar want_kill+fight_ob/kill_ob；skills/force_roar fight_ob/add_enemy）；
+- qianzhu_wandushou/zhugu.ex 两分支 kill_ob 已补 Combat.is_killing?/2 检查，与 LPC `if (! target->is_killing(me)) target->kill_ob(me)` 对齐；
+- force/roar.ex、never_defeated/lei.ex、surge_force.ex moduledoc "未建模"说明已移除；
+- docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立。
+huagong_dafa/hua.ex、never_defeated/lei.ex、xixing_dafa/suck.ex、force/shot.ex 为前序已完成项。
 已全部落地：F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705（dugu-jiujian 3×martial-cognize + jue.ex 自定义 improve_skill/3 均已迁移）；xuanyuan_arrow/baibu；五项挂起均已闭合（#1641 heal 目标显式指定 `42c668e4`；#1642 taiji-quan/tu eff_status_msg 10 阶 qi 表 `8cdb8afb`；#1647 多段 do_attack 6 技能 `ab683da0`；#1688 曲目 do_effect 13/13 `d1e8c333`；#1689 research.c 资格门/knowledge/query_scale/query_action 4 组 `d1e8c333`）；引擎增强 ahinfo+want_kill/kill_ob（4 阶段完毕）；want_kill/kill_ob 迁移 25 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua、sanku_shengong/roar、force/roar、qianzhu_wandushou/zhugu、jiuyin_shengong/roar、force/shot、huagong_dafa/hua、never_defeated/lei、xixing_dafa/suck、mantian_xing/xing、bluesea_force/mie、jinwu_goufa/duo、jiuyin_shengong/shou、jiuyin_shengong/zhua、kuihua_mogong/qiong、zhuihun_jian/zhu、shedao_qigong/chang3、shedu_qiqiao/da、tonggui_jian/fen、zhengliangyi_jian/sui、zhengliangyi_jian/wu，moduledoc "未建模" 标记已移除，docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立）。qianzhu_wandushou/zhugu.ex 两分支 kill_ob 已补 Combat.is_killing?/2 检查，与 LPC `if (! target->is_killing(me)) target->kill_ob(me)` 对齐。额外补齐：surge_force/roar（want_kill+fight_ob/kill_ob）、skills/force_roar（fight_ob/add_enemy）、force/roar.ex 与 never_defeated/lei.ex moduledoc "未建模"说明已移除。
 
 ## 保真度审计/闭合项
 - #1497 四项闭合；#1584/85/82 F_MASTER 299/299 可查，异常不自动修。
+
+## 已完成（2026-12-11）
+
+### skill-do_effect-移植计划.zh-CN.md —— 13 个曲目 do_effect 全部落地
+- 13 个 LPC `do_effect` 实现，EX 13 个（全部有 do_effect/2，xiaoao-jianghu 额外有 do_effect/3），无空操作。
+- 架构阻塞 7 项已全部通过现有机制覆盖（Room.characters_for_conn、Room.flag?、put_character+Vitals、Broadcast.publish n2、play.ex do_effect/3 传 jifa、Process.send_after+Combat.Buff、Engine.attack_round）。
+- 4 个伤害型曲目补齐 `want_kill`/`fight_ob`/`kill_ob`：
+  - bihai_chaosheng.ex、tieqin_yin.ex、xiyu_tiezheng.ex、qixian_wuxingjian.ex
+  - 各在 do_effect reduce 循环中补齐 `Combat.want_kill`/`Combat.add_enemy`/`Combat.kill_ob` + `defp ref/1`
+- 验证：`mix compile` 通过（0 error）；`mix test` 83 tests（4 曲目测试 + 2 play 测试），0 failures。
+- 文档已更新：docs/skill-do_effect-移植计划.zh-CN.md 从"未开始"改为"全部落地"。
+
+## 8 项已研究（2026-12-11）
+
+按 LPC 逐项核对，最终处置如下；如需恢复可重新评估，不得自动作为待办任务推进：
+
+| # | 项 | LPC 现状 | EX 现状 | 处置 | 理由 |
+|---|----|---------|--------|------|------|
+| 1 | sex 经历 | `me->query("sex")` 仅作为 gender 记录（非空即真），用于 `query_neili_improve` | `meta.env[:sex]` 已跟踪，在 `reborn.ex` `@clear_env_keys` 中随转世清空 | **不做** | 无专门的"sex 经历"系统，LPC 中仅为 gender 字段，EX 已完整对齐，无信息丢失 |
+| 2 | skybook 丹药 | `skybook` 作为房间标志（room flag），被 4 个伤害型曲目技能检查作为屏蔽门 | 同 LPC，`Map.get(room, :skybook, false)` 已在 bihai_chaosheng/tieqin_yin/xiyu_tiezheng/qixian_wuxingjian 的 do_effect 中作为门检查 | **不做** | 无"skybook 丹药"道具/系统，仅房间标志，EX 已完整对齐，无信息丢失 |
+| 3 | 婚姻存款 | LPC 婚姻系统有 engage/divorce，但无联名婚姻储蓄账户 | `meta.spouse` + engage_command + divorce_command + spouse_sadness 均已实现；仅有个人 `bank_coins`（钱庄存款） | **不做** | 无联名婚姻储蓄账户概念，EX 婚姻系统与钱庄存款已分别完整对齐，无信息丢失 |
+| 4 | balance 存款 | LPC `feature/banker.c` do_deposit/do_withdraw/do_check | `bank_command.ex` + `banker.ex` 完全实现 deposit/withdraw/transfer/convert，`bank_coins` 字段在 `character_metadata` schema 中 | **已完成 · 可关闭** | EX 与 LPC 逐行对齐，`mix compile` + 测试通过 |
+| 5 | 转世境界全套 | LPC zhuan_player/update.c:447-745（4 前置门：HellZhenPass, DiZangPass, SkyPass, 大宗师 combat_exp ≥ 800M）、animaout.c（元婴出世）、breakup.c（打通任督二脉）、death 处理 | `reborn.ex`（zhuan_player/1，4 前置门全部落地）、`animaout_command.ex`（try_animaout/2 概率判定，+1500 max_jingli）、`breakup_command.ex`（force ≥ 450, max_neili ≥ 5000, qi/jing/jingli ≥ 90%, potential ≥ 1000）、combat events 中的 death 处理 | **部分完成** | rebirth/animaout/breakup 已全部落地；`大宗师评价` (opinion) 缺失 — `ultrap?/1` 仅检查 combat_exp ≥ 800M，无显式评价系统；若需境界效果，可用常驻 buff 近似 |
+| 6 | build 命令 (W3 arch) | LPC `cmds/arch/build.c` 巫师建造命令 | `build_command.ex` 返回 `WizArch.not_modeled(conn, "build")` | **确认不做** | 用户确认不做，代码保留 `not_modeled` 占位符，永不再实现 |
+| 7 | flee 命令 | LPC `cmds/std/go.c` do_flee() — 战斗中随机出口逃跑 | `flee_command.ex` 完全实现：room/flee → RandomExitEvent → FleeEvent → request_movement | **已完成 · 可关闭** | EX 与 LPC 逐行对齐 |
+| 8 | call_out/do_back exact timing | LPC `call_out()` 延迟回调；`do_back` 未明确定位 | `call_out_event.ex` 已实现 NPC call_out 回调（"npc/call-out" 事件，`module.function(args)` 模式）；`do_back` 在代码库中未找到 | **部分完成** | call_out 已落地；do_back 未发现，属 LPC 源缺陷或有意跳过，不予追究 |
+
+## 剩余任务（待推进）
+
+### UG-12 全量回归（已归档，不自行执行）
+`docs/待全量回归清单.zh-CN.md` 已归档（2026-12-08 UG-12 完成，0 新增失败）。定向测试必跑。commit/push 需用户明确授权，且带 `character_metadata_backup.sql`。
 
 ## 已知既有红（不修，定向测试排除）
 判据：全量回归以 0 新增失败为准；以上均为 pre-existing，不计入新增失败。
