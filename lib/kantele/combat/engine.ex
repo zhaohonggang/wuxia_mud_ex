@@ -69,7 +69,14 @@ defmodule Kantele.Combat.Fighter do
     :secondary_weapon_name,
     # LPC `query_temp(key)` 整表快照：绝招临时标记（如
     # `daojian-guizhen/max_pfm`）须在攻击方进程写、防守方进程的 hit_ob 读。
-    :temp
+    :temp,
+    # 狂怒体系（`Kantele.Combat.Craze`）：
+    # `:craze` = LPC `query_craze()`（`meta.damage.craze`），
+    # `:jianu` = LPC `query("jianu")`（`meta.env[:jianu]`，pique 命令设置）。
+    # 两者被 `damage_calc` 的主加伤（combatd.c:684-696）与
+    # `baihua_cuoquan.hit_ob` 的前置加伤（baihua-cuoquan.c:281）读取。
+    :craze,
+    :jianu
   ]
 
   def new() do
@@ -111,7 +118,9 @@ defmodule Kantele.Combat.Fighter do
       prepared: %{},
       handing: nil,
       secondary_weapon_name: nil,
-      temp: %{}
+      temp: %{},
+      craze: 0,
+      jianu: 0
     }
   end
 
@@ -203,7 +212,10 @@ defmodule Kantele.Combat.Fighter do
           nil -> nil
           snapshot -> Map.get(snapshot, :name)
         end,
-      temp: Map.get(character.meta, :temp) || %{}
+      temp: Map.get(character.meta, :temp) || %{},
+      # 狂怒体系：`query_craze()` 与 `query("jianu")`（见 `Kantele.Combat.Craze`）
+      craze: Kantele.Combat.Craze.current(character),
+      jianu: Kantele.Combat.Craze.jianu(character)
     }
   end
 
@@ -321,6 +333,10 @@ defmodule Kantele.Combat.Round do
     attacker_heal: 0,
     # LPC `me->improve_craze(n)`（qishang-quan 的自伤分支）
     attacker_craze: 0,
+    # LPC `me->cost_craze(n)`（combatd.c:687/693 的狂怒加伤消耗）：
+    # 与上面的 `attacker_craze`（improve 方向）分列，避免正负混淆。
+    # 同样经 `combat/attacker-cost` 回传攻击方进程扣减。
+    attacker_craze_cost: 0,
     # LPC `tell_object(me, msg)`：只发给攻击方自己的私有文案（qishang-quan）
     attacker_msg: nil,
     # LPC `victim->receive_wound("jing", n)`：削减防守方 max_jing（非当前 jing）
@@ -676,7 +692,14 @@ defmodule Kantele.Combat.Engine do
 
     # LPC：damage_bonus 以基础膂力起底，再加力(jiali)/招式 force%
     {jiali, jiali_spent} = jiali_bonus(attacker)
-    damage_bonus = force_bonus(round, attacker.str + jiali)
+    base_bonus = attacker.str + jiali
+
+    # LPC combatd.c:684-696 狂怒加伤：先 `cost_craze(jianu)`，再按剩余 craze
+    # 与 `random(jianu+200) > 200` 掷出「暴怒」追加段。插在招式 `force%`
+    # 之前（LPC 顺序：query_str → jianu → force hit_ob → force%）。
+    {base_bonus, craze_cost, jianu_msg} = apply_jianu(attacker, base_bonus, rng)
+
+    damage_bonus = force_bonus(round, base_bonus)
 
     damage =
       if damage_bonus > 0 do
@@ -742,6 +765,7 @@ defmodule Kantele.Combat.Engine do
           round.segments ++ [Messages.no_damage_msg()]
       end
 
+    segments = append_hook(segments, jianu_msg)
     segments = append_hook(segments, atk_msg)
     segments = append_hook(segments, hit_msg)
     segments = append_hook(segments, force_msg)
@@ -770,6 +794,7 @@ defmodule Kantele.Combat.Engine do
           extra_int(hit_extra, :attacker_heal) + extra_int(force_extra, :attacker_heal),
         attacker_craze:
           extra_int(hit_extra, :attacker_craze) + extra_int(force_extra, :attacker_craze),
+        attacker_craze_cost: craze_cost,
         attacker_msg:
           extra_text(hit_extra, :attacker_msg) || extra_text(force_extra, :attacker_msg),
         extra_attacks:
@@ -938,6 +963,49 @@ defmodule Kantele.Combat.Engine do
   defp cap(value) when value > 400, do: div(value - 400, 4) + 300
   defp cap(value) when value > 200, do: div(value - 200, 2) + 200
   defp cap(value), do: value
+
+  # ---- 狂怒加伤（LPC combatd.c:684-696）----
+
+  # 暴怒文案（原 LPC 带 HIR/NOR 色码，本引擎统一剥色码，保留 $N/$n 占位）
+  @jianu_msg_a "$N大喝一声，双目圆睁，一股凌厉的杀气油然而起！\n"
+  @jianu_msg_b "$N奋不顾身的扑上前来，招招紧逼$n，毫不容情。\n"
+
+  # LPC：
+  #
+  #   damage_bonus = me->query_str();
+  #   if (my["jianu"])
+  #   {
+  #       damage_bonus += me->cost_craze(my["jianu"]);
+  #       if (me->query_craze() > 1000 &&
+  #           random(my["jianu"] + 200) > 200)
+  #       {
+  #           damage_info += random(2) ? A : B;
+  #           me->cost_craze(200 + random(300));
+  #           damage_bonus += my["jianu"] * 2;
+  #       }
+  #   }
+  #
+  # 三处随机严格同序：`random(jianu+200)` → （命中时）`random(2)` → `random(300)`。
+  # `me->query_craze() > 1000` 判的是**第一次 cost_craze 之后**的剩余量。
+  # 返回 `{新 damage_bonus, 本次有效消耗的 craze 总量, 暴怒文案 | nil}`。
+  defp apply_jianu(%{jianu: jianu, craze: craze} = _attacker, damage_bonus, rng)
+       when is_integer(jianu) and jianu > 0 do
+    craze = if is_integer(craze) and craze > 0, do: craze, else: 0
+    first = min(jianu, craze)
+    remaining = craze - first
+    damage_bonus = damage_bonus + first
+
+    if remaining > 1000 and rand(rng, jianu + 200) > 200 do
+      # LPC 次序：先 `random(2)` 选文案，再 `cost_craze(200 + random(300))`
+      msg = if rand(rng, 2) == 0, do: @jianu_msg_a, else: @jianu_msg_b
+      second = min(200 + rand(rng, 300), remaining)
+      {damage_bonus + jianu * 2, first + second, msg}
+    else
+      {damage_bonus, first, nil}
+    end
+  end
+
+  defp apply_jianu(_attacker, damage_bonus, _rng), do: {damage_bonus, 0, nil}
 
   # ---- 招式选择 ----
 

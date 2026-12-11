@@ -2855,7 +2855,7 @@ chats = [
       #                     set("verbs",({"bite"}))
       #   无 set_skill
       #   set("power", 8) -> 顶层 power（loader 已解析，狩猎奖励用）
-      #   set("snake_poison", ...) 的蛇毒机制仍未移植
+      #   set("snake_poison", ...) 的蛇毒机制已由 Kantele.Combat.SnakeVenom 建模
 
   # LPC clone/beast/caihuashe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2884,7 +2884,7 @@ chats = [
       #                     set("verbs",({"bite"}))
       #   无 set_skill
       #   set("power", 12) -> 顶层 power（loader 已解析，狩猎奖励用）
-      #   set("snake_poison", ...) 的蛇毒机制仍未移植
+      #   set("snake_poison", ...) 的蛇毒机制已由 Kantele.Combat.SnakeVenom 建模
 
   # LPC clone/beast/dushe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2913,7 +2913,7 @@ chats = [
       #                     set("verbs",({"bite"}))
       #   无 set_skill
       #   set("power", 22) -> 顶层 power（loader 已解析，狩猎奖励用）
-      #   set("snake_poison", ...) 的蛇毒机制仍未移植
+      #   set("snake_poison", ...) 的蛇毒机制已由 Kantele.Combat.SnakeVenom 建模
 
   # LPC clone/beast/fushe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2944,7 +2944,7 @@ chats = [
       #                     set("verbs",({"bite"}))
       #   无 set_skill
       #   set("power", 10) -> 顶层 power（loader 已解析，狩猎奖励用）
-      #   set("snake_poison", ...) 的蛇毒机制仍未移植
+      #   set("snake_poison", ...) 的蛇毒机制已由 Kantele.Combat.SnakeVenom 建模
 
   # LPC clone/beast/jinshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -2973,7 +2973,7 @@ chats = [
       #                     set("verbs",({"bite"}))
       #   无 set_skill
       #   set("power", 10) -> 顶层 power（loader 已解析，狩猎奖励用）
-      #   set("snake_poison", ...) 的蛇毒机制仍未移植
+      #   set("snake_poison", ...) 的蛇毒机制已由 Kantele.Combat.SnakeVenom 建模
 
   # LPC clone/beast/qingshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -3002,7 +3002,7 @@ chats = [
       #                     set("verbs",({"bite"}))
       #   无 set_skill
       #   set("power", 35) -> 顶层 power（loader 已解析，狩猎奖励用）
-      #   set("snake_poison", ...) 的蛇毒机制仍未移植
+      #   set("snake_poison", ...) 的蛇毒机制已由 Kantele.Combat.SnakeVenom 建模
 
   # LPC clone/beast/wangshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -3031,7 +3031,7 @@ chats = [
       #                     set("verbs",({"bite"}))
       #   无 set_skill
       #   set("power", 20) -> 顶层 power（loader 已解析，狩猎奖励用）
-      #   set("snake_poison", ...) 的蛇毒机制仍未移植
+      #   set("snake_poison", ...) 的蛇毒机制已由 Kantele.Combat.SnakeVenom 建模
 
   # LPC clone/beast/wubushe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }
@@ -3060,7 +3060,7 @@ chats = [
       #                     set("verbs",({"bite"}))
       #   无 set_skill
       #   set("power", 28) -> 顶层 power（loader 已解析，狩猎奖励用）
-      #   set("snake_poison", ...) 的蛇毒机制仍未移植
+      #   set("snake_poison", ...) 的蛇毒机制已由 Kantele.Combat.SnakeVenom 建模
 
   # LPC clone/beast/yanjingshe.c：inherit SNAKE die() 的 item1/item2/item3
   drop_a = { id = "sherou" }

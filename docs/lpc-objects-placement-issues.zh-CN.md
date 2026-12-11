@@ -427,8 +427,14 @@ int valid_leave(object me, string dir) {
 | skills | unarmed/dodge/parry/force 各 500 | LPC |
 | apply | attack 500、unarmed_damage 300、defense 500、armor 300 | LPC 的四条 `set_temp("apply/...")` |
 
-未移植（已写在数据注释里）：`snake_poison`（蛇毒 level/perhit/remain/maximum/supply）、
-`power`、掉落 `item1/2/3`（蛇肉 / 蛇胆 / 血丹）。
+~~未移植（已写在数据注释里）：`snake_poison`（蛇毒 level/perhit/remain/maximum/supply）、
+`power`、掉落 `item1/2/3`（蛇肉 / 蛇胆 / 血丹）。~~
+
+> 📌 **更正（2026-12-11）**：`snake_poison` **已建模并接线**——
+> 数据在 `clone_lib.ucl` / `baituo.ucl` 的 `env = [ { key = "snake_poison/..." } ]`，
+> 消费在 `lib/kantele/combat/snake_venom.ex`（`inherit/char/snake.c hit_ob` 蛇毒分支），
+> 由 `combat_event.ex apply_round/5` 在命中时调用。`power` 与 `drop_a/b/c`
+> 亦已在 UCL 落地。上述「未移植」表述系当批次快照，已失效。
 
 顺带修了提示语的字：数据里是「玄冰**赤**蟒」，LPC 原文是「玄冰**莽**蛇」——
 转换器把 `莽` 误成 `赤`。

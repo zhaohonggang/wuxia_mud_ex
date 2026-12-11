@@ -285,13 +285,27 @@ defmodule Kantele.Combat.Skills.BaihuaCuoquan do
   门槛：`damage >= 150` 且 `skill >= 150`；再过 `damage / 6 > 对方 con`，
   命中则追加创伤 `(damage - 100) / 3`。
 
-  LPC 前置还有一段 `query_craze() > 2000 && query("jianu")` 的加伤
-  （狂怒体系），本引擎快照无 craze / jianu 字段，故未建模。
+  LPC 前置还有一段狂怒加伤（`baihua-cuoquan.c:281-282`）：
+
+      if (me->query_craze() > 2000 && me->query("jianu"))
+              damage_bonus += me->query("jianu");
+
+  该段在两道门槛**之前**执行，故门槛判定用的是加伤后的值。
+  `craze` / `jianu` 由 `Kantele.Combat.Craze` 管理（见
+  `docs/combat-jianu-craze-移植计划.zh-CN.md`）。
   """
   @impl true
   def hit_ob(attacker, victim, damage_bonus, _factor, _rng) do
     skill = Map.get(attacker.skills, "baihua-cuoquan", 0)
     con = Map.get(victim, :con, 0)
+
+    # LPC baihua-cuoquan.c:281-282 狂怒加伤（先于两道门槛）
+    damage_bonus =
+      if Map.get(attacker, :craze, 0) > 2000 do
+        damage_bonus + Map.get(attacker, :jianu, 0)
+      else
+        damage_bonus
+      end
 
     cond do
       damage_bonus < 150 ->

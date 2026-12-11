@@ -27,7 +27,33 @@ defmodule Kantele.Character.HpView do
     ║ 气血：{hp}#{vitals.qi}/#{vitals.max_qi}{/hp}　内力：{ep}#{vitals.neili}/#{vitals.max_neili}{/ep}
     ║ 食物：#{food}　潜能：#{max(potential - learned_points, 0)}
     ║ 实战经验 #{assigns.combat_exp}
+    ║ #{craze_line(assigns)}
     ╚════════════════════════════════════════════
     """
   end
+
+  # LPC hp.c:220-234 的愤怒行：
+  #   满怒 → 「【 愤 怒 】  竖发冲冠（光明磊落）/ 怒火中烧」
+  #   未满 → 「【 愤 怒 】 craze/ max (+jianu)」
+  #   零   → 「【 平 和 】   ---------」
+  defp craze_line(assigns) do
+    craze = Map.get(assigns, :craze) || 0
+
+    cond do
+      craze <= 0 ->
+        "【 平 和 】   ---------"
+
+      Map.get(assigns, :most_craze) ->
+        label = if Map.get(assigns, :personality) == "光明磊落", do: "竖发冲冠", else: "怒火中烧"
+        "【 愤 怒 】  #{label}"
+
+      true ->
+        max_craze = Map.get(assigns, :max_craze) || 0
+        jianu = Map.get(assigns, :jianu) || 0
+
+        "【 愤 怒 】 #{pad(craze, 5)}/ #{pad(max_craze, 5)} (+#{pad(jianu, 3)})"
+    end
+  end
+
+  defp pad(value, width), do: value |> to_string() |> String.pad_leading(width)
 end

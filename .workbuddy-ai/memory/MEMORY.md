@@ -47,7 +47,27 @@ huagong_dafa/hua.ex、never_defeated/lei.ex、xixing_dafa/suck.ex、force/shot.e
 | 5 | 转世境界全套 | LPC zhuan_player/update.c:447-745（4 前置门：HellZhenPass, DiZangPass, SkyPass, 大宗师 ultrap）、animaout.c（元婴出世）、breakup.c（打通任督二脉）、death 处理、ultra.h 大宗师评价 | `reborn.ex`（zhuan_player/1，4 前置门全部落地；`ultrap?/1` = `opinion/ultra` 忠实语义）、`animaout_command.ex`、`breakup_command.ex`、combat events death、`npc/ultra.ex` + `character/ultra_event.ex`（四位大宗师评价，四类全「宗师」→ opinion/ultra=1） | **已对齐 LPC** | opinion 子系统本已落地；本次将 `ultrap?/1` 从 combat_exp≥800M 占位代理改为 `opinion/ultra` 真值，并让 closed/daojian_guizhen/nuoyi 三处 ultrap 消费者回归真值；转世时按 `"opinion/"`/`"opinions/"` 前缀清评价记录（LPC delete("opinion")） |
 | 6 | build 命令 (W3 arch) | LPC `cmds/arch/build.c` 巫师建造命令 | `build_command.ex` 返回 `WizArch.not_modeled(conn, "build")` | **确认不做（唯一）** | 用户确认不做，代码保留 `not_modeled` 占位符，永不再实现 |
 | 7 | flee 命令 | LPC `cmds/std/go.c` do_flee() — 战斗中随机出口逃跑 | `flee_command.ex` 完全实现：room/flee → RandomExitEvent → FleeEvent → request_movement | **已对齐 LPC** | EX 与 LPC 逐行对齐 |
-| 8 | call_out/do_back exact timing | LPC `call_out()` 延迟回调；NPC `do_back`（ouyangke/dao-guo/shanzheng/xuan-ku/xuan-nan）+ 房间 `back` 密道（ma_chufang/qingyanggong） | `call_out_event.ex` + `NpcActions.CallOut`；do_back：`OuyangkeAccept`、`DaoguoRepair`、`LuohanZhen`（xuan-ku/xuan-nan cleanup）、`RoomActions.BackPassage`（ma_chufang→wudu:midao5、qingyanggong→emei:midao5）+ `RoomItemInit` 进房触发 | **已对齐 LPC** | do_back 全部 NPC/房间站点已覆盖并与 LPC 对齐；仅 `shanzheng.c`（单正）整体 NPC 未移植，属独立 NPC/任务缺口，不在本 do_back 项范围内 |
+| 8 | call_out/do_back exact timing | LPC `call_out()` 延迟回调；NPC `do_back`（ouyangke/dao-guo/shanzheng/xuan-ku/xuan-nan）+ 房间 `back` 密道（ma_chufang/qingyanggong） | `call_out_event.ex` + `NpcActions.CallOut`；do_back：`OuyangkeAccept`、`DaoguoRepair`、`LuohanZhen`（xuan-ku/xuan-nan cleanup）、`RoomActions.BackPassage`（ma_chufang→wudu:midao5、qingyanggong→emei:midao5）+ `RoomItemInit` 进房触发 | **已对齐 LPC** | do_back 全部 NPC/房间站点已覆盖并与 LPC 对齐；仅 `shanzheng.c`（单正）整体 NPC 未移植，已按 UG-10「NPC 本体未移植 · 随角色移植批次处理」登记归档（`docs/移植缺口统一执行计划.zh-CN.md:70` 状态 ✅ 已检查归档；`docs/lpc-port-gaps.zh-CN.md:1021`），属独立 NPC/任务缺口，不在本 do_back 项范围内，不得重复计为未登记待办 |
+
+## 狂怒体系 craze/jianu 已建模（2026-12-11）
+
+审计 `docs/combat-system.zh-CN.md:92`「毒、狂怒值、团队/仇杀未移植」时发现：毒与团队/仇杀
+其实早已建模（该行是过时快照），**狂怒值是真缺口**，已全部落地。
+
+- `lib/kantele/combat/craze.ex`：`max_craze/1`（5000/4000/6000/0，唯一真源）、`current/1`、
+  `put_current/2`、`improve/2`、`cost/2`、`most?/1`、`jianu/1`、`put_jianu/2`、
+  `delete_jianu/1`、`pique_max/1`、`wrath?/1`。
+- 存储：`craze` → `meta.damage.craze`（LPC `nosave int craze`，不落盘）；
+  `jianu` → `meta.env[:jianu]`（LPC dbase 键，**落盘**，兼容 atom/string 两形）。
+- `engine.ex`：`Fighter` 增 `:craze`/`:jianu`；`damage_calc` 在 `force_bonus/2` **之前**调
+  `apply_jianu/3`（LPC 顺序 query_str → jianu → force%）；RNG 同序
+  `random(jianu+200)` → `random(2)` → `random(300)`；`Round.attacker_craze_cost`
+  与 `attacker_craze`（improve 方向）**分列**。
+- `pique_command` 逐行对齐 `cmds/skill/pique.c`（`max<1` 人格门、`pts<0` 文案、`/100`|`/70`、
+  `chinese_number`）；`baihua_cuoquan.hit_ob` 补 `craze>2000 && jianu` 加伤；`hp` 增愤怒行。
+- 计划文档：`docs/combat-jianu-craze-移植计划.zh-CN.md`。
+- 顺带更正过时表述：`combat-system.zh-CN.md:92`、`clone_lib.ucl`(10 处)/`baituo.ucl`(8 处)
+  蛇毒注释、`lpc-objects-placement-issues.zh-CN.md`（snake_poison/power/掉落已落地）。
 
 ## 剩余任务（待推进）
 
@@ -60,6 +80,11 @@ huagong_dafa/hua.ex、never_defeated/lei.ex、xixing_dafa/suck.ex、force/shot.e
 - inquiry_sect_masters_test 15–19 / honghua_teaching OOM：UCL 数据回填，32 位 BEAM eheap_alloc 债，单跑绿但全量 OOM。
 - sect_master_test 2：DamoGate min_int<35（warning-only #997）。
 - cross_zone_npc 1 / mingjiao_teaching 1 / lpc_condition 1 / ouyang_teaching 1 / veto_effectiveness 2 / wudu_teaching 1：各自已知原因，不修。
+- **`test/kantele/combat/` 基线 25 failures（2026-12-11 复核）**：多为「失手/目标侧结算」类
+  断言 `conn.private.update_character == nil` 失败（`fenglei_zifa`/`furong_jinzhen`/`huashan_jian`/
+  `dagou_bang`/`force_hostile`/`duanjia_jian`/`boyun_suowu`/`chousui_zhang`/`riyue_bian`/
+  `skills_b3_priority_batch3|4`/`sougu_muyeyingyang`/`t1_tail`/`t2_self_buffs`/`promoter_env`）。
+  **判据**：改动前后同集合同数量即视为 0 新增（已用 `git stash` 基线实测：2845 tests/25 failures）。
 
 ## 易错项（勿“修正”）
 - Loader gate_order 白名单（loader.ex:~2238），新增值须加入，否则回落 permit_first；阴面门派 apprentice 要 no_min_shen=true。

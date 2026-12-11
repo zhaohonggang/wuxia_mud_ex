@@ -431,6 +431,7 @@ defmodule Kantele.Character.CombatEvent do
       round.attacker_wound,
       round.attacker_heal,
       round.attacker_craze,
+      round.attacker_craze_cost,
       round.attacker_msg
     )
 
@@ -572,7 +573,7 @@ defmodule Kantele.Character.CombatEvent do
   # 结算发生在防守方进程，拿不到攻击方状态，故回传一条事件让攻击方自己扣。
   # 与 `combat/enemy-died` 同为「防守方 -> 攻击方」方向的单向后通知。
   defp notify_attacker_cost(attacker, amount, env_updates, temp_updates) do
-    notify_attacker_cost(attacker, amount, env_updates, temp_updates, 0, 0, 0, 0, nil)
+    notify_attacker_cost(attacker, amount, env_updates, temp_updates, 0, 0, 0, 0, 0, nil)
   end
 
   defp notify_attacker_cost(
@@ -584,12 +585,15 @@ defmodule Kantele.Character.CombatEvent do
          wound,
          heal,
          craze,
+         craze_cost,
          msg
        )
        when not (is_integer(amount) and amount > 0) and map_size(env_updates) == 0 and
               map_size(temp_updates) == 0 and not (is_integer(busy) and busy > 0) and
               not (is_integer(wound) and wound > 0) and not (is_integer(heal) and heal > 0) and
-              not (is_integer(craze) and craze > 0) and (not is_binary(msg) or msg == ""),
+              not (is_integer(craze) and craze > 0) and
+              not (is_integer(craze_cost) and craze_cost > 0) and
+              (not is_binary(msg) or msg == ""),
        do: :ok
 
   defp notify_attacker_cost(
@@ -601,6 +605,7 @@ defmodule Kantele.Character.CombatEvent do
          wound,
          heal,
          craze,
+         craze_cost,
          msg
        ) do
     if Process.alive?(attacker.pid) do
@@ -617,6 +622,7 @@ defmodule Kantele.Character.CombatEvent do
             wound: max(wound, 0),
             heal: max(heal, 0),
             craze: max(craze, 0),
+            craze_cost: max(craze_cost, 0),
             msg: msg
           }
         }
@@ -654,6 +660,7 @@ defmodule Kantele.Character.CombatEvent do
     wound = Map.get(data, :wound, 0)
     heal = Map.get(data, :heal, 0)
     craze = Map.get(data, :craze, 0)
+    craze_cost = Map.get(data, :craze_cost, 0)
     env_updates = Map.get(data, :env_updates, %{})
     temp_updates = Map.get(data, :temp_updates, %{})
     msg = Map.get(data, :msg)
@@ -663,18 +670,41 @@ defmodule Kantele.Character.CombatEvent do
          (not is_integer(wound) or wound <= 0) and
          (not is_integer(heal) or heal <= 0) and
          (not is_integer(craze) or craze <= 0) and
+         (not is_integer(craze_cost) or craze_cost <= 0) and
          map_size(env_updates) == 0 and
          map_size(temp_updates) == 0 and
          (not is_binary(msg) or msg == "") do
       conn
     else
-      apply_attacker_cost(conn, amount, busy, wound, heal, craze, env_updates, temp_updates, msg)
+      apply_attacker_cost(
+        conn,
+        amount,
+        busy,
+        wound,
+        heal,
+        craze,
+        craze_cost,
+        env_updates,
+        temp_updates,
+        msg
+      )
     end
   end
 
   def attacker_cost(conn, _event), do: conn
 
-  defp apply_attacker_cost(conn, amount, busy, wound, heal, craze, env_updates, temp_updates, msg) do
+  defp apply_attacker_cost(
+         conn,
+         amount,
+         busy,
+         wound,
+         heal,
+         craze,
+         craze_cost,
+         env_updates,
+         temp_updates,
+         msg
+       ) do
     character = conn.character
 
     amount = if is_integer(amount), do: amount, else: 0
@@ -731,6 +761,18 @@ defmodule Kantele.Character.CombatEvent do
         meta
       end
 
+    # LPC `me->cost_craze(n)`（combatd.c:687/693 的狂怒加伤消耗）：
+    # 与下面的 improve 方向分列。`cost_craze` 不足时扣光（此处 craze_cost
+    # 已由 `Engine` 按剩余量钳过，仍再夹一次以防事件乱序/重复投递）。
+    meta =
+      if is_integer(craze_cost) and craze_cost > 0 and Map.has_key?(meta, :damage) do
+        damage = Map.get(meta, :damage) || %{}
+        current = Map.get(damage, :craze) || 0
+        %{meta | damage: Map.put(damage, :craze, max(current - craze_cost, 0))}
+      else
+        meta
+      end
+
     # 蛇咬中后在蛇自身开启 poison-supply 条件计时器，每 tick 恢复 supply 毒液、
     # 恢满后到期（对应 LPC `me->apply_condition("poison-supply", 1)`）。
     # 只有 env_updates 带 snake_poison/remain 且 meta.env 里有完整 snake_poison 数据时才落条件。
@@ -768,10 +810,8 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   # LPC `clone/user/user.c#query_max_craze()`：人格决定怒气上限，其余人格为 0
-  defp max_craze("光明磊落"), do: 5000
-  defp max_craze("心狠手辣"), do: 4000
-  defp max_craze("国士无双"), do: 6000
-  defp max_craze(_alignment), do: 0
+  # （唯一真源在 `Kantele.Combat.Craze.max_craze/1`，此处仅保留私有别名）
+  defp max_craze(personality), do: Kantele.Combat.Craze.max_craze(personality)
 
   # 蛇自身的 poison-supply 条件：由 SnakeVenom.strike/6 在命中时透出
   # env_updates（snake_poison/remain）与 temp_updates（condition/poison-supply 标记）。

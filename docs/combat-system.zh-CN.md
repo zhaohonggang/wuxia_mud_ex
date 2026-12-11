@@ -89,7 +89,19 @@ scripts/combat_e2e.exs      # 端到端验收脚本（Erlang 分布直连游戏 
 - 昏迷（unconcious）阶段省略，气血归零直接进入死亡流程。
 - ✅ 轻功/招架特技的 `valid_damage/hit_ob` 钩子**已实现**（`engine.ex:230-365`
   `apply_hit_ob`/`apply_valid_damage` + `force.ex:32` `hit_ob/5`）；本行旧述系过时快照。
-- 毒、狂怒值(jianu)、团队/仇杀系统未移植。
+- ✅ **毒已建模**：`lib/kantele/combat/poison_hit.ex`（中毒系 `hit_ob` 公共骨架，
+  `affect_by` 落 condition）、`snake_venom.ex`（`inherit/char/snake.c` 蛇毒注入）、
+  `snake_reward.ex`、`poison.ex` + `kungfu/condition/*` 条件效果。本行旧述系过时快照。
+- ✅ **狂怒值（craze / jianu）已建模**（2026-12-11）：`lib/kantele/combat/craze.ex`
+  承载 `query_max_craze` / `improve_craze` / `cost_craze` / `is_most_craze`；
+  `engine.ex` 的 `damage_calc` 接 `combatd.c:684-696` 主加伤（含「暴怒」段）；
+  `pique`/`jianu` 命令逐行对齐 `cmds/skill/pique.c`；`baihua_cuoquan.hit_ob`
+  接 `baihua-cuoquan.c:281` 前置加伤；`hp` 显示愤怒行。详见
+  `docs/combat-jianu-craze-移植计划.zh-CN.md`。
+- ✅ **团队/仇杀已建模**：`lib/kantele/league.ex`（`adm/daemons/leagued.c` 结社
+  全局服务，含 `hatred` 仇人表、`grant` 击杀权限、`set/no_kill` 个人设置）；
+  战斗侧的 `want_kill`/`kill_ob`/`fight_ob` 仇恨链见
+  `docs/engine-want_kill-kill_ob-移植计划.zh-CN.md`。本行旧述系过时快照。
 
 ## Skill behaviour
 

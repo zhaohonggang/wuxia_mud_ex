@@ -65387,7 +65387,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 30 },
@@ -65430,7 +65431,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 80 },
@@ -65476,7 +65478,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 120 },
@@ -65519,7 +65522,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 40 },
@@ -65573,7 +65577,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 300 },
@@ -65625,7 +65630,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 30 },
@@ -65668,7 +65674,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 45 },
@@ -65714,7 +65721,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 200 },
@@ -65758,7 +65766,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 50 },
@@ -65813,7 +65822,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 300 },
@@ -65860,7 +65870,8 @@ chats = [
     }
 
     # LPC set(...) 属性仓库：is_snake 标记 + snake_poison 毒液表
-    # （毒蛇咬中注入的蛇毒；bite 时的 hit_ob 机制尚未移植，数据先落位）。
+    # （毒蛇咬中注入的蛇毒；由 Kantele.Combat.SnakeVenom 在命中时消费，
+    #   对应 LPC inherit/char/snake.c 的 hit_ob 蛇毒分支）。
     env = [
       { key = "is_snake" value = 1 },
       { key = "snake_poison/level" value = 150 },
