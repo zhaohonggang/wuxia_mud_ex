@@ -72,8 +72,9 @@ defmodule Kantele.Combat.Skills.Force.Roar do
 
       {_sent, conn, character} = Enum.reduce(targets, {[], conn, character}, fn target, {sent, conn, character} ->
         if target.id != character.id and Process.alive?(target.pid) do
-          # LPC: me->want_kill(ob[i])，攻击方标记对每个受害者的敌意
+          # LPC: me->want_kill(ob[i])；me->fight_ob(ob[i])
           combat = Combat.want_kill(character.meta.combat, target.id)
+          {combat, _is_new} = Combat.add_enemy(combat, ref(target))
           character = %{character | meta: %{character.meta | combat: combat}}
           conn = put_character(conn, character)
 
@@ -130,7 +131,7 @@ defmodule Kantele.Combat.Skills.Force.Roar do
       con = Stats.skill(character.meta.stats, "con") || character.meta.stats.con || 20
 
       if div(skill, 2) + Engine.rand(rng, max(div(skill, 2), 1)) < con * 2 do
-        # con 对抗通过，受害者未受影响，不建立敌对关系
+        # con 对抗通过，受害者抵挡攻击，不建立敌对关系（LPC continue 跳过 want_kill/kill_ob）
         Performs.feedback(attacker, %{neili_cost: 0, busy: 0})
         conn
       else

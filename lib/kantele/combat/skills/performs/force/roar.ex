@@ -16,7 +16,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Roar do
     本文件为并存的对齐副本（仅供文案对齐）；受害者的伤害/昏迷在真实实现的
     目标侧 `resolve_incoming/4` 结算，本文件以 `@doc false` 函数保留文案；
   - `living()` 过滤、`die_guard` 保护、`want_kill`/`fight_ob`/`kill_ob`
-    的敌对关系建立引擎未建模；
+    的敌对关系建立已在真实实现 `skills/force_roar.ex` 中落地；
   - `to_chinese(f)` 折算为映射 id 原样（引擎未维护内功 id→中文名 表）；
   - `.c` 的 `yijinjing` 与 `hunyuan-gong` 共用同一条赋值语句，E 侧以
     `when force in [...]` 保持「一条文案」的粒度。

@@ -19,7 +19,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Lei do
   - `me->add("neili",-60)` 与 `me->start_busy(1+random(2))` 无条件 → 攻击方直接结算；
   - `target->die(me)` 即死 → 目标侧 `qi: 0` + `combat.dead: true`
     （先例 `bluesea_force/mie.ex`；`.c` 在 `die` 前先 `message_combatd`，故先广播后置死）；
-  - `me->want_kill(target)` 敌对标记引擎未建模（同既有先例）；
+  - `me->want_kill(target)` 已在 `run/1` 中落地（`Combat.want_kill/2`）；`.c` 无 `target->kill_ob(me)`，故不补 `kill_ob`。
   - `!living(target)` 门槛在攻击方无 meta 可查，恒判存活，由目标侧
     `combat/perform-incoming` 的死亡检查兜底。
   """

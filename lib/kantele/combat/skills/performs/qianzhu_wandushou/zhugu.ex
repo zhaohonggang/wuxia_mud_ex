@@ -269,8 +269,12 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
       # LPC: me->add("neili", -200); me->start_busy(2);
       Performs.feedback(attacker, 200, 2)
 
-      # LPC: target->kill_ob(me)，受害者对攻击方建立战斗关系
-      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      # LPC: if (! target->is_killing(me)) target->kill_ob(me)
+      character = if Combat.is_killing?(character.meta.combat, attacker.id) do
+        character
+      else
+        %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      end
       conn = put_character(conn, character)
 
       conn
@@ -283,8 +287,12 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
       # LPC: me->start_busy(4); me->add("neili", -80);
       #      msg += CYN "可是$p" CYN "运足内力，以深厚的内功"
       #             "化解了这一指的毒劲。\n" NOR;
-      # LPC: target->kill_ob(me)，受害者对攻击方建立战斗关系
-      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      # LPC: if (! target->is_killing(me)) target->kill_ob(me)
+      character = if Combat.is_killing?(character.meta.combat, attacker.id) do
+        character
+      else
+        %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      end
       conn = put_character(conn, character)
 
       Performs.feedback(attacker, 80, 4)

@@ -8,7 +8,7 @@ defmodule Kantele.Combat.Skills.SurgeForce do
   核对说明：
   - LPC `valid_learn` 的性别（必须男性）限制按 `meta.env[:gender]` 实装。
   - `roar`（黯然吟）房间 AOE 简化为对敌人列表逐发（同 `force/roar`）；
-    LPC 的 `want_kill`/`fight_ob` 敌对建立未建模。
+    `want_kill`/`fight_ob`/`kill_ob` 已在 `run/1` 与 `resolve_incoming/4` 中落地。
   """
 
   use Kantele.Combat.Skill
@@ -111,8 +111,8 @@ defmodule Kantele.Combat.Skills.SurgeForce.Roar do
   LPC 用基本内功 force 作 skill 与伤害基准。
 
   核对说明：
-  - 房间 AOE 简化为对敌人列表逐发（同 `force/roar`）；`want_kill`/`fight_ob`
-    敌对建立未建模。
+  - 房间 AOE 简化为对敌人列表逐发（同 `force/roar`）；`want_kill`/`fight_ob`/`kill_ob`
+    已在 `run/1` 与 `resolve_incoming/4` 中落地。
   - `die_guard` 保护在目标侧按 session 条件跳过。
   """
 
@@ -144,8 +144,14 @@ defmodule Kantele.Combat.Skills.SurgeForce.Roar do
          :ok <- gate_room_ok(character) do
       skill = Stats.skill(stats, "force")
 
-      Enum.each(combat.enemies, fn target ->
+      {_sent, conn, character} = Enum.reduce(combat.enemies, {[], conn, character}, fn target, {sent, conn, character} ->
         if target.id != character.id and Process.alive?(target.pid) do
+          # LPC: me->want_kill(ob[i])；me->fight_ob(ob[i])
+          combat = Combat.want_kill(character.meta.combat, target.id)
+          {combat, _is_new} = Combat.add_enemy(combat, ref(target))
+          character = %{character | meta: %{character.meta | combat: combat}}
+          conn = put_character(conn, character)
+
           send(target.pid, %Event{
             from_pid: self(),
             topic: "combat/perform-incoming",
@@ -156,6 +162,9 @@ defmodule Kantele.Combat.Skills.SurgeForce.Roar do
               rng: &:rand.uniform/1
             }
           })
+          {[target | sent], conn, character}
+        else
+          {sent, conn, character}
         end
       end)
 
@@ -180,6 +189,10 @@ defmodule Kantele.Combat.Skills.SurgeForce.Roar do
 
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
+    # LPC: ob[i]->kill_ob(me)，受害者对攻击方建立战斗关系（无论是否造成伤害）
+    character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, ref(attacker))}}
+    conn = put_character(conn, character)
+
     rng = Map.get(data, :rng, &:rand.uniform/1)
     skill = Map.get(data, :skill, 0)
 

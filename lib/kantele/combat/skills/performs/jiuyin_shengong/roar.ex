@@ -39,10 +39,12 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Roar do
 
       {_sent, conn, character} = Enum.reduce(targets, {[], conn, character}, fn target, {sent, conn, character} ->
         if target.id != character.id and Process.alive?(target.pid) do
-          # LPC: me->want_kill(ob[i])，攻击方标记对每个受害者的敌意
-          combat = Combat.want_kill(character.meta.combat, target.id)
-          character = %{character | meta: %{character.meta | combat: combat}}
-          conn = put_character(conn, character)
+        # LPC: me->want_kill(ob[i])，攻击方标记对每个受害者的敌意
+        combat = Combat.want_kill(character.meta.combat, target.id)
+        # LPC: me->fight_ob(ob[i])，攻击方对受害者建立战斗关系
+        {combat, _is_new} = Combat.add_enemy(combat, ref(target))
+        character = %{character | meta: %{character.meta | combat: combat}}
+        conn = put_character(conn, character)
 
           send(target.pid, %Event{
             from_pid: self(),
