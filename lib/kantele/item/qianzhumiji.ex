@@ -5,6 +5,8 @@ defmodule Kantele.Item.Qianzhumiji do
   """
   use Kantele.Item
 
+  alias Kantele.Character.SkillUpgrade
+
   @techniques %{
     "suck" => %{
       name: "吸毒大法",
@@ -191,7 +193,7 @@ defmodule Kantele.Item.Qianzhumiji do
   defp grant_perform(player, tech) do
     {stats, _} = Kantele.Character.Stats.learn_perform(player.meta.stats, "qianzhu-wandushou/#{tech.name}")
     player = %{player | meta: %{player.meta | stats: stats}}
-    {stats, _} = Kantele.Character.Stats.improve_skill(player.meta.stats, "qianzhu-wandushou")
+    {stats, player, _improved, _notices} = SkillUpgrade.improve(player.meta.stats, "qianzhu-wandushou", player)
     %{player | meta: %{player.meta | stats: stats}}
   end
 end

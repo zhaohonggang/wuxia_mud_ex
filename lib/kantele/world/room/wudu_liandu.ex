@@ -13,6 +13,7 @@ defmodule Kantele.World.Room.WuduLiandu do
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Character.Combat
+  alias Kantele.Character.SkillUpgrade
 
   @min_skill 60
   @min_jing 80
@@ -236,9 +237,9 @@ defmodule Kantele.World.Room.WuduLiandu do
         player = Kantele.Character.Stats.add_score(player.meta.stats, score_gain)
         player = Kantele.Character.Stats.add_potential(player.meta.stats, 50 + :rand.uniform(50))
 
-        {stats, _} = Stats.improve_skill(player.meta.stats, "poison")
+        {stats, player, _improved, _notices} = SkillUpgrade.improve(player.meta.stats, "poison", player)
         player = %{player | meta: %{player.meta | stats: stats}}
-        {stats, _} = Stats.improve_skill(player.meta.stats, "wudu-qishu")
+        {stats, player, _improved, _notices} = SkillUpgrade.improve(player.meta.stats, "wudu-qishu", player)
         player = %{player | meta: %{player.meta | stats: stats}}
 
         # Wusheng San 额外奖励
