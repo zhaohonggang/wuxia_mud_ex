@@ -14,7 +14,7 @@
 > `docs/待办对照代码核查.zh-CN.md` §三 / §6.2。本文件其余状态描述一律不再代表现状。
 
 
-> 记录时间：2026-11-01 22:40（EST） | 分支：`kalevala` | 状态：**结案（剩 2 项卡未建模字段）**
+> 记录时间：2026-11-01 22:40（EST） | 分支：`kalevala` | 状态：**结案（无余项；原 2 项卡点已于 2026-12-11 复核闭合，见 §6.1）**
 > 本次记录涉及 batch4–batch7，**均未 commit**（铁律：未经用户明确要求不 commit/push）。
 > 关联文档：`docs/待办实施计划.zh-CN.md` §C-PVE27、`docs/待办对照代码核查.zh-CN.md` F4 行、`.workbuddy-ai/memory/2026-11-01.md`。
 
@@ -164,14 +164,14 @@ LPC 全库 `set("character", …)` 只有两处：
 
 ---
 
-## 六、剩余 2 项（已结案，非可独立编码，无后续）
+## 六、原「剩余 2 项」——现已全部闭合（2026-12-11 复核）
 
-### 6.1 剩余 2 项（卡未建模字段，非可独立编码）
+### 6.1 两个字段均已建模，两技能门槛已真实生效 ✅
 
-| 技能 | 卡点 |
-|---|---|
-| `hunyuan-yiqi` | LPC `query("guilty")` 未建模 |
-| `qiankun-danuoyi` | LPC `query_condition()` 未建模 |
+| 技能 | 当年卡点 | 现状 |
+|---|---|---|
+| `hunyuan-yiqi` | LPC `query("guilty")` 未建模 | ✅ 已建模：`guilty` 存 `PlayerMeta.guilty`（落盘 `character_metadata.guilty`）；写入端 `Kantele.Character.Precepts`（食肉 `:eat_meat`、击杀僧侣 `:kill_monk`、广场斗殴等）；读取端 `hunyuan_yiqi.valid_learn` 经 `guilty_of/1` 在 `guilty > 0` 时真正拦截 |
+| `qiankun-danuoyi` | LPC `query_condition()` 未建模 | ✅ 已建模：`Kantele.Character.Conditions.query_condition/2` 已实现；`qiankun_danuoyi.valid_learn` 已接 `query_condition("qiankun-except")`（E1 在 `learn_command`/`skills_event` 调 `valid_learn` 前把 session 态 conditions 以 `:conditions` 并入快照） |
 
 ### 6.2 4 个「包含门」技能：已可通过转世解锁 ✅
 
@@ -184,6 +184,6 @@ LPC 全库 `set("character", …)` 只有两处：
 
 ### 6.3 结论
 
-> **C-PVE27 `valid_learn` 长尾补全结案。** 可建模门槛已全部 LPC 保真迁移；余项（§6.1 的 `hunyuan-yiqi` / `qiankun-danuoyi`）仅依赖尚未建模的 `guilty` / `query_condition` 字段。
+> **C-PVE27 `valid_learn` 长尾补全结案（无余项）。** 可建模门槛已全部 LPC 保真迁移；原 §6.1 的 `hunyuan-yiqi` / `qiankun-danuoyi` 两个卡点所依赖的 `guilty` / `query_condition` 字段**均已建模**（2026-12-11 复核），两技能门槛已真实生效。
 >
 > **转世打通后的连带收益**：4 个「包含门」技能（`xiantian-gong` / `daojian-guizhen` / `sanwu-shou` / `wudoumi-shengong`）已由「不可学」变为「转世后可学」——见 §6.2。转世系统见 `EX-注册与转世迁移计划.zh-CN.md`。

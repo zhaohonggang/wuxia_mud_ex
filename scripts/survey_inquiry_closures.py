@@ -20,10 +20,31 @@ EX = Path("C:/files/git/wuxia_mud_ex/data/world")
 OUT = Path("C:/files/git/wuxia_mud_ex/tmp/inquiry_survey.json")
 
 # Elixir UCL 侧：`characters "<key>" { ... inquiries = [ {key=..} ] 或 {k=v} ... }`
-UCL_CHAR = re.compile(r'characters\s+"([^"]+)"\s*\{')
-UCL_INQ_ARRAY = re.compile(r'inquiries\s*=\s*\[(.*?)\]', re.S)
+# 注意：`characters` 必须行首锚定，否则会误匹配 `room_characters "<id>" {`
+# （房间引用块，无 inquiries），把引用块当成角色定义。
+UCL_CHAR = re.compile(r'^[ \t]*characters\s+"([^"]+)"\s*\{', re.M)
+# 数组形式不能用非贪婪 `\]` 截取：条目内的 `improve_skills = ["a","b"]` /
+# `level_order = [...]` 会提前闭合，导致只收到前几个键（黄药师 34 键曾被截成 4 键）。
+# 故改为方括号配平（见 iter_inquiry_array_bodies）。
+UCL_INQ_ARRAY = re.compile(r'inquiries\s*=\s*\[')
 UCL_INQ_MAP = re.compile(r'inquiries\s*=\s*\{(.*?)\n\s*\}', re.S)
 UCL_INQ_KEY = re.compile(r'key\s*=\s*"([^"]*)"')
+
+
+def iter_inquiry_array_bodies(body):
+    """逐个 `inquiries = [ ... ]` 块，返回**配平后**的内部文本（含嵌套方括号）。"""
+    for m in UCL_INQ_ARRAY.finditer(body):
+        s = m.end() - 1
+        d, k = 0, s
+        while k < len(body):
+            if body[k] == "[":
+                d += 1
+            elif body[k] == "]":
+                d -= 1
+                if d == 0:
+                    break
+            k += 1
+        yield body[s + 1 : k]
 
 INQUIRY_BLOCK = re.compile(r'set\(\s*"inquiry"\s*,\s*\(\[(.*?)\]\)\s*\)', re.S)
 ENTRY = re.compile(r'"([^"]+)"\s*:\s*\(\s*:\s*([A-Za-z_0-9]+)\s*(?:,\s*"([^"]*)"\s*)?:\s*\)')
@@ -161,7 +182,7 @@ def elixir_inquiry_keys():
                 j += 1
             body = src[i : j + 1]
             keys = set()
-            for blk in UCL_INQ_ARRAY.findall(body):
+            for blk in iter_inquiry_array_bodies(body):
                 keys.update(UCL_INQ_KEY.findall(blk))
             # inquiries = { ... }：花括号配平取整块，只收 depth=1 的顶层键。
             # （旧正则 `\{(.*?)\n\s*\}` 非贪婪，会停在第一个内层条目的收括号处。）

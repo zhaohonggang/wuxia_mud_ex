@@ -38,12 +38,12 @@
 
 `scripts/classify_dangling_items.py` 现在报 `room_items` 悬空 **0 条、NPC-in-items 0 条**。
 
-剩下的 9 条是真待办：
+当时剩下的 9 条，**现已全部闭合（2026-12-11 复核：`python scripts/classify_dangling_items.py` 报 `dangling room_items refs: 0`、`still unresolved: 0`）**：
 
-| 类别 | 条数 | 说明 |
-|---|---|---|
-| 本区没有 `characters` 块 | 7 | `lingxiao` 的 `cheng`/`liang`/`liao`/`qi` 是武功招式名当文件名；`chengdu:tong_ren`、`city:zixu`、`xiangyang:mujiang` 同理 |
-| `sammatti:town_square` 引 `global.items.*` | 2 | `global` 已搬去 `test/fixtures/world`，默认加载不含它 |
+| 类别 | 条数 | 说明 | 现状 |
+|---|---|---|---|
+| 本区没有 `characters` 块 | 7 | `lingxiao` 的 `cheng`/`liang`/`liao`/`qi` 是武功招式名当文件名；`chengdu:tong_ren`、`city:zixu`、`xiangyang:mujiang` 同理 | 非缺口（LPC 同名源文件本身不是 NPC），扫描口径已排除 |
+| `sammatti:town_square` 引 `global.items.*` | 2 | `global` 已搬去 `test/fixtures/world`，默认加载不含它 | 已闭合：`clone_lib.ucl` 定义了 `global_longsword`/`global_potion`，loader 的 clone_lib 回退全部命中（与 `wuji1~4` 同一机制） |
 
 > `shaolin:cjlou1` 的 `wuji1`~`wuji4`（4 条）已随随机技能方案落地解析：
 > `clone_lib.ucl` 顶层补上四个 `items "wuji{1..4}"` 定义（并修复首套 `lv5d`

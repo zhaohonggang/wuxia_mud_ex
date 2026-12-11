@@ -999,27 +999,36 @@ cost_gongxian + *_deny }`。落 `test/kantele/world/inquiry_sect_masters_test.ex
 - 测试：`inquiry_sect_masters_test.exs` 加 2 用例（UCL 数据回填 7 门全字段 + 共享 deny 文案 + 紫金八卦刀/天刀八势未回填断言；max_shen 门控：八卦震 shen>-5000→拒、shen=-5000 临界过门，杀龙无悔 shen>-80000→拒、shen=-80000 过门）。全量 `test/kantele/world/` 回归 **1412/0**。
 - ⚠️ **survey `resolve()` 修重大 bug（旧缺口数全错）**：策略 1 的 `all_*` 回退在「宿主区存在同名但无 inquiry 块的角色」（如 shaolin:shang_jianming 顶替 clone_lib:shang_ming）时误报「全部缺失」；且 Python set 迭代顺序随机 → 同一 `pool[0]` 在 2↔9 间抖动。修正：把 `clone_lib` 当通用区匹配、决定性优先 `clone_lib`→`by_stem`→`in_zone`→`pool[0]`。校正后真实剩余缺口 **77 → 46 键 / 10 NPC（含 2 text-backfillable）**；并证实 **黄药师(taohua/huang.c)/张三丰(wudang/zhang.c) 早已 0 缺失**（旧 survey 误报 21/5），旧「平四3」实为 guanwai 平四(已办结)、现剩 hu/平四(hu/pingsi.c) 3 键另一 NPC。见下「剩余缺口」表。
 
-### 剩余缺口（survey 现状，已校正：**44 键 / 8 NPC，text-backfillable 0**）
+### 剩余缺口（2026-12-11 复核定稿：**真实缺口 0**；survey 报 11 键 / 5 NPC，全部已覆盖）
 
 > ⚠️ 旧记「77 键」系 `resolve()` clone_lib 解析 bug 虚高；P5-4ax 又修掉通用名 +
-> clone_lib 误抢本区精确命中，把早已回填的 xiaofan/chuanfu 误报成 text-backfillable。
-> 以下为 P5-4ax 修 bug 后的真实基线（survey 复跑可验证）。
+> clone_lib 误抢本区精确命中。**2026-12-11 又修掉 survey 自身两处解析 bug**（详见下），
+> 缺口数从误报的 **289 键 / 58 NPC** 收敛到 **11 键 / 5 NPC**，且这 11 键无一为真缺口。
 
-全部是**闭包**条目（无 text-backfillable），需要逐 NPC 读 LPC 移植：
+**2026-12-11 修复的 survey 解析 bug（`scripts/survey_inquiry_closures.py`）**：
 
-| NPC | 键数 | 内容 |
+1. `UCL_CHAR` 正则未行首锚定 → 误匹配 `room_characters "<id>" {`（房间引用块），
+   把引用块当角色定义。改为 `^[ \t]*characters\s+"..."`。
+2. `UCL_INQ_ARRAY` 用非贪婪 `\]` 截取 → 条目内 `improve_skills = [...]` /
+   `level_order = [...]` 的嵌套方括号会提前闭合。黄药师 34 键曾被截成 4 键，
+   从而误报「缺 29」。改为方括号配平（`iter_inquiry_array_bodies`）。
+
+修复后 survey 实跑 `TOTAL missing keys: 11 across 5 NPCs (text-backfillable 0)`：
+
+| NPC | 键数 | 结论 |
 |---|---|---|
-| `adm/npc/moye` 莫邪 | 24 | 炼器系统（炼制/铸剑/炼X 一整套 ask_* 闭包） |
-| `adm/npc/ganjiang` 干将 | 5 | 炼器系统 |
-| `miao/miao` 苗人凤 | 5 | item_grant（腾龙剑·剑谱上/下册，ask_jian/ask_jianpu1-2）；ask_skill1..10 绝招已回填（P5-4au） |
-| `shang/ming` 商剑鸣 | 2 | `紫金八卦刀`(ask_dao, item_grant) + `天刀八势`(give_letter, skill+发信)；ask_skill1..7 绝招已回填（P5-4aw） |
-| `riyue/sang` 桑三娘 | 1 | ask_me(黑血神针) item_grant（待 GiveItem 扩 min_shen/min_skill） |
-| `adm/npc/qingyangzi` 青阳子 | 2 | 传闻系统 |
-| `d/lingxiao/npc/cheng` | 2 | LPC 自身缺陷：`new("/d/lingxiao/obj/yupai")` 目标文件不存在，运行期即报错 |
-| `hu/pingsi` 平四 | 3 | 胡家平四（hu 区另一 NPC；guanwai 平四已 P5-4at 办结），闭包待移植 |
+| `d/lingxiao/npc/cheng` | 2 | LPC 自身缺陷：`new("/d/lingxiao/obj/yupai")` 目标文件不存在，运行期即报错。**不追** |
+| `ultra/dugu` 独孤求败 | 2 | `评价` / `opinion` —— 代码层 `Kantele.Npc.Ultra.ask_specs/0` 已实现，非数据缺口 |
+| `ultra/huang` 黄裳 | 3 | `评价` / `opinion` / `摄心大法` —— 同上，`ask_specs/0` + `effects/3` 已覆盖 |
+| `ultra/huoshan` 霍山 | 2 | 同上 |
+| `ultra/kuihua` 葵花太监 | 2 | 同上 |
 
-另有 14 个文件是「NPC 未移植」（纪晓芙、单正、鸠摩智、独孤求败、霍山、
-葵花太监、北丑、鲁班、子虚等），问询键随角色一并缺失。
+> 大宗师三键之所以不出现在 UCL：`ask_opinion` 是 LPC 闭包（`ultra.h`），EX 侧落在
+> `lib/kantele/npc/ultra.ex` 的 `ask_specs/0`（`"评价"`/`"opinion"`/`"摄心大法"`），
+> 属**代码通道**而非数据通道，survey 只扫 UCL 故报为「缺」。
+
+另有 7 个文件是「NPC 未移植」（见 UG-10：zixu、beastseller、beichou、luban、
+shanzheng、wugen、xu），问询键随角色一并缺失，已归档为「随角色移植批次处理」。
 
 ### 已知 LPC 缺陷（survey 内置 `KNOWN_LPC_DEAD`，不追）
 

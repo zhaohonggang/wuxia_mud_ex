@@ -9,84 +9,56 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `1596c58f`（feat: complete surge_force/force_roar want_kill/fight_ob/kill_ob; fix zhugu is_killing?; update moduledocs）已推送 origin/kalevala。
-工作目录干净（git status 无未提交修改）。
-Phase 4 want_kill/kill_ob/fight_ob 迁移全部落地：
-- 25 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua、sanku_shengong/roar、force/roar、qianzhu_wandushou/zhugu、jiuyin_shengong/roar、force/shot、huagong_dafa/hua、never_defeated/lei、xixing_dafa/suck、mantian_xing/xing、bluesea_force/mie、jinwu_goufa/duo、jiuyin_shengong/shou、jiuyin_shengong/zhua、kuihua_mogong/qiong、zhuihun_jian/zhu、shedao_qigong/chang3、shedu_qiqiao/da、tonggui_jian/fen、zhengliangyi_jian/sui、zhengliangyi_jian/wu）moduledoc "未建模" 标记已移除；
-- 2 个 exert（surge_force/roar want_kill+fight_ob/kill_ob；skills/force_roar fight_ob/add_enemy）；
-- qianzhu_wandushou/zhugu.ex 两分支 kill_ob 已补 Combat.is_killing?/2 检查，与 LPC `if (! target->is_killing(me)) target->kill_ob(me)` 对齐；
-- force/roar.ex、never_defeated/lei.ex、surge_force.ex moduledoc "未建模"说明已移除；
-- docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立。
-huagong_dafa/hua.ex、never_defeated/lei.ex、xixing_dafa/suck.ex、force/shot.ex 为前序已完成项。
-已全部落地：F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705（dugu-jiujian 3×martial-cognize + jue.ex 自定义 improve_skill/3 均已迁移）；xuanyuan_arrow/baibu；五项挂起均已闭合（#1641 heal 目标显式指定 `42c668e4`；#1642 taiji-quan/tu eff_status_msg 10 阶 qi 表 `8cdb8afb`；#1647 多段 do_attack 6 技能 `ab683da0`；#1688 曲目 do_effect 13/13 `d1e8c333`；#1689 research.c 资格门/knowledge/query_scale/query_action 4 组 `d1e8c333`）；引擎增强 ahinfo+want_kill/kill_ob（4 阶段完毕）；want_kill/kill_ob 迁移 25 个 perform（beiming_shengong/suck、chousui_zhang/tao、hamagong/tan、huanyin_zhi/huanyin、jiuyin_baiguzhao/zhua、sanku_shengong/roar、force/roar、qianzhu_wandushou/zhugu、jiuyin_shengong/roar、force/shot、huagong_dafa/hua、never_defeated/lei、xixing_dafa/suck、mantian_xing/xing、bluesea_force/mie、jinwu_goufa/duo、jiuyin_shengong/shou、jiuyin_shengong/zhua、kuihua_mogong/qiong、zhuihun_jian/zhu、shedao_qigong/chang3、shedu_qiqiao/da、tonggui_jian/fen、zhengliangyi_jian/sui、zhengliangyi_jian/wu，moduledoc "未建模" 标记已移除，docs/engine-want_kill-kill_ob-移植计划.zh-CN.md 已建立）。qianzhu_wandushou/zhugu.ex 两分支 kill_ob 已补 Combat.is_killing?/2 检查，与 LPC `if (! target->is_killing(me)) target->kill_ob(me)` 对齐。额外补齐：surge_force/roar（want_kill+fight_ob/kill_ob）、skills/force_roar（fight_ob/add_enemy）、force/roar.ex 与 never_defeated/lei.ex moduledoc "未建模"说明已移除。
+HEAD `c4c5e019`（狂怒体系 craze/jianu 完整建模）已推送 origin/kalevala；工作目录干净。
+**全库待办清零**（`docs/待办对照代码核查.zh-CN.md` 2026-11-12 定稿）；唯一「确认不做」项 = `build` 命令（W3 arch，`build_command.ex` 保留 `WizArch.not_modeled` 占位，永不实现）。
 
-## 保真度审计/闭合项
-- #1497 四项闭合；#1584/85/82 F_MASTER 299/299 可查，异常不自动修。
+已全部落地的迁移批次（细节见 `docs/*移植计划*.md` 与 `.workbuddy-ai/memory/<日期>.md`）：
+- F4 perform 728/728；hit_ob 77/77；skill_improved batch 1705；xuanyuan_arrow/baibu。
+- want_kill/kill_ob/fight_ob：25 个 perform + 2 个 exert（surge_force/roar、skills/force_roar）全部迁移，moduledoc「未建模」标记已移除；`docs/engine-want_kill-kill_ob-移植计划.zh-CN.md`。
+- 曲目 do_effect 13/13（`docs/skill-do_effect-移植计划.zh-CN.md`），4 个伤害型曲目补齐 want_kill/fight_ob/kill_ob。
+- 狂怒体系 craze/jianu 全量建模（`docs/combat-jianu-craze-移植计划.zh-CN.md`）。
+- 五项挂起全闭合：#1641 heal 目标 `42c668e4`；#1642 taiji-quan/tu qi 表 `8cdb8afb`；#1647 多段 do_attack 6 技能 `ab683da0`；#1688/#1689 `d1e8c333`。
+- 保真度审计：#1497 四项闭合；#1584/85/82 F_MASTER 299/299 可查，异常不自动修。
 
-## 已完成（2026-12-11）
+## 8 项已研究（2026-12-11 定稿）
+**除 `build` 外其余 7 项均与 LPC 对齐**（含「已完成」与「经核对确认无需改动」，均无信息丢失）。如需恢复可重新评估，**不得自动作为待办推进**。
 
-### skill-do_effect-移植计划.zh-CN.md —— 13 个曲目 do_effect 全部落地
-- 13 个 LPC `do_effect` 实现，EX 13 个（全部有 do_effect/2，xiaoao-jianghu 额外有 do_effect/3），无空操作。
-- 架构阻塞 7 项已全部通过现有机制覆盖（Room.characters_for_conn、Room.flag?、put_character+Vitals、Broadcast.publish n2、play.ex do_effect/3 传 jifa、Process.send_after+Combat.Buff、Engine.attack_round）。
-- 4 个伤害型曲目补齐 `want_kill`/`fight_ob`/`kill_ob`：
-  - bihai_chaosheng.ex、tieqin_yin.ex、xiyu_tiezheng.ex、qixian_wuxingjian.ex
-  - 各在 do_effect reduce 循环中补齐 `Combat.want_kill`/`Combat.add_enemy`/`Combat.kill_ob` + `defp ref/1`
-- 验证：`mix compile` 通过（0 error）；`mix test` 83 tests（4 曲目测试 + 2 play 测试），0 failures。
-- 文档已更新：docs/skill-do_effect-移植计划.zh-CN.md 从"未开始"改为"全部落地"。
+| # | 项 | 处置 | 要点 |
+|---|----|------|------|
+| 1 | sex 经历 | 已对齐 | LPC 仅作 gender 记录（非空即真）供 `query_neili_improve`；`meta.env[:sex]` 已跟踪并随转世清空。无独立系统。 |
+| 2 | skybook 丹药 | 已对齐 | 仅为 room flag（4 个伤害型曲目的屏蔽门），无道具/系统；`Map.get(room, :skybook, false)` 已落位。 |
+| 3 | 婚姻存款 | 已对齐 | LPC 无联名储蓄账户；`meta.spouse`+engage/divorce+spouse_sadness 与个人 `bank_coins` 各自完整。 |
+| 4 | balance 存款 | 已对齐 | `bank_command.ex`+`banker.ex` 完整实现 deposit/withdraw/transfer/convert。 |
+| 5 | 转世境界全套 | 已对齐 | 4 前置门（HellZhenPass/DiZangPass/SkyPass/ultrap）全落地；`ultrap?/1` 改为 `opinion/ultra` 真值（原 combat_exp≥800M 代理）；closed/daojian_guizhen/nuoyi 三消费者回归真值；转世按 `"opinion/"`/`"opinions/"` 前缀清评价。 |
+| 6 | build 命令 | **确认不做（唯一）** | 用户定案，保留 `not_modeled` 占位。 |
+| 7 | flee 命令 | 已对齐 | room/flee → RandomExitEvent → FleeEvent → request_movement，逐行对齐 `go.c do_flee()`。 |
+| 8 | call_out/do_back | 已对齐 | `call_out_event.ex`+`NpcActions.CallOut`；do_back 站点 OuyangkeAccept / DaoguoRepair / LuohanZhen / `RoomActions.BackPassage`（ma_chufang→wudu:midao5、qingyanggong→emei:midao5）+ `RoomItemInit` 进房触发。**单正 shanzheng 整体 NPC 未移植**，已按 UG-10「NPC 本体未移植·随角色移植批次处理」归档（`docs/移植缺口统一执行计划.zh-CN.md:70` ✅、`docs/lpc-port-gaps.zh-CN.md:1021`），非 do_back 缺口，不得重复计为未登记待办。 |
 
-## 8 项已研究（2026-12-11）
+## 狂怒体系 craze/jianu（2026-12-11 落地）
+`docs/combat-system.zh-CN.md:92` 的「毒/狂怒/团队仇杀未移植」是过时快照：毒（`poison_hit.ex`/`snake_venom.ex`）与团队仇杀（`league.ex`+want_kill 链）早已建模，**狂怒值才是真缺口**（`max_craze` 全库无写入点 → pique 上限恒 0；`combatd.c:684-696` 无消费点）。
 
-按 LPC 逐项核对：**除 `build` 命令外，其余 7 项均已与 LPC 对齐**（含「已完成」与「经核对确认无需改动」两类，均无信息丢失）。`build` 命令是唯一「确认不做」项。如需恢复可重新评估，不得自动作为待办任务推进。
+- `lib/kantele/combat/craze.ex`：`max_craze/1`（光明磊落 5000 / 心狠手辣 4000 / 国士无双 6000 / 其余 0，唯一真源）、`current/1`、`put_current/2`、`improve/2`、`cost/2`、`most?/1`、`jianu/1`、`put_jianu/2`、`delete_jianu/1`、`pique_max/1`、`wrath?/1`。
+- 存储：`craze` → `meta.damage.craze`（LPC `nosave int craze`，不落盘）；`jianu` → `meta.env[:jianu]`（LPC dbase 键，**落盘**，兼容 atom/string 两形）。
+- `engine.ex`：`Fighter` 增 `:craze`/`:jianu`；`damage_calc` 在 `force_bonus/2` **之前**调 `apply_jianu/3`（LPC 顺序 query_str → jianu → force%）；RNG 同序 `random(jianu+200)`→`random(2)`→`random(300)`；`Round.attacker_craze_cost` 与 `attacker_craze`（improve 方向）分列。
+- `pique_command` 对齐 `cmds/skill/pique.c`（`max<1` 人格门、`pts<0` 文案、`/100`|`/70`、`chinese_number`）；`baihua_cuoquan` 补 `craze>2000 && jianu` 加伤（置于两道门槛之前）；`hp` 增愤怒行。
+- 顺带更正：`combat-system.zh-CN.md:92`、`clone_lib.ucl`(10)/`baituo.ucl`(8) 蛇毒注释、`lpc-objects-placement-issues.zh-CN.md`。
 
-| # | 项 | LPC 现状 | EX 现状 | 处置 | 理由 |
-|---|----|---------|--------|------|------|
-| 1 | sex 经历 | `me->query("sex")` 仅作为 gender 记录（非空即真），用于 `query_neili_improve` | `meta.env[:sex]` 已跟踪，在 `reborn.ex` `@clear_env_keys` 中随转世清空 | **已对齐 LPC** | 无专门的"sex 经历"系统，LPC 中仅为 gender 字段，EX 已完整对齐，无信息丢失 |
-| 2 | skybook 丹药 | `skybook` 作为房间标志（room flag），被 4 个伤害型曲目技能检查作为屏蔽门 | 同 LPC，`Map.get(room, :skybook, false)` 已在 bihai_chaosheng/tieqin_yin/xiyu_tiezheng/qixian_wuxingjian 的 do_effect 中作为门检查 | **已对齐 LPC** | 无"skybook 丹药"道具/系统，仅房间标志，EX 已完整对齐，无信息丢失 |
-| 3 | 婚姻存款 | LPC 婚姻系统有 engage/divorce，但无联名婚姻储蓄账户 | `meta.spouse` + engage_command + divorce_command + spouse_sadness 均已实现；仅有个人 `bank_coins`（钱庄存款） | **已对齐 LPC** | 无联名婚姻储蓄账户概念，EX 婚姻系统与钱庄存款已分别完整对齐，无信息丢失 |
-| 4 | balance 存款 | LPC `feature/banker.c` do_deposit/do_withdraw/do_check | `bank_command.ex` + `banker.ex` 完全实现 deposit/withdraw/transfer/convert，`bank_coins` 字段在 `character_metadata` schema 中 | **已对齐 LPC** | EX 与 LPC 逐行对齐，`mix compile` + 测试通过 |
-| 5 | 转世境界全套 | LPC zhuan_player/update.c:447-745（4 前置门：HellZhenPass, DiZangPass, SkyPass, 大宗师 ultrap）、animaout.c（元婴出世）、breakup.c（打通任督二脉）、death 处理、ultra.h 大宗师评价 | `reborn.ex`（zhuan_player/1，4 前置门全部落地；`ultrap?/1` = `opinion/ultra` 忠实语义）、`animaout_command.ex`、`breakup_command.ex`、combat events death、`npc/ultra.ex` + `character/ultra_event.ex`（四位大宗师评价，四类全「宗师」→ opinion/ultra=1） | **已对齐 LPC** | opinion 子系统本已落地；本次将 `ultrap?/1` 从 combat_exp≥800M 占位代理改为 `opinion/ultra` 真值，并让 closed/daojian_guizhen/nuoyi 三处 ultrap 消费者回归真值；转世时按 `"opinion/"`/`"opinions/"` 前缀清评价记录（LPC delete("opinion")） |
-| 6 | build 命令 (W3 arch) | LPC `cmds/arch/build.c` 巫师建造命令 | `build_command.ex` 返回 `WizArch.not_modeled(conn, "build")` | **确认不做（唯一）** | 用户确认不做，代码保留 `not_modeled` 占位符，永不再实现 |
-| 7 | flee 命令 | LPC `cmds/std/go.c` do_flee() — 战斗中随机出口逃跑 | `flee_command.ex` 完全实现：room/flee → RandomExitEvent → FleeEvent → request_movement | **已对齐 LPC** | EX 与 LPC 逐行对齐 |
-| 8 | call_out/do_back exact timing | LPC `call_out()` 延迟回调；NPC `do_back`（ouyangke/dao-guo/shanzheng/xuan-ku/xuan-nan）+ 房间 `back` 密道（ma_chufang/qingyanggong） | `call_out_event.ex` + `NpcActions.CallOut`；do_back：`OuyangkeAccept`、`DaoguoRepair`、`LuohanZhen`（xuan-ku/xuan-nan cleanup）、`RoomActions.BackPassage`（ma_chufang→wudu:midao5、qingyanggong→emei:midao5）+ `RoomItemInit` 进房触发 | **已对齐 LPC** | do_back 全部 NPC/房间站点已覆盖并与 LPC 对齐；仅 `shanzheng.c`（单正）整体 NPC 未移植，已按 UG-10「NPC 本体未移植 · 随角色移植批次处理」登记归档（`docs/移植缺口统一执行计划.zh-CN.md:70` 状态 ✅ 已检查归档；`docs/lpc-port-gaps.zh-CN.md:1021`），属独立 NPC/任务缺口，不在本 do_back 项范围内，不得重复计为未登记待办 |
+## 审计定案（2026-12-11 复核，全库无待办）
+- **问询（inquiry）缺口真实为 0**。`scripts/survey_inquiry_closures.py` 有两处解析 bug 曾把缺口虚报成 **289 键 / 58 NPC**：① `UCL_CHAR` 未行首锚定 → 误匹配 `room_characters "<id>"` 引用块；② `UCL_INQ_ARRAY` 非贪婪 `\]` → 条目内 `improve_skills = [...]` 嵌套方括号提前闭合（黄药师 34 键被截成 4 键，误报缺 29）。已修为 `^[ \t]*characters` + 方括号配平 `iter_inquiry_array_bodies`，复跑 **11 键 / 5 NPC**：2 键为 `lingxiao/cheng` 的 LPC 自身缺陷，9 键为四位大宗师的 `评价`/`opinion`/`摄心大法`——均由代码层 `Kantele.Npc.Ultra.ask_specs/0` 实现（代码通道，非数据缺口）。
+- 顺带更正过时表述：`docs/lpc-port-gaps.zh-CN.md` 剩余缺口章节（44 键/8 NPC → 0）；`docs/dangling-room-items-report.zh-CN.md`「剩下的 9 条是真待办」（实测 `classify_dangling_items.py` = 0）；`docs/C-PVE27-valid_learn-长尾补全进度.zh-CN.md` §6.1「剩余 2 项」（`guilty` 已由 `Precepts` 落地并落盘、`query_condition("qiankun-except")` 已接 `valid_learn`）。
 
-## 狂怒体系 craze/jianu 已建模（2026-12-11）
-
-审计 `docs/combat-system.zh-CN.md:92`「毒、狂怒值、团队/仇杀未移植」时发现：毒与团队/仇杀
-其实早已建模（该行是过时快照），**狂怒值是真缺口**，已全部落地。
-
-- `lib/kantele/combat/craze.ex`：`max_craze/1`（5000/4000/6000/0，唯一真源）、`current/1`、
-  `put_current/2`、`improve/2`、`cost/2`、`most?/1`、`jianu/1`、`put_jianu/2`、
-  `delete_jianu/1`、`pique_max/1`、`wrath?/1`。
-- 存储：`craze` → `meta.damage.craze`（LPC `nosave int craze`，不落盘）；
-  `jianu` → `meta.env[:jianu]`（LPC dbase 键，**落盘**，兼容 atom/string 两形）。
-- `engine.ex`：`Fighter` 增 `:craze`/`:jianu`；`damage_calc` 在 `force_bonus/2` **之前**调
-  `apply_jianu/3`（LPC 顺序 query_str → jianu → force%）；RNG 同序
-  `random(jianu+200)` → `random(2)` → `random(300)`；`Round.attacker_craze_cost`
-  与 `attacker_craze`（improve 方向）**分列**。
-- `pique_command` 逐行对齐 `cmds/skill/pique.c`（`max<1` 人格门、`pts<0` 文案、`/100`|`/70`、
-  `chinese_number`）；`baihua_cuoquan.hit_ob` 补 `craze>2000 && jianu` 加伤；`hp` 增愤怒行。
-- 计划文档：`docs/combat-jianu-craze-移植计划.zh-CN.md`。
-- 顺带更正过时表述：`combat-system.zh-CN.md:92`、`clone_lib.ucl`(10 处)/`baituo.ucl`(8 处)
-  蛇毒注释、`lpc-objects-placement-issues.zh-CN.md`（snake_poison/power/掉落已落地）。
-
-## 剩余任务（待推进）
-
-### UG-12 全量回归（已归档，不自行执行）
-`docs/待全量回归清单.zh-CN.md` 已归档（2026-12-08 UG-12 完成，0 新增失败）。定向测试必跑。commit/push 需用户明确授权，且带 `character_metadata_backup.sql`。
+## 剩余任务（唯一：UG-12，已归档，不自行执行）
+`docs/待全量回归清单.zh-CN.md` 已归档（2026-12-08 完成，0 新增失败）。需用户明确授权才跑，且带 `character_metadata_backup.sql`。定向测试必跑。
 
 ## 已知既有红（不修，定向测试排除）
-判据：全量回归以 0 新增失败为准；以上均为 pre-existing，不计入新增失败。
+判据：全量回归以 0 新增失败为准；以下均 pre-existing，不计入新增失败。
 - equipment_test 6 / carry_character_command_test 5：BadBooleanError（wear/remove 文案、female_only、armor_type 槽位；给昏迷 NPC 物品等）。
 - inquiry_sect_masters_test 15–19 / honghua_teaching OOM：UCL 数据回填，32 位 BEAM eheap_alloc 债，单跑绿但全量 OOM。
 - sect_master_test 2：DamoGate min_int<35（warning-only #997）。
-- cross_zone_npc 1 / mingjiao_teaching 1 / lpc_condition 1 / ouyang_teaching 1 / veto_effectiveness 2 / wudu_teaching 1：各自已知原因，不修。
-- **`test/kantele/combat/` 基线 25 failures（2026-12-11 复核）**：多为「失手/目标侧结算」类
-  断言 `conn.private.update_character == nil` 失败（`fenglei_zifa`/`furong_jinzhen`/`huashan_jian`/
-  `dagou_bang`/`force_hostile`/`duanjia_jian`/`boyun_suowu`/`chousui_zhang`/`riyue_bian`/
-  `skills_b3_priority_batch3|4`/`sougu_muyeyingyang`/`t1_tail`/`t2_self_buffs`/`promoter_env`）。
-  **判据**：改动前后同集合同数量即视为 0 新增（已用 `git stash` 基线实测：2845 tests/25 failures）。
+- cross_zone_npc 1 / mingjiao_teaching 1 / lpc_condition 1 / ouyang_teaching 1 / veto_effectiveness 2 / wudu_teaching 1：各自已知原因。
+- **`test/kantele/combat/` 基线 25 failures（2026-12-11 复核）**：多为「失手/目标侧结算」类断言 `conn.private.update_character == nil` 失败（fenglei_zifa/furong_jinzhen/huashan_jian/dagou_bang/force_hostile/duanjia_jian/boyun_suowu/chousui_zhang/riyue_bian/skills_b3_priority_batch3|4/sougu_muyeyingyang/t1_tail/t2_self_buffs/promoter_env）。判据：改动前后同集合同数量即 0 新增（`git stash` 基线实测 2845 tests/25 failures）。
 
-## 易错项（勿“修正”）
+## 易错项（勿"修正"）
 - Loader gate_order 白名单（loader.ex:~2238），新增值须加入，否则回落 permit_first；阴面门派 apprentice 要 no_min_shen=true。
 - LPC `query("jing")` 绝对阈值门必须建模；`practice_cost()==nil` → learn_command 禁练。
 - 「极意」末式独立于 `@actions`（表长=entries−1）；剥离色码；未给字段不补；`@impl true` 加 query_action/3。
@@ -96,7 +68,7 @@ huagong_dafa/hua.ex、never_defeated/lei.ex、xixing_dafa/suck.ex、force/shot.e
 - AttackPlan.query_skill_prepare() 只读 Stats.prepared/1 六种空手 usage，D4 预备绝招键须过滤；持械武器 skill_type 优先，双持不成立。
 - LPC hit_ob 先算文案再过门：随机须在门判定前掷；空手/持械掷数不同影响 RNG 序列；attack_time=min(lvl/40,9)，自耗 attack_time*30 走 attacker_neili，多段走 extra_attacks。
 - query_skill_name(level) 用 Skill.skill_name_from/2 倒序选 skill_name；16 技能「极意」放 @ultimate，15 个查名需 actions()++[@ultimate]，kongming-quan 跳过末式；tanzhi-shentong/jinshe-jian/lingshe-zhangfa/sanhua-zhang 用 skill_name_random/1。
-- skill_improved/1：LPC 任意升级都调；38 定义 19 空 19 非空；改动须更新 Stats.sub_skills / improve/2 / skill_notices/take_notices/2；qianzhumiji/yinzhen/wudu_liandu improve_skill 返回值未写回 bug（batch 1706）已修复（commit 92e94b2b），三项均改用 SkillUpgrade.improve/3 走统一入口，触发 skill_improved 回调 + skill_notices 侧载。
+- skill_improved/1：LPC 任意升级都调；38 定义 19 空 19 非空；改动须更新 Stats.sub_skills / improve/2 / skill_notices/take_notices/2；qianzhumiji/yinzhen/wudu_liandu improve_skill 返回值未写回 bug（batch 1706）已修（92e94b2b），改用 SkillUpgrade.improve/3 统一入口。
 - 战斗测试：LPC 只在 damage>0 时 interrupt_me 清忙；wounded>0 但 damage==0 的创伤回合不应清忙。
 - valid_combine/1：LPC 91 活跃定义 / 103 有向关系，按 LPC 方向语义不补反向。
 - Fighter.skills 是有效等级；LPC query_skill("sword"/"dodge") 读原始等级，须用 Skill.raw_skill_of/2 + Fighter.raw_skills。
