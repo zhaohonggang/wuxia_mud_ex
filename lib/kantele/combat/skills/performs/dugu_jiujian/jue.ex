@@ -24,6 +24,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Jue do
   alias Kantele.Character.Combat
   alias Kantele.Character.LearnGate
   alias Kantele.Character.Stats
+  alias Kantele.Character.SkillUpgrade
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
@@ -164,8 +165,10 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Jue do
 
     # LPC: improve = 10 + random(me->query("int")) / 2;
     improve = 10 + div(Engine.rand(rng, stats.int), 2)
-    character = improve_skill(character, "sword", improve)
-    character = improve_skill(character, "dugu-jiujian", improve)
+    {stats, character, _, _} = SkillUpgrade.improve(stats, "sword", character)
+    character = %{character | meta: %{character.meta | stats: stats}}
+    {stats, character, _, _} = SkillUpgrade.improve(stats, "dugu-jiujian", character)
+    character = %{character | meta: %{character.meta | stats: stats}}
 
     # LPC: me->start_busy(random(3));
     busy = Engine.rand(rng, 3)
@@ -186,12 +189,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Jue do
   end
 
   # LPC: me->improve_skill("sword", improve); me->improve_skill("dugu-jiujian", improve);
-  defp improve_skill(character, skill_name, gain) do
-    current = Stats.skill(character.meta.stats, skill_name)
-    skills = Map.put(character.meta.stats.skills, skill_name, current + gain)
-    stats = %{character.meta.stats | skills: skills}
-    %{character | meta: %{character.meta | stats: stats}}
-  end
+  # 迁移至 SkillUpgrade.improve/3，触发 skill_improved 回调并收集 skill_notices。
 
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>

@@ -7,6 +7,7 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
+  alias Kantele.Character.SkillUpgrade
   alias Kantele.Combat.Skill
 
   # 招式表：普通招式
@@ -449,9 +450,9 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
           notices = ["\e[1;36m你对独孤九剑「\e[1;37m#{style}\e[1;36m」有了新的领悟。\e[0m\n"]
           {new_marks, notices, stats, character}
         else
-          {stats, _} = Stats.improve_skill(stats, "martial-cognize")
-          {stats, _} = Stats.improve_skill(stats, "martial-cognize")
-          {stats, _} = Stats.improve_skill(stats, "martial-cognize")
+          {stats, character, _, _} = SkillUpgrade.improve(stats, "martial-cognize", character)
+          {stats, character, _, _} = SkillUpgrade.improve(stats, "martial-cognize", character)
+          {stats, character, _, _} = SkillUpgrade.improve(stats, "martial-cognize", character)
           notices = ["\e[1;36m你通晓了独孤九剑「\e[1;37m#{style}\e[1;36m」的奥秘。\e[0m\n"]
           {new_marks, notices, stats, character}
         end
