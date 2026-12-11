@@ -6,9 +6,9 @@ defmodule Kantele.Combat.Skills.Performs.SankuShengong.Roar do
   扣 neili 150、qi 10，busy 1；全房间遍历（con 对抗失败者受 jing 伤、可能昏迷）。
 
   核对说明：
-  - 全房间 AOE 遍历（`all_inventory` + con 对抗 + `die_protect` + 仇恨标志
-    `want_kill`/`fight_ob`/`kill_ob`）未建模，仅保留目标文案以对齐 .c；
-    真实运行由 `Kantele.Combat.Skills.SankuShengong.Roar` 承担。
+  - 全房间 AOE 遍历（all_inventory + con 对抗 + die_protect + 仇恨标志
+    want_kill/fight_ob/kill_ob）由真实运行版本 `Kantele.Combat.Skills.SankuShengong.Roar`
+    建模，本文件为并存的对齐副本，仅保留目标文案以对齐 .c。
   - 起手文案在 .c 里被颜色宏拆成三段字面量（`$N…巨吼` + `唐门无敌` + `。\n`），
     颜色宏被验收工具删除后变成空白相邻→合并为一段，E 侧写成单个字符串即可。
   """
