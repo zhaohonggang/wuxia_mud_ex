@@ -39,6 +39,24 @@ defmodule Kantele.World.RoomItemInit do
   @poison_base 30
   @poison_msg "你只觉一股淡香袭来,顿时脑中一阵麻木！\n"
 
+  # d/city/ma_chufang.c：五毒教密信 + 密道提示框（色码已剥离）
+  @ma_chufang_hint "\n你突然发现一只色彩斑斓的蜘蛛，竟似五毒教的独门密信。\n" <>
+                     "  ┏------------┓\n" <>
+                     "  ┃柴房水缸下有┃\n" <>
+                     "  ┃本教密道能够┃\n" <>
+                     "  ┃直通(back)五┃\n" <>
+                     "  ┃毒教  齐云傲┃\n" <>
+                     "  ┗------------┛\n"
+
+  # d/chengdu/qingyanggong.c：峨嵋派密信 + 密道提示框（色码已剥离）
+  @qingyanggong_hint "\n你突然发现峨嵋派弟子留在此处的密信。\n" <>
+                       "  ┏------------┓\n" <>
+                       "  ┃观旁树林内有┃\n" <>
+                       "  ┃本派密道能够┃\n" <>
+                       "  ┃直通(back)峨┃\n" <>
+                       "  ┃嵋华藏庵大殿┃\n" <>
+                       "  ┗------------┛\n"
+
   @doc """
   玩家进入 `room_id` 时调用，返回可能被更新过的 `conn`。
 
@@ -69,6 +87,30 @@ defmodule Kantele.World.RoomItemInit do
         end
       _ ->
         conn
+    end
+  end
+
+  # LPC `d/city/ma_chufang.c init()`：五毒教弟子进入柴房得密信，置 want_back_wudu，
+  # 随后可 `back` 经水缸下密道直通 wudu:midao5（见 RoomActions.BackPassage）。
+  def on_enter(conn, "city:ma_chufang", _present_fun) do
+    if family_name(conn) == "五毒教" do
+      conn
+      |> set_temp_flag("want_back_wudu")
+      |> render_hint(@ma_chufang_hint)
+    else
+      conn
+    end
+  end
+
+  # LPC `d/chengdu/qingyanggong.c init()`：峨嵋派弟子进入青羊宫得密信，置 want_leave，
+  # 随后可 `back` 经树林密道直通 emei:midao5（见 RoomActions.BackPassage）。
+  def on_enter(conn, "chengdu:qingyanggong", _present_fun) do
+    if family_name(conn) == "峨嵋派" do
+      conn
+      |> set_temp_flag("want_leave")
+      |> render_hint(@qingyanggong_hint)
+    else
+      conn
     end
   end
 
@@ -108,8 +150,25 @@ defmodule Kantele.World.RoomItemInit do
     |> Room.item_instances_by_id()
     |> Enum.any?(fn instance -> Item.matches?(definition(instance), keyword) end)
   end
-
   # 实例里的 `item` 是定义（可能是占位 `ItemNotLoaded`），缺定义即视为不匹配
   defp definition(%{item: %Kalevala.World.Item{} = item}), do: item
   defp definition(_), do: %Kalevala.World.Item{id: "", name: "", description: "", meta: %{}}
+
+  # ---- 密道 back 进房触发辅助（ma_chufang / qingyanggong）----
+
+  defp family_name(%{character: %{meta: %{family: family}}}), do: Map.get(family || %{}, :name)
+  defp family_name(_), do: nil
+
+  defp set_temp_flag(%{character: nil} = conn, _flag), do: conn
+
+  defp set_temp_flag(conn, flag) do
+    character = conn.character
+    temp = Map.get(character.meta || %{}, :temp) || %{}
+    put_character(conn, %{character | meta: Map.put(character.meta, :temp, Map.put(temp, flag, 1))})
+  end
+
+  defp render_hint(conn, text) do
+    entry = %Conn.Text{data: text, newline: true}
+    Map.put(conn, :output, conn.output ++ [entry])
+  end
 end

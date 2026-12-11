@@ -14,8 +14,9 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
     且 LPC `practice_skill` 亦未复查武器，故该门当前**无执行点**（已知差异）；
   - LPC 第二门「性格须为『光明磊落』或『国士无双』」现由 `meta.character`
     （LPC `query("character")`，见 `Kantele.Character.PlayerMeta`）承载，**已迁移**；
-  - LPC 末门允许 `ultrap(me)` 且刀剑均 >=320 时只需其一达标；本仓无 `ultrap`（大宗师）判定，
-    故按非大宗师处理（其一不达标即拒），对现有全部角色均等价；
+  - LPC 末门允许 `ultrap(me)` 且刀剑均 >=320 时只需其一达标；`ultrap` 已由
+    `Kantele.Character.Reborn.ultrap?/1`（LPC `opinion/ultra`）忠实建模，本门按
+    `if (!ultrap(me) || lvls < 320 || lvlb < 320)` 逐条对齐；
   - LPC `practice_skill` 已迁移：qi 85 / neili 85；
   - 招式表未建模。
   """
@@ -27,6 +28,8 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
   def main_skill, do: "daojian-guizhen"
 
   alias Kantele.Character.Stats
+
+  alias Kantele.Character.Reborn
 
   alias Kantele.Combat.Skill
 
@@ -101,7 +104,13 @@ defmodule Kantele.Combat.Skills.DaojianGuizhen do
         {:error, "你的刀剑根基火候不足，无法领会更高深的刀剑归真。\n"}
 
       sword < self_lvl or blade < self_lvl ->
-        {:error, "你的刀法或剑法火候不足，无法领会更高深的刀剑归真。\n"}
+        # 源：`if (!ultrap(me) || lvls < 320 || lvlb < 320)` 才拒；大宗师且刀剑
+        # 均 >=320 时只需其一支持即可。
+        if not Reborn.ultrap?(character) or sword < 320 or blade < 320 do
+          {:error, "你的刀法或剑法火候不足，无法领会更高深的刀剑归真。\n"}
+        else
+          :ok
+        end
 
       true ->
         :ok

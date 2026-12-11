@@ -94,8 +94,17 @@ defmodule Kantele.Combat.SkillsDaojianGuizhenTest do
                {:error, "你的刀剑根基火候不足，无法领会更高深的刀剑归真。\n"}
     end
 
-    test "仅其一低于本技能被拒（刀法或剑法火候不足；ultrap 未建模按非大宗师处理）" do
+    test "仅其一低于本技能：非大宗师被拒（刀法或剑法火候不足）" do
       assert DaojianGuizhen.valid_learn(stats(40, 30, 300, 400, 260, 400), char(5000)) ==
+               {:error, "你的刀法或剑法火候不足，无法领会更高深的刀剑归真。\n"}
+    end
+
+    test "大宗师且刀剑均 >=320：其一低于本技能也放行（LPC ultrap 分支）" do
+      ultra = %{meta: %{vitals: %{max_neili: 5000}, character: "光明磊落", env: %{"opinion/ultra" => 1}}}
+      # sword 400 / blade 340，均 >=320；本技能 400：blade 低于本技能，但 ultrap 放行
+      assert DaojianGuizhen.valid_learn(stats(40, 30, 300, 400, 340, 400), ultra) == :ok
+      # 大宗师但有一项 <320 仍拒
+      assert DaojianGuizhen.valid_learn(stats(40, 30, 300, 400, 260, 400), ultra) ==
                {:error, "你的刀法或剑法火候不足，无法领会更高深的刀剑归真。\n"}
     end
 

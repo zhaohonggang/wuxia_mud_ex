@@ -5,9 +5,14 @@ defmodule Kantele.Character.Reborn do
 
   ## 前置判定（LPC `ask_zhuan` + 计划 D2「四项齐备」）
   四项齐备方可进入六道轮回 → `zhuan_player`：
-    ① 大宗师 = `combat_exp >= 800_000_000` 且 `meta.env[:ultrap]`（Ex 无 `ultrap`
-       概念，按用户拍板以「exp 阈值 + 新标志」建模：exp 达标即视为大宗师，并镜像
-       `meta.env[:ultrap]` 以便查询）。
+    ① 大宗师 = `meta.env["opinion/ultra"]` 已置位（= LPC `ultrap(ob)` 的真实语义，
+       见 `adm/single/simul_efun/user.c` 与 `kungfu/class/ultra/ultra.h check_ultra`：
+       独孤求败/黄裳/霍山/葵花太监四位大宗师分别评 weapon/unarmed/force/dodge，
+       四类全达「宗师」后 `check_ultra` 置 `opinion/ultra=1`）。
+       评价子系统见 `Kantele.NPC.Ultra` + `Kantele.Character.UltraEvent`。
+       ⚠️ 历史沿革：`opinion` 子系统落地前，曾以 `combat_exp >= 800_000_000` 作
+       「大宗师」的占位代理；现 `opinion/ultra` 已可查询，故回归 LPC 真值
+       `ultrap()`，不再以 exp 阈值冒充。
        ⚠️ 注意：LPC 现行 `ask_zhuan` 中大宗师(`ultrap`)与 `animaout`(生死玄关) 两道
        校验**已被注释掉**(dizangwang.c:122-136)，仅 HellZhenPass/DiZangPass/SkyPass
        实际生效。本实现按**已批准计划 D2 四项齐备**保留大宗师，与玩家拍板一致。
@@ -41,8 +46,6 @@ defmodule Kantele.Character.Reborn do
   alias Kantele.Character.Records
   alias Kantele.Character.Stats
 
-  @ultrap_combat_exp 800_000_000
-
   # 普通技能 12 选 1（updated.c:611-624）
   @ordinary_skills [
     "agile", "power", "ironskin", "hatred", "self", "divine",
@@ -56,6 +59,12 @@ defmodule Kantele.Character.Reborn do
 
   # env 中需在转世时按键清除的记录（保留 startroom/setup_done/gender/born/surname/
   # registered/special_skills/reborn 等注册相关键，见 clear_env/1）
+  #
+  # 注：LPC `updated.c:485-486` 的 `delete("opinion")` / `delete("opinions")` 清空
+  # 评价记录与宗师身份。Ex 中评价以**字符串前缀键** `"opinion/weapon"`、
+  # `"opinion/ultra"` 等存放（见 `Kantele.NPC.Ultra.put_opinion/check_ultra`），
+  # 故除下列原子键外，`clear_env_records/1` 另按 `"opinion/"`、`"opinions/"`
+  # 前缀清除（原子键 `:opinion/:opinions` 仅覆盖历史/镜像形态）。
   @clear_env_keys [
     :DiZangPass, :HellZhenPass, :SkyPass, :over_quest,
     :can_learn, :can_perform, :learned_literate, :skybook, :rumor, :map,
@@ -65,18 +74,40 @@ defmodule Kantele.Character.Reborn do
     :mirror_count, :can_learned, :gift
   ]
 
+  # LPC `delete("opinion")` / `delete("opinions")` 在 Ex 对应的字符串前缀键。
+  @clear_env_prefixes ["opinion/", "opinions/"]
+
   # ---------------------------------------------------------------------------
   # 前置判定
   # ---------------------------------------------------------------------------
 
-  @doc "大宗师判定（combat_exp≥800M + meta.env[:ultrap] 标志）。"
-  def ultrap?(%Character{} = character) do
-    character.meta.stats.combat_exp >= @ultrap_combat_exp
+  @doc """
+  大宗师判定（= LPC `ultrap(ob)`，`adm/single/simul_efun/user.c`）。
+
+  LPC：`return ob->query("opinion/ultra")`；`opinion/ultra` 由
+  `kungfu/class/ultra/ultra.h check_ultra` 在 weapon/unarmed/force/dodge
+  四类全部达到「宗师」时置 1。Ex 由 `Kantele.NPC.Ultra.check_ultra/2` 写
+  `meta.env["opinion/ultra"] = 1`（`UltraEvent` 在评价后回投玩家进程）。
+
+  兼容读取 `:ultrap` 原子键（历史测试/镜像数据），并同时接受字符串键
+  `"opinion/ultra"`（本会话 `Ultra.check_ultra` 写入）与原子键
+  `:"opinion/ultra"`（`Records.atomize_env_keys/1` 重登后形态），以
+  `"opinion/ultra"` 为准。
+  """
+  def ultrap?(%{meta: %{env: env}}) do
+    env = env || %{}
+
+    truthy?(Map.get(env, "opinion/ultra")) or
+      truthy?(Map.get(env, :"opinion/ultra")) or
+      truthy?(Map.get(env, :ultrap))
   end
+
+  def ultrap?(_), do: false
 
   @doc """
   四前置是否齐备（HellZhenPass + DiZangPass + SkyPass + 大宗师/ultrap）。
-  `meta.env[:ultrap]` 在 exp 达标时由调用方维护；此处直接以 exp 阈值判定，二者等价。
+
+  大宗师以 `opinion/ultra` 为准（见 `ultrap?/1`），不再以 combat_exp 阈值代理。
   """
   def prereqs_met?(%Character{} = character) do
     env = character.meta.env || %{}
@@ -114,7 +145,7 @@ defmodule Kantele.Character.Reborn do
     env = character.meta.env || %{}
 
     []
-    |> then(&if(ultrap?(character), do: &1, else: ["大宗师（修为未达 combat_exp≥800000000）" | &1]))
+    |> then(&if(ultrap?(character), do: &1, else: ["大宗师（尚未获四位大宗师「宗师」评价，opinion/ultra 未置位）" | &1]))
     |> then(&if(Map.get(env, :HellZhenPass) == true, do: &1, else: ["十八层地狱未通关（HellZhenPass）" | &1]))
     |> then(&if(Map.get(env, :DiZangPass) == true, do: &1, else: ["未击败地藏王（DiZangPass）" | &1]))
     |> then(&if(Map.get(env, :SkyPass) == true, do: &1, else: ["未献上精元丹·十二重天未过（SkyPass）" | &1]))
@@ -193,6 +224,8 @@ defmodule Kantele.Character.Reborn do
   defp clear_env_records(%Character{} = character) do
     env = character.meta.env || %{}
     env = Map.drop(env, @clear_env_keys)
+    # LPC delete("opinion")/delete("opinions")：清掉 "opinion/…" / "opinions/…" 前缀键
+    env = drop_env_prefixes(env, @clear_env_prefixes)
     # 清 reborn/family 子键（updated.c:509 delete("reborn/family/mark")），保留 count/point
     # 统一补齐 count/point（缺省 0）再删 family：env[:reborn] 可能为 nil / %{} / 仅含
     # :family 的残缺 map（部分既有玩家数据），避免留下无 count/point 的 map 让后续
@@ -375,4 +408,23 @@ defmodule Kantele.Character.Reborn do
     env = (character.meta.env || %{}) |> Map.put(key, value)
     %{character | meta: %{character.meta | env: env}}
   end
+
+  # 删除 env 中所有以给定前缀开头的键（LPC delete("opinion") 等价）。
+  # 同时处理字符串键 `"opinion/weapon"`（本会话写入）与原子键
+  # `:"opinion/weapon"`（`Records.atomize_env_keys/1` 重登后形态）。
+  defp drop_env_prefixes(env, prefixes) when is_map(env) and is_list(prefixes) do
+    Enum.reduce(env, %{}, fn {key, value}, acc ->
+      key_string = if is_atom(key), do: Atom.to_string(key), else: key
+
+      if is_binary(key_string) and Enum.any?(prefixes, &String.starts_with?(key_string, &1)) do
+        acc
+      else
+        Map.put(acc, key, value)
+      end
+    end)
+  end
+
+  # `opinion/ultra` 在 LPC 是 `set("opinion/ultra", 1)`（整数 1）；兼容 true 与
+  # 字符串 "1" 等历史/镜像形态。
+  defp truthy?(value), do: value in [1, true, "1"]
 end

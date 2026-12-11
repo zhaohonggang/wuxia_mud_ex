@@ -27,6 +27,14 @@ defmodule Kantele.Character.RebornTest do
       |> Map.put(:combat_exp, Keyword.get(opts, :combat_exp, 0))
       |> Map.put(:reborn, %{str: 0, int: 0, con: 0, dex: 0})
 
+    # `ultrap: true` → env 置 `"opinion/ultra" => 1`（LPC ultrap() 真值）
+    env_extra =
+      if Keyword.get(opts, :ultrap, false) do
+        Map.put(Keyword.get(opts, :env, %{}), "opinion/ultra", 1)
+      else
+        Keyword.get(opts, :env, %{})
+      end
+
     %Character{
       id: "reborn-#{@name}",
       name: @name,
@@ -54,24 +62,23 @@ defmodule Kantele.Character.RebornTest do
               setup_done: true,
               reborn: %{count: 1, point: 1, family: %{}}
             },
-            Keyword.get(opts, :env, %{})
+            env_extra
           )
       }
     }
   end
 
   describe "前置判定" do
-    test "大宗师：combat_exp≥800M 才 true" do
-      refute Reborn.ultrap?(character(combat_exp: 799_999_999))
-      assert Reborn.ultrap?(character(combat_exp: 800_000_000))
-      assert Reborn.ultrap?(character(combat_exp: 900_000_000))
+    test "大宗师：opinion/ultra 置位才 true（LPC ultrap() 真值）" do
+      refute Reborn.ultrap?(character(combat_exp: 900_000_000))
+      assert Reborn.ultrap?(character(ultrap: true))
     end
 
     test "四前置齐备才放行" do
-      base = character(combat_exp: 800_000_000, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+      base = character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
       assert Reborn.prereqs_met?(base)
 
-      refute Reborn.prereqs_met?(character(combat_exp: 100))  # 缺大宗师
+      refute Reborn.prereqs_met?(character(combat_exp: 800_000_000))  # 缺大宗师（无 opinion/ultra）
       refute Reborn.prereqs_met?(put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:HellZhenPass)], nil))
       refute Reborn.prereqs_met?(put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:DiZangPass)], nil))
       refute Reborn.prereqs_met?(put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:SkyPass)], nil))
@@ -128,6 +135,38 @@ defmodule Kantele.Character.RebornTest do
       assert c.meta.marks == %{}
     end
 
+    test "转世清空 opinion 评价记录（LPC delete(\"opinion\")/delete(\"opinions\")）" do
+      # 字符串键（本会话 Ultra.check_ultra 写入）与原子键（重登 atomize 后形态）都要清
+      c =
+        character(
+          ultrap: true,
+          env: %{
+            "opinion/weapon" => "宗师",
+            :"opinion/unarmed" => "宗师",
+            "opinions/master" => 1,
+            HellZhenPass: true,
+            DiZangPass: true,
+            SkyPass: true
+          }
+        )
+
+      # 转世前确为大宗师
+      assert Reborn.ultrap?(c)
+
+      c = Reborn.zhuan_player(c)
+      env = c.meta.env
+
+      # 所有 "opinion/" / "opinions/" 前缀键（字符串与原子）均已清
+      refute Map.has_key?(env, "opinion/weapon")
+      refute Map.has_key?(env, :"opinion/unarmed")
+      refute Map.has_key?(env, "opinion/ultra")
+      refute Map.has_key?(env, :"opinion/ultra")
+      refute Map.has_key?(env, "opinions/master")
+
+      # 转世后不再是宗师，需重新评价
+      refute Reborn.ultrap?(c)
+    end
+
     test "「无性」→「男性」" do
       c = character(env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true, gender: "无性"})
       c2 = Reborn.zhuan_player(c)
@@ -170,7 +209,7 @@ defmodule Kantele.Character.RebornTest do
     end
 
     test "int<16 兜底赠天道酬勤(tiandao)，否则赠天赋聪颖(clever)" do
-      low = character(combat_exp: 800_000_000, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+      low = character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
       # 把 int 压到 <16
       low = put_in(low, [Access.key(:meta), Access.key(:stats), Access.key(:int)], 10)
       low = Reborn.zhuan_player(low)
@@ -219,7 +258,7 @@ defmodule Kantele.Character.RebornTest do
   describe "转世触发 (Reborn.trigger，对应 ask_zhuan 入口)" do
     test "四前置齐备 + 大宗师 → trigger 返回 {:ok, character} 且落盘；身份变国士无双" do
       c =
-        character(combat_exp: 800_000_000, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+        character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
         |> Map.put(:attributes, %{"special_skills" => %{"agile" => true}})
 
       assert {:ok, reborn} = Reborn.trigger(c)
@@ -234,13 +273,13 @@ defmodule Kantele.Character.RebornTest do
     end
 
     test "缺任意前置 → trigger 返回 {:error, 拒绝语} 且指明缺项" do
-      # 缺大宗师（combat_exp 不足）
+      # 缺大宗师（无 opinion/ultra）
       miss_ultrap = character(env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
       assert {:error, msg1} = Reborn.trigger(miss_ultrap)
       assert msg1 =~ "大宗师"
 
       # 四前置齐但缺 HellZhenPass
-      miss_hell = character(combat_exp: 800_000_000, env: %{DiZangPass: true, SkyPass: true})
+      miss_hell = character(ultrap: true, env: %{DiZangPass: true, SkyPass: true})
       assert {:error, msg2} = Reborn.trigger(miss_hell)
       assert msg2 =~ "十八层地狱"
 
@@ -252,7 +291,7 @@ defmodule Kantele.Character.RebornTest do
 
     test "trigger 后 4 包含门技能因国士无双身份而解锁（end-to-end）" do
       c =
-        character(combat_exp: 800_000_000, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+        character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
 
       assert {:ok, reborn} = Reborn.trigger(c)
       assert reborn.meta.character == "国士无双"
@@ -269,17 +308,17 @@ defmodule Kantele.Character.RebornTest do
   end
 
   describe "地藏王 NPC 处理器 (P4-B 起按 LPC ask_zhuan 分支)" do
-    test "check：大宗师阈值先拦，再拦 HellZhenPass，未知关键词兜底" do
-      ready = character(combat_exp: 800_000_000, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+    test "check：大宗师（opinion/ultra）先拦，再拦 HellZhenPass，未知关键词兜底" do
+      ready = character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
       assert :ok = Dizangwang.check(ready, %{}, "转世")
 
-      # 低于 800M 经验：ask 层首项即被大宗师门拦截
+      # 无 opinion/ultra：ask 层首项即被大宗师门拦截
       low_exp = character(combat_exp: 100, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
       assert {:error, msg} = Dizangwang.check(low_exp, %{}, "转世")
       assert msg =~ "大宗师"
 
       # 达大宗师但未过地狱：第二项门生效
-      no_hell = character(combat_exp: 800_000_000, env: %{DiZangPass: true, SkyPass: true})
+      no_hell = character(ultrap: true, env: %{DiZangPass: true, SkyPass: true})
       assert {:error, msg} = Dizangwang.check(no_hell, %{}, "转世")
       assert msg =~ "十八层地狱"
 
@@ -287,14 +326,14 @@ defmodule Kantele.Character.RebornTest do
     end
 
     test "execute：已取丹催交 / 未取丹发起生死斗；转世主体仍走 Reborn.trigger（含落盘）" do
-      ready = character(combat_exp: 800_000_000, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+      ready = character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
 
       # 分支②：SkyPass 已置 → 催交精元丹，不直接转世
       assert {:error, msg} = Dizangwang.execute(ready, %{}, "转世")
       assert msg =~ "精元丹"
 
       # 分支③：未取丹 → 发起生死斗，双方各收 combat/start (type kill)
-      no_dan = character(combat_exp: 800_000_000, env: %{HellZhenPass: true})
+      no_dan = character(ultrap: true, env: %{HellZhenPass: true})
       npc = %{id: "dizangwang", name: "地藏王", pid: self(), room_id: "death:yanluodian"}
       assert :ok = Dizangwang.execute(no_dan, npc, "转世")
       assert_receive %Event{topic: "combat/start", data: %{type: "kill"}}

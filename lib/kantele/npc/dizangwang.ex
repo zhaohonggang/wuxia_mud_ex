@@ -18,7 +18,7 @@ defmodule Kantele.NPC.Dizangwang do
   地藏王战败后置位 `DiZangPass=1`，传送通天门，广播江湖传闻。
 
   四前置（与 LPC `ask_zhuan` 一致）：
-    ① 大宗师（combat_exp≥800000000）
+    ① 大宗师（`opinion/ultra`，即 `Reborn.ultrap?/1`）
     ② 十八层地狱 `meta.env[:HellZhenPass]`
     ③ 击败地藏王 `meta.env[:DiZangPass]`
     ④ 十二重天·献精元丹 `meta.env[:SkyPass]`

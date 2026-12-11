@@ -7,7 +7,9 @@ defmodule Kantele.Character.Closed do
   不含心跳调度与渲染；调度/渲染由 `Kantele.Character.ClosedStepEvent` 负责。
 
   ## 与 LPC 的差异（已知，见 docs/B5 §P-B）
-  - Kantele 无 ultrap（大宗师）判定，以「已拜师」(meta.family) 近似门槛。
+  - 门槛以 `Kantele.Character.Reborn.ultrap?/1`（LPC `ultrap()` = `opinion/ultra`）
+    对齐 `cmds/skill/closed.c:25` 的 `if (!ultrap(me))`；此前曾以「已拜师」
+    (`meta.family`) 近似，现回归真值。
   - Kantele 无 neili/jingli 字段参与闭关增益，故省略 improve_neili/improve_jingli；
     增益集中在 combat_exp 与随机武学技能等级。
   - 离线持久化（CLOSE_D 守护进程跨会话恢复）不在本期范围；运行态存于
@@ -21,6 +23,7 @@ defmodule Kantele.Character.Closed do
   """
 
   alias Kantele.Character.Combat
+  alias Kantele.Character.Reborn
   alias Kantele.Character.Stats
 
   @min_potential 10_000
@@ -48,8 +51,8 @@ defmodule Kantele.Character.Closed do
       Combat.fighting?(meta.combat) ->
         {:error, "战斗中不能闭关。\n"}
 
-      is_nil(meta.family) ->
-        {:error, "你还没有拜师，无法闭关修行。\n"}
+      not Reborn.ultrap?(character) ->
+        {:error, "你还没有到大宗师的境界，还是好好学习锻炼吧。\n"}
 
       Stats.available_potential(stats) < @min_potential ->
         {:error, "你的潜能不够，没法闭关修行。（需要至少 10000 潜能）\n"}

@@ -27,8 +27,8 @@ defmodule Kantele.World.HellZhen do
 
   - `combat_exp >= 20000000` → `stats.combat_exp`
   - `ultrap(who)` = `query("opinion/ultra")` → `Kantele.Character.Reborn.ultrap?/1`
-    （本仓已拍板用 `combat_exp >= 800_000_000` 建模大宗师，与 `Reborn.trigger/1`
-    的第四前置共用同一判据）
+    （四位大宗师四类全「宗师」后由 `Ultra.check_ultra/2` 置 `opinion/ultra`，
+    与 `Reborn.trigger/1` 的第四前置共用同一判据）
   - `animaout` → `meta.env[:animaout]`（`AnimaoutCommand` 写出）
   - `couple` → `meta.spouse` / `env[:couple]`
   - `bunch` → `env[:bunch]`（帮派；`meta.family` 是门派，语义不同，不能混用）

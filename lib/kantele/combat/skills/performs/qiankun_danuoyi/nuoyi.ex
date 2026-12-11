@@ -15,8 +15,8 @@ defmodule Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi do
 
   核对说明：
   - `ap = 乾坤大挪移 + 内功*2/3`（第三层起再 +`level`）；`dp = 目标内功*2/3 +
-    目标轻功`；`ultrap(target)` 时的 `matrial-cognize`（.c 技能名拼写如此）
-    加成未建模，略去；
+    目标轻功`；`ultrap(target)` 时按源追加 `matrial-cognize`（.c 技能名拼写如此，
+    对不存在的技能返回 0，故实际加成为 0，已按源逐字保留该分支）；
   - 第四分支的「另一个」前缀（转向的敌人与目标同名时）与两次插入同一名字
     的拆段按 `.c` 保留（`"突然攻向" + name + "，不禁令" + name + "大吃一惊，招架不迭！"`）；
   - 第四分支末尾 `do_attack(target, der, target->query_temp("weapon"))` 的完整
@@ -39,6 +39,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi do
   alias Kalevala.Event
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
+  alias Kantele.Character.Reborn
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Broadcast
@@ -200,8 +201,18 @@ defmodule Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi do
     bindings = [n1: attacker.name, n2: character.name]
 
     # LPC: dp = target->query_skill("force") * 2 / 3 + target->query_skill("dodge", 1);
-    #      （ultrap(target) 的 matrial-cognize 加成未建模，略去）
+    #      if (ultrap(target)) dp += target->query_skill("matrial-cognize", 1);
+    # 源技能名 `matrial-cognize` 系 LPC 拼写笔误（实际技能为 `martial-cognize`），
+    # `query_skill` 对不存在的技能返回 0，故该加成为 0；此处按源逐字保留该分支
+    # （`ultrap` 已由 `Kantele.Character.Reborn.ultrap?/1` 忠实建模）。
     dp = div(Stats.skill(character.meta.stats, "force") * 2, 3) + Stats.skill(character.meta.stats, "dodge")
+
+    dp =
+      if Reborn.ultrap?(character) do
+        dp + Stats.skill(character.meta.stats, "matrial-cognize")
+      else
+        dp
+      end
 
     cond do
       # LPC: msg += HIR "结果$p" HIR "一招击出，正好打在自己的"

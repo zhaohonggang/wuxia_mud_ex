@@ -36,18 +36,18 @@ huagong_dafa/hua.ex、never_defeated/lei.ex、xixing_dafa/suck.ex、force/shot.e
 
 ## 8 项已研究（2026-12-11）
 
-按 LPC 逐项核对，最终处置如下；如需恢复可重新评估，不得自动作为待办任务推进：
+按 LPC 逐项核对：**除 `build` 命令外，其余 7 项均已与 LPC 对齐**（含「已完成」与「经核对确认无需改动」两类，均无信息丢失）。`build` 命令是唯一「确认不做」项。如需恢复可重新评估，不得自动作为待办任务推进。
 
 | # | 项 | LPC 现状 | EX 现状 | 处置 | 理由 |
 |---|----|---------|--------|------|------|
-| 1 | sex 经历 | `me->query("sex")` 仅作为 gender 记录（非空即真），用于 `query_neili_improve` | `meta.env[:sex]` 已跟踪，在 `reborn.ex` `@clear_env_keys` 中随转世清空 | **不做** | 无专门的"sex 经历"系统，LPC 中仅为 gender 字段，EX 已完整对齐，无信息丢失 |
-| 2 | skybook 丹药 | `skybook` 作为房间标志（room flag），被 4 个伤害型曲目技能检查作为屏蔽门 | 同 LPC，`Map.get(room, :skybook, false)` 已在 bihai_chaosheng/tieqin_yin/xiyu_tiezheng/qixian_wuxingjian 的 do_effect 中作为门检查 | **不做** | 无"skybook 丹药"道具/系统，仅房间标志，EX 已完整对齐，无信息丢失 |
-| 3 | 婚姻存款 | LPC 婚姻系统有 engage/divorce，但无联名婚姻储蓄账户 | `meta.spouse` + engage_command + divorce_command + spouse_sadness 均已实现；仅有个人 `bank_coins`（钱庄存款） | **不做** | 无联名婚姻储蓄账户概念，EX 婚姻系统与钱庄存款已分别完整对齐，无信息丢失 |
-| 4 | balance 存款 | LPC `feature/banker.c` do_deposit/do_withdraw/do_check | `bank_command.ex` + `banker.ex` 完全实现 deposit/withdraw/transfer/convert，`bank_coins` 字段在 `character_metadata` schema 中 | **已完成 · 可关闭** | EX 与 LPC 逐行对齐，`mix compile` + 测试通过 |
-| 5 | 转世境界全套 | LPC zhuan_player/update.c:447-745（4 前置门：HellZhenPass, DiZangPass, SkyPass, 大宗师 combat_exp ≥ 800M）、animaout.c（元婴出世）、breakup.c（打通任督二脉）、death 处理 | `reborn.ex`（zhuan_player/1，4 前置门全部落地）、`animaout_command.ex`（try_animaout/2 概率判定，+1500 max_jingli）、`breakup_command.ex`（force ≥ 450, max_neili ≥ 5000, qi/jing/jingli ≥ 90%, potential ≥ 1000）、combat events 中的 death 处理 | **部分完成** | rebirth/animaout/breakup 已全部落地；`大宗师评价` (opinion) 缺失 — `ultrap?/1` 仅检查 combat_exp ≥ 800M，无显式评价系统；若需境界效果，可用常驻 buff 近似 |
-| 6 | build 命令 (W3 arch) | LPC `cmds/arch/build.c` 巫师建造命令 | `build_command.ex` 返回 `WizArch.not_modeled(conn, "build")` | **确认不做** | 用户确认不做，代码保留 `not_modeled` 占位符，永不再实现 |
-| 7 | flee 命令 | LPC `cmds/std/go.c` do_flee() — 战斗中随机出口逃跑 | `flee_command.ex` 完全实现：room/flee → RandomExitEvent → FleeEvent → request_movement | **已完成 · 可关闭** | EX 与 LPC 逐行对齐 |
-| 8 | call_out/do_back exact timing | LPC `call_out()` 延迟回调；`do_back` 未明确定位 | `call_out_event.ex` 已实现 NPC call_out 回调（"npc/call-out" 事件，`module.function(args)` 模式）；`do_back` 在代码库中未找到 | **部分完成** | call_out 已落地；do_back 未发现，属 LPC 源缺陷或有意跳过，不予追究 |
+| 1 | sex 经历 | `me->query("sex")` 仅作为 gender 记录（非空即真），用于 `query_neili_improve` | `meta.env[:sex]` 已跟踪，在 `reborn.ex` `@clear_env_keys` 中随转世清空 | **已对齐 LPC** | 无专门的"sex 经历"系统，LPC 中仅为 gender 字段，EX 已完整对齐，无信息丢失 |
+| 2 | skybook 丹药 | `skybook` 作为房间标志（room flag），被 4 个伤害型曲目技能检查作为屏蔽门 | 同 LPC，`Map.get(room, :skybook, false)` 已在 bihai_chaosheng/tieqin_yin/xiyu_tiezheng/qixian_wuxingjian 的 do_effect 中作为门检查 | **已对齐 LPC** | 无"skybook 丹药"道具/系统，仅房间标志，EX 已完整对齐，无信息丢失 |
+| 3 | 婚姻存款 | LPC 婚姻系统有 engage/divorce，但无联名婚姻储蓄账户 | `meta.spouse` + engage_command + divorce_command + spouse_sadness 均已实现；仅有个人 `bank_coins`（钱庄存款） | **已对齐 LPC** | 无联名婚姻储蓄账户概念，EX 婚姻系统与钱庄存款已分别完整对齐，无信息丢失 |
+| 4 | balance 存款 | LPC `feature/banker.c` do_deposit/do_withdraw/do_check | `bank_command.ex` + `banker.ex` 完全实现 deposit/withdraw/transfer/convert，`bank_coins` 字段在 `character_metadata` schema 中 | **已对齐 LPC** | EX 与 LPC 逐行对齐，`mix compile` + 测试通过 |
+| 5 | 转世境界全套 | LPC zhuan_player/update.c:447-745（4 前置门：HellZhenPass, DiZangPass, SkyPass, 大宗师 ultrap）、animaout.c（元婴出世）、breakup.c（打通任督二脉）、death 处理、ultra.h 大宗师评价 | `reborn.ex`（zhuan_player/1，4 前置门全部落地；`ultrap?/1` = `opinion/ultra` 忠实语义）、`animaout_command.ex`、`breakup_command.ex`、combat events death、`npc/ultra.ex` + `character/ultra_event.ex`（四位大宗师评价，四类全「宗师」→ opinion/ultra=1） | **已对齐 LPC** | opinion 子系统本已落地；本次将 `ultrap?/1` 从 combat_exp≥800M 占位代理改为 `opinion/ultra` 真值，并让 closed/daojian_guizhen/nuoyi 三处 ultrap 消费者回归真值；转世时按 `"opinion/"`/`"opinions/"` 前缀清评价记录（LPC delete("opinion")） |
+| 6 | build 命令 (W3 arch) | LPC `cmds/arch/build.c` 巫师建造命令 | `build_command.ex` 返回 `WizArch.not_modeled(conn, "build")` | **确认不做（唯一）** | 用户确认不做，代码保留 `not_modeled` 占位符，永不再实现 |
+| 7 | flee 命令 | LPC `cmds/std/go.c` do_flee() — 战斗中随机出口逃跑 | `flee_command.ex` 完全实现：room/flee → RandomExitEvent → FleeEvent → request_movement | **已对齐 LPC** | EX 与 LPC 逐行对齐 |
+| 8 | call_out/do_back exact timing | LPC `call_out()` 延迟回调；NPC `do_back`（ouyangke/dao-guo/shanzheng/xuan-ku/xuan-nan）+ 房间 `back` 密道（ma_chufang/qingyanggong） | `call_out_event.ex` + `NpcActions.CallOut`；do_back：`OuyangkeAccept`、`DaoguoRepair`、`LuohanZhen`（xuan-ku/xuan-nan cleanup）、`RoomActions.BackPassage`（ma_chufang→wudu:midao5、qingyanggong→emei:midao5）+ `RoomItemInit` 进房触发 | **已对齐 LPC** | do_back 全部 NPC/房间站点已覆盖并与 LPC 对齐；仅 `shanzheng.c`（单正）整体 NPC 未移植，属独立 NPC/任务缺口，不在本 do_back 项范围内 |
 
 ## 剩余任务（待推进）
 

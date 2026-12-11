@@ -214,6 +214,10 @@ defmodule Kantele.World.RoomActionHandlers do
     "city:qiyuan2" => @qiyuan_actions,
     "city:qiyuan3" => @qiyuan_actions,
     "city:qiyuan4" => @qiyuan_actions,
+    # 房间密道捷径 `back`（d/city/ma_chufang.c、d/chengdu/qingyanggong.c 的 do_back）：
+    # 五毒教 / 峨嵋派弟子进房得密信后输入 back 直通本派密道。
+    "city:ma_chufang" => %{"do_back" => {Kantele.World.RoomActions.BackPassage, :run}},
+    "chengdu:qingyanggong" => %{"do_back" => {Kantele.World.RoomActions.BackPassage, :run}},
     # ---- 动态出口消费端首批（P5-4ae）----
     # LPC `set/delete("exits/<dir>", ...)` 的玩家触发路径。共用
     # `RoomActions.DynamicExit`（判在 / 开 / 关 / 定时关）。

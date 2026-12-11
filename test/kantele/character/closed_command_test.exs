@@ -49,7 +49,9 @@ defmodule Kantele.Character.ClosedCommandTest do
         vitals: vitals,
         stats: stats,
         combat: Keyword.get(opts, :combat, Combat.new()),
-        family: Keyword.get(opts, :family, nil)
+        family: Keyword.get(opts, :family, nil),
+        # `ultrap: true` → env 置 opinion/ultra（LPC ultrap() 真值，闭关门槛）
+        env: if(Keyword.get(opts, :ultrap, false), do: %{"opinion/ultra" => 1}, else: %{})
       }
     }
   end
@@ -78,46 +80,46 @@ defmodule Kantele.Character.ClosedCommandTest do
 
   describe "门槛（Closed.gate）" do
     test "忙碌时拒绝" do
-      p = player(combat: busy_combat(), family: %{name: "武当派"}, potential: 20000)
+      p = player(combat: busy_combat(), ultrap: true, potential: 20000)
       assert Closed.gate(p, ["no_fight"]) == {:error, "你现在正忙着呢。\n"}
     end
 
     test "战斗时拒绝" do
-      p = player(combat: fighting_combat(), family: %{name: "武当派"}, potential: 20000)
+      p = player(combat: fighting_combat(), ultrap: true, potential: 20000)
       assert Closed.gate(p, ["no_fight"]) == {:error, "战斗中不能闭关。\n"}
     end
 
-    test "无门派拒绝" do
+    test "非大宗师拒绝（LPC ultrap 门槛）" do
       p = player(potential: 20000)
-      assert Closed.gate(p, ["no_fight"]) == {:error, "你还没有拜师，无法闭关修行。\n"}
+      assert Closed.gate(p, ["no_fight"]) == {:error, "你还没有到大宗师的境界，还是好好学习锻炼吧。\n"}
     end
 
     test "潜能不足拒绝" do
-      p = player(family: %{name: "武当派"}, potential: 5000)
+      p = player(ultrap: true, potential: 5000)
       assert {:error, msg} = Closed.gate(p, ["no_fight"])
       assert msg =~ "潜能不够"
     end
 
     test "气不足拒绝" do
-      p = player(family: %{name: "武当派"}, potential: 20000, qi: 1000, max_qi: 5000)
+      p = player(ultrap: true, potential: 20000, qi: 1000, max_qi: 5000)
       assert {:error, msg} = Closed.gate(p, ["no_fight"])
       assert msg =~ "气太少"
     end
 
     test "精不足拒绝" do
-      p = player(family: %{name: "武当派"}, potential: 20000, jing: 1000, max_jing: 5000)
+      p = player(ultrap: true, potential: 20000, jing: 1000, max_jing: 5000)
       assert {:error, msg} = Closed.gate(p, ["no_fight"])
       assert msg =~ "精太少"
     end
 
     test "非 no_fight 房间拒绝" do
-      p = player(family: %{name: "武当派"}, potential: 20000)
+      p = player(ultrap: true, potential: 20000)
       assert {:error, msg} = Closed.gate(p, [])
       assert msg =~ "不太安全"
     end
 
     test "全部满足通过" do
-      p = player(family: %{name: "武当派"}, potential: 20000)
+      p = player(ultrap: true, potential: 20000)
       assert Closed.gate(p, ["no_fight"]) == {:ok, p}
     end
   end
@@ -128,7 +130,7 @@ defmodule Kantele.Character.ClosedCommandTest do
 
   describe "每拍转化（Closed.tick）" do
     test "潜能耗尽返回 done" do
-      p = player(family: %{name: "武当派"}, potential: 0, learned_points: 0)
+      p = player(ultrap: true, potential: 0, learned_points: 0)
       assert {:done, _char, msgs} = Closed.tick(p, fn _ -> 0 end)
       assert Enum.any?(msgs, &String.contains?(&1, "潜能耗尽"))
     end
@@ -136,7 +138,7 @@ defmodule Kantele.Character.ClosedCommandTest do
     test "正常转化消耗潜能并增长 combat_exp 与技能" do
       p =
         player(
-          family: %{name: "武当派"},
+          ultrap: true,
           potential: 20000,
           learned_points: 0,
           combat_exp: 100,
@@ -158,14 +160,14 @@ defmodule Kantele.Character.ClosedCommandTest do
   # ---------------------------------------------------------------------------
 
   describe "closed 命令" do
-    test "无师门时提示" do
+    test "非大宗师时提示" do
       p = player(family: nil)
       conn = ClosedCommand.run(build_conn(p), %{})
-      assert output_text(conn) =~ "没有拜师"
+      assert output_text(conn) =~ "大宗师的境界"
     end
 
     test "潜能不足时提示" do
-      p = player(family: %{name: "武当派"}, potential: 5000)
+      p = player(ultrap: true, potential: 5000)
       conn = ClosedCommand.run(build_conn(p), %{})
       assert output_text(conn) =~ "潜能不够"
     end
@@ -176,7 +178,7 @@ defmodule Kantele.Character.ClosedCommandTest do
     end
 
     test "条件满足时开始闭关并排程心跳" do
-      p = player(family: %{name: "武当派"}, potential: 20000)
+      p = player(ultrap: true, potential: 20000)
       conn = build_conn(p) |> with_room_flags(["no_fight"]) |> set_private(:closed_tick, 0)
       out = ClosedCommand.run(conn, %{})
 
@@ -188,7 +190,7 @@ defmodule Kantele.Character.ClosedCommandTest do
     test "中途 stop 出关并返还一半已耗潜能" do
       p =
         player(
-          family: %{name: "武当派"},
+          ultrap: true,
           potential: 10000,
           learned_points: 12000
         )
@@ -203,7 +205,7 @@ defmodule Kantele.Character.ClosedCommandTest do
     end
 
     test "未闭关时 stop 提示" do
-      p = player(family: %{name: "武当派"}, potential: 20000)
+      p = player(ultrap: true, potential: 20000)
       conn = build_conn(p)
       out = ClosedCommand.run(conn, %{"rest" => "stop"})
       assert output_text(out) =~ "没有在闭关"
@@ -216,7 +218,7 @@ defmodule Kantele.Character.ClosedCommandTest do
 
   describe "ClosedStepEvent 心跳" do
     test "潜能耗尽收尾出关" do
-      p = player(family: %{name: "武当派"}, potential: 0, learned_points: 0)
+      p = player(ultrap: true, potential: 0, learned_points: 0)
       conn = build_conn(p) |> put_session(:closed, %{started_at: 0}) |> set_private(:closed_no_save, true)
 
       out = ClosedStepEvent.step(conn, %Event{topic: "character/closed_step", data: %{}})
@@ -228,7 +230,7 @@ defmodule Kantele.Character.ClosedCommandTest do
     test "正常续拍增长并保留运行态" do
       p =
         player(
-          family: %{name: "武当派"},
+          ultrap: true,
           potential: 20000,
           learned_points: 0,
           combat_exp: 100,
@@ -245,7 +247,7 @@ defmodule Kantele.Character.ClosedCommandTest do
     end
 
     test "角色濒死被打断出关" do
-      p = player(family: %{name: "武当派"}, potential: 20000, qi: 0)
+      p = player(ultrap: true, potential: 20000, qi: 0)
       conn = build_conn(p) |> put_session(:closed, %{started_at: 0}) |> set_private(:closed_no_save, true)
 
       out = ClosedStepEvent.step(conn, %Event{topic: "character/closed_step", data: %{}})
