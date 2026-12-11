@@ -33,7 +33,7 @@ HEAD `f438c3fe`（fix: invasion NPC build_invader KeyError :force on string-keye
 - AttackPlan.query_skill_prepare() 只读 Stats.prepared/1 六种空手 usage，D4 预备绝招键须过滤；持械武器 skill_type 优先，双持不成立。
 - LPC hit_ob 先算文案再过门：随机须在门判定前掷；空手/持械掷数不同影响 RNG 序列；attack_time=min(lvl/40,9)，自耗 attack_time*30 走 attacker_neili，多段走 extra_attacks。
 - query_skill_name(level) 用 Skill.skill_name_from/2 倒序选 skill_name；16 技能「极意」放 @ultimate，15 个查名需 actions()++[@ultimate]，kongming-quan 跳过末式；tanzhi-shentong/jinshe-jian/lingshe-zhangfa/sanhua-zhang 用 skill_name_random/1。
-- skill_improved/1：LPC 任意升级都调；38 定义 19 空 19 非空；改动须更新 Stats.sub_skills / improve/2 / skill_notices/take_notices/2；qianzhumiji/yinzhen/wudu_liandu improve_skill 返回值未写回属既有 bug（batch 1706）。
+- skill_improved/1：LPC 任意升级都调；38 定义 19 空 19 非空；改动须更新 Stats.sub_skills / improve/2 / skill_notices/take_notices/2；qianzhumiji/yinzhen/wudu_liandu improve_skill 返回值未写回 bug（batch 1706）已修复（commit 92e94b2b），三项均改用 SkillUpgrade.improve/3 走统一入口，触发 skill_improved 回调 + skill_notices 侧载。
 - 战斗测试：LPC 只在 damage>0 时 interrupt_me 清忙；wounded>0 但 damage==0 的创伤回合不应清忙。
 - valid_combine/1：LPC 91 活跃定义 / 103 有向关系，按 LPC 方向语义不补反向。
 - Fighter.skills 是有效等级；LPC query_skill("sword"/"dodge") 读原始等级，须用 Skill.raw_skill_of/2 + Fighter.raw_skills。
