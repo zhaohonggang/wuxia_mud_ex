@@ -169,24 +169,29 @@ defmodule Kantele.World.NpcActions.Helpers do
   def respect(character) do
     meta = character.meta || %{}
     env = Map.get(meta, :env) || %{}
+    attrs = Map.get(character, :attributes) || %{}
     family = Map.get(meta, :family) || %{}
 
-    # gender/age 为 UCL 顶层键（meta.gender / meta.age），也可能落在 env 内：兼顾两处
-    gender =
-      Map.get(meta, :gender) || Map.get(meta, "gender") ||
-        Map.get(env, :gender) || Map.get(env, "gender") || "男性"
-
-    char_class =
-      Map.get(meta, :class) || Map.get(meta, "class") ||
-        Map.get(family, :class) || Map.get(family, "class")
-
-    age =
-      Map.get(meta, :age) || Map.get(meta, "age") ||
-        Map.get(env, :age) || Map.get(env, "age") || 20
-
     cond do
-      gender == "女性" -> respect_female(char_class, age)
-      true -> respect_male(char_class, age)
+      override = rank_override(attrs, env, "respect") -> override
+      Map.get(character, :id) == "mudren" -> "仙尊"
+      true ->
+        gender =
+          Map.get(meta, :gender) || Map.get(meta, "gender") ||
+            Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+
+        char_class =
+          Map.get(meta, :class) || Map.get(meta, "class") ||
+            Map.get(family, :class) || Map.get(family, "class")
+
+        age =
+          Map.get(meta, :age) || Map.get(meta, "age") ||
+            Map.get(env, :age) || Map.get(env, "age") || 20
+
+        cond do
+          gender == "女性" -> respect_female(char_class, age)
+          true -> respect_male(char_class, age)
+        end
     end
   end
 
@@ -262,10 +267,11 @@ defmodule Kantele.World.NpcActions.Helpers do
   def self(nil), do: "老头子"
 
   def self(%{meta: meta} = character) do
-    env = Map.get(meta || %{}, :env) || %{}
+    meta = meta || %{}
+    env = Map.get(meta, :env) || %{}
+    attrs = Map.get(character, :attributes) || %{}
     family = Map.get(meta || %{}, :family) || %{}
 
-    # gender/age 为 UCL 顶层键（meta.gender / meta.age），也可能落在 env 内：兼顾两处
     gender =
       Map.get(meta, :gender) || Map.get(meta, "gender") ||
         Map.get(env, :gender) || Map.get(env, "gender") || "男性"
@@ -279,8 +285,13 @@ defmodule Kantele.World.NpcActions.Helpers do
         Map.get(env, :age) || Map.get(env, "age") || 20
 
     cond do
-      gender == "女性" -> self_female(char_class, age)
-      true -> self_male(char_class, age)
+      override = rank_override(attrs, env, "self") -> override
+      Map.get(character, :id) == "mudren" -> "小仙"
+      true ->
+        cond do
+          gender == "女性" -> self_female(char_class, age)
+          true -> self_male(char_class, age)
+        end
     end
   end
 
@@ -334,7 +345,9 @@ defmodule Kantele.World.NpcActions.Helpers do
   def self_rude(nil), do: "老不死"
 
   def self_rude(%{meta: meta} = character) do
-    env = Map.get(meta || %{}, :env) || %{}
+    meta = meta || %{}
+    env = Map.get(meta, :env) || %{}
+    attrs = Map.get(character, :attributes) || %{}
     family = Map.get(meta || %{}, :family) || %{}
 
     gender =
@@ -350,8 +363,17 @@ defmodule Kantele.World.NpcActions.Helpers do
         Map.get(env, :age) || Map.get(env, "age") || 20
 
     cond do
-      gender == "女性" -> self_rude_female(char_class, age)
-      true -> self_rude_male(char_class, age)
+      # LPC `if (stringp(str = ob->query("rank_info/self_rude"))) return str;`
+      override = rank_override(attrs, env, "self_rude") -> override
+
+      # LPC `if ((string)ob->query("id") == "mudren") return "本仙尊";`
+      Map.get(character, :id) == "mudren" -> "本仙尊"
+
+      true ->
+        cond do
+          gender == "女性" -> self_rude_female(char_class, age)
+          true -> self_rude_male(char_class, age)
+        end
     end
   end
 
@@ -503,6 +525,504 @@ defmodule Kantele.World.NpcActions.Helpers do
   defp rude_male(_class, age) when is_integer(age) and age < 50, do: "臭贼"
   defp rude_male(_class, age) when is_integer(age) and age < 80, do: "老匹夫"
   defp rude_male(_class, _age), do: "老不死"
+
+  @doc """
+  `RANK_D->query_rank(me)` 等价：按 combat_exp + family + gender 返回等级称号（LPC `adm/daemons/rankd.c:8-746`）。
+
+  与 LPC 同源：优先 `rank_info/rank` > 转世（元神X转） > 经验分段（5000万/1000万/500万/100万/50万/10万/以下）。
+  每段内按门派 family 返回对应称谓；无性角色在各段有专用称谓。
+  EX 端暂无鬼魂/转世系统，相关分支退化为默认经验分段（ex ≥ LPC，核心称谓文本完整保留）。
+  """
+  def query_rank(%{meta: meta} = character) do
+    meta = meta || %{}
+    env = Map.get(meta, :env) || %{}
+    attrs = Map.get(character, :attributes) || %{}
+    family = Map.get(meta, :family) || %{}
+
+    cond do
+      # LPC `if (ob->query("rank_info/rank")) return ...;`
+      override = rank_override(attrs, env, "rank") -> override
+
+      true ->
+        # LPC `if (ob->query("reborn")) return ...元神X转...;`
+        if Map.get(env, :reborn) do
+          count = Map.get(env, :"reborn/count", 0)
+          "【元神#{_chinese_number(count)}转】"
+        else
+          # EX 端暂无 is_ghost()，退化为经验分段
+          combat_exp = _combat_exp(character)
+          gender = _gender(meta, env)
+          fam_name = Map.get(family, :name)
+
+          cond do
+            combat_exp > 50_000_000 -> _rank_ultimate(gender, fam_name)
+            combat_exp > 10_000_000 -> _rank_master(gender, fam_name)
+            combat_exp > 5_000_000 -> _rank_expert(gender, fam_name)
+            combat_exp > 1_000_000 -> _rank_veteran(gender, fam_name)
+            combat_exp > 500_000 -> _rank_journeyman(gender, fam_name)
+            combat_exp > 100_000 -> _rank_apprentice(gender, fam_name)
+            true -> _rank_novice(gender, fam_name)
+          end
+        end
+    end
+  end
+
+  # ---- 辅助：从 character 读取字段 ----
+
+  defp _combat_exp(%{meta: %{stats: stats}}) when is_map(stats),
+    do: stats.combat_exp || 0
+  defp _combat_exp(_), do: 0
+
+  defp _gender(meta, env) do
+    meta = meta || %{}
+    Map.get(meta, :gender) || Map.get(meta, "gender") ||
+      Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+  end
+
+  # ---- 经验分段：5000万以上 ----
+
+  defp _rank_ultimate("无性", _fam), do: "【九千岁】"
+
+  defp _rank_ultimate(_gender, fam) do
+    cond do
+      fam == "少林派" -> "【 圣  僧 】"
+      fam == "武当派" -> "【 天  尊 】"
+      fam == "峨嵋派" -> "【 圣  尼 】"
+      fam == "逍遥派" -> "【 逸  仙 】"
+      fam == "灵鹫宫" -> "【天山姥姥】"
+      fam == "星宿派" -> "【星宿老怪】"
+      fam == "古墓派" -> "【 神  侠 】"
+      fam == "全真教" -> "【 中神通 】"
+      fam == "昆仑派" -> "【 三  圣 】"
+      fam == "桃花岛" -> "【 东  邪 】"
+      fam == "药王谷" -> "【毒手药王】"
+      fam == "血刀门" -> "【血刀老祖】"
+      fam == "大轮寺" -> "【不动明王】"
+      fam == "丐帮" -> "【 北  丐 】"
+      fam == "铁掌帮" -> "【 帮  主 】"
+      fam == "天地会" -> "【 英  雄 】"
+      fam == "红花会" -> "【旷世大侠】"
+      fam == "神龙教" -> "【神龙教主】"
+      fam == "五毒教" -> "【毒手残心】"
+      fam == "明教" -> "【光明圣使】"
+      fam == "梅庄" -> "【 庄  主 】"
+      fam == "崆峒派" -> "【 拳  王 】"
+      fam == "铁剑门" -> "【 剑  隐 】"
+      fam == "玄冥谷" -> "【玄冥老人】"
+      fam == "天龙寺" -> "【 圣  僧 】"
+      fam == "青城派" -> "【 剑  邪 】"
+      fam == "嵩山派" -> "【 剑  帝 】"
+      fam == "恒山派" -> "【 剑  仙 】"
+      fam == "衡山派" -> "【 剑  皇 】"
+      fam == "泰山派" -> "【 剑  神 】"
+      fam == "华山派" -> "【 剑  圣 】"
+      fam == "华山剑宗" -> "【 剑  魔 】"
+      fam == "连城剑派" -> "【 剑  邪 】"
+      fam == "凌霄城" -> "【 剑  狂 】"
+      fam == "日月神教" -> "【日月圣尊】"
+      fam == "八卦门" -> "【 武  圣 】"
+      fam == "欧阳世家" -> "【 西  毒 】"
+      fam == "慕容世家" -> "【 大燕皇 】"
+      fam == "关外胡家" -> "【雪山飞狐】"
+      fam == "中原苗家" -> "【剑胆佛心】"
+      fam == "商家堡" -> "【 堡  主 】"
+      fam == "段氏皇族" -> "【 南  帝 】"
+      fam == "石梁温家" -> "【 堡  主 】"
+      fam == "绝情谷" -> "【 谷  主 】"
+      fam == "江南丁氏" -> "【 庄  主 】"
+      true -> "【武林神话】"
+    end
+  end
+
+  # ---- 经验分段：1000万 - 5000万 ----
+
+  defp _rank_master("无性", _fam), do: "【大内高手】"
+
+  defp _rank_master(_gender, fam) do
+    cond do
+      fam == "少林派" -> "【 神  僧 】"
+      fam == "武当派" -> "【 真  人 】"
+      fam == "峨嵋派" -> "【 神  尼 】"
+      fam == "逍遥派" -> "【 护  法 】"
+      fam == "灵鹫宫" -> "【灵鹫左使】"
+      fam == "星宿派" -> "【 毒圣手 】"
+      fam == "古墓派" -> "【 隐  侠 】"
+      fam == "全真教" -> "【 真  人 】"
+      fam == "昆仑派" -> "【 武  狂 】"
+      fam == "桃花岛" -> "【 半  邪 】"
+      fam == "药王谷" -> "【 药  圣 】"
+      fam == "血刀门" -> "【 刀  霸 】"
+      fam == "大轮寺" -> "【 法  王 】"
+      fam == "丐帮" -> "【 神  丐 】"
+      fam == "铁掌帮" -> "【 坛  主 】"
+      fam == "天地会" -> "【 英  豪 】"
+      fam == "红花会" -> "【 英  豪 】"
+      fam == "神龙教" -> "【神龙无敌】"
+      fam == "五毒教" -> "【 毒  王 】"
+      fam == "明教" -> "【 法  王 】"
+      fam == "梅庄" -> "【 乐  神 】"
+      fam == "崆峒派" -> "【 长  老 】"
+      fam == "铁剑门" -> "【神行剑侠】"
+      fam == "玄冥谷" -> "【玄冥神掌】"
+      fam == "天龙寺" -> "【 神  僧 】"
+      fam == "青城派" -> "【 剑  豪 】"
+      fam == "嵩山派" -> "【 剑  豪 】"
+      fam == "恒山派" -> "【 剑  豪 】"
+      fam == "衡山派" -> "【 剑  豪 】"
+      fam == "泰山派" -> "【 剑  豪 】"
+      fam == "华山派" -> "【 剑  豪 】"
+      fam == "华山剑宗" -> "【 剑  豪 】"
+      fam == "连城剑派" -> "【 剑  豪 】"
+      fam == "凌霄城" -> "【 剑  豪 】"
+      fam == "日月神教" -> "【圣教长老】"
+      fam == "八卦门" -> "【 武  神 】"
+      fam == "欧阳世家" -> "【 蛇  魔 】"
+      fam == "慕容世家" -> "【 皇  尊 】"
+      fam == "关外胡家" -> "【 刀  王 】"
+      fam == "中原苗家" -> "【 剑  圣 】"
+      fam == "商家堡" -> "【 刀  霸 】"
+      fam == "段氏皇族" -> "【 镇南王 】"
+      fam == "石梁温家" -> "【 二当家 】"
+      fam == "绝情谷" -> "【 总  管 】"
+      fam == "江南丁氏" -> "【 怒无常 】"
+      true -> "【武林泰斗】"
+    end
+  end
+
+  # ---- 经验分段：500万 - 1000万 ----
+
+  defp _rank_expert("无性", _fam), do: "【东厂万户】"
+
+  defp _rank_expert(_gender, fam) do
+    cond do
+      fam == "少林派" -> "【 长  老 】"
+      fam == "武当派" -> "【 天  师 】"
+      fam == "峨嵋派" -> "【 德  尼 】"
+      fam == "逍遥派" -> "【 逸  士 】"
+      fam == "灵鹫宫" -> "【灵鹫右使】"
+      fam == "星宿派" -> "【星宿毒师】"
+      fam == "古墓派" -> "【 游  侠 】"
+      fam == "全真教" -> "【 天  师 】"
+      fam == "昆仑派" -> "【 棋  王 】"
+      fam == "桃花岛" -> "【 药  王 】"
+      fam == "药王谷" -> "【 药  仙 】"
+      fam == "血刀门" -> "【 刀  邪 】"
+      fam == "大轮寺" -> "【 国  师 】"
+      fam == "丐帮" -> "【 铁  丐 】"
+      fam == "铁掌帮" -> "【 香  主 】"
+      fam == "天地会" -> "【 豪  杰 】"
+      fam == "红花会" -> "【 豪  杰 】"
+      fam == "神龙教" -> "【 白龙使 】"
+      fam == "五毒教" -> "【 毒  仆 】"
+      fam == "明教" -> "【 散  人 】"
+      fam == "梅庄" -> "【 画  圣 】"
+      fam == "崆峒派" -> "【 天  师 】"
+      fam == "铁剑门" -> "【千手剑侠】"
+      fam == "玄冥谷" -> "【玄冥护法】"
+      fam == "天龙寺" -> "【 长  老 】"
+      fam == "青城派" -> "【 剑  侠 】"
+      fam == "嵩山派" -> "【 剑  侠 】"
+      fam == "恒山派" -> "【 剑  侠 】"
+      fam == "衡山派" -> "【 剑  侠 】"
+      fam == "泰山派" -> "【 剑  侠 】"
+      fam == "华山派" -> "【 剑  侠 】"
+      fam == "华山剑宗" -> "【 剑  侠 】"
+      fam == "连城剑派" -> "【 剑  侠 】"
+      fam == "凌霄城" -> "【 剑  侠 】"
+      fam == "日月神教" -> "【 护  法 】"
+      fam == "八卦门" -> "【 武  尊 】"
+      fam == "欧阳世家" -> "【 蛇  仆 】"
+      fam == "慕容世家" -> "【 家  臣 】"
+      fam == "关外胡家" -> "【 霸  刀 】"
+      fam == "中原苗家" -> "【 神  剑 】"
+      fam == "商家堡" -> "【 邪  刀 】"
+      fam == "段氏皇族" -> "【王府总管】"
+      fam == "石梁温家" -> "【 教  头 】"
+      fam == "绝情谷" -> "【 护  院 】"
+      fam == "江南丁氏" -> "【 喜无常 】"
+      true -> "【武林豪杰】"
+    end
+  end
+
+  # ---- 经验分段：100万 - 500万 ----
+
+  defp _rank_veteran("无性", _fam), do: "【东厂千户】"
+
+  defp _rank_veteran(_gender, fam) do
+    cond do
+      fam == "少林派" -> "【 罗  汉 】"
+      fam == "武当派" -> "【 道  长 】"
+      fam == "峨嵋派" -> "【 贤  尼 】"
+      fam == "逍遥派" -> "【 隐  士 】"
+      fam == "灵鹫宫" -> "【 洞  主 】"
+      fam == "星宿派" -> "【星宿护卫】"
+      fam == "古墓派" -> "【 少  侠 】"
+      fam == "全真教" -> "【 道  长 】"
+      fam == "昆仑派" -> "【 琴  痴 】"
+      fam == "桃花岛" -> "【 卜算子 】"
+      fam == "药王谷" -> "【 药  神 】"
+      fam == "血刀门" -> "【僧兵头领】"
+      fam == "大轮寺" -> "【僧兵头领】"
+      fam == "丐帮" -> "【 侠  丐 】"
+      fam == "铁掌帮" -> "【 堂  主 】"
+      fam == "天地会" -> "【 大  侠 】"
+      fam == "红花会" -> "【 大  侠 】"
+      fam == "神龙教" -> "【 青龙使 】"
+      fam == "五毒教" -> "【 教  徒 】"
+      fam == "明教" -> "【 旗  主 】"
+      fam == "梅庄" -> "【 总  管 】"
+      fam == "崆峒派" -> "【 道  长 】"
+      fam == "铁剑门" -> "【 剑  客 】"
+      fam == "玄冥谷" -> "【武林高手】"
+      fam == "天龙寺" -> "【 罗  汉 】"
+      fam == "青城派" -> "【 剑  客 】"
+      fam == "嵩山派" -> "【 剑  客 】"
+      fam == "恒山派" -> "【 剑  客 】"
+      fam == "衡山派" -> "【 剑  客 】"
+      fam == "泰山派" -> "【 剑  客 】"
+      fam == "华山派" -> "【 剑  客 】"
+      fam == "华山剑宗" -> "【 剑  客 】"
+      fam == "连城剑派" -> "【 剑  客 】"
+      fam == "凌霄城" -> "【 剑  客 】"
+      fam == "日月神教" -> "【 护  教 】"
+      fam == "八卦门" -> "【 武  师 】"
+      fam == "欧阳世家" -> "【 总  管 】"
+      fam == "慕容世家" -> "【 总  管 】"
+      fam == "关外胡家" -> "【 总  管 】"
+      fam == "中原苗家" -> "【 总  管 】"
+      fam == "商家堡" -> "【 总  管 】"
+      fam == "段氏皇族" -> "【侍卫首领】"
+      fam == "石梁温家" -> "【 总  管 】"
+      fam == "绝情谷" -> "【 总  管 】"
+      fam == "江南丁氏" -> "【 总  管 】"
+      true -> "【武林高手】"
+    end
+  end
+
+  # ---- 经验分段：50万 - 100万 ----
+
+  defp _rank_journeyman("无性", _fam), do: "【东厂百户】"
+
+  defp _rank_journeyman(_gender, fam) do
+    cond do
+      fam == "少林派" -> "【 尊  者 】"
+      fam == "武当派" -> "【 道  士 】"
+      fam == "峨嵋派" -> "【 师  太 】"
+      fam == "逍遥派" -> "【 方  士 】"
+      fam == "灵鹫宫" -> "【 仕  女 】"
+      fam == "星宿派" -> "【 小毒虫 】"
+      fam == "古墓派" -> "【江湖豪杰】"
+      fam == "全真教" -> "【 道  士 】"
+      fam == "昆仑派" -> "【江湖豪杰】"
+      fam == "桃花岛" -> "【 秀  才 】"
+      fam == "药王谷" -> "【 方  士 】"
+      fam == "血刀门" -> "【 僧  兵 】"
+      fam == "大轮寺" -> "【 僧  兵 】"
+      fam == "丐帮" -> "【 义  丐 】"
+      fam == "铁掌帮" -> "【 教  头 】"
+      fam == "天地会" -> "【 侠  客 】"
+      fam == "红花会" -> "【 侠  客 】"
+      fam == "神龙教" -> "【 赤龙使 】"
+      fam == "五毒教" -> "【 教  众 】"
+      fam == "明教" -> "【 门  主 】"
+      fam == "梅庄" -> "【 护  院 】"
+      fam == "崆峒派" -> "【 道  士 】"
+      fam == "铁剑门" -> "【 剑  士 】"
+      fam == "玄冥谷" -> "【 护  院 】"
+      fam == "天龙寺" -> "【 尊  者 】"
+      fam == "青城派" -> "【 剑  士 】"
+      fam == "嵩山派" -> "【 剑  士 】"
+      fam == "恒山派" -> "【 剑  士 】"
+      fam == "衡山派" -> "【 剑  士 】"
+      fam == "泰山派" -> "【 剑  士 】"
+      fam == "华山派" -> "【 剑  士 】"
+      fam == "华山剑宗" -> "【 剑  士 】"
+      fam == "连城剑派" -> "【 剑  士 】"
+      fam == "凌霄城" -> "【 剑  士 】"
+      fam == "日月神教" -> "【 堂  主 】"
+      fam == "八卦门" -> "【 武  者 】"
+      fam == "欧阳世家" -> "【 护  院 】"
+      fam == "慕容世家" -> "【 护  院 】"
+      fam == "关外胡家" -> "【 护  院 】"
+      fam == "中原苗家" -> "【 护  院 】"
+      fam == "商家堡" -> "【 护  院 】"
+      fam == "段氏皇族" -> "【王府侍卫】"
+      fam == "石梁温家" -> "【 护  院 】"
+      fam == "绝情谷" -> "【 护  院 】"
+      fam == "江南丁氏" -> "【 护  院 】"
+      true -> "【武林异士】"
+    end
+  end
+
+  # ---- 经验分段：10万 - 50万 ----
+
+  defp _rank_apprentice("无性", _fam), do: "【东厂十户】"
+
+  defp _rank_apprentice(_gender, fam) do
+    cond do
+      fam == "少林派" -> "【 禅  师 】"
+      fam == "武当派" -> "【 小道士 】"
+      fam == "峨嵋派" -> "【 尼  姑 】"
+      fam == "逍遥派" -> "【 郎  中 】"
+      fam == "灵鹫宫" -> "【 侍  女 】"
+      fam == "星宿派" -> "【 弟  子 】"
+      fam == "古墓派" -> "【武林中人】"
+      fam == "全真教" -> "【 小道士 】"
+      fam == "昆仑派" -> "【武林中人】"
+      fam == "桃花岛" -> "【 书  生 】"
+      fam == "药王谷" -> "【 药  师 】"
+      fam == "血刀门" -> "【 喇  嘛 】"
+      fam == "大轮寺" -> "【 喇  嘛 】"
+      fam == "丐帮" -> "【 乞  丐 】"
+      fam == "铁掌帮" -> "【 帮  众 】"
+      fam == "天地会" -> "【 侠  士 】"
+      fam == "红花会" -> "【 侠  士 】"
+      fam == "神龙教" -> "【 随龙使 】"
+      fam == "五毒教" -> "【初入江湖】"
+      fam == "明教" -> "【 教  徒 】"
+      fam == "梅庄" -> "【 随  从 】"
+      fam == "崆峒派" -> "【 小道士 】"
+      fam == "铁剑门" -> "【 剑  童 】"
+      fam == "玄冥谷" -> "【 护  卫 】"
+      fam == "天龙寺" -> "【 禅  师 】"
+      fam == "青城派" -> "【 剑  侍 】"
+      fam == "嵩山派" -> "【 剑  侍 】"
+      fam == "恒山派" -> "【 剑  侍 】"
+      fam == "衡山派" -> "【 剑  侍 】"
+      fam == "泰山派" -> "【 剑  侍 】"
+      fam == "华山派" -> "【 剑  侍 】"
+      fam == "华山剑宗" -> "【 剑  侍 】"
+      fam == "连城剑派" -> "【 剑  侍 】"
+      fam == "凌霄城" -> "【 剑  侍 】"
+      fam == "日月神教" -> "【 教  徒 】"
+      fam == "八卦门" -> "【 镖  师 】"
+      fam == "欧阳世家" -> "【 随  从 】"
+      fam == "慕容世家" -> "【 随  从 】"
+      fam == "关外胡家" -> "【 随  从 】"
+      fam == "中原苗家" -> "【 随  从 】"
+      fam == "商家堡" -> "【 随  从 】"
+      fam == "段氏皇族" -> "【 侍  卫 】"
+      fam == "石梁温家" -> "【 随  从 】"
+      fam == "绝情谷" -> "【 随  从 】"
+      fam == "江南丁氏" -> "【 随  从 】"
+      true -> "【武林人士】"
+    end
+  end
+
+  # ---- 经验分段：10万以下 ----
+
+  defp _rank_novice("无性", _fam), do: "【 公  公 】"
+
+  defp _rank_novice(_gender, fam) do
+    cond do
+      fam == "少林派" -> "【 比  丘 】"
+      fam == "武当派" -> "【 道  童 】"
+      fam == "峨嵋派" -> "【 小尼姑 】"
+      fam == "逍遥派" -> "【 学  童 】"
+      fam == "灵鹫宫" -> "【 使  女 】"
+      fam == "星宿派" -> "【 仆  人 】"
+      fam == "古墓派" -> "【初入江湖】"
+      fam == "全真教" -> "【 道  童 】"
+      fam == "昆仑派" -> "【 弟  子 】"
+      fam == "桃花岛" -> "【 学  童 】"
+      fam == "药王谷" -> "【 药  童 】"
+      fam == "血刀门" -> "【 沙  弥 】"
+      fam == "大轮寺" -> "【 沙  弥 】"
+      fam == "丐帮" -> "【 小叫花 】"
+      fam == "铁掌帮" -> "【 仆  人 】"
+      fam == "天地会" -> "【 义  士 】"
+      fam == "红花会" -> "【 义  士 】"
+      fam == "神龙教" -> "【 弟  子 】"
+      fam == "五毒教" -> "【 仆  人 】"
+      fam == "明教" -> "【 教  众 】"
+      fam == "梅庄" -> "【 仆  人 】"
+      fam == "崆峒派" -> "【 道  童 】"
+      fam == "铁剑门" -> "【 剑  童 】"
+      fam == "玄冥谷" -> "【 仆  人 】"
+      fam == "天龙寺" -> "【 比  丘 】"
+      fam == "青城派" -> "【 剑  童 】"
+      fam == "嵩山派" -> "【 剑  童 】"
+      fam == "恒山派" -> "【 剑  童 】"
+      fam == "衡山派" -> "【 剑  童 】"
+      fam == "泰山派" -> "【 剑  童 】"
+      fam == "华山派" -> "【 剑  童 】"
+      fam == "华山剑宗" -> "【 剑  童 】"
+      fam == "连城剑派" -> "【 剑  童 】"
+      fam == "凌霄城" -> "【 剑  童 】"
+      fam == "日月神教" -> "【 教  众 】"
+      fam == "八卦门" -> "【 趟子手 】"
+      fam == "欧阳世家" -> "【 家  丁 】"
+      fam == "慕容世家" -> "【 家  丁 】"
+      fam == "关外胡家" -> "【 家  丁 】"
+      fam == "中原苗家" -> "【 家  丁 】"
+      fam == "商家堡" -> "【 家  丁 】"
+      fam == "段氏皇族" -> "【 侍  从 】"
+      fam == "石梁温家" -> "【 家  丁 】"
+      fam == "绝情谷" -> "【 家  丁 】"
+      fam == "江南丁氏" -> "【 家  丁 】"
+      fam == "侠客盟" -> "【江湖游侠】"
+      true -> "【初入武林】"
+    end
+  end
+
+  # ---- 中文数字（用于转世次数） ----
+
+  defp _chinese_number(0), do: "零"
+  defp _chinese_number(n) when is_integer(n) and n > 0 do
+    Enum.join(Enum.map(Integer.digits(n), fn d -> _chinese_digit(d) end), "")
+  end
+
+  defp _chinese_digit(0), do: "零"
+  defp _chinese_digit(1), do: "一"
+  defp _chinese_digit(2), do: "二"
+  defp _chinese_digit(3), do: "三"
+  defp _chinese_digit(4), do: "四"
+  defp _chinese_digit(5), do: "五"
+  defp _chinese_digit(6), do: "六"
+  defp _chinese_digit(7), do: "七"
+  defp _chinese_digit(8), do: "八"
+  defp _chinese_digit(9), do: "九"
+
+  # ---- query_close / query_self_close ----
+
+  @doc """
+  `RANK_D->query_close(ob, a1, a2)` 等价：按两人年龄比较返回称谓（LPC `adm/daemons/rankd.c:1062-1085`）。
+
+  a1 是调用者年龄，a2 是目标年龄。a1 >= a2：目标年幼（妹妹/弟弟）；a1 < a2：目标年长（姐姐/哥哥）。
+  """
+  def query_close(%{meta: meta} = _ob, a1, a2) when is_integer(a1) and is_integer(a2) do
+    meta = meta || %{}
+    env = Map.get(meta, :env) || %{}
+    gender =
+      Map.get(meta, :gender) || Map.get(meta, "gender") ||
+        Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+
+    if a1 >= a2 do
+      if gender == "女性", do: "妹妹", else: "弟弟"
+    else
+      if gender == "女性", do: "姐姐", else: "哥哥"
+    end
+  end
+
+  @doc """
+  `RANK_D->query_self_close(ob, me, a1, a2)` 等价：按两人年龄比较返回自称（LPC `adm/daemons/rankd.c:1087-1110`）。
+
+  a1 是自身年龄，a2 是对方年龄。a1 >= a2：自身年长（愚兄我/姐姐我）；a1 < a2：自身年幼（小弟我/小妹我）。
+  """
+  def query_self_close(%{meta: meta} = _me, _ob, a1, a2)
+     when is_integer(a1) and is_integer(a2) do
+    meta = meta || %{}
+    env = Map.get(meta, :env) || %{}
+    gender =
+      Map.get(meta, :gender) || Map.get(meta, "gender") ||
+        Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+
+    if a1 >= a2 do
+      if gender == "女性", do: "姐姐我", else: "愚兄我"
+    else
+      if gender == "女性", do: "小妹我", else: "小弟我"
+    end
+  end
 
   @doc """
   `query("food") >= max_food_capacity()*90/100`
