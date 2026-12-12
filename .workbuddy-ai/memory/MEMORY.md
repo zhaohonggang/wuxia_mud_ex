@@ -47,6 +47,10 @@ HEAD `fae1f9f6`（docs+tooling：全库待办终审）已推送 origin/kalevala�
 - **问询（inquiry）缺口真实为 0**。`scripts/survey_inquiry_closures.py` 有两处解析 bug 曾把缺口虚报成 **289 键 / 58 NPC**：① `UCL_CHAR` 未行首锚定 → 误匹配 `room_characters "<id>"` 引用块；② `UCL_INQ_ARRAY` 非贪婪 `\]` → 条目内 `improve_skills = [...]` 嵌套方括号提前闭合（黄药师 34 键被截成 4 键，误报缺 29）。已修为 `^[ \t]*characters` + 方括号配平 `iter_inquiry_array_bodies`，复跑 **11 键 / 5 NPC**：2 键为 `lingxiao/cheng` 的 LPC 自身缺陷，9 键为四位大宗师的 `评价`/`opinion`/`摄心大法`——均由代码层 `Kantele.Npc.Ultra.ask_specs/0` 实现（代码通道，非数据缺口）。
 - 顺带更正过时表述：`docs/lpc-port-gaps.zh-CN.md` 剩余缺口章节（44 键/8 NPC → 0）；`docs/dangling-room-items-report.zh-CN.md`「剩下的 9 条是真待办」（实测 `classify_dangling_items.py` = 0）；`docs/C-PVE27-valid_learn-长尾补全进度.zh-CN.md` §6.1「剩余 2 项」（`guilty` 已由 `Precepts` 落地并落盘、`query_condition("qiankun-except")` 已接 `valid_learn`）。
 
+## 用户定案（2026-12-11 续）
+- **保真度审计 §5 已接受**：王重九/柳溪派（LPC 无对应师父源码）、青阳子/青阳门（UCL-only，无 LPC 原型）两项经用户定案接受，归档为「已接受差异」，不再作为待办。判定原则：**ex 可多于 LPC，但不应少于 LPC**。见 `docs/新手拜师门派指南保真度审计.zh-CN.md` §5。
+- **#974 已闭合（虚报更正）**：NPC 顶层 gender/title/nickname/age/shen_type/score 被 loader 丢弃 —— 实为 **第 71 批 commit `22377a88` 已落地**（loader.ex:618-624 + npc_stats score；NonPlayerMeta 六字段齐；shen_type 消费端 wanshi.ex；测试 `npc_meta_attributes_test.exs` 5/0）。运行时 3,438 NPC 实测：shen_type 1950 / gender 3183 / age 2883 / title 676 / nickname 429 / score>0 496。`全真教教学门控移植计划` §5 第 146 行原是唯一未标「已落地」的陈旧行，已更正为删除线+落地证据。**此类「陈旧未标已落地」行是本轮虚报根源，已清除**。展示类消费端（RANK_D 敬称 #758、gender_pronoun）属独立缺口，不在 #974 范围。
+
 ## 剩余任务（唯一：UG-12，已归档，不自行执行）
 `docs/待全量回归清单.zh-CN.md` 已归档（2026-12-08 完成，0 新增失败）。需用户明确授权才跑，且带 `character_metadata_backup.sql`。定向测试必跑。
 
