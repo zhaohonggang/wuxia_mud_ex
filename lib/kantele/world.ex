@@ -8,7 +8,8 @@ defmodule Kantele.World do
   alias Kantele.World.Loader
   alias Kantele.World.ZoneCache
 
-  defstruct characters: [], items: [], rooms: [], zones: []
+  # A1 area 子系统：全库坐标地图（从各 zone.areas 汇总）。默认 [] 零行为变化。
+  defstruct characters: [], items: [], rooms: [], zones: [], areas: []
 
   @doc """
   取某个房间某个方向的 valid_leave 提示语（LPC `notify_fail` 原文）

@@ -317,7 +317,49 @@ defmodule Kantele.World.Loader do
         parse_item(zone, key, item_data, context.verbs)
       end)
 
-    %{zone | rooms: rooms, characters: characters, items: items}
+    # A1 area 子系统：解析 zone 内 `areas "<id>" {...}` 块（默认 []，既有区零影响）。
+    areas =
+      Map.get(zone_data, :areas, [])
+      |> Enum.map(fn {key, area_data} -> parse_area(zone, key, area_data) end)
+
+    %{zone | rooms: rooms, characters: characters, items: items, areas: areas}
+  end
+
+  @doc """
+  Parse an `areas "<id>" {...}` block into a `Kantele.World.Area`.
+
+  UCL 形态（见 city.ucl）：
+      areas "world" {
+        name = "华夏地图"
+        x_axis_size = 100
+        y_axis_size = 100
+        no_fight = "true"
+        portal = [ { room_id = rooms.mudren.id exit_name = "enter" x_axis = 75 y_axis = 69 } ]
+      }
+  """
+  def parse_area(zone, key, area_data) do
+    portals =
+      Map.get(area_data, :portal, [])
+      |> List.wrap()
+      |> Enum.map(fn p ->
+        %{
+          # A1 只做数据落位：保留 UCL 里的原始引用（如 "rooms.mudren.id"）。
+          # A5 命令入口接线时再经 dereference 解析为真实 room id。
+          room_id: to_string(Map.get(p, :room_id, "")),
+          exit_name: to_string(Map.get(p, :exit_name, "enter")),
+          x_axis: numeric_or_nil(Map.get(p, :x_axis)) || 0,
+          y_axis: numeric_or_nil(Map.get(p, :y_axis)) || 0
+        }
+      end)
+
+    Kantele.World.Area.new(
+      id: "#{zone.id}:#{key}",
+      name: Map.get(area_data, :name),
+      x_size: numeric_or_nil(Map.get(area_data, :x_axis_size)) || 0,
+      y_size: numeric_or_nil(Map.get(area_data, :y_axis_size)) || 0,
+      no_fight: Map.get(area_data, :no_fight, "false") == "true",
+      portals: portals
+    )
   end
 
   @doc """
@@ -3841,6 +3883,19 @@ defmodule Kantele.World.Loader do
     |> split_out_rooms()
     |> split_out_characters()
     |> split_out_items()
+    |> split_out_areas()
+  end
+
+  # A1 area 子系统：汇总各 zone.areas 到 world.areas（默认 []，既有区零影响）。
+  defp split_out_areas(world) do
+    areas =
+      Enum.reduce(world.zones, [], fn zone, acc ->
+        Enum.reduce(Map.get(zone, :areas, []) || [], acc, fn area, acc ->
+          [area | acc]
+        end)
+      end)
+
+    %{world | areas: Enum.reverse(areas)}
   end
 
   defp split_out_rooms(world) do

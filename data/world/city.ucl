@@ -8309,3 +8309,31 @@ chats = [
   ]
 
     }
+
+# ============================================================
+# A1 area 子系统：坐标地图定义（回源 LPC world/area/*.c）
+# 这是单对象内部网格地图，Room 的 x/y/z 展示坐标不是同一概念。
+# portal：LPC `d/city/mudren.c` 的 exits["enter"] mapping
+#         ({filename: world.c, x_axis: 75, y_axis: 69})，转换器曾跳过。
+# 数据落位；移动/present/tell_area 接线见 docs/area-子系统移植计划.zh-CN.md A2-A5。
+# ============================================================
+
+    areas "world" {
+      name = "华夏地图"
+      x_axis_size = 100
+      y_axis_size = 100
+      no_fight = "true"
+      portal = [ { room_id = "city:mudren" exit_name = "enter" x_axis = 75 y_axis = 69 } ]
+    }
+
+    areas "town" {
+      name = "夜色镇"
+      x_axis_size = 39
+      y_axis_size = 29
+    }
+
+    areas "wild" {
+      name = "艾尔文森林"
+      x_axis_size = 100
+      y_axis_size = 100
+    }

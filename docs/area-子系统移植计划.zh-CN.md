@@ -1,6 +1,21 @@
 # area 坐标区域子系统 LPC → EX 移植计划
 
-> 状态：**已立项（2026-12-11）**，尚未实现。按项目铁律「LPC 有而 ex 没有 ⇒ 报告 + Task + 计划」登记。
+> 状态：**A1 数据基础已落地（2026-12-11，待提交）；A2–A5 尚未实现**。
+> 按项目铁律「LPC 有而 ex 没有 ⇒ 报告 + Task + 计划」登记。
+
+> ## ✅ A1 已落地（2026-12-11）
+> - 新增 `lib/kantele/world/area.ex`：`Area`/`Area.Cell` 结构 + 纯网格函数
+>   （`check_scope`/`move_in`/`move_out`/`query_inventory`/`set_loads`/`query_loads`/
+>   `set_detail`/`query_detail`/`set_area_exit`/`query_area_exit`/`area_environment`/`portal`），
+>   逐条对齐 LPC `map.c`/`area.c`/`simul_efun/area.c`。
+> - `Zone`/`World` 结构增 `areas` 字段（默认 `[]`，既有区零影响）；`loader.ex` 的
+>   `parse_zone/2` 解析 `areas` 块、`parse_world/1` 经 `split_out_areas/1` 汇总到 `world.areas`。
+> - `data/world/city.ucl` 追加三张地图（`world` 华夏 100×100 no_fight / `town` 夜色镇 39×29 /
+>   `wild` 艾尔文森林 100×100）与 `city:mudren` 的 `enter` 入口传送门数据
+>   （x=75/y=69，回源 LPC `d/city/mudren.c`，转换器此前跳过）。
+> - 验证：`validate_ucl.py city.ucl` ✅；`mix compile` 0 error；
+>   `test/kantele/world/area_test.exs` **12/0**；loader/story 定向 65/0；format ✅。
+> - **A1 仅数据落位，不产生运行时行为**：玩家尚不能实际进入 area（移动/present/广播在 A2–A4）。
 > 回源：`C:\files\git\mud`（LPC 原版）；目标：Kantele/Elixir（ex）。
 > 触发：2026-12-11 审计《剧情守护进程移植计划》§6 四条「真待办」时复核发现——
 > 前三条（S-03 过滤器 / rumor 播报 / 其余 9 项）代码均已落地，仅第 ④ 条
@@ -70,11 +85,11 @@ LPC 的 area 是一种**单对象、内部分格**的房间：`inherit AREA` 的
 
 ## 三、实施分组（建议顺序）
 
-### A1 核心数据模型
-- ex `Area` 结构：`id`、`name`、`x_size`、`y_size`、每格 `occupants`（对象 id 列表）、`loads`（格→地形文件）。
-- `PlayerMeta`/对象 `area_info`：`x_axis`/`y_axis`/`x_axis_old`/`y_axis_old`（落盘；对齐 LPC `set("area_info/...")`）。
-- UCL 表达：新增 `areas` 块（`data/world/area.ucl`），三个实例逐字移植；入口出口扩展 `room_exits` 支持
-  `{:area, area_id, x, y}` 形态（当前转换器把 mapping 出口直接跳过）。
+### A1 核心数据模型 · ✅ 已落地（2026-12-11）
+- ex `Area`/`Area.Cell` 结构：格 `objects`/`loads`/`detail`/`area_exit` + 纯网格函数（`lib/kantele/world/area.ex`）。
+- `Zone`/`World.areas` + loader 解析与汇总；`data/world/city.ucl` 三实例 + `enter` 传送门数据。
+- **A1 未做（留 A2）**：`PlayerMeta`/对象 `area_info` 四字段（`x_axis`/`y_axis`/`x_axis_old`/`y_axis_old`）
+  的落盘——A1 只在 `Area.portals` 落了入口坐标，玩家身上坐标字段待移动接线时一并加，避免提前引入未消费字段。
 
 ### A2 移动与坐标
 - `move_in/move_out/query_inventory` 等价物（格内增删对象）。
