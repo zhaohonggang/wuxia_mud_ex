@@ -51,6 +51,13 @@ HEAD `fae1f9f6`（docs+tooling：全库待办终审）已推送 origin/kalevala�
 - **保真度审计 §5 已接受**：王重九/柳溪派（LPC 无对应师父源码）、青阳子/青阳门（UCL-only，无 LPC 原型）两项经用户定案接受，归档为「已接受差异」，不再作为待办。判定原则：**ex 可多于 LPC，但不应少于 LPC**。见 `docs/新手拜师门派指南保真度审计.zh-CN.md` §5。
 - **#974 已闭合（虚报更正）**：NPC 顶层 gender/title/nickname/age/shen_type/score 被 loader 丢弃 —— 实为 **第 71 批 commit `22377a88` 已落地**（loader.ex:618-624 + npc_stats score；NonPlayerMeta 六字段齐；shen_type 消费端 wanshi.ex；测试 `npc_meta_attributes_test.exs` 5/0）。运行时 3,438 NPC 实测：shen_type 1950 / gender 3183 / age 2883 / title 676 / nickname 429 / score>0 496。`全真教教学门控移植计划` §5 第 146 行原是唯一未标「已落地」的陈旧行，已更正为删除线+落地证据。**此类「陈旧未标已落地」行是本轮虚报根源，已清除**。展示类消费端（RANK_D 敬称 #758、gender_pronoun）属独立缺口，不在 #974 范围。
 
+## 已立项未实现：area 坐标区域子系统（2026-12-11）
+**唯一真缺口**（`docs/area-子系统移植计划.zh-CN.md`，A1–A5 分组，NEEDS_DESIGN，尚未实现）：
+- LPC 是整套坐标地图：`mudcore/inherit/area/{area,map,prompt_icon}.c`(1,276 行) + `simul_efun/area.c`(200，含 `area_move_side`/`area_move`/`tell_area`/重写 `present`) + `areapatternd.c`(125)；3 个实例（华夏地图 100×100 / 夜色镇 39×29 / 艾尔文森林 100×100）；30+ 处 `is_area()` 消费点（move/go/drop/say/look/chard/message/corpse/walker）。
+- ex 全库无 area 建模：唯一出现是 `lib/kantele/world/story/gift.ex:34-35` 注释；`data/world/city.ucl:1765` 转换器明确跳过 `city:mudren` 的 `enter` mapping 出口（area 传送门），玩家无法进入华夏地图。ex Room 的 x/y/z 是展示坐标（非房内网格），不可复用。
+- 触发：审计剧情守护进程 §6 四条「真待办」——前三条（S-03 过滤器 9/9 已接、rumor 10/10 覆盖、S-04 效果主体已落）均为陈旧虚报，已按证据更正；仅 area 为真缺口，按铁律立项。
+- 建成前赠礼落点保持 `move + tell_room`（粗粒度），gift.ex 注释已记录差异，不静默简化。
+
 ## 剩余任务（唯一：UG-12，已归档，不自行执行）
 `docs/待全量回归清单.zh-CN.md` 已归档（2026-12-08 完成，0 新增失败）。需用户明确授权才跑，且带 `character_metadata_backup.sql`。定向测试必跑。
 
