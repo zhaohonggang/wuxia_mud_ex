@@ -5,6 +5,7 @@ defmodule Kantele.Character.MoveEvent do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.MoveView
+  alias Kantele.World.Area
   alias Kantele.World.NpcActions.Helpers
   alias Kantele.World.SnowRegion
 
@@ -19,7 +20,15 @@ defmodule Kantele.Character.MoveEvent do
     # 先更新自身 room_id 再排队移动事件：
     # 移动事件携带的角色快照（Private.character）必须带新房间号，
     # 否则目标房间存档的玩家 room_id 是旧值，战斗同房校验会误判
-    character = %{character | room_id: event.to}
+    # A2：进/出/换格时同步 LPC `area_info` 四字段。坐标写在 meta.env，
+    # 随既有 character_metadata.env 列落盘；普通房间之间移动则保持不变。
+    character =
+      character
+      |> Map.put(:room_id, event.to)
+      |> Area.sync_area_info(old_room, event.to)
+
+    # 格 Room 由 movement_request 保证已启动；这里再兜底一次（跨节点/重启竞态）。
+    Area.ensure_room_started(event.to)
 
     conn =
       conn

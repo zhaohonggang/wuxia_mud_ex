@@ -11,8 +11,10 @@ Runs five independent checks over a zone UCL file and reports every failure
                   no CR byte (LF-only).
   2. Syntax     - a hand-written minimal recursive-descent parser covering the
                   subset emitted by scripts/lpc_converter.py.
-  3. Structure  - `zones "..."`, `rooms "..."`, `room_exits "..."` must appear.
-  4. Integrity  - number of `rooms "..."` must equal `room_exits "..."` and be > 0.
+  3. Structure  - `zones "..."`, `rooms "..."`, `room_exits "..."` must appear,
+                  except for narrow room-less zone/overlay exemptions.
+  4. Integrity  - number of `rooms "..."` must equal `room_exits "..."` and be > 0,
+                  except for the same room-less zone/overlay exemptions.
   5. Chars      - no `}` `}` on one line (horizontal whitespace only), no comma
                   before `}`, and an even number of `"` bytes.
 
@@ -53,6 +55,7 @@ _INTEGRITY_EXITS_RE = re.compile(rb'^\s*room_exits\s+"([\w-]+)"', re.MULTILINE)
 
 _STRUCT_ITEMS_RE = re.compile(rb'^\s*items\s+"', re.MULTILINE)
 _STRUCT_CHARACTERS_RE = re.compile(rb'^\s*characters\s+"', re.MULTILINE)
+_STRUCT_AREAS_RE = re.compile(rb'^\s*areas\s+"[^"\n]+"', re.MULTILINE)
 
 
 def _is_object_only_zone(data):
@@ -75,6 +78,29 @@ def _is_object_only_zone(data):
     if _INTEGRITY_ROOMS_RE.search(data) or _INTEGRITY_EXITS_RE.search(data):
         return False
     return bool(_STRUCT_ITEMS_RE.search(data) or _STRUCT_CHARACTERS_RE.search(data))
+
+
+def _is_area_overlay_zone(data):
+    """True for a runtime area-data overlay written by Kantele.World.AreaStore.
+
+    A6 persistence writes ``data/area_data/<zone>.ucl`` with a `zones` metadata
+    block plus top-level `areas` blocks and no rooms.  Elias parses that file
+    and Kantele.World.Loader.load/1 merges its areas after the main world files,
+    so it is a legitimate room-less UCL document.  The test stays narrow: no
+    rooms, no room_exits, at least one top-level `areas` block, and a `zones`
+    block.  A file with only `zones` still fails, as do partial room/exit pairs.
+    """
+    if not _STRUCT_ZONE_RE.search(data):
+        return False
+    if _INTEGRITY_ROOMS_RE.search(data) or _INTEGRITY_EXITS_RE.search(data):
+        return False
+    return bool(_STRUCT_AREAS_RE.search(data))
+
+
+def _is_roomless_zone(data):
+    """True for either sanctioned room-less document: object-only or area overlay."""
+    return _is_object_only_zone(data) or _is_area_overlay_zone(data)
+
 
 # Chars: horizontal whitespace [ \t], NOT \s (that was the .exs defect).
 _CHARS_DOUBLE_BRACE_RE = re.compile(rb'^[ \t]*}[ \t]*}', re.MULTILINE)
@@ -346,7 +372,7 @@ def check_syntax(data):
 # 3. Structure
 # ---------------------------------------------------------------------------
 def check_structure(data):
-    if _is_object_only_zone(data):
+    if _is_roomless_zone(data):
         # A room-less zone: only the `zones` block is required.
         return (True, None)
     missing = []
@@ -367,7 +393,7 @@ def check_structure(data):
 def check_integrity(data):
     rooms = len(_INTEGRITY_ROOMS_RE.findall(data))
     exits = len(_INTEGRITY_EXITS_RE.findall(data))
-    if _is_object_only_zone(data):
+    if _is_roomless_zone(data):
         return (True, None)
     if rooms == exits and rooms > 0:
         return (True, None)
@@ -381,8 +407,8 @@ def check_integrity(data):
 # ---------------------------------------------------------------------------
 def check_chars(data):
     issues = []
-    # 纯物件库区（zones + items/characters，无 rooms —— clone_lib / tangmen）豁免两条
-    # 启发式规则，因为它们描述的是「转换器输出布局」，而这类文件是手工维护的标准库：
+    # 无 room 的文档（zones + items/characters 的纯物件库区，或 zones + areas 的
+    # 运行期 area overlay）豁免两条启发式规则，因为它们描述的是「转换器输出布局」：
     #   1. `} }` / `} },`：内联对象作为数组元素时的合法收尾，例如
     #        inquiries = [
     #          { key = "x" value = {
@@ -396,8 +422,8 @@ def check_chars(data):
     #      RoomActions.Helpers.broadcast_vision/3 做 String.replace(template,
     #      "$N", "{npc}")，Combat.Messages.interpolate/2 同时替换 $N/$n。
     #      clone_lib 的 msg_one 是照抄 LPC masterd.c 的演示文案，不是转换器泄漏。
-    object_only = _is_object_only_zone(data)
-    if not object_only and _CHARS_DOUBLE_BRACE_RE.search(data):
+    roomless = _is_roomless_zone(data)
+    if not roomless and _CHARS_DOUBLE_BRACE_RE.search(data):
         issues.append("double closing brace")
     if _CHARS_TRAILING_COMMA_RE.search(data):
         issues.append("trailing comma before }")
@@ -406,9 +432,9 @@ def check_chars(data):
     # Elias parser issues that Python validator doesn't catch but elias chokes on:
     # - $N / $n placeholders not replaced by converter (must be {npc} / {name})
     # - [ ] inside quoted strings (elias chokes; converter should emit ( ) )
-    if not object_only and b'$N' in data:
+    if not roomless and b'$N' in data:
         issues.append("raw $N placeholder (should be {npc})")
-    if not object_only and b'$n' in data:
+    if not roomless and b'$n' in data:
         issues.append("raw $n placeholder (should be {name})")
     # Check for [ ] inside quoted strings (elias parser error "syntax error before: [")
     if _has_brackets_in_strings(data):

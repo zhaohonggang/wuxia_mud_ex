@@ -76,6 +76,16 @@ defmodule Kantele.Character.GotoCommand do
   # populated for every converted zone at boot, so a miss means the zone does not
   # exist, and allowing it would let the crash through.
   defp room_loaded?(room_id) do
+    # A5：area 坐标格不是 Zone.rooms 成员，但可由 ZoneCache 的 zone.areas 解析；
+    # Teleport.teleport/2 已在 A2 对目标格调用 Area.ensure_room_started/1。
+    if Kantele.World.Area.room_id?(room_id) do
+      match?({:ok, _, _, _}, Kantele.World.Area.find_by_room_id(room_id))
+    else
+      room_in_zone?(room_id)
+    end
+  end
+
+  defp room_in_zone?(room_id) do
     [zone_id | _] = String.split(room_id, ":")
 
     case ZoneCache.get(zone_id) do

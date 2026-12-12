@@ -179,9 +179,11 @@ defmodule Kantele.Character.Commands do
     parse("hunt", :run, fn command ->
       command |> spaces() |> word(:target)
     end)
+
     parse("猎", :run, fn command ->
       command |> spaces() |> word(:target)
     end)
+
     parse("打猎", :run, fn command ->
       command |> spaces() |> word(:target)
     end)
@@ -539,6 +541,20 @@ defmodule Kantele.Character.Commands do
 
   module(MapCommand) do
     parse("map", :run)
+  end
+
+  # A5：area 坐标地图命令入口（cmds/usr/area.c / cmds/arch/sa.c）
+  module(AreaCommand) do
+    parse("area", :run)
+  end
+
+  module(SaCommand) do
+    parse("sa", :run, [], fn command ->
+      # 同方向命令的词边界：防止 "say" 被 "sa" 吞掉（实测会误路由到 SaCommand）。
+      command
+      |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9, 0x4E00..0x9FFF]))
+      |> optional(empty() |> spaces() |> text(:arg))
+    end)
   end
 
   # 列出当前房间里能用的交互命令（房间 / NPC / 物品），无参数命令
@@ -2235,5 +2251,4 @@ defmodule Kantele.Character.Commands do
       command |> spaces() |> word(:name) |> optional(empty() |> spaces() |> text(:rest))
     end)
   end
-
 end

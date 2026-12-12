@@ -23,6 +23,12 @@ defmodule Kantele.Character.SummonCommand do
         |> render(CommandView, "text", %{text: "等你还了阳再召唤吧。\n"})
         |> prompt(CommandView, "prompt", %{})
 
+      # LPC cmds/usr/summon.c:45 / cmds/wiz/summon.c:17：area 内不支持召唤。
+      Kantele.World.Area.room_id?(character.room_id) ->
+        conn
+        |> render(CommandView, "text", %{text: "这里暂不支持召唤。\n"})
+        |> prompt(CommandView, "prompt", %{})
+
       !has_can_summon?(character, item_id) ->
         conn
         |> render(CommandView, "text", %{text: "你不知道如何召唤这个物品。\n"})

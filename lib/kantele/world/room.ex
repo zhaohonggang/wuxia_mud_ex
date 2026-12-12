@@ -872,6 +872,17 @@ defmodule Kantele.World.Room do
 
   def delete_state_by_id(_room_id, _key), do: :error
 
+  @doc """
+  运行期更新房间 data（A5 `sa` 管理命令经 `Area.refresh_room/3` 使用）。
+
+  房间进程不存在时返回 `:error`，不抛异常；函数只改展示字段，不碰私有状态。
+  """
+  def update_data(room_id, fun) when is_binary(room_id) and is_function(fun, 1) do
+    update_room_data(room_id, fun)
+  end
+
+  def update_data(_, _), do: :error
+
   defp update_room_data(room_id, fun) do
     case :global.whereis_name({Kalevala.World.Room, room_id}) do
       pid when is_pid(pid) ->
@@ -1189,33 +1200,57 @@ defmodule Kantele.World.Room do
         Map.get(event.data, :character) ||
           Enum.find(context.characters, &(&1.pid == event.from_pid))
 
-      if mover do
-        guarder_result = check_guarders(room, context, mover, room_exit)
-
-        case guarder_result do
-          {:deny, msg} ->
-            # 守卫的正文**不在房间数据里**（valid_leave / exit_vetoes 里没有它），
-            # 所以角色侧没法像 valid_leave 那样「按房间 id + 方向回查」。
-            # Kalevala 的 Movement.handle_request 把 reason 原样塞进 %Voting{}，
-            # reason 可以是任意项 —— 于是把正文一起带过去。
-            {:abort, event, {:guarder_denied, msg || "看来守门的不是打算让你过去。"}}
-
-          :allow ->
-            # 带副作用的陷阱（LPC 里那几个不是纯谓词的自定义函数）：
-            # 五行迷宫等。判定是纯计算，副作用作为事件下发给角色进程执行。
-            case check_traps(room, mover, event.data.exit_name) do
-              {:block, trap_msg, effects} ->
-                dispatch_trap_effects(mover, effects)
-                {:abort, event, {:trapped, trap_msg}}
-
-              {:allow, effects} ->
-                # 放行**也要下发副作用**：五行迷宫往北是正常移动，但计数 +1
-                # 是 LPC valid_leave 的一部分（少下发就会让迷宫永远凑不齐五行）。
-                dispatch_trap_effects(mover, effects)
-                # 阻挡条件（valid_leave）：受 enforce_exit_vetoes 开关灰度，默认关
-                check_vetoes(room, context, mover, room_exit, event)
-            end
+      # A2：`d/city/mudren.c::valid_leave` —— 只有玩家能进华夏地图。
+      # 文案逐字对齐 LPC（HIM + NOR，含换行）。
+      if area_portal_denied?(room, event, mover) do
+        {:abort, event, {:guarder_denied, "\e[1;35m你感觉前方有一种奇异的力场拦住了你的去路。\e[0m\n"}}
+      else
+        # A2：目标格 Room 按需启动，必须在 Zone.confirm_movement 之前完成，
+        # 否则 Movement.Voting 会打到不存在的 room pid。
+        if room_exit && Kantele.World.Area.room_id?(room_exit.end_room_id) do
+          Kantele.World.Area.ensure_room_started(room_exit.end_room_id)
         end
+
+        movement_request_after_area_gate(room, context, event, room_exit, mover)
+      end
+    end
+
+    defp area_portal_denied?(%{id: "city:mudren"}, %{data: %{exit_name: "enter"}}, mover)
+         when is_map(mover) do
+      id = to_string(Map.get(mover, :id, ""))
+      not String.starts_with?(id, "player:")
+    end
+
+    defp area_portal_denied?(_room, _event, _mover), do: false
+
+    defp movement_request_after_area_gate(_room, _context, _event, _room_exit, nil), do: nil
+
+    defp movement_request_after_area_gate(room, context, event, room_exit, mover) do
+      guarder_result = check_guarders(room, context, mover, room_exit)
+
+      case guarder_result do
+        {:deny, msg} ->
+          # 守卫的正文**不在房间数据里**（valid_leave / exit_vetoes 里没有它），
+          # 所以角色侧没法像 valid_leave 那样「按房间 id + 方向回查」。
+          # Kalevala 的 Movement.handle_request 把 reason 原样塞进 %Voting{},
+          # reason 可以是任意项 —— 于是把正文一起带过去。
+          {:abort, event, {:guarder_denied, msg || "看来守门的不是打算让你过去。"}}
+
+        :allow ->
+          # 带副作用的陷阱（LPC 里那几个不是纯谓词的自定义函数）：
+          # 五行迷宫等。判定是纯计算，副作用作为事件下发给角色进程执行。
+          case check_traps(room, mover, event.data.exit_name) do
+            {:block, trap_msg, effects} ->
+              dispatch_trap_effects(mover, effects)
+              {:abort, event, {:trapped, trap_msg}}
+
+            {:allow, effects} ->
+              # 放行**也要下发副作用**：五行迷宫往北是正常移动，但计数 +1
+              # 是 LPC valid_leave 的一部分（少下发就会让迷宫永远凑不齐五行）。
+              dispatch_trap_effects(mover, effects)
+              # 阻挡条件（valid_leave）：受 enforce_exit_vetoes 开关灰度，默认关
+              check_vetoes(room, context, mover, room_exit, event)
+          end
       end
     end
 
@@ -3546,15 +3581,44 @@ defmodule Kantele.World.Room.LookEvent do
     # LPC `option/map_hidden`（cmds/usr/option.c + mudcore/inherit/area/map.c:760）
     # 只影响 look 自动带出的地图；显式 `map` 命令走 MapEvent，不受此开关影响。
     # 隐藏时连 ZoneCache.mini_map 都不算，省掉 MiniMap.display 的整图构建。
+    # A2 area 格是虚拟 Room，x/y/z 为 nil（不是 zone.mini_map 的房间）。
+    # 没有坐标时不能拿 nil 去 zoom/display，否则整数比较会抛 ArgumentError。
     context =
-      if map_hidden?(event) do
-        context
-      else
-        {:ok, mini_map} = ZoneCache.mini_map(context.data.zone_id, {x, y, z})
+      cond do
+        map_hidden?(event) ->
+          context
 
-        context
-        |> assign(:mini_map, mini_map)
-        |> render(event.from_pid, LookView, "mini_map")
+        Kantele.World.Area.room_id?(context.data.id) ->
+          # LPC `map.c::do_look` 的即时地图部分。长描述/出口/对象已由 LookView
+          # 基于格 Room 渲染，这里补上同一套 option 位掩码生成的动态地图。
+          case Kantele.World.Area.find_by_room_id(context.data.id) do
+            {:ok, area, ax, ay} ->
+              options = area_look_options(event)
+
+              text =
+                Kantele.World.Area.show_area(
+                  area,
+                  ax,
+                  ay,
+                  Kantele.World.Area.map_type(options),
+                  options
+                )
+
+              render(context, event.from_pid, CommandView, "text", %{text: text})
+
+            _ ->
+              context
+          end
+
+        not is_integer(x) or not is_integer(y) or not is_integer(z) ->
+          context
+
+        true ->
+          {:ok, mini_map} = ZoneCache.mini_map(context.data.zone_id, {x, y, z})
+
+          context
+          |> assign(:mini_map, mini_map)
+          |> render(event.from_pid, LookView, "mini_map")
       end
 
     context = render(context, event.from_pid, LookView, "look.extra")
@@ -3595,6 +3659,13 @@ defmodule Kantele.World.Room.LookEvent do
   end
 
   defp map_hidden?(_event), do: false
+
+  # A6：area 即时地图 option 表；沿用 map_hidden?/1 的键形态，兼容字符串/原子。
+  defp area_look_options(%{acting_character: %{meta: meta}}) when is_map(meta) do
+    Map.get(meta, :option) || Map.get(meta, "option") || %{}
+  end
+
+  defp area_look_options(_event), do: %{}
 
   # `option hints_hidden 1` 隐藏进入房间时的交互提示。
   # 用「反向键」而非 `hints 0`：OptionCommand 把 "0" 解析为 nil 并**删键**，

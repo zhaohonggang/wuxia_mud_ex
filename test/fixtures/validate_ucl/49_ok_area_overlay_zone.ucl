@@ -1,0 +1,17 @@
+zones "city" {
+  name = "city"
+}
+
+  areas "world" {
+    name_code = "b64:5Y2O5aSP5Zyw5Zu+"
+    x_axis_size = 3
+    y_axis_size = 3
+    no_fight = "false"
+    portal = []
+    cells = [
+      { x = 0 y = 0 detail = [{ key = "b64:5aSn5qi5" kind = "str" str_value = "b64:5b6I6auY" }] },
+      { x = 1 y = 1 data = [{ key = "b64:aWNvbg==" kind = "str" str_value = "b64:G1szMW3mqLkbWzBt" }] },
+      { x = 2 y = 1 loads = [{ key = "b64:bnBjL2E=" kind = "int" int_value = 2 }] },
+      { x = 2 y = 2 area_exit = { filename = "b64:Y2l0eTp0b3du" x_axis = 1 y_axis = 2 } }
+    ]
+  }

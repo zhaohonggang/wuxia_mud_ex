@@ -18,6 +18,8 @@ defmodule Kantele.World.Loader do
     help_path: "data/help",
     verbs_path: "data/verbs.ucl",
     world_path: "data/world",
+    # A6：`sa save` 的执行期 area overlay，默认不存在也不影响正常加载。
+    area_data_path: "data/area_data",
     extra_world_paths: []
   }
 
@@ -83,9 +85,24 @@ defmodule Kantele.World.Loader do
   defp load_world_data(paths) do
     merge = &merge_world_data/1
 
-    (List.wrap(paths.extra_world_paths) ++ [paths.world_path])
-    |> Enum.flat_map(&load_folder(&1, ".ucl", merge))
-    |> Enum.into(%{})
+    base =
+      (List.wrap(paths.extra_world_paths) ++ [paths.world_path])
+      |> Enum.flat_map(&load_folder(&1, ".ucl", merge))
+      |> Enum.into(%{})
+
+    overlay =
+      if File.dir?(paths.area_data_path) do
+        load_folder(paths.area_data_path, ".ucl", merge)
+      else
+        []
+      end
+
+    Enum.reduce(overlay, base, fn {zone_id, overlay_zone}, acc ->
+      Map.update(acc, zone_id, overlay_zone, fn base_zone ->
+        # overlay 只覆盖 areas；房间/NPC/物品等仍以主世界文件为准。
+        Map.put(base_zone, :areas, Map.get(overlay_zone, :areas, []))
+      end)
+    end)
   end
 
   @doc """
@@ -322,7 +339,60 @@ defmodule Kantele.World.Loader do
       Map.get(zone_data, :areas, [])
       |> Enum.map(fn {key, area_data} -> parse_area(zone, key, area_data) end)
 
-    %{zone | rooms: rooms, characters: characters, items: items, areas: areas}
+    zone = %{zone | rooms: rooms, characters: characters, items: items, areas: areas}
+
+    attach_area_portal_exits(zone)
+  end
+
+  @doc """
+  A2：把 `areas.portal` 恢复成房间的真实出口。
+
+  LPC `d/city/mudren.c` 的 `exits["enter"]` 是一条带 `(x_axis, y_axis)` 的 mapping
+  目标（转换器此前跳过）。出口终点直接用格 room id，格 Room 按需启动；`room.ex`
+  在 movement_request 里负责启动它并施加 `valid_leave` 门。
+  """
+  def attach_area_portal_exits(%Zone{} = zone) do
+    Enum.reduce(zone.areas || [], zone, fn area, zone ->
+      Enum.reduce(area.portals || [], zone, fn portal, zone ->
+        room_id = portal.room_id
+        exit_name = to_string(Map.get(portal, :exit_name, "enter"))
+
+        case find_room_entry(zone.rooms, room_id) do
+          nil ->
+            zone
+
+          {room_key, room} ->
+            if Enum.any?(room.exits, &(&1.exit_name == exit_name)) do
+              zone
+            else
+              exit = %Kalevala.World.Exit{
+                id: "#{room_id}:#{exit_name}",
+                exit_name: exit_name,
+                start_room_id: room_id,
+                end_room_id:
+                  Kantele.World.Area.room_id(
+                    area.id,
+                    Map.get(portal, :x_axis, 0),
+                    Map.get(portal, :y_axis, 0)
+                  )
+              }
+
+              room = %{room | exits: [exit | room.exits]}
+              %{zone | rooms: Map.put(zone.rooms, room_key, room)}
+            end
+        end
+      end)
+    end)
+  end
+
+  defp find_room_entry(rooms, room_id) when is_map(rooms) do
+    Enum.find(rooms, fn {_key, room} -> room.id == room_id end)
+  end
+
+  defp find_room_entry(rooms, room_id) when is_list(rooms) do
+    Enum.find_value(rooms, fn room ->
+      if room.id == room_id, do: {room.id, room}, else: nil
+    end)
   end
 
   @doc """
@@ -352,15 +422,31 @@ defmodule Kantele.World.Loader do
         }
       end)
 
-    Kantele.World.Area.new(
-      id: "#{zone.id}:#{key}",
-      name: Map.get(area_data, :name),
-      x_size: numeric_or_nil(Map.get(area_data, :x_axis_size)) || 0,
-      y_size: numeric_or_nil(Map.get(area_data, :y_axis_size)) || 0,
-      no_fight: Map.get(area_data, :no_fight, "false") == "true",
-      portals: portals
-    )
+    area =
+      Kantele.World.Area.new(
+        id: "#{zone.id}:#{key}",
+        # A6：overlay 中的中文/ANSI 字符串以 base64 保存，避免 UCL 转义歧义。
+        name: decode_area_b64(Map.get(area_data, :name_code)) || Map.get(area_data, :name),
+        x_size: numeric_or_nil(Map.get(area_data, :x_axis_size)) || 0,
+        y_size: numeric_or_nil(Map.get(area_data, :y_axis_size)) || 0,
+        no_fight: Map.get(area_data, :no_fight, "false") == "true",
+        # A5：`area` 命令可展示 UCL 提供的静态全图；无该键时与 LPC「无地图档」一致。
+        map_ansi:
+          decode_area_b64(Map.get(area_data, :map_ansi_code)) || Map.get(area_data, :map_ansi),
+        portals: portals
+      )
+
+    Kantele.World.Area.restore_cells(area, Map.get(area_data, :cells, []))
   end
+
+  defp decode_area_b64("b64:" <> encoded) when is_binary(encoded) do
+    case Base.decode64(encoded) do
+      {:ok, decoded} -> decoded
+      :error -> nil
+    end
+  end
+
+  defp decode_area_b64(value), do: value
 
   @doc """
   Parse room data

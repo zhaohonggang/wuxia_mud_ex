@@ -19,7 +19,9 @@ defmodule Kantele.Character.CloneCommand do
   alias Kantele.Admin.Access
   alias Kantele.Character.CommandView
   alias Kantele.Combat.Messages
+  alias Kantele.World.Area
   alias Kantele.World.ObjectClone
+  alias Kantele.World.Room
 
   require Logger
 
@@ -37,19 +39,19 @@ defmodule Kantele.Character.CloneCommand do
           # 数量缺省为 1
           do_clone(conn, character, file, 1)
 
-      true ->
-        amount =
-          try do
-            String.to_integer(amount_str)
-          rescue
-            _ -> nil
-          end
+        true ->
+          amount =
+            try do
+              String.to_integer(amount_str)
+            rescue
+              _ -> nil
+            end
 
-        if is_integer(amount) and amount > 0 do
-          do_clone(conn, character, file, amount)
-        else
-          reply(conn, "数量必须是正整数。\n")
-        end
+          if is_integer(amount) and amount > 0 do
+            do_clone(conn, character, file, amount)
+          else
+            reply(conn, "数量必须是正整数。\n")
+          end
       end
     else
       reply(conn, "你不能复制物品。\n")
@@ -75,6 +77,7 @@ defmodule Kantele.Character.CloneCommand do
       {nil, nil}
     else
       parts = String.split(rest, " ", parts: 2)
+
       case parts do
         [file] -> {file, nil}
         [file, amount_str] -> {file, amount_str}
@@ -86,6 +89,7 @@ defmodule Kantele.Character.CloneCommand do
     case ObjectClone.clone_by_path(file, amount, character) do
       {:ok, result} ->
         place_object(conn, character, result.object)
+
         text =
           Messages.interpolate("只见$N伸手凌空一指，变出了$n。", %{
             n1: character.name,
@@ -117,11 +121,17 @@ defmodule Kantele.Character.CloneCommand do
   defp place_object(conn, character, object) do
     case object do
       %Kalevala.World.Item.Instance{} = instance ->
-        # 放入克隆者背包
-        updated_character =
-          %{character | inventory: [instance | character.inventory]}
+        # LPC cmds/wiz/clone.c:102-118：可拿取的物品进背包；不可拿取（no_get）
+        # 或无法进背包的物品落到当前环境。area 内即落到玩家所在格。
+        if Area.room_id?(character.room_id) and no_get?(instance) do
+          Area.ensure_room_started(character.room_id)
+          Room.add_item(character.room_id, instance)
+          conn
+        else
+          updated_character = %{character | inventory: [instance | character.inventory]}
 
-        put_character(conn, updated_character)
+          put_character(conn, updated_character)
+        end
 
       %Kalevala.Character{} = npc ->
         # 将 NPC 放入克隆者所在房间（对应 LPC `move(environment(actor))`）。
@@ -153,7 +163,9 @@ defmodule Kantele.Character.CloneCommand do
             end
 
           case result do
-            {:ok, _pid} -> :ok
+            {:ok, _pid} ->
+              :ok
+
             {:error, reason} ->
               Logger.warn("clone NPC 放入房间失败: #{inspect(reason)}")
               :ok
@@ -164,6 +176,19 @@ defmodule Kantele.Character.CloneCommand do
         end
     end
   end
+
+  defp no_get?(%Kalevala.World.Item.Instance{} = instance) do
+    meta = Map.get(instance.item, :meta, %{}) || %{}
+
+    case Map.get(meta, :no_get) || Map.get(meta, "no_get") do
+      nil -> false
+      false -> false
+      "" -> false
+      _ -> true
+    end
+  end
+
+  defp no_get?(_), do: false
 
   defp object_name(object) do
     case object do

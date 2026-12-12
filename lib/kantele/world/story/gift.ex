@@ -31,8 +31,10 @@ defmodule Kantele.World.Story.Gift do
   `attributes["ip"]` 分组；该字段缺失时每个玩家自成一组——等价于「全体随机」。
   这是**已知差异**（不是静默简化）：ex 无法阻止同一人多角色刷赠品。
 
-  **`is_area()` 分支**：ex 未建模 area 房间，故只走 `move + tell_room`；
-  `area_move_side` / `tell_area` 等价物待 area 子系统建立后补（见剧情移植计划 S-01）。
+  **`is_area()` 分支（A4 已对齐）**：area 的每一格是按需启动的普通 Kalevala Room
+  （`area:<area_id>:<x>:<y>`），因此 `drop_to_room(player.room_id, ...)` 天然把赠品
+  放到玩家所在格，`Room.tell_room/2` 也只投该格——等价于 LPC 的
+  `area_move_side(ob, pob) + tell_area(env, x, y, msg)`，无需单独分支。
   """
 
   require Logger
@@ -100,7 +102,12 @@ defmodule Kantele.World.Story.Gift do
     end
   end
 
-  @doc "把 `item_id` 物品落到 `room_id` 地上，并向房间发 `tell_msg`"
+  @doc """
+  把 `item_id` 物品落到 `room_id` 地上，并向房间发 `tell_msg`。
+
+  `room_id` 为 area 坐标格（`area:<area_id>:<x>:<y>`）时语义自动等价 LPC
+  `area_move_side` + `tell_area`：格 Room 负责收物品与广播，不会串到邻格。
+  """
   def drop_to_room(room_id, item_id, tell_msg \\ "") do
     with {:ok, instance} <- build_instance(item_id),
          {:ok, room_pid} <- room_pid(room_id),
@@ -221,7 +228,10 @@ defmodule Kantele.World.Story.Gift do
   end
 
   defp room_pid(room_id) do
-    case :global.whereis_name(Kalevala.World.Room.global_name(room_id)) do
+    # Kalevala.World.Room.global_name/1 返回 GenServer 的 via 元组
+    # `{:global, {Kalevala.World.Room, id}}`；`:global.whereis_name/1` 要的是
+    # 注册键 `{Kalevala.World.Room, id}` 本身，不能把 via 元组再传进去。
+    case :global.whereis_name({Kalevala.World.Room, room_id}) do
       nil -> {:error, {:room_not_running, room_id}}
       :undefined -> {:error, {:room_not_running, room_id}}
       pid -> {:ok, pid}
@@ -230,7 +240,10 @@ defmodule Kantele.World.Story.Gift do
 
   defp append_to_room(room_pid, instance) do
     room = :sys.get_state(room_pid)
-    instances = get_in(room, [:private, :item_instances]) || []
+    # Room.private 是 `%Kalevala.World.Room.Private{}` 结构体，不实现 Access；
+    # `get_in/2` 会抛 UndefinedFunctionError。用 Map.get 兼容 struct 与裸 map。
+    private = Map.get(room, :private) || %{}
+    instances = Map.get(private, :item_instances) || []
 
     Kalevala.World.Room.update_items(room_pid, instances ++ [instance])
     :ok

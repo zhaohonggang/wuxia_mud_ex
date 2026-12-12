@@ -13,12 +13,24 @@ defmodule Kantele.Character.RecallCommand do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Teleport
+  alias Kantele.World.Area
   alias Kantele.World.ZoneCache
 
   def run(conn, _params) do
     character = conn.character
     room_id = character.room_id
 
+    # LPC cmds/usr/recall.c:12：area 内明确禁用（文案含 emoji，逐字保留）。
+    if Area.room_id?(room_id) do
+      conn
+      |> render(CommandView, "text", %{text: "你目前不能使用recall指令😅\n"})
+      |> prompt(CommandView, "prompt", %{})
+    else
+      do_recall(conn, room_id)
+    end
+  end
+
+  defp do_recall(conn, room_id) do
     case start_room_id(room_id) do
       nil ->
         conn

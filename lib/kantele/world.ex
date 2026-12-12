@@ -72,6 +72,15 @@ defmodule Kantele.World do
 
   @doc "按房间 id 查 flags（A5/D2；查不到或格式异常返回空列表）"
   def room_flags(room_id) when is_binary(room_id) do
+    # A4：普通房间走 Zone.rooms；area 坐标格不在 Zone.rooms 中，回退到
+    # Area.virtual_room 的 flags（LPC `environment(me)->query("no_fight")`）。
+    case flags_from_zone(room_id) do
+      [] -> Kantele.World.Area.flags_for_room(room_id)
+      flags -> flags
+    end
+  end
+
+  defp flags_from_zone(room_id) do
     zone_id =
       room_id
       |> String.split(":")
