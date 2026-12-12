@@ -9,7 +9,7 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `09df1c25`（area A2–A6 + 显示层 RANK_D/gender_pronoun/chatter.c）已推 origin/kalevala；工作区干净。全库待办清零；唯一「确认不做」= `build`（`WizArch.not_modeled` 占位）。area Task #1805 已关。
+HEAD `7a4cdbf5`（area A2–A6 + 显示层 RANK_D/gender_pronoun/chatter.c 补齐）已推 origin/kalevala；工作区干净。全库待办清零；唯一「确认不做」= `build`（`WizArch.not_modeled` 占位）。area Task #1805 已关；显示层 Task #1806 已关。
 
 已落地：F4 728/728、hit_ob 77/77、skill_improved 1705、曲目 13/13、craze/jianu；挂起 #1641/42/47/88/89、#1497、F_MASTER 299 闭合。细节见 `docs/*移植计划*.md` 与逐日日志。
 
