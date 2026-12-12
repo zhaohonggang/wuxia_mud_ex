@@ -43,14 +43,32 @@ defmodule Kantele.World.InquiryHandlers.MessageSort do
         text ->
           npc_name = Map.get(data, :npc_name) || "某人"
           asker_name = Map.get(data, :asker_name) || character.name
-          conn = Helpers.render(conn, render(text, npc_name, "你", "你", character))
+
+          # 提问者私有视角：$n = "你"，$p = gender_self = "你"
+          asker_render = render(text, npc_name, "你", Helpers.gender_self("你"), character)
+          conn = Helpers.render(conn, asker_render)
 
           case Map.get(data, :npc_room_id) do
             room_id when is_binary(room_id) and byte_size(room_id) > 0 ->
+              # 旁观者视角：$n = 提问者姓名，$p = gender_pronoun(提问者性别)
+              asker_gender =
+                Map.get(character.meta || %{}, :env, %{})[:gender] ||
+                  Map.get(character.meta || %{}, :env, %{})["gender"] ||
+                  "男性"
+
+              bystander_render =
+                render(
+                  text,
+                  npc_name,
+                  asker_name,
+                  Helpers.gender_pronoun(asker_gender),
+                  character
+                )
+
               Helpers.broadcast(
                 conn,
                 room_id,
-                render(text, npc_name, asker_name, asker_name, character),
+                bystander_render,
                 exclude_actor: true
               )
 
@@ -93,22 +111,35 @@ defmodule Kantele.World.InquiryHandlers.MessageSort do
   # 顺序：先替换长名（如 {HIC} 优先于 {CYN}，因 {HIC} 含 {CYN} 作为子串？不行，实际
   # 是独立的大写字母名，直接逐个替换即可；{NOR} 作为 reset 统一处理。
   defp replace_ansi_colors(text) when is_binary(text) do
-    Enum.reduce([
-      {"{HIY}", "HIY"}, {"{HIC}", "HIC"}, {"{HIR}", "HIR"}, {"{HIB}", "HIB"},
-      {"{HIW}", "HIW"}, {"{BOLD}", "BOLD"}, {"{CYN}", "CYN"}, {"{RED}", "RED"},
-      {"{GRN}", "GRN"}, {"{BLU}", "BLU"}, {"{YEL}", "YEL"}, {"{MAG}", "MAG"},
-      {"{NOR}", "NOR"}
-    ], text, fn {token, color_name}, acc ->
-      case Message.color_class(color_name) do
-        {pre, post} ->
-          # pre 替换色令牌，post（reset）在 {NOR} 中显式写入；其它色令牌
-          # 后续文本会自动跟随，直到下一个 {NOR} 或文本结束。
-          String.replace(acc, token, pre)
+    Enum.reduce(
+      [
+        {"{HIY}", "HIY"},
+        {"{HIC}", "HIC"},
+        {"{HIR}", "HIR"},
+        {"{HIB}", "HIB"},
+        {"{HIW}", "HIW"},
+        {"{BOLD}", "BOLD"},
+        {"{CYN}", "CYN"},
+        {"{RED}", "RED"},
+        {"{GRN}", "GRN"},
+        {"{BLU}", "BLU"},
+        {"{YEL}", "YEL"},
+        {"{MAG}", "MAG"},
+        {"{NOR}", "NOR"}
+      ],
+      text,
+      fn {token, color_name}, acc ->
+        case Message.color_class(color_name) do
+          {pre, post} ->
+            # pre 替换色令牌，post（reset）在 {NOR} 中显式写入；其它色令牌
+            # 后续文本会自动跟随，直到下一个 {NOR} 或文本结束。
+            String.replace(acc, token, pre)
 
-        nil ->
-          acc
+          nil ->
+            acc
+        end
       end
-    end)
+    )
   end
 
   defp current(%{private: %{update_character: character}}) when not is_nil(character),

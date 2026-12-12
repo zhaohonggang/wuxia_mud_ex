@@ -232,7 +232,8 @@ defmodule Kantele.Combat.Messages do
     |> String.replace("$N", Map.get(bindings, :n1, ""))
     |> String.replace("$n", Map.get(bindings, :n2, ""))
     |> String.replace("$P", Map.get(bindings, :n1, ""))
-    |> String.replace("$p", Map.get(bindings, :n2, ""))
+    # $p 按 LPC 语义 = gender_pronoun(target)；:p 绑定优先，无则回退 :n2（名字）
+    |> String.replace("$p", Map.get(bindings, :p, Map.get(bindings, :n2, "")))
     |> String.replace("$l", Map.get(bindings, :limb, "身体"))
     |> String.replace("$w", Map.get(bindings, :weapon, "拳头"))
     |> String.replace("$W", Map.get(bindings, :weapon2, "兵器"))

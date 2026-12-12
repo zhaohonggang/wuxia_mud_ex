@@ -167,11 +167,22 @@ defmodule Kantele.World.NpcActions.Helpers do
   def respect(nil), do: "大侠"
 
   def respect(character) do
-    env = Map.get(character.meta || %{}, :env) || %{}
-    family = Map.get(character.meta || %{}, :family) || %{}
-    gender = Map.get(env, :gender) || Map.get(env, "gender") || "男性"
-    char_class = Map.get(family, :class) || Map.get(family, "class")
-    age = Map.get(env, :age) || Map.get(env, "age") || 20
+    meta = character.meta || %{}
+    env = Map.get(meta, :env) || %{}
+    family = Map.get(meta, :family) || %{}
+
+    # gender/age 为 UCL 顶层键（meta.gender / meta.age），也可能落在 env 内：兼顾两处
+    gender =
+      Map.get(meta, :gender) || Map.get(meta, "gender") ||
+        Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+
+    char_class =
+      Map.get(meta, :class) || Map.get(meta, "class") ||
+        Map.get(family, :class) || Map.get(family, "class")
+
+    age =
+      Map.get(meta, :age) || Map.get(meta, "age") ||
+        Map.get(env, :age) || Map.get(env, "age") || 20
 
     cond do
       gender == "女性" -> respect_female(char_class, age)
@@ -222,6 +233,206 @@ defmodule Kantele.World.NpcActions.Helpers do
   defp respect_male(_class, _age), do: "老爷子"
 
   @doc """
+  `gender_pronoun(sex)` 等价：按性别返回第三人称代词（LPC `adm/single/simul_efun/gender.c:8`）。
+
+  男性 / 中性神 / 无性 → 「他」；女性 → 「她」；雄性 / 雌性 / 其它 → 「它」。
+  供战斗文案 `$p`/`$P` 与问询文案 `$p` 渲染时使用，避免把名字硬编码为代词位。
+  """
+  def gender_pronoun("女性"), do: "她"
+  def gender_pronoun("男性"), do: "他"
+  def gender_pronoun("中性神"), do: "他"
+  def gender_pronoun("无性"), do: "他"
+  def gender_pronoun("雄性"), do: "它"
+  def gender_pronoun("雌性"), do: "它"
+  def gender_pronoun(_), do: "它"
+
+  @doc """
+  `gender_self(sex)` 等价：恒返回「你」（LPC `adm/simul_efun/gender.c:3`）。
+  """
+  def gender_self(_), do: "你"
+
+  @doc """
+  `RANK_D->query_self(me)` 等价：按 gender + class + age 返回自称（LPC `adm/daemons/rankd.c:923-992`）。
+
+  女性：bonze（贫尼/老尼）、taoist（贫道）、默认（小女子/妾身/老身）；
+  男性：bonze（小衲/贫僧/老衲）、taoist（小道/贫道/老道）、scholar（晚生/不才）、
+  fighter/swordsman/默认（在下/老头子）。缺省年龄按 20 岁、性别「男性」、
+  缺省 class 走默认分支。
+  """
+  def self(nil), do: "老头子"
+
+  def self(%{meta: meta} = character) do
+    env = Map.get(meta || %{}, :env) || %{}
+    family = Map.get(meta || %{}, :family) || %{}
+
+    # gender/age 为 UCL 顶层键（meta.gender / meta.age），也可能落在 env 内：兼顾两处
+    gender =
+      Map.get(meta, :gender) || Map.get(meta, "gender") ||
+        Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+
+    char_class =
+      Map.get(meta, :class) || Map.get(meta, "class") ||
+        Map.get(family, :class) || Map.get(family, "class")
+
+    age =
+      Map.get(meta, :age) || Map.get(meta, "age") ||
+        Map.get(env, :age) || Map.get(env, "age") || 20
+
+    cond do
+      gender == "女性" -> self_female(char_class, age)
+      true -> self_male(char_class, age)
+    end
+  end
+
+  def self(character) when is_map(character) do
+    gender = Map.get(character, :gender) || Map.get(character, "gender") || "男性"
+    char_class = Map.get(character, :class) || Map.get(character, "class")
+    age = Map.get(character, :age) || Map.get(character, "age") || 20
+
+    cond do
+      gender == "女性" -> self_female(char_class, age)
+      true -> self_male(char_class, age)
+    end
+  end
+
+  defp self_female("bonze", age) when is_integer(age) and age < 50, do: "贫尼"
+  defp self_female("bonze", _age), do: "老尼"
+
+  defp self_female("taoist", _age), do: "贫道"
+
+  defp self_female(nil, age) when is_integer(age) and age < 20, do: "小女子"
+  defp self_female(nil, age) when is_integer(age) and age > 50, do: "老身"
+  defp self_female(nil, _age), do: "妾身"
+
+  defp self_female(_class, age) when is_integer(age) and age < 50, do: "贫尼"
+  defp self_female(_class, _age), do: "老尼"
+
+  defp self_male("bonze", age) when is_integer(age) and age < 18, do: "小衲"
+  defp self_male("bonze", age) when is_integer(age) and age < 40, do: "贫僧"
+  defp self_male("bonze", _age), do: "老衲"
+
+  defp self_male("taoist", age) when is_integer(age) and age < 18, do: "小道"
+  defp self_male("taoist", age) when is_integer(age) and age < 30, do: "贫道"
+  defp self_male("taoist", _age), do: "老道"
+
+  defp self_male("scholar", age) when is_integer(age) and age < 30, do: "晚生"
+  defp self_male("scholar", _age), do: "不才"
+
+  defp self_male(nil, age) when is_integer(age) and age < 50, do: "在下"
+  defp self_male(nil, _age), do: "老头子"
+
+  defp self_male(_class, age) when is_integer(age) and age < 50, do: "在下"
+  defp self_male(_class, _age), do: "老头子"
+
+  @doc """
+  `RANK_D->query_self_rude(me)` 等价：粗鲁自称（LPC `adm/daemons/rankd.c:994-1050+`）。
+
+  女性：bonze（贫尼/老尼）、taoist（本仙姑）、默认（本姑娘/本姑奶奶/老娘）；
+  男性：bonze（大和尚我/老和尚我）、taoist（本山人/老道我）、scholar（本相公/老夫子我）、
+  fighter/swordsman/默认（本少爷我/本老公我/老不死）。缺省同上。
+  """
+  def self_rude(nil), do: "老不死"
+
+  def self_rude(%{meta: meta} = character) do
+    env = Map.get(meta || %{}, :env) || %{}
+    family = Map.get(meta || %{}, :family) || %{}
+
+    gender =
+      Map.get(meta, :gender) || Map.get(meta, "gender") ||
+        Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+
+    char_class =
+      Map.get(meta, :class) || Map.get(meta, "class") ||
+        Map.get(family, :class) || Map.get(family, "class")
+
+    age =
+      Map.get(meta, :age) || Map.get(meta, "age") ||
+        Map.get(env, :age) || Map.get(env, "age") || 20
+
+    cond do
+      gender == "女性" -> self_rude_female(char_class, age)
+      true -> self_rude_male(char_class, age)
+    end
+  end
+
+  def self_rude(character) when is_map(character) do
+    gender = Map.get(character, :gender) || Map.get(character, "gender") || "男性"
+    char_class = Map.get(character, :class) || Map.get(character, "class")
+    age = Map.get(character, :age) || Map.get(character, "age") || 20
+
+    cond do
+      gender == "女性" -> self_rude_female(char_class, age)
+      true -> self_rude_male(char_class, age)
+    end
+  end
+
+  defp self_rude_female("bonze", age) when is_integer(age) and age < 50, do: "贫尼"
+  defp self_rude_female("bonze", _age), do: "老尼"
+
+  defp self_rude_female("taoist", _age), do: "本仙姑"
+
+  defp self_rude_female(nil, age) when is_integer(age) and age < 20, do: "本姑娘"
+  defp self_rude_female(nil, age) when is_integer(age) and age < 30, do: "本姑奶奶"
+  defp self_rude_female(nil, _age), do: "老娘"
+
+  defp self_rude_female(_class, age) when is_integer(age) and age < 50, do: "贫尼"
+  defp self_rude_female(_class, _age), do: "老尼"
+
+  defp self_rude_male("bonze", age) when is_integer(age) and age < 50, do: "大和尚我"
+  defp self_rude_male("bonze", _age), do: "老和尚我"
+
+  defp self_rude_male("taoist", age) when is_integer(age) and age < 30, do: "本山人"
+  defp self_rude_male("taoist", _age), do: "老道我"
+
+  defp self_rude_male("scholar", age) when is_integer(age) and age < 50, do: "本相公"
+  defp self_rude_male("scholar", _age), do: "老夫子我"
+
+  defp self_rude_male(nil, age) when is_integer(age) and age < 20, do: "本少爷我"
+  defp self_rude_male(nil, age) when is_integer(age) and age < 40, do: "本老公我"
+  defp self_rude_male(nil, _age), do: "老不死"
+
+  defp self_rude_male(_class, age) when is_integer(age) and age < 20, do: "本少爷我"
+  defp self_rude_male(_class, age) when is_integer(age) and age < 40, do: "本老公我"
+  defp self_rude_male(_class, _age), do: "老不死"
+
+  @doc """
+  `chatter.c short()` 等价：按 LPC `clone/user/chatter.c:383-397` 拼接显示名。
+
+  形如 `「nickname」title name(id)` —— nickname 用「」包裹并置于最前，
+  title 紧贴 name（有 nickname 时无空格，无 nickname 时空格分隔）。
+  供聊天魂魄、NPC 短名展示等消费端使用，保持 `ex ≥ LPC`（LPC 无 nickname/title
+  时退化为 `name(id)`，EX 同上）。
+  """
+  def short(%{name: name, id: id} = character) do
+    meta = Map.get(character, :meta, %{})
+    nickname = Map.get(meta, :nickname) || Map.get(meta, "nickname")
+    title = Map.get(meta, :title) || Map.get(meta, "title")
+
+    str = "#{name}(#{id})"
+
+    has_nick = is_binary(nickname) and byte_size(nickname) > 0
+    has_title = is_binary(title) and byte_size(title) > 0
+
+    cond do
+      has_nick and has_title ->
+        "「#{nickname}」#{title}#{str}"
+
+      has_nick ->
+        "「#{nickname}」#{str}"
+
+      has_title ->
+        "#{title} #{str}"
+
+      true ->
+        str
+    end
+  end
+
+  def short(name, id \\ nil) when is_binary(name) do
+    if id, do: "#{name}(#{id})", else: name
+  end
+
+  @doc """
   `RANK_D->query_rude(me)` 等价：对玩家的贬称（LPC `adm/daemons/rankd.c:833`）。
 
   与 `respect/1` 同源：按 gender + class + age 返回称谓，逐条复刻 rankd.c
@@ -233,12 +444,19 @@ defmodule Kantele.World.NpcActions.Helpers do
   def rude(nil), do: "家伙"
 
   def rude(character) do
-    env = Map.get(character.meta || %{}, :env) || %{}
+    meta = character.meta || %{}
+    env = Map.get(meta, :env) || %{}
     attrs = Map.get(character, :attributes) || %{}
-    family = Map.get(character.meta || %{}, :family) || %{}
-    gender = Map.get(env, :gender) || Map.get(env, "gender") || "男性"
-    char_class = Map.get(family, :class) || Map.get(family, "class")
-    age = Map.get(env, :age) || Map.get(env, "age") || 20
+    family = Map.get(meta, :family) || %{}
+    gender =
+      Map.get(meta, :gender) || Map.get(meta, "gender") ||
+        Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+    char_class =
+      Map.get(meta, :class) || Map.get(meta, "class") ||
+        Map.get(family, :class) || Map.get(family, "class")
+    age =
+      Map.get(meta, :age) || Map.get(meta, "age") ||
+        Map.get(env, :age) || Map.get(env, "age") || 20
 
     cond do
       override = rank_override(attrs, env, "rude") -> override
