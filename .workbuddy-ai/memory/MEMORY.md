@@ -9,9 +9,9 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `c72a4a51`（feat(tell/whisper/invasion)）已推 origin/kalevala。**工作区有未提交改动**：死亡惩罚 / 生死玄关 T1–T7 全部落地（2026-12-13 晚，待授权提交）。
+HEAD `a97d79e9`（feat(death-penalty/commands)）已推 origin/kalevala。该批 97 files：死亡惩罚 / 生死玄关 T1–T7、expell/invasion、P3 小命令、chblk/unchblk、年龄心跳、potential_limit、农历历法、脑白金，含 `character_metadata_backup.sql`。**此后新增二次审计文档与 5 份移植计划（工作区未提交，待用户授权）**。
 
-任务队列：1652 completed / 0 in_progress / 2 pending。剩余为 P2/P3 命令：
+任务队列：历史 #1835–#1865 已结；**本轮二次审计新建 5 项（#4–#8，本会话任务队列）**：执法精灵/叛师追杀、玩家店铺、黑森林 VRM、record、巫师命令。历史小命令状态：
 - #1844 P3 小命令 —— **已全部落地**：`go`(#1849) / `apply`(#1850) / `findwp`(#1851) / `skip`(#1852) / `idle`(#1853) / `look2`(#1854) / `chblk`+`unchblk`(#1865) ✅。
   **审计纠错**：原判 `chblk`/`unchblk`「非缺口」是错的（EX 旧 `VoteCommand` 只是 EX 自创列表，`Vote.tally` 不落地效果，`chblk_on` 未建模，巫师直令缺失）。#1865 已按 LPC 全量补齐，详见 `docs/LPC-EX-缺口审计-2026-12-13.zh-CN.md` §9.8 与 `docs/chblk-unchblk-投票封锁频道移植计划.zh-CN.md`。
 - ✅ #1842 P2 `expell`、✅ #1843 P2 `invasion`、✅ #1846 potential_limit、✅ #1845 年龄心跳、✅ #1847 农历历法、✅ #1848 脑白金；详见 `docs/死亡惩罚与生死玄关移植计划.zh-CN.md` §七/§八、`docs/农历历法与脑白金移植计划.zh-CN.md`、`docs/LPC-EX-缺口审计-2026-12-13.zh-CN.md` §9。
@@ -80,6 +80,16 @@ equipment 6 / carry_character 5 / inquiry_sect_masters 15–19 / honghua OOM / s
 - `Age.int_env` / `PlayerMeta.env` 只认 **atom 键**（`:mud_age` / `:born`），不是字符串键。
 - Elixir map 字面量里 keyword 项必须排在 tuple 键项**之前**（`%{a: 1, {:b,2} => 3}` 语法错）→ 用 `Map.put/3` 链。
 - 同一函数内 `if` 里 `str = pro <> … <> str` 会 **shadow** 外层 str → 前缀丢失；写成 `str = if … do … else str end`。
+
+## 2026-12-13 夜 二次缺口审计（特殊类型 + 未覆盖命令目录）
+
+- **P1 执法精灵/叛师追杀**：`punishd.c` + `punisher.c` + 20 门派惩罚者 + 侠客岛张三/李四 + 捕快 + `combat/need_punish`（2/8 次阈值）全缺；EX 只有 betrayer/killer/Prison。Task #4，`docs/执法精灵与叛师追杀移植计划.zh-CN.md`。
+- **P1 玩家店铺**：`shopd.c`（1273 行）+ `waiter.c` + `shop.c`；15 城市店铺 owner/goods/invite/ban/balance/vendor_score/1% 税/离线结账。EX 只有静态 `*_shop`、NPC goods、baitan 摊位。Task #5，`docs/玩家店铺系统移植计划.zh-CN.md`。
+- **P1 黑森林 VRM**：`vrm.c` 940 行 10×10 迷宫，`death/heisenlin.c` 接 `jimiesi`↔`baihuxue`；EX death.ucl 无 heisenlin，两端断链；gaochang 12 房 `maze` 标记丢失，recall/rideto 无 maze 门。Task #6，`docs/黑森林虚拟迷宫VRM移植计划.zh-CN.md`。
+- **P3 record**：`cmds/usr/record.c`；EX 无命令，`state/fish|hunt|zhenjiu|sleep|go|beg|pk|pk_win|puzzle`、`over_quest/liandan_quest`、`mark/job_transit1/2`、`mark/job_mine2` 等计数器未建模。Task #7，`docs/record-游戏记录移植计划.zh-CN.md`。
+- **P3 巫师/管理命令**：`cmds/{adm,arch,imm,wiz,test}` 121 个，EX 37 个，缺 84 个；A 类可移植、B 类 LPC VFS 归架构差异、C 类 IP/隐私默认不做、D 类启动/调试按需。Task #8，`docs/巫师管理命令补齐计划.zh-CN.md`。
+- **非缺口**：`buildroom`（随 build 永久不做）、`producing`（无使用者）、`chklog/dump/linux/loadall`（LPC VFS）、`ipname/sameip/ip`（无 IP 访问器）。
+- 建议顺序：#6 VRM → #4 执法精灵 → #5 店铺 → #7 record → #8 巫师命令。未跑全量回归。
 
 ## 详细笔记索引
 - `traps.md`：易错项（勿「修正」）—— hit_ob / skill_improved / 多段 do_attack / RNG / loader gate / 存档 / craze 等硬约束与提交哈希。
