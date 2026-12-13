@@ -392,4 +392,4 @@ Get-Process beam.smp -ErrorAction SilentlyContinue | Stop-Process -Force
 - 该文档记录 LPC 原版中有、EX 端已**决定永不实现**的差异项。
 - **写入规则**：只有用户明确同意后，才能向该清单写入新项；写入的项即**永久不做**，不再作为待办项、不再出现在移植计划的「待实现」清单中，不再跟踪进度。
 - 若未来用户改变主意，需先从该清单移除该项，才能重新立项实施。
-- 当前已写入项：`tell 跨 MUD（@mud / GTELL）`、`build（WizArch.not_modeled 占位）`。
+- 当前已写入项：`tell 跨 MUD（@mud / GTELL）`、`build（WizArch.not_modeled 占位）`、`tell 离线回落`、`whisper scheme 扣精`、`minimal_world 区（含 NPC 张铁生等商品）`。

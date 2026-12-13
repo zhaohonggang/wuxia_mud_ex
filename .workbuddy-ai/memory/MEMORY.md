@@ -29,6 +29,10 @@ HEAD `c72a4a51`（feat(tell/whisper/invasion)：完成私聊机制移植与入�
 ## 已知既有红（不计新增失败）
 equipment 6 / carry_character 5 / inquiry_sect_masters 15–19 / honghua OOM / sect_master 2 / cross_zone_npc 1 / mingjiao 1 / lpc_condition 1 / ouyang 1 / veto 2 / wudu 1；`test/kantele/combat/` 基线 25 failures/2845 tests。判据：前后同数即 0 新增。
 
+## 2026-12-13 决策记录（本轮会话）
+- minimal_world 区（含 NPC 张铁生等商品）已列入 `docs/lpc-ex-已决定差异-永久不做清单.zh-CN.md` 第 5 项，❌ 永不做，不再作为待办。
+- NPC 商品迁移（vendor_goods → goods）：10 个 UCL 区已迁移，添加 20 条跨区商品引用，0 个跨区悬空；2 个 NPC（戚长发/花农）LPC 与 EX 皆为空 goods，一致，无需操作；李白/游方道人均已在 EX 中完整迁移，无缺口。
+
 ## 详细笔记索引
 - `traps.md`：易错项（勿「修正」）—— hit_ob / skill_improved / 多段 do_attack / RNG / loader gate / 存档 / craze 等硬约束与提交哈希。
 - `.workbuddy-ai/memory/<日期>.md`：逐日工作日志（append-only）。
