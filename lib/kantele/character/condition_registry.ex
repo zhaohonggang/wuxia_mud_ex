@@ -38,6 +38,8 @@ defmodule Kantele.Character.ConditionRegistry do
                "drunk" => Kantele.Drunk,
                "killer" => Kantele.Character.Killer,
                "wuguan_job" => Kantele.WuguanJob,
+               "die_guard" => Kantele.Character.DieGuard,
+               "vote_clear" => Kantele.Character.VoteClear,
                "poison-supply" => Kantele.PoisonSupply
              },
              Map.merge(
@@ -95,7 +97,8 @@ defmodule Kantele.Character.ConditionRegistry do
     "nishui" => "溺水",
     "duyan" => "毒烟",
     "drunk" => "醉意",
-    "killer" => "通缉犯"
+    "killer" => "通缉犯",
+    "vote_clear" => "表决"
   }
 
   @doc "条件 id → 中文名（未收录回落 id 原样）"

@@ -33,6 +33,7 @@ defmodule Kantele.Character.CommandsCommand do
     "apprentice" => "拜师：apprentice 某人",
     "pai" => "门派信息",
     "look" => "查看房间",
+    "look2" => "详细查看：look2 [物品|人物|方向] [of here|me|人物]",
     "map" => "区域地图",
     "hints" => "当前房间可交互命令（房间 / NPC / 物品）",
     "交互" => "当前房间可交互命令（同 hints）",
@@ -383,7 +384,7 @@ defmodule Kantele.Character.CommandsCommand do
     "fill" => "灌水",
     "waidi" => "外族频道",
     "finger" => "查找玩家",
-    "wizlist" => "巫师列表",
+    "wizlist" => "巫师列表"
   }
 
   def run(conn, _params) do

@@ -11349,6 +11349,8 @@ chats = [
         value = 500
         weight = 100
         unit = "副"
+        can_be_applied = true
+        apply_text = "你撕开药封来，只见一张纸上有个明目，曰：“去清复明膏药”。\n"
       }
     }
 

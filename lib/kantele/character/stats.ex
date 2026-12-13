@@ -132,7 +132,7 @@ defmodule Kantele.Character.Stats do
   @doc """
   查询技能等级，未习得为 0
   """
-  def skill(%__MODULE__{} = stats, name), do: Map.get(stats.skills, name, 0)
+  def skill(%__MODULE__{} = stats, name), do: Map.get(stats.skills || %{}, name, 0)
 
   def skill(%{skills: skills} = _stats, name) when is_map(skills), do: Map.get(skills, name, 0)
 
@@ -238,13 +238,103 @@ defmodule Kantele.Character.Stats do
   def potential(%__MODULE__{} = stats), do: available_potential(stats)
 
   @doc """
-  潜能上限（对应 LPC potential_limit）：以已学点数为基准的浮动上限
+  潜能上限（对应 LPC `clone/user/user.c:499-531` `query_potential_limit()`）。
 
-  预置简化为 `learned_points + 100`（对照 wudang_zhang 的守卫阈值）；
-  到期原型可替换为存储字段。
+      i = 玄黄紫箐丹 2500 + 子午龙甲丹 2500 + 镇狱惊天丸 5000
+      if (reborn)                       p = 150000
+      else if (ultrap)                  p = 90000  + i
+      else if (special_skill/potential) p = query_int()*200 + 50000 + i
+      else                              p = query_int()*100 + 20000 + i
+      return learned_points + p
+
+  `context` 可传角色 struct（自动从 `meta.env` / `attributes` 读取转世、大宗师、
+  乾坤无量特技、三种丹药标记），也可传显式 flags map（`:reborn?` / `:ultrap?` /
+  `:special_potential?` / `:xuanhuang?` / `:longjia?` / `:zhenyu?`）。无上下文按
+  「四项皆无」计算。
+
+  旧实现 `learned_points + 100` 是 P0 期临时简化（源码注释原话「到期原型可替换
+  为存储字段」），会把一切 `improve_potential` 奖励截断到 100 点。
   """
-  def potential_limit(%__MODULE__{} = stats),
-    do: (stats.learned_points || 0) + 100
+  def potential_limit(%__MODULE__{} = stats, context \\ %{}) do
+    opts = normalize_potential_context(context)
+    bonus = dan_bonus(opts)
+    int = query_int(stats)
+
+    p =
+      cond do
+        potential_flag?(opts, :reborn?) -> 150_000
+        potential_flag?(opts, :ultrap?) -> 90_000 + bonus
+        potential_flag?(opts, :special_potential?) -> int * 200 + 50_000 + bonus
+        true -> int * 100 + 20_000 + bonus
+      end
+
+    (stats.learned_points || 0) + p
+  end
+
+  # 角色上下文 → flags map（纯读取，不依赖 Reborn/SpecialSkills，避免环依赖）
+  defp normalize_potential_context(%{meta: meta} = character) do
+    env = Map.get(meta, :env) || %{}
+    attrs = Map.get(character, :attributes) || %{}
+
+    %{
+      reborn?: reborn_count(env) > 0,
+      ultrap?: potential_env?(env, "opinion/ultra") or potential_env?(env, :ultrap),
+      special_potential?: special_potential?(attrs, env),
+      xuanhuang?: potential_env?(env, "skybook/item/xuanhuang"),
+      longjia?: potential_env?(env, "skybook/item/longjia"),
+      zhenyu?: potential_env?(env, "skybook/item/zhenyu")
+    }
+  end
+
+  defp normalize_potential_context(opts) when is_map(opts), do: opts
+  defp normalize_potential_context(opts) when is_list(opts), do: Map.new(opts)
+
+  defp reborn_count(env) do
+    reborn = Map.get(env, :reborn) || Map.get(env, "reborn") || 0
+
+    count =
+      cond do
+        is_integer(reborn) -> reborn
+        is_map(reborn) -> Map.get(reborn, :count) || Map.get(reborn, "count") || 0
+        true -> 0
+      end
+
+    extra =
+      case Map.get(env, "reborn/count") do
+        n when is_integer(n) -> n
+        _ -> 0
+      end
+
+    max(count, extra)
+  end
+
+  defp special_potential?(attrs, env) do
+    specials = Map.get(attrs, "special_skills") || Map.get(attrs, :special_skills) || %{}
+
+    Map.get(specials, "potential") == true or Map.get(specials, :potential) == true or
+      potential_env?(attrs, "special_skill/potential") or
+      potential_env?(env, "special_skill/potential")
+  end
+
+  defp dan_bonus(opts),
+    do:
+      (if(potential_flag?(opts, :xuanhuang?), do: 2500, else: 0)) +
+        (if(potential_flag?(opts, :longjia?), do: 2500, else: 0)) +
+        (if(potential_flag?(opts, :zhenyu?), do: 5000, else: 0))
+
+  defp potential_flag?(opts, key),
+    do: potential_env?(opts, key) or potential_env?(opts, Atom.to_string(key))
+
+  defp potential_env?(map, key) when is_map(map) do
+    case Map.get(map, key) do
+      nil -> false
+      false -> false
+      0 -> false
+      _ -> true
+    end
+  end
+
+  defp potential_env?(_map, _key), do: false
 
   @doc """
   增减可用潜能（对应 LPC `add("potential", delta)`）
@@ -267,12 +357,21 @@ defmodule Kantele.Character.Stats do
     do: %{stats | per: (stats.per || 0) + delta}
 
   @doc """
-  提升潜能（对应 LPC improve_potential/2）：发放可用潜能
+  提升潜能（对应 LPC `user.c:573-582` `improve_potential/2`）：发放可用潜能。
 
-  发放额被封在 `potential_limit` 之内，避免越上限。
+      max = query_potential_limit() - query("potential");
+      if (max <= 0) return 0;
+      if (n > max) n = max;
+      add("potential", n);
+      return n;
+
+  注意 LPC 这里减的是**累计总潜能字段** `stats.potential`（不是可用潜能），
+  故 `room = potential_limit(stats, context) - stats.potential`。
+  `context` 语义同 `potential_limit/2`；LPC 返回实际发放点数，EX 返回新 stats，
+  调用方前后取 `potential/1` 差值即可。
   """
-  def improve_potential(%__MODULE__{} = stats, gain) when gain >= 0 do
-    room = max(potential_limit(stats) - potential(stats), 0)
+  def improve_potential(%__MODULE__{} = stats, gain, context \\ %{}) when gain >= 0 do
+    room = max(potential_limit(stats, context) - (stats.potential || 0), 0)
     add_potential(stats, min(gain, room))
   end
 
@@ -458,7 +557,7 @@ defmodule Kantele.Character.Stats do
     reborn = get_in(stats.reborn || %{}, [:int]) || 0
     temp = Map.get(temp_applies, :int) || 0
 
-    skill_bonus = div(Map.get(stats.skills, "literate", 0), 10)
+    skill_bonus = div(Map.get(stats.skills || %{}, "literate", 0), 10)
 
     base + tattoo + reborn + skill_bonus + temp
   end
@@ -472,7 +571,7 @@ defmodule Kantele.Character.Stats do
     reborn = get_in(stats.reborn || %{}, [:con]) || 0
     temp = Map.get(temp_applies, :con) || 0
 
-    skill_bonus = div(Map.get(stats.skills, "force", 0), 10)
+    skill_bonus = div(Map.get(stats.skills || %{}, "force", 0), 10)
 
     base + tattoo + reborn + skill_bonus + temp
   end
@@ -511,7 +610,7 @@ defmodule Kantele.Character.Stats do
     reborn = get_in(stats.reborn || %{}, [:dex]) || 0
     temp = Map.get(temp_applies, :dex) || 0
 
-    skill_bonus = div(Map.get(stats.skills, "dodge", 0), 10)
+    skill_bonus = div(Map.get(stats.skills || %{}, "dodge", 0), 10)
 
     base + tattoo + reborn + skill_bonus + temp
   end

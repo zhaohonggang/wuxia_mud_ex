@@ -175,6 +175,9 @@ alias Kantele.Character.SetupView
       |> put_character_env(:registered, true)
       |> put_character_env(:startroom, spec.startroom)
       |> put_character_env(:mud_age, 0)
+      # LPC `clone/user/user.c::setup()` 先把 last_age_set 清零再调 update_age()，
+      # 即出生即锚定时间戳；否则首次心跳会多算一拍。
+      |> put_character_env(:age_last_set, :os.system_time(:second))
       |> put_character_env(:age, 14)
       |> maybe_put_surname(spec.surname)
       |> Map.put(:room_id, spec.startroom)

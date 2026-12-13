@@ -10,6 +10,7 @@ defmodule Kantele.Character.WaidiCommand do
   use Kalevala.Character.Command
 
   alias Kantele.Character.CommandView
+  alias Kantele.Character.VoteRules
 
   def run(conn, %{"action" => action}) do
     case action do
@@ -35,9 +36,15 @@ defmodule Kantele.Character.WaidiCommand do
   end
 
   def waidi(conn, %{"text" => text}) do
-    conn
-    |> publish_message("waidi", text, [], &publish_error/2)
-    |> prompt(CommandView, "prompt", %{})
+    # LPC channeld.c:302 的 chblk_on 门覆盖所有频道动词（含 waidi）。
+    if VoteRules.channel_blocked?(conn.character) do
+      render(conn, CommandView, "text", %{text: "你的频道被关闭了！\n"})
+      |> prompt(CommandView, "prompt", %{})
+    else
+      conn
+      |> publish_message("waidi", text, [], &publish_error/2)
+      |> prompt(CommandView, "prompt", %{})
+    end
   end
 
   def waidi(conn, _params) do

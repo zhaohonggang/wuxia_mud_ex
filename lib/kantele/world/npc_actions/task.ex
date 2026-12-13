@@ -156,7 +156,7 @@ defmodule Kantele.World.NpcActions.Task do
     pot_gain = @pot_base + :rand.uniform(@pot_span) - 1                         # 25 + random(10)
 
     # LPC improve_potential：封顶发放；潜能超上限时按 LPC 语义降为 5。
-    after_pot = Stats.improve_potential(stats, pot_gain)
+    after_pot = Stats.improve_potential(stats, pot_gain, character)
     new_stats =
       if after_pot.potential == stats.potential and pot_gain > 0 do
         # 潜能已达上限，LPC 仍给最小值 5

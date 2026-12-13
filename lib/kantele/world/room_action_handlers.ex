@@ -660,6 +660,18 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "wuguan:guofu_mufang" => %{
       "do_pi" => {Kantele.World.RoomActions.Wuguan.Work, :run}
+    },
+
+    # ---- 文庙 / 武庙二楼：pray 祈福（死亡保护丹来源，T7）----
+    # LPC `d/beijing/wenmiao.c`：生日祝福（age>15 且 age_month==1）发潜能 +
+    #   `skybook/guard/death +1`；`d/city/wumiao2.c`：节假日祈福按倍率设
+    #   `skybook/guard/death`（手机/周末/公历节日/农历节日逐项加倍）。
+    # 两房 UCL 早已写 `actions = { pray = "do_pray" }`，此前无 handler 注册。
+    "beijing:wenmiao" => %{
+      "do_pray" => {Kantele.World.RoomActions.Beijing.Wenmiao.Pray, :run}
+    },
+    "city:wumiao2" => %{
+      "do_pray" => {Kantele.World.RoomActions.City.Wumiao2.Pray, :run}
     }
   }
 

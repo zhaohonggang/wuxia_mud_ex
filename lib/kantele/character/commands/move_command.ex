@@ -1,8 +1,30 @@
 defmodule Kantele.Character.MoveCommand do
   use Kalevala.Character.Command
 
+  alias Kantele.Character.CommandView
   alias Kantele.World.Room
   alias Kantele.World.RoomActionHandlers
+
+  @doc """
+  LPC `cmds/std/go.c`：`go <方向>` 直接复用现有方向动词的移动请求。
+
+  LPC 的方向字符串可以是标准方向、中文/拼音八卦阵方向或房间自定义出口名；
+  EX 的 `request_movement/2` 同样把参数原样作为 `exit_name`，因此这里不做
+  方向白名单，也不把 `go north` 重写为别的函数，以保证自定义出口不被吞掉。
+  """
+  def go(conn, %{"direction" => direction}) when is_binary(direction) and direction != "" do
+    conn
+    |> request_movement(String.trim(direction))
+    |> assign(:prompt, false)
+  end
+
+  def go(conn, _params), do: go_bare(conn, %{})
+
+  def go_bare(conn, _params) do
+    conn
+    |> render(CommandView, "text", %{text: "你要往哪个方向走？\n"})
+    |> prompt(CommandView, "prompt", %{})
+  end
 
   def north(conn, _params) do
     conn

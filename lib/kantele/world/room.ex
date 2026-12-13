@@ -1473,6 +1473,10 @@ defmodule Kantele.World.Room.Events do
       event("family/detach", :call)
     end
 
+    module(ExpellRequestEvent) do
+      event("family/expell", :call)
+    end
+
     module(QuestAskRequestEvent) do
       event("quest/ask", :call)
     end
@@ -1802,6 +1806,112 @@ defmodule Kantele.World.Room.DetachRequestEvent do
         render(context, requester.pid, CommandView, "text", %{text: "你要叛离谁？\n"})
     end
   end
+end
+
+defmodule Kantele.World.Room.ExpellRequestEvent do
+  @moduledoc """
+  逐出师门转发（LPC `cmds/skill/expell.c`）：师父（玩家）在当前房间指定弟子。
+
+  LPC 四道门依次为「目标存在 / 是生物 / 是玩家 / 是我的弟子」。房间上下文
+  只含角色（无独立物品对象）：目标不存在对应首门，NPC 对应「不是玩家」门；
+  「不是生物」在本层不可达。校验通过后广播两种文案之一（取决于弟子是否已有
+  `pending/detach`），再把惩罚事件投递到弟子自己的角色进程。
+  `tell_object(ob, ...)` 由玩家侧 `ExpellEvent` 渲染，房间层不重复投递通知。
+  """
+
+  import Kalevala.World.Room.Context
+
+  alias Kantele.Character.CommandView
+  alias Kantele.Character.Family
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.World.Room.NameMatch
+
+  def call(context, %Kalevala.Event{from_pid: from_pid, data: %{name: name}}) do
+    requester = Enum.find(context.characters, &(&1.pid == from_pid))
+
+    cond do
+      is_nil(requester) ->
+        context
+
+      not is_binary(name) or name == "" ->
+        render(context, requester.pid, CommandView, "text", %{
+          text: "你要将谁逐出师门？\n"
+        })
+
+      true ->
+        target =
+          Enum.find(context.characters, fn character ->
+            character.pid != requester.pid and NameMatch.matches?(character, name)
+          end)
+
+        resolve_target(context, requester, target)
+    end
+  end
+
+  def call(context, _event), do: context
+
+  defp resolve_target(context, requester, nil) do
+    # LPC `!arg || !ob = present(arg, environment(me))` 共用同一句 notify_fail。
+    render(context, requester.pid, CommandView, "text", %{
+      text: "你要将谁逐出师门？\n"
+    })
+  end
+
+  defp resolve_target(context, requester, target) do
+    cond do
+      not match?(%PlayerMeta{}, target.meta) ->
+        # LPC: NPC 通过 is_character 门，但过不了 userp 门。房间快照不保证带
+        # :is_npc 字段，按 PlayerMeta/NonPlayerMeta 判定才是本项目真实契约。
+        render(context, requester.pid, CommandView, "text", %{
+          text: "你只能开除玩家所扮演的人物。\n"
+        })
+
+      not Family.is_apprentice_of?(requester.meta.family, target.meta.family) ->
+        render(context, requester.pid, CommandView, "text", %{
+          text: "这个人不是你的弟子。\n"
+        })
+
+      true ->
+        master_family = Family.name(requester.meta.family)
+        student_family = Family.name(target.meta.family)
+        pending_detach? = truthy?(Map.get(target.meta.temp || %{}, "pending/detach"))
+
+        template =
+          if pending_detach? do
+            "\n$N痛心的对$n说：唉！你若能呆在我#{student_family}，何等有前途？罢了！罢了！\n"
+          else
+            "\n$N对着$n说道：从今天起，你再也不是我#{master_family}的弟子了，你走吧！\n"
+          end
+
+        context
+        |> broadcast(requester, target, template)
+        |> event(target.pid, self(), "family/expell-apply", %{
+          family_name: student_family,
+          master_name: requester.name,
+          pending_detach: pending_detach?
+        })
+    end
+  end
+
+  # message_vision 的 $N/$n 分流：行动者看「你 $n」，目标看「$N 你」，旁观者看姓名。
+  defp broadcast(context, requester, target, template) do
+    Enum.reduce(context.characters, context, fn character, acc ->
+      n = if character.pid == requester.pid, do: "你", else: requester.name
+      m = if character.pid == target.pid, do: "你", else: target.name
+
+      text =
+        template
+        |> String.replace("$N", n)
+        |> String.replace("$n", m)
+
+      render(acc, character.pid, CommandView, "text", %{text: text})
+    end)
+  end
+
+  defp truthy?(nil), do: false
+  defp truthy?(false), do: false
+  defp truthy?(0), do: false
+  defp truthy?(_), do: true
 end
 
 defmodule Kantele.World.Room.QuestAskRequestEvent do

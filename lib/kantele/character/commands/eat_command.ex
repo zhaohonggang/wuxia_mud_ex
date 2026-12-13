@@ -30,6 +30,7 @@ defmodule Kantele.Character.EatCommand do
   alias Kantele.Character.CommandView
   alias Kantele.Character.Records
   alias Kantele.Item.Effect
+  alias Kantele.Item.Effect.Naobaijin
   alias Kantele.Item.Effect.Pill
   alias Kantele.Character.Precepts
   alias Kantele.World.Items
@@ -78,6 +79,9 @@ defmodule Kantele.Character.EatCommand do
         |> render(CommandView, "text", %{text: "这块…还是生的，烤熟了再吃吧。\n"})
         |> prompt(CommandView, "prompt", %{})
 
+      naobaijin?(meta) ->
+        eat_naobaijin(conn, character, instance, item)
+
       pill?(meta) ->
         eat_pill(conn, character, instance, item, meta)
 
@@ -91,6 +95,28 @@ defmodule Kantele.Character.EatCommand do
       %{kind: "pill"} -> true
       _ -> false
     end
+  end
+
+  defp naobaijin?(meta) do
+    case Map.get(meta, :effect) do
+      %{kind: "naobaijin"} -> true
+      _ -> false
+    end
+  end
+
+  # --- 脑白金（LPC clone/fam/max/naobaijin.c::do_effect） -------------------
+
+  defp eat_naobaijin(conn, character, instance, item) do
+    {character, vision} = Naobaijin.apply(character, item)
+
+    character = %{character | inventory: drop_instance(character.inventory, instance)}
+
+    conn
+    |> put_character(character)
+    |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+    |> render_actor_vision(vision)
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
   end
 
   # --- 丹药路径（LPC do_effect） -------------------------------------------

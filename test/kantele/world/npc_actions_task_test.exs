@@ -156,9 +156,9 @@ defmodule Kantele.World.NpcActions.TaskTest do
       assert character(conn2).meta.stats.combat_exp >= 1050   # 默认 1000 + 50~69
       assert character(conn2).meta.stats.combat_exp <= 1069
 
-      # 潜能：默认 100，learned 0 → 上限 100，improve_potential 封顶不加，
-      # 按 LPC 语义额外给 5 → 105
-      assert character(conn2).meta.stats.potential == 105
+      # 潜能：LPC 上限 = learned 0 + int 0*100 + 20000 = 20000，room 19900
+      # → 正常发放 pot_gain 25~34
+      assert character(conn2).meta.stats.potential in 125..134
 
       # temp 被清理：job_name、mark/劈完了、mark/还了 都删除了
       assert Map.get(character(conn2).meta.temp, "job_name") == nil
@@ -193,12 +193,12 @@ defmodule Kantele.World.NpcActions.TaskTest do
       assert Map.get(character(conn2).meta.temp, "job_name") == nil
     end
 
-    test "潜能已达上限 → improve_potential 封顶，仍给最小值 5" do
-      # potential=200, learned=50 → 潜能上限=150，available=150，room=0，
-      # improve_potential 不加，按 LPC 语义给 5 → 205
+    test "潜能已达 LPC 上限 → improve_potential 封顶，仍给最小值 5" do
+      # potential=20050, learned=50, int=0 → 上限 20050，room=0，
+      # improve_potential 不加，按 LPC 语义给 5 → 20055
       meta = %PlayerMeta{
         temp: %{"job_name" => "浇菜地", "mark/浇完了" => 1, "mark/还了" => 1},
-        stats: %Stats{potential: 200, learned_points: 50, combat_exp: 2000}
+        stats: %Stats{potential: 20_050, learned_points: 50, combat_exp: 2000}
       }
       c = %Conn{
         character: %Kalevala.Character{name: "玩家", room_id: @room_id, meta: meta},
@@ -208,8 +208,7 @@ defmodule Kantele.World.NpcActions.TaskTest do
       }
       conn2 = Task.run(c, params())
 
-      # 潜能已达上限，不加 pot_gain，给最小值 5 → 205
-      assert character(conn2).meta.stats.potential == 205
+      assert character(conn2).meta.stats.potential == 20_055
       assert character(conn2).meta.marks["mark/guofu_job"] == 1
     end
 

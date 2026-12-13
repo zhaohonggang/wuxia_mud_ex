@@ -22,7 +22,7 @@ defmodule Kantele.World.ItemStudyTest do
       dex: 20,
       con: 20,
       int: Keyword.get(opts, :int, 20),
-      combat_exp: 500_000,
+      combat_exp: Keyword.get(opts, :combat_exp, 500_000),
       potential: 100,
       learned_points: 0,
       skills: Keyword.get(opts, :skills, %{"literate" => 50}),
@@ -44,7 +44,8 @@ defmodule Kantele.World.ItemStudyTest do
         vitals: vitals,
         stats: stats,
         combat: Keyword.get(opts, :combat, Kantele.Character.Combat.new()),
-        temp: %{}
+        temp: %{},
+        env: Keyword.get(opts, :env, %{})
       }
     }
   end
@@ -152,6 +153,83 @@ defmodule Kantele.World.ItemStudyTest do
       conn = StudyCommand.run(build_conn(p), %{"parse" => "hand"})
 
       assert Stats.skill(current(conn).meta.stats, "parry") == 150
+    end
+  end
+
+  describe "忘情天书（clone/fam/max/tianshu1.c，read 动词，T7）" do
+    defp tianshu do
+      item = %Kalevala.World.Item{
+        id: "clone_lib:tianshu1",
+        name: "「忘情天书」",
+        meta: %{
+          aliases: ["wangqing tianshu", "wangqing", "tianshu"],
+          actions: [%{verb: "read", handler: "do_read"}]
+        }
+      }
+
+      %Instance{
+        id: "inst-tianshu1",
+        item_id: "clone_lib:tianshu1",
+        created_at: DateTime.utc_now(),
+        item: item,
+        meta: %{}
+      }
+    end
+
+    defp read(conn, arg) do
+      inst = tianshu()
+      Kantele.World.ItemStudy.read(conn, inst, inst.item, arg)
+    end
+
+    test "读成功：死亡保护 +1、busy 10、书被销毁" do
+      p = player(inventory: [tianshu()])
+      assert {:done, conn} = read(build_conn(p), "tianshu")
+
+      c = current(conn)
+      assert Kantele.Character.DeathPenalty.protection_count(c) == 1
+      assert c.meta.combat.busy == 10
+      assert c.inventory == []
+      assert output_text(conn) =~ "往日的一切烦恼渐渐消逝殆尽"
+    end
+
+    test "参数不是本书 → :fallback（交回通用 read_text）" do
+      p = player(inventory: [tianshu()])
+      assert read(build_conn(p), "石头") == :fallback
+    end
+
+    test "空参数 → :fallback（LPC `arg && id(arg)` 不成立时穿底）" do
+      p = player(inventory: [tianshu()])
+      assert read(build_conn(p), "") == :fallback
+    end
+
+    test "忙碌 → 拒绝" do
+      p = player(inventory: [tianshu()], combat: Kantele.Character.Combat.start_busy(Kantele.Character.Combat.new(), 3))
+      assert {:done, conn} = read(build_conn(p), "tianshu")
+
+      assert output_text(conn) =~ "你现在正忙着呢"
+      assert Kantele.Character.DeathPenalty.protection_count(current(conn)) == 0
+      assert length(current(conn).inventory) == 1
+    end
+
+    test "已有死亡保护 → 强光刺眼，书保留" do
+      p = player(inventory: [tianshu()], env: %{"skybook/guard/death" => 1})
+      assert {:done, conn} = read(build_conn(p), "tianshu")
+
+      assert output_text(conn) =~ "一道强光射来"
+      assert Kantele.Character.DeathPenalty.protection_count(current(conn)) == 1
+      assert length(current(conn).inventory) == 1
+    end
+
+    test "实战经验超 5 千万 → 同样读不了" do
+      p =
+        player(
+          inventory: [tianshu()],
+          combat_exp: 50_000_001
+        )
+
+      assert {:done, conn} = read(build_conn(p), "tianshu")
+      assert output_text(conn) =~ "一道强光射来"
+      assert Kantele.Character.DeathPenalty.protection_count(current(conn)) == 0
     end
   end
 end

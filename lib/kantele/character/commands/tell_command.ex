@@ -104,7 +104,16 @@ defmodule Kantele.Character.TellCommand do
   end
 
   defp ban_say?(%{meta: meta}) do
-    Map.get(meta.env, "ban_say") == true
+    case Map.get(meta.env, "ban_say") do
+      true ->
+        until = Map.get(meta.env, "ban_say_until", 0)
+
+        # ban_say_until == 0 表示永久封禁（未设置过期时间）；否则按时间戳判断是否过期
+        until == 0 or until > :os.system_time(:second)
+
+      _ ->
+        false
+    end
   end
 
   defp can_tell?(sender, target) do

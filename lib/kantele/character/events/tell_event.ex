@@ -4,6 +4,7 @@ defmodule Kantele.Character.TellEvent do
   require Logger
 
   alias Kantele.Character.CommandView
+  alias Kantele.Character.Conn
   alias Kantele.Character.TellView
 
   # LPC tell.c jam_talk：单人 tell_list ≤12 条，累计 ≤32K 字节
@@ -48,6 +49,10 @@ defmodule Kantele.Character.TellEvent do
 
   def echo(conn, event) do
     character = event.data.character
+
+    # LPC tell.c notice_user：将收到的 tell 缓入接收方 temp["tell_list"]，
+    # 供 skip 命令回放（对应 LPC query_temp("tell_list")）。
+    conn = maybe_record_tell(conn, conn.character, character, event.data.text)
 
     conn
     |> maybe_put_reply_to(character)
@@ -124,6 +129,30 @@ defmodule Kantele.Character.TellEvent do
           conn
         end
     end
+  end
+
+  # ------------------------------------------------------------------
+  # tell_list 接收方缓冲（session 态，存于 receiver.meta.temp["tell_list"]）
+  # 每条 entry: %{"name" => 发话人名, "id" => 发话人 id, "text" => 讯息}
+  # 上限：单人目标 ≤12 条，对齐 LPC jam_talk/tell_list 限制。
+  # ------------------------------------------------------------------
+
+  defp maybe_record_tell(conn, receiver, sender, text) do
+    tell_list = Map.get(receiver.meta.temp, "tell_list", [])
+    entry = %{"name" => sender.name, "id" => sender.id, "text" => text}
+
+    new_list =
+      cond do
+        length(tell_list) >= 12 ->
+          tell_list
+
+        true ->
+          tell_list ++ [entry]
+      end
+
+    new_temp = Map.put(receiver.meta.temp, "tell_list", new_list)
+    new_receiver = %{receiver | meta: %{receiver.meta | temp: new_temp}}
+    put_character(conn, new_receiver)
   end
 
   def subscribe_error(conn, error) do

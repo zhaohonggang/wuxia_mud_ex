@@ -7,10 +7,12 @@ defmodule Kantele.Character.Events do
   alias Kalevala.Event.ItemPickUp
   alias Kalevala.Event.Message
   alias Kalevala.Event.Movement
+  alias Kantele.Character.AgeEvent
   alias Kantele.Character.ChannelEvent
   alias Kantele.Character.CombatEvent
   alias Kantele.Character.DetachEvent
   alias Kantele.Character.EmoteEvent
+  alias Kantele.Character.ExpellEvent
   alias Kantele.Character.SayEvent
   alias Kantele.Character.TellEvent
   alias Kantele.Character.SchemeStepEvent
@@ -26,6 +28,12 @@ defmodule Kantele.Character.Events do
 
     module(ExerciseEvent) do
       event("exercise/tick", :tick)
+    end
+
+    # LPC `clone/user/user.c::update_age()` 的 heart_beat 驱动：玩家进程自投递，
+    # 累积 mud_age/age（文庙生日祝福依赖）。NPC 进程不需要跑年龄心跳。
+    module(AgeEvent) do
+      event("character/age_tick", :tick)
     end
 
     module(ConditionEvent) do
@@ -81,6 +89,11 @@ defmodule Kantele.Character.Events do
 
     module(DetachEvent) do
       event("family/detach-result", :detach_result)
+    end
+
+    # 师父（玩家）逐出弟子：房间校验后把惩罚投递到弟子自己的角色进程
+    module(ExpellEvent) do
+      event("family/expell-apply", :expell_apply)
     end
 
     # 少林辈分晋升（#633–#635）玩家侧回执。
@@ -419,6 +432,13 @@ defmodule Kantele.Character.NonPlayerEvents do
       event("poison/apply", :apply)
       event("condition/tick", :tick)
       event("condition/apply", :apply_named)
+    end
+
+    module(VoteEvent) do
+      event("vote/block", :block)
+      event("vote/unblock", :unblock)
+      event("vote/notice", :notice)
+      event("vote/expired", :expired)
     end
 
     module(ConditionDownEvent) do

@@ -4159,7 +4159,7 @@ chats = [
     { id = clone_lib.items.diaogan.id },
     { id = clone_lib.items.yuer.id },
     { id = clone_lib.items.yanwu.id },
-    { id = clone_lib.items.shexiang.id }
+    { id = clone_lib.items.shexiang_fen.id }
   ]
 
 

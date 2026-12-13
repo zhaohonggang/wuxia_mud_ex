@@ -15,6 +15,10 @@ defmodule Kantele.Character.Commands do
     end)
   end
 
+  module(InvasionCommand) do
+    parse("invasion", :run)
+  end
+
   module(CloseCommand) do
     parse("close", :run, fn command ->
       command |> spaces() |> word(:target)
@@ -249,6 +253,13 @@ defmodule Kantele.Character.Commands do
     end)
   end
 
+  # LPC cmds/usr/findwp.c：无参列出可寻找物品，带参接整段物品 ID。
+  module(FindwpCommand) do
+    parse("findwp", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:item))
+    end)
+  end
+
   module(FollowCommand) do
     parse("follow", :run, fn command ->
       command |> spaces() |> text(:rest)
@@ -409,6 +420,23 @@ defmodule Kantele.Character.Commands do
     parse("背包", :list)
   end
 
+  module(Look2Command) do
+    # 详细查看（LPC cmds/std/look2.c）。
+    #
+    # ⚠️ 必须注册在 LookCommand **之前**：路由按注册顺序「先到先得」，而
+    # `parse("look", :run_bare)` 只匹配字面量 "look" 且**不检查词边界**，
+    # 输入 "look2" 会被它吃掉（leftover "2" 被忽略）。先把 "look2" 登记上，
+    # 裸 look2 才落到 Look2Command。
+    #
+    # 带参版用 `text(:rest)` 抓整串（要支持 "look2 剑 of me" 的 of 语法），
+    # `spaces()` 要求至少一个空格，所以裸 "look2" 落到 run_bare。
+    parse("look2", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    parse("look2", :run_bare)
+  end
+
   module(LookCommand) do
     # 带参版声明在前（先尝试），裸 look/看 才落到 run_bare
     parse("look", :run, fn command ->
@@ -565,6 +593,14 @@ defmodule Kantele.Character.Commands do
   end
 
   module(MoveCommand) do
+    # LPC cmds/std/go.c：go <任意方向名> 与直接方向动词共用同一套移动引擎。
+    # 带参版在前，裸 go 落到 :go_bare 以输出 LPC 的「你要往哪个方向走？」。
+    parse("go", :go, fn command ->
+      command |> spaces() |> word(:direction)
+    end)
+
+    parse("go", :go_bare)
+
     # 英文方向（A8/N1）：全词与单字母别名都加词边界，防止 "say"/"eat" 之类被吞成移动
     parse("north", :north, [], fn command ->
       command
@@ -1075,6 +1111,29 @@ defmodule Kantele.Character.Commands do
     end)
 
     parse("叛师", :run, fn command ->
+      command |> spaces() |> word(:name)
+    end)
+  end
+
+  module(ExpellCommand) do
+    parse("expell", :run, fn command ->
+      command |> spaces() |> word(:name)
+    end)
+
+    parse("kaichu", :run, fn command ->
+      command |> spaces() |> word(:name)
+    end)
+  end
+
+  # LPC cmds/wiz/{chblk,unchblk}.c：巫师直接封锁/开放某玩家频道（含离线）。
+  module(ChblkCommand) do
+    parse("chblk", :run, fn command ->
+      command |> spaces() |> word(:name)
+    end)
+  end
+
+  module(UnchblkCommand) do
+    parse("unchblk", :run, fn command ->
       command |> spaces() |> word(:name)
     end)
   end
@@ -1818,6 +1877,31 @@ defmodule Kantele.Character.Commands do
     end)
   end
 
+  # LPC apply.c 的 arg 是整段物品名（含空格），与 stab/touch 同形。
+  module(ApplyCommand) do
+    parse("apply", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:rest))
+    end)
+  end
+
+  # LPC skip.c：skip / skip all / . 读取接收方 temp["tell_list"] 缓冲。
+  module(SkipCommand) do
+    parse("skip", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse(".", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  # LPC cmds/usr/idle.c：发呆神功，让目标玩家无法说话一段时间。
+  module(IdleCommand) do
+    parse("idle", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
   module(LiuxiCommand) do
     parse("liuxi", :run)
     parse("柳溪", :run)
@@ -2003,6 +2087,10 @@ defmodule Kantele.Character.Commands do
 
   module(AnimaoutCommand) do
     parse("animaout", :run)
+  end
+
+  module(DeathCommand) do
+    parse("death", :run)
   end
 
   # K3 - 造物/修炼

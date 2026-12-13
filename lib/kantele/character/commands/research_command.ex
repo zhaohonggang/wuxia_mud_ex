@@ -714,8 +714,13 @@ defmodule Kantele.Character.ResearchCommand do
 
   # LPC `F_SKILL::can_improve_skill/1`（feature/skill.c:255）：
   # knowledge/technic 恒 1；martial/poison 要求 lvl^3/10 <= combat_exp。
+  @doc """
+  LPC `SKILL_D(id)->type()` 为 knowledge/technic 的技能（供逐出师门惩罚复用）。
+  """
+  def knowledge_or_technic?(skill_id), do: skill_id in @knowledge_or_technic_skills
+
   defp can_improve_skill?(stats, skill_id) do
-    if skill_id in @knowledge_or_technic_skills do
+    if knowledge_or_technic?(skill_id) do
       true
     else
       level = Stats.skill(stats, skill_id)

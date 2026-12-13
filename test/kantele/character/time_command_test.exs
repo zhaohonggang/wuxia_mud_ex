@@ -56,12 +56,34 @@ defmodule Kantele.Character.TimeCommandTest do
   end
 
   describe "time 命令" do
-    test "显示北京时间" do
-      p = player()
-      conn = TimeCommand.run(build_conn(p), %{})
+    @dragonboat_20260619 1_781_798_400
+
+    test "无参：运行时长 + 游戏/北京时间 + 农历 + 未来七天预告" do
+      conn = TimeCommand.run(build_conn(player()), %{now: @dragonboat_20260619})
       text = output_text(conn)
-      assert text =~ "现在北京时间是"
-      assert text =~ "20"
+
+      assert text =~ "已运行："
+      assert text =~ "现在 游戏 时间是："
+      assert text =~ "现在 北京 时间是："
+      assert text =~ "现在 农历 日期是：黄帝历"
+      assert text =~ "五月五日甲子 端午节"
+      assert text =~ "后天是" or text =~ "明天是"
+    end
+
+    test "带参：公历 → 黄帝历换算（LPC time 1999-12-31）" do
+      conn = TimeCommand.run(build_conn(player()), %{"arg" => "1999-12-31"})
+      text = output_text(conn)
+
+      assert text =~ "换算的日期 黄帝历"
+      assert text =~ "十一月二十四"
+    end
+
+    test "节日表与星期口径：2026-01-01 元旦" do
+      conn = TimeCommand.run(build_conn(player()), %{now: 1_767_240_000})
+      text = output_text(conn)
+
+      assert text =~ "元旦"
+      assert text =~ "星期四"
     end
 
     test "路由解析" do

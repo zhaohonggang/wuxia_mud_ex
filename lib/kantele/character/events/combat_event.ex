@@ -42,6 +42,8 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.Character.Combat.StatusTracker
   alias Kantele.Character.CombatChat
   alias Kantele.Character.CharacterView
+  alias Kantele.Character.DeathPenalty
+  alias Kantele.Character.DieGuard
   alias Kantele.Character.Precepts
   alias Kantele.Character.CommandView
   alias Kantele.Character.ConditionEvent
@@ -1588,6 +1590,20 @@ defmodule Kantele.Character.CombatEvent do
       # `get <物品> from <尸体>` 取回），然后灵魂才进地府。
       Kantele.World.Corpse.spawn(character, killer)
 
+      # LPC combatd.c:1929-1935 的严格顺序：先 `victim->clear_condition()`，
+      # 再 `apply_condition("die_guard", 6000)`，然后才做惩罚结算（1937-2010）。
+      # 顺序不可颠倒：先清后加，die_guard 才不会被自己清掉；惩罚不读 condition，
+      # 故放在其后与 LPC 等价。
+      conn =
+        conn
+        |> ConditionEvent.clear_all()
+        |> ConditionEvent.grant("die_guard", DieGuard.info(6000))
+
+      # 死亡惩罚结算（LPC combatd.c:1937-2010）：扣 shen/weiwang/combat_exp/score/
+      # potential、内力上限 -20，并按生死玄关决定是否掉技能；有死亡保护则跳过。
+      # 必须在 set_ghost / 落盘之前，让扣减随角色一起保存。
+      {character, _outcome} = DeathPenalty.penalize(character)
+
       # 玩家死亡：进入幽灵态、坠入地府鬼门关，启动白无常 death_stage
       # （对应 LPC bai.c init() → call_out death_stage/2，每 5s 一段台词，共 6 段）。
       # 不再「满血传回出生点」——那是 P0 移植期的死亡简化，
@@ -1603,6 +1619,7 @@ defmodule Kantele.Character.CombatEvent do
         |> Map.put(:inventory, [])
 
       conn = put_character(conn, character)
+
       conn = render(conn, CommandView, "text", %{text: "你眼前一黑，魂魄已离体，被带入幽冥地府……\n"})
       conn = Teleport.teleport(conn, Kantele.World.death_room_id())
 

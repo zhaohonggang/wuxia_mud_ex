@@ -95,6 +95,7 @@ defmodule Kantele.World.RoomActionHandlersTest do
                [
                  "baituo:neishi",
                  "beijing:aofu_shufang",
+                 "beijing:wenmiao",
                  "beijing:zhuang3",
                  "changan:duchang",
                  "changan:kzsleep",
@@ -116,6 +117,7 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "city:qiyuan4",
                  "city:sproom",
                  "city:wproom",
+                 "city:wumiao2",
                  "death:wujiandao",
                  "emei:hcadadian",
                  "emei:hcawest",

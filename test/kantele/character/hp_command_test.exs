@@ -56,5 +56,28 @@ defmodule Kantele.Character.HpCommandTest do
       assert text =~ "内力"
       assert text =~ "150/150"
     end
+
+    test "无死亡/杀戮保护 → 两行均「無保護」" do
+      text = output_text(HpCommand.run(build_conn(player()), %{}))
+
+      assert text =~ "【死亡保护】 無保護"
+      assert text =~ "【杀戮保护】 無保護"
+    end
+
+    test "有死亡保护丹（skybook/guard/death >= 1）→ 死亡保护「保護中」" do
+      p = put_in(player().meta.env, %{"skybook/guard/death" => 2})
+      text = output_text(HpCommand.run(build_conn(p), %{}))
+
+      assert text =~ "【死亡保护】 保護中"
+      assert text =~ "【杀戮保护】 無保護"
+    end
+
+    test "有 die_guard 条件 → 杀戮保护「保護中」" do
+      session = %{"conditions" => %{"die_guard" => %{"duration" => 6000}}}
+      text = output_text(HpCommand.run(build_conn(player(), session), %{}))
+
+      assert text =~ "【死亡保护】 無保護"
+      assert text =~ "【杀戮保护】 保護中"
+    end
   end
 end

@@ -9,7 +9,23 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `c72a4a51`（feat(tell/whisper/invasion)：完成私聊机制移植与入侵守护进程崩溃修复）已推 origin/kalevala；工作区干净。全库待办清零（1610/1610 completed，0 pending / 0 in_progress）；唯一「确认不做」= `build`（`WizArch.not_modeled` 占位）。area Task #1805 已关；显示层 Task #1806/1807 已关。
+HEAD `c72a4a51`（feat(tell/whisper/invasion)）已推 origin/kalevala。**工作区有未提交改动**：死亡惩罚 / 生死玄关 T1–T7 全部落地（2026-12-13 晚，待授权提交）。
+
+任务队列：1652 completed / 0 in_progress / 2 pending。剩余为 P2/P3 命令：
+- #1844 P3 小命令 —— **已全部落地**：`go`(#1849) / `apply`(#1850) / `findwp`(#1851) / `skip`(#1852) / `idle`(#1853) / `look2`(#1854) / `chblk`+`unchblk`(#1865) ✅。
+  **审计纠错**：原判 `chblk`/`unchblk`「非缺口」是错的（EX 旧 `VoteCommand` 只是 EX 自创列表，`Vote.tally` 不落地效果，`chblk_on` 未建模，巫师直令缺失）。#1865 已按 LPC 全量补齐，详见 `docs/LPC-EX-缺口审计-2026-12-13.zh-CN.md` §9.8 与 `docs/chblk-unchblk-投票封锁频道移植计划.zh-CN.md`。
+- ✅ #1842 P2 `expell`、✅ #1843 P2 `invasion`、✅ #1846 potential_limit、✅ #1845 年龄心跳、✅ #1847 农历历法、✅ #1848 脑白金；详见 `docs/死亡惩罚与生死玄关移植计划.zh-CN.md` §七/§八、`docs/农历历法与脑白金移植计划.zh-CN.md`、`docs/LPC-EX-缺口审计-2026-12-13.zh-CN.md` §9。
+
+**T1–T7 已落地**（详见 `docs/死亡惩罚与生死玄关移植计划.zh-CN.md` §五）：
+`DeathPenalty`（保护状态 + `penalize/2`）、`DieGuard` condition、`combat_event.ex` `die/3` 接线（`clear_all` → `grant("die_guard",6000)`）、`DeathCommand`（十门槛）、hp 两行显示、`Age`、`ChineseNumber`、`Calendar.real_localtime/1`、文庙/武庙 `pray` handler、忘情天书 `read`。定向 112 tests / 0 failures。
+
+**P3 小命令批次已落地**（2026-12-13 深夜，#1844）：`go` / `apply` / `findwp` / `skip` / `idle` / `look2` 全部完成；
+`look2` 详细查看 = 纯函数层 `Kantele.Character.Look2`（tough/heavy/description）+ 命令层
+`Kantele.Character.Look2Command`（look_room/look_item/look_living/look_equiped/look_room_item
++ `of here|me|<人物>` 语法）+ `Kantele.Item.SpecialDesc`（ENCHASE_D 标签表 16 项）。
+配套：`PlayerMeta.trim` +`:spouse/:brothers/:league`；`Records` family 序列化 +`generation`/`enter_time`。
+`look2` **不是** `look` 的更详细版：`look.c` 40 档带色码、`look2.c` 6/8 档无色码（勿「修正」）。
+47 tests / 0 failures；详见 `docs/LPC-EX-缺口审计-2026-12-13.zh-CN.md` §9。
 
 本批新增落地（2026-12-12，commit c72a4a51）：
 - tell/whisper 私聊机制移植计划 `docs/tell-whisper-私聊机制移植计划.zh-CN.md` 全部落地：#1-#11 ✅、#14-#16 ✅；#12（离线回落）、#13（whisper scheme 扣精）、#17（跨 MUD tell）已列入 `docs/lpc-ex-已决定差异-永久不做清单.zh-CN.md`，标记 ❌ 永不做，不再作为待办。
@@ -32,6 +48,38 @@ equipment 6 / carry_character 5 / inquiry_sect_masters 15–19 / honghua OOM / s
 ## 2026-12-13 决策记录（本轮会话）
 - minimal_world 区（含 NPC 张铁生等商品）已列入 `docs/lpc-ex-已决定差异-永久不做清单.zh-CN.md` 第 5 项，❌ 永不做，不再作为待办。
 - NPC 商品迁移（vendor_goods → goods）：10 个 UCL 区已迁移，添加 20 条跨区商品引用，0 个跨区悬空；2 个 NPC（戚长发/花农）LPC 与 EX 皆为空 goods，一致，无需操作；李白/游方道人均已在 EX 中完整迁移，无缺口。
+
+## 2026-12-13 新一轮缺口审计（命令层 + 死亡结算）
+换维度审计（历史审计聚焦 UCL/F4，未覆盖命令层与死亡结算）：
+- **P0 真缺口：死亡惩罚 + 生死玄关子系统完整缺失**。`combatd.c:1937-2010` 的死亡惩罚（shen/weiwang/combat_exp/score/potential/experience 扣减 + 掉技能）在 EX 玩家死亡流程中完全未实现；`skill_death_penalty`（`combat/skills.ex:840`）是零调用死代码；`death` 命令缺失；`die_guard` 条件只检查不施加；`skybook/guard/death` 死亡保护丹未建模；`hp` 未显示保护状态。
+- P2：`expell`（师父逐出徒弟）缺失（EX 只有 detach 叛师）；`invasion` 查询命令缺失（数据在）。
+- P3 小命令：apply/look2/findwp/idle/skip/go/chblk/unchblk。
+- 非缺口：attack（LPC 自禁）、cmds/chat/*（协议）、team dismiss/form/kick/with（team 子命令覆盖）、makelove（内容政策）、mobile/qrcode/mudlist（架构/永久不做）。
+- 区覆盖完整：73 LPC = 71 EX 对应 + 2 minimal_world（永久不做）。
+- 产出：`docs/LPC-EX-缺口审计-2026-12-13.zh-CN.md`、`docs/死亡惩罚与生死玄关移植计划.zh-CN.md`；Task #1835-#1844（T1-T7 + expell + invasion + 小命令）。
+
+## 2026-12-13 晚 T7 暴露的 4 个底层缺口（审计 §六）
+1. **P1 年龄成长**：`mud_age`/`age` 只在 setup/reborn 写死 0/14，从不累积 → 文庙生日分支不可达。`Kantele.Character.Age` 纯换算已备好。
+2. **P1 `potential_limit`**：EX `learned_points+100`，LPC `learned_points+int*100+20000(+丹药)` → `improve_potential` 单次最多发 100 点。
+3. **P2 农历历法**：`to_lunar`/`CalConv` 未建模；武庙九条农历节日表已原样保留在 `Wumiao2.Pray.@lunar_day`。
+4. **P3 `naobaijin`**：UCL 无定义。
+
+**易错项（本批新增，勿再踩）**：
+- `put_character/2` 只写 `private.update_character`，**不改 `conn.character`**；先 put 再读 `conn.character` 会拿到旧角色。
+- `1 + :rand.uniform(5)` = 2..6（LPC `1+random(5)` = 1..5）；要 1..5 直接 `:rand.uniform(5)`。
+- Elixir map 里 `%{atom: v, "str" => v}` 语法错；关键字形式必须最后。
+- `chinese_number` 的 `c_num` 须含 11 项（index 10 = 十）。
+- LPC `age_month()`：`mud_age` 超 12 月后恒返回 1（原样保留，勿「修正」）。
+- 玩家自投递 tick 必须注册在 `Kantele.Character.Events`（`CommandController.event/2`），注册到 `NonPlayerEvents` 永远不触发；加路由级断言测试。
+- LPC `GetLeap()` 返回 1/0 作数组下标，不能用布尔代替；`LunarCalendar.leap_index/1` 才是原式。
+- LPC `lunar()` 的 Gan/Zhi 是**日干支**（2024-02-10 甲辰日），不是年干支，勿「修正」。
+- `Helpers.render_to_player/2` 返回新 conn；倍率叠加中忘记接住会丢提示（武庙农历分支已踩）。
+- `render(CommandView,"text",…)` / `text/2` 返回**新 conn**（输出写进 `conn.output`）；忘记 `conn = text(conn, str)` 会整段丢输出（`look2` 的 `look_living_body` 已踩）。
+- 命令路由**按注册顺序先到先得**，且 `parse("look", :run_bare)` 只匹配字面量「look」**不查词边界** → 新增同前缀命令（如 `look2`）必须注册在**前面**，否则被吃掉。
+- `Attributes.per/2` 的 opts 形状是**刻意**的：`{:tattoo, "per"}` / `{:reborn, "per"}` **元组键** + `:apply` 下**字符串**键；照抄 `who3` 的 opts 会让纹身/临时加成静默失效。
+- `Age.int_env` / `PlayerMeta.env` 只认 **atom 键**（`:mud_age` / `:born`），不是字符串键。
+- Elixir map 字面量里 keyword 项必须排在 tuple 键项**之前**（`%{a: 1, {:b,2} => 3}` 语法错）→ 用 `Map.put/3` 链。
+- 同一函数内 `if` 里 `str = pro <> … <> str` 会 **shadow** 外层 str → 前缀丢失；写成 `str = if … do … else str end`。
 
 ## 详细笔记索引
 - `traps.md`：易错项（勿「修正」）—— hit_ob / skill_improved / 多段 do_attack / RNG / loader gate / 存档 / craze 等硬约束与提交哈希。

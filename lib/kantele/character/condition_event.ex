@@ -103,6 +103,18 @@ defmodule Kantele.Character.ConditionEvent do
     |> schedule_next()
   end
 
+  @doc """
+  清除宿主全部条件（对应 LPC `victim->clear_condition()`，死亡结算用）。
+
+  仅清 `conditions` / `cond_applyer` 两键；不动其它 session 数据。清空后不主动
+  续投心跳（无条件可跑），由后续 `grant/3` 重新开动。
+  """
+  def clear_all(conn) do
+    conn
+    |> put_session_cond("conditions", nil)
+    |> put_session_cond("cond_applyer", nil)
+  end
+
   # ---- 主循环心跳 ----
 
   def tick(conn, _event) do

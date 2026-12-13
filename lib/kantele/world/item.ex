@@ -408,6 +408,14 @@ defmodule Kantele.World.Item.Meta do
     # 书册 `do_read` 的长文案（`read` 动词的直接输出；nil = 非可读书册）。
     {:read_text, nil},
 
+    # LPC `cmds/std/apply.c` 的全局 apply 通道：`query("can_be_applied")`
+    # 决定是否允许 `ob->do_apply(me)`；`apply_text` 是 do_apply 的 write 文案。
+    # 另一路 `add_action("do_apply","apply")`（烟雾弹/麝香粉）走 actions 表，
+    # 不依赖这两个字段。
+    {:can_be_applied, false},
+    {:apply_text, nil},
+    {:can_apply_for_wimpy, false},
+
     # ---- 尸体 / 篝火 / 生肉闭环（严格对齐 LPC clone/misc/corpse.c、
     # clone/misc/needfire.c、clone/quarry/item/meat.h、d/xiyu/obj/fire.c） ----
     #

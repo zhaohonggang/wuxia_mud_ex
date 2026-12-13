@@ -59,6 +59,9 @@ defmodule Kantele.World.ItemStudy do
   defp read_handler("clone_lib:liumai_shenjian"),
     do: &__MODULE__.LiumaiJianpu.read/4
 
+  defp read_handler("clone_lib:tianshu1"),
+    do: &__MODULE__.WangqingTianshu.read/4
+
   defp read_handler(_), do: nil
 
   # 当前生效的 character（与其它 handler 一致：优先读 private.update_character）
@@ -442,6 +445,97 @@ defmodule Kantele.World.ItemStudy do
 
     defp fighting?(character) do
       Kantele.Character.Combat.fighting?(character.meta.combat)
+    end
+
+    defp fail(conn, text) do
+      {:done,
+       conn
+       |> render(CommandView, "text", %{text: text})
+       |> prompt(CommandView, "prompt", %{})}
+    end
+  end
+
+  defmodule WangqingTianshu do
+    @moduledoc """
+    `clone/fam/max/tianshu1.c` 的 `do_read`（read）：忘情天书。
+
+    读书获得一次死亡保护（`skybook/guard/death +1`）。前置：
+    - 非忙、非战斗；
+    - `skybook/guard/death < 1` 且 `combat_exp <= 50000000`（否则强光刺眼读不了）。
+
+    读后 `start_busy(10)` 并销毁该书（单件）。
+
+    对应 LPC：
+
+        void init() { add_action("do_read", "read"); }
+        int do_read(string arg) { ... me->add("skybook/guard/death", 1);
+                                  me->start_busy(10); destruct(this_object()); }
+    """
+
+    alias Kantele.Character.Combat
+    alias Kantele.Character.CommandView
+    alias Kantele.Character.DeathPenalty
+    alias Kantele.Character.Records
+    alias Kantele.World.Item
+    alias Kantele.World.RoomActions.Helpers
+
+    import Kalevala.Character.Conn
+
+    def read(conn, instance, arg, character) do
+      item = Item.instance_item(instance)
+
+      cond do
+        # LPC 顺序：先忙/战斗，再判 arg 是否指本书（`arg && id(arg)`）
+        Combat.busy?(character.meta.combat) ->
+          fail(conn, "你现在正忙着呢。\n")
+
+        Combat.fighting?(character.meta.combat) ->
+          fail(conn, "战斗中无法研读。\n")
+
+        arg == "" or not Item.matches?(item, arg) ->
+          :fallback
+
+        DeathPenalty.protection_count(character) >= 1 or
+            (character.meta.stats.combat_exp || 0) > 50_000_000 ->
+          fail(conn, "\n你轻轻翻开书页，突然间一道强光射来，什么都看不清楚。\n")
+
+        true ->
+          do_read(conn, instance, item, character)
+      end
+    end
+
+    defp do_read(conn, instance, item, character) do
+      character =
+        character
+        |> grant_protection()
+        |> put_combat(Combat.start_busy(character.meta.combat, 10))
+        |> remove_book(instance)
+
+      Records.save(character)
+
+      conn
+      |> put_character(character)
+      |> Helpers.broadcast_vision(
+        character.room_id,
+        "$N轻轻翻开#{item.name}书页，霎时间一道光华闪过$P的面庞。"
+      )
+      |> render(CommandView, "text", %{text: "冥冥中你似乎受到了某种的启迪，往日的一切烦恼渐渐消逝殆尽。\n"})
+      |> prompt(CommandView, "prompt", %{})
+      |> then(&{:done, &1})
+    end
+
+    defp grant_protection(character) do
+      DeathPenalty.put_protection(character, DeathPenalty.protection_count(character) + 1)
+    end
+
+    defp put_combat(character, combat),
+      do: %{character | meta: %{character.meta | combat: combat}}
+
+    defp remove_book(character, instance) do
+      inventory =
+        Enum.reject(character.inventory || [], fn inst -> inst.id == instance.id end)
+
+      %{character | inventory: inventory}
     end
 
     defp fail(conn, text) do

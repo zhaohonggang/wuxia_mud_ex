@@ -1875,6 +1875,33 @@ zones "clone_lib" {
       }
     }
 
+# Source: C:/files/git/mud/clone/misc/shexiang.c
+# Zone: clone_lib
+# 与上面的 clone/herb/shexiang.c（药材「麝香」）是两个不同对象。
+# 本块是刘老实杂货铺出售的「麝香粉」，LPC `add_action("do_apply","apply")`。
+
+    items "shexiang_fen" {
+      name = "麝香粉"
+      aliases = ["shexiang fen"]
+      description = "一包散发出异香的药粉。它可以用(apply)来散发香味，借机逃走。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+      can_apply_for_wimpy = true
+      actions = [
+        { verb = "apply" handler = "do_apply_shexiang" }
+      ]
+
+      meta = {
+        value = 100000
+        weight = 80
+        unit = "包"
+        no_sell = true
+        can_apply_for_wimpy = true
+      }
+    }
+
 # Source: C:/files/git/mud/clone/misc/shier.c
 # Zone: clone_lib
 
@@ -2242,16 +2269,23 @@ zones "clone_lib" {
 
     items "yanwu" {
       name = "烟雾弹"
+      aliases = ["yanwu dan", "yanwu", "dan"]
       description = "一颗特制的烟雾弹。它可以用(apply)来制造混乱，趁机逃走。"
   verbs = [
     "get",
     "drop"
   ]
+      can_apply_for_wimpy = true
+      actions = [
+        { verb = "apply" handler = "do_apply_yanwu" }
+      ]
 
       meta = {
         value = 10000
         weight = 100
         unit = "个"
+        no_sell = true
+        can_apply_for_wimpy = true
       }
     }
 
@@ -63782,6 +63816,7 @@ chats = [
     "get",
     "drop"
   ]
+  actions = [{ verb = "read" handler = "do_read" }]
       meta = {
         value = 500000
         weight = 3000
@@ -64715,6 +64750,27 @@ chats = [
         unit = "块"
       }
       # LPC source: /clone/fam/etc/lv7d
+    }
+
+# LPC clone/fam/max/naobaijin.c — 武庙农历节日礼物（do_pray 节日分支 new(GIFT)）
+    items "naobaijin" {
+      name = "脑白金"
+      aliases = ["nao baijin", "nao", "baijin"]
+      description = "上面写着「今年我家不收礼，收礼只收脑白金」看样子是高级货。"
+      verbs = [
+        "get",
+        "drop",
+        "eat"
+      ]
+      meta = {
+        value = 500000
+        weight = 300
+        unit = "盒"
+        # LPC only_do_effect = 1 → effect.kind = "naobaijin" 专用消费端
+        effect = {
+          kind = "naobaijin"
+        }
+      }
     }
 
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/con1

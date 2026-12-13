@@ -1,41 +1,38 @@
 defmodule Kantele.Character.Vote do
   @moduledoc """
-  投票 daemon（Vote_D）。
+  投票 daemon（Vote_D 的 EX 落点）。
 
-  对应 LPC `cmds/std/vote.c` 与 `/cmds/std/vote/{chblk,unchblk}.c`：
-  投票动议创建 + 附议/计票 + 超时自动取消。
+  对应 LPC `cmds/std/vote.c` 与 `cmds/std/vote/{chblk,unchblk}.c`：LPC 把
+  `vote/count`、`vote/reason`、`vote/juror/user|ip` 挂在**被投票者**身上；EX 用
+  被投票者名字作键，把同一组状态放进本 daemon 的 ETS 表。写入经 GenServer
+  串行化，读取直接查 ETS（与旧实现一致，进程内有效、不落盘）。
 
-  ## 动议类型
+  ## 动议状态
 
-  - `chblk`：关闭某人频道（需 3 票以上通过）
-  - `unchblk`：打开某人频道（需 3 票以上通过）
+      %{reason: "chblk" | "unchblk", count: integer, jurors: [name],
+        threshold: integer, initiator: name, created_at: integer}
 
-  运行态用受监督 GenServer 持有的 public ETS 表，语义与 LPC daemon 一致：
-  进程内有效，不落盘，重启/重载世界后清空。
+  门槛由 `Kantele.Character.VoteRules.threshold/3` 在**每一票**时重算并传入，
+  对应 LPC 每次投票都重新调用 `valid_voters(me)`。
+
+  ## 到期
+
+  LPC `vote_clear` 条件到期时删掉 `vote/reason`、`vote/juror`、`vote/count`；
+  EX 由 `Kantele.Character.VoteClear.update_condition/1` 调 `tick/3` 完成同一件事。
 
   ## 公共 API
 
-  - `is_voting?/0`：是否有进行中的动议
-  - `query_all_votes/0`：全部进行中的动议列表
-  - `create_vote/3`：发起投票动议（initiator, act, victim_name）
-  - `cast_vote/2`：对进行中动议附议（voter, vote_id）
-  - `tally/1`：计票，判定通过/失败（vote_id）
-  - `cancel_vote/1`：取消动议（vote_id）
-
-  测试可用 `ensure!/0` 起一个链接到当前进程的临时实例。
+  - `is_voting?/0` / `query_all_votes/0`：动议列表（bare `vote` 的 EX 扩展展示）
+  - `pending/1`：查某被投票者身上的进行中动议
+  - `cast/4`：投一票（voter, act, victim, threshold）
+  - `tick/3`：条件心跳；`cancel/1`：撤销
+  - `reset!/0`：测试用清表
   """
 
   use GenServer
 
   @table :kantele_vote
-
-  @default %{
-    votes: %{}
-  }
-
-  @acts ~w[chblk unchblk]
-
-  @pass_threshold 3
+  @default %{motions: %{}}
 
   # ---- 进程 ----
 
@@ -44,165 +41,187 @@ defmodule Kantele.Character.Vote do
   end
 
   def ensure!() do
-    case Process.whereis(__MODULE__) do
-      nil -> start_link()
-      _ -> :ok
+    # 不用 whereis + call 的两步式：测试进程结束时链接的 daemon 会随之退出，
+    # 两步之间可能出现「查到旧 pid、call 时已死」的竞态。
+    case start_link() do
+      {:ok, _pid} -> :ok
+      {:error, {:already_started, _pid}} -> :ok
     end
   end
 
   @impl true
   def init(_opts) do
-    if :ets.whereis(@table) == :undefined do
-      :ets.new(@table, [:public, :named_table, read_concurrency: true])
+    fresh? = :ets.whereis(@table) == :undefined
+
+    if fresh? do
+      :ets.new(@table, [:named_table, :public, :set, read_concurrency: true])
     end
 
-    :ets.insert(@table, {@table, @default})
-
-    {:ok, nil}
+    # 重启时保留 ETS 里的进行中动议（LPC daemon 重载才清空）。
+    state = if fresh?, do: @default, else: read_state_no_ensure()
+    write_state(state)
+    {:ok, state}
   end
 
-  # ---- 查询 ----
+  # ---- 读取 ----
 
-  @doc "是否有进行中的投票动议。"
-  def is_voting?() do
-    read_state()
-    |> Map.get(:votes)
-    |> Map.values()
-    |> Enum.any?(&(&1.status == :active))
+  def read_state do
+    ensure!()
+
+    read_state_no_ensure()
   end
 
-  @doc "返回全部进行中的投票动议，每条 %{id, act, victim, initiator, initiator_name, voters, created_at, status}。"
-  def query_all_votes() do
-    read_state()
-    |> Map.get(:votes)
-    |> Map.values()
-    |> Enum.filter(&(&1.status == :active))
-  end
-
-  @doc "读取当前 daemon 状态（服务未启动时返回缺省）。"
-  def read_state() do
+  defp read_state_no_ensure do
     case :ets.lookup(@table, @table) do
-      [{table_key, state}] when table_key == @table -> state
-      [] -> @default
+      [{@table, state}] -> state
+      _ -> @default
     end
   end
 
-  # ---- 发起动议 ----
+  def is_voting? do
+    map_size(read_state().motions) > 0
+  end
+
+  def query_all_votes do
+    read_state().motions
+    |> Map.values()
+    |> Enum.sort_by(& &1.created_at)
+  end
+
+  @doc "查某被投票者身上的动议（对应 LPC `victim->query_condition(\"vote_clear\")` + reason）。"
+  def pending(victim) when is_binary(victim) do
+    Map.get(read_state().motions, victim)
+  end
+
+  def pending(_), do: nil
+
+  # ---- 写入（经 GenServer 串行化） ----
 
   @doc """
-  发起投票动议（对应 LPC `vote <act> <victim>`）。
+  投一票。返回：
 
-  返回 `{:ok, vote_id}`；若同一动议已在进行中，返回 `{:error, :already_active, vote_id}`，
-  供调用方转而 `cast_vote/2` 附议。
+  - `{:ok, %{motion: ..., remaining: integer, passed: boolean}}`
+  - `{:error, :another_motion}` — 同一被投票者身上已有别的动议
+  - `{:error, :already_voted}` — 同一 id 重复投（调用方负责 abuse +1）
+
+  LPC 的 IP 维度去重不可移植（EX 无 IP 访问器）。
   """
-  def create_vote(initiator, act, victim_name) when is_binary(act) and is_binary(victim_name) do
-    state = read_state()
-
-    cond do
-      act not in @acts ->
-        {:error, :invalid_act}
-
-      Enum.any?(state.votes, fn {_, v} ->
-        v.act == act and v.victim == victim_name and v.status == :active
-      end) ->
-        {vote_id, _} =
-          state.votes
-          |> Enum.find(fn {_, v} -> v.act == act and v.victim == victim_name and v.status == :active end)
-
-        {:error, :already_active, vote_id}
-
-      true ->
-        vote_id = "#{act}:#{victim_name}:#{:erlang.unique_integer([:positive])}"
-
-        vote = %{
-          id: vote_id,
-          act: act,
-          victim: victim_name,
-          initiator: initiator.id,
-          initiator_name: initiator.name,
-          voters: %{initiator.id => initiator.name},
-          created_at: System.system_time(:second),
-          tally: 0,
-          tallied_at: nil,
-          status: :active
-        }
-
-        write_state(%{state | votes: Map.put(state.votes, vote_id, vote)})
-        {:ok, vote_id}
-    end
+  def cast(voter, act, victim, threshold)
+      when is_binary(voter) and is_binary(act) and is_binary(victim) and is_integer(threshold) do
+    ensure!()
+    GenServer.call(__MODULE__, {:cast, voter, act, victim, threshold})
   end
 
-  # ---- 附议 ----
+  @doc """
+  `vote_clear` 到期/提前结束时清动议。返回 `{:expire, :cancelled}` 或
+  `{:expire, :stale}`（动议已不存在，比如已通过，此时不应再发取消提示）。
+  """
+  def tick(victim, reason, duration) do
+    ensure!()
+    GenServer.call(__MODULE__, {:tick, victim, reason, duration})
+  end
 
-  @doc "对进行中的动议附议（voter 为角色结构体）。"
-  def cast_vote(voter, vote_id) do
+  @doc "撤销某被投票者身上的动议。"
+  def cancel(victim) do
+    ensure!()
+    GenServer.call(__MODULE__, {:cancel, victim})
+  end
+
+  @doc "测试用：清空全部动议。"
+  def reset! do
+    ensure!()
+    GenServer.call(__MODULE__, :reset)
+  end
+
+  @impl true
+  def handle_call(:reset, _from, _state) do
+    write_state(@default)
+    {:reply, :ok, @default}
+  end
+
+  def handle_call({:cast, voter, act, victim, threshold}, _from, _state) do
     state = read_state()
 
-    case Map.get(state.votes, vote_id) do
-      nil ->
-        {:error, :not_found}
+    result =
+      case Map.get(state.motions, victim) do
+        %{reason: other} when other != act ->
+          {:error, :another_motion}
 
-      %{status: :active, voters: voters, initiator: initiator} = vote ->
-        cond do
-          voter.id == initiator ->
-            {:error, :initiator_vote}
-
-          Map.has_key?(voters, voter.id) ->
+        %{jurors: jurors} = motion ->
+          if voter in jurors do
             {:error, :already_voted}
+          else
+            commit_vote(state, victim, %{
+              motion
+              | count: motion.count + 1,
+                jurors: [voter | jurors]
+            })
+          end
 
-          true ->
-            new_voters = Map.put(voters, voter.id, voter.name)
-            new_vote = %{vote | voters: new_voters}
+        nil ->
+          motion = %{
+            reason: act,
+            count: 1,
+            jurors: [voter],
+            threshold: threshold,
+            initiator: voter,
+            created_at: System.system_time(:second)
+          }
 
-            write_state(%{state | votes: Map.put(state.votes, vote_id, new_vote)})
-            {:ok, :voted}
-        end
+          commit_vote(state, victim, motion)
+      end
 
-      _vote ->
-        {:error, :finished}
-    end
+    {:reply, result, state}
   end
 
-  # ---- 计票 ----
-
-  @doc "计票：判定动议通过或失败，返回 `{:ok, :passed, yes_count}` 或 `{:ok, :failed, yes_count}`。"
-  def tally(vote_id) do
+  def handle_call({:tick, victim, reason, duration}, _from, _state) do
     state = read_state()
 
-    case Map.get(state.votes, vote_id) do
-      nil ->
-        {:error, :not_found}
+    result =
+      case Map.get(state.motions, victim) do
+        %{reason: ^reason} when duration <= 1 ->
+          write_state(%{state | motions: Map.delete(state.motions, victim)})
+          {:expire, :cancelled}
 
-      %{status: :active, voters: voters, act: _act} = vote ->
-        yes_count = map_size(voters)
-        result = if yes_count >= @pass_threshold, do: :passed, else: :failed
+        %{reason: ^reason} ->
+          {:continue, duration - 1}
 
-        new_vote = %{vote | status: result, tally: yes_count, tallied_at: System.system_time(:second)}
+        _ ->
+          {:expire, :stale}
+      end
 
-        write_state(%{state | votes: Map.put(state.votes, vote_id, new_vote)})
-
-        {:ok, result, yes_count}
-
-      _vote ->
-        {:error, :finished}
-    end
+    {:reply, result, state}
   end
 
-  # ---- 取消 ----
-
-  @doc "取消动议。"
-  def cancel_vote(vote_id) do
+  def handle_call({:cancel, victim}, _from, _state) do
     state = read_state()
-
-    case Map.get(state.votes, vote_id) do
-      nil -> :ok
-      %{} ->
-        write_state(%{state | votes: Map.delete(state.votes, vote_id)})
-        :ok
-    end
+    write_state(%{state | motions: Map.delete(state.motions, victim)})
+    {:reply, :ok, state}
   end
 
-  # ---- ETS 内部 ----
+  # ---- 内部 ----
+
+  defp commit_vote(state, victim, motion) do
+    if motion.count >= motion.threshold do
+      write_state(%{state | motions: Map.delete(state.motions, victim)})
+
+      {:ok,
+       %{
+         motion: motion,
+         remaining: 0,
+         passed: true
+       }}
+    else
+      write_state(%{state | motions: Map.put(state.motions, victim, motion)})
+
+      {:ok,
+       %{
+         motion: motion,
+         remaining: motion.threshold - motion.count,
+         passed: false
+       }}
+    end
+  end
 
   defp write_state(state) do
     :ets.insert(@table, {@table, state})

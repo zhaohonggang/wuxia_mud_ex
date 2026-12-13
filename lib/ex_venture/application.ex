@@ -87,6 +87,7 @@ defmodule ExVenture.Application.KalevalaSupervisor do
       {Kantele.FamilyFame, []},
       {Kantele.Character.BeastState, []},
       {Kantele.Character.Presence, []},
+      {Kantele.Character.Vote, []},
       {Kantele.Character.Emotes, [name: Kantele.Character.Emotes]},
       {Kantele.Character.Combat.StatusTracker, []},
       {Kantele.Economy.Auction, []},

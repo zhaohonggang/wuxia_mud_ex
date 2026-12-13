@@ -28,8 +28,18 @@ defmodule Kantele.Character.HpView do
     ║ 食物：#{food}　潜能：#{max(potential - learned_points, 0)}
     ║ 实战经验 #{assigns.combat_exp}
     ║ #{craze_line(assigns)}
+    ║ #{protection_line(assigns)}
     ╚════════════════════════════════════════════
     """
+  end
+
+  # LPC hp.c:82-88：
+  #   【死亡保护】 = skybook/guard/death >= 1 ? 保護中 : 無保護
+  #   【杀戮保护】 = die_guard 条件 ? 保護中 : 無保護
+  defp protection_line(assigns) do
+    death = if Map.get(assigns, :death_protected), do: "保護中", else: "無保護"
+    kill = if Map.get(assigns, :kill_protected), do: "保護中", else: "無保護"
+    "【死亡保护】 #{death}　【杀戮保护】 #{kill}"
   end
 
   # LPC hp.c:220-234 的愤怒行：

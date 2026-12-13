@@ -15,6 +15,10 @@ defmodule Kantele.Character.CommandController do
 
   @impl true
   def init(conn) do
+    # LPC `clone/user/user.c` 的 heart_beat → update_age()：玩家上线后开始
+    # 累积 mud_age/age（文庙生日祝福等玩法依赖）
+    conn = Kantele.Character.AgeEvent.schedule(conn)
+
     prompt(conn, CommandView, "prompt", %{})
   end
 

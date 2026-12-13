@@ -3,6 +3,7 @@ defmodule Kantele.Character.InfoCommand do
 
   alias Kantele.Character.InfoView
   alias Kantele.Character.Stats
+  alias Kantele.Character.VoteRules
   alias Kantele.Feature.Damage
 
   def run(conn, _params) do
@@ -27,7 +28,8 @@ defmodule Kantele.Character.InfoCommand do
       sword_level: level_with_special(stats, "sword"),
       dodge_level: Stats.skill(stats, "dodge"),
       parry_level: Stats.skill(stats, "parry"),
-      unarmed_level: Stats.skill(stats, "unarmed")
+      unarmed_level: Stats.skill(stats, "unarmed"),
+      channel_status: VoteRules.channel_status(character)
     })
   end
 

@@ -200,7 +200,7 @@ defmodule Kantele.World.NpcActions.Smith do
     new_stats =
       stats
       |> Map.put(:combat_exp, (stats.combat_exp || 0) + exp)
-      |> Stats.improve_potential(pot)
+      |> Stats.improve_potential(pot, character)
 
     job_count = (meta.marks || %{})["mark/job_smith"] || 0
 

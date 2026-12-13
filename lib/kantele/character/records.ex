@@ -56,11 +56,14 @@ defmodule ExVenture.Characters.Metadata do
     # env: LPC `set()` 属性统一仓库（gender/born/surname/registered/age/reborn
     #     计数/地府三关标记/startroom 等），落盘后重登不丢
     field(:env, :map, default: %{})
+
     # personality: 人格/天性（如 "国士无双"，仅转世时由 updated.c 设定；普通玩家恒 nil）。
     # 列名不能用 :character——schema 顶部 belongs_to(:character, Character) 已占用该名。
     field(:personality, :string)
+
     # guilty: 戒律违犯计数（LPC query("guilty")；杀僧/食肉等破戒 +1，0=清净）；落盘后重登恢复
     field(:guilty, :integer, default: 0)
+
     # per/kar: 容貌/福缘，由新玩家「阎罗殿洗点」(washto) 分配，随机 5+random(26)
     field(:per, :integer, default: 20)
     field(:kar, :integer, default: 0)
@@ -143,7 +146,7 @@ defmodule ExVenture.Characters.Metadata do
     ])
     |> validate_required([:character_id])
     |> unique_constraint(:character_id)
-end
+  end
 end
 
 defmodule Kantele.Character.Records do
@@ -463,6 +466,7 @@ defmodule Kantele.Character.Records do
     # character.attributes 当前不进 DB 列，故用 env 镜像持久化后在登录时恢复，
     # 避免重登即丢（与 SpecialSkills 宿主形状一致：attributes["special_skills"][id]=true）。
     specials = Map.get(character.meta.env, :special_skills, []) || []
+
     character =
       if specials == [] do
         character
@@ -476,6 +480,11 @@ defmodule Kantele.Character.Records do
   end
 
   # 存档里的 family 是 string-key JSON，转回 atom-key 运行态
+  #
+  # `generation` / `enter_time` 对齐 LPC `family["generation"]` / `family["enter_time"]`：
+  # `look2 <人物>` 的师门关系行（师兄/师弟/师父/师伯/师叔/弟子/师侄）要靠
+  # generation 定辈分、enter_time 定先后。这两个键此前**没有落盘**，重登后关系行
+  # 只能退化。这里补上（`family` 列是 `:map`，多两个键不影响既有存档）。
   defp restore_family(family) when is_map(family) and map_size(family) > 0 do
     %{
       name: family["name"],
@@ -483,7 +492,9 @@ defmodule Kantele.Character.Records do
       master_name: family["master_name"],
       class: family["class"],
       title: family["title"],
-      beggarlvl: family["beggarlvl"]
+      beggarlvl: family["beggarlvl"],
+      generation: family["generation"],
+      enter_time: family["enter_time"]
     }
     |> drop_nil_values()
   end
@@ -522,6 +533,8 @@ defmodule Kantele.Character.Records do
         |> maybe_put_class(family)
         |> maybe_put_title(family)
         |> maybe_put_beggarlvl(family)
+        |> maybe_put_generation(family)
+        |> maybe_put_enter_time(family)
     end
   end
 
@@ -546,6 +559,24 @@ defmodule Kantele.Character.Records do
     case Map.get(family, :beggarlvl) do
       nil -> json
       lvl when is_integer(lvl) -> Map.put(json, :beggarlvl, lvl)
+      _ -> json
+    end
+  end
+
+  # `generation` / `enter_time` 对齐 LPC `family["generation"]` / `family["enter_time"]`。
+  # 见 restore_family 的注释：`look2 <人物>` 的师门关系行靠这两个键定辈分与先后。
+  defp maybe_put_generation(json, family) do
+    case Map.get(family, :generation) do
+      nil -> json
+      gen when is_integer(gen) -> Map.put(json, :generation, gen)
+      _ -> json
+    end
+  end
+
+  defp maybe_put_enter_time(json, family) do
+    case Map.get(family, :enter_time) do
+      nil -> json
+      t when is_integer(t) -> Map.put(json, :enter_time, t)
       _ -> json
     end
   end

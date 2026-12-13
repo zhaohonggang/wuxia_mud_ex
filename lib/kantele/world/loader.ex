@@ -3173,7 +3173,7 @@ defmodule Kantele.World.Loader do
     # LPC 的 id 表写在物品块的**顶层**（与 name 同级，scripts/migrate_aliases.py 的写法），
     # 而 parse_item_meta 只认 meta.aliases —— 两处都读，否则已有数据的别名会被丢掉
     # （`present("<拼音id>", room)` 就匹配不到物品）。
-    item_meta = parse_item_meta(Map.get(item_data, :meta))
+    item_meta = parse_item_meta(Map.get(item_data, :meta), item_data)
 
     item_meta = %{
       item_meta
@@ -3210,9 +3210,9 @@ defmodule Kantele.World.Loader do
     {key, item}
   end
 
-  defp parse_item_meta(nil), do: %Kantele.World.Item.Meta{}
+  defp parse_item_meta(nil, _item_data), do: %Kantele.World.Item.Meta{}
 
-  defp parse_item_meta(meta) do
+  defp parse_item_meta(meta, item_data) do
     # 注意不能用 %Item.Meta{}：本模块顶部 alias 的 Item 指 Kalevala.World.Item
     meta = %Kantele.World.Item.Meta{
       damage: Map.get(meta, :damage),
@@ -3242,6 +3242,14 @@ defmodule Kantele.World.Loader do
       female_only: to_bool(Map.get(meta, :female_only)),
       max_liquid: Map.get(meta, :max_liquid),
       can_draw: to_bool(Map.get(meta, :can_draw)),
+      # LPC `apply.c` 全局通道（`can_be_applied` / `do_apply`）与
+      # `clone/misc/{yanwu,shexiang}.c` 的私有 apply 标记。两个值都可写在
+      # meta 块或物品块顶层：转换器早期把 LPC set() 落在顶层。
+      can_be_applied:
+        to_bool(Map.get(meta, :can_be_applied) || Map.get(item_data, :can_be_applied)),
+      apply_text: Map.get(meta, :apply_text) || Map.get(item_data, :apply_text),
+      can_apply_for_wimpy:
+        to_bool(Map.get(meta, :can_apply_for_wimpy) || Map.get(item_data, :can_apply_for_wimpy)),
       liquid: parse_liquid(Map.get(meta, :liquid)),
       can_make: Map.get(meta, :can_make),
       not_make: Map.get(meta, :not_make),

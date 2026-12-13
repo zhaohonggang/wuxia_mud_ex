@@ -112,6 +112,11 @@ defmodule Kantele.Character.PlayerMeta do
     #           房间侧 `Room.build_guarder_opts/3` 要读 `mover.meta.carrying`
     #           复刻 LPC `deep_inventory(me)` 的门派检查（「背着他派的人上门」）；
     #           裁掉会让该检查恒为空。列表通常为空或一两项，代价可接受。
+    #   spouse / brothers / league 社会关系（LPC `query("couple/id")`、
+    #           `is_brother()`、`query("league/league_name")`）：房间侧
+    #           `look2 <人物>` 要读**被看者**的这三项来输出「夫妻 / 结义 /
+    #           同盟」关系行（`cmds/std/look2.c` L776-808）。三个字段都是
+    #           小 map / 小列表，代价可接受。
     #
     # 这些字段都会被**房间侧**读到：移动事件的 character、房间 state 的 characters
     # 都经过 `Kalevala.Character.Conn.private/1`（= Meta.trim）。裁掉它们会导致
@@ -128,7 +133,10 @@ defmodule Kantele.Character.PlayerMeta do
         :coins,
         :option,
         :marks,
-        :carrying
+        :carrying,
+        :spouse,
+        :brothers,
+        :league
       ])
     end
   end

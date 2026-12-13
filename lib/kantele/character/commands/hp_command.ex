@@ -22,6 +22,9 @@ defmodule Kantele.Character.HpCommand do
 
   use Kalevala.Character.Command
 
+  import Kalevala.Character.Conn
+
+  alias Kantele.Character.DeathPenalty
   alias Kantele.Character.HpView
   alias Kantele.Combat.Craze
 
@@ -43,7 +46,16 @@ defmodule Kantele.Character.HpCommand do
       max_craze: max_craze,
       jianu: Craze.jianu(character),
       most_craze: Craze.most?(character),
-      personality: Craze.personality(character)
+      personality: Craze.personality(character),
+      # LPC hp.c:82-88：【死亡保护】看 skybook/guard/death；【杀戮保护】看 die_guard 条件
+      death_protected: DeathPenalty.protection_count(character) >= 1,
+      kill_protected: kill_protected?(conn)
     })
+  end
+
+  defp kill_protected?(conn) do
+    conditions = get_session(conn, "conditions") || %{}
+
+    is_map(conditions) and Map.get(conditions, "die_guard") not in [nil, false]
   end
 end

@@ -46,6 +46,11 @@ defmodule Kantele.World.ItemActionHandlers do
     "play_xiao" => {Kantele.World.ItemActions.Play, :run},
     "play_zheng" => {Kantele.World.ItemActions.Play, :run},
     "do_read" => {Kantele.World.ItemActions.Read, :run},
+    # #1850 apply：全局 `can_be_applied` 通道（膏药）与物品私有 add_action
+    # 通道（烟雾弹 / 麝香粉）共用实现，由 handler 名选择 LPC 语义分支。
+    "do_apply" => {Kantele.World.ItemActions.Apply, :run},
+    "do_apply_yanwu" => {Kantele.World.ItemActions.Apply, :run},
+    "do_apply_shexiang" => {Kantele.World.ItemActions.Apply, :run},
     "convert_lingshe" => {Kantele.World.ItemActions.ConvertBian, :run},
     "convert_snake" => {Kantele.World.ItemActions.ConvertBian, :run},
     # #1415：`/clone/lonely/book/*` 放置路径。handler 名带物品后缀，避免与

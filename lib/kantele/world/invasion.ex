@@ -32,6 +32,15 @@ defmodule Kantele.World.Invasion do
 
   @nation_weights [japanese: 1, english: 1, european: 1]
 
+  # LPC invasiond.c:111-129 的 rank（cmds/std/invasion.c 展示的 title 后缀）。
+  @lpc_ranks %{
+    1 => "小喽啰",
+    2 => "小头目",
+    3 => "大头目",
+    4 => "高级将领",
+    5 => "最高统帅"
+  }
+
   @impl Behaviour
   def prompt(), do: "{color foreground=\"magenta\"}【 入  侵 】{/color}"
 
@@ -120,7 +129,9 @@ defmodule Kantele.World.Invasion do
       wave_active: false,
       born_time: nil,
       total_killed: 0,
-      all_killed: false
+      all_killed: false,
+      # cmds/std/invasion.c 逐行展示 record/<n>/*；无波次时为空表。
+      entries: []
     }
   end
 
@@ -202,7 +213,11 @@ defmodule Kantele.World.Invasion do
           # 而非各自 spawn 时刻；ask_reward 门据此比对玩家 waidi/born_time。
           born_time: Map.get(state, :born_time) || System.system_time(:second),
           alive: true,
-          name: invader.name
+          name: invader.name,
+          # LPC invasiond.c:161-165 写入 record/<n>/title（含 HIY 颜色）。
+          title: lpc_title(level),
+          # LPC invader.c:169 在死亡时写 record/<n>/killer。
+          killer: nil
         }
 
         new_state = %{state | invaders: Map.put(state.invaders, number, invader_info)}
@@ -246,7 +261,8 @@ defmodule Kantele.World.Invasion do
 
     cond do
       invader && invader.alive ->
-        new_invader = %{invader | alive: false}
+        # LPC invader.c:168-170：exist=0 且记录 `"<name>(<id>)"` 杀敌英雄。
+        new_invader = %{invader | alive: false, killer: killer_record(killer)}
 
         new_state = %{
           state
@@ -314,7 +330,9 @@ defmodule Kantele.World.Invasion do
       wave_active: state.wave_active,
       born_time: Map.get(state, :born_time),
       total_killed: state.total_killed,
-      all_killed: state.all_killed
+      all_killed: state.all_killed,
+      # cmds/std/invasion.c:26-52 的 24 行明细（LPC record/<n>/*）。
+      entries: record_entries(state)
     }
 
     {:reply, record, state}
@@ -467,6 +485,36 @@ defmodule Kantele.World.Invasion do
   catch
     :exit, reason -> Logger.warn("invasion announce failed - #{inspect(reason)}")
   end
+
+  # LPC cmds/std/invasion.c 编号恒为 1..24；EX 内部 invaders 键沿用 1..24。
+  defp record_entries(state) do
+    Enum.map(1..@total_invaders, fn number ->
+      case Map.get(state.invaders, number) do
+        nil ->
+          %{number: number, title: "", name: "", exist: false, killer: nil}
+
+        invader ->
+          %{
+            number: number,
+            title: Map.get(invader, :title) || lpc_title(Map.get(invader, :level)),
+            name: Map.get(invader, :name) || "",
+            exist: !!Map.get(invader, :alive),
+            killer: Map.get(invader, :killer)
+          }
+      end
+    end)
+  end
+
+  # LPC invasiond.c:131 `HIY "异族联军" NOR + rank + NOR`。
+  defp lpc_title(level) do
+    rank = Map.get(@lpc_ranks, level, "")
+    "{color foreground=\"yellow\"}异族联军{/color}#{rank}"
+  end
+
+  # LPC invader.c:169 `name + "(" + id + ")"`。
+  defp killer_record(nil), do: nil
+  defp killer_record(%{id: id, name: name}), do: "#{name}(#{id})"
+  defp killer_record(name) when is_binary(name), do: name
 
   defp killer_name(nil), do: "无名侠士"
   defp killer_name(%{name: name}), do: name

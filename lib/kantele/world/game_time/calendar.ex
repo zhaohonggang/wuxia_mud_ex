@@ -47,6 +47,35 @@ defmodule Kantele.World.GameTime.Calendar do
     }
   end
 
+  @doc """
+  真实墙钟 DateTime（UTC+8）——对应 LPC `localtime(time())`。
+
+  与 `datetime/1` 的区别：`datetime/1` 是**游戏**钟（1996 起点、12 倍速），
+  本函数是**现实**钟（不换算游戏纪元）。LPC 里节日判定（`d/city/wumiao2.c`
+  的 `localtime(time())`）用的是现实日历，故需要这条路径。
+  """
+  def real_datetime(real_now) when is_integer(real_now) do
+    DateTime.from_unix!(real_now + @tz_offset_seconds)
+  end
+
+  @doc """
+  真实墙钟日期 `%{year, month, day, weekday}`。
+
+  `weekday` 按 C `localtime` 的 `tm_wday` 语义：0=周日、1=周一 … 6=周六
+  （`Date.day_of_week/1` 返回 1=周一…7=周日，`rem(7, 7) = 0` 即周日）。
+  """
+  def real_localtime(real_now) when is_integer(real_now) do
+    dt = real_datetime(real_now)
+    date = DateTime.to_date(dt)
+
+    %{
+      year: date.year,
+      month: date.month,
+      day: date.day,
+      weekday: rem(Date.day_of_week(date), 7)
+    }
+  end
+
   @doc "月份 → 季节（春 3-5 / 夏 6-8 / 秋 9-11 / 冬 12-2）"
   def season(month) when month in 3..5, do: :spring
   def season(month) when month in 6..8, do: :summer
