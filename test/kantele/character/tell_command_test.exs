@@ -1,12 +1,33 @@
 defmodule Kantele.Character.TellCommandTest do
-  use ExUnit.Case, async: true
+  use ExUnit.Case, async: false
 
   import Kalevala.ConnTest
 
   alias Kantele.Character.TellCommand
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Presence
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
+  alias Kantele.Character.Combat
+
+  setup_all do
+    case Presence.start_link([]) do
+      {:ok, _pid} -> :ok
+      {:error, {:already_started, _pid}} -> :ok
+    end
+
+    on_exit(fn -> :ok = GenServer.stop(Presence) end)
+    :ok
+  end
+
+  defp output_text(conn) do
+    conn.output
+    |> Enum.flat_map(fn
+      %Kalevala.Character.Conn.Text{data: data} -> [IO.iodata_to_binary(data)]
+      _ -> []
+    end)
+    |> Enum.join("")
+  end
 
   defp player(opts \\ []) do
     vitals = %Vitals{
@@ -30,31 +51,95 @@ defmodule Kantele.Character.TellCommandTest do
       weiwang: Keyword.get(opts, :weiwang, 0)
     }
 
-    combat = Kantele.Character.Combat.new()
+    combat = Keyword.get(opts, :combat, Kantele.Character.Combat.new())
 
     %Kalevala.Character{
       id: Keyword.get(opts, :id, "player-1"),
       name: Keyword.get(opts, :name, "张三"),
-      pid: self(),
+      pid: Keyword.get(opts, :pid, self()),
       room_id: "test:room",
       inventory: [],
       meta: %PlayerMeta{
         vitals: vitals,
         stats: stats,
-        combat: combat
+        combat: combat,
+        env: Keyword.get(opts, :env, %{})
       }
     }
   end
 
   describe "tell 命令" do
-    test "发送tell/send事件" do
+    test "参数不足时不发送事件，提示格式" do
+      p = player()
+      conn = TellCommand.run(build_conn(p), %{})
+      refute Enum.any?(conn.events, fn e -> e.topic == "tell/send" end)
+      assert output_text(conn) =~ "指令格式"
+    end
+
+    test "目标不在线时不发送事件，提示无法交谈" do
       p = player()
       conn = TellCommand.run(build_conn(p), %{"name" => "李四", "text" => "消息"})
-      events = Enum.filter(conn.events, fn e -> e.topic == "tell/send" end)
-      assert length(events) == 1
-      event = hd(events)
-      assert event.data.name == "李四"
-      assert event.data.text == "消息"
+      refute Enum.any?(conn.events, fn e -> e.topic == "tell/send" end)
+      assert output_text(conn) =~ "没有登录"
+    end
+
+    test "自我 tell 时不发送事件，提示喃喃自语" do
+      p = player(name: "张三", id: "player-self")
+      Presence.track(p)
+      conn = TellCommand.run(build_conn(p), %{"name" => "张三", "text" => "消息"})
+      refute Enum.any?(conn.events, fn e -> e.topic == "tell/send" end)
+      assert output_text(conn) =~ "喃喃自语"
+    end
+
+    test "发送者被禁言时不发送事件" do
+      p = player(env: %{"ban_say" => true})
+      target = player(id: "player-2", name: "李四")
+      Presence.track(target)
+      conn = TellCommand.run(build_conn(p), %{"name" => "李四", "text" => "消息"})
+      refute Enum.any?(conn.events, fn e -> e.topic == "tell/send" end)
+      assert output_text(conn) =~ "无法说话"
+    end
+
+    test "目标屏蔽发送者时不发送事件" do
+      sender = player(id: "player-1", name: "张三")
+      target = player(id: "player-2", name: "李四", env: %{"no_tell" => "all"})
+      Presence.track(sender)
+      Presence.track(target)
+      conn = TellCommand.run(build_conn(sender), %{"name" => "李四", "text" => "消息"})
+      refute Enum.any?(conn.events, fn e -> e.topic == "tell/send" end)
+      assert output_text(conn) =~ "罗嗦"
+    end
+
+    test "目标 net_dead（pid 已不存活）时不发送事件，提示不在线" do
+      sender = player(id: "player-1", name: "张三")
+      dead_pid = spawn(fn -> :timer.sleep(5000) end)
+      Process.exit(dead_pid, :kill)
+      target = player(id: "player-2", name: "赵六", pid: dead_pid)
+      Presence.track(sender)
+      # Presence.track 对已死亡的 pid 会立即收到 :DOWN 并从 ETS 移除角色，
+      # 故用 force_insert 绕过 monitor，模拟“已追踪但 pid 已不存活”的 net_dead 状态。
+      GenServer.call(Kantele.Character.Presence, {:force_insert, target})
+      conn = TellCommand.run(build_conn(sender), %{"name" => "赵六", "text" => "消息"})
+      refute Enum.any?(conn.events, fn e -> e.topic == "tell/send" end)
+      assert output_text(conn) =~ "不在线上，听不到你的话"
+    end
+
+    test "目标已死（combat.dead）时不发送事件，提示听不到说话" do
+      sender = player(id: "player-1", name: "张三")
+
+      target =
+        player(
+          id: "player-2",
+          name: "孙七",
+          pid: self(),
+          combat: %Combat{dead: true}
+        )
+
+      Presence.track(sender)
+      Presence.track(target)
+      conn = TellCommand.run(build_conn(sender), %{"name" => "孙七", "text" => "消息"})
+      refute Enum.any?(conn.events, fn e -> e.topic == "tell/send" end)
+      assert output_text(conn) =~ "听不到你说的话"
     end
 
     test "路由解析" do

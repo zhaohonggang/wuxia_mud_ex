@@ -174,177 +174,10 @@ defmodule Kantele.World.Invasion do
     end
   end
 
-  # NPC 死亡回调（由 CombatEvent.die 通过 on_died/2 触发）
-  def on_died(server \\ __MODULE__, number, killer) do
-    GenServer.cast(server, {:npc_died, number, killer})
-  end
-
-  # NPC 闲置自毁回调（由 NPC 进程内 Process.send_after 触发）
-  def on_idle(server \\ __MODULE__, number) do
-    GenServer.cast(server, {:npc_idle, number})
-  end
-
   @impl true
-  def handle_cast({:npc_died, number, killer}, state) do
-    invader = Map.get(state.invaders, number)
-
-    cond do
-      invader && invader.alive ->
-        new_invader = %{invader | alive: false}
-
-        new_state = %{
-          state
-          | invaders: Map.put(state.invaders, number, new_invader),
-            total_killed: state.total_killed + 1
-        }
-
-        # 击杀奖励（按级 + 强者减奖）在 CombatEvent.die 里已给 exp/potential/威望/阅历
-        # 这里只做广播与全歼判定
-        killer_name = killer_name(killer)
-        nation_title = invader_nation_title(invader.nation, invader.level)
-
-        announce(
-          "{color foreground=\"magenta\"}【 入  侵 】{/color} #{killer_name} 在 #{invader.room_id} 击杀了 #{
-            nation_title
-          }#{invader.name}！\n"
-        )
-
-        # 单击杀奖励：额外掉落玄铁令（已在 NPC loot 里），击杀者自动拾取
-        # 记录击杀者用于全歼大奖发放
-        killer_info = %{id: killer.id, name: killer.name, pid: killer.pid}
-        new_state = put_in(new_state, [:last_killer], killer_info)
-
-        if new_state.total_killed >= @total_invaders do
-          new_state = %{new_state | all_killed: true, wave_active: false}
-
-          # 全歼大奖：在最后击杀房间掉落入侵徽记
-          drop_invasion_badge(invader.room_id, killer_info)
-
-          announce(
-            "{color foreground=\"magenta\"}【 入  侵 】{/color} 本波入侵者已被全歼！#{killer_name} 获得「入侵徽记」一枚！\n"
-          )
-        end
-
-        {:noreply, new_state}
-
-      invader && !invader.alive ->
-        # 重复死亡忽略
-        {:noreply, state}
-
-      true ->
-        # 非本波 NPC（旧波次残留），记日志不广播
-        Logger.debug("invasion: unknown/already-dead invader #{number}")
-        {:noreply, state}
-    end
-  end
-
-  @impl true
-  def handle_cast({:npc_idle, number}, state) do
-    invader = Map.get(state.invaders, number)
-
-    cond do
-      invader && invader.alive ->
-        if Process.alive?(invader.pid) do
-          # 简单策略：10 分钟无击杀记录则撤退（避免远程查询战斗状态的复杂性）
-          # 实际游戏中可由 NPC 进程自检 combat.enemies/busy 后自毁
-          new_invader = %{invader | alive: false}
-          new_state = %{state | invaders: Map.put(state.invaders, number, new_invader)}
-          Process.exit(invader.pid, :shutdown)
-
-          announce(
-            "{color foreground=\"magenta\"}【 入  侵 】{/color} #{
-              invader_nation_title(invader.nation, invader.level)
-            }#{invader.name} 久候不遇，悻悻撤退了。\n"
-          )
-
-          {:noreply, new_state}
-        else
-          new_invader = %{invader | alive: false}
-          new_state = %{state | invaders: Map.put(state.invaders, number, new_invader)}
-          {:noreply, new_state}
-        end
-
-      true ->
-        {:noreply, state}
-    end
-  end
-
-  @impl true
-  def handle_call(:status, _from, state) do
-    {:reply, status(state), state}
-  end
-
-  @impl true
-  def handle_call(:record, _from, state) do
-    record = %{
-      exists: not is_nil(Map.get(state, :born_time)),
-      wave_number: state.wave_number,
-      wave_active: state.wave_active,
-      born_time: Map.get(state, :born_time),
-      total_killed: state.total_killed,
-      all_killed: state.all_killed
-    }
-
-    {:reply, record, state}
-  end
-
-  def handle_call(:start_wave, _from, state) do
-    # 原实现只把 start_wave 结果回给调用方，却没写回 GenServer state，
-    # 导致 record/status 查询永远看到初始态（A-5-c C1 暴露）。这里回填新状态。
-    case start_wave(state) do
-      {:ok, new_state} -> {:reply, {:ok, new_state}, new_state}
-      {:error, reason} -> {:reply, {:error, reason}, state}
-    end
-  end
-
-  def handle_call(:stop_wave, _from, state) do
-    case stop_wave(state) do
-      {:ok, new_state} -> {:reply, {:ok, new_state}, new_state}
-      {:error, reason} -> {:reply, {:error, reason}, state}
-    end
-  end
-
-  # ---- 私有 ----
-
-  defp schedule_next_wave(state) do
-    # 取消旧 timer
-    if ref = state.timer_ref, do: :erlang.cancel_timer(ref)
-
-    interval = Map.get(state, :wave_interval, @default_wave_interval)
-    ref = :timer.send_interval(interval, :wave_tick)
-
-    # 不把 ref 存回 state（GenServer 状态不跨进程），下次 tick 里再存
-    # 这里只保证定时器存在；state.timer_ref 仅作 cancel 用，若 restart 会丢，可接受
-    %{state | timer_ref: ref}
-  end
-
-  defp cancel_timers(state) do
-    if ref = state.timer_ref do
-      :erlang.cancel_timer(ref)
-    end
-
-    state
-  end
-
-  defp spawn_invaders(state, _opts) do
-    # 每波动态抽取房间池（liuxi 区非 no_fight 房间）
-    room_ids = pick_spawn_rooms()
-
-    # 生成 24 个 {level, nation, number} 元组
-    entries = build_invader_entries()
-
-    # 为了避免瞬间并发压力，分批 50ms 启动
-    Enum.each(entries, fn {level, nation, number} ->
-      room_id = Enum.random(room_ids)
-
-      Process.send_after(
-        self(),
-        {:spawn_one_invader, {level, nation, number, room_id}},
-        50 * number
-      )
-    end)
-
-    state
+  def handle_info({:npc_idle, number}, state) do
+    # 兼容通过 send/2 直接投递的 {:npc_idle, number} 消息（而非 GenServer.cast）
+    handle_cast({:npc_idle, number}, state)
   end
 
   @impl true
@@ -395,6 +228,185 @@ defmodule Kantele.World.Invasion do
 
         {:noreply, state}
     end
+  end
+
+  # NPC 死亡回调（由 CombatEvent.die 通过 on_died/2 触发）
+  def on_died(server \\ __MODULE__, number, killer) do
+    GenServer.cast(server, {:npc_died, number, killer})
+  end
+
+  # NPC 闲置自毁回调（由 NPC 进程内 Process.send_after 触发）
+  def on_idle(server \\ __MODULE__, number) do
+    GenServer.cast(server, {:npc_idle, number})
+  end
+
+  @impl true
+  def handle_cast({:npc_died, number, killer}, state) do
+    invader = Map.get(state.invaders, number)
+
+    cond do
+      invader && invader.alive ->
+        new_invader = %{invader | alive: false}
+
+        new_state = %{
+          state
+          | invaders: Map.put(state.invaders, number, new_invader),
+            total_killed: state.total_killed + 1
+        }
+
+        # 击杀奖励（按级 + 强者减奖）在 CombatEvent.die 里已给 exp/potential/威望/阅历
+        # 这里只做广播与全歼判定
+        killer_name = killer_name(killer)
+        nation_title = invader_nation_title(invader.nation, invader.level)
+
+        announce(
+          "{color foreground=\"magenta\"}【 入  侵 】{/color} #{killer_name} 在 #{invader.room_id} 击杀了 #{
+            nation_title
+          }#{invader.name}！\n"
+        )
+
+        # 单击杀奖励：额外掉落玄铁令（已在 NPC loot 里），击杀者自动拾取
+        # 记录击杀者用于全歼大奖发放
+        killer_info = %{id: killer.id, name: killer.name, pid: killer.pid}
+        new_state = put_in(new_state, [:last_killer], killer_info)
+
+        if new_state.total_killed >= @total_invaders do
+          final_state = %{new_state | all_killed: true, wave_active: false}
+
+          # 全歼大奖：在最后击杀房间掉落入侵徽记
+          drop_invasion_badge(invader.room_id, killer_info)
+
+          announce(
+            "{color foreground=\"magenta\"}【 入  侵 】{/color} 本波入侵者已被全歼！#{killer_name} 获得「入侵徽记」一枚！\n"
+          )
+
+          {:noreply, final_state}
+        else
+          {:noreply, new_state}
+        end
+
+      invader && !invader.alive ->
+        # 重复死亡忽略
+        {:noreply, state}
+
+      true ->
+        # 非本波 NPC（旧波次残留），记日志不广播
+        Logger.debug("invasion: unknown/already-dead invader #{number}")
+        {:noreply, state}
+    end
+  end
+
+  @impl true
+  def handle_cast({:npc_idle, number}, state) do
+    handle_npc_idle(number, state)
+  end
+
+  @impl true
+  def handle_call(:status, _from, state) do
+    {:reply, status(state), state}
+  end
+
+  @impl true
+  def handle_call(:record, _from, state) do
+    record = %{
+      exists: not is_nil(Map.get(state, :born_time)),
+      wave_number: state.wave_number,
+      wave_active: state.wave_active,
+      born_time: Map.get(state, :born_time),
+      total_killed: state.total_killed,
+      all_killed: state.all_killed
+    }
+
+    {:reply, record, state}
+  end
+
+  def handle_call(:start_wave, _from, state) do
+    # 原实现只把 start_wave 结果回给调用方，却没写回 GenServer state，
+    # 导致 record/status 查询永远看到初始态（A-5-c C1 暴露）。这里回填新状态。
+    case start_wave(state) do
+      {:ok, new_state} -> {:reply, {:ok, new_state}, new_state}
+      {:error, reason} -> {:reply, {:error, reason}, state}
+    end
+  end
+
+  def handle_call(:stop_wave, _from, state) do
+    case stop_wave(state) do
+      {:ok, new_state} -> {:reply, {:ok, new_state}, new_state}
+      {:error, reason} -> {:reply, {:error, reason}, state}
+    end
+  end
+
+  # ---- 私有 ----
+
+  defp handle_npc_idle(number, state) do
+    invader = Map.get(state.invaders, number)
+
+    cond do
+      invader && invader.alive ->
+        if Process.alive?(invader.pid) do
+          # 简单策略：10 分钟无击杀记录则撤退（避免远程查询战斗状态的复杂性）
+          # 实际游戏中可由 NPC 进程自检 combat.enemies/busy 后自毁
+          new_invader = %{invader | alive: false}
+          new_state = %{state | invaders: Map.put(state.invaders, number, new_invader)}
+          Process.exit(invader.pid, :shutdown)
+
+          announce(
+            "{color foreground=\"magenta\"}【 入  侵 】{/color} #{
+              invader_nation_title(invader.nation, invader.level)
+            }#{invader.name} 久候不遇，悻悻撤退了。\n"
+          )
+
+          {:noreply, new_state}
+        else
+          new_invader = %{invader | alive: false}
+          new_state = %{state | invaders: Map.put(state.invaders, number, new_invader)}
+          {:noreply, new_state}
+        end
+
+      true ->
+        {:noreply, state}
+    end
+  end
+
+  defp schedule_next_wave(state) do
+    # 取消旧 timer
+    if ref = state.timer_ref, do: :erlang.cancel_timer(ref)
+
+    interval = Map.get(state, :wave_interval, @default_wave_interval)
+    ref = :timer.send_interval(interval, :wave_tick)
+
+    # 不把 ref 存回 state（GenServer 状态不跨进程），下次 tick 里再存
+    # 这里只保证定时器存在；state.timer_ref 仅作 cancel 用，若 restart 会丢，可接受
+    %{state | timer_ref: ref}
+  end
+
+  defp cancel_timers(state) do
+    if ref = state.timer_ref do
+      :erlang.cancel_timer(ref)
+    end
+
+    state
+  end
+
+  defp spawn_invaders(state, _opts) do
+    # 每波动态抽取房间池（liuxi 区非 no_fight 房间）
+    room_ids = pick_spawn_rooms()
+
+    # 生成 24 个 {level, nation, number} 元组
+    entries = build_invader_entries()
+
+    # 为了避免瞬间并发压力，分批 50ms 启动
+    Enum.each(entries, fn {level, nation, number} ->
+      room_id = Enum.random(room_ids)
+
+      Process.send_after(
+        self(),
+        {:spawn_one_invader, {level, nation, number, room_id}},
+        50 * number
+      )
+    end)
+
+    state
   end
 
   defp then_announce_spawned(state) do

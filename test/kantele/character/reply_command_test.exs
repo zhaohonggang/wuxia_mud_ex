@@ -4,6 +4,7 @@ defmodule Kantele.Character.ReplyCommandTest do
   import Kalevala.ConnTest
 
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Presence
   alias Kantele.Character.ReplyCommand
 
   defp output_text(conn) do
@@ -49,13 +50,30 @@ defmodule Kantele.Character.ReplyCommandTest do
     end
 
     test "有 reply_to 时把内容发给最后密语你的人" do
-      conn = build_conn(player("李四"))
+      sender = player("李四")
+
+      target = %Kalevala.Character{
+        id: "player-2",
+        name: "李四",
+        pid: self(),
+        room_id: "test:room",
+        inventory: [],
+        meta: %PlayerMeta{
+          vitals: Kantele.Character.Vitals.new(),
+          stats: Kantele.Character.Stats.new(),
+          combat: Kantele.Character.Combat.new()
+        }
+      }
+
+      Presence.track(target)
+
+      conn = build_conn(sender)
 
       conn = ReplyCommand.run(conn, %{"text" => "来了"})
 
       assert %{topic: "tell/send", data: data} = List.last(conn.events)
-      assert data.name == "李四"
-      assert data.text == "来了"
+      assert data["name"] == "李四"
+      assert data["text"] == "来了"
     end
   end
 end

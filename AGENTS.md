@@ -82,12 +82,14 @@
 
 ## 运行环境（务必遵守）
 
-- **运行 / 测试的唯一权威环境 = Docker**。启动用 `dev_start.bat`（或
+- **Docker 是首选且唯一推荐的运行 / 测试环境**。启动用 `dev_start.bat`（或
   `docker compose -f docker-compose.dev.yml up app`）。镜像工具链 = Elixir **1.13.4** /
   Erlang **OTP 25.3.2.6**（见 `Dockerfile.dev`、`.tool-versions`，后者是版本真源）。
-- **Windows 原生环境只作辅助**（`mix format` / `mix credo` / 少量单测），且**版本必须与
-  Docker 对齐**：用仓库根的 `win_toolchain.cmd` 进入对齐 shell（该工具链已装在
-  `%USERPROFILE%\tools\erl-25.3.2.6` 与 `%USERPROFILE%\tools\elixir-1.13.4-otp25`）。
+- **不推荐使用 Windows 原生环境**。尽量通过 Docker 完成所有开发、编译、测试工作；
+  仅在 Docker 不可用时，Windows 原生环境可作为最后手段辅助 `mix format` / `mix credo` /
+  少量单测，且**版本必须与 Docker 对齐**：用仓库根的 `win_toolchain.cmd` 进入对齐 shell
+  （该工具链已装在 `%USERPROFILE%\tools\erl-25.3.2.6` 与
+  `%USERPROFILE%\tools\elixir-1.13.4-otp25`）。
 - **不要**用系统安装的 Elixir 1.20.4 / OTP 29 直接跑本项目 —— 该版本在 `mix.lock` 支持的窗口
   之外（`ecto 3.6.2` 的 `@opaque dynamic` 在 Elixir ≥1.14 编译失败），历史上只靠陈旧 `_build`
   产物 + 手工改 `deps/cowlib/src/cow_sse.erl` 才勉强跑通，**已不再支持**。
@@ -324,7 +326,8 @@ This ensures future passes can complete the conversion without re-reading LPC.
 | 1 | **提交前必检查** | 提交前必须做两项检查，都必须通过：① 改了 `lib/**/*.ex` → 跑 `mix compile`；② 改了 `data/**/*.ucl` → 跑 `python scripts/validate_ucl.py <文件>`。`.exs`（测试 / 脚本 / 配置）不做要求，日后跑测试发现语法错误再修。 |
 | 2 | **改动前先核实现有状态** | 开始任何改动前，都先核实一下现有状态（grep 代码、读文档、查 git log）。如果该功能已经做了，不要重新做，只更新相关文档和记忆，把它标记完成。 |
 | 3 | **改动后必更新文档与记忆** | 做完每一个改动，都要更新相关文档（如 `docs/*.md`、`AGENTS.md`）和记忆（`.workbuddy-ai/memory/` 日志与 MEMORY.md），并在文档中把该项标记完成，以免之后重新做。 |
-| 4 | **写代码前先读语法参考** | 改 `data/**/*.ucl` 前读 `docs/UCL语法参考.zh-CN.md`；改 `lib/**/*.ex` 前读 `docs/Elixir语法参考.zh-CN.md`（见 §0.5）。两份文档为实测版，与旧文档/直觉冲突时以它们为准。 |
+| 4 | **commit/push 需用户明确授权，且必须随提交带 `character_metadata_backup.sql`** | 任何 `git commit` / `git push` 前，必须先获得用户明确授权；提交时必须随同提供 `character_metadata_backup.sql`（用于角色元数据备份回滚）。未获授权或缺少备份文件，不得提交。 |
+| 5 | **写代码前先读语法参考** | 改 `data/**/*.ucl` 前读 `docs/UCL语法参考.zh-CN.md`；改 `lib/**/*.ex` 前读 `docs/Elixir语法参考.zh-CN.md`（见 §0.5）。两份文档为实测版，与旧文档/直觉冲突时以它们为准。 |
 
 ## Docker Notes
 
@@ -382,3 +385,11 @@ Get-Process beam.smp -ErrorAction SilentlyContinue | Stop-Process -Force
 - `docs/dev-test-config.zh-CN.md` — dev / test 配置总表（每个开关的取值 + `文件:行`，改端口/换库/查开关先看它）
 - `lpc_example/ex/MIGRATION_PLAN.md` — skill migration phases (Q1-Q6 done)
 - `scripts/migration/` — batch tools for skill migration
+
+## LPC 与 EX 已决定差异 — 永久不做清单
+
+- 文件：`docs/lpc-ex-已决定差异-永久不做清单.zh-CN.md`
+- 该文档记录 LPC 原版中有、EX 端已**决定永不实现**的差异项。
+- **写入规则**：只有用户明确同意后，才能向该清单写入新项；写入的项即**永久不做**，不再作为待办项、不再出现在移植计划的「待实现」清单中，不再跟踪进度。
+- 若未来用户改变主意，需先从该清单移除该项，才能重新立项实施。
+- 当前已写入项：`tell 跨 MUD（@mud / GTELL）`、`build（WizArch.not_modeled 占位）`。

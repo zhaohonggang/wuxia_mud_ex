@@ -92,6 +92,14 @@ defmodule Kalevala.Character.Presence do
     {:reply, :ok, state}
   end
 
+  # force_insert：不建立 Process.monitor，直接写入 ETS。
+  # 供测试模拟“已追踪但 pid 已不存活”的 net_dead 状态（track 对死 pid 会立即收到 :DOWN 并移除条目）。
+  def handle_call({:force_insert, character}, _from, state) do
+    state.callback_module.online(character)
+    :ets.insert(state.ets_key, {character.pid, character})
+    {:reply, :ok, state}
+  end
+
   def handle_info({:DOWN, _ref, :process, pid, _reason}, state) do
     with {:ok, character} <- lookup(state.ets_key, pid) do
       state.callback_module.offline(character)

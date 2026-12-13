@@ -11,11 +11,14 @@ defmodule Kantele.World.Room do
 
   alias Kalevala.Verb
   alias Kantele.Communication
+  alias Kantele.Character.Combat
   alias Kantele.Character.Combat.StatusTracker
+  alias Kantele.Character.Vitals
   alias Kantele.RoomChannel
   alias Kantele.World.Items
   alias Kantele.World.Room.Events
   alias Kantele.Npc.Guarder
+  alias Kantele.World.NpcActions.Helpers
   alias Kalevala.World.Room.Context
 
   defstruct [
@@ -343,6 +346,7 @@ defmodule Kantele.World.Room do
           name: Map.get(data, :name, room_id),
           items: item_instances,
           private: %{characters: characters, item_instances: item_instances},
+          data: state.data || %{},
           attrs: %{
             "exits" => exits,
             "short" => Map.get(data, :name, room_id),
@@ -373,6 +377,7 @@ defmodule Kantele.World.Room do
           name: room_id,
           items: [],
           private: %{characters: [], item_instances: []},
+          data: %{},
           attrs: %{"exits" => %{}, "short" => room_id}
         }
     end
@@ -3911,11 +3916,14 @@ defmodule Kantele.World.Room.CombatEvent do
   import Kalevala.World.Room.Context
 
   alias Kantele.Character.CharacterView
+  alias Kantele.Character.Combat
   alias Kantele.Character.Combat.StatusTracker
   alias Kantele.Character.CommandView
+  alias Kantele.Character.PlayerMeta
   alias Kantele.Npc.Attitude
   alias Kantele.Npc.EngageRule
   alias Kantele.Npc.Guarder
+  alias Kantele.World.NpcActions.Helpers
 
   def call(context, event) do
     attacker = Enum.find(context.characters, &(&1.pid == event.from_pid))
@@ -3935,102 +3943,280 @@ defmodule Kantele.World.Room.CombatEvent do
           safe_matches?(character, name)
       end)
 
-    cond do
-      no_fight?(context) ->
-        render(
-          context,
-          attacker.pid,
-          CommandView,
-          "text",
-          %{text: "此处乃习武清修之地，不可动手。\n"}
-        )
+    type = Map.get(event.data, :type, "fight")
 
-      is_nil(name) or name == "" ->
-        render(context, attacker.pid, CommandView, "text", %{text: "你要跟谁动手？\n"})
+    # ---- LPC fight.c 前置检查：qi 体力门槛 / 已在战斗（仅 fight 类型） ----
+    context = fight_pre_check(context, attacker, target, type)
 
-      is_nil(target) ->
-        render(
-          context,
-          attacker.pid,
-          CharacterView,
-          "not-found",
-          %{name: name}
-        )
+    case context do
+      {:halt, ctx} ->
+        ctx
 
-      dead?(target) or dead?(attacker) ->
-        render(
-          context,
-          attacker.pid,
-          CommandView,
-          "text",
-          %{text: "对方已经倒下了，刀剑无眼，何必赶尽杀绝。\n"}
-        )
-
-      guarded_deny?(target, attacker, event) ->
-        # 被守护者拒绝被守护者杀害
-        msg = "你正在守护着#{target.name}，不能杀他！\n"
-        render(context, attacker.pid, CommandView, "text", %{text: msg})
-
-      guarder_refuse?(target, attacker, event) ->
-        # LPC feature/guarder.c check_enemy：外门派 fight / 同门 fight 都 return 0
-        render(context, attacker.pid, CommandView, "text", %{
-          text: "#{target.name}#{guarder_refuse_msg(target, Map.get(event.data, :type, "fight"))}"
-        })
-
-      guarder_counter_kill?(target, attacker, event) ->
-        # LPC check_enemy 的 kill_ob 分支：守卫直接反击
-        # （外门派 hit/kill、同门 hit/kill）
-        engage(context, target, attacker, "kill")
-
-      # 动态 handler 的判定可能有副作用（#816 阿紫给鼎会 set("swmuding", 0)），
-      # 必须只算一次并把同一个 {:deny, msg} 用于渲染：旧代码这里再调一次
-      # 静态 decide/3，既会 MatchError（动态拒绝但静态 accept=true），也会
-      # 在第二次调用时把副作用重复执行。
-      (deny = engage_rule_deny?(target, attacker, event)) != false ->
-        {_decision, msg} = deny
-
-        if is_binary(msg) and String.trim(msg) != "" do
-          render(context, attacker.pid, CommandView, "text", %{text: msg})
+      {:ok, ctx} ->
+        # ---- LPC fight.c：can_speak=false 的目标，跳过挑战，直接 kill 语义开战 ----
+        if type == "fight" and not is_nil(target) and not fight_can_speak?(target) do
+          ctx = trigger_guarded_allies(ctx, attacker, target, "kill")
+          engage(ctx, attacker, target, "kill")
         else
-          context
-        end
-
-      # NPC 自己写了 accept_hit/accept_kill 且返回 1（accept=true）+ 一句台词：
-      # LPC 里这句 command("say ...") 优先于通用 attitude 分支（npc.c 先调
-      # this_object()->accept_*()，返回非 0 就不再走 attitude）。此前 ex 只在
-      # accept=false 时用 rule.msg，accept=true 的台词被静默丢弃（#913 枯荣
-      # 「来的好！咱们就较量一番！」/「你要找死么？」因此从不出现）。
-      (rule_msg = engage_rule_allow_msg(target, event)) != nil ->
-        if rule_msg != :skip do
-          render(context, attacker.pid, CommandView, "text", %{text: rule_msg})
-        end
-
-        trigger_guarded_allies(context, attacker, target, Map.get(event.data, :type, "fight"))
-        engage(context, attacker, target, Map.get(event.data, :type, "fight"))
-
-      true ->
-        case attitude_decision(target, attacker, Map.get(event.data, :type, "fight")) do
-          {:refuse, msg} ->
-            # LPC accept_fight 的拒战分支（气血不足 / friendly / 已在打且非 heroism）
-            render(context, attacker.pid, CommandView, "text", %{
-              text: "#{target.name}#{msg}"
-            })
-
-          {:kill, msg} ->
-            # LPC accept_hit 的翻脸分支：说完直接反杀
-            render(context, attacker.pid, CommandView, "text", %{text: msg})
-
-            engage(context, target, attacker, "kill")
-
-          {:engage, msg} ->
-            # 正常接战；attitude 决定他说什么
-            if String.trim(msg) != "" do
-              render(context, attacker.pid, CommandView, "text", %{text: msg})
+          # ---- LPC fight.c：广播挑战文案（仅 fight 类型，can_speak=true 时） ----
+          ctx =
+            if type == "fight" and not is_nil(target) do
+              fight_challenge_broadcast(ctx, attacker, target)
+            else
+              ctx
             end
 
-            trigger_guarded_allies(context, attacker, target, Map.get(event.data, :type, "fight"))
-            engage(context, attacker, target, Map.get(event.data, :type, "fight"))
+          # ---- LPC user.c accept_fight：玩家对玩家双向确认 ----
+          # 仅 fight 类型 + 可说话目标 + 目标是玩家 时才需要双向确认；
+          # NPC 目标走 EngageRule + Attitude 决策（已有）。
+          ctx = fight_player_confirm(ctx, attacker, target, type)
+
+          case ctx do
+            {:halt, ctx} ->
+              ctx
+
+            {:ok, ctx} ->
+              cond do
+                no_fight?(ctx) ->
+                  render(
+                    ctx,
+                    attacker.pid,
+                    CommandView,
+                    "text",
+                    %{text: "此处乃习武清修之地，不可动手。\n"}
+                  )
+
+                is_nil(name) or name == "" ->
+                  render(ctx, attacker.pid, CommandView, "text", %{text: "你要跟谁动手？\n"})
+
+                is_nil(target) ->
+                  render(
+                    ctx,
+                    attacker.pid,
+                    CharacterView,
+                    "not-found",
+                    %{name: name}
+                  )
+
+                dead?(target) or dead?(attacker) ->
+                  render(
+                    ctx,
+                    attacker.pid,
+                    CommandView,
+                    "text",
+                    %{text: "对方已经倒下了，刀剑无眼，何必赶尽杀绝。\n"}
+                  )
+
+                guarded_deny?(target, attacker, event) ->
+                  # 被守护者拒绝被守护者杀害
+                  msg = "你正在守护着#{target.name}，不能杀他！\n"
+                  render(ctx, attacker.pid, CommandView, "text", %{text: msg})
+
+                guarder_refuse?(target, attacker, event) ->
+                  # LPC feature/guarder.c check_enemy：外门派 fight / 同门 fight 都 return 0
+                  render(ctx, attacker.pid, CommandView, "text", %{
+                    text: "#{target.name}#{guarder_refuse_msg(target, type)}"
+                  })
+
+                guarder_counter_kill?(target, attacker, event) ->
+                  # LPC check_enemy 的 kill_ob 分支：守卫直接反击
+                  # （外门派 hit/kill、同门 hit/kill）
+                  engage(ctx, target, attacker, "kill")
+
+                # 动态 handler 的判定可能有副作用（#816 阿紫给鼎会 set("swmuding", 0)），
+                # 必须只算一次并把同一个 {:deny, msg} 用于渲染：旧代码这里再调一次
+                # 静态 decide/3，既会 MatchError（动态拒绝但静态 accept=true），也会
+                # 在第二次调用时把副作用重复执行。
+                (deny = engage_rule_deny?(target, attacker, event)) != false ->
+                  {_decision, msg} = deny
+
+                  if is_binary(msg) and String.trim(msg) != "" do
+                    render(ctx, attacker.pid, CommandView, "text", %{text: msg})
+                  else
+                    ctx
+                  end
+
+                # NPC 自己写了 accept_hit/accept_kill 且返回 1（accept=true）+ 一句台词：
+                # LPC 里这句 command("say ...") 优先于通用 attitude 分支（npc.c 先调
+                # this_object()->accept_*()，返回非 0 就不再走 attitude）。此前 ex 只在
+                # accept=false 时用 rule.msg，accept=true 的台词被静默丢弃（#913 枯荣
+                # 「来的好！咱们就较量一番！」/「你要找死么？」因此从不出现）。
+                (rule_msg = engage_rule_allow_msg(target, event)) != nil ->
+                  if rule_msg != :skip do
+                    render(ctx, attacker.pid, CommandView, "text", %{text: rule_msg})
+                  end
+
+                  trigger_guarded_allies(ctx, attacker, target, type)
+                  engage(ctx, attacker, target, type)
+
+                true ->
+                  case attitude_decision(target, attacker, type) do
+                    {:refuse, msg} ->
+                      # LPC accept_fight 的拒战分支（气血不足 / friendly / 已在打且非 heroism）
+                      render(ctx, attacker.pid, CommandView, "text", %{
+                        text: "#{target.name}#{msg}"
+                      })
+
+                    {:kill, msg} ->
+                      # LPC accept_hit 的翻脸分支：说完直接反杀
+                      render(ctx, attacker.pid, CommandView, "text", %{text: msg})
+
+                      engage(ctx, target, attacker, "kill")
+
+                    {:engage, msg} ->
+                      # 正常接战；attitude 决定他说什么
+                      if String.trim(msg) != "" do
+                        render(ctx, attacker.pid, CommandView, "text", %{text: msg})
+                      end
+
+                      trigger_guarded_allies(ctx, attacker, target, type)
+                      engage(ctx, attacker, target, type)
+                  end
+              end
+          end
         end
+    end
+  end
+
+  # ---- LPC user.c accept_fight：玩家对玩家双向确认 ----
+  # 仅 fight 类型 + 目标是玩家 时才需要双向确认；
+  # NPC 目标走 EngageRule + Attitude 决策（已有）。
+  #
+  # pending/fight 存于 context.data["pending/fight"]，形如 %{challenger_id => target_id}，
+  # 会话态，随房间状态持久化，跨命令周期可见。
+  defp fight_player_confirm(context, attacker, target, type) do
+    cond do
+      type != "fight" ->
+        {:ok, context}
+
+      is_nil(target) ->
+        {:ok, context}
+
+      not match?(%Kantele.Character.PlayerMeta{}, target.meta) ->
+        # NPC 目标，不需要双向确认
+        {:ok, context}
+
+      Map.get(context.data, "pending/fight", %{})[target.id] == attacker.id ->
+        # 双向确认通过：清理 attacker 的 pending/fight，继续进入 engage
+        pending =
+          Map.get(context.data, "pending/fight", %{})
+          |> Map.delete(attacker.id)
+
+        {:ok, %{context | data: Map.put(context.data, "pending/fight", pending)}}
+
+      true ->
+        # 尚未双向确认：设置 attacker 的 pending/fight，向双方渲染提示，不开战
+        pending = Map.get(context.data, "pending/fight", %{})
+        old_target_id = pending[attacker.id]
+
+        context =
+          if old_target_id && old_target_id != target.id do
+            # 通知旧 pending 目标：挑战者取消了和对方比试的念头
+            old_target = Enum.find(context.characters, &(&1.id == old_target_id))
+
+            case old_target do
+              nil ->
+                context
+
+              %{} = ot ->
+                render(
+                  context,
+                  ot.pid,
+                  CommandView,
+                  "text",
+                  %{text: "#{attacker.name}取消了和你比试的念头。\n"}
+                )
+            end
+          else
+            context
+          end
+
+        pending = Map.put(pending, attacker.id, target.id)
+        context = %{context | data: Map.put(context.data, "pending/fight", pending)}
+
+        # 向挑战者提示：必须等对方同意
+        context =
+          render(
+            context,
+            attacker.pid,
+            CommandView,
+            "text",
+            %{text: "由于对方是由玩家控制的人物，你必须等对方同意才能进行比试。\n"}
+          )
+
+        # 向被挑战方提示：请也对挑战者下一次 fight 指令
+        context =
+          render(
+            context,
+            target.pid,
+            CommandView,
+            "text",
+            %{text: "如果你愿意和对方进行比试，请你也对#{attacker.name}下一次 fight 指令。\n"}
+          )
+
+        {:halt, context}
+    end
+  end
+
+  # ---- LPC fight.c L29-30：me->query("qi") < me->query("max_qi") * 3 / 10 ----
+  defp fight_qi_insufficient?(attacker) do
+    vitals = attacker.meta.vitals || %Kantele.Character.Vitals{}
+    qi = Map.get(vitals, :qi) || 0
+    max_qi = Map.get(vitals, :max_qi) || 0
+    max_qi > 0 and qi < max_qi * 3 / 10
+  end
+
+  # ---- LPC fight.c L23-24：obj->is_fighting(me) ----
+  defp fight_already_fighting?(nil, _attacker), do: false
+
+  defp fight_already_fighting?(target, attacker) do
+    Combat.enemy?(attacker.meta.combat, target.id)
+  end
+
+  # ---- LPC fight.c L35：obj->query("can_speak") ----
+  defp fight_can_speak?(target) do
+    target.attributes["can_speak"] == true and target.attributes["not_living"] != true
+  end
+
+  # ---- LPC fight.c L37：message_vision 挑战文案广播 ----
+  # "$N对著$n说道：{self}{attacker_name}，领教{respect_title}的高招！"
+  defp fight_challenge_broadcast(context, attacker, target) do
+    self_title = Helpers.self(attacker)
+    respect_title = Helpers.respect(target)
+    attacker_name = attacker.name
+    target_name = target.name
+
+    template = "\n$N对著$n说道：#{self_title}#{attacker_name}，领教#{respect_title}的高招！\n\n"
+
+    Enum.reduce(context.characters, context, fn char, acc ->
+      text =
+        cond do
+          char.pid == attacker.pid ->
+            String.replace(String.replace(template, "$N", "你"), "$n", target_name)
+
+          char.pid == target.pid ->
+            String.replace(String.replace(template, "$N", attacker_name), "$n", "你")
+
+          true ->
+            String.replace(String.replace(template, "$N", attacker_name), "$n", target_name)
+        end
+
+      render(acc, char.pid, CommandView, "text", %{text: text})
+    end)
+  end
+
+  # ---- LPC fight.c 前置检查入口：qi 体力 / 已在战斗（仅 fight 类型） ----
+  # 返回 {:halt, context}（已渲染错误文案，直接返回）或 {:ok, context}（继续）
+  defp fight_pre_check(context, attacker, target, type) do
+    cond do
+      type == "fight" and fight_qi_insufficient?(attacker) ->
+        {:halt, render(context, attacker.pid, CommandView, "text", %{text: "你现在没有力气战斗了。\n"})}
+
+      type == "fight" and fight_already_fighting?(target, attacker) ->
+        {:halt, render(context, attacker.pid, CommandView, "text", %{text: "加油！加油！加油！\n"})}
+
+      true ->
+        {:ok, context}
     end
   end
 

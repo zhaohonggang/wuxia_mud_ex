@@ -1,5 +1,5 @@
 defmodule Kantele.Character.WhisperCommandTest do
-  use ExUnit.Case, async: true
+  use ExUnit.Case, async: false
 
   import Kalevala.ConnTest
 
@@ -7,6 +7,45 @@ defmodule Kantele.Character.WhisperCommandTest do
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
+
+  defmodule MockRoom do
+    use GenServer
+
+    def start_link(state) do
+      GenServer.start_link(__MODULE__, state, name: {:global, {Kalevala.World.Room, "test:room"}})
+    end
+
+    def init(state), do: {:ok, state}
+
+    def update_chars(pid, chars) do
+      GenServer.call(pid, {:update_chars, chars})
+    end
+
+    def handle_call({:update_chars, chars}, _from, state) do
+      {:reply, :ok, %{state | private: Map.put(state.private || %{}, :characters, chars)}}
+    end
+  end
+
+  setup_all do
+    {:ok, _pid} = MockRoom.start_link(%{private: %{characters: [], item_instances: []}, data: %{}})
+    on_exit(fn ->
+      :global.unregister_name({Kalevala.World.Room, "test:room"})
+    end)
+    :ok
+  end
+
+  defp room_pid do
+    :global.whereis_name({Kalevala.World.Room, "test:room"})
+  end
+
+  defp output_text(conn) do
+    conn.output
+    |> Enum.flat_map(fn
+      %Kalevala.Character.Conn.Text{data: data} -> [IO.iodata_to_binary(data)]
+      _ -> []
+    end)
+    |> Enum.join("")
+  end
 
   defp player(opts \\ []) do
     vitals = %Vitals{
@@ -41,20 +80,44 @@ defmodule Kantele.Character.WhisperCommandTest do
       meta: %PlayerMeta{
         vitals: vitals,
         stats: stats,
-        combat: combat
+        combat: combat,
+        env: Keyword.get(opts, :env, %{}),
+        temp: Keyword.get(opts, :temp, %{})
       }
     }
   end
 
   describe "whisper 命令" do
-    test "发送whisper/send事件" do
+    test "参数不足时不发送事件，提示格式" do
       p = player()
+      conn = WhisperCommand.run(build_conn(p), %{})
+      refute Enum.any?(conn.events, fn e -> e.topic == "whisper/send" end)
+      assert output_text(conn) =~ "耳语些什么"
+    end
+
+    test "目标不在房间时不发送事件" do
+      p = player()
+      MockRoom.update_chars(room_pid(), [])
       conn = WhisperCommand.run(build_conn(p), %{"name" => "李四", "text" => "悄悄话"})
-      events = Enum.filter(conn.events, fn e -> e.topic == "whisper/send" end)
-      assert length(events) == 1
-      event = hd(events)
-      assert event.data.name == "李四"
-      assert event.data.text == "悄悄话"
+      refute Enum.any?(conn.events, fn e -> e.topic == "whisper/send" end)
+      assert output_text(conn) =~ "对谁耳语"
+    end
+
+    test "自我 whisper 时不发送事件" do
+      p = player(name: "张三", id: "player-self")
+      MockRoom.update_chars(room_pid(), [p])
+      conn = WhisperCommand.run(build_conn(p), %{"name" => "张三", "text" => "悄悄话"})
+      refute Enum.any?(conn.events, fn e -> e.topic == "whisper/send" end)
+      assert output_text(conn) =~ "自己的耳朵"
+    end
+
+    test "发送者被禁言时不发送事件" do
+      sender = player(env: %{"ban_say" => true}, id: "player-sender")
+      target = player(id: "player-2", name: "李四")
+      MockRoom.update_chars(room_pid(), [sender, target])
+      conn = WhisperCommand.run(build_conn(sender), %{"name" => "李四", "text" => "悄悄话"})
+      refute Enum.any?(conn.events, fn e -> e.topic == "whisper/send" end)
+      assert output_text(conn) =~ "无法说话"
     end
 
     test "路由解析" do
