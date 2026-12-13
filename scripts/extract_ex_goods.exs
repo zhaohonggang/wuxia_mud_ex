@@ -36,9 +36,12 @@ defmodule ExtractEX do
   end
 
   defp extract_char_block(rest) do
-    {start_pos, _} = :binary.match(rest, "{")
-    str = String.slice(rest, start_pos + 1..-1)
-    extract_balanced(str, 1, [])
+    case :binary.match(rest, "{") do
+      :nomatch -> ""
+      {start_pos, _} ->
+        str = String.slice(rest, start_pos + 1..-1)
+        extract_balanced(str, 1, [])
+    end
   end
 
   defp extract_balanced(str, depth, acc) do
