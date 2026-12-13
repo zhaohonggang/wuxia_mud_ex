@@ -19,6 +19,7 @@
 | 2 | **build**（`WizArch.not_modeled` 占位） | LPC 巫师构建/重启相关机制 | ❌ 永不实现 | 标记为 `WizArch.not_modeled` 占位，用户确认「确认不做」，全库唯一未迁移项。 | 2026-12-12 |
 | 3 | **tell 离线回落**（`MESSAGE_D->send_msg_to` 等价） | `cmds/std/tell.c` L39-40 | ❌ 永不实现 | ex 暂无离线信箱/离线消息投递机制，无跨会话消息存储；用户确认不做。 | 2026-12-12 |
 | 4 | **whisper scheme 扣精**（jing ≥100，扣 50） | `cmds/std/whisper.c` L41-46 | ❌ 永不实现 | ex scheme 系统使用 `conn.private[:scheme]` 作为运行态，与 whisper 检查所需的 `meta.temp["doing"]` 字段不一致；ex 暂无 scheme 命令触发此分支，用户确认不做。 | 2026-12-12 |
+| 5 | **minimal_world 区（含 NPC 张铁生等商品）** | `d/minimal_world/*.c` — zone 不存在于 EX，NPC `张铁生` 的 vendor_goods（changjian/bupao/baozi/jiedusan）无迁移目标 | ❌ 永不实现 | minimal_world 是 LPC 新手区，EX 中无对应区文件，该区 NPC 及商品不予迁移；用户确认不做。 | 2026-12-13 |
 
 ---
 
