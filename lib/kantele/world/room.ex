@@ -4036,20 +4036,9 @@ defmodule Kantele.World.Room.CombatEvent do
                     ctx
                   end
 
-                # NPC 自己写了 accept_hit/accept_kill 且返回 1（accept=true）+ 一句台词：
-                # LPC 里这句 command("say ...") 优先于通用 attitude 分支（npc.c 先调
-                # this_object()->accept_*()，返回非 0 就不再走 attitude）。此前 ex 只在
-                # accept=false 时用 rule.msg，accept=true 的台词被静默丢弃（#913 枯荣
-                # 「来的好！咱们就较量一番！」/「你要找死么？」因此从不出现）。
-                (rule_msg = engage_rule_allow_msg(target, event)) != nil ->
-                  if rule_msg != :skip do
-                    render(ctx, attacker.pid, CommandView, "text", %{text: rule_msg})
-                  end
-
-                  trigger_guarded_allies(ctx, attacker, target, type)
-                  engage(ctx, attacker, target, type)
-
                 true ->
+                  # LPC 基类 inherit/char/npc.c 的 accept_fight 默认行为：
+                  # 基于 attitude + qi/jing 百分比做动态判定（详见 Attitude.decide_fight/4）
                   case attitude_decision(target, attacker, type) do
                     {:refuse, msg} ->
                       # LPC accept_fight 的拒战分支（气血不足 / friendly / 已在打且非 heroism）
@@ -4063,11 +4052,22 @@ defmodule Kantele.World.Room.CombatEvent do
 
                       engage(ctx, target, attacker, "kill")
 
-                    {:engage, msg} ->
-                      # 正常接战；attitude 决定他说什么
-                      if String.trim(msg) != "" do
-                        render(ctx, attacker.pid, CommandView, "text", %{text: msg})
-                      end
+                    {:engage, attitude_msg} ->
+                      # 正常接战。若 UCL 配了 accept: true + 自定义 msg，优先用 UCL 台词
+                      #（LPC NPC 自写 accept_fight 返回 1 + say msg）；否则用态度 msg。
+                      final_msg =
+                        case engage_rule_allow_msg(target, event) do
+                          nil -> attitude_msg
+                          :skip -> nil
+                          rule_msg when is_binary(rule_msg) -> rule_msg
+                        end
+
+                      ctx =
+                        if is_binary(final_msg) and String.trim(final_msg) != "" do
+                          render(ctx, attacker.pid, CommandView, "text", %{text: final_msg})
+                        else
+                          ctx
+                        end
 
                       trigger_guarded_allies(ctx, attacker, target, type)
                       engage(ctx, attacker, target, type)
@@ -4232,9 +4232,9 @@ defmodule Kantele.World.Room.CombatEvent do
   #
   # 所以只有「不是守卫、且 NPC 没自己写 accept_*、且没被 engage_rule 拒绝」
   # 才会落到 attitude 上。
-  defp attitude_decision(target, _attacker, type) do
+  defp attitude_decision(target, attacker, type) do
     att = attitude_of(target)
-
+    already_fighting = Combat.enemy?(target.meta.combat, attacker.id)
     case type do
       "kill" ->
         Attitude.decide_kill(att)
@@ -4243,7 +4243,7 @@ defmodule Kantele.World.Room.CombatEvent do
         Attitude.decide_hit(att, vitals_pct(target, :qi), vitals_pct(target, :jing))
 
       _ ->
-        Attitude.decide_fight(att, vitals_pct(target, :qi), vitals_pct(target, :jing))
+        Attitude.decide_fight(att, vitals_pct(target, :qi), vitals_pct(target, :jing), already_fighting)
     end
   end
 

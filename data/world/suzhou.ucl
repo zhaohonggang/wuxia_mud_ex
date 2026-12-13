@@ -2743,8 +2743,10 @@ chats = [
   # vendor_goods: "obj/jiudai" (file not found)
   # vendor_goods: "obj/baozi" (file not found)
   # vendor_goods: "obj/kaoya" (file not found)
-  # vendor_goods: "/clone/fam/pill/food" (file not found)
-  # vendor_goods: "/clone/fam/pill/water" (file not found)
+  goods = [
+    { id = clone_lib.items.food.id },
+    { id = clone_lib.items.water.id }
+  ]
 
   carry = [
     { id = items.cloth.id }
