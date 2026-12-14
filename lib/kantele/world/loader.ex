@@ -3,6 +3,8 @@ defmodule Kantele.World.Loader do
   Load the world from data files
   """
 
+  require Logger
+
   alias Kalevala.Character
   alias Kalevala.World.Item
   alias Kalevala.World.Room.Feature
@@ -10,6 +12,7 @@ defmodule Kantele.World.Loader do
   alias Kantele.Economy.Money
   alias Kantele.World.LoaderError
   alias Kantele.World.Room
+  alias Kantele.World.VirtualMaze
   alias Kantele.World.Zone
   alias Kantele.NameGenerator
 
@@ -25,6 +28,14 @@ defmodule Kantele.World.Loader do
 
   # 测试夹具区（test.ucl / global.ucl）所在目录。**只有测试会显式挂它。**
   @fixture_world_path "test/fixtures/world"
+
+  # `virtual_mazes` 块允许的 UCL 字段（单一真源在 VirtualMaze）。
+  #
+  # 这里在**编译期**求值一次，作用是把这些 atom 放进本模块的字面量表 ——
+  # `string_keys_to_atoms/1` 走 `String.to_existing_atom/1`，若 `virtual_mazes`
+  # 块里的 key 一个都没被 intern 过，装载会直接抛 ArgumentError。
+  # 运行期另外用它做「未知字段」告警，兜住 UCL 里写错字段名的情况。
+  @virtual_maze_ucl_keys Kantele.World.VirtualMaze.ucl_keys()
 
   @doc """
   Load zone files into Kalevala structs
@@ -194,6 +205,10 @@ defmodule Kantele.World.Loader do
     |> parse_object_sets(world_data, zones)
     |> parse_characters(world_data, zones)
     |> parse_items(world_data, zones)
+    # 必须在 zone_rooms_to_list / zone_items_to_list 之前：迷宫块的
+    # `link_*_room = rooms.x.id` 要走 dereference，而 dereference 的
+    # flatten_rooms/flatten_items 要求 rooms/items 还是 map。
+    |> parse_virtual_mazes(world_data, zones)
     |> zone_items_to_list()
     |> zone_rooms_to_list()
     |> generate_minimap()
@@ -253,6 +268,48 @@ defmodule Kantele.World.Loader do
     rooms = Map.values(zone.rooms)
     %{zone | rooms: rooms}
   end
+
+  # LPC `inherit VRM`（`mudcore/inherit/vrm.c`）：zone 内 `virtual_mazes "<key>" {...}`
+  # 块声明的虚拟随机迷宫。迷宫在**装载期**生成一次网格（随机），定义挂在
+  # `zone.virtual_mazes` 上随 ZoneCache 缓存；房间本身在玩家走到时才启动
+  # （`Kantele.World.VirtualMaze.ensure_room_started/1`）。
+  #
+  # 参数不合法的块直接丢弃并 warn —— 对应 LPC `check_vars()` 失败时
+  # `create_maze()` 静默返回、迷宫永不建成的行为。
+  defp parse_virtual_mazes(zone, world_data, zones) do
+    zone_data = Map.get(world_data, zone.id) || %{}
+    blocks = Map.get(zone_data, :virtual_mazes) || %{}
+    resolve = &dereference(zones, zone, &1)
+
+    mazes =
+      Enum.flat_map(blocks, fn {key, data} ->
+        warn_unknown_maze_keys(zone, key, data)
+
+        case VirtualMaze.build(zone, key, data, resolve) do
+          {:ok, maze} ->
+            [maze]
+
+          {:error, reason} ->
+            Logger.warning("virtual_mazes #{zone.id}:#{key} 参数不合法（#{inspect(reason)}），已跳过")
+
+            []
+        end
+      end)
+
+    %{zone | virtual_mazes: mazes}
+  end
+
+  defp warn_unknown_maze_keys(zone, key, data) when is_map(data) do
+    case Map.keys(data) -- @virtual_maze_ucl_keys do
+      [] ->
+        :ok
+
+      unknown ->
+        Logger.warning("virtual_mazes #{zone.id}:#{key} 含未知字段 #{inspect(unknown)}（已忽略）")
+    end
+  end
+
+  defp warn_unknown_maze_keys(_zone, _key, _data), do: :ok
 
   @doc """
   Load help files
@@ -3869,8 +3926,22 @@ defmodule Kantele.World.Loader do
   Dereference a variable to it's value
 
   If a known key is found, use the current zone
+
+  **虚拟迷宫房间 id 原样返回**：LPC 里 `d/death/jimiesi.c` 写的是
+  `"north" : __DIR__"heisenlin/entry"`，指向一个运行时才 `new()` 出来的
+  虚拟房间（`VIRTUAL_D`）。UCL 侧改成显式 id `"maze:death:heisenlin:entry"`，
+  它不是任何 `rooms.x.id` 引用，因此在这里短路返回，交给
+  `Kantele.World.VirtualMaze.ensure_room_started/1` 按需启动。
   """
   def dereference(zones, zone, reference) do
+    if VirtualMaze.room_id?(reference) do
+      reference
+    else
+      dereference_reference(zones, zone, reference)
+    end
+  end
+
+  defp dereference_reference(zones, zone, reference) do
     [key | reference] = String.split(reference, ".")
 
     case key in ["characters", "rooms", "items"] do

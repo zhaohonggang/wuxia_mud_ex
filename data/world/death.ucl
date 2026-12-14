@@ -2,6 +2,39 @@ zones "death" {
   name = "death"
 }
 
+# LPC d/death/heisenlin.c（inherit VRM）—— 黑森林虚拟随机迷宫。
+# 逐项对应源文件的 set_* 调用：
+#   set_maze_long(10)          -> size = 10
+#   set_entry_dir("south")     -> entry_dir
+#   set_link_entry_dir("south")-> link_entry_dir（入口向南连 jimiesi）
+#   set_link_exit_dir("north") -> link_exit_dir（出口向北连 baihuxue）
+#   set_entry_short/desc       -> entry_short / entry_description
+#   set_exit_short/desc        -> exit_short / exit_description
+#   set_maze_room_short/desc   -> room_short / room_descriptions
+#   set_outdoors(0)            -> outdoors = 0
+#   set_maze_map(1)（注释掉）  -> draw_map = 0
+#   set_maze_npcs(...)（注释掉）-> 不声明 npcs
+# 房间本身不写在这里：装载期只生成迷宫网格，房间在玩家走到时按需启动
+# （Kantele.World.VirtualMaze）。
+virtual_mazes "heisenlin" {
+  size = 10
+  entry_dir = "south"
+  link_entry_dir = "south"
+  link_entry_room = rooms.jimiesi.id
+  link_exit_dir = "north"
+  link_exit_room = rooms.baihuxue.id
+  entry_short = "黑森林"
+  entry_description = "这里据说就是黑森林，里面全是阴雾，阴气逼人，不小心就可能迷 失方向了。"
+  exit_short = "黑森林"
+  exit_description = "你眼前一亮，深深的吸了口气，心想总算是出来了。不过景色忽的一 变，眼前出现一个黑乎乎的山洞。"
+  room_short = "黑森林"
+  room_descriptions = [
+    "四周越来越暗了，你胆颤心惊的向前摸索着，到处是一些 迷路人的尸体和骷髅。不时传来一阵阵鬼哭儿狼嚎,好象有什么 东西在暗中窥视着，你不由的加快了脚步。"
+  ]
+  outdoors = 0
+  draw_map = 0
+}
+
 # Generated from C:/files/git/mud/d/death/baihuxue.c by LPCConverter
 # Zone: death
 
@@ -17,7 +50,7 @@ zones "death" {
     room_id = rooms.baihuxue.id
     up = rooms.block.id
     down = rooms.yanluodian.id
-    south = rooms.exit.id
+    south = "maze:death:heisenlin:exit"
     }
 
 
@@ -478,7 +511,7 @@ item_desc = {
 
   room_exits "jimiesi" {
     room_id = rooms.jimiesi.id
-    north = rooms.entry.id
+    north = "maze:death:heisenlin:entry"
     west = rooms.yanluodian.id
     east = rooms.lunhuisi_road1.id
     }

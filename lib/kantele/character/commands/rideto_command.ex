@@ -10,6 +10,8 @@ defmodule Kantele.Character.RidetoCommand do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Teleport
+  alias Kantele.World.Room
+  alias Kantele.World.VirtualMaze
 
   @places %{
     "baituo" => "baituo:guangchang",
@@ -93,6 +95,14 @@ defmodule Kantele.Character.RidetoCommand do
         |> render(CommandView, "text", %{text: "你还没有坐骑！\n"})
         |> prompt(CommandView, "prompt", %{})
 
+      # LPC cmds/usr/rideto.c:114
+      #   if (environment(me)->query("no_ride") || environment(me)->query("maze"))
+      #       return notify_fail("你发现这里有点古怪，你的坐骑好象不听你的指挥！\n");
+      no_ride_room?(character.room_id) ->
+        conn
+        |> render(CommandView, "text", %{text: "你发现这里有点古怪，你的坐骑好象不听你的指挥！\n"})
+        |> prompt(CommandView, "prompt", %{})
+
       true ->
         case Map.fetch(@places, place) do
           {:ok, room_id} ->
@@ -132,6 +142,14 @@ defmodule Kantele.Character.RidetoCommand do
 
   defp has_riding?(character) do
     Map.get(character.meta, :riding) != nil
+  end
+
+  # `no_ride` 是房间 flag（UCL `flags = ["no_ride"]`），`maze` 同理；
+  # VRM 虚拟迷宫房间本身没有 `maze` flag（LPC 也只设 `maze_room`），
+  # 所以额外认 `VirtualMaze.room_id?/1`。
+  defp no_ride_room?(room_id) do
+    VirtualMaze.room_id?(room_id) or Room.flag?(room_id, "no_ride") or
+      Room.flag?(room_id, "maze")
   end
 
   defp do_rideto(conn, character, place, room_id) do

@@ -1,6 +1,6 @@
 # 黑森林虚拟迷宫（VRM）移植计划（2026-12-13）
 
-> 状态：**已立项，待实现**（Task #6）
+> 状态：**V1–V5 已落地，V6 部分落地**（Task #6，2026-12-13 夜）
 > 权威源：`C:\files\git\mud`
 > 审计来源：`docs/LPC-EX-缺口审计-2026-12-13.zh-CN.md` §十
 > 原则：按 LPC 逐行对齐，不简化；虚拟房间与地图语义必须保留。
@@ -48,8 +48,8 @@
 | `jimiesi` 北出口 | EX `jimiesi` 只有 `north = entry`、`west`、`east`，没有 `north = heisenlin/entry` | **断链** |
 | `baihuxue` 南出口 | EX `baihuxue` 只有 `up/down/south`，没有 `south = heisenlin/exit` | **断链** |
 | `maze` 标记 | `data/world/gaochang.ucl` 无 `maze` 字段 | **数据丢失** |
-| `recall` maze 门 | `RecallCommand` 只查 area，不查 `maze` | **缺失** |
-| `rideto` maze 门 | `RidetoCommand` 不查 `maze` | **缺失** |
+| `recall` maze 门 | `RecallCommand` 只查 area，不查 `maze` | **缺失**（本轮已补） |
+| `rideto` maze 门 | `RidetoCommand` 不查 `maze` | **缺失**（本轮已补） |
 
 ### 影响面
 
@@ -119,14 +119,14 @@
 
 ## 五、任务拆分
 
-| Task | 内容 | 验收 |
-|---|---|---|
-| V1 | `VirtualMaze` 生成器 + 房间注册 | 10×10 全连通；坐标/出口双向；清理后可重建 |
-| V2 | 黑森林入口/出口 + `jimiesi`/`baihuxue` 接线 | 从 `jimiesi` 北进入，走通迷宫从 `baihuxue` 南出 |
-| V3 | 房间描述/NPC/户外标记 | 描述逐字、`outdoors=0`、NPC 配置可注入 |
-| V4 | 高昌 `maze` 标记 | 12 个房间 flag 落地；UCL 校验通过 |
-| V5 | `recall`/`rideto` maze 门 | 迷宫内两条命令均被拒绝，文案逐字 |
-| V6 | 地图绘制（可选） | 开关关闭时不输出地图；开启时格式与 LPC 一致 |
+| Task | 内容 | 验收 | 状态 |
+|---|---|---|---|
+| V1 | `VirtualMaze` 生成器 + 房间注册 | 10×10 全连通；坐标/出口双向；清理后可重建 | ✅ 已落地（不回收，见 §8.4 D1） |
+| V2 | 黑森林入口/出口 + `jimiesi`/`baihuxue` 接线 | 从 `jimiesi` 北进入，走通迷宫从 `baihuxue` 南出 | ✅ 已落地 |
+| V3 | 房间描述/NPC/户外标记 | 描述逐字、`outdoors=0`、NPC 配置可注入 | ✅ 描述/户外已落地；NPC 见 §8.4 D3 |
+| V4 | 高昌 `maze` 标记 | 12 个房间 flag 落地；UCL 校验通过 | ✅ 已落地（`scripts/backfill_gaochang_maze_flag.py`） |
+| V5 | `recall`/`rideto` maze 门 | 迷宫内两条命令均被拒绝，文案逐字 | ✅ maze 门已落地；`recall` 的 `!outdoors` 门见 §九 N1/N2 |
+| V6 | 地图绘制（可选） | 开关关闭时不输出地图；开启时格式与 LPC 一致 | 🟡 `map_text/1` 已实现且逐字对齐，但不落盘（§8.4 D2） |
 
 ---
 
@@ -145,3 +145,144 @@
 - 若采用运行时生成，需确认 `Records`/存档不会把虚拟房间 id 当成持久 home/startroom。
 - `set_maze_map` 的地图绘制在 EX 文本客户端下的呈现方式需单独设计，默认关闭，先保证通行。
 - `heisenlin` 的 LPC 入口/出口文件名是 `heisenlin/entry`、`heisenlin/exit`，EX 内部 id 可映射为 `death:heisenlin_entry`/`death:heisenlin_exit`，但对外文案不变。
+
+---
+
+## 八、落地记录（2026-12-13 夜，Task #6）
+
+### 8.1 最终设计（比 §四 的方案 A 更贴近现有架构）
+
+方案 A 的「运行时虚拟房间」按 **A2 `Kantele.World.Area` 的按需启动模式** 落地 ——
+EX 里已有完全同构的先例（`area:<area>:<x>:<y>` 格房间），照抄它的两段式：
+**装载期生成网格 → 运行期 `ensure_room_started/1` 起 Room**。
+
+| 环节 | 实现 |
+|---|---|
+| 迷宫定义 | UCL 顶层 `virtual_mazes "<key>" { ... }`（`data/world/death.ucl`） |
+| 网格生成 | `Kantele.World.VirtualMaze.generate/2`（装载期随机一次） |
+| 定义存放 | `zone.virtual_mazes`（随 `ZoneCache` 缓存，不新增进程） |
+| 房间 id | `maze:<zone>:<key>:entry` / `:exit` / `:<x>-<y>` |
+| 按需启动 | `VirtualMaze.ensure_room_started/1`（`Kalevala.World.start_room`） |
+| 触发点 | `Kantele.World.Room` 的 `movement_request/4`，紧挨 A2 area 那一段 |
+| UCL 引用穿透 | `Loader.dereference/3` 对 `maze:` 前缀 id 原样返回 |
+
+**为什么不用 `zone.rooms` 预生成（方案 B）**：`generate_minimap/1` 按 `{x,y,z}` 建格，
+100 个迷宫房会与 death 区真实房间的坐标撞格；而且 `zone.rooms` 会被 `look`/`map`
+当成区域静态地图。方案 A 的迷宫房 `x/y/z` 全为 `nil`，与 A2 格房间同一处理，
+小地图自动跳过 —— 这也正好对上 LPC「虚拟房间不进区域地图」的语义。
+
+### 8.2 逐文件改动
+
+| 文件 | 改动 |
+|---|---|
+| `lib/kantele/world/virtual_maze.ex` | **新增**。`vrm.c` 全量移植：位标志、`random_out`、`link_to_*`、`create_maze`、`query_maze_room`、`paint_vrm_map` 文本、房间 id 解析、按需启动 |
+| `lib/kantele/world/zone.ex` | `defstruct` 增加 `virtual_mazes: []` |
+| `lib/kantele/world/loader.ex` | 新增 `parse_virtual_mazes/3`（在 `zone_rooms_to_list` 之前，因为 `dereference` 要求 rooms 还是 map）；`dereference/3` 增加 `maze:` 穿透；新增 `@virtual_maze_ucl_keys`（编译期 intern atom + 未知字段告警） |
+| `lib/kantele/world/room.ex` | `movement_request/4` 增加 VRM 按需启动门（与 A2 area 门并列） |
+| `lib/kantele/character/commands/recall_command.ex` | `Area` 门之后增加 `maze` 门（`你目前不能使用recall指令😱`） |
+| `lib/kantele/character/commands/rideto_command.ex` | 增加 `no_ride \|\| maze` 门（`你发现这里有点古怪，你的坐骑好象不听你的指挥！`） |
+| `data/world/death.ucl` | 新增 `virtual_mazes "heisenlin"` 块；`jimiesi` 北出口 `rooms.entry.id` → `"maze:death:heisenlin:entry"`；`baihuxue` 南出口 `rooms.exit.id` → `"maze:death:heisenlin:exit"` |
+| `data/world/gaochang.ucl` | 12 个房间补 `flags = ["maze"]`（脚本回填，见下） |
+| `scripts/backfill_gaochang_maze_flag.py` | **新增**。dry-run 默认 / `--apply` 写盘 / 幂等 / 写前备份到 `tmp/backup-<时间戳>/` / 写后跑 `validate_ucl.py` |
+| `test/kantele/world/virtual_maze_test.exs` | **新增**。32 tests |
+| `test/cross_zone_wiring_test.exs` | `cross_zone_edges/1` 过滤虚拟房间 id（`maze:` / `area:`） |
+
+### 8.3 关键实现约束（勿踩）
+
+1. **坐标约定与 LPC 一致**：`north` 是 `y + 1`，`south` 是 `y - 1`。不要改成屏幕习惯。
+2. **入口/出口格各带一个「朝外」bit**：`create_maze` 收尾 `all[enter] |= entry_dir_bit`、
+   `all[leave] |= reverse_dir_bit`，这两个 bit 指向格外的坐标，运行时被
+   `exits/<entry_dir>` → `<maze>/entry`、`exits/<reverse_dir>` → `<maze>/exit` **覆盖**。
+   因此 `query_maze_room` 里 **先按 bitmask 设出口、再覆盖**，顺序不能反；
+   也因此这两个格最多可有 4 个出口（`TWO_VALID_LEAVES` 的三出口裁剪管不到它们）。
+3. **`TWO_VALID_LEAVES` 是 `#define` 打开的**：`random_out` 在候选 ≥3 时随机关掉一个。
+4. **`newpath` 元素互不相同**：`link_to_*` 只在目标格 bitmask 为 0 时入队、入队同时置位，
+   所以按值删除（`List.delete/2`）等价于 LPC 的按引用删除。
+5. **`check_vars` 失败 = 迷宫不建成**：参数不合法的 `virtual_mazes` 块在装载期丢弃并 warn，
+   不是报错中断（LPC 的 `create_maze` 也是静默 return）。
+6. **`String.to_existing_atom` 的坑**：`Loader.key_to_atom/1` 用的是
+   `String.to_existing_atom/1`，所以 `virtual_mazes` 块用到的每个 UCL key
+   必须先在代码里 intern 过 —— 这就是 `VirtualMaze.ucl_keys/0` 与
+   `Loader.@virtual_maze_ucl_keys` 存在的唯一理由。
+
+### 8.4 已知差异（保真度说明）
+
+| # | LPC 行为 | EX 实现 | 判定 |
+|---|---|---|---|
+| D1 | `clean_up/1` 无人引用时销毁全部迷宫房、下次访问重建**新**迷宫 | Room 是常驻 GenServer，不回收；迷宫本次启动内固定，重启才重新随机 | 可接受。EX 对普通 UCL 房间同样不实现 `clean_up`，不是 VRM 特有降级 |
+| D2 | `paint_vrm_map` 写 `<maze>.map` 文件 | `VirtualMaze.map_text/1` 只返回逐字相同的文本，不落盘 | 可接受。EX 无 VFS；`heisenlin` 的 `set_maze_map` 在 LPC 里本就是注释掉的（`draw_map = 0`） |
+| D3 | `set_maze_npcs` → `ob->setup()` 实例化怪物 | `npcs` 字段照常解析保留，但**不生成怪物**（`ZoneCache` 里没有角色定义，`Loader.strip_zone/1` 已清空） | **真差异，已登记**。`heisenlin` 的 `set_maze_npcs` 在 LPC 里是注释掉的，故零实际影响；非空时 `build/4` 打 warning |
+| D4 | 黑森林 recall 由 `!outdoors` 门拦住 | 由 `VirtualMaze.room_id?` 的 maze 门拦住（文案 `你目前不能使用recall指令😱`） | 功能等价、文案不同。根因是 `outdoors` 数据未回填，见 §九 N1 |
+
+### 8.5 验收
+
+- `mix compile` 通过（新增文件零 warning）。
+- `python scripts/validate_ucl.py data/world/death.ucl` / `... gaochang.ucl` 通过。
+- `mix test test/kantele/world/virtual_maze_test.exs` → **32 tests / 0 failures**
+  （含真实 zone 监督树下的按需启动、幂等、`movement_request` 起房）。
+- 定向回归：`cross_zone_wiring` / `recall_command` / `e_dangling` / `room_look_event` /
+  `zones` / `area` / `room_action_dispatcher` / `exit_veto_runtime` / `kickoff`
+  → 共 120 tests / 0 failures。
+- **顺带修红**：`test/cross_zone_wiring_test.exs` 在 HEAD 上本就是红的
+  （A2 的 `city:mudren → area:city:world:75:69` 被当成单向跨区边），
+  本轮按「虚拟房间不参与回程判据」一并过滤，现已转绿。
+- 未运行全量回归（`AGENTS.md §0.4`）。
+
+---
+
+## 九、本轮新发现的缺口（不在 #6 范围，另立任务）
+
+### N1（P1，数据）`outdoors` 房间标记几乎全缺
+
+- LPC：`grep -rl 'set("outdoors"' d/ --include=*.c` → **2596 个文件**。
+- EX：`grep -rc '"outdoors"' data/world/*.ucl` 合计 **1**（仅 `liuxi.ucl` 一条）。
+- 转换器 `lpc_converter.ex:2681` 本来会写 `flags = ["outdoors"]`，说明 UCL 是**更早的
+  转换批次**产物，这批 flag 没跟上。
+- 受影响（都读 `flags` 里的 `outdoors`）：
+  - `look_view.ex:102/120` 户外天空描述
+  - `season_event.ex` 正午发病（`attrs["outdoors"]`）
+  - `recall` 的第一道门（`!outdoors` → `你所在环境不能使用recall指令😂`）
+  - `rideto` 的 `outdoors == "gaochang"` 门
+  - VRM `set_outdoors` 的语义
+- 后果：`recall` 的 `!outdoors` 门**现在不能加** —— 加了会把 recall 全服禁掉。
+
+### N2（P2，命令层）`recall` 残余门槛
+
+`cmds/usr/recall.c` 的三道门，EX 现状：
+
+| LPC 行 | 条件 | 文案 | EX |
+|---|---|---|---|
+| 10 | `!outdoors \|\| outdoors in {"gaochang"}` | `你所在环境不能使用recall指令😂` | ❌ 缺（依赖 N1） |
+| 12 | `env->is_area()` | `你目前不能使用recall指令😅` | ✅ 已有 |
+| 14 | `env->query("maze")` | `你目前不能使用recall指令😱` | ✅ 本轮补 |
+
+另：LPC 按 `outdoors` 区域名查表得 `x/y` 坐标定点回城；EX 用「区域 `startroom` flag」
+代替。这是既有的机制差异，不在本轮范围。
+
+### N3（P2，命令层）`rideto` 残余门槛
+
+`cmds/usr/rideto.c` 与 EX `RidetoCommand` 对比，本轮只补了 `no_ride || maze`。仍缺：
+
+- `outdoors == "gaochang"` → `你发现在这里坐骑好象不听你的指挥！`（依赖 N1）
+- `me->query_condition("killer")` → `你有命案在身呢，你想肆无忌惮的在官道上溜达？！`
+- `present("letter", me)`（密函）→ `你身上带着密函！`
+- 坐牢 / `busy` / `riding` 不在身边的顺序与文案
+- `home` / `family` / `npc` 三种特殊目标（EX 只有静态 `@places` 表）
+
+### N4（P2，数据）地府等 3 个区房间长描述丢失
+
+- 全库 `description = ""` 的房间 **104 个 / 4389（2.4%）**，集中在：
+  - `death.ucl` **67 / 76**
+  - `register.ucl` 6 / 7
+  - `sky.ucl` 6 / 6
+- 成因：LPC `set("long", NOR + WHT @LONG` + **紧跟空行** 的写法，转换器把整段
+  `@LONG` 丢了（`d/death/qiao1.c`、`d/death/baihuxue.c` 均可复现）。
+- 影响：整个地府主线几乎无房间描述。
+
+### N5（P3，非缺口但需记录）VRM 还有两个使用者
+
+- `mudcore/world/area/maze.c`（`mudcore/system/object/void.c` 的 `up` 出口指向它）——
+  mudcore 示例世界，未进 `d/`。
+- `u/mudren/migong.c` —— 巫师个人测试区。
+- 两者都**不在**武侠世界地图里，本轮不接；`VirtualMaze` 已做成通用模块，
+  将来若要接只需再加一个 `virtual_mazes` 块。

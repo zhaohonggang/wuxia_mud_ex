@@ -233,9 +233,19 @@ defmodule CrossZoneWiringTest do
     for room <- all_rooms(w),
         e <- room.exits,
         is_binary(e.end_room_id),
+        # 虚拟房间（不是 UCL 房间、不在 world.rooms 里）不参与「回程出口」判据：
+        #   maze:<zone>:<key>:<coords>  VRM 虚拟迷宫（Kantele.World.VirtualMaze）
+        #   area:<area>:<x>:<y>         A2 坐标地图格（Kantele.World.Area）
+        # 两者的双向连通性各自有专门的测试（virtual_maze_test.exs / area 相关），
+        # 这里只判真实房间之间的跨区接线。
+        not virtual_room_id?(e.end_room_id),
         zone = e.end_room_id |> String.split(":") |> List.first(),
         zone != room.id |> String.split(":") |> List.first(),
         do: {room.id, to_string(e.exit_name), e.end_room_id}
+  end
+
+  defp virtual_room_id?(room_id) do
+    Kantele.World.VirtualMaze.room_id?(room_id) or Kantele.World.Area.room_id?(room_id)
   end
 
   defp back_directions(w, src, tgt) do

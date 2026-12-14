@@ -118,6 +118,9 @@ defmodule Kantele.World.Room do
   flags 是 UCL 顶层的字符串列表（转换器 `build_room_flags` 白名单
   no_fight/no_steal/no_sleep_room/outdoors/water + B1 回填的
   sleep_room/no_beg/startroom），如 `["no_fight", "no_steal"]`。
+  `parse_flags/1` 本身**没有白名单**，所以手工加的 flag 照样生效 ——
+  例如 `maze`（`d/gaochang/*` 的 `set("maze", 1)`，回填脚本
+  `scripts/backfill_gaochang_maze_flag.py`）与 `no_ride`。
 
   **历史坑（R6）**：room.ex 曾有若干处直读 `context.data.no_steal` 等**结构体
   不存在的字段**（Room defstruct 只有 `flags`）→ 每次求值都抛 `KeyError`
@@ -1214,6 +1217,13 @@ defmodule Kantele.World.Room do
         # 否则 Movement.Voting 会打到不存在的 room pid。
         if room_exit && Kantele.World.Area.room_id?(room_exit.end_room_id) do
           Kantele.World.Area.ensure_room_started(room_exit.end_room_id)
+        end
+
+        # VRM：虚拟迷宫房间（LPC `VIRTUAL_D` 的 `new()`）同理，进门前必须先把
+        # 目标房间起起来，否则 `Zone.Movement.handle_voting/1` 的
+        # `Room.confirm_movement(event.data.to)` 会 call 到不存在的进程。
+        if room_exit && Kantele.World.VirtualMaze.room_id?(room_exit.end_room_id) do
+          Kantele.World.VirtualMaze.ensure_room_started(room_exit.end_room_id)
         end
 
         movement_request_after_area_gate(room, context, event, room_exit, mover)
@@ -4164,7 +4174,7 @@ defmodule Kantele.World.Room.CombatEvent do
 
                     {:engage, attitude_msg} ->
                       # 正常接战。若 UCL 配了 accept: true + 自定义 msg，优先用 UCL 台词
-                      #（LPC NPC 自写 accept_fight 返回 1 + say msg）；否则用态度 msg。
+                      # （LPC NPC 自写 accept_fight 返回 1 + say msg）；否则用态度 msg。
                       final_msg =
                         case engage_rule_allow_msg(target, event) do
                           nil -> attitude_msg
@@ -4345,6 +4355,7 @@ defmodule Kantele.World.Room.CombatEvent do
   defp attitude_decision(target, attacker, type) do
     att = attitude_of(target)
     already_fighting = Combat.enemy?(target.meta.combat, attacker.id)
+
     case type do
       "kill" ->
         Attitude.decide_kill(att)
@@ -4353,7 +4364,12 @@ defmodule Kantele.World.Room.CombatEvent do
         Attitude.decide_hit(att, vitals_pct(target, :qi), vitals_pct(target, :jing))
 
       _ ->
-        Attitude.decide_fight(att, vitals_pct(target, :qi), vitals_pct(target, :jing), already_fighting)
+        Attitude.decide_fight(
+          att,
+          vitals_pct(target, :qi),
+          vitals_pct(target, :jing),
+          already_fighting
+        )
     end
   end
 

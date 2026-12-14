@@ -17,6 +17,9 @@ item_desc = {
   actions = {
     think = "do_think"
   }
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "dadian" {
@@ -59,6 +62,9 @@ item_desc = {
   x = 1
   y = 0
   z = 0
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "eroom1" {
@@ -76,6 +82,9 @@ item_desc = {
   x = 1
   y = 1
   z = 0
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "eroom2" {
@@ -93,6 +102,9 @@ item_desc = {
   x = 1
   y = 2
   z = 0
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "eroom3" {
@@ -127,6 +139,9 @@ item_desc = {
   x = -1
   y = 5
   z = 0
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "mishi" {
@@ -144,6 +159,9 @@ item_desc = {
   x = -1
   y = 6
   z = 0
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "mishi2" {
@@ -515,6 +533,9 @@ item_desc = {
   x = -1
   y = 0
   z = 0
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "wroom1" {
@@ -532,6 +553,9 @@ item_desc = {
   x = -1
   y = 1
   z = 0
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "wroom2" {
@@ -549,6 +573,9 @@ item_desc = {
   x = -1
   y = 2
   z = 0
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "wroom3" {
@@ -573,6 +600,9 @@ valid_leave = [
 }
 
 ]
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "zoulang2" {
@@ -601,6 +631,9 @@ valid_leave = [
 item_desc = {
  wall = "风风风风风风风风风风风风风风风风风风风        风风风风风                  风风风风风        风风风风风  风风风风风风风  风风风风风        风风风风风  风  风风风  风  风风风风风        风风风风风  风风  风  风风  风风风风风        风风风风风  风风风  风风风  风风风风风        风风风风风  风风  风  风风  风风风风风        风风风风风  风  风风风  风  风风风风风        风风风风风  风风风风风风风  风风风风风        风风风风  风风风风风风风风风  风风风风        风风风  风风风风风风风风风风风  风风风        风风风风风风风风风风风风风风风风风风风        风风风风风风风风风风风风风风风风风风风"
 }
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "zoulange" {
@@ -621,6 +654,9 @@ item_desc = {
 item_desc = {
  wall = "文文文文文文文文文文文文文文文文文文文        文文文文文文文文    文文文文文文文文文        文文文文文文文文文    文文文文文文文文        文文文                          文文文        文文文文文文  文文文文文  文文文文文文        文文文文文文文  文文文  文文文文文文文        文文文文文文文文  文  文文文文文文文文        文文文文文文文文    文文文文文文文文文        文文文文文文文  文文  文文文文文文文文        文文文文文文  文文文文  文文文文文文文        文文文文    文文文文文文    文文文文文        文文    文文文文文文文文文    文文文文        文文文文文文文文文文文文文文文文文文文        文文文文文文文文文文文文文文文文文文文"
 }
+      flags = [
+        "maze"
+      ]
     }
 
   room_exits "zoulangw" {

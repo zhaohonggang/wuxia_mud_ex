@@ -14,20 +14,41 @@ defmodule Kantele.Character.RecallCommand do
   alias Kantele.Character.CommandView
   alias Kantele.Character.Teleport
   alias Kantele.World.Area
+  alias Kantele.World.Room
+  alias Kantele.World.VirtualMaze
   alias Kantele.World.ZoneCache
 
   def run(conn, _params) do
     character = conn.character
     room_id = character.room_id
 
-    # LPC cmds/usr/recall.c:12：area 内明确禁用（文案含 emoji，逐字保留）。
-    if Area.room_id?(room_id) do
-      conn
-      |> render(CommandView, "text", %{text: "你目前不能使用recall指令😅\n"})
-      |> prompt(CommandView, "prompt", %{})
-    else
-      do_recall(conn, room_id)
+    cond do
+      # LPC cmds/usr/recall.c:12：area 内明确禁用（文案含 emoji，逐字保留）。
+      Area.room_id?(room_id) ->
+        deny(conn, "你目前不能使用recall指令😅\n")
+
+      # LPC cmds/usr/recall.c:14：`env->query("maze")`。
+      # 覆盖两条来源：① UCL `flags = ["maze"]`（高昌 12 房，来自 `set("maze", 1)`）；
+      # ② VRM 虚拟迷宫房间本身（`d/death/heisenlin.c`，LPC 里它靠
+      # `set_outdoors(0)` + recall 的第一道 `!outdoors` 门拦住，EX 侧
+      # `outdoors` 数据尚未回填，故在此按 maze 门处理 —— 见
+      # docs/黑森林虚拟迷宫VRM移植计划.zh-CN.md §七「已知差异」）。
+      maze_room?(room_id) ->
+        deny(conn, "你目前不能使用recall指令😱\n")
+
+      true ->
+        do_recall(conn, room_id)
     end
+  end
+
+  defp deny(conn, text) do
+    conn
+    |> render(CommandView, "text", %{text: text})
+    |> prompt(CommandView, "prompt", %{})
+  end
+
+  defp maze_room?(room_id) do
+    VirtualMaze.room_id?(room_id) or Room.flag?(room_id, "maze")
   end
 
   defp do_recall(conn, room_id) do
