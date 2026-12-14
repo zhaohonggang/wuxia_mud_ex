@@ -7,7 +7,7 @@ zones "sky" {
 
     rooms "sky1" {
       name = "【一重天】"
-      description = ""
+      description = "一 重 天 这里一片天际，茫茫云海，四周不见任何事物。远方一重云彩从 地面升起，架起了一座云梯(yunti)，似乎连接上层的天际…………"
   x = 0
   y = 0
   z = 1
@@ -45,7 +45,7 @@ item_desc = {
 
     rooms "sky2" {
       name = "【二重天】"
-      description = ""
+      description = "二 重 天 这里一片天际，茫茫云海，四周不见任何事物。远方一重云彩从 地面升起，架起了一座云梯(yunti)，似乎连接上层的天际…………"
   x = 0
   y = 0
   z = 2
@@ -80,7 +80,7 @@ item_desc = {
 
     rooms "sky3" {
       name = "【三重天】"
-      description = ""
+      description = "三 重 天 这里一片天际，茫茫云海，四周不见任何事物。远方一重云彩从 地面升起，架起了一座云梯(yunti)，似乎连接上层的天际…………"
   x = 0
   y = 0
   z = 3
@@ -115,7 +115,7 @@ item_desc = {
 
     rooms "sky4" {
       name = "【四重天】"
-      description = ""
+      description = "四 重 天 这里一片天际，茫茫云海，四周不见任何事物。远方一重云彩从 地面升起，架起了一座云梯(yunti)，似乎连接上层的天际…………"
   x = 0
   y = 0
   z = 4
@@ -151,7 +151,7 @@ item_desc = {
 
     rooms "sky5" {
       name = "【五重天】"
-      description = ""
+      description = "五 重 天 这里一片天际，茫茫云海，四周不见任何事物。远方一重云彩从 地面升起，架起了一座云梯(yunti)，似乎连接上层的天际…………"
   x = 0
   y = 0
   z = 5
@@ -185,7 +185,7 @@ item_desc = {
 
     rooms "tianmen" {
       name = "【通天门】"
-      description = ""
+      description = "你来到这里，发现这里茫茫一片云海。眼前一座宏伟的敞开的大 门，大门的柱子旁依偎着一位男子，似乎对你的到来毫不在意。"
   x = 0
   y = 0
   z = 0
