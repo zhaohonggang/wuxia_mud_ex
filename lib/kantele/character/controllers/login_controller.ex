@@ -8,15 +8,18 @@ defmodule Kantele.Character.LoginController do
   alias Kantele.Character.ChannelEvent
   alias Kantele.Character.CharacterView
   alias Kantele.Character.CommandController
+  alias Kantele.Character.CommandView
   alias Kantele.Character.LoginView
   alias Kantele.Character.MoveEvent
   alias Kantele.Character.MoveView
   alias Kantele.Character.QuitView
+  alias Kantele.Character.Records
   alias Kantele.Character.SetupController
   alias Kantele.Character.TellEvent
   alias Kantele.CharacterChannel
   alias Kantele.Communication
   alias Kantele.World.Item
+  alias Kantele.World.NewsPrompt
   alias Kantele.World.Room
 
   @impl true
@@ -111,6 +114,12 @@ defmodule Kantele.Character.LoginController do
       # 改为扔在地上（房间 item_instances），不再随身携带，并落盘存档。
       |> drop_unknown_inventory_items()
 
+    # 登录新闻提示（LPC logind.c → NEWS_D->prompt_user）：
+    # 首次登录写 last_read_news=now 并欢迎；已有记录则统计未读条数。
+    character_before_news = character
+    {news_prompt, character} = NewsPrompt.on_login(character)
+    if character != character_before_news, do: Records.save(character)
+
     # 启动自然回复循环（foreman 自投递）
     Kantele.Character.CombatEvent.kick_regen()
 
@@ -131,6 +140,7 @@ defmodule Kantele.Character.LoginController do
     if character.meta.setup_done do
       conn
       |> render(LoginView, "enter-world", %{})
+      |> render_news_prompt(news_prompt)
       |> put_controller(CommandController)
       |> event("room/look", %{})
       |> event("inventory/list", %{})
@@ -140,7 +150,14 @@ defmodule Kantele.Character.LoginController do
       # 主动触发 SetupController.init，向客户端推送阎罗殿欢迎词与性别提示；
       # 不调用则客户端收不到任何 Setup.* 事件，表现为点击 Play 后卡住。
       |> SetupController.init()
+      |> render_news_prompt(news_prompt)
     end
+  end
+
+  defp render_news_prompt(conn, nil), do: conn
+
+  defp render_news_prompt(conn, text) do
+    render(conn, CommandView, "text", %{text: text})
   end
 
   defp process_character_token(conn, token) do

@@ -5,6 +5,7 @@ defmodule Kantele.Character.ItemView do
 
   def render("name", %{item_instance: item_instance} = attributes) do
     context = Map.get(attributes, :context, :none)
+    display = Map.get(attributes, :display)
 
     item = item_instance.item
     name_attribute = Kalevala.Output.Tags.escape_attribute(item.name)
@@ -14,13 +15,14 @@ defmodule Kantele.Character.ItemView do
       ~i({item-instance id="#{item_instance.id}" context="#{context}" name="#{name_attribute}" description="#{
         description
       }"}),
-      render("name", %{item: item}),
+      render("name", %{item: item, display: display}),
       ~i({/item-instance})
     ]
   end
 
-  def render("name", %{item: item}) do
-    ~i({item id="#{item.id}"}#{Kalevala.Output.Tags.escape(item.name)}{/item})
+  def render("name", %{item: item} = attributes) do
+    display = Map.get(attributes, :display) || item.name
+    ~i({item id="#{item.id}"}#{Kalevala.Output.Tags.escape(display)}{/item})
   end
 
   def render("drop-abort", %{reason: :missing_verb, item: item}) do

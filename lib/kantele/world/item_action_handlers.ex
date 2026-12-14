@@ -60,7 +60,12 @@ defmodule Kantele.World.ItemActionHandlers do
     "do_move_shenfeng_skeleton" => {Kantele.World.ItemActions.LonelyBook, :run},
     "do_mai_jinshe_skeleton" => {Kantele.World.ItemActions.LonelyBook, :run},
     "do_open_jinshe_smallbox" => {Kantele.World.ItemActions.LonelyBook, :run},
-    "do_open_jinshe_bigbox" => {Kantele.World.ItemActions.LonelyBook, :run}
+    "do_open_jinshe_bigbox" => {Kantele.World.ItemActions.LonelyBook, :run},
+    # 留言板（inherit/misc/bboard.c）：handler 名带 `board_` 前缀，避免与书册
+    # `do_read` 冲突；实现见 `Kantele.World.ItemActions.Board`。
+    "board_post" => {Kantele.World.ItemActions.Board, :run},
+    "board_read" => {Kantele.World.ItemActions.Board, :run},
+    "board_discard" => {Kantele.World.ItemActions.Board, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

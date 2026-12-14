@@ -448,7 +448,13 @@ defmodule Kantele.World.Item.Meta do
     # **运行时**余量记在 `%Kalevala.World.Item.Instance{}.meta["zhen"]`
     # （每实例独立，见 `Kantele.World.Item.Needle`）。定义侧缺省 nil 表示
     # 该物品没有毒针概念。
-    {:zhen, nil}
+    {:zhen, nil},
+
+    # 留言板物品（LPC `inherit/misc/bboard.c`）：由 `Kantele.World.Boards`
+    # 注入的 `board:<key>` 定义携带，形如
+    # `%{key, board_id, capacity, name, location, aliases}`；消费端见
+    # `Kantele.World.BoardService` / `ItemActions.Board`。
+    {:board, nil}
   ]
 
   @doc """

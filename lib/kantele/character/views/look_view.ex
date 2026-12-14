@@ -83,7 +83,7 @@ defmodule Kantele.Character.LookView do
         viewer: viewer
       }) do
     lines = [
-      render("_items", %{item_instances: item_instances}),
+      render("_items", %{item_instances: item_instances, viewer: viewer}),
       render("_exits", %{room: room}),
       render("_characters", %{characters: characters, viewer: viewer})
     ]
@@ -217,10 +217,25 @@ defmodule Kantele.Character.LookView do
 
   def render("_items", %{item_instances: []}), do: nil
 
-  def render("_items", %{item_instances: item_instances}) do
+  def render("_items", %{item_instances: item_instances} = assigns) do
+    viewer = Map.get(assigns, :viewer)
+
     items =
       item_instances
-      |> Enum.map(&ItemView.render("name", %{item_instance: &1, context: :room}))
+      |> Enum.map(fn item_instance ->
+        item = Map.get(item_instance, :item)
+
+        display =
+          if item && Kantele.World.Boards.board_of_item(item) do
+            Kantele.World.BoardDisplay.short_text(item, viewer)
+          end
+
+        ItemView.render("name", %{
+          item_instance: item_instance,
+          context: :room,
+          display: display
+        })
+      end)
       |> View.join(", ")
 
     View.join(["Items:", items], " ")

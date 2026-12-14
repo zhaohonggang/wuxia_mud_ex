@@ -273,7 +273,13 @@ defmodule Kantele.Character.Look2Command do
   defp look_item(conn, me, view) do
     # LPC `str = obj->long()`。房间/背包里的物品有完整定义（description），
     # 别人装备槽里的**快照**只有 name —— 兜底用名称（LPC long() 默认也是 name）。
-    str = view.description || view.name || ""
+    # 留言板（bboard.c）的 long() 是动态的（留言列表 + 未读高亮 + noname_room 限制）。
+    str =
+      if Map.get(view, :board) && Map.get(view, :item_def) do
+        Kantele.World.BoardDisplay.long_text(view.item_def, me, Map.get(me, :room_id))
+      else
+        view.description || view.name || ""
+      end
 
     str = str <> prop_block(view.prop)
 
@@ -947,7 +953,7 @@ defmodule Kantele.Character.Look2Command do
     players = Enum.filter(characters, &Look2.player?/1)
     npcs = Enum.filter(characters, &(not Look2.player?(&1)))
 
-    desc_of_objects(players) <> desc_of_objects(npcs) <> desc_of_items(items)
+    desc_of_objects(players) <> desc_of_objects(npcs) <> desc_of_items(items, character)
   end
 
   # LPC `desc_of_objects`
@@ -987,11 +993,22 @@ defmodule Kantele.Character.Look2Command do
   end
 
   # LPC `desc_of_objects` 的物品版本：按 short 名分组，计数带单位
-  defp desc_of_items(instances) do
+  defp desc_of_items(instances, viewer) do
     instances
-    |> Enum.map(fn instance -> item_view(instance) end)
-    |> Enum.group_by(fn view -> view.name end)
-    |> Enum.sort_by(fn {name, _} -> name end)
+    |> Enum.map(fn instance ->
+      view = item_view(instance)
+
+      display =
+        if view.board do
+          Kantele.World.BoardDisplay.short_text(view.item_def, viewer)
+        else
+          view.name
+        end
+
+      {display, view}
+    end)
+    |> Enum.group_by(fn {display, _view} -> display end, fn {_display, view} -> view end)
+    |> Enum.sort_by(fn {name, _group} -> name end)
     |> Enum.map(fn {name, group} ->
       "  " <> count_prefix(length(group), unit_of(group)) <> name <> "\n"
     end)
@@ -1133,6 +1150,8 @@ defmodule Kantele.Character.Look2Command do
     %{
       name: to_string(Map.get(item, :name) || ""),
       description: Map.get(item, :description),
+      board: Kantele.World.Boards.board_of_item(item),
+      item_def: item,
       prop: pick_prop(meta),
       skill_type: Map.get(meta, :skill_type) || Map.get(meta, "skill_type"),
       armor_type: Map.get(meta, :armor_type) || Map.get(meta, "armor_type"),
@@ -1152,6 +1171,8 @@ defmodule Kantele.Character.Look2Command do
     %{
       name: to_string(Map.get(instance, :item_id) || ""),
       description: nil,
+      board: nil,
+      item_def: nil,
       prop: nil,
       skill_type: nil,
       armor_type: nil,

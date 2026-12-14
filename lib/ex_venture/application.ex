@@ -81,6 +81,7 @@ defmodule ExVenture.Application.KalevalaSupervisor do
       {Kantele.World.MirrorDaemon, []},
       {Kantele.World.NpcActions.Counters, []},
       {Kantele.World.AnalectaService, []},
+      {Kantele.World.BoardService, []},
       {Kantele.World.NewsService, []},
       {Kantele.World.MetadataBackup, []},
       {Kantele.League, []},

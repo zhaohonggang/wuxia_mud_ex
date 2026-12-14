@@ -82,6 +82,7 @@ defmodule Kantele.World.Loader do
       zones
       |> Enum.map(&build_zone(&1, world_data, zones))
       |> parse_world()
+      |> Kantele.World.Boards.attach()
 
     # 悬空引用汇总放在最后打 —— 逐条 warn 会淹掉日志（实测 805 条 = 16000 行）
     report_unresolved()

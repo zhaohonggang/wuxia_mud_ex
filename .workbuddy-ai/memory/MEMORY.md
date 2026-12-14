@@ -9,14 +9,15 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `b471c46e`（已推 origin/kalevala）。本轮 86 files / +18185 / -298 已提交并推送，含 `character_metadata_backup.sql`；临时 `scripts/tmp/` 备份与生成脚本未入库。工作树只剩本轮新增临时文件与推送后产生的记忆更新。
+HEAD `b471c46e`（已推 origin/kalevala）。工作树有未提交的文选/留言板 W1–W4（Task #42–#45 完成）与新闻系统 N1–N5（#46–#50 完成）改动：`analecta_service.ex`、`wenxuan_command.ex`、`board_*`/`boards.ex`/`item_actions/board.ex`/`board_editor_controller.ex`、迁移 `20261215000000_create_board_notes.exs`、`data/boards.json`(62)、`scripts/gen_boards.py`、`news_service.ex`/`news_command.ex`/`news_format.ex`/`news_prompt.ex`/`news_editor_controller.ex`、loader/application/item/look/look2/login 接入、测试与两份计划文档（`docs/文选与留言板移植计划.zh-CN.md`、`docs/新闻系统移植计划.zh-CN.md`）。未 commit/push。
 
 **已完成并推送**：#6 VRM、`#9 outdoors`、`#10 long`、`#11 recall/rideto`、T1–T7 死亡惩罚/生死玄关、look2、chblk/unchblk、#1845 年龄成长、#1846 potential_limit、#1847 农历历法、#1848 naobaijin。
 
-**本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
+**本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）、文选与留言板 W1–W4（32 tests，相邻 bboard/board/look 102 + loader 67）、新闻系统 N1–N5（16 tests；三套合计 48）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
 
 **待办**：
-- #4 T1–T7、#5、#7、#8、静态任务 #36–#40 均已完结；W5 四项已列入永久不做清单，不再跟踪。
+- #4 T1–T7、#5、#7、#8、静态任务 #36–#40、文选/留言板 #42–#45、新闻 N1–N5 #46–#50 均已完结；W5 四项已列入永久不做清单，不再跟踪。
+- #51 (N6)：新闻 `auto_notice` 离线定时提醒（LPC `newsd.c::auto_notice`）未实现，需会话定时器/事件投递评估。
 - commit + push 需用户明确授权，并带 `character_metadata_backup.sql`。
 
 ## 4 个底层缺口（T7 暴露，未排期）
@@ -27,6 +28,10 @@ HEAD `b471c46e`（已推 origin/kalevala）。本轮 86 files / +18185 / -298 �
 
 ## 易错项（勿再踩）
 - `put_character/2` 只写 `private.update_character`，**不改 `conn.character`**；先本地算完再 `put_character`。
+- 项目 Repo 模块是 `ExVenture.Repo`；历史代码里的 `alias Kantele.Repo` 是无效别名（analecta_service/board_service 已修）。
+- Ecto schema `timestamps()` 默认 `:naive_datetime`；取 Unix 秒要兼容 `%NaiveDateTime{}`（`AnalectaService.add_time/1`）。
+- 测试中给常驻 GenServer 做 `Sandbox.allow`：上一个测试进程退出后 manager 处理 `:DOWN` 有竞态，返回 `{:already, :allowed}` 时需短暂重试，否则服务会拿到已失效连接报 `OwnershipError`。
+- LPC `add_time = time()` 为秒级：同秒加入的多篇文选共享 add_time，`new` 未读过滤按 `add_time > last_read`（测试用固定 `inserted_at` 区分先后）。
 - `if/else` 块内变量赋值不逃逸块作用域；要 `env = if … do … else … end` 赋回外层变量。
 - `render`/`text/2` 返回新 conn，必须 `conn = render(conn, …)` 接住，否则输出丢。
 - 命令路由按注册顺序先到先得；`parse("look", :run_bare)` 不查词边界 → 同前缀命令（如 `look2`）必须注册在前面。
