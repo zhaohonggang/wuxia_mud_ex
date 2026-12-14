@@ -23,16 +23,18 @@ defmodule Kantele.Character.RecallCommand do
     room_id = character.room_id
 
     cond do
+      # LPC cmds/usr/recall.c:6-11：!outdoors 或 outdoors 在 no_recall 名单（gaochang）。
+      # Task #9 已回填 outdoors 标记，此处方可安全加门（否则全服禁 recall）。
+      outdoor_recall_denied?(room_id) ->
+        deny(conn, "你所在环境不能使用recall指令😂\n")
+
       # LPC cmds/usr/recall.c:12：area 内明确禁用（文案含 emoji，逐字保留）。
       Area.room_id?(room_id) ->
         deny(conn, "你目前不能使用recall指令😅\n")
 
       # LPC cmds/usr/recall.c:14：`env->query("maze")`。
       # 覆盖两条来源：① UCL `flags = ["maze"]`（高昌 12 房，来自 `set("maze", 1)`）；
-      # ② VRM 虚拟迷宫房间本身（`d/death/heisenlin.c`，LPC 里它靠
-      # `set_outdoors(0)` + recall 的第一道 `!outdoors` 门拦住，EX 侧
-      # `outdoors` 数据尚未回填，故在此按 maze 门处理 —— 见
-      # docs/黑森林虚拟迷宫VRM移植计划.zh-CN.md §七「已知差异」）。
+      # ② VRM 虚拟迷宫房间本身（`d/death/heisenlin.c`）。
       maze_room?(room_id) ->
         deny(conn, "你目前不能使用recall指令😱\n")
 
@@ -50,6 +52,19 @@ defmodule Kantele.Character.RecallCommand do
   defp maze_room?(room_id) do
     VirtualMaze.room_id?(room_id) or Room.flag?(room_id, "maze")
   end
+
+  # LPC cmds/usr/recall.c:6-11：
+  #   string outdoors = env->query("outdoors");
+  #   string *no_recall = ({"gaochang"});
+  #   if (!outdoors || member_array(outdoors, no_recall) != -1) → deny
+  # EX 侧 outdoors 是布尔 flag（Task #9 已回填）：无 flag 即 !outdoors；
+  # zone 为 gaochang 即在 no_recall 名单内。
+  defp outdoor_recall_denied?(room_id) when is_binary(room_id) do
+    zone_id = room_id |> String.split(":", parts: 2) |> hd()
+    not Room.flag?(room_id, "outdoors") or zone_id == "gaochang"
+  end
+
+  defp outdoor_recall_denied?(_), do: true
 
   defp do_recall(conn, room_id) do
     case start_room_id(room_id) do

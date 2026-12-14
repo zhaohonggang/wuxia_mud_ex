@@ -10,8 +10,11 @@ defmodule Kantele.Character.RidetoCommand do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Teleport
+  alias Kantele.Character.Conditions
+  alias Kantele.Character.Carry
   alias Kantele.World.Room
   alias Kantele.World.VirtualMaze
+  alias Kantele.Admin.Prison
 
   @places %{
     "baituo" => "baituo:guangchang",
@@ -95,9 +98,31 @@ defmodule Kantele.Character.RidetoCommand do
         |> render(CommandView, "text", %{text: "你还没有坐骑！\n"})
         |> prompt(CommandView, "prompt", %{})
 
-      # LPC cmds/usr/rideto.c:114
-      #   if (environment(me)->query("no_ride") || environment(me)->query("maze"))
-      #       return notify_fail("你发现这里有点古怪，你的坐骑好象不听你的指挥！\n");
+      # LPC cmds/usr/rideto.c:88：is_in_prison() → "坐牢"
+      prisoned?(character) ->
+        conn
+        |> render(CommandView, "text", %{text: "你正在坐牢呢，你想干什么？！\n"})
+        |> prompt(CommandView, "prompt", {})
+
+      # LPC cmds/usr/rideto.c:118：query_condition("killer") → "killer"
+      killered?(character) ->
+        conn
+        |> render(CommandView, "text", %{text: "你有命案在身呢，你想肆无忌惮的在官道上溜达？！\n"})
+        |> prompt(CommandView, "prompt", {})
+
+      # LPC cmds/usr/rideto.c:104-105（语义保留）：present("letter", me) → "密函"
+      carrying_letter?(character) ->
+        conn
+        |> render(CommandView, "text", %{text: "你身上带着密函！\n"})
+        |> prompt(CommandView, "prompt", {})
+
+      # LPC cmds/usr/rideto.c:111：environment(me)->query("outdoors") == "gaochang"
+      gaochang_outdoors?(character.room_id) ->
+        conn
+        |> render(CommandView, "text", %{text: "你发现在这里坐骑好象不听你的指挥！\n"})
+        |> prompt(CommandView, "prompt", {})
+
+      # LPC cmds/usr/rideto.c:114：no_ride || maze
       no_ride_room?(character.room_id) ->
         conn
         |> render(CommandView, "text", %{text: "你发现这里有点古怪，你的坐骑好象不听你的指挥！\n"})
@@ -144,6 +169,26 @@ defmodule Kantele.Character.RidetoCommand do
     Map.get(character.meta, :riding) != nil
   end
 
+  defp prisoned?(character) do
+    name = Map.get(character, :name) || Map.get(character.meta, :name)
+    is_binary(name) and Prison.in_prison?(name)
+  end
+
+  defp killered?(character) do
+    Conditions.query_condition(character.meta, "killer") != nil
+  end
+
+  defp carrying_letter?(character) do
+    Carry.find(character, "letter") != nil
+  end
+
+  defp gaochang_outdoors?(room_id) when is_binary(room_id) do
+    zone_id = room_id |> String.split(":", parts: 2) |> hd()
+    zone_id == "gaochang" and Room.flag?(room_id, "outdoors")
+  end
+
+  defp gaochang_outdoors?(_), do: false
+
   # `no_ride` 是房间 flag（UCL `flags = ["no_ride"]`），`maze` 同理；
   # VRM 虚拟迷宫房间本身没有 `maze` flag（LPC 也只设 `maze_room`），
   # 所以额外认 `VirtualMaze.room_id?/1`。
@@ -152,7 +197,7 @@ defmodule Kantele.Character.RidetoCommand do
       Room.flag?(room_id, "maze")
   end
 
-  defp do_rideto(conn, character, place, room_id) do
+  defp do_rideto(conn, _character, place, room_id) do
     conn
     |> render(CommandView, "text", %{text: "你一路马不停蹄，风尘仆仆的赶到了#{place}。\n"})
     |> Teleport.teleport(room_id)
