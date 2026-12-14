@@ -9,7 +9,7 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `4e653e64`（已推 origin/kalevala）。工作树有未提交改动：MEMORY.md、combat_event.ex(T1)、punish_daemon.ex+behaviour.ex(T2/T6)、punish_daemon_test.exs(T2 测试)、combat_punish_count_test.exs(T1 测试)、catcher.ex+T5 事件模块、family_punish_clear_event.ex、punish_daemon_family_punish_test.exs、events.ex、clone_lib.ucl 及计划/永久差异文档。
+HEAD `b471c46e`（已推 origin/kalevala）。本轮 86 files / +18185 / -298 已提交并推送，含 `character_metadata_backup.sql`；临时 `scripts/tmp/` 备份与生成脚本未入库。工作树只剩本轮新增临时文件与推送后产生的记忆更新。
 
 **已完成并推送**：#6 VRM、`#9 outdoors`、`#10 long`、`#11 recall/rideto`、T1–T7 死亡惩罚/生死玄关、look2、chblk/unchblk、#1845 年龄成长、#1846 potential_limit、#1847 农历历法、#1848 naobaijin。
 
