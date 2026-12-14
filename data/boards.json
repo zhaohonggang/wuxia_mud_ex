@@ -1,0 +1,602 @@
+[
+  {
+    "key": "baituo_b",
+    "name": "欧阳世家留言板",
+    "lpc_location": "/d/baituo/dating",
+    "location": "baituo:dating",
+    "board_id": "baituo_b",
+    "capacity": 100,
+    "source": "/clone/board/baituo_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "bonze_b",
+    "name": "少林弟子留言板",
+    "lpc_location": "/d/shaolin/dxbdian",
+    "location": "shaolin:dxbdian",
+    "board_id": "bonze_b",
+    "capacity": 100,
+    "source": "/clone/board/bonze_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "bug_b",
+    "name": "炎黄 BUG 留言版",
+    "lpc_location": "/d/wizard/bug_room",
+    "location": "wizard:bug_room",
+    "board_id": "bug_b",
+    "capacity": 100,
+    "source": "/clone/board/bug_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "chatroom_b",
+    "name": "聊天室留言板",
+    "lpc_location": "",
+    "location": "",
+    "board_id": "chatroom_",
+    "capacity": 100,
+    "source": "/clone/board/chatroom_b.c",
+    "dynamic": true
+  },
+  {
+    "key": "dali_b",
+    "name": "大理段府留言板",
+    "lpc_location": "/d/dali/wangfugate",
+    "location": "dali:wangfugate",
+    "board_id": "dali_b",
+    "capacity": 100,
+    "source": "/clone/board/dali_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "develop_b",
+    "name": "游戏开发意见留言版",
+    "lpc_location": "/d/wizard/develop_room",
+    "location": "wizard:develop_room",
+    "board_id": "develop_b",
+    "capacity": 100,
+    "source": "/clone/board/develop_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "emei_b",
+    "name": "峨嵋弟子留言板",
+    "lpc_location": "/d/emei/hcaguangchang",
+    "location": "emei:hcaguangchang",
+    "board_id": "emei_b",
+    "capacity": 100,
+    "source": "/clone/board/emei_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "gaibang_b",
+    "name": "丐帮弟子留言板",
+    "lpc_location": "/d/city/pomiao",
+    "location": "city:pomiao",
+    "board_id": "gaibang_b",
+    "capacity": 100,
+    "source": "/clone/board/gaibang_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "gaibang_r",
+    "name": "江湖人物侦测报告",
+    "lpc_location": "/d/gaibang/undertre",
+    "location": "gaibang:undertre",
+    "board_id": "gaibang_r",
+    "capacity": 100,
+    "source": "/clone/board/gaibang_r.c",
+    "dynamic": false
+  },
+  {
+    "key": "guiyun_b",
+    "name": "归云庄记事板",
+    "lpc_location": "/d/guiyun/qianyuan",
+    "location": "guiyun:qianyuan",
+    "board_id": "guiyun_b",
+    "capacity": 100,
+    "source": "/clone/board/guiyun_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "gumu_b",
+    "name": "古墓派弟子留言板",
+    "lpc_location": "/d/gumu/zhengting",
+    "location": "gumu:zhengting",
+    "board_id": "gumu_b",
+    "capacity": 100,
+    "source": "/clone/board/gumu_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "hengshan_b",
+    "name": "恒山弟子留言板",
+    "lpc_location": "/d/hengshan/baiyunan",
+    "location": "hengshan:baiyunan",
+    "board_id": "hengshan_b",
+    "capacity": 100,
+    "source": "/clone/board/hengshan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "henshan_b",
+    "name": "衡山弟子留言板",
+    "lpc_location": "/d/hengyang/zhurongdian",
+    "location": "hengyang:zhurongdian",
+    "board_id": "henshan_b",
+    "capacity": 100,
+    "source": "/clone/board/henshan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "heroplayer_b",
+    "name": "玩家交流留言版",
+    "lpc_location": "/d/wizard/player_room",
+    "location": "wizard:player_room",
+    "board_id": "heroplayer_b",
+    "capacity": 100,
+    "source": "/clone/board/heroplayer_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "honghua_b",
+    "name": "红花会弟子留言板",
+    "lpc_location": "/d/kaifeng/hh_zhengting",
+    "location": "kaifeng:hh_zhengting",
+    "board_id": "soo_b",
+    "capacity": 100,
+    "source": "/clone/board/honghua_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "hu_b",
+    "name": "胡家弟子留言版",
+    "lpc_location": "/d/guanwai/xiaowu",
+    "location": "guanwai:xiaowu",
+    "board_id": "hu_b",
+    "capacity": 100,
+    "source": "/clone/board/hu_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "huashan_b",
+    "name": "华山弟子留言板",
+    "lpc_location": "/d/huashan/buwei3",
+    "location": "huashan:buwei3",
+    "board_id": "huashan_b",
+    "capacity": 100,
+    "source": "/clone/board/huashan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "jianzong_b",
+    "name": "华山剑宗弟子留言板",
+    "lpc_location": "/d/huashan/xiaowu",
+    "location": "huashan:xiaowu",
+    "board_id": "jianzong_b",
+    "capacity": 100,
+    "source": "/clone/board/jianzong_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "kedian2_b",
+    "name": "客店留言板",
+    "lpc_location": "/d/beijing/kedian",
+    "location": "beijing:kedian",
+    "board_id": "kedian2_b",
+    "capacity": 100,
+    "source": "/clone/board/kedian2_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "kedian3_b",
+    "name": "客店留言板",
+    "lpc_location": "/d/chengdu/kedian",
+    "location": "chengdu:kedian",
+    "board_id": "kedian3_b",
+    "capacity": 100,
+    "source": "/clone/board/kedian3_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "kedian4_b",
+    "name": "客店留言板",
+    "lpc_location": "/d/suzhou/kedian",
+    "location": "suzhou:kedian",
+    "board_id": "kedian4_b",
+    "capacity": 100,
+    "source": "/clone/board/kedian4_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "kedian5_b",
+    "name": "客店留言板",
+    "lpc_location": "/d/fuzhou/rongcheng",
+    "location": "fuzhou:rongcheng",
+    "board_id": "kedian5_b",
+    "capacity": 100,
+    "source": "/clone/board/kedian5_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "kedian6_b",
+    "name": "客店留言板",
+    "lpc_location": "/d/xiangyang/kedian",
+    "location": "xiangyang:kedian",
+    "board_id": "kedian6_b",
+    "capacity": 100,
+    "source": "/clone/board/kedian6_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "kedian7_b",
+    "name": "客店留言板",
+    "lpc_location": "/d/hangzhou/kedian",
+    "location": "hangzhou:kedian",
+    "board_id": "kedian7_b",
+    "capacity": 100,
+    "source": "/clone/board/kedian7_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "kedian_b",
+    "name": "客店留言板",
+    "lpc_location": "/d/city/kedian",
+    "location": "city:kedian",
+    "board_id": "kedian_b",
+    "capacity": 1000,
+    "source": "/clone/board/kedian_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "kunlun_b",
+    "name": "昆仑弟子留言板",
+    "lpc_location": "/d/kunlun/sanshengtang",
+    "location": "kunlun:sanshengtang",
+    "board_id": "kunlun_b",
+    "capacity": 100,
+    "source": "/clone/board/kunlun_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "lingjiu_b",
+    "name": "灵鹫宫弟子留言板",
+    "lpc_location": "/d/lingjiu/dating",
+    "location": "lingjiu:dating",
+    "board_id": "lingjiu_b",
+    "capacity": 100,
+    "source": "/clone/board/lingjiu_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "lingxiao_b",
+    "name": "凌霄城弟子留言板",
+    "lpc_location": "/d/lingxiao/dadian",
+    "location": "lingxiao:dadian",
+    "board_id": "lingxiao_b",
+    "capacity": 100,
+    "source": "/clone/board/lingxiao_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "liuxi_b",
+    "name": "柳溪镇留言板",
+    "lpc_location": "/d/minimal_world/kedian",
+    "location": "minimal_world:kedian",
+    "board_id": "liuxi_b",
+    "capacity": 40,
+    "source": "/clone/board/liuxi_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "meizhuang_b",
+    "name": "梅庄弟子留言板",
+    "lpc_location": "/d/meizhuang/houting",
+    "location": "meizhuang:houting",
+    "board_id": "meizhuang_b",
+    "capacity": 100,
+    "source": "/clone/board/meizhuang_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "miao_b",
+    "name": "苗家弟子留言板",
+    "lpc_location": "/d/zhongzhou/miaojia_houting",
+    "location": "zhongzhou:miaojia_houting",
+    "board_id": "miao_b",
+    "capacity": 100,
+    "source": "/clone/board/miao_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "mingjiao_b",
+    "name": "明教教众留言板",
+    "lpc_location": "/d/mingjiao/square",
+    "location": "mingjiao:square",
+    "board_id": "mingjiao_b",
+    "capacity": 100,
+    "source": "/clone/board/mingjiao_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "murong_b",
+    "name": "慕容家弟子留言版",
+    "lpc_location": "/d/yanziwu/canheju",
+    "location": "yanziwu:canheju",
+    "board_id": "murong_b",
+    "capacity": 100,
+    "source": "/clone/board/murong_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "noname_b",
+    "name": "匿名留言版",
+    "lpc_location": "/d/wizard/noname_room",
+    "location": "wizard:noname_room",
+    "board_id": "noname_b",
+    "capacity": 100,
+    "source": "/clone/board/noname_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "player_b",
+    "name": "江湖恩怨留言板",
+    "lpc_location": "/d/city/chaguan",
+    "location": "city:chaguan",
+    "board_id": "player_b",
+    "capacity": 100,
+    "source": "/clone/board/player_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "qingcheng_b",
+    "name": "青城弟子留言板",
+    "lpc_location": "/d/qingcheng/songfengguan",
+    "location": "qingcheng:songfengguan",
+    "board_id": "qingcheng_b",
+    "capacity": 100,
+    "source": "/clone/board/qingcheng_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "quanzhen_b",
+    "name": "全真派弟子留言板",
+    "lpc_location": "/d/quanzhen/datang1",
+    "location": "quanzhen:datang1",
+    "board_id": "quanzhen_b",
+    "capacity": 100,
+    "source": "/clone/board/quanzhen_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "riyue_b",
+    "name": "日月神教弟子记事板",
+    "lpc_location": "/d/heimuya/chengdedian",
+    "location": "heimuya:chengdedian",
+    "board_id": "riyue_b",
+    "capacity": 100,
+    "source": "/clone/board/riyue_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "shang_b",
+    "name": "商家堡弟子留言板",
+    "lpc_location": "/d/shaolin/shang_dating",
+    "location": "shaolin:shang_dating",
+    "board_id": "shang_b",
+    "capacity": 100,
+    "source": "/clone/board/shang_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "shaolin_b",
+    "name": "少林弟子留言板",
+    "lpc_location": "/d/shaolin/guangchang1",
+    "location": "shaolin:guangchang1",
+    "board_id": "shaolin_b",
+    "capacity": 100,
+    "source": "/clone/board/shaolin_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "shenlong_b",
+    "name": "神龙教众留言板",
+    "lpc_location": "/d/shenlong/dating",
+    "location": "shenlong:dating",
+    "board_id": "shenlong_b",
+    "capacity": 100,
+    "source": "/clone/board/shenlong_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "shuyuan_b",
+    "name": "先贤的传说",
+    "lpc_location": "/d/city/shuyuan2",
+    "location": "city:shuyuan2",
+    "board_id": "shuyuan_b",
+    "capacity": 100,
+    "source": "/clone/board/shuyuan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "songshan_b",
+    "name": "嵩山弟子留言板",
+    "lpc_location": "/d/songshan/chanyuan",
+    "location": "songshan:chanyuan",
+    "board_id": "songshan_b",
+    "capacity": 100,
+    "source": "/clone/board/songshan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "taishan_b",
+    "name": "泰山弟子留言板",
+    "lpc_location": "/d/taishan/riguan",
+    "location": "taishan:riguan",
+    "board_id": "taishan_b",
+    "capacity": 100,
+    "source": "/clone/board/taishan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "taohua_b",
+    "name": "桃花岛弟子留言板",
+    "lpc_location": "/d/taohua/dating",
+    "location": "taohua:dating",
+    "board_id": "taohua_b",
+    "capacity": 100,
+    "source": "/clone/board/taohua_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "tiandihui_b",
+    "name": "天地会弟子留言板",
+    "lpc_location": "/d/beijing/qingmu_dating",
+    "location": "beijing:qingmu_dating",
+    "board_id": "tiandi_b",
+    "capacity": 100,
+    "source": "/clone/board/tiandihui_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "tiezhang_b",
+    "name": "铁掌帮弟子留言板",
+    "lpc_location": "/d/tiezhang/guangchang",
+    "location": "tiezhang:guangchang",
+    "board_id": "tiezhang_b",
+    "capacity": 100,
+    "source": "/clone/board/tiezhang_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "towiz_b",
+    "name": "玩家意见留言板",
+    "lpc_location": "/d/wizard/guest_room",
+    "location": "wizard:guest_room",
+    "board_id": "towiz_b",
+    "capacity": 1000,
+    "source": "/clone/board/towiz_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "wenxuan_b",
+    "name": "炎黄 文选 发表版",
+    "lpc_location": "/d/wizard/wenxuan",
+    "location": "wizard:wenxuan",
+    "board_id": "wenxuan_b",
+    "capacity": 200,
+    "source": "/clone/board/wenxuan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "wudang_b",
+    "name": "武当弟子留言板",
+    "lpc_location": "/d/wudang/sanqingdian",
+    "location": "wudang:sanqingdian",
+    "board_id": "wudang_b",
+    "capacity": 100,
+    "source": "/clone/board/wudang_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "wudao_b",
+    "name": "比武报名板",
+    "lpc_location": "/d/city/wudao4",
+    "location": "city:wudao4",
+    "board_id": "wudao_b",
+    "capacity": 100,
+    "source": "/clone/board/wudao_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "wudu_b",
+    "name": "五毒教弟子留言板",
+    "lpc_location": "/d/wudu/dating",
+    "location": "wudu:dating",
+    "board_id": "wudu_b",
+    "capacity": 100,
+    "source": "/clone/board/wudu_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "wuguan_b",
+    "name": "郭府家丁留言板",
+    "lpc_location": "/d/wuguan/guofu_dayuan",
+    "location": "wuguan:guofu_dayuan",
+    "board_id": "wuguan_b",
+    "capacity": 100,
+    "source": "/clone/board/wuguan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "xiake_b",
+    "name": "侠客岛留言板",
+    "lpc_location": "/d/xiakedao/dating",
+    "location": "xiakedao:dating",
+    "board_id": "xiake_b",
+    "capacity": 100,
+    "source": "/clone/board/xiake_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "xiaoyao_b",
+    "name": "逍遥派弟子留言板",
+    "lpc_location": "/d/xiaoyao/qingcaop",
+    "location": "xiaoyao:qingcaop",
+    "board_id": "xiaoy_b",
+    "capacity": 100,
+    "source": "/clone/board/xiaoyao_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "xingxiu_b",
+    "name": "星宿派弟子留言板",
+    "lpc_location": "/d/xiyu/xxh2",
+    "location": "xiyu:xxh2",
+    "board_id": "xingxiu_b",
+    "capacity": 100,
+    "source": "/clone/board/xingxiu_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "xuedao_b",
+    "name": "血刀门弟子留言板",
+    "lpc_location": "/d/xuedao/shandong3",
+    "location": "xuedao:shandong3",
+    "board_id": "xuedao_b",
+    "capacity": 100,
+    "source": "/clone/board/xuedao_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "xueshan_b",
+    "name": "大轮寺弟子留言板",
+    "lpc_location": "/d/xueshan/dadian",
+    "location": "xueshan:dadian",
+    "board_id": "xueshan_b",
+    "capacity": 100,
+    "source": "/clone/board/xueshan_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "yipin_b",
+    "name": "一品堂留言板",
+    "lpc_location": "/d/lingzhou/yipindayuan",
+    "location": "lingzhou:yipindayuan",
+    "board_id": "yipin_b",
+    "capacity": 100,
+    "source": "/clone/board/yipin_b.c",
+    "dynamic": false
+  },
+  {
+    "key": "zhenyuan_b",
+    "name": "镇远镖局留言板",
+    "lpc_location": "/d/beijing/zhengting",
+    "location": "beijing:zhengting",
+    "board_id": "zhenyuan_b",
+    "capacity": 100,
+    "source": "/clone/board/zhenyuan_b.c",
+    "dynamic": false
+  }
+]

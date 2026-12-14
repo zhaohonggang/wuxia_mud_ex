@@ -82,7 +82,9 @@ defmodule Kantele.Character.HuntCommand do
       _ ->
         try do
           case conn.character do
-            nil -> []
+            nil ->
+              []
+
             character ->
               case Kantele.World.Room.snapshot(character.room_id) do
                 %{private: %{characters: list}} -> list
@@ -110,6 +112,7 @@ defmodule Kantele.Character.HuntCommand do
   defp aliases_of(npc) do
     meta = Map.get(npc, :meta) || %{}
     attrs = Map.get(npc, :attributes) || %{}
+
     case Map.get(meta, :aliases) || Map.get(attrs, "aliases") || Map.get(attrs, :aliases) do
       list when is_list(list) -> list
       _ -> []
@@ -154,11 +157,24 @@ defmodule Kantele.Character.HuntCommand do
   defp send_attack(conn, character, quarry) do
     quarry_name = to_string(Map.get(quarry, :name))
 
+    # LPC `clone/misc/bushoujia.c:214`：`me->add("state/hunt", 1)`（捕猎次数，
+    # 由 record 读取）。EX 无捕兽夹对象，狩猎通道为 hunt 命令，故在成功
+    # 发起狩猎（等级 >= power）时累加同一持久 mark。
+    marks = character.meta.marks || %{}
+    hunt_count = Map.get(marks, "state/hunt") || 0
+
+    character = %{
+      character
+      | meta: %{character.meta | marks: Map.put(marks, "state/hunt", hunt_count + 1)}
+    }
+
+    conn = put_character(conn, character)
+
     conn
     |> event("combat/attack", %{
-           name: quarry_name,
-           type: "hunt"
-         })
+      name: quarry_name,
+      type: "hunt"
+    })
     |> assign(:prompt, false)
     |> render(CommandView, "text", %{text: "你蓄势待发，对 #{quarry_name} 发起狩猎！\n"})
     |> prompt(CommandView, "prompt", %{})

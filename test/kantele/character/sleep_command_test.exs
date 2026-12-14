@@ -121,6 +121,8 @@ defmodule Kantele.Character.SleepCommandTest do
       character = Kalevala.Character.Conn.character(conn)
       assert character.meta.temp["sleeped"] == true
       assert character.meta.temp["sleep_count"] == 1
+      # LPC cmds/std/sleep.c：state/sleep 睡眠次数（record 读取，落持久 marks）
+      assert character.meta.marks["state/sleep"] == 1
 
       delayed = Enum.find(conn.events, &match?(%Kalevala.Event.Delayed{}, &1))
 

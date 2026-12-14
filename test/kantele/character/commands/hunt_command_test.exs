@@ -100,12 +100,16 @@ defmodule Kantele.Character.HuntCommandTest do
     result = HuntCommand.run(conn, %{"target" => "野兔"})
 
     assert Enum.any?(result.events, fn
-      %Event{topic: "combat/attack", data: %{type: "hunt", name: "野兔"}} -> true
-      _ -> false
-    end)
+             %Event{topic: "combat/attack", data: %{type: "hunt", name: "野兔"}} -> true
+             _ -> false
+           end)
 
     text = output_text(result)
     assert String.contains?(text, "发起狩猎")
+
+    # LPC clone/misc/bushoujia.c：state/hunt 捕猎次数（record 读取）
+    character = result.private.update_character || result.character
+    assert character.meta.marks["state/hunt"] == 1
   end
 
   test "hunt 野兔：使用 id 别名 tu 也能命中" do
@@ -116,22 +120,23 @@ defmodule Kantele.Character.HuntCommandTest do
     result = HuntCommand.run(conn, %{"target" => "tu"})
 
     assert Enum.any?(result.events, fn
-      %Event{topic: "combat/attack", data: %{type: "hunt"}} -> true
-      _ -> false
-    end)
+             %Event{topic: "combat/attack", data: %{type: "hunt"}} -> true
+             _ -> false
+           end)
   end
 
   test "hunt 老虎：玩家等级 < power → 拒绝，提示太强" do
-    player = player(combat_exp: 50_000) # level ~7，远低于 40
+    # level ~7，远低于 40
+    player = player(combat_exp: 50_000)
     npc = quarry_laohu()
     conn = conn_with_npc(player, npc)
 
     result = HuntCommand.run(conn, %{"target" => "老虎"})
 
     refute Enum.any?(result.events, fn
-      %Event{topic: "combat/attack"} -> true
-      _ -> false
-    end)
+             %Event{topic: "combat/attack"} -> true
+             _ -> false
+           end)
 
     text = output_text(result)
     assert String.contains?(text, "太强了")
@@ -163,14 +168,14 @@ defmodule Kantele.Character.HuntCommandTest do
     npc = quarry_tu()
     conn = conn_with_npc(player, npc)
 
-    fighting_player =
-      %{
-        player
-        | meta: %{
+    fighting_player = %{
+      player
+      | meta: %{
           player.meta
           | combat: %Combat{enemies: [%{id: "enemy1"}]}
         }
-      }
+    }
+
     conn = %{conn | character: fighting_player}
 
     result = HuntCommand.run(conn, %{"target" => "野兔"})

@@ -96,7 +96,8 @@ defmodule Kantele.Character.ConditionEvent do
   （`conn` 必须是被落条件的角色自身的 conn）。
   """
   def grant(conn, name, info) when is_binary(name) and name != "" do
-    merged = Conditions.apply_condition(%{conditions: get_session(conn, "conditions")}, name, info)
+    merged =
+      Conditions.apply_condition(%{conditions: get_session(conn, "conditions")}, name, info)
 
     conn
     |> put_session_cond("conditions", merged.conditions)
@@ -113,6 +114,30 @@ defmodule Kantele.Character.ConditionEvent do
     conn
     |> put_session_cond("conditions", nil)
     |> put_session_cond("cond_applyer", nil)
+  end
+
+  @doc """
+  按**条件名**清除宿主条件（对应 LPC `ob->clear_condition("killer")`）。
+
+  `condition/clear` 事件入口：NPC 进程无法直接改玩家的 session，故由目标
+  进程自己清 `conditions` 与 `cond_applyer` 两张表。
+  """
+  def clear_named_event(conn, %{data: %{name: name}}) when is_binary(name) and name != "" do
+    clear_named(conn, name)
+  end
+
+  def clear_named_event(conn, _event), do: conn
+
+  @doc "同进程清一个具名条件（清完不主动续投心跳，由下次 grant 开动）。"
+  def clear_named(conn, name) when is_binary(name) and name != "" do
+    conds = get_session(conn, "conditions")
+    applyer = get_session(conn, "cond_applyer")
+
+    cleared = Conditions.clear_condition(%{conditions: conds, cond_applyer: applyer}, name)
+
+    conn
+    |> put_session_cond("conditions", Map.get(cleared, :conditions))
+    |> put_session_cond("cond_applyer", Map.get(cleared, :cond_applyer))
   end
 
   # ---- 主循环心跳 ----

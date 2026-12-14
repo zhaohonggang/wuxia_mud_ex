@@ -47,6 +47,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.Character.Precepts
   alias Kantele.Character.CommandView
   alias Kantele.Character.ConditionEvent
+  alias Kantele.Admin.Access
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.SpouseSadness
   alias Kantele.Character.Stats
@@ -365,7 +366,6 @@ defmodule Kantele.Character.CombatEvent do
 
   defp notify_attacker_state(attacker, temp_updates),
     do: notify_attacker_cost(attacker, 0, %{}, temp_updates)
-
 
   # 一轮攻击的完整结算（含该轮 `hit_ob` 要求的追加攻击）。
   #
@@ -1604,6 +1604,10 @@ defmodule Kantele.Character.CombatEvent do
       # 必须在 set_ghost / 落盘之前，让扣减随角色一起保存。
       {character, _outcome} = DeathPenalty.penalize(character)
 
+      # T1：玩家杀玩家 → 累计 combat/today，按阈值设 need_punish；受害者清 own need_punish
+      # （LPC combatd.c 打晕/杀人计数，EX 中 unconcious() 直接转 die，故挂在死亡流程）
+      conn = record_player_kill_punish(conn, character, killer)
+
       # 玩家死亡：进入幽灵态、坠入地府鬼门关，启动白无常 death_stage
       # （对应 LPC bai.c init() → call_out death_stage/2，每 5s 一段台词，共 6 段）。
       # 不再「满血传回出生点」——那是 P0 移植期的死亡简化，
@@ -1638,6 +1642,136 @@ defmodule Kantele.Character.CombatEvent do
       conn
     end
   end
+
+  # ---------------------------------------------------------------------------
+  # T1：combat/need_punish + combat/today 计数与清除（LPC combatd.c 打晕/杀人计数）
+  #
+  # LPC 逻辑（combatd.c）：
+  #   MAX_KILL_TIMES_PERMAN = 2  同一受害者当日次数上限
+  #   MAX_KILL_TIMES_PERDAY  = 8  当日总次数上限
+  #   同一玩家当日打晕 > 2 次 → 凶手 set("combat/need_punish", "这厮逼人太甚，真是岂有此理！")
+  #   当日总打晕 > 8 次        → 凶手 set("combat/need_punish", "丧尽天良，大肆屠戮，罪无可恕！")
+  #   受害者死亡时             → victim->delete("combat/need_punish")
+  #
+  # EX 中 unconcious() 直接转 die（feature_damage.ex#L215），故挂在死亡流程。
+  # 凶手 meta 位于凶手进程，故经 `combat/punish-count` 事件跨进程更新；
+  # 受害者 need_punish 的清除在本进程（victim）直接落地。
+  # ---------------------------------------------------------------------------
+
+  defp record_player_kill_punish(conn, %PlayerMeta{} = victim, killer_map) do
+    cond do
+      not is_player_id(Map.get(victim, :id)) ->
+        conn
+
+      not is_player_id(Map.get(killer_map, :id)) ->
+        conn
+
+      true ->
+        # 1) 受害者死亡：清除自身 combat/need_punish（本进程落地）
+        victim = clear_need_punish(victim)
+        conn = put_character(conn, victim)
+
+        # 2) 通知凶手进程累计
+        pid = Map.get(killer_map, :pid)
+
+        if pid and Process.alive?(pid) do
+          send(
+            pid,
+            %Event{
+              from_pid: self(),
+              topic: "combat/punish-count",
+              data: %{
+                victim_id: Map.get(victim, :id),
+                victim_name: victim.name
+              }
+            }
+          )
+        end
+
+        conn
+    end
+  end
+
+  defp record_player_kill_punish(conn, _character, _killer), do: conn
+
+  # ---- 事件处理器：凶手进程收到 `combat/punish-count`，累计 today 并设 need_punish ----
+
+  @doc "`combat/punish-count` 事件处理器（凶手进程）。累计 `combat/today` 计数，按阈值设置 `combat/need_punish`。"
+  def punish_count(conn, %{data: data}) when is_map(data) do
+    character = conn.character
+
+    cond do
+      Access.wizardp(character) ->
+        conn
+
+      not is_player_id(Map.get(character, :id)) ->
+        conn
+
+      true ->
+        today_raw = Map.get(character.meta.env, "combat/today") || %{}
+        td = div(System.system_time(:second), 86_400)
+
+        # 跨天重置
+        today =
+          if Map.get(today_raw, "which_day") != td do
+            %{"which_day" => td, "total_count" => 0}
+          else
+            today_raw
+          end
+
+        victim_id = Map.get(data, :victim_id)
+        victim_count = Map.get(today, victim_id, 0) + 1
+        total_count = Map.get(today, "total_count", 0) + 1
+
+        today = Map.put(today, victim_id, victim_count)
+        today = Map.put(today, "total_count", total_count)
+        today = Map.put(today, "which_day", td)
+
+        # 按阈值设 need_punish（后设的覆盖先设的，与 LPC 先同一人再总次数的顺序一致）
+        need_punish =
+          cond do
+            total_count > 8 ->
+              "丧尽天良，大肆屠戮，罪无可恕！"
+
+            victim_count > 2 ->
+              "这厮逼人太甚，真是岂有此理！"
+
+            true ->
+              Map.get(character.meta.env, "combat/need_punish")
+          end
+
+        env = Map.put(character.meta.env || %{}, "combat/today", today)
+
+        # 仅在 need_punish 为非 nil 字符串时写入；否则删除旧键（保持 map 干净）。
+        # 注意：if/else 内的变量赋值是块作用域，必须把 if 的返回值赋回 env。
+        env =
+          if need_punish do
+            Map.put(env, "combat/need_punish", need_punish)
+          else
+            Map.delete(env, "combat/need_punish")
+          end
+
+        character = %{character | meta: %{character.meta | env: env}}
+
+        conn = put_character(conn, character)
+        conn
+    end
+  end
+
+  def punish_count(conn, _event), do: conn
+
+  # ---- 辅助 ----
+
+  defp is_player_id(nil), do: false
+  defp is_player_id(id) when is_binary(id), do: String.starts_with?(id, "player:")
+  defp is_player_id(_id), do: false
+
+  defp clear_need_punish(%PlayerMeta{} = character) do
+    env = Map.delete(character.meta.env || %{}, "combat/need_punish")
+    %{character | meta: %{character.meta | env: env}}
+  end
+
+  defp clear_need_punish(character), do: character
 
   defp npc?(%{meta: %{combat_config: %{spawn_room_id: spawn_room_id}}})
        when is_binary(spawn_room_id),
@@ -2727,9 +2861,10 @@ defmodule Kantele.Character.CombatEvent do
         character
 
       quests ->
-        killed_key = enemy_id |> String.split(":") |> List.last()
+        bare_key = enemy_id |> String.split(":") |> List.last()
 
-        case Quest.register_kill(quests, killed_key) do
+        # 开放任务用裸键，LPC 静态任务用完整 `zone:key`；一次击杀只给每个任务 +1。
+        case Quest.register_kill_any(quests, [bare_key, enemy_id]) do
           {:ok, new_quests} ->
             %{character | meta: Map.put(character.meta, :quests, new_quests)}
 

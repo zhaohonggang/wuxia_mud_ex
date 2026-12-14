@@ -24,20 +24,26 @@ defmodule Kantele.Character.BegCreditEvent do
         stats = character.meta.stats || %Stats{}
         {stats, _improved} = Kantele.Character.SkillUpgrade.improve(stats, "begging")
 
-        stats =
-          %{stats |
-            potential: (stats.potential || 0) + 1,
+        stats = %{
+          stats
+          | potential: (stats.potential || 0) + 1,
             combat_exp: (stats.combat_exp || 0) + 1
-          }
+        }
 
         combat = character.meta.combat || %Combat{}
         combat = Combat.start_busy(combat, 3 + :rand.uniform(4) - 1)
+
+        # LPC `cmds/std/beg.c:143`：`me->add("state/beg", 1)`（乞讨成功次数，
+        # 由 `record` 读取）。落 meta.marks 持久，与 state/challenge 同形。
+        marks = character.meta.marks || %{}
+        beg_count = Map.get(marks, "state/beg") || 0
 
         meta =
           character.meta
           |> Map.put(:coins, (character.meta.coins || 0) + amount)
           |> Map.put(:stats, stats)
           |> Map.put(:combat, combat)
+          |> Map.put(:marks, Map.put(marks, "state/beg", beg_count + 1))
 
         character = %{character | meta: meta}
         conn = put_character(conn, character)

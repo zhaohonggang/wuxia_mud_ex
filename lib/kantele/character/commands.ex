@@ -473,8 +473,82 @@ defmodule Kantele.Character.Commands do
     parse("list", :bare)
   end
 
-  module(ShopCommand) do
-    parse("shop", :run)
+  # 店铺查询/巫师管理（LPC cmds/usr/shop.c）；注册在裸 `shop` 之前，
+  # 保证 `shop open 扬州` 带参形式先命中。
+  module(ShopAdminCommand) do
+    parse("shop", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    parse("shop", :bare)
+    parse("listshop", :run)
+  end
+
+  # ---- 玩家店铺系统（S3 店主命令）----
+  module(StockCommand) do
+    parse("stock", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    parse("进货", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+  end
+
+  module(UnstockCommand) do
+    parse("unstock", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    parse("出货", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+  end
+
+  module(ModifyCommand) do
+    parse("modify", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    parse("改价", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+  end
+
+  module(JiezhangCommand) do
+    parse("jiezhang", :run)
+    parse("reckoning", :run)
+    parse("结账", :run)
+  end
+
+  module(InviteCommand) do
+    parse("invite", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    # LPC waiter.c init(): ("invite", "vip")
+    parse("vip", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    parse("请客", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+  end
+
+  module(BanCommand) do
+    parse("ban", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    # LPC waiter.c init(): ("ban", "unwelcome",)
+    parse("unwelcome", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    parse("禁止", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
   end
 
   module(BuyCommand) do
@@ -1606,6 +1680,112 @@ defmodule Kantele.Character.Commands do
     parse("计划", :run_bare)
   end
 
+  # W2 运营/活动命令（Task #8）。immortal/admin 门在命令模块内按 LPC 校验。
+  module(WizardOperationsCommand) do
+    parse("recover", :recover, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("flyto", :flyto, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("cpemote", :cpemote, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("edemote", :edemote, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("rnemote", :rnemote, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("giftall", :giftall, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("giveall", :giveall, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("msg", :msg, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("profile", :profile, fn command ->
+      command |> optional(empty() |> spaces() |> word(:arg))
+    end)
+
+    parse("query", :query, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  # W3 安全管理命令（Task #8）。`ban` 已由更早注册的 BanCommand 承担，
+  # 由该模块按 arch 权限分流到 SecurityCommand.ban/2，保留店铺黑户别名。
+  module(SecurityCommand) do
+    parse("blockade", :blockade)
+
+    parse("kickout", :kickout, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("wizlock", :wizlock, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("board", :board, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  # W1 巫师日常排查命令（Task #8）。LPC 权限门：
+  # - arch: examine / find / findusr
+  # - wizard: status1 / ilist / ulist / whohave / cost / weight / ff / qload
+  # findusr 必须注册在 find 之前，避免同前缀吞词。
+  module(WizardDiagnosticsCommand) do
+    parse("examine", :examine, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("findusr", :findusr, fn command ->
+      command |> optional(empty() |> spaces() |> text(:name))
+    end)
+
+    parse("find", :find, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("status1", :status1, fn command ->
+      command |> optional(empty() |> spaces() |> word(:arg))
+    end)
+
+    parse("ilist", :ilist, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+
+    parse("ulist", :ulist)
+    parse("qload", :qload)
+
+    parse("whohave", :whohave, fn command ->
+      command |> optional(empty() |> spaces() |> text(:id))
+    end)
+
+    parse("cost", :cost, fn command ->
+      command |> optional(empty() |> spaces() |> text(:cmd))
+    end)
+
+    parse("weight", :weight, fn command ->
+      command |> optional(empty() |> spaces() |> word(:action))
+    end)
+
+    parse("ff", :ff, fn command ->
+      command |> optional(empty() |> spaces() |> text(:rest))
+    end)
+  end
+
   module(SystemCommand) do
     parse("system", :run)
   end
@@ -1665,6 +1845,17 @@ defmodule Kantele.Character.Commands do
   module(TimeCommand) do
     parse("time", :run)
     parse("时间", :run)
+  end
+
+  # 游戏记录（LPC cmds/usr/record.c）：无参看自己，带参为巫师看他人。
+  module(RecordCommand) do
+    parse("record", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:name))
+    end)
+
+    parse("记录", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:name))
+    end)
   end
 
   module(ClsCommand) do

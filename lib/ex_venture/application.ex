@@ -92,6 +92,7 @@ defmodule ExVenture.Application.KalevalaSupervisor do
       {Kantele.Character.Combat.StatusTracker, []},
       {Kantele.Economy.Auction, []},
       {Kantele.Economy.Stall, []},
+      {Kantele.Economy.Shop, []},
       {Kalevala.Character.Foreman.Supervisor, [name: Kantele.Character.Foreman.Supervisor]}
       | bot_children() ++
           [telnet_listener(telnet_config)]

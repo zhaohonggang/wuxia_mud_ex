@@ -1,6 +1,6 @@
 # `record` 游戏记录命令与统计计数器移植计划（2026-12-13）
 
-> 状态：**已立项，待实现**（Task #7）
+> 状态：**已实现（R1/R2/R3/R4 落地，待提交）**（Task #7，2026-12-14）
 > 权威源：`C:\files\git\mud\cmds\usr\record.c`（123 行）
 > 审计来源：`docs/LPC-EX-缺口审计-2026-12-13.zh-CN.md` §十
 > 原则：输出逐行对齐；计数器必须来自真实行为，不用假数据填充。
@@ -107,3 +107,33 @@
 - LPC `record` 的 help 文本写的是「指令格式: time」，是原版笔误；EX 保留原样还是修正需用户决定，默认逐字保留。
 - 部分计数器在 LPC 中也只有写入没有读取（或反之），需逐项核对，避免「补了显示但行为没写」。
 - EX 的 `mark/*` 键名与 LPC 存在 `mark/job_mine` vs `mark/job_mine1` 之类差异，接入时需做映射表，不直接改历史数据。
+
+---
+
+## 八、实现结果（2026-12-14）
+
+### 落地文件
+- `lib/kantele/character/record.ex`：纯函数层。逐字生成 LPC 全文（HIC/HIY/HIW 色码、64 段 `≡---≡` 分隔线、`%-30s%-20s` 列宽、女性行、丐帮行、`state/go*5`）；统一从 `meta.env` / `meta.marks` / `meta.stats` / `meta.quests` / `attributes` 抽真实计数。
+- `lib/kantele/character/commands/record_command.ex`：命令层。无参看自己；带参巫师门（`Access.wizardp/1`）+ present/find_player 目标解析；未出生/非巫师/无目标三分支文案。
+- `commands.ex`：`record` / `记录` 注册（带可选参数）。
+
+### R3 已补写点（行为已在 EX 存在）
+- `state/beg` ← `beg_credit_event.ex` `:success` 分支（乞讨成功后写 `meta.marks`）。
+- `state/sleep` ← `sleep_command.ex` `start_sleep`（保留原 `temp.sleep_count`，另写持久 mark）。
+- `state/hunt` ← `hunt_command.ex` `send_attack`（EX 无捕兽夹对象，成功发起狩猎时写同形 mark）。
+
+### R4 未建模行为清单（输出仍为 0，与 LPC 缺省一致，但无行为侧写入）
+- `job_zhonghua`（种花）、`job_mine1/2`、`job_transit1/2`（采石/采矿送货）：EX 无对应玩法。
+- `pk` / `pk_win`（屠人大赛）：EX 无 PK 大赛 daemon（LPC `adm/daemons/pkd.c`）。
+- `puzzle`（支线解迷）：EX 有李瘦辞灯谜但外部 API 缺部署 → 降级提示，不落地计数。
+- `fish`（钓鱼，`clone/misc/diaogan.c` 钓竿）：EX 无钓竿对象/玩法。
+- `zhenjiu`（行医，`d/beijing/obj/yinzhen.c` 银针）：EX 银针模块为桩（技能检查依赖缺失），未接计数。
+- `liandan_quest`（炼丹，`d/beijing/npc/liandan_yaochun.c`）：EX 无对应玩法。
+- `state/go`（移动距离）：EX 移动走房间进程中央管线（`Room.movement_request`），无逐次成功移动钩子；加计数需改全服移动路径，风险高，另立任务处理。
+
+以上项不静默填假数据：`Record.unmodeled/0` 显式列出，测试校验清单不被悄悄删减。
+
+### 验证
+- `test/kantele/character/record_test.exs`：**21 tests / 0 failures**（路由/权限/字段/色码/列宽/女性/丐帮/go*5/未建模清单）。
+- R3 行为侧回归：`beg_events_test` / `sleep_command_test` / `hunt_command_test` 加计数断言。四套合计 **39 tests / 0 failures**。
+- `mix compile --no-start` 通过；未跑全量回归（`AGENTS.md §0.4`）。

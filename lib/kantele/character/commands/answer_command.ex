@@ -28,6 +28,8 @@ defmodule Kantele.Character.AnswerCommand do
   alias Kantele.Character.Records
   alias Kantele.Character.Stats
   alias Kantele.Communication
+  alias Kantele.Quest.Static
+  alias Kantele.Quest.StaticFlow
   alias Kantele.World.Forging
   alias Kantele.World.Invasion
   alias Kantele.World.Items
@@ -61,18 +63,30 @@ defmodule Kantele.Character.AnswerCommand do
   @c_num ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
 
   def run(conn, %{"rest" => rest}) when is_binary(rest) do
-    case maybe_forge(conn, rest) do
-      {:ok, conn} -> conn
+    case handle_static_quest(conn, rest) do
+      {:ok, conn} ->
+        conn
+
       :passthrough ->
-        case handle_dianshi(conn, rest) do
-          {:ok, conn} -> conn
+        case maybe_forge(conn, rest) do
+          {:ok, conn} ->
+            conn
+
           :passthrough ->
-            case handle_quest_gift(conn, rest) do
-              {:ok, conn} -> conn
+            case handle_dianshi(conn, rest) do
+              {:ok, conn} ->
+                conn
+
               :passthrough ->
-                case handle_ask_you(conn, rest) do
-                  {:ok, conn} -> conn
-                  :passthrough -> stub_message(conn)
+                case handle_quest_gift(conn, rest) do
+                  {:ok, conn} ->
+                    conn
+
+                  :passthrough ->
+                    case handle_ask_you(conn, rest) do
+                      {:ok, conn} -> conn
+                      :passthrough -> stub_message(conn)
+                    end
                 end
             end
         end
@@ -80,15 +94,171 @@ defmodule Kantele.Character.AnswerCommand do
   end
 
   def run(conn, %{}) do
-    case maybe_forge(conn, nil) do
-      {:ok, conn} -> conn
+    case handle_static_quest(conn, "") do
+      {:ok, conn} ->
+        conn
+
       :passthrough ->
-        # 殿试出题期间裸 answer（无 arg）：LPC do_answer(nil) →
-        # `say 你要回答什么?`（kangxi.c:153-154）；无题时保持原 stub。
-        case handle_dianshi(conn, "") do
-          {:ok, conn} -> conn
-          :passthrough -> stub_empty(conn)
+        case maybe_forge(conn, nil) do
+          {:ok, conn} ->
+            conn
+
+          :passthrough ->
+            # 殿试出题期间裸 answer（无 arg）：LPC do_answer(nil) →
+            # `say 你要回答什么?`（kangxi.c:153-154）；无题时保持原 stub。
+            case handle_dianshi(conn, "") do
+              {:ok, conn} -> conn
+              :passthrough -> stub_empty(conn)
+            end
         end
+    end
+  end
+
+  # ---- 静态任务确认 / 选择（LPC QUEST_D input_to） ----
+
+  defp handle_static_quest(conn, rest) do
+    character = current_character(conn, conn.character)
+
+    case PlayerMeta.get_temp(character.meta, :static_quest) do
+      nil ->
+        :passthrough
+
+      %{mode: :confirm} = session ->
+        static_confirm(conn, character, session, rest)
+
+      %{mode: :select} = session ->
+        static_select(conn, character, session, rest)
+
+      _ ->
+        :passthrough
+    end
+  end
+
+  defp static_confirm(conn, character, session, rest) do
+    file = Map.get(session, :file)
+    name = Static.name(file)
+
+    cond do
+      String.downcase(String.trim(rest)) in ["y", "yes", "是"] ->
+        case StaticFlow.accept(character, file) do
+          {:ok, accepted} ->
+            accepted = clear_static_session(accepted)
+            Records.save(accepted)
+
+            text = "(你接受了任务：#{name})\n"
+
+            {:ok,
+             conn
+             |> put_character(accepted)
+             |> render(CommandView, "text", %{text: text})
+             |> prompt(CommandView, "prompt", %{})}
+
+          {:error, reason} ->
+            text = static_reject_text(reason, name)
+
+            {:ok,
+             conn
+             |> clear_static_session_conn()
+             |> render(CommandView, "text", %{text: text})
+             |> prompt(CommandView, "prompt", %{})}
+        end
+
+      String.downcase(String.trim(rest)) in ["n", "no", "否"] ->
+        text = "(你放弃接受任务：#{name})\n"
+
+        {:ok,
+         conn
+         |> clear_static_session_conn()
+         |> render(CommandView, "text", %{text: text})
+         |> prompt(CommandView, "prompt", %{})}
+
+      true ->
+        {:ok,
+         conn
+         |> render(CommandView, "text", %{text: "\n你要接受这一个任务吗？ (Y/n) "})
+         |> prompt(CommandView, "prompt", %{})}
+    end
+  end
+
+  defp static_select(conn, character, session, rest) do
+    files = Map.get(session, :files, [])
+    text = String.trim(rest)
+
+    cond do
+      text == "" ->
+        static_select_reprompt(conn, "请选择？")
+
+      text == "0" ->
+        {:ok,
+         conn
+         |> clear_static_session_conn()
+         |> render(CommandView, "text", %{text: ""})
+         |> prompt(CommandView, "prompt", %{})}
+
+      true ->
+        case Integer.parse(text) do
+          {index, ""} when index >= 1 and index <= length(files) ->
+            file = Enum.at(files, index - 1)
+            npc_name = Map.get(session, :npc_name) || "对方"
+
+            conn =
+              Enum.reduce(StaticFlow.assign_messages(file, npc_name, "你"), conn, fn line, acc ->
+                Helpers.broadcast_vision(acc, character.room_id, line)
+              end)
+
+            next_session = %{
+              mode: :confirm,
+              file: file,
+              npc_id: Map.get(session, :npc_id),
+              npc_name: npc_name
+            }
+
+            {:ok,
+             conn
+             |> put_static_session(next_session)
+             |> render(CommandView, "text", %{text: "\n你要接受这一个任务吗？ (Y/n)\n"})
+             |> prompt(CommandView, "prompt", %{})}
+
+          {_index, ""} ->
+            static_select_reprompt(conn, "请输入正确的数字，请选择？")
+
+          _ ->
+            static_select_reprompt(conn, "请输入数字，请选择？")
+        end
+    end
+  end
+
+  defp static_select_reprompt(conn, text) do
+    {:ok,
+     conn
+     |> render(CommandView, "text", %{text: text})
+     |> prompt(CommandView, "prompt", %{})}
+  end
+
+  defp put_static_session(conn, session) do
+    character = current_character(conn, conn.character)
+    meta = PlayerMeta.put_temp(character.meta, :static_quest, session)
+    put_character(conn, %{character | meta: meta})
+  end
+
+  defp clear_static_session_conn(conn) do
+    character = current_character(conn, conn.character)
+    put_character(conn, clear_static_session(character))
+  end
+
+  defp clear_static_session(character) do
+    %{character | meta: PlayerMeta.delete_temp(character.meta, :static_quest)}
+  end
+
+  defp static_reject_text(reason, name) do
+    case reason do
+      :precondition -> "你目前还不能接受「#{name}」这桩差事。\n"
+      :full -> "你的任务日志满了。\n"
+      :duplicate -> "这差事你已在办，何必再问？\n"
+      :done -> "这桩差事你早已办妥，无需重复。\n"
+      :chain_blocked -> "欲成此事，须先把前头的差事办妥。\n"
+      :mutex_blocked -> "你正有相涉的要事在身，眼下接不得这桩差事。\n"
+      other -> "你暂时无法接受「#{name}」：#{inspect(other)}\n"
     end
   end
 
@@ -123,11 +293,11 @@ defmodule Kantele.Character.AnswerCommand do
 
     case {quest_gift, answer} do
       {%{npc: npc, obj: obj, gongxian: gongxian}, answer}
-          when answer in ["y", "yes", "是"] ->
+      when answer in ["y", "yes", "是"] ->
         accept_quest_gift(conn, character, npc, obj, gongxian)
 
       {%{npc: _npc, obj: _obj, gongxian: _gongxian}, answer}
-          when answer in ["n", "no", "否"] ->
+      when answer in ["n", "no", "否"] ->
         decline_quest_gift(conn, character)
 
       {nil, _} ->
@@ -154,6 +324,7 @@ defmodule Kantele.Character.AnswerCommand do
 
       true ->
         item = Kantele.World.Item.fetch(obj)
+
         instance = %Instance{
           id: Instance.generate_id(),
           item_id: item.id,
@@ -162,6 +333,7 @@ defmodule Kantele.Character.AnswerCommand do
         }
 
         new_stats = %{stats | gongxian: current_gongxian - gongxian}
+
         new_meta =
           character.meta
           |> Map.put(:stats, new_stats)

@@ -325,10 +325,11 @@ defmodule Kantele.World.NpcActionHandlers do
     }
   }
 
-  # 全局动词兜底：对动态 spawn 的 NPC（如灵蛇/毒蛇）生效，
+  # 全局动词兜底：对动态 spawn 的 NPC（如灵蛇/毒蛇、门派惩罚者）生效，
   # 它们不绑定特定房间，room_id 级注册表中查不到。
   @global_verbs %{
-    "bian" => {Kantele.World.NpcActions.ConvertBian, :run}
+    "bian" => {Kantele.World.NpcActions.ConvertBian, :run},
+    "halt" => {Kantele.World.NpcActions.Punisher, :run}
   }
 
   @doc """

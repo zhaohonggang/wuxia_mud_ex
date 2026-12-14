@@ -7,10 +7,18 @@ defmodule Kantele.Character.ListCommand do
 
   use Kalevala.Character.Command
 
+  alias Kantele.Character.ShopTrade
+
   def run(conn, params) do
-    conn
-    |> event("shop/list", %{name: params["name"]})
-    |> assign(:prompt, false)
+    case ShopTrade.open_shop_in_room(conn) do
+      nil ->
+        conn
+        |> event("shop/list", %{name: params["name"]})
+        |> assign(:prompt, false)
+
+      shop ->
+        ShopTrade.list(conn, shop)
+    end
   end
 
   # 裸 `list`（无参数）走这里
@@ -27,15 +35,23 @@ defmodule Kantele.Character.BuyCommand do
 
   use Kalevala.Character.Command
 
+  alias Kantele.Character.ShopTrade
+
   @max_quantity 100
 
   def run(conn, params) do
     raw = params["item_name"] || ""
     {item_name, quantity} = parse_quantity(raw)
 
-    conn
-    |> event("shop/buy", %{item_name: item_name, quantity: min(quantity, @max_quantity)})
-    |> assign(:prompt, false)
+    case ShopTrade.open_shop_in_room(conn) do
+      nil ->
+        conn
+        |> event("shop/buy", %{item_name: item_name, quantity: min(quantity, @max_quantity)})
+        |> assign(:prompt, false)
+
+      shop ->
+        ShopTrade.buy(conn, shop, item_name, quantity)
+    end
   end
 
   defp parse_quantity(raw) do
@@ -72,7 +88,9 @@ defmodule Kantele.Character.AskCommand do
             # 无 AskHandler：先检查是否有 quest_gift 物品提供（answer Y|N 流），
             # 否则落回事件流（inquiries/quest/turn_in 等）
             case handle_quest_gift_offer(conn, npc, keyword) do
-              {:ok, conn} -> conn
+              {:ok, conn} ->
+                conn
+
               :passthrough ->
                 conn
                 |> event("characters/ask", %{name: name, keyword: keyword})
@@ -117,7 +135,10 @@ defmodule Kantele.Character.AskCommand do
          |> render(
            CommandView,
            "text",
-           %{text: "#{npc.name} 摇了摇头，说：我这里有一件#{item.name}，需要#{gongxian}门贡才能换。你愿意接受吗？（answer Y/N）\n"}
+           %{
+             text:
+               "#{npc.name} 摇了摇头，说：我这里有一件#{item.name}，需要#{gongxian}门贡才能换。你愿意接受吗？（answer Y/N）\n"
+           }
          )
          |> prompt(CommandView, "prompt", %{})}
     end
@@ -133,6 +154,7 @@ defmodule Kantele.Character.AskCommand do
 
     Enum.find_value(characters, fn char ->
       aliases = Map.get(char.meta, :aliases, []) || []
+
       cond do
         char.name == name or name in aliases ->
           {:ok, char}

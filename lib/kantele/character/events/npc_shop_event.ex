@@ -334,6 +334,7 @@ defmodule Kantele.Character.NpcAskEvent do
 
   alias Kantele.World.Items
   alias Kantele.Quest
+  alias Kantele.Quest.Static
   alias Kantele.Npc.Quester
   alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers
@@ -352,6 +353,21 @@ defmodule Kantele.Character.NpcAskEvent do
           Map.merge(data, %{reply_to: reply_to, asker_id: asker_id}),
           answer
         )
+
+      keyword in ["quest", "任务"] and
+          (Static.assigned_by_id?(conn.character.id) or Static.rewarded_by_id?(conn.character.id)) ->
+        # LPC cmds/std/ask.c:117-121 的 QUEST_D 回落；completeQuest/doReward
+        # 与 askQuest/doAssign 都在玩家进程内结算，NPC 只转交事件。
+        send(
+          reply_to,
+          %Kalevala.Event{
+            from_pid: self(),
+            topic: "quest/static-ask",
+            data: %{npc_id: conn.character.id, npc_name: conn.character.name}
+          }
+        )
+
+        conn
 
       turn_in = conn.character.meta.turn_in ->
         # 任务交付引导（A11/N6 v0 + q1-T2）：

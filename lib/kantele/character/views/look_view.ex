@@ -4,6 +4,11 @@ defmodule Kantele.Character.LookView do
   alias Kalevala.Character.Conn.EventText
   alias Kantele.Character.CharacterView
   alias Kantele.Character.ItemView
+  alias Kantele.Character.NonPlayerMeta
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.Quest
+  alias Kantele.Quest.Static
+  alias Kantele.Quest.StaticFlow
 
   def render("look", %{room: room, characters: characters, item_instances: item_instances}) do
     %EventText{
@@ -45,7 +50,12 @@ defmodule Kantele.Character.LookView do
     }
   end
 
-  def render("look.extra", %{room: room, characters: characters, item_instances: item_instances}) do
+  def render(
+        "look.extra",
+        %{room: room, characters: characters, item_instances: item_instances} = assigns
+      ) do
+    viewer = Map.get(assigns, :viewer)
+
     %EventText{
       topic: "Room.Info.Extra",
       data: %{},
@@ -53,7 +63,8 @@ defmodule Kantele.Character.LookView do
         render("look.extra.text", %{
           characters: characters,
           item_instances: item_instances,
-          room: room
+          room: room,
+          viewer: viewer
         })
     }
   end
@@ -68,12 +79,13 @@ defmodule Kantele.Character.LookView do
   def render("look.extra.text", %{
         characters: characters,
         item_instances: item_instances,
-        room: room
+        room: room,
+        viewer: viewer
       }) do
     lines = [
       render("_items", %{item_instances: item_instances}),
       render("_exits", %{room: room}),
-      render("_characters", %{characters: characters})
+      render("_characters", %{characters: characters, viewer: viewer})
     ]
 
     lines
@@ -90,7 +102,9 @@ defmodule Kantele.Character.LookView do
         View.join(description, [~s({color foreground="white"}), feature.keyword, "{/color}"])
       end)
 
-    description = [room.description] ++ features ++ weather_descriptions(room) ++ indoor_light_description(room)
+    description =
+      [room.description] ++
+        features ++ weather_descriptions(room) ++ indoor_light_description(room)
 
     description
     |> Enum.reject(fn line -> line == "" end)
@@ -149,29 +163,57 @@ defmodule Kantele.Character.LookView do
     exits =
       room.exits
       |> Enum.map(fn room_exit ->
-        ~i({exit name="#{Kalevala.Output.Tags.escape_attribute(room_exit.exit_name)}"}#{
-          Kalevala.Output.Tags.escape(room_exit.exit_name)
-        }{/exit})
+        ~i({exit name="#{Kalevala.Output.Tags.escape_attribute(room_exit.exit_name)}"}#{Kalevala.Output.Tags.escape(room_exit.exit_name)}{/exit})
       end)
       |> View.join(" ")
 
     View.join(["Exits:", exits], " ")
   end
 
+  def render("look.extra.text", assigns) do
+    render("look.extra.text", Map.put(assigns, :viewer, nil))
+  end
+
   def render("_characters", %{characters: []}), do: nil
 
-  def render("_characters", %{characters: characters}) do
+  def render("_characters", %{characters: characters} = assigns) do
+    viewer = Map.get(assigns, :viewer)
+
     characters =
       characters
-      |> Enum.map(&render("_character", %{character: &1}))
+      |> Enum.map(&render("_character", %{character: &1, viewer: viewer}))
       |> View.join("\n")
 
     View.join(["You see:", characters], "\n")
   end
 
-  def render("_character", %{character: character}) do
-    ~i(- #{CharacterView.render("name", %{character: character})})
+  def render("_character", %{character: character} = assigns) do
+    viewer = Map.get(assigns, :viewer)
+    marker = if quest_available?(viewer, character), do: "！", else: ""
+    ~i(- #{marker}#{CharacterView.render("name", %{character: character})})
   end
+
+  # LPC cmds/std/look.c:248：`!userp(ob) && QUEST_D->hasQuest(this_player(), ob)`。
+  # EX 的 NPC meta 类型是 NonPlayerMeta；玩家不显示标记，也只为真正可接的任务显示。
+  defp quest_available?(viewer, character) do
+    match?(%NonPlayerMeta{}, character.meta) and
+      Static.assigned_by_id?(character.id) and
+      has_assignable_quest?(viewer, character.id)
+  end
+
+  defp has_assignable_quest?(%{meta: %PlayerMeta{} = meta} = viewer, npc_id) do
+    quests =
+      case meta.quests do
+        nil -> Quest.new()
+        state -> state
+      end
+
+    Enum.any?(Static.for_assigner_id(npc_id), fn definition ->
+      StaticFlow.assignable?(definition.file, viewer, quests)
+    end)
+  end
+
+  defp has_assignable_quest?(_viewer, _npc_id), do: false
 
   def render("_items", %{item_instances: []}), do: nil
 

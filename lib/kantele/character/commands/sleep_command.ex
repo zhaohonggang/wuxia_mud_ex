@@ -152,11 +152,19 @@ defmodule Kantele.Character.SleepCommand do
       new_temp = Map.delete(new_temp, "rent_paid")
     end
 
-    # 增加睡眠计数（PlayerMeta 无 state 字段，计数放入 temp）
+    # 增加睡眠计数：temp 里的 sleep_count 保留（唤醒逻辑用）；
+    # 另写持久 mark "state/sleep"（LPC `cmds/std/sleep.c:88` 的
+    # `me->add("state/sleep", 1)`，由 record 读取）。
     sleep_count = (character.meta.temp["sleep_count"] || 0) + 1
     new_temp = Map.put(new_temp, "sleep_count", sleep_count)
 
-    new_meta = Map.put(character.meta, :temp, new_temp)
+    marks = character.meta.marks || %{}
+    state_sleep = Map.get(marks, "state/sleep") || 0
+
+    new_meta =
+      character.meta
+      |> Map.put(:temp, new_temp)
+      |> Map.put(:marks, Map.put(marks, "state/sleep", state_sleep + 1))
 
     new_character = %{character | meta: new_meta}
     new_conn = put_character(conn, new_character)

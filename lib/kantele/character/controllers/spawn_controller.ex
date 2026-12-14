@@ -14,6 +14,25 @@ defmodule Kantele.Character.SpawnController do
   alias Kantele.Communication
   alias Kantele.Item.Equip
   alias Kantele.World.Item, as: WorldItem
+  alias Kantele.World.NpcActions.Catcher
+  alias Kantele.World.NpcActions.Punisher
+
+  @impl true
+  def recv_event(conn, %Kalevala.Event{topic: "punisher/start_punish", data: data}) do
+    case Punisher.start_punish(conn, data.target, data.family) do
+      {:ok, conn} -> conn
+    end
+  end
+
+  @impl true
+  def recv_event(conn, %Kalevala.Event{topic: "catcher/start_catch", data: data}) do
+    case Catcher.start_catch(conn, data.target) do
+      {:ok, conn} -> conn
+    end
+  end
+
+  @impl true
+  def recv_event(conn, _event), do: conn
 
   @impl true
   def init(conn) do

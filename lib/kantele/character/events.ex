@@ -14,6 +14,7 @@ defmodule Kantele.Character.Events do
   alias Kantele.Character.EmoteEvent
   alias Kantele.Character.ExpellEvent
   alias Kantele.Character.SayEvent
+  alias Kantele.Character.StaticQuestEvent
   alias Kantele.Character.TellEvent
   alias Kantele.Character.SchemeStepEvent
   alias Kantele.Character.ClosedStepEvent
@@ -39,6 +40,8 @@ defmodule Kantele.Character.Events do
     module(ConditionEvent) do
       event("poison/apply", :apply)
       event("condition/tick", :tick)
+      # NPC 侧 clear_condition("killer") 等具名清除，须在宿主进程执行。
+      event("condition/clear", :clear_named_event)
     end
 
     module(RespirateEvent) do
@@ -69,6 +72,27 @@ defmodule Kantele.Character.Events do
       event("character/restore", :run)
     end
 
+    # Task #8 W2：immortal/admin 命令必须走目标进程自更新，不能在命令进程里
+    # 直接改别人 vitals/inventory。
+    module(AdminRecoverEvent) do
+      event("admin/recover", :run)
+    end
+
+    module(AdminGiveItemEvent) do
+      event("admin/give-item", :run)
+    end
+
+    # Task #8 W3：kickout 同样必须走目标 Foreman 进程，由目标自己落盘并断线。
+    module(AdminKickoutEvent) do
+      event("admin/kickout", :run)
+    end
+
+    # Task #4 T5：捕快 catch_ob 的落狱链（move/vitals/conditions/unconcious）。
+    module(CatcherCaptureEvent) do
+      event("catcher/capture", :run)
+      event("catcher/no_fight", :run_no_fight)
+    end
+
     module(ShopEvent) do
       event("shop/list-result", :list_result)
       event("shop/buy-result", :buy_result)
@@ -81,10 +105,20 @@ defmodule Kantele.Character.Events do
       event("quest/cancel-result", :cancel_result)
     end
 
+    # LPC QUEST_D 静态任务：NPC 只转发 ask，玩家侧完成 doReward/doAssign。
+    module(StaticQuestEvent) do
+      event("quest/static-ask", :ask)
+    end
+
     module(FamilyEvent) do
       event("family/result", :result)
       # #744 LPC call_out("do_recruit", 2, ob) 的到期回调
       event("family/recruit-delayed", :recruit_delayed)
+    end
+
+    # Task #4 T6：punishd.c::family_punish 无惩罚者门派的直接清理分支。
+    module(FamilyPunishClearEvent) do
+      event("family/punish_clear", :run)
     end
 
     module(DetachEvent) do
@@ -432,6 +466,12 @@ defmodule Kantele.Character.NonPlayerEvents do
       event("poison/apply", :apply)
       event("condition/tick", :tick)
       event("condition/apply", :apply_named)
+      event("condition/clear", :clear_named_event)
+    end
+
+    # Task #4 T5：捕快心跳扫描（LPC zhang.c::scan），由 start_catch 自投递。
+    module(CatcherScanEvent) do
+      event("catcher/scan", :scan_event)
     end
 
     module(VoteEvent) do
@@ -541,6 +581,10 @@ defmodule Kantele.Character.NonPlayerEvents do
     module(NpcFamilyEvent) do
       event("family/apprentice", :apprentice)
       event("family/detach", :detach)
+    end
+
+    module(FamilyPunishClearEvent) do
+      event("family/punish_clear", :run)
     end
 
     module(CoagentEvent) do

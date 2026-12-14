@@ -65941,3 +65941,1417 @@ chats = [
     drop_a = { id = "sherou" }
     drop_b = { id = "shedan" }
   }
+# Task #4 T4/T5: LPC punishers and catcher (generated from LPC sources)
+
+# LPC: C:/files/git/mud/kungfu/class/misc/chongxu.c
+  characters "punisher_wudang_chongxu" {
+    name = "冲虚"
+    aliases = ["punisher_wudang_chongxu", "chong xu", "xu"]
+    description = "他就是武当派的高手冲虚道长，道貌岸然，飘飘欲仙。"
+    gender = "男性"
+    age = 55
+    score = 10000000
+    family = "武当派"
+    combat = {
+      attitude = "peaceful"
+      str = 32
+      int = 33
+      con = 32
+      dex = 31
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "武当派" },
+      { key = "punisher/source" value = "/kungfu/class/misc/chongxu.c" }
+    ]
+    skills = [
+      { skill = "force" level = 280 },
+      { skill = "wudang-xinfa" level = 280 },
+      { skill = "taiji-shengong" level = 280 },
+      { skill = "dodge" level = 250 },
+      { skill = "tiyunzong" level = 250 },
+      { skill = "unarmed" level = 270 },
+      { skill = "taiji-quan" level = 270 },
+      { skill = "strike" level = 270 },
+      { skill = "wudang-zhang" level = 270 },
+      { skill = "hand" level = 270 },
+      { skill = "paiyun-shou" level = 270 },
+      { skill = "parry" level = 270 },
+      { skill = "sword" level = 270 },
+      { skill = "wudang-jian" level = 270 },
+      { skill = "taiji-jian" level = 270 },
+      { skill = "taoism" level = 250 },
+      { skill = "literate" level = 100 },
+      { skill = "medical" level = 260 },
+      { skill = "liandan-shu" level = 260 },
+      { type = "force" skill = "taiji-shengong" },
+      { type = "dodge" skill = "tiyunzong" },
+      { type = "unarmed" skill = "taiji-quan" },
+      { type = "parry" skill = "taiji-quan" },
+      { type = "sword" skill = "taiji-jian" },
+      { type = "strike" skill = "wudang-zhang" },
+      { type = "unarmed" skill = "taiji-quan" },
+      { type = "strike" skill = "wudang-zhang" }
+    ]
+    carry = [
+      { id = items.changjian.id },
+      { id = wudang.items.whiterobe.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/fangsheng.c
+  characters "punisher_shaolin_fangsheng" {
+    name = "方生"
+    aliases = ["punisher_shaolin_fangsheng", "fang sheng", "fang"]
+    description = "他面目慈和，显然是一得道高僧。"
+    gender = "男性"
+    age = 40
+    score = 10000000
+    family = "少林寺"
+    combat = {
+      attitude = "friendly"
+      str = 35
+      int = 31
+      con = 37
+      dex = 32
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2450000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "少林寺" },
+      { key = "punisher/source" value = "/kungfu/class/misc/fangsheng.c" }
+    ]
+    skills = [
+      { skill = "force" level = 270 },
+      { skill = "hunyuan-yiqi" level = 270 },
+      { skill = "dodge" level = 260 },
+      { skill = "shaolin-shenfa" level = 260 },
+      { skill = "finger" level = 270 },
+      { skill = "strike" level = 270 },
+      { skill = "hand" level = 260 },
+      { skill = "claw" level = 260 },
+      { skill = "parry" level = 260 },
+      { skill = "nianhua-zhi" level = 270 },
+      { skill = "sanhua-zhang" level = 270 },
+      { skill = "fengyun-shou" level = 260 },
+      { skill = "longzhua-gong" level = 260 },
+      { skill = "buddhism" level = 260 },
+      { skill = "literate" level = 120 },
+      { type = "force" skill = "hunyuan-yiqi" },
+      { type = "dodge" skill = "shaolin-shenfa" },
+      { type = "finger" skill = "nianhua-zhi" },
+      { type = "strike" skill = "sanhua-zhang" },
+      { type = "hand" skill = "fengyun-shou" },
+      { type = "claw" skill = "longzhua-gong" },
+      { type = "parry" skill = "nianhua-zhi" },
+      { type = "finger" skill = "nianhua-zhi" },
+      { type = "strike" skill = "sanhua-zhang" }
+    ]
+    carry = [
+      { id = shaolin.items.xuan_cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/murenqing.c
+  characters "punisher_huashan_murenqing" {
+    name = "穆人清"
+    description = "拳剑无双的华山派长辈穆人清。"
+    aliases = ["punisher_huashan_murenqing", "mu renqing", "mu", "renqing"]
+    gender = "男性"
+    age = 56
+    score = 10000000
+    family = "华山派"
+    combat = {
+      attitude = "peaceful"
+      str = 33
+      int = 36
+      con = 31
+      dex = 34
+      max_qi = 5000
+      qi = 6000
+      max_jing = 3000
+      jing = 3000
+      neili = 7200
+      max_neili = 7200
+      jiali = 150
+      combat_exp = 2400000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "华山派" },
+      { key = "punisher/source" value = "/kungfu/class/misc/murenqing.c" }
+    ]
+    skills = [
+      { skill = "cuff" level = 270 },
+      { skill = "force" level = 270 },
+      { skill = "sword" level = 280 },
+      { skill = "dodge" level = 280 },
+      { skill = "parry" level = 270 },
+      { skill = "strike" level = 270 },
+      { skill = "zixia-shengong" level = 270 },
+      { skill = "poyu-quan" level = 270 },
+      { skill = "huashan-jian" level = 280 },
+      { skill = "hunyuan-zhang" level = 270 },
+      { skill = "feiyan-huixiang" level = 280 },
+      { skill = "literate" level = 120 },
+      { type = "cuff" skill = "poyu-quan" },
+      { type = "force" skill = "zixia-shengong" },
+      { type = "dodge" skill = "feiyan-huixiang" },
+      { type = "parry" skill = "huashan-jian" },
+      { type = "sword" skill = "huashan-jian" },
+      { type = "strike" skill = "hunyuan-zhang" },
+      { type = "cuff" skill = "poyu-quan" },
+      { type = "strike" skill = "hunyuan-zhang" }
+    ]
+    carry = [
+      { id = items.cloth.id },
+      { id = items.changjian.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/guoxiang.c
+  characters "punisher_emei_guoxiang" {
+    name = "郭襄"
+    aliases = ["punisher_emei_guoxiang", "guo xiang", "guo"]
+    description = "她是峨嵋派的开山祖师。"
+    gender = "女性"
+    age = 24
+    score = 10000000
+    family = "峨嵋派"
+    combat = {
+      attitude = "peaceful"
+      str = 29
+      int = 39
+      con = 37
+      dex = 37
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7000
+      max_neili = 7000
+      combat_exp = 2400000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "峨嵋派" },
+      { key = "punisher/source" value = "/kungfu/class/misc/guoxiang.c" }
+    ]
+    skills = [
+      { skill = "force" level = 270 },
+      { skill = "dodge" level = 270 },
+      { skill = "finger" level = 270 },
+      { skill = "parry" level = 270 },
+      { skill = "strike" level = 270 },
+      { skill = "sword" level = 270 },
+      { skill = "literate" level = 250 },
+      { skill = "mahayana" level = 250 },
+      { skill = "buddhism" level = 250 },
+      { skill = "jinding-zhang" level = 270 },
+      { skill = "tiangang-zhi" level = 270 },
+      { skill = "huifeng-jian" level = 270 },
+      { skill = "zhutian-bu" level = 270 },
+      { skill = "emei-xinfa" level = 270 },
+      { skill = "linji-zhuang" level = 270 },
+      { type = "force" skill = "linji-zhuang" },
+      { type = "finger" skill = "tiangang-zhi" },
+      { type = "dodge" skill = "zhutian-bu" },
+      { type = "strike" skill = "jinding-zhang" },
+      { type = "sword" skill = "huifeng-jian" },
+      { type = "parry" skill = "huifeng-jian" }
+    ]
+    carry = [
+      { id = items.changjian.id },
+      { id = city.items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/taogu.c
+  characters "punisher_taohua_taogu" {
+    name = "桃谷老仙"
+    aliases = ["punisher_taohua_taogu", "taogu laoxian", "laoxian"]
+    description = "他据说是桃谷六仙的长辈，出身于东海桃花岛。"
+    gender = "男性"
+    age = 58
+    score = 10000000
+    family = "桃花岛"
+    combat = {
+      attitude = "peaceful"
+      str = 35
+      int = 31
+      con = 32
+      dex = 31
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "桃花岛" },
+      { key = "punisher/source" value = "/kungfu/class/misc/taogu.c" }
+    ]
+    skills = [
+      { skill = "force" level = 280 },
+      { skill = "bibo-shengong" level = 280 },
+      { skill = "dodge" level = 250 },
+      { skill = "anying-fuxiang" level = 250 },
+      { skill = "finger" level = 270 },
+      { skill = "tanzhi-shentong" level = 270 },
+      { skill = "hand" level = 270 },
+      { skill = "lanhua-shou" level = 270 },
+      { skill = "parry" level = 270 },
+      { skill = "sword" level = 270 },
+      { skill = "yuxiao-jian" level = 270 },
+      { skill = "qimen-wuxing" level = 250 },
+      { skill = "literate" level = 100 },
+      { type = "force" skill = "bibo-shengong" },
+      { type = "dodge" skill = "anying-fuxiang" },
+      { type = "finger" skill = "tanzhi-shentong" },
+      { type = "parry" skill = "tanzhi-shentong" },
+      { type = "sword" skill = "yuxiao-jian" },
+      { type = "hand" skill = "lanhua-shou" },
+      { type = "finger" skill = "tanzhi-shentong" },
+      { type = "hand" skill = "lanhua-shou" }
+    ]
+    carry = [
+      { id = items.changjian.id },
+      { id = wudang.items.whiterobe.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/zhong.c
+  characters "punisher_shenlong_zhong" {
+    name = "钟志灵"
+    description = "这头陀身材奇高，而且瘦得出奇；脸上皮包骨头、双目深陷，当真便如僵尸一般。"
+    aliases = ["punisher_shenlong_zhong", "pang toutuo", "pang", "toutuo"]
+    gender = "男性"
+    age = 44
+    score = 10000000
+    family = "神龙教"
+    combat = {
+      attitude = "peaceful"
+      str = 32
+      int = 28
+      con = 31
+      dex = 25
+      max_qi = 4700
+      qi = 4700
+      max_jing = 2400
+      jing = 2400
+      neili = 5800
+      max_neili = 5800
+      jiali = 120
+      combat_exp = 1200000
+      shen_type = -1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "神龙教" },
+      { key = "punisher/source" value = "/kungfu/class/misc/zhong.c" }
+    ]
+    skills = [
+      { skill = "force" level = 200 },
+      { skill = "hand" level = 200 },
+      { skill = "strike" level = 200 },
+      { skill = "staff" level = 200 },
+      { skill = "parry" level = 200 },
+      { skill = "dodge" level = 200 },
+      { skill = "yixingbu" level = 200 },
+      { skill = "shenlong-bashi" level = 200 },
+      { skill = "huagu-mianzhang" level = 200 },
+      { skill = "shenlong-xinfa" level = 200 },
+      { skill = "shedao-qigong" level = 200 },
+      { type = "staff" skill = "shedao-qigong" },
+      { type = "force" skill = "shenlong-xinfa" },
+      { type = "hand" skill = "shenlong-bashi" },
+      { type = "strike" skill = "huagu-mianzhang" },
+      { type = "parry" skill = "shedao-qigong" },
+      { type = "dodge" skill = "yixingbu" },
+      { type = "hand" skill = "shenlong-bashi" },
+      { type = "strike" skill = "huagu-mianzhang" }
+    ]
+    carry = [
+      { id = items.cloth.id },
+      { id = items.gangzhang.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/wangjiantong.c
+  characters "punisher_gaibang_wangjiantong" {
+    name = "汪剑通"
+    aliases = ["punisher_gaibang_wangjiantong", "wang jiantong", "wang", "jiantong"]
+    description = "他体态魁梧，相貌威严。"
+    gender = "男性"
+    age = 54
+    score = 10000000
+    family = "丐帮"
+    combat = {
+      attitude = "peaceful"
+      str = 35
+      int = 30
+      con = 33
+      dex = 31
+      max_qi = 6000
+      qi = 6000
+      max_jing = 3000
+      jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2600000
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "丐帮" },
+      { key = "punisher/source" value = "/kungfu/class/misc/wangjiantong.c" }
+    ]
+    skills = [
+      { skill = "force" level = 270 },
+      { skill = "huntian-qigong" level = 270 },
+      { skill = "dodge" level = 250 },
+      { skill = "feiyan-zoubi" level = 250 },
+      { skill = "parry" level = 250 },
+      { skill = "staff" level = 270 },
+      { skill = "strike" level = 270 },
+      { skill = "dragon-strike" level = 270 },
+      { skill = "dagou-bang" level = 270 },
+      { skill = "begging" level = 200 },
+      { skill = "checking" level = 200 },
+      { skill = "training" level = 180 },
+      { type = "force" skill = "huntian-qigong" },
+      { type = "dodge" skill = "feiyan-zoubi" },
+      { type = "parry" skill = "dragon-strike" },
+      { type = "staff" skill = "dagou-bang" },
+      { type = "strike" skill = "dragon-strike" },
+      { type = "strike" skill = "dragon-strike" }
+    ]
+    carry = [
+      { id = items.gangzhang.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/popo.c
+  characters "punisher_gumu_popo" {
+    name = "老婆婆"
+    aliases = ["punisher_gumu_popo", "lao popo", "popo"]
+    description = "这是古墓派不出世的高人，江湖上鲜有人知。"
+    gender = "女性"
+    age = 53
+    score = 10000000
+    family = "古墓派"
+    combat = {
+      attitude = "peaceful"
+      str = 33
+      int = 36
+      con = 34
+      dex = 33
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "古墓派" },
+      { key = "punisher/source" value = "/kungfu/class/misc/popo.c" }
+    ]
+    skills = [
+      { skill = "force" level = 280 },
+      { skill = "yunv-xinfa" level = 280 },
+      { skill = "sword" level = 270 },
+      { skill = "yunv-jian" level = 270 },
+      { skill = "quanzhen-jian" level = 270 },
+      { skill = "dodge" level = 250 },
+      { skill = "yunv-shenfa" level = 250 },
+      { skill = "parry" level = 270 },
+      { skill = "unarmed" level = 250 },
+      { skill = "meinv-quan" level = 250 },
+      { skill = "strike" level = 160 },
+      { skill = "fireice-strike" level = 160 },
+      { skill = "literate" level = 180 },
+      { skill = "taoism" level = 240 },
+      { skill = "medical" level = 270 },
+      { skill = "yunv-xinjing" level = 270 },
+      { skill = "throwing" level = 260 },
+      { skill = "yufeng-zhen" level = 260 },
+      { type = "force" skill = "yunv-xinfa" },
+      { type = "sword" skill = "yunv-jian" },
+      { type = "dodge" skill = "yunv-shenfa" },
+      { type = "parry" skill = "meinv-quan" },
+      { type = "unarmed" skill = "meinv-quan" },
+      { type = "strike" skill = "fireice-strike" },
+      { type = "unarmed" skill = "meinv-quan" },
+      { type = "strike" skill = "fireice-strike" }
+    ]
+    carry = [
+      { id = items.changjian.id },
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/laodao.c
+  characters "punisher_quanzhen_laodao" {
+    name = "老道"
+    aliases = ["punisher_quanzhen_laodao", "lao dao", "dao"]
+    description = "他看上去仙风道骨，相貌不俗。"
+    gender = "男性"
+    age = 64
+    score = 10000000
+    family = "全真教"
+    combat = {
+      attitude = "peaceful"
+      str = 33
+      int = 33
+      con = 36
+      dex = 32
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "全真教" },
+      { key = "punisher/source" value = "/kungfu/class/misc/laodao.c" }
+    ]
+    skills = [
+      { skill = "force" level = 280 },
+      { skill = "quanzhen-xinfa" level = 280 },
+      { skill = "xiantian-gong" level = 280 },
+      { skill = "sword" level = 260 },
+      { skill = "quanzhen-jian" level = 260 },
+      { skill = "dodge" level = 260 },
+      { skill = "jinyan-gong" level = 260 },
+      { skill = "parry" level = 270 },
+      { skill = "strike" level = 270 },
+      { skill = "chongyang-shenzhang" level = 270 },
+      { skill = "haotian-zhang" level = 270 },
+      { skill = "literate" level = 160 },
+      { skill = "finger" level = 250 },
+      { skill = "taoism" level = 300 },
+      { skill = "finger" level = 260 },
+      { skill = "zhongnan-zhi" level = 270 },
+      { skill = "medical" level = 270 },
+      { skill = "liandan-shu" level = 270 },
+      { type = "force" skill = "xiantian-gong" },
+      { type = "sword" skill = "quanzhen-jian" },
+      { type = "dodge" skill = "jinyan-gong" },
+      { type = "parry" skill = "quanzhen-jian" },
+      { type = "finger" skill = "zhoangnan-zhi" },
+      { type = "strike" skill = "haotian-zhang" },
+      { type = "finger" skill = "sun-finger" },
+      { type = "strike" skill = "haotian-zhang" }
+    ]
+    carry = [
+      { id = items.changjian.id },
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/xiaoxian.c
+  characters "punisher_xingxiu_xiaoxian" {
+    name = "星宿小仙"
+    aliases = ["punisher_xingxiu_xiaoxian", "xingxiu xiaoxian", "xiaoxian"]
+    description = "她是一个小女孩，看上去年纪不大。"
+    gender = "女性"
+    age = 24
+    score = 10000000
+    family = "星宿派"
+    combat = {
+      attitude = "peaceful"
+      str = 30
+      int = 36
+      con = 38
+      dex = 33
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "星宿派" },
+      { key = "punisher/source" value = "/kungfu/class/misc/xiaoxian.c" }
+    ]
+    skills = [
+      { skill = "force" level = 220 },
+      { skill = "huagong-dafa" level = 220 },
+      { skill = "guixi-gong" level = 200 },
+      { skill = "throwing" level = 210 },
+      { skill = "feixing-shu" level = 210 },
+      { skill = "dodge" level = 180 },
+      { skill = "zhaixinggong" level = 180 },
+      { skill = "strike" level = 185 },
+      { skill = "chousui-zhang" level = 185 },
+      { skill = "claw" level = 180 },
+      { skill = "sanyin-wugongzhao" level = 180 },
+      { skill = "whip" level = 180 },
+      { skill = "chanhun-suo" level = 180 },
+      { skill = "parry" level = 185 },
+      { skill = "staff" level = 190 },
+      { skill = "poison" level = 255 },
+      { skill = "tianshan-zhang" level = 190 },
+      { skill = "literate" level = 120 },
+      { type = "force" skill = "huagong-dafa" },
+      { type = "dodge" skill = "zhaixinggong" },
+      { type = "strike" skill = "chousui-zhang" },
+      { type = "claw" skill = "sanyin-wugongzhao" },
+      { type = "whip" skill = "chanhun-suo" },
+      { type = "parry" skill = "tianshan-zhang" },
+      { type = "staff" skill = "tianshan-zhang" },
+      { type = "strike" skill = "chousui-zhang" },
+      { type = "claw" skill = "sanyin-wugongzhao" }
+    ]
+    carry = [
+      { id = items.gangzhang.id },
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/liqiushui.c
+  characters "punisher_xiaoyao_liqiushui" {
+    name = "李秋水"
+    aliases = ["punisher_xiaoyao_liqiushui", "li qiushui", "li"]
+    description = "她体态轻盈，姿势曼妙，只是脸上蒙了一张面纱，看不真切。"
+    gender = "女性"
+    age = 88
+    score = 10000000
+    family = "逍遥派"
+    combat = {
+      attitude = "peaceful"
+      str = 34
+      int = 39
+      con = 38
+      dex = 37
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "逍遥派" },
+      { key = "punisher/source" value = "/kungfu/class/misc/liqiushui.c" }
+    ]
+    skills = [
+      { skill = "force" level = 270 },
+      { skill = "xiaowuxiang" level = 270 },
+      { skill = "dodge" level = 270 },
+      { skill = "lingbo-weibu" level = 270 },
+      { skill = "liuyang-zhang" level = 240 },
+      { skill = "parry" level = 270 },
+      { skill = "zhemei-shou" level = 240 },
+      { skill = "hand" level = 240 },
+      { skill = "strike" level = 240 },
+      { skill = "literate" level = 200 },
+      { skill = "medical" level = 290 },
+      { skill = "xiaoyao-qixue" level = 290 },
+      { type = "force" skill = "xiaowuxiang" },
+      { type = "dodge" skill = "lingbo-weibu" },
+      { type = "hand" skill = "zhemei-shou" },
+      { type = "strike" skill = "liuyang-zhang" },
+      { type = "parry" skill = "zhemei-shou" },
+      { type = "hand" skill = "zhemei-shou" },
+      { type = "strike" skill = "liuyang-zhang" }
+    ]
+    carry = [
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/laoseng.c
+  characters "punisher_xueshan_laoseng" {
+    name = "雪山老僧"
+    aliases = ["punisher_xueshan_laoseng", "lao seng", "seng"]
+    description = "此人一副雪山派的打扮，神采飘逸，一看便是得道高僧。"
+    gender = "男性"
+    age = 62
+    score = 10000000
+    family = "大轮寺"
+    combat = {
+      attitude = "peaceful"
+      str = 33
+      int = 36
+      con = 34
+      dex = 33
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "大轮寺" },
+      { key = "punisher/source" value = "/kungfu/class/misc/laoseng.c" }
+    ]
+    skills = [
+      { skill = "force" level = 270 },
+      { skill = "xiaowuxiang" level = 270 },
+      { skill = "mizong-neigong" level = 270 },
+      { skill = "dodge" level = 240 },
+      { skill = "shenkong-xing" level = 240 },
+      { skill = "parry" level = 270 },
+      { skill = "sword" level = 220 },
+      { skill = "mingwang-jian" level = 220 },
+      { skill = "lamaism" level = 250 },
+      { skill = "literate" level = 220 },
+      { skill = "strike" level = 270 },
+      { skill = "huoyan-dao" level = 270 },
+      { skill = "cuff" level = 260 },
+      { skill = "yujiamu-quan" level = 260 },
+      { skill = "hand" level = 270 },
+      { skill = "dashou-yin" level = 270 },
+      { type = "force" skill = "xiaowuxiang" },
+      { type = "dodge" skill = "shenkong-xing" },
+      { type = "parry" skill = "mingwang-jian" },
+      { type = "sword" skill = "mingwang-jian" },
+      { type = "strike" skill = "huoyan-dao" },
+      { type = "cuff" skill = "yujiamu-quan" },
+      { type = "strike" skill = "huoyan-dao" },
+      { type = "hand" skill = "dashou-yin" }
+    ]
+    carry = [
+      { id = items.changjian.id },
+      { id = xueshan.items.y_jiasha.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/hongri.c
+  characters "punisher_xuedao_hongri" {
+    name = "红日法王"
+    aliases = ["punisher_xuedao_hongri", "hongri fawang", "fawang"]
+    description = "他看上去是一个藏僧，胸前绣着一个大大的太阳。"
+    gender = "男性"
+    age = 62
+    score = 10000000
+    family = "血刀门"
+    combat = {
+      attitude = "peaceful"
+      str = 33
+      int = 36
+      con = 34
+      dex = 33
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "血刀门" },
+      { key = "punisher/source" value = "/kungfu/class/misc/hongri.c" }
+    ]
+    skills = [
+      { skill = "lamaism" level = 220 },
+      { skill = "literate" level = 80 },
+      { skill = "force" level = 230 },
+      { skill = "parry" level = 220 },
+      { skill = "blade" level = 225 },
+      { skill = "xue-dao" level = 225 },
+      { skill = "sword" level = 180 },
+      { skill = "mingwang-jian" level = 180 },
+      { skill = "dodge" level = 210 },
+      { skill = "mizong-neigong" level = 230 },
+      { skill = "xuehai-mogong" level = 230 },
+      { skill = "shenkong-xing" level = 210 },
+      { skill = "hand" level = 200 },
+      { skill = "dashou-yin" level = 200 },
+      { skill = "cuff" level = 200 },
+      { skill = "yujiamu-quan" level = 200 },
+      { type = "force" skill = "xuehai-mogong" },
+      { type = "dodge" skill = "shenkong-xing" },
+      { type = "hand" skill = "dashou-yin" },
+      { type = "cuff" skill = "yujiamu-quan" },
+      { type = "parry" skill = "xue-dao" },
+      { type = "blade" skill = "xue-dao" },
+      { type = "sword" skill = "mingwang-jian" },
+      { type = "cuff" skill = "yujiamu-quan" },
+      { type = "hand" skill = "dashou-yin" }
+    ]
+    carry = [
+      { id = xueshan.items.y_jiasha.id },
+      { id = items.jiedao.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/tonglao.c
+  characters "punisher_lingjiu_tonglao" {
+    name = "天山童姥"
+    aliases = ["punisher_lingjiu_tonglao", "tonglao", "lao"]
+    description = "她看上去只是一个小小的孩童，可是相貌已然极老。"
+    gender = "女性"
+    age = 96
+    score = 10000000
+    family = "灵鹫宫"
+    combat = {
+      attitude = "peaceful"
+      str = 36
+      int = 31
+      con = 45
+      dex = 33
+      max_qi = 6000
+      qi = 6000
+      max_jing = 3000
+      jing = 3000
+      neili = 8000
+      max_neili = 8000
+      jiali = 200
+      combat_exp = 2600000
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "灵鹫宫" },
+      { key = "punisher/source" value = "/kungfu/class/misc/tonglao.c" }
+    ]
+    skills = [
+      { skill = "force" level = 270 },
+      { skill = "dodge" level = 270 },
+      { skill = "parry" level = 270 },
+      { skill = "hand" level = 270 },
+      { skill = "strike" level = 270 },
+      { skill = "zhemei-shou" level = 270 },
+      { skill = "liuyang-zhang" level = 270 },
+      { skill = "yueying-wubu" level = 270 },
+      { skill = "bahuang-gong" level = 270 },
+      { type = "force" skill = "bahuang-gong" },
+      { type = "strike" skill = "liuyang-zhang" },
+      { type = "dodge" skill = "yueying-wubu" },
+      { type = "hand" skill = "zhemei-shou" },
+      { type = "parry" skill = "liuyang-zhang" },
+      { type = "hand" skill = "zhemei-shou" },
+      { type = "strike" skill = "liuyang-zhang" }
+    ]
+    carry = [
+      { id = lingjiu.items.changpao.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/yuwanting.c
+  characters "punisher_honghua_yuwanting" {
+    name = "于万亭"
+    aliases = ["punisher_honghua_yuwanting", "yu wanting", "yu", "wanting"]
+    description = "这是早已归隐的红花会上代总舵主于万亭。"
+    gender = "男性"
+    age = 67
+    score = 10000000
+    family = "红花会"
+    combat = {
+      attitude = "peaceful"
+      str = 33
+      int = 36
+      con = 34
+      dex = 33
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "红花会" },
+      { key = "punisher/source" value = "/kungfu/class/misc/yuwanting.c" }
+    ]
+    skills = [
+      { skill = "force" level = 280 },
+      { skill = "tianchi-neigong" level = 280 },
+      { skill = "honghua-xinfa" level = 260 },
+      { skill = "dodge" level = 260 },
+      { skill = "yanzi-chuanyun" level = 260 },
+      { skill = "parry" level = 260 },
+      { skill = "strike" level = 260 },
+      { skill = "benlei-zhang" level = 260 },
+      { skill = "blade" level = 240 },
+      { skill = "hanwang-qingdao" level = 240 },
+      { skill = "whip" level = 280 },
+      { skill = "jiandun-zhusuo" level = 280 },
+      { skill = "martial-cognize" level = 260 },
+      { skill = "literate" level = 260 },
+      { type = "whip" skill = "jiandun-zhusuo" },
+      { type = "strike" skill = "benlei-zhang" }
+    ]
+    carry = [
+      { id = items.changbian.id },
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/furen.c
+  characters "punisher_murong_furen" {
+    name = "老夫人"
+    aliases = ["punisher_murong_furen", "lao furen", "furen"]
+    description = "她看上去年纪已经不小了，不过从眉角中依然可看出当年的风姿。"
+    gender = "女性"
+    age = 69
+    score = 10000000
+    family = "慕容世家"
+    combat = {
+      attitude = "peaceful"
+      str = 37
+      int = 32
+      con = 35
+      dex = 36
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "慕容世家" },
+      { key = "punisher/source" value = "/kungfu/class/misc/furen.c" }
+    ]
+    skills = [
+      { skill = "force" level = 270 },
+      { skill = "literate" level = 220 },
+      { skill = "unarmed" level = 260 },
+      { skill = "cuff" level = 270 },
+      { skill = "finger" level = 270 },
+      { skill = "strike" level = 260 },
+      { skill = "hand" level = 260 },
+      { skill = "claw" level = 260 },
+      { skill = "club" level = 260 },
+      { skill = "sword" level = 270 },
+      { skill = "blade" level = 260 },
+      { skill = "staff" level = 260 },
+      { skill = "dodge" level = 260 },
+      { skill = "parry" level = 270 },
+      { skill = "zihui-xinfa" level = 270 },
+      { skill = "douzhuan-xingyi" level = 270 },
+      { skill = "beidou-xianzong" level = 270 },
+      { skill = "canhe-zhi" level = 270 },
+      { skill = "qixing-quan" level = 270 },
+      { skill = "murong-sword" level = 270 },
+      { type = "force" skill = "zihui-xinfa" },
+      { type = "dodge" skill = "beidou-xianzong" },
+      { type = "cuff" skill = "qixing-quan" },
+      { type = "parry" skill = "douzhuan-xingyi" },
+      { type = "finger" skill = "canhe-zhi" },
+      { type = "sword" skill = "murong-sword" },
+      { type = "finger" skill = "canhe-zhi" },
+      { type = "cuff" skill = "qixing-quan" }
+    ]
+    carry = [
+      { id = items.cloth.id },
+      { id = items.changjian.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/laonu.c
+  characters "punisher_ouyang_laonu" {
+    name = "老奴"
+    aliases = ["punisher_ouyang_laonu", "lao nu", "laonu"]
+    description = "他看上去白发苍苍，一副仆人打扮，弱不经风的样子。"
+    gender = "男性"
+    age = 72
+    score = 10000000
+    family = "欧阳世家"
+    combat = {
+      attitude = "peaceful"
+      str = 32
+      int = 33
+      con = 38
+      dex = 32
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "欧阳世家" },
+      { key = "punisher/source" value = "/kungfu/class/misc/laonu.c" }
+    ]
+    skills = [
+      { skill = "force" level = 270 },
+      { skill = "unarmed" level = 250 },
+      { skill = "dodge" level = 250 },
+      { skill = "parry" level = 270 },
+      { skill = "cuff" level = 250 },
+      { skill = "finger" level = 240 },
+      { skill = "staff" level = 270 },
+      { skill = "training" level = 270 },
+      { skill = "poison" level = 270 },
+      { skill = "shedu-qiqiao" level = 270 },
+      { skill = "hamagong" level = 270 },
+      { skill = "chanchu-bufa" level = 250 },
+      { skill = "lingshe-quan" level = 250 },
+      { skill = "lingshe-zhangfa" level = 270 },
+      { skill = "baibian-daxue" level = 260 },
+      { skill = "guzheng-jifa" level = 300 },
+      { skill = "xiyu-tiezheng" level = 300 },
+      { skill = "medical" level = 280 },
+      { skill = "baituo-michuan" level = 280 },
+      { type = "force" skill = "hamagong" },
+      { type = "dodge" skill = "chanchu-bufa" },
+      { type = "cuff" skill = "lingshe-quan" },
+      { type = "parry" skill = "lingshe-zhangfa" },
+      { type = "staff" skill = "lingshe-zhangfa" },
+      { type = "finger" skill = "shedu-qiqiao" },
+      { type = "poison" skill = "shedu-qiqiao" },
+      { type = "guzheng-jifa" skill = "xiyu-tiezheng" },
+      { type = "finger" skill = "shedu-qiqiao" },
+      { type = "cuff" skill = "lingshe-quan" }
+    ]
+    carry = [
+      { id = baituo.items.lingshezhang.id },
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/huyidao.c
+  characters "punisher_keyidao_huyidao" {
+    name = "胡一刀"
+    aliases = ["punisher_keyidao_huyidao", "hu yidao", "hu"]
+    description = "这是一个剽悍粗犷的北方大汉，双眼炯炯有神。"
+    gender = "男性"
+    age = 58
+    score = 10000000
+    family = "关外胡家"
+    combat = {
+      attitude = "peaceful"
+      str = 38
+      int = 31
+      con = 32
+      dex = 36
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "关外胡家" },
+      { key = "punisher/source" value = "/kungfu/class/misc/huyidao.c" }
+    ]
+    skills = [
+      { skill = "force" level = 210 },
+      { skill = "lengyue-shengong" level = 210 },
+      { skill = "blade" level = 240 },
+      { skill = "hujia-daofa" level = 240 },
+      { skill = "dodge" level = 240 },
+      { skill = "taxue-wuhen" level = 240 },
+      { skill = "parry" level = 220 },
+      { skill = "throwing" level = 240 },
+      { skill = "mantian-xing" level = 240 },
+      { skill = "strike" level = 180 },
+      { skill = "tianchang-zhang" level = 180 },
+      { skill = "cuff" level = 180 },
+      { skill = "hujia-quan" level = 180 },
+      { type = "force" skill = "lengyue-shengong" },
+      { type = "blade" skill = "hujia-daofa" },
+      { type = "dodge" skill = "taxue-wuhen" },
+      { type = "parry" skill = "hujia-daofa" },
+      { type = "throwing" skill = "mantian-xing" },
+      { type = "strike" skill = "tianchang-zhang" },
+      { type = "cuff" skill = "hujia-quan" },
+      { type = "strike" skill = "tianchang-zhang" },
+      { type = "cuff" skill = "hujia-quan" }
+    ]
+    carry = [
+      { id = items.gangdao.id },
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/duansh.c
+  characters "punisher_dali_duansh" {
+    name = "段寿辉"
+    aliases = ["punisher_dali_duansh", "duan shouhui", "duan"]
+    description = "他一副僧人打扮，但是却透露出一股雍容华贵的气质。"
+    gender = "男性"
+    age = 60
+    score = 10000000
+    family = "段氏皇族"
+    combat = {
+      attitude = "peaceful"
+      str = 33
+      int = 38
+      con = 34
+      dex = 31
+      max_qi = 6000
+      max_jing = 3000
+      neili = 7500
+      max_neili = 7500
+      jiali = 150
+      combat_exp = 2500000
+      shen_type = 1
+      apply = {
+        attack = 300
+        defense = 300
+        damage = 1000
+        unarmed_damage = 1000
+        armor = 3000
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "sect" },
+      { key = "punisher/family" value = "段氏皇族" },
+      { key = "punisher/source" value = "/kungfu/class/misc/duansh.c" }
+    ]
+    skills = [
+      { skill = "force" level = 250 },
+      { skill = "dodge" level = 240 },
+      { skill = "parry" level = 250 },
+      { skill = "cuff" level = 240 },
+      { skill = "sword" level = 240 },
+      { skill = "staff" level = 240 },
+      { skill = "finger" level = 250 },
+      { skill = "duanshi-xinfa" level = 250 },
+      { skill = "tiannan-step" level = 240 },
+      { skill = "jinyu-quan" level = 240 },
+      { skill = "duanjia-sword" level = 240 },
+      { skill = "sun-finger" level = 250 },
+      { skill = "literate" level = 180 },
+      { type = "force" skill = "duanshi-xinfa" },
+      { type = "dodge" skill = "tiannan-step" },
+      { type = "finger" skill = "sun-finger" },
+      { type = "cuff" skill = "jinyu-quan" },
+      { type = "strike" skill = "wuluo-zhang" },
+      { type = "parry" skill = "sun-finger" },
+      { type = "sword" skill = "duanjia-sword" },
+      { type = "staff" skill = "duanjia-sword" },
+      { type = "finger" skill = "sun-finger" }
+    ]
+    carry = [
+      { id = items.changjian.id },
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/xiakedao/zhangsan.c
+  characters "punisher_xiakedao_zhangsan" {
+    name = "张三"
+    aliases = ["punisher_xiakedao_zhangsan", "zhang san", "zhang", "san"]
+    description = "这是个看起来三十来岁的汉子，身材肥胖，脸色红润。"
+    gender = "男性"
+    age = 37
+    score = 20000000
+    family = "侠客岛"
+    combat = {
+      str = 36
+      int = 35
+      con = 34
+      dex = 37
+      max_qi = 9000
+      qi = 9000
+      max_jing = 20000
+      jing = 20000
+      neili = 15000
+      max_neili = 15000
+      jiali = 250
+      combat_exp = 5000000
+      apply = {
+        attack = 600
+        damage = 800
+        unarmed_damage = 800
+        armor = 1500
+        dodge = 600
+        parry = 600
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "xiakedao" },
+      { key = "punisher/family" value = "侠客岛" },
+      { key = "punisher/source" value = "/kungfu/class/xiakedao/zhangsan.c" }
+    ]
+    skills = [
+      { skill = "force" level = 300 },
+      { skill = "taixuan-gong" level = 300 },
+      { skill = "dodge" level = 300 },
+      { skill = "taixuan-gong" level = 300 },
+      { skill = "unarmed" level = 300 },
+      { skill = "taixuan-gong" level = 300 },
+      { skill = "parry" level = 300 },
+      { type = "force" skill = "taixuan-gong" },
+      { type = "dodge" skill = "taixuan-gong" },
+      { type = "unarmed" skill = "taixuan-gong" },
+      { type = "parry" skill = "taixuan-gong" }
+    ]
+    carry = [
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/xiakedao/lisi.c
+  characters "punisher_xiakedao_lisi" {
+    name = "李四"
+    aliases = ["punisher_xiakedao_lisi", "li si", "li", "si"]
+    description = "这是个看起来三十来岁的汉子，身材瘦削，深沉冷酷。"
+    gender = "男性"
+    age = 35
+    score = 20000000
+    family = "侠客岛"
+    combat = {
+      str = 35
+      int = 34
+      con = 36
+      dex = 35
+      max_qi = 9000
+      qi = 9000
+      max_jing = 20000
+      jing = 20000
+      neili = 15000
+      max_neili = 15000
+      jiali = 250
+      combat_exp = 5000000
+      apply = {
+        attack = 600
+        damage = 800
+        unarmed_damage = 800
+        armor = 1500
+        dodge = 600
+        parry = 600
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "xiakedao" },
+      { key = "punisher/family" value = "侠客岛" },
+      { key = "punisher/source" value = "/kungfu/class/xiakedao/lisi.c" }
+    ]
+    skills = [
+      { skill = "force" level = 300 },
+      { skill = "taixuan-gong" level = 300 },
+      { skill = "dodge" level = 300 },
+      { skill = "taixuan-gong" level = 300 },
+      { skill = "unarmed" level = 300 },
+      { skill = "taixuan-gong" level = 300 },
+      { skill = "parry" level = 300 },
+      { type = "force" skill = "taixuan-gong" },
+      { type = "dodge" skill = "taixuan-gong" },
+      { type = "unarmed" skill = "taixuan-gong" },
+      { type = "parry" skill = "taixuan-gong" }
+    ]
+    carry = [
+      { id = items.cloth.id }
+    ]
+  }
+
+# LPC: C:/files/git/mud/kungfu/class/misc/zhang.c
+  characters "catcher_zhang_zhaozhong" {
+    name = "张召重"
+    aliases = ["catcher_zhang_zhaozhong", "zhang zhaozhong", "zhang", "zhaozhong"]
+    description = "张召重人称“火手判官”，身材魁梧，留一丛短胡子。江湖盛言“宁 挨一枪，莫遇一张”就是指他了。他热衷功名利禄，投身朝廷，此人 办事卖力，这些年来更是青云直上。"
+    title = "御林军骁骑营佐领"
+    gender = "男性"
+    age = 43
+    family = "武当派"
+    combat = {
+      attitude = "heroism"
+      str = 35
+      int = 32
+      con = 33
+      dex = 31
+      max_qi = 5000
+      qi = 5000
+      max_jing = 2500
+      jing = 2500
+      neili = 5500
+      max_neili = 5500
+      combat_exp = 1800000
+      shen_type = -1
+      apply = {
+        attack = 100
+        defense = 100
+        damage = 150
+        armor = 150
+      }
+    }
+    env = [
+      { key = "punisher/kind" value = "catcher" },
+      { key = "punisher/family" value = "武当派" },
+      { key = "punisher/source" value = "/kungfu/class/misc/zhang.c" }
+    ]
+    skills = [
+      { skill = "unarmed" level = 200 },
+      { skill = "sword" level = 200 },
+      { skill = "parry" level = 200 },
+      { skill = "dodge" level = 200 },
+      { skill = "force" level = 220 },
+      { skill = "taiji-shengong" level = 220 },
+      { skill = "taiji-jian" level = 200 },
+      { skill = "taiji-quan" level = 200 },
+      { skill = "tiyunzong" level = 200 },
+      { type = "dodge" skill = "tiyunzong" },
+      { type = "force" skill = "taiji-shengong" },
+      { type = "sword" skill = "taiji-jian" },
+      { type = "unarmed" skill = "taiji-quan" },
+      { type = "parry" skill = "taiji-jian" }
+    ]
+    carry = [
+      { id = items.green_sword.id },
+      { id = city.items.tiejia.id }
+    ]
+  }

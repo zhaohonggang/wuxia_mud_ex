@@ -102,6 +102,7 @@ defmodule Kantele.Character.PlayerMeta do
     #   option  个人界面选项（cmds/usr/option.c）：Room.LookEvent 要读
     #           `option["map_hidden"]` 决定是否显示区域小地图。该字段很小且已落盘，
     #           不保留会让开关在房间侧恒为「未设定」。
+    #   quests  任务日志（LPC `QUEST_D->hasQuest()` 的 look「！」标记依赖）。
     #   marks   剧情/任务标记（LPC `query("story/xxx")`、`query("can_learn/xxx")`）。
     #           LPC 里**任何**对象都能对玩家 `query("story/xxx")`，所以
     #           `adm/daemons/story/*.c` 的 `select_character` 才能在守护进程里筛人；
@@ -133,6 +134,10 @@ defmodule Kantele.Character.PlayerMeta do
         :coins,
         :option,
         :marks,
+        # LPC `QUEST_D->hasQuest(this_player(), npc)` 在 look 中按查看者的
+        # todo/solved 判断 NPC 名前是否带「！」。房间事件拿到的是 trim 后的
+        # 角色快照，裁掉 quests 会让标记恒假；任务是小型纯 map，保留安全。
+        :quests,
         :carrying,
         :spouse,
         :brothers,

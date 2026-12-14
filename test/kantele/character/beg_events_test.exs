@@ -29,7 +29,14 @@ defmodule Kantele.Character.BegEventsTest do
       meta: %PlayerMeta{
         family: %{name: "丐帮"},
         stats: %Stats{skills: %{}, potential: 100, combat_exp: 1000},
-        vitals: %Vitals{qi: 500, max_qi: 500, jing: 200, max_jing: 200, neili: 100, max_neili: 100},
+        vitals: %Vitals{
+          qi: 500,
+          max_qi: 500,
+          jing: 200,
+          max_jing: 200,
+          neili: 100,
+          max_neili: 100
+        },
         combat: Combat.new(),
         coins: coins
       }
@@ -69,6 +76,8 @@ defmodule Kantele.Character.BegEventsTest do
       assert meta.stats.potential == 101
       assert meta.stats.combat_exp == 1001
       assert meta.combat.busy >= 3 and meta.combat.busy <= 6
+      # LPC cmds/std/beg.c：state/beg 乞讨成功次数（record 读取）
+      assert meta.marks["state/beg"] == 1
     end
 
     test "失败 fail_roll：仅忙乱 3 轮，币与技能不变" do

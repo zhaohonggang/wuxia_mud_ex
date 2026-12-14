@@ -9,48 +9,44 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `6b602155` 已推 origin/kalevala。**Task #6 黑森林 VRM 已落地但未提交**（等用户授权）：新增 `virtual_maze.ex`、`backfill_gaochang_maze_flag.py`、`virtual_maze_test.exs`，改 7 文件 + 2 UCL。`mix compile` 0 新增警告；测试全绿。
+HEAD `4e653e64`（已推 origin/kalevala）。工作树有未提交改动：MEMORY.md、combat_event.ex(T1)、punish_daemon.ex+behaviour.ex(T2/T6)、punish_daemon_test.exs(T2 测试)、combat_punish_count_test.exs(T1 测试)、catcher.ex+T5 事件模块、family_punish_clear_event.ex、punish_daemon_family_punish_test.exs、events.ex、clone_lib.ucl 及计划/永久差异文档。
 
-任务队列：历史 #1835–#1865 已结。**待办**：#4 执法精灵/叛师追杀、#5 玩家店铺、#7 record 游戏记录、#8 巫师/管理命令。**#6 落地时新发现 → #9 outdoors 回填（P1）、#10 death/sky/register 长描述回填（P2）、#11 recall/rideto 残余门槛（P2）**。建议顺序：#6 commit → #9 → #10 → #11 → #4 → #5 → #7 → #8。
+**已完成并推送**：#6 VRM、`#9 outdoors`、`#10 long`、`#11 recall/rideto`、T1–T7 死亡惩罚/生死玄关、look2、chblk/unchblk、#1845 年龄成长、#1846 potential_limit、#1847 农历历法、#1848 naobaijin。
 
-## 新缺口详情（#9–#11）
-- **#9 N1**：`outdoors` 几乎全缺（LPC 2596 vs EX 1 房）。影响 `look_view` 天空、`season_event` 正午发病、`recall` `!outdoors` 门、`rideto` `outdoors=="gaochang"` 门。**回填前绝不可加 recall `!outdoors` 门**（会全服禁 recall）。
-- **#10 N4**：104 房长描述丢失。`death.ucl` 67/76、`register` 6/7、`sky` 6/6。成因 `set("long", NOR + WHT @LONG` 后空行被转换器丢。
-- **#11 N2/N3**：recall 缺 `!outdoors`/`no_recall`；rideto 缺 `outdoors=="gaochang"`/`killer`/密函/坐牢/`home·family·npc` 目标。
+**本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
 
-## 4 个底层缺口（T7 暴露，审计 §六）
-1. 年龄成长：`mud_age`/`age` 只写死 0/14，不累积 → 文庙生日分支不可达。
-2. `potential_limit`：EX `learned_points+100`，LPC `+int*100+20000(+丹药)` → 单次最多发 100 点。
-3. 农历历法：`to_lunar`/`CalConv` 未建模；武庙 9 节日表在 `Wumiao2.Pray.@lunar_day`。
-4. `naobaijin`：UCL 无定义。
+**待办**：
+- #4 T1–T7、#5、#7、#8、静态任务 #36–#40 均已完结；W5 四项已列入永久不做清单，不再跟踪。
+- commit + push 需用户明确授权，并带 `character_metadata_backup.sql`。
+
+## 4 个底层缺口（T7 暴露，未排期）
+1. 年龄成长：`mud_age`/`age` 不累积 → 已落地（#1845）。
+2. `potential_limit`：EX +100 vs LPC `+int*100+20000` → 已落地（#1846）。
+3. 农历历法：`to_lunar` 未建模 → 已落地（#1847）。
+4. `naobaijin`：UCL 无定义 → 已落地（#1848）。
 
 ## 易错项（勿再踩）
-- `put_character/2` 只写 `private.update_character`，**不改 `conn.character`**。
-- `1 + :rand.uniform(5)` = 2..6；要 1..5 直接 `:rand.uniform(5)`。
-- `%{atom: v, "str" => v}` 语法错；关键字必须最后。
-- `chinese_number` `c_num` 须含 11 项（index 10 = 十）。
-- 玩家自投递 tick 必须注册在 `Kantele.Character.Events`；`NonPlayerEvents` 不触发。
-- LPC `lunar()` Gan/Zhi 是**日干支**，不是年干支。
-- `render(CommandView,"text",…)` 返回新 conn；忘记接住会丢输出。
-- 命令路由先到先得；`parse("look", :run_bare)` 不查词边界 → 同前缀命令（如 `look2`）必须注册在**前面**。
-- `Attributes.per/2` opts：`{:tattoo, "per"}`/`{:reborn, "per"}` 元组键 + `:apply` 下字符串键。
-- `Age.int_env`/`PlayerMeta.env` 只认 atom 键（`:mud_age`/`:born`）。
-- map 字面量里 keyword 项须在 tuple 键项**之前** → 用 `Map.put/3` 链。
-- `if` 内 `str = ... <> str` 会 shadow 外层 str → 前缀丢失；写成 `str = if … do … else str end`。
-
-## Task #6 VRM 落地记录（未提交）
-- 架构：照抄 A2 `Kantele.World.Area` 按需启动，`zone.virtual_mazes` + `ZoneCache`，无新增进程。
-- 房间 id `maze:<zone>:<key>:{entry|exit|<x>-<y>}`；`Loader.dereference/3` `maze:` 前缀原样返回。
-- `parse_virtual_mazes` 必须在 `zone_rooms_to_list` **之前**。
-- 坐标 `north`=`y+1`、`south`=`y-1`；入口/出口格「朝外」bit，先按 bitmask 设出口再覆盖。
-- 已知差异：无 `clean_up` 回收、不写 `.map`、`set_maze_npcs` 只解析不生成（LPC 本就注释）。
-- 测试：`virtual_maze_test.exs` 32/0；定向回归 120/0；顺带修红 `cross_zone_wiring_test.exs`。
+- `put_character/2` 只写 `private.update_character`，**不改 `conn.character`**；先本地算完再 `put_character`。
+- `if/else` 块内变量赋值不逃逸块作用域；要 `env = if … do … else … end` 赋回外层变量。
+- `render`/`text/2` 返回新 conn，必须 `conn = render(conn, …)` 接住，否则输出丢。
+- 命令路由按注册顺序先到先得；`parse("look", :run_bare)` 不查词边界 → 同前缀命令（如 `look2`）必须注册在前面。
+- `Access.wizardp/1`：`Map.get(character.attributes, "wiz_level", 0) >= 1`。
+- `Presence.characters()`：在线角色列表，等价 LPC `users()`。
+- `Kantele.Scheduler.schedule_once/ms, fn`：one-shot timer，返回 ref。
+- `Kalevala.Event.Router.scope(Kantele.Character)` 会给 `module/1` 强制加 `Kantele.Character.` 前缀：要注册 `Kantele.World.*` 下的事件处理器必须写薄委托模块（如 `catcher_scan_event.ex`）。
+- Elixir `and`/`or` 两侧必须是 boolean；map 快照要做 `is_map(x)` 判断，不能裸写 `x and …`。
+- 模块属性里的匿名 fn 不能捕获稍后定义的私有函数；用 `&__MODULE__.fun/1` 远程捕获。
+- 管道调用自定义 helper 时，管道值始终是第一个参数；`put_times(map, value, original)` 的顺序必须匹配。
+- 静态任务与开放任务是两套系统：开放任务 `QuestDaemon` 用裸击杀键；静态 `data/static_quests.json` 用 LPC 文件 ID 和完整 `zone:key` NPC 映射；`register_kill_any/2` 两种都登记但每个任务只 +1。
+- `put_character/2` 后落盘要调用 `Records.save/1`，没有 `save_character/1`；`Kalevala.Character`/`Conn.Private` 不实现 Access，要用 struct / `Map.get` 直接访问。
+- JSON decode `keys: :atoms` 会把 ID map 的 key 变成 atom；静态任务 ID map 的 key 要 `to_string/1` 归一化，condition.op 要 `String.to_atom/1`。
+- LPC `mapp()` 接受空 map，`postCondition` 的 map 判定不能要求 `map_size > 0`。
+- 房间 `look` 拿到的 viewer 是 trim 后快照；`PlayerMeta.Trim` 必须保留 `:quests`，`Room.call/2` 要传 `:viewer`，否则静态任务「！」标记恒假。
 
 ## 已知既有红（不计新增失败）
 equipment 6 / carry_character 5 / inquiry_sect_masters 15–19 / honghua OOM / sect_master 2 / cross_zone_npc 1 / mingjiao 1 / lpc_condition 1 / ouyang 1 / veto 2 / wudu 1；`test/kantele/combat/` 基线 25 failures/2845 tests。判据：前后同数即 0 新增。
 
 ## 决策与已完结（历史）
-- minimal_world 区 ❌ 永不做；NPC 商品迁移 vendor_goods→goods 已完（10 UCL 区、20 跨区引用、0 悬空）。
-- 告白/私聊/双向确认/入侵修复等已落地；私聊离线回落等标记永不做。
-- 8 项已研究（build 除外 7 项对齐），不得自动作待办；shanzheng 归 UG-10。
+- minimal_world 区 ❌ 永不做；NPC 商品迁移 vendor_goods→goods 已完。
+- 私聊离线回落等标记永不做；8 项已研究（build 除外 7 项对齐），不得自动作待办；shanzheng 归 UG-10。
 - chblk/unchblk 已按 LPC 全量补齐（#1865）。

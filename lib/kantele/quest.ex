@@ -222,6 +222,37 @@ defmodule Kantele.Quest do
     end)
   end
 
+  @doc """
+  击杀别名登记：用一组等价键登记一次击杀，每个在办任务最多 +1。
+
+  开放任务沿用裸键（`zone:key` 的 `key`），LPC 静态任务按 `getItemFile()`
+  使用完整键（`zone:key`）。战斗结算同时传入两者，由本函数挑出该任务真正
+  声明过的键，避免同一只怪重复计数。
+  """
+  def register_kill_any(%{todo: todo} = state, keys) when is_list(keys) do
+    valid_keys = Enum.reject(keys, &is_nil/1)
+
+    Enum.reduce(todo, {:ok, state}, fn {file, task}, {:ok, acc} ->
+      declared = Map.keys(Map.get(task, :killed, %{}))
+
+      case Enum.find(valid_keys, &(&1 in declared)) do
+        nil ->
+          {:ok, acc}
+
+        killed_key ->
+          spec = %{file: file, kill: declared}
+
+          case add_killed(acc, spec, killed_key, 1) do
+            {:ok, s} -> {:ok, s}
+            _ -> {:ok, acc}
+          end
+      end
+    end)
+  end
+
+  def register_kill_any(state, keys) when is_list(keys),
+    do: register_kill(state, List.first(keys))
+
   @doc "查询物品收集数（LPC getItem；无则 0）"
   def get_item(%{todo: todo}, spec, item_file) do
     with :ok <- valid_quest(spec),

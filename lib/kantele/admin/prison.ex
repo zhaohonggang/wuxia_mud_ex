@@ -20,6 +20,7 @@ defmodule Kantele.Admin.Prison do
   ## 公共 API
 
   - `sentence/4`：判处禁闭，返回 `:ok` 或 `{:error, :invalid_reason}`
+  - `capture/4`：NPC 缉拿入狱（`user.c::get_into_prison`），不经命令理由白名单
   - `release/1`：提前释放（对应 LPC `free`）
   - `in_prison?/1`：查询是否在禁闭中（惰性清理过期刑期）
   - `query_all/0`：列出当前全部有效刑期
@@ -176,6 +177,38 @@ defmodule Kantele.Admin.Prison do
           minutes: minutes,
           since: now(),
           until: now() + minutes * 60
+        }
+
+        current = read_state()
+        write_state(%{current | sentences: Map.put(current.sentences, name, entry)})
+    end
+  end
+
+  @doc """
+  NPC 缉拿入狱（对应 LPC `clone/user/user.c::get_into_prison(0, room, time)`）。
+
+  与 `sentence/4` 的区别：这是对象直接调用，没有管理员命令的 `because <理由>`
+  白名单门；`zhang.c::catch_ob` 传 `0, "/d/changan/prison", 30`，故这里固定
+  reason 为 `"catch"`，并记录目标监狱房间供玩家侧事件落地。
+
+  分钟数 <= 0 返回 `{:error, :invalid_duration}`。
+  """
+  def capture(name, by, minutes, room)
+      when is_binary(name) and is_binary(by) and is_integer(minutes) and is_binary(room) do
+    cond do
+      minutes <= 0 ->
+        {:error, :invalid_duration}
+
+      true ->
+        ensure_table()
+
+        entry = %{
+          reason: "catch",
+          by: by,
+          minutes: minutes,
+          since: now(),
+          until: now() + minutes * 60,
+          room: room
         }
 
         current = read_state()

@@ -3701,6 +3701,9 @@ defmodule Kantele.World.Room.LookEvent do
       |> assign(:room, with_long_description(context.data))
       |> assign(:characters, characters)
       |> assign(:item_instances, item_instances)
+      # LPC `QUEST_D->hasQuest(this_player(), ob)` 需要当前查看者；LookView 用它
+      # 决定可在该 NPC 接任务时给短名加「！」前缀。
+      |> assign(:viewer, event.acting_character)
       |> render(event.from_pid, LookView, "look")
 
     # LPC `option/map_hidden`（cmds/usr/option.c + mudcore/inherit/area/map.c:760）
