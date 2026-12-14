@@ -13,6 +13,9 @@ rooms "shanlu" {
   x = 0
   y = 0
   z = 0
+  flags = [
+    "outdoors"
+  ]
 }
 
 room_exits "shanlu" {
@@ -41,6 +44,9 @@ rooms "guangchang" {
   x = 0
   y = 1
   z = 0
+  flags = [
+    "outdoors"
+  ]
 }
 
 rooms "zixu_guan" {

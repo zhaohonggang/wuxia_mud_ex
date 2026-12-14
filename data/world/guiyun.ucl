@@ -41,6 +41,9 @@ direction = "in"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "damen" {
@@ -66,6 +69,9 @@ direction = "in"
   x = 0
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dating" {
@@ -98,6 +104,9 @@ direction = "in"
   x = 0
   y = 0
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
   room_exits "duchuan" {
     room_id = rooms.duchuan.id
@@ -137,6 +146,9 @@ direction = "west"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huating" {
@@ -171,6 +183,9 @@ direction = "east"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huayuan" {
@@ -196,6 +211,9 @@ direction = "east"
   x = 0
   y = 0
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jinship" {
@@ -261,6 +279,9 @@ item_desc = {
     shang = "do_shang"
     yell = "do_yell"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "matou" {
@@ -296,6 +317,9 @@ item_desc = {
   x = 0
   y = 0
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nanxun" {
@@ -336,7 +360,8 @@ item_desc = {
  diao = "这一对白雕正展翅欲飞。如果是桃花岛的弟子，骑上(ride)就 可以飞到桃花岛，非常便利。"
 }
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
   actions = {
     ride = "do_ride"
@@ -358,6 +383,9 @@ item_desc = {
   x = 5
   y = 0
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu1" {
@@ -383,6 +411,9 @@ item_desc = {
   x = 6
   y = 1
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu2" {
@@ -400,6 +431,9 @@ item_desc = {
   x = 0
   y = 0
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
   room_exits "ship" {
     room_id = rooms.ship.id
@@ -423,6 +457,9 @@ item_desc = {
 item_desc = {
  poem = "昨夜寒蛩不住鸣。惊回千里梦，巳三更。 起来独自绕阶行。人悄悄，帘外月胧明。  白首为功名。旧山松竹老，阻归程。 欲将心事付瑶琴，知音少，弦断有谁听？                  五湖废人病中涂鸦"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shufang" {
@@ -450,6 +487,9 @@ item_desc = {
   x = 2
   y = 3
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin1" {
@@ -467,6 +507,9 @@ item_desc = {
   x = 3
   y = 2
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin2" {
@@ -493,6 +536,9 @@ item_desc = {
   x = 4
   y = 1
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin3" {
@@ -518,6 +564,9 @@ item_desc = {
   x = 5
   y = 1
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin4" {
@@ -542,6 +591,9 @@ item_desc = {
   x = 2
   y = 2
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin5" {
@@ -563,6 +615,9 @@ item_desc = {
     cross = "do_cross"
     yell = "do_yell"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "taihu" {
@@ -587,6 +642,9 @@ item_desc = {
   x = 1
   y = 1
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tiandi" {
@@ -614,6 +672,9 @@ item_desc = {
   x = 0
   y = 1
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yixing" {

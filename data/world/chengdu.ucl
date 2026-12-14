@@ -11,6 +11,9 @@ zones "chengdu" {
   x = 19
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baidicheng" {
@@ -60,6 +63,9 @@ zones "chengdu" {
   x = -5
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "caotang" {
@@ -108,6 +114,9 @@ zones "chengdu" {
       footer = "\n成都提督\n吴天德\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "eastgate" {
@@ -135,7 +144,8 @@ zones "chengdu" {
   y = 1
   z = 0
   flags = [
-    "water"
+    "water",
+    "outdoors"
   ]
     }
 
@@ -162,6 +172,9 @@ zones "chengdu" {
   x = 2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "eastroad2" {
@@ -196,6 +209,9 @@ item_desc = {
   actions = {
     break = "do_break"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "eastroad3" {
@@ -214,6 +230,9 @@ item_desc = {
   x = 4
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fuheqiaoe" {
@@ -238,6 +257,9 @@ item_desc = {
   x = 0
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fuheqiaon" {
@@ -260,6 +282,9 @@ item_desc = {
     eat = "do_eat"
     get = "do_get"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guangchang" {
@@ -395,6 +420,9 @@ direction = "west"
   x = 3
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "majiu" {
@@ -452,6 +480,9 @@ direction = "west"
   x = 0
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nanheqiaos" {
@@ -469,6 +500,9 @@ direction = "west"
   x = -4
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nanheqiaow" {
@@ -492,6 +526,9 @@ direction = "west"
       footer = "\n成都提督\n吴天德\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "northgate" {
@@ -518,6 +555,9 @@ direction = "west"
   x = -1
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "northroad1" {
@@ -544,6 +584,9 @@ direction = "south"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "northroad2" {
@@ -570,6 +613,9 @@ direction = "south"
   x = 1
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "northroad3" {
@@ -597,6 +643,9 @@ direction = "south"
   x = -5
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "path1" {
@@ -614,6 +663,9 @@ direction = "south"
   x = -5
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "path2" {
@@ -680,6 +732,9 @@ direction = "south"
   x = 6
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road1" {
@@ -697,6 +752,9 @@ direction = "south"
   x = 5
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road2" {
@@ -715,6 +773,9 @@ direction = "south"
   x = 17
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "sanxia1" {
@@ -732,6 +793,9 @@ direction = "south"
   x = 16
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "sanxia2" {
@@ -749,6 +813,9 @@ direction = "south"
   x = 15
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "sanxia3" {
@@ -773,6 +840,9 @@ direction = "south"
   x = 28
   y = 1
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao1" {
@@ -790,6 +860,9 @@ direction = "south"
   x = 18
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao10" {
@@ -814,6 +887,9 @@ direction = "south"
   x = 14
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao11" {
@@ -831,6 +907,9 @@ direction = "south"
   x = 13
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao12" {
@@ -848,6 +927,9 @@ direction = "south"
   x = 12
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao13" {
@@ -872,6 +954,9 @@ direction = "south"
   x = 11
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao14" {
@@ -889,6 +974,9 @@ direction = "south"
   x = 10
   y = 0
   z = -3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao15" {
@@ -906,6 +994,9 @@ direction = "south"
   x = 9
   y = 0
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao16" {
@@ -923,6 +1014,9 @@ direction = "south"
   x = 8
   y = 0
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao17" {
@@ -940,6 +1034,9 @@ direction = "south"
   x = 7
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao18" {
@@ -957,6 +1054,9 @@ direction = "south"
   x = 6
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao19" {
@@ -981,6 +1081,9 @@ direction = "south"
   x = 27
   y = 1
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao2" {
@@ -1005,6 +1108,9 @@ direction = "south"
   x = 26
   y = 0
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao3" {
@@ -1030,6 +1136,9 @@ direction = "south"
   x = 25
   y = 0
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao4" {
@@ -1047,6 +1156,9 @@ direction = "south"
   x = 24
   y = 0
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao5" {
@@ -1071,6 +1183,9 @@ direction = "south"
   x = 23
   y = 0
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao6" {
@@ -1088,6 +1203,9 @@ direction = "south"
   x = 22
   y = 0
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao7" {
@@ -1112,6 +1230,9 @@ direction = "south"
   x = 21
   y = 0
   z = -5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao8" {
@@ -1129,6 +1250,9 @@ direction = "south"
   x = 20
   y = 0
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shudao9" {
@@ -1146,6 +1270,9 @@ direction = "south"
   x = 1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shuduroad1" {
@@ -1171,6 +1298,9 @@ direction = "south"
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shuduroad2" {
@@ -1202,6 +1332,9 @@ direction = "south"
       footer = "\n成都提督\n吴天德\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "southgate" {
@@ -1228,6 +1361,9 @@ direction = "south"
   x = 1
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "southroad1" {
@@ -1253,6 +1389,9 @@ direction = "south"
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "southroad2" {
@@ -1272,6 +1411,9 @@ direction = "south"
   x = -1
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "southroad3" {
@@ -1299,6 +1441,9 @@ direction = "south"
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tanggate" {
@@ -1361,6 +1506,9 @@ valid_leave = [
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tidugate" {
@@ -1386,6 +1534,9 @@ valid_leave = [
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tiduroad" {
@@ -1412,6 +1563,9 @@ valid_leave = [
   x = 3
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wangjianglou" {
@@ -1434,6 +1588,9 @@ valid_leave = [
       footer = "\n成都提督\n吴天德\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "westgate" {
@@ -1460,6 +1617,9 @@ valid_leave = [
   x = -2
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "westroad1" {
@@ -1486,6 +1646,9 @@ valid_leave = [
   x = -2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "westroad2" {
@@ -1512,6 +1675,9 @@ valid_leave = [
   x = -2
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "westroad3" {
@@ -1709,6 +1875,9 @@ direction = "up"
   x = -2
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuhoucigate" {

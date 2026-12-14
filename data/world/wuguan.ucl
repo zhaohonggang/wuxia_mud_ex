@@ -223,6 +223,9 @@ direction = "north"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guofu_gate" {
@@ -247,6 +250,9 @@ direction = "north"
   x = -2
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guofu_houyuan" {
@@ -266,6 +272,9 @@ direction = "north"
   x = -2
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guofu_houyuan2" {
@@ -285,6 +294,9 @@ direction = "north"
   x = -2
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guofu_houyuan3" {
@@ -616,6 +628,9 @@ direction = "north"
   x = -3
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guofu_shuifang" {

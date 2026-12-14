@@ -11,6 +11,9 @@ zones "suzhou" {
   x = -2
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "bailianchi" {
@@ -34,6 +37,9 @@ zones "suzhou" {
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baodaiqiao" {
@@ -59,6 +65,9 @@ zones "suzhou" {
   x = 0
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "beidajie1" {
@@ -78,6 +87,9 @@ zones "suzhou" {
   x = 0
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "beidajie2" {
@@ -103,6 +115,9 @@ zones "suzhou" {
       footer = "\n苏州知府\n冯正东\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "beimen" {
@@ -129,6 +144,9 @@ zones "suzhou" {
   x = -1
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "bingying" {
@@ -159,6 +177,9 @@ zones "suzhou" {
       item_desc = {
   lian = "          #============#            #============#\n          #||--------||#            #||--------||#\n          #||#      #||#            #||#      #||#\n          #||#　舞　#||#            #||#  歌  #||#\n          #||#　 　 #||#            #||#      #||#\n          #||#  低  #||#            #||#  尽  #||#\n          #||#      #||#            #||#      #||#\n          #||#  杨  #||#            #||#  桃  #||#\n          #||#      #||#            #||#      #||#\n          #||#  柳  #||#            #||#  花  #||#\n          #||#      #||#            #||#      #||#\n          #||#  搂  #||#            #||#  扇  #||#\n          #||#    　#||#            #||#      #||#\n          #||#  心  #||#            #||#  底  #||#\n          #||#    　#||#            #||#      #||#\n          #||#  月  #||#            #||#  风  #||#\n          #||#    　#||#            #||#      #||#\n          #||--------||#            #||--------||#\n          #============#            #============#"
   }
+      flags = [
+        "outdoors"
+      ]
 }
 
   room_exits "canlangting" {
@@ -209,6 +230,9 @@ zones "suzhou" {
   x = -3
   y = -5
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "chitang" {
@@ -262,6 +286,9 @@ item_desc = {
   x = 2
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "datiepu" {
@@ -285,6 +312,9 @@ item_desc = {
   x = 1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dongdajie1" {
@@ -311,6 +341,9 @@ item_desc = {
   x = 2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dongdajie2" {
@@ -344,6 +377,9 @@ item_desc = {
       footer = "\n苏州知府\n冯正东\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dongmen" {
@@ -370,6 +406,9 @@ item_desc = {
   x = -2
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "erxianting" {
@@ -387,6 +426,9 @@ item_desc = {
   x = -5
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fengqiao" {
@@ -404,6 +446,9 @@ item_desc = {
   x = -3
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gumujiaohe" {
@@ -428,6 +473,9 @@ item_desc = {
   x = -2
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hanhanquan" {
@@ -478,6 +526,9 @@ item_desc = {
   x = -2
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hehuating" {
@@ -495,6 +546,9 @@ item_desc = {
   x = -1
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huqiu" {
@@ -522,6 +576,9 @@ item_desc = {
   x = 1
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hutong1" {
@@ -547,6 +604,9 @@ item_desc = {
   x = 2
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hutong2" {
@@ -573,6 +633,9 @@ item_desc = {
   x = 1
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hutong3" {
@@ -598,6 +661,9 @@ item_desc = {
   x = 1
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiudian" {
@@ -732,6 +798,9 @@ direction = "west"
   x = 0
   y = 0
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "leitai" {
@@ -750,6 +819,9 @@ direction = "west"
   x = -1
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "liuyuan" {
@@ -774,6 +846,9 @@ direction = "west"
   x = 3
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "lixuetang" {
@@ -790,6 +865,9 @@ direction = "west"
   x = 2
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "majiu" {
@@ -820,6 +898,9 @@ direction = "west"
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nandajie1" {
@@ -839,6 +920,9 @@ direction = "west"
   x = 0
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nandajie2" {
@@ -858,6 +942,9 @@ direction = "west"
   x = 0
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nandajie3" {
@@ -883,6 +970,9 @@ direction = "west"
       footer = "\n苏州知府\n冯正东\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nanmen" {
@@ -909,6 +999,9 @@ direction = "west"
   x = -3
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "qianrenshi" {
@@ -926,6 +1019,9 @@ direction = "west"
   x = 0
   y = 5
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road1" {
@@ -951,6 +1047,9 @@ direction = "west"
   x = -4
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road2" {
@@ -968,6 +1067,9 @@ direction = "west"
   x = -5
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road3" {
@@ -985,6 +1087,9 @@ direction = "west"
   x = -6
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road4" {
@@ -1003,6 +1108,9 @@ direction = "west"
   x = 0
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road5" {
@@ -1028,6 +1136,9 @@ direction = "west"
   x = -3
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijianshi" {
@@ -1054,6 +1165,9 @@ direction = "west"
   x = 1
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shizilin" {
@@ -1072,6 +1186,9 @@ direction = "west"
   x = -2
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shuchang" {
@@ -1118,6 +1235,9 @@ direction = "west"
   x = -3
   y = 5
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "sunwuting" {
@@ -1155,6 +1275,9 @@ direction = "west"
   x = -5
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tielingguan" {
@@ -1181,6 +1304,9 @@ direction = "west"
   x = 1
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tingyu" {
@@ -1197,6 +1323,9 @@ direction = "west"
   x = -1
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "toumenshan" {
@@ -1221,6 +1350,9 @@ direction = "west"
   x = -2
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wanjing" {
@@ -1246,6 +1378,9 @@ direction = "west"
   x = 3
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wenmeige" {
@@ -1270,6 +1405,9 @@ direction = "west"
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xidajie1" {
@@ -1289,6 +1427,9 @@ direction = "west"
   x = -2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xidajie2" {
@@ -1321,6 +1462,9 @@ direction = "west"
       footer = "\n苏州知府\n冯正东\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ximen" {
@@ -1372,6 +1516,9 @@ direction = "west"
   x = -2
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xuanmiao" {
@@ -1388,6 +1535,9 @@ direction = "west"
   x = -1
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yamen" {
@@ -1416,6 +1566,9 @@ direction = "west"
   x = 2
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yanyutang" {
@@ -1441,6 +1594,9 @@ direction = "west"
   x = 2
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yaopu" {
@@ -1464,6 +1620,9 @@ direction = "west"
   x = 0
   y = 0
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yunhematou" {
@@ -1498,6 +1657,9 @@ direction = "west"
   x = -3
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhenniang" {
@@ -1515,6 +1677,9 @@ direction = "west"
   x = 2
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhenquting" {
@@ -1539,6 +1704,9 @@ direction = "west"
   x = -4
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhenshi" {
@@ -1562,6 +1730,9 @@ direction = "west"
   x = 1
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhipoxuan" {
@@ -1578,6 +1749,9 @@ direction = "west"
   x = -3
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhishuang" {
@@ -1602,6 +1776,9 @@ direction = "west"
   x = 0
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhongxin" {
@@ -1631,6 +1808,9 @@ direction = "west"
   x = -1
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zijinan" {

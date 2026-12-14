@@ -17,6 +17,9 @@ item_desc = {
   actions = {
     break = "do_break"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanbi" {

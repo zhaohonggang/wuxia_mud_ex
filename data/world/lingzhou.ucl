@@ -11,6 +11,9 @@ zones "lingzhou" {
   x = 4
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baxian" {
@@ -34,6 +37,9 @@ zones "lingzhou" {
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "beidajie" {
@@ -83,6 +89,9 @@ direction = "west"
   x = -2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "biaoqiyin" {
@@ -111,6 +120,9 @@ direction = "west"
   x = 0
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "center" {
@@ -194,6 +206,9 @@ direction = "west"
   x = 4
   y = 8
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "chiling" {
@@ -211,6 +226,9 @@ direction = "west"
   x = 3
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dalu" {
@@ -275,6 +293,9 @@ direction = "west"
   x = 4
   y = 9
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "deling" {
@@ -300,6 +321,9 @@ direction = "west"
   x = 1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dongdajie" {
@@ -326,6 +350,9 @@ direction = "west"
   x = 2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dongmen" {
@@ -376,6 +403,9 @@ direction = "north"
   x = 4
   y = 10
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gongling" {
@@ -416,6 +446,9 @@ direction = "north"
   x = 0
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huangyangtan" {
@@ -501,6 +534,9 @@ valid_leave = [
   x = -1
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiuguan" {
@@ -524,6 +560,9 @@ valid_leave = [
   x = 5
   y = 5
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "kongdi" {
@@ -553,6 +592,9 @@ valid_leave = [
   x = 3
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "luorilin1" {
@@ -570,6 +612,9 @@ valid_leave = [
   x = 4
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "luorilin2" {
@@ -601,6 +646,9 @@ valid_leave = [
   x = 2
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "majiu" {
@@ -630,6 +678,9 @@ valid_leave = [
   x = -3
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "malan" {
@@ -659,6 +710,9 @@ valid_leave = [
   x = -3
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mingshazhou" {
@@ -676,6 +730,9 @@ valid_leave = [
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nandajie" {
@@ -695,6 +752,9 @@ valid_leave = [
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nanmen" {
@@ -745,6 +805,9 @@ valid_leave = [
   x = -2
   y = -5
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "qingtongxia" {
@@ -763,7 +826,8 @@ valid_leave = [
   y = 6
   z = 0
   flags = [
-    "water"
+    "water",
+    "outdoors"
   ]
     }
 
@@ -782,6 +846,9 @@ valid_leave = [
   x = 4
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tulu" {
@@ -799,6 +866,9 @@ valid_leave = [
   x = 4
   y = 7
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wangling" {
@@ -826,6 +896,9 @@ valid_leave = [
   x = -1
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaoba" {
@@ -843,6 +916,9 @@ valid_leave = [
   x = 3
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaolu1" {
@@ -870,6 +946,9 @@ valid_leave = [
   x = 3
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaolu2" {
@@ -888,6 +967,9 @@ valid_leave = [
   x = 2
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaolu3" {
@@ -905,6 +987,9 @@ valid_leave = [
   x = -2
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaoxiaochang" {
@@ -946,6 +1031,9 @@ valid_leave = [
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xidajie" {
@@ -972,6 +1060,9 @@ valid_leave = [
   x = -3
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ximen" {
@@ -992,6 +1083,9 @@ valid_leave = [
   # River actions: yell [boat] / cross
   # - yell boat: summons river_boat to arrive_room (3s)
   # - cross: requires dodge>=270 & neili>=300, moves to arrive_room
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xuanhebao" {
@@ -1009,6 +1103,9 @@ valid_leave = [
   x = 1
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yamen" {
@@ -1035,6 +1132,9 @@ valid_leave = [
   x = -2
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yinfang" {

@@ -19,6 +19,9 @@ direction = "west"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baigate" {
@@ -46,6 +49,9 @@ direction = "west"
   x = 1
   y = 0
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baigate1" {
@@ -63,6 +69,9 @@ direction = "west"
   x = 1
   y = -1
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baigate2" {
@@ -204,6 +213,9 @@ direction = "west"
   # River actions: yell [boat] / cross
   # - yell boat: summons river_boat to arrive_room (3s)
   # - cross: requires dodge>=270 & neili>=300, moves to arrive_room
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "changtan" {
@@ -636,6 +648,9 @@ item_desc = {
   x = 0
   y = 0
   z = 6
+      flags = [
+        "outdoors"
+      ]
     }
   room_exits "duchuan" {
     room_id = rooms.duchuan.id
@@ -652,6 +667,9 @@ item_desc = {
   x = 0
   y = 0
   z = 7
+      flags = [
+        "outdoors"
+      ]
     }
   room_exits "duchuan1" {
     room_id = rooms.duchuan1.id
@@ -671,6 +689,9 @@ item_desc = {
   # River actions: yell [boat] / cross
   # - yell boat: summons river_boat to arrive_room (3s)
   # - cross: requires dodge>=270 & neili>=300, moves to arrive_room
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dukou1" {
@@ -691,6 +712,9 @@ item_desc = {
   # River actions: yell [boat] / cross
   # - yell boat: summons river_boat to arrive_room (3s)
   # - cross: requires dodge>=270 & neili>=300, moves to arrive_room
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dukou2" {
@@ -748,6 +772,9 @@ direction = "south"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fenggate" {
@@ -773,6 +800,9 @@ direction = "south"
   x = 1
   y = -5
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fenggate1" {
@@ -797,6 +827,9 @@ direction = "south"
   x = 1
   y = -9
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "grass1" {
@@ -840,6 +873,9 @@ direction = "south"
   x = -1
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guang" {
@@ -946,6 +982,9 @@ direction = "south"
   x = 2
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "linjxd1" {
@@ -965,6 +1004,9 @@ direction = "south"
   x = 1
   y = -4
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "linjxd2" {
@@ -982,6 +1024,9 @@ direction = "south"
   x = 1
   y = -2
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "linjxd3" {
@@ -999,6 +1044,9 @@ direction = "south"
   x = 1
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "linjxd4" {
@@ -1028,6 +1076,9 @@ direction = "south"
   x = 0
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "linjxd5" {
@@ -1063,6 +1114,9 @@ direction = "south"
   x = 4
   y = -2
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "pingdingzhou" {
@@ -1134,6 +1188,9 @@ direction = "south"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "qinggate" {
@@ -1199,6 +1256,9 @@ direction = "south"
   x = 3
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road1" {
@@ -1225,6 +1285,9 @@ direction = "south"
   x = 3
   y = -2
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road2" {
@@ -1249,6 +1312,9 @@ direction = "south"
   x = 5
   y = -2
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road3" {
@@ -1266,6 +1332,9 @@ direction = "south"
   x = 3
   y = -4
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road4" {
@@ -1283,6 +1352,9 @@ direction = "south"
   x = 0
   y = 0
   z = 9
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road5" {
@@ -1302,6 +1374,9 @@ direction = "south"
   x = 0
   y = -1
   z = 9
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road6" {
@@ -1326,6 +1401,9 @@ direction = "south"
   x = -1
   y = 0
   z = 5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao1" {
@@ -1343,6 +1421,9 @@ direction = "south"
   x = -2
   y = 0
   z = 6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao2" {
@@ -1360,6 +1441,9 @@ direction = "south"
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanya1" {
@@ -1389,6 +1473,9 @@ direction = "south"
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanya2" {
@@ -1424,6 +1511,9 @@ item_desc = {
     float = "do_float"
     piao = "do_float"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanya3" {
@@ -1476,6 +1566,9 @@ item_desc = {
   x = -2
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shidao1" {
@@ -1493,6 +1586,9 @@ item_desc = {
   x = -2
   y = -2
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shidao2" {
@@ -1518,6 +1614,9 @@ item_desc = {
   x = -3
   y = 0
   z = 7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie1" {
@@ -1545,6 +1644,9 @@ item_desc = {
   x = -4
   y = 0
   z = 8
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie2" {
@@ -1572,6 +1674,9 @@ item_desc = {
   x = -5
   y = 0
   z = 9
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shimen" {
@@ -1655,6 +1760,9 @@ direction = "south"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tiangate" {
@@ -1680,6 +1788,9 @@ direction = "south"
   x = 4
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tianroad1" {
@@ -1697,6 +1808,9 @@ direction = "south"
   x = 5
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tianroad2" {
@@ -1900,6 +2014,9 @@ item_desc = {
   # River actions: yell [boat] / cross
   # - yell boat: summons river_boat to arrive_room (3s)
   # - cross: requires dodge>=270 & neili>=300, moves to arrive_room
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xingxingtan" {

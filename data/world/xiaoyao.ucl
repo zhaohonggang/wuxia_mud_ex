@@ -80,6 +80,9 @@ zones "xiaoyao" {
   x = 1
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mubanlu" {
@@ -176,7 +179,8 @@ zones "xiaoyao" {
   y = 0
   z = 0
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
 behavior = "guarded_exit"
 behavior_config = {
@@ -279,6 +283,9 @@ behavior_config = {
   x = 2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin1" {
@@ -298,6 +305,9 @@ behavior_config = {
   x = 3
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin2" {
@@ -317,6 +327,9 @@ behavior_config = {
   x = 3
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin3" {
@@ -336,6 +349,9 @@ behavior_config = {
   x = -1
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang1" {
@@ -353,6 +369,9 @@ behavior_config = {
   x = -1
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang2" {
@@ -369,6 +388,9 @@ behavior_config = {
   x = -1
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang3" {
@@ -385,6 +407,9 @@ behavior_config = {
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaodao1" {
@@ -414,6 +439,9 @@ behavior_config = {
   x = -2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaodao2" {
@@ -433,6 +461,9 @@ behavior_config = {
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaodao3" {
@@ -450,6 +481,9 @@ behavior_config = {
   x = 1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaodao4" {
@@ -479,6 +513,9 @@ behavior_config = {
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaodao5" {

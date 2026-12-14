@@ -28,6 +28,9 @@ zones "tianlongsi" {
   x = 0
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baodian" {
@@ -62,6 +65,9 @@ zones "tianlongsi" {
   x = 0
   y = 0
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dadao1" {
@@ -81,6 +87,9 @@ zones "tianlongsi" {
   x = 0
   y = -1
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dadao2" {
@@ -98,6 +107,9 @@ zones "tianlongsi" {
   x = -1
   y = -1
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dadao3" {
@@ -115,6 +127,9 @@ zones "tianlongsi" {
   x = -2
   y = -1
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dadao4" {
@@ -135,6 +150,9 @@ zones "tianlongsi" {
 item_desc = {
  duilian = "心性无染本自圆成　但离妄缘即如如佛"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "damen" {
@@ -211,6 +229,9 @@ item_desc = {
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huangtianmen" {
@@ -292,6 +313,9 @@ item_desc = {
   x = 1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ruihemen" {
@@ -337,6 +361,9 @@ item_desc = {
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ta1" {
@@ -364,6 +391,9 @@ item_desc = {
   x = 1
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ta2" {
@@ -388,6 +418,9 @@ item_desc = {
   x = -1
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ta3" {
@@ -412,6 +445,9 @@ item_desc = {
   x = 0
   y = 0
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tading" {
@@ -428,6 +464,9 @@ item_desc = {
   x = 0
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "talin" {
@@ -554,6 +593,9 @@ item_desc = {
   x = 0
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuwujing" {
@@ -573,6 +615,9 @@ item_desc = {
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xianghemen" {
@@ -590,6 +635,9 @@ item_desc = {
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yaotai" {

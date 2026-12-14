@@ -66,6 +66,9 @@ zones "taohua" {
   x = 0
   y = 0
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dahai" {
@@ -90,6 +93,9 @@ item_desc = {
   actions = {
     ride = "do_ride"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "damen" {
@@ -237,6 +243,9 @@ item_desc = {
   actions = {
     enter = "do_enter"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "haitan" {
@@ -253,6 +262,9 @@ item_desc = {
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "houyuan" {
@@ -283,6 +295,9 @@ item_desc = {
   x = 0
   y = 0
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
   room_exits "lantian" {
     room_id = rooms.lantian.id
@@ -322,6 +337,9 @@ item_desc = {
   actions = {
     push = "do_push"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mudi" {
@@ -413,6 +431,9 @@ item_desc = {
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "qianyuan" {
@@ -432,6 +453,9 @@ item_desc = {
   x = 1
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road1" {
@@ -449,6 +473,9 @@ item_desc = {
   x = 2
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road2" {
@@ -467,6 +494,9 @@ item_desc = {
   x = 2
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road3" {
@@ -484,6 +514,9 @@ item_desc = {
   x = 2
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "road4" {
@@ -514,6 +547,9 @@ item_desc = {
   x = 3
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road5" {
@@ -589,6 +625,9 @@ item_desc = {
       condition = "taohua_maze(me, dir)"
     }
   ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tao0" {
@@ -608,6 +647,9 @@ item_desc = {
   x = 0
   y = -1
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tao_in" {
@@ -635,6 +677,9 @@ item_desc = {
   x = 0
   y = 4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tao_out" {
@@ -652,6 +697,9 @@ item_desc = {
   x = 0
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tingzi" {
@@ -693,6 +741,9 @@ item_desc = {
   x = 1
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang1" {
@@ -709,6 +760,9 @@ item_desc = {
   x = -1
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang2" {
@@ -725,6 +779,9 @@ item_desc = {
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang3" {

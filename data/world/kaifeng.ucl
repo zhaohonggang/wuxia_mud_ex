@@ -41,6 +41,9 @@ zones "kaifeng" {
   x = -2
   y = -11
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "caidi" {
@@ -60,6 +63,9 @@ zones "kaifeng" {
   x = -3
   y = -12
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "caidi2" {
@@ -77,6 +83,9 @@ zones "kaifeng" {
   x = -2
   y = -10
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "caidi3" {
@@ -94,6 +103,9 @@ zones "kaifeng" {
   x = -2
   y = -12
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "caidi4" {
@@ -111,6 +123,9 @@ zones "kaifeng" {
   x = -1
   y = -11
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "caidi5" {
@@ -288,6 +303,9 @@ zones "kaifeng" {
   x = -3
   y = -21
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dadao" {
@@ -305,6 +323,9 @@ zones "kaifeng" {
   x = -3
   y = -22
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dadao1" {
@@ -323,6 +344,9 @@ zones "kaifeng" {
   x = -4
   y = -23
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dadao2" {
@@ -441,6 +465,9 @@ zones "kaifeng" {
   x = -1
   y = -9
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "eroad" {
@@ -458,6 +485,9 @@ zones "kaifeng" {
   x = -1
   y = -8
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "eroad1" {
@@ -482,6 +512,9 @@ zones "kaifeng" {
   x = -1
   y = -7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "eroad2" {
@@ -508,6 +541,9 @@ zones "kaifeng" {
   x = -1
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "eroad3" {
@@ -526,6 +562,9 @@ zones "kaifeng" {
   x = -4
   y = -9
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fangsheng" {
@@ -573,6 +612,9 @@ zones "kaifeng" {
   x = -2
   y = -19
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fanta" {
@@ -590,6 +632,9 @@ zones "kaifeng" {
   x = 0
   y = 0
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fantai" {
@@ -609,6 +654,9 @@ zones "kaifeng" {
   x = 0
   y = -12
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fenjiao" {
@@ -634,6 +682,9 @@ zones "kaifeng" {
   x = -3
   y = -9
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gongmen" {
@@ -651,6 +702,9 @@ zones "kaifeng" {
   x = -4
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gongyuan3" {
@@ -674,6 +728,9 @@ zones "kaifeng" {
   x = -1
   y = -24
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guandao1" {
@@ -1631,6 +1688,9 @@ item_desc = {
   x = -3
   y = -11
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "houyuan" {
@@ -1650,6 +1710,9 @@ item_desc = {
   x = 0
   y = -7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huiguan" {
@@ -1674,6 +1737,9 @@ item_desc = {
   x = -4
   y = -7
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaolou" {
@@ -1691,6 +1757,9 @@ item_desc = {
   x = -2
   y = -7
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaolou2" {
@@ -1708,6 +1777,9 @@ item_desc = {
   x = -1
   y = -10
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaomen" {
@@ -1732,6 +1804,9 @@ item_desc = {
   x = -4
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai" {
@@ -1749,6 +1824,9 @@ item_desc = {
   x = -3
   y = -17
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiedao" {
@@ -1774,6 +1852,9 @@ item_desc = {
   x = -3
   y = -18
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiedao1" {
@@ -1792,6 +1873,9 @@ item_desc = {
   x = -3
   y = -19
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiedao2" {
@@ -1810,6 +1894,9 @@ item_desc = {
   x = -3
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jieying" {
@@ -1841,6 +1928,9 @@ direction = ~
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "kaifeng" {
@@ -1866,6 +1956,9 @@ direction = ~
   x = 0
   y = -11
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "kongdi" {
@@ -1901,6 +1994,9 @@ direction = ~
   x = -1
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "majiu" {
@@ -1948,6 +2044,9 @@ direction = ~
   x = -3
   y = -20
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nanying" {
@@ -1974,6 +2073,9 @@ direction = ~
   x = 1
   y = -7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "paifang" {
@@ -2030,6 +2132,9 @@ direction = ~
   x = -3
   y = -15
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "qianyuan" {
@@ -2049,6 +2154,9 @@ direction = ~
   x = -3
   y = -8
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road" {
@@ -2067,6 +2175,9 @@ direction = ~
   x = -3
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road2" {
@@ -2086,6 +2197,9 @@ direction = ~
   x = -3
   y = -5
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road3" {
@@ -2112,6 +2226,9 @@ direction = ~
   x = -4
   y = -8
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road4" {
@@ -2140,6 +2257,9 @@ direction = ~
   x = -4
   y = -7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road5" {
@@ -2158,6 +2278,9 @@ direction = ~
   x = -4
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road6" {
@@ -2206,6 +2329,9 @@ direction = ~
   x = -5
   y = -4
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu1" {
@@ -2223,6 +2349,9 @@ direction = ~
   x = -6
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu2" {
@@ -2240,6 +2369,9 @@ direction = ~
   x = -2
   y = -23
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin" {
@@ -2305,6 +2437,9 @@ direction = ~
   x = -2
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tieta" {
@@ -2332,6 +2467,9 @@ direction = ~
   x = -6
   y = -7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tinyuan" {
@@ -2359,6 +2497,9 @@ direction = ~
   x = 0
   y = -24
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tokaifeng" {
@@ -2376,6 +2517,9 @@ direction = ~
   x = -5
   y = -9
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wroad" {
@@ -2393,6 +2537,9 @@ direction = ~
   x = -5
   y = -8
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wroad1" {
@@ -2417,6 +2564,9 @@ direction = ~
   x = -5
   y = -7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wroad2" {
@@ -2443,6 +2593,9 @@ direction = ~
   x = -5
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wroad3" {
@@ -2460,6 +2613,9 @@ direction = ~
   x = -3
   y = -16
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xianguosi" {
@@ -2484,6 +2640,9 @@ direction = ~
   x = -1
   y = -11
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaoyuan" {
@@ -2501,6 +2660,9 @@ direction = ~
   x = 1
   y = -6
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xilou" {
@@ -2525,6 +2687,9 @@ direction = ~
   x = -4
   y = -5
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xuandemen" {
@@ -2550,6 +2715,9 @@ direction = ~
   x = -4
   y = -5
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yangfu" {
@@ -2566,6 +2734,9 @@ direction = ~
   x = -6
   y = -7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yanqing" {
@@ -2616,6 +2787,9 @@ direction = ~
   x = -5
   y = -24
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yezhulin" {
@@ -2741,6 +2915,9 @@ direction = ~
   x = -1
   y = -23
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yuwang" {
@@ -2793,6 +2970,9 @@ direction = ~
   x = -4
   y = -15
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhonglou" {
@@ -2809,6 +2989,9 @@ direction = ~
   x = -3
   y = -13
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhongyuan" {
@@ -2840,6 +3023,9 @@ direction = ~
   x = -1
   y = -19
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhulin" {
@@ -2873,6 +3059,9 @@ direction = ~
   x = -3
   y = -7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhuque" {
@@ -2901,6 +3090,9 @@ direction = ~
   x = -4
   y = -11
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zoulang" {
@@ -2918,6 +3110,9 @@ direction = ~
   x = -3
   y = -11
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zoulang2" {

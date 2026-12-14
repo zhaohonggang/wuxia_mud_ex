@@ -17,6 +17,9 @@ item_desc = {
   actions = {
     push = "do_push"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "backyard" {
@@ -67,6 +70,9 @@ item_desc = {
   x = 5
   y = -3
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "bridge" {
@@ -115,6 +121,9 @@ item_desc = {
   actions = {
     pushaside = "do_push"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "entrance" {
@@ -137,6 +146,9 @@ item_desc = {
   actions = {
     knock = "do_knock"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "grassland" {
@@ -204,6 +216,9 @@ item_desc = {
   x = 6
   y = -3
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "port" {
@@ -221,6 +236,9 @@ item_desc = {
   x = 4
   y = -3
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "port2" {
@@ -270,6 +288,9 @@ item_desc = {
   x = 7
   y = -5
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "riverside1" {
@@ -286,6 +307,9 @@ item_desc = {
   x = 7
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "riverside2" {
@@ -304,6 +328,9 @@ item_desc = {
   x = 7
   y = -3
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "riverside3" {
@@ -322,6 +349,9 @@ item_desc = {
   x = 7
   y = -2
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "riverside4" {
@@ -339,6 +369,9 @@ item_desc = {
   x = 3
   y = -4
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shan_road1" {
@@ -356,6 +389,9 @@ item_desc = {
   x = 2
   y = -4
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shan_road2" {
@@ -373,6 +409,9 @@ item_desc = {
   x = 1
   y = -4
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shan_road3" {
@@ -390,6 +429,9 @@ item_desc = {
   x = 1
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shan_road4" {
@@ -407,6 +449,9 @@ item_desc = {
   x = 3
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "slide3" {
@@ -504,6 +549,9 @@ item_desc = {
   x = 3
   y = -1
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wlhoushan" {
@@ -520,6 +568,9 @@ item_desc = {
   x = 5
   y = 0
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wlroad1" {
@@ -537,6 +588,9 @@ item_desc = {
   x = 4
   y = 0
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wlroad2" {
@@ -554,6 +608,9 @@ item_desc = {
   x = 6
   y = -1
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wlshan" {

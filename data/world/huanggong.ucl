@@ -57,6 +57,9 @@ zones "huanggong" {
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "houhuayuan" {
@@ -82,6 +85,9 @@ zones "huanggong" {
   x = -1
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "houhuayuan2" {
@@ -108,7 +114,8 @@ zones "huanggong" {
   y = 0
   z = 0
   flags = [
-    "water"
+    "water",
+    "outdoors"
   ]
     }
 
@@ -134,7 +141,8 @@ zones "huanggong" {
     tiao = "do_jump"
   }
   flags = [
-    "water"
+    "water",
+    "outdoors"
   ]
     }
   room_exits "inwell" {
@@ -167,6 +175,9 @@ zones "huanggong" {
   x = 0
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "qihedian" {

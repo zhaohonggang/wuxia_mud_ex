@@ -81,6 +81,9 @@ zones "hengshan" {
   x = -3
   y = 1
   z = -5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "cuiping1" {
@@ -98,6 +101,9 @@ zones "hengshan" {
   x = -4
   y = 1
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "cuiping2" {
@@ -115,6 +121,9 @@ zones "hengshan" {
   x = -4
   y = 2
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "cuipinggu1" {
@@ -139,6 +148,9 @@ zones "hengshan" {
   x = -3
   y = 1
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "cuipinggu2" {
@@ -156,6 +168,9 @@ zones "hengshan" {
   x = -2
   y = -3
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "daziling" {
@@ -173,6 +188,9 @@ zones "hengshan" {
   x = 0
   y = -1
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guolaoling" {
@@ -191,6 +209,9 @@ zones "hengshan" {
   x = -1
   y = -2
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hufengkou" {
@@ -225,6 +246,9 @@ zones "hengshan" {
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jijiaoshi" {
@@ -241,6 +265,9 @@ zones "hengshan" {
   x = -5
   y = 3
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jinlongxia" {
@@ -267,7 +294,8 @@ zones "hengshan" {
   y = 0
   z = 0
   flags = [
-    "water"
+    "water",
+    "outdoors"
   ]
     }
 
@@ -335,6 +363,9 @@ zones "hengshan" {
   x = 1
   y = 3
   z = 4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "square" {
@@ -360,6 +391,9 @@ zones "hengshan" {
   x = -1
   y = -1
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tongyuangu" {
@@ -376,6 +410,9 @@ zones "hengshan" {
   x = -2
   y = -2
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xuangengsong" {
@@ -434,6 +471,9 @@ zones "hengshan" {
   x = -3
   y = -3
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yunge" {
@@ -458,6 +498,9 @@ zones "hengshan" {
   x = 1
   y = 1
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yuyang" {
@@ -474,6 +517,9 @@ zones "hengshan" {
   x = -3
   y = -2
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhandao" {
@@ -491,6 +537,9 @@ zones "hengshan" {
   x = -3
   y = 0
   z = -3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhanqiao" {

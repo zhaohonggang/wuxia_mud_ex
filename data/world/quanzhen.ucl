@@ -11,6 +11,9 @@ zones "quanzhen" {
   x = 0
   y = 0
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baishulin1" {
@@ -31,6 +34,9 @@ zones "quanzhen" {
   x = 1
   y = 0
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baishulin2" {
@@ -48,6 +54,9 @@ zones "quanzhen" {
   x = 0
   y = 1
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baishulin3" {
@@ -79,6 +88,9 @@ item_desc = {
   actions = {
     kan = "do_kan"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "baishulin4" {
@@ -96,6 +108,9 @@ item_desc = {
   x = -3
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "banshanting" {
@@ -279,6 +294,9 @@ item_desc = {
   x = 0
   y = 2
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "cuipingfeng" {
@@ -303,6 +321,9 @@ item_desc = {
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "cuipinggu" {
@@ -430,6 +451,9 @@ item_desc = {
 item_desc = {
  duilian = "##############            ##############        ##############            ##############        ####      ####            ####      ####        ####　一　####            ####  地  ####        ####　 　 ####            ####      ####        ####  生  ####            ####  法  ####        ####      ####            ####      ####        ####  二  ####            ####  天  ####        ####      ####            ####      ####        ####  二  ####            ####  天  ####        ####      ####            ####      ####        ####  生  ####            ####  法  ####        ####    　####            ####      ####        ####  三  ####            ####  道  ####        ####    　####            ####      ####        ####  三  ####            ####  道  ####        ####      ####            ####      ####        ####  生  ####            ####  法  ####        ####    　####            ####      ####        ####  万  ####            ####  自  ####        ####    　####            ####      ####        ####  物  ####            ####  然  ####        ####    　####            ####      ####        ##############            ##############        ##############            ##############"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "damen" {
@@ -618,6 +642,9 @@ item_desc = {
   x = -2
   y = 3
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fangzhenqiao" {
@@ -951,6 +978,9 @@ item_desc = {
 item_desc = {
  window = "窗外是黄沙满天，往远处看，什么都看不清楚。"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guanjinglou" {
@@ -967,6 +997,9 @@ item_desc = {
   x = -3
   y = -3
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guanritai" {
@@ -1037,6 +1070,9 @@ item_desc = {
   x = 1
   y = -9
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "houhuayuan" {
@@ -1055,6 +1091,9 @@ item_desc = {
   x = 2
   y = -9
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "houhuayuan1" {
@@ -1081,6 +1120,9 @@ item_desc = {
   x = 8
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "houshan" {
@@ -1190,6 +1232,9 @@ item_desc = {
   x = -2
   y = 0
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaobei" {
@@ -1700,6 +1745,9 @@ item_desc = {
   x = 1
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanjiao" {
@@ -1751,6 +1799,9 @@ item_desc = {
   x = -1
   y = -3
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu2" {
@@ -1769,6 +1820,9 @@ item_desc = {
   x = 0
   y = -2
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu3" {
@@ -1786,6 +1840,9 @@ item_desc = {
   x = 0
   y = -4
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu4" {
@@ -1831,6 +1888,9 @@ item_desc = {
   x = -3
   y = 0
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijianyan" {
@@ -1861,6 +1921,9 @@ item_desc = {
   x = -5
   y = 1
   z = -4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie1" {
@@ -1888,6 +1951,9 @@ item_desc = {
   x = -5
   y = 2
   z = -3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie2" {
@@ -1905,6 +1971,9 @@ item_desc = {
   x = -4
   y = 1
   z = -3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie3" {
@@ -1929,6 +1998,9 @@ item_desc = {
   x = -3
   y = 1
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie4" {
@@ -1954,6 +2026,9 @@ item_desc = {
   x = -3
   y = 2
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie5" {
@@ -1971,6 +2046,9 @@ item_desc = {
   x = -2
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie6" {
@@ -1988,6 +2066,9 @@ item_desc = {
   x = -2
   y = 2
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie7" {
@@ -2013,6 +2094,9 @@ item_desc = {
   x = -3
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie8" {
@@ -2038,6 +2122,9 @@ item_desc = {
   x = -3
   y = -2
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie9" {
@@ -2132,6 +2219,9 @@ item_desc = {
   x = 5
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang1" {
@@ -2150,6 +2240,9 @@ item_desc = {
   x = 5
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang2" {
@@ -2169,6 +2262,9 @@ item_desc = {
   x = 5
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wuchang3" {
@@ -2231,6 +2327,9 @@ item_desc = {
   x = 7
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaohuayuan1" {
@@ -2255,6 +2354,9 @@ item_desc = {
   x = 8
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaohuayuan2" {
@@ -2280,6 +2382,9 @@ item_desc = {
   x = 9
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaohuayuan3" {
@@ -2303,6 +2408,9 @@ item_desc = {
   x = 9
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaolu1" {
@@ -2320,6 +2428,9 @@ item_desc = {
   x = 10
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaolu2" {
@@ -2337,6 +2448,9 @@ item_desc = {
   x = 11
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaolu3" {

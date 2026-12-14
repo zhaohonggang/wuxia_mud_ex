@@ -53,6 +53,9 @@ zones "songshan" {
   x = 1
   y = 4
   z = 4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "chaotian" {
@@ -152,6 +155,9 @@ zones "songshan" {
   x = 0
   y = 6
   z = 7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "fengchantai" {
@@ -178,6 +184,9 @@ zones "songshan" {
   x = 1
   y = 6
   z = 6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "junjigate" {
@@ -232,6 +241,9 @@ valid_leave = [
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "luyanpubu" {
@@ -275,6 +287,9 @@ valid_leave = [
   x = -1
   y = 2
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "qimushi" {
@@ -293,6 +308,9 @@ valid_leave = [
   x = 0
   y = 1
   z = 1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao1" {
@@ -311,6 +329,9 @@ valid_leave = [
   x = -1
   y = 3
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao2" {
@@ -328,6 +349,9 @@ valid_leave = [
   x = -2
   y = 5
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao3" {
@@ -345,6 +369,9 @@ valid_leave = [
   x = -3
   y = 7
   z = 4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao4" {
@@ -362,6 +389,9 @@ valid_leave = [
   x = 0
   y = 3
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao5" {
@@ -380,6 +410,9 @@ valid_leave = [
   x = 1
   y = 5
   z = 5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao6" {
@@ -397,6 +430,9 @@ valid_leave = [
   x = 1
   y = 3
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandao7" {
@@ -476,6 +512,9 @@ valid_leave = [
   x = -3
   y = 6
   z = 4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "songyueta" {
@@ -499,6 +538,9 @@ valid_leave = [
   x = 0
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "taishique" {
@@ -518,6 +560,9 @@ valid_leave = [
   x = -1
   y = 3
   z = 4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tayuan" {
@@ -534,6 +579,9 @@ valid_leave = [
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tianzhongge" {
@@ -559,6 +607,9 @@ valid_leave = [
   x = 1
   y = 2
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tieliang" {
@@ -583,6 +634,9 @@ valid_leave = [
   x = -2
   y = 2
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "yuetai" {

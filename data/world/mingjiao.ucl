@@ -115,6 +115,9 @@ item_desc = {
   x = 5
   y = -10
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "donglu" {
@@ -193,6 +196,9 @@ item_desc = {
   x = 8
   y = -13
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gebitan1" {
@@ -221,6 +227,9 @@ item_desc = {
   x = 7
   y = -13
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gebitan2" {
@@ -240,6 +249,9 @@ item_desc = {
   x = 6
   y = -13
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gebitan3" {
@@ -268,6 +280,9 @@ item_desc = {
   x = 6
   y = -12
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gebitan4" {
@@ -287,6 +302,9 @@ item_desc = {
   x = 6
   y = -11
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gebitan5" {
@@ -316,6 +334,9 @@ item_desc = {
   actions = {
     climb = "do_climb"
   }
+      flags = [
+        "outdoors"
+      ]
     }
   room_exits "gudi1" {
     room_id = rooms.gudi1.id
@@ -362,6 +383,9 @@ item_desc = {
   actions = {
     enter = "do_enter"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gudi3" {
@@ -391,6 +415,9 @@ item_desc = {
   x = 0
   y = -1
   z = 5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "gudi4" {
@@ -426,7 +453,8 @@ item_desc = {
     zhuo = "do_zhuo"
   }
   flags = [
-    "water"
+    "water",
+    "outdoors"
   ]
     }
 
@@ -444,6 +472,9 @@ item_desc = {
   x = 1
   y = 2
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hsqchanglang" {
@@ -484,6 +515,9 @@ item_desc = {
   x = 1
   y = 2
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hsqmen" {
@@ -638,6 +672,9 @@ item_desc = {
   x = 0
   y = 0
   z = -7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "htqmen" {
@@ -655,6 +692,9 @@ item_desc = {
   x = -1
   y = -11
   z = -9
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huangtulu1" {
@@ -680,6 +720,9 @@ direction = "in"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huangtulu2" {
@@ -707,6 +750,9 @@ direction = "in"
   x = 0
   y = -7
   z = -5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "huroom" {
@@ -785,6 +831,9 @@ valid_leave = [
   x = -2
   y = -5
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jmqmen" {
@@ -805,6 +854,9 @@ valid_leave = [
   actions = {
     climb = "do_climb"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jmqshenmu" {
@@ -822,6 +874,9 @@ valid_leave = [
   x = -2
   y = -5
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jmqshulin1" {
@@ -842,6 +897,9 @@ valid_leave = [
   x = -2
   y = -4
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jmqshulin2" {
@@ -861,6 +919,9 @@ valid_leave = [
   x = -2
   y = -3
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jmqshulin3" {
@@ -880,6 +941,9 @@ valid_leave = [
   x = -1
   y = -3
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jmqshulin4" {
@@ -899,6 +963,9 @@ valid_leave = [
   x = -1
   y = -2
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jmqshulin5" {
@@ -918,6 +985,9 @@ valid_leave = [
   x = -2
   y = -2
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jmqshulin6" {
@@ -968,6 +1038,9 @@ direction = "northup"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "lhqhoumen" {
@@ -992,6 +1065,9 @@ direction = "northup"
   x = -1
   y = -7
   z = -5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "lhqlwch" {
@@ -1008,6 +1084,9 @@ direction = "northup"
   x = 0
   y = -7
   z = -5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "lhqmen" {
@@ -1025,6 +1104,9 @@ direction = "northup"
   x = 0
   y = -8
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "lhqpaifang" {
@@ -1044,6 +1126,9 @@ direction = "northup"
   x = 0
   y = -7
   z = -5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "lhqyuan" {
@@ -1366,6 +1451,9 @@ direction = "northup"
   x = 5
   y = -12
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjdimen" {
@@ -1386,6 +1474,9 @@ direction = "northup"
 item_desc = {
  mu_pai = "#################################### ##                                ## ##  擅闯女舍者，投入碧水寒潭受罚。## ##                                ## ##         明教刑堂堂主冷谦 立    ## ##                                ## ####################################"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjdimen1" {
@@ -1403,6 +1494,9 @@ item_desc = {
   x = 5
   y = -14
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjfengmen" {
@@ -1420,6 +1514,9 @@ item_desc = {
   x = 6
   y = -15
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjfengmen1" {
@@ -1438,6 +1535,9 @@ item_desc = {
   x = 3
   y = -14
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjleimen" {
@@ -1455,6 +1555,9 @@ item_desc = {
   x = 2
   y = -15
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjleimen1" {
@@ -1472,6 +1575,9 @@ item_desc = {
   x = 4
   y = -12
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjsimen" {
@@ -1489,6 +1595,9 @@ item_desc = {
   x = 4
   y = -13
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjsimen1" {
@@ -1509,6 +1618,9 @@ item_desc = {
   x = 3
   y = -12
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjtianmen" {
@@ -1534,6 +1646,9 @@ direction = "in"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "mjtianmen1" {
@@ -1641,6 +1756,9 @@ item_desc = {
   x = 2
   y = -4
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqdating" {
@@ -1664,6 +1782,9 @@ item_desc = {
   x = 0
   y = 0
   z = 9
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqjiguan" {
@@ -1682,6 +1803,9 @@ item_desc = {
   x = 2
   y = -6
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqlwch" {
@@ -1698,6 +1822,9 @@ item_desc = {
   x = 2
   y = -5
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqmen" {
@@ -1715,6 +1842,9 @@ item_desc = {
   x = 1
   y = -5
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqmenlou1" {
@@ -1732,6 +1862,9 @@ item_desc = {
   x = 1
   y = -5
   z = -5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqmenlou2" {
@@ -1769,6 +1902,9 @@ item_desc = {
   x = 0
   y = 0
   z = 10
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqmidao" {
@@ -1786,6 +1922,9 @@ item_desc = {
   x = 0
   y = 1
   z = 9
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqmishi" {
@@ -1803,6 +1942,9 @@ item_desc = {
   x = 2
   y = -5
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "rjqyuan" {
@@ -1843,6 +1985,9 @@ item_desc = {
   actions = {
     break = "do_break"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shandong" {
@@ -1859,6 +2004,9 @@ item_desc = {
   x = 5
   y = -11
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanjiao" {
@@ -1885,6 +2033,9 @@ item_desc = {
   x = 1
   y = -11
   z = -10
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu1" {
@@ -1913,6 +2064,9 @@ item_desc = {
   x = 0
   y = -11
   z = -9
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu2" {
@@ -1948,6 +2102,9 @@ valid_leave = [
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu3" {
@@ -1966,6 +2123,9 @@ valid_leave = [
   x = 0
   y = -9
   z = -7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanlu4" {
@@ -1991,6 +2151,9 @@ direction = ~
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanmen" {
@@ -2027,7 +2190,8 @@ direction = ~
 
 ]
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -2127,6 +2291,9 @@ direction = ~
   x = 2
   y = -4
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohsq1" {
@@ -2144,6 +2311,9 @@ direction = ~
   x = 1
   y = -3
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohsq2" {
@@ -2165,6 +2335,9 @@ direction = ~
   actions = {
     jump = "do_jump"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohsq3" {
@@ -2181,6 +2354,9 @@ direction = ~
   x = 1
   y = -2
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohsq4" {
@@ -2198,6 +2374,9 @@ direction = ~
   x = 1
   y = -1
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohsq5" {
@@ -2215,6 +2394,9 @@ direction = ~
   x = 1
   y = 0
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohsq6" {
@@ -2232,6 +2414,9 @@ direction = ~
   x = 1
   y = 1
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohsq7" {
@@ -2249,6 +2434,9 @@ direction = ~
   x = -2
   y = -4
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohtq1" {
@@ -2266,6 +2454,9 @@ direction = ~
   x = -1
   y = -3
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohtq2" {
@@ -2283,6 +2474,9 @@ direction = ~
   x = -1
   y = -2
   z = -7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohtq3" {
@@ -2300,6 +2494,9 @@ direction = ~
   x = -1
   y = -2
   z = -7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohtq4" {
@@ -2317,6 +2514,9 @@ direction = ~
   x = -1
   y = -1
   z = -7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohtq5" {
@@ -2334,6 +2534,9 @@ direction = ~
   x = 0
   y = -1
   z = -7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohtq6" {
@@ -2351,6 +2554,9 @@ direction = ~
   x = 0
   y = -1
   z = -7
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tohtq7" {
@@ -2368,6 +2574,9 @@ direction = ~
   x = -1
   y = -7
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tojmq1" {
@@ -2385,6 +2594,9 @@ direction = ~
   x = -2
   y = -6
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tojmq2" {
@@ -2402,6 +2614,9 @@ direction = ~
   x = -3
   y = -5
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tojmq3" {
@@ -2420,6 +2635,9 @@ direction = ~
   x = 3
   y = -11
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tomen1" {
@@ -2437,6 +2655,9 @@ direction = ~
   x = 4
   y = -11
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tomen2" {
@@ -2462,6 +2683,9 @@ direction = ~
   x = 1
   y = -7
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "torjq1" {
@@ -2479,6 +2703,9 @@ direction = ~
   x = 2
   y = -6
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "torjq2" {
@@ -2496,6 +2723,9 @@ direction = ~
   x = 3
   y = -5
   z = -6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "torjq3" {
@@ -2530,6 +2760,9 @@ direction = ~
   x = 10
   y = -13
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "westroad1" {
@@ -2585,6 +2818,9 @@ direction = ~
     jump = "do_tiao"
     tiao = "do_tiao"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xuantianshi" {
@@ -2601,6 +2837,9 @@ direction = ~
   x = 5
   y = -9
   z = -11
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "youjing" {
@@ -2617,6 +2856,9 @@ direction = ~
   x = 0
   y = -5
   z = -3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhandao1" {
@@ -2634,6 +2876,9 @@ direction = ~
   x = 0
   y = -4
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhandao2" {

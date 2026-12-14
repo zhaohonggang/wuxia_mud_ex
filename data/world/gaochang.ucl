@@ -44,6 +44,9 @@ item_desc = {
   actions = {
     turn = "do_turn"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "entrance" {
@@ -122,6 +125,9 @@ item_desc = {
   x = -1
   y = -3
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "kongdi" {
@@ -189,6 +195,9 @@ item_desc = {
   x = 0
   y = -3
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie1" {
@@ -206,6 +215,9 @@ item_desc = {
   x = 0
   y = -2
   z = -1
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie2" {
@@ -223,6 +235,9 @@ item_desc = {
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shijie3" {
@@ -240,6 +255,9 @@ item_desc = {
   x = 0
   y = 0
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin1" {
@@ -270,6 +288,9 @@ item_desc = {
   x = 0
   y = 0
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin10" {
@@ -300,6 +321,9 @@ item_desc = {
   x = 0
   y = 0
   z = 4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin11" {
@@ -321,6 +345,9 @@ item_desc = {
   x = 0
   y = 0
   z = 5
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin12" {
@@ -342,6 +369,9 @@ item_desc = {
   x = 0
   y = 0
   z = 6
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin13" {
@@ -362,6 +392,9 @@ item_desc = {
   x = -1
   y = -2
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin14" {
@@ -381,6 +414,9 @@ item_desc = {
   x = 1
   y = 0
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin2" {
@@ -400,6 +436,9 @@ item_desc = {
   x = 2
   y = 0
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin3" {
@@ -419,6 +458,9 @@ item_desc = {
   x = 2
   y = -1
   z = 2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin4" {
@@ -438,6 +480,9 @@ item_desc = {
   x = -2
   y = -1
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin5" {
@@ -457,6 +502,9 @@ item_desc = {
   x = -3
   y = -1
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin6" {
@@ -476,6 +524,9 @@ item_desc = {
   x = -3
   y = -2
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin7" {
@@ -495,6 +546,9 @@ item_desc = {
   x = -2
   y = -2
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin8" {
@@ -514,6 +568,9 @@ item_desc = {
   x = -1
   y = -1
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shulin9" {

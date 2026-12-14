@@ -77,6 +77,9 @@ direction = "in"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dezj" {
@@ -119,6 +122,9 @@ direction = "in"
   x = 1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "guajia" {
@@ -155,7 +161,8 @@ direction = ~
 
 ]
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -241,6 +248,9 @@ direction = ~
   x = -1
   y = 7
   z = 3
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hclu" {
@@ -315,6 +325,9 @@ item_desc = {
   x = 5
   y = -1
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hunanroad1" {
@@ -332,6 +345,9 @@ item_desc = {
   x = 4
   y = -2
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "hunanroad2" {
@@ -500,6 +516,9 @@ item_desc = {
   x = 4
   y = -3
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "lx" {
@@ -567,6 +586,9 @@ item_desc = {
 item_desc = {
  map = "################################     ##                            ##     ##           中指峰           ##     ##             ｜             ##     ##     无名峰  ｜  食指峰     ##     ##        ＼   ｜   ／        ##     ##          ＼ ｜ ／          ##     ##  小指峰----平台----拇指峰  ##     ##                            ##     ################################"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "pingtai" {
@@ -716,6 +738,9 @@ item_desc = {
   x = 0
   y = -4
   z = -2
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanjiao" {
@@ -908,6 +933,9 @@ direction = "northup"
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shanmen" {
@@ -1008,6 +1036,9 @@ item_desc = {
   x = 2
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "shuijing" {
@@ -1170,6 +1201,9 @@ item_desc = {
   x = 3
   y = 10
   z = 4
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "szfeng" {
@@ -1192,6 +1226,9 @@ item_desc = {
 item_desc = {
  bei = "###################     ##               ##     ##           铁  ##     ##           掌  ##     ##           帮  ##     ##       上  第  ##     ##           十  ##     ##       官  三  ##     ##           代  ##     ##       剑  帮  ##     ##           主  ##     ##   不  南      ##     ##   肖          ##     ##   弟          ##     ##   子  之      ##     ##   裘  墓      ##     ##   千          ##     ##   仞          ##     ##   谨          ##     ##   立          ##     ##               ##     ###################"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wmfeng" {

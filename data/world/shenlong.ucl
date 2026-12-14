@@ -11,6 +11,9 @@ zones "shenlong" {
   x = -1
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "caodi" {
@@ -28,6 +31,9 @@ zones "shenlong" {
   x = -2
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "caoping" {
@@ -103,6 +109,9 @@ zones "shenlong" {
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "damen" {
@@ -167,6 +176,9 @@ item_desc = {
   actions = {
     enter = "do_enter"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "haitan" {
@@ -183,6 +195,9 @@ item_desc = {
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "houting" {
@@ -237,6 +252,9 @@ item_desc = {
   x = -1
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "kongdi" {
@@ -273,6 +291,9 @@ item_desc = {
   actions = {
     kan = "do_kan"
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "lin1" {
@@ -302,6 +323,9 @@ item_desc = {
   x = -1
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "lin2" {
@@ -332,6 +356,9 @@ item_desc = {
   x = 0
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road" {
@@ -432,6 +459,9 @@ item_desc = {
   x = -1
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xiaowu" {
@@ -477,6 +507,9 @@ item_desc = {
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "zhulin" {
@@ -501,6 +534,9 @@ behavior_config = {
   permit_module = "Kantele.Npc.Guarder"
   permit_function = "permit_pass"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "zoulang" {

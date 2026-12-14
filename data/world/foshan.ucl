@@ -57,6 +57,9 @@ item_desc = {
   x = 2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "eastgate" {
@@ -74,6 +77,9 @@ item_desc = {
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "majiu" {
@@ -104,6 +110,9 @@ item_desc = {
   x = -1
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nanling" {
@@ -121,6 +130,9 @@ item_desc = {
   x = -1
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "northgate" {
@@ -198,6 +210,9 @@ direction = "south"
   x = -11
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road1" {
@@ -224,6 +239,9 @@ direction = "south"
   x = 5
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road10" {
@@ -251,6 +269,9 @@ direction = "south"
   x = 6
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road11" {
@@ -277,6 +298,9 @@ direction = "south"
   x = 6
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "road12" {
@@ -306,6 +330,9 @@ direction = "south"
   x = 7
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road13" {
@@ -332,6 +359,9 @@ direction = "south"
   x = 8
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road14" {
@@ -358,6 +388,9 @@ direction = "south"
   x = -10
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road2" {
@@ -384,6 +417,9 @@ direction = "south"
   x = -9
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road3" {
@@ -401,6 +437,9 @@ direction = "south"
   x = -8
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "road4" {
@@ -431,6 +470,9 @@ direction = "south"
   x = -7
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road5" {
@@ -448,6 +490,9 @@ direction = "south"
   x = -6
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road6" {
@@ -472,6 +517,9 @@ direction = "south"
   x = -5
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road7" {
@@ -498,6 +546,9 @@ direction = "south"
   x = 3
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road8" {
@@ -523,6 +574,9 @@ direction = "south"
   x = 4
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "road9" {
@@ -549,6 +603,9 @@ direction = "south"
   x = -1
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "southgate" {
@@ -573,6 +630,9 @@ direction = "south"
   x = -3
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "street1" {
@@ -598,6 +658,9 @@ direction = "south"
   x = -2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "street2" {
@@ -623,6 +686,9 @@ direction = "south"
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "street3" {
@@ -649,6 +715,9 @@ direction = "south"
   x = 0
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "street4" {
@@ -681,6 +750,9 @@ direction = "south"
   x = 1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "street5" {
@@ -711,6 +783,9 @@ direction = "south"
   x = -4
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "westgate" {
@@ -777,6 +852,9 @@ direction = "south"
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "youtiaopu" {

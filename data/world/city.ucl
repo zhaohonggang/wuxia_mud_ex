@@ -11,6 +11,9 @@ zones "city" {
   x = 0
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "beidajie1" {
@@ -40,6 +43,9 @@ zones "city" {
   x = 0
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "beidajie2" {
@@ -65,6 +71,9 @@ zones "city" {
       footer = "\n扬州知府\n程药发\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "beimen" {
@@ -272,6 +281,9 @@ item_desc = {
   x = 1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dongdajie1" {
@@ -298,6 +310,9 @@ item_desc = {
   x = 2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dongdajie2" {
@@ -323,6 +338,9 @@ item_desc = {
       footer = "\n扬州知府\n程药发\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "dongmen" {
@@ -594,7 +612,8 @@ item_desc = {
     visitor = 365
   }
   flags = [
-    "no_sleep_room"
+    "no_sleep_room",
+    "outdoors"
   ]
   actions = {
     climb = "do_climb"
@@ -640,6 +659,9 @@ item_desc = {
           { key = "lang" weight = 20000 }
         ]
       }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai1" {
@@ -657,6 +679,9 @@ item_desc = {
   x = -3
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai10" {
@@ -675,6 +700,9 @@ item_desc = {
   x = -4
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "jiaowai11" {
@@ -706,6 +734,9 @@ item_desc = {
   x = -3
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "jiaowai12" {
@@ -737,6 +768,9 @@ item_desc = {
   x = -4
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai13" {
@@ -754,6 +788,9 @@ item_desc = {
   x = 3
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai2" {
@@ -771,6 +808,9 @@ item_desc = {
   x = 3
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai3" {
@@ -797,6 +837,9 @@ item_desc = {
   x = 3
   y = -4
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai4" {
@@ -825,6 +868,9 @@ item_desc = {
   x = 3
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "jiaowai5" {
@@ -856,6 +902,9 @@ item_desc = {
   x = 2
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai6" {
@@ -873,6 +922,9 @@ item_desc = {
   x = 1
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai7" {
@@ -890,6 +942,9 @@ item_desc = {
   x = -1
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "jiaowai8" {
@@ -907,6 +962,9 @@ item_desc = {
   x = -2
   y = -3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_characters "jiaowai9" {
@@ -1043,6 +1101,9 @@ direction = "west"
       closed_text = "本擂台现在被{name}暂时关闭，组织比武，闲杂人等勿要喧哗。\n巫师请用invite命令邀请他人上台，或在台下使用pass命令\n指定某人上台比武，用kickout踢某人下台。"
     }
   }
+      flags = [
+        "outdoors"
+      ]
 }
 
   room_exits "leitai" {
@@ -1232,6 +1293,9 @@ direction = ~
   x = -2
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ma_damen" {
@@ -1257,6 +1321,9 @@ direction = ~
   x = -2
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ma_dayuan" {
@@ -1283,6 +1350,9 @@ direction = ~
   x = -2
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ma_houyuan" {
@@ -1312,6 +1382,9 @@ direction = ~
   x = 0
   y = 7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ma_huayuan" {
@@ -1338,6 +1411,9 @@ direction = ~
   x = -2
   y = 7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ma_lianwu1" {
@@ -1366,6 +1442,9 @@ direction = ~
   x = -1
   y = 7
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ma_xiaojing" {
@@ -1514,6 +1593,9 @@ direction = ~
   x = 2
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "majiu" {
@@ -1578,6 +1660,9 @@ valid_leave = [
   x = 3
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ml1" {
@@ -1597,6 +1682,9 @@ valid_leave = [
   x = 4
   y = 1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ml2" {
@@ -1616,6 +1704,9 @@ valid_leave = [
   x = 4
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ml3" {
@@ -1635,6 +1726,9 @@ valid_leave = [
   x = 3
   y = 2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ml4" {
@@ -1654,6 +1748,9 @@ valid_leave = [
   x = 3
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ml5" {
@@ -1673,6 +1770,9 @@ valid_leave = [
   x = 4
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ml6" {
@@ -1692,6 +1792,9 @@ valid_leave = [
   x = 3
   y = 3
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ml7" {
@@ -1781,6 +1884,9 @@ direction = "enter"
   x = 0
   y = -1
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nandajie1" {
@@ -1813,6 +1919,9 @@ direction = "enter"
   x = 0
   y = -2
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nandajie2" {
@@ -1848,6 +1957,9 @@ direction = "enter"
       footer = "\n扬州知府\n程药发\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "nanmen" {
@@ -2160,6 +2272,9 @@ direction = ~
 item_desc = {
  tree = "这是一棵巨大古老的大榕树，枝叶非常的茂密。"
 }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "tree" {
@@ -2271,6 +2386,9 @@ direction = ~
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wudao1" {
@@ -2297,6 +2415,9 @@ direction = ~
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wudao2" {
@@ -2323,6 +2444,9 @@ direction = ~
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wudao3" {
@@ -2349,6 +2473,9 @@ direction = ~
 }
 
 ]
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "wudao4" {
@@ -2529,6 +2656,9 @@ direction = ~
   x = -1
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xidajie1" {
@@ -2548,6 +2678,9 @@ direction = ~
   x = -2
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "xidajie2" {
@@ -2580,6 +2713,9 @@ direction = ~
       footer = "\n扬州知府\n程药发\n"
     }
   }
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ximen" {
@@ -2611,6 +2747,9 @@ direction = ~
   x = -4
   y = 0
   z = 0
+      flags = [
+        "outdoors"
+      ]
     }
 
   room_exits "ximenroad" {
