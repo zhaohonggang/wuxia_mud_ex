@@ -5,6 +5,7 @@ defmodule Kantele.Character.NewsCommandTest do
 
   alias Kantele.Character.Commands
   alias Kantele.Character.Controllers.NewsEditorController
+  alias Kantele.Character.NewsAutoNoticeEvent
   alias Kantele.Character.NewsCommand
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Stats
@@ -427,6 +428,60 @@ defmodule Kantele.Character.NewsCommandTest do
 
       {text_two, _} = NewsPrompt.on_login(player(env: %{last_read_news: 100}))
       assert strip_ansi(text_two) =~ "你目前一共有二条新闻还没有阅读，请使用(news)命令阅读。"
+    end
+  end
+
+  describe "NewsAutoNoticeEvent 离线新闻定时提醒" do
+    test "character/news_auto_notice 经玩家 Events 路由派发" do
+      add_news("第一篇", "甲", "jia", "正文一", 100)
+      add_news("第二篇", "乙", "yi", "正文二", 200)
+
+      conn = build_conn(player(env: %{last_read_news: 100}))
+
+      result =
+        Kantele.Character.Events.call(conn, %Kalevala.Event{
+          topic: "character/news_auto_notice",
+          data: %{}
+        })
+
+      assert strip_ansi(output_text(result)) =~ "正文二"
+    end
+
+    test "展示最早未读并推进 last_read_news" do
+      add_news("第一篇", "甲", "jia", "正文一", 100)
+      add_news("第二篇", "乙", "yi", "正文二", 200)
+      add_news("第三篇", "丙", "bing", "正文三", 300)
+
+      conn = NewsAutoNoticeEvent.step(build_conn(player(env: %{last_read_news: 100})), %{})
+      text = strip_ansi(output_text(conn))
+
+      assert text =~ "在你离线期间「炎黄群侠传之炎黄武魂」有过更新，请认真阅读以下新闻。"
+      assert text =~ "[2] 第二篇"
+      assert text =~ "正文二"
+      refute text =~ "正文三"
+
+      updated = conn.private.update_character
+      assert updated.meta.env[:last_read_news] == 200
+    end
+
+    test "全部已读或无新闻时不输出不推进" do
+      add_news("第一篇", "甲", "jia", "正文一", 100)
+
+      conn = NewsAutoNoticeEvent.step(build_conn(player(env: %{last_read_news: 100})), %{})
+      assert output_text(conn) == ""
+      assert conn.private.update_character == nil
+    end
+
+    test "block_msg/all 或非活体时本次不显示也不推进" do
+      add_news("第一篇", "甲", "jia", "正文一", 100)
+      add_news("第二篇", "乙", "yi", "正文二", 200)
+
+      p = player(env: %{last_read_news: 100})
+      p = %{p | meta: PlayerMeta.put_temp(p.meta, "block_msg/all", 1)}
+
+      conn = NewsAutoNoticeEvent.step(build_conn(p), %{})
+      assert output_text(conn) == ""
+      assert conn.private.update_character == nil
     end
   end
 

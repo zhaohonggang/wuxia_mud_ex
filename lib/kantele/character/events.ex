@@ -18,6 +18,7 @@ defmodule Kantele.Character.Events do
   alias Kantele.Character.TellEvent
   alias Kantele.Character.SchemeStepEvent
   alias Kantele.Character.ClosedStepEvent
+  alias Kantele.Character.NewsAutoNoticeEvent
   alias Kantele.Character.TrapEvent
   alias Kantele.Character.VisionEvent
   alias Kantele.Character.WhisperEvent
@@ -35,6 +36,11 @@ defmodule Kantele.Character.Events do
     # 累积 mud_age/age（文庙生日祝福依赖）。NPC 进程不需要跑年龄心跳。
     module(AgeEvent) do
       event("character/age_tick", :tick)
+    end
+
+    # LPC newsd.c::auto_notice：离线新闻定时提醒（角色进程自投递）
+    module(NewsAutoNoticeEvent) do
+      event("character/news_auto_notice", :step)
     end
 
     module(ConditionEvent) do

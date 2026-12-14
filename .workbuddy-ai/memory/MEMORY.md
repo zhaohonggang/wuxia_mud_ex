@@ -9,15 +9,15 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `b471c46e`（已推 origin/kalevala）。工作树有未提交的文选/留言板 W1–W4（Task #42–#45 完成）与新闻系统 N1–N5（#46–#50 完成）改动：`analecta_service.ex`、`wenxuan_command.ex`、`board_*`/`boards.ex`/`item_actions/board.ex`/`board_editor_controller.ex`、迁移 `20261215000000_create_board_notes.exs`、`data/boards.json`(62)、`scripts/gen_boards.py`、`news_service.ex`/`news_command.ex`/`news_format.ex`/`news_prompt.ex`/`news_editor_controller.ex`、loader/application/item/look/look2/login 接入、测试与两份计划文档（`docs/文选与留言板移植计划.zh-CN.md`、`docs/新闻系统移植计划.zh-CN.md`）。未 commit/push。
+HEAD `be5011ed`（已推 origin/kalevala：文选/留言板 W1–W4 + 新闻 N1–N5）。工作树有 N6 `auto_notice` 待提交：`news_auto_notice_event.ex`、`login_controller.ex`、`events.ex`、`news_prompt.ex`、`news_command_test.exs`、`docs/新闻系统移植计划.zh-CN.md`、记忆与 `character_metadata_backup.sql`。用户已授权本次 commit/push；`scripts/tmp/*` 不入库。
 
 **已完成并推送**：#6 VRM、`#9 outdoors`、`#10 long`、`#11 recall/rideto`、T1–T7 死亡惩罚/生死玄关、look2、chblk/unchblk、#1845 年龄成长、#1846 potential_limit、#1847 农历历法、#1848 naobaijin。
 
-**本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）、文选与留言板 W1–W4（32 tests，相邻 bboard/board/look 102 + loader 67）、新闻系统 N1–N5（16 tests；三套合计 48）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
+**本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）、文选与留言板 W1–W4（32 tests，相邻 bboard/board/look 102 + loader 67）、新闻系统 N1–N5（16 tests；三套合计 48）、新闻 N6 auto_notice（20 tests / 0 failures，seed 0/1/2；`Events` 首 scope 路由已实测）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
 
 **待办**：
-- #4 T1–T7、#5、#7、#8、静态任务 #36–#40、文选/留言板 #42–#45、新闻 N1–N5 #46–#50 均已完结；W5 四项已列入永久不做清单，不再跟踪。
-- #51 (N6)：新闻 `auto_notice` 离线定时提醒（LPC `newsd.c::auto_notice`）未实现，需会话定时器/事件投递评估。
+- #4 T1–T7、#5、#7、#8、静态任务 #36–#40、文选/留言板 #42–#45、新闻 N1–N6 #46–#51 均已完结；W5 四项已列入永久不做清单，不再跟踪。
+- N6 路由坑：`character/news_auto_notice` 必须注册在玩家 `Kantele.Character.Events` 的首个 `scope(Kantele.Character)`，注册到后续 `NonPlayerEvents` scope 会导致 `Events.call/2` 查不到。
 - commit + push 需用户明确授权，并带 `character_metadata_backup.sql`。
 
 ## 4 个底层缺口（T7 暴露，未排期）

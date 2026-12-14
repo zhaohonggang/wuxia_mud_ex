@@ -120,6 +120,11 @@ defmodule Kantele.Character.LoginController do
     {news_prompt, character} = NewsPrompt.on_login(character)
     if character != character_before_news, do: Records.save(character)
 
+    # LPC prompt_user 仅在已有 last_read_news 的登录分支安排 auto_notice
+    if NewsPrompt.last_read_news(character_before_news) != nil do
+      Kantele.Character.NewsAutoNoticeEvent.schedule_initial(character.pid)
+    end
+
     # 启动自然回复循环（foreman 自投递）
     Kantele.Character.CombatEvent.kick_regen()
 

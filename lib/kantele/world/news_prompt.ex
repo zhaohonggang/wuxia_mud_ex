@@ -8,7 +8,8 @@ defmodule Kantele.World.NewsPrompt do
     全部已读提示「你目前没有未曾阅读过的新闻。」，否则提示未读条数。
 
   说明：LPC 在已有记录的登录分支里还会 `start_call_out` 安排 `auto_notice`
-  定时提醒；EX 暂未接入定时提醒（见 `docs/新闻系统移植计划.zh-CN.md` W5）。
+  定时提醒；EX 由 `Kantele.Character.NewsAutoNoticeEvent` 承接（登录流程在
+  本模块返回后启动首次提醒）。
   """
 
   alias Kantele.World.NewsService
