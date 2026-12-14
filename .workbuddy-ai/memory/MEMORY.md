@@ -9,7 +9,7 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `be5011ed`（已推 origin/kalevala：文选/留言板 W1–W4 + 新闻 N1–N5）。工作树有 N6 `auto_notice` 待提交：`news_auto_notice_event.ex`、`login_controller.ex`、`events.ex`、`news_prompt.ex`、`news_command_test.exs`、`docs/新闻系统移植计划.zh-CN.md`、记忆与 `character_metadata_backup.sql`。用户已授权本次 commit/push；`scripts/tmp/*` 不入库。
+HEAD `e63fea24`（已推 origin/kalevala：N6 `auto_notice` 已归档；此前 `be5011ed` 为文选/留言板 W1–W4 + 新闻 N1–N5）。工作树仅有 `scripts/tmp/*` 临时文件未跟踪，不入库。
 
 **已完成并推送**：#6 VRM、`#9 outdoors`、`#10 long`、`#11 recall/rideto`、T1–T7 死亡惩罚/生死玄关、look2、chblk/unchblk、#1845 年龄成长、#1846 potential_limit、#1847 农历历法、#1848 naobaijin。
 
