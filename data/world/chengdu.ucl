@@ -2671,6 +2671,7 @@ chats = [
         weight = 300
         unit = "些"
         material = "iron"
+        base_unit = "颗"
       }
     }
 
@@ -2748,6 +2749,7 @@ chats = [
         weight = 1
         unit = "把"
         material = "stone"
+        base_unit = "个"
       }
     }
 
@@ -2770,6 +2772,7 @@ chats = [
         weight = 1
         unit = "把"
         material = "wood"
+        base_unit = "片"
       }
     }
 
@@ -2836,6 +2839,7 @@ chats = [
         weight = 1
         unit = "把"
         material = "wood"
+        base_unit = "片"
       }
     }
 
@@ -2858,6 +2862,7 @@ chats = [
         weight = 1
         unit = "把"
         material = "iron"
+        base_unit = "粒"
       }
     }
 

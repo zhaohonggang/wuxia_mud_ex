@@ -38,6 +38,7 @@ defmodule Kantele.Character.WorldStatusCommandTest do
       pid: self(),
       room_id: "test:room",
       inventory: [],
+      attributes: Keyword.get(opts, :attributes, %{}),
       meta: %PlayerMeta{
         vitals: vitals,
         stats: stats,
@@ -46,11 +47,29 @@ defmodule Kantele.Character.WorldStatusCommandTest do
     }
   end
 
+  defp mortal_player, do: player(attributes: %{"wiz_level" => 0})
+  defp arch_player, do: player(attributes: %{"wiz_level" => 2})
+
   describe "world_status 命令" do
-    test "渲染世界状态有输出" do
-      p = player()
+    test "渲染世界状态有输出（arch）" do
+      p = arch_player()
       conn = WorldStatusCommand.run(build_conn(p), %{})
       assert length(conn.output) > 0
+    end
+
+    test "非巫师被拒绝" do
+      p = mortal_player()
+      conn = WorldStatusCommand.run(build_conn(p), %{})
+
+      output =
+        Enum.join(
+          Enum.map(conn.output, fn
+            %Kalevala.Character.Conn.Text{data: d} -> IO.iodata_to_binary(d)
+            _ -> ""
+          end)
+        )
+
+      assert String.contains?(output, "你没有巫师的权限")
     end
 
     test "路由解析" do

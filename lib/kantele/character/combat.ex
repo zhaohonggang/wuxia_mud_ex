@@ -50,9 +50,10 @@ defmodule Kantele.Character.Combat do
     # `equipped`/`temp` are plain maps with JSON-safe values.
     def encode(combat, opts) do
       encoded = %{
-        "enemies" => Enum.map(combat.enemies, fn enemy ->
-          Map.put(enemy, "pid", :erlang.pid_to_list(enemy.pid))
-        end),
+        "enemies" =>
+          Enum.map(combat.enemies, fn enemy ->
+            Map.put(enemy, "pid", :erlang.pid_to_list(enemy.pid))
+          end),
         "busy" => combat.busy,
         "jiali" => combat.jiali,
         "dead" => combat.dead,
@@ -231,16 +232,45 @@ defmodule Kantele.Character.Combat do
   def skill_applies(%{meta: %{combat: %__MODULE__{} = combat}}), do: effective_applies(combat)
   def skill_applies(_), do: %{}
 
-  @doc "穿戴到指定槽位（weapon 或 armor_slots 内的槽位；同槽互斥由命令层把关）"
+  @doc """
+  穿戴到指定槽位（weapon 或 armor_slots 内的槽位；同槽互斥由命令层把关）。
+  slot 可传 atom 或白名单内的字符串；字符串经白名单校验后转 atom——
+  `normalize_armor_type/1` 返回字符串是历史约定，调用点漏转曾致穿护甲 NPC 必崩。
+  """
   def equip(%__MODULE__{} = combat, slot, meta) when is_atom(slot) do
     put_in(combat.equipped[slot], meta)
   end
 
-  def unequip(%__MODULE__{} = combat, slot),
+  def equip(%__MODULE__{} = combat, slot, meta) when is_binary(slot) do
+    equip(combat, to_slot!(slot), meta)
+  end
+
+  def unequip(%__MODULE__{} = combat, slot) when is_atom(slot),
     do: %{combat | equipped: Map.delete(combat.equipped, slot)}
 
-  @doc "槽位是否已被占用（同槽互斥，命令层调用）"
-  def occupied?(%__MODULE__{equipped: equipped}, slot), do: Map.has_key?(equipped, slot)
+  def unequip(%__MODULE__{} = combat, slot) when is_binary(slot),
+    do: unequip(combat, to_slot!(slot))
+
+  @doc """
+  槽位是否已被占用（同槽互斥，命令层调用）。
+  slot 可传 atom 或白名单内的字符串（同 equip 的归一化约定）。
+  """
+  def occupied?(%__MODULE__{equipped: equipped}, slot) when is_atom(slot),
+    do: Map.has_key?(equipped, slot)
+
+  def occupied?(%__MODULE__{} = combat, slot) when is_binary(slot),
+    do: occupied?(combat, to_slot!(slot))
+
+  # 装备槽位白名单：armor_slots()（字符串列表）+ weapon 类槽位。
+  # 白名单外抛 ArgumentError，拒绝把任意字符串变成 atom（防 atom 表泄漏）。
+  # 与 wield_command 同约定：normalize_armor_type 返回字符串、调用点转 atom。
+  @slot_whitelist ~w(cloth head feet waist hands neck cloak finger weapon secondary_weapon handing)
+
+  defp to_slot!(slot) when slot in @slot_whitelist, do: String.to_atom(slot)
+
+  defp to_slot!(slot) do
+    raise ArgumentError, "unknown equipment slot: #{inspect(slot)}"
+  end
 
   @doc "武器快照（无则 nil）"
   def weapon(%__MODULE__{} = combat), do: Map.get(combat.equipped, :weapon)

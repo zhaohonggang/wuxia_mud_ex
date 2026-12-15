@@ -716,6 +716,8 @@ behavior_config = {
         value = 700
         weight = 30
         unit = "包"
+        base_unit = "份"
+        combined = 1
       }
     }
 

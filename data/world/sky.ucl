@@ -777,6 +777,7 @@ chats = [
         weight = 300
         unit = "柄"
         material = "iron"
+        base_unit = "柄"
       }
     }
 

@@ -1231,6 +1231,7 @@ item_desc = {
         weight = 200
         unit = "些"
         material = "iron"
+        base_unit = "根"
       }
     }
 

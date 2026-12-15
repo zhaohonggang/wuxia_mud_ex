@@ -9751,6 +9751,8 @@ chats = [
           busy = 1
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -9782,6 +9784,8 @@ chats = [
           busy = 2
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -9813,6 +9817,8 @@ chats = [
           busy = 3
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -9844,6 +9850,8 @@ chats = [
           busy = 4
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -9875,6 +9883,8 @@ chats = [
           busy = 5
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -9906,6 +9916,8 @@ chats = [
           busy = 1
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -9937,6 +9949,8 @@ chats = [
           busy = 2
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -9968,6 +9982,8 @@ chats = [
           busy = 3
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -9999,6 +10015,8 @@ chats = [
           busy = 4
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -10030,6 +10048,8 @@ chats = [
           busy = 5
           stack = true
         }
+        base_unit = "粒"
+        combined = 1
 }
     }
 
@@ -10048,6 +10068,8 @@ chats = [
       meta = {
         value = 150
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10066,6 +10088,8 @@ chats = [
       meta = {
         value = 50
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10084,6 +10108,8 @@ chats = [
       meta = {
         value = 60
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10102,6 +10128,8 @@ chats = [
       meta = {
         value = 70
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10120,6 +10148,8 @@ chats = [
       meta = {
         value = 90
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10138,6 +10168,8 @@ chats = [
       meta = {
         value = 150
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10156,6 +10188,8 @@ chats = [
       meta = {
         value = 50
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10174,6 +10208,8 @@ chats = [
       meta = {
         value = 60
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10192,6 +10228,8 @@ chats = [
       meta = {
         value = 70
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10210,6 +10248,8 @@ chats = [
       meta = {
         value = 80
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10228,6 +10268,8 @@ chats = [
       meta = {
         value = 90
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10246,6 +10288,8 @@ chats = [
       meta = {
         value = 150
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10264,6 +10308,8 @@ chats = [
       meta = {
         value = 100
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10282,6 +10328,8 @@ chats = [
       meta = {
         value = 120
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10300,6 +10348,8 @@ chats = [
       meta = {
         value = 150
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10318,6 +10368,8 @@ chats = [
       meta = {
         value = 200
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10336,6 +10388,8 @@ chats = [
       meta = {
         value = 250
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10354,6 +10408,8 @@ chats = [
       meta = {
         value = 100
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10372,6 +10428,8 @@ chats = [
       meta = {
         value = 150
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10390,6 +10448,8 @@ chats = [
       meta = {
         value = 200
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10408,6 +10468,8 @@ chats = [
       meta = {
         value = 250
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10426,6 +10488,8 @@ chats = [
       meta = {
         value = 200
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10444,6 +10508,8 @@ chats = [
       meta = {
         value = 400
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10462,6 +10528,8 @@ chats = [
       meta = {
         value = 600
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10480,6 +10548,8 @@ chats = [
       meta = {
         value = 800
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -10498,6 +10568,8 @@ chats = [
       meta = {
         value = 1000
         unit = "粒"
+        base_unit = "粒"
+        combined = 1
       }
     }
 
@@ -11070,6 +11142,7 @@ chats = [
         weight = 300
         unit = "些"
         material = "iron"
+        base_unit = "支"
       }
     }
 
@@ -11753,6 +11826,7 @@ chats = [
         weight = 200
         unit = "枚"
         material = "crimsonsteel"
+        base_unit = "枚"
       }
     }
 
@@ -12070,6 +12144,7 @@ chats = [
         skill_type = "throwing"
         value = 50
         unit = "些"
+        base_unit = "块"
       }
     }
 # Source: C:/files/git/mud/d/beijing/npc/obj/whip.c

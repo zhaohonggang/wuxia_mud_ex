@@ -4,20 +4,22 @@
 - LPC `C:\files\git\mud` → ex 完整移植、零信息丢失；真缺口 → 报告 + Task + `docs/*移植计划*.md`，严禁简化。ex 可多于 LPC，不可少于 LPC。
 - 禁自行全量回归（UG-12 已归档）；定向测试必跑。commit/push 需用户明确授权且带 `character_metadata_backup.sql`。
 - ex 改动 `mix compile` 必过；UCL 改动 `python scripts/validate_ucl.py <文件>` 必过；UTF-8。
+- **数据库迁移铁律（AGENTS.md §0.6，2026-12-15 用户确立）**：一切迁移只进 dev 库 `ex_venture_dev`（`127.0.0.1:15432`），禁跑 test/本地 5432 库冒充；只增量加表/加列/加索引，**禁删表/删列/清表/重置库**；必须删数据先完整告知用户（原因/范围/回滚）等确认。撞历史欠账（如 schema_migrations 记录缺失致 duplicate_column）绕行最小增量（等价 SQL 仅补缺失项 + 登记版本号）；迁移后实查验证并记当日日志。
 
 ## 环境
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `e63fea24`（已推 origin/kalevala：N6 `auto_notice` 已归档；此前 `be5011ed` 为文选/留言板 W1–W4 + 新闻 N1–N5）。工作树仅有 `scripts/tmp/*` 临时文件未跟踪，不入库。
+HEAD `5e1209a2`（已推 origin/kalevala：`e63fea24` N6 + 归档；此前 `be5011ed` 为文选/留言板 + 新闻 N1–N5）。工作树另有**未提交**的景观事件 S1–S5 改动与 `scripts/tmp/*`；未授权不 commit/push。
 
 **已完成并推送**：#6 VRM、`#9 outdoors`、`#10 long`、`#11 recall/rideto`、T1–T7 死亡惩罚/生死玄关、look2、chblk/unchblk、#1845 年龄成长、#1846 potential_limit、#1847 农历历法、#1848 naobaijin。
 
-**本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）、文选与留言板 W1–W4（32 tests，相邻 bboard/board/look 102 + loader 67）、新闻系统 N1–N5（16 tests；三套合计 48）、新闻 N6 auto_notice（20 tests / 0 failures，seed 0/1/2；`Events` 首 scope 路由已实测）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
+**本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）、文选与留言板 W1–W4（32 tests，相邻 bboard/board/look 102 + loader 67）、新闻系统 N1–N5（16 tests；三套合计 48）、新闻 N6 auto_notice（20 tests / 0 failures，seed 0/1/2；`Events` 首 scope 路由已实测）、景观事件 EVENT_D #52–#56（25 tests / 0 failures，seed 0/1/2；相邻 45 tests / 0 failures）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
 
 **待办**：
-- #4 T1–T7、#5、#7、#8、静态任务 #36–#40、文选/留言板 #42–#45、新闻 N1–N6 #46–#51 均已完结；W5 四项已列入永久不做清单，不再跟踪。
+- #4 T1–T7、#5、#7、#8、静态任务 #36–#40、文选/留言板 #42–#45、新闻 N1–N6 #46–#51、景观事件 #52–#56 均已完结；W5 四项已列入永久不做清单，不再跟踪。
 - N6 路由坑：`character/news_auto_notice` 必须注册在玩家 `Kantele.Character.Events` 的首个 `scope(Kantele.Character)`，注册到后续 `NonPlayerEvents` scope 会导致 `Events.call/2` 查不到。
+- EVENT_D 坑：LPC `LT_MON` 是 0-based，EX `GameTime` 是 1-based；先把 EX 时间 `to_lpc_localtime/1` 再算键，且**不归一化**月份/日期。LPC `improve_skill(s,N)` 的 N 是经验点、单次最多 +1 级，不可当 N 级发。LPC `improve_experience` 与 potential 是两条曲线，EX 存 `meta.env[:experience]`，转世清档已补键。
 - commit + push 需用户明确授权，并带 `character_metadata_backup.sql`。
 
 ## 4 个底层缺口（T7 暴露，未排期）

@@ -2010,6 +2010,7 @@ item_desc = {
         weight = 7000
         unit = "柄"
         material = "iron"
+        base_unit = "柄"
       }
     }
 

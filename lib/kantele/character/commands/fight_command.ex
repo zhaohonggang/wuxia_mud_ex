@@ -28,7 +28,14 @@ end
 
 defmodule Kantele.Character.HaltCommand do
   @moduledoc """
-  停手命令：`halt`，向所有敌人发停手请求并清空自身敌人列表
+  停手命令：`halt`（对应 LPC `cmds/std/halt.c`）
+
+  优先级照抄 LPC：`doing == "scheme"` 先取消调度；callback busy
+  （`is_busy && !intp(query_busy)`）调 `interrupt_me` —— 自杀倒计时即属此类，
+  走 `halt_suicide` 的「打消了寻死的念头」。EX 无 callback busy 引擎，
+  故先查 suicide 会话态（`SuicideStepEvent.active?/1`），命中即清状态并输出
+  LPC 文案返回，不触碰战斗态；未命中才走原有停手逻辑（向敌人发 `combat/halt`
+  并清空自身敌人列表）。
   """
 
   use Kalevala.Character.Command
@@ -36,18 +43,26 @@ defmodule Kantele.Character.HaltCommand do
   alias Kalevala.Event
   alias Kantele.Character.Combat
   alias Kantele.Character.CommandView
+  alias Kantele.Character.SuicideStepEvent
 
   def run(conn, _params) do
-    character = conn.character
-    combat = character.meta.combat
+    if SuicideStepEvent.active?(conn) do
+      conn
+      |> SuicideStepEvent.clear_state()
+      |> render(CommandView, "text", %{text: SuicideStepEvent.halt_text()})
+      |> prompt(CommandView, "prompt", %{})
+    else
+      character = conn.character
+      combat = character.meta.combat
 
-    Enum.each(combat.enemies, fn enemy ->
-      send(enemy.pid, %Event{from_pid: self(), topic: "combat/halt", data: %{id: character.id}})
-    end)
+      Enum.each(combat.enemies, fn enemy ->
+        send(enemy.pid, %Event{from_pid: self(), topic: "combat/halt", data: %{id: character.id}})
+      end)
 
-    conn
-    |> put_character(%{character | meta: %{character.meta | combat: Combat.new()}})
-    |> render(CommandView, "text", %{text: "你收住招式，退开几步。\n"})
-    |> prompt(CommandView, "prompt", %{})
+      conn
+      |> put_character(%{character | meta: %{character.meta | combat: Combat.new()}})
+      |> render(CommandView, "text", %{text: "你收住招式，退开几步。\n"})
+      |> prompt(CommandView, "prompt", %{})
+    end
   end
 end

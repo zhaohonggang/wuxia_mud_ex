@@ -41,12 +41,44 @@ defmodule Kantele.Character.MapCommandTest do
       meta: %PlayerMeta{
         vitals: vitals,
         stats: stats,
-        combat: combat
+        combat: combat,
+        env: Keyword.get(opts, :env, %{})
       }
     }
   end
 
+  defp output_text(conn) do
+    conn.output
+    |> Enum.flat_map(fn
+      %Kalevala.Character.Conn.Text{data: data} -> [IO.iodata_to_binary(data)]
+      _ -> []
+    end)
+    |> Enum.join("")
+  end
+
+  defp strip_ansi(text), do: Regex.replace(~r/\e\[[0-9;]*m/, text, "")
+
   describe "map 命令" do
+    test "map <传闻> 输出地图册记载" do
+      detail = "峨嵋佛光是峨嵋山独特的景观。\n"
+      p = player(env: %{rumor: %{"峨嵋佛光" => detail}})
+
+      conn = MapCommand.run(build_conn(p), %{"arg" => "峨嵋佛光"})
+      text = strip_ansi(output_text(conn))
+
+      assert text =~ "你翻到地图册的后面，仔细阅读有关『峨嵋佛光』的记载。"
+      assert text =~ detail
+      refute Enum.any?(conn.events, &(&1.topic == "zone-map/look"))
+    end
+
+    test "未记录的 topic 按 LPC 提示地图册无记载" do
+      conn = MapCommand.run(build_conn(player(env: %{})), %{"arg" => "未知景观"})
+      text = strip_ansi(output_text(conn))
+
+      assert text == "你的地图册中并没有有关 未知景观 的信息啊！\n"
+      refute Enum.any?(conn.events, &(&1.topic == "zone-map/look"))
+    end
+
     test "发送zone-map/look事件" do
       p = player()
       conn = MapCommand.run(build_conn(p), %{})

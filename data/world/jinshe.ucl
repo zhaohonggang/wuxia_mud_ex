@@ -169,6 +169,7 @@ item_desc = {
         value = 0
         weight = 10
         unit = "把"
+        base_unit = "枚"
       }
     }
 

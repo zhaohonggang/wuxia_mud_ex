@@ -68,6 +68,9 @@ defmodule Kantele.Character.Reborn do
   @clear_env_keys [
     :DiZangPass, :HellZhenPass, :SkyPass, :over_quest,
     :can_learn, :can_perform, :learned_literate, :skybook, :rumor, :map,
+    # LPC updated.c:531-534 重置 experience / learned_experience；EX 景观事件
+    # 将这两条 LPC 成长曲线存于 meta.env，转世时须同步清空。
+    :experience, :learned_experience,
     :opinion, :opinions, :out_family, :quest, :quest_count, :luohan_winner,
     :story, :couple, :sex, :combat, :animaout, :breakup, :detach, :betrayer,
     :long, :born_family, :class, :static, :mark, :death, :mirror_task,

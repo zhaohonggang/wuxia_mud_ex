@@ -3329,6 +3329,13 @@ defmodule Kantele.World.Loader do
       is_corpse: to_bool(Map.get(meta, :is_corpse)),
       # #978 含沙射影毒针初值（LPC `set("zhen", 10)`）；其余物品为 nil。
       zhen: to_int(Map.get(meta, :zhen)),
+      # §60 backpack：LPC combined.c / money.c / user_storage.c 的字段。
+      # 与 no_put/member 同类，转换器与回填脚本写在 meta 块内，loader 照单装盒。
+      base_unit: Map.get(meta, :base_unit),
+      combined: to_bool(Map.get(meta, :combined)),
+      no_clone: to_bool(Map.get(meta, :no_clone)),
+      no_store: to_bool(Map.get(meta, :no_store)),
+      money_id: Map.get(meta, :money_id),
       contents: []
     }
 

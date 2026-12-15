@@ -14,6 +14,8 @@ defmodule Kantele.World.NewsService do
 
   use GenServer
 
+  require Logger
+
   import Ecto.Query
 
   alias ExVenture.Repo
@@ -63,26 +65,36 @@ defmodule Kantele.World.NewsService do
     {:ok, %{}}
   end
 
+  # DB 兜底：缺表/连接断等异常不得崩服务进程（同 BoardService/AnalectaService 范式）。
+  # 降级语义：读不到时视为空列表；写操作失败回执 {:error, :db_unavailable}。
   @impl true
   def handle_call(:all_notes, _from, state) do
-    {:reply, fetch_notes(), state}
+    {:reply, safe_fetch(fn -> fetch_notes() end, []), state}
   end
 
   @impl true
   def handle_call(:count, _from, state) do
-    count = Repo.aggregate(News, :count, :id)
+    count = safe_fetch(fn -> Repo.aggregate(News, :count, :id) end, 0)
     {:reply, count, state}
   end
 
   @impl true
   def handle_call({:get, ordinal}, _from, state) do
-    {:reply, fetch_note(ordinal), state}
+    {:reply, safe_fetch(fn -> fetch_note(ordinal) end, {:error, :db_unavailable}), state}
   end
 
   @impl true
   def handle_call({:add, attrs}, _from, state) do
-    notes = fetch_notes()
+    notes = safe_fetch(fn -> fetch_notes() end, nil)
 
+    if is_nil(notes) do
+      {:reply, {:error, :db_unavailable}, state}
+    else
+      do_add_news(attrs, notes, state)
+    end
+  end
+
+  defp do_add_news(attrs, notes, state) do
     title = field(attrs, :title) || ""
     author_name = field(attrs, :author_name) || ""
     author_id = field(attrs, :author_id) || ""
@@ -105,10 +117,13 @@ defmodule Kantele.World.NewsService do
         category: "general"
       })
 
-    case Repo.insert(changeset) do
+    case safe_fetch(fn -> Repo.insert(changeset) end, {:error, :db_unavailable}) do
       {:ok, note} ->
         truncate(notes ++ [note])
         {:reply, {:ok, note}, state}
+
+      {:error, :db_unavailable} ->
+        {:reply, {:error, :db_unavailable}, state}
 
       {:error, changeset} ->
         {:reply, {:error, changeset.errors}, state}
@@ -117,16 +132,30 @@ defmodule Kantele.World.NewsService do
 
   @impl true
   def handle_call({:delete, ordinal}, _from, state) do
-    case fetch_note(ordinal) do
+    case safe_fetch(fn -> fetch_note(ordinal) end, {:error, :db_unavailable}) do
       {:ok, note} ->
-        case Repo.delete(note) do
+        case safe_fetch(fn -> Repo.delete(note) end, {:error, :db_unavailable}) do
           {:ok, _} -> {:reply, :ok, state}
+          {:error, :db_unavailable} -> {:reply, {:error, :db_unavailable}, state}
           {:error, _} -> {:reply, {:error, :delete_failed}, state}
         end
 
       {:error, reason} ->
         {:reply, {:error, reason}, state}
     end
+  end
+
+  # DB 异常兜底：捕获缺表/连接断等 raise/exit，记 warn 后返回降级值。
+  defp safe_fetch(fun, fallback) do
+    fun.()
+  rescue
+    exception ->
+      Logger.warning("NewsService DB 操作失败，降级处理：#{Exception.message(exception)}")
+      fallback
+  catch
+    kind, reason ->
+      Logger.warning("NewsService DB 操作异常，降级处理：#{kind} #{inspect(reason)}")
+      fallback
   end
 
   defp fetch_notes do
@@ -154,7 +183,7 @@ defmodule Kantele.World.NewsService do
 
       notes
       |> Enum.reject(&MapSet.member?(keep_ids, &1.id))
-      |> Enum.each(&Repo.delete/1)
+      |> Enum.each(&safe_fetch(fn -> Repo.delete(&1) end, {:error, :db_unavailable}))
     end
 
     :ok

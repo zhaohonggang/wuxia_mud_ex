@@ -14,6 +14,7 @@ defmodule Kantele.Character.RecallCommand do
   alias Kantele.Character.CommandView
   alias Kantele.Character.Teleport
   alias Kantele.World.Area
+  alias Kantele.World.MapData
   alias Kantele.World.Room
   alias Kantele.World.VirtualMaze
   alias Kantele.World.ZoneCache
@@ -67,6 +68,51 @@ defmodule Kantele.Character.RecallCommand do
   defp outdoor_recall_denied?(_), do: true
 
   defp do_recall(conn, room_id) do
+    case recall_by_coord(room_id) do
+      {:ok, dest} when dest != room_id ->
+        conn
+        |> Teleport.teleport(dest)
+        |> assign(:prompt, false)
+
+      {:ok, _dest} ->
+        # 坐标目标等于当前房间，回退到起始房间逻辑
+        do_recall_fallback(conn, room_id)
+
+      :error ->
+        do_recall_fallback(conn, room_id)
+    end
+  end
+
+  # LPC cmds/usr/recall.c：根据 outdoors 区域名查表得到世界地图 (x, y) 坐标，
+  # 尝试传送到 area:world:<x>:<y>。EX 中暂无 /world/area/world Area 对象，
+  # 查不到则回传 :error，由 do_recall_fallback 兜底到区域起始房间。
+  defp recall_by_coord(room_id) when is_binary(room_id) do
+    case MapData.room_outdoors(room_id) do
+      nil ->
+        :error
+
+      name ->
+        case MapData.query_recall_coord(name) do
+          nil ->
+            :error
+
+          {x, y} ->
+            world_room_id = "area:world:#{x}:#{y}"
+
+            case Area.room_id?(world_room_id) do
+              true ->
+                {:ok, world_room_id}
+
+              false ->
+                :error
+            end
+        end
+    end
+  end
+
+  defp recall_by_coord(_), do: :error
+
+  defp do_recall_fallback(conn, room_id) do
     case start_room_id(room_id) do
       nil ->
         conn

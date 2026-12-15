@@ -15,6 +15,8 @@ defmodule Kantele.World.AnalectaService do
 
   use GenServer
 
+  require Logger
+
   import Ecto.Query
 
   alias ExVenture.Repo
@@ -70,19 +72,26 @@ defmodule Kantele.World.AnalectaService do
     {:ok, %{}}
   end
 
+  # DB 兜底：缺表/连接断等异常不得崩服务进程（同 BoardService 范式）。
+  # 降级语义：读不到时视为空列表；写操作失败回执 {:error, :db_unavailable}。
   @impl true
   def handle_call({:query_list, year}, _from, state) do
-    {:reply, fetch_year(year), state}
+    {:reply, safe_fetch(fn -> fetch_year(year) end, []), state}
   end
 
   @impl true
   def handle_call(:list_years, _from, state) do
     years =
-      Repo.all(
-        from a in Analecta,
-          distinct: true,
-          select: a.year,
-          order_by: [asc: a.year]
+      safe_fetch(
+        fn ->
+          Repo.all(
+            from a in Analecta,
+              distinct: true,
+              select: a.year,
+              order_by: [asc: a.year]
+          )
+        end,
+        []
       )
 
     {:reply, years, state}
@@ -102,9 +111,12 @@ defmodule Kantele.World.AnalectaService do
       source_note_index: field(analecta_data, :source_note_index)
     }
 
-    case Repo.insert(analecta) do
+    case safe_fetch(fn -> Repo.insert(analecta) end, {:error, :db_unavailable}) do
       {:ok, _analecta} ->
         {:reply, :ok, state}
+
+      {:error, :db_unavailable} ->
+        {:reply, {:error, :db_unavailable}, state}
 
       {:error, changeset} ->
         {:reply, {:error, changeset.errors}, state}
@@ -113,10 +125,11 @@ defmodule Kantele.World.AnalectaService do
 
   @impl true
   def handle_call({:delete, year, ordinal}, _from, state) do
-    case fetch_by_ordinal(year, ordinal) do
+    case safe_fetch(fn -> fetch_by_ordinal(year, ordinal) end, {:error, :db_unavailable}) do
       {:ok, analecta} ->
-        case Repo.delete(analecta) do
+        case safe_fetch(fn -> Repo.delete(analecta) end, {:error, :db_unavailable}) do
           {:ok, _} -> {:reply, :ok, state}
+          {:error, :db_unavailable} -> {:reply, {:error, :db_unavailable}, state}
           {:error, _} -> {:reply, {:error, :delete_failed}, state}
         end
 
@@ -127,7 +140,22 @@ defmodule Kantele.World.AnalectaService do
 
   @impl true
   def handle_call({:get, year, ordinal}, _from, state) do
-    {:reply, fetch_by_ordinal(year, ordinal), state}
+    {:reply, safe_fetch(fn -> fetch_by_ordinal(year, ordinal) end, {:error, :db_unavailable}),
+     state}
+  end
+
+  # DB 异常兜底：捕获缺表/连接断等 raise/exit，记 warn 后返回降级值。
+  # rescue 抓不到 :exit（GenServer.call/连接池 checkout 失败走 exit 信号），两者双写。
+  defp safe_fetch(fun, fallback) do
+    fun.()
+  rescue
+    exception ->
+      Logger.warning("AnalectaService DB 操作失败，降级处理：#{Exception.message(exception)}")
+      fallback
+  catch
+    kind, reason ->
+      Logger.warning("AnalectaService DB 操作异常，降级处理：#{kind} #{inspect(reason)}")
+      fallback
   end
 
   defp fetch_year(year) do

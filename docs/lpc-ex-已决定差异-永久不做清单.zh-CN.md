@@ -24,6 +24,7 @@
 | 7 | **`ipname`（查询玩家 IP 与地理位置）** | `cmds/wiz/ipname.c` — `query_ip_number()` + `IP_D->seek_ip_address()` | ❌ 永不实现 | 除缺少 IP 访问器外，EX 也没有 LPC `IP_D` 地理库；源码中该命令无显式权限门，直接移植存在额外隐私风险。用户确认列入永久不做。 | 2026-12-14 |
 | 8 | **`sameip`（按 `last_from` 查同地址账号）** | `cmds/arch/sameip.c` — 遍历 `DATA_DIR + "login/"` 存档的 `last_from` | ❌ 永不实现 | EX 无 `last_from` 持久化、无登录存档 VFS，且底层仍是缺失的 IP 访问器；完整移植需新增全量账号 IP 采集，隐私面过大。用户确认列入永久不做。 | 2026-12-14 |
 | 9 | **`snoop`（监听目标收到的消息 / `-i` 查看监听关系）** | `cmds/usr/snoop.c` — `snoop()`、`query_snooping/query_snoop`、写含 IP 的 `log/snoop` | ❌ 永不实现 | EX 仅有 `Kantele.Output.Snoop` 格式化层，没有输出旁路、`can_snoop` 状态与审计日志；监听玩家消息属高隐私能力，用户确认列入永久不做。 | 2026-12-14 |
+| 10 | **`suicide`（自杀删档全流程）** | `cmds/usr/suicide.c`（157 行：busy/带活人守卫 → `-f` 管理密码二次校验 → 15 秒 `slow_suicide`/`halt_suicide` 倒计时 → rumor + `log_file("static/suicide")` → `tell_room` 化作轻烟 → `UPDATE_D->remove_user(id)` 级联删档） | ❌ 永不实现 | 用户明确指示列入永久不做清单，今后不要再碰。备注：此前会话已在工作树写入的 suicide 倒计时改动（`SuicideStepEvent` 等）未提交、未验证，后续不得再作待办推进；如需恢复必须先从本清单移除。 | 2026-12-14 |
 
 ---
 

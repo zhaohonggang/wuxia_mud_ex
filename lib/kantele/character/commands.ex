@@ -1223,6 +1223,10 @@ defmodule Kantele.Character.Commands do
     parse("world_status", :run)
   end
 
+  module(LoadallCommand) do
+    parse("loadall", :run)
+  end
+
   # ---- 技能进阶（Batch 1: LPC cmds/skill/） ----
 
   module(SkillsCommand) do

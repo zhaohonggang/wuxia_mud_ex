@@ -294,14 +294,19 @@ defmodule Kantele.Character.SpawnController do
     put_character(conn, %{conn.character | meta: %{conn.character.meta | combat: combat}})
   end
 
-  # 与 wield_command.armor_slot/1 同源
+  # 与 wield_command.armor_slot/1 同源：normalize_armor_type 返回字符串，
+  # equip 只认 atom 槽位，必须转 atom（漏转曾导致穿护甲 NPC 启动必崩、监督树整圈重启）
   defp armor_slot(meta) do
     case Map.get(meta, :armor_type) do
       nil -> nil
       "" -> nil
-      other -> Kantele.World.Item.Meta.normalize_armor_type(other)
+      other -> normalize_slot(Kantele.World.Item.Meta.normalize_armor_type(other))
     end
   end
+
+  defp normalize_slot(nil), do: nil
+  defp normalize_slot(slot) when is_binary(slot), do: String.to_atom(slot)
+  defp normalize_slot(slot) when is_atom(slot), do: slot
 
   @impl true
   def recv(conn, _text), do: conn

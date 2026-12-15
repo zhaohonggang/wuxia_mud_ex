@@ -1786,6 +1786,7 @@ item_desc = {
         weight = 50
         unit = "把"
         material = "steel"
+        base_unit = "枚"
       }
     }
 

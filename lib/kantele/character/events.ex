@@ -19,6 +19,8 @@ defmodule Kantele.Character.Events do
   alias Kantele.Character.SchemeStepEvent
   alias Kantele.Character.ClosedStepEvent
   alias Kantele.Character.NewsAutoNoticeEvent
+  alias Kantele.Character.SuicideStepEvent
+  alias Kantele.Character.LandscapeRewardEvent
   alias Kantele.Character.TrapEvent
   alias Kantele.Character.VisionEvent
   alias Kantele.Character.WhisperEvent
@@ -41,6 +43,12 @@ defmodule Kantele.Character.Events do
     # LPC newsd.c::auto_notice：离线新闻定时提醒（角色进程自投递）
     module(NewsAutoNoticeEvent) do
       event("character/news_auto_notice", :step)
+    end
+
+    # LPC suicide.c::slow_suicide：15 秒自杀倒计时的 callback busy 等价物
+    # （会话态 + 角色进程自投递；必须注册在玩家首个 scope，见 N6 路由坑）
+    module(SuicideStepEvent) do
+      event("character/suicide_step", :step)
     end
 
     module(ConditionEvent) do
@@ -66,6 +74,11 @@ defmodule Kantele.Character.Events do
     module(TrapEvent) do
       # 出口陷阱副作用（房间进程判定 -> 角色进程执行，见 Kantele.Character.TrapEvent）
       event("trap/effect", :run)
+    end
+
+    # LPC adm/daemons/event/*.c：景观事件奖励/传闻须在角色进程内落盘。
+    module(LandscapeRewardEvent) do
+      event("character/landscape_reward", :run)
     end
 
     module(TeleportEvent) do

@@ -66,6 +66,26 @@ defmodule Kantele.Character.CombatTest do
     assert Combat.effective_applies(combat).damage == 5
   end
 
+  test "装备槽位字符串归一化（normalize_armor_type 返回字符串，equip 须认）" do
+    # 历史 bug：spawn_controller 透传 "feet" 字符串给只认 atom 的 equip/3，
+    # 穿护甲 NPC 启动必崩、监督树整圈重启。字符串 slot 须经白名单转 atom。
+    combat = Combat.new()
+    snap = %{name: "绣花鞋", armor: 2}
+
+    combat = Combat.equip(combat, "feet", snap)
+    assert Map.get(combat.equipped, :feet) == snap
+    assert Combat.occupied?(combat, "feet")
+    assert Combat.occupied?(combat, :feet)
+
+    combat = Combat.unequip(combat, "feet")
+    refute Combat.occupied?(combat, :feet)
+
+    # 白名单外的字符串拒绝转 atom，不 silently 塞进 equipped
+    assert_raise ArgumentError, fn -> Combat.equip(Combat.new(), "bogus", snap) end
+    assert_raise ArgumentError, fn -> Combat.unequip(Combat.new(), "bogus") end
+    assert_raise ArgumentError, fn -> Combat.occupied?(Combat.new(), "bogus") end
+  end
+
   test "start_busy 设定忙乱并取较大值（start_busy/2）" do
     combat = Combat.start_busy(Combat.new(), 3)
 

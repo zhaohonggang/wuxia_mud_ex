@@ -868,6 +868,7 @@ zones "room" {
         weight = 10
         unit = "张"
         material = "paper"
+        no_store = 1
       }
     }
 

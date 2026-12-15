@@ -4234,6 +4234,7 @@ item_desc = {
         weight = 300
         unit = "些"
         material = "iron"
+        base_unit = "枚"
       }
     }
 
@@ -5550,6 +5551,7 @@ chats = [
         weight = 300
         unit = "些"
         material = "stone"
+        base_unit = "粒"
       }
     }
 

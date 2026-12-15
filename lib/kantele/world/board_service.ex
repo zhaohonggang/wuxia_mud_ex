@@ -15,6 +15,8 @@ defmodule Kantele.World.BoardService do
 
   use GenServer
 
+  require Logger
+
   import Ecto.Query
 
   alias ExVenture.Repo
@@ -74,23 +76,32 @@ defmodule Kantele.World.BoardService do
     {:ok, %{}}
   end
 
+  # DB 兜底：缺表/连接断等异常不得崩服务进程（崩则监督树重启、反复刷堆栈，
+  # 且 caller 的 safe_notes 只能拿到 exit 降级）。统一捕获后降级回执 + warn 日志。
+  # 降级语义与 board_display.safe_notes 一致：读不到时视为空板。
   @impl true
   def handle_call({:notes, board_id}, _from, state) do
-    {:reply, fetch_notes(board_id), state}
+    {:reply, safe_fetch(fn -> fetch_notes(board_id) end, []), state}
   end
 
   @impl true
   def handle_call({:get, board_id, ordinal}, _from, state) do
-    {:reply, fetch_note(board_id, ordinal), state}
+    {:reply, safe_fetch(fn -> fetch_note(board_id, ordinal) end, {:error, :db_unavailable}),
+     state}
   end
 
   @impl true
   def handle_call({:count, board_id}, _from, state) do
     count =
-      Repo.aggregate(
-        from(n in BoardNote, where: n.board_id == ^board_id),
-        :count,
-        :id
+      safe_fetch(
+        fn ->
+          Repo.aggregate(
+            from(n in BoardNote, where: n.board_id == ^board_id),
+            :count,
+            :id
+          )
+        end,
+        0
       )
 
     {:reply, count, state}
@@ -98,8 +109,31 @@ defmodule Kantele.World.BoardService do
 
   @impl true
   def handle_call({:add, board_id, attrs}, _from, state) do
-    notes = fetch_notes(board_id)
+    notes = safe_fetch(fn -> fetch_notes(board_id) end, nil)
 
+    if is_nil(notes) do
+      {:reply, {:error, :db_unavailable}, state}
+    else
+      do_add_note(board_id, attrs, notes, state)
+    end
+  end
+
+  @impl true
+  def handle_call({:delete, board_id, ordinal}, _from, state) do
+    case safe_fetch(fn -> fetch_note(board_id, ordinal) end, {:error, :db_unavailable}) do
+      {:ok, note} ->
+        case safe_fetch(fn -> Repo.delete(note) end, {:error, :db_unavailable}) do
+          {:ok, _} -> {:reply, :ok, state}
+          {:error, :db_unavailable} -> {:reply, {:error, :db_unavailable}, state}
+          {:error, _} -> {:reply, {:error, :delete_failed}, state}
+        end
+
+      {:error, reason} ->
+        {:reply, {:error, reason}, state}
+    end
+  end
+
+  defp do_add_note(board_id, attrs, notes, state) do
     title = normalize_title(Map.get(attrs, :title) || Map.get(attrs, "title") || "")
     author = Map.get(attrs, :author) || Map.get(attrs, "author") || ""
     msg = Map.get(attrs, :msg) || Map.get(attrs, "msg") || ""
@@ -114,29 +148,20 @@ defmodule Kantele.World.BoardService do
     attrs = %{board_id: board_id, title: title, author: author, time: time, msg: msg}
 
     result =
-      case Repo.insert(BoardNote.changeset(%BoardNote{}, attrs)) do
-        {:ok, note} -> {:ok, note}
-        {:error, changeset} -> {:error, changeset.errors}
-      end
+      safe_fetch(
+        fn ->
+          case Repo.insert(BoardNote.changeset(%BoardNote{}, attrs)) do
+            {:ok, note} -> {:ok, note}
+            {:error, changeset} -> {:error, changeset.errors}
+          end
+        end,
+        {:error, :db_unavailable}
+      )
 
     case result do
       {:ok, note} ->
         truncate(board_id, notes ++ [note])
         {:reply, {:ok, note}, state}
-
-      {:error, reason} ->
-        {:reply, {:error, reason}, state}
-    end
-  end
-
-  @impl true
-  def handle_call({:delete, board_id, ordinal}, _from, state) do
-    case fetch_note(board_id, ordinal) do
-      {:ok, note} ->
-        case Repo.delete(note) do
-          {:ok, _} -> {:reply, :ok, state}
-          {:error, _} -> {:reply, {:error, :delete_failed}, state}
-        end
 
       {:error, reason} ->
         {:reply, {:error, reason}, state}
@@ -160,6 +185,20 @@ defmodule Kantele.World.BoardService do
 
   defp fetch_note(_board_id, _ordinal), do: {:error, :not_found}
 
+  # DB 异常兜底：捕获缺表/连接断等 raise/exit，记 warn 后返回降级值。
+  # rescue 抓不到 :exit（GenServer.call/连接池 checkout 失败走 exit 信号），两者双写。
+  defp safe_fetch(fun, fallback) do
+    fun.()
+  rescue
+    exception ->
+      Logger.warning("BoardService DB 操作失败，降级处理：#{Exception.message(exception)}")
+      fallback
+  catch
+    kind, reason ->
+      Logger.warning("BoardService DB 操作异常，降级处理：#{kind} #{inspect(reason)}")
+      fallback
+  end
+
   # LPC `done_post`：`if (sizeof(notes) > BOARD_CAPACITY) notes = notes[BOARD_CAPACITY/2..BOARD_CAPACITY];`
   defp truncate(board_id, notes) do
     capacity = capacity_of(board_id)
@@ -172,7 +211,7 @@ defmodule Kantele.World.BoardService do
 
       notes
       |> Enum.reject(&MapSet.member?(keep_ids, &1.id))
-      |> Enum.each(&Repo.delete/1)
+      |> Enum.each(&safe_fetch(fn -> Repo.delete(&1) end, {:error, :db_unavailable}))
     end
 
     :ok

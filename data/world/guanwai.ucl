@@ -2471,6 +2471,8 @@ chats = [
         weight = 50000
         unit = "批"
       fire_to = "clone_lib:needfire"
+        base_unit = "根"
+        combined = 1
       }
     }
 

@@ -1289,6 +1289,7 @@ item_desc = {
         weight = 1
         unit = "把"
         material = "wood"
+        base_unit = "片"
       }
     }
 
@@ -1386,6 +1387,7 @@ item_desc = {
         weight = 100
         unit = "些"
         material = "iron"
+        base_unit = "颗"
       }
     }
 

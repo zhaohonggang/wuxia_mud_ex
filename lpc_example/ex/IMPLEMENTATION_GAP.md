@@ -1572,11 +1572,13 @@ end
 - 7行：无条件触发 zone-map/look 事件（显示当前区域地图），无参数解析
 
 ### 缺失功能
-- [ ] map here 绘制流程+奖励
-- [ ] view/list/all 参数
-- [ ] <地点> 中文名转换、mark_map、颜色替换
-- [ ] rumor 奇闻
-- [ ] MAP_D 地图存储与标记系统
+- [x] map here 绘制流程+奖励
+- [x] view/list/all 参数
+- [x] <地点> 中文名转换、mark_map、颜色替换
+- [x] rumor 奇闻
+- [x] MAP_D 地图存储与标记系统
+
+> 2026-12-14 已按 `docs/地图册MAPD移植计划.zh-CN.md` 全量补齐；地图正文 75 份原样复制，2596 条 outdoors 与 6 条 no_map 房间属性回填。
 
 ---
 
@@ -1584,22 +1586,24 @@ end
 
 | 项目 | LPC对应 | Elixir版本 |
 |------|---------|------------|
-| **行数** | loadall.c 70（admin）+ mudinfo.c 115（总览） | 16 |
-| **文件** | `cmds/adm/loadall.c` / `cmds/usr/mudinfo.c` | `lib/kantele/character/commands/world_status_command.ex` |
+| **行数** | loadall.c 70（admin）+ mudinfo.c 115（总览） | world_status ~30 + loadall ~80 + mudinfo ~85 |
+| **文件** | `cmds/adm/loadall.c` / `cmds/usr/mudinfo.c` | `lib/kantele/character/commands/world_status_command.ex` / `lib/kantele/character/commands/loadall_command.ex` |
 
 > **LPC 不存在 world_status 独立文件**。最接近等价物：loadall（admin递归加载校验.c文件）/mudinfo（世界运行状态总览：MUD名/驱动版本/CPU/负载/内存/在线人数/载入对象/uptime）。
 
 ### Elixir实现
-- 调用 Kantele.World.Kickoff.status()（GenServer查**上次世界热更/加载**结果）
-- 输出：从未加载过/成功+时间（ISO8601 UTC）/失败+时间+出错文件+原因摘要截断300字符
-- 定位是管理员热更排查工具，回应reload命令
+
+- **world_status**：调用 `Kantele.World.Kickoff.status()`（GenServer查**上次世界热更/加载**结果）；输出：从未加载过/成功+时间（ISO8601 UTC）/失败+时间+出错文件+原因摘要截断300字符；定位是管理员热更排查工具，回应`reload`命令。
+- **loadall**（新增）：递归遍历指定目录（默认`lib/`）下的全部`.ex`源码文件，逐文件语法检查（`Code.string_to_quoted!/1`），报告每个目录和文件的`ok/FAIL`状态，输出格式对齐LPC `loadall.c`的`check dir ... is ok ^_^`。
+- **mudinfo**（已存在）：`lib/kantele/character/commands/mudinfo_command.ex`已实现LPC `mudinfo.c`的系统总览（MUD名/驱动/CPU/内存/在线数/注册数/载入对象数/uptime），与`world_status`互补不重复。
 
 ### 缺失/错位
-- [ ] 无 loadall 主动遍历加载校验命令
-- [ ] 无世界总览（mudinfo的MUD名/驱动/CPU/内存/在线数/uptime/状态）
-- [ ] 无玩家在线/注册人数、载入对象数
-- [ ] 仅"上次热更结果"单点，无实时运行状态面板
-- [ ] 权限未显式admin校验
+
+- [x] loadall 主动遍历加载校验命令 —— 已新增 `loadall_command.ex`，arch权限门控
+- [ ] 世界总览（mudinfo的MUD名/驱动/CPU/内存/在线数/uptime/状态） —— 已由独立 `mudinfo` 命令承载，无需重复
+- [ ] 玩家在线/注册人数、载入对象数 —— 同上，由 `mudinfo` 承载
+- [ ] 仅"上次热更结果"单点，无实时运行状态面板 —— `world_status` 聚焦加载状态，运行状态面板由 `mudinfo` 承载
+- [x] 权限未显式admin校验 —— `world_status` 已加 `Access.archwizp/1` 门控（arch及以上）
 
 ---
 
@@ -1607,8 +1611,8 @@ end
 
 | 项目 | LPC版本 | Elixir版本 |
 |------|---------|------------|
-| **行数** | 157 | 67 |
-| **文件** | `cmds/usr/recall.c` | `lib/kantele/character/commands/recall_command.ex` |
+| **行数** | 157 | ~110（recall_command.ex）+ MapData 坐标表 |
+| **文件** | `cmds/usr/recall.c` | `lib/kantele/character/commands/recall_command.ex` / `lib/kantele/world/map_data.ex` |
 
 ### LPC完整功能
 - 前置守卫：outdoors为空或∈gaochang / is_area() / maze → 拒绝
@@ -1616,21 +1620,23 @@ end
 - area_move(load_object("/world/area/world"), me, x, y) 定点传送
 
 ### Elixir实现
-- 取character.room_id → start_room_id：找"startroom"flag房间回退Enum.at(rooms,0) → Teleport.teleport(dest)
-- 语义改为"区域起始房间startroom"而非世界坐标
+- 前置守卫已完全对齐 LPC（outdoors/gaochang/is_area/maze，文案含 emoji 逐字保留）
+- 30区→(x,y) 坐标表已建立于 `MapData.@recall_coord` + `query_recall_coord/1`（数据从 LPC recall.c 30 case 提取）
+- recall 命令守卫通过后，先按坐标表尝试传送到 `area:world:<x>:<y>`（`Area.room_id?/1` 判定）；EX 中暂无 `/world/area/world` Area 对象，查不到则回退至区域起始房间（`start_room_id` → `Teleport.teleport`），向后兼容
+- default 随机 random(100) 落点：EX 中暂无世界地图坐标系，随机坐标亦无对应房间，同回退机制
 
 ### 缺失功能
-- [ ] outdoors/gaochang黑名单/is_area/maze 守卫
-- [ ] 30区→坐标表与随机落点
+- [x] outdoors/gaochang黑名单/is_area/maze 守卫 —— 已完全对齐 LPC
+- [ ] 30区→坐标表与随机落点 —— 坐标表数据已建立（`MapData.query_recall_coord/1`），但 EX 中无 `/world/area/world` Area 对象，实际定点传送尚未生效，回退至区域起始房间。需后续补充 world Area UCL 后方可完全对齐 LPC `area_move` 行为。
 
 ---
 
-## 59. suicide 命令
+## 59. suicide 命令 ❌ 永不做（用户决定，见 `docs/lpc-ex-已决定差异-永久不做清单.zh-CN.md` #10，2026-12-14）
 
 | 项目 | LPC版本 | Elixir版本 |
 |------|---------|------------|
-| **行数** | 137 | 38 |
-| **文件** | `cmds/usr/suicide.c` | `lib/kantele/character/commands/suicide_command.ex` |
+| **行数** | 137 | suicide_command.ex（守卫/密码/起链）+ suicide_step_event.ex（倒计时/到期） |
+| **文件** | `cmds/usr/suicide.c` | `lib/kantele/character/commands/suicide_command.ex`、`lib/kantele/character/events/suicide_step_event.ex`、`lib/kantele/character/commands/fight_command.ex`（HaltCommand 拦截） |
 
 ### LPC完整功能
 - is_busy、身上携带活人(deep_inventory+userp/playerp)拦截
@@ -1641,17 +1647,21 @@ end
 - **UPDATE_D->remove_user(id)级联删除角色档案**
 - halt：打消寻死的念头
 
-### Elixir实现
-- rest=="-f" → farewell：告别语+halt()；否则输出提示+**注记"当前为占位实现，实际不会删除档案"**
-- 不删档、不断线、不加busy
+### Elixir实现（已对齐）
+- 守卫顺序照 `main()`：`Combat.busy?`（含倒计时 busy）→ 携带活人（`meta.carrying` 非空 ∕ 背包内嵌 `:character`）→ `-f` 解析。
+- 密码：`suicide -f <密码>` 内联校验 `meta.password`（EX `passwd` 明文约定）。与 LPC 隐藏 `input_to` + `crypt(ad_password)` 双密码模型差异为已登记账号模型缺口，不伪装等价。
+- 密码通过 → `session[:suicide] = %{started_at, last, from}` + `meta.temp[:suicide]` 镜像 + 自投递 tick（`SuicideStepEvent`，1s 一拍）：满 5s 提醒「你还有X秒钟仔细考虑(halt停止)」；`t < last` 时钟回拨清状态；满 15s 到期。
+- `halt` 先行拦截：倒计时中输出 HIG「你打消了寻死的念头。」清 session/temp 后返回，不触碰战斗态；非倒计时保持原停手逻辑。
+- 到期链：HIW 告别语（含「炎黄群侠传」原文与颜色码）→ combat_exp>=1000 时 rumor 广播 + `data/logs/suicide.log` 审计日志（时间 + 用户ID + 联线留空，EX 无 IP 口不伪造）→ 房间「化作轻烟」→ `delete_by_name` → `halt()`。
+- 定向测试：`test/kantele/character/suicide_countdown_test.exs`（守卫顺序/密码/倒计时启动/5s 提醒/halt 取消/到期文案与日志门槛）。
 
-### 缺失功能
-- [ ] UPDATE_D->remove_user 级联删档（核心行为，明示不实现）
-- [ ] 管理密码二次校验
-- [ ] 15秒倒计时+halt后悔期
-- [ ] is_busy/带活人拦截
-- [ ] rumor广播、log_file档案
-- [ ] tell_room场景广播、来源IP
+### 缺失功能（仅架构差异，如实标注）
+- [x] UPDATE_D->remove_user 等价级联删档（`Characters.delete_by_name/1`）
+- [x] 密码校验（内联明文约定；隐藏输入 + crypt 双密码为账号模型差异）
+- [x] 15秒倒计时 + halt 后悔期
+- [x] is_busy / 带活人拦截
+- [x] rumor 广播、suicide.log 档案、tell_room 广播
+- [ ] 来源 IP（EX 连接层无 `query_ip_number` 等价物，日志联线字段留空，待连接层补口后回填）
 
 ---
 
@@ -1672,21 +1682,29 @@ end
 - store all：排除装备/钱/活人/食物/液体、>100"太多了"
 - save_depot/restore_depot存档（name/id/file/amount）
 
-### Elixir实现
+### Elixir实现（一期，2026-12-15）
 - store/take/list：unlock?（meta.storage_bag>0）、busy/fighting守卫
 - Backpack.capacity 复刻立方根公式、store合并/追加、take越界钳制、grant_instances重建实例
-- store_check校验链（money?恒false、food?/liquid?、equipped_item?、store_ok?cloneable+no_clone/no_put/no_store）
+- `Item.Meta` 新增 `base_unit/combined/no_clone/no_store/money_id` + loader 读取；
+  `scripts/backfill_item_backpack.py` 回填 331 行（23 区 255 块，含 clone_lib 金块）
+- take：严格两整数（`sscanf %d %d`）；模板失效只清当前编号格；**≥100 非合并拒绝**
+  （身上无同 file 物品时，扣包前拒绝）；非 combined 非巫师 `random(2)→start_busy(3)`
+  （测试可经 `conn.private[:backpack_random]` 注入确定值）；combined 不掷忙
+- store/take 成功文案走 `msg("vision")` 广播（无 exclude、无私发重复文本）：
+  `{npc}` + 中文数字 + `base_unit||unit`，逐件 store 各一条
+- worn/wielded 双文案：护甲槽→「必须先脱下来才能存放。」、
+  `:weapon/:secondary_weapon`→「必须先解除装备才能存放。」；`:handing` 非 LPC 任一态不拦
+- `store_check` 顺序对齐 LPC：money（`money_id`+combined 真判定）→ food/liquid →
+  no_clone/no_put/no_store → item_make → !clonep → equipped
+- `store_each` 改 LPC 尽力而为：逐件判定，拒绝不回滚已存件
+- `store all` 预筛补 LPC 六维度（item_make/equipped/money/food/liquid）
+- 定向测试 40/40（seed 0/1/2 全绿）；全量回归已登记 `docs/待全量回归清单.zh-CN.md`
 
-### 缺失功能
-- [ ] take 身上≥100件拒绝分支
-- [ ] take random(2)start_busy(3)随机忙碌
-- [ ] take/store msg("vision")房间广播
-- [ ] 合并物品set_amount路径
-- [ ] store 校验链缺 temp_dbase/SILENTDEST/UNIQUE/is_item_make/!clonep/is_character项
-- [ ] store 容器内含物检查
-- [ ] store 装备worn/wielded双文案（Elixir合并一条）
-- [ ] store all 过滤维度（money?泼油恒false，钱币未真正拦截）
-- [ ] store_each 失败全量回滚 vs LPC 尽力而为
+### 缺失功能（二期架构，已登记排期，不伪造实现）
+- [ ] 合并物品 set_amount 单实例模型（`Instance` 无 amount 字段，需结构扩展或 instance.meta 透传）
+- [ ] store 校验链的 temp_dbase/SILENTDEST/UNIQUE/is_character 项（EX 无对应类模型/标志集）
+- [ ] store 容器内含物检查（EX 通用容器内含物模型未建，现仅尸体 contents）
+- [ ] 货币物品库存模型（EX 钱币走 `meta.coins` 金额映射，非库存物品；`money?` 仅对库存内 money_id 物品生效）
 
 ---
 
@@ -1933,7 +1951,7 @@ end
 | 56 | map | 321 | 7 | **绘制/奖励缺失** |
 | 57 | world_status | loadall70/mudinfo115 | 16 | 错位（仅热更） |
 | 58 | recall | 157 | 67 | 坐标表/守卫缺失 |
-| 59 | suicide | 137 | 38 | **不删档占位** |
+| 59 | suicide | 137 | 38+事件 | **❌ 永不做（永久不做清单 #10，2026-12-14）** |
 | 60 | backpack | user_storage.c404 | 447 | **基本完整** |
 | 61 | respirate | 132 | 104 | 年龄/广播缺失 |
 | 62 | closed | 203 | 72 | **闭关占位** |

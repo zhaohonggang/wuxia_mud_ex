@@ -454,7 +454,25 @@ defmodule Kantele.World.Item.Meta do
     # 注入的 `board:<key>` 定义携带，形如
     # `%{key, board_id, capacity, name, location, aliases}`；消费端见
     # `Kantele.World.BoardService` / `ItemActions.Board`。
-    {:board, nil}
+    {:board, nil},
+
+    # ---- §60 backpack（LPC `inherit/item/combined.c` / `feature/user_storage.c`）----
+    # - base_unit：LPC `query("base_unit")`（合并物品的基准量词，如钱币「枚」）；
+    #   取出文案优先用它、缺失再回落 `unit`。由 scripts/backfill_item_backpack.py 回填。
+    # - combined：LPC inherit COMBINED_ITEM 标记（query_amount/set_amount/can_combine_to
+    #   只在 combined.c 上存在）。EX 一期只借它做 take ≥100 的 `can_combine_to` 门槛与
+    #   随机忙的跳过条件；单实例 amount 模型（二期）不在此落地。回填脚本同上。
+    # - no_clone / no_store：LPC `is_no_clone()` / `query("no_store")`（与已有的
+    #   `no_put` 并列同走 loader）。此前 struct 无这两个字段 → backpack 的
+    #   `Map.get(item.meta, :no_clone)` 是死分支。
+    # - money_id：LPC `inherit/item/money.c` 的 `query("money_id")`（如金子 "gold"），
+    #   store 钱币拒绝文案的判定源。已回填的 clone_lib 金块带 `money_id = "gold"`，
+    #   但转换器从未把该键送进本 struct，此前 backpack 的 money?/1 恒 false。
+    {:base_unit, nil},
+    {:combined, false},
+    {:no_clone, false},
+    {:no_store, false},
+    {:money_id, nil}
   ]
 
   @doc """
