@@ -280,9 +280,20 @@ defmodule Kantele.Character.Commands do
   end
 
   module(EnableCommand) do
+    # LPC enable.c：无参列当前映射、? 列种类表、两段式 usage+skill。
+    # text(:rest) 收整串，命令层按 LPC sscanf 两段拆分（多词时 LPC
+    # sscanf 仍成功取前两段，rest 截断）；裸 `enable`/`jifa` 落 run_bare。
     parse("enable", :run, fn command ->
-      command |> spaces() |> word(:usage) |> spaces() |> word(:skill)
+      command |> spaces() |> text(:rest)
     end)
+
+    parse("enable", :run_bare)
+
+    parse("jifa", :run, fn command ->
+      command |> spaces() |> text(:rest)
+    end)
+
+    parse("jifa", :run_bare)
   end
 
   module(FightCommand) do
@@ -1408,6 +1419,10 @@ defmodule Kantele.Character.Commands do
     end)
 
     parse("备招", :run, fn command ->
+      command |> spaces() |> text(:action)
+    end)
+
+    parse("bei", :run, fn command ->
       command |> spaces() |> text(:action)
     end)
   end

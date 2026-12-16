@@ -127,16 +127,38 @@ defmodule Kantele.Npc.Banker do
     end
   end
 
-  @doc "转账（对应 do_transfer）：从 balance 扣一笔给他人 balance"
-  def transfer(balance, amount, what) do
+  @doc """
+  转账（对应 do_transfer）：从 sender_balance 扣一笔加到 target_balance
+
+  返回 `{:ok, new_sender_balance, new_target_balance, value}` 或 `{:error, reason}`。
+
+  纯计算：不做任何角色状态变更、消息或落盘，宿主负责 start_busy / 告知 / 存盘。
+  守卫口径与 LPC do_transfer 等价（amount<1 / amount>10000 / 货币存在 / 余额不足）；
+  三道前置门（busy / fighting / 重启）由命令层在调用前负责。
+  """
+  def transfer(sender_balance, amount, what, target_balance) do
     base = Money.denominations()[what]
 
     cond do
-      amount < 1 -> {:error, "你想转帐多少钱？"}
-      amount > 10_000 -> {:error, "这么大数目有洗钱嫌疑"}
-      is_nil(base) -> {:error, "你想转帐的单位是？"}
-      amount * base > (balance || 0) -> {:error, "你存的钱不够转帐"}
-      true -> {:ok, (balance || 0) - amount * base, amount * base}
+      amount < 1 ->
+        {:error, "你想转帐多少钱？"}
+
+      amount > 10_000 ->
+        {:error, "这么大数目有洗钱嫌疑"}
+
+      is_nil(base) ->
+        {:error, "你想转帐的单位是？"}
+
+      true ->
+        value = amount * base
+
+        cond do
+          value > (sender_balance || 0) ->
+            {:error, "你存的钱不够转帐"}
+
+          true ->
+            {:ok, (sender_balance || 0) - value, (target_balance || 0) + value, value}
+        end
     end
   end
 end

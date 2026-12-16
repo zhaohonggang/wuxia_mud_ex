@@ -1,15 +1,16 @@
 defmodule Kantele.Character.BankCommand do
   @moduledoc """
   钱庄存取：`bank [check]` 查存款、`bank deposit|存 <数量> <面额>` 存款、
-  `bank withdraw|取 <数量> <面额>` 取款
+  `bank withdraw|取 <数量> <面额>` 取款、`bank transfer|转 <数量> <面额> to <玩家>` 转账
 
   用 `Kantele.Npc.Banker`（banker.c 移植）在「身上铜钱」与「钱庄存款」间划转：
   - 身上钱唯一存量是扁平铜钱 `meta.coins`，拆成面额 `Money.split/1` 后按
     `deposit/withdraw` 做分币逻辑
-  - 存款/取款结果再以 `Money.total_value/1` 归并回扁平铜钱写回 meta
-  - 存款余额 `meta.bank_coins`（运行态；暂不落盘，与 `quests` 一致）
+  - 存款/取款/转账结果再以 `Money.total_value/1` 归并回扁平铜钱写回 meta
+  - 存款余额 `meta.bank_coins` 经 `Records.save` 落盘（character_metadata.bank_coins）
+  - 转账双方余额均落盘，并在线目标即时收到 HIR 私有告知
 
-  对照 LPC `feature/banker.c` 的 do_deposit / do_withdraw / do_check 展示层。
+  对照 LPC `feature/banker.c` 的 do_deposit / do_withdraw / do_check / do_transfer 展示层。
   """
 
   use Kalevala.Character.Command
@@ -17,10 +18,13 @@ defmodule Kantele.Character.BankCommand do
   import Kalevala.Character.Conn
 
   alias Kantele.Character.CommandView
+  alias Kantele.Character.Combat
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Presence
   alias Kantele.Character.Records
   alias Kantele.Economy.Money
   alias Kantele.Npc.Banker
+  alias Kantele.World.W3ObjectEngine
 
   def run(conn, %{"rest" => rest}) do
     case String.split(String.trim(rest || "")) do
@@ -242,30 +246,110 @@ defmodule Kantele.Character.BankCommand do
     end
   end
 
-  @doc "转账（对应 banker.c do_transfer，向另一玩家转账）"
-  def transfer(conn, amount_str, denom_str, who) do
+  @doc """
+  转账（对应 banker.c do_transfer，向另一玩家转账）
+
+  守卫顺序与 LPC do_transfer 等价：busy → fighting → 重启 → amount<1 →
+  amount>10000 → 货币存在 → 余额不足 → 目标查找。
+  """
+  def transfer(conn, amount_str, denom_str, who, find_target \\ &default_find_target/1) do
     amount = parse_int(amount_str)
     denom = parse_denom(denom_str)
+    sender_balance = PlayerMeta.bank_coins(conn.character.meta)
+    value = amount * Map.get(Money.denominations(), denom, 0)
 
-    if is_nil(denom) do
-      reply(conn, "没有这种货币。\n")
+    cond do
+      Combat.busy?(conn.character.meta.combat) ->
+        reply(conn, "你还是等有空了再说吧！\n")
+
+      Combat.fighting?(conn.character.meta.combat) ->
+        reply(conn, "哟，抱歉啊，我这儿正忙着呢……您请稍候。\n")
+
+      rebooting?() ->
+        reply(conn, "现在本站正在准备重新启动，本钱庄暂停转帐功能。\n")
+
+      amount < 1 ->
+        reply(conn, "你想转帐多少钱？\n")
+
+      amount > 10_000 ->
+        reply(conn, "这么大数目有洗钱嫌疑\n")
+
+      is_nil(denom) ->
+        reply(conn, "没有这种货币。\n")
+
+      value > sender_balance ->
+        reply(conn, "你存的钱不够转帐\n")
+
+      true ->
+        do_transfer(conn, amount, denom, who, find_target, sender_balance)
+    end
+  end
+
+  @doc false
+  def rebooting? do
+    case W3ObjectEngine.read_state().system do
+      %{action: :reboot} -> true
+      _ -> false
+    end
+  end
+
+  # LPC do_transfer：UPDATE_D->global_find_player(lower_case(who)) —— 先在线，再离线
+  defp default_find_target(who) do
+    online =
+      Presence.characters()
+      |> Enum.find(fn c -> String.downcase(c.name) == String.downcase(who) end)
+
+    if online do
+      online
     else
-      meta = conn.character.meta
-      balance = PlayerMeta.bank_coins(meta)
+      case Records.load(who) do
+        {:ok, metadata, wiz_level} ->
+          character = %Kalevala.Character{
+            id: metadata.character_id,
+            name: who,
+            attributes: %{},
+            meta: %PlayerMeta{}
+          }
 
-      case Banker.transfer(balance, amount, denom) do
-        {:ok, new_balance, value} ->
-          meta = PlayerMeta.put_bank_coins(meta, new_balance)
-          character = Map.put(conn.character, :meta, meta)
-          Records.save(character)
+          Records.apply_to_character(character, {:ok, metadata, wiz_level}, wiz_level)
 
-          text =
-            "你向 #{who} 转账了#{Money.money_str(value)}，" <>
-              "户头里还剩#{Money.money_str(new_balance)}。\n"
+        :error ->
+          nil
+      end
+    end
+  end
+
+  defp do_transfer(conn, amount, denom, who, find_target, sender_balance) do
+    target_char = find_target.(who)
+
+    if is_nil(target_char) do
+      reply(conn, "没有这个人！\n")
+    else
+      target_balance = PlayerMeta.bank_coins(target_char.meta)
+
+      case Banker.transfer(sender_balance, amount, denom, target_balance) do
+        {:ok, new_sender_balance, new_target_balance, value} ->
+          # 发起方扣款并落盘
+          sender_meta = %{conn.character.meta | bank_coins: new_sender_balance}
+          sender_char = %{conn.character | meta: sender_meta}
+          conn = put_character(conn, sender_char)
+          Records.save(sender_char)
+
+          # 目标方贷记并落盘（在线/离线均落盘，离线角色下次登录即可见新余额）
+          target_meta = %{target_char.meta | bank_coins: new_target_balance}
+          target_char = %{target_char | meta: target_meta}
+          Records.save(target_char)
+
+          # 在线目标：刷新 Presence ETS 条目，保证当前会话立即可见新余额
+          if Process.alive?(target_char.pid) do
+            Presence.track(target_char)
+          end
+
+          # 双向 HIR 红字告知（LPC tell_object 双向）
+          sender_text = "你从银号里划转#{Money.money_str(value)}到#{target_char.name}的帐户上。\n"
 
           conn
-          |> put_character(character)
-          |> reply(text)
+          |> reply(sender_text)
 
         {:error, reason} ->
           reply(conn, "#{friendly(reason)}\n")

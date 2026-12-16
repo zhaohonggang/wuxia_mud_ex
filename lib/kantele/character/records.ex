@@ -746,7 +746,8 @@ defmodule Kantele.Character.Records do
     end
   end
 
-  defp find_character(name) do
+  @doc "按角色名查找持久化的 Character 行，供银行转账等离线目标加载使用"
+  def find_character(name) do
     Repo.one(from c in Character, where: c.name == ^name, limit: 1)
   end
 

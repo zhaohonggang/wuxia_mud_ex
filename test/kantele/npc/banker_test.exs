@@ -76,9 +76,18 @@ defmodule Kantele.Npc.BankerTest do
     assert match?({:error, _}, Banker.withdraw(pouch(), 100_000, 1, "diamond"))
   end
 
-  test "transfer: 转账扣钱" do
-    assert Banker.transfer(20_000, 1, "gold") == {:ok, 10_000, 10_000}
-    assert match?({:error, _}, Banker.transfer(0, 1, "gold"))
-    assert match?({:error, _}, Banker.transfer(100_000, 10_001, "gold"))
+  test "transfer: 转账双方余额" do
+    # 发起方 20000 文，转 1 两黄金（10000 文）给余额 0 的目标
+    assert Banker.transfer(20_000, 1, "gold", 0) == {:ok, 10_000, 10_000, 10_000}
+    # 目标有已有余额
+    assert Banker.transfer(20_000, 1, "gold", 5_000) == {:ok, 10_000, 15_000, 10_000}
+    # 余额不足
+    assert match?({:error, _}, Banker.transfer(0, 1, "gold", 0))
+    # 金额超限
+    assert match?({:error, _}, Banker.transfer(100_000, 10_001, "gold", 0))
+    # 非法单位
+    assert match?({:error, _}, Banker.transfer(20_000, 1, "diamond", 0))
+    # 金额 < 1
+    assert match?({:error, _}, Banker.transfer(20_000, 0, "gold", 0))
   end
 end
