@@ -5846,6 +5846,8 @@ chats = [
       meta = {
         weight = 3000
         unit = "个"
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
       }
     }
 
@@ -6073,6 +6075,7 @@ chats = [
         weight = 40
         unit = "盘"
         food = 15
+        no_get = "1"
       }
     }
 
@@ -6115,6 +6118,7 @@ chats = [
           armor = 0
           personality = 3
         }
+        no_sell = 1
       }
   messages = {
     remove = "{npc}幽幽的叹了口气，把{name}从头上摘了下来。"
@@ -6205,6 +6209,7 @@ chats = [
             supply = 10
             drunk_apply = 3
         }
+        no_get = "1"
       }
     }
 
@@ -6232,6 +6237,7 @@ chats = [
             supply = 15
             drunk_apply = 3
         }
+        no_get = "1"
       }
     }
 
@@ -6629,6 +6635,8 @@ direction = ~
         weight = 3000000
         unit = "张"
         material = "wood"
+        no_drop = 1
+        no_get = 1
       }
     }
 
@@ -6649,6 +6657,7 @@ direction = ~
         weight = 20000
         unit = "张"
         material = "stone"
+        no_get = 1
       }
     }
 
@@ -8120,6 +8129,7 @@ direction = ~
       meta = {
         unit = "本"
         material = "paper"
+        no_get = "这是公共图书，你还是别拿走的好。\n"
       }
 
       # LPC: u/mudren/obj/dizigui_book.c   (inherit ITEM)
@@ -8197,6 +8207,7 @@ direction = ~
       meta = {
         unit = "本"
         material = "paper"
+        no_get = "这是公共图书，你还是别拿走的好。\n"
       }
 
       # LPC: u/mudren/obj/idiom_book.c   (inherit CORE_HTTP)
@@ -8231,6 +8242,7 @@ direction = ~
       meta = {
         unit = "本"
         material = "paper"
+        no_get = "这是公共图书，你还是别拿走的好。\n"
       }
 
       # LPC: u/mudren/obj/qianjiashi_book.c   (inherit ITEM)
@@ -8248,6 +8260,7 @@ direction = ~
       meta = {
         unit = "本"
         material = "paper"
+        no_get = "这是公共图书，你还是别拿走的好。\n"
       }
 
       # LPC: u/mudren/obj/shijing_book.c   (inherit ITEM)

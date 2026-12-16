@@ -80,7 +80,10 @@ defmodule Kantele.World.InteractionHintsTest do
 
     test "无专属 handler 但是全局命令的房间动词也列出" do
       groups =
-        InteractionHints.build(room(%{actions: %{"map" => "do_map", "zzz" => "do_nothing"}}), [], [],
+        InteractionHints.build(
+          room(%{actions: %{"map" => "do_map", "zzz" => "do_nothing"}}),
+          [],
+          [],
           limit: :none
         )
 
@@ -150,14 +153,20 @@ defmodule Kantele.World.InteractionHintsTest do
       assert commands_for(groups, "木柴") == ["get 木柴"]
     end
 
-    test "不列 look <物品>（look 带参走 item_desc，会回「这里没有这个东西」）" do
+    test "不列 look <物品>（提示只列可执行动词，查看命令不入列）" do
       groups = InteractionHints.build(room(), [], [instance()], limit: :none)
 
       refute "look 木柴" in commands_for(groups, "木柴")
     end
 
     test "已注册物品 handler 的动词列出，未注册的不列" do
-      item = item(%{meta: %{actions: [%{verb: "play", handler: "play_qin"}, %{verb: "zzz", handler: "no_handler"}]}})
+      item =
+        item(%{
+          meta: %{
+            actions: [%{verb: "play", handler: "play_qin"}, %{verb: "zzz", handler: "no_handler"}]
+          }
+        })
+
       groups = InteractionHints.build(room(), [], [instance(item)], limit: :none)
 
       assert "play 木柴" in commands_for(groups, "木柴")
@@ -165,8 +174,7 @@ defmodule Kantele.World.InteractionHintsTest do
     end
 
     test "同名物品合并成一组" do
-      groups =
-        InteractionHints.build(room(), [], [instance(), instance()], limit: :none)
+      groups = InteractionHints.build(room(), [], [instance(), instance()], limit: :none)
 
       assert length(Enum.filter(groups, &(&1.label == "木柴"))) == 1
     end

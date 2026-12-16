@@ -1130,6 +1130,7 @@ chats = [
 
       meta = {
         unit = "朵"
+        no_get = "你根本不敢近前。\n"
       }
     }
 
@@ -1213,6 +1214,7 @@ chats = [
       meta = {
         value = 1000
         unit = "张"
+        no_drop = "这样东西不能离开你!\n"
       }
     }
 

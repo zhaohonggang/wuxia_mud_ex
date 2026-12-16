@@ -66,6 +66,7 @@ zones "tulong" {
         weight = 500
         unit = "本"
         material = "paper"
+        no_sell = 1
       }
     }
 
@@ -95,6 +96,7 @@ zones "tulong" {
         weight = 30000
         unit = "柄"
         material = "steel"
+        no_sell = "这样东西不能卖。\n"
       }
     }
 
@@ -114,6 +116,7 @@ zones "tulong" {
         weight = 500
         unit = "本"
         material = "paper"
+        no_sell = "这样东西不能卖。\n"
       }
     }
 
@@ -143,6 +146,7 @@ zones "tulong" {
         weight = 1000
         unit = "柄"
         material = "steel"
+        no_sell = "这样东西不能卖。\n"
       }
     }
 
@@ -162,6 +166,7 @@ zones "tulong" {
         weight = 500
         unit = "本"
         material = "paper"
+        no_sell = 1
       }
     }
 
@@ -1174,6 +1179,7 @@ item_desc = {
 
       is_container = true
       max_encumbrance = 800000
+        no_get = 1
       no_get = 1      }
     }
 
@@ -1203,6 +1209,7 @@ item_desc = {
         weight = 1000
         unit = "把"
         material = "steel"
+        no_sell = "他奶奶的，这是什么玩意？"
       }
     }
 
@@ -3210,6 +3217,7 @@ direction = "down"
 
       is_container = true
       max_encumbrance = 800000
+        no_get = 1
       no_get = 1      }
     }
 

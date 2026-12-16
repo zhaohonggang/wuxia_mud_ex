@@ -2812,6 +2812,7 @@ item_desc = {
         unit = "件"
         material = "cloth"
         armor = 1
+        no_sell = "我的天…连日月神教的东西你都拿出来卖？"
       }
     }
 
@@ -3001,6 +3002,7 @@ item_desc = {
         weight = 500
         unit = "面"
         material = "wood"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 

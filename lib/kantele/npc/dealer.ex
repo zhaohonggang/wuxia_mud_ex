@@ -45,9 +45,14 @@ defmodule Kantele.Npc.Dealer do
     base = appraisal_value(item)
 
     cond do
-      base < 1 -> {:reject, "一文不值！"}
-      Map.get(item, :no_drop?, false) or no_sell?(item) -> {:reject, no_sell_reason(item)}
-      true -> {:ok, div(base * @resale, 100)}
+      base < 1 ->
+        {:reject, "一文不值！"}
+
+      Map.get(item, :no_drop?, false) or no_sell?(item) ->
+        {:reject, no_sell_reason(item, :value)}
+
+      true ->
+        {:ok, div(base * @resale, 100)}
     end
   end
 
@@ -72,7 +77,7 @@ defmodule Kantele.Npc.Dealer do
         {:reject, "我这里做正经生意，不贩卖这些！"}
 
       Map.get(item, :no_drop?, false) or no_sell?(item) ->
-        {:reject, no_sell_reason(item)}
+        {:reject, no_sell_reason(item, :sell)}
 
       # LPC dealer.c:160 —— 店小二不收自己店里的货
       is_vendor_good?(item) ->
@@ -343,10 +348,19 @@ defmodule Kantele.Npc.Dealer do
     Map.get(item, :no_sell?, false) || is_binary(Map.get(item, :no_sell))
   end
 
-  defp no_sell_reason(item) do
+  # LPC dealer.c 两路文案差一字不可混：do_value（:70）「这东西有点古怪，
+  # 我可不好估价。」vs do_sell（:156）「这种东西我不识货，不敢要。」；
+  # 自定义拒绝语（no_sell 字符串）两路同口径原样透出（:65-67 / :151-154）。
+  defp no_sell_reason(item, entry) do
     case Map.get(item, :no_sell) do
-      s when is_binary(s) -> s
-      _ -> "这东西有点古怪，我可不好估价。"
+      s when is_binary(s) ->
+        s
+
+      _ ->
+        case entry do
+          :value -> "这东西有点古怪，我可不好估价。"
+          :sell -> "这种东西我不识货，不敢要。"
+        end
     end
   end
 

@@ -3188,6 +3188,7 @@ chats = [
         value = 1
         weight = 200
         unit = "包"
+        no_sell = "这是啥破玩意儿？也想卖钱？"
       }
     }
 
@@ -3280,6 +3281,7 @@ chats = [
           jing_cost = 20
           difficulty = 20
         }
+        no_sell = "我…我的天…连五毒教的东西你都敢拿来卖？"
       }
     }
 
@@ -3308,6 +3310,7 @@ chats = [
           jing_cost = 40
           difficulty = 40
         }
+        no_sell = "我…我的天…连五毒教的东西你都敢拿来卖？"
       }
     }
 
@@ -3340,6 +3343,7 @@ chats = [
           jing_cost = 50
           difficulty = 50
         }
+        no_sell = "我…我的天…连五毒教的东西你都敢拿来卖？"
       }
     }
 
@@ -3586,6 +3590,7 @@ chats = [
         weight = 500
         unit = "本"
         material = "paper"
+        no_sell = 1
       }
     }
 
@@ -3687,6 +3692,7 @@ chats = [
         value = 0
         weight = 500
         unit = "个"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -3804,6 +3810,7 @@ chats = [
         value = 50
         weight = 50
         unit = "包"
+        no_sell = 1
       }
     }
 

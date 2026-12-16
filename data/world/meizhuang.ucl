@@ -1219,6 +1219,7 @@ item_desc = {
         value = 1
         weight = 500
         unit = "丛"
+        no_get = 1
       }
     }
 
@@ -1238,6 +1239,7 @@ item_desc = {
         weight = 800
         unit = "件"
         material = "cloth"
+        no_get = "这块红绸已经被牢牢的钉住了。\n"
       }
     }
 
@@ -1363,6 +1365,7 @@ item_desc = {
         weight = 10000
         unit = "个"
         material = "steel"
+        no_sell = 1
       }
     }
 
@@ -1500,5 +1503,6 @@ item_desc = {
         value = 10000
         weight = 20
         unit = "颗"
+        no_sell = "这个小红豆也能拿来卖？\n"
       }
     }

@@ -2451,6 +2451,7 @@ chats = [
         weight = 6000
         unit = "柄"
         material = "iron"
+        no_drop = 1
       }
     }
 
@@ -2502,6 +2503,7 @@ chats = [
         weight = 7000
         unit = "柄"
         material = "steel"
+        no_sell = "这...这玩艺怪吓人的...\n"
       }
     }
 

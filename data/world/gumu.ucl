@@ -1783,6 +1783,7 @@ item_desc = {
         value = 500
         weight = 750
         unit = "罐"
+        no_sell = 1
       }
     }
 

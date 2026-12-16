@@ -2494,6 +2494,7 @@ chats = [
         unit = "包"
         base_unit = "份"
         combined = 1
+        no_sell = 1
       }
     }
 
@@ -2533,6 +2534,7 @@ chats = [
       meta = {
         value = 2000
         unit = "包"
+        no_sell = 1
       }
     }
 
@@ -2575,6 +2577,7 @@ chats = [
         armor_prop = {
           armor = 1
         }
+        no_sell = "这你也卖？\n"
       }
     }
 

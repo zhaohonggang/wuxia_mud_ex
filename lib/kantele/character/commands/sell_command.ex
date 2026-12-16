@@ -152,19 +152,32 @@ defmodule Kantele.Character.SellCommand do
     end)
   end
 
-  # 物品实例 -> Dealer item_map。框架物为独立不可叠加实例：不带 :amount
-  # （故 do_sell 用 :value 计价，max_count=1）；无 money_id/角色/装备等高级位，置缺省 falsy
+  # 物品定义 -> Dealer item_map。框架物为独立不可叠加实例：不带 :amount
+  # （故 do_sell 用 :value 计价，max_count=1）；无 money_id/角色/装备等高级位，
+  # 置缺省 falsy。no_drop/no_sell 两键自定义 meta 原样透传（P0-5 前此处写死
+  # false → Dealer 的 no_* 门在玩家路径上恒不触发）。
   defp item_map(definition) do
+    meta = Map.get(definition, :meta) || %{}
+
     %{
       name: definition.name,
       id: definition.id,
       value: item_value(definition),
       money_id: nil,
       is_character?: false,
-      no_sell?: false,
+      no_drop?: lpc_truthy?(Map.get(meta, :no_drop)),
+      no_sell?: lpc_truthy?(Map.get(meta, :no_sell)),
+      no_sell: Map.get(meta, :no_sell),
       equipped?: false
     }
   end
+
+  # LPC 真值（与 ItemCommand.lpc_truthy?/1 同口径，文件私有）：nil/false/0 为假，
+  # 其余（含自定义拒绝语字符串）为真。Dealer.no_sell_reason 再按字符串形态取文案。
+  defp lpc_truthy?(nil), do: false
+  defp lpc_truthy?(false), do: false
+  defp lpc_truthy?(0), do: false
+  defp lpc_truthy?(_), do: true
 
   defp item_value(definition) do
     case definition do

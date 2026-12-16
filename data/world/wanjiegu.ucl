@@ -1079,6 +1079,8 @@ chats = [
         unit = "件"
         material = "feature"
         armor = 10
+        no_drop = "1"
+        no_get = "1"
       }
     }
 
@@ -1394,6 +1396,7 @@ chats = [
         value = 1
         weight = 500
         unit = "堆"
+        no_get = 1
       }
     }
 
@@ -1432,6 +1435,7 @@ chats = [
         value = 1
         weight = 500
         unit = "只"
+        no_get = 1
       }
     }
 

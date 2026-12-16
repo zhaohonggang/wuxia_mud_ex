@@ -3823,6 +3823,7 @@ chats = [
           jing_cost = 20
           difficulty = 20
         }
+        no_sell = 1
       }
     }
 

@@ -3411,6 +3411,8 @@ defmodule Kantele.World.Loader do
       storage_bag: Map.get(meta, :storage_bag),
       no_sell: Map.get(meta, :no_sell),
       no_put: Map.get(meta, :no_put),
+      # P0-5：此前无此解析行，UCL 现存 `no_drop = 1` 恒死数据；与 no_sell/no_put 同类原样装盒。
+      no_drop: Map.get(meta, :no_drop),
       owner: Map.get(meta, :owner),
       owner_id: Map.get(meta, :owner_id),
       female_only: to_bool(Map.get(meta, :female_only)),

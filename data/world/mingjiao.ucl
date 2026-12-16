@@ -4410,6 +4410,7 @@ chats = [
       meta = {
         value = 10000
         unit = "颗"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -4582,6 +4583,7 @@ chats = [
       meta = {
         value = 2000
         unit = "包"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -5033,6 +5035,7 @@ chats = [
       meta = {
         value = 10000
         unit = "颗"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -5051,6 +5054,7 @@ chats = [
       meta = {
         weight = 30000
         unit = "具"
+        no_get = "就让他在这里好好的安息吧。\n"
       }
     }
 
@@ -5069,6 +5073,7 @@ chats = [
       meta = {
         weight = 30000
         unit = "具"
+        no_get = "人都死了，何必还烦动她的尸骨？\n"
       }
     }
 

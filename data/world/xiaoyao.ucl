@@ -718,6 +718,7 @@ behavior_config = {
         unit = "包"
         base_unit = "份"
         combined = 1
+        no_sell = 1
       }
     }
 

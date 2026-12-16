@@ -3659,6 +3659,8 @@ chats = [
       meta = {
         weight = 3000
         unit = "个"
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
       }
     }
 

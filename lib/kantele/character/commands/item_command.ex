@@ -152,20 +152,27 @@ defmodule Kantele.Character.ItemCommand do
 
   # ---- drop helpers ----
 
+  # LPC drop.c::do_drop() 拒绝序：riding（本引擎 EX 原文「不能丢掉」）→
+  # depot → no_drop →（环境 no_drop：EX 未接线，见 GAP P0-5）→ equipped。
+  # no_drop 判定用 LPC 真值（lpc_truthy?/1）：0 与 nil/false 一律放行——
+  # 此前 `Map.get(...)` 裸真值会把存量 0 错判为拒（Elixir 中 0 为真）。
   defp drop_single(conn, character, item_instance, item) do
     combat = character.meta.combat
+    no_drop = meta_get(item, :no_drop)
 
     cond do
-      is_equipped?(combat, item_instance) ->
-        render_error(conn, "#{item.name}必须脱下来才能丢掉。\n")
-
       is_riding?(character, item_instance) ->
         render_error(conn, "你正在骑乘这个东西，不能丢掉。\n")
 
-      Map.get(item.meta || %{}, :no_drop) ->
-        no_drop_msg = Map.get(item.meta, :no_drop)
-        msg = if is_binary(no_drop_msg), do: no_drop_msg, else: "这样东西不能随意丢弃。\n"
+      truthy?(meta_get(item, :is_depot)) ->
+        render_error(conn, "#{item.name}你也舍得丢弃？\n")
+
+      lpc_truthy?(no_drop) ->
+        msg = if is_binary(no_drop), do: no_drop, else: "这样东西不能随意丢弃。\n"
         render_error(conn, msg)
+
+      is_equipped?(combat, item_instance) ->
+        render_error(conn, "#{item.name}必须脱下来才能丢掉。\n")
 
       true ->
         conn
@@ -174,27 +181,26 @@ defmodule Kantele.Character.ItemCommand do
     end
   end
 
+  # LPC drop all：逐件走 do_drop(raw=1)，riding 件走「飞身跳下」，其余
+  # 拒绝件静默跳过。EX 此前用 equipped/riding/no_drop 三门过滤——P0-5 起
+  # no_drop 换 lpc_truthy?/1（0 放行，与单丢同口径）；depot 件 EX 无定义
+  # 数据（字段预留），过滤口径一致即可。他处（is_depot）未来回填时需与
+  # drop_single 同步加门并补测试。
   defp drop_all(conn, character) do
-    count =
-      Enum.count(character.inventory, fn item_instance ->
-        item = WorldItem.instance_item(item_instance)
-        combat = character.meta.combat
+    droppable = fn item_instance ->
+      item = WorldItem.instance_item(item_instance)
+      combat = character.meta.combat
 
-        !is_equipped?(combat, item_instance) &&
-          !is_riding?(character, item_instance) &&
-          !Map.get(item.meta || %{}, :no_drop)
-      end)
+      !is_equipped?(combat, item_instance) &&
+        !is_riding?(character, item_instance) &&
+        !lpc_truthy?(meta_get(item, :no_drop))
+    end
+
+    count = Enum.count(character.inventory, droppable)
 
     if count > 0 do
       character.inventory
-      |> Enum.filter(fn item_instance ->
-        item = WorldItem.instance_item(item_instance)
-        combat = character.meta.combat
-
-        !is_equipped?(combat, item_instance) &&
-          !is_riding?(character, item_instance) &&
-          !Map.get(item.meta || %{}, :no_drop)
-      end)
+      |> Enum.filter(droppable)
       |> Enum.each(fn item_instance ->
         request_item_drop(conn, item_instance)
       end)
@@ -680,8 +686,10 @@ defmodule Kantele.Character.ItemCommand do
       length(character.inventory) >= @max_item_carried ->
         render_error(conn, "你身上的东西实在是太多了，没法再拿东西了。\n")
 
-      Map.get(item.meta || %{}, :no_get) ->
-        no_get_msg = Map.get(item.meta, :no_get)
+      # 与 take_floor_item 同口径的 truthy? 门此前写成了裸真值：no_get=0
+      # 时 Elixir 真值会把能拿的物品错判为拒（P0-5 同源修复）。
+      truthy?(meta_get(item, :no_get)) ->
+        no_get_msg = meta_get(item, :no_get)
         msg = if is_binary(no_get_msg), do: no_get_msg, else: "这个东西拿不起来。\n"
         render_error(conn, msg)
 
@@ -745,7 +753,10 @@ defmodule Kantele.Character.ItemCommand do
       Container.count_full?(container_contents_now(location, character, dest_instance)) ->
         {:reject, "#{dest.name}里面的东西实在是太多了，你没法再放东西了。\n"}
 
-      truthy?(meta_get(item, :no_put)) ->
+      # LPC put.c::do_put 用 `!undefinedp(msg = obj->query("no_put"))`——
+      # **定义即拒**（值 0 也拒），与 drop/get 的真值判定不同；backpack
+      # 的存仓判定则是 query 真值（user_storage.c），两处必须区别（P0-5）。
+      not is_nil(meta_get(item, :no_put)) ->
         no_put_msg = meta_get(item, :no_put)
         if is_binary(no_put_msg), do: {:reject, no_put_msg}, else: {:reject, "这个东西不要乱放。\n"}
 
@@ -882,6 +893,14 @@ defmodule Kantele.Character.ItemCommand do
   defp truthy?(1), do: true
   defp truthy?("true"), do: true
   defp truthy?(_), do: false
+
+  # LPC 真值判定：nil/false/0 为假（`query()` 返回 undefined → nil），其余
+  # （含任意整数、任意字符串）为真。给「拒绝语可能是自定义字符串」的键用
+  # （drop 的 no_drop）：与上面的 truthy?（仅认 true/1/"true"）不同，它才保留字符串形态。
+  defp lpc_truthy?(nil), do: false
+  defp lpc_truthy?(false), do: false
+  defp lpc_truthy?(0), do: false
+  defp lpc_truthy?(_), do: true
 
   defp tell(conn, message) do
     if is_binary(message) and message != "" do

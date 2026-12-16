@@ -3846,6 +3846,7 @@ chats = [
         value = 0
         weight = 700
         unit = "丛"
+        no_get = "你试着拔了一下，结果它根深蒂固，你居然没拔动。\n"
       }
     }
 
@@ -5974,6 +5975,8 @@ chats = [
         weight = 15000
         unit = "把"
         material = "steel"
+        no_put = 1
+        no_sell = "我的天…你…你知道这是啥么？这你也敢拿来卖？"
       }
     }
 
@@ -7196,6 +7199,7 @@ chats = [
       meta = {
         value = 50000
         unit = "瓶"
+        no_sell = 1
       }
     }
 

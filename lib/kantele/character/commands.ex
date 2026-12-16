@@ -576,15 +576,17 @@ defmodule Kantele.Character.Commands do
   end
 
   module(LookCommand) do
-    # 带参版声明在前（先尝试），裸 look/看 才落到 run_bare
+    # 带参版声明在前（先尝试），裸 look/看 才落到 run_bare。
+    # 带参用 `text(:rest)` 抓整串（P0-4，LPC look.c）：要支持
+    # `look 剑 of me` 的 of 语法、两字以上目标名与远望方向。
     parse("look", :run, fn command ->
-      command |> spaces() |> word(:target)
+      command |> spaces() |> text(:rest)
     end)
 
     parse("look", :run_bare)
 
     parse("watch", :run, fn command ->
-      command |> spaces() |> word(:target)
+      command |> spaces() |> text(:rest)
     end)
 
     parse("watch", :run_bare)

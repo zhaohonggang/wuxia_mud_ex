@@ -59,8 +59,8 @@ defmodule Kantele.World.InteractionHints do
     per_group = if limit == :none, do: :none, else: @per_group_limit
 
     groups =
-      [room_group(room, per_group)] ++
-        npc_groups(room, characters, per_group) ++ item_groups(item_instances, per_group)
+      ([room_group(room, per_group)] ++
+         npc_groups(room, characters, per_group) ++ item_groups(item_instances, per_group))
       |> Enum.reject(&is_nil/1)
 
     case limit do
@@ -142,8 +142,7 @@ defmodule Kantele.World.InteractionHints do
     # accept_talk 门控），其它 NPC 会回「X似乎不想和你聊天。」，不列以免误导。
     conversational? = ask_commands != []
 
-    generic_commands =
-      ["talk", "give"] ++ (if Xiaoer.is_xiaoer?(npc), do: ["pay"], else: [])
+    generic_commands = ["talk", "give"] ++ if Xiaoer.is_xiaoer?(npc), do: ["pay"], else: []
 
     generic =
       generic_commands
@@ -239,8 +238,8 @@ defmodule Kantele.World.InteractionHints do
       end)
 
     # 这里收集的是**动词**，统一拼上物品名生成可直接输入的命令。
-    # 不补 `look <物品>`：`look <参数>` 走 `room/item_desc`（只认房间墙上的
-    # 器物关键词），输入地上物品名会回「这里没有这个东西。」，属误导。
+    # 不补 `look <物品>`：提示只列可执行动词，查看类命令不入列
+    # （`look <物品>` 本身自 P0-4 起可真解析地上物品，玩家可直接输入）。
     # 没有任何可执行动词的物品不出现在提示里。
     commands =
       (verb_commands ++ action_commands)

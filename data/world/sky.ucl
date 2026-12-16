@@ -1039,6 +1039,7 @@ chats = [
       meta = {
         value = 750000
         unit = "瓶"
+        no_sell = 1
       }
     }
 

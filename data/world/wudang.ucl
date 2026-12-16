@@ -3070,6 +3070,7 @@ chats = [
 
       is_container = true
       max_encumbrance = 8000000
+        no_get = 1
       no_get = 1      }
     }
 

@@ -128,6 +128,14 @@ defmodule Kantele.Character.GiveCommand do
         |> render(CommandView, "text", %{text: "这件东西必须先取下装备才能给别人。\n"})
         |> prompt(CommandView, "prompt", %{})
 
+      # LPC give.c::do_give() 首门：`no_drop` → 固定文案「这样东西不能随便给人。」
+      # （量词分支才透传字符串语；EX 单件路径走 do_give 口径，P0-5）。
+      # LPC 真值：0 放行，与 drop/dealer 同口径。
+      lpc_truthy?(no_drop_of(item_instance)) ->
+        conn
+        |> render(CommandView, "text", %{text: "这样东西不能随便给人。\n"})
+        |> prompt(CommandView, "prompt", %{})
+
       true ->
         item = Kantele.World.Item.fetch(item_instance.item_id)
 
@@ -258,8 +266,8 @@ defmodule Kantele.Character.GiveCommand do
     followers = conn.character.meta.followers || []
 
     case Enum.find(followers, fn follower ->
-      follower.id == follower_spec or follower.name == follower_spec
-    end) do
+           follower.id == follower_spec or follower.name == follower_spec
+         end) do
       nil -> nil
       follower -> {:ok, follower}
     end
@@ -499,6 +507,20 @@ defmodule Kantele.Character.GiveCommand do
     end
   end
 
+  # LPC 真值（query 判定）：nil/false/0 为假，其余（含自定义字符串）为真
+  defp lpc_truthy?(nil), do: false
+  defp lpc_truthy?(false), do: false
+  defp lpc_truthy?(0), do: false
+  defp lpc_truthy?(_), do: true
+
+  defp no_drop_of(item_instance) do
+    item = Kantele.World.Item.fetch(item_instance.item_id)
+    meta = Map.get(item, :meta) || %{}
+    Map.get(meta, :no_drop) || Map.get(meta, "no_drop")
+  rescue
+    _ -> nil
+  end
+
   # 已装备物品不能赠送：装备快照没有 instance id，按名称比对（LPC equipped worn/wielded）
   defp equipped?(conn, item_instance) do
     item = Kantele.World.Item.fetch(item_instance.item_id)
@@ -516,12 +538,15 @@ defmodule Kantele.Character.GiveCommand do
           lvl when is_integer(lvl) -> lvl
           _ -> env_beggarlvl(character)
         end
-      _ -> env_beggarlvl(character)
+
+      _ ->
+        env_beggarlvl(character)
     end
   end
 
   defp env_beggarlvl(character) do
-    case Map.get(Map.get(character.meta, :env, %{}), :beggarlvl) || Map.get(Map.get(character.meta, :env, %{}), "beggarlvl") do
+    case Map.get(Map.get(character.meta, :env, %{}), :beggarlvl) ||
+           Map.get(Map.get(character.meta, :env, %{}), "beggarlvl") do
       lvl when is_integer(lvl) -> lvl
       _ -> 0
     end
@@ -530,11 +555,14 @@ defmodule Kantele.Character.GiveCommand do
   # #995：读取玩家 meta.temp 中的标记（atom 或 string key 双读，对应 LPC query_temp）
   defp temp_of(character, key) do
     temp = Map.get(character.meta, :temp) || %{}
+
     case key do
       k when is_atom(k) ->
         Map.get(temp, k) || Map.get(temp, Atom.to_string(k))
+
       k when is_binary(k) ->
         Map.get(temp, k) || Map.get(temp, String.to_atom(k))
+
       _ ->
         nil
     end

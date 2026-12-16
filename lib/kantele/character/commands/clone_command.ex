@@ -177,12 +177,15 @@ defmodule Kantele.Character.CloneCommand do
     end
   end
 
+  # LPC 真值口径：nil/false/0/"" 为假，其余为真。此前 `0` 落进 `_ -> true`
+  # 与 LPC query 判定相反（P0-5）。
   defp no_get?(%Kalevala.World.Item.Instance{} = instance) do
     meta = Map.get(instance.item, :meta, %{}) || %{}
 
     case Map.get(meta, :no_get) || Map.get(meta, "no_get") do
       nil -> false
       false -> false
+      0 -> false
       "" -> false
       _ -> true
     end

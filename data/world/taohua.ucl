@@ -1101,6 +1101,7 @@ item_desc = {
         weight = 2000
         unit = "只"
         material = "steel"
+        no_sell = 1
       }
     }
 
@@ -1467,6 +1468,7 @@ item_desc = {
         weight = 4000
         unit = "个"
         material = "wood"
+        no_sell = "嘿，这破箱子也能卖钱？\n"
       }
     }
 

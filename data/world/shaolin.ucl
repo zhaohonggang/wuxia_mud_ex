@@ -6280,6 +6280,7 @@ chats = [
         weight = 100
         unit = "封"
         material = "paper"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -6498,6 +6499,7 @@ chats = [
         weight = 500
         unit = "面"
         material = "steel"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -6698,6 +6700,7 @@ chats = [
         weight = 10000
         unit = "把"
         material = "steel"
+        no_sell = 1
       }
     }
 
@@ -6768,6 +6771,7 @@ chats = [
         weight = 800
         unit = "根"
         material = "steel"
+        no_sell = "这是啥破玩艺，上吊用的？\n"
       }
     }
 
@@ -6968,6 +6972,7 @@ chats = [
         armor_prop = {
           armor = 220
         }
+        no_sell = 1
       }
   messages = {
     remove = "{npc}将金刚罩从身上脱了下来，折叠成小小的一团。"
@@ -7438,6 +7443,7 @@ chats = [
         weight = 100
         unit = "封"
         material = "paper"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -7457,6 +7463,7 @@ chats = [
         weight = 100
         unit = "封"
         material = "paper"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -7476,6 +7483,7 @@ chats = [
         weight = 100
         unit = "封"
         material = "paper"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 
@@ -7495,6 +7503,7 @@ chats = [
         weight = 100
         unit = "封"
         material = "paper"
+        no_drop = "这样东西不能离开你。\n"
       }
     }
 

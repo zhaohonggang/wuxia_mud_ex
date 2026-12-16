@@ -806,6 +806,7 @@ zones "clone_lib" {
         value = 10000
         weight = 3000
         unit = "只"
+        no_sell = 1
       }
     }
 
@@ -1990,6 +1991,7 @@ zones "clone_lib" {
         unit = "块"
         base_unit = "块"
         combined = 1
+        no_sell = "干啥？我又不打猎，要这些捞子做甚？"
       }
     }
 
@@ -2382,6 +2384,7 @@ zones "clone_lib" {
         unit = "块"
         base_unit = "块"
         combined = 1
+        no_sell = "这鱼吃的东西你也给我？"
       }
     }
 
@@ -2630,6 +2633,7 @@ zones "clone_lib" {
         weight = 100
         unit = "卷"
         material = "paper"
+        no_sell = 1
       }
     }
 
@@ -64568,6 +64572,7 @@ chats = [
           max_skill = 179
           min_skill = 0
         }
+        no_sell = "你家的孩子死了？玩具也拿来卖钱。"
       }
     }
 
@@ -64594,6 +64599,7 @@ chats = [
           max_skill = 1
           min_skill = 0
         }
+        no_sell = 1
       }
     }
 
@@ -64619,6 +64625,7 @@ chats = [
           max_skill = 180
           min_skill = 0
         }
+        no_sell = "这本破书你自己留着吧。"
       }
     }
 
@@ -64645,6 +64652,7 @@ chats = [
           max_skill = 119
           min_skill = 0
         }
+        no_sell = "奶奶的，这本破书也能卖钱？"
       }
     }
 
@@ -64704,6 +64712,7 @@ chats = [
           max_skill = 199
           min_skill = 150
         }
+        no_sell = "这…这值什么钱？\n"
       }
     }
 
@@ -64730,6 +64739,7 @@ chats = [
           max_skill = 1
           min_skill = 0
         }
+        no_sell = 1
       }
     }
 
@@ -64756,6 +64766,7 @@ chats = [
           max_skill = 1
           min_skill = 0
         }
+        no_sell = 1
       }
     }
 
@@ -64782,6 +64793,7 @@ chats = [
           max_skill = 1
           min_skill = 0
         }
+        no_sell = 1
       }
     }
 
@@ -64808,6 +64820,7 @@ chats = [
           max_skill = 1
           min_skill = 0
         }
+        no_sell = 1
       }
     }
 
@@ -64834,6 +64847,7 @@ chats = [
           max_skill = 1
           min_skill = 0
         }
+        no_sell = 1
       }
     }
 
@@ -64859,6 +64873,7 @@ chats = [
           max_skill = 149
           min_skill = 50
         }
+        no_sell = "嘿，这本破书也能卖钱？"
       }
     }
 
@@ -64885,6 +64900,7 @@ chats = [
           max_skill = 1
           min_skill = 0
         }
+        no_sell = 1
       }
     }
 
@@ -64911,6 +64927,7 @@ chats = [
           max_skill = 1
           min_skill = 0
         }
+        no_sell = 1
       }
     }
 
@@ -64963,6 +64980,7 @@ chats = [
           max_skill = 199
           min_skill = 100
         }
+        no_sell = "你想钱想疯了？这也拿来卖钱？"
       }
     }
 
@@ -64989,6 +65007,7 @@ chats = [
           max_skill = 149
           min_skill = 0
         }
+        no_sell = "…这…这是啥？"
       }
     }
 
@@ -65015,6 +65034,7 @@ chats = [
           max_skill = 299
           min_skill = 0
         }
+        no_sell = "快拿走，什么破玩意？"
       }
     }
 
@@ -65041,6 +65061,7 @@ chats = [
           max_skill = 179
           min_skill = 0
         }
+        no_sell = "快拿走，什么破玩意？"
       }
     }
 
@@ -65067,6 +65088,7 @@ chats = [
           max_skill = 179
           min_skill = 0
         }
+        no_sell = "快拿走，什么破玩意？"
       }
     }
 

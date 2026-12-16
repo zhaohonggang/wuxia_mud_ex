@@ -2080,5 +2080,6 @@ item_desc = {
         weight = 100
         unit = "封"
         material = "paper"
+        no_drop = "这样东西不能离开你。\n"
       }
     }

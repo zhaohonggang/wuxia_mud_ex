@@ -831,6 +831,8 @@ item_desc = {
         weight = 3000
         unit = "个"
         material = "wood"
+        no_drop = 1
+        no_get = 1
       }
     }
 
@@ -871,6 +873,8 @@ item_desc = {
         weight = 3000
         unit = "个"
         material = "gold"
+        no_drop = 1
+        no_get = 1
       }
     }
 

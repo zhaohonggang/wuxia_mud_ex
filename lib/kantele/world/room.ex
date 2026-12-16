@@ -3170,6 +3170,9 @@ defmodule Kantele.World.Room.BegRequestEvent do
   ## 与 LPC 差异
   - LPC 钱是 4 个独立钱物对象，`beg.c` 取 victim 面值最大的那个、转移其 amount/5
     （至少 1）；本引擎 `meta.coins` 是单一扁平整数池，故转移 victim 整池 1/5。
+  - LPC `beg.c:66` 的「equipped 或 no_drop → 这是那人的随身家伙」门作用在该钱物
+    对象上；LPC 四种钱物定义（clone/money/*.c）根本没有 no_drop/equipped 标记，
+    该门恒不触发——EX 扁平模型下等价省略（P0-5 审计确认，非简化）。
   - LPC 用 `call_out("compelete_beg", 3, ...)` 做 3 秒延迟；本引擎房间定时器不可用，
     且裁定同步进行（无异步窗口），故 `query_temp("begging")` 并发闸门一并省略。
   - LPC `dp = victim.jing + ob.value()/5`，扁平模型无钱物 value，取 `dp = victim.jing`。

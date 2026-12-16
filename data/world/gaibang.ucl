@@ -79,6 +79,7 @@ zones "gaibang" {
         value = 1
         weight = 200000
         unit = "个"
+        no_get = "你知道这是啥么？这你也想抗起来？\n"
       }
     }
 
@@ -581,6 +582,7 @@ item_desc = {
         weight = 80
         unit = "块"
         material = "cloth"
+        no_sell = "什么东西？快拿走。"
       }
     }
 
@@ -600,6 +602,7 @@ item_desc = {
         weight = 500
         unit = "面"
         material = "steel"
+        no_sell = "这是啥？也能卖钱？"
       }
     }
 

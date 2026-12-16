@@ -1654,6 +1654,7 @@ chats = [
         value = 1
         weight = 500
         unit = "具"
+        no_get = "这东西一碰就散，还是别拣吧！\n"
       }
     }
 
@@ -1676,6 +1677,7 @@ chats = [
         value = 1
         weight = 500
         unit = "具"
+        no_get = "这东西一碰就散，还是别拣吧！\n"
       }
     }
 
@@ -1698,6 +1700,7 @@ chats = [
         value = 1
         weight = 500
         unit = "具"
+        no_get = "这东西一碰就散，还是别拣吧！\n"
       }
     }
 
@@ -1717,6 +1720,7 @@ chats = [
         value = 1
         weight = 500
         unit = "副"
+        no_get = "这东西一碰就散，还是别拣吧！\n"
       }
     }
 

@@ -1,10 +1,26 @@
 defmodule Kantele.Character.Look2Command do
   @moduledoc """
   详细查看命令：`look2 [<物品>|<人物>|<方向>] [of <here|me|人物>]`
-  （LPC `cmds/std/look2.c`）。
-  
+  （LPC `cmds/std/look2.c`），兼供 `look <目标>` 复用（LPC `cmds/std/look.c`）。
+
+  ## `look` 与 `look2` 共享实现（P0-4）
+
+  LPC 两文件除 `description()` 容貌表外同构，故目标查看共用本模块流水线，
+  用 `opts.variant` 分流（`run/2` 默认 `:look2`；`look` 走
+  `run_look_target/2` 入口，见 `LookCommand`）：
+
+  | 差异点 | `:look2`（默认） | `:look` |
+  |---|---|---|
+  | 相貌表 | 粗档无色码（`Look2.description/1`） | 40 档带色码（`Look2.description_look/1`） |
+  | `□` 后空格 | `"  □"` | `"  □ "`（look.c 的 wielded/worn 行） |
+  | 附加属性分隔符行 | `"\n-----…\n"` | `"-----…\n"`（无前导换行） |
+
+  `look` 的**裸房间视图**不在此模块（结构化 `room/look` 事件，EX 既有形态），
+  本模块只承接 `look <目标>` 的纯文字路径。远望方向、失败语、盯视广播、
+  狂暴对视与 `look2` 完全一致（两 LPC 文件同构）。
+
   ## 与 LPC 的对应
-  
+
   | LPC | EX |
   |---|---|
   | `main/2` | `run/2`（`<objid> of <where>` 语法 + `present` 回退链） |
@@ -15,15 +31,15 @@ defmodule Kantele.Character.Look2Command do
   | `look_equiped/3` | `look_equiped/2` |
   | `tough_level/1` `getdam/2` `description/1` | `Kantele.Character.Look2`（纯函数层） |
   | `ENCHASE_D->special_desc/1` | `Kantele.Item.SpecialDesc.special_desc/1` |
-  
+
   ## 输出形态
-  
+
   LPC 的 `look2` 是**纯文字**命令（`tell_object` / `message("vision", …)`），
   与 `look` 的房间结构化视图不同。所以这里走 `CommandView "text"`，输出一整段
   文字，不发 `Room.Info` 事件。
-  
+
   ## 已知差异（EX 数据层限制，非本层简化）
-  
+
   1. **纹身文字**（LPC `tattoo/face_long` 等）：EX 的 `stats.tattoo` 只存属性
      加成（`%{str:, int:, con:, dex:, per:}`），没有「脸上刺有XXX」这类**文字**。
      LPC 侧该字段只由 `adm/npc/qingyangzi.c` 写入。代码按同一形状读取
@@ -65,19 +81,32 @@ defmodule Kantele.Character.Look2Command do
 
   def run_bare(conn, _params), do: run(conn, %{"rest" => ""})
 
-  def run(conn, params) do
+  def run(conn, params), do: run(conn, params, :look2)
+
+  # `look <目标>` 的统一入口（由 LookCommand 调用）：与 `look2 <目标>` 同流水线，
+  # 仅相貌表与两处字面细节按 look.c 原文分流（见 moduledoc）。
+  def run_look_target(conn, params), do: run(conn, params, :look)
+
+  defp run(conn, params, variant) do
     character = conn.character
     arg = params |> Map.get("rest", "") |> to_string() |> String.trim()
 
     cond do
       # LPC `if (!arg) result = look_room(me, environment(me), 0);`
       arg == "" ->
-        look_room(conn, character)
+        if variant == :look do
+          # 裸 `look` 仍走结构化房间视图（EX 既有形态，不经文字版）
+          conn
+          |> event("room/look")
+          |> assign(:prompt, false)
+        else
+          look_room(conn, character)
+        end
 
       true ->
         case parse_of(arg) do
-          {:of, objid, where} -> resolve_of(conn, character, objid, where)
-          :none -> resolve_plain(conn, character, arg)
+          {:of, objid, where} -> resolve_of(conn, character, objid, where, variant)
+          :none -> resolve_plain(conn, character, arg, variant)
         end
     end
   end
@@ -97,19 +126,19 @@ defmodule Kantele.Character.Look2Command do
 
   # ---- `<objid> of here|me|<人物>` ----
 
-  defp resolve_of(conn, character, objid, where) do
+  defp resolve_of(conn, character, objid, where, variant) do
     snapshot = room_snapshot(conn, character)
 
     case where do
       "here" ->
         case present_in_room(conn, character, objid) do
-          {:ok, target} -> describe(conn, character, target)
+          {:ok, target} -> describe(conn, character, target, variant)
           :error -> fail(conn, "那里没有这样东西。\n")
         end
 
       "me" ->
         case present_in_self(character, objid) do
-          {:ok, target} -> describe(conn, character, target)
+          {:ok, target} -> describe(conn, character, target, variant)
           :error -> fail(conn, "那里没有这样东西。\n")
         end
 
@@ -121,7 +150,7 @@ defmodule Kantele.Character.Look2Command do
           person ->
             if same?(person, character) do
               case present_in_self(character, objid) do
-                {:ok, target} -> describe(conn, character, target)
+                {:ok, target} -> describe(conn, character, target, variant)
                 :error -> fail(conn, "那里没有这样东西。\n")
               end
             else
@@ -131,7 +160,7 @@ defmodule Kantele.Character.Look2Command do
 
                 item_view ->
                   broadcast_stare(conn, character, person, item_view.name)
-                  describe(conn, character, {:item, item_view})
+                  describe(conn, character, {:item, item_view}, variant)
               end
             end
         end
@@ -142,14 +171,14 @@ defmodule Kantele.Character.Look2Command do
   #
   # LPC：`present(arg, environment(me))` → `present(arg, me)` → `look_room_item`。
 
-  defp resolve_plain(conn, character, arg) do
+  defp resolve_plain(conn, character, arg, variant) do
     case present_in_room(conn, character, arg) do
       {:ok, target} ->
-        describe(conn, character, target)
+        describe(conn, character, target, variant)
 
       :error ->
         case present_in_self(character, arg) do
-          {:ok, target} -> describe(conn, character, target)
+          {:ok, target} -> describe(conn, character, target, variant)
           :error -> look_room_item(conn, character, arg)
         end
     end
@@ -260,17 +289,17 @@ defmodule Kantele.Character.Look2Command do
 
   # ---- 分派：人物 → look_living，物品 → look_item ----
 
-  defp describe(conn, me, {:character, person}) do
-    look_living(conn, me, person)
+  defp describe(conn, me, {:character, person}, variant) do
+    look_living(conn, me, person, variant)
   end
 
-  defp describe(conn, me, {:item, view}) do
-    look_item(conn, me, view)
+  defp describe(conn, me, {:item, view}, variant) do
+    look_item(conn, me, view, variant)
   end
 
   # ---- look_item（LPC look_item/2）----
 
-  defp look_item(conn, me, view) do
+  defp look_item(conn, me, view, variant) do
     # LPC `str = obj->long()`。房间/背包里的物品有完整定义（description），
     # 别人装备槽里的**快照**只有 name —— 兜底用名称（LPC long() 默认也是 name）。
     # 留言板（bboard.c）的 long() 是动态的（留言列表 + 未读高亮 + noname_room 限制）。
@@ -281,7 +310,7 @@ defmodule Kantele.Character.Look2Command do
         view.description || view.name || ""
       end
 
-    str = str <> prop_block(view.prop)
+    str = str <> prop_block(view.prop, variant)
 
     str = str <> daub_block(me, view)
 
@@ -308,7 +337,10 @@ defmodule Kantele.Character.Look2Command do
   end
 
   # LPC look2.c L344-379：附加属性块
-  defp prop_block(prop) when is_map(prop) and map_size(prop) > 0 do
+  #
+  # 两文件仅分隔行有别：look2 的分隔行带前导换行（`"\n-----…\n"`，与上一行
+  # 隔开一条空行）；look.c 是 `"-----…\n"` 紧跟序号行（L426）。其余完全一致。
+  defp prop_block(prop, variant) when is_map(prop) and map_size(prop) > 0 do
     body =
       Enum.map(prop, fn {key, value} ->
         desc = SpecialDesc.special_desc(key)
@@ -321,10 +353,17 @@ defmodule Kantele.Character.Look2Command do
       end)
       |> Enum.join()
 
-    "---------------附加属性--------------\n" <> body <> "\n-------------------------------------\n"
+    separator =
+      if variant == :look do
+        "-------------------------------------\n"
+      else
+        "\n-------------------------------------\n"
+      end
+
+    "---------------附加属性--------------\n" <> body <> separator
   end
 
-  defp prop_block(_), do: ""
+  defp prop_block(_, _variant), do: ""
 
   # LPC look2.c L381-415：物品上的毒
   defp daub_block(me, view) do
@@ -396,7 +435,7 @@ defmodule Kantele.Character.Look2Command do
 
   # ---- look_living（LPC look_living/2）----
 
-  defp look_living(conn, me, obj) do
+  defp look_living(conn, me, obj, variant) do
     meta = Map.get(obj, :meta) || %{}
     gender = Look2.gender_of(obj)
     pro = if same?(obj, me), do: Helpers.gender_self(gender), else: Helpers.gender_pronoun(gender)
@@ -405,11 +444,11 @@ defmodule Kantele.Character.Look2Command do
     if Look2.player?(obj) and not born?(meta) do
       text(conn, pro <> "还没有投胎，只有一股元神，什么都看不到耶！\n")
     else
-      look_living_body(conn, me, obj, meta, pro)
+      look_living_body(conn, me, obj, meta, pro, variant)
     end
   end
 
-  defp look_living_body(conn, me, obj, meta, pro) do
+  defp look_living_body(conn, me, obj, meta, pro, variant) do
     # LPC L667-675：被别人盯着看时的 vision 广播
     unless same?(obj, me) do
       broadcast_watching(conn, me, obj)
@@ -421,7 +460,7 @@ defmodule Kantele.Character.Look2Command do
 
     str = str <> age_line(obj, meta, pro)
 
-    desc = Look2.description(obj)
+    desc = if variant == :look, do: Look2.description_look(obj), else: Look2.description(obj)
     str = if desc == "", do: str, else: str <> pro <> desc
 
     str = str <> tattoo_lines(obj, meta, pro)
@@ -439,7 +478,7 @@ defmodule Kantele.Character.Look2Command do
 
     str = str <> poison_line(me, obj, meta, pro)
 
-    str = str <> look_equiped(obj, meta, pro)
+    str = str <> look_equiped(obj, meta, pro, variant)
 
     # ⚠️ `text/2` 返回**新** conn（渲染会写进 conn.output），必须接住，
     # 否则后面的 `maybe_berserk/4` 拿到的还是旧 conn，输出整段丢失。
@@ -785,21 +824,21 @@ defmodule Kantele.Character.Look2Command do
   # LPC 按 `all_inventory(obj)` 的**创建顺序**遍历：`wielded` 的物品前插（最后
   # 遍历到的排最前），`worn` 的物品后插。EX 的装备是**槽位表**（无创建顺序），
   # 这里按「主手 → 副手 → 防具槽顺序」输出；单件武器时与 LPC 完全一致。
-  defp look_equiped(obj, _meta, pro) do
+  defp look_equiped(obj, _meta, pro, variant) do
     equipped = equipped_map(obj)
 
     wielded =
       @weapon_slots
       |> Enum.map(&Map.get(equipped, &1))
       |> Enum.reject(&is_nil/1)
-      |> Enum.map(&equip_line/1)
+      |> Enum.map(&equip_line(&1, variant))
       |> Enum.join()
 
     worn =
       @armor_slots
       |> Enum.map(&Map.get(equipped, &1))
       |> Enum.reject(&is_nil/1)
-      |> Enum.map(&equip_line/1)
+      |> Enum.map(&equip_line(&1, variant))
       |> Enum.join()
 
     subs = wielded <> worn
@@ -840,8 +879,12 @@ defmodule Kantele.Character.Look2Command do
     str
   end
 
-  # LPC：`HIC "  □" NOR + inv[i]->short() + "\n"`（look2 版「□」后**无**空格）
-  defp equip_line(snapshot), do: @hic <> "  □" <> @nor <> name_of(snapshot) <> "\n"
+  # LPC：`HIC "  □" NOR + inv[i]->short() + "\n"`；look 版「□」后**有**空格
+  # （look.c L551/556 `"  □ "`），look2 版无空格（look2.c L505/510）。
+  defp equip_line(snapshot, variant) do
+    marker = if variant == :look, do: "  □ ", else: "  □"
+    @hic <> marker <> @nor <> name_of(snapshot) <> "\n"
+  end
 
   defp name_of(snapshot), do: to_string(Map.get(snapshot, :name) || "")
 
@@ -1024,7 +1067,11 @@ defmodule Kantele.Character.Look2Command do
     snapshot = room_snapshot(conn, character)
     data = Map.get(snapshot, :data) || %{}
 
-    case Kantele.World.Room.item_desc_entry(data, arg) do
+    # 空快照（房间不存在）时 data 无 :item_desc 键 → 直调 item_desc_entry 会崩，
+    # 缺键按「无条目」走兜底（与 exits 的 Map.get 习惯一致）。
+    item_desc_data = Map.put_new(data, :item_desc, [])
+
+    case Kantele.World.Room.item_desc_entry(item_desc_data, arg) do
       {:static, text} ->
         text(conn, text <> "\n")
 

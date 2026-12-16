@@ -2582,6 +2582,7 @@ chats = [
       meta = {
         value = 20000
         unit = "枚"
+        no_sell = 1
       }
     }
 
@@ -2672,6 +2673,7 @@ chats = [
       meta = {
         value = 200
         unit = "粒"
+        no_sell = 1
       }
     }
 

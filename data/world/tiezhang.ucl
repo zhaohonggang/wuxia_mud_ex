@@ -2085,6 +2085,7 @@ chats = [
         weight = 10000
         unit = "具"
         material = "wood"
+        no_get = 1
       }
     }
 
@@ -2105,6 +2106,7 @@ chats = [
         weight = 10000
         unit = "具"
         material = "wood"
+        no_get = 1
       }
     }
 
@@ -2125,6 +2127,7 @@ chats = [
         weight = 10000
         unit = "具"
         material = "wood"
+        no_get = 1
       }
     }
 
@@ -2145,6 +2148,7 @@ chats = [
         weight = 10000
         unit = "具"
         material = "wood"
+        no_get = 1
       }
     }
 
@@ -2251,6 +2255,8 @@ chats = [
         weight = 200
         unit = "本"
         material = "paper"
+        no_drop = 1
+        no_get = 1
       }
     }
 
@@ -2275,6 +2281,7 @@ chats = [
         weight = 10000
         unit = "柄"
         material = "steel"
+        no_get = 1
       }
     }
 
@@ -2315,5 +2322,7 @@ chats = [
         weight = 200
         unit = "本"
         material = "paper"
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
       }
     }

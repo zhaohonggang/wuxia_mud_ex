@@ -338,8 +338,12 @@ defmodule Kantele.World.Item.Meta do
     {:aliases, []},
 
     # 任务物品扩展（Q5 宝镜任务，对应 LPC set_task 物品的 meta 字段）
+    # P0-5 补 :no_drop（此前无字段 → drop/give 的 Map.get 恒 nil，UCL 里 3 处
+    # `no_drop = 1` 是死数据）：drop.c / give.c / dealer.c 的拒绝门源头。
+    # 值形态与 LPC 一致：整数 1 或自定义拒绝语字符串。
     :no_sell,
     :no_put,
+    :no_drop,
     :owner,
     :owner_id,
 

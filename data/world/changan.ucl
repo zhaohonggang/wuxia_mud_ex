@@ -5935,6 +5935,7 @@ chats = [
         unit = "个"
         material = "steel"
         armor = 2
+        no_sell = 1
       }
     }
 
@@ -6349,6 +6350,7 @@ chats = [
         material = "plant"
         armor = 0
         max_liquid = 10
+        no_sell = 1
       }
     }
 

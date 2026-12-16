@@ -10350,6 +10350,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10370,6 +10374,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10390,6 +10398,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10450,6 +10462,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10470,6 +10486,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10510,6 +10530,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10530,6 +10554,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10550,6 +10578,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10570,6 +10602,10 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
+        no_drop = "这样东西不能离开你。\n"
+        no_get = "这样东西不能离开那儿。\n"
+        no_put = "这样东西不能放在那儿。\n"
+        no_sell = "这样东西不能离开你。\n"
       }
     }
 
@@ -10645,6 +10681,7 @@ chats = [
         weight = 3000
         unit = "柄"
         material = "steel"
+        no_sell = "拿走，快拿走。这破铜烂铁值什么钱？"
       }
     }
 
@@ -10889,6 +10926,7 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 10
+        no_sell = "这，这可不敢买！"
       }
     }
 
@@ -10910,6 +10948,7 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 18
+        no_sell = "这，这可不敢买！"
       }
     }
 
@@ -11183,6 +11222,7 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 1
+        no_sell = 1
       }
     }
 
@@ -11479,6 +11519,9 @@ chats = [
         weight = 100
         unit = "封"
         material = "paper"
+        no_get = "这是别人的信，怎么可以拿？\n"
+        no_put = 1
+        no_sell = 1
       }
     }
 
@@ -11747,6 +11790,9 @@ chats = [
         weight = 100
         unit = "封"
         material = "paper"
+        no_get = "这是别人的信，怎么可以拿？\n"
+        no_put = 1
+        no_sell = 1
       }
     }
 
