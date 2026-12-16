@@ -142,6 +142,7 @@ defmodule Kantele.Character.Events do
 
     module(DetachEvent) do
       event("family/detach-result", :detach_result)
+      event("family/detach-outcome", :detach_outcome)
     end
 
     # 师父（玩家）逐出弟子：房间校验后把惩罚投递到弟子自己的角色进程
@@ -600,6 +601,7 @@ defmodule Kantele.Character.NonPlayerEvents do
     module(NpcFamilyEvent) do
       event("family/apprentice", :apprentice)
       event("family/detach", :detach)
+      event("family/detach-cancel-notice", :detach_cancel_notice)
     end
 
     module(FamilyPunishClearEvent) do

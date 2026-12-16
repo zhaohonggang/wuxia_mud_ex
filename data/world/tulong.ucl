@@ -1171,7 +1171,10 @@ item_desc = {
         value = 1
         weight = 500
         unit = "只"
-      }
+
+      is_container = true
+      max_encumbrance = 800000
+      no_get = 1      }
     }
 
 # Generated from C:/files/git/mud/d/tulong/tulong/obj/ling1.c by LPCConverter
@@ -3204,7 +3207,10 @@ direction = "down"
         value = 1
         weight = 50000
         unit = "只"
-      }
+
+      is_container = true
+      max_encumbrance = 800000
+      no_get = 1      }
     }
 
 # Generated from C:/files/git/mud/d/tulong/yubifeng/baozang.c by LPCConverter

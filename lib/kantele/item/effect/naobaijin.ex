@@ -22,13 +22,14 @@ defmodule Kantele.Item.Effect.Naobaijin do
   - LPC `query_jingli_limit()` 的 `improve/jingli` 百分比加成与映射内功的
     `query_jingli_improve()` 回调在 EX 中无对应字段/钩子，按 0 处理；
     其余公式（magic_points/30 + int*30、animaout +40%）按原样实现。
-    EX 的 `RespirateEvent` 另用 con*10 估算，本模块**不复用**该估算，
-    以免把两套不同口径混在一起。
+    精力天花板口径统一收口到 `Kantele.Character.JingliLimit`（§61）：
+    本模块与 `RespirateEvent` 瓶颈判定共用同一实现，不再各算一式。
   - LPC `log_file("static/using", ...)` 用 `Logger.info` 等价记录。
   """
 
   require Logger
 
+  alias Kantele.Character.JingliLimit
   alias Kantele.Character.LearnGate
   alias Kantele.Character.NeiliLimit
   alias Kantele.Character.Stats
@@ -68,7 +69,12 @@ defmodule Kantele.Item.Effect.Naobaijin do
     vitals = improve_caps(vitals, stats, character)
 
     attributes =
-      Map.update(character.attributes || %{}, "magic_points", @gain_magic_points, &(&1 + @gain_magic_points))
+      Map.update(
+        character.attributes || %{},
+        "magic_points",
+        @gain_magic_points,
+        &(&1 + @gain_magic_points)
+      )
 
     character = %{
       character
@@ -116,15 +122,7 @@ defmodule Kantele.Item.Effect.Naobaijin do
     |> Map.put(:max_jingli, (vitals.max_jingli || 0) + jingli_gain)
   end
 
-  # LPC user.c:475-492 中 EX 可表达的部分
-  defp jingli_limit(stats, character) do
-    magic_points = Map.get(character.attributes || %{}, "magic_points", 0)
-    limit = div(magic_points, 30) + (stats.int || 0) * 30
-
-    if Map.get(character.meta.env || %{}, :animaout, false) == true do
-      limit + div(limit * 4, 10)
-    else
-      limit
-    end
-  end
+  # 精力上限口径统一收口（LPC user.c:475-492 中 EX 可表达的部分）；
+  # 公式细节与已知差异见 Kantele.Character.JingliLimit 文档。
+  defp jingli_limit(stats, character), do: JingliLimit.current(stats, character)
 end

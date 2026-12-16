@@ -229,6 +229,55 @@ defmodule Kantele.Character.CutCommandTest do
       assert room_text(result) =~ "割自己？你有毛病啊？"
     end
 
+    test "物品型可割物本地执行并回执 grant" do
+      requester = player()
+
+      pig_item = %Item{
+        id: "xiakedao:pigdie",
+        name: "死猪",
+        verbs: [],
+        callback_module: Kantele.World.Item,
+        meta: %Kantele.World.Item.Meta{
+          parts: %{
+            "zhutou" => [0, "个", "猪头", "猪头", "zhutou", nil, "剁下", "xiakedao:zhutou"]
+          },
+          default_clone: nil
+        }
+      }
+
+      instance = %Item.Instance{
+        id: "inst-pig-1",
+        item_id: "xiakedao:pigdie",
+        item: pig_item,
+        meta: %{}
+      }
+
+      ctx = %Kalevala.World.Room.Context{
+        characters: [requester],
+        item_instances: [instance]
+      }
+
+      result =
+        CutRequestEvent.call(ctx, %Event{
+          from_pid: requester.pid,
+          topic: "room/cut",
+          data: %{
+            name: "死猪",
+            part: "zhutou",
+            weapon_skill_type: "sword",
+            weapon_name: "长剑",
+            skills: %{"sword" => 200},
+            force: 100
+          }
+        })
+
+      assert [{pid, %Event{topic: "cut/result", data: data}}] = result.events
+      assert pid == requester.pid
+      assert data.kind == :grant
+      assert data.item_id == "xiakedao:zhutou"
+      assert data.part_name == "猪头"
+    end
+
     test "附近没有该目标" do
       requester = player()
       ctx = room_context(requester, nil)
@@ -292,6 +341,45 @@ defmodule Kantele.Character.CutCommandTest do
       assert text =~ "尚且无法用针进行切割"
     end
 
+    test "defeated_by 非请求者拒绝（cut.c:31 终判）" do
+      meta = %{corpse().meta | defeated_by: "player-2"}
+      _conn = call_npc(%{corpse() | meta: meta}, cut_data())
+
+      assert_receive %Event{topic: "cut/result", data: %{kind: :text, text: text}}
+      assert text =~ "这具尸体已被别人盯上了，还是别动为妙。"
+    end
+
+    test "staff 修为不足拒绝" do
+      data = cut_data(%{weapon_skill_type: "staff", weapon_name: "竹杖", skills: %{"staff" => 50}})
+      _conn = call_npc(corpse(), data)
+
+      assert_receive %Event{topic: "cut/result", data: %{kind: :text, text: text}}
+      assert text =~ "杖法修为尚且无法进行切割"
+    end
+
+    test "club 修为不足拒绝" do
+      data = cut_data(%{weapon_skill_type: "club", weapon_name: "铁棍", skills: %{"club" => 50}})
+      _conn = call_npc(corpse(), data)
+
+      assert_receive %Event{topic: "cut/result", data: %{kind: :text, text: text}}
+      assert text =~ "棍法修为尚且无法进行切割"
+    end
+
+    test "whip 修为不足拒绝" do
+      data = cut_data(%{weapon_skill_type: "whip", weapon_name: "长鞭", skills: %{"whip" => 50}})
+      _conn = call_npc(corpse(), data)
+
+      assert_receive %Event{topic: "cut/result", data: %{kind: :text, text: text}}
+      assert text =~ "鞭法修为尚且无法进行切割"
+    end
+
+    test "auto_get 广播拣起并回执携带 auto_get" do
+      data = cut_data(%{auto_get: true})
+      _conn = call_npc(corpse(), data)
+
+      assert_receive %Event{topic: "cut/result", data: %{kind: :grant, auto_get: true}}
+    end
+
     test "针法达标可割" do
       data = cut_data(%{weapon_skill_type: "pin", weapon_name: "银针", skills: %{"sword" => 120}})
 
@@ -345,6 +433,32 @@ defmodule Kantele.Character.CutCommandTest do
       assert_receive %Event{topic: "cut/result", data: %{kind: :grant, item_id: "test:meat"}}
     end
 
+    test "include_part 关联子树进产物且源端全追加" do
+      parts = Kantele.Item.Cutable.default_parts()
+      meta = %{corpse().meta | parts: parts, default_clone: "clone_lib:part"}
+
+      data =
+        cut_data(%{
+          part: "left arm",
+          skills: %{"sword" => 200},
+          weapon_skill_type: "sword",
+          weapon_name: "长剑"
+        })
+
+      conn = call_npc(%{corpse() | meta: meta}, data)
+
+      assert_receive %Event{
+        topic: "cut/result",
+        data: %{kind: :grant, product_meta: product_meta} = payload
+      }
+
+      assert payload.part_name == "左臂"
+      assert "left arm" in (conn.private.update_character || conn.character).meta.been_cut
+      assert "left hand" in (conn.private.update_character || conn.character).meta.been_cut
+      assert is_map(product_meta["parts"])
+      assert product_meta["is_cutable"] == true
+    end
+
     test "割头清除 defeated_by（cut.c head 分支）" do
       meta = %{corpse().meta | defeated_by: "player-1"}
       conn = call_npc(%{corpse() | meta: meta}, cut_data())
@@ -357,7 +471,7 @@ defmodule Kantele.Character.CutCommandTest do
   end
 
   describe "玩家侧 CutEvent.result" do
-    test "grant 产物实例入包并渲染" do
+    test "grant auto_get 入包并渲染拣起" do
       conn =
         CutEvent.result(build_conn(player()), %Event{
           topic: "cut/result",
@@ -366,7 +480,8 @@ defmodule Kantele.Character.CutCommandTest do
             scene: "张三提起手中剑「嗤」的一声便将黑虎的头割了下来。",
             item_id: "test:meat",
             unit: "颗",
-            part_name: "头"
+            part_name: "头",
+            auto_get: true
           }
         })
 
@@ -374,6 +489,30 @@ defmodule Kantele.Character.CutCommandTest do
       assert [%Item.Instance{item_id: "test:meat"}] = updated.inventory
       assert conn_text(conn) =~ "便将黑虎的头割了下来。"
       assert conn_text(conn) =~ "你拣起一颗头。"
+    end
+
+    test "grant 无 auto_get 落房间地面并带嵌入 parts" do
+      conn =
+        CutEvent.result(build_conn(player()), %Event{
+          topic: "cut/result",
+          data: %{
+            kind: :grant,
+            scene: "张三举起手来，一下子就把黑虎的头给砍了下来。",
+            item_id: "test:meat",
+            unit: "颗",
+            part_name: "头",
+            auto_get: false,
+            product_meta: %{
+              "parts" => %{"heart" => [1, "颗", "心脏", "心脏", "heart", nil, nil, nil]},
+              "been_cut" => ["heart"],
+              "main_part_level" => 1
+            }
+          }
+        })
+
+      updated = conn.private.update_character || conn.character
+      assert updated.inventory == []
+      assert conn_text(conn) =~ "举起手来"
     end
 
     test "text 直接展示" do

@@ -378,6 +378,9 @@ direction = "north"
 }
 
 ]
+doors = {
+  north = { name = "红漆宫门"  other_side_dir = "south"  status = 1 }
+}
     }
 
   room_exits "gonggate" {
@@ -422,6 +425,9 @@ direction = "north"
   x = 0
   y = 3
   z = 0
+doors = {
+  south = { name = "红漆宫门"  other_side_dir = "north"  status = 1 }
+}
     }
 
   room_exits "gongsquare" {
@@ -483,6 +489,9 @@ valid_leave = [
 }
 
 ]
+doors = {
+  south = { name = "油木大门"  other_side_dir = "north"  status = 1 }
+}
     }
 
   room_exits "jiangjungate" {
@@ -508,6 +517,9 @@ valid_leave = [
   x = 1
   y = -2
   z = 0
+doors = {
+  north = { name = "油木大门"  other_side_dir = "south"  status = 1 }
+}
     }
 
   room_exits "jiangjunyuan" {
@@ -1192,6 +1204,9 @@ item_desc = {
   flags = [
     "startroom"
   ]
+doors = {
+  south = { name = "铜皮大门"  other_side_dir = "north"  status = 1 }
+}
     }
 
   room_exits "yipindayuan" {
@@ -1220,6 +1235,9 @@ item_desc = {
   x = -1
   y = 1
   z = 0
+doors = {
+  north = { name = "铜皮大门"  other_side_dir = "south"  status = 1 }
+}
     }
 
   room_exits "yipingate" {

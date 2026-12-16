@@ -2535,7 +2535,11 @@ chats = [
         weight = 3000
         unit = "个"
         material = "wood"
-      }
+
+      is_container = true
+      max_encumbrance = 5000
+      no_get = 1
+      no_drop = 1      }
     }
 
 # Source: /clone/shop/suzhou_shop

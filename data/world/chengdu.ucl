@@ -2706,7 +2706,9 @@ chats = [
         value = 1
         weight = 5000000
         unit = "只"
-      }
+
+      is_container = true
+      max_encumbrance = 800000      }
     }
 
 # Source: C:/files/git/mud/d/chengdu/npc/obj/baozi.c

@@ -24,9 +24,15 @@ defmodule Kantele.Character.PlayerMeta do
   - `bag` 背包内容 `[%{file,name,id,amount}]`（feature/user_storage.c；落盘 metadata.bag）
   - `spouse` 配偶（S3 engage/accede/divorce.c）：`%{id, name}` 或缺省 nil（落盘 metadata.spouse）
   - `schedule` 个人计划（S4 scheme.c）：文本串或缺省 nil（落盘 metadata.schedule）
+  - `short_desc` 角色当前姿态短描述（LPC `inherit/char/char.c::set_short_desc/1`：
+    如吐纳“正坐在地下吐纳炼精。”，非空时 `short()` 显示为「名字+short_desc」，
+    压过含头衔/昵称的默认行）。运行态、不落盘；房间 look 渲染时经 Trim 保留
+    （见下方 trim 清单）。
   - `env` 环境变量（cmds/usr/set.c 简化版）：`%{key => value}`（运行态，不落盘）
   - `tianshu_books` 天书收集（S4 tianshu.c）：`%{书名 => 1}` 已完成表或缺省 nil（落盘 metadata.tianshu_books）
   - `jifen` 积分（S4 jifen.c）：整数或缺省 nil（落盘 metadata.jifen）
+  - `channels` 收听频道列表（LPC `query("channels")`，channeld.c/tune.c；
+    开口说话自动 tune；落盘 metadata.channels）
   """
 
   defstruct [
@@ -47,6 +53,8 @@ defmodule Kantele.Character.PlayerMeta do
     :team,
     :riding,
     :team_pending,
+    # LPC inherit/char/char.c 的实例变量 short_desc（运行态，不落盘）。
+    short_desc: nil,
     temp: %{},
     env: %{},
     followers: [],
@@ -74,6 +82,9 @@ defmodule Kantele.Character.PlayerMeta do
     schedule: nil,
     tianshu_books: nil,
     jifen: nil,
+    # LPC `query("channels")`：tune 开关 + 说话自动 tune 的收听频道列表，
+    # 落盘 character_metadata.channels，重登恢复。默认空表（老存档无此键时恢复为空）。
+    channels: [],
     guilty: 0,
     marks: %{},
     pill_cooldowns: %{},
@@ -118,6 +129,9 @@ defmodule Kantele.Character.PlayerMeta do
     #           `look2 <人物>` 要读**被看者**的这三项来输出「夫妻 / 结义 /
     #           同盟」关系行（`cmds/std/look2.c` L776-808）。三个字段都是
     #           小 map / 小列表，代价可接受。
+    #   short_desc 姿态短描述：房间 look 渲染被看者行时读（LPC
+    #           `inherit/char/char.c::short()`），裁掉则吐纳/炼药姿态
+    #           永远显示不出来。单个字符串，代价可接受。
     #
     # 这些字段都会被**房间侧**读到：移动事件的 character、房间 state 的 characters
     # 都经过 `Kalevala.Character.Conn.private/1`（= Meta.trim）。裁掉它们会导致
@@ -139,6 +153,7 @@ defmodule Kantele.Character.PlayerMeta do
         # 角色快照，裁掉 quests 会让标记恒假；任务是小型纯 map，保留安全。
         :quests,
         :carrying,
+        :short_desc,
         :spouse,
         :brothers,
         :league

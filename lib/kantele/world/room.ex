@@ -41,6 +41,15 @@ defmodule Kantele.World.Room do
     item_desc: %{},
     exit_vetoes: [],
 
+    # LPC inherit/room.c 门表（`create_door/4`）：dir -> 门条目
+    # `%{name, id, other_side_dir, status}`，运行态可改（open/close 同步
+    # 对岸）。字段必须在结构体上：框架 `state.data` 就是本结构体，
+    # `DoorState.write_status/4` 经 `Room.update_data/2` 写它；若不存在
+    # 该键，`Map.put(data, :doors, ...)` 会把 struct 变成 plain map，
+    # 丢 `__struct__` 毁掉 Callbacks 协议分发（§63 二期回填前恒为
+    # 缺省 `%{}`，无行为变化）。
+    doors: %{},
+
     # LPC set("behavior", "guarded_exit") + behavior_config。
     # 转换器把这两个字段整组丢掉了（loader 之前根本不读），守卫拦截因此 16 个
     # 房间全部失效 —— 详见 docs/ucl-comment-todo.zh-CN.md 三、B 节。
@@ -706,6 +715,124 @@ defmodule Kantele.World.Room do
   def take_corpse_item(_room_id, _corpse_instance_id, _item_instance_id),
     do: {:error, :bad_args}
 
+  @doc """
+  从普通容器（房间内实例）里取出一件物品（对应 LPC `get <item> from <容器>`）。
+
+  与 `take_corpse_item/3` 同一骨架，仅内容读写换 `Container` 的双层口径；
+  房间进程内部完成「读内容 → 移除该条 → 写回」，返回 `{:ok, instance}`。
+  容器不存在 / 物品不在其中返回 `{:error, reason}`。
+  """
+  def take_container_item(room_id, container_instance_id, item_instance_id)
+      when is_binary(room_id) and is_binary(container_instance_id) and
+             is_binary(item_instance_id) do
+    case get_item(room_id, container_instance_id) do
+      {:ok, container} ->
+        contents = Kantele.World.Container.contents(container)
+
+        case Enum.find(contents, &(&1.id == item_instance_id)) do
+          nil ->
+            {:error, :not_found}
+
+          instance ->
+            remaining = Enum.reject(contents, &(&1.id == item_instance_id))
+
+            case update_item(room_id, container_instance_id, fn c ->
+                   Kantele.World.Container.place_contents(c, remaining)
+                 end) do
+              :ok -> {:ok, instance}
+              :error -> {:error, :room_gone}
+            end
+        end
+
+      :error ->
+        {:error, :no_container}
+    end
+  end
+
+  def take_container_item(_room_id, _container_instance_id, _item_instance_id),
+    do: {:error, :bad_args}
+
+  @doc """
+  把一件物品实例放入房间内的容器（对应 LPC `put ... in <房间容器>` 的 `move`）。
+
+  容量判定须在房间进程内以**现行内容**为准（`fun` 接收当前内容列表、
+  返回 `{:ok, new_contents}` 放行或 `:full` 拒绝），避免命令层快照
+  在并发下过期。容器不存在返回 `{:error, :no_container}`。
+  """
+  def put_into_room_item(room_id, container_instance_id, add_instances, capacity_fun)
+      when is_binary(room_id) and is_binary(container_instance_id) and
+             is_list(add_instances) and is_function(capacity_fun, 1) do
+    add_instances = List.wrap(add_instances)
+
+    case get_item(room_id, container_instance_id) do
+      {:ok, container} ->
+        contents = Kantele.World.Container.contents(container)
+
+        case capacity_fun.(contents) do
+          :full ->
+            {:error, :full}
+
+          {:ok, _} ->
+            put_into_room_item_checked(
+              room_id,
+              container_instance_id,
+              add_instances,
+              capacity_fun
+            )
+
+          _other ->
+            {:error, :bad_capacity}
+        end
+
+      :error ->
+        {:error, :no_container}
+    end
+  end
+
+  def put_into_room_item(_room_id, _container_instance_id, _add_instance, _capacity_fun),
+    do: {:error, :bad_args}
+
+  # 检查与写回必须在同一房间进程内原子完成：外层快照检查只是
+  # 快速失败，`update_item` 的替换函数内再以现行内容复查
+  # （与预检结果不一致按满拒绝并原样返回，调用方保持背包不动）。
+  defp put_into_room_item_checked(room_id, container_instance_id, add_instances, capacity_fun) do
+    # update_item 的替换函数在房间进程（:sys.replace_state 的 fun 在宿主进程
+    # 执行）上下文运行 —— 跨进程信号不能走调用方进程字典（那是静默失效的
+    # 幽灵信号，房间侧写永远读不到）。用一次性 Agent 作跨进程载体：
+    # 房间侧写入判定，调用方读回；拒绝时实例原样返回，内容列表不被污染。
+    {:ok, result_agent} = Agent.start_link(fn -> :undecided end)
+
+    check = fn instance ->
+      contents = Kantele.World.Container.contents(instance)
+
+      case capacity_fun.(contents) do
+        {:ok, _} ->
+          Agent.update(result_agent, fn _ -> :accepted end)
+          Kantele.World.Container.place_contents(instance, contents ++ add_instances)
+
+        _ ->
+          Agent.update(result_agent, fn _ -> :refused end)
+          instance
+      end
+    end
+
+    result =
+      case update_item(room_id, container_instance_id, check) do
+        :ok ->
+          if Agent.get(result_agent, & &1) == :accepted, do: :ok, else: {:error, :full}
+
+        :error ->
+          {:error, :room_gone}
+      end
+
+    _ = Agent.stop(result_agent, :normal, 1000)
+    result
+  rescue
+    _ -> {:error, :room_gone}
+  catch
+    :exit, _ -> {:error, :room_gone}
+  end
+
   # ---- 运行时动态出口增删（对应 LPC `set/delete("exits/<dir>", ...)`） ----
   #
   # `room.exits` 是 `%Kalevala.World.Exit{}` 列表（loader 加载期构建，
@@ -991,6 +1118,7 @@ defmodule Kantele.World.Room do
     require Logger
 
     alias Kalevala.World.BasicRoom
+    alias Kantele.World.DoorState
     alias Kantele.World.Room
 
     @impl true
@@ -1263,11 +1391,63 @@ defmodule Kantele.World.Room do
               # 放行**也要下发副作用**：五行迷宫往北是正常移动，但计数 +1
               # 是 LPC valid_leave 的一部分（少下发就会让迷宫永远凑不齐五行）。
               dispatch_trap_effects(mover, effects)
-              # 阻挡条件（valid_leave）：受 enforce_exit_vetoes 开关灰度，默认关
-              check_vetoes(room, context, mover, room_exit, event)
+              # 关着的门拦离开（LPC inherit/room.c valid_leave 的继承层
+              # 门判定）：在陷阱/守卫之后、veto 之前——6 个覆写
+              # valid_leave 且建门的房间全部调 `::valid_leave`，继承层门
+              # 检查对每个建门房恒生效，故此处一处收口即全覆盖（顺序
+              # 见 §63 二期审计）。判定失败（门表缺失/类型异常）一律放行
+              # —— 宁可少拦，不能把玩家锁死在房里（veto 同口径）。
+              case check_door(room, event.data.exit_name) do
+                {:deny, door_name} ->
+                  {:abort, event, {:door_closed, door_name}}
+
+                :allow ->
+                  # 阻挡条件（valid_leave）：受 enforce_exit_vetoes 开关灰度，默认关
+                  check_vetoes(room, context, mover, room_exit, event)
+              end
           end
       end
     end
+
+    # 关门拦截（对应 LPC valid_leave 继承层）：
+    #   if (mapp(doors) && !undefinedp(doors[dir]) &&
+    #       doors[dir]["status"] & DOOR_CLOSED)
+    #       return notify_fail("你必须先把" + doors[dir]["name"] + "打开！\n");
+    #
+    # **进程内判定**：本回调在房进程内执行，直接读 `room.doors`（loader
+    # 播种的运行态门表）；绝不能走 DoorState.doors/1 的 snapshot 读路
+    # （`:sys.get_state(self)` 自调死锁）。读异常一律放行（fail-open）。
+    defp check_door(room, dir) when is_binary(dir) do
+      doors = Map.get(room, :doors, %{})
+
+      case Map.fetch(doors, dir) do
+        {:ok, door} when is_map(door) ->
+          if DoorState.closed?(door) do
+            {:deny, door_plain_name(door)}
+          else
+            :allow
+          end
+
+        _ ->
+          :allow
+      end
+    rescue
+      _ -> :allow
+    catch
+      :exit, _reason -> :allow
+    end
+
+    defp check_door(_room, _dir), do: :allow
+
+    # 拦截文案用裸名（角色侧 render 亦会剥色，此处先取裸名双保险）。
+    defp door_plain_name(door) when is_map(door) do
+      case Map.get(door, :plain_name) do
+        name when is_binary(name) and name != "" -> name
+        _ -> Map.get(door, :name) || ""
+      end
+    end
+
+    defp door_plain_name(_door), do: ""
 
     # valid_leave 那一段（抽成独立函数，好让陷阱能排在它前面）
     defp check_vetoes(room, context, mover, room_exit, event) do
@@ -1783,39 +1963,117 @@ end
 
 defmodule Kantele.World.Room.DetachRequestEvent do
   @moduledoc """
-  叛师转发（A11/N5）：把 `detach <师父>` 转给对应 NPC，
-  是否确为嫡传与惩罚由玩家侧据 NPC 回执判定（玩家侧校验）。
+  叛师转发（A11/N5 + §65 首个匹配改造）：把 `detach <师父>` 转给同房
+  **首个**匹配 NPC（对应 LPC `present/2` 只命中一个；旧口径转给全部
+  匹配者会产生多回执竞态），是否确为嫡传与惩罚由玩家侧据 NPC 回执
+  判定（玩家侧校验）。
+
+  未命中/自指/目标已死时直接向请求者进程发 `family/detach-outcome`
+  回执（kind 分流，文案由玩家侧 `DetachEvent.detach_outcome/2` 渲染）；
+  命中则转 `family/detach` 给目标进程（NPC 侧回 `family/detach-result`）。
+
+  角色判定：`is_character()` 在 EX 以 meta 形态分发——target 进程为
+  玩家/NPC 角色进程时其 meta 含 vitals 或 teach/family 配置——房间
+  快照只判 name/id 匹配与存活（快照 vitals 可得时），is_character
+  的最终判定由目标进程侧（NpcFamilyEvent 需 teach 或 family 字段）
+  与玩家侧 outcome 的 `:no_family` 分支承接。
   """
 
   import Kalevala.World.Room.Context
 
-  alias Kantele.Character.CommandView
+  alias Kantele.Character.DetachCommand
 
-  def call(context, %{data: %{name: name}} = _event) do
-    requester = Enum.find(context.characters, &(&1.pid == _event.from_pid))
+  def call(context, %{data: %{name: name}} = event) do
+    requester = Enum.find(context.characters, &(&1.pid == event.from_pid))
 
     case {requester, is_binary(name) and name != ""} do
       {nil, _} ->
         context
 
-      {requester, true} ->
-        Enum.reduce(context.characters, context, fn character, acc ->
-          if character.pid != requester.pid and
-               Kantele.World.Room.NameMatch.matches?(character, name) do
-            event(acc, character.pid, self(), "family/detach", %{
-              reply_to: requester.pid,
-              student_id: requester.id,
-              student_name: requester.name
-            })
-          else
-            acc
-          end
-        end)
+      {_requester, false} ->
+        outcome(context, requester, :not_found, nil)
 
-      {requester, false} ->
-        render(context, requester.pid, CommandView, "text", %{text: "你要叛离谁？\n"})
+      {requester, true} ->
+        dispatch(context, requester, name)
     end
   end
+
+  defp dispatch(context, requester, name) do
+    target =
+      context.characters
+      |> Enum.reject(&(&1.pid == requester.pid))
+      |> Enum.find(&Kantele.World.Room.NameMatch.matches?(&1, name))
+
+    case target do
+      nil ->
+        # present 落空（含自指被排除后无他者命中）：LPC present(arg) 命中
+        # 自己时走 ob==me 分支——请求者自名不在 context.characters 他者
+        # 集合内，此处以名字==请求者名补 self 分支
+        if self_named?(requester, name) do
+          outcome(context, requester, :self, requester)
+        else
+          outcome(context, requester, :not_found, nil)
+        end
+
+      target ->
+        if living?(target) do
+          event(context, target.pid, self(), "family/detach", %{
+            reply_to: requester.pid,
+            student_id: requester.id,
+            student_name: requester.name
+          })
+        else
+          outcome(context, requester, :dead, target)
+        end
+    end
+  end
+
+  defp self_named?(requester, name) do
+    Kantele.World.Room.NameMatch.matches?(requester, name)
+  end
+
+  # living 快判定：快照 vitals 可得时判死；不可得（NPC Trim 快照无
+  # vitals 字段时）不拦，由回执路径兜底。
+  defp living?(%{meta: %{vitals: %{qi: qi, jing: jing}}})
+       when is_integer(qi) and is_integer(jing),
+       do: qi > 0 or jing > 0
+
+  defp living?(_target), do: true
+
+  defp outcome(context, requester, kind, target) do
+    send(requester.pid, %Kalevala.Event{
+      from_pid: self(),
+      topic: "family/detach-outcome",
+      data: %{
+        kind: kind,
+        target_name: if(target, do: target.name, else: ""),
+        target_family: target_family(target)
+      }
+    })
+
+    context
+  end
+
+  # 无 teach 的 NPC family_name 按 LPC query("family/family_name")：
+  # NonPlayerMeta.family（框架字段）或 teach.family 皆可得。
+  defp target_family(nil), do: nil
+
+  defp target_family(%{meta: meta}) do
+    teach_family = get_in(meta, [Access.key(:teach), Access.key(:family)])
+    direct = Map.get(meta, :family)
+
+    cond do
+      is_binary(teach_family) -> %{name: teach_family}
+      is_map(direct) -> direct
+      true -> nil
+    end
+  end
+
+  defp target_family(_target), do: nil
+
+  # 供 DetachEvent 复用：两 family map 门派名相等判定（见 DetachCommand）。
+  @doc false
+  def same_family_name?(a, b), do: DetachCommand.same_family_name?(a, b)
 end
 
 defmodule Kantele.World.Room.ExpellRequestEvent do
@@ -2268,52 +2526,254 @@ end
 
 defmodule Kantele.World.Room.CutRequestEvent do
   @moduledoc """
-  解剖转发（`cmds/std/cut.c`）：把 `cut` 的 `room/cut` 事件按名字解析尸体目标，
-  应用 cut.c 前置守卫（附近无物 / 割自己 / 活人），把 `characters/cut` 转给
-  尸体进程做 do_cut（部位校验 + 产物入包）。
+  解剖转发（`cmds/std/cut.c`）：把 `cut` 的 `room/cut` 事件按名字解析目标：
+
+  - 角色型尸体：应用 cut.c 前置守卫（割自己 / 活人），把 `characters/cut`
+    转给尸体进程做 do_cut（部位校验 + 产物入包）；
+  - 物品型可割物（猪尸 pigdie / 再割产物 / 物品尸体）：房间内本地执行
+    `Cutable.outcome`，回写 been_cut 后经 `cut/result` 回执玩家
+    （统一口径：产物入包 / 落地面由玩家侧 CutEvent 处置）。
+
+  角色目标优先；无角色命中才找物品（二者同名时 LPC present 先角色后物）。
   """
 
   import Kalevala.World.Room.Context
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat.StatusTracker
+  alias Kantele.Item.Cutable
+  alias Kantele.World.Room.NameMatch
 
   def call(context, %{data: data} = event) do
     requester = Enum.find(context.characters, &(&1.pid == event.from_pid))
     name = Map.get(data, :name)
 
-    case {requester, find_target(context.characters, name)} do
-      {nil, _} ->
-        context
-
-      {_requester, nil} ->
-        render(context, requester.pid, CommandView, "text", %{text: "你附近没有这样东西。\n"})
-
-      {requester, target} ->
-        cond do
-          target.pid == requester.pid ->
-            render(context, requester.pid, CommandView, "text", %{
-              text: "割自己？你有毛病啊？\n"
-            })
-
-          not dead?(target) ->
-            render(context, requester.pid, CommandView, "text", %{text: "活人你也敢割，找打么。\n"})
-
-          true ->
-            event(context, target.pid, self(), "characters/cut", %{
-              part: Map.get(data, :part),
-              name: target.name,
-              id: target.id,
-              requester_id: requester.id,
-              requester_name: requester.name,
-              weapon_skill_type: Map.get(data, :weapon_skill_type),
-              weapon_name: Map.get(data, :weapon_name),
-              skills: Map.get(data, :skills),
-              force: Map.get(data, :force),
-              reply_to: requester.pid
-            })
-        end
+    cond do
+      requester == nil -> context
+      not is_binary(name) or name == "" -> not_found(context, requester)
+      true -> dispatch(context, requester, name, data)
     end
+  end
+
+  defp not_found(context, requester) do
+    render(context, requester.pid, CommandView, "text", %{text: "你附近没有这样东西。\n"})
+  end
+
+  defp dispatch(context, requester, name, data) do
+    case find_target(context.characters, name) do
+      nil -> dispatch_item(context, requester, name, data)
+      target -> guarded_character(context, requester, target, data)
+    end
+  end
+
+  defp guarded_character(context, requester, target, data) do
+    cond do
+      target.pid == requester.pid ->
+        render(context, requester.pid, CommandView, "text", %{text: "割自己？你有毛病啊？\n"})
+
+      not dead?(target) ->
+        render(context, requester.pid, CommandView, "text", %{text: "活人你也敢割，找打么。\n"})
+
+      true ->
+        event(context, target.pid, self(), "characters/cut", %{
+          part: Map.get(data, :part),
+          name: target.name,
+          id: target.id,
+          requester_id: requester.id,
+          requester_name: requester.name,
+          weapon_skill_type: Map.get(data, :weapon_skill_type),
+          weapon_name: Map.get(data, :weapon_name),
+          skills: Map.get(data, :skills),
+          force: Map.get(data, :force),
+          auto_get: Map.get(data, :auto_get) == true,
+          reply_to: requester.pid
+        })
+    end
+  end
+
+  # ---- 物品型可割物：房间内本地 do_cut ----
+
+  defp dispatch_item(context, requester, name, data) do
+    case find_cut_item(context, name) do
+      nil -> not_found(context, requester)
+      instance -> cut_item(context, requester, instance, data)
+    end
+  end
+
+  # 物品目标定位：先取可割来源（无 parts 的物品跳过），再按物品定义名/
+  # 来源名做 NameMatch 口径匹配（切勿误中普通地面物品）。
+  defp find_cut_item(context, name) do
+    Enum.find(context.item_instances, fn instance ->
+      case Kantele.World.Corpse.cut_source(instance) do
+        nil -> false
+        source -> cut_name_matches?(source.name, name) or cut_item_matches?(instance, name)
+      end
+    end)
+  end
+
+  defp cut_item_matches?(instance, name) do
+    item = Kantele.World.Item.fetch(instance.item_id)
+    Kantele.World.Item.matches?(item, name)
+  end
+
+  defp cut_name_matches?(source_name, name) when is_binary(source_name) do
+    keyword = name |> String.downcase() |> String.trim()
+    lowered = String.downcase(source_name)
+    lowered == keyword or String.starts_with?(lowered, "#{keyword} ")
+  end
+
+  defp cut_name_matches?(_, _), do: false
+
+  defp cut_item(context, requester, instance, data) do
+    cut_part = Map.get(data, :part)
+    source = Kantele.World.Corpse.cut_source(instance)
+
+    cond do
+      cut_part == "?" ->
+        item_list_message(context, requester, source)
+
+      true ->
+        item_do_cut(context, requester, instance, source, cut_part, data)
+    end
+  end
+
+  defp item_opts(requester, source, data) do
+    %{
+      requester_name: requester.name,
+      source_name: source.name,
+      source_id: source.id,
+      default_clone: source.default_clone,
+      no_cut: source.no_cut,
+      weapon_skill_type: Map.get(data, :weapon_skill_type),
+      weapon_name: Map.get(data, :weapon_name),
+      skill: Map.get(data, :skills) || %{},
+      force: Map.get(data, :force) || 0
+    }
+  end
+
+  defp item_do_cut(context, requester, instance, source, part_id, data) do
+    opts = item_opts(requester, source, data)
+
+    case Cutable.outcome(source.parts, source.been_cut, part_id, opts) do
+      {:grant, grant} ->
+        item_grant(context, requester, instance, source, grant, data)
+
+      {:error, text} ->
+        item_reply(context, requester, text)
+
+      {:error_force, part_name} ->
+        text =
+          "\e[37m#{requester.name}\e[37m举起手来，对着#{source.name}\e[37m的#{part_name}\e[37m一掌砍了下去，结果被震的「哇哇」怪叫了两声。\n\e[0m"
+
+        context
+        |> broadcast_scene(requester.name, source.name, text)
+        |> item_reply(requester, "\e[1;33m好好练练内功再来吧。\n\e[0m")
+    end
+  end
+
+  defp item_grant(context, requester, instance, source, grant, data) do
+    auto_get = Map.get(data, :auto_get) == true
+
+    # 原地回写 context 快照（事件处理结束后框架保存房间 state）：与
+    # decayed/update_item 同路径，无跨进程自锁风险。
+    context = append_cut_been_cut(context, instance, grant.source_cut)
+
+    context =
+      context
+      |> broadcast_scene(requester.name, source.name, grant.scene)
+      |> maybe_broadcast_pickup(requester, grant, auto_get)
+
+    event(context, requester.pid, self(), "cut/result", %{
+      kind: :grant,
+      scene: grant.scene,
+      item_id: grant.item_id,
+      unit: grant.unit,
+      part_name: grant.part_name,
+      auto_get: auto_get,
+      product_meta: grant.product_meta
+    })
+  end
+
+  defp maybe_broadcast_pickup(context, requester, grant, true) do
+    broadcast_scene(
+      context,
+      requester.name,
+      nil,
+      "#{requester.name}拣起一#{grant.unit}#{grant.part_name}。\n"
+    )
+  end
+
+  defp maybe_broadcast_pickup(context, _requester, _grant, _), do: context
+
+  defp append_cut_been_cut(context, instance, source_cut) do
+    new_instances =
+      Enum.map(context.item_instances, fn current ->
+        if current.id == instance.id,
+          do: Kantele.World.Corpse.cut_append_been_cut(current, source_cut),
+          else: current
+      end)
+
+    # 框架 handle_info 只保存 context.data，不保存 item_instances；
+    # 必须经 {:update_items, _} 通道回写房间进程状态（独立进程发送，
+    # GenServer 循环内处理，避免 self() 内 :sys.replace_state 自锁）。
+    room_pid = self()
+
+    spawn(fn ->
+      try do
+        Kalevala.World.Room.update_items(room_pid, new_instances)
+      rescue
+        _ -> :ok
+      end
+    end)
+
+    context
+  end
+
+  defp item_reply(context, requester, text) do
+    event(context, requester.pid, self(), "cut/result", %{kind: :text, text: text})
+  end
+
+  defp item_list_message(context, requester, source) do
+    ids = Cutable.available_parts(source.parts, source.been_cut, source.no_cut)
+
+    text =
+      case ids do
+        [] ->
+          "#{source.name}已经没什么可以下刀的地方了。\n"
+
+        ids ->
+          rows =
+            Enum.map_join(ids, "", fn id ->
+              name = Cutable.part_name(Map.get(source.parts, id)) || id
+              String.pad_trailing(name, 20) <> "(#{id})\n"
+            end)
+
+          "#{source.name}有以下部位可以割下来。\n#{rows}"
+      end
+
+    item_reply(context, requester, text)
+  end
+
+  # message_vision 三视角：$N/$n 已预替换为具体姓名（施术者看「你…」），
+  # 物品型来源无自身视角。文本含空白前缀时保持 LPC 原样（逐角色同发）。
+  defp broadcast_scene(context, requester_name, source_name, text) do
+    Enum.reduce(context.characters, context, fn character, acc ->
+      seen =
+        if character.name == requester_name,
+          do: replace_actor(text, requester_name),
+          else: text
+
+      seen = if source_name, do: replace_source(seen, source_name), else: seen
+      render(acc, character.pid, CommandView, "text", %{text: seen})
+    end)
+  end
+
+  defp replace_actor(text, name) do
+    String.replace(text, name, "你", global: false)
+  end
+
+  defp replace_source(text, name) do
+    String.replace(text, name, "你", global: false)
   end
 
   defp find_target(characters, name) when is_binary(name) and name != "" do

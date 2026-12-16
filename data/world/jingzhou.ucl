@@ -748,6 +748,9 @@ valid_leave = [
   x = 0
   y = -2
   z = 0
+doors = {
+  west = { name = "铁门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "jail" {
@@ -2223,6 +2226,9 @@ direction = "east"
 }
 
 ]
+doors = {
+  east = { name = "铁门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "ymzhengting" {
@@ -3612,7 +3618,9 @@ chats = [
         value = 100
         weight = 500
         unit = "个"
-      }
+
+      is_container = true
+      max_encumbrance = 10000      }
     }
 
 # Generated from C:/files/git/mud/d/jingzhou/obj/mian.c by LPCConverter

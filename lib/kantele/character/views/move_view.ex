@@ -20,6 +20,14 @@ defmodule Kantele.Character.MoveView do
     }
   end
 
+  # 门关拦截（§63/§64 二期）：正文「你必须先把<name>打开！」由房间进程
+  # 连同门名随 reason 带过来（门状态是运行态，房内直读最稳）；门名是
+  # 展示名（可带色码），渲染前剥色。必须排在通用
+  # `%{reason:, from:, exit_name:}` 子句之前。
+  def render("fail", %{reason: {:door_closed, door_name}}) when is_binary(door_name) do
+    render_door_msg(door_name)
+  end
+
   def render("notice", %{character: character, direction: :from, reason: reason}) do
     %EventText{
       topic: "Room.CharacterLeave",
@@ -47,6 +55,18 @@ defmodule Kantele.Character.MoveView do
 
   def render("fail", %{reason: {:guarder_denied, msg}}) when is_binary(msg) do
     render_guarder_msg(msg)
+  end
+
+  # 门关拦截文案（notify_fail 原文形态，门名渲染前剥色；
+  # LPC 的 doors[dir]["name"] 本身带色码时原文含色码，房间侧已取
+  # plain_name，此处 strip_ansi 仅作兜底）。
+  defp render_door_msg(door_name) do
+    "你必须先把" <> strip_ansi(door_name) <> "打开！\n"
+  end
+
+  # 剥 ANSI SGR 转义（门名展示名带色码时用；普通名无转义恒等）。
+  defp strip_ansi(text) do
+    String.replace(text, ~r/\e\[[0-9;]*m/, "")
   end
 
   # valid_leave 拦下时的正文：房间侧判定成立，但中止事件只能带 reason（原子），

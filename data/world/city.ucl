@@ -1414,6 +1414,9 @@ direction = ~
       flags = [
         "outdoors"
       ]
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "ma_lianwu1" {
@@ -1445,6 +1448,9 @@ direction = ~
       flags = [
         "outdoors"
       ]
+doors = {
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "ma_xiaojing" {
@@ -7159,7 +7165,9 @@ direction = ~
         value = 100
         weight = 500
         unit = "个"
-      }
+
+      is_container = true
+      max_encumbrance = 10000      }
     }
 
 # Source: C:/files/git/mud/d/city/npc/cloth/marry-dress.c
@@ -8250,6 +8258,30 @@ direction = ~
       #        —— parse_item_meta/1 是白名单，Meta 没有 no_get 字段
     }
 
+    # 功德箱甲：LPC d/city/npc/obj/box.c（max_encumbrance 5000）——
+    # 本区无引用点（wumiao 用 obj/box 乙版），仅作定义保真存在；
+    # 引用方出现时按 id 区分两版差异（甲版 init 阈值 combat_exp <= 5，乙版 <= -500）。
+    items "box_npc" {
+      name = "功德箱"
+      aliases = ["box", "gongde xiang", "xiang"]
+      description = "这是一个小庙里常见的功德箱，专门用来接受善男信女们的捐款。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 1000
+        weight = 3000
+        unit = "个"
+        material = "wood"
+        is_container = true
+        max_encumbrance = 5000
+        no_get = 1
+        no_drop = 1
+      }
+    }
+
   items "box" {
       name = "功德箱"
       init = {
@@ -8268,14 +8300,18 @@ direction = ~
         weight = 3000
         unit = "个"
         material = "wood"
+        is_container = true
+        max_encumbrance = 100000
+        no_get = 1
+        no_drop = 1
       }
 
       # LPC: d/city/obj/box.c   (inherit ITEM)
       # 本区引用（c/wumiao 写的是 __DIR__"obj/box"），所以定义留在 city.ucl，
       # 不进 clone_lib —— suzhou / tianlongsi 各自也有一个 items "box"，
       # 靠 loader 的本区优先解析互不干扰。
-      # 未落地：no_get(1)、no_drop(1)、is_container()、amount(30)、
-      #        max_encumbrance(100000)、以及捐款的 do_put —— Meta 无对应字段
+      # P0-1（2026-12-15）：is_container/max_encumbrance/no_get/no_drop 已落地；
+      #        捐款 do_put（begger 计数）与 amount(30) 计数仍未落地（专案）。
     }
 
     characters "mafu" {

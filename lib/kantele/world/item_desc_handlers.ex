@@ -146,17 +146,34 @@ defmodule Kantele.World.ItemDescHandlers do
     }
   }
 
+  # 全局 kind（§63/§64 二期）：与房间无关的 handler 只按 kind 分发。
+  # `"door"` 对应 LPC `look_door/1` —— loader 为每个建门房间合成
+  # `item_desc[dir] = %{"kind" => "door", "dir" => dir}` 后经本表命中；
+  # 无门房间无此条目，`lookup/2` 的 per-room 路径不受影响。
+  @global_registry %{
+    "door" => {Kantele.World.ItemDescHandlers.DoorLook, :run}
+  }
+
   @doc """
   解析 `(room_id, kind)` 到 Elixir `{module, function}`。
 
   返回 `{:ok, {module, function}}` 或 `{:unimplemented, kind}`。
+  房间专属 `@registry` 优先，未命中回落全局 kind 表 `@global_registry`
+  （当前仅 `"door"`，对应 LPC `look_door/1` 的全房通用语义）。
   """
   def lookup(room_id, kind) when is_binary(room_id) and is_binary(kind) do
-    with room_map when is_map(room_map) <- Map.get(@registry, room_id),
-         {module, function} <- Map.get(room_map, kind) do
-      {:ok, {module, function}}
-    else
-      _ -> {:unimplemented, kind}
+    room_map = Map.get(@registry, room_id)
+
+    case room_map && Map.get(room_map, kind) do
+      nil -> global_lookup(kind)
+      handler -> {:ok, handler}
+    end
+  end
+
+  defp global_lookup(kind) do
+    case Map.get(@global_registry, kind) do
+      nil -> {:unimplemented, kind}
+      handler -> {:ok, handler}
     end
   end
 

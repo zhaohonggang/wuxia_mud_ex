@@ -24,11 +24,18 @@ defmodule Kantele.World.NpcActions.Down do
 
   @doc "把 `character` 标为倒下（几何与 CombatEvent 一致），返回更新后的 conn"
   def mark_dead(conn, character, killer_id) do
+    # cutable：残留进程可被解剖（LPC corpse.c 通用 33 部位表）；配置已带
+    # parts 的 NPC 用自有表（动物/特殊尸体），为空才注入默认表。
+    meta =
+      character.meta
+      |> Map.put(:defeated_by, killer_id)
+      |> Map.put(:combat, %{character.meta.combat | dead: true})
+      |> maybe_inject_default_parts()
+
     character =
       character
       |> Map.put(:status, "#{character.name}的尸体躺在地上。")
-      |> Map.put(:meta, Map.put(character.meta, :defeated_by, killer_id))
-      |> Map.put(:meta, Map.put(character.meta, :combat, %{character.meta.combat | dead: true}))
+      |> Map.put(:meta, meta)
 
     StatusTracker.mark_dead(character.id)
 
@@ -39,6 +46,17 @@ defmodule Kantele.World.NpcActions.Down do
     )
 
     put_character(conn, character)
+  end
+
+  defp maybe_inject_default_parts(meta) do
+    if is_map(Map.get(meta, :parts)) and map_size(Map.get(meta, :parts)) > 0 do
+      meta
+    else
+      meta
+      |> Map.put(:parts, Kantele.Item.Cutable.default_parts())
+      |> Map.put(:default_clone, Map.get(meta, :default_clone) || "clone_lib:part")
+      |> Map.put(:no_cut, Map.get(meta, :no_cut) || %{})
+    end
   end
 
   defp respawn_delay(%{meta: %{combat_config: %{respawn_delay: ms}}})

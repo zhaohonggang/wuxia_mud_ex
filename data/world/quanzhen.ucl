@@ -454,6 +454,9 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+doors = {
+  east = { name = "包铜大门"  ansi = "YEL"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "damen" {
@@ -481,6 +484,9 @@ item_desc = {
   flags = [
     "startroom"
   ]
+doors = {
+  west = { name = "包铜大门"  ansi = "YEL"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "datang1" {

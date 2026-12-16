@@ -4592,7 +4592,9 @@ chats = [
         value = 500
         weight = 500
         unit = "只"
-      }
+
+      is_container = true
+      max_encumbrance = 8000      }
     }
 
 # Generated from C:/files/git/mud/d/kaifeng/npc/obj/chaihe1.c by LPCConverter

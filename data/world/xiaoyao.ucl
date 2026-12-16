@@ -737,7 +737,9 @@ behavior_config = {
         value = 100
         weight = 500
         unit = "个"
-      }
+
+      is_container = true
+      max_encumbrance = 10000      }
     }
 
 # Generated from C:/files/git/mud/d/xiaoyao/obj/rice.c by LPCConverter

@@ -137,7 +137,12 @@ defmodule Kantele.Character.LoginController do
       |> subscribe("rooms:#{character.room_id}", [], &MoveEvent.subscribe_error/2)
       |> register_and_subscribe_character_channel(character)
       |> subscribe("general", [], &ChannelEvent.subscribe_error/2)
+      |> subscribe("bill", [], &ChannelEvent.subscribe_error/2)
       |> subscribe("rumor", [], &ChannelEvent.subscribe_error/2)
+      |> subscribe("shout", [], &ChannelEvent.subscribe_error/2)
+      # 恢复持久化收听频道（LPC tune 状态随存档；重登回填 ETS 订阅，
+      # 否则老玩家 tuned 进的频道开口前收不到消息）。订阅失败不阻断登录。
+      |> subscribe_tuned_channels(character)
 
     # 新玩家（尚未完成注册问答）：转入 SetupController 在阎罗殿走
     # 性别→洗点→投胎→赠特技 的问答，完成后其内部再转交 CommandController。
@@ -254,7 +259,9 @@ defmodule Kantele.Character.LoginController do
       # 扔到房间地面
       Enum.each(unknown, fn item_instance ->
         case Room.add_item(character.room_id, item_instance) do
-          :ok -> :ok
+          :ok ->
+            :ok
+
           :error ->
             Logger.warn(
               "Failed to drop unknown item #{item_instance.item_id} for #{character.name} " <>
@@ -272,6 +279,7 @@ defmodule Kantele.Character.LoginController do
 
   defp build_character(name) do
     starting_room_id = Kantele.World.start_room_id()
+
     %Character{
       id: Character.generate_id(),
       pid: self(),
@@ -296,6 +304,16 @@ defmodule Kantele.Character.LoginController do
     }
   end
 
+  # 登录时按持久化 meta.channels 逐个重订阅（general/bill/rumor/shout 已在上方固定
+  # 订阅，重复 subscribe 同频道由框架去重处理，幂等）。
+  defp subscribe_tuned_channels(conn, character) do
+    channels = Map.get(character.meta, :channels) || []
+
+    Enum.reduce(channels, conn, fn verb, acc ->
+      subscribe(acc, to_string(verb), [], &ChannelEvent.subscribe_error/2)
+    end)
+  end
+
   defp register_and_subscribe_character_channel(conn, character) do
     options = [character_id: character.id]
     :ok = Communication.register("characters:#{character.id}", CharacterChannel, options)
@@ -303,5 +321,4 @@ defmodule Kantele.Character.LoginController do
     options = [character: character]
     subscribe(conn, "characters:#{character.id}", options, &TellEvent.subscribe_error/2)
   end
-
-  end
+end

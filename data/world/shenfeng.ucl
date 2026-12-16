@@ -244,6 +244,9 @@ direction = "north"
   x = 0
   y = 1
   z = 0
+doors = {
+  west = { name = "小石门"  ansi = "WHT"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "diantang" {
@@ -1228,6 +1231,9 @@ item_desc = {
     climb = "do_climb"
     move = "do_move"
   }
+doors = {
+  east = { name = "小石门"  ansi = "WHT"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "yushi" {

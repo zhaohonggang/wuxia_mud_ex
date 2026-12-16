@@ -803,4 +803,51 @@ defmodule Kantele.World.LoaderMetaTest do
     assert hei.meta.ask_handler == "Kantele.NPC.Wuchang"
     assert dizang.meta.ask_handler == "Kantele.NPC.Dizangwang"
   end
+
+  # ---- P0-1 容器字段（2026-12-15 批量回填回归锚点，21 种 LPC 真容器）----
+  #
+  # 每种按 LPC create() 的 set_max_encumbrance / is_container() 写入 meta。
+  test "真容器 21 种 meta.is_container/max_encumbrance 已正确解析" do
+    world = load_world()
+
+    expected = [
+      {"clone_lib:dymo", 200},
+      {"clone_lib:giftbox", 10_000},
+      {"clone_lib:muding", 600},
+      {"clone_lib:yanbo", 200},
+      {"baituo:zhulou", 100_000},
+      {"chengdu:shelf", 800_000},
+      {"city:mabudai", 10_000},
+      {"city:box", 100_000},
+      {"city:box_npc", 5_000},
+      {"jingzhou:mabudai", 10_000},
+      {"suzhou:box", 5_000},
+      {"emei:yaodai", 1_000},
+      {"mingjiao:yaodai", 1_000},
+      {"shaolin:yaodai", 1_000},
+      {"kaifeng:caikuang", 8_000},
+      {"tulong:shelf", 800_000},
+      {"tulong:ding", 800_000},
+      {"wudang:table", 8_000_000},
+      {"wudu:zhulou", 15_000},
+      {"wudu:zhulou2", 15_000},
+      {"xiaoyao:putuan", 10_000}
+    ]
+
+    for {id, max_enc} <- expected do
+      item = Enum.find(world.items, &(&1.id == id))
+      assert item != nil, "#{id} 应已加载"
+      assert item.meta.is_container == true, "#{id} meta.is_container 应为 true"
+
+      assert item.meta.max_encumbrance == max_enc,
+             "#{id} meta.max_encumbrance 应为 #{inspect(max_enc)}"
+
+      assert item.meta.is_depot == false, "#{id} meta.is_depot 应为 false（无 LPC 定义）"
+    end
+
+    # 负例：非容器物品保持 is_container=false
+    changjian = Enum.find(world.items, &(&1.id == "liuxi:changjian"))
+    assert changjian.meta.is_container == false
+    assert changjian.meta.max_encumbrance == nil
+  end
 end

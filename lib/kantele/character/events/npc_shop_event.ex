@@ -312,6 +312,11 @@ defmodule Kantele.Character.NpcFamilyEvent do
     end
   end
 
+  # cancel 通知（LPC detach.c:23 tell_object 师父「<me>改变主意不想
+  # 脱离师门了。\n」）：玩家 cancel 后投给师父进程，NPC 侧无副作用，
+  # 仅接受事件（可见性由其进程的命令通道渲染；无渲染通道则静默丢弃）。
+  def detach_cancel_notice(conn, _event), do: conn
+
   defp teach_family(character) do
     case Map.get(Map.get(character.meta, :teach) || %{}, :family) do
       family when is_binary(family) and family != "" -> family

@@ -3318,6 +3318,36 @@ chats = [
         value = 1000
         weight = 50000
         unit = "只"
+        # §66 cut（LPC d/xiakedao/obj/pigdie.c parts 原表）
+        parts = {
+          zhutou = {
+            level = 0
+            unit = "个"
+            name = "猪头"
+            name_left = "猪头"
+            id_left = "zhutou"
+            verb = "剁下"
+            clone = "xiakedao:zhutou"
+          }
+          forleg = {
+            level = 0
+            unit = "对"
+            name = "前腿"
+            name_left = "前腿"
+            id_left = "forleg"
+            verb = "剁下"
+            clone = "xiakedao:forleg"
+          }
+          backleg = {
+            level = 0
+            unit = "对"
+            name = "后腿"
+            name_left = "后腿"
+            id_left = "backleg"
+            verb = "剁下"
+            clone = "xiakedao:backleg"
+          }
+        }
       }
     }
 

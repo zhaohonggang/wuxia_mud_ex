@@ -530,7 +530,9 @@ defmodule Kantele.World.Loader do
         Map.merge(
           parse_item_desc(Map.get(room_data, :item_desc)),
           parse_item_desc_dynamic(Map.get(room_data, :item_desc_dynamic))
-        ),
+        )
+        |> put_door_item_descs(parse_room_doors(Map.get(room_data, :doors))),
+      doors: parse_room_doors(Map.get(room_data, :doors)),
       exit_vetoes: parse_room_vetoes(Map.get(room_data, :valid_leave)),
       behavior: Map.get(room_data, :behavior),
       behavior_config: parse_behavior_config(Map.get(room_data, :behavior_config)),
@@ -588,6 +590,120 @@ defmodule Kantele.World.Loader do
     do: Map.new(actions, fn {k, v} -> {to_string(k), to_string(v)} end)
 
   defp parse_room_actions(_), do: %{}
+
+  # ---- 门表（LPC inherit/room.c `create_door/4`，§63/§64 二期回填）----
+  #
+  # UCL 形状（房间块内）：
+  #   doors = {
+  #     west = { name = "木门"  other_side_dir = "east"  status = 1 }
+  #   }
+  # `status` 存 LPC 位值原值（1=DOOR_CLOSED，0=开着的）；无 status 键时
+  # LPC varargs 缺省 0（开）。`ansi` 非空（如 "YEL"/"WHT"）时运行态
+  # name 包色码 —— 与 LPC `YEL "铜门" NOR` 逐字一致；`plain_name` 保留
+  # 裸名供 movement 拦截文案用（notify_fail 原文含色码，角色侧渲染剥色）。
+  #
+  # 门条目 id 由 `create_door` 规则合成：`[dir, name, "door"]`（data 为
+  # 字符串时），name 取**裸名**（与 LPC id 的组元一致；LPC create_door
+  # 传的是彩串时 id 组元亦为彩串 —— EX 别名匹配 `matches?` 按裸名兼容
+  # 彩名输入由命令层 normalize 处理，见 DoorState.matches?/2 注释）。
+  defp parse_room_doors(nil), do: %{}
+
+  defp parse_room_doors(doors) when is_map(doors) do
+    Map.new(doors, fn {dir, door} ->
+      {keyword_to_string(dir), parse_door_entry(keyword_to_string(dir), door)}
+    end)
+  end
+
+  defp parse_room_doors(_), do: %{}
+
+  defp parse_door_entry(dir, door) when is_map(door) do
+    plain_name =
+      door
+      |> Map.get(:name)
+      |> to_string_or_empty()
+
+    ansi =
+      door
+      |> Map.get(:ansi)
+      |> to_string_or_empty()
+
+    other_side_dir =
+      door
+      |> Map.get(:other_side_dir)
+      |> to_string_or_empty()
+
+    %{
+      name: door_display_name(plain_name, ansi),
+      plain_name: plain_name,
+      id: [dir, plain_name, "door"],
+      other_side_dir: other_side_dir,
+      status: parse_door_status(Map.get(door, :status))
+    }
+  end
+
+  defp parse_door_entry(_dir, _door) do
+    %{name: "", plain_name: "", id: [], other_side_dir: "", status: 0}
+  end
+
+  # LPC 位值：只认整数原样保留（1=DOOR_CLOSED / 2=DOOR_LOCKED / 4=DOOR_SMASHED）；
+  # 缺失或不可解析一律 0（开着的）。EX `closed?/1` 判的 DOOR_CLOSED 位为 1，
+  # 与位值原样对齐（不再做 1→2 换算，见 DoorState @door_closed 注释）。
+  defp parse_door_status(status) when is_integer(status), do: status
+
+  defp parse_door_status(status) when is_binary(status) do
+    case Integer.parse(status) do
+      {n, _} -> n
+      :error -> 0
+    end
+  end
+
+  defp parse_door_status(_), do: 0
+
+  defp to_string_or_empty(nil), do: ""
+  defp to_string_or_empty(value) when is_binary(value), do: value
+  defp to_string_or_empty(value) when is_atom(value), do: Atom.to_string(value)
+  defp to_string_or_empty(value), do: to_string(value)
+
+  # 门名展示形态：ansi 非空时包色码（LPC room.h 的 YEL="\e[1;33m" 等常量表）。
+  defp door_display_name(plain_name, ""), do: plain_name
+  defp door_display_name(plain_name, ansi), do: ansi_wrap(plain_name, ansi)
+
+  # 数值与 LPC mudcore/include/ansi.h 逐字对齐（YEL=SGR("33") 等，reset=NOR
+  # 在该头文件里是 `SGR("0")`；本域数据里只有 YEL/WHT 两值，未知值回落裸名）。
+  defp ansi_wrap(name, "YEL"), do: "\e[33m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "WHT"), do: "\e[37m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "RED"), do: "\e[31m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "GRN"), do: "\e[32m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "CYN"), do: "\e[36m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "MAG"), do: "\e[35m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "BLU"), do: "\e[34m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "BLK"), do: "\e[30m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "HIY"), do: "\e[1;33m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "HIW"), do: "\e[1;37m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "HIR"), do: "\e[1;31m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "HIG"), do: "\e[1;32m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "HIC"), do: "\e[1;36m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "HIM"), do: "\e[1;35m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "HIB"), do: "\e[1;34m" <> name <> "\e[0m"
+  defp ansi_wrap(name, "HIK"), do: "\e[1;30m" <> name <> "\e[0m"
+  defp ansi_wrap(name, _ansi), do: name
+
+  # LPC `set_door`：`set("item_desc/" + dir, (: look_door, dir :))`
+  # —— 建门即注册方向键的动态看门条目。EX 等价：loader 合成
+  # `%{"west" => %{"kind" => "door", "dir" => "west"}}` 并入 item_desc，
+  # 仅当该方向键不存在时（LPC set 在 create_door 之后执行、会覆盖同键先行
+  # 的 set("item_desc")——静态 "door" 键是另一个键，不冲突）。
+  defp put_door_item_descs(item_desc, doors) when is_map(item_desc) and is_map(doors) do
+    Enum.reduce(doors, item_desc, fn {dir, _door}, acc ->
+      if Map.has_key?(acc, dir) do
+        acc
+      else
+        Map.put(acc, dir, %{"kind" => "door", "dir" => dir})
+      end
+    end)
+  end
+
+  defp put_door_item_descs(item_desc, _doors), do: item_desc
 
   # 房间墙上器物/菜单（LPC set("item_desc", ...)）：keyword -> 文本
   # 房间级行为配置（LPC set("behavior_config", ...)），目前只有 guarded_exit。
@@ -3336,6 +3452,17 @@ defmodule Kantele.World.Loader do
       no_clone: to_bool(Map.get(meta, :no_clone)),
       no_store: to_bool(Map.get(meta, :no_store)),
       money_id: Map.get(meta, :money_id),
+      # §66 cut：物品侧 parts 表（归一化为 8 字段，与 NPC 侧 parse_parts 同口径）
+      parts: parse_parts(Map.get(meta, :parts) || Map.get(item_data, :parts)),
+      no_cut: parse_no_cut(Map.get(meta, :no_cut) || Map.get(item_data, :no_cut)),
+      default_clone: Map.get(meta, :default_clone) || Map.get(item_data, :default_clone),
+      # P0-1 容器（LPC is_container() / set_max_encumbrance / no_get_from）：
+      # 与 no_put 同类，转换器与回填脚本写在 meta 块内，loader 照单装盒。
+      # is_depot 字段预留（全库无 depot 对象定义，见 Item.Meta 注释）。
+      is_container: to_bool(Map.get(meta, :is_container)),
+      max_encumbrance: to_int(Map.get(meta, :max_encumbrance)),
+      no_get_from: Map.get(meta, :no_get_from),
+      is_depot: to_bool(Map.get(meta, :is_depot)),
       contents: []
     }
 

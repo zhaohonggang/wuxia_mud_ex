@@ -73,6 +73,9 @@ defmodule ExVenture.Characters.Metadata do
     field(:pig_played, :integer, default: 0)
     field(:pig_score, :integer, default: 0)
     field(:pig_head, :integer, default: 0)
+
+    # channels：LPC `query("channels")` 收听频道列表（tune.c/channeld.c 自动 tune），重登恢复
+    field(:channels, {:array, :string}, default: [])
     # 击杀计数（对应 LPC combatd.c combat/PKS/MKS/WPK）：
     # - pks：杀害的玩家数目
     # - mks：杀死的 NPC 数目
@@ -142,7 +145,8 @@ defmodule ExVenture.Characters.Metadata do
       :wpk_good,
       :wpk_bad,
       :wpk_notgood,
-      :wpk_notbad
+      :wpk_notbad,
+      :channels
     ])
     |> validate_required([:character_id])
     |> unique_constraint(:character_id)
@@ -243,6 +247,7 @@ defmodule Kantele.Character.Records do
           tianshu_books: meta.tianshu_books || %{},
           jifen: meta.jifen || 0,
           marks: meta.marks || %{},
+          channels: tuned_channels(meta),
           # 注册/转世迁移承载字段（Phase 0.2.1）：
           # - per/kar 取 Stats 真实值（由 washto 分配）
           # - env 整表落盘（gender/born/surname/registered/reborn 计数/三关标记/startroom）
@@ -459,6 +464,8 @@ defmodule Kantele.Character.Records do
       |> Map.put(:tianshu_books, metadata.tianshu_books || %{})
       |> Map.put(:jifen, metadata.jifen || 0)
       |> Map.put(:marks, metadata.marks || %{})
+      # channels：LPC `query("channels")` 收听频道列表，重登恢复（旧存档为 nil 时空表）
+      |> Map.put(:channels, List.wrap(metadata.channels))
 
     character = %{character | meta: meta, inventory: inventory}
 
@@ -511,6 +518,17 @@ defmodule Kantele.Character.Records do
   end
 
   defp restore_spouse(_), do: nil
+
+  # channels 存盘规整：LPC `query("channels")` 是频道名 string 数组。
+  # 运行态可能混入 atom/其它值（手工构造的测试角色），统一 to_string 过滤 nil。
+  defp tuned_channels(%{channels: channels}) when is_list(channels) do
+    Enum.flat_map(channels, fn
+      nil -> []
+      other -> [to_string(other)]
+    end)
+  end
+
+  defp tuned_channels(_meta), do: []
 
   defp serialize_family(nil), do: %{}
 
@@ -596,6 +614,9 @@ defmodule Kantele.Character.Records do
     %{item_id: instance.item_id}
     |> Map.merge(Kantele.World.Item.Liquid.serialize(instance))
     |> Map.merge(Kantele.World.Item.Needle.serialize(instance))
+    # P0-1 容器内容（LPC all_inventory(dest)）：每实例嵌套内容随背包落盘，
+    # 与 Liquid/Needle 同为增量键；无内容时返回 %{}（旧格式兼容）。
+    |> Map.merge(Kantele.World.Container.serialize(instance))
   end
 
   # 存档里有背包记录则按 item_id 重建实例；空记录保留默认新手物品
@@ -621,6 +642,8 @@ defmodule Kantele.Character.Records do
       instance
       |> Kantele.World.Item.Liquid.restore(entry)
       |> Kantele.World.Item.Needle.restore(entry)
+      # P0-1：容器内容随背包恢复（双写两层，见 Kantele.World.Container）
+      |> Kantele.World.Container.restore(entry)
       |> Kantele.World.Item.materialize_book()
     end)
   end

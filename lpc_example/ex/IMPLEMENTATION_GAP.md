@@ -1722,19 +1722,27 @@ end
 - 收尾：瓶颈(jingli>query_current_jingli_limit)/突破(add max_jingli "你的精力增加了！！")
 - halt：分压回丹田 + tell_room、jingli钳回2×max
 
-### Elixir实现
-- 守卫链：session respirate存在、busy、fighting、**Stats.mapped force为空→先enable（LPC无此，属新增）**、valid_cost、**cost<@min_cost 10（LPC无最小值，属新增限制）**、jing不足、qi_ratio<70、no_fight_room?
-- start_respirate：send_after发respirate/tick + put_session
-- tick循环在 RespirateEvent
+### Elixir实现（§61 M2，2026-12-15 落地，25 tests / 0 failures）
+- 守卫链照抄 LPC 原文顺序与文案：`Age.age<18`「你现在还小，以后再练吧！」→ pigging「你还是专心拱猪吧！」→ busy「你现在正忙着呢！」→ fighting「战斗中吐纳，好象只有神仙才能做到。」（好象非好像）→ 无参/解析失败「你要花多少精修行？」（sscanf "%d" 宽松：`50abc`→50）→ cost<=0「你不是神仙！」→ jing 不足「你现在精不足，无法修行精力！」→ qi%<70「你现在身体状况太差了，无法集中精神！」→ no_fight 且非 scheme「你无法在这个地方安心吐纳。」
+- 私加限制已清除：`@min_cost 10` 删除（LPC 无最小值；cost=5 可吐）；enable 前置门槛删除（LPC respirate.c 无此校验，与 exercise.c 不同）。旧 E2E「无内功时拒绝」测试已反转。
+- 成功：私发「你闭上眼睛开始打坐。」（旧作「开始吐纳」已纠）+ 房间 vision「盘膝坐下，开始吐纳炼精。」（无 exclude，行动者回声自己渲染）+ `meta.short_desc="正坐在地下吐纳炼精。"` + temp 镜像 `pending/respirate=1`、`respirate_cost=N`（权威进度仍 `session["respirate"]`）+ 首跳自投递。
+- short_desc 显示链补齐：`PlayerMeta.short_desc` 字段新建（原 make_command 的 `put_in([:meta,:short_desc])` 实际从未落字段——`:meta` 路径会因 Kalevala.Character 不实现 Access 而炸或丢弃，属既有隐患，本轮只在吐纳链用结构体更新，未顺手改 make）+ Trim 保留清单加 `:short_desc` + `LookView._character` 渲染「名字+姿态」（插在 {character} 标签内，压过默认行，照 LPC char.c::short()）。房间快照带姿态而非只看自己会话态，故他人 look 可见。
+- scheme 豁免：`no_fight` 且 `conn.private[:scheme]==nil` 才拒；scheme 态在会话 private（SchemeStepEvent 约定）。
+- tick（RespirateEvent）：增益 `1+(effective_force/10)/2+random(...)` 与 LPC `query_skill("force")` 对账一致（feature/skill.c：apply+基本/2+映射特技 ≡ Stats.effective），钳剩余/当前 jing；精耗尽同 LPC cost 清零。temp 镜像每跳同写。
+- 收尾：三结局私发文案不变；房间 vision「吐纳完毕」改为 exclude_actor（LPC message_vision 在判定前发给环境内他人；行动者只见私发 write，旧实现无广播已纠）。瓶颈判定 `>` 修正（旧 `>=` 与 LPC `>` 不符）：`max_jingli > JingliLimit` 才瓶颈，`==` 时走增加分支（LPC else）。天花板收口 `Kantele.Character.JingliLimit`（magic_points/30+int*30，animaout +div(limit*4,10)）；`improve/jingli`% 与 SKILL_D `query_jingli_improve` 在 EX 无字段/钩子按 0（见 JingliLimit 文档），Naobaijin 效果同式改调本模块（单一口径，旧 con*10 估算删除）。
+- halt：`HaltCommand` 前置拦截（吐纳在自杀之前，二者互斥仅确定性约定）→ `RespirateEvent.halt/1`：私发「你将真气分压回丹田，站了起来。」、jingli 钳回 2×max、清 short_desc/pending/cost 镜像、房间广播「名字深吸一口气，站了起来。」（exclude_actor，名字中和占位符）。tick 内战斗/死亡中断同走 halt。halt 不落盘（LPC halt_respirate 不存档）。
+- pigging/no_fight 判定统一走 `Kantele.World.room_flags/1`（声明层 flags；运行期 `Room.flag?/2` 读进程 state 亦可达同一声明——本轮用声明层，测试以 ZoneCache 注入验证；进程层口径差异登记见待全量回归）。
 
-### 缺失功能
-- [ ] age<18、pigging拦截
-- [ ] no_fight+doing=="scheme"豁免（LPC允许scheme在安全区吐纳）
-- [ ] set_short_desc显示状态
-- [ ] message_vision盘膝坐下/吐纳完毕广播
-- [ ] halt停止回调
-- [ ] jingli_gain随机波动与瓶颈判定需与事件层对账
-- [ ] 新增限制：@min_cost 10、显式enable检查
+### 缺失功能（二期架构项）
+- [x] age<18、pigging 拦截
+- [x] no_fight+doing=="scheme" 豁免（LPC 允许 scheme 在安全区吐纳）
+- [x] set_short_desc 显示状态
+- [x] message_vision 盘膝坐下/吐纳完毕广播
+- [x] halt 停止回调
+- [x] jingli_gain 与瓶颈判定已对账（天花板收口 JingliLimit）
+- [x] 私加限制清除：`@min_cost 10`、显式 enable 检查
+- [ ] `improve/jingli` % 与 SKILL_D `query_jingli_improve`（EX 无对应字段/钩子，按 0；与 Naobaijin 共享口径，待 JingliLimit 钩子建模时一并补）
+- [ ] callback busy 引擎本身（EX 以 session+自投递 tick 等价表达；`is_busy` 守卫语义对「吐纳中重入」靠 session 存在性而非 busy 计数——LPC 靠 pending+busy 双路，EX 仅 session 路，行为等价但机制不同）
 
 ---
 
@@ -1752,56 +1760,94 @@ end
 - **非交互→force_me("chat* haha")+call_out user_quit 强制quit（离线修行）**
 - halt：**回补一半潜能(learned_points-potential)/2**、rumor"闭关中途突然复出"
 
-### Elixir实现
-- 守卫（顺序不同）：busy、**fighting（LPC无此，属新增）**、**family==nil→先拜师（LPC无此，属新增）**、潜能<10000、qi/jing 90%、no_fight_room?
-- 通过后**恒返回占位**："闭关修行功能尚未完全开放。大宗师闭关需要离线修行系统支持..."
+### Elixir实现（§62 在线全量对齐已落地，2026-12-15）
 
-### 缺失功能
-- [ ] 闭关循环主体（CLOSE_D/PERIOD=864节拍）未实现
-- [ ] ultrap大宗师/wizardp/pigging/sleep_room边界判定
-- [ ] max_neili≥4000与neili 90%检查
-- [ ] 离线闭关（user_quit强制quit、chat* haha）
-- [ ] rumor广播（开始/圆满/复出）
-- [ ] per-round产出（潜能/exp/neili/jingli/martial-cognize/技能感悟）
-- [ ] halt潜能回补(learned-potential)/2
-- [ ] 新增：family拜师检查、fighting检查
+M1 审计先订正 GAP 原述（「恒返回占位／family 检查／fighting 检查」与源码不符：三件套此前已实装），M2 再按 LPC 原文逐层对齐在线部分。定向测试 32/0（seed 0/1/2），相邻集（closed/fight/halt/respirate/look/look2/naobaijin）119/0（seed 0），0 新增失败；Credo 已清零。离线续跑（CLOSE_D）为架构项，登记二期，不假装等价。
 
----
+**守卫链（LPC 顺序，`closed.c:22-54`）**
+- 命令层先拦猪圈房 `pigging`（`Kantele.World.room_flags/1` → 「你还是专心拱猪吧！」），再走 `Closed.gate/1`：ultrap（`Reborn.ultrap?/1`）→ wizardp（`Access.wizardp/1` → 「巫师闭什么关？」）→ busy → 可用潜能 <10000（文案已去后缀，对齐「你的潜能不够，没法闭关修行。」）→ qi<90% → jing<90% → max_neili<4000 → neili<90%；EX 自创 fighting 条已删除（LPC 无此守卫，busy 条覆盖）。
+- 房间 `no_fight`／`sleep_room` 两条在 gate 之后判定，与 LPC「busy 之前」有一处交错（仅影响双重失败时首条文案；如实登记为收敛项，gate 拆 room/character 两段时处理）。
 
-## 63. close 命令
+**起链（`main()` 尾段 + `CLOSE_D->user_closed` 在线部分）**
+- 房间广播走 `broadcast_vision/4`「$N盘膝坐下，开始冥神运功，闭关修行。」（不排除行动者，与 `message_vision(…, me)` 一致；遗留 `Room.tell_room` 已弃用），rumor「大宗师{name}({id})开始闭关修行。」（裸名）。
+- 姿态短描述「盘膝而坐，正在瞑目闭关修炼。」（`PlayerMeta.short_desc` 链，§61），temp 镜像 `doing="closed"`／`last_closing=now`，session 状态含 startroom 运行态（落盘口径见二期）。
 
-| 项目 | LPC版本 | Elixir版本 |
-|------|---------|------------|
-| **行数** | 52 | 48 |
-| **文件** | `cmds/std/close.c` | `lib/kantele/character/commands/close_command.ex` |
+**每拍（`Closed.tick/3`，墙钟门 PERIOD=864 秒）**
+- 驱动仍为事件层 5 秒自投递；产出按 temp `last_closing` 墙钟判定：时钟回拨重置时间戳、未满 PERIOD 直接续拍不产出、潜能耗尽走收尾。
+- 满期一轮（顺序照抄 `closing/1`）：潜能 `50+random(100)` 封顶于总潜能；`random(10)==0` 私有「闭关修炼中...」；`random(100)<4` 且 can_improve 两路（neili HIR／jingli HIM）：文案命中即发（即使 delta 耗尽），上限增量 `min(1, query_*_limit - max_*)`（`NeiliLimit.current/2`／`JingliLimit.current/2`，与 Naobaijin 同式）；经验 `exp_inc=(50+random(100))*(100+martial-cognize)/500*(100+int)/100` 两步整除；修养 `improve_skill("martial-cognize", 1000+random(500))`；随机武学走 `filter_skill` 真口径（等级≥200 且 `can_improve_skill` 且 type 三分法反选表且 force/parry/dodge enable 口径）→ HIY「你对<中文名>有所感悟。」+ `improve_skill(ks[r], 5000+random(1000))`。`improve_skill(s,N)` 的 N 为经验点、至多 +1 级、过经验门（项目既定口径）。技能中文名走 Closed 本地 22 项表（基本用法 + martial-cognize），未命中回落 id。EX 自创「你被人打断了闭关。」已删除。
 
-### LPC完整功能
-- 门表解析：方向key精确命中或遍历doors[i]["name"]/id数组**别名模糊匹配**（否则"你要关闭什么？"）
-- environment(me)->close_door(dir) 驱动房间状态 + message_vision全房广播"$N将...关上"
+**收尾两路（同走 `ClosedStepEvent`，先清会话态/姿态/镜像并落盘，再发房间行与 rumor）**
+- 耗尽：私有「你的潜能耗尽了。」+ 房间 exclude 广播「$N睁开双目，缓缓吐了一口气，站了起来。」+ rumor「听说{name}({id})闭关功德圆满。」。
+- halt（LPC `halt_closing/1`）：私有「你中止了闭关。」+ HIY 房间广播（排除行动者，含双换行）+ rumor「听说{name}闭关中途突然复出。」+ 潜能回补 `div(learned_points-potential, 2)`（仅 >0 时加潜，与 LPC `add("potential", …)` 负数情形收敛等价）。入口两路共用同一 `halt/1`：`HaltCommand` 前置拦截（优先级 Respirate → Closed → Suicide(冻结) → combat halt）与 `closed stop/halt/退出/出关`（EX 扩展；LPC 无自助出关命令面，保留与否未获用户明示，M1 提问被用户中断后按推荐默认保留，登记待确认）。tick 内战斗中/死亡同走 halt（与 RespirateEvent 同构）。
+- 事件路由注册在玩家首个 `scope(Kantele.Character)`；频道消息经 `Communication.announce/2` 发出，测试以 rumor 订阅邮箱断言。
 
-### Elixir实现
-- Map.get(doors,target)、door.open为真→:ok（开着才可关）、否则"X已经关上了"
-- 成功只提示本人
+**二期（已落地，2026-12-15，用户拍板 A 三项全做）**
 
-### 缺失功能
-- [ ] name/id别名匹配（只能按方向key）
-- [ ] message_vision房间广播
-- [ ] **无真实状态落库**（只检查door.open不写入闭合状态）
-- [ ] "已关上门"提示为Elixir新增（LPC整体失败无专门文案）
-- [ ] 无help
+审计结论（M1）：LPC `mudcore/inherit/room.c` 门模型为
+`doors[dir] = %{name, id: [dir, name, "door"], other_side_dir, status}`；
+`set_door` 建门时注册 `item_desc/<dir> = (: look_door, dir :)` 并经
+`check_door` 把对岸已存 status 同步进新门（双侧同态）；继承层
+`valid_leave` 门判定（关 → `你必须先把<name>打开！`）与 6 个同时覆写
+`valid_leave` 的建门房（ymzhengting/gonggate/jiangjungate/bamboo1/
+zhongting，另 minimal_world 一房 EX 区排除）——**全部调 `::valid_leave`**
+（super 在），门检查对所有建门房恒生效，故 movement 一处收口即可。
+全库 `create_door` 机器抽取 **97 处→96 唯一**（lunhuisi 重复 1 处，展开
+后恰为一对门）：status `DOOR_CLOSED`×93、`!DOOR_CLOSED`×3
+（mingjiao midao0/midao1/mishi 石门起点开着）、ANSI 门名 6 处
+（`death:lunhuisi` 铜门 YEL、`quanzhen` 包铜大门 YEL、`shenfeng`
+小石门 WHT）。一期勋章位值 2 是误读 LOCKED 位，已统一回 LPC 原值
+1（`include/room.h` 与 room.c 双处 DOOR_CLOSED=1）。
 
----
+- **门数据回填**（`scripts/tmp/backfill_doors.py`）：96 调用按
+  (zone, roomKey) 写入 16 区 UCL 的房间块 `doors = { <dir> = { name,
+  ansi?, other_side_dir, status } }`（59 房；`d/tiezhang/zoulang-4.c`
+  按转换器 `-`→`_` 映射为 `zoulang_4`）。`ansi` 字段给 LPC 常量名
+  （YEL/WHT），loader 据 `mudcore/include/ansi.h` 表包色码进运行态
+  展示名（YEL=`\\e[33m`）；`plain_name` 另存裸名供移动拦截与 id 合成。
+  16 区 `validate_ucl` 全过。`Room` 结构体加 `doors: %{}` 字段——必需：
+  框架 `state.data` 就是该结构体，一期 `write_status` 以 `Map.put/3`
+  写 `:doors` 在字段缺失时会变 plain map 毁协议分发，二期以字段更新
+  写回（老夹具 plain-map data 走建键路）。`loader.parse_room_doors/1`
+  转 `%{name, plain_name, id: [dir, plain_name, "door"], other_side_dir,
+  status}`（status 存 LPC 位值原样，缺省 0=开）。`DoorState` 同态校验
+  改 bit 1 位，并按对岸条目当前值判定而非固定要求（check_door 语义）。
+- **移动门拦截**：`Room.Callbacks.movement_request/4` 链序修正为
+  守卫(guarder) → 武器门(weapon_gate) → 陷阱(traps) → **门(房内直读
+  `room.doors`，进程内判定——走 snapshot `:sys.get_state(self)` 会
+  自调死锁，模式同 veto 侧 ctx.room)** → veto → 放行。门关时
+  `{:abort, event, {:door_closed, plain_name}}` 三元组（Kalevala 的
+  Movement.handle_request 只认此形），`MoveView` 新增
+  `{:door_closed, _}` 子句排在通用回查子句之前渲染
+  「你必须先把<name>打开！」——name 为 plain_name 无色码风险（子句内
+  `strip_ansi` 兜底）。fail-open：门表缺失/类型异常一律放行
+  （宁少拦勿锁死，与 veto 口径同；无灰度开关——无门房间恒零影响）。
+  拦截在陷阱之后 veto 之前：LPC 覆写 valid_leave+bamboo1 的
+  `::valid_leave` 在自有判定之后才调 super，门判定在覆写之后，
+  与现链序一致。
+- **`look_door`**：loader 装载时为每扇门合成
+  `item_desc[dir] = %{"kind" => "door", "dir" => dir}`（LPC
+  `set_door` 注册 `item_desc/<dir>` 的等价物；仅当该方向键不存在时
+  写入——LPC 同房静态 `door = "..."` 是独立键不冲突，如
+  `death:lunhuisi_road1`）。`ItemDescHandlers.lookup/2` 加全局 kind
+  回落表 `@global_registry`（当前仅 `"door"` → `DoorLook.run/3`）：
+  per-room 注册优先，全局回落次之，未注册仍 `{unimplemented}`。
+  `DoorLook` **房内直读 `context.data.doors`**（不在房外调
+  `DoorState.doors/1` 的 snapshot 路——`:sys.get_state(self)` 自调
+  死锁）；文案用展示名（可能带色码，与 LPC `doors[dir]["name"]`
+  一致）：关「这个<name>是关着的。」、开「这个<name>是开着的。」、
+  无门「你要看什么？」。
 
-## 64. open 命令
+验证：新增 `door_phase2_test` 16 tests/0 failures（seeds 0/1/2 全过；
+含 loader 全量计数 59 房 96 门、ANSI 包裹、三态 look 文案、拦截与
+MoveView 渲染、fail-open、全局 lookup）；相邻命令层
+close/open（33 tests，夹具位值顺带对齐新常量 1/0）+ exit_veto_runtime
++ look_command 合计 49/0（seeds 0/1/2）。`validate_ucl` 16 区全过；
+新模块 credo 零发现（room.ex 既有 movement 嵌套加深 1 条记账——
+新增门分支使嵌套深度 2→3，未重构整链）。
 
-与 close 完全对称（`cmds/std/open.c` 52行 vs `open_command.ex` 48行）。
-
-### 缺失功能
-- [ ] name/id别名匹配
-- [ ] message_vision房间广播
-- [ ] 无真实门状态写入（只读door.open不置开）
-- [ ] "已经打开"提示为Elixir新增
-- [ ] 无help
+**已对齐项**
+- [x] 无参数/未命中 → 「你要关闭什么？」/「你要打开什么？」；方向 key 与 name/id 别名匹配；成功广播；已开/已关 LPC 原文案；双侧同步与对岸通知逻辑就绪（待数据点亮）。
+- [x] open 的 `ItemOpen` 前置保留。
 
 ---
 
@@ -1821,19 +1867,39 @@ end
 - **skill_expell_penalty：删除可enable parry/dodge/throwing/force的martial技能 + 其余martial降到100级上限**、清skill_map/skill_prepare
 - 清family/gongxian/quest/title="普通百姓"、detach/家族计数、转世豁免(old_family_name)
 
-### Elixir实现
-- run直接发family/detach事件 **无本地校验**
-- DetachEvent.detach_result：penalty?时 Stats.all 每技能 level>1则-1（封底1）、gongxian置0、清family、Records.save
-- 文案"你毅然决然地叛离了师门！武功尽失一重，门派贡献归零。"（非penalty"武功未受影响"）
+### Elixir实现（§65 落地版，2026-12-15）
 
-### 缺失功能
-- [ ] cancel分支、is_busy、**二次确认流程**
-- [ ] 目标解析与ob==me/living拦截
-- [ ] 磕头/请求message_vision与tell_object
-- [ ] 同家族/异家族拒绝文案
-- [ ] **惩罚语义差异大**：LPC"删可enable技能+其余砍100级" vs Elixir"全技能-1"
-- [ ] unconcious眩晕、detach/家族计数、title="普通百姓"、quest清除、转世豁免
-- [ ] 无help
+范围决策 A 全做（用户拍板）：命令层交互全对齐 + 精确惩罚 + attempt_detach 副作用全量落地。测试 27/0（seeds 0/1/2）；相邻 expell 7/0、family+reborn 29/0、apprentice/quest_family/reborn_includes_gate 22/0。
+
+- **命令层 `detach_command.ex`**（DetachCommand）：busy 守卫（`Combat.busy?/1` 计数口径）→ 无参格式「指令格式：detach|tuoli [cancel]|<对象>」（`run_bare` 保留 busy 前置，与 LPC :11/:14 顺序一致）→ cancel 分支 → 二次确认 → 目标解析（命令层按名在同房快照找候选，做 self/living 快判定）→ 置 `pending/detach=师父 pid` 发 `family/detach`。路由补 `tuoli` 别名与裸跑解析（commands.ex）。
+- **cancel 拼写 bug 不复刻**（有意差异，已在模块文档标注）：LPC `detach.c:19` 读 `pending/deatch` 永假，EX 用正确键 `pending/detach` 判在途令牌；`pending/detach` 值 EX 置师父 pid（LPC 置 1），cancel 12 时向师父进程投 `family/detach-cancel-notice`（NPC 侧接受事件）。
+- **房间转发 `Room.DetachRequestEvent`**：改为**首个匹配**（LPC present 语义，消除多回执竞态）；排除请求者自身，未命中/自指/目标已死时经新 `family/detach-outcome` 回执同步反馈（kind 分流渲染在玩家侧）。
+- **磕头与拒绝**（玩家侧 `DetachEvent`）：磕头 CYN 广播在嫡传判定之前（同族「大吃一惊…找你师父去。」/ 异族「冷笑一声…我又不是你师父，找我做甚？」）；`:dead` 不发磕头（LPC living 在磕头之前）；每分支清 pending 两键。幂等门：无 `pending/detach` 令牌的迟到/重复回执静默忽略。
+- **嫡传落地**：精确惩罚与 expell 共用 `ExpellEvent.penalty_skills/1`（删未注册 + 可 enable parry/dodge/throwing/force 的 martial + 其余 martial 封顶 100 + 清 mapped/prepared），且**仅罚时**清 gongxian=0 并 `Damage.unconcious`；恒发副作用：env 双计数累加（detach/times 与 detach/<门派>、betrayer/times 与 betrayer/<门派>=1；双键兼容原子/字符串形态，落盘统一字符串入口）、清 family、title=「普通百姓」、清 quests 运行态 + pending 两键 + quest temp、落盘。场景经 `Npc.Master.detach_scene/2` 纯模板输出：sigh（师父，master_name 直出）+ 罚时两 say 与一指废功 vision（HIY 点檀中大穴 + CYN 宣言）+ 尾句恒发。
+- **转世豁免接线**：消费侧读 `env[:old_family_name]`（dbase 键形，与 opinion/ultra 同口径）传 `Master.attempt_detach/3`——同族转世则免罚（技能/贡献/眩晕/场景罚行全免，副作用与尾句照发）。写入点（转世时记录旧门派）属转世体系，登记后续项。
+- **副作用增补**：quest 清理（`put_quests(nil)` + temp `quest` 删除）、title 置「普通百姓」补齐（原三缺项清零）。
+
+### 缺失功能（已全部落地，逐项对账）
+
+- [x] busy 守卫（run/run_bare 双路径，裸跑时 busy 先于格式检查，与 LPC 顺序一致）
+- [x] 无参格式提示（`run_bare` + `%{}` 双面）
+- [x] cancel 分支（正确键修复版语义；师父通知走新事件 `family/detach-cancel-notice`）
+- [x] 二次确认（HIR 警告「废除所有特殊武功」+ HIC 再输入提示，置 `pending/want=1` 后返回）
+- [x] 目标解析三分支（未命中/自指/!living，均清 pending，文案 LPC 原文；未命中同步回执不再静默丢弃）
+- [x] 磕头广播（CYN，嫡传判定之前；dead 分支不发，与 LPC 顺序一致）
+- [x] 同族/异族两种拒绝文案（`broadcast_reject_for` 按 family_name 相等分流；无门派目标恒异族）
+- [x] 请求通知（`pending/detach` 令牌 + `family/detach` 转发；师父侧 tell_object 由 cancel-notice 事件形态承接，嫡传路径场景广播等价）
+- [x] 精确惩罚（与 expell 共用实现，实测：sword 150→100、parry 删除、taoism 保留、未注册删除）
+- [x] attempt_detach 场景（sigh/say 两句/一指废功 vision/尾句恒发；罚时才执行惩罚+unconcious）
+- [x] 副作用三缺补齐（quest 运行态+temp 清理、title=普通百姓；detach/betrayer 双计数改累加并双键兼容）
+- [x] 转世豁免接线（消费侧 `env[:old_family_name]`；写入点登记后续）
+- [x] 多回执竞态消除（房间首个匹配 + 玩家侧 pending 令牌幂等门）
+- [x] EX 自创文案清除（「毅然决然地叛离了师门」「并非我门下」等全部换为 LPC 广播口径）
+- [ ] 无 help（help 通道另行登记，不在本期扩面；维持既有决定）
+
+**已对齐项**
+- [x] `Master.attempt_detach/3` 判定骨架与 LPC 同构（嫡传判定 + 转世豁免条件），本轮接线消费。
+- [x] env 记录语义与 LPC 同口径（detach/<门派> 累加、betrayer/times 累加、betrayer/<门派> 标记）。
 
 ---
 
@@ -1841,26 +1907,51 @@ end
 
 | 项目 | LPC版本 | Elixir版本 |
 |------|---------|------------|
-| **行数** | 51（+feature/cutable.c） | 68（守卫迁到world/room.ex room/cut事件+cut_event.ex） |
+| **行数** | 51（+feature/cutable.c 252） | 68（守卫迁到world/room.ex room/cut事件+cut_event.ex） |
 | **文件** | `cmds/std/cut.c` | `lib/kantele/character/commands/cut_command.ex` |
 
 ### LPC完整功能
-- `cut <部位> from <尸体>` / 无from列可割部位
-- 守卫：present失败"你附近没有这样东西"、ob==me"割自己？你有毛病啊？"、can_speak活人"活人你也敢割，找打么"、defeated_by归属"这具尸体已被别人盯上了"
-- 兜底notify_fail("你没有地方下手。") → ob->do_cut(me, part)（裁决交给尸体对象）
+- `cut <部位> from <尸体>`；无 from 时 part="?" 且 who=整参（cut.c:16-20）——`cut ? from sth` 列可割部位
+- 无参 → 「你要割什么东西？\n」；present 失败 → 「你附近没有这样东西。\n」；ob==me →「割自己？你有毛病啊？\n」
+- `query("can_speak")` 活人 → 「活人你也敢割，找打么。\n」
+- `defeated_by` 非空且 != me → 「这具尸体已被别人盯上了，还是别动为妙。\n」
+- `notify_fail("你没有地方下手。\n")` 兜底后 `ob->do_cut(me, part)`（cut.c:34-35）
+- do_cut（cutable.c:24-180）：!arg「你要割下什么部位？」、!mapp(parts)「看来你是割不下来什么东西了。」——`?` 分支列清单（%-20s(%s)，排除 been_cut/no_cut，空清单「X已经没什么可以下刀的地方了。」）；部位不存在「你怎么也找不到你想割的部位。」；已割「<NAME>已经被割走了。」；no_cut 串优先、否则「这样东西你割不下来。」
+- 武器五分支各带修为门槛与专属文案（WHT）：pin 需 sword≥100「你现在的修为尚且无法用针进行切割。」；hammer 需 hammer≥100「你现在的锤法修为尚且无法进行切割。」；staff/staff≥100、club/club≥100、whip/whip≥100（文案各异）；其余武器默认分支「提起手中X「嗤」…」+ VERB 或「割了下」
+- 空手：force<90 时房间广播一掌砍下失败文案 + 私发 HIY「好好练练内功再来吧。\n」返回 1；否则「举起手来，一下子就把…切了下来。」+ VERB 或「切了下」
+- 成功：`message_vision(msg, me, ob)` 房间广播；割 head 清 `defeated_by`；产物 `new(part[CLONE] 或 default_clone)`，`set_name(NAME_LEFT 或 NAME, [ID_LEFT 或 arg])`，`set("unit", UNIT)`，long「这是一<UNIT>被人割下来的<名>。\n」，`set("default_clone", …)`，`main_part_level = LEVEL+1`，产物可再割时 `been_cut=({})`，`set_from(尸体)`；`env/auto_get` 时广播「$N拣起一<unit><name>。」入包，否则落尸体所在环境；追加 been_cut + `include_part`（关联部位递归归属、产物 parts 生成、已割标记同步）
+- extra_desc：按 main_part_level 过滤已割摘要「不过它的X、Y已经不见了。\n」（corpse/pigdie 的 long 拼接）
+- parts 数组 8 字段：[LEVEL,UNIT,NAME,NAME_LEFT,ID_LEFT,ASS_PART,VERB,CLONE]（cutable.c:6-13）
 
-### Elixir实现
-- parse_arg（" from "parts:2）、组装room/cut事件（带weapon_skill_type/weapon_name/skills/force快照）
-- 守卫迁往 room.ex room/cut（:call）按名字解析尸体转发给尸体进程
-- cut_event.ex（尸体侧do_cut）执行部位校验与产物、Cutable.validate_cut武器/修为校验（已割/no_cut/针锤杖棍鞭部位类型）、产物玩家侧入包落盘
+### Elixir 实现（§66 落地，2026-12-15，用户拍板 B 全做）
 
-### 缺失功能
-- [ ] 四个目标守卫迁出命令层（"你附近没有"/"割自己"/"活人你也敢割"/"尸体已被盯上"）需确认房间/尸体侧等价回灌
-- [ ] "你没有地方下手。"兜底由validate_cut替代，文案与触发条件需逐条对照feature/cutable.c
-- [ ] 命令层不直接获得do_cut同步返回值（改事件异步，需确认产物入包与失败回显完整）
+主干 + 代码层全对齐 + 数据回填全部落地。测试 34（`cut_command_test.exs`，seed 0/1/2 全绿）+ 相邻 corpse 19 + loader_meta/object_sets 49 全绿；校验 `validate_ucl` 双文件通过。
+
+**命令层（cmds/std/cut.c）**
+- [x] 无参格式、两参解析（无 from 默认 part="?"）、武器快照（skill_type/weapon_name/skills/effective force）与 LPC 同口径。
+- [x] 三守卫（房间层 `CutRequestEvent`，文案全对齐）+ **`defeated_by` 归属终判**（尸体进程 `NpcCutEvent` 读自身 meta，非请求者拒绝「这具尸体已被别人盯上了，还是别动为妙。」）。
+- [x] **场景广播**：成功 `message_vision` 房间广播（尸体侧 `broadcast_vision`，$N/$n 预替换）；空手失败先广播失败场面再私发 HIY「好好练练内功再来吧。」。
+- [x] **auto_get 语义**：命令层快照 `env[:auto_get]`；为真入包落盘 + 私发「你拣起…」+ 房间拣起广播；为假产物落房间地面（嵌入 `item.meta` parts 子树，Context trim 不裁 `item`）。
+
+**尸体层（feature/cutable.c do_cut）**
+- [x] **五具名武器分支**（pin→sword、hammer、staff、club、whip）各 <100 修为拒绝串与专属 WHT 场景，分支表驱动（`@named_weapons`）。
+- [x] **VERB 专属动词**：默认武器分支与空手分支优先 `part[VERB]`，空则 LPC 默认「割了下/切了下」。
+- [x] **include_part**：关联部位（ass_part）递归归属（产物新 id 改名、本体 NAME←NAME_LEFT、源端后代全追加 been_cut、产物 been_cut 收源端已割新 id）。
+- [x] **产物再割链路**：`product_meta`（part_name/unit/long/default_clone/main_part_level=LEVEL+1/set_from_id+name/子树 parts/been_cut/is_cutable/no_cut）；入包实例 `Instance.meta` 携带；落地地面实例嵌入定义 `item.meta` 携带（stringify_keys 双兼容）。
+- [x] 共享纯裁决 `Cutable.outcome/4`（尸体进程型/房间物品型共用，键归一兼容 UCL atom 键与字符串键）。
+- [x] 兜底 `notify_fail` 语义等价（`validate_cut` 具体错误串替代）；`extra_desc/2` 含 main_part_level 过滤已纯函数实现。
+
+**数据层（回填）**
+- [x] `clone_lib.ucl` `items "corpse"`：corpse.c 33 部位原表（UCL 词法不支持带空格键 → `left_arm` 等下划线键，注释登记）+ default_clone=`clone_lib:part`；产物定义 part/head/hair 均在库。
+- [x] `xiakedao.ucl` `items "pigdie"`：pigdie.c 3 部位（zhutou/forleg/backleg，clone=`xiakedao:*` 产物均在库）。
+- [x] 消费打通：`Item.Meta` 新增 `:parts/:no_cut/:default_clone` 字段，`loader.parse_item_meta` 经 `parse_parts/parse_no_cut` 归一（8 字段）；`Corpse.corpse_instance` 构造时嵌入默认 33 表（物品型）；`Down.mark_dead` 注入默认表（角色型残留进程，配置自有 parts 优先）；`Corpse.cut_source/1` 统一读取（嵌入 > 定义侧）；衰败至骸骨阶段（phase≥2）parts 清空。
+- [x] **双形态统一口径**：角色型走 `NpcCutEvent`（defeated_by 终判权威），物品型走房间本地（回写经 `{:update_items,_}` 通道：框架 `handle_info` 只保存 `context.data`，进程内直改 Context 会丢；独立进程发送避免 `self()` 内 `:sys.replace_state` 自锁）。
+
+**已对齐项**
+- [x] 命令面解析、武器快照、割头清 defeated_by、`?` 清单（%-20s(%s)）与已割/no_cut/未知部位文案逐条对齐。
+- [ ] 无 help（LPC `help/1` 面，同 §65 口径登记，不在本期扩面）。
 
 ---
-
 ## 总结：39个命令覆盖情况
 
 ### 已完全对齐（缺口小）
@@ -1954,16 +2045,16 @@ end
 | 59 | suicide | 137 | 38+事件 | **❌ 永不做（永久不做清单 #10，2026-12-14）** |
 | 60 | backpack | user_storage.c404 | 447 | **基本完整** |
 | 61 | respirate | 132 | 104 | 年龄/广播缺失 |
-| 62 | closed | 203 | 72 | **闭关占位** |
-| 63 | close | 52 | 48 | 别名/广播/落库缺失 |
-| 64 | open | 52 | 48 | 同上 |
-| 65 | detach | 105+ | 86 | 惩罚语义简化 |
-| 66 | cut | 51+ | 68 | 守卫外移需核对 |
+| 62 | closed | 203 | 72 | 在线全对齐（离线续跑二期） |
+| 63 | close | 52 | 55 | 全对齐（代码+数据回填+拦截+look_door，2026-12-15） |
+| 64 | open | 52 | 55 | 全对齐（代码+数据回填+拦截+look_door，2026-12-15） |
+| 65 | detach | 105+ | 86 | 全对齐（cancel 拼写 bug 修复版；old_family 写入点登记后续） |
+| 66 | cut | 51+ | 全对齐（代码层+数据回填，2026-12-15） | - |
 
 ### P0 新增（严重影响可玩性）
-1. **put 无法入容器**（物品丢到地上）——核心操作错误
-2. **get from 容器恒失败**（Item.Meta无:items键）
-3. **channel 只有 general**——玩家无法用频道说话
+1. **put 入容器语义缺失** —— ✅ 已全对齐（2026-12-15，P0-1 M2 落地，范围 A 三项全做）：`ItemCommand.put/2` 重写为 LPC `cmds/std/put.c` 序（dest 经 present me→环境定位 → `no_get_from`「还是不要打扰人家了。」→ 量词/`all`/单件三分支 → `do_put`[depot→非容器→计数 80→no_put→被放对象为尸体→自套→move]）；新模块 `Kantele.World.Container` 双层存（实例 `meta["contents"]` 随 `Records` 增量落盘 + 房间容器经 `Room.put_into_room_item/4` 进程内复查重量闸）；`get from` 泛化到普通容器（去尸体专属 `:contents` 路径，`no_get_from`「你不能搜身。」、量词拆分+战斗忙 1/3、满包闸移至量词检查后〔`do_get` 序〕、`get all from` raw 逐件行+总括 vision+「捡好了。」、地面 `get all` 同步对齐；量词文案恒单件「一<unit><name>」〔combined 栈口径〕）；`Item.Meta` 补 `is_container/max_encumbrance/no_get_from/is_depot` 四字段 + loader 解析；21 种真容器 UCL 回填（clone_lib dymo 200 / giftbox 10000 / muding 600 / yanbo 200、baituo zhulou 100000、chengdu shelf 800000、city mabudai 10000 + box 两版〔obj 100000 本区引用版 + npc 5000 保真定义 `city:box_npc`〕、jingzhou mabudai 10000、suzhou box 5000、emei/mingjiao/shaolin yaodai 1000、kaifeng caikuang 8000、tulong shelf/ding 800000、wudang table 8000000、wudu zhulou/zhulou2 15000、xiaoyao putuan 10000；玄铁令 `is_container` 为注释、非容器不回填）14 区 validate_ucl 全过。容量双闸：命令层计数 80（`MAX_ITEM_CARRIED`）恒查 + 移动层 encumbrance 仅房间容器查（祖先链豁免口径）。定向验证：`item_command` 28/0（seeds 0/1/2）+ 相邻 142/0（corpse/cut/backpack/loader_meta/object_sets）+ loader 容器字段解析 21/21；credo 本批零新增。原 M1 审计订正与容器面盘清（摘要见 git 历史）要点：21 种真定义、容量双闸定义、depot 无对象定义、角色目标/搜身走 EX Carry 分歧、量词拆分多实例等价。**后续专案（登记不做）**：①功德箱私有 `do_put` 捐款动词（begger 计数/amount 状态/init 银两 spawn，两版 box 的 init 阈值差异 `<=5` vs `<=-500`）；②容器初始内容 preload（chengdu shelf QIPU、caikuang 白菜/青菜、zhulou2 随机毒囊系）；③活角色作 put 目标与搜身巫师闸门（EX Carry 分歧，put 侧目标按「这里没有这样东西。」）；④muding 炼毒动词（clear/light/liandu/make）与动态 `no_get`、dymo/yanbo `can_make_medicine`；⑤`no_shown` 字段（wudang table）；⑥worn 容器（yaodai/zhulou 穿戴态）内容保真；⑦depot 无对象定义 `is_depot_ob`（ganjiang/zhang 专案）；⑧`swmuding`/`liuxi:yaodai` 若后续审计为容器再回填。
+2. **get from 普通容器恒失败** —— ✅ 已解决（2026-12-15，P0-1 M2）：`get from` 已泛化经 `Container.contents/1` 双层读（背包容器现行副本 / 房间容器经 `Room.take_container_item/3` 进程写回），尸体路径并入同一分支；守卫序对齐 LPC `get.c`（env present me→环境、搜自己「毛病！你要搜自己的身？」、no_get_from「你不能搜身。」、量词 present→query_amount→<1→>held→拆分/等量、do_get 满包闸、战斗忙 1/3、`get all from` 需 max_encumbrance 否则「那不是容器。」）。
+3. **channel 只有 general**——玩家无法用频道说话 —— ✅ 已全对齐（2026-12-15，P0-3，范围 A 三项全做）：LPC `adm/daemons/channeld.c` 15 频道（sys/wiz/debug【wiz only】、inter【league】、chat、ic【成年】、bill、ultra【大宗师，非大宗师 chat 自动升 ultra】、shout、rumor【匿名“某人”+30 岁门+耗精】、sing、party【帮派】、family【门派】、rultra【for_listen 只听】、waidi）玩家动词**全注册**（speak 14 + `verb*` 表情 12 + bare 14，静态 NimbleParsec 显式 parse；`league` 归 LeagueCommand 子命令、注册表保留发言面条目供 filter）；守卫序逐条对齐 `do_channel`（频道存在→chatter 恒假守卫→未注册拒→年龄门 ic<18/rumor<30〔巫师豁免〕→空串补“...”→ultra 升格/拒→rumor 耗精 jing>50 扣 `random(36)`→ban_say 静默→chblk_on 拒→scheme 耗精→4 秒防重复〔temp last_message/last_use_channel〕→only 分支〔wiz<3/arch<4 静默；party/family/league 无成员拒 + 频道名动态拼装：party/family 模板被覆盖为「【名】」〔3 字拆空格，grapheme 口径〕、league 2/3/4/5 括号格式〕→shout 专支〔neili≥500 扣 300+random(200) 且「你纵声长啸：」自 echo、绕 tune 全服〕→自动 tune〔写 `meta.channels` +「你打开了X频道。」+ 订阅；rultra 例外走 for_listen 拒〕→频道表情三档〔无模板「这个频道不支持表情动词。」、未知表情 tier1/2 静默；`$P` 目标解析为 stub、raw arg 兜底；`$R/$r` 无 RANK_D 降级空串〕）。持久化：`character_metadata.channels` 数组列（迁移 `20261215010000`，dev/test 双库已增量补列且既有行零删除核验）+ `PlayerMeta.channels` + `Records` save/restore（`tuned_channels/1` 规整）；登录重订阅持久化收听频道（ETS 订阅 ≠ 发言许可，echo 侧 tuned 过滤仍在）。投递过滤回显侧补齐：`ChannelEvent.delivered?/2` = tune 检查（`listen_verb ∈ meta.channels`，ultra 需 tune ultra）+ `filter_listener` 族群判定（wiz≥3/arch≥4/同 party·同 family·同 league；family 两边 nil 按 LPC `nil==nil` 为真）；shout/general/waidi 绕 tune。`ChannelView` 中文化 LPC 甲文案（模板常量单一事实源 `Kantele.Character.Channels` 15 频道 + league 发言面 + general 兼容；general/waidi 英文骨架 fallback 保留）。管道血泪：多步 `put_character` 必须以 `current(conn)=update_character||character` 为源层层叠加，否则后步覆盖先步扣精/tune（已修并回归）。定向验证：`channel_lpc` 40/0（seeds 0/1/2）+ `channel_event_filter` 11/0（seeds 0/1/2，同集 57/0）+ 相邻 66/0（waidi/vote/say/emote/idle）+ 既有 general/announcement/tune 2+2+2 不回归；credo 触及文件零新增，中途修正：模块属性 struct 字面量改函数构建、`Emotes.get_emote/1` 正确 API、`Private` 无 Access 改 `Map.get`。**后续专案（登记不做）**：①intermud 中继（GCHANNEL/REMOTE_Q）与 QQ 同步（EX 无对应面，待用户确认永久不做）；②SPECIAL_NPC/ROBOT_NPC 上报（rumor sys 报告）；③频道日志文件（omit_log）；④`arch` 族频道（表无定义，仅 filter 分支）；⑤频道表情 `$P` 目标按在场对象解析 + `$R/$r` RANK_D；⑥waidi 模型差异注记：EX 既有 `WaidiCommand on/off` 订阅模型保留（`extra` 绕 tune），与 LPC tune 模型不同，属已决议 EX 形态；⑦league >5 字名：LPC 无对应 case（模板头保持注册表「【同盟交谈】」），EX 返回「【全名】」近似。
 4. **look 只有房间视图**——无法查看物品/人物
 5. **data层死代码**：no_drop/no_get/no_put 等不被解析
 

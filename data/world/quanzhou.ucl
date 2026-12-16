@@ -14,6 +14,9 @@ zones "quanzhou" {
       flags = [
         "outdoors"
       ]
+doors = {
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "bamboo" {
@@ -458,6 +461,9 @@ item_desc = {
   x = -1
   y = 0
   z = 1
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "qinglong" {
@@ -853,6 +859,9 @@ item_desc = {
   x = 0
   y = 0
   z = 8
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "zhulin" {

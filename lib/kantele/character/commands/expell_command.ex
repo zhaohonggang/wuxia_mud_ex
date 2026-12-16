@@ -62,22 +62,17 @@ defmodule Kantele.Character.ExpellEvent do
     }
 
     env = Map.get(character.meta, :env) || %{}
-    detach = if is_map(env[:detach]), do: env[:detach], else: Map.get(env, "detach") || %{}
+    detach = detach_map(env)
 
-    times =
-      case Map.get(detach, :times) || Map.get(detach, "times") do
-        n when is_integer(n) -> n + 1
-        _ -> 1
-      end
-
-    family_times =
-      case Map.get(detach, family_name) do
-        n when is_integer(n) -> n + 1
-        _ -> 1
-      end
+    times = bump_count(detach, :times)
+    family_times = bump_count(detach, family_name)
 
     env =
-      Map.put(env, :detach, detach |> Map.put(:times, times) |> Map.put(family_name, family_times))
+      Map.put(
+        env,
+        :detach,
+        detach |> Map.put(:times, times) |> Map.put(family_name, family_times)
+      )
 
     meta =
       character.meta
@@ -96,6 +91,38 @@ defmodule Kantele.Character.ExpellEvent do
     |> render(CommandView, "text", %{text: "\n你被师父开革出师门了！\n"})
     |> prompt(CommandView, "prompt", %{})
   end
+
+  # env[:detach] 双键兼容取图（原内联口径：原子键 map 优先，否则字符串键）
+  defp detach_map(env) do
+    if is_map(env[:detach]), do: env[:detach], else: Map.get(env, "detach") || %{}
+  end
+
+  # 计数 +1：:times 双查（原子/字符串），门派名（字符串键）单查（原内联口径）
+  defp bump_count(detach, key) do
+    current =
+      case Map.get(detach, key) || Map.get(detach, key_to_string(key)) do
+        n when is_integer(n) -> n
+        _ -> 0
+      end
+
+    current + 1
+  end
+
+  defp key_to_string(key) when is_atom(key), do: Atom.to_string(key)
+  defp key_to_string(key), do: key
+
+  @doc """
+  LPC `skill_expell_penalty` 的 EX 实现：删未注册技能与可 enable
+  parry/dodge/throwing/force 的 martial 技能，其余 martial 压回 100，
+  knowledge/technic 与 martial-cognize 保留原级（对应
+  `feature/skill.c:217-253`）。detach/expell 共用同一实现，
+  避免两处口径漂移。
+  """
+  def penalty_skills(skills) when is_map(skills) do
+    Skills.skill_expell_penalty(skills, penalty_meta(skills))
+  end
+
+  def penalty_skills(_skills), do: %{}
 
   # 从技能注册表推导 skill_expell_penalty/2 所需元数据：
   # 知识/技术类沿用 ResearchCommand 的 LPC type() 表；guards 从 valid_enable/1 读。

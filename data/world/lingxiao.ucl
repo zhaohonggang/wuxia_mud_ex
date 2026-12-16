@@ -1054,6 +1054,9 @@ direction = ~
   x = 0
   y = 3
   z = 3
+doors = {
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "muwu" {
@@ -1486,6 +1489,9 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "sroad6" {

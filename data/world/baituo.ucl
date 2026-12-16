@@ -1045,6 +1045,9 @@ item_desc = {
   x = 1
   y = 3
   z = 2
+doors = {
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "storeroom" {
@@ -1289,6 +1292,9 @@ direction = "west"
   x = 0
   y = 3
   z = 2
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "yuanzi" {
@@ -2888,7 +2894,9 @@ chats = [
         weight = 1000
         unit = "个"
         material = "bamboo"
-      }
+
+      is_container = true
+      max_encumbrance = 100000      }
     }
 
     characters "mangshe" {

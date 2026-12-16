@@ -11,6 +11,9 @@ zones "shaolin" {
   x = 0
   y = 0
   z = 1
+doors = {
+  north = { name = "木门"  other_side_dir = "south"  status = 1 }
+}
     }
 
   room_exits "andao1" {
@@ -372,6 +375,9 @@ direction = ~
       flags = [
         "outdoors"
       ]
+doors = {
+  south = { name = "木门"  other_side_dir = "north"  status = 1 }
+}
     }
 
   room_exits "bamboo1" {
@@ -2940,6 +2946,9 @@ item_desc = {
   x = 0
   y = 8
   z = 1
+doors = {
+  north = { name = "木门"  other_side_dir = "south"  status = 1 }
+}
     }
 
   room_exits "qfdian" {
@@ -4468,6 +4477,9 @@ valid_leave = [
   x = 3
   y = 7
   z = 0
+doors = {
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "wuqiku" {
@@ -5019,6 +5031,9 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "zhulin2" {
@@ -7574,7 +7589,9 @@ chats = [
         armor_prop = {
           armor = 5
         }
-      }
+
+      is_container = true
+      max_encumbrance = 1000      }
     }
 
 # Generated from C:/files/git/mud/d/shaolin/obj/zhitao.c by LPCConverter

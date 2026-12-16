@@ -190,7 +190,7 @@ defmodule Kantele.Character.LookView do
   def render("_character", %{character: character} = assigns) do
     viewer = Map.get(assigns, :viewer)
     marker = if quest_available?(viewer, character), do: "！", else: ""
-    ~i(- #{marker}#{CharacterView.render("name", %{character: character})})
+    "#{marker}#{character_short(character)}"
   end
 
   # LPC cmds/std/look.c:248：`!userp(ob) && QUEST_D->hasQuest(this_player(), ob)`。
@@ -214,6 +214,33 @@ defmodule Kantele.Character.LookView do
   end
 
   defp has_assignable_quest?(_viewer, _npc_id), do: false
+
+  # LPC inherit/char/char.c::short()：short_desc 非空时显示「名字+short_desc」，
+  # 压过含头衔/昵称的默认行（吐纳/打坐/炼药姿态）；空则回默认「姓名(ID)」行。
+  # 放在文件末尾的私有区，避免与上方 render/2 子句分组告警（同文件惯例）。
+  # 注意：CharacterView.render("name") 返回带 {character} 标签的 ~i 结构，
+  # 姿态串必须插在标签内（即名字文本之后）、标签外，否则标签被截断炸输出层——
+  # 故拆成「开标签前缀 + 姿态 + 尾」拼接（与 _character 行原有渲染一致）。
+  defp character_short(%{meta: %{short_desc: desc}} = character)
+       when is_binary(desc) and desc != "" do
+    # render("name") 产出 {character ...}名字{/character}；姿态须落在「名字文本」
+    # 之后、标签内侧——把名字标签替换为「名字+short_desc」的同一标签
+    # （内部仍是 {character}…{/character} 结构，下游输出层按名渲染一次）；
+    # 若直接在标签串后拼姿态，会留下孤儿 {/character} 导致输出层炸，
+    # 且「名字+姿态」也不在同一 character 节点内（§61 测试实测翻车）。
+    name_tag = IO.iodata_to_binary(CharacterView.render("name", %{character: character}))
+    close = "{/character}"
+    escaped = Kalevala.Output.Tags.escape(desc)
+
+    case :binary.split(name_tag, close) do
+      [head, tail] -> head <> escaped <> close <> tail
+      _ -> name_tag
+    end
+  end
+
+  defp character_short(character) do
+    CharacterView.render("name", %{character: character})
+  end
 
   def render("_items", %{item_instances: []}), do: nil
 

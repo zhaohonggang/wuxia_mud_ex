@@ -399,6 +399,10 @@ defmodule Kantele.Economy.Shop do
   end
 
   # ---- 私有 DB 持久化（S2）----
+  # DB 兜底（同 BoardService/AnalectaService/NewsService 范式）：缺表/连接断时
+  # rescue + catch :exit 双写（rescue 抓不到连接池 checkout 的 exit 信号），
+  # 记 warn 后降级——加载失败沿用既有 :error 回退默认态，写失败保持 :ok 回执
+  # 但不再静默吞错（原实现对所有异常静默返回 :ok，数据丢失无日志）。
 
   defp load_shop_from_db(shop_id) do
     case Repo.get_by(Schema, shop_id: shop_id) do
@@ -406,7 +410,14 @@ defmodule Kantele.Economy.Shop do
       record -> {:ok, Schema.to_state(record)}
     end
   rescue
-    _ -> :error
+    exception ->
+      Logger.warning("Shop DB 加载失败，降级用默认态：#{shop_id} #{Exception.message(exception)}")
+
+      :error
+  catch
+    kind, reason ->
+      Logger.warning("Shop DB 加载异常，降级用默认态：#{shop_id} #{kind} #{inspect(reason)}")
+      :error
   end
 
   defp save_shop_to_db(shop_id, record) do
@@ -422,6 +433,12 @@ defmodule Kantele.Economy.Shop do
         Repo.update(changeset)
     end
   rescue
-    _ -> :ok
+    exception ->
+      Logger.warning("Shop DB 保存失败（数据未落盘）：#{shop_id} #{Exception.message(exception)}")
+      :ok
+  catch
+    kind, reason ->
+      Logger.warning("Shop DB 保存异常（数据未落盘）：#{shop_id} #{kind} #{inspect(reason)}")
+      :ok
   end
 end

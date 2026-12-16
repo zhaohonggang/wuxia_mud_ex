@@ -472,7 +472,32 @@ defmodule Kantele.World.Item.Meta do
     {:combined, false},
     {:no_clone, false},
     {:no_store, false},
-    {:money_id, nil}
+    {:money_id, nil},
+
+    # ---- §66 cut（LPC `inherit/misc/cutable.c` 物品侧 parts）----
+    # 定义侧 parts 表（`%{part_id => [LEVEL, UNIT, NAME, NAME_LEFT, ID_LEFT,
+    # ASS_PART, VERB, CLONE]}`，由 loader.parse_parts 归一化）与不可割标记；
+    # 运行时 been_cut / set_from 保存在实例嵌入 item.meta（每实例独立，
+    # 见 Kantele.World.Corpse.cut_source/1 与 CutEvent.grounded_instance/2）。
+    {:parts, nil},
+    {:no_cut, nil},
+    {:default_clone, nil},
+
+    # ---- P0-1 put/get 容器（LPC cmds/std/put.c / get.c / feature/move.c）----
+    # - is_container：LPC `int is_container() { return 1; }` 标记（put.c 的
+    #   `dest->is_container()` 守卫）。尸体走 :is_corpse 双路兼容
+    #   （corpse.c 自带 is_container()=1），此处只标普通容器。
+    # - max_encumbrance：LPC `set_max_encumbrance(N)` —— move.c 的重量容量闸
+    #   （目标在祖先环境链上豁免；背包内容器不可达敌人不查此闸）。
+    #   nil = 未设（非房间环境物品恒 nil，命不中此闸）。
+    # - no_get_from：LPC `query("no_get_from")`（put 侧「还是不要打扰人家了。」/
+    #   get from 侧的搜身守卫）。NPC/睡眠角色的同名值走运行态 tmp，不在此落地。
+    # - is_depot：LPC put.c 的 `is_depot_ob()` 快捷方式守卫；全库无对象定义
+    #   该谓词（仅 ganjiang/zhang 的 NPC 分支判定），预留字段待专案回填。
+    {:is_container, false},
+    {:max_encumbrance, nil},
+    {:no_get_from, nil},
+    {:is_depot, false}
   ]
 
   @doc """

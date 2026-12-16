@@ -2345,6 +2345,9 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+doors = {
+  south = { name = "竹门"  other_side_dir = "north"  status = 1 }
+}
     }
 
   room_exits "xiaolu2" {
@@ -2373,6 +2376,9 @@ item_desc = {
   x = 0
   y = -5
   z = 0
+doors = {
+  north = { name = "竹门"  other_side_dir = "south"  status = 1 }
+}
     }
 
   room_exits "xiaoyuan" {
@@ -3061,7 +3067,10 @@ chats = [
         value = 1
         weight = 5000
         unit = "张"
-      }
+
+      is_container = true
+      max_encumbrance = 8000000
+      no_get = 1      }
     }
 
 # Generated from C:/files/git/mud/d/wudang/obj/whiterobe.c by LPCConverter

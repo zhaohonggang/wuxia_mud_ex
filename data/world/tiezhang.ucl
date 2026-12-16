@@ -1285,6 +1285,9 @@ item_desc = {
   flags = [
     "sleep_room"
   ]
+doors = {
+  south = { name = "木门"  other_side_dir = "north"  status = 1 }
+}
     }
 
   room_exits "xxs" {
@@ -1369,6 +1372,9 @@ item_desc = {
   x = 2
   y = 1
   z = 1
+doors = {
+  north = { name = "木门"  other_side_dir = "south"  status = 1 }
+}
     }
 
   room_exits "zoulang_4" {

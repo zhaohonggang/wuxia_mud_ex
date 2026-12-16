@@ -30,8 +30,41 @@ defmodule Kantele.Character.CommandController do
 
     {data, _expanded?} = Kantele.Character.Aliases.expand(data, alias_map(conn))
 
-    # Skip tag escaping for channel commands (general, waidi) to allow color tags
-    is_channel = String.starts_with?(data, "general ") or String.starts_with?(data, "waidi ")
+    # Skip tag escaping for channel commands (general, waidi 及 LPC 多频道
+    # 动词 chat/rumor/sing/bill/ic/party/family/ultra/inter/sys/wiz/debug/
+    # rultra/shout 与其 verb* 表情形式）to allow color tags
+    channel_prefixes = [
+      "general ",
+      "waidi ",
+      "chat ",
+      "rumor ",
+      "sing ",
+      "bill ",
+      "ic ",
+      "party ",
+      "family ",
+      "ultra ",
+      "inter ",
+      "sys ",
+      "wiz ",
+      "debug ",
+      "rultra ",
+      "shout ",
+      "chat* ",
+      "rumor* ",
+      "sing* ",
+      "ic* ",
+      "party* ",
+      "family* ",
+      "ultra* ",
+      "inter* ",
+      "sys* ",
+      "wiz* ",
+      "debug* ",
+      "rultra* "
+    ]
+
+    is_channel = Enum.any?(channel_prefixes, &String.starts_with?(data, &1))
 
     data =
       if is_channel do

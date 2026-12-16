@@ -15,12 +15,18 @@ defmodule Kantele.Communication do
 
   @impl true
   def initial_channels() do
-    [
-      {"general", Kantele.Communication.BroadcastChannel, []},
-      {"rumor", Kantele.Communication.BroadcastChannel, []},
-      {"bill", Kantele.Communication.BroadcastChannel, []},
-      {"waidi", Kantele.Communication.WaidiChannel, []}
-    ]
+    # LPC channeld.c 的 15 频道（sys/wiz/debug/inter/chat/ic/bill/ultra/shout/
+    # rumor/sing/party/family/rultra/waidi）+ EX 兼容 general。
+    # 注册表单一事实源是 Kantele.Character.Channels；这里只给框架建
+    # 频道 GenServer（订阅者广播在频道进程，族群/tune 过滤在玩家进程
+    # ChannelEvent echo 侧，见其 moduledoc）。
+    verbs =
+      Kantele.Character.Channels.all()
+      |> Enum.reject(&(&1 == "league"))
+
+    Enum.map(verbs, fn verb ->
+      {verb, Kantele.Communication.BroadcastChannel, []}
+    end)
   end
 
   @doc """

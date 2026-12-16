@@ -7,6 +7,144 @@ defmodule Kantele.Character.Commands do
     parse("general", :general, fn command ->
       command |> spaces() |> text(:text)
     end)
+
+    # LPC channeld.c 频道动词（dbg 例外见下）。路由顺序在先的同 module 内先匹配；
+    # 每个带参版用 `spaces() |> text(:text)`，要求至少一个空格（裸动词走 bare 版，
+    # LPC 空 arg → "..."）。动词边界靠空格天然分隔：`chatmsg x` 不会被字面量
+    # "chat" 吞掉（parse_fun 要求空格）。bare 版用 eos() 收尾精确匹配整词，
+    # 防止 `chat` 吞 `chatmsg` 这类更长动词（Router.parse/3 不查 leftover）。
+    #
+    # dbg：LPC 表里只有 debug 频道，没有 dbg 动词（dbg 在 LPC 里是巫师命令）。
+    # 这里不注册 dbg，避免与既有 debug 命令冲突。
+    #
+    # 注意顺序：
+    # - `inter*`/`rultra*` 的表情版必须在 speak 版之后注册？speak 版用空格分隔，
+    #   `inter* smile` 输入里第一段是 "inter*"，speak 的 parsep 需要空格紧跟
+    #   "inter"，`*` 不满足，所以先到无妨；但为保持 LPC 分发直觉，表情版写在先。
+    # - `waidi*` 不注册：WaidiCommand 是 EX 的 on/off 子命令模型（非 LPC tune），
+    #   它的 `waidi* <text>` 语义与 LPC 频道表情不同，保留既有行为。
+
+    # ---- 频道表情：verb* emote [target]（LPC do_channel 的 emote 分支）----
+    parse("chat*", :chat_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("rumor*", :rumor_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("sing*", :sing_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("ic*", :ic_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("party*", :party_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("family*", :family_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("ultra*", :ultra_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("inter*", :inter_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("sys*", :sys_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("wiz*", :wiz_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("debug*", :debug_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("rultra*", :rultra_emote, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    # ---- 频道发言：verb <text> ----
+    parse("chat", :chat, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("rumor", :rumor, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("sing", :sing, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("bill", :bill, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("ic", :ic, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("party", :party, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("family", :family, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("ultra", :ultra, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("inter", :inter, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("sys", :sys, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("wiz", :wiz, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("debug", :debug, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("rultra", :rultra, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    parse("shout", :shout, fn command ->
+      command |> spaces() |> text(:text)
+    end)
+
+    # ---- 裸动词（空发言 → "..."，eos() 精确匹配防长动词吞词）----
+    parse("chat", :chat_bare, fn command -> command |> eos() end)
+    parse("rumor", :rumor_bare, fn command -> command |> eos() end)
+    parse("sing", :sing_bare, fn command -> command |> eos() end)
+    parse("bill", :bill_bare, fn command -> command |> eos() end)
+    parse("ic", :ic_bare, fn command -> command |> eos() end)
+    parse("party", :party_bare, fn command -> command |> eos() end)
+    parse("family", :family_bare, fn command -> command |> eos() end)
+    parse("ultra", :ultra_bare, fn command -> command |> eos() end)
+    parse("inter", :inter_bare, fn command -> command |> eos() end)
+    parse("sys", :sys_bare, fn command -> command |> eos() end)
+    parse("wiz", :wiz_bare, fn command -> command |> eos() end)
+    parse("debug", :debug_bare, fn command -> command |> eos() end)
+    parse("rultra", :rultra_bare, fn command -> command |> eos() end)
+    parse("shout", :shout_bare, fn command -> command |> eos() end)
   end
 
   module(WaidiCommand) do
@@ -1184,9 +1322,19 @@ defmodule Kantele.Character.Commands do
       command |> spaces() |> word(:name)
     end)
 
+    parse("detach", :run_bare)
+
+    parse("tuoli", :run, fn command ->
+      command |> spaces() |> word(:name)
+    end)
+
+    parse("tuoli", :run_bare)
+
     parse("叛师", :run, fn command ->
       command |> spaces() |> word(:name)
     end)
+
+    parse("叛师", :run_bare)
   end
 
   module(ExpellCommand) do

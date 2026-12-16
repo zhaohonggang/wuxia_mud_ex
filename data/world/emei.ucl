@@ -478,6 +478,9 @@ direction = "south"
   flags = [
     "sleep_room"
   ]
+doors = {
+  south = { name = "门"  other_side_dir = "north"  status = 1 }
+}
     }
 
   room_exits "fsaxiuxishi" {
@@ -494,6 +497,9 @@ direction = "south"
   x = 11
   y = 9
   z = -15
+doors = {
+  north = { name = "门"  other_side_dir = "south"  status = 1 }
+}
     }
 
   room_exits "fsazhaitang" {
@@ -3166,7 +3172,9 @@ item_desc = {
         armor_prop = {
           armor = 5
         }
-      }
+
+      is_container = true
+      max_encumbrance = 1000      }
     }
 
 # Generated from C:/files/git/mud/d/emei/obj/ycloth.c by LPCConverter

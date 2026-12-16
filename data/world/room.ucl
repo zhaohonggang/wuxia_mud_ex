@@ -71,6 +71,9 @@ zones "room" {
   flags = [
     "no_sleep_room"
   ]
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "dating" {
@@ -116,6 +119,9 @@ zones "room" {
   flags = [
     "sleep_room"
   ]
+doors = {
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "woshi" {
@@ -277,6 +283,9 @@ zones "room" {
   flags = [
     "no_sleep_room"
   ]
+doors = {
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "chashi" {
@@ -487,6 +496,9 @@ zones "room" {
   flags = [
     "no_sleep_room"
   ]
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "yingke" {
@@ -549,6 +561,9 @@ zones "room" {
   flags = [
     "sleep_room"
   ]
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "youxiang" {
@@ -568,6 +583,10 @@ zones "room" {
   flags = [
     "no_sleep_room"
   ]
+doors = {
+  east = { name = "木门"  other_side_dir = "west"  status = 1 }
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "zhongting" {
@@ -652,6 +671,9 @@ zones "room" {
   flags = [
     "sleep_room"
   ]
+doors = {
+  west = { name = "木门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "zuoxiang" {

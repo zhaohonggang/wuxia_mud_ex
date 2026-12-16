@@ -136,7 +136,12 @@ defmodule Kantele.World.Corpse do
       :contents => contents || [],
       :decay_phase => 0,
       :victim_name => victim,
-      :aliases => ["corpse", "尸体", "尸首"]
+      :aliases => ["corpse", "尸体", "尸首"],
+      # cutable 通用尸体表（LPC clone/misc/corpse.c parts 原表，main_part_level=0）
+      :parts => Kantele.Item.Cutable.default_parts(),
+      :been_cut => [],
+      :default_clone => "clone_lib:part",
+      :no_cut => %{}
     }
 
     %Instance{
@@ -214,6 +219,144 @@ defmodule Kantele.World.Corpse do
 
   def put_contents(instance, _contents), do: instance
 
+  # ---- 可割来源（cutable 双形态统一读取） ----
+
+  @doc """
+  统一读取物品实例的可割来源（角色型走 NpcCutEvent，物品型走房间本地）。
+  来源依次取嵌入 `item.meta`（atom/字符串键双兼容）与世界物品定义的
+  `item.meta`（struct 转 plain）。parts 为 nil / 非 map 时返回 nil。
+  """
+  def cut_source(instance) when is_map(instance) do
+    embedded = cut_embedded_meta(instance)
+
+    item_meta =
+      case item_definition(instance) do
+        nil -> %{}
+        item -> to_plain_meta(item.meta)
+      end
+
+    parts = meta_pick(embedded, item_meta, "parts")
+
+    if is_map(parts) and map_size(parts) > 0,
+      do: build_source(instance, embedded, item_meta, parts)
+  end
+
+  def cut_source(_), do: nil
+
+  defp build_source(instance, embedded, item_meta, parts) do
+    name = item_name(instance, embedded, item_meta)
+    default_clone = meta_pick(embedded, item_meta, "default_clone")
+
+    %{
+      id: Map.get(instance, :id),
+      instance_id: Map.get(instance, :id),
+      name: name,
+      parts: parts,
+      been_cut: List.wrap(meta_pick(embedded, item_meta, "been_cut")) |> Enum.reject(&is_nil/1),
+      no_cut: normalize_no_cut(meta_pick(embedded, item_meta, "no_cut")),
+      default_clone: default_clone
+    }
+  end
+
+  defp to_plain_meta(nil), do: %{}
+
+  defp to_plain_meta(meta) when is_map(meta) do
+    plain = if Map.has_key?(meta, :__struct__), do: Map.from_struct(meta), else: meta
+    Map.new(plain, fn {k, v} -> {to_string(k), v} end)
+  end
+
+  defp to_plain_meta(_), do: %{}
+
+  defp cut_embedded_meta(instance) do
+    case Map.get(instance, :item) do
+      %{meta: meta} when is_map(meta) -> meta
+      _ -> %{}
+    end
+  end
+
+  defp item_definition(instance) do
+    id = Map.get(instance, :item_id)
+
+    cond do
+      # 嵌入定义优先（运行时/测试构造的实例 item 已在场）：其 meta 即定义侧
+      match?(%{item: %{meta: meta}} when is_map(meta), instance) ->
+        case embedded_item(instance) do
+          %{meta: meta} -> %{meta: meta}
+          _ -> nil
+        end
+
+      is_binary(id) ->
+        case Kantele.World.Items.get(id) do
+          {:ok, item} -> item
+          _ -> nil
+        end
+
+      true ->
+        nil
+    end
+  end
+
+  defp embedded_item(instance) do
+    case Map.get(instance, :item) do
+      item when is_map(item) -> item
+      _ -> nil
+    end
+  end
+
+  defp item_name(instance, embedded, item_meta) do
+    first_non_empty([
+      meta_name(embedded),
+      embedded_item_name(instance),
+      Map.get(item_meta, "name"),
+      Map.get(instance, :name),
+      "尸体"
+    ])
+  end
+
+  defp meta_name(meta) do
+    case Map.get(meta, :name) || Map.get(meta, "name") do
+      n when is_binary(n) and n != "" -> n
+      _ -> nil
+    end
+  end
+
+  defp embedded_item_name(instance) do
+    case embedded_item(instance) do
+      %{name: n} when is_binary(n) and n != "" -> n
+      _ -> nil
+    end
+  end
+
+  defp first_non_empty([]), do: nil
+
+  defp first_non_empty([value | rest]) when is_binary(value) and value != "", do: value
+  defp first_non_empty([_ | rest]), do: first_non_empty(rest)
+
+  defp meta_pick(embedded, item_meta, key) do
+    case pick_present(embedded, key) do
+      nil -> pick_present(item_meta, key)
+      value -> value
+    end
+  end
+
+  defp pick_present(map, key) do
+    if Map.has_key?(map, key), do: Map.get(map, key)
+  end
+
+  defp normalize_no_cut(nil), do: %{}
+  defp normalize_no_cut(m) when is_map(m), do: m
+  defp normalize_no_cut(_), do: %{}
+
+  @doc "向物品实例的嵌入 been_cut 追加已割 id（房间本地回写用，原子由调用方进程内完成）"
+  def cut_append_been_cut(%{item: %{meta: meta} = item} = instance, ids)
+      when is_map(meta) and is_list(ids) do
+    current = (Map.get(meta, :been_cut) || Map.get(meta, "been_cut") || []) |> List.wrap()
+
+    %{instance | item: %{item | meta: Map.put(meta, :been_cut, current ++ ids)}}
+  end
+
+  def cut_append_been_cut(instance, _ids), do: instance
+
   @doc "尸体容器？"
   def corpse?(%{item: %{meta: meta}}) when is_map(meta) do
     Map.get(meta, :is_corpse) == true or Map.get(meta, "is_corpse") == true
@@ -281,13 +424,10 @@ defmodule Kantele.World.Corpse do
     {name, description, aliases} =
       case phase do
         1 ->
-          {"腐烂的尸体",
-           "这具尸体显然已经躺在这里有一段时间了，正散发著一股腐尸的味道。",
-           ["corpse", "尸体", "尸首", "腐烂的尸体"]}
+          {"腐烂的尸体", "这具尸体显然已经躺在这里有一段时间了，正散发著一股腐尸的味道。", ["corpse", "尸体", "尸首", "腐烂的尸体"]}
 
         _ ->
-          {"枯乾的骸骨", "这副骸骨已经躺在这里很久了。",
-           ["skeleton", "骸骨", "枯乾的骸骨"]}
+          {"枯乾的骸骨", "这副骸骨已经躺在这里很久了。", ["skeleton", "骸骨", "枯乾的骸骨"]}
       end
 
     case item do
@@ -296,6 +436,8 @@ defmodule Kantele.World.Corpse do
           meta
           |> Map.put(:decay_phase, phase)
           |> Map.put(:aliases, aliases)
+          # 腐烂后不可再割（LPC decay 三段后尸体消失；骸骨阶段 parts 清空）
+          |> maybe_clear_parts(phase)
 
         %{instance | item: %{item | name: name, description: description, meta: new_meta}}
 
@@ -303,6 +445,10 @@ defmodule Kantele.World.Corpse do
         instance
     end
   end
+
+  # 骸骨阶段起 parts 清空（已无肉可割）；腐烂阶段（phase 1）保留
+  defp maybe_clear_parts(meta, phase) when phase >= 2, do: Map.put(meta, :parts, nil)
+  defp maybe_clear_parts(meta, _phase), do: meta
 
   defp corpse_name(%{item: %{name: name}}) when is_binary(name), do: name
   defp corpse_name(_), do: "尸体"

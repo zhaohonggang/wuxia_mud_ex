@@ -2318,7 +2318,9 @@ zones "clone_lib" {
         value = 200
         weight = 600
         unit = "只"
-      }
+
+      is_container = true
+      max_encumbrance = 200      }
     }
 
 # Source: C:/files/git/mud/clone/misc/yangjing.c
@@ -9095,6 +9097,263 @@ zones "clone_lib" {
       is_corpse = true
       no_get = "你搬不动这具尸体。"
         base_unit = "粒"
+        # §66 cut（LPC clone/misc/corpse.c parts 原表，main_part_level=0）
+        default_clone = "clone_lib:part"
+        parts = {
+          left_arm = {
+            level = 0
+            unit = "条"
+            name = "左臂"
+            name_left = "手臂"
+            id_left = "arm"
+            verb = "剁下"
+            ass_part = {
+              left_hand = "hand"
+            }
+          }
+          left_hand = {
+            level = 1
+            unit = "只"
+            name = "左手"
+            name_left = "手掌"
+            id_left = "hand"
+            verb = "剁下"
+            ass_part = {
+              left_thumb = "thumb"
+              left_forefinger = "forefinger"
+              left_middle_finger = "middle finger"
+              left_ring_finger = "ring finger"
+              left_little_finger = "little finger"
+            }
+          }
+          left_thumb = {
+            level = 2
+            unit = "根"
+            name = "左手大拇指"
+            name_left = "大拇指"
+            id_left = "thumb"
+          }
+          left_forefinger = {
+            level = 2
+            unit = "根"
+            name = "左手食指"
+            name_left = "食指"
+            id_left = "forefinger"
+          }
+          left_middle_finger = {
+            level = 2
+            unit = "根"
+            name = "左手中指"
+            name_left = "中指"
+            id_left = "middle finger"
+          }
+          left_ring_finger = {
+            level = 2
+            unit = "根"
+            name = "左手无名指"
+            name_left = "无名指"
+            id_left = "ring finger"
+          }
+          left_little_finger = {
+            level = 2
+            unit = "根"
+            name = "左手小指"
+            name_left = "小指"
+            id_left = "little finger"
+          }
+          right_arm = {
+            level = 0
+            unit = "条"
+            name = "右臂"
+            name_left = "手臂"
+            id_left = "arm"
+            verb = "剁下"
+            ass_part = {
+              right_hand = "hand"
+            }
+          }
+          right_hand = {
+            level = 1
+            unit = "只"
+            name = "右手"
+            name_left = "手掌"
+            id_left = "hand"
+            verb = "剁下"
+            ass_part = {
+              right_thumb = "thumb"
+              right_forefinger = "forefinger"
+              right_middle_finger = "middle finger"
+              right_ring_finger = "ring finger"
+              right_little_finger = "little finger"
+            }
+          }
+          right_thumb = {
+            level = 2
+            unit = "根"
+            name = "右手大拇指"
+            name_left = "大拇指"
+            id_left = "thumb"
+          }
+          right_forefinger = {
+            level = 2
+            unit = "根"
+            name = "右手食指"
+            name_left = "食指"
+            id_left = "forefinger"
+          }
+          right_middle_finger = {
+            level = 2
+            unit = "根"
+            name = "右手中指"
+            name_left = "中指"
+            id_left = "middle finger"
+          }
+          right_ring_finger = {
+            level = 2
+            unit = "根"
+            name = "右手无名指"
+            name_left = "无名指"
+            id_left = "ring finger"
+          }
+          right_little_finger = {
+            level = 2
+            unit = "根"
+            name = "右手小指"
+            name_left = "小指"
+            id_left = "little finger"
+          }
+          left_leg = {
+            level = 0
+            unit = "条"
+            name = "左腿"
+            name_left = "人腿"
+            id_left = "leg"
+            verb = "剁下"
+            ass_part = {
+              left_foot = "foot"
+            }
+          }
+          left_foot = {
+            level = 1
+            unit = "只"
+            name = "左脚"
+            name_left = "人脚"
+            id_left = "foot"
+            verb = "剁下"
+            ass_part = {
+              left_toes = "toes"
+            }
+          }
+          left_toes = {
+            level = 2
+            unit = "根"
+            name = "左脚趾"
+            name_left = "脚趾"
+            id_left = "toes"
+          }
+          right_leg = {
+            level = 0
+            unit = "条"
+            name = "右腿"
+            name_left = "人腿"
+            id_left = "leg"
+            verb = "剁下"
+            ass_part = {
+              right_foot = "foot"
+            }
+          }
+          right_foot = {
+            level = 1
+            unit = "只"
+            name = "右脚"
+            name_left = "人脚"
+            id_left = "foot"
+            verb = "剁下"
+            ass_part = {
+              right_toes = "toes"
+            }
+          }
+          right_toes = {
+            level = 2
+            unit = "根"
+            name = "右脚趾"
+            name_left = "脚趾"
+            id_left = "toes"
+          }
+          head = {
+            level = 0
+            unit = "颗"
+            name = "头"
+            name_left = "人头"
+            id_left = "head"
+            verb = "砍下"
+            clone = "clone_lib:head"
+            ass_part = {
+              left_eye = "left eye"
+              right_eye = "right eye"
+              nose = "nose"
+              left_ear = "left ear"
+              right_ear = "right ear"
+              hair = "hair"
+              tongue = "tongue"
+            }
+          }
+          left_eye = {
+            level = 1
+            unit = "只"
+            name = "左眼"
+            name_left = "眼珠"
+            id_left = "eye"
+            verb = "挖出"
+          }
+          right_eye = {
+            level = 1
+            unit = "只"
+            name = "右眼"
+            name_left = "眼珠"
+            id_left = "eye"
+            verb = "挖出"
+          }
+          left_ear = {
+            level = 1
+            unit = "只"
+            name = "左耳"
+            name_left = "耳朵"
+            id_left = "ear"
+          }
+          right_ear = {
+            level = 1
+            unit = "只"
+            name = "右耳"
+            name_left = "耳朵"
+            id_left = "ear"
+          }
+          nose = {
+            level = 1
+            unit = "只"
+            name = "鼻子"
+            name_left = "鼻子"
+            id_left = "nose"
+          }
+          hair = {
+            level = 1
+            unit = "束"
+            name = "头发"
+            name_left = "头发"
+            clone = "clone_lib:hair"
+          }
+          tongue = {
+            level = 1
+            unit = "条"
+            name = "舌头"
+            name_left = "舌头"
+          }
+          genitals = {
+            level = 1
+            unit = "根"
+            name = "生殖器"
+          }
+        }
       }
     }
 
@@ -9129,6 +9388,12 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+    meta = {
+      is_container = true
+      max_encumbrance = 200
+      weight = 1200
+      value = 20000
+    }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -9162,6 +9427,12 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+    meta = {
+      is_container = true
+      max_encumbrance = 10000
+      weight = 500
+      value = 0
+    }
     }
 
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
@@ -9262,6 +9533,13 @@ zones "clone_lib" {
     "get",
     "drop"
   ]
+    meta = {
+      is_container = true
+      max_encumbrance = 600
+      weight = 1000
+      value = 2500
+      no_sell = 1
+    }
     }
 
 # 来自 LPC clone/misc/swmuding.c

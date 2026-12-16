@@ -159,6 +159,9 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+doors = {
+  in = { name = "小门"  other_side_dir = "out"  status = 1 }
+}
     }
 
   room_exits "fufengshan" {
@@ -277,6 +280,9 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+doors = {
+  out = { name = "小门"  other_side_dir = "in"  status = 1 }
+}
     }
 
   room_exits "houyuan" {
@@ -1066,6 +1072,9 @@ item_desc = {
   x = -3
   y = -6
   z = 1
+doors = {
+  east = { name = "小门"  other_side_dir = "west"  status = 1 }
+}
     }
 
   room_exits "sleeproom" {
@@ -1082,6 +1091,9 @@ item_desc = {
   x = -2
   y = -6
   z = 1
+doors = {
+  west = { name = "小门"  other_side_dir = "east"  status = 1 }
+}
     }
 
   room_exits "tieqinju" {
