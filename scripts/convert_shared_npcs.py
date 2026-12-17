@@ -37,7 +37,21 @@ import argparse
 import io
 import os
 import re
+import shutil
 import sys
+import uuid
+
+BAK_ROOT = 'c:/files/git/bak'
+
+
+def move_to_bak(path):
+    """把 path（文件或目录）移到 c:/files/git/bak/<随机目录> 下，不直接删除。"""
+    os.makedirs(BAK_ROOT, exist_ok=True)
+    rand_dir = os.path.join(BAK_ROOT, 'bak_' + uuid.uuid4().hex[:8])
+    os.makedirs(rand_dir, exist_ok=True)
+    dest = os.path.join(rand_dir, os.path.basename(path))
+    shutil.move(path, dest)
+    return dest
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
@@ -261,7 +275,7 @@ def main():
                     f.write('inherit NPC;\n' + src)
                 ucl, _ = unwrap(conv.convert_file(tmp, zone_id=ZONE, include_header=True))
             finally:
-                shutil.rmtree(tmpdir, ignore_errors=True)
+                move_to_bak(tmpdir)
             cid, blk = extract(ucl, 'characters')
 
         if not blk:

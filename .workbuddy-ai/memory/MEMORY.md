@@ -5,7 +5,7 @@
 - 禁自行全量回归（UG-12 已归档）；定向测试必跑。commit/push 需用户明确授权且带 `character_metadata_backup.sql`。
 - ex 改动 `mix compile` 必过；UCL 改动 `python scripts/validate_ucl.py <文件>` 必过；UTF-8。
 - **数据库迁移铁律（AGENTS.md §0.6，2026-12-15 用户确立）**：一切迁移只进 dev 库 `ex_venture_dev`（`127.0.0.1:15432`），禁跑 test/本地 5432 库冒充；只增量加表/加列/加索引，**禁删表/删列/清表/重置库**；必须删数据先完整告知用户（原因/范围/回滚）等确认。撞历史欠账（如 schema_migrations 记录缺失致 duplicate_column）绕行最小增量（等价 SQL 仅补缺失项 + 登记版本号）；迁移后实查验证并记当日日志。
-- **构建产物直删（2026-12-15 用户确立）**：删 `.beam` 等构建产物（`_build*/**/*.beam`、编译中间产物）**直接删除**（`rm -rf`/`del /F`），禁进回收站、禁软删/备份恢复；构建产物随时可重编译。仅限构建产物，个人文件仍按安全规则（清单→确认→备份→回收站）。详见 AGENTS.md「构建产物删除规则」。
+- **构建产物处理（2026-12-15 用户确立，2026-12-16 用户变更）**：处理 `.beam` 等构建产物（`_build*/**/*.beam`、编译中间产物）**不得直接删除**，必须移动到 `c:\files\git\bak` 下的随机目录，由用户稍后自行删除；禁直接 `rm -rf`/`del /F`，禁进回收站、禁软删/备份恢复；构建产物随时可重编译。仅限构建产物，个人文件仍按安全规则（清单→确认→备份→回收站）。详见 AGENTS.md「构建产物处理规则」。
 
 ## 环境
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。

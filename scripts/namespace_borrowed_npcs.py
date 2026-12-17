@@ -36,7 +36,20 @@ import re
 import shutil
 import sys
 import tempfile
+import uuid
 from collections import defaultdict
+
+BAK_ROOT = 'c:/files/git/bak'
+
+
+def move_to_bak(path):
+    """把 path（文件或目录）移到 c:/files/git/bak/<随机目录> 下，不直接删除。"""
+    os.makedirs(BAK_ROOT, exist_ok=True)
+    rand_dir = os.path.join(BAK_ROOT, 'bak_' + uuid.uuid4().hex[:8])
+    os.makedirs(rand_dir, exist_ok=True)
+    dest = os.path.join(rand_dir, os.path.basename(path))
+    shutil.move(path, dest)
+    return dest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORLD = os.path.join(ROOT, 'data', 'world')
@@ -370,7 +383,7 @@ def definition_for(new_id, sz, name, lpc_root, zone_ucl_cache, conv):
             if norm(nm) == norm(name):
                 return rename_char_block(ucl[b0:b1], new_id)
     finally:
-        shutil.rmtree(tmpd, ignore_errors=True)
+        move_to_bak(tmpd)
     return None
 
 

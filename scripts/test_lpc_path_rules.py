@@ -18,9 +18,23 @@ Run:
 """
 
 import os
+import shutil
 import sys
+import uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+BAK_ROOT = 'c:/files/git/bak'
+
+
+def move_to_bak(path):
+    """把 path（文件或目录）移到 c:/files/git/bak/<随机目录> 下，不直接删除。"""
+    os.makedirs(BAK_ROOT, exist_ok=True)
+    rand_dir = os.path.join(BAK_ROOT, 'bak_' + uuid.uuid4().hex[:8])
+    os.makedirs(rand_dir, exist_ok=True)
+    dest = os.path.join(rand_dir, os.path.basename(path))
+    shutil.move(path, dest)
+    return dest
 
 import lpc_converter as C  # noqa: E402
 
@@ -447,7 +461,7 @@ void create() { set("short", "石块"); }
 try:
     check("inherit ITEM stays an item", LP.resolve_type(_QUARRY_ITEM), 'item')
 finally:
-    os.unlink(_QUARRY_ITEM)
+    move_to_bak(_QUARRY_ITEM)
 
 # The real base classes are the ground truth for the walk.
 for name, want in [('quarry', 'npc'), ('worm', 'npc'), ('snake', 'npc'),
@@ -506,12 +520,7 @@ try:
     check("npc/ directory still wins", LP.resolve_type(
         os.path.join(npc_dir, 'y')), 'npc')
 finally:
-    for dirpath, dirs, names in os.walk(_tmp, topdown=False):
-        for n in names:
-            os.unlink(os.path.join(dirpath, n))
-        for d in dirs:
-            os.rmdir(os.path.join(dirpath, d))
-    os.rmdir(_tmp)
+    move_to_bak(_tmp)
 
 # With no source directory to resolve against, the old spelling guess stands in
 # rather than silently dropping the reference to the floor.

@@ -38,7 +38,21 @@ import argparse
 import io
 import os
 import re
+import shutil
 import sys
+import uuid
+
+BAK_ROOT = 'c:/files/git/bak'
+
+
+def move_to_bak(path):
+    """把 path（文件或目录）移到 c:/files/git/bak/<随机目录> 下，不直接删除。"""
+    os.makedirs(BAK_ROOT, exist_ok=True)
+    rand_dir = os.path.join(BAK_ROOT, 'bak_' + uuid.uuid4().hex[:8])
+    os.makedirs(rand_dir, exist_ok=True)
+    dest = os.path.join(rand_dir, os.path.basename(path))
+    shutil.move(path, dest)
+    return dest
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
@@ -307,7 +321,7 @@ def convert_one(conv, path):
         ucl2, _c2 = _unwrap(conv.convert_file(tmp, zone_id=ZONE,
                                               include_header=True))
     finally:
-        shutil.rmtree(tmpdir, ignore_errors=True)
+        move_to_bak(tmpdir)
 
     block2, why2 = _extract_item_block(ucl2)
     if block2 is None:

@@ -39,6 +39,19 @@ import re
 import shutil
 import subprocess
 import sys
+import uuid
+
+BAK_ROOT = 'c:/files/git/bak'
+
+
+def move_to_bak(path):
+    """把 path（文件或目录）移到 c:/files/git/bak/<随机目录> 下，不直接删除。"""
+    os.makedirs(BAK_ROOT, exist_ok=True)
+    rand_dir = os.path.join(BAK_ROOT, 'bak_' + uuid.uuid4().hex[:8])
+    os.makedirs(rand_dir, exist_ok=True)
+    dest = os.path.join(rand_dir, os.path.basename(path))
+    shutil.move(path, dest)
+    return dest
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
@@ -308,7 +321,7 @@ def main():
             with open(tmpf, 'w', encoding='utf-8', newline='') as fh:
                 fh.write('\n'.join(new_lines))
             after = validate_file(tmpf)
-            os.remove(tmpf)
+            move_to_bak(tmpf)
             new_issues = after - before
             if new_issues:
                 gate_failures.append((zone, sorted(new_issues)[:5]))
