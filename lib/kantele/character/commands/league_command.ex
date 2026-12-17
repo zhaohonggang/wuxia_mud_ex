@@ -24,10 +24,16 @@ defmodule Kantele.Character.LeagueCommand do
 
   alias Kalevala.Event
   alias Kantele.Character.CommandView
+  alias Kantele.Character.Combat
+  alias Kantele.Character.Combat.StatusTracker
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Presence
   alias Kantele.Character.Records
   alias Kantele.League
+  alias Kantele.Npc.EngageRule
+  alias Kantele.World
+  alias Kantele.World.Room
+  alias Kantele.World.NpcActions.NpcAttack
 
   def run(conn, %{"rest" => rest}) do
     rest = String.trim(rest || "")
@@ -528,18 +534,170 @@ defmodule Kantele.Character.LeagueCommand do
         render_msg(conn, "你没有足够权限号召同盟成员参与战斗！\n")
 
       true ->
-        target =
-          Enum.find(Presence.characters(), &(&1.id == arg or String.starts_with?(&1.name, arg)))
-
-        if is_nil(target) do
-          render_msg(conn, "你想攻击谁？\n")
-        else
-          render_msg(conn, "你振臂一呼：「#{league.league_name}」的兄弟们，一起对付#{target.name}！\n")
-        end
+        do_kill(conn, character, league, arg)
     end
   end
 
   defp kill(conn, _), do: render_msg(conn, "你想攻击谁？\n")
+
+  # LPC cmds/usr/league.c league_kill：号召同房间同盟成员协同攻击目标。
+  # 逐条对齐 LPC 门控：no_fight → 目标定位 → 活人判定 → 领袖未发话 →
+  # 成员过滤 → 人数门槛 → 自杀/同盟目标 → accept_kill → 协同开战。
+  defp do_kill(conn, character, league, arg) do
+    room_id = character.room_id
+    flags = room_flags(conn, room_id)
+
+    # ① no_fight：房间禁止动手（LPC env->query("no_fight"））
+    cond do
+      "no_fight" in flags ->
+        render_msg(conn, "这里不能战斗。\n")
+
+      # ② 目标定位 → 后续门控
+      true ->
+        do_kill_target(conn, character, league, arg, room_id)
+    end
+  end
+
+  defp do_kill_target(conn, character, league, arg, room_id) do
+    # ② 目标定位：同房间，按 id 或名字前缀匹配（LPC present(arg, env)）
+    target_candidate =
+      Enum.find(room_characters(conn), fn c ->
+        c.id == arg or String.starts_with?(c.name, arg)
+      end)
+
+    cond do
+      is_nil(target_candidate) ->
+        render_msg(conn, "你想攻击谁？\n")
+
+      # ③ 非活人/尸体（LPC !is_character() || is_corpse()）
+      dead?(target_candidate) ->
+        render_msg(conn, "看清楚了，那不是活人！\n")
+
+      # ④ 及后续门控
+      true ->
+        do_kill_leader(conn, character, league, target_candidate)
+    end
+  end
+
+  defp do_kill_leader(conn, character, league, target) do
+    # ④ 领袖都还没发话：遍历同房间所有人（未过滤，LPC all_inventory 先遍历）
+    if Enum.any?(room_characters(conn), fn c -> c.id == league.leader_id end) do
+      render_msg(conn, "领袖都还没发话，你着什么急？\n")
+    else
+      do_kill_members(conn, character, league, target)
+    end
+  end
+
+  defp do_kill_members(conn, character, league, target) do
+    # ⑤ 成员过滤：活人、非做事中、同联盟、未开启 no_kill、非目标本人
+    participants =
+      Enum.filter(room_characters(conn), fn c ->
+        not dead?(c) and
+          not busy?(c) and
+          league_member?(c, league) and
+          not no_kill?(c) and
+          c.id != target.id
+      end)
+
+    cond do
+      length(participants) <= 1 ->
+        render_msg(conn, "目前没有人能听你号召！\n")
+
+      # ⑥ 自杀（LPC obj == me）
+      target.id == character.id ->
+        render_msg(conn, "什么？你要自杀也不要叫别人啊！\n")
+
+      # ⑦ 同盟目标（LPC league_name == obj->query("league/league_name")）
+      same_league?(target, league) ->
+        render_msg(conn, "你想攻击你自己同盟成员？好像没人会听你的话。\n")
+
+      # ⑧ accept_kill / EngageRule → 协同开战
+      true ->
+        do_kill_accept(conn, character, league, target, participants)
+    end
+  end
+
+  defp do_kill_accept(conn, character, league, target, participants) do
+    # ⑧ accept_kill / EngageRule：目标可否被杀
+    case EngageRule.decide(target.meta, "kill", target.name, target, character) do
+      {:deny, msg} ->
+        render_msg(conn, msg)
+
+      _ ->
+        # ⑨ 广播 + 协同开战：每位参与者 kill_ob(目标)，目标反向开战
+        do_kill_engage(conn, character, league, target, participants)
+    end
+  end
+
+  defp do_kill_engage(conn, character, league, target, participants) do
+    room_id = character.room_id
+
+    # LPC message_vision：$N一挥手，喝道：“「league」的兄弟们大家一起来对付obj！”
+    Room.tell_room(
+      %Kantele.World.Room{id: room_id},
+      "\n#{character.name}一挥手，喝道：「#{league.league_name}」的兄弟们大家一起来对付#{target.name}！”\n\n"
+    )
+
+    # 逐位参与者 kill_ob(target)：双方各收 combat/start（type: "kill"），
+    # CombatEvent.start/2 会登记 killer / want_kills 意图（对应 LPC want_kill / kill_flag）
+    Enum.each(participants, fn p ->
+      NpcAttack.kill_ob(p, target)
+    end)
+
+    render_msg(conn, "你振臂一呼：「#{league.league_name}」的兄弟们，一起对付#{target.name}！\n")
+  end
+
+  # ---- kill helpers ----
+
+  defp dead?(character) do
+    StatusTracker.dead?(character.id) or String.contains?(character.status || "", "尸体")
+  end
+
+  defp busy?(character) do
+    combat = Map.get(character.meta || %{}, :combat) || Combat.new()
+    Combat.busy?(combat)
+  end
+
+  defp league_member?(character, league) do
+    case PlayerMeta.league(character.meta) do
+      nil -> false
+      l -> l.league_name == league.league_name
+    end
+  end
+
+  defp no_kill?(character) do
+    case PlayerMeta.league(character.meta) do
+      nil -> false
+      l -> Map.get(l.set, :no_kill, 0) > 0
+    end
+  end
+
+  defp same_league?(target, league) do
+    case PlayerMeta.league(target.meta) do
+      nil -> false
+      l -> l.league_name == league.league_name
+    end
+  end
+
+  # 同房间角色列表：支持 conn.private 注入（单测），回退 Presence.characters()
+  defp room_characters(conn) do
+    chars =
+      case Map.get(conn.private || %{}, :characters) do
+        chars when is_list(chars) -> chars
+        _ -> Presence.characters()
+      end
+
+    Enum.filter(chars, &(&1.room_id == conn.character.room_id))
+  end
+
+  # 房间 flags：支持 conn.private 注入（单测），回退 Kantele.World.room_flags/1
+  defp room_flags(conn, room_id) do
+    case Map.get(conn.private || %{}, :room_flags) do
+      fun when is_function(fun, 1) -> fun.(room_id)
+      flags when is_list(flags) -> flags
+      _ -> World.room_flags(room_id)
+    end
+  end
 
   # ---- out ----
 

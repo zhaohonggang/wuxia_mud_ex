@@ -16,6 +16,7 @@ defmodule Kantele.Character.PkdCommand do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.Pkd
+  alias Kantele.Util.ChineseNumber
 
   @subcommands ~w[join quit]
 
@@ -45,36 +46,55 @@ defmodule Kantele.Character.PkdCommand do
     show_status(conn)
   end
 
-  # ---- 显示赛事状态 ----
+  # ---- 显示赛事状态（LPC cmds/usr/pkd.c:7-49）----
 
   defp show_status(conn) do
     Pkd.ensure!()
 
-    state = Pkd.read_state()
-    competitors = Pkd.query_all_competitor()
-
-    state_text =
-      case state.state do
-        :none -> "当前无屠人赛事。"
-        :ready -> "屠人赛事正处于报名期，可使用 `pkd join` 报名。"
-        :starting -> "屠人赛事即将开始，报名已关闭。"
-        :pking -> "屠人赛事正在进行中。"
-      end
-
-    competitor_list =
-      if length(competitors) > 0 do
-        Enum.join(Enum.map(competitors, fn c ->
-          "  #{c.name} (经验 #{c.combat_exp})"
-        end), "\n")
+    text =
+      if Pkd.is_ready() do
+        "现在正在报名呢，等会儿再说。\n"
       else
-        "  （暂无竞争者）"
+        competitor_status(conn, Pkd.query_all_competitor())
       end
 
     conn
-    |> render(CommandView, "text", %{
-      text: "=== 屠人场赛事状态 ===\n#{state_text}\n\n竞争者列表：\n#{competitor_list}\n=====================\n"
-    })
+    |> render(CommandView, "text", %{text: text})
     |> prompt(CommandView, "prompt", %{})
+  end
+
+  defp competitor_status(_conn, competitors) when competitors == [] do
+    if Pkd.is_pking() do
+      "无法和 PK DAEMON 进行正常的联系。\n"
+    else
+      "现在屠人场内并没有什么人。\n"
+    end
+  end
+
+  defp competitor_status(conn, competitors) do
+    case Enum.reject(competitors, &(&1.id == conn.character.id)) do
+      [] -> "现在屠人场中只有你一个人了。\n"
+      others -> format_competitors(others)
+    end
+  end
+
+  defp format_competitors(others) do
+    header =
+      "现在屠人场中除了你还剩下#{ChineseNumber.to_chinese(length(others))}人，他们是：\n" <>
+        "≡----------------------------------------------------------------------≡\n"
+
+    rows =
+      others
+      |> Enum.with_index()
+      |> Enum.map_join(fn {competitor, index} ->
+        "#{String.pad_trailing("#{competitor.name}(#{competitor.id})", 20)}" <>
+          if(rem(index + 1, 4) == 0, do: "\n", else: "")
+      end)
+
+    tail = if rem(length(others), 4) == 0, do: "", else: "\n"
+
+    header <>
+      rows <> tail <> "≡----------------------------------------------------------------------≡\n"
   end
 
   # ---- 子命令处理 ----

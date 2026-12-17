@@ -140,6 +140,19 @@ defmodule Kantele.Character.ConditionEvent do
     |> put_session_cond("cond_applyer", Map.get(cleared, :cond_applyer))
   end
 
+  @doc """
+  整表恢复 condition（对应 LPC `apply_condition(ks[i], cnd[ks[i]])` 逐条回填）。
+
+  与 `clear_all/1` 配对使用：PK_D 进场时备份整表并清空，退场/淘汰时原样恢复；
+  非空表恢复后重新开动 1s 心跳，避免条件永远不再结算。
+  """
+  def restore_all(conn, conditions, applyer) do
+    conn
+    |> put_session_cond("conditions", if(is_map(conditions), do: conditions, else: nil))
+    |> put_session_cond("cond_applyer", if(is_map(applyer), do: applyer, else: nil))
+    |> maybe_schedule_next()
+  end
+
   # ---- 主循环心跳 ----
 
   def tick(conn, _event) do

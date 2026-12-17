@@ -1,13 +1,14 @@
 defmodule Kantele.Feature.Damage do
   @moduledoc """
   伤害/治疗/昏迷/死亡/复活/心跳回复系统（对应 LPC feature_damage.c / feature_damage.ex）
-  
+
   纯函数逻辑已在 `lpc_example/ex/feature_damage/feature_damage.ex` 移植并测试通过；
   本模块负责把纯逻辑接入真实框架：Character/Combat/World 循环。
   """
 
   alias Kantele.Character.{Vitals, Stats, PlayerMeta}
   alias Kantele.Character.Combat
+  alias Kantele.Character.Pkd
   alias Kantele.Scheduler
   alias Kantele.World.ZoneCache
 
@@ -39,6 +40,29 @@ defmodule Kantele.Feature.Damage do
 
   defp delete_temp(character, key),
     do: %{character | meta: PlayerMeta.delete_temp(character.meta, key)}
+
+  # LPC PK_D override 的 EX 等价：只有入赛玩家才询问 daemon，普通战斗零开销。
+  defp pkd_check_out?(character), do: pkd_check_out?(character, nil)
+
+  defp pkd_check_out?(character, killer) do
+    meta = character.meta || %{}
+
+    if match?(%PlayerMeta{}, meta) and PlayerMeta.get_temp(meta, "pkd/in_competition") do
+      Pkd.check_out(character, pkd_killer_name(meta, killer))
+    else
+      false
+    end
+  end
+
+  defp pkd_killer_name(meta, killer) do
+    damage = Map.get(meta, :damage) || %{}
+
+    cond do
+      is_binary(killer) -> killer
+      is_map(killer) -> Map.get(killer, :name)
+      true -> Map.get(damage, :last_damage_name) || Map.get(meta, :last_damage_name)
+    end
+  end
 
   # ---------------------------------------------------------------------------
 
@@ -197,6 +221,17 @@ defmodule Kantele.Feature.Damage do
 
   @doc "昏迷处理（对应 LPC unconcious/2）"
   def unconcious(character) do
+    # LPC PK_D 给入赛玩家 set_override("unconcious", PK_D->check_out)。
+    # EX daemon 不能改角色进程的 override，故用 pkd/in_competition 临时标记
+    # 在这里复刻：命中后由 daemon 发 pkd/check_out 事件落地淘汰，不再走普通昏迷。
+    if pkd_check_out?(character) do
+      {:ok, character}
+    else
+      do_unconcious(character)
+    end
+  end
+
+  defp do_unconcious(character) do
     cond do
       not living?(character) ->
         {:ok, character}
@@ -322,6 +357,15 @@ defmodule Kantele.Feature.Damage do
 
   @doc "死亡处理（对应 LPC die/3）"
   def die(character, killer \\ nil) do
+    # LPC PK_D 同样 override 了 die；命中即由 check_out 接管淘汰流程。
+    if pkd_check_out?(character, killer) do
+      {:ok, character}
+    else
+      do_die(character, killer)
+    end
+  end
+
+  defp do_die(character, killer) do
     character = delete_sleep_flags(character)
 
     # 竞争处理

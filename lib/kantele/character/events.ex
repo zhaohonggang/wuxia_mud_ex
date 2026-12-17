@@ -112,6 +112,18 @@ defmodule Kantele.Character.Events do
       event("catcher/no_fight", :run_no_fight)
     end
 
+    # 屠人场 daemon → 玩家进程（LPC PK_D 的 override/init/reward 等价）
+    module(PkdEvent) do
+      event("pkd/enter", :enter)
+      event("pkd/teleport", :teleport)
+      event("pkd/notice", :notice)
+      event("pkd/kickout", :kickout)
+      event("pkd/restore", :restore)
+      event("pkd/check_out", :check_out)
+      event("pkd/check_quit", :check_quit)
+      event("pkd/reward", :reward)
+    end
+
     module(ShopEvent) do
       event("shop/list-result", :list_result)
       event("shop/buy-result", :buy_result)
@@ -313,6 +325,14 @@ defmodule Kantele.Character.Events do
       event("team/formation", :formation)
       event("team/swear", :swear)
       event("team/xp-share", :xp_share)
+      # team swear 完整状态机（LPC swear.c）
+      event("team_swear/pending", :swear_pending)
+      event("team_swear/request", :swear_request)
+      event("team_swear/right", :swear_right_pending)
+      event("team_swear/refuse", :swear_refuse_pending)
+      event("team_swear/joined", :swear_joined)
+      event("team_swear/declined", :swear_declined)
+      event("team_swear/cancelled", :swear_cancelled)
     end
 
     module(CombatEvent) do

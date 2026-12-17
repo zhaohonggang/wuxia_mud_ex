@@ -77,16 +77,15 @@ defmodule Kantele.World.NpcActions.RideTest do
       npc = npc("马童", "八卦门", true)
       conn = conn("beijing:majuan", "八卦门", true)
 
-      assert :not_handled =
-               Ride.run(conn, params("rideyz", "beijing:majuan", npc))
+      assert :not_handled = Ride.run(conn, params("rideyz", "beijing:majuan", npc))
 
       # 不应广播 vision（conn 未被修改，因为返回 :not_handled）
-      assert length(conn.private.channel_changes) == 0
+      assert conn.private.channel_changes == []
       # 由于返回 :not_handled，conn 未被 handler 修改，output 为空；
       # 提示文本在 handler 内部通过 render_to_player 追加到 conn.output，
       # 但因为返回 :not_handled，分发器放弃该 conn，改走全局命令。
       # 此处仅断言不广播 vision，不再检查 output（conn 未被更新）。
-      assert length(conn.output) == 0
+      assert conn.output == []
     end
   end
 
@@ -169,6 +168,7 @@ defmodule Kantele.World.NpcActions.RideTest do
 
       Enum.each(1..20, fn _ ->
         conn2 = Ride.run(conn, params("rideyz", "beijing:majuan", npc))
+
         texts =
           conn2.private.channel_changes
           |> Enum.filter(fn
@@ -183,10 +183,10 @@ defmodule Kantele.World.NpcActions.RideTest do
 
         # 至少有一条 vision 包含坐骑名
         assert Enum.any?(texts, fn text ->
-          String.contains?(text, "紫骝马") or
-          String.contains?(text, "枣红马") or
-          String.contains?(text, "黄骠马")
-        end)
+                 String.contains?(text, "紫骝马") or
+                   String.contains?(text, "枣红马") or
+                   String.contains?(text, "黄骠马")
+               end)
       end)
     end
   end
@@ -207,8 +207,14 @@ defmodule Kantele.World.NpcActions.RideTest do
         end)
         |> Enum.reject(&is_nil/1)
 
-      expected_rooms = ["beijing:front_yard", "beijing:gate", "beijing:di_anmen",
-                        "city:kedian", "city:majiu"]
+      expected_rooms = [
+        "beijing:front_yard",
+        "beijing:gate",
+        "beijing:di_anmen",
+        "city:kedian",
+        "city:majiu"
+      ]
+
       Enum.each(expected_rooms, fn room ->
         assert room in room_ids
       end)
@@ -373,16 +379,14 @@ defmodule Kantele.World.NpcActions.RideTest do
       npc = npc("马童", "八卦门", false)
       conn = conn(nil, "八卦门", false)
 
-      assert :not_handled =
-               Ride.run(conn, params("rideyz", nil, npc))
+      assert :not_handled = Ride.run(conn, params("rideyz", nil, npc))
     end
 
     test "room_id 为空字符串 → :not_handled（不崩溃）" do
       npc = npc("马童", "八卦门", false)
       conn = conn("", "八卦门", false)
 
-      assert :not_handled =
-               Ride.run(conn, params("rideyz", "", npc))
+      assert :not_handled = Ride.run(conn, params("rideyz", "", npc))
     end
 
     test "未知动词 → @destinations 为空，仅广播出发文案，返回 conn" do

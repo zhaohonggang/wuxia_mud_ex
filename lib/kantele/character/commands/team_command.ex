@@ -3,7 +3,7 @@ defmodule Kantele.Character.TeamCommand do
   队伍（cmds/std/team.c）：`team <子命令>` / `组队 <子命令>`
 
   子命令：with 邀请、accept 接受、refuse 拒绝、dismiss 解散/离开、kick 踢出、
-  talk 队伍会话、list 名单、form 阵形、kill 全队攻击、swear 结义（简化）。
+  talk 队伍会话、list 名单、form 阵形、kill 全队攻击、swear 结义（LPC 全量）。
 
   Batch 6 在 Kantele 架构内的落地：
   - 队伍结构存 `meta.team`（运行态），成员间直接 pid 通信
@@ -17,8 +17,8 @@ defmodule Kantele.Character.TeamCommand do
   alias Kalevala.Event
   alias Kantele.Character.CommandView
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Presence
   alias Kantele.Character.Team
-  alias Kantele.League
 
   def run(conn, %{"rest" => rest}) do
     rest = String.trim(rest || "")
@@ -94,15 +94,43 @@ defmodule Kantele.Character.TeamCommand do
 
   # ---- 邀请 / 接受 / 拒绝 ----
 
-  defp invite(conn, target) when is_binary(target) and target != "" do
-    conn
-    |> event("team/invite", %{name: target})
-    |> assign(:prompt, false)
+  # LPC team/with.c 守卫：
+  #   1. arg 为空或目标不在同房间 / 非 living / 非角色 / 是自己 → "你想和谁成为伙伴？"
+  #   2. 无队伍或是队伍领袖才能邀请；非领袖有队伍 → "只有队伍领袖可以邀请别人加入。"
+  #   3. 队伍已达 12 人 → "你这个队伍里面的人实在是太多了，大家都照顾不过来了。"
+  def invite(conn, target, online_fun) when is_binary(target) and target != "" do
+    sender = conn.character
+    online = online_fun.()
+
+    target_char =
+      Enum.find(online, fn c ->
+        c.name == target && c.room_id == sender.room_id
+      end)
+
+    team = Map.get(sender.meta, :team)
+
+    cond do
+      is_nil(target_char) or target_char.id == sender.id ->
+        render_text(conn, "你想和谁成为伙伴？\n")
+
+      not is_nil(team) and not Team.leader?(team, sender.pid) ->
+        render_text(conn, "只有队伍领袖可以邀请别人加入。\n")
+
+      not is_nil(team) and length(team.members) >= 12 ->
+        render_text(conn, "你这个队伍里面的人实在是太多了，大家都照顾不过来了。\n")
+
+      true ->
+        conn
+        |> event("team/invite", %{name: target})
+        |> assign(:prompt, false)
+    end
   end
 
-  defp invite(conn, _) do
-    render_text(conn, "你想和谁成为伙伴？\n")
+  def invite(conn, target) when is_binary(target) and target != "" do
+    invite(conn, target, &Presence.characters/0)
   end
+
+  def invite(conn, _target), do: render_text(conn, "你想和谁成为伙伴？\n")
 
   defp accept(conn) do
     case Map.get(conn.character.meta, :team_pending) do
@@ -203,6 +231,9 @@ defmodule Kantele.Character.TeamCommand do
 
   # ---- 会话 ----
 
+  # LPC team/talk.c：无 arg 缺省为 "..."，message("team", …) 广播全队。
+  defp talk(conn, nil), do: talk(conn, "...")
+
   defp talk(conn, text) when is_binary(text) and text != "" do
     case Map.get(conn.character.meta, :team) do
       nil ->
@@ -243,6 +274,17 @@ defmodule Kantele.Character.TeamCommand do
   end
 
   # ---- 阵形 ----
+  #
+  # LPC cmds/std/team/form.c 全量对齐（17 行）：
+  #   1. !pointerp(query_team()) || !is_team_leader() → "你必须是一个队伍的领袖才能组织阵形。"
+  #   2. !query_skill(arg, 1) → "这种阵形你没学过。"
+  #   3. SKILL_D(arg)->form_array(me) —— **LPC 死代码**：
+  #      kungfu/skill/fanliangyi-dao.c:68-201 的 form_array 被 /* */ 整块注释，
+  #      makearray.c:12 的 form_array 同为 // 注释。LPC 原版 team form 实际
+  #      调用不存在的方法，无成功路径。
+  # EX：守卫 1-2 逐条对齐；成功分支设 team.formation + 广播（EX 扩展，ex≥lpc）。
+  #     真实组阵功能由 `perform fanliangyi-dao/makearray` 提供（已完整移植，
+  #     见 Makearray.run/1 + FanliangyiEvent.array/2），不走本命令。
 
   defp form(conn, array) when is_binary(array) and array != "" do
     case Map.get(conn.character.meta, :team) do
@@ -290,26 +332,113 @@ defmodule Kantele.Character.TeamCommand do
 
   defp kill(conn, _), do: render_text(conn, "你想率领队伍攻击谁？\n")
 
-  # ---- 结义（简化）----
+  # ---- 结义（LPC cmds/std/team/swear.c 全量移植）----
+  #
+  # LPC main/2 守卫顺序：
+  #   1. 不在队伍 → "你现在并不在队伍中啊。"
+  #   2. 非队长 → "只有队伍的领袖才能发话，你先闭嘴。"
+  #   3. arg 空 → "结义前先想好一个名字吧！"
+  #   4. 队伍除自己外无人 → "你这个队伍中现在没有别人，结什么义？"
+  #   5. pending/team_doing 且 != "swear" → "你还是等目前队伍中的提议结束了再说吧。"
+  #   6. arg == "cancel" → 取消分支
+  #   7. 已有 pending/team_swear（mapp）→ "你正倡议大家结义呢！..."
+  #   8. 威望四档（<1000/<10000/<20000/<50000 各自文案，全为拒绝，门槛 50000）
+  #   9. 名字：strlen>12 太长 / <4 太短 / !is_chinese 请用中文 / valid_new_league
+  #   10. 全队校验（同房间/living/playerp/not fighting/无 league）→ 房间层
+  #
+  # EX 分层：命令层做队长自身守卫（1-9）；全队校验、双向确认状态机与
+  #   rumor 广播放房间层（TeamSwearEvent）+ 角色事件层（TeamEvent）。
+  #   旧简易版 weiwang<20000 直接建盟是缺口，门槛已纠正为 50000。
 
-  defp swear(conn, name) when is_binary(name) and name != "" do
+  defp swear(conn, nil), do: render_text(conn, "结义前先想好一个名字吧！\n")
+
+  defp swear(conn, name) when is_binary(name) and name == "",
+    do: render_text(conn, "结义前先想好一个名字吧！\n")
+
+  defp swear(conn, name) when is_binary(name) do
     character = conn.character
-    weiwang = character.meta.stats.weiwang || 0
+    team = Map.get(character.meta, :team)
 
     cond do
-      Map.get(character.meta, :team) == nil ->
+      is_nil(team) ->
         render_text(conn, "你现在并不在队伍中啊。\n")
 
-      weiwang < 20000 ->
-        render_text(conn, "你在江湖上名气还不够，聚帮结众还是以后再说吧。\n")
+      not Team.leader?(team, character.pid) ->
+        render_text(conn, "只有队伍的领袖才能发话，你先闭嘴。\n")
 
-      String.length(name) < 4 or String.length(name) > 12 ->
-        render_text(conn, "结义的名字长度需在 4-12 个字符之间。\n")
+      String.downcase(String.trim(name)) == "cancel" ->
+        cancel_swear(conn)
+
+      team_doing_conflict?(character) ->
+        render_text(conn, "你还是等目前队伍中的提议结束了再说吧。\n")
+
+      PlayerMeta.get_temp(character.meta, "pending/team_swear") != nil ->
+        render_text(conn, "你正倡议大家结义呢！还是等大家回应吧。\n")
 
       true ->
-        case League.valid_new_league(name) do
+        weiwang = Map.get(character.meta.stats || %{}, :weiwang, 0) || 0
+
+        cond do
+          weiwang < 1000 ->
+            render_text(conn, "你在江湖上无籍籍之名，也来附这风雅？\n")
+
+          weiwang < 10_000 ->
+            render_text(conn, "你这点名望还不够振臂一呼，聚帮结众，还是以后再说吧。\n")
+
+          weiwang < 20_000 ->
+            render_text(conn, "你现在在江湖上也算是有些名头了，可惜还是不够。\n")
+
+          weiwang < 50_000 ->
+            render_text(
+              conn,
+              "你再努力努力提升自己的威望，能够聚义结盟的日子也不远了。\n"
+            )
+
+          true ->
+            validate_swear_name(conn, team, name)
+        end
+    end
+  end
+
+  defp swear(conn, _), do: render_text(conn, "结义前先想好一个名字吧！\n")
+
+  # LPC t -= ({0})：成员数组剔除 nil；房间快照读不到 meta.team（Trim 未保留），
+  # 故随事件带上成员 ref，房间层据此做全队校验与逐人转发。
+  defp team_member_refs(team) do
+    team.members
+    |> Enum.reject(&is_nil/1)
+    |> Enum.map(fn m -> %{id: m.id, pid: m.pid, name: m.name} end)
+  end
+
+  # 名字长度按 LPC strlen（字节）：GBK 每汉字 2 字节，4-12 字节 = 2-6 汉字。
+  # EX 存 UTF-8，grapheme 数 ×2 与 LPC 字节口径对齐（记录于迁移计划）。
+  defp validate_swear_name(conn, team, name) do
+    pure_name = String.trim(name)
+    lpc_len = pure_name |> String.graphemes() |> length() |> Kernel.*(2)
+
+    cond do
+      lpc_len > 12 ->
+        render_text(conn, "你这个名字太长了。\n")
+
+      lpc_len < 4 ->
+        render_text(conn, "你这个名字太短了。\n")
+
+      not chinese_name?(pure_name) ->
+        render_text(conn, "请你用中文起名字。\n")
+
+      true ->
+        case Kantele.League.valid_new_league(pure_name) do
           nil ->
-            create_league_broadcast(conn, character, name)
+            # 全队校验 + 双向确认交给房间层；带名字与成员 ref 发起。
+            # 注意：队伍除自己外无人（LPC sizeof(t)<1）由房间层结合成员列表判定。
+            conn
+            |> event("team_swear/start", %{
+              phase: "start",
+              name: pure_name,
+              pure_name: pure_name,
+              members: team_member_refs(team)
+            })
+            |> assign(:prompt, false)
 
           err ->
             render_text(conn, err)
@@ -317,40 +446,44 @@ defmodule Kantele.Character.TeamCommand do
     end
   end
 
-  defp swear(conn, _), do: render_text(conn, "结义前先想好一个名字吧！\n")
+  defp chinese_name?(name) do
+    graphemes = String.graphemes(name)
 
-  defp create_league_broadcast(conn, character, name) do
-    team = Map.get(character.meta, :team)
-    leader_id = character.id
-    leader_name = character.name
-
-    League.create_league(name, 0, character, leader_id, leader_name)
-
-    # 队长立即写入 meta.league
-    league = %{
-      league_name: name,
-      leader_id: leader_id,
-      leader_name: leader_name,
-      grant: 4,
-      set: %{no_kill: 0, weiwang: 0, follow: 0}
-    }
-
-    meta = PlayerMeta.put_league(character.meta, league)
-    conn = put_character(conn, %{character | meta: meta})
-    save(conn)
-
-    notify_all(team, character.pid, "team/swear", %{
-      leader_name: leader_name,
-      leader_id: leader_id,
-      name: name
-    })
-
-    render_text(conn, "你们结义成盟，共立「#{name}」！\n")
+    length(graphemes) > 0 and Enum.all?(graphemes, &Regex.match?(~r/^\p{Han}$/u, &1))
   end
 
-  defp save(conn) do
-    Kantele.Character.Records.save(conn.private.update_character || conn.character)
-    conn
+  defp team_doing_conflict?(character) do
+    case PlayerMeta.get_temp(character.meta, "pending/team_doing") do
+      nil -> false
+      "swear" -> false
+      _ -> true
+    end
+  end
+
+  # LPC cancel 分支：有 pending/team_swear → 清 + 房间 vision + 清 team_doing；
+  # 否则 "你现在并没有倡议大家结义啊！"（仍无条件清 team_doing）。
+  defp cancel_swear(conn) do
+    character = conn.character
+
+    case PlayerMeta.get_temp(character.meta, "pending/team_swear") do
+      nil ->
+        meta = PlayerMeta.delete_temp(character.meta, "pending/team_doing")
+
+        put_character(conn, %{character | meta: meta})
+        |> render_text("你现在并没有倡议大家结义啊！\n")
+
+      _pending ->
+        meta =
+          character.meta
+          |> PlayerMeta.delete_temp("pending/team_swear")
+          |> PlayerMeta.delete_temp("pending/team_doing")
+
+        conn = put_character(conn, %{character | meta: meta})
+
+        conn
+        |> event("team_swear/cancel", %{})
+        |> render_text("你取消和大家结义的念头。\n")
+    end
   end
 
   # ---- helpers ----

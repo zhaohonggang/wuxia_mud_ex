@@ -31,7 +31,7 @@ defmodule Kantele.World.NpcActions.Ride do
     "ridesz" => ["suzhou:canlangting", "suzhou:beidajie1", "suzhou:majiu"],
     "ridexy" => ["xiangyang:dingzi", "xiangyang:northroad2", "xiangyang:majiu"],
     "rideyd" => ["huanghe:yongdeng", "huanghe:kedian", "huanghe:majiu"],
-    "rideyl" => ["xiyu:shanjiao", "xiyu:beijiang", "xiyu:majiu"],
+    "rideyl" => ["xiyu:shanjiao", "xiyu:beijiang", "xiyu:majiu"]
   }
 
   @impl true
@@ -42,15 +42,16 @@ defmodule Kantele.World.NpcActions.Ride do
 
       family_name(conn) != "八卦门" ->
         # 非八卦门：马童拉住玩家，喊“有人要偷马”，命令被消耗（LPC return 1）
-        conn =
-          Helpers.broadcast_vision(conn, room_id,
-            "马童一把拉住$N，大声喊道：“快来人啊，有个无耻贼子要偷马！”")
+        conn = Helpers.broadcast_vision(conn, room_id, "马童一把拉住$N，大声喊道：“快来人啊，有个无耻贼子要偷马！”")
         conn
 
-      is_riding?(conn) ->
+      riding?(conn) ->
         # 已经有坐骑：提示并放行（LPC notify_fail + return 0）
-        Helpers.render_to_player(conn,
-          "你已经有坐骑了，自己直接rideto不就行了？")
+        Helpers.render_to_player(
+          conn,
+          "你已经有坐骑了，自己直接rideto不就行了？"
+        )
+
         :not_handled
 
       true ->
@@ -63,22 +64,18 @@ defmodule Kantele.World.NpcActions.Ride do
     hname = pick_horse()
 
     # 出发：马童牵来马
-    conn =
-      Helpers.broadcast_vision(conn, room_id,
-        "马童笑嘻嘻地牵来一匹#{hname}，对$N道：“快上马吧。”。")
+    conn = Helpers.broadcast_vision(conn, room_id, "马童笑嘻嘻地牵来一匹#{hname}，对$N道：“快上马吧。”。")
 
     # 骑马离开当前房间
-    conn =
-      Helpers.broadcast_vision(conn, room_id,
-        "只见$N骑着#{hname}穿过镖局扬长而去，踏起一路尘埃。")
+    conn = Helpers.broadcast_vision(conn, room_id, "只见$N骑着#{hname}穿过镖局扬长而去，踏起一路尘埃。")
 
     # 逐房间移动并播报
     all_rooms = @common_prefix ++ destinations
+
     conn =
       Enum.reduce(all_rooms, conn, fn next_room_id, conn ->
         conn = Helpers.move_to(conn, next_room_id)
-        Helpers.broadcast_vision(conn, next_room_id,
-          "$N骑着#{hname}一路招摇疾驰而过。")
+        Helpers.broadcast_vision(conn, next_room_id, "$N骑着#{hname}一路招摇疾驰而过。")
       end)
 
     # 落下马来（仅当有目的地时）
@@ -87,8 +84,7 @@ defmodule Kantele.World.NpcActions.Ride do
         conn
 
       [last_destination | _] ->
-        Helpers.broadcast_vision(conn, last_destination,
-          "$N身形一转，跃下马来，姿态十分优美。闲人也给$N一大哄！")
+        Helpers.broadcast_vision(conn, last_destination, "$N身形一转，跃下马来，姿态十分优美。闲人也给$N一大哄！")
     end
   end
 
@@ -105,7 +101,7 @@ defmodule Kantele.World.NpcActions.Ride do
     Family.name(family)
   end
 
-  defp is_riding?(conn) do
+  defp riding?(conn) do
     temp = Map.get(conn.character.meta, :temp)
     Map.get(temp, :is_riding, false)
   end

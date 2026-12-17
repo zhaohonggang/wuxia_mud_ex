@@ -1,7 +1,7 @@
 defmodule Kantele.Character.TeamEvent do
   @moduledoc """
   队伍（cmds/std/team.c）的角色侧事件处理。
-
+  
   - `team/invite-request`（被邀者）：记录 pending 并提示接受/拒绝
   - `team/declined`（队长）：提示对方拒绝
   - `team/set`（全员）：写入队伍结构
@@ -174,6 +174,160 @@ defmodule Kantele.Character.TeamEvent do
     |> save
     |> render(CommandView, "text", %{text: "你分享了队友的经验 #{exp || 0}、潜能 #{potential || 0}。\n"})
     |> prompt(CommandView, "prompt", %{})
+  end
+
+  # ---- team swear 完整状态机（LPC cmds/std/team/swear.c）----
+
+  # 队长发起成功：存 pending/team_swear（member/name/accept=[me]）+ team_doing。
+  # LPC: me->set_temp("pending/team_swear/member/name/accept") + team_doing。
+  def swear_pending(conn, %{data: %{name: name, members: members}}) do
+    character = conn.character
+    self_ref = %{id: character.id, pid: character.pid, name: character.name}
+
+    pending = %{member: members, name: name, accept: [self_ref]}
+
+    meta =
+      character.meta
+      |> PlayerMeta.put_temp("pending/team_swear", pending)
+      |> PlayerMeta.put_temp("pending/team_doing", "swear")
+
+    put_character(conn, %{character | meta: meta})
+    |> save()
+  end
+
+  # 成员收到结义邀请：提示 right/refuse（记录来源队长，供应答命令回执）。
+  def swear_request(conn, %{data: %{leader: leader, name: name}}) do
+    character = conn.character
+
+    meta =
+      character.meta
+      |> PlayerMeta.put_temp("pending/team_swear_from", leader)
+      |> PlayerMeta.put_temp("pending/team_doing", "swear")
+
+    put_character(conn, %{character | meta: meta})
+    |> render(CommandView, "text", %{
+      text: "#{leader.name}(#{leader.id})想让大家一同结义，创立『#{name}』，你是否同意(right/refuse)？\n"
+    })
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
+  end
+
+  # 队长收到成员 right：累积 accept，全员同意则发 finalize 回房间做二次校验。
+  # LPC do_right: r = accept + me；sizeof(t)==sizeof(r) 且集合相等 → 结义。
+  def swear_right_pending(conn, %{data: %{answerer: answerer}}) do
+    character = conn.character
+
+    case PlayerMeta.get_temp(character.meta, "pending/team_swear") do
+      nil ->
+        render(conn, CommandView, "text", %{text: "人家现在已经不打算结义了。\n"})
+        |> prompt(CommandView, "prompt", %{})
+
+      pending ->
+        member = Map.get(pending, :member) || []
+        accept = Map.get(pending, :accept) || []
+
+        if Enum.any?(accept, &(&1.id == answerer.id)) do
+          # 重复 right：不重复累积（LPC r += me 前未去重，但集合判定天然幂等）
+          conn
+        else
+          accept = accept ++ [answerer]
+          pending = %{pending | accept: accept}
+          meta = PlayerMeta.put_temp(character.meta, "pending/team_swear", pending)
+          conn = put_character(conn, %{character | meta: meta}) |> save()
+
+          if all_agreed?(member, accept) do
+            conn
+            |> event("team_swear/finalize", %{
+              phase: "finalize",
+              name: Map.get(pending, :name),
+              members: member
+            })
+            |> assign(:prompt, false)
+          else
+            conn
+          end
+        end
+    end
+  end
+
+  # 队长收到成员 refuse：LPC do_refuse 清 ob 的 pending/team_swear（提议作罢）。
+  def swear_refuse_pending(conn, %{data: %{answerer: answerer}}) do
+    character = conn.character
+
+    meta =
+      character.meta
+      |> PlayerMeta.delete_temp("pending/team_swear")
+      |> PlayerMeta.delete_temp("pending/team_doing")
+
+    put_character(conn, %{character | meta: meta})
+    |> render(CommandView, "text", %{
+      text: "#{answerer.name}拒绝了结义提议，作罢。\n"
+    })
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
+  end
+
+  # 全员同意结义成功：写入 meta.league（LPC LEAGUE_D->create_league 后各对象 query("league")）。
+  def swear_joined(conn, %{data: %{name: name, leader_id: leader_id, leader_name: leader_name}}) do
+    character = conn.character
+
+    league = %{
+      league_name: name,
+      leader_id: leader_id,
+      leader_name: leader_name,
+      grant: if(character.id == leader_id, do: 4, else: 0),
+      set: %{no_kill: 0, weiwang: 0, follow: 0}
+    }
+
+    meta =
+      character.meta
+      |> PlayerMeta.put_league(league)
+      |> PlayerMeta.delete_temp("pending/team_swear")
+      |> PlayerMeta.delete_temp("pending/team_swear_from")
+      |> PlayerMeta.delete_temp("pending/team_doing")
+
+    put_character(conn, %{character | meta: meta})
+    |> render(CommandView, "text", %{
+      text: "#{leader_name}振臂一呼：我们结义成盟，共立「#{name}」！\n"
+    })
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
+  end
+
+  def swear_declined(conn, _event) do
+    character = conn.character
+
+    meta =
+      character.meta
+      |> PlayerMeta.delete_temp("pending/team_swear")
+      |> PlayerMeta.delete_temp("pending/team_swear_from")
+      |> PlayerMeta.delete_temp("pending/team_doing")
+
+    put_character(conn, %{character | meta: meta})
+    |> render(CommandView, "text", %{text: "结义提议作罢。\n"})
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
+  end
+
+  def swear_cancelled(conn, _event) do
+    character = conn.character
+
+    meta =
+      character.meta
+      |> PlayerMeta.delete_temp("pending/team_swear")
+      |> PlayerMeta.delete_temp("pending/team_swear_from")
+      |> PlayerMeta.delete_temp("pending/team_doing")
+
+    put_character(conn, %{character | meta: meta})
+    |> render(CommandView, "text", %{text: "大家结义的倡议被取消了。\n"})
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
+  end
+
+  defp all_agreed?(member, accept) do
+    member_ids = Enum.map(member, & &1.id) |> Enum.sort()
+    accept_ids = Enum.map(accept, & &1.id) |> Enum.sort()
+    member_ids == accept_ids
   end
 
   defp put_character_meta(character, stats),

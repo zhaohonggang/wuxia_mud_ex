@@ -12,13 +12,13 @@ defmodule Kantele.Character.PkdCommandTest do
 
   defp player(opts \\ []) do
     vitals = %Vitals{
-      jing: Keyword.get(opts, :jing, 2000),
-      jingli: Keyword.get(opts, :jingli, 2000),
-      neili: Keyword.get(opts, :neili, 9000),
-      max_neili: Keyword.get(opts, :max_neili, 10000),
-      max_jingli: Keyword.get(opts, :max_jingli, 2000),
-      qi: Keyword.get(opts, :qi, 5000),
-      max_qi: Keyword.get(opts, :max_qi, 5000)
+      jing: Keyword.get(opts, :jing, 2_000),
+      jingli: Keyword.get(opts, :jingli, 2_000),
+      neili: Keyword.get(opts, :neili, 9_000),
+      max_neili: Keyword.get(opts, :max_neili, 10_000),
+      max_jingli: Keyword.get(opts, :max_jingli, 2_000),
+      qi: Keyword.get(opts, :qi, 5_000),
+      max_qi: Keyword.get(opts, :max_qi, 5_000)
     }
 
     stats = %Stats{
@@ -27,7 +27,7 @@ defmodule Kantele.Character.PkdCommandTest do
       con: Keyword.get(opts, :con, 20),
       int: Keyword.get(opts, :int, 20),
       skills: Keyword.get(opts, :skills, %{}),
-      combat_exp: Keyword.get(opts, :combat_exp, 15000),
+      combat_exp: Keyword.get(opts, :exp, Keyword.get(opts, :combat_exp, 15_000)),
       score: Keyword.get(opts, :score, 0),
       weiwang: Keyword.get(opts, :weiwang, 0)
     }
@@ -63,24 +63,69 @@ defmodule Kantele.Character.PkdCommandTest do
     :ets.insert(:kantele_pkd, {:kantele_pkd, %{state: :none, competitors: %{}}})
   end
 
-  describe "pkd 命令" do
-    test "无参数时显示赛事状态（无赛事）" do
-      reset_pkd()
-      p = player()
-      conn = PkdCommand.run(build_conn(p), %{})
-
-      assert output_text(conn) =~ "屠人场赛事状态"
-      assert output_text(conn) =~ "当前无屠人赛事"
-    end
-
-    test "无参数时报名期显示可 join 提示" do
+  describe "pkd 命令（LPC cmds/usr/pkd.c）" do
+    test "报名期拒绝查询" do
       reset_pkd()
       Pkd.set_state(:ready)
-      p = player()
-      conn = PkdCommand.run(build_conn(p), %{})
+      conn = PkdCommand.run(build_conn(player()), %{})
 
-      assert output_text(conn) =~ "报名期"
-      assert output_text(conn) =~ "pkd join"
+      assert output_text(conn) == "现在正在报名呢，等会儿再说。\n"
+    end
+
+    test "无参赛者：非比赛态 / 比赛态两种文案" do
+      reset_pkd()
+      assert output_text(PkdCommand.run(build_conn(player()), %{})) == "现在屠人场内并没有什么人。\n"
+
+      reset_pkd()
+      Pkd.set_state(:starting)
+
+      assert output_text(PkdCommand.run(build_conn(player()), %{})) ==
+               "无法和 PK DAEMON 进行正常的联系。\n"
+    end
+
+    test "只有自己：报告唯一参赛者" do
+      reset_pkd()
+      Pkd.set_state(:starting)
+      p = player(id: "self")
+
+      :ets.insert(
+        :kantele_pkd,
+        {:kantele_pkd,
+         Pkd.read_state()
+         |> Map.put(:competitors, %{
+           "self" => %{id: "self", name: "张三", combat_exp: 15_000}
+         })}
+      )
+
+      assert output_text(PkdCommand.run(build_conn(p), %{})) == "现在屠人场中只有你一个人了。\n"
+    end
+
+    test "列出其它参赛者：中文数词 + 四人一行" do
+      reset_pkd()
+      p = player(id: "self")
+
+      competitors =
+        ["甲", "乙", "丙", "丁", "戊"]
+        |> Enum.with_index()
+        |> Enum.into(%{}, fn {name, index} ->
+          {name, %{id: "p#{index}", name: name, combat_exp: 15_000}}
+        end)
+
+      :ets.insert(
+        :kantele_pkd,
+        {:kantele_pkd, Pkd.read_state() |> Map.put(:competitors, competitors)}
+      )
+
+      text = output_text(PkdCommand.run(build_conn(p), %{}))
+
+      assert text =~ "除了你还剩下五人，他们是："
+      assert text =~ "甲(p0)"
+      assert text =~ "戊(p4)"
+
+      assert String.contains?(
+               text,
+               "≡----------------------------------------------------------------------≡"
+             )
     end
 
     test "路由解析" do
@@ -88,10 +133,10 @@ defmodule Kantele.Character.PkdCommandTest do
       assert parsed.module == PkdCommand
     end
 
-    test "join 成功（state 为 :ready）" do
+    test "join 成功（EX 扩展报名捷径）" do
       reset_pkd()
       Pkd.set_state(:ready)
-      p = player()
+      p = player(exp: 200_000)
       conn = PkdCommand.run(build_conn(p), %{"rest" => "join"})
 
       assert output_text(conn) =~ "已成功报名屠人大赛"
@@ -103,7 +148,7 @@ defmodule Kantele.Character.PkdCommandTest do
     test "join 被拒绝（state 不是 :ready）" do
       reset_pkd()
       Pkd.set_state(:none)
-      p = player()
+      p = player(exp: 200_000)
       conn = PkdCommand.run(build_conn(p), %{"rest" => "join"})
 
       assert output_text(conn) =~ "现在没要举行比赛啊？你跑来干什么？"
@@ -112,31 +157,27 @@ defmodule Kantele.Character.PkdCommandTest do
     test "join 重复报名被拒绝" do
       reset_pkd()
       Pkd.set_state(:ready)
-      p = player()
-      conn1 = PkdCommand.run(build_conn(p), %{"rest" => "join"})
-      assert output_text(conn1) =~ "已成功报名"
+      p = player(exp: 200_000)
 
-      conn2 = PkdCommand.run(build_conn(p), %{"rest" => "join"})
-      assert output_text(conn2) =~ "已经报名过了"
+      assert output_text(PkdCommand.run(build_conn(p), %{"rest" => "join"})) =~ "已成功报名"
+      assert output_text(PkdCommand.run(build_conn(p), %{"rest" => "join"})) =~ "已经报名过了"
     end
 
     test "quit 成功" do
       reset_pkd()
       Pkd.set_state(:ready)
-      p = player()
+      p = player(exp: 200_000)
       PkdCommand.run(build_conn(p), %{"rest" => "join"})
       assert length(Pkd.query_all_competitor()) == 1
 
       conn = PkdCommand.run(build_conn(p), %{"rest" => "quit"})
       assert output_text(conn) =~ "已退出屠人大赛报名"
-      assert length(Pkd.query_all_competitor()) == 0
+      assert Pkd.query_all_competitor() == []
     end
 
     test "无效子命令提示格式" do
       reset_pkd()
-      p = player()
-      conn = PkdCommand.run(build_conn(p), %{"rest" => "invalid_subcmd"})
-
+      conn = PkdCommand.run(build_conn(player()), %{"rest" => "invalid_subcmd"})
       assert output_text(conn) =~ "指令格式"
     end
   end
@@ -156,10 +197,10 @@ defmodule Kantele.Character.PkdCommandTest do
       assert Pkd.is_pking()
     end
 
-    test "reject_join 返回 nil 在 :ready 态且未报名" do
+    test "reject_join 返回 nil 在 :ready 态且经验在区间内" do
       reset_pkd()
       Pkd.set_state(:ready)
-      p = player()
+      p = player(exp: 200_000)
       assert Pkd.reject_join(p) == nil
     end
 

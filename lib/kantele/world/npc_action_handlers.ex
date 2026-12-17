@@ -87,9 +87,10 @@ defmodule Kantele.World.NpcActionHandlers do
     （input_to 四步 + 模板落盘）不可移植，且原世界该分支即不可达
     （无任何文件写 `pet/money`），落静默 @todo。
 
-  - `sign` 单连（乌老大，`pk:entry`）：`Kantele.World.NpcActions.Sign`，
-    打招呼广播 + 经验 < 1 万拒绝；PK_D 未建模 → 落地其「无赛事」态文案，
-    赛事流程（骑马/携人检查/传送准备室）@todo。
+  - `sign` / `join`（乌老大，`pk:entry`）：`Kantele.World.NpcActions.Sign`
+    全链落地 LPC `do_sign`（打招呼/1 万经验门/reject_join/骑马/携人/传送准备室）；
+    `Kantele.World.NpcActions.Join` 落地 `do_join`（赛事态拒绝 +
+    `PK_D->join_competition` 自由进入随机 PK 房间）。
 
   - `copy` 二连 / `sew` / `mine` 二连 / `move`（打工类守门族，书童
     `guiyun:shufang`、朱熹 `city:shuyuan`、曾柔 `city:garments`、监工
@@ -211,7 +212,8 @@ defmodule Kantele.World.NpcActionHandlers do
       "choose" => {Kantele.World.NpcActions.Choose, :run}
     },
     "pk:entry" => %{
-      "sign" => {Kantele.World.NpcActions.Sign, :run}
+      "sign" => {Kantele.World.NpcActions.Sign, :run},
+      "join" => {Kantele.World.NpcActions.Join, :run}
     },
     "guiyun:shufang" => %{
       "copy" => {Kantele.World.NpcActions.Jobs, :run}

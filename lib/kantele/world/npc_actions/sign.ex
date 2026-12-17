@@ -1,78 +1,112 @@
 defmodule Kantele.World.NpcActions.Sign do
   @moduledoc """
-  P5-1e NPC 私有动作：`sign`（乌老大处报名屠人大赛，`d/pk/npc/wu.c`
-  `do_sign()`）。
+  NPC 私有动作：`sign`（乌老大处报名屠人大赛，`d/pk/npc/wu.c do_sign()`）。
 
   仅注册于 `pk:entry`（屠人赛场入口，UCL `characters.wu` 经
   `room_characters "entry"` 挂入）。
 
-  ## 移植范围（守门 + 无赛事态）
+  LPC `do_sign` 全链：
 
-  LPC `do_sign` 的判定链：
+  1. 无条件房间广播「陪着笑脸…签个到」；
+  2. `combat_exp < 10000` → 房间广播「就你这点本事？只好参加被屠大赛！」；
+  3. `PK_D->reject_join(me)` 返回字符串 → NPC `say` 拒绝；
+  4. 骑乘检查 → 拒绝；
+  5. `deep_inventory` 携人检查 → 拒绝 + 飞踢 + qi -50；
+  6. 房间广播放行文案 → 移入 `/d/pk/ready` → 准备室广播入场。
 
-  1. `message_vision` 打招呼（房间可见）：「$N陪着笑脸对$n道：您好，您好，
-     我也来签个到。」
-  2. `combat_exp < 10000` → 拒绝（房间可见）：「就你这点本事？只好参加
-     被屠大赛！」
-  3. `PK_D->reject_join(me)` 返回字符串 → `command("say " + msg)`。
-     PK_D 是赛事状态机（STARTING / GET_READY / 报名期/经验区间判定），
-     **未建模**；其 `state != GET_READY` 分支的文案「现在没要举行比赛啊？
-     你跑来干什么？」即**无赛事时的既有表现**，本模块落地该态（@todo：
-     PK_D 状态机接入后按状态分派）。
-  4. 之后是骑马检查 / 背包携人检查 / 传送到准备室——均在 `reject_join`
-     放行（GET_READY 态）后才可达，属赛事流程，@todo。
-
-  ## 未建模依赖（@todo）
-
-  - `PK_D->reject_join` 的四种状态文案（STARTING 的「正在举行」、经验
-    低于/高于区间）随 PK_D daemon 移植时补全；`tlist[selected]` 赛事表
-    （名称/经验区间）一并接入。
-  - `is_riding` 骑马检查：mount 系统语义不同，待对齐。
-  - `deep_inventory` 携人检查 + `me->move("/d/pk/ready")` 传送：Kantele
-    背包是平铺结构（无嵌套容器），传送可走 `Teleport`，但属赛事流程内部
-    步骤，随 @todo 主链路一并接上。
+  PK_D 已由 `Kantele.Character.Pkd` 完整建模，报名期经验区间文案由真实
+  `reject_join/2` 给出，不再用「无赛事」静态文案代替。
   """
 
   use Kantele.World.NpcAction
 
+  import Kalevala.Character.Conn, only: [put_character: 2]
+
+  alias Kantele.Character.Carry
+  alias Kantele.Character.Pkd
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Stats
-  alias Kantele.Character.Pkd
+  alias Kantele.Character.Teleport
+  alias Kantele.Feature.Damage
   alias Kantele.World.NpcActions.Helpers
 
   @room_id "pk:entry"
+  @ready_room "pk:ready"
   @npc_name "乌老大"
   @exp_required 10_000
 
   @impl true
   def run(conn, %{room_id: room_id}) when is_binary(room_id) do
-    if room_id == @room_id do
-      do_sign(conn)
-    else
-      :not_handled
-    end
+    if room_id == @room_id, do: do_sign(conn), else: :not_handled
   end
 
   def run(_conn, _params), do: :not_handled
 
   defp do_sign(conn) do
-    # LPC: message_vision 打招呼（无条件先行，房间可见）
-    conn = Helpers.broadcast(conn, @room_id, "\n$N陪着笑脸对#{@npc_name}道：您好，您好，我也来签个到。\n")
+    conn =
+      Helpers.broadcast(
+        conn,
+        @room_id,
+        "\n$N陪着笑脸对#{@npc_name}道：您好，您好，我也来签个到。\n"
+      )
 
     if exp_of(conn) < @exp_required do
-      # LPC: combat_exp < 10000 → 拒绝（房间可见）
-      Helpers.broadcast(conn, @room_id, "#{@npc_name}抬头看了看$N，不屑道：就你这点本事？只好参加被屠大赛！\n")
+      Helpers.broadcast(
+        conn,
+        @room_id,
+        "#{@npc_name}抬头看了看$N，不屑道：就你这点本事？只好参加被屠大赛！\n"
+      )
     else
-      # LPC: PK_D->reject_join(me) 返回字符串 → say。
-      # 接入真实 PK_D 门控：state != :ready 时返回拒绝文案，state == :ready 时返回 nil（放行）。
       case Pkd.reject_join(conn.character) do
-        nil ->
-          # 报名期开放：后续赛事流程（骑马/携人检查/传送准备室）@todo
-          Helpers.say(conn, @room_id, @npc_name, "报名已开放，等比赛开始吧。")
-
-        msg ->
-          Helpers.say(conn, @room_id, @npc_name, msg)
+        msg when is_binary(msg) -> Helpers.say(conn, @room_id, @npc_name, msg)
+        nil -> after_join_gate(conn)
       end
+    end
+  end
+
+  defp after_join_gate(conn) do
+    cond do
+      riding?(conn) ->
+        Helpers.say(conn, @room_id, @npc_name, "屠人大赛又不是马术比赛，骑马的都给我下马！")
+
+      Carry.carrying(conn.character) != [] ->
+        conn =
+          conn
+          |> Helpers.say(@room_id, @npc_name, "你背的谁？去比赛还拖家带口的？快给我滚！")
+          |> Helpers.broadcast(@room_id, "#{@npc_name}飞起一脚，把$N踢倒在地！\n")
+
+        receive_damage(conn, 50)
+
+      true ->
+        conn =
+          Helpers.broadcast(
+            conn,
+            @room_id,
+            "#{@npc_name}点点头，对$N道：很好，很好，你先进去准备吧。\n\n" <>
+              "$N点点头，向北面的准备室走去。\n"
+          )
+
+        conn = Teleport.teleport(conn, @ready_room)
+        name = current(conn).name
+
+        Helpers.broadcast(
+          conn,
+          @ready_room,
+          "#{name}精神抖擞的走了进来。\n",
+          exclude_actor: true
+        )
+    end
+  end
+
+  defp riding?(conn) do
+    temp = Map.get(conn.character.meta || %PlayerMeta{}, :temp) || %{}
+    Map.get(temp, :is_riding, false) != false and Map.get(temp, :is_riding, false) != nil
+  end
+
+  defp receive_damage(conn, amount) do
+    case Damage.receive_damage(current(conn), :qi, amount) do
+      {:ok, character} -> put_character(conn, character)
+      _ -> conn
     end
   end
 
@@ -84,4 +118,7 @@ defmodule Kantele.World.NpcActions.Sign do
       _ -> 0
     end
   end
+
+  defp current(%{private: %{update_character: char}}) when not is_nil(char), do: char
+  defp current(%{character: char}), do: char
 end

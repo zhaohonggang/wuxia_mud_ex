@@ -86,6 +86,7 @@ defmodule ExVenture.Application.KalevalaSupervisor do
       {Kantele.World.NewsService, []},
       {Kantele.World.MetadataBackup, []},
       {Kantele.League, []},
+      {Kantele.Character.Pkd, []},
       {Kantele.FamilyFame, []},
       {Kantele.Character.BeastState, []},
       {Kantele.Character.Presence, []},

@@ -110,6 +110,17 @@ defmodule Kantele.World.FightChallengeTest do
       assert Enum.any?(result.events, fn {_pid, e} -> e.topic == "combat/start" end)
     end
 
+    test "攻击自己 -> 拒绝，提示不能攻击自己" do
+      a = player("a", "张三", 5000, 5000)
+      ctx = context(a, a)
+
+      result = CombatEvent.call(ctx, attack_event(a, "张三"))
+
+      assert output_texts(result) == ["你不能攻击自己。\n"]
+      start_events = Enum.filter(result.events, fn {_pid, e} -> e.topic == "combat/start" end)
+      assert start_events == []
+    end
+
     test "目标已在攻击者战斗列表中 -> 加油加油加油" do
       a = player("a", "张三", 5000, 5000)
       t = npc("t", "李四")

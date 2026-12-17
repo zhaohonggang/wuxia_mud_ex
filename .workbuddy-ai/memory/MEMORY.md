@@ -15,6 +15,8 @@ HEAD `5e1209a2`（已推 origin/kalevala：`e63fea24` N6 + 归档；此前 `be50
 
 **已完成并推送**：#6 VRM、`#9 outdoors`、`#10 long`、`#11 recall/rideto`、T1–T7 死亡惩罚/生死玄关、look2、chblk/unchblk、#1845 年龄成长、#1846 potential_limit、#1847 农历历法、#1848 naobaijin。
 
+**Team 移植（Task #125，2026-12-16）**：阶段 1 with/talk/dismiss（26 tests）+ 阶段 2 team kill + 阶段 3 team swear 双向确认（65 tests 合计，seed 0/1/2）+ 阶段 4 team form 审计与测试（71 tests 合计，seed 0/1/2）+ 阶段 5 PK_D 定时开赛/报名/淘汰/奖励（Phase 5 定向 46 tests / 0 failures，seed 0/1/2；相邻 84 tests / 0 failures）+ 阶段 6 fight 讨教双向确认 + accept_fight + qi 检查（30 tests / 0 failures，新增自攻击检查）+ 阶段 7 league kill 同盟协同攻击（2026-12-16 完成，11 tests，seed 0/1/2 全绿；命令层 do_kill/3 全量门控 + NpcAttack.kill_ob 协同开战）。未 commit/push。
+
 **本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）、文选与留言板 W1–W4（32 tests，相邻 bboard/board/look 102 + loader 67）、新闻系统 N1–N5（16 tests；三套合计 48）、新闻 N6 auto_notice（20 tests / 0 failures，seed 0/1/2；`Events` 首 scope 路由已实测）、景观事件 EVENT_D #52–#56（25 tests / 0 failures，seed 0/1/2；相邻 45 tests / 0 failures）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
 
 **待办**：
@@ -50,6 +52,14 @@ HEAD `5e1209a2`（已推 origin/kalevala：`e63fea24` N6 + 归档；此前 `be50
 - JSON decode `keys: :atoms` 会把 ID map 的 key 变成 atom；静态任务 ID map 的 key 要 `to_string/1` 归一化，condition.op 要 `String.to_atom/1`。
 - LPC `mapp()` 接受空 map，`postCondition` 的 map 判定不能要求 `map_size > 0`。
 - 房间 `look` 拿到的 viewer 是 trim 后快照；`PlayerMeta.Trim` 必须保留 `:quests`，`Room.call/2` 要传 `:viewer`，否则静态任务「！」标记恒假。
+- `Kalevala.Character` struct **无 `is_player` 字段**；房间快照区分玩家/NPC 用 `match?(%PlayerMeta{}, char.meta)`（trim 保留 struct），勿用 `is_player`。
+- 房间事件 `context.events` 产物是 `{pid, %Event{}}` 元组（非裸 `%Event{}`），断言/取 topic 要模式匹配元组。
+- 多个事件共用同一 `data` 形状（如 team_swear 的 start/finalize 都用 `%{name, members}`）时，务必加 `phase` 字段区分 `call/2` 子句，否则后一个事件误入前一个分支。
+- LPC `team form` 调用的 `form_array` 是死代码（`fanliangyi-dao.c:68-201` 注释 + `makearray.c:12` 注释），真实组阵走 `perform fanliangyi-dao/makearray`（EX 已移植）；EX `team form` 成功分支设 formation + 广播为有意扩展，不是缺口。
+- PK_D：`pkd/*` 事件必须注册在 `Kantele.Character.Events` 首个 `scope(Kantele.Character)`；`meta.temp["pkd/in_competition"]` 是 LPC override 的 EX 等价；`PlayerMeta.delete_temp/2` 顺序 `(meta, key)`。
+- PK_D 状态机是纯函数 + effects，公共 API 必须应用返回的 effects（`auto_check` reduce 要接回 `eff`；`check_out` 还要执行并落盘 `resolve_finish`）；LPC 夫妻判定是单向 `couple/id`，勿改双向。
+- `PlayerMeta`/`Stats`/`Vitals` 不实现 Access，禁用 `get_in/2`；`NonPlayerMeta` 调 PlayerMeta 函数前必须 `match?(%PlayerMeta{}, meta)`。
+- LPC 周日时刻测试按 UTC+8 起算：Local 周日 00:00 = UTC 周六 16:00；`ChineseNumber.to_chinese(2)` 是「二」不是「两」。
 
 ## 已知既有红（不计新增失败）
 equipment 6 / carry_character 5 / inquiry_sect_masters 15–19 / honghua OOM / sect_master 2 / cross_zone_npc 1 / mingjiao 1 / lpc_condition 1 / ouyang 1 / veto 2 / wudu 1；`test/kantele/combat/` 基线 25 failures/2845 tests。判据：前后同数即 0 新增。
