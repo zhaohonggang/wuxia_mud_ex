@@ -11,11 +11,11 @@
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
 
 ## 当前状态
-HEAD `5e1209a2`（已推 origin/kalevala：`e63fea24` N6 + 归档；此前 `be5011ed` 为文选/留言板 + 新闻 N1–N5）。工作树另有**未提交**的景观事件 S1–S5 改动与 `scripts/tmp/*`；未授权不 commit/push。
+HEAD `cebc472c`（已推 origin/kalevala）。工作树另有 `scripts/tmp/*` 未提交（日志/备份/ scratch 脚本，不入仓库，未授权不 commit）。
 
 **已完成并推送**：#6 VRM、`#9 outdoors`、`#10 long`、`#11 recall/rideto`、T1–T7 死亡惩罚/生死玄关、look2、chblk/unchblk、#1845 年龄成长、#1846 potential_limit、#1847 农历历法、#1848 naobaijin。
 
-**Team 移植（Task #125，2026-12-16）**：阶段 1 with/talk/dismiss（26 tests）+ 阶段 2 team kill + 阶段 3 team swear 双向确认（65 tests 合计，seed 0/1/2）+ 阶段 4 team form 审计与测试（71 tests 合计，seed 0/1/2）+ 阶段 5 PK_D 定时开赛/报名/淘汰/奖励（Phase 5 定向 46 tests / 0 failures，seed 0/1/2；相邻 84 tests / 0 failures）+ 阶段 6 fight 讨教双向确认 + accept_fight + qi 检查（30 tests / 0 failures，新增自攻击检查）+ 阶段 7 league kill 同盟协同攻击（2026-12-16 完成，11 tests，seed 0/1/2 全绿；命令层 do_kill/3 全量门控 + NpcAttack.kill_ob 协同开战）。未 commit/push。
+**Team 移植（Task #125，已全部 commit/push）**：阶段 1 with/talk/dismiss（26 tests）+ 阶段 2 team kill + 阶段 3 team swear 双向确认（65 tests 合计，seed 0/1/2）+ 阶段 4 team form 审计与测试（71 tests 合计，seed 0/1/2）+ 阶段 5 PK_D 定时开赛/报名/淘汰/奖励（Phase 5 定向 46 tests / 0 failures，seed 0/1/2；相邻 84 tests / 0 failures）+ 阶段 6 fight 讨教双向确认 + accept_fight + qi 检查（30 tests / 0 failures，新增自攻击检查）+ 阶段 7 league kill 同盟协同攻击（2026-12-16 完成，11 tests，seed 0/1/2 全绿；命令层 do_kill/3 全量门控 + NpcAttack.kill_ob 协同开战）。已 push commit `fc29aac5` + `cebc472c`。
 
 **本轮新完成**：#4 T2/T3/T4/T5/T6、#5 S1–S7（店铺 51 tests）、#7 record（39 tests）、#8 W1–W4（11+10+5 命令 + Mix VFS/status 替代，31/22/19/25 tests）、#8 W5（ip/ipname/sameip/snoop 列入永久不做）、静态任务 #36–#40（11 条；静态+look 39 tests / 相邻 148+76 tests）、文选与留言板 W1–W4（32 tests，相邻 bboard/board/look 102 + loader 67）、新闻系统 N1–N5（16 tests；三套合计 48）、新闻 N6 auto_notice（20 tests / 0 failures，seed 0/1/2；`Events` 首 scope 路由已实测）、景观事件 EVENT_D #52–#56（25 tests / 0 failures，seed 0/1/2；相邻 45 tests / 0 failures）。T4 补齐 21 个惩罚者 + 1 捕快 UCL；T5 捕快全链 + 12 tests；T6 family_punish + 11 tests。详见 `.workbuddy-ai/memory/2026-12-14.md`。
 
@@ -25,7 +25,9 @@ HEAD `5e1209a2`（已推 origin/kalevala：`e63fea24` N6 + 归档；此前 `be50
 - EVENT_D 坑：LPC `LT_MON` 是 0-based，EX `GameTime` 是 1-based；先把 EX 时间 `to_lpc_localtime/1` 再算键，且**不归一化**月份/日期。LPC `improve_skill(s,N)` 的 N 是经验点、单次最多 +1 级，不可当 N 级发。LPC `improve_experience` 与 potential 是两条曲线，EX 存 `meta.env[:experience]`，转世清档已补键。
 - commit + push 需用户明确授权，并带 `character_metadata_backup.sql`。
 
-## 4 个底层缺口（T7 暴露，未排期）
+**2026-12-17 新增**：scripts/ 6 个 Python 脚本的直接删除（os.remove / shutil.rmtree / os.unlink）已全部改为 `move_to_bak()`，移至 `c:/files/git/bak/<随机目录>`；同步更新 `AGENTS.md` 构建产物处理规则、MEMORY.md 铁律#8、2026-12-16.md 工作日志。已 push commit `fc29aac5`。
+
+**2026-12-17 新增**：全量回归已完成（分 5 批执行，16GB Docker 内存，无 OOM，无 dump 文件）。共 6981 测试 / 52 失败，其中 `test/kantele/combat/` 25 个为基线已知红，其余 27 个需与基线对照确认。结果已记入 `docs/待全量回归清单.zh-CN.md`，已 push commit `cebc472c`。
 1. 年龄成长：`mud_age`/`age` 不累积 → 已落地（#1845）。
 2. `potential_limit`：EX +100 vs LPC `+int*100+20000` → 已落地（#1846）。
 3. 农历历法：`to_lunar` 未建模 → 已落地（#1847）。
