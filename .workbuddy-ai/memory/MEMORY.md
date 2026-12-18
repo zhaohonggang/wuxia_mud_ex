@@ -9,6 +9,8 @@
 
 ## 环境
 PATH=/c/Users/honggang/tools/erl-25.3.2.6/bin:/c/Users/honggang/tools/elixir-1.13.4-otp25/bin:$PATH；MIX_HOME=/c/Users/honggang/tools/mix-1.13；MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13；ERL_LIBS=$MIX_BUILD_PATH/lib；MIX_ENV=test；ERL_CRASH_DUMP_BYTES=0。
+- **Docker mix test 铁律**：容器环境中 `DATABASE_URL` 指向 dev 库（`ex_venture_dev`），`ExVenture.Repo.init/1` 经 `Config.database()`/Vapor 会把 `DATABASE_URL` 作为 url 回落，导致 `mix test` 报 `KeyError: key :password not found` 并连测试库失败。**必须 `unset DATABASE_URL` 后再跑 `mix test`**，否则 fresh 编译的测试文件全数连库失败；已缓存的文件偶能跑通但不可依赖。
+  正确写法：`docker compose run --rm -e MIX_ENV=test -e TEST_DATABASE_URL=... app sh -c 'unset DATABASE_URL; mix test ...'`。
 
 ## 当前状态
 HEAD `cebc472c`（已推 origin/kalevala）。工作树另有 `scripts/tmp/*` 未提交（日志/备份/ scratch 脚本，不入仓库，未授权不 commit）。
