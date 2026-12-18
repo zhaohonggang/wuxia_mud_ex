@@ -3290,6 +3290,7 @@ item_desc = {
       description = "他杀气腾腾，负责群玉楼所有女人的安全。"
   gender = "男性"
 
+  shen_type = -1
   combat = {
     attitude = "herosim"
     combat_exp = 100000
@@ -3300,6 +3301,7 @@ item_desc = {
     max_neili = 600
     max_qi = 700
     str = 25
+    jiali = 40
   }
 
   skills = [
@@ -3366,6 +3368,7 @@ item_desc = {
   gender = "男性"
   age = 25
 
+  shen_type = 1
   combat = {
     attitude = "heroism"
     combat_exp = 70000
@@ -3403,6 +3406,7 @@ item_desc = {
     max_neili = 500
     max_qi = 600
     str = 20
+    jiali = 30
   }
 
   skills = [
@@ -3579,6 +3583,7 @@ item_desc = {
   combat = {
     max_jing = 700
     max_qi = 700
+    jiali = 25
   }
 
   skills = [
@@ -3732,6 +3737,7 @@ item_desc = {
   gender = "男性"
   age = 45
 
+  shen_type = -1
   combat = {
     attitude = "heroism"
     combat_exp = 9000
@@ -3831,6 +3837,7 @@ chats = [
     max_jing = 900
     max_neili = 900
     max_qi = 900
+    jiali = 40
   }
 
   skills = [
@@ -3957,6 +3964,7 @@ chats = [
     max_jing = 700
     max_neili = 800
     max_qi = 700
+    jiali = 30
   }
 
   skills = [
@@ -3996,6 +4004,7 @@ chats = [
     max_jing = 700
     max_neili = 800
     max_qi = 700
+    jiali = 30
   }
 
   skills = [
@@ -4233,6 +4242,7 @@ chats = [
   gender = "女性"
   age = 23
 
+  shen_type = -1
   combat = {
     attitude = "friendly"
     combat_exp = 25000
@@ -4362,6 +4372,7 @@ chats = [
     combat_exp = 25000
     max_jing = 300
     max_qi = 500
+    jiali = 5
   }
 
   carry = [
@@ -4444,6 +4455,7 @@ chats = [
   gender = "女性"
   age = 22
 
+  shen_type = 1
   combat = {
     attitude = "friendly"
     combat_exp = 10
@@ -4516,6 +4528,7 @@ chats = [
     max_neili = 500
     max_qi = 1000
     str = 25
+    jiali = 30
   }
 
   skills = [
@@ -4613,6 +4626,7 @@ chats = [
   gender = "男性"
   age = 24
 
+  shen_type = 0
   combat = {
     attitude = "friendly"
     combat_exp = 40000
@@ -4728,6 +4742,7 @@ chats = [
     max_neili = 900
     max_qi = 900
     str = 35
+    jiali = 50
   }
 
   skills = [
@@ -4768,6 +4783,7 @@ chats = [
     max_neili = 900
     max_qi = 900
     str = 35
+    jiali = 50
   }
 
   skills = [
@@ -4889,6 +4905,7 @@ chats = [
       description = "他威风凛凛，杀气腾腾，虽然现在只是个守城小官，当年也曾经参加过几场大战役。"
   gender = "男性"
 
+  shen_type = 1
   combat = {
     attitude = "peaceful"
     combat_exp = 80000
@@ -4896,6 +4913,7 @@ chats = [
     max_neili = 400
     max_qi = 700
     str = 25
+    jiali = 10
   }
 
   skills = [
@@ -5218,6 +5236,7 @@ chats = [
   title = "衙役"
   gender = "男性"
 
+  shen_type = 1
   combat = {
     attitude = "peaceful"
     combat_exp = 40000
@@ -5298,6 +5317,7 @@ chats = [
     max_neili = 400
     max_qi = 750
     str = 25
+    jiali = 15
   }
 
   skills = [
@@ -5338,6 +5358,7 @@ chats = [
     dex = 20
     max_neili = 500
     str = 20
+    jiali = 20
   }
 
   skills = [

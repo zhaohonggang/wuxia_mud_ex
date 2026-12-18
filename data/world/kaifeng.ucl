@@ -3141,6 +3141,7 @@ direction = ~
     dex = 20
     max_neili = 500
     str = 20
+    jiali = 10
   }
 
   skills = [
@@ -3559,6 +3560,7 @@ chats = [
   gender = "男性"
   age = 25
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 7000
@@ -3661,6 +3663,7 @@ chats = [
     dex = 20
     max_neili = 500
     str = 20
+    jiali = 10
   }
 
   skills = [
@@ -3700,6 +3703,7 @@ chats = [
     max_neili = 2500
     max_qi = 3000
     str = 35
+    jiali = 200
   }
 
   chat_chance = 5
@@ -3845,6 +3849,7 @@ chats = [
   gender = "男性"
   age = 25
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 7000
@@ -3872,6 +3877,7 @@ chats = [
   gender = "男性"
   age = 25
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 7000
@@ -4057,6 +4063,7 @@ chats = [
   gender = "男性"
   age = 25
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 7000
@@ -4157,6 +4164,7 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 30
+    jiali = 100
   }
 
   skills = [
@@ -4254,6 +4262,7 @@ chats = [
   title = "过街老鼠"
   gender = "男性"
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 7000
@@ -4417,11 +4426,13 @@ chats = [
   gender = "男性"
   age = 34
 
+  shen_type = 1
   combat = {
     attitude = "peaceful"
     con = 20
     int = 16
     str = 15
+    jiali = 0
   }
 
   skills = [
@@ -4509,6 +4520,7 @@ chats = [
     dex = 20
     max_neili = 500
     str = 20
+    jiali = 10
   }
 
   skills = [

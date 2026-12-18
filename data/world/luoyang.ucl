@@ -3872,6 +3872,7 @@ direction = "up"
     max_neili = 6000
     max_qi = 5000
     str = 30
+    jiali = 200
   }
 
   chat_chance = 20
@@ -3925,6 +3926,7 @@ chats = [
   gender = "女性"
   age = 42
 
+  shen_type = -1
   combat = {
     attitude = "friendly"
     combat_exp = 25000
@@ -4123,6 +4125,7 @@ chats = [
     max_neili = 5000
     max_qi = 4500
     str = 50
+    jiali = 150
   }
 
   skills = [
@@ -4339,6 +4342,7 @@ chats = [
     max_neili = 6000
     max_qi = 5200
     str = 33
+    jiali = 230
   }
 
   inquiries = [
@@ -5495,6 +5499,7 @@ chats = [
   gender = "男性"
   age = 19
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 1000
@@ -5524,6 +5529,7 @@ chats = [
     dex = 16
     max_neili = 400
     str = 25
+    jiali = 10
   }
 
   skills = [

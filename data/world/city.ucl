@@ -3201,6 +3201,7 @@ item_desc = {
   gender = "男性"
   age = 50
 
+  shen_type = -1
   combat = {
     attitude = "heroism"
     combat_exp = 25000
@@ -3211,6 +3212,7 @@ item_desc = {
     max_neili = 600
     max_qi = 600
     str = 21
+    jiali = 30
   }
 
   skills = [
@@ -3445,6 +3447,7 @@ item_desc = {
     dex = 20
     max_neili = 500
     str = 20
+    jiali = 10
   }
 
   skills = [
@@ -3478,6 +3481,7 @@ item_desc = {
     combat_exp = 1000000
     max_neili = 100
     str = 800
+    jiali = 500
   }
 
   skills = [
@@ -3514,6 +3518,7 @@ item_desc = {
     combat_exp = 1000000
     max_neili = 100
     str = 800
+    jiali = 500
   }
 
   skills = [
@@ -3565,6 +3570,7 @@ item_desc = {
   gender = "男性"
   age = 65
 
+  shen_type = -1
   combat = {
     combat_exp = 7500
   }
@@ -3593,6 +3599,7 @@ item_desc = {
   gender = "男性"
   age = 40
 
+  shen_type = -1
   combat = {
     attitude = "heroism"
     combat_exp = 100000
@@ -3603,6 +3610,7 @@ item_desc = {
     max_neili = 500
     max_qi = 800
     str = 25
+    jiali = 10
   }
 
   inquiries = [
@@ -3698,6 +3706,7 @@ item_desc = {
   gender = "男性"
   age = 15
 
+  shen_type = -1
   combat = {
     attitude = "friendly"
     combat_exp = 200
@@ -3814,6 +3823,7 @@ chats = [
   gender = "男性"
   age = 35
 
+  shen_type = -1
   combat = {
     combat_exp = 4000
   }
@@ -3901,6 +3911,7 @@ chats = [
   gender = "男性"
   age = 19
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 1000
@@ -3928,6 +3939,7 @@ chats = [
   gender = "男性"
   age = 25
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 7000
@@ -4010,6 +4022,7 @@ chats = [
     max_neili = 800
     max_qi = 500
     str = 25
+    jiali = 50
   }
 
   inquiries = [
@@ -4348,6 +4361,7 @@ chats = [
   gender = "男性"
   age = 35
 
+  shen_type = -1
   combat = {
     attitude = "peaceful"
     combat_exp = 300000
@@ -4356,6 +4370,7 @@ chats = [
     max_neili = 800
     max_qi = 500
     str = 25
+    jiali = 50
   }
 
   inquiries = [
@@ -4800,6 +4815,7 @@ chats = [
     dex = 16
     max_neili = 400
     str = 25
+    jiali = 10
   }
 
   skills = [
@@ -5147,6 +5163,7 @@ chats = [
     max_jing = 200
     max_neili = 400
     max_qi = 400
+    jiali = 10
   }
 
   skills = [
@@ -6343,6 +6360,7 @@ chats = [
   age = 65
   score = 100000
 
+  shen_type = -1
   combat = {
     attitude = "friendly"
     combat_exp = 15000000
@@ -6353,6 +6371,7 @@ chats = [
     max_neili = 32000
     max_qi = 30000
     str = 80
+    jiali = 550
   }
 
   inquiries = [
