@@ -232,4 +232,49 @@ defmodule Kantele.Character.ExerciseTest do
     end)
     |> Enum.join("")
   end
+
+  describe "Kantele.World.room_exercise_improve/1 & room_practice_improve/1" do
+    alias Kantele.World.Room
+    alias Kantele.World.Zone
+    alias Kantele.World.ZoneCache
+
+    test "不存在的房间返回 0" do
+      assert Kantele.World.room_exercise_improve("nonexistent:room") == 0
+      assert Kantele.World.room_practice_improve("nonexistent:room") == 0
+    end
+
+    test "读取房间的 exercise_improve 与 practice_improve" do
+      room = %Room{
+        id: "testz:xuanbing",
+        key: "xuanbing",
+        zone_id: "testz",
+        name: "测试玄冰室",
+        description: "测试用",
+        exercise_improve: 5,
+        practice_improve: 15
+      }
+
+      zone = %Zone{id: "testz", name: "测试区", rooms: [room]}
+      ZoneCache.cache(zone)
+
+      assert Kantele.World.room_exercise_improve("testz:xuanbing") == 5
+      assert Kantele.World.room_practice_improve("testz:xuanbing") == 15
+    end
+
+    test "缺少字段的房间返回默认值 0" do
+      room = %Room{
+        id: "testz:plain",
+        key: "plain",
+        zone_id: "testz",
+        name: "普通房间",
+        description: "无加成"
+      }
+
+      zone = %Zone{id: "testz", name: "测试区", rooms: [room]}
+      ZoneCache.cache(zone)
+
+      assert Kantele.World.room_exercise_improve("testz:plain") == 0
+      assert Kantele.World.room_practice_improve("testz:plain") == 0
+    end
+  end
 end

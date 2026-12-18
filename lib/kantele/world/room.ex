@@ -84,7 +84,20 @@ defmodule Kantele.World.Room do
     # 语义变更：默认所有房间都是 valid_startroom，除非显式标记
     # invalid_startroom 为 true。这样玩家在任意房间 save 后，下次
     # 登录都会回到存档时所在的房间。
-    valid_startroom: true
+    valid_startroom: true,
+
+    # LPC `set("exercise_improve", N)`：打坐时每跳内力增益的额外加成
+    #（对应 cmds/skill/exercise.c exercising/1 中的
+    # `environment(me)->query("exercise_improve")`）。整数，可为负。
+    # 例：lingjiu:xuanbing（玄冰室）按玩家 force 技能动态返回 force/10 或 -20。
+    exercise_improve: 0,
+
+    # LPC `set("practice_improve", N)`：练习时技能提升的百分比加成
+    #（对应 cmds/skill/practice.c 中的
+    # `improve += improve * where->query("practice_improve") / 100`）。
+    # 整数，如 15 表示 +15%。LPC 主世界中该属性目前无激活值（panlong/lianwu.c
+    # 处于注释状态），字段先落地保持与 LPC 字段集同步。
+    practice_improve: 0
   ]
 
   @doc """

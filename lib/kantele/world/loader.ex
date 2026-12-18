@@ -525,6 +525,8 @@ defmodule Kantele.World.Loader do
       z: room_data.z,
       flags: parse_flags(Map.get(room_data, :flags)),
       light: Map.get(room_data, :light, 1),
+      exercise_improve: Map.get(room_data, :exercise_improve, 0),
+      practice_improve: Map.get(room_data, :practice_improve, 0),
       features: parse_features(room_data, zone_data),
       item_desc:
         Map.merge(

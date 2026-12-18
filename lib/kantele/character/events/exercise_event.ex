@@ -128,12 +128,34 @@ defmodule Kantele.Character.ExerciseEvent do
   defp put_vitals(character, vitals),
     do: %{character | meta: Map.put(character.meta, :vitals, vitals)}
 
-  # 每跳转化量（LPC exercise.c exercising/1），房间 exercise_improve 忽略
+  # 每跳转化量（LPC exercise.c exercising/1），加上房间 exercise_improve。
+  # lingjiu:xuanbing（玄冰室）按 LPC 原版按玩家 force 技能动态返回 force/10 或 -20。
   defp neili_gain(character) do
     stats = character.meta.stats
     unit = div(Stats.effective(stats, "force", Combat.skill_applies(character)), 5)
 
-    max(1, 1 + div(unit, 2) + lpc_random(unit))
+    base_gain = max(1, 1 + div(unit, 2) + lpc_random(unit))
+
+    room_improve =
+      case Kantele.World.room_exercise_improve(character.room_id) do
+        0 ->
+          # lingjiu:xuanbing 玄冰室：LPC exercise_improve() 是动态函数，
+          # 依玩家 bahuang-gong 门槛与 force 等级返回 force/10 或 -20，
+          # UCL 无法存动态值，此处在 code 里等价复现。
+          if character.room_id == "lingjiu:xuanbing" do
+            if Stats.effective(stats, "bahuang-gong", Combat.skill_applies(character)) >= 10 do
+              div(Stats.effective(stats, "force", Combat.skill_applies(character)), 10)
+            else
+              -20
+            end
+          else
+            0
+          end
+
+        v -> v
+      end
+
+    base_gain + room_improve
   end
 
   # LPC random(n) 返回 0..n-1；n<=0 时为 0

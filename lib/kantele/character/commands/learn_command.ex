@@ -113,8 +113,17 @@ defmodule Kantele.Character.PracticeCommand do
       {stats, character, _gained?, _notices} = Kantele.Character.SkillUpgrade.improve(stats, skill_id, character)
       # 技能升级回调产生的 tell_object 文案侧载在 stats.skill_notices，取走后拼进演练回显。
       {stats, skill_notices} = Stats.take_notices(stats)
-      # b1：潜能消耗记入 learned_points 池（可用潜能 = potential - learned_points）
-      stats = Stats.spend_potential(stats, LearnGate.learn_cost())
+      # b1：潜能消耗记入 learned_points 池（可用潜能 = potential - learned_points）。
+      # LPC practice.c 按 `improve += improve * practice_improve / 100` 提高练习效率；
+      # EX 每次 practice 直接 +1 级，故等价体现为潜能消耗打折（练功房越好，潜能花得越少）。
+      room_improve = Kantele.World.room_practice_improve(character.room_id)
+      actual_potential_cost =
+        if room_improve > 0 do
+          max(1, LearnGate.learn_cost() * (100 - room_improve) / 100)
+        else
+          LearnGate.learn_cost()
+        end
+      stats = Stats.spend_potential(stats, actual_potential_cost)
       {stats, extra} = maybe_unlock_perform(skill_id, stats)
 
       vitals =

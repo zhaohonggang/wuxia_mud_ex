@@ -80,6 +80,8 @@ defmodule Kantele.World do
     end
   end
 
+  def room_flags(_), do: []
+
   defp flags_from_zone(room_id) do
     zone_id =
       room_id
@@ -105,7 +107,55 @@ defmodule Kantele.World do
     end
   end
 
-  def room_flags(_), do: []
+  @doc "按房间 id 查 exercise_improve 打坐加成（LPC query exercise_improve；无则 0）"
+  def room_exercise_improve(room_id) when is_binary(room_id) do
+    case exercise_improve_from_zone(room_id) do
+      nil -> 0
+      v -> v
+    end
+  end
+
+  def room_exercise_improve(_), do: 0
+
+  @doc "按房间 id 查 practice_improve 练习加成（LPC query practice_improve；无则 0）"
+  def room_practice_improve(room_id) when is_binary(room_id) do
+    case practice_improve_from_zone(room_id) do
+      nil -> 0
+      v -> v
+    end
+  end
+
+  def room_practice_improve(_), do: 0
+
+  defp exercise_improve_from_zone(room_id) do
+    zone_id = room_id |> String.split(":") |> hd()
+    case ZoneCache.get(zone_id) do
+      {:ok, zone} ->
+        zone
+        |> zone_rooms()
+        |> Enum.find(fn room -> Map.get(room, :id) == room_id end)
+        |> case do
+          nil -> nil
+          room -> Map.get(room, :exercise_improve, 0)
+        end
+      _ -> nil
+    end
+  end
+
+  defp practice_improve_from_zone(room_id) do
+    zone_id = room_id |> String.split(":") |> hd()
+    case ZoneCache.get(zone_id) do
+      {:ok, zone} ->
+        zone
+        |> zone_rooms()
+        |> Enum.find(fn room -> Map.get(room, :id) == room_id end)
+        |> case do
+          nil -> nil
+          room -> Map.get(room, :practice_improve, 0)
+        end
+      _ -> nil
+    end
+  end
 
   # 缓存中的 `Zone.rooms` 运行时是列表：Loader 在交给 ZoneCache 之前会经
   # `zone_rooms_to_list/1` 把 map 归一为 `Map.values/1`（见 loader.ex:178-179）。
