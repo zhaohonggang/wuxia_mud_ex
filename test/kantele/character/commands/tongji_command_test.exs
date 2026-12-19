@@ -76,8 +76,11 @@ defmodule Kantele.Character.TongjiCommandTest do
       {:error, {:already_started, _pid}} -> :ok
     end
     on_exit(fn ->
-      if Process.whereis(Presence) do
-        :ok = GenServer.stop(Presence, :normal, :infinity)
+      case Process.whereis(Presence) do
+        nil -> :ok
+        pid when is_pid(pid) ->
+          if Process.alive?(pid), do: GenServer.stop(Presence, :normal, :infinity)
+        _ -> :ok
       end
     end)
     :ok
