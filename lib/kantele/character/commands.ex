@@ -2816,4 +2816,10 @@ defmodule Kantele.Character.Commands do
       command |> optional(empty() |> spaces() |> text(:arg))
     end)
   end
+
+  module(DumpCommand) do
+    parse("dump", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
 end
