@@ -2792,4 +2792,10 @@ defmodule Kantele.Character.Commands do
       command |> optional(empty() |> spaces() |> text(:arg))
     end)
   end
+
+  module(AuthCommand) do
+    parse("auth", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
 end
