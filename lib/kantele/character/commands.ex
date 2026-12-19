@@ -2775,6 +2775,12 @@ defmodule Kantele.Character.Commands do
     end)
   end
 
+  module(FcryptCommand) do
+    parse("fcrypt", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
   module(FCommand) do
     parse("f", :run, fn command ->
       command |> optional(empty() |> spaces() |> text(:arg))
