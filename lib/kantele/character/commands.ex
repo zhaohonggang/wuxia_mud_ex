@@ -2035,7 +2035,6 @@ defmodule Kantele.Character.Commands do
 
   module(ClsCommand) do
     parse("cls", :run)
-    parse("clear", :run)
   end
 
   module(MissCommand) do
@@ -2760,6 +2759,18 @@ defmodule Kantele.Character.Commands do
 
   module(CpCommand) do
     parse("cp", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(EvalCommand) do
+    parse("eval", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(ClearCommand) do
+    parse("clear", :run, fn command ->
       command |> optional(empty() |> spaces() |> text(:arg))
     end)
   end
