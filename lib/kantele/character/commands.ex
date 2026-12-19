@@ -1330,6 +1330,12 @@ defmodule Kantele.Character.Commands do
     end)
   end
 
+  module(MakeloveCommand) do
+    parse("makelove", :run, fn command ->
+      command |> spaces() |> word(:arg)
+    end)
+  end
+
   module(DetachCommand) do
     parse("detach", :run, fn command ->
       command |> spaces() |> word(:name)

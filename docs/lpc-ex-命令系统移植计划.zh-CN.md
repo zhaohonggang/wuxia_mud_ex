@@ -222,10 +222,37 @@
 
 | 阶段 | 命令数 | 状态 |
 |------|--------|------|
-| P2a 核心玩家命令 | 25 个 | ⬜ 待开始 |
+| P2a 核心玩家命令 | 25 个 | ✅ 已完成（20 个有模块；attack 为 LPC 已关闭 stub；makelove 为基础版，跨角色/定时恢复留待事件侧子系统补齐）|
 | P2b 玩家/巫师常用命令 | ~40 个 | ⬜ 待开始 |
 | P2c 架构师/测试/低频命令 | ~46 个 | ⬜ 待开始 |
 | W5 永久不做 | 4 个 | ✅ 已决议不做 |
+
+### 7.1 P2a 命令实施明细
+
+| 命令 | 模块文件 | 状态 | 备注 |
+|------|---------|------|------|
+| ask | ask_command.ex | ✅ | 已有模块 + 测试 |
+| attack | attack_command.ex | ✅ | Stub：LPC 当前已关闭，输出「该指令暂时关闭！」 |
+| drop | item_command.ex (ItemCommand) | ✅ | 已有 |
+| get | item_command.ex (ItemCommand) | ✅ | 已有 |
+| go | move_command.ex (MoveCommand) | ✅ | 已有 |
+| halt | halt_command.ex (HaltCommand) | ✅ | 已有 |
+| hit | fight_command.ex (FightCommand) | ✅ | 已有 |
+| kill | fight_command.ex (FightCommand) | ✅ | 已有 |
+| makelove | makelowe_command.ex | ✅ | 新建：基础版，守卫+pending+event；跨角色 tell/do_loving 留待事件侧 |
+| put | item_command.ex (ItemCommand) | ✅ | 已有 |
+| unwield | wield_command.ex (WieldCommand) | ✅ | 已有 |
+| wear | wield_command.ex (WieldCommand) | ✅ | 已有 |
+| watch | look_command.ex (LookCommand) | ✅ | 已有 |
+| apprentice | pai_commands.ex (ApprenticeCommand) | ✅ | 已有模块 + 测试（发 family/apprentice 事件） |
+| enforce | jiali_command.ex (JialiCommand) | ✅ | JialiCommand 兼容 enforce 别名 |
+| myskill | skills_command.ex (SkillsCommand) | ✅ | 已有 |
+| practice | learn_command.ex (PracticeCommand) | ✅ | 已有模块 + 测试 |
+| buy | buy_command.ex (BuyCommand) | ✅ | 已有 |
+| list | list_command.ex (ListCommand) | ✅ | 已有 |
+| shop | shop_admin_command.ex (ShopAdminCommand) | ✅ | 已有 |
+| minimal_world_v2 | — | P2c 低 | 测试区，低优先级 |
+
 
 ---
 
