@@ -2705,4 +2705,62 @@ defmodule Kantele.Character.Commands do
       command |> spaces() |> word(:name) |> optional(empty() |> spaces() |> text(:rest))
     end)
   end
+
+  module(PwdCommand) do
+    parse("pwd", :run)
+  end
+
+  module(CdCommand) do
+    parse("cd", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(LsCommand) do
+    parse("ls", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(CatCommand) do
+    parse("cat", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(MoreCommand) do
+    parse("more", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(MkdirCommand) do
+    parse("mkdir", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(RmCommand) do
+    parse("rm", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(MvCommand) do
+    parse("mv", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(StatusCommand) do
+    parse("status", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
+
+  module(CpCommand) do
+    parse("cp", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
 end
