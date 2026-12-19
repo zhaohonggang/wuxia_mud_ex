@@ -223,7 +223,7 @@
 | 阶段 | 命令数 | 状态 |
 |------|--------|------|
 | P2a 核心玩家命令 | 25 个 | ✅ 已完成（20 个有模块；attack 为 LPC 已关闭 stub；makelove 为基础版，跨角色/定时恢复留待事件侧子系统补齐）|
-| P2b 玩家/巫师常用命令 | ~40 个 | 🔄 进行中（已完成 26 个：pwd/cd/ls/cat/more/mkdir/rm/mv/status/cp/eval/clear/f/sp/tongji/auth/cache/checkuser/chklog/dump/fcrypt/guilei/linux/reclaim/rinemote/telnet，余约 14 个待实施）|
+| P2b 玩家/巫师常用命令 | ~40 个 | 🔄 进行中（已完成 27 个：pwd/cd/ls/cat/more/mkdir/rm/mv/status/cp/eval/clear/f/sp/tongji/auth/cache/checkuser/chklog/dump/fcrypt/guilei/linux/reclaim/rinemote/telnet/updateall，余约 13 个待实施）|
 | P2c 架构师/测试/低频命令 | ~46 个 | ⬜ 待开始 |
 | W5 永久不做 | 4 个 | ✅ 已决议不做 |
 
