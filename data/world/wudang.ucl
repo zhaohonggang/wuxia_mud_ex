@@ -2538,7 +2538,8 @@ doors = {
 # Zone: wudang
 
     characters "baibian" {
-      name = "张三"
+        shen_type = -1
+name = "张三"
       aliases = ["zhang san", "zhang", "san", "bai bian"]
       description = "一位邋邋遢遢的道士。"
   title = "百变道人"
@@ -2555,7 +2556,8 @@ doors = {
     max_neili = 600
     max_qi = 600
     str = 21
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "force" level = 43 },
@@ -2585,7 +2587,7 @@ doors = {
 # Zone: wudang
 
     characters "guest" {
-      name = "进香客"
+name = "进香客"
       aliases = ["jinxiang ke", "ke", "guest"]
       description = ""
   gender = "男性"
@@ -2602,7 +2604,8 @@ doors = {
 # Zone: wudang
 
     characters "mengmian" {
-      name = "蒙面大汉"
+        max_qi = 400
+name = "蒙面大汉"
       aliases = ["dahan"]
       description = "他是一个蒙面大汉。"
   gender = "男性"
@@ -2618,7 +2621,8 @@ doors = {
     max_jing = 200
     max_neili = 300
     str = 30
-  }
+        combat_exp = 2000
+}
 
   skills = [
     { skill = "force" level = 60 },
@@ -2647,7 +2651,8 @@ doors = {
 # Zone: wudang
 
     characters "tufei1" {
-      name = "土匪"
+        shen_type = -1
+name = "土匪"
       aliases = ["tufei", "bandit", "fei"]
       description = "这家伙满脸横肉�一付凶神恶煞的模样，令人望而生畏。"
   gender = "男性"
@@ -2677,7 +2682,8 @@ doors = {
 # Zone: wudang
 
     characters "tufei2" {
-      name = "土匪"
+        shen_type = -1
+name = "土匪"
       aliases = ["tufei", "bandit", "fei"]
       description = "这家伙满脸横肉�一付凶神恶煞的模样，令人望而生畏。"
   gender = "男性"
@@ -2705,7 +2711,8 @@ doors = {
 # Zone: wudang
 
     characters "tufeitou" {
-      name = "土匪头"
+        shen_type = -1
+name = "土匪头"
       aliases = ["tufei tou", "bandit leader", "tou"]
       description = "这家伙满脸杀气，一付凶神恶煞的模样，令人望而生畏。"
   gender = "男性"
@@ -2762,7 +2769,8 @@ chats = [
 # Zone: wudang
 
     characters "xiao_louluo" {
-      name = "小喽罗"
+        shen_type = -1
+name = "小喽罗"
       aliases = ["xiao louluo", "louluo"]
       description = "这是一个年纪不大的小喽罗，象是第一次出来做这无本生意。"
   gender = "男性"
@@ -2787,7 +2795,8 @@ chats = [
 # Zone: wudang
 
     characters "xiao_tufei" {
-      name = "小土匪"
+        shen_type = -1
+name = "小土匪"
       aliases = ["xiao tufei", "tufei"]
       description = "这是个胆大包天的小土匪，杀人越或货，无恶不做。"
   gender = "男性"
@@ -2812,7 +2821,8 @@ chats = [
 # Zone: wudang
 
     characters "xiaocui" {
-      name = "小翠"
+        age = 12
+name = "小翠"
       aliases = ["xiao cui", "xiao", "cui"]
       description = "这是个年龄不大的小姑娘，便过去加茶倒水。"
   gender = "女性"
@@ -2832,7 +2842,8 @@ chats = [
   }
 
   skills = [
-    { skill = "force" level = 30 },
+    { skill = "unarmed" level = 15 },
+      { skill = "force" level = 30 },
     { skill = "dodge" level = 20 },
     { skill = "parry" level = 20 }
   ]

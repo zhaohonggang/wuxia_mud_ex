@@ -1019,7 +1019,8 @@ doors = {
 # Zone: quanzhou
 
     characters "hongmao" {
-      name = "红毛鬼"
+        age = 0
+name = "红毛鬼"
       aliases = ["hongmao gui", "gui"]
       description = "入侵我天朝宝岛台湾的荷兰红毛鬼。他手上端着一支火枪，枪口还冒着青烟。"
   gender = "男性"
@@ -1051,7 +1052,8 @@ doors = {
 # Zone: quanzhou
 
     characters "liu" {
-      name = "刘国轩"
+        age = 0
+name = "刘国轩"
       aliases = ["liu guoxuan", "liu"]
       description = "他就是延平王府的宿将，台海安危的干城，台湾三虎的刘大将军。"
   gender = "男性"
@@ -1063,7 +1065,8 @@ doors = {
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -1093,7 +1096,8 @@ doors = {
 # Zone: quanzhou
 
     characters "wokou" {
-      name = "倭寇"
+        age = 0
+name = "倭寇"
       aliases = ["wo kou", "wo", "kou"]
       description = "入侵我天朝宝岛台湾的日本武人，江湖通称武士。我天朝篾之倭寇。"
   gender = "男性"

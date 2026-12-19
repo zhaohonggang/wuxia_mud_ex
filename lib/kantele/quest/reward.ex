@@ -20,6 +20,14 @@ defmodule Kantele.Quest.Reward do
 
   def base("letter"), do: %{exp: 60, potential: 30, score: 20, weiwang: 1, gongxian: 3}
 
+  def base("capture"), do: %{exp: 250, potential: 100, score: 40, weiwang: 10, coins: 200}
+
+  def base("judge"), do: %{exp: 180, potential: 80, score: 30, weiwang: 5, coins: 120}
+
+  def base("shen"), do: %{exp: 400, potential: 150, score: 60, weiwang: 15, coins: 250}
+
+  def base("trace"), do: %{exp: 200, potential: 90, score: 35, weiwang: 6, coins: 150}
+
   def base(_), do: %{exp: 100, potential: 50, score: 30, weiwang: 1, gongxian: 5}
 
   @doc "难度/连续放大：level 每级 +10%，连续完成前 10 次每次 +5%（向下取整）"

@@ -319,7 +319,8 @@ item_desc = {
 # Zone: huanggong
 
     characters "gonnv" {
-      name = "宫女"
+        age = 14
+name = "宫女"
       aliases = ["gong nv", "nv"]
       description = "这是一个宫女,容貌很清秀,看来挺能干."
   gender = "女性"
@@ -344,7 +345,8 @@ item_desc = {
 # Zone: huanggong
 
     characters "shiwei" {
-      name = "侍卫"
+        age = 0
+name = "侍卫"
       aliases = ["shi wei", "shi", "wei"]
       description = "他手握钢刀，目视前方，真是威风凛凛。"
   gender = "男性"
@@ -356,7 +358,8 @@ item_desc = {
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -377,7 +380,8 @@ item_desc = {
 # Zone: huanggong
 
     characters "shiwei2" {
-      name = "侍卫"
+        age = 0
+name = "侍卫"
       aliases = ["shi wei", "shi", "wei"]
       description = "他手握钢刀，目视前方，真是威风凛凛。"
   gender = "男性"
@@ -389,7 +393,8 @@ item_desc = {
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -410,7 +415,8 @@ item_desc = {
 # Zone: huanggong
 
     characters "taijian" {
-      name = "太监"
+        age = 15
+name = "太监"
       aliases = ["tai jian", "tai", "jian"]
       description = ""
   gender = "无性"

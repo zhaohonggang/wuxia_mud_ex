@@ -1,0 +1,84 @@
+{
+  "lpc_total": 12,
+  "ex_matched": 12,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "dayou",
+      "area": "huashan",
+      "name": "陆大有",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 20,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "area": "huashan",
+      "name": "妙手郎中",
+      "diffs": [
+        {
+          "field": "gender",
+          "lpc": "无性",
+          "ex": "男性"
+        }
+      ]
+    },
+    {
+      "id": "lin_pingzhi",
+      "area": "huashan",
+      "name": "林平之",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 100,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "ren_yingying",
+      "area": "huashan",
+      "name": "任盈盈",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "youke",
+      "area": "huashan",
+      "name": "游客",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": "20 + random(30",
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "yue_lingshan",
+      "area": "huashan",
+      "name": "岳灵珊",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 40,
+          "ex": {}
+        }
+      ]
+    }
+  ]
+}

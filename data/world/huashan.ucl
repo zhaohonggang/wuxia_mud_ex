@@ -2267,7 +2267,8 @@ item_desc = {
     max_neili = 800
     max_qi = 800
     str = 23
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "force" level = 40 },
@@ -2307,7 +2308,7 @@ item_desc = {
       aliases = ["immortal doctor", "doctor"]
       description = "仙医能治各种疑难杂症,端的是手到病除."
   nickname = "半仙"
-  gender = "男性"
+  gender = "无性"
   age = 30
 
   combat = {
@@ -2609,7 +2610,8 @@ item_desc = {
 # Zone: huashan
 
     characters "lin_pingzhi" {
-      name = "林平之"
+        shen_type = -1
+name = "林平之"
       aliases = ["lin pingzhi", "lin", "pingzhi"]
       description = "林平之是岳不群最小的一个弟子，也是他的东床快婿。"
   gender = "男性"
@@ -2626,7 +2628,8 @@ item_desc = {
     max_neili = 1500
     max_qi = 1500
     str = 26
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -2684,7 +2687,8 @@ item_desc = {
     max_neili = 2800
     max_qi = 2500
     str = 16
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 90 },
@@ -2860,7 +2864,8 @@ item_desc = {
     max_neili = 1500
     max_qi = 1200
     str = 16
-  }
+      jiali = 40
+}
 
   skills = [
     { skill = "unarmed" level = 50 },

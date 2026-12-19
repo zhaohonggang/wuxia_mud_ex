@@ -5493,7 +5493,8 @@ behavior_config = {
     max_neili = 300
     max_qi = 600
     str = 20
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 45 },
@@ -5524,7 +5525,8 @@ behavior_config = {
 # Zone: dali
 
     characters "enu" {
-      name = "恶奴"
+        shen_type = -1
+name = "恶奴"
       aliases = ["e nu", "nu"]
       description = "他看上去膀大腰粗，横眉怒目，满面横肉。看来手下倒也有点功夫 。"
   gender = "男性"
@@ -5764,7 +5766,8 @@ behavior_config = {
 # Zone: dali
 
     characters "guigongzi" {
-      name = "贵公子"
+        shen_type = -1
+name = "贵公子"
       aliases = ["gongzi"]
       description = "这是一介翩翩贵公子，长得到也算玉树临风、一表人才，可偏偏一双眼睛却爱斜着瞟人。"
   gender = "男性"
@@ -5780,7 +5783,8 @@ behavior_config = {
     max_neili = 100
     max_qi = 400
     str = 21
-  }
+        combat_exp = 30000
+}
     }
 
 # Generated from C:/files/git/mud/d/dali/npc/guniang.c by LPCConverter
@@ -5856,7 +5860,8 @@ behavior_config = {
     max_neili = 2000
     max_qi = 1500
     str = 30
-  }
+      jiali = 150
+}
 
   skills = [
     { skill = "force" level = 110 },
@@ -5938,7 +5943,8 @@ behavior_config = {
     max_neili = 500
     max_qi = 500
     str = 25
-  }
+      jiali = 100
+}
 
   inquiries = [
     { key = "gongzi" value = " inquire about for gongzi (unimplemented)" },
@@ -6078,7 +6084,8 @@ behavior_config = {
     int = 24
     max_neili = 400
     str = 25
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "unarmed" level = 75 },
@@ -6243,7 +6250,8 @@ behavior_config = {
 # Zone: dali
 
     characters "laojisi" {
-      name = "乌夷老祭司"
+        age = 0
+name = "乌夷老祭司"
       aliases = ["lao jisi", "lao", "jisi"]
       description = "一个乌夷族的祭司，身披乌夷大麾，戴着颇多金银饰物，显示其地位不凡。"
   gender = "男性"
@@ -6255,7 +6263,8 @@ behavior_config = {
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 30 },
@@ -6360,7 +6369,8 @@ behavior_config = {
     max_neili = 1200
     max_qi = 1000
     str = 30
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 100 },

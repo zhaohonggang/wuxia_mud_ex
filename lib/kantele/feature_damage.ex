@@ -515,9 +515,9 @@ defmodule Kantele.Feature.Damage do
     scale = if living?(character), do: 1, else: if(is_player?(character), do: 4, else: 8)
 
     # 非玩家/非聊天室/非 scheme 时才回复
-    unless not is_player?(character) or
-             (environment(character) and not chat_room?(environment(character)) and
-                ((not is_binary(character.meta.temp.doing) and interactive?(character)) or
+    unless not is_player?(character) ||
+             (environment(character) && not chat_room?(environment(character)) &&
+                ((not is_binary(character.meta.temp.doing) && interactive?(character)) ||
                    character.meta.temp.doing == "scheme")) do
       return({:ok, character})
     end

@@ -1177,7 +1177,8 @@ chats = [
 # Zone: lanzhou
 
     characters "liumangtou" {
-      name = "流氓头"
+        shen_type = -1
+name = "流氓头"
       aliases = ["liumang tou", "liumang", "liu"]
       description = "他长得奸嘴猴腮的，一看就不像是个好人。"
   gender = "男性"

@@ -1,0 +1,60 @@
+{
+  "lpc_total": 18,
+  "ex_matched": 18,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "dizi",
+      "area": "wudu",
+      "name": "五毒教弟子",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "jiaotu",
+      "area": "wudu",
+      "name": "五毒教徒",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 20,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "oldman",
+      "area": "wudu",
+      "name": "白髯老者",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 50,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tongzi",
+      "area": "wudu",
+      "name": "锦衣童子",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    }
+  ]
+}

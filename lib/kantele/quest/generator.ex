@@ -27,6 +27,10 @@ defmodule Kantele.Quest.Generator do
   @kind_supply "supply"
   @kind_search "search"
   @kind_explore "explore"
+  @kind_capture "capture"
+  @kind_judge "judge"
+  @kind_shen "shen"
+  @kind_trace "trace"
   @default_limit 1800
 
   @doc "按类型分派到子模块；未知类型返回 `{:error, :unknown_type}`"
@@ -34,6 +38,10 @@ defmodule Kantele.Quest.Generator do
   def generate(@kind_supply, opts), do: Kantele.Quest.Generator.Supply.generate(opts)
   def generate(@kind_search, opts), do: Kantele.Quest.Generator.Search.generate(opts)
   def generate(@kind_explore, opts), do: Kantele.Quest.Generator.Explore.generate(opts)
+  def generate(@kind_capture, opts), do: Kantele.Quest.Generator.Capture.generate(opts)
+  def generate(@kind_judge, opts), do: Kantele.Quest.Generator.Judge.generate(opts)
+  def generate(@kind_shen, opts), do: Kantele.Quest.Generator.Shen.generate(opts)
+  def generate(@kind_trace, opts), do: Kantele.Quest.Generator.Trace.generate(opts)
   def generate(_kind, _opts), do: {:error, :unknown_type}
 
   def generate(kind), do: generate(kind, [])

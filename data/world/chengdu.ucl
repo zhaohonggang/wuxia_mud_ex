@@ -1978,7 +1978,8 @@ direction = "up"
     max_neili = 350
     max_qi = 450
     str = 21
-  }
+      jiali = 30
+}
 
   goods = [
     { id = clone_lib.items.cailiao.id }
@@ -2313,7 +2314,11 @@ direction = "up"
 # Zone: chengdu
 
     characters "tangdun" {
-      name = "唐钝"
+              dex = 25
+str = 25
+age = 10
+shen_type = -1
+name = "唐钝"
       aliases = ["tang dun"]
       description = "这是一个唐门长房弟子，一袭青衣，浑身透着一股邪气。本月长房轮值。"
   title = "唐门长房弟子"
@@ -2324,7 +2329,8 @@ direction = "up"
     max_jing = 150
     max_neili = 200
     max_qi = 200
-  }
+        combat_exp = 20000
+}
 
   chat_chance = 3
 chats = [
@@ -2354,7 +2360,7 @@ chats = [
   age = 46
 
   combat = {
-    attitude = "friendly"
+    attitude = "peaceful"
     combat_exp = 50000
   }
 
@@ -2569,7 +2575,8 @@ chats = [
     max_neili = 500
     max_qi = 500
     str = 27
-  }
+      jiali = 50
+}
 
   chat_chance = 15
 chats = [

@@ -1,0 +1,48 @@
+{
+  "lpc_total": 6,
+  "ex_matched": 6,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "frog",
+      "area": "emei",
+      "name": "?",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "guest",
+      "area": "emei",
+      "name": "进香客",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": "age",
+          "ex": null
+        },
+        {
+          "field": "combat_exp",
+          "lpc": "150+age*10",
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "songqingshu",
+      "area": "emei",
+      "name": "宋青书",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 150,
+          "ex": {}
+        }
+      ]
+    }
+  ]
+}

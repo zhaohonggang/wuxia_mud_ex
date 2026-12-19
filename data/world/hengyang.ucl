@@ -2998,7 +2998,8 @@ behavior_config = {
     max_neili = 4000
     max_qi = 4500
     str = 200
-  }
+      jiali = 150
+}
 
   inquiries = [
     { key = "hunting" value = "(: teach_hunting:)" },
@@ -3126,7 +3127,8 @@ behavior_config = {
     max_neili = 500
     max_qi = 700
     str = 26
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 40 },
@@ -3170,7 +3172,8 @@ behavior_config = {
     max_neili = 200
     max_qi = 300
     str = 26
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 20 },

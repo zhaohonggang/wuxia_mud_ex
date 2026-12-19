@@ -1403,7 +1403,8 @@ doors = {
 # Zone: tiezhang
 
     characters "bangzhon" {
-      name = "黑衣帮众"
+        shen_type = -1
+name = "黑衣帮众"
       aliases = ["heiyi bangzhong", "heiyi", "bangzhong"]
       description = "他是一个身行健壮的汉子，两臂粗壮，膀阔腰圆。满脸的凶相。"
   gender = "男性"
@@ -1619,7 +1620,8 @@ chats = [
 # Zone: tiezhang
 
     characters "heiyi" {
-      name = "黑衣帮众"
+        shen_type = -1
+name = "黑衣帮众"
       aliases = ["heiyi bangzhong", "heiyi", "bangzhong"]
       description = "他是一个身行健壮的汉子，两臂粗壮，膀阔腰圆。满脸的凶相。"
   gender = "男性"
@@ -1663,7 +1665,8 @@ chats = [
 # Zone: tiezhang
 
     characters "huiyi" {
-      name = "灰衣帮众"
+        shen_type = -1
+name = "灰衣帮众"
       aliases = ["huiyi bangzhong", "huiyi", "bangzhong"]
       description = "他是一个身行健壮的汉子，两臂粗壮，膀阔腰圆。满脸的凶相。"
   gender = "男性"
@@ -1707,7 +1710,8 @@ chats = [
 # Zone: tiezhang
 
     characters "mayi" {
-      name = "麻衣长老"
+        shen_type = -1
+name = "麻衣长老"
       aliases = ["mayi zhanglao", "mayi", "zhanglao"]
       description = "他是一个年约六旬的老者，满头花发，两鬓斑白。 他两侧的太阳穴高高鼓起，微闭的双目中时而闪过凌厉的眼神，似乎身怀绝技。"
   gender = "男性"

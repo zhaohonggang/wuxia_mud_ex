@@ -22,7 +22,7 @@ defmodule Kantele.Feature.DamageTest do
 
   defp character do
     %Character{
-      id: "player-1",
+      id: "player:test-1",
       name: "张三",
       pid: self(),
       room_id: "test:room",
@@ -97,17 +97,18 @@ defmodule Kantele.Feature.DamageTest do
 
   test "heal_up 心跳扣食物和水各 1" do
     base = character()
+
     c = %{
       base
       | meta: %{
-        base.meta
-        | vitals: %Kantele.Character.Vitals{
-          base.meta.vitals
-          | food: 10,
-          water: 10,
-          max_jingli: 0
+          base.meta
+          | vitals: %Kantele.Character.Vitals{
+              base.meta.vitals
+              | food: 10,
+                water: 10,
+                max_jingli: 0
+            }
         }
-      }
     }
 
     {:ok, result} = Damage.heal_up(c)
@@ -117,17 +118,18 @@ defmodule Kantele.Feature.DamageTest do
 
   test "heal_up 食物归零时玩家停止自然回复" do
     base = character()
+
     c = %{
       base
       | meta: %{
-        base.meta
-        | vitals: %Kantele.Character.Vitals{
-          base.meta.vitals
-          | food: 1,
-          water: 100,
-          max_jingli: 0
+          base.meta
+          | vitals: %Kantele.Character.Vitals{
+              base.meta.vitals
+              | food: 1,
+                water: 100,
+                max_jingli: 0
+            }
         }
-      }
     }
 
     {:ok, result} = Damage.heal_up(c)
@@ -138,17 +140,18 @@ defmodule Kantele.Feature.DamageTest do
 
   test "heal_up 旧存档无 food/water 字段也不崩溃" do
     base = character()
+
     c = %{
       base
       | meta: %{
-        base.meta
-        | vitals: %Kantele.Character.Vitals{
-          base.meta.vitals
-          | food: nil,
-          water: nil,
-          max_jingli: 0
+          base.meta
+          | vitals: %Kantele.Character.Vitals{
+              base.meta.vitals
+              | food: nil,
+                water: nil,
+                max_jingli: 0
+            }
         }
-      }
     }
 
     {:ok, result} = Damage.heal_up(c)
@@ -156,5 +159,80 @@ defmodule Kantele.Feature.DamageTest do
     assert is_map(result.meta.vitals)
     assert result.meta.vitals.food == 0
     assert result.meta.vitals.water == 0
+  end
+
+  # ---- P9 T5：heal_up 食物/水扣减 + 接入 regen 循环的集成断言 ----
+
+  test "heal_up 连续调用：food/water 逐次递减至 0（模拟 regen 心跳）" do
+    base = character()
+
+    c = %{
+      base
+      | meta: %{
+          base.meta
+          | vitals: %Kantele.Character.Vitals{
+              base.meta.vitals
+              | food: 3,
+                water: 3,
+                max_jingli: 0
+            }
+        }
+    }
+
+    {:ok, c1} = Damage.heal_up(c)
+    assert c1.meta.vitals.food == 2
+    assert c1.meta.vitals.water == 2
+
+    {:ok, c2} = Damage.heal_up(c1)
+    assert c2.meta.vitals.food == 1
+    assert c2.meta.vitals.water == 1
+
+    {:ok, c3} = Damage.heal_up(c2)
+    assert c3.meta.vitals.food == 0
+    assert c3.meta.vitals.water == 0
+  end
+
+  test "heal_up 水归零：food 仍可递减，water 保持 0（对应 LPC 食/水独立扣减）" do
+    base = character()
+
+    c = %{
+      base
+      | meta: %{
+          base.meta
+          | vitals: %Kantele.Character.Vitals{
+              base.meta.vitals
+              | water: 0,
+                food: 100,
+                max_jingli: 0
+            }
+        }
+    }
+
+    {:ok, result} = Damage.heal_up(c)
+    assert result.meta.vitals.water == 0
+    assert result.meta.vitals.food == 99
+  end
+
+  test "heal_up 食归零：水仍可递减，不崩溃（对应 LPC 食<1 早返回，水扣减独立）" do
+    base = character()
+
+    c = %{
+      base
+      | meta: %{
+          base.meta
+          | vitals: %Kantele.Character.Vitals{
+              base.meta.vitals
+              | qi: 100,
+                jing: 100,
+                food: 1,
+                water: 5,
+                max_jingli: 0
+            }
+        }
+    }
+
+    {:ok, result} = Damage.heal_up(c)
+    assert result.meta.vitals.food == 0
+    assert result.meta.vitals.water == 4
   end
 end

@@ -29,6 +29,7 @@ defmodule Kantele.Character.LeagueCommand do
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Presence
   alias Kantele.Character.Records
+  alias Kantele.Communication
   alias Kantele.League
   alias Kantele.Npc.EngageRule
   alias Kantele.World
@@ -379,6 +380,11 @@ defmodule Kantele.Character.LeagueCommand do
 
     League.remove_member_from_league(fname, id)
     League.add_league_fame(fname, -penalty)
+
+    # G6: 踢人 rumor 广播（LPC leagued.c:478-479）：全服 rumor 频道广播“被开除了”。
+    if kicked do
+      Communication.announce("rumor", "听说#{kicked.name}被「#{fname}」开除了。\n")
+    end
 
     # 通知被踢者清除 meta.league
     if kicked do

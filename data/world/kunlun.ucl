@@ -1206,7 +1206,8 @@ doors = {
     max_neili = 200
     max_qi = 200
     str = 25
-  }
+      jiali = 5
+}
 
   skills = [
     { skill = "dodge" level = 20 },
@@ -1242,7 +1243,8 @@ doors = {
     max_neili = 300
     max_qi = 300
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 20 },
@@ -1283,7 +1285,8 @@ doors = {
     max_neili = 400
     max_qi = 350
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 30 },
@@ -1326,7 +1329,8 @@ doors = {
     max_neili = 500
     max_qi = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 40 },

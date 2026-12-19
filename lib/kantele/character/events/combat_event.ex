@@ -2578,17 +2578,82 @@ defmodule Kantele.Character.CombatEvent do
     vitals = character.meta.vitals
     fighting? = Combat.fighting?(character.meta.combat)
 
-    vitals = Vitals.regenerate(vitals, character.meta.stats, fighting?)
+    # ---- 食物/水每心跳扣 1（LPC feature/damage.c#heal_up 食物/水扣减） ----
+    water = Map.get(vitals, :water, 0) || 0
+    food = Map.get(vitals, :food, 0) || 0
+    new_water = if water > 0, do: water - 1, else: 0
+    new_food = if food > 0, do: food - 1, else: 0
+    vitals = %{vitals | water: new_water, food: new_food}
 
-    if injured?(vitals) do
+    # 水归零：玩家停止自然回复（LPC heal_up 水<1 早返回，不做 qi/jing/jingli/neili 回复）
+    if new_water < 1 and is_player_id(character.id) do
+      character = apply_hunger(conn, character, new_food, new_water, true)
+      character = put_vitals(character, vitals)
       schedule_self("vitals/regen", %{}, @regen_interval)
+
+      conn
+      |> put_character(character)
+      |> render(CharacterView, "vitals")
+    else
+      # 正常自然回复（qi/jing/neili + max 上限回升）
+      vitals = Vitals.regenerate(vitals, character.meta.stats, fighting?)
+
+      # 食物归零：qi/jing 已回复，但不再继续 jingli/neili 修为（LPC heal_up 食<1 早返回）
+      # EX Vitals.regenerate 已含 neili 回复，与 LPC 食<1 早返回略有差异，记为已知差异（P9 G1）
+
+      character = apply_hunger(conn, character, new_food, new_water, false)
+      character = put_vitals(character, vitals)
+
+      if injured?(vitals) do
+        schedule_self("vitals/regen", %{}, @regen_interval)
+      end
+
+      conn
+      |> put_character(character)
+      |> render(CharacterView, "vitals")
     end
+  end
 
-    character = put_vitals(character, vitals)
+  # ---- 食物/水饥饿条件：施加或移除（对应 LPC kungfu/condition/hunger.c） ----
+  #
+  # food>0 且 water>0 时移除条件；否则若条件未存在则施加（duration 从 0 开始，
+  # 后续由 ConditionEvent.tick/2 每秒递增，在 hunger daemon 内分档发作警告/昏厥）。
+  defp apply_hunger(conn, character, food, water, _water_zero) do
+    if is_player_id(character.id) do
+      conds = get_session(conn, "conditions") || %{}
+      hunger_active = Map.has_key?(conds, "hunger")
 
-    conn
-    |> put_character(character)
-    |> render(CharacterView, "vitals")
+      cond do
+        # 食物和水均正常：移除饥饿条件，重置计时
+        food > 0 and water > 0 ->
+          conn
+          |> ConditionEvent.clear_named("hunger")
+          |> put_hunger_duration(character, 0)
+
+          character
+
+        # 饥饿/口渴：若条件未存在则施加；已存在则保留（duration 由 daemon 递增）
+        not hunger_active ->
+          conn
+          |> ConditionEvent.grant("hunger", %{"duration" => 0})
+          |> put_hunger_duration(character, 0)
+
+          character
+
+        true ->
+          character
+      end
+    else
+      character
+    end
+  end
+
+  defp put_hunger_duration(conn, character, duration) do
+    %{conn | character: put_temp_character(character, "hunger/duration", duration)}
+  end
+
+  defp put_temp_character(character, key, value) do
+    %{character | meta: %{character.meta | temp: Map.put(character.meta.temp || %{}, key, value)}}
   end
 
   defp injured?(%Vitals{} = vitals) do

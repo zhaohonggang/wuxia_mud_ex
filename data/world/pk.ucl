@@ -294,7 +294,8 @@ direction = "north"
     max_neili = 4800
     max_qi = 4500
     str = 30
-  }
+      jiali = 150
+}
 
   inquiries = [
     { key = "屠人大赛" value = " inquire about me (unimplemented)" },

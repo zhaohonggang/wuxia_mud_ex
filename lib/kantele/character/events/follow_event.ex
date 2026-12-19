@@ -52,6 +52,15 @@ defmodule Kantele.Character.FollowEvent do
 
   def move(conn, _event), do: conn
 
+  # G1：跟随判定为 :no_follow 时，提示跟随者“跟不上了”，不移动。
+  def no_follow(conn, %{data: %{text: text}}) when is_binary(text) do
+    conn
+    |> render(CommandView, "text", %{text: text})
+    |> prompt(CommandView, "prompt", %{})
+  end
+
+  def no_follow(_conn, _event), do: :ok
+
   defp ensure_followers(character) do
     case Map.get(character.meta, :followers) do
       nil -> []

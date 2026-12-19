@@ -944,7 +944,8 @@ item_desc = {
 # Zone: xueshan
 
     characters "seng_bing1" {
-      name = "守寺僧兵"
+        shen_type = -1
+name = "守寺僧兵"
       aliases = ["seng bing", "seng", "bing"]
       description = "这是一位身材高大的壮年僧人，两臂粗壮，膀 阔腰圆。他手持僧棍，身穿一袭黑色袈裟，似 乎怀有一身武艺。"
   gender = "男性"

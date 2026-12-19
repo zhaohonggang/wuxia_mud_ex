@@ -1520,7 +1520,8 @@ direction = "west"
 # Zone: kunming
 
     characters "wusangui" {
-      name = "吴三桂"
+        shen_type = -1
+name = "吴三桂"
       aliases = ["wu sangui", "wu"]
       description = "这就是大名鼎鼎的引清兵入关的平西王吴三桂"
   title = "平西王"

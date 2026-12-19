@@ -1,0 +1,236 @@
+# LPC → EX NPC 属性剩余差异移植计划（P0 后续）
+
+> 对应差异数据：`scripts/tmp/lpc_ex_npc_compare_all.json`（`diff_details`，307 个 NPC 有差异）
+> 已处理：jiali（210 处）、shen_type（110 处）—— 见 P0 系统性补齐（`scripts/tmp/p0_fix_apply.py`）
+> 本计划处理：剩余 **164 处** 属性/技能差异（不含 jiali/shen_type）
+
+## 1. 差异总览
+
+| 字段 | 差异处数 | 其中 random() 表达式 | 其中固定值/缺失 | 处理策略 |
+|------|---------|---------------------|----------------|---------|
+| age | 45 | 44 | 1 | 随机年龄 → 取固定值或代码动态生成 |
+| combat_exp | 26 | 22 | 4 | 随机经验 → 取固定值；固定值差异 → 修正 UCL |
+| str | 12 | 9 | 3 | 随机体质 → 取固定值；固定值差异 → 修正 UCL |
+| dex | 13 | 10 | 3 | 随机敏捷 → 取固定值；固定值差异 → 修正 UCL |
+| con | 3 | 0 | 3 | 固定值缺失 → 补充 UCL |
+| int | 3 | 0 | 3 | 固定值缺失 → 补充 UCL |
+| max_qi | 4 | 2 | 2 | 随机/缺失 → 补充 UCL |
+| max_jing | 3 | 1 | 2 | 随机/缺失 → 补充 UCL |
+| max_neili | 4 | 1 | 3 | 随机/缺失 → 补充 UCL |
+| skill:* | ~42 | 0 | ~42 | 缺失技能 → 补充 skills 块；固定值差异 → 修正 |
+| attitude | 2 | 0 | 2 | 固定值差异 → 修正 UCL |
+| gender | 1 | 0 | 1 | 固定值差异 → 修正 UCL |
+| **合计** | **164** | **89** | **75** | |
+
+## 2. 处理策略
+
+### 2.1 random() 表达式差异（89 处）
+
+LPC 中使用 `random(N)` 或 `base + random(N)` 生成动态属性值，EX UCL 只能存静态整数。UCL 无法表示表达式。
+
+**决策方案**：取 LPC 表达式的 **固定基准值**（base 值，即 random() 之前的常数部分）作为 EX 中的静态值。例如：
+- `random(10)` → 取 0（或保持缺失，由代码默认处理）
+- `10 + random(10)` → 取 10
+- `25 + random(10)` → 取 25
+- `30 + random(10)` → 取 30
+
+**理由**：UCL 无法表示随机表达式，取基准值是「ex ≥ lpc」的最小保真下限（不丢失基础属性，仅丢失随机波动）。如需完整还原随机性，需在代码层补充（另建移植计划）。
+
+**例外**：`wudang/guest` 的 `age = age`、`combat_exp = 150+age*10` 是引用其他字段的表达式，需单独审查 LPC 源码。
+
+### 2.2 固定值差异（75 处）
+
+直接修改 UCL 文件，使 EX 值与 LPC 一致：
+- `ex = {}` 或 `ex = None` → 字段缺失，补充到 UCL
+- `ex = MISSING` → 技能缺失，补充到 skills 块
+- `ex` 与 `lpc` 值不同 → 修正 UCL 中的值
+
+## 3. 待处理差异清单（按字段分组）
+
+### age（45 处，44 random + 1 表达式）
+
+| 区域/NPC | LPC 值 | EX 值 | 处理 |
+|---------|--------|-------|------|
+| changan/baobiao | random(10) | None | 补充 age = 0（或缺失，由默认值处理） |
+| shenlong/boy2 | 10 + random(10) | None | 补充 age = 10 |
+| shenlong/boy3 | 10+random(10) | None | 补充 age = 10 |
+| shenlong/boy4 | 10+random(10) | None | 补充 age = 10 |
+| xuedao/caiyaoren | 30 + random(10) | None | 补充 age = 30 |
+| changan/dashou | random(25) | None | 补充 age = 0 |
+| shenlong/fangyi | 10 + random(10) | None | 补充 age = 10 |
+| changan/fujiang | 20 + random(30) | None | 补充 age = 20 |
+| lingzhou/gongweishi | random(10) | None | 补充 age = 0 |
+| huanggong/gonnv | 14+random(10) | None | 补充 age = 14 |
+| **wudang/guest** | **age** | **None** | **引用表达式，需单独审查 LPC 源码** |
+| lingzhou/hao | random(10) | None | 补充 age = 0 |
+| xiyu/herdsman | 60 + random(10) | None | 补充 age = 60 |
+| quanzhou/hongmao | random(10) | None | 补充 age = 0 |
+| beijing/lama | 20+random(30) | None | 补充 age = 20 |
+| dali/laojisi | random(10) | None | 补充 age = 0 |
+| quanzhou/liu | random(10) | None | 补充 age = 0 |
+| huanghe/mazei | random(10) | None | 补充 age = 0 |
+| huanghe/menmian | random(10) | None | 补充 age = 0 |
+| beijing/mianhuoji | 18+random(20) | None | 补充 age = 18 |
+| shenlong/mujianping | 10 + random(10) | None | 补充 age = 10 |
+| lingzhou/nuerhai | random(10) | None | 补充 age = 0 |
+| shenlong/old | 30 + random(50) | None | 补充 age = 30 |
+| xiangyang/pi | random(10) | None | 补充 age = 0 |
+| xiangyang/pian | random(10) | None | 补充 age = 0 |
+| suzhou/piaoyou | 15+random(70) | None | 补充 age = 15 |
+| huanggong/shiwei | random(20) | None | 补充 age = 0 |
+| huanggong/shiwei2 | random(20) | None | 补充 age = 0 |
+| lingzhou/shiwushi | random(10) | None | 补充 age = 0 |
+| yanziwu/susu | 14 + random(3) | None | 补充 age = 14 |
+| huanggong/taijian | 15+random(60) | None | 补充 age = 15 |
+| chengdu/tangdun | 10+random(10) | None | 补充 age = 10 |
+| taishan/tiao_fu | 20+random(15) | None | 补充 age = 20 |
+| quanzhou/wokou | random(10) | None | 补充 age = 0 |
+| xiyu/wujiang | random(10) | None | 补充 age = 0 |
+| quanzhen/xiangke | random(20) | None | 补充 age = 0 |
+| wudang/xiaocui | 12+random(6) | None | 补充 age = 12 |
+| lingzhou/xiaowei | random(10) | None | 补充 age = 0 |
+| lingzhou/xixiabing | random(10) | None | 补充 age = 0 |
+| xiangyang/ya | random(10) | None | 补充 age = 0 |
+| lingzhou/yipinwushi | random(10) | None | 补充 age = 0 |
+| hangzhou/you_ke | 20 + random(30) | None | 补充 age = 20 |
+| quanzhen/youke | random(20) | None | 补充 age = 0 |
+| shenlong/yunsumei | 10 + random(10) | None | 补充 age = 10 |
+| xiangyang/zuo | random(10) | None | 补充 age = 0 |
+
+### combat_exp（26 处，22 random + 4 固定）
+
+| 区域/NPC | LPC 值 | EX 值 | 处理 |
+|---------|--------|-------|------|
+| shenlong/boy2 | 20000 + random(10000) | {} | 补充 combat_exp = 20000 |
+| shenlong/boy3 | 20000+random(10000) | {} | 补充 combat_exp = 20000 |
+| shenlong/boy4 | 20000+random(10000) | {} | 补充 combat_exp = 20000 |
+| shenlong/fangyi | 20000 + random(10000) | {} | 补充 combat_exp = 20000 |
+| guiyun/fanyifei | 50000+random(10000) | {} | 补充 combat_exp = 50000 |
+| guiyun/fengliang | 50000+random(10000) | {} | 补充 combat_exp = 50000 |
+| changan/fujiang | 300000 + random(100000) | {} | 补充 combat_exp = 300000 |
+| guiyun/gaosan | 50000+random(10000) | {} | 补充 combat_exp = 50000 |
+| suzhou/gongzi | 30000+random(10000) | {} | 补充 combat_exp = 30000 |
+| **wudang/guest** | **150+age*10** | {} | **引用表达式，需单独审查** |
+| city/guidao | 300000 | 100000 | **修正为 300000**（P1 已处理过，需再次确认） |
+| dali/guigongzi | 30000+random(10000) | {} | 补充 combat_exp = 30000 |
+| guiyun/luzhengping | 50000+random(10000) | {} | 补充 combat_exp = 50000 |
+| wudang/mengmian | 2000+random(2000) | {} | 补充 combat_exp = 2000 |
+| shenlong/mujianping | 20000 + random(10000) | {} | 补充 combat_exp = 20000 |
+| shenlong/old | 50000 + random(50000) | {} | 补充 combat_exp = 50000 |
+| suzhou/piaoyou | 5000+random(10000) | {} | 补充 combat_exp = 5000 |
+| wuguan/puren1 | 10000 + random(5000) | {} | 补充 combat_exp = 10000 |
+| baituo/shanzei1 | 1000+random(500) | {} | 补充 combat_exp = 1000 |
+| beijing/shuanger | 50000+random(10000) | {} | 补充 combat_exp = 50000 |
+| yanziwu/susu | 1000+random(800) | {} | 补充 combat_exp = 1000 |
+| chengdu/tangdun | 20000+random(10000) | {} | 补充 combat_exp = 20000 |
+| taishan/tiao_fu | random(1500) | {} | 补充 combat_exp = 0 |
+| songshan/yao | 120000 | 70000 | **修正为 120000** |
+| shenlong/yunsumei | 20000 + random(10000) | {} | 补充 combat_exp = 20000 |
+| beijing/yuqian1 | 100000 | 5000000 | **EX 值远大于 LPC，需确认是否有意**（P1 已确认一致，可能是比对数据问题） |
+
+### str（12 处，9 random + 3 固定）
+
+| 区域/NPC | LPC 值 | EX 值 | 处理 |
+|---------|--------|-------|------|
+| shenlong/boy2 | 25 + random(10) | {} | 补充 str = 25 |
+| shenlong/boy3 | 25+random(10) | {} | 补充 str = 25 |
+| shenlong/boy4 | 25+random(10) | {} | 补充 str = 25 |
+| shenlong/fangyi | 25 + random(10) | {} | 补充 str = 25 |
+| beijing/lama | 25+random(10) | {} | 补充 str = 25 |
+| lingxiao/liang | 30 | {} | 补充 str = 30 |
+| lingxiao/liao | 30 | {} | 补充 str = 30 |
+| xiangyang/mujiang | 17 | {} | 补充 str = 17 |
+| shenlong/mujianping | 25 + random(10) | {} | 补充 str = 25 |
+| shenlong/old | 25 + random(10) | {} | 补充 str = 25 |
+| chengdu/tangdun | 25+random(10) | {} | 补充 str = 25 |
+| shenlong/yunsumei | 25 + random(10) | {} | 补充 str = 25 |
+
+### dex（13 处，10 random + 3 固定）
+
+| 区域/NPC | LPC 值 | EX 值 | 处理 |
+|---------|--------|-------|------|
+| shenlong/boy2 | 25 + random(10) | {} | 补充 dex = 25 |
+| shenlong/boy3 | 25+random(10) | {} | 补充 dex = 25 |
+| shenlong/boy4 | 25+random(10) | {} | 补充 dex = 25 |
+| city/douji | 10+random(3) | {} | 补充 dex = 10 |
+| shenlong/fangyi | 25 + random(10) | {} | 补充 dex = 25 |
+| beijing/lama | 25+random(10) | {} | 补充 dex = 25 |
+| lingxiao/liang | 30 | {} | 补充 dex = 30 |
+| lingxiao/liao | 30 | {} | 补充 dex = 30 |
+| xiangyang/mujiang | 20 | {} | 补充 dex = 20 |
+| shenlong/mujianping | 25 + random(10) | {} | 补充 dex = 25 |
+| shenlong/old | 25 + random(10) | {} | 补充 dex = 25 |
+| chengdu/tangdun | 25+random(10) | {} | 补充 dex = 25 |
+| shenlong/yunsumei | 25 + random(10) | {} | 补充 dex = 25 |
+
+### con/int（各 3 处，全固定值缺失）
+
+| 区域/NPC | 字段 | LPC 值 | EX 值 | 处理 |
+|---------|------|--------|-------|------|
+| lingxiao/liang | con | 30 | {} | 补充 con = 30 |
+| lingxiao/liao | con | 30 | {} | 补充 con = 30 |
+| xiangyang/mujiang | con | 17 | {} | 补充 con = 17 |
+| lingxiao/liang | int | 30 | {} | 补充 int = 30 |
+| lingxiao/liao | int | 30 | {} | 补充 int = 30 |
+| xiangyang/mujiang | int | 22 | {} | 补充 int = 22 |
+
+### max_qi/max_jing/max_neili（各 3-4 处，含 random）
+
+| 区域/NPC | 字段 | LPC 值 | EX 值 | 处理 |
+|---------|------|--------|-------|------|
+| lingxiao/liang | max_qi | 3800 | {} | 补充 max_qi = 3800 |
+| lingxiao/liao | max_qi | 3800 | {} | 补充 max_qi = 3800 |
+| wudang/mengmian | max_qi | 400+random(200) | {} | 补充 max_qi = 400 |
+| shenlong/old | max_qi | 800 + random(800) | {} | 补充 max_qi = 800 |
+| lingxiao/liang | max_jing | 3000 | {} | 补充 max_jing = 3000 |
+| lingxiao/liao | max_jing | 3000 | {} | 补充 max_jing = 3000 |
+| shenlong/old | max_jing | 400 + random(400) | {} | 补充 max_jing = 400 |
+| city/guidao | max_neili | 1000 | 500 | **修正为 1000** |
+| lingxiao/liang | max_neili | 4500 | {} | 补充 max_neili = 4500 |
+| lingxiao/liao | max_neili | 4500 | {} | 补充 max_neili = 4500 |
+| shenlong/old | max_neili | 1000 + random(1000) | {} | 补充 max_neili = 1000 |
+
+### 技能差异（~42 处，全固定值缺失或值不同）
+
+**缺失技能（ex = MISSING）：** lingxiao/liang、lingxiao/liao、city/guidao、suzhou/piaoyou、yanziwu/susu、wudang/xiaocui、mingjiao/menwei1 等 NPC 缺少多个 skill。
+
+**值不同：** beijing/yuqian1（多个技能 lpc=100 vs ex=500，P1 已确认一致，可能是比对数据问题）、hangzhou/yuenv（skill:yuenv-jian lpc=10 vs ex=270）。
+
+### 其他（attitude ×2, gender ×1）
+
+| 区域/NPC | 字段 | LPC 值 | EX 值 | 处理 |
+|---------|------|--------|-------|------|
+| chengdu/tanghua | attitude | peaceful | friendly | 修正为 peaceful |
+| kaifeng/zhangzao | attitude | peace | peaceful | 修正为 peaceful（LPC 值可能是笔误，需确认） |
+| huashan/doctor | gender | 无性 | 男性 | 修正为 无性 |
+
+## 4. 特殊事项需用户确认
+
+1. **beijing/yuqian1**：LPC combat_exp=100000 vs EX=5000000，多个技能 lpc=100 vs ex=500。P1 早期已确认 EX 值与 LPC `create()` 一致，可能是比对工具读取了注释掉的代码或 `ask_me()` 函数值。需再次核对 LPC 源码。
+2. **wudang/guest**：`age = age`、`combat_exp = 150+age*10` 是引用其他字段的表达式，UCL 无法表示，需决定是否在代码层处理。
+3. **city/guidao**：combat_exp=300000 vs ex=100000，max_neili=1000 vs ex=500。P1 已修复过一部分，需确认当前 UCL 实际值。
+4. **random() 表达式取基准值策略**：是否接受取 base 值（如 `10+random(10)` → 10）作为永久处理方案，还是需要在代码层补充随机生成？
+
+## 5. 验收标准
+
+- `python scripts/validate_ucl.py <每个修改的文件>` 全部通过
+- `mix compile` 通过
+- 相关定向测试 0 failure
+- 所有 164 处差异要么已修正 UCL，要么已记入永久不做清单并获得用户确认
+
+## 6. 执行顺序（建议）
+
+1. **Phase 1**：处理所有固定值缺失（skill MISSING、con/int/max_* 缺失）—— 直接补充 UCL，改动集中，风险低
+2. **Phase 2**：处理所有固定值不同（city/guidao、songshan/yao、chengdu/tanghua、kaifeng/zhangzao、huashan/doctor 等）—— 直接修正 UCL
+3. **Phase 3**：处理所有 random() 表达式（取基准值）—— 补充 UCL，需确认策略
+4. **Phase 4**：处理特殊事项（yuqian1、wudang/guest 等）—— 需用户确认后处理
+
+## 7. 数据源
+
+- `scripts/tmp/lpc_ex_npc_compare_all.json` — 完整差异数据（307 个 NPC，其中 164 处非 jiali/shen_type 差异）
+- `scripts/tmp/compare_lpc_ex_npcs.py` — 差异比对脚本
+- LPC 源码：`C:\files\git\mud\d/*/npc/*.c`
+
+---
+
+文档位置：`C:\files\git\wuxia_mud_ex\docs\lpc-ex-NPC属性剩余差异移植计划.zh-CN.md`

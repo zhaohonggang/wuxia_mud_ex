@@ -1,0 +1,135 @@
+{
+  "lpc_total": 9,
+  "ex_matched": 9,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "baibian",
+      "area": "wudang",
+      "name": "张三",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "guest",
+      "area": "wudang",
+      "name": "进香客",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": "age",
+          "ex": null
+        },
+        {
+          "field": "combat_exp",
+          "lpc": "150+age*10",
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "mengmian",
+      "area": "wudang",
+      "name": "蒙面大汉",
+      "diffs": [
+        {
+          "field": "combat_exp",
+          "lpc": "2000+random(2000",
+          "ex": {}
+        },
+        {
+          "field": "max_qi",
+          "lpc": "400+random(200",
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tufei1",
+      "area": "wudang",
+      "name": "土匪",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "tufei2",
+      "area": "wudang",
+      "name": "土匪",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "tufeitou",
+      "area": "wudang",
+      "name": "土匪头",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "xiao_louluo",
+      "area": "wudang",
+      "name": "小喽罗",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "xiao_tufei",
+      "area": "wudang",
+      "name": "小土匪",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "xiaocui",
+      "area": "wudang",
+      "name": "小翠",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": "12+random(6",
+          "ex": null
+        },
+        {
+          "field": "skill:unarmed",
+          "lpc": 15,
+          "ex": "MISSING"
+        }
+      ]
+    }
+  ]
+}

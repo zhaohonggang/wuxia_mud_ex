@@ -2217,7 +2217,8 @@ item_desc = {
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 120 },
@@ -2274,7 +2275,8 @@ item_desc = {
 # Zone: zhongzhou
 
     characters "guanjia" {
-      name = "管家"
+        shen_type = -1
+name = "管家"
       aliases = ["guan jia", "guan"]
       description = ""
   gender = "男性"
@@ -2330,7 +2332,8 @@ item_desc = {
 # Zone: zhongzhou
 
     characters "jiading" {
-      name = "家丁"
+        shen_type = -1
+name = "家丁"
       aliases = ["jia ding", "jia"]
       description = ""
   gender = "男性"
@@ -2612,7 +2615,8 @@ chats = [
 # Zone: zhongzhou
 
     characters "yitai" {
-      name = "姨太太"
+        shen_type = -1
+name = "姨太太"
       aliases = ["yi taitai", "yi", "taitai"]
       description = "她是周松天的姨太太，打扮得非常的妖艳。"
   gender = "女性"

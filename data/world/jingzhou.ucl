@@ -783,7 +783,8 @@ doors = {
     dex = 20
     max_neili = 500
     str = 20
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 50 },
@@ -2393,7 +2394,8 @@ item_desc = {
   combat = {
     combat_exp = 600000
     max_neili = 2000
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "unarmed" level = 120 },

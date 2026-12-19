@@ -322,6 +322,30 @@ defmodule Kantele.Character.ChannelLpcTest do
       new_neili = updated(conn).meta.vitals.neili
       assert new_neili < 1000 and new_neili >= 1000 - 500
     end
+
+    test "shout 空 arg（nil）拒绝" do
+      p = player(neili: 1000)
+      conn = ChannelCommand.shout_bare(build_conn(p), %{})
+
+      assert output_text(conn) =~ "你想要大叫什么？"
+      assert publishes(conn, "shout") == []
+    end
+
+    test "shout 空 arg（\"\"）拒绝" do
+      p = player(neili: 1000)
+      conn = ChannelCommand.shout(build_conn(p), %{"text" => ""})
+
+      assert output_text(conn) =~ "你想要大叫什么？"
+      assert publishes(conn, "shout") == []
+    end
+
+    test "shout 空 arg（\" \"）拒绝" do
+      p = player(neili: 1000)
+      conn = ChannelCommand.shout(build_conn(p), %{"text" => " "})
+
+      assert output_text(conn) =~ "你想要大叫什么？"
+      assert publishes(conn, "shout") == []
+    end
   end
 
   describe "自动 tune 与 for_listen" do

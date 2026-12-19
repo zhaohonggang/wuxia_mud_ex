@@ -19,7 +19,7 @@ defmodule Kantele.World.QuestDaemon do
   alias Kantele.Quest.Generator
   alias Kantele.Scheduler
 
-  @kinds [:deliver, :supply, :search, :explore]
+  @kinds [:deliver, :supply, :search, :explore, :capture, :judge, :shen, :trace]
   @default_cycle_ms 60_000
   @default_max_active 3
 
@@ -250,6 +250,18 @@ defmodule Kantele.World.QuestDaemon do
 
         "supply" ->
           "库房贴出收购#{quest.item_name}的告示，收物的人在#{officer}处。"
+
+        "capture" ->
+          "#{officer}处张贴了追杀令，通缉犯就在#{Map.get(quest, :target_room, "附近")}一带。"
+
+        "judge" ->
+          "#{officer}处有案件待审理，需要你前往#{Map.get(quest, :target_room, "现场")}查明真相。"
+
+        "shen" ->
+          "#{officer}处发布除恶令，#{Map.get(quest, :target_room, "附近")}有恶徒为非作歹。"
+
+        "trace" ->
+          "#{officer}处委托寻人，目标线索指向#{Map.get(quest, :target_room, "附近")}。"
 
         _ ->
           "客栈公告板上挂出一道新鲜差事，可以找#{officer}打听。"

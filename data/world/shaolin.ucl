@@ -5497,7 +5497,8 @@ chats = [
     max_neili = 4800
     max_qi = 4500
     str = 32
-  }
+      jiali = 120
+}
 
   inquiries = [
     { key = "打遍天下无敌手" value = "这话说说而已，岂能当真？" },
@@ -5834,7 +5835,8 @@ chats = [
     max_neili = 100
     max_qi = 400
     str = 20
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 12 },
@@ -6061,7 +6063,8 @@ chats = [
 # Zone: shaolin
 
     characters "xiao_hai" {
-      name = "小孩"
+        shen_type = 1
+name = "小孩"
       aliases = ["xiao hai", "kid"]
       description = "这是个农家小孩子。不知为何跑到山上玩耍。"
   gender = "男性"
@@ -6204,7 +6207,8 @@ chats = [
     max_neili = 500
     max_qi = 500
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 50 },

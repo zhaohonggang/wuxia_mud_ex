@@ -1423,7 +1423,8 @@ doors = {
 # Zone: baituo
 
     characters "feifei" {
-      name = "厨师"
+        shen_type = -1
+name = "厨师"
       aliases = ["chu shi", "chu", "shi"]
       description = "一个肥头大耳的厨师，两只小眼睛不停地眨巴着。"
   gender = "男性"
@@ -1448,7 +1449,8 @@ doors = {
 # Zone: baituo
 
     characters "guafu" {
-      name = "寡妇"
+        shen_type = -1
+name = "寡妇"
       aliases = ["gua fu", "gua", "fu"]
       description = "一个年轻漂亮又不甘寂寞的小寡妇。"
   gender = "女性"
@@ -1753,7 +1755,8 @@ chats = [
 # Zone: baituo
 
     characters "playboy" {
-      name = "花花公子"
+        shen_type = -1
+name = "花花公子"
       aliases = ["gong zi", "gong", "zi"]
       description = "这是个流里流气的花花公子。"
   nickname = "采花大盗"
@@ -1828,7 +1831,8 @@ chats = [
 # Zone: baituo
 
     characters "shanzei1" {
-      name = "小山贼"
+        shen_type = -1
+name = "小山贼"
       aliases = ["xiao shanzei", "xiao", "shanzei"]
       description = "这是个尚未成年的小山贼。"
   gender = "男性"
@@ -1844,7 +1848,8 @@ chats = [
     max_neili = 80
     max_qi = 200
     str = 15
-  }
+        combat_exp = 1000
+}
 
   carry = [
     { id = items.cloth.id }
@@ -1856,7 +1861,8 @@ chats = [
 # Zone: baituo
 
     characters "shanzei2" {
-      name = "山贼"
+        shen_type = -1
+name = "山贼"
       aliases = ["shan zei", "shan", "zei"]
       description = "这是个面目可憎的山贼。"
   gender = "男性"
@@ -1886,7 +1892,8 @@ chats = [
 # Zone: baituo
 
     characters "shanzei3" {
-      name = "山贼头"
+        shen_type = -1
+name = "山贼头"
       aliases = ["shanzei tou", "shanzei", "tou"]
       description = "这是个粗鲁的山贼头。"
   gender = "男性"
@@ -2010,7 +2017,8 @@ chats = [
 # Zone: baituo
 
     characters "snaker" {
-      name = "舞蛇人"
+        shen_type = -1
+name = "舞蛇人"
       aliases = ["wushe ren", "wushen", "ren"]
       description = "他是一个西域来的舞蛇人。"
   title = "西域蛇王"
@@ -2028,7 +2036,8 @@ chats = [
     int = 24
     max_neili = 400
     str = 25
-  }
+      jiali = 20
+}
 
   goods = [
     { id = items.fen.id }
@@ -2078,7 +2087,8 @@ chats = [
 # Zone: baituo
 
     characters "trainer" {
-      name = "教练"
+        shen_type = -1
+name = "教练"
       aliases = ["jiao lian", "jiao", "lian"]
       description = "这是个和蔼可亲的教练。"
   gender = "男性"
@@ -2120,7 +2130,8 @@ chats = [
 # Zone: baituo
 
     characters "whitelady" {
-      name = "白衣少女"
+        shen_type = -1
+name = "白衣少女"
       aliases = ["shao nv", "shao", "nv"]
       description = "这是一个聪明伶俐的白衣少女。"
   gender = "女性"
@@ -2183,7 +2194,8 @@ chats = [
 # Zone: baituo
 
     characters "xiaoqing" {
-      name = "小青"
+        shen_type = -1
+name = "小青"
       aliases = ["xiao qing", "xiao", "qing"]
       description = "这是个打扮很朴素小姑娘，一袭青衣，却也显得落落有致。"
   title = "白骆山庄药师"

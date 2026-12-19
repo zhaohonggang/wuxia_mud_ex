@@ -1339,7 +1339,8 @@ doors = {
 # Zone: lingzhou
 
     characters "gongweishi" {
-      name = "皇宫卫士"
+        age = 0
+name = "皇宫卫士"
       aliases = ["wei shi", "shi"]
       description = "这是皇宫的大内卫士，身披钢甲，手执长剑。"
   gender = "男性"
@@ -1351,7 +1352,8 @@ doors = {
     dex = 16
     max_neili = 1000
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1373,7 +1375,8 @@ doors = {
 # Zone: lingzhou
 
     characters "hao" {
-      name = "郝连铁树"
+        age = 0
+name = "郝连铁树"
       aliases = ["haolian tieshu", "tieshu"]
       description = "这是西夏的征东大将军，声势显赫。"
   gender = "男性"
@@ -1385,7 +1388,8 @@ doors = {
     dex = 16
     max_neili = 3000
     str = 25
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "unarmed" level = 120 },
@@ -1427,7 +1431,8 @@ doors = {
     max_neili = 500
     max_qi = 500
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 50 },
@@ -1451,7 +1456,8 @@ doors = {
 # Zone: lingzhou
 
     characters "nan" {
-      name = "南海鳄神"
+        shen_type = -1
+name = "南海鳄神"
       aliases = ["nanhai eshen", "eshen"]
       description = "此人的一个脑袋大得异乎寻常，一张阔嘴中露出白森森的利齿， 一对眼睛却是又圆又小。"
   nickname = "凶神恶煞"
@@ -1464,7 +1470,8 @@ doors = {
     dex = 16
     max_neili = 2000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "strike" level = 100 },
@@ -1494,7 +1501,8 @@ doors = {
 # Zone: lingzhou
 
     characters "nuerhai" {
-      name = "努儿海"
+        age = 0
+name = "努儿海"
       aliases = ["nu erhai", "nu"]
       description = "一个身形极高、鼻子极大，声音阴阳怪气的汉子。"
   title = "西夏一品堂接引使"
@@ -1507,7 +1515,8 @@ doors = {
     dex = 16
     max_neili = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1532,7 +1541,8 @@ doors = {
 # Zone: lingzhou
 
     characters "shiwushi" {
-      name = "石人武士"
+        age = 0
+name = "石人武士"
       aliases = ["wu shi", "shi"]
       description = "这是守护西夏王陵的石人武士。"
   gender = "男性"
@@ -1544,7 +1554,8 @@ doors = {
     dex = 16
     max_neili = 1000
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1641,7 +1652,8 @@ doors = {
 # Zone: lingzhou
 
     characters "xiaowei" {
-      name = "校尉"
+        age = 0
+name = "校尉"
       aliases = ["xiao wei", "wei"]
       description = "一个魁武的西夏军官。"
   gender = "男性"
@@ -1653,7 +1665,8 @@ doors = {
     dex = 16
     max_neili = 100
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -1674,7 +1687,8 @@ doors = {
 # Zone: lingzhou
 
     characters "xixiabing" {
-      name = "西夏兵"
+        age = 0
+name = "西夏兵"
       aliases = ["xixia bing", "bing"]
       description = "这是名魁武的西夏兵，身披钢甲，手执长枪。"
   gender = "男性"
@@ -1686,7 +1700,8 @@ doors = {
     dex = 16
     max_neili = 100
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 30 },
@@ -1708,7 +1723,8 @@ doors = {
 # Zone: lingzhou
 
     characters "ye" {
-      name = "叶二娘"
+        shen_type = -1
+name = "叶二娘"
       aliases = ["ye erniang", "ye"]
       description = "一个中年女子，身穿淡青色长袍，左右脸颊上各有三条血痕。"
   nickname = "无恶不作"
@@ -1721,7 +1737,8 @@ doors = {
     dex = 16
     max_neili = 2000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "strike" level = 100 },
@@ -1755,7 +1772,8 @@ doors = {
 # Zone: lingzhou
 
     characters "yipinwushi" {
-      name = "一品堂武士"
+        age = 0
+name = "一品堂武士"
       aliases = ["wu shi", "shi"]
       description = "这是一品堂的护院武士，身披钢甲，手执弯刀。"
   gender = "男性"
@@ -1767,7 +1785,8 @@ doors = {
     dex = 16
     max_neili = 1000
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1789,7 +1808,8 @@ doors = {
 # Zone: lingzhou
 
     characters "yun" {
-      name = "云中鹤"
+        shen_type = -1
+name = "云中鹤"
       aliases = ["yun zhonghe", "yun"]
       description = "此人长得又高又瘦象一杆大竹竿，说话声音忽尖忽粗，十分难 听，穿着一身青衫，一副色迷迷模样。"
   nickname = "穷凶极恶"
@@ -1802,7 +1822,8 @@ doors = {
     dex = 16
     max_neili = 1000
     str = 25
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "strike" level = 80 },
@@ -1849,7 +1870,8 @@ doors = {
     max_neili = 500
     max_qi = 500
     str = 25
-  }
+      jiali = 100
+}
 
   carry = [
     { id = items.cloth.id }

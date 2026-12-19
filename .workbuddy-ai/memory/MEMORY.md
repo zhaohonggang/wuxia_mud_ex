@@ -23,6 +23,9 @@ HEAD `cebc472c`（已推 origin/kalevala）。工作树另有 `scripts/tmp/*` �
 
 **待办**：
 - #4 T1–T7、#5、#7、#8、静态任务 #36–#40、文选/留言板 #42–#45、新闻 N1–N6 #46–#51、景观事件 #52–#56 均已完结；W5 四项已列入永久不做清单，不再跟踪。
+- P3 门派系统审计已完成（2026-12-17）：164/164 NPC 匹配，0 缺失，74 差异（jiali 56 / shen_type 19 为系统性，随 P0 处理；其余随机表达式/个别技能需人工审查）；报告 `docs/lpc-ex-门派系统审计差异报告.zh-CN.md`；差异已列入 `docs/lpc-ex-已决定差异-永久不做清单.zh-CN.md`（标注“现在不做”）。
+- P5 经济/商店系统审计已完成（2026-12-18）：LPC vendor.c/banker.c/dealer.c/shopd.c/moneyd.c 全部核心功能在 EX 中均有对应，0 缺口；差异仅为有意设计差异（货币形态/找零逻辑/店主判定/店铺 balance），不影响等价性；报告 `docs/lpc-ex-经济商店系统审计差异报告.zh-CN.md`。
+- **P0 NPC 基础属性系统性补齐已完成（2026-12-18）**：54 个 UCL 文件，319 处修改（209 jiali + 110 shen_type，276 个 NPC），`scripts/tmp/p0_fix_apply.py` 执行无误，`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败。备份在 `c:/files/git/bak/` 下各 uuid 目录。修复了两处脚本 Bug：(1) `newline=''` 防 CRLF 污染；(2) `\bcharacters` 词边界避免 `room_characters` 误匹配。
 - N6 路由坑：`character/news_auto_notice` 必须注册在玩家 `Kantele.Character.Events` 的首个 `scope(Kantele.Character)`，注册到后续 `NonPlayerEvents` scope 会导致 `Events.call/2` 查不到。
 - EVENT_D 坑：LPC `LT_MON` 是 0-based，EX `GameTime` 是 1-based；先把 EX 时间 `to_lpc_localtime/1` 再算键，且**不归一化**月份/日期。LPC `improve_skill(s,N)` 的 N 是经验点、单次最多 +1 级，不可当 N 级发。LPC `improve_experience` 与 potential 是两条曲线，EX 存 `meta.env[:experience]`，转世清档已补键。
 - commit + push 需用户明确授权，并带 `character_metadata_backup.sql`。

@@ -1878,7 +1878,8 @@ direction = "west"
 # Zone: suzhou
 
     characters "gongzi" {
-      name = "公子哥"
+        shen_type = -1
+name = "公子哥"
       aliases = ["gongzi ge", "gongzi", "ge"]
       description = "这是个流里流气到处揩油挥霍的花花公子。"
   gender = "男性"
@@ -1894,7 +1895,8 @@ direction = "west"
     max_neili = 100
     max_qi = 400
     str = 21
-  }
+        combat_exp = 30000
+}
 
   init = {
     greet_delay = 1
@@ -2183,7 +2185,18 @@ direction = "west"
       aliases = ["piao you", "piao", "you"]
       description = ""
   gender = "男性"
+  age = 15
   shen_type = 0
+
+  combat = {
+    combat_exp = 5000
+  }
+
+  skills = [
+    { skill = "unarmed" level = 10 },
+    { skill = "force" level = 10 },
+    { skill = "dodge" level = 10 }
+  ]
 
   carry = [
     { id = items.cloth.id }

@@ -3285,7 +3285,8 @@ item_desc = {
 # Zone: changan
 
     characters "baobiao" {
-      name = "群玉楼保镖"
+        age = 0
+name = "群玉楼保镖"
       aliases = ["bao biao", "baobiao"]
       description = "他杀气腾腾，负责群玉楼所有女人的安全。"
   gender = "男性"
@@ -3479,7 +3480,8 @@ item_desc = {
 # Zone: changan
 
     characters "dashou" {
-      name = "打手"
+        age = 0
+name = "打手"
       aliases = ["da shou"]
       description = "一个为群玉楼效力，正在看门的打手"
   title = "护花使者"
@@ -3574,7 +3576,8 @@ item_desc = {
 # Zone: changan
 
     characters "fujiang" {
-      name = "副将"
+        age = 20
+name = "副将"
       aliases = ["fu jiang", "fu", "jiang", "general", "fujiang"]
       description = "一名战功累累的副将。如今太平了，便练练兵，以防边疆有变。"
   title = "副将"
@@ -3584,7 +3587,8 @@ item_desc = {
     max_jing = 700
     max_qi = 700
     jiali = 25
-  }
+        combat_exp = 300000
+}
 
   skills = [
     { skill = "dodge" level = 120 },

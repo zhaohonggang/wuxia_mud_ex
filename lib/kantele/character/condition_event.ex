@@ -185,6 +185,8 @@ defmodule Kantele.Character.ConditionEvent do
           qi: vitals.qi,
           jingli: vitals.jingli,
           neili: vitals.neili,
+          food: Map.get(vitals, :food, 0),
+          water: Map.get(vitals, :water, 0),
           # `drunk` 的 limit = (con + max_neili/50) * 2；回精回气要夹 max
           # （LPC `receive_healing` 语义）。其余 daemon 用不到这些键，属纯增量。
           con: query_con(character),

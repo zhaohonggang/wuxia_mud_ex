@@ -740,7 +740,8 @@ item_desc = {
 # Zone: village
 
     characters "cuihua" {
-      name = "翠花"
+        shen_type = -1
+name = "翠花"
       aliases = ["cui hua", "hua"]
       description = "这是个打扮很妖艳的少妇，时不时的用眼角向你扫一眼。"
   gender = "女性"
@@ -797,7 +798,8 @@ item_desc = {
 # Zone: village
 
     characters "dipi" {
-      name = "地痞"
+        shen_type = -1
+name = "地痞"
       aliases = ["dipi"]
       description = "这是一个喝的醉醺醺的地痞。"
   gender = "男性"
@@ -955,7 +957,8 @@ chats = [
 # Zone: village
 
     characters "punk" {
-      name = "小流氓"
+        shen_type = -1
+name = "小流氓"
       aliases = ["punk"]
       description = "这是一个游手好闲的小流氓。"
   gender = "男性"
@@ -1131,7 +1134,8 @@ chats = [
 # Zone: village
 
     characters "xiejian" {
-      name = "李四"
+        shen_type = -1
+name = "李四"
       aliases = ["li si", "li"]
       description = "这是整天笑咪咪的小店老板，虽然不卖什麽东西，却也过得自在。"
   title = "小店老板"
@@ -1148,7 +1152,8 @@ chats = [
     max_neili = 700
     max_qi = 700
     str = 30
-  }
+      jiali = 50
+}
 
   inquiries = [
     { key = "杀人" value = "我已经归隐了，不干这行了。" },

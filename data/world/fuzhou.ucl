@@ -1521,7 +1521,8 @@ direction = ~
 # Zone: fuzhou
 
     characters "baier" {
-      name = "白二"
+        shen_type = -1
+name = "白二"
       aliases = ["bai er", "bai"]
       description = "这是个镖局趟子手，长得虎背熊腰，一身横练功夫。"
   title = "趟子手"
@@ -1629,7 +1630,8 @@ direction = ~
 # Zone: fuzhou
 
     characters "chenqi" {
-      name = "陈七"
+        shen_type = -1
+name = "陈七"
       aliases = ["chen qi", "chen"]
       description = "这是个镖局趟子手，长得虎背熊腰，一身横练功夫。"
   title = "趟子手"
@@ -1754,7 +1756,8 @@ direction = ~
     combat_exp = 100000
     max_neili = 1000
     max_qi = 800
-  }
+      jiali = 30
+}
 
   inquiries = [
     { key = "向阳老宅" value = "那是我从前在福建时住的家院，已经破败了。" },

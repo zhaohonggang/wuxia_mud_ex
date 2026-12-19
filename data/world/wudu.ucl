@@ -2697,7 +2697,8 @@ chats = [
 # Zone: wudu
 
     characters "jiaotu" {
-      name = "五毒教徒"
+        shen_type = -1
+name = "五毒教徒"
       aliases = ["jiao tu", "tu"]
       description = "一个五毒的基层教徒，看来刚入教不久。"
   gender = "男性"
@@ -2713,7 +2714,8 @@ chats = [
     max_neili = 380
     max_qi = 500
     str = 20
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "force" level = 40 },
@@ -2772,7 +2774,8 @@ chats = [
     max_jing = 2000
     max_neili = 2000
     max_qi = 2000
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "dodge" level = 120 },

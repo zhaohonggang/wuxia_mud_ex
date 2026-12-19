@@ -912,7 +912,8 @@ item_desc = {
     max_neili = 1350
     max_qi = 1500
     str = 17
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "force" level = 80 },
@@ -990,7 +991,8 @@ item_desc = {
     max_neili = 10000
     max_qi = 8000
     str = 40
-  }
+      jiali = 500
+}
 
   inquiries = [
     { key = "剑法" value = {

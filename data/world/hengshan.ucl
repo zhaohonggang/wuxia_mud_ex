@@ -569,7 +569,8 @@ zones "hengshan" {
     max_neili = 1400
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 90 },
@@ -667,7 +668,8 @@ zones "hengshan" {
     max_neili = 1400
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 70 },
@@ -755,7 +757,8 @@ zones "hengshan" {
     max_neili = 1400
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 90 },
@@ -799,7 +802,8 @@ zones "hengshan" {
     max_neili = 1400
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -844,7 +848,8 @@ zones "hengshan" {
     max_neili = 2400
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 130 },
@@ -914,7 +919,8 @@ zones "hengshan" {
     max_neili = 2400
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 130 },
@@ -958,7 +964,8 @@ zones "hengshan" {
     max_neili = 1400
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 50 },
@@ -1002,7 +1009,8 @@ zones "hengshan" {
     max_neili = 1400
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 90 },

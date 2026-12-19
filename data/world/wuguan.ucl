@@ -1091,7 +1091,8 @@ item_desc = {
     max_neili = 8000
     max_qi = 8000
     str = 40
-  }
+      jiali = 300
+}
 
   inquiries = [
     { key = "一灯大师" value = "在下对大师好生感激。" },
@@ -1177,7 +1178,8 @@ chats = [
   combat = {
     attitude = "peaceful"
     int = 28
-  }
+        combat_exp = 10000
+}
 
   chat_chance = 1
 chats = [

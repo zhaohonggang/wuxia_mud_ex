@@ -775,7 +775,8 @@ item_desc = {
     combat_exp = 300000
     max_neili = 1000
     max_qi = 1500
-  }
+      jiali = 100
+}
 
   inquiries = [
     { key = "父母" value = " inquire about parent (unimplemented)" },
@@ -824,7 +825,8 @@ chats = [
 # Zone: gaochang
 
     characters "waer" {
-      name = "瓦耳拉齐"
+        shen_type = -1
+name = "瓦耳拉齐"
       aliases = ["waer laqi", "waer", "laqi"]
       description = "他就是装神弄鬼的瓦耳拉齐。只见他面容枯槁， 由于长期不见阳光，皮肤惨白。"
   gender = "男性"
@@ -834,7 +836,8 @@ chats = [
     combat_exp = 50000
     max_neili = 500
     max_qi = 800
-  }
+      jiali = 10
+}
 
   inquiries = [
     { key = "回去" value = " inquire about back (unimplemented)" },

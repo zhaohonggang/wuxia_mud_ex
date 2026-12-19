@@ -648,7 +648,8 @@ valid_leave = [
 # Zone: songshan
 
     characters "bo" {
-      name = "卜沉"
+        shen_type = -1
+name = "卜沉"
       aliases = ["bo chen", "chen", "bo"]
       description = ""
   nickname = "白头翁"
@@ -665,7 +666,8 @@ valid_leave = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -768,7 +770,7 @@ valid_leave = [
 
     characters "di" {
       name = "狄修"
-  shen_type = 1
+  shen_type = -1
       aliases = ["di xiu", "xiu", "di"]
       description = ""
   # LPC: C:/files/git/mud/kungfu/class/songshan/di.c
@@ -888,7 +890,8 @@ valid_leave = [
     max_neili = 1000
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -921,7 +924,8 @@ valid_leave = [
 # Zone: songshan
 
     characters "ding" {
-      name = "丁勉"
+        shen_type = -1
+name = "丁勉"
       aliases = ["ding mian", "ding", "mian"]
       description = ""
   nickname = "托塔手"
@@ -938,7 +942,8 @@ valid_leave = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -968,7 +973,7 @@ valid_leave = [
 
     characters "fei" {
       name = "费彬"
-  shen_type = 1
+  shen_type = -1
       aliases = ["fei bing", "bing", "fei"]
       description = ""
   # LPC: C:/files/git/mud/kungfu/class/songshan/fei.c
@@ -1109,7 +1114,8 @@ valid_leave = [
       unarmed_damage = 60
       armor = 120
     }
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "sword" level = 170 },
@@ -1141,7 +1147,8 @@ valid_leave = [
 # Zone: songshan
 
     characters "gao" {
-      name = "高克新"
+        shen_type = -1
+name = "高克新"
       aliases = ["gao kexin", "kexin", "gao"]
       description = ""
   nickname = "锦毛狮"
@@ -1158,7 +1165,8 @@ valid_leave = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1187,7 +1195,8 @@ valid_leave = [
 # Zone: songshan
 
     characters "lu" {
-      name = "陆柏"
+        shen_type = -1
+name = "陆柏"
       aliases = ["lu bai", "bai", "lu"]
       description = ""
   nickname = "仙鹤手"
@@ -1204,7 +1213,8 @@ valid_leave = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1271,7 +1281,8 @@ valid_leave = [
 # Zone: songshan
 
     characters "sha" {
-      name = "沙天江"
+        shen_type = -1
+name = "沙天江"
       aliases = ["sha tianjiang", "tianjiang", "sha"]
       description = ""
   nickname = "秃鹰"
@@ -1288,7 +1299,8 @@ valid_leave = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1317,7 +1329,8 @@ valid_leave = [
 # Zone: songshan
 
     characters "shi" {
-      name = "史登达"
+        shen_type = -1
+name = "史登达"
       aliases = ["shi dengda", "dengda", "shi"]
       description = ""
   nickname = "千丈松"
@@ -1334,7 +1347,8 @@ valid_leave = [
     max_neili = 1000
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -1363,7 +1377,8 @@ valid_leave = [
 # Zone: songshan
 
     characters "tang" {
-      name = "汤英鹄"
+        shen_type = -1
+name = "汤英鹄"
       aliases = ["tang yinghu", "yinghu", "tang"]
       description = ""
   gender = "男性"
@@ -1379,7 +1394,8 @@ valid_leave = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1408,7 +1424,8 @@ valid_leave = [
 # Zone: songshan
 
     characters "wan" {
-      name = "万大平"
+        shen_type = -1
+name = "万大平"
       aliases = ["wan daping", "daping", "wan"]
       description = ""
   gender = "男性"
@@ -1424,7 +1441,8 @@ valid_leave = [
     max_neili = 1000
     max_qi = 1000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -1555,7 +1573,7 @@ valid_leave = [
 
   combat = {
     attitude = "peaceful"
-    combat_exp = 70000
+    combat_exp = 120000
     con = 30
     dex = 30
     int = 28
@@ -1563,7 +1581,8 @@ valid_leave = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },

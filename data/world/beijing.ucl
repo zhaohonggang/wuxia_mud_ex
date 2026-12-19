@@ -7332,7 +7332,10 @@ chats = [
 # Zone: beijing
 
     characters "lama" {
-      name = "喇嘛"
+            dex = 25
+str = 25
+age = 20
+name = "喇嘛"
       aliases = ["lama", "la ma"]
       description = "这是一个高大喇嘛，两臂粗壮，膀阔腰圆，似乎不是中土人士。"
   gender = "男性"
@@ -7820,7 +7823,8 @@ chats = [
 # Zone: beijing
 
     characters "mianhuoji" {
-      name = "面馆伙计"
+        age = 18
+name = "面馆伙计"
       aliases = ["mianguan huoji", "huoji"]
       description = "他是小面馆的伙计。"
   gender = "男性"
@@ -8367,7 +8371,8 @@ chats = [
     max_qi = 500
     str = 15
     jiali = 50
-  }
+        combat_exp = 50000
+}
 
   inquiries = [
     { key = "你愿不愿意跟我走" value = " inquire about go (unimplemented)" }

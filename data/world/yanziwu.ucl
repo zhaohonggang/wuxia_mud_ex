@@ -1209,7 +1209,8 @@ item_desc = {
     max_neili = 3800
     max_qi = 3600
     str = 26
-  }
+      jiali = 100
+}
 
   inquiries = [
     { key = "慕容博" value = "那是老主人。" },
@@ -1360,7 +1361,8 @@ item_desc = {
 # Zone: yanziwu
 
     characters "nanpu" {
-      name = "男仆"
+        shen_type = -1
+name = "男仆"
       aliases = ["nan pu", "pu"]
       description = ""
   gender = "男性"
@@ -1386,7 +1388,8 @@ item_desc = {
 # Zone: yanziwu
 
     characters "susu" {
-      name = "素素"
+        age = 14
+name = "素素"
       aliases = ["su su", "su"]
       description = "这是个年年龄不大的小丫鬟，但宽松的衣服也遮不住她过早发育的身体。 一脸聪明乖巧，满口伶牙俐齿。见有人稍微示意，便过去加茶倒水。"
   nickname = "伺茶丫鬟"
@@ -1403,10 +1406,12 @@ item_desc = {
     max_neili = 150
     max_qi = 150
     str = 20
-  }
+        combat_exp = 1000
+}
 
   skills = [
-    { skill = "force" level = 30 },
+    { skill = "unarmed" level = 15 },
+      { skill = "force" level = 30 },
     { skill = "dodge" level = 20 },
     { skill = "parry" level = 20 }
   ]

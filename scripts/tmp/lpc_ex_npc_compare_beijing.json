@@ -1,0 +1,97 @@
+{
+  "lpc_total": 107,
+  "ex_matched": 107,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "aobai",
+      "area": "beijing",
+      "name": "鳌拜",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": 32,
+          "ex": 50
+        }
+      ]
+    },
+    {
+      "id": "lama",
+      "area": "beijing",
+      "name": "喇嘛",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": "20+random(30",
+          "ex": null
+        },
+        {
+          "field": "str",
+          "lpc": "25+random(10",
+          "ex": {}
+        },
+        {
+          "field": "dex",
+          "lpc": "25+random(10",
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "mianhuoji",
+      "area": "beijing",
+      "name": "面馆伙计",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": "18+random(20",
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "shuanger",
+      "area": "beijing",
+      "name": "双儿",
+      "diffs": [
+        {
+          "field": "combat_exp",
+          "lpc": "50000+random(10000",
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "yuqian1",
+      "area": "beijing",
+      "name": "御前侍卫",
+      "diffs": [
+        {
+          "field": "skill:dodge",
+          "lpc": 100,
+          "ex": 500
+        },
+        {
+          "field": "skill:force",
+          "lpc": 100,
+          "ex": 500
+        },
+        {
+          "field": "skill:parry",
+          "lpc": 100,
+          "ex": 500
+        },
+        {
+          "field": "skill:sword",
+          "lpc": 100,
+          "ex": 500
+        },
+        {
+          "field": "skill:unarmed",
+          "lpc": 100,
+          "ex": 500
+        }
+      ]
+    }
+  ]
+}

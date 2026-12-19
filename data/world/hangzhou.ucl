@@ -4271,7 +4271,8 @@ item_desc = {
 # Zone: hangzhou
 
     characters "baizhen" {
-      name = "白振"
+        shen_type = -1
+name = "白振"
       aliases = ["bai zhen", "bai", "zhen"]
       description = "白振是嵩阳派高手，三十年前就驰名武林了。"
   title = "御前侍卫"
@@ -4368,7 +4369,8 @@ chats = [
 # Zone: hangzhou
 
     characters "chuyuan" {
-      name = "褚圆"
+        shen_type = -1
+name = "褚圆"
       aliases = ["chu yuan", "chu", "yuan"]
       description = "褚圆原是和尚，法名智圆，后来犯了清规，被追缴度牒，逐 出庙门，他索性还了俗，做了大内侍卫。"
   title = "御前侍卫"
@@ -4423,7 +4425,8 @@ chats = [
     max_neili = 6000
     max_qi = 5200
     str = 33
-  }
+      jiali = 230
+}
 
   inquiries = [
     { key = "莲花指" value = "这正是贫僧的绝学，阁下为何知晓？" }
@@ -4749,7 +4752,8 @@ chats = [
 # Zone: hangzhou
 
     characters "likexiu" {
-      name = "李可秀"
+        shen_type = -1
+name = "李可秀"
       aliases = ["li kexiu", "li", "kexiu"]
       description = "李可秀一身军功而成封疆大吏，一身武功自然不容轻视。"
   title = "杭州提督"
@@ -4882,7 +4886,8 @@ chats = [
 # Zone: hangzhou
 
     characters "longjun" {
-      name = "龙骏"
+        shen_type = -1
+name = "龙骏"
       aliases = ["long jun", "long", "jun"]
       description = "龙骏是大内高手，一手喂毒暗器，少有其匹。"
   title = "御前侍卫"
@@ -5069,7 +5074,8 @@ chats = [
 # Zone: hangzhou
 
     characters "qingbing" {
-      name = "绿营清兵"
+        shen_type = -1
+name = "绿营清兵"
       aliases = ["qing bing", "bing"]
       description = "这是位手执长枪的绿营清兵，满脸凶狠。"
   gender = "男性"
@@ -5117,7 +5123,8 @@ chats = [
     max_neili = 500
     max_qi = 500
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 50 },
@@ -5379,7 +5386,8 @@ chats = [
 # Zone: hangzhou
 
     characters "you_ke" {
-      name = "游客"
+        age = 20
+name = "游客"
       aliases = ["youke"]
       description = ""
   gender = "男性"
@@ -5455,7 +5463,8 @@ chats = [
     max_neili = 5000
     max_qi = 5000
     str = 19
-  }
+      jiali = 50
+}
 
   inquiries = [
     { key = "越女剑术" value = "(: teach_me : )" }

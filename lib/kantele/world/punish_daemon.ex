@@ -97,7 +97,8 @@ defmodule Kantele.World.PunishDaemon do
     in_prison?: &Prison.in_prison?/1,
     wanted_killer_names: &FingerD.wanted_killer_names/0,
     no_fight?: &__MODULE__.no_fight_room?/1,
-    active_punishers: &__MODULE__.active_punisher_ids/0
+    active_punishers: &__MODULE__.active_punisher_ids/0,
+    dispatch_generic_punisher: nil
   }
 
   # LPC punishd.c::family_punishers 的键**逐字保留**（含「少林寺」这一与背叛者
@@ -124,6 +125,9 @@ defmodule Kantele.World.PunishDaemon do
     "关外胡家" => ["punisher_keyidao_huyidao"],
     "段氏皇族" => ["punisher_dali_duansh"]
   }
+
+  # LPC punishd.c::punishers：通用惩罚者（侠客岛张三/李四），负责屠戮惩罚。
+  @generic_punishers ["punisher_xiakedao_zhangsan", "punisher_xiakedao_lisi"]
 
   defstruct [
     :round_interval,
@@ -256,6 +260,7 @@ defmodule Kantele.World.PunishDaemon do
       characters = state.deps.characters.()
       family_punish(state, characters)
       dispatch_catchers(state, result.catch_targets)
+      dispatch_generic_punishers(state, result.punish_targets)
     end
   end
 
@@ -403,6 +408,113 @@ defmodule Kantele.World.PunishDaemon do
         spawn_catcher(state, target)
       end
     end)
+  end
+
+  # ---- T2：屠戮惩罚通用惩罚者派发（对应 LPC punishd.c::monitor() 第 1 路）----
+
+  defp dispatch_generic_punishers(state, punish_targets) do
+    active_ids =
+      case Map.get(state.deps, :active_punishers, &active_punisher_ids/0).() do
+        %MapSet{} = set -> set
+        list when is_list(list) -> MapSet.new(list)
+        _ -> MapSet.new()
+      end
+
+    available =
+      @generic_punishers
+      |> Enum.reject(&MapSet.member?(active_ids, &1))
+
+    dispatch_generic_punishers_loop(state, punish_targets, available)
+  end
+
+  defp dispatch_generic_punishers_loop(_state, [], _available), do: :ok
+  defp dispatch_generic_punishers_loop(_state, [_ | _], []), do: :ok
+
+  defp dispatch_generic_punishers_loop(state, [{target, need_punish} | rest], available) do
+    punisher_id = Enum.random(available)
+    remaining = available -- [punisher_id]
+
+    dispatch = Map.get(state.deps, :dispatch_generic_punisher)
+
+    if is_function(dispatch, 3) do
+      dispatch.(target, need_punish, punisher_id)
+    else
+      spawn_generic_punisher(state, target, need_punish, punisher_id)
+    end
+
+    dispatch_generic_punishers_loop(state, rest, remaining)
+  end
+
+  defp spawn_generic_punisher(_state, target, need_punish, punisher_id)
+       when is_binary(punisher_id) and punisher_id != "" do
+    case ZoneCache.get("clone_lib") do
+      {:ok, %Zone{characters: clone_chars}} ->
+        punisher_char =
+          Enum.find(clone_chars, fn c ->
+            c.id == "clone_lib:#{punisher_id}"
+          end)
+
+        case punisher_char do
+          nil ->
+            Logger.warn("PunishDaemon: clone_lib 中找不到通用惩罚者 #{punisher_id}")
+
+          %Character{} = npc_base ->
+            npc_env = Map.get(npc_base.meta, :env) || %{}
+
+            npc = %Character{
+              npc_base
+              | id: "punisher:#{punisher_id}:#{target.id}",
+                room_id: target.room_id,
+                meta: %{
+                  npc_base.meta
+                  | env:
+                      Map.put(npc_env, :punish_ob, %{
+                        id: target.id,
+                        pid: target.pid,
+                        name: target.name,
+                        room_id: target.room_id
+                      })
+                      |> Map.put(:punishing_fam, "xiakedao")
+                }
+            }
+
+            config = [
+              supervisor_name: CharacterSupervisor.global_name(npc.meta.zone_id),
+              communication_module: Communication,
+              initial_controller: Kantele.Character.SpawnController,
+              quit_view: {QuitView, "disconnected"}
+            ]
+
+            case Kalevala.World.start_character(npc, config) do
+              {:ok, pid} ->
+                send(
+                  pid,
+                  {:recv, :event,
+                   %Kalevala.Event{
+                     topic: "punisher/start_punish",
+                     data: %{
+                       target: target,
+                       family: "xiakedao",
+                       msg: need_punish
+                     }
+                   }}
+                )
+
+              {:error, reason} ->
+                Logger.warn("PunishDaemon: 派发通用惩罚者 #{punisher_id} 失败 - #{inspect(reason)}")
+            end
+        end
+
+      {:error, :not_found} ->
+        Logger.warn("PunishDaemon: clone_lib 区未加载，无法派发通用惩罚者")
+
+      {:error, reason} ->
+        Logger.warn("PunishDaemon: 查找 clone_lib 失败 - #{inspect(reason)}")
+    end
+  end
+
+  defp spawn_generic_punisher(_state, _target, _need_punish, _punisher_id) do
+    Logger.warn("PunishDaemon: 无有效通用惩罚者 ID")
   end
 
   defp notify_family_clear(target, family, count) do

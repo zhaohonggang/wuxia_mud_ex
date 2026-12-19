@@ -5,6 +5,8 @@ defmodule Kantele.Character.MoveEvent do
 
   alias Kantele.Character.CommandView
   alias Kantele.Character.MoveView
+  alias Kantele.Character.Presence
+  alias Kantele.Character.Team
   alias Kantele.World.Area
   alias Kantele.World.NpcActions.Helpers
   alias Kantele.World.SnowRegion
@@ -68,18 +70,19 @@ defmodule Kantele.Character.MoveEvent do
   defp notify_followers(_character, _exit_name), do: :ok
 
   # 触发队伍成员沿同一出口移动（Batch 6 team）：队长移动时带队员
+  # 对每个在线成员调用 Team.follow?/3，按 dex 判定是否跟随；
+  # 返回 {:follow, _} 时发 follow/move 事件，返回 :no_follow 时提示“跟不上了”。
   defp notify_team(character, exit_name) when is_binary(exit_name) and exit_name != "" do
     case Map.get(character.meta, :team) do
-      %{members: members} ->
-        Enum.each(members, fn member ->
-          if is_map(member) && member.pid != character.pid && Process.alive?(member.pid) do
-            send(member.pid, %Kalevala.Event{
-              from_pid: self(),
-              topic: "follow/move",
-              data: %{exit_name: exit_name}
-            })
-          end
-        end)
+      team = %{members: members} ->
+        leader_dex = character.meta.stats.dex || 0
+        leader_pid = character.pid
+        online = Map.new(Presence.characters(), fn c -> {c.pid, c} end)
+
+        Enum.each(
+          members,
+          &notify_team_member(&1, team, leader_pid, leader_dex, online, exit_name)
+        )
 
       _ ->
         :ok
@@ -87,6 +90,43 @@ defmodule Kantele.Character.MoveEvent do
   end
 
   defp notify_team(_character, _exit_name), do: :ok
+
+  defp notify_team_member(member, _team, _leader_pid, _leader_dex, _online, _exit_name)
+       when not is_map(member),
+       do: :ok
+
+  defp notify_team_member(member, _team, leader_pid, _leader_dex, _online, _exit_name)
+       when member.pid == leader_pid,
+       do: :ok
+
+  defp notify_team_member(member, team, leader_pid, leader_dex, online, exit_name) do
+    if Process.alive?(member.pid) do
+      follower = online[member.pid]
+      follower_dex = if follower, do: follower.meta.stats.dex || 0, else: 0
+
+      case Team.follow?(team, member.id, %{
+             dex: follower_dex,
+             leader_dex: leader_dex,
+             no_follow: false
+           }) do
+        {:follow, _role} ->
+          send(member.pid, %Kalevala.Event{
+            from_pid: self(),
+            topic: "follow/move",
+            data: %{exit_name: exit_name}
+          })
+
+        :no_follow ->
+          send(member.pid, %Kalevala.Event{
+            from_pid: self(),
+            topic: "follow/no_follow",
+            data: %{text: "跟不上了，你被甩在后面。\n"}
+          })
+      end
+    else
+      :ok
+    end
+  end
 
   # 离开房间时通知自己的敌人移除自己（对应 LPC clean_up_enemy 的环境校验）
   defp notify_enemies_left(conn, character) do

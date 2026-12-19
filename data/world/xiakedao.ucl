@@ -2264,7 +2264,8 @@ item_desc = {
     max_neili = 1500
     max_qi = 2000
     str = 25
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "force" level = 100 },
@@ -2337,7 +2338,8 @@ item_desc = {
     max_neili = 300
     max_qi = 500
     str = 20
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -2377,7 +2379,8 @@ item_desc = {
     max_neili = 300
     max_qi = 500
     str = 20
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -2426,7 +2429,8 @@ item_desc = {
     max_neili = 300
     max_qi = 500
     str = 20
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -2475,7 +2479,8 @@ item_desc = {
     max_neili = 300
     max_qi = 500
     str = 20
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -2575,7 +2580,8 @@ item_desc = {
     max_neili = 3000
     max_qi = 2000
     str = 30
-  }
+      jiali = 100
+}
 
   inquiries = [
     { key = "here" value = "这里当然就是侠客岛啦" },
@@ -2770,7 +2776,8 @@ item_desc = {
     max_neili = 2000
     max_qi = 2000
     str = 25
-  }
+      jiali = 100
+}
 
   inquiries = [
     { key = "石中玉" value = "他是我的兄弟，他现在在摩天崖。" },
@@ -2875,7 +2882,8 @@ chats = [
     max_neili = 6000
     max_qi = 5200
     str = 33
-  }
+      jiali = 230
+}
 
   inquiries = [
     { key = "七星指" value = "这正是在下的绝学，阁下为何知晓？" }
@@ -2930,7 +2938,8 @@ chats = [
     max_neili = 200
     max_qi = 200
     str = 20
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 40 },
@@ -2965,7 +2974,8 @@ chats = [
     max_neili = 3000
     max_qi = 2000
     str = 30
-  }
+      jiali = 100
+}
 
   inquiries = [
     { key = "here" value = "这里当然就是侠客岛啦" },

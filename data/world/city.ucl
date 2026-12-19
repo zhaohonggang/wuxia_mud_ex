@@ -3544,7 +3544,8 @@ item_desc = {
 # Zone: city
 
     characters "douji" {
-      name = "斗鸡"
+        dex = 10
+name = "斗鸡"
       aliases = ["dou ji", "ji"]
       description = "一只雄赳赳的斗鸡。"
   gender = "雄性"
@@ -3602,12 +3603,12 @@ item_desc = {
   shen_type = -1
   combat = {
     attitude = "heroism"
-    combat_exp = 100000
+    combat_exp = 300000
     con = 25
     dex = 25
     int = 25
     max_jing = 500
-    max_neili = 500
+    max_neili = 1000
     max_qi = 800
     str = 25
     jiali = 10
@@ -3620,12 +3621,18 @@ item_desc = {
 
   skills = [
     { skill = "blade" level = 100 },
+    { skill = "cuff" level = 80 },
+    { skill = "dashou-yin" level = 80 },
     { skill = "dodge" level = 80 },
+    { skill = "hand" level = 80 },
+    { skill = "shenkong-xing" level = 80 },
     { skill = "unarmed" level = 80 },
     { skill = "parry" level = 80 },
     { skill = "literate" level = 60 },
     { skill = "lamaism" level = 80 },
-    { skill = "martial-cognize" level = 80 }
+    { skill = "martial-cognize" level = 80 },
+    { skill = "xuedao-dafa" level = 100 },
+    { skill = "yujiamu-quan" level = 80 }
   ]
 
 

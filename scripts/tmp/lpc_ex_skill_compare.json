@@ -1,0 +1,24 @@
+{
+  "lpc_count": 719,
+  "lpc_unique_ids": 719,
+  "ex_registry_count": 733,
+  "ex_file_count": 732,
+  "ex_unique_ids": 732,
+  "lpc_not_in_registry": [],
+  "ex_not_in_lpc": [
+    "force-dispel",
+    "force-heal",
+    "force-inspire",
+    "force-lifeheal",
+    "force-power",
+    "force-recover",
+    "force-regenerate",
+    "force-roar",
+    "force-shot",
+    "force-tianmo",
+    "force-xun",
+    "liuxi-neigong",
+    "liuxin-jian",
+    "yinyang-shiertian"
+  ]
+}

@@ -164,7 +164,8 @@ item_desc = {
     max_neili = 800
     max_qi = 500
     str = 20
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "force" level = 50 },
@@ -216,7 +217,8 @@ item_desc = {
     max_neili = 1000
     max_qi = 650
     str = 20
-  }
+      jiali = 40
+}
 
   skills = [
     { skill = "force" level = 80 },
@@ -268,7 +270,8 @@ item_desc = {
     max_neili = 1200
     max_qi = 900
     str = 22
-  }
+      jiali = 80
+}
 
   skills = [
     { skill = "force" level = 80 },
@@ -320,7 +323,8 @@ item_desc = {
     max_neili = 1300
     max_qi = 1200
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 120 },
@@ -376,7 +380,8 @@ item_desc = {
     max_neili = 1500
     max_qi = 1500
     str = 28
-  }
+      jiali = 130
+}
 
   skills = [
     { skill = "force" level = 140 },
@@ -432,7 +437,8 @@ item_desc = {
     max_neili = 1600
     max_qi = 1800
     str = 30
-  }
+      jiali = 150
+}
 
   skills = [
     { skill = "force" level = 150 },
@@ -489,7 +495,8 @@ item_desc = {
     max_neili = 1800
     max_qi = 2000
     str = 30
-  }
+      jiali = 160
+}
 
   skills = [
     { skill = "force" level = 160 },

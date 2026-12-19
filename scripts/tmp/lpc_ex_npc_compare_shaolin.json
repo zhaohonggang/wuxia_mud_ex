@@ -1,0 +1,84 @@
+{
+  "lpc_total": 25,
+  "ex_matched": 25,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "miao",
+      "area": "shaolin",
+      "name": "苗人凤",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 120,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "shaofan_seng",
+      "area": "shaolin",
+      "name": "烧饭僧",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 10,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tiao_fu",
+      "area": "shaolin",
+      "name": "挑夫",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": 1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "xiang_ke",
+      "area": "shaolin",
+      "name": "进香客",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": "14 + value * 3",
+          "ex": null
+        },
+        {
+          "field": "combat_exp",
+          "lpc": "500 + 5 * value",
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "xiao_hai",
+      "area": "shaolin",
+      "name": "小孩",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": 1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "xingzhe",
+      "area": "shaolin",
+      "name": "行者",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 100,
+          "ex": {}
+        }
+      ]
+    }
+  ]
+}

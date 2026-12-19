@@ -639,7 +639,8 @@ behavior_config = {
 # Zone: xuedao
 
     characters "caiyaoren" {
-      name = "采药人"
+        age = 30
+name = "采药人"
       aliases = ["caiyao ren", "caiyao", "ren"]
       description = "一个辛苦工作的采药人。"
   gender = "男性"

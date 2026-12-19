@@ -195,7 +195,7 @@ defmodule Kantele.League do
     {:reply, reply, state}
   end
 
-  def handle_call({:create_league, fname, base, _leader, leader_id, leader_name}, _from, state) do
+  def handle_call({:create_league, fname, base, leader, leader_id, leader_name}, _from, state) do
     if league_exists?(fname) do
       {:reply, {:error, :exists}, state}
     else
@@ -211,6 +211,21 @@ defmodule Kantele.League do
       }
 
       true = :ets.insert(@table, {fname, record})
+
+      # T6/G5: 创建同盟后为领袖加入 "inter" 频道（LPC leagued.c:377-384）
+      leader_pid = Map.get(leader, :pid)
+
+      if is_pid(leader_pid) do
+        send(
+          leader_pid,
+          %Kalevala.Event{
+            from_pid: self(),
+            topic: "league/channel_join",
+            data: %{channel: "inter"}
+          }
+        )
+      end
+
       {:reply, :ok, state}
     end
   end
@@ -307,72 +322,101 @@ defmodule Kantele.League do
 
   defp league_exists?(fname), do: :ets.member(@table, fname)
 
-  # 与门派/家族名冲突则不可用（LPC 查 FAMILY_D；此处用家族字段兜底）
-  defp league_reserved?(_fname), do: false
+  # 与门派/家族名冲突则不可用（LPC 查 FAMILY_D->query_family_fame(fname)）
+  # EX 侧用 Kantele.FamilyFame.all/0 做同等检查（30 个门派静态表 + ETS 运行态数据）
+  defp league_reserved?(fname) do
+    Map.has_key?(Kantele.FamilyFame.all(), fname)
+  end
 
   # 同盟间仇杀（LEAGUE_D->league_kill/2）
   defp do_league_kill(killer, victim) do
     kfam = league_name_of(killer)
     vfam = league_name_of(victim)
 
-    if is_nil(kfam) and is_nil(vfam), do: :ok
+    cond do
+      # 都不在同盟内，不必继续
+      is_nil(kfam) and is_nil(vfam) ->
+        :ok
 
-    kexp = combat_exp(killer)
-    vexp = combat_exp(victim)
+      # 同一同盟内残杀：先扣结义兄弟惩罚（G2），再扣同盟内残杀惩罚（G3），然后直接返回
+      # （LPC leagued.c:173-193；不再计算 fame_delta）
+      kfam == vfam ->
+        # G2: 结义杀兄弟，威望降低 10%（LPC leagued.c:173-175）
+        apply_weiwang_penalty(killer, div(weiwang(killer), 10), :killing_brother)
 
-    fame_delta =
-      if kexp < vexp * 3 and vexp >= 100_000 do
-        div(vexp + score(killer) * 2 + weiwang(killer) * 10, 1000)
-      else
-        0
-      end
+        # G3: 同盟内残杀，扣 1/10 同盟声望和 1/10 个人威望（LPC leagued.c:184-193）
+        if kfam do
+          current_fame = query_league_fame(kfam)
+          league_penalty = div(current_fame, 10)
 
-    # 杀手同盟对死者的仇恨加分
-    fame_delta =
-      if kfam do
-        case :ets.lookup(@table, kfam) do
-          [{_, record}] ->
-            vid = id_of(victim)
-            hatred = record.hatred || %{}
-
-            if data = Map.get(hatred, vid) do
-              [_name, lvl] = data
-              bonus = div(lvl, 3)
-              fame_delta = fame_delta + bonus
-
-              new_lvl = lvl - fame_delta
-
-              if new_lvl <= 0 do
-                :ets.insert(@table, {kfam, %{record | hatred: Map.delete(hatred, vid)}})
-              else
-                :ets.insert(
-                  @table,
-                  {kfam, %{record | hatred: Map.put(hatred, vid, [name_of(killer), new_lvl])}}
-                )
-              end
-
-              fame_delta
-            else
-              fame_delta
-            end
-
-          [] ->
-            fame_delta
+          if league_penalty > 0 do
+            add_league_fame(kfam, -league_penalty)
+          end
         end
-      else
-        fame_delta
-      end
 
-    # 调整两盟声望
-    if kfam, do: add_league_fame(kfam, fame_delta)
-    if vfam, do: add_league_fame(vfam, -fame_delta)
+        apply_weiwang_penalty(killer, div(weiwang(killer), 10), :league_infighting)
 
-    # 记录死盟对杀手的仇恨
-    if vfam do
-      add_hatred(vfam, id_of(killer), name_of(killer), vexp_to_hatred(vexp))
+        :ok
+
+      # 不同盟或仅一方在同盟：正常计算 fame_delta、仇恨与双向声望调整
+      true ->
+        kexp = combat_exp(killer)
+        vexp = combat_exp(victim)
+
+        fame_delta =
+          if kexp < vexp * 3 and vexp >= 100_000 do
+            div(vexp + score(killer) * 2 + weiwang(killer) * 10, 1000)
+          else
+            0
+          end
+
+        # 杀手同盟对死者的仇恨加分
+        fame_delta =
+          if kfam do
+            case :ets.lookup(@table, kfam) do
+              [{_, record}] ->
+                vid = id_of(victim)
+                hatred = record.hatred || %{}
+
+                if data = Map.get(hatred, vid) do
+                  [_name, lvl] = data
+                  bonus = div(lvl, 3)
+                  fame_delta = fame_delta + bonus
+
+                  new_lvl = lvl - fame_delta
+
+                  if new_lvl <= 0 do
+                    :ets.insert(@table, {kfam, %{record | hatred: Map.delete(hatred, vid)}})
+                  else
+                    :ets.insert(
+                      @table,
+                      {kfam, %{record | hatred: Map.put(hatred, vid, [name_of(killer), new_lvl])}}
+                    )
+                  end
+
+                  fame_delta
+                else
+                  fame_delta
+                end
+
+              [] ->
+                fame_delta
+            end
+          else
+            fame_delta
+          end
+
+        # 调整两盟声望
+        if kfam, do: add_league_fame(kfam, fame_delta)
+        if vfam, do: add_league_fame(vfam, -fame_delta)
+
+        # 记录死盟对杀手的仇恨
+        if vfam do
+          add_hatred(vfam, id_of(killer), name_of(killer), vexp_to_hatred(vexp))
+        end
+
+        :ok
     end
-
-    :ok
   end
 
   defp vexp_to_hatred(vexp) do
@@ -382,6 +426,21 @@ defmodule Kantele.League do
       v > 5000 -> div(v - 5000, 16) + 2000
       v > 1000 -> div(v - 1000, 4) + 1000
       true -> v
+    end
+  end
+
+  # G2/G3 个人威望惩罚：向 killer 进程投递 league/weiwang_penalty 事件，
+  # 由角色进程在 meta 层扣除威望（GenServer 不可直接跨进程改 meta）。
+  defp apply_weiwang_penalty(killer, penalty, reason) do
+    if penalty > 0 and is_pid(killer.pid) do
+      send(
+        killer.pid,
+        %Kalevala.Event{
+          from_pid: self(),
+          topic: "league/weiwang_penalty",
+          data: %{penalty: penalty, reason: reason}
+        }
+      )
     end
   end
 

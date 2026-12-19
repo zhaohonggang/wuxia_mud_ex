@@ -2223,7 +2223,8 @@ item_desc = {
 # Zone: heimuya
 
     characters "dizi4" {
-      name = "日月弟子"
+        shen_type = -1
+name = "日月弟子"
       aliases = ["riyue dizi", "riyue", "dizi"]
       description = "这是日月神教白虎堂下的弟子，他警惕地巡视着四周的情形。"
   title = "白虎堂"
@@ -2240,7 +2241,8 @@ item_desc = {
     max_neili = 500
     max_qi = 600
     str = 30
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -2270,7 +2272,8 @@ item_desc = {
 # Zone: heimuya
 
     characters "dizi5" {
-      name = "日月弟子"
+        shen_type = -1
+name = "日月弟子"
       aliases = ["riyue dizi", "riyue", "dizi"]
       description = "这是日月神教青龙堂下的弟子，他警惕地巡视着四周的情形。"
   title = "青龙堂"
@@ -2287,7 +2290,8 @@ item_desc = {
     max_neili = 500
     max_qi = 600
     str = 30
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -2317,7 +2321,8 @@ item_desc = {
 # Zone: heimuya
 
     characters "dizi6" {
-      name = "日月弟子"
+        shen_type = -1
+name = "日月弟子"
       aliases = ["riyue dizi", "riyue", "dizi"]
       description = "这是日月神教天香堂下的弟子，他警惕地巡视着四周的情形。"
   title = "天香堂"
@@ -2334,7 +2339,8 @@ item_desc = {
     max_neili = 500
     max_qi = 600
     str = 30
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -2365,7 +2371,8 @@ item_desc = {
 # Zone: heimuya
 
     characters "dizi7" {
-      name = "青旗弟子"
+        shen_type = -1
+name = "青旗弟子"
       aliases = ["qingqi dizi", "qingqi", "dizi"]
       description = "这是日月神教的青旗弟子。"
   gender = "女性"
@@ -2381,7 +2388,8 @@ item_desc = {
     max_neili = 500
     max_qi = 600
     str = 30
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -2432,7 +2440,8 @@ item_desc = {
     max_neili = 5500
     max_qi = 4000
     str = 36
-  }
+      jiali = 150
+}
 
   skills = [
     { skill = "force" level = 180 },
@@ -2567,7 +2576,8 @@ item_desc = {
 # Zone: heimuya
 
     characters "shinu" {
-      name = "侍女"
+        shen_type = -1
+name = "侍女"
       aliases = ["shi nu"]
       description = "美目四盼，矫揉造作，让你恨不得在她脸蛋儿掐上一把。"
   gender = "女性"
@@ -2592,7 +2602,8 @@ item_desc = {
 # Zone: heimuya
 
     characters "yang" {
-      name = "杨莲亭"
+        shen_type = -1
+name = "杨莲亭"
       aliases = ["yang lianting", "yang"]
       description = "他身形魁梧，满脸虬髯，形貌极为雄健。"
   title = "日月神教成德堂总管"

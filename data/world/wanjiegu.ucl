@@ -776,7 +776,8 @@ item_desc = {
     max_neili = 2000
     max_qi = 1500
     str = 30
-  }
+      jiali = 150
+}
 
   inquiries = [
     { key = "help" value = "(: savemu :)" },

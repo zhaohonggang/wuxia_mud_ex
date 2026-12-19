@@ -3244,7 +3244,8 @@ chats = [
 # Zone: quanzhen
 
     characters "xiangke" {
-      name = "香客"
+        age = 0
+name = "香客"
       aliases = ["xiang ke", "xiang", "ke"]
       description = "这是一位到山上进香的香客。"
   gender = "男性"
@@ -3405,7 +3406,8 @@ chats = [
 # Zone: quanzhen
 
     characters "youke" {
-      name = "游客"
+        age = 0
+name = "游客"
       aliases = ["you ke", "you", "ke"]
       description = "这是一个游山玩水的游人。"
   gender = "男性"

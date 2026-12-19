@@ -3011,7 +3011,8 @@ direction = ~
     max_neili = 600
     max_qi = 450
     str = 20
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -3085,7 +3086,8 @@ direction = ~
     max_neili = 600
     max_qi = 450
     str = 20
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -3136,7 +3138,8 @@ direction = ~
     max_neili = 600
     max_qi = 450
     str = 20
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -3187,7 +3190,8 @@ direction = ~
     max_neili = 600
     max_qi = 450
     str = 20
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -3238,7 +3242,8 @@ direction = ~
     max_neili = 600
     max_qi = 450
     str = 20
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -3289,7 +3294,8 @@ direction = ~
     max_neili = 3000
     max_qi = 1500
     str = 25
-  }
+      jiali = 60
+}
 
   inquiries = [
     { key = "疗伤" value = "明教弟子，我可为你疗伤。你若受伤，可来问我。" }
@@ -3333,7 +3339,8 @@ direction = ~
     max_neili = 350
     max_qi = 450
     str = 25
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "force" level = 30 },
@@ -3384,7 +3391,8 @@ direction = ~
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -3427,7 +3435,8 @@ direction = ~
   }
 
   skills = [
-    { skill = "unarmed" level = 150 },
+    { skill = "blade" level = 120 },
+      { skill = "unarmed" level = 150 },
     { skill = "parry" level = 140 },
     { skill = "dodge" level = 150 }
   ]
@@ -3451,7 +3460,8 @@ direction = ~
 # Zone: mingjiao
 
     characters "miaozuwushi" {
-      name = "巫士"
+        shen_type = -1
+name = "巫士"
       aliases = ["wushi"]
       description = "诡异的苗人巫士，好象想杀了你祭神。"
   gender = "男性"
@@ -3491,7 +3501,8 @@ chats = [
 # Zone: mingjiao
 
     characters "monkey" {
-      name = "猴子"
+        shen_type = -1
+name = "猴子"
       aliases = ["monkey"]
       description = "这只猴子在在桃树间跳上跳下，还不时津津有味地啃几口着蜜桃。"
   gender = "雄性"
@@ -3535,7 +3546,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -3570,7 +3582,8 @@ chats = [
 # Zone: mingjiao
 
     characters "sheep" {
-      name = "野羊"
+        shen_type = -1
+name = "野羊"
       aliases = ["sheep"]
       description = "这只野羊在低头吃草，见了人也不惊避。"
   gender = "雄性"
@@ -3607,7 +3620,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -3661,7 +3675,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -3710,7 +3725,8 @@ chats = [
     max_neili = 600
     max_qi = 450
     str = 20
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "force" level = 70 },
@@ -3765,7 +3781,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -3814,7 +3831,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -3862,7 +3880,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -3910,7 +3929,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -3958,7 +3978,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -4006,7 +4027,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -4055,7 +4077,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -4105,7 +4128,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -4161,7 +4185,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },
@@ -4215,7 +4240,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 25
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 85 },

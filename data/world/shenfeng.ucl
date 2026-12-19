@@ -1344,7 +1344,8 @@ chats = [
     max_neili = 600
     max_qi = 600
     str = 32
-  }
+      jiali = 50
+}
 
   inquiries = [
     { key = "苏普" value = "呀，你也要跟苏普摔跤？往东走你就会找到他。" },
@@ -1395,7 +1396,8 @@ chats = [
     max_neili = 600
     max_qi = 500
     str = 20
-  }
+      jiali = 10
+}
 
   inquiries = [
     { key = "李文秀" value = "这孩子真是命苦。" }
@@ -1515,7 +1517,8 @@ chats = [
     max_neili = 1000
     max_qi = 1000
     str = 36
-  }
+      jiali = 80
+}
 
   inquiries = [
     { key = "李文秀" value = "叹，不知她上哪儿去了。这么多年我一直没法忘了她。" },

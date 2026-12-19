@@ -683,7 +683,8 @@ item_desc = {
     max_neili = 1200
     max_qi = 1000
     str = 21
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "force" level = 80 },
@@ -793,7 +794,8 @@ item_desc = {
     max_neili = 100
     max_qi = 500
     str = 20
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 80 },

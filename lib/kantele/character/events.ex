@@ -310,6 +310,7 @@ defmodule Kantele.Character.Events do
       event("follow/register", :register)
       event("follow/unregister", :unregister)
       event("follow/move", :move)
+      event("follow/no_follow", :no_follow)
     end
 
     module(TeamEvent) do

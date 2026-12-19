@@ -165,7 +165,7 @@ defmodule Kantele.Character.ChannelCommand do
   end
 
   # LPC 年龄门：仅 `is_player && !wizardp` 生效——巫师豁免必须在此判定
-  #（do_channel 的 true 分支同时覆盖巫师与已注册玩家，不能依赖入口已过滤）。
+  # （do_channel 的 true 分支同时覆盖巫师与已注册玩家，不能依赖入口已过滤）。
   # ic < 18、rumor < 30，拒绝语逐字对齐。
   defp age_gate_reject(character, verb, spec) do
     cond do
@@ -185,7 +185,17 @@ defmodule Kantele.Character.ChannelCommand do
   end
 
   # LPC: 空 arg → "..."；ultra 升格/拒绝；rumor 耗精
+  # shout 空 arg 在 LPC 中提前拒绝「你想要大叫什么？\n」（channeld.c:401-402），
+  # 须在 normalize_arg 之前检查，因为 normalize_arg 会把 nil/""/" " 统一成 "..."。
   defp step_empty_arg(conn, spec, arg, emote?) do
+    if spec.verb == "shout" and shout_arg_empty?(arg) do
+      reject(conn, "你想要大叫什么？\n")
+    else
+      step_empty_arg_rest(conn, spec, arg, emote?)
+    end
+  end
+
+  defp step_empty_arg_rest(conn, spec, arg, emote?) do
     arg = normalize_arg(arg)
     verb = spec.verb
     character = conn.character
@@ -202,6 +212,8 @@ defmodule Kantele.Character.ChannelCommand do
       end
     end
   end
+
+  defp shout_arg_empty?(arg), do: is_nil(arg) or arg in ["", " "]
 
   defp rumor_cost(conn, "rumor") do
     # 非巫师、携带 rumor generator 的免耗：EX 无此物品，按未携带处理

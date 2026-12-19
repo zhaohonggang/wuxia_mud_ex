@@ -2064,7 +2064,8 @@ item_desc = {
     max_neili = 1000
     max_qi = 800
     str = 25
-  }
+      jiali = 10
+}
 
   inquiries = [
     { key = "大粽子" value = "只有我才能这么叫他，你可不许。" },
@@ -2510,7 +2511,8 @@ chats = [
     max_neili = 1500
     max_qi = 1200
     str = 25
-  }
+      jiali = 80
+}
 
   skills = [
     { skill = "force" level = 140 },
@@ -2566,7 +2568,8 @@ chats = [
     max_neili = 2500
     max_qi = 3000
     str = 25
-  }
+      jiali = 120
+}
 
   skills = [
     { skill = "force" level = 160 },
@@ -3191,32 +3194,49 @@ chats = [
 
 # 梁自进（居室 liang）
   characters "liang" {
-    name = "梁自进"
+      shen_type = 0
+  name = "梁自进"
     description = "梁自进是雪山派掌门人威德先生白自在的师弟。"
     nickname = ""
     gender = "男性"
     age = 65
+    str = 30
+    int = 30
+    con = 30
+    dex = 30
+    max_qi = 3800
+    max_jing = 3000
+    max_neili = 4500
     combat = {
       attitude = "friendly"
       combat_exp = 1000000
-    }
-    skills = {
-      force = 220
-      xueshan_neigong = 220
-      dodge = 220
-      taxue_wuhen = 220
-      cuff = 200
-      lingxiao_quan = 200
-      strike = 200
-      piaoxu_zhang = 200
-      sword = 240
-      hanmei_jian = 240
-      yunhe_jian = 240
-      xueshan_jian = 240
-      parry = 220
-      literate = 220
-      martial_cognize = 180
-    }
+        jiali = 180
+}
+    skills = [
+      { skill = "force" level = 220 },
+      { skill = "xueshan_neigong" level = 220 },
+      { skill = "dodge" level = 220 },
+      { skill = "taxue_wuhen" level = 220 },
+      { skill = "cuff" level = 200 },
+      { skill = "lingxiao_quan" level = 200 },
+      { skill = "strike" level = 200 },
+      { skill = "piaoxu_zhang" level = 200 },
+      { skill = "sword" level = 240 },
+      { skill = "hanmei_jian" level = 240 },
+      { skill = "yunhe_jian" level = 240 },
+      { skill = "xueshan_jian" level = 240 },
+      { skill = "parry" level = 220 },
+      { skill = "literate" level = 220 },
+      { skill = "martial_cognize" level = 180 },
+      { skill = "hanmei-jian" level = 240 },
+      { skill = "lingxiao-quan" level = 200 },
+      { skill = "martial-cognize" level = 180 },
+      { skill = "piaoxu-zhang" level = 200 },
+      { skill = "taxue-wuhen" level = 220 },
+      { skill = "xueshan-jian" level = 240 },
+      { skill = "xueshan-neigong" level = 220 },
+      { skill = "yunhe-jian" level = 240 }
+    ]
     skill_map = {
       force = "xueshan-neigong"
       dodge = "taxue-wuhen"
@@ -3240,32 +3260,49 @@ chats = [
 
 # 廖自励（居室 liao）
   characters "liao" {
-    name = "廖自砺"
+      shen_type = 0
+name = "廖自砺"
     description = "廖自砺是雪山派掌门人威德先生白自在的师弟。"
     nickname = ""
     gender = "男性"
     age = 65
+    str = 30
+    int = 30
+    con = 30
+    dex = 30
+    max_qi = 3800
+    max_jing = 3000
+    max_neili = 4500
     combat = {
       attitude = "friendly"
       combat_exp = 1000000
-    }
-    skills = {
-      force = 220
-      xueshan_neigong = 220
-      dodge = 220
-      taxue_wuhen = 220
-      cuff = 200
-      lingxiao_quan = 200
-      strike = 200
-      piaoxu_zhang = 200
-      sword = 240
-      hanmei_jian = 240
-      yunhe_jian = 240
-      xueshan_jian = 240
-      parry = 220
-      literate = 220
-      martial_cognize = 180
-    }
+        jiali = 180
+}
+    skills = [
+      { skill = "force" level = 220 },
+      { skill = "xueshan_neigong" level = 220 },
+      { skill = "dodge" level = 220 },
+      { skill = "taxue_wuhen" level = 220 },
+      { skill = "cuff" level = 200 },
+      { skill = "lingxiao_quan" level = 200 },
+      { skill = "strike" level = 200 },
+      { skill = "piaoxu_zhang" level = 200 },
+      { skill = "sword" level = 240 },
+      { skill = "hanmei_jian" level = 240 },
+      { skill = "yunhe_jian" level = 240 },
+      { skill = "xueshan_jian" level = 240 },
+      { skill = "parry" level = 220 },
+      { skill = "literate" level = 220 },
+      { skill = "martial_cognize" level = 180 },
+      { skill = "hanmei-jian" level = 240 },
+      { skill = "lingxiao-quan" level = 200 },
+      { skill = "martial-cognize" level = 180 },
+      { skill = "piaoxu-zhang" level = 200 },
+      { skill = "taxue-wuhen" level = 220 },
+      { skill = "xueshan-jian" level = 240 },
+      { skill = "xueshan-neigong" level = 220 },
+      { skill = "yunhe-jian" level = 240 }
+    ]
     skill_map = {
       force = "xueshan-neigong"
       dodge = "taxue-wuhen"

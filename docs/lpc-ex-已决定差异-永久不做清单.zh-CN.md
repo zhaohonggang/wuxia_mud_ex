@@ -35,6 +35,36 @@
 
 ---
 
+---
+
+### P3: 门派 NPC jiali / shen_type 字段缺失
+
+**差异描述**：
+
+15 个门派区域（shaolin, wudang, emei, gumu, mingjiao, wudu, gaibang, tangmen, taohua, xiaoyao, huashan, kunlun, songshan, taishan, hengshan）共 164 个 NPC，全部在 EX 中有对应，**0 缺失**。但其中 56 个 NPC 缺失 `combat.jiali`，19 个 NPC 缺失顶层 `shen_type`。
+
+| 字段 | 差异 NPC 数 | 涉及门派 |
+|------|-----------|----------|
+| jiali | 56 | shaolin(3), emei(1), gumu(1), mingjiao(23), wudu(1), gaibang(7), taohua(1), xiaoyao(1), huashan(4), kunlun(4), songshan(6), taishan(7), hengshan(9) |
+| shen_type | 19 | shaolin(2), wudang(6), emei(1), wudu(3), mingjiao(3), huashan(1), songshan(4), taishan(3), xiaoyao(1) |
+
+**等价性判定**：❌ 不等价。LPC 门派 NPC 有 `jiali` 和 `shen_type` 设置，EX 对应角色缺失这些字段。
+
+**审计来源**：`docs/lpc-ex-门派系统审计差异报告.zh-CN.md` §2
+
+**决定**：**现在不做** — 与 P0 审计的系统性 jiali(210) / shen_type(110) 缺失同源，统一由 P0 补齐计划处理。P3 门派系统本身无 NPC 缺失，区域完整。
+
+**原因**：jiali/shen_type 补齐属于 P0 范畴的系统性字段补齐，门派 NPC 的 jiali/shen_type 差异应随 P0 全局补齐一同处理，不单独建移植计划。
+
+**相关文件**：
+- `docs/lpc-ex-门派系统审计差异报告.zh-CN.md`
+- `docs/lpc-ex-NPC基础属性审计差异报告.zh-CN.md` (P0 全局 jiali/shen_type 统计)
+- `scripts/tmp/lpc_ex_npc_compare_*.json` (各门派详细差异)
+
+**后续**：如用户决定实施 jiali/shen_type 全局补齐，门派 NPC 的差异将随之修复；无需单独建移植计划。
+
+---
+
 ## 清单使用说明
 
 - 本文件由项目维护，仅记录「已决不做」的差异。

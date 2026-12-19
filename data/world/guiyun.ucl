@@ -737,7 +737,8 @@ item_desc = {
 # Zone: guiyun
 
     characters "duantiande" {
-      name = "段天德"
+        shen_type = -1
+name = "段天德"
       aliases = ["duan tiande", "duan"]
       description = "他是大宋临安兵马指挥使。"
   title = "大宋兵马指挥使"
@@ -782,7 +783,9 @@ item_desc = {
     max_neili = 1000
     max_qi = 1000
     str = 15
-  }
+      jiali = 50
+      combat_exp = 50000
+}
 
   skills = [
     { skill = "force" level = 50 },
@@ -826,7 +829,9 @@ item_desc = {
     max_neili = 1000
     max_qi = 1000
     str = 15
-  }
+      jiali = 50
+      combat_exp = 50000
+}
 
   skills = [
     { skill = "force" level = 50 },
@@ -870,7 +875,9 @@ item_desc = {
     max_neili = 1000
     max_qi = 1000
     str = 15
-  }
+      jiali = 50
+      combat_exp = 50000
+}
 
   skills = [
     { skill = "force" level = 50 },
@@ -916,7 +923,8 @@ item_desc = {
     max_neili = 1200
     max_qi = 1200
     str = 28
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "丘处机" value = "丘道长豪侠仗义，是条汉子！" },
@@ -980,7 +988,8 @@ item_desc = {
     max_neili = 1000
     max_qi = 1000
     str = 28
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "丘处机" value = "丘道长豪侠仗义，是条汉子！" },
@@ -1135,7 +1144,8 @@ item_desc = {
     max_neili = 1500
     max_qi = 1500
     str = 28
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "丘处机" value = "丘道长豪侠仗义，是条汉子！" },
@@ -1202,7 +1212,9 @@ item_desc = {
     max_neili = 1000
     max_qi = 1000
     str = 15
-  }
+      jiali = 50
+      combat_exp = 50000
+}
 
   skills = [
     { skill = "force" level = 50 },
@@ -1248,7 +1260,8 @@ item_desc = {
     max_neili = 1200
     max_qi = 1200
     str = 28
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "丘处机" value = "丘道长豪侠仗义，是条汉子！" },
@@ -1354,7 +1367,8 @@ item_desc = {
     max_neili = 1200
     max_qi = 1200
     str = 28
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "丘处机" value = "丘道长豪侠仗义，是条汉子！" },
@@ -1471,7 +1485,8 @@ item_desc = {
 # Zone: guiyun
 
     characters "wanyanhonglie" {
-      name = "完颜洪烈"
+        shen_type = -1
+name = "完颜洪烈"
       aliases = ["wanyan honglie", "honglie", "wanyan"]
       description = ""
   title = "大金国赵王爷"
@@ -1489,7 +1504,8 @@ item_desc = {
     max_neili = 300
     max_qi = 300
     str = 26
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 40 },
@@ -1530,7 +1546,8 @@ item_desc = {
     max_neili = 1000
     max_qi = 500
     str = 26
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "force" level = 80 },
@@ -1641,7 +1658,8 @@ item_desc = {
     max_neili = 1000
     max_qi = 600
     str = 28
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "归云庄" value = "归云庄中，黄帮主待客以礼。看这位大侠，可有兴趣一探归云？(decide)" }
@@ -1701,7 +1719,8 @@ item_desc = {
     max_neili = 1200
     max_qi = 1200
     str = 28
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "丘处机" value = "丘道长豪侠仗义，是条汉子！" },
@@ -1765,7 +1784,8 @@ item_desc = {
     max_neili = 1200
     max_qi = 1200
     str = 28
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "丘处机" value = "丘道长豪侠仗义，是条汉子！" },

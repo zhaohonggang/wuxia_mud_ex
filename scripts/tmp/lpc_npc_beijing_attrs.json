@@ -1,0 +1,2245 @@
+{
+  "area": "beijing",
+  "npc_dir": "C:/files/git/mud/d/beijing/npc",
+  "total_files": 198,
+  "npc_count": 107,
+  "skipped_count": 91,
+  "npcs": [
+    {
+      "name": "鳌拜",
+      "age": 50,
+      "gender": "男性",
+      "shen_type": -1,
+      "str": 25,
+      "int": 25,
+      "con": 25,
+      "dex": 25,
+      "max_qi": 1500,
+      "max_jing": 1500,
+      "max_neili": 2500,
+      "neili": 2500,
+      "jiali": 100,
+      "combat_exp": 250000,
+      "score": 50000,
+      "skills": {
+        "unarmed": 150,
+        "dodge": 150,
+        "parry": 150,
+        "sword": 120,
+        "force": 150,
+        "changquan": 150,
+        "feiyan-zoubi": 150,
+        "literate": 100
+      },
+      "attitude": "peaceful",
+      "title": "当朝第一大臣",
+      "long_preview": "他就是满洲第一勇士，身穿一件黄马褂。他身材魁梧，\\n",
+      "file": "aobai.c"
+    },
+    {
+      "name": "北京官兵",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 25,
+      "dex": 20,
+      "combat_exp": 20000,
+      "skills": {
+        "unarmed": 40,
+        "dodge": 40,
+        "parry": 40,
+        "blade": 40,
+        "force": 40
+      },
+      "temp_apply": {
+        "attack": 40,
+        "defense": 40,
+        "damage": 20,
+        "armor": 40
+      },
+      "attitude": "peaceful",
+      "long_preview": "守卫京城和维护治安的官兵，一个个\\n",
+      "file": "bing1.c"
+    },
+    {
+      "name": "东厂官兵",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 25,
+      "dex": 20,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 70,
+        "dodge": 70,
+        "parry": 70,
+        "sword": 70,
+        "force": 70
+      },
+      "temp_apply": {
+        "attack": 80,
+        "defense": 80,
+        "damage": 40,
+        "armor": 80
+      },
+      "attitude": "peaceful",
+      "long_preview": "东厂官兵是经过特殊训练的，没事最好别去招惹。\\n",
+      "file": "bing2.c"
+    },
+    {
+      "name": "西厂官兵",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 25,
+      "dex": 20,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 70,
+        "dodge": 70,
+        "parry": 70,
+        "sword": 70,
+        "force": 70
+      },
+      "temp_apply": {
+        "attack": 80,
+        "defense": 80,
+        "damage": 40,
+        "armor": 80
+      },
+      "attitude": "peaceful",
+      "long_preview": "西厂官兵是经过特殊训练的，没事最好别去招惹。\\n",
+      "file": "bing3.c"
+    },
+    {
+      "name": "男孩",
+      "age": 12,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "boy1.c"
+    },
+    {
+      "name": "小男孩",
+      "age": 3,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "boy2.c"
+    },
+    {
+      "name": "男子",
+      "age": 23,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "boy3.c"
+    },
+    {
+      "name": "菜贩子",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个老实巴交的农民，卖些新鲜的蔬菜。\\n",
+      "file": "caifan.c"
+    },
+    {
+      "name": "茶博士",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在茶馆里以说书为生的老头。\\n",
+      "file": "chaboshi.c"
+    },
+    {
+      "name": "茶客",
+      "age": 25,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在茶铺喝茶的人。\\n",
+      "file": "chake.c"
+    },
+    {
+      "name": "程老板",
+      "age": 65,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "max_qi": 300,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 60
+      },
+      "temp_apply": {
+        "attack": 30,
+        "defense": 30
+      },
+      "attitude": "friendly",
+      "title": "全聚德老板",
+      "long_preview": "程老板经营祖传下来的全聚德酒楼已有多年。\\n",
+      "file": "chenglaoban.c"
+    },
+    {
+      "name": "张德贵",
+      "age": 35,
+      "gender": "男性",
+      "shen_type": 1,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 60
+      },
+      "temp_apply": {
+        "attack": 30,
+        "damage": 15
+      },
+      "attitude": "friendly",
+      "title": "当铺老板",
+      "long_preview": "\\n一个三十多岁的男子，身材干瘦，看起来十分精明能干。\\n",
+      "file": "dangpuzhang.c"
+    },
+    {
+      "name": "地痞",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个京城里的混混。\\n",
+      "file": "dipi.c"
+    },
+    {
+      "name": "独臂神尼",
+      "age": 44,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 25,
+      "dex": 20,
+      "max_neili": 1500,
+      "neili": 1500,
+      "jiali": 100,
+      "combat_exp": 200000,
+      "skills": {
+        "whip": 150,
+        "force": 90,
+        "unarmed": 90,
+        "dodge": 150,
+        "parry": 90,
+        "qiufeng-chenfa": 150,
+        "shenxing-baibian": 150
+      },
+      "temp_apply": {
+        "attack": 100,
+        "defense": 100,
+        "armor": 40,
+        "damage": 100
+      },
+      "attitude": "peaceful",
+      "long_preview": "这是一位白衣女尼，手握拂尘，目视前方。\\n",
+      "file": "dubi.c"
+    },
+    {
+      "name": "城门督察",
+      "age": 42,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "int": 30,
+      "con": 25,
+      "dex": 20,
+      "max_qi": 500,
+      "max_jing": 500,
+      "max_neili": 400,
+      "neili": 400,
+      "combat_exp": 50000,
+      "skills": {
+        "force": 80,
+        "dodge": 80,
+        "unarmed": 80,
+        "parry": 80,
+        "sword": 80
+      },
+      "attitude": "heroism",
+      "long_preview": "一个身材高大、满脸横肉的督察，城门便是由\\n",
+      "file": "ducha.c"
+    },
+    {
+      "name": "赌客",
+      "age": 40,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个正赌得兴高采烈的赌客。\\n",
+      "file": "duke.c"
+    },
+    {
+      "name": "多隆",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "dex": 30,
+      "combat_exp": 1000000,
+      "skills": {
+        "unarmed": 200,
+        "dodge": 200,
+        "parry": 200,
+        "sword": 200,
+        "force": 200
+      },
+      "temp_apply": {
+        "attack": 150,
+        "defense": 150,
+        "damage": 100,
+        "armor": 100
+      },
+      "attitude": "peaceful",
+      "long_preview": "多隆乃御前侍卫的总管，身才高大魁梧，一身外家功夫很是了得。\\n",
+      "file": "duolong.c"
+    },
+    {
+      "name": "樊纲",
+      "age": 35,
+      "gender": "男性",
+      "shen_type": 1,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 70,
+        "parry": 70,
+        "sword": 80,
+        "force": 70,
+        "huashan-xinfa": 50,
+        "huashan-jian": 70,
+        "huashan-shenfa": 60
+      },
+      "temp_apply": {
+        "attack": 35,
+        "damage": 25
+      },
+      "attitude": "friendly",
+      "long_preview": "\\n他就是天地会青木堂的樊纲，和关安基不和。\\n",
+      "file": "fangang.c"
+    },
+    {
+      "name": "冯锡范",
+      "age": 45,
+      "gender": "男性",
+      "shen_type": -1,
+      "str": 26,
+      "int": 28,
+      "con": 30,
+      "dex": 30,
+      "max_qi": 2000,
+      "max_jing": 1200,
+      "max_neili": 2400,
+      "neili": 2400,
+      "jiali": 30,
+      "combat_exp": 1000000,
+      "skills": {
+        "unarmed": 180,
+        "sword": 160,
+        "force": 160,
+        "parry": 160,
+        "dodge": 160,
+        "literate": 100,
+        "huashan-jian": 180,
+        "kuangfeng-jian": 180,
+        "huashan-xinfa": 160,
+        "huashan-quanfa": 170,
+        "huashan-zhangfa": 170,
+        "huashan-shenfa": 170
+      },
+      "attitude": "peaceful",
+      "title": "武夷派第一高手",
+      "long_preview": "冯锡范是延平王府卫队长，武夷派第一高手，一张白湛湛的面皮。\\n",
+      "file": "feng.c"
+    },
+    {
+      "name": "风际中",
+      "age": 35,
+      "gender": "男性",
+      "shen_type": -1,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 70,
+        "parry": 70,
+        "sword": 80,
+        "force": 70,
+        "huashan-xinfa": 50,
+        "huashan-jian": 70,
+        "huashan-shenfa": 60
+      },
+      "temp_apply": {
+        "attack": 35,
+        "damage": 25
+      },
+      "attitude": "friendly",
+      "long_preview": "\\n一个老实巴交的乡下农民样，却身藏一身好武艺。\\n",
+      "file": "fengjizhong.c"
+    },
+    {
+      "name": "卖花姑娘",
+      "age": 18,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 19,
+      "dex": 18,
+      "max_qi": 100,
+      "max_jing": 100,
+      "max_neili": 100,
+      "neili": 100,
+      "combat_exp": 5000,
+      "score": 1000,
+      "skills": {
+        "force": 20,
+        "dodge": 20,
+        "unarmed": 20,
+        "parry": 20
+      },
+      "temp_apply": {
+        "attack": 8,
+        "defense": 12,
+        "damage": 11,
+        "armor": 7
+      },
+      "attitude": "friendly",
+      "long_preview": "一个容貌清丽的小姑娘。\\n",
+      "file": "flowerg.c"
+    },
+    {
+      "name": "庄夫人",
+      "age": 25,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 25,
+      "int": 25,
+      "con": 25,
+      "dex": 30,
+      "max_qi": 1000,
+      "max_jing": 400,
+      "max_neili": 1000,
+      "neili": 1000,
+      "jiali": 100,
+      "combat_exp": 100000,
+      "score": 50000,
+      "skills": {
+        "force": 90,
+        "dodge": 90,
+        "unarmed": 90,
+        "sword": 90,
+        "taiji-jian": 80,
+        "tiyunzong": 90
+      },
+      "temp_apply": {
+        "attack": 35,
+        "damage": 35
+      },
+      "attitude": "peaceful",
+      "title": "庄家三少奶奶",
+      "long_preview": "\\n只见她约莫二十六七年纪,全身缟素,不施脂粉,脸色苍白.\\n",
+      "file": "furen.c"
+    },
+    {
+      "name": "少女",
+      "age": 17,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "girl1.c"
+    },
+    {
+      "name": "少妇",
+      "age": 23,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "girl2.c"
+    },
+    {
+      "name": "女孩",
+      "age": 12,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "girl3.c"
+    },
+    {
+      "name": "小女孩",
+      "age": 4,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "girl4.c"
+    },
+    {
+      "name": "关安基",
+      "age": 35,
+      "gender": "男性",
+      "shen_type": 1,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 70,
+        "parry": 70,
+        "sword": 80,
+        "force": 70,
+        "huashan-xinfa": 50,
+        "huashan-jian": 70,
+        "huashan-shenfa": 60
+      },
+      "temp_apply": {
+        "attack": 35,
+        "damage": 25
+      },
+      "attitude": "friendly",
+      "long_preview": "\\n只见他长长的胡子飘在胸前，模样甚是威严。因此人称关夫子。\\n",
+      "file": "guananji.c"
+    },
+    {
+      "name": "观众",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在戏院里看戏的观众。\\n",
+      "file": "guanzhong.c"
+    },
+    {
+      "name": "归二娘",
+      "age": 68,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 40,
+      "int": 30,
+      "con": 30,
+      "dex": 30,
+      "max_qi": 2500,
+      "max_jing": 1500,
+      "max_neili": 1500,
+      "neili": 1500,
+      "jiali": 50,
+      "combat_exp": 1000000,
+      "score": 20000,
+      "skills": {
+        "cuff": 100,
+        "force": 100,
+        "dodge": 150,
+        "parry": 150,
+        "strike": 100,
+        "sword": 150,
+        "huashan-jian": 150,
+        "zixia-shengong": 150,
+        "poyu-quan": 100,
+        "hunyuan-zhang": 100,
+        "feiyan-huixiang": 150
+      },
+      "attitude": "peaceful",
+      "title": "华山派三十二代高手",
+      "long_preview": "一个年迈的老妇，头发半白，但看起来却是精神抖擞，\\n",
+      "file": "guierniang.c"
+    },
+    {
+      "name": "归辛树",
+      "age": 78,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 50,
+      "int": 40,
+      "con": 40,
+      "dex": 40,
+      "max_qi": 5000,
+      "max_jing": 4000,
+      "max_neili": 3000,
+      "neili": 3000,
+      "jiali": 200,
+      "combat_exp": 1500000,
+      "score": 200000,
+      "skills": {
+        "cuff": 220,
+        "force": 140,
+        "dodge": 140,
+        "parry": 140,
+        "strike": 220,
+        "zixia-shengong": 140,
+        "poyu-quan": 220,
+        "hunyuan-zhang": 220,
+        "feiyan-huixiang": 140
+      },
+      "attitude": "peaceful",
+      "title": "华山派三十一代高手",
+      "long_preview": "神拳无敌归心树乃华山掌门“神剑仙猿”穆人清的\\n",
+      "file": "guixinshu.c"
+    },
+    {
+      "name": "归钟",
+      "age": 34,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "max_qi": 2000,
+      "max_jing": 1000,
+      "max_neili": 1000,
+      "neili": 1000,
+      "jiali": 50,
+      "combat_exp": 500000,
+      "score": 20000,
+      "skills": {
+        "cuff": 120,
+        "force": 80,
+        "dodge": 80,
+        "parry": 80,
+        "strike": 120,
+        "zixia-shengong": 80,
+        "poyu-quan": 120,
+        "hunyuan-zhang": 120,
+        "feiyan-huixiang": 80
+      },
+      "attitude": "peaceful",
+      "title": "归辛树之子",
+      "long_preview": "一个痨病鬼，不住的咳嗽，神情却又犹如小孩子一\\n",
+      "file": "guizhong.c"
+    },
+    {
+      "name": "刽子手",
+      "age": 30,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "int": 20,
+      "con": 25,
+      "dex": 20,
+      "max_qi": 150,
+      "max_jing": 150,
+      "max_neili": 100,
+      "neili": 100,
+      "combat_exp": 15000,
+      "skills": {
+        "force": 20,
+        "dodge": 20,
+        "unarmed": 20,
+        "parry": 20,
+        "blade": 20
+      },
+      "attitude": "heroism",
+      "long_preview": "一个身材剽悍的男子，手里提着柄钢刀。\\n",
+      "file": "guizishou.c"
+    },
+    {
+      "name": "海公公",
+      "age": 60,
+      "gender": "无性",
+      "shen_type": -1,
+      "str": 25,
+      "int": 20,
+      "con": 20,
+      "dex": 25,
+      "max_qi": 2000,
+      "max_jing": 1000,
+      "max_neili": 2500,
+      "neili": 2500,
+      "jiali": 100,
+      "combat_exp": 150000,
+      "score": 100,
+      "skills": {
+        "force": 120,
+        "unarmed": 120,
+        "sword": 120,
+        "dodge": 120,
+        "parry": 120,
+        "pixie-jian": 120
+      },
+      "attitude": "heroism",
+      "long_preview": "他是东厂大太监海大富，长得既像老",
+      "file": "haigonggong.c"
+    },
+    {
+      "name": "韩文冲",
+      "age": 35,
+      "gender": "男性",
+      "str": 25,
+      "int": 25,
+      "con": 25,
+      "dex": 25,
+      "max_qi": 1000,
+      "max_jing": 1000,
+      "max_neili": 1000,
+      "neili": 1000,
+      "jiali": 20,
+      "combat_exp": 150000,
+      "skills": {
+        "parry": 60,
+        "force": 60,
+        "bagua-xinfa": 60,
+        "dodge": 60,
+        "bagua-bu": 60,
+        "strike": 60,
+        "bagua-zhang": 60,
+        "cuff": 60,
+        "bagua-quan": 60,
+        "literate": 40
+      },
+      "attitude": "peaceful",
+      "title": "镇远镖局镖师",
+      "long_preview": "此人本是洛阳韩家韩五娘门下，由于和镇远镖\\n",
+      "file": "hanwenchong.c"
+    },
+    {
+      "name": "江湖豪客",
+      "age": 30,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 25,
+      "dex": 20,
+      "max_qi": 300,
+      "max_jing": 200,
+      "max_neili": 300,
+      "neili": 300,
+      "combat_exp": 2000,
+      "skills": {
+        "force": 40,
+        "dodge": 40,
+        "unarmed": 40,
+        "parry": 40,
+        "blade": 40
+      },
+      "attitude": "heroism",
+      "long_preview": "一名满脸彪捍之色的江湖豪客。\\n",
+      "file": "haoke1.c"
+    },
+    {
+      "name": "胡掌柜",
+      "age": 45,
+      "gender": "男性",
+      "shen_type": 1,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "parry": 60,
+        "dodge": 60
+      },
+      "temp_apply": {
+        "damage": 25
+      },
+      "attitude": "friendly",
+      "title": "杂货铺老板",
+      "long_preview": "别看胡掌柜整天懒洋洋的，他心里可盘算得精着呢。\\n",
+      "file": "hu.c"
+    },
+    {
+      "name": "卖花少女",
+      "age": 15,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个鲜花店卖花的小女孩。\\n",
+      "file": "huanv.c"
+    },
+    {
+      "name": "混混",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个京城里的混混。\\n",
+      "file": "hunhun.c"
+    },
+    {
+      "name": "鳌府家丁",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 2000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在鳌拜府里干下等活的家丁。\\n",
+      "file": "jiading_a.c"
+    },
+    {
+      "name": "康府家丁",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 2000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在康亲王府里干下等活的家丁。\\n",
+      "file": "jiading_k.c"
+    },
+    {
+      "name": "贾老六",
+      "age": 35,
+      "gender": "男性",
+      "shen_type": 1,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 60
+      },
+      "temp_apply": {
+        "attack": 30,
+        "damage": 15
+      },
+      "attitude": "friendly",
+      "long_preview": "\\n他是天地会青木堂会众，当年在扬州之时，曾大骂盐枭，\\n",
+      "file": "jialaoliu.c"
+    },
+    {
+      "name": "摔跤手",
+      "age": 30,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "int": 20,
+      "con": 25,
+      "dex": 20,
+      "max_qi": 500,
+      "max_jing": 500,
+      "max_neili": 100,
+      "neili": 100,
+      "combat_exp": 20000,
+      "skills": {
+        "force": 60,
+        "dodge": 60,
+        "unarmed": 60,
+        "parry": 60
+      },
+      "attitude": "heroism",
+      "long_preview": "一名上身半裸的男人，身材魁梧，满脸彪捍。\\n",
+      "file": "jiao1.c"
+    },
+    {
+      "name": "摔跤手头领",
+      "age": 30,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "int": 20,
+      "con": 25,
+      "dex": 20,
+      "max_qi": 500,
+      "max_jing": 500,
+      "max_neili": 100,
+      "neili": 100,
+      "combat_exp": 30000,
+      "skills": {
+        "force": 70,
+        "dodge": 70,
+        "unarmed": 100,
+        "parry": 70
+      },
+      "attitude": "heroism",
+      "long_preview": "一名上身半裸的男人，身材魁梧，满脸彪捍。\\n",
+      "file": "jiao2.c"
+    },
+    {
+      "name": "妓女",
+      "age": 32,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个千姿百媚的妓女。\\n",
+      "file": "jinv.c"
+    },
+    {
+      "name": "居民",
+      "age": 25,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "居住在京城的居民。\\n",
+      "file": "jumin1.c"
+    },
+    {
+      "name": "康亲王",
+      "age": 42,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 50000,
+      "skills": {
+        "dodge": 50,
+        "unarmed": 50
+      },
+      "attitude": "peaceful",
+      "long_preview": "\\n只见他一身锦衣，笑容满面，任谁见了他都生不起气来。\\n",
+      "file": "kangqinwang.c"
+    },
+    {
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "dex": 30,
+      "combat_exp": 100000,
+      "skills": {
+        "unarmed": 100,
+        "dodge": 100,
+        "parry": 100,
+        "sword": 100,
+        "force": 100
+      },
+      "temp_apply": {
+        "attack": 100,
+        "defense": 100,
+        "damage": 60,
+        "armor": 60
+      },
+      "attitude": "peaceful",
+      "long_preview": "这就是当今圣上康熙大帝玄烨，一副九仪天尊之相。\\n",
+      "file": "kangxi.c"
+    },
+    {
+      "name": "小孩",
+      "age": 5,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "kid1.c"
+    },
+    {
+      "name": "孔已己",
+      "age": 60,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 1000,
+      "skills": {
+        "literate": 150,
+        "dodge": 10,
+        "unarmed": 10
+      },
+      "attitude": "peaceful",
+      "title": "镇远镖局账房先生",
+      "long_preview": "只见他戴着一副黑边眼睛，身穿一件灰布\\n",
+      "file": "kongyiji.c"
+    },
+    {
+      "name": "喇嘛",
+      "age": "20+random(30",
+      "gender": "男性",
+      "shen_type": -1,
+      "str": "25+random(10",
+      "dex": "25+random(10",
+      "max_qi": 500,
+      "max_jing": 300,
+      "max_neili": 1500,
+      "neili": 1500,
+      "combat_exp": 50000,
+      "score": 1,
+      "skills": {
+        "force": 70,
+        "dodge": 70,
+        "unarmed": 70,
+        "parry": 70,
+        "blade": 70
+      },
+      "attitude": "aggressive",
+      "long_preview": "这是一个高大喇嘛，两臂粗壮，膀阔腰圆，似乎不是中土人士。\\n",
+      "file": "lama.c"
+    },
+    {
+      "name": "老鸨婆",
+      "age": 42,
+      "gender": "女性",
+      "shen_type": -1,
+      "str": 25,
+      "int": 25,
+      "con": 25,
+      "dex": 25,
+      "max_qi": 300,
+      "max_jing": 100,
+      "max_neili": 500,
+      "neili": 500,
+      "combat_exp": 25000,
+      "attitude": "friendly",
+      "title": "怡红院老板娘",
+      "long_preview": "\\n这老鸨婆虽是徐娘半老，但仍风韵尤存，只不过脸上的粉太厚了。\\n",
+      "file": "laobaopo.c"
+    },
+    {
+      "name": "毒郎中",
+      "age": 50,
+      "gender": "男性",
+      "str": 35,
+      "int": 28,
+      "con": 30,
+      "dex": 28,
+      "max_qi": 600,
+      "max_jing": 600,
+      "max_neili": 500,
+      "neili": 500,
+      "jiali": 20,
+      "combat_exp": 50000,
+      "skills": {
+        "blade": 60,
+        "ruyi-dao": 60,
+        "force": 60,
+        "dodge": 60,
+        "strike": 60,
+        "claw": 60,
+        "parry": 60,
+        "jinshe-youshenbu": 60,
+        "wudu-xinfa": 60,
+        "tianchan-zhang": 60,
+        "wusheng-zhao": 60
+      },
+      "attitude": "peaceful",
+      "title": "五毒教教众",
+      "long_preview": "一个面目凶神恶刹的中年人，现在在到处收集毒药。\\n",
+      "file": "liandan_langzhong.c"
+    },
+    {
+      "name": "小童",
+      "age": 12,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 21,
+      "int": 22,
+      "con": 23,
+      "dex": 22,
+      "max_qi": 600,
+      "max_jing": 400,
+      "max_neili": 1200,
+      "neili": 1200,
+      "combat_exp": 300000,
+      "attitude": "friendly",
+      "long_preview": "这是炼丹房中的掌管药材的童子。他年纪不大，但看起来\\n",
+      "file": "liandan_tongzi.c"
+    },
+    {
+      "name": "姚春",
+      "age": 56,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 32,
+      "int": 30,
+      "con": 30,
+      "dex": 30,
+      "max_qi": 20000,
+      "max_jing": 1600,
+      "max_neili": 20000,
+      "neili": 20000,
+      "combat_exp": 10000000,
+      "score": 300000,
+      "skills": {
+        "medical": 200,
+        "zhenjiu-shu": 200,
+        "liandan-shu": 200,
+        "bencao-changshi": 200,
+        "bencao-shuli": 200,
+        "literate": 200
+      },
+      "attitude": "heroism",
+      "long_preview": "这便是京城回春堂药铺的跌打名医姚春，身材干\\n",
+      "file": "liandan_yaochun.c"
+    },
+    {
+      "name": "李力世",
+      "age": 45,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 25,
+      "dex": 20,
+      "max_neili": 150,
+      "neili": 150,
+      "jiali": 10,
+      "combat_exp": 35000,
+      "score": 5000,
+      "skills": {
+        "unarmed": 50,
+        "force": 60,
+        "blade": 90,
+        "dodge": 70,
+        "parry": 50,
+        "wuhu-duanmendao": 90,
+        "yunlong-shenfa": 60
+      },
+      "attitude": "peaceful",
+      "long_preview": "这是一个身材矮小，满连胡须的中年人，身上的\\n",
+      "file": "lilishi.c"
+    },
+    {
+      "name": "柳大洪",
+      "age": 62,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 40,
+      "int": 30,
+      "con": 30,
+      "dex": 30,
+      "max_qi": 2500,
+      "max_jing": 1500,
+      "max_neili": 1500,
+      "neili": 1500,
+      "jiali": 50,
+      "combat_exp": 1000000,
+      "score": 20000,
+      "skills": {
+        "force": 150,
+        "dodge": 150,
+        "parry": 150,
+        "strike": 150,
+        "hunyuan-yiqi": 150,
+        "qianye-shou": 150,
+        "shaolin-shenfa": 150
+      },
+      "attitude": "peaceful",
+      "title": "沐王府家将",
+      "long_preview": "一个头发苍白的老者，红润脸色，身材魁梧。\\n",
+      "file": "liudahong.c"
+    },
+    {
+      "name": "流氓",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个京城里的混混。\\n",
+      "file": "liumang.c"
+    },
+    {
+      "name": "耍猴人",
+      "age": 25,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个沿街耍猴的人。\\n",
+      "file": "maiyi1.c"
+    },
+    {
+      "name": "卖艺人",
+      "age": 25,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个沿街卖艺的人。\\n",
+      "file": "maiyi2.c"
+    },
+    {
+      "name": "马童",
+      "age": 12,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 24,
+      "dex": 16,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 60,
+        "parry": 60,
+        "force": 60
+      },
+      "temp_apply": {
+        "attack": 40,
+        "defense": 40,
+        "armor": 30
+      },
+      "long_preview": "镇远镖局的小童都是自小就打好了武功根底，个个手下都有点功夫。\\n",
+      "file": "matong.c"
+    },
+    {
+      "name": "面馆伙计",
+      "age": "18+random(20",
+      "gender": "男性",
+      "str": 20,
+      "combat_exp": 2500,
+      "attitude": "friendly",
+      "long_preview": "他是小面馆的伙计。\\n",
+      "file": "mianhuoji.c"
+    },
+    {
+      "name": "老妇",
+      "age": 63,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "old1.c"
+    },
+    {
+      "name": "老汉",
+      "age": 63,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "old2.c"
+    },
+    {
+      "name": "嫖客",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个上半身赤裸的男子。\\n",
+      "file": "piaoke.c"
+    },
+    {
+      "name": "戏子",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": -1,
+      "str": 1,
+      "int": 1,
+      "con": 1,
+      "dex": 1,
+      "max_qi": 1,
+      "combat_exp": 2501235,
+      "attitude": "peaceful",
+      "long_preview": "一个在戏院唱戏的戏子。\\n",
+      "file": "q.c"
+    },
+    {
+      "name": "钱老本",
+      "age": 34,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 22,
+      "int": 24,
+      "con": 18,
+      "dex": 18,
+      "max_qi": 500,
+      "max_jing": 100,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 50,
+        "dodge": 50
+      },
+      "temp_apply": {
+        "attack": 100,
+        "defense": 100,
+        "damage": 40
+      },
+      "attitude": "friendly",
+      "file": "qianlaoben.c"
+    },
+    {
+      "name": "钱正伦",
+      "age": 45,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 40,
+      "int": 30,
+      "con": 35,
+      "dex": 30,
+      "max_qi": 600,
+      "max_jing": 500,
+      "max_neili": 1500,
+      "neili": 1500,
+      "jiali": 75,
+      "combat_exp": 200000,
+      "score": 50000,
+      "skills": {
+        "literate": 40,
+        "parry": 60,
+        "force": 60,
+        "dodge": 60,
+        "bagua-bu": 40,
+        "bagua-dao": 40,
+        "nei-bagua": 30,
+        "blade": 60
+      },
+      "attitude": "peaceful",
+      "title": "镇远镖局镖师",
+      "long_preview": "镇远镖局的镖师，常年来勤勤恳恳的打理着镖\\n",
+      "file": "qianzhenglun.c"
+    },
+    {
+      "name": "祁彪清",
+      "age": 35,
+      "gender": "男性",
+      "shen_type": 1,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 70,
+        "parry": 70,
+        "sword": 80,
+        "force": 70,
+        "huashan-xinfa": 50,
+        "huashan-jian": 70,
+        "huashan-shenfa": 60
+      },
+      "temp_apply": {
+        "attack": 35,
+        "damage": 25
+      },
+      "attitude": "friendly",
+      "long_preview": "\\n一个脾气火暴的壮汗。\\n",
+      "file": "qibiaoqing.c"
+    },
+    {
+      "name": "齐元凯",
+      "age": 47,
+      "gender": "男性",
+      "shen_type": -1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "max_qi": 900,
+      "max_jing": 500,
+      "max_neili": 800,
+      "neili": 800,
+      "jiali": 50,
+      "combat_exp": 80000,
+      "score": 100,
+      "skills": {
+        "force": 100,
+        "dodge": 100,
+        "unarmed": 100,
+        "parry": 100
+      },
+      "attitude": "friendly",
+      "title": "康亲王府侍卫头领",
+      "long_preview": "此人身材瘦长，却是气宇暄昂, 似乎身怀惊人艺业。\\n",
+      "file": "qiyuankai.c"
+    },
+    {
+      "name": "富家弟子",
+      "age": 21,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个白白胖胖的年轻人，一看就知道是娇生惯养惯了的。\\n",
+      "file": "richman1.c"
+    },
+    {
+      "name": "神照上人",
+      "age": 50,
+      "gender": "男性",
+      "shen_type": 0,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "max_qi": 900,
+      "max_jing": 500,
+      "max_neili": 800,
+      "neili": 800,
+      "jiali": 50,
+      "combat_exp": 80000,
+      "score": 100,
+      "skills": {
+        "force": 80,
+        "hunyuan-yiqi": 80,
+        "dodge": 80,
+        "shaolin-shenfa": 80,
+        "cuff": 80,
+        "jingang-quan": 80,
+        "unarmed": 80,
+        "parry": 80
+      },
+      "attitude": "friendly",
+      "title": "康亲王府侍卫头领",
+      "long_preview": "他是一位秃顶老僧，身穿一袭红色镶边袈裟。\\n",
+      "file": "shenzhao.c"
+    },
+    {
+      "name": "鳌府侍卫",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 25,
+      "dex": 20,
+      "combat_exp": 20000,
+      "skills": {
+        "unarmed": 40,
+        "dodge": 40,
+        "parry": 40,
+        "blade": 40,
+        "force": 40
+      },
+      "temp_apply": {
+        "attack": 20,
+        "defense": 20,
+        "damage": 10,
+        "armor": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个身材彪旱的官兵，提着刀守卫着鳌拜府。\\n",
+      "file": "shi_a.c"
+    },
+    {
+      "name": "康府侍卫",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 25,
+      "dex": 20,
+      "combat_exp": 20000,
+      "skills": {
+        "unarmed": 40,
+        "dodge": 40,
+        "parry": 40,
+        "blade": 40,
+        "force": 40
+      },
+      "temp_apply": {
+        "attack": 20,
+        "defense": 20,
+        "damage": 10,
+        "armor": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个身材彪旱的官兵，提着刀守卫着康亲王府。\\n",
+      "file": "shi_k.c"
+    },
+    {
+      "name": "诗人",
+      "age": 43,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "attitude": "peaceful",
+      "file": "shiren.c"
+    },
+    {
+      "name": "侍者",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 2000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个下人。\\n",
+      "file": "shizhe.c"
+    },
+    {
+      "name": "双儿",
+      "age": 15,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 15,
+      "int": 25,
+      "con": 25,
+      "dex": 30,
+      "max_qi": 500,
+      "max_jing": 200,
+      "max_neili": 500,
+      "neili": 500,
+      "jiali": 50,
+      "combat_exp": "50000+random(10000",
+      "score": 20000,
+      "skills": {
+        "force": 80,
+        "dodge": 80,
+        "unarmed": 80,
+        "sword": 80,
+        "huashan-xinfa": 70,
+        "huashan-quanfa": 70,
+        "huashan-jian": 70,
+        "feiyan-huixiang": 80
+      },
+      "temp_apply": {
+        "attack": 15,
+        "damage": 15
+      },
+      "attitude": "peaceful",
+      "long_preview": "这是",
+      "file": "shuanger.c"
+    },
+    {
+      "name": "书生",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在街上闲逛的少年书生。\\n",
+      "file": "shusheng1.c"
+    },
+    {
+      "name": "酸秀才",
+      "age": 28,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个邋遢的秀才，没什么学问却自问学士渊博。\\n",
+      "file": "shusheng2.c"
+    },
+    {
+      "name": "太监",
+      "age": 32,
+      "gender": "无性",
+      "shen_type": 1,
+      "combat_exp": 1000,
+      "attitude": "peaceful",
+      "file": "taijian.c"
+    },
+    {
+      "name": "趟子手",
+      "age": 25,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "file": "tangzi.c"
+    },
+    {
+      "name": "茶铺伙计",
+      "age": 18,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在茶馆里跑堂的伙计。\\n",
+      "file": "teahuoji.c"
+    },
+    {
+      "name": "挑夫",
+      "age": 25,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 20,
+      "int": 20,
+      "con": 20,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "file": "tiaofu.c"
+    },
+    {
+      "name": "铁公鸡",
+      "age": 34,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 22,
+      "int": 24,
+      "con": 18,
+      "dex": 18,
+      "max_qi": 500,
+      "max_jing": 100,
+      "combat_exp": 50000,
+      "skills": {
+        "unarmed": 50,
+        "dodge": 50
+      },
+      "temp_apply": {
+        "attack": 100,
+        "defense": 100,
+        "damage": 40
+      },
+      "attitude": "friendly",
+      "title": "钱庄老板",
+      "file": "tiegongji.c"
+    },
+    {
+      "name": "铁匠铺伙计",
+      "age": 18,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个十多岁的青年，在铁匠铺当学徒。\\n",
+      "file": "tiehuoji.c"
+    },
+    {
+      "name": "进香客",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "file": "xiangke.c"
+    },
+    {
+      "name": "闲人",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在街上闲逛的游人。\\n",
+      "file": "xianren.c"
+    },
+    {
+      "name": "店小二",
+      "age": 22,
+      "gender": "男性",
+      "combat_exp": 100,
+      "attitude": "friendly",
+      "long_preview": "这位店小二正笑咪咪地忙著，还不时拿起挂在脖子上的抹布擦脸。\\n",
+      "file": "xiaoer.c"
+    },
+    {
+      "name": "小贩",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "这是个小贩，别看他长的老老实实，可你别想从他那儿掏便宜。\\n",
+      "file": "xiaofan.c"
+    },
+    {
+      "name": "小桂子",
+      "age": 13,
+      "gender": "无性",
+      "combat_exp": 1000,
+      "skills": {
+        "unarmed": 20,
+        "parry": 20,
+        "dodge": 20
+      },
+      "temp_apply": {
+        "attack": 5,
+        "defense": 5,
+        "damage": 5
+      },
+      "attitude": "friendly",
+      "long_preview": "这位小太监在一旁小心侍侯着，手里拿着一包药。\\n",
+      "file": "xiaoguizi.c"
+    },
+    {
+      "name": "戏子",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在戏院唱戏的戏子。\\n",
+      "file": "xizi1.c"
+    },
+    {
+      "name": "花旦",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在戏院唱戏的戏子。\\n",
+      "file": "xizi2.c"
+    },
+    {
+      "name": "老旦",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在戏院唱戏的戏子。\\n",
+      "file": "xizi3.c"
+    },
+    {
+      "name": "徐天川",
+      "age": 55,
+      "gender": "男性",
+      "shen_type": 1,
+      "int": 30,
+      "max_qi": 500,
+      "max_jing": 500,
+      "combat_exp": 75000,
+      "skills": {
+        "force": 70,
+        "dodge": 70,
+        "parry": 90,
+        "unarmed": 90,
+        "hand": 100,
+        "hunyuan-yiqi": 70,
+        "shaolin-shenfa": 70,
+        "houquan": 100
+      },
+      "temp_apply": {
+        "attack": 50,
+        "defense": 50,
+        "damage": 35
+      },
+      "attitude": "friendly",
+      "long_preview": "\\n他是青木堂数一数二的好手，手上功夫十分了得，尤其擅使一套猴拳。\\n",
+      "file": "xutianchuan.c"
+    },
+    {
+      "name": "鳌府丫鬟",
+      "age": 12,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 2000,
+      "skills": {
+        "dodge": 10,
+        "unarmed": 10
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个十多岁的小姑娘，她是鳌拜府的丫鬟\\n",
+      "file": "yahuan_a.c"
+    },
+    {
+      "name": "王府丫鬟",
+      "age": 12,
+      "gender": "女性",
+      "shen_type": 1,
+      "str": 17,
+      "int": 22,
+      "con": 17,
+      "dex": 20,
+      "combat_exp": 2000,
+      "skills": {
+        "dodge": 10,
+        "unarmed": 10
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个十多岁的小姑娘，她是康亲王府的丫鬟\\n",
+      "file": "yahuan_k.c"
+    },
+    {
+      "name": "药铺伙计",
+      "age": 18,
+      "gender": "男性",
+      "str": 20,
+      "combat_exp": 15000,
+      "skills": {
+        "unarmed": 60,
+        "dodge": 60,
+        "parry": 60
+      },
+      "attitude": "friendly",
+      "long_preview": "他十分强壮，看上去会几分武功，对药铺生意似乎并不在乎。\\n",
+      "file": "yaopuhuoji.c"
+    },
+    {
+      "name": "游客",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在此地旅游的外地游人。\\n",
+      "file": "youke.c"
+    },
+    {
+      "name": "游人",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个在街上四处游荡的游人。\\n",
+      "file": "youren.c"
+    },
+    {
+      "name": "园丁",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 2000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个种植栽培花草的园丁。\\n",
+      "file": "yuanding.c"
+    },
+    {
+      "name": "御前侍卫",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "dex": 30,
+      "combat_exp": 100000,
+      "skills": {
+        "unarmed": 100,
+        "dodge": 100,
+        "parry": 100,
+        "sword": 100,
+        "force": 100
+      },
+      "temp_apply": {
+        "attack": 100,
+        "defense": 100,
+        "damage": 60,
+        "armor": 60
+      },
+      "attitude": "peaceful",
+      "long_preview": "御前侍卫个个都是是紫禁城中的好手，千万别去招惹。\\n",
+      "file": "yuqian1.c"
+    },
+    {
+      "name": "骁骑营侍卫",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "dex": 30,
+      "combat_exp": 100000,
+      "skills": {
+        "unarmed": 100,
+        "dodge": 100,
+        "parry": 100,
+        "sword": 100,
+        "force": 100
+      },
+      "temp_apply": {
+        "attack": 100,
+        "defense": 100,
+        "damage": 60,
+        "armor": 60
+      },
+      "attitude": "peaceful",
+      "long_preview": "骁骑营侍卫个个都是是紫禁城中的好手，千万别去招惹。\\n",
+      "file": "yuqian2.c"
+    },
+    {
+      "name": "掌柜",
+      "age": 45,
+      "gender": "男性",
+      "shen_type": 1,
+      "combat_exp": 7500,
+      "skills": {
+        "unarmed": 35,
+        "force": 35,
+        "dodge": 40
+      },
+      "temp_apply": {
+        "attack": 30,
+        "defense": 40
+      },
+      "file": "zhanggui.c"
+    },
+    {
+      "name": "张康年",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "dex": 30,
+      "combat_exp": 100000,
+      "skills": {
+        "unarmed": 100,
+        "dodge": 100,
+        "parry": 100,
+        "sword": 100,
+        "force": 100
+      },
+      "temp_apply": {
+        "attack": 100,
+        "defense": 100,
+        "damage": 60,
+        "armor": 60
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个身材魁梧的中年男子，他便是御前侍卫张康年。\\n",
+      "file": "zhangkang.c"
+    },
+    {
+      "name": "赵齐贤",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 30,
+      "dex": 30,
+      "combat_exp": 100000,
+      "skills": {
+        "unarmed": 100,
+        "dodge": 100,
+        "parry": 100,
+        "sword": 100,
+        "force": 100
+      },
+      "temp_apply": {
+        "attack": 100,
+        "defense": 100,
+        "damage": 60,
+        "armor": 60
+      },
+      "attitude": "peaceful",
+      "long_preview": "一个其貌不扬的中年男子，但身上竟着御前侍\\n卫的装束。他便是御前侍卫赵齐贤。\\n",
+      "file": "zhaoqi.c"
+    },
+    {
+      "name": "郑克爽",
+      "age": 32,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 50,
+      "int": 40,
+      "con": 40,
+      "max_neili": 300,
+      "neili": 300,
+      "combat_exp": 100000,
+      "skills": {
+        "unarmed": 100,
+        "force": 100,
+        "dodge": 100,
+        "parry": 100
+      },
+      "attitude": "peaceful",
+      "long_preview": "这是一个弓腰曲背的老头儿，头发花白，容色憔悴不堪，\\n",
+      "file": "zheng.c"
+    },
+    {
+      "name": "庄家",
+      "age": 22,
+      "gender": "男性",
+      "shen_type": 1,
+      "str": 10,
+      "int": 10,
+      "con": 10,
+      "dex": 10,
+      "combat_exp": 10000,
+      "skills": {
+        "dodge": 20,
+        "unarmed": 20
+      },
+      "attitude": "peaceful",
+      "long_preview": "赌馆里管赌局的庄家。\\n",
+      "file": "zhuangjia.c"
+    },
+    {
+      "name": "庄允城",
+      "age": 40,
+      "gender": "男性",
+      "int": 28,
+      "skills": {
+        "literate": 100
+      },
+      "attitude": "peaceful",
+      "long_preview": "这是个饱读诗书，却手无搏鸡之力的书生。\\n",
+      "file": "zhuangyu.c"
+    }
+  ]
+}

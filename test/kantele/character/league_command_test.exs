@@ -7,6 +7,8 @@ defmodule Kantele.Character.LeagueCommandTest do
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
+  alias Kantele.Communication
+  alias Kantele.League
 
   defp player(opts \\ []) do
     vitals = %Vitals{
@@ -322,6 +324,39 @@ defmodule Kantele.Character.LeagueCommandTest do
     test "league 无效子命令" do
       conn = LeagueCommand.run(build_conn(player()), %{"rest" => "invalid_cmd"})
       assert output_text(conn) =~ "无效的参数"
+    end
+
+    # ---- T7: 踢人 rumor 广播 (G6) ----
+
+    test "league kick 成功开除离线成员（G6 代码路径）" do
+      fname = "T7-踢人测试同盟"
+      League.dismiss_league(fname)
+      on_exit(fn -> League.dismiss_league(fname) end)
+
+      assert :ok ==
+               League.create_league(fname, 100, %{id: "kicker", pid: self()}, "kicker", "踢人者")
+
+      assert :ok == League.add_member_into_league(fname, "target")
+
+      p =
+        player(
+          id: "kicker",
+          league: %{
+            league_name: fname,
+            leader_id: "kicker",
+            leader_name: "踢人者",
+            grant: 3,
+            set: %{}
+          }
+        )
+
+      conn = LeagueCommand.run(build_conn(p), %{"rest" => "kick target"})
+      assert output_text(conn) =~ "你开除了target"
+    end
+
+    test "Communication.announce rumor 频道不崩溃" do
+      result = Communication.announce("rumor", "测试踢人 rumor 广播。\n")
+      assert result == :ok or result == {:error, :announce_failed}
     end
   end
 end

@@ -279,7 +279,8 @@ direction = "east"
     max_neili = 2000
     max_qi = 2000
     str = 18
-  }
+      jiali = 50
+}
 
   inquiries = [
     { key = "摩天崖" value = "前面这座山就是了，你要小心呀，那个老头的武功好强呀。" },
@@ -351,7 +352,8 @@ direction = "east"
     int = 45
     max_neili = 200
     str = 15
-  }
+      jiali = 20
+}
 
   inquiries = [
     { key = "侠客岛" value = "在泉州附近的一个小岛。" },
@@ -409,7 +411,8 @@ chats = [
     max_neili = 6000
     max_qi = 5000
     str = 35
-  }
+      jiali = 150
+}
 
   inquiries = [
     { key = "澎湃" value = " inquire about me (unimplemented)" },

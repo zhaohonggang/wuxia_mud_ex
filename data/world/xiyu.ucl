@@ -1738,7 +1738,8 @@ behavior_config = {
 # Zone: xiyu
 
     characters "boshou" {
-      name = "星宿派钹手"
+        shen_type = -1
+name = "星宿派钹手"
       aliases = ["bo shou", "bo", "shou"]
       description = "他手中拿着一对铜钹，一边敲一边扯着 嗓子唱些肉麻的话。"
   gender = "男性"
@@ -1754,7 +1755,8 @@ behavior_config = {
     max_neili = 200
     max_qi = 200
     str = 26
-  }
+      jiali = 10
+}
 
   chat_chance = 10
 chats = [
@@ -1783,7 +1785,8 @@ chats = [
 # Zone: xiyu
 
     characters "caihua" {
-      name = "采花子"
+        shen_type = -1
+name = "采花子"
       aliases = ["caihua zi", "caihua", "zi"]
       description = "采花子是星宿派的一个小喽罗，武功虽 不好，但生性淫邪常奸淫良家妇女。乃 是官府通缉的犯人，故而星宿派名义上 也不承认有这个弟子。"
   nickname = "赛昆仑"
@@ -1864,7 +1867,8 @@ chats = [
 # Zone: xiyu
 
     characters "gushou" {
-      name = "星宿派鼓手"
+        shen_type = -1
+name = "星宿派鼓手"
       aliases = ["gu shou", "gu", "shou"]
       description = "他面前放着一只铜鼓，一边敲一边扯着 嗓子唱些肉麻的话。"
   gender = "男性"
@@ -1880,7 +1884,8 @@ chats = [
     max_neili = 400
     max_qi = 400
     str = 26
-  }
+      jiali = 10
+}
 
   chat_chance = 10
 chats = [
@@ -1909,7 +1914,8 @@ chats = [
 # Zone: xiyu
 
     characters "haoshou" {
-      name = "星宿派号手"
+        shen_type = -1
+name = "星宿派号手"
       aliases = ["hao shou", "hao", "shou"]
       description = "他手中拿着一只铜号，鼓足力气沉醉地 吹着。"
   gender = "男性"
@@ -1925,7 +1931,8 @@ chats = [
     max_neili = 300
     max_qi = 300
     str = 26
-  }
+      jiali = 10
+}
 
   chat_chance = 10
 chats = [
@@ -1954,7 +1961,8 @@ chats = [
 # Zone: xiyu
 
     characters "herdsman" {
-      name = "牧羊人"
+        age = 60
+name = "牧羊人"
       aliases = ["muyang ren", "ren", "heardsman"]
       description = "一个维吾尔族老汉，赶着几十只羊。"
   gender = "男性"
@@ -2204,7 +2212,8 @@ chats = [
 # Zone: xiyu
 
     characters "wujiang" {
-      name = "武将"
+        age = 0
+name = "武将"
       aliases = ["wu jiang", "wu", "jiang"]
       description = "他是嘉峪关的守将。"
   gender = "男性"
@@ -2216,7 +2225,8 @@ chats = [
     dex = 16
     max_neili = 300
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 55 },

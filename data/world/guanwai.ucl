@@ -1727,7 +1727,8 @@ behavior_config = {
 # Zone: guanwai
 
     characters "fengxifan" {
-      name = "冯锡范"
+        shen_type = -1
+name = "冯锡范"
       aliases = ["feng xifan", "feng"]
       description = "冯锡范是延平王府卫队长，武夷派第一高手，一张白湛湛的面皮。"
   nickname = "一剑无血"
@@ -1744,7 +1745,8 @@ behavior_config = {
     max_neili = 2400
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 190 },
@@ -1907,7 +1909,8 @@ chats = [
 # Zone: guanwai
 
     characters "jiaowenqi" {
-      name = "焦文期"
+        shen_type = -1
+name = "焦文期"
       aliases = ["jiao wenqi", "jiao"]
       description = "他是关外六魔中的三魔焦文期。背上一把铁琵琶，是武林中少见的奇门兵器。"
   nickname = "关外三魔"
@@ -1925,7 +1928,8 @@ chats = [
     max_neili = 1200
     max_qi = 1200
     str = 50
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 80 },
@@ -2113,7 +2117,8 @@ chats = [
 # Zone: guanwai
 
     characters "tengyilei" {
-      name = "滕一雷"
+        shen_type = -1
+name = "滕一雷"
       aliases = ["teng yilei", "teng"]
       description = "他是关外六魔中的大魔滕一雷。手中一只独脚铜人，看来大是不轻。"
   nickname = "关外大魔"
@@ -2131,7 +2136,8 @@ chats = [
     max_neili = 1500
     max_qi = 1500
     str = 50
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 80 },
@@ -2211,7 +2217,8 @@ chats = [
     max_neili = 4000
     max_qi = 4000
     str = 45
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "force" level = 120 },
@@ -2259,7 +2266,8 @@ chats = [
 # Zone: guanwai
 
     characters "yanji" {
-      name = "阎基"
+        shen_type = -1
+name = "阎基"
       aliases = ["yan ji", "yan"]
       description = "他是一个没落江湖医生。"
   title = "江湖医生"
@@ -2298,7 +2306,8 @@ chats = [
 # Zone: guanwai
 
     characters "yuzhenzi" {
-      name = "玉真子"
+        shen_type = -1
+name = "玉真子"
       aliases = ["yuzhen zi", "yuzhen"]
       description = "这是一位颇有仙风道骨的潇洒全真，手握长剑，目视前方。"
   title = "铁剑门掌门人"
@@ -2316,7 +2325,8 @@ chats = [
     max_neili = 3500
     max_qi = 3000
     str = 25
-  }
+      jiali = 60
+}
 
   skills = [
     { skill = "sword" level = 150 },

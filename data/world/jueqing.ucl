@@ -1364,7 +1364,8 @@ item_desc = {
     max_neili = 200
     max_qi = 800
     str = 14
-  }
+      jiali = 60
+}
 
   skills = [
     { skill = "sword" level = 80 },

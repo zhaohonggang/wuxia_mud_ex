@@ -2479,7 +2479,8 @@ direction = ~
     max_jing = 9999
     max_neili = 9999
     max_qi = 9999
-  }
+      jiali = 250
+}
 
   chat_chance = 15
 chats = [
@@ -2557,7 +2558,8 @@ chats = [
     max_neili = 18000
     max_qi = 22000
     str = 45
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "unarmed" level = 800 },
@@ -2701,7 +2703,8 @@ chats = [
     max_jing = 9999
     max_neili = 9999
     max_qi = 9999
-  }
+      jiali = 250
+}
 
   chat_chance = 15
 chats = [
@@ -2772,7 +2775,8 @@ chats = [
     max_neili = 9000
     max_qi = 7000
     str = 35
-  }
+      jiali = 250
+}
 
   skills = [
     { skill = "unarmed" level = 450 },
@@ -2880,7 +2884,8 @@ chats = [
     max_neili = 9000
     max_qi = 7000
     str = 35
-  }
+      jiali = 250
+}
 
   skills = [
     { skill = "unarmed" level = 400 },
@@ -2962,7 +2967,8 @@ chats = [
     max_neili = 20000
     max_qi = 25000
     str = 50
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "unarmed" level = 800 },
@@ -2997,7 +3003,8 @@ chats = [
     max_neili = 30000
     max_qi = 30000
     str = 50
-  }
+      jiali = 200
+}
 
   skills = [
     { skill = "unarmed" level = 600 },
@@ -3213,7 +3220,8 @@ chats = [
     max_neili = 25000
     max_qi = 30000
     str = 40
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "unarmed" level = 800 },
@@ -3247,7 +3255,8 @@ chats = [
     max_neili = 50000
     max_qi = 30000
     str = 50
-  }
+      jiali = 800
+}
 
   inquiries = [
     { key = "here" value = "这便是阎罗地府，到阳间一谈，嘿嘿，没人不怕！" },
@@ -3417,7 +3426,8 @@ chats = [
     max_neili = 15000
     max_qi = 13000
     str = 30
-  }
+      jiali = 150
+}
 
   skills = [
     { skill = "unarmed" level = 1000 },

@@ -1,0 +1,24 @@
+{
+  "lpc_total": 2,
+  "ex_matched": 2,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "mengmianr",
+      "area": "xiaoyao",
+      "name": "蒙面人",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 0,
+          "ex": {}
+        }
+      ]
+    }
+  ]
+}

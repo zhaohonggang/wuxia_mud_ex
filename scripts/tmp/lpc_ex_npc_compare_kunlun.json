@@ -1,0 +1,55 @@
+{
+  "lpc_total": 5,
+  "ex_matched": 5,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "kl_dizi1",
+      "area": "kunlun",
+      "name": "昆仑派女弟子",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 5,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "kl_dizi2",
+      "area": "kunlun",
+      "name": "昆仑派弟子",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 10,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "kl_dizi3",
+      "area": "kunlun",
+      "name": "昆仑派女弟子",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 10,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "kl_dizi4",
+      "area": "kunlun",
+      "name": "昆仑派弟子",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 10,
+          "ex": {}
+        }
+      ]
+    }
+  ]
+}

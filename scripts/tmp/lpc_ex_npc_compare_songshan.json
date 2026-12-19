@@ -1,0 +1,240 @@
+{
+  "lpc_total": 15,
+  "ex_matched": 15,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "bo",
+      "area": "songshan",
+      "name": "卜沉",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "deng",
+      "area": "songshan",
+      "name": "邓八年",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "di",
+      "area": "songshan",
+      "name": "狄修",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": 1
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "ding",
+      "area": "songshan",
+      "name": "丁勉",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "fei",
+      "area": "songshan",
+      "name": "费彬",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": 1
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "gao",
+      "area": "songshan",
+      "name": "高克新",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "lu",
+      "area": "songshan",
+      "name": "陆柏",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "sha",
+      "area": "songshan",
+      "name": "沙天江",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "shi",
+      "area": "songshan",
+      "name": "史登达",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tang",
+      "area": "songshan",
+      "name": "汤英鹄",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "wan",
+      "area": "songshan",
+      "name": "万大平",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "yao",
+      "area": "songshan",
+      "name": "乐厚",
+      "diffs": [
+        {
+          "field": "combat_exp",
+          "lpc": 120000,
+          "ex": 70000
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "zhong",
+      "area": "songshan",
+      "name": "钟镇",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "zuo",
+      "area": "songshan",
+      "name": "左冷禅",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 80,
+          "ex": {}
+        }
+      ]
+    }
+  ]
+}

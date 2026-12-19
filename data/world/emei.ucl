@@ -2512,7 +2512,8 @@ item_desc = {
 # Zone: emei
 
     characters "frog" {
-      name = "大青蛙"
+        shen_type = -1
+name = "大青蛙"
       aliases = ["frog"]
       description = "这是一只黑丝大青蛙，长在深不见日的水潭 里，全身恶臭，肥肥壮壮，一对血红的眼睛 十分恶心，你真想杀了它。"
   age = 7
@@ -2640,7 +2641,8 @@ item_desc = {
     max_neili = 5000
     max_qi = 4000
     str = 25
-  }
+      jiali = 150
+}
 
   inquiries = [
     { key = "周芷若" value = {

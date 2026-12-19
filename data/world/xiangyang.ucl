@@ -3053,7 +3053,8 @@ item_desc = {
     max_neili = 6000
     max_qi = 5200
     str = 40
-  }
+      jiali = 100
+}
 
   inquiries = [
     { key = "一灯大师" value = "在下对大师好生感激。" },
@@ -3140,7 +3141,8 @@ chats = [
     max_neili = 500
     max_qi = 1000
     str = 18
-  }
+      jiali = 0
+}
 
   skills = [
     { skill = "force" level = 60 },
@@ -3190,7 +3192,8 @@ chats = [
     max_neili = 300
     max_qi = 3500
     str = 26
-  }
+      jiali = 200
+}
 
   inquiries = [
     { key = "入会" value = "'在我这里，可以加入(' HIY 'join' NOR +                              CYN ')商业协会。\n' NOR" },
@@ -3346,7 +3349,8 @@ chats = [
 # Zone: xiangyang
 
     characters "menggubing" {
-      name = "蒙古兵"
+        shen_type = -1
+name = "蒙古兵"
       aliases = ["menggu bing", "bing", "menggu"]
       description = "蒙古兵长年跃马横枪，十分骁勇。"
   gender = "男性"
@@ -3386,7 +3390,8 @@ chats = [
 # Zone: xiangyang
 
     characters "pi" {
-      name = "裨将"
+        age = 0
+name = "裨将"
       aliases = ["pi jiang", "pi", "jiang"]
       description = "这是一个大宋年轻将领，满脸征尘。"
   gender = "男性"
@@ -3398,7 +3403,8 @@ chats = [
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -3422,7 +3428,8 @@ chats = [
 # Zone: xiangyang
 
     characters "pian" {
-      name = "偏将"
+        age = 0
+name = "偏将"
       aliases = ["pian jiang", "pian", "jiang"]
       description = "这是一个大宋将领，满脸征尘。"
   gender = "男性"
@@ -3434,7 +3441,8 @@ chats = [
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -3689,7 +3697,8 @@ chats = [
     dex = 36
     max_neili = 1000
     str = 35
-  }
+      jiali = 100
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -3971,7 +3980,8 @@ chats = [
 # Zone: xiangyang
 
     characters "ya" {
-      name = "牙将"
+        age = 0
+name = "牙将"
       aliases = ["ya jiang", "ya", "jiang"]
       description = "这是一个大宋将领，满脸征尘。"
   gender = "男性"
@@ -3983,7 +3993,8 @@ chats = [
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -4018,7 +4029,8 @@ chats = [
   combat = {
     combat_exp = 600000
     max_neili = 2000
-  }
+      jiali = 0
+}
 
   skills = [
     { skill = "force" level = 100 },
@@ -4094,7 +4106,8 @@ chats = [
 # Zone: xiangyang
 
     characters "zuo" {
-      name = "佐将"
+        age = 0
+name = "佐将"
       aliases = ["zuo jiang", "zuo", "jiang"]
       description = "这是一个大宋将领，满脸征尘。"
   gender = "男性"
@@ -4106,7 +4119,8 @@ chats = [
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },

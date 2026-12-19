@@ -1071,7 +1071,8 @@ direction = "south"
     max_neili = 6000
     max_qi = 5200
     str = 33
-  }
+      jiali = 230
+}
 
   inquiries = [
     { key = "幽冥指" value = "这正是贫道的绝学，阁下为何知晓？" }

@@ -1407,7 +1407,8 @@ item_desc = {
 # Zone: huanghe
 
     characters "bangzong" {
-      name = "大汉"
+        shen_type = -1
+name = "大汉"
       aliases = ["da han", "han"]
       description = "一名身材高大的壮汉，满脸杀气，一付凶神恶煞的模样。"
   title = "黄河帮帮众"
@@ -1420,7 +1421,8 @@ item_desc = {
     dex = 16
     max_neili = 100
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 30 },
@@ -1568,7 +1570,8 @@ item_desc = {
 # Zone: huanghe
 
     characters "ma" {
-      name = "马青雄"
+        shen_type = -1
+name = "马青雄"
       aliases = ["ma qingxiong", "ma", "qingxiong"]
       description = "马青雄是黄河四鬼的老三，是鬼门龙王沙通天的三弟子，擅 于鞭法。"
   title = "黄河四鬼老三"
@@ -1582,7 +1585,8 @@ item_desc = {
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 30 },
@@ -1604,7 +1608,9 @@ item_desc = {
 # Zone: huanghe
 
     characters "mazei" {
-      name = "马贼"
+          age = 0
+shen_type = -1
+name = "马贼"
       aliases = ["ma zei", "zei"]
       description = "一个彪悍的马贼。"
   gender = "男性"
@@ -1615,7 +1621,8 @@ item_desc = {
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -1651,7 +1658,9 @@ item_desc = {
 # Zone: huanghe
 
     characters "menmian" {
-      name = "蒙面人"
+          age = 0
+shen_type = -1
+name = "蒙面人"
       aliases = ["menmian ren", "menmian", "ren"]
       description = "一个黑布蒙面，神秘兮兮的家伙。"
   gender = "男性"
@@ -1662,7 +1671,8 @@ item_desc = {
     dex = 16
     max_neili = 400
     str = 25
-  }
+      jiali = 10
+}
 
   skills = [
     { skill = "unarmed" level = 30 },
@@ -1684,7 +1694,8 @@ item_desc = {
 # Zone: huanghe
 
     characters "peng" {
-      name = "彭连虎"
+        shen_type = -1
+name = "彭连虎"
       aliases = ["peng lianhu", "peng", "lianhu"]
       description = "彭连虎五短身材，满眼红丝，目光如电，上唇短须翘起。他生性 残暴，和沙通天有深厚的交情。"
   nickname = "千手人屠"
@@ -1697,7 +1708,8 @@ item_desc = {
     dex = 16
     max_neili = 800
     str = 25
-  }
+      jiali = 50
+}
 
   skills = [
     { skill = "unarmed" level = 60 },
@@ -1907,7 +1919,8 @@ item_desc = {
     max_neili = 6000
     max_qi = 5200
     str = 33
-  }
+      jiali = 230
+}
 
   inquiries = [
     { key = "祁连五绝指" value = "这正是在下的绝学，阁下为何知晓？" }

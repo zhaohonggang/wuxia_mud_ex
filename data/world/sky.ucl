@@ -229,7 +229,8 @@ item_desc = {
     max_neili = 50000
     max_qi = 25000
     str = 50
-  }
+      jiali = 375
+}
 
   skills = [
     { skill = "dodge" level = 500 },
@@ -312,7 +313,8 @@ item_desc = {
     max_neili = 12000
     max_qi = 8000
     str = 40
-  }
+      jiali = 250
+}
 
   skills = [
     { skill = "dodge" level = 460 },
@@ -366,7 +368,8 @@ item_desc = {
     max_neili = 9000
     max_qi = 7000
     str = 35
-  }
+      jiali = 250
+}
 
   skills = [
     { skill = "dodge" level = 320 },
@@ -423,7 +426,8 @@ item_desc = {
     max_neili = 6000
     max_qi = 6000
     str = 35
-  }
+      jiali = 250
+}
 
   chat_chance = 1
 chats = [
@@ -486,7 +490,8 @@ chats = [
     max_neili = 12000
     max_qi = 9000
     str = 50
-  }
+      jiali = 250
+}
 
   skills = [
     { skill = "dodge" level = 460 },
@@ -544,7 +549,8 @@ chats = [
     max_neili = 5000
     max_qi = 4000
     str = 40
-  }
+      jiali = 150
+}
 
   skills = [
     { skill = "unarmed" level = 220 },
@@ -599,7 +605,8 @@ chats = [
     max_neili = 9000
     max_qi = 7000
     str = 35
-  }
+      jiali = 250
+}
 
   skills = [
     { skill = "dodge" level = 320 },

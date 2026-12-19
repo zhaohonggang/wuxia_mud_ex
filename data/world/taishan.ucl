@@ -866,7 +866,8 @@ direction = ~
     max_neili = 1400
     max_qi = 1200
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -893,7 +894,8 @@ direction = ~
 # Zone: taishan
 
     characters "dao_ke" {
-      name = "刀客"
+        shen_type = -1
+name = "刀客"
       aliases = ["dao ke", "ke"]
       description = "这家伙满脸横肉，一付凶神恶煞的模样，令人望而生畏。"
   gender = "男性"
@@ -923,7 +925,8 @@ direction = ~
 # Zone: taishan
 
     characters "jian_ke" {
-      name = "剑客"
+        shen_type = -1
+name = "剑客"
       aliases = ["jian ke", "ke"]
       description = "这是位中年武人，肩背长剑，长长的剑穗随风飘扬，看来似乎身怀绝艺。"
   gender = "男性"
@@ -970,7 +973,8 @@ direction = ~
     max_neili = 1400
     max_qi = 1200
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1016,7 +1020,8 @@ direction = ~
     max_neili = 300
     max_qi = 400
     str = 25
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "force" level = 80 },
@@ -1055,7 +1060,8 @@ direction = ~
     max_neili = 380
     max_qi = 380
     str = 20
-  }
+      jiali = 27
+}
 
   skills = [
     { skill = "force" level = 40 },
@@ -1101,7 +1107,8 @@ direction = ~
 # Zone: taishan
 
     characters "tangzi" {
-      name = "趟子手"
+        shen_type = -1
+name = "趟子手"
       aliases = ["tangzi shou", "shou"]
       description = "这是个镖局趟子手，长得虎背熊腰，一身横练功夫。"
   gender = "男性"
@@ -1155,7 +1162,8 @@ chats = [
     max_neili = 1400
     max_qi = 1200
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1202,7 +1210,8 @@ chats = [
     max_neili = 4200
     max_qi = 3200
     str = 26
-  }
+      jiali = 60
+}
 
   skills = [
     { skill = "sword" level = 170 },
@@ -1247,7 +1256,8 @@ chats = [
     max_neili = 1400
     max_qi = 1200
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1293,7 +1303,8 @@ chats = [
     max_neili = 1400
     max_qi = 1200
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1322,7 +1333,8 @@ chats = [
 # Zone: taishan
 
     characters "tiao_fu" {
-      name = "挑夫"
+        age = 20
+name = "挑夫"
       aliases = ["tiao fu", "porter"]
       description = "这是个老实巴交的穷挑夫，长得膀阔腰圆，一身肌肉。"
   gender = "男性"
@@ -1333,7 +1345,8 @@ chats = [
     dex = 22
     int = 15
     str = 25
-  }
+        combat_exp = 0
+}
 
   carry = [
     { id = items.cloth.id }
@@ -1362,7 +1375,8 @@ chats = [
     max_neili = 500
     max_qi = 500
     str = 30
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "sword" level = 100 },
@@ -1400,7 +1414,8 @@ chats = [
     max_neili = 400
     max_qi = 450
     str = 28
-  }
+      jiali = 25
+}
 
   skills = [
     { skill = "sword" level = 80 },
@@ -1438,7 +1453,8 @@ chats = [
     max_neili = 300
     max_qi = 400
     str = 26
-  }
+      jiali = 20
+}
 
   skills = [
     { skill = "sword" level = 60 },
@@ -1527,7 +1543,8 @@ chats = [
 # Zone: taishan
 
     characters "yujizi" {
-      name = "玉玑子"
+        shen_type = -1
+name = "玉玑子"
       aliases = ["yuji zi", "zi", "yuji"]
       description = ""
   gender = "男性"
@@ -1543,7 +1560,8 @@ chats = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1572,7 +1590,8 @@ chats = [
 # Zone: taishan
 
     characters "yuqingzi" {
-      name = "玉磬子"
+        shen_type = -1
+name = "玉磬子"
       aliases = ["yuqing zi", "zi", "yuqing"]
       description = ""
   gender = "男性"
@@ -1588,7 +1607,8 @@ chats = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },
@@ -1617,7 +1637,8 @@ chats = [
 # Zone: taishan
 
     characters "yuyinzi" {
-      name = "玉音子"
+        shen_type = -1
+name = "玉音子"
       aliases = ["yuyin zi", "zi", "yuyin"]
       description = ""
   gender = "男性"
@@ -1633,7 +1654,8 @@ chats = [
     max_neili = 2000
     max_qi = 2000
     str = 26
-  }
+      jiali = 30
+}
 
   skills = [
     { skill = "unarmed" level = 80 },

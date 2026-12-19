@@ -1,0 +1,243 @@
+{
+  "lpc_total": 20,
+  "ex_matched": 20,
+  "ex_missing": [],
+  "diff_details": [
+    {
+      "id": "chi",
+      "area": "taishan",
+      "name": "迟百城",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "dao_ke",
+      "area": "taishan",
+      "name": "刀客",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "jian_ke",
+      "area": "taishan",
+      "name": "剑客",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "jianchu",
+      "area": "taishan",
+      "name": "建除道人",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "jiang",
+      "area": "taishan",
+      "name": "江百胜",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "seng_ren",
+      "area": "taishan",
+      "name": "游方和尚",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 27,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tangzi",
+      "area": "taishan",
+      "name": "趟子手",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        }
+      ]
+    },
+    {
+      "id": "tianbai",
+      "area": "taishan",
+      "name": "天柏道人",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tianmen",
+      "area": "taishan",
+      "name": "天门道人",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 60,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tiansong",
+      "area": "taishan",
+      "name": "天松道人",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tianyi",
+      "area": "taishan",
+      "name": "天乙道人",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "tiao_fu",
+      "area": "taishan",
+      "name": "挑夫",
+      "diffs": [
+        {
+          "field": "age",
+          "lpc": "20+random(15",
+          "ex": null
+        },
+        {
+          "field": "combat_exp",
+          "lpc": "random(1500",
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "wei_shi1",
+      "area": "taishan",
+      "name": "白衣武士",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "wei_shi2",
+      "area": "taishan",
+      "name": "红衣武士",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 25,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "wei_shi3",
+      "area": "taishan",
+      "name": "青衣武士",
+      "diffs": [
+        {
+          "field": "jiali",
+          "lpc": 20,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "yujizi",
+      "area": "taishan",
+      "name": "玉玑子",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "yuqingzi",
+      "area": "taishan",
+      "name": "玉磬子",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    },
+    {
+      "id": "yuyinzi",
+      "area": "taishan",
+      "name": "玉音子",
+      "diffs": [
+        {
+          "field": "shen_type",
+          "lpc": -1,
+          "ex": null
+        },
+        {
+          "field": "jiali",
+          "lpc": 30,
+          "ex": {}
+        }
+      ]
+    }
+  ]
+}
