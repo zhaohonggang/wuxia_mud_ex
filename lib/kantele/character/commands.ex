@@ -2882,4 +2882,10 @@ defmodule Kantele.Character.Commands do
       command |> optional(empty() |> spaces() |> text(:arg))
     end)
   end
+
+  module(CommandCommand) do
+    parse("command", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
 end
