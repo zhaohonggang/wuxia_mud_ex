@@ -2870,4 +2870,10 @@ defmodule Kantele.Character.Commands do
       command |> optional(empty() |> spaces() |> text(:arg))
     end)
   end
+
+  module(EditCommand) do
+    parse("edit", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
 end
