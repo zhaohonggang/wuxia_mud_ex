@@ -2898,4 +2898,10 @@ defmodule Kantele.Character.Commands do
   module(GetenvCommand) do
     parse("getenv", :run)
   end
+
+  module(InputCommand) do
+    parse("input", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
 end
