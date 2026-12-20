@@ -2904,4 +2904,10 @@ defmodule Kantele.Character.Commands do
       command |> optional(empty() |> spaces() |> text(:arg))
     end)
   end
+
+  module(SetenvCommand) do
+    parse("setenv", :run, fn command ->
+      command |> optional(empty() |> spaces() |> text(:arg))
+    end)
+  end
 end
