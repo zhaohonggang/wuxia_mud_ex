@@ -2894,4 +2894,8 @@ defmodule Kantele.Character.Commands do
       command |> optional(empty() |> spaces() |> text(:arg))
     end)
   end
+
+  module(GetenvCommand) do
+    parse("getenv", :run)
+  end
 end
