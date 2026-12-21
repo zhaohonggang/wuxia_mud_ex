@@ -114,6 +114,20 @@ defmodule Kantele.Character.DrinkCommand do
     # 每喝一口回 30 点饮水度（water），封顶 max_water_capacity。
     character = add_water(character, 30)
 
+    # LPC `ob->do_effect()` —— 每口液体都可能触发物品效果（如药酒回气血）：
+    {conn, character} =
+      case Effect.consume(character.meta.vitals || %{}, character.meta.stats || %{}, item.meta || %{}) do
+        {:ok, effect} ->
+          new_meta =
+            character.meta
+            |> Map.put(:vitals, effect.vitals)
+            |> Map.put(:stats, effect.stats)
+          {conn, %{character | meta: %{character.meta | vitals: effect.vitals, stats: effect.stats}}}
+
+        {:reject, _reason} ->
+          {conn, character}
+      end
+
     # LPC `message_vision("$N拿起" + ob->name() + "咕噜噜地喝了几口" + liquid/name + "。")`
     # `{npc}` 由 VisionView 按接收者渲染（自己→「你」，他人→行动者名）。
     vision = "{npc}拿起#{item.name}咕噜噜地喝了几口#{liquid.name || ""}。\n"

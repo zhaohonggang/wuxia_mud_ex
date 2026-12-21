@@ -79,6 +79,19 @@ defmodule Kantele.Character.EatCommand do
         |> render(CommandView, "text", %{text: "这块…还是生的，烤熟了再吃吧。\n"})
         |> prompt(CommandView, "prompt", %{})
 
+      # LPC plant 材质：直接嚼了几口吞下肚，物品销毁，不影响饱食度
+      Map.get(meta, :material) == "plant" || Map.get(meta, "material") == "plant" ->
+        conn
+        |> put_character(%{character | inventory: drop_instance(character.inventory, instance)})
+        |> Helpers.broadcast_vision(
+          character.room_id,
+          "$N把#{item.name}塞进嘴里，嚼了几口吞下肚。\n",
+          exclude_actor: true
+        )
+        |> render(CommandView, "text", %{text: "你把#{item.name}塞进嘴里，嚼了几口吞下肚。\n"})
+        |> prompt(CommandView, "prompt", %{})
+        |> save()
+
       naobaijin?(meta) ->
         eat_naobaijin(conn, character, instance, item)
 

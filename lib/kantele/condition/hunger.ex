@@ -30,6 +30,10 @@ defmodule Kantele.Condition.Hunger do
   @msg_self_water_13 "你渴得晕了过去。\n"
   @msg_self_both_13 "你又饥又渴，终于晕了过去。\n"
 
+  # ---- LPC hunger.c 巫师/未成年自动进食文案 ----
+  @msg_wizard_full "你眼看快要饿死了，好在你是巫师，变！变！变！你三口两口把变出来的不知道什么东西给吞下肚，感觉好多了。\n"
+  @msg_child_full "你眼看就要不行了，突然天下掉下馅饼牛奶，你一阵狂吃滥喝，感觉总算是好多了。\n"
+
   @doc "给 'hunger' 返回 {:ok, Hunger}"
   def daemon("hunger"), do: {:ok, __MODULE__}
   def daemon(_), do: :error
@@ -67,15 +71,17 @@ defmodule Kantele.Condition.Hunger do
           # 昏厥分支
           state =
             cond do
-              # 巫师：自动进食饮水
+              # 巫师：自动进食饮水（LPC 魔法变出食物吞下）
               Map.get(attrs, :wizardp, false) ->
                 state
+                |> push_message({:tell, @msg_wizard_full})
                 |> set_food_water_full()
                 |> zero_duration()
 
-              # age < 16：自动进食饮水
+              # age < 16：自动进食饮水（天下掉下馅饼牛奶）
               Map.get(attrs, :age, 99) < 16 ->
                 state
+                |> push_message({:tell, @msg_child_full})
                 |> set_food_water_full()
                 |> zero_duration()
 

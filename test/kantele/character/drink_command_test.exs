@@ -16,6 +16,7 @@ defmodule Kantele.Character.DrinkCommandTest do
   @wine_id "test:jiudai"
   @empty_id "test:emptybag"
   @noname_id "test:nonamebag"
+  @heal_wine_id "test:jiudai_heal"
 
   setup_all do
     Items.put(@potion_id, %Item{
@@ -65,6 +66,19 @@ defmodule Kantele.Character.DrinkCommandTest do
       verbs: [],
       callback_module: Kantele.World.Item,
       meta: %Kantele.World.Item.Meta{max_liquid: 5, liquid: %{type: "water", remaining: 0}}
+    })
+
+    # P9 容器液体带 medicine：每口触发 do_effect（ob->do_effect()），回气血
+    Items.put(@heal_wine_id, %Item{
+      id: @heal_wine_id,
+      name: "疗伤酒袋",
+      verbs: [],
+      callback_module: Kantele.World.Item,
+      meta: %Kantele.World.Item.Meta{
+        max_liquid: 15,
+        liquid: %{type: "alcohol", name: "米酒", remaining: 2, drunk_apply: 3},
+        medicine: %{qi: 50}
+      }
     })
 
     :ok
@@ -321,6 +335,24 @@ defmodule Kantele.Character.DrinkCommandTest do
       refute output_text(conn) =~ "你仰头喝下"
       updated = conn.private.update_character || conn.character
       assert length(updated.inventory) == 1
+    end
+  end
+
+  # ---- P9：容器液体 do_effect（每口触发药效，LPC ob->do_effect()） ----
+
+  describe "drink 容器液体 do_effect" do
+    test "容器液体带 medicine：每口都回气血，余量减一，容器保留" do
+      p = player_with_instance(@heal_wine_id, "bag-heal", %{"liquid_remaining" => 1})
+      p = %{p | meta: %{p.meta | vitals: %{p.meta.vitals | qi: 1000, max_qi: 5000}}}
+
+      conn = DrinkCommand.run(build_conn(p), %{"item_name" => "疗伤酒袋"})
+
+      updated = conn.private.update_character || conn.character
+      assert [instance] = updated.inventory
+      assert instance.meta["liquid_remaining"] == 0
+      assert output_text(conn) =~ "喝得一滴也不剩"
+      # LPC ob->do_effect() 每口回 qi 50
+      assert updated.meta.vitals.qi == 1050
     end
   end
 

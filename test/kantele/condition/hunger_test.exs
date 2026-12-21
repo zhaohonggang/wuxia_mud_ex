@@ -13,6 +13,9 @@ defmodule Kantele.Condition.HungerTest do
   alias Kantele.Character.ConditionRegistry
   alias Kantele.Condition.Hunger
 
+  @msg_wizard_full "你眼看快要饿死了，好在你是巫师，变！变！变！你三口两口把变出来的不知道什么东西给吞下肚，感觉好多了。\n"
+  @msg_child_full "你眼看就要不行了，突然天下掉下馅饼牛奶，你一阵狂吃滥喝，感觉总算是好多了。\n"
+
   # 状态形状：conditions / cond_applyer / attributes（与 ConditionEvent 约定一致）
   defp state(duration, attrs \\ %{}) do
     base_attrs = %{
@@ -138,6 +141,7 @@ defmodule Kantele.Condition.HungerTest do
       assert s.attributes.water == 200
       assert s.conditions["hunger"]["duration"] == 0
       refute Map.get(s, :condition_unconcious)
+      assert {:tell, @msg_wizard_full} in s.condition_messages
     end
 
     test "age < 16：food/water 设满，duration 归零，无 unconcious" do
@@ -148,6 +152,7 @@ defmodule Kantele.Condition.HungerTest do
       assert s.attributes.water == 200
       assert s.conditions["hunger"]["duration"] == 0
       refute Map.get(s, :condition_unconcious)
+      assert {:tell, @msg_child_full} in s.condition_messages
     end
   end
 

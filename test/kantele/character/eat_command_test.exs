@@ -15,6 +15,7 @@ defmodule Kantele.Character.EatCommandTest do
   @inedible_id "test:rock"
   @pill_id "test:yangjingdan"
   @pill_self_id "test:heiyugao"
+  @plant_id "test:yezi"
 
   setup_all do
     Items.put(@food_id, %Item{
@@ -68,6 +69,15 @@ defmodule Kantele.Character.EatCommandTest do
           self_text: "你只觉一股热流在七经八脉中循环了一个周天，立刻神采奕奕了！"
         }
       }
+    })
+
+    # P9 plant 材质物品：嚼了几口吞下肚，销毁不影响饱食度
+    Items.put(@plant_id, %Item{
+      id: @plant_id,
+      name: "野叶",
+      verbs: [%Verb{key: :eat, conditions: %Verb.Conditions{location: ["inventory/self"]}}],
+      callback_module: Kantele.World.Item,
+      meta: %{material: "plant"}
     })
 
     :ok
@@ -479,6 +489,27 @@ defmodule Kantele.Character.EatCommandTest do
       # 未消耗，实例仍在背包
       assert length(updated.inventory) == 1
       assert updated.meta.vitals.food == 300
+    end
+
+    test "吃 plant 材质物品：销毁实例，不影响饱食度" do
+      plant_instance = %Kalevala.World.Item.Instance{
+        id: "yezi",
+        item_id: @plant_id,
+        created_at: DateTime.utc_now()
+      }
+
+      p = %{player() | inventory: [plant_instance]}
+
+      conn = EatCommand.run(build_conn(p), %{"item_name" => "野叶"})
+      text = output_text(conn)
+
+      assert text =~ "塞进嘴里，嚼了几口吞下肚"
+      assert text =~ "野叶"
+
+      updated = conn.private.update_character || conn.character
+      assert updated.inventory == []
+      # plant 材质不改变食水度：food 保持初始值（nil/0）
+      assert is_nil(updated.meta.vitals.food) or updated.meta.vitals.food == 0
     end
   end
 
