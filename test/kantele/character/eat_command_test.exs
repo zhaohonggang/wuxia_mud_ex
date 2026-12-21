@@ -8,6 +8,7 @@ defmodule Kantele.Character.EatCommandTest do
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
+  alias Kantele.World.Container
   alias Kantele.World.Items
   alias Kalevala.World.Item
 
@@ -16,6 +17,7 @@ defmodule Kantele.Character.EatCommandTest do
   @pill_id "test:yangjingdan"
   @pill_self_id "test:heiyugao"
   @plant_id "test:yezi"
+  @bag_id "test:eatbag"
 
   setup_all do
     Items.put(@food_id, %Item{
@@ -78,6 +80,15 @@ defmodule Kantele.Character.EatCommandTest do
       verbs: [%Verb{key: :eat, conditions: %Verb.Conditions{location: ["inventory/self"]}}],
       callback_module: Kantele.World.Item,
       meta: %{material: "plant"}
+    })
+
+    # P9 in <container>：背包容器
+    Items.put(@bag_id, %Item{
+      id: @bag_id,
+      name: "食物袋",
+      verbs: [],
+      callback_module: Kantele.World.Item,
+      meta: %{is_container: true, max_encumbrance: 10_000}
     })
 
     :ok
@@ -564,6 +575,79 @@ defmodule Kantele.Character.EatCommandTest do
       updated = conn.private.update_character || conn.character
       assert updated.inventory == []
       assert updated.meta.vitals.jing == 1100
+    end
+  end
+
+  # ---- P9 in <container>：从背包容器里吃食物 ----
+
+  defp player_with_food_in_bag do
+    food = %Kalevala.World.Item.Instance{
+      id: "包子",
+      item_id: @food_id,
+      created_at: DateTime.utc_now()
+    }
+
+    bag = %Kalevala.World.Item.Instance{
+      id: "bag-eat",
+      item_id: @bag_id,
+      created_at: DateTime.utc_now(),
+      item: Items.get!(@bag_id)
+    }
+
+    bag = Container.place_contents(bag, [food])
+    %{player() | inventory: [bag]}
+  end
+
+  describe "eat ... in <container>" do
+    test "eat 路由解析带 in 容器（item_name 为整串，run 内拆分）" do
+      {:ok, parsed} = Kantele.Character.Commands.parse("eat 包子 in 食物袋")
+      assert parsed.module == EatCommand
+      assert parsed.params["item_name"] == "包子 in 食物袋"
+    end
+
+    test "从背包容器吃食物：食物被消耗，容器内容清空，容器保留" do
+      p = player_with_food_in_bag()
+      # 走真实路由解析出的 params（整串 item_name），run 内按 " in " 拆分
+      conn = EatCommand.run(build_conn(p), %{"item_name" => "包子 in 食物袋"})
+      text = output_text(conn)
+
+      assert text =~ "吃下"
+      assert text =~ "肉包子"
+
+      updated = conn.private.update_character || conn.character
+      # 容器还在背包里，食物实例已不在
+      assert [bag] = updated.inventory
+      assert bag.id == "bag-eat"
+      assert Container.contents(bag) == []
+      # 饱食度恢复
+      assert updated.meta.vitals.food == 50
+    end
+
+    test "容器里没有该食物：报没这样东西" do
+      bag = %Kalevala.World.Item.Instance{
+        id: "bag-empty",
+        item_id: @bag_id,
+        created_at: DateTime.utc_now(),
+        item: Items.get!(@bag_id)
+      }
+
+      bag = Container.place_contents(bag, [])
+      p = %{player() | inventory: [bag]}
+      conn = EatCommand.run(build_conn(p), %{"item_name" => "包子", "container_name" => "食物袋"})
+
+      assert output_text(conn) =~ "你身上没有这样东西"
+      updated = conn.private.update_character || conn.character
+      # 容器保留不变
+      assert length(updated.inventory) == 1
+    end
+
+    test "容器不存在：报没这样东西" do
+      p = player_with_food_in_bag()
+      conn = EatCommand.run(build_conn(p), %{"item_name" => "包子", "container_name" => "不存在的袋"})
+
+      assert output_text(conn) =~ "你身上没有这样东西"
+      updated = conn.private.update_character || conn.character
+      assert length(updated.inventory) == 1
     end
   end
 end

@@ -8,6 +8,7 @@ defmodule Kantele.Character.DrinkCommandTest do
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
+  alias Kantele.World.Container
   alias Kantele.World.Items
   alias Kalevala.World.Item
 
@@ -17,6 +18,7 @@ defmodule Kantele.Character.DrinkCommandTest do
   @empty_id "test:emptybag"
   @noname_id "test:nonamebag"
   @heal_wine_id "test:jiudai_heal"
+  @bag_id "test:drinkbag"
 
   setup_all do
     Items.put(@potion_id, %Item{
@@ -79,6 +81,15 @@ defmodule Kantele.Character.DrinkCommandTest do
         liquid: %{type: "alcohol", name: "米酒", remaining: 2, drunk_apply: 3},
         medicine: %{qi: 50}
       }
+    })
+
+    # P9 in <container>：背包容器
+    Items.put(@bag_id, %Item{
+      id: @bag_id,
+      name: "饮品袋",
+      verbs: [],
+      callback_module: Kantele.World.Item,
+      meta: %{is_container: true, max_encumbrance: 10_000}
     })
 
     :ok
@@ -432,6 +443,76 @@ defmodule Kantele.Character.DrinkCommandTest do
 
       updated = conn.private.update_character || conn.character
       assert updated.meta.vitals.water == 230
+    end
+  end
+
+  # ---- P9 in <container>：从背包容器里喝 ----
+
+  defp player_with_potion_in_bag do
+    potion = %Kalevala.World.Item.Instance{
+      id: "药水",
+      item_id: @potion_id,
+      created_at: DateTime.utc_now()
+    }
+
+    bag = %Kalevala.World.Item.Instance{
+      id: "bag-drink",
+      item_id: @bag_id,
+      created_at: DateTime.utc_now(),
+      item: Items.get!(@bag_id)
+    }
+
+    bag = Container.place_contents(bag, [potion])
+    %{player_with_potion(4900, 1900) | inventory: [bag]}
+  end
+
+  describe "drink ... in <container>" do
+    test "drink 路由解析带 in 容器（item_name 为整串，run 内拆分）" do
+      {:ok, parsed} = Kantele.Character.Commands.parse("drink 药水 in 饮品袋")
+      assert parsed.module == DrinkCommand
+      assert parsed.params["item_name"] == "药水 in 饮品袋"
+    end
+
+    test "从背包容器喝药水：药水消耗，容器内容清空，容器保留，气血恢复" do
+      p = player_with_potion_in_bag()
+      # 走真实路由解析出的 params（整串 item_name），run 内按 " in " 拆分
+      conn = DrinkCommand.run(build_conn(p), %{"item_name" => "药水 in 饮品袋"})
+      text = output_text(conn)
+
+      assert text =~ "你仰头喝下"
+      assert text =~ "疗伤药水"
+
+      updated = conn.private.update_character || conn.character
+      assert [bag] = updated.inventory
+      assert bag.id == "bag-drink"
+      assert Container.contents(bag) == []
+      assert updated.meta.vitals.qi == 5000
+    end
+
+    test "容器里没有该物品：报没这样东西" do
+      bag = %Kalevala.World.Item.Instance{
+        id: "bag-empty",
+        item_id: @bag_id,
+        created_at: DateTime.utc_now(),
+        item: Items.get!(@bag_id)
+      }
+
+      bag = Container.place_contents(bag, [])
+      p = %{player() | inventory: [bag]}
+      conn = DrinkCommand.run(build_conn(p), %{"item_name" => "药水", "container_name" => "饮品袋"})
+
+      assert output_text(conn) =~ "你身上没有这样东西"
+      updated = conn.private.update_character || conn.character
+      assert length(updated.inventory) == 1
+    end
+
+    test "容器不存在：报没这样东西" do
+      p = player_with_potion_in_bag()
+      conn = DrinkCommand.run(build_conn(p), %{"item_name" => "药水", "container_name" => "不存在的袋"})
+
+      assert output_text(conn) =~ "你身上没有这样东西"
+      updated = conn.private.update_character || conn.character
+      assert length(updated.inventory) == 1
     end
   end
 end

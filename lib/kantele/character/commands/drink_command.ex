@@ -44,21 +44,40 @@ defmodule Kantele.Character.DrinkCommand do
   alias Kantele.Character.Records
   alias Kantele.Item.Effect
   alias Kantele.World.Item.Liquid
+  alias Kantele.World.Container
   alias Kantele.World.Items
 
-  def run(conn, %{"item_name" => item_name}) do
+  # 单 clause：item_name 必填，container_name 可选（历史直接调用只给 item_name）
+  def run(conn, params) do
+    raw_name = Map.get(params, "item_name") || ""
+    container_name = Map.get(params, "container_name")
+
+    # LPC drink.c 支持 `drink <液体> in <容器>`：路由 text 贪婪吃下整串，
+    # 这里按 " in " 拆分（与 get.c 的 from 分支同口径）。
+    {item_name, container_name} =
+      if is_nil(container_name) and String.contains?(raw_name, " in ") do
+        [liquid, container] = String.split(raw_name, " in ", parts: 2)
+        {String.trim(liquid), String.trim(container)}
+      else
+        {raw_name, container_name}
+      end
+
     character = conn.character
 
-    case find_instance(character.inventory, item_name) do
+    case find_drink_target(character, item_name, container_name) do
       nil ->
         conn
         |> render(CommandView, "text", %{text: "你身上没有这样东西。\n"})
         |> prompt(CommandView, "prompt", %{})
 
-      instance ->
-        item = Kantele.World.Item.fetch(instance.item_id)
+      {instance, item, character} ->
+        meta = item.meta || %{}
 
+        # LPC drink.c：only_do_effect 优先于液体判定
         cond do
+          Map.get(meta, :only_do_effect) || Map.get(meta, "only_do_effect") ->
+            drink_only_do_effect(conn, character, instance, item, meta)
+
           Liquid.state(item, instance) != nil ->
             drink_container(conn, character, instance, item)
 
@@ -73,6 +92,42 @@ defmodule Kantele.Character.DrinkCommand do
     end
   end
 
+  # 直接在背包里找（无 container_name 时走此分支）
+  defp find_drink_target(character, item_name, nil) do
+    case find_instance(character.inventory, item_name) do
+      nil -> nil
+      instance -> {instance, Kantele.World.Item.fetch(instance.item_id), character}
+    end
+  end
+
+  # container_name 存在时：先定位容器，再在容器内容里找物品，
+  # 取出到背包后返回（让后续 drink 流程复用既有的 inventory 逻辑）
+  defp find_drink_target(character, item_name, container_name) do
+    room = Kantele.World.Room.snapshot(character.room_id)
+
+    container_instance =
+      Enum.find(character.inventory ++ Map.get(room, :items, []), fn inst ->
+        item = Kantele.World.Item.fetch(inst.item_id)
+        inst.id == container_name || item.callback_module.matches?(item, container_name)
+      end)
+
+    case container_instance do
+      nil -> nil
+      container ->
+        contents = Container.contents(container)
+
+        case Enum.find(contents, fn inst ->
+          item = Kantele.World.Item.fetch(inst.item_id)
+          inst.id == item_name || item.callback_module.matches?(item, item_name)
+        end) do
+          nil -> nil
+          instance ->
+            character = take_from_container(character, container, instance)
+            {instance, Kantele.World.Item.fetch(instance.item_id), character}
+        end
+    end
+  end
+
   defp find_instance(inventory, item_name) do
     Enum.find(inventory, fn instance ->
       item = Kantele.World.Item.fetch(instance.item_id)
@@ -80,8 +135,64 @@ defmodule Kantele.Character.DrinkCommand do
     end)
   end
 
+  # 从容器内容里移除一件实例，放入角色背包（容器可能在背包或房间地面）
+  defp take_from_container(character, container_instance, instance) do
+    case Enum.find(character.inventory, &(&1.id == container_instance.id)) do
+      nil ->
+        # 容器在房间地面：走 Room 进程取出，再放入背包
+        case Kantele.World.Room.take_container_item(character.room_id, container_instance.id, instance.id) do
+          {:ok, taken} ->
+            %{character | inventory: [taken | character.inventory]}
+
+          _ ->
+            # Room 进程不可达时，直接把实例塞进背包（兜底）
+            %{character | inventory: [instance | character.inventory]}
+        end
+
+      _ ->
+        # 容器在角色背包：本地更新容器内容，把取出的物品放进背包
+        contents = Container.contents(container_instance)
+        remaining = Enum.reject(contents, &(&1.id == instance.id))
+        new_container = Container.place_contents(container_instance, remaining)
+
+        character_inventory =
+          Enum.map(character.inventory, fn inv ->
+            if inv.id == container_instance.id, do: new_container, else: inv
+          end)
+
+        %{character | inventory: character_inventory ++ [instance]}
+    end
+  end
+
   defp drinkable?(item) do
     Verb.has_matching_verb?(item.verbs, :drink, %Verb.Context{location: "inventory/self"})
+  end
+
+  # ---- 只执行 do_effect 路径（LPC only_do_effect + can_drink） ----
+
+  defp drink_only_do_effect(conn, _character, _instance, item, meta) do
+    can_drink = Map.get(meta, :can_drink) || Map.get(meta, "can_drink")
+
+    if not can_drink do
+      conn
+      |> render(CommandView, "text", %{text: "#{item.name}怎么喝？\n"})
+      |> prompt(CommandView, "prompt", %{})
+    else
+      effects = Map.get(meta, :effect) || Map.get(meta, "effect") || []
+
+      case Effect.do_effect(effects, %{item: item}) do
+        :ok ->
+          conn
+          |> render(CommandView, "text", %{text: "你仰头喝下#{item.name}，感觉一股药力涌入四肢百骸。\n"})
+          |> prompt(CommandView, "prompt", %{})
+          |> save()
+
+        _ ->
+          conn
+          |> render(CommandView, "text", %{text: "#{item.name}怎么喝？\n"})
+          |> prompt(CommandView, "prompt", %{})
+      end
+    end
   end
 
   # ---- 容器液体（LPC cmds/std/drink.c） ----
