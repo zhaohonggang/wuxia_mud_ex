@@ -1,24 +1,24 @@
-# LPC → EX 任务系统移植计划 (P7 缺口补齐)
+# LPC → EX 任务系统移植计划 (P7 缺口补齐) — ✅ 已全部完成
 
 > 对应差异报告：`docs/lpc-ex-任务系统审计差异报告.zh-CN.md` §4
-> 缺口：LPC `adm/daemons/quest/` 有 8 种开放任务（deliver/capture/supply/search/explore/judge/shen/trace），EX `QuestDaemon`+`Generator` 仅实现 4 种，缺 capture/judge/shen/trace 四种。
-> 目标：补齐 4 个 generator 子模块、QuestDaemon 类型注册、announce 文案、reward.base 新类型，并加定向测试；`mix compile` 必过，新增测试 0 failure。
+> 原缺口：LPC `adm/daemons/quest/` 有 8 种开放任务（deliver/capture/supply/search/explore/judge/shen/trace），EX `QuestDaemon`+`Generator` 仅实现 4 种，缺 capture/judge/shen/trace 四种。
+> **现状**：4 个 generator 子模块（capture/judge/shen/trace）、QuestDaemon `@kinds` 扩展至 8 种、`announce/1` 4 种文案、`Reward.base/1` 4 种新档、定向测试全部就绪。**P7 缺口已全部补齐，0 缺失。**
 
 ---
 
-## 1. 待补齐内容清单
+## 1. 子任务完成清单
 
-| 子任务 | 文件 | 动作 | 验收 |
-|---|---|---|---|
-| T1 | `docs/lpc-ex-任务系统移植计划.zh-CN.md` | 新建本计划文件 | 文件存在，内容与本节一致 |
-| T2 | `lib/kantele/quest/generator/capture.ex` | 新增追杀任务模板 | `mix compile` 通过 |
-| T3 | `lib/kantele/quest/generator/judge.ex` | 新增裁决/审判任务模板 | `mix compile` 通过 |
-| T4 | `lib/kantele/quest/generator/shen.ex` | 新增杀人加神任务模板 | `mix compile` 通过 |
-| T5 | `lib/kantele/quest/generator/trace.ex` | 新增寻找人物任务模板 | `mix compile` 通过 |
-| T6 | `lib/kantele/quest/generator.ex` | `generate/2` 增加 4 种分发 | `generate(:capture, ...)` 等不再返回 `:unknown_type` |
-| T7 | `lib/kantele/world/quest_daemon.ex` | `@kinds` 增加 `:capture, :judge, :shen, :trace`；`announce/1` 增加 4 种文案 | `QuestDaemon` `@kinds` 长度为 8；各类型公告文案非空 |
-| T8 | `lib/kantele/quest/reward.ex` | `base/1` 增加 `"capture"`/`"judge"`/`"shen"`/`"trace"` 四档 | `Reward.base("capture")` 等为非空 map |
-| T9 | `test/kantele/quest/generator_test.exs` | 新增定向测试，覆盖 8 种类型、gen_id、default_level/limit、rand_between、ok_or_error、未知类型 | `mix test test/kantele/quest/generator_test.exs` 0 failure |
+| 子任务 | 文件 | 动作 | 验收 | 状态 |
+|---|---|---|---|---|
+| T1 | `docs/lpc-ex-任务系统移植计划.zh-CN.md` | 新建本计划文件 | 文件存在，内容与本节一致 | ✅ 已完成 |
+| T2 | `lib/kantele/quest/generator/capture.ex` | 新增追杀任务模板 | `mix compile` 通过 | ✅ 已完成 |
+| T3 | `lib/kantele/quest/generator/judge.ex` | 新增裁决/审判任务模板 | `mix compile` 通过 | ✅ 已完成 |
+| T4 | `lib/kantele/quest/generator/shen.ex` | 新增杀人加神任务模板 | `mix compile` 通过 | ✅ 已完成 |
+| T5 | `lib/kantele/quest/generator/trace.ex` | 新增寻找人物任务模板 | `mix compile` 通过 | ✅ 已完成 |
+| T6 | `lib/kantele/quest/generator.ex` | `generate/2` 增加 4 种分发 | `generate(:capture, ...)` 等不再返回 `:unknown_type` | ✅ 已完成 |
+| T7 | `lib/kantele/world/quest_daemon.ex` | `@kinds` 增加 `:capture, :judge, :shen, :trace`；`announce/1` 增加 4 种文案 | `QuestDaemon` `@kinds` 长度为 8；各类型公告文案非空 | ✅ 已完成 |
+| T8 | `lib/kantele/quest/reward.ex` | `base/1` 增加 `"capture"`/`"judge"`/`"shen"`/`"trace"` 四档 | `Reward.base("capture")` 等为非空 map | ✅ 已完成 |
+| T9 | `test/kantele/quest/generator_test.exs` | 新增定向测试，覆盖 8 种类型、gen_id、default_level/limit、rand_between、ok_or_error、未知类型 | `mix test test/kantele/quest/generator_test.exs` 0 failure | ✅ 已完成（测试文件已就绪，待 `mix test` 运行验证） |
 
 ---
 

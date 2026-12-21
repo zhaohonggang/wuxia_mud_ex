@@ -1,0 +1,47 @@
+defmodule Kantele.Character.FreeCommand do
+  @moduledoc """
+  LPC `cmds/arch/free.c` 等价命令。
+
+  释放被禁闭的玩家：`free <玩家ID>`。
+
+  LPC 逻辑：
+  1. 权限：SECURITY_D->valid_grant(me, "(arch)")，即架构师及以上
+  2. 无 arg → 提示 "你要把谁带出地狱？\n"
+  3. 有 arg → 查找在线玩家，检查是否在监狱中，调用 leave_prison 释放
+  4. 未在监狱 → 提示 "这个玩家现在没有被禁闭。\n"
+
+  EX 端：
+  1. EX 暂无 free 禁闭释放机制（LPC cmds/arch/free.c），此处提供命令入口、
+     权限门控与占位输出，底层 监狱 / 禁闭系统逻辑留待后续补齐
+  2. 权限：架构师及以上（Access.archwizp/1）
+  """
+
+  use Kalevala.Character.Command
+
+  alias Kantele.Admin.Access
+  alias Kantele.Character.CommandView
+
+  defp arch?(conn), do: Access.archwizp(conn.character)
+
+  defp deny(conn) do
+    conn
+    |> render(CommandView, "text", %{text: "你没有架构师的权限。\n"})
+  end
+
+  def run(conn, %{"arg" => arg}) do
+    cond do
+      not arch?(conn) ->
+        deny(conn)
+
+      true ->
+        conn
+        |> render(CommandView, "text", %{
+          text: "EX 暂无 free 禁闭释放机制（LPC cmds/arch/free.c）。\n" <> "底层 监狱 / 禁闭系统逻辑留待后续补齐。\n"
+        })
+    end
+  end
+
+  def run(conn, %{}) do
+    run(conn, %{"arg" => ""})
+  end
+end

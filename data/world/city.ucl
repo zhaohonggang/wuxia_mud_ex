@@ -3611,7 +3611,7 @@ name = "斗鸡"
     max_neili = 1000
     max_qi = 800
     str = 25
-    jiali = 10
+    jiali = 50
   }
 
   inquiries = [
