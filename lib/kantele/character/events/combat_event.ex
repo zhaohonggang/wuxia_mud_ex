@@ -41,6 +41,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.Character.Combat
   alias Kantele.Character.Combat.StatusTracker
   alias Kantele.Character.CombatChat
+  alias Kantele.Character.DaubCommand
   alias Kantele.Character.CharacterView
   alias Kantele.Character.DeathPenalty
   alias Kantele.Character.DieGuard
@@ -56,6 +57,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.Scheduler
   alias Kantele.Communication
   alias Kantele.World.Hunting
+  alias Kantele.World.Item
   alias Kantele.World.Items
   alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers
@@ -441,6 +443,17 @@ defmodule Kantele.Character.CombatEvent do
     # 叠加进本次 damage 一并结算（仍走 apply_hit 的死亡/点到即止判定）。
     damage = round.damage + round.plain_damage + venom.plain_damage
 
+    # 物品层 armor valid_damage（LPC equip.c:209-226 + itemd.c:858-886）：
+    # LPC do_attack 中 valid_damage 先于 receive_damage，且不随伤害大小跳过：
+    # 命中（outcome == :hit）即执行，即使伤害为 0。可能更改 character（卸下损坏护甲、
+    # 删除 daub）与 conn（中毒文案/条件）。
+    {conn, character} =
+      if round.outcome == :hit do
+        apply_armor_valid_damage(conn, character, attacker_fighter)
+      else
+        {conn, character}
+      end
+
     conn =
       case {round.outcome,
             damage > 0 or round.wounded > 0 or round.victim_jing_wound > 0 or round.disarm} do
@@ -459,6 +472,125 @@ defmodule Kantele.Character.CombatEvent do
     # `apply_hit` 可能写回角色（气血/卸兵刃/死亡/点到即止），故以
     # `private.update_character` 为准继续后续轮次。
     {conn, current_character(conn)}
+  end
+
+  # ---- 物品层 armor valid_damage（LPC equip.c:209-226 + itemd.c:858-886） ----
+  #
+  # 在 apply_hit（receive_damage 等价）之前，对受害者身上的每件护甲执行：
+  # 1. ITEM_D->reduce_consistence：按 stable/material 概率扣耐久；stable<2 或
+  #    天晶不磨损；耐久归0则自动卸下并告知“已经彻底损坏了”。
+  # 2. daub 毒钩：护甲带 daub 且攻击者空手（无武器）时，对受害者施毒，
+  #    中毒后删除护甲上的 daub（对应 LPC delete_temp("daub")）。
+  defp apply_armor_valid_damage(conn, character, attacker_fighter) do
+    attacker_unarmed = is_nil(attacker_fighter.weapon_name) or attacker_fighter.weapon_name == ""
+
+    Enum.reduce(character.meta.combat.equipped, {conn, character}, fn {slot, snap}, {conn, character} ->
+      {conn, character} = process_armor_slot(conn, character, slot, snap, attacker_unarmed)
+      {conn, character}
+    end)
+  end
+
+  defp process_armor_slot(conn, character, slot, snap, attacker_unarmed) do
+    cond do
+      slot in [:weapon, :secondary_weapon, :handing] or not is_map(snap) ->
+        {conn, character}
+
+      true ->
+        item_id = Map.get(snap, :item_id)
+        consistence = Map.get(snap, :consistence, 100)
+
+        item = item_id && Kantele.World.Item.fetch(item_id)
+        stable = item && Map.get(item.meta, :stable)
+        material = item && Map.get(item.meta, :material)
+        instance = Map.get(snap, :instance)
+        daub = instance && Map.get(instance.meta, "daub")
+
+        # 1) 降低耐久度（LPC itemd.c:858-886）
+        {character, snap} =
+          if is_integer(stable) and stable >= 2 and
+               material != "tian jing" and is_integer(consistence) and consistence > 0 do
+            do_reduce_consistence(conn, character, slot, snap, stable, consistence)
+          else
+            {character, snap}
+          end
+
+        # 2) daub 毒钩（LPC equip.c:213-224）
+        {conn, character} =
+          if is_map(daub) and attacker_unarmed do
+            do_armor_daub(conn, character, daub, Map.get(snap, :name), slot, snap)
+          else
+            {conn, character}
+          end
+
+        {conn, character}
+    end
+  end
+
+  # LPC itemd.c:reduce_consistence/1：概率扣 -1 耐久，归0则自动卸下并广播损坏文案。
+  defp do_reduce_consistence(conn, character, slot, snap, stable, consistence) do
+    # random(st * 10) > (100 - con) / 7 → 不损耗；:rand.uniform(stable*10) 等价概率
+    if :rand.uniform(stable * 10) > div(100 - consistence, 7) do
+      {character, snap}
+    else
+      new_con = consistence - 1
+
+      cond do
+        new_con > 0 ->
+          snap = %{snap | consistence: new_con}
+          {put_armor_snapshot(character, slot, snap), snap}
+
+        true ->
+          # 耐久归0：彻底损坏，自动卸下，告知持有者
+          snap = %{snap | consistence: 0}
+          character = put_armor_snapshot(character, slot, snap)
+          combat = character.meta.combat |> Combat.unequip(slot)
+          character = %{character | meta: %{character.meta | combat: combat}}
+
+          conn =
+            conn
+            |> render(CommandView, "text", %{text: "你的#{Map.get(snap, :name)}已经彻底损坏了。\n"})
+            |> prompt(CommandView, "prompt", %{})
+
+          {conn, character}
+      end
+    end
+  end
+
+  # LPC equip.c valid_damage daub 分支：护甲带 daub 且攻击者空手，对受害者施毒。
+  # 中毒后删除护甲上的 daub（对应 LPC delete_temp("daub")）。
+  defp do_armor_daub(conn, character, daub, armor_name, slot, snap) do
+    case DaubCommand.check_poison(conn, character, daub, armor_name, false) do
+      {:poisoned, checked_conn} ->
+        {checked_conn, remove_daub_from_instance(character, slot, snap)}
+
+      {:resisted, checked_conn} ->
+        {checked_conn, character}
+
+      {:skipped, checked_conn} ->
+        {checked_conn, character}
+    end
+  end
+
+  defp remove_daub_from_instance(character, slot, snap) do
+    instance = Map.get(snap, :instance)
+    new_instance_meta = Map.delete(instance.meta || %{}, "daub")
+    new_instance = %{instance | meta: new_instance_meta}
+    new_snap = %{snap | instance: new_instance}
+
+    character = put_armor_snapshot(character, slot, new_snap)
+
+    new_inventory =
+      Enum.map(List.wrap(character.inventory), fn inst ->
+        if inst.id == new_instance.id, do: new_instance, else: inst
+      end)
+
+    %{character | inventory: new_inventory}
+  end
+
+  defp put_armor_snapshot(character, slot, snap) do
+    combat = character.meta.combat
+    equipped = Map.put(combat.equipped, slot, snap)
+    %{character | meta: %{character.meta | combat: %{combat | equipped: equipped}}}
   end
 
   # 重放 `hit_ob` 要求的追加攻击（LPC `hit_ob` 内直接调 `COMBAT_D->do_attack`）。

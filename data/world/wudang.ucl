@@ -2591,7 +2591,12 @@ name = "进香客"
       aliases = ["jinxiang ke", "ke", "guest"]
       description = ""
   gender = "男性"
+  age = 20
   shen_type = 1
+
+  combat = {
+    combat_exp = 350
+  }
 
   skills = [
     { skill = "unarmed" level = 20 },

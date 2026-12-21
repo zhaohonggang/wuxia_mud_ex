@@ -165,8 +165,17 @@ defmodule Kantele.Character.WieldCommand do
     with_item(conn, character, item_name, fn item, item_instance ->
       flag = Map.get(item.meta, :flag, 1)
       damage = Map.get(item.meta, :damage)
+      # LPC `equip.c:74-81`：`query("no_wield")` 可为字符串（自定义失败文案）
+      # 或真值；检查在 `weapon_prop`/`skill_type`（即 damage > 0）之前。
+      no_wield = Map.get(item.meta, :no_wield) || Map.get(item.meta, "no_wield")
 
       cond do
+        is_binary(no_wield) and no_wield != "" ->
+          render_error(conn, no_wield)
+
+        not is_nil(no_wield) and no_wield != false and no_wield != 0 ->
+          render_error(conn, "这样东西无法装备。\n")
+
         is_nil(damage) or damage <= 0 ->
           render_error(conn, "#{item.name}不能这样装备。\n")
 
@@ -239,11 +248,20 @@ defmodule Kantele.Character.WieldCommand do
           if Combat.occupied?(character.meta.combat, slot) do
             render_error(conn, "你已经穿戴了同类型的护具了。\n")
           else
+            # 护甲快照保留 item_id/instance，供战斗结算时读取 stable/material/daub
+            #（对应 LPC equip.c valid_damage 在 this_object() 上直接查 dbase）。
+            consistence =
+              Map.get(item_instance.meta, "consistence") ||
+                Map.get(item.meta, :consistence) ||
+                100
+
             snapshot = %{
               name: item.name,
+              item_id: item_instance.item_id,
+              instance: item_instance,
               armor: Map.get(item.meta, :armor) || 0,
               prop: Map.get(item.meta, :armor_prop),
-              consistence: Map.get(item.meta, :consistence) || 100
+              consistence: consistence
             }
 
             combat =
