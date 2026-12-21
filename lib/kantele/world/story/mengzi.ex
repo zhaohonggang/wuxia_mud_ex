@@ -6,7 +6,8 @@ defmodule Kantele.World.Story.Mengzi do
 
   - **选人**（LPC `select_character`）：`literate<1` ∧ `!story/mengzi`
     （LPC 中的 `!doing` 在 ex 中不单独建模，视为不做限制）。
-  - **效果**（LPC `give_gift`）：仅掉 `book/mengzi`，不落标记、无私发、无 rumor。
+  - **效果**（LPC `give_gift`）：仅掉 `clone_lib:mengzi`（LPC `/clone/book/mengzi`），
+    不落标记、无私发、无 rumor。
   """
 
   @behaviour Kantele.World.Story.Behaviour
@@ -14,8 +15,11 @@ defmodule Kantele.World.Story.Mengzi do
   alias Kantele.Character.Stats
   alias Kantele.World.Story.{Gift, Lines}
 
-  @item "book/mengzi"
+  @item "clone_lib:mengzi"
   @mark "story/mengzi"
+
+  @doc false
+  def item_id, do: @item
 
   @impl true
   def init_state() do

@@ -5,6 +5,12 @@ defmodule Kantele.World.Story.Laojun do
   alias Kantele.World.Story.Gift
   alias Kantele.World.Story.Lines
 
+  # LPC laojun.c:32 STORY_D->give_gift("/clone/fam/gift/int2", ...)
+  @item "clone_lib:int2"
+
+  @doc false
+  def item_id, do: @item
+
   defp messages(),
     do: [
       "玉皇大帝：老君，你那儿有没有治笨病的药？",
@@ -18,7 +24,7 @@ defmodule Kantele.World.Story.Laojun do
       "玉皇大帝：算了算了，不就一颗丹嘛，再给我一颗就是了。",
       {:action,
        fn ->
-         case Gift.drop_to_random_room("gift/int2", "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
+         case Gift.drop_to_random_room(@item, "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
            :none -> nil
            {:ok, _player} -> "听说天庭遗落了一枚仙丹。"
            {:error, _reason, _player} -> nil

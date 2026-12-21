@@ -5,6 +5,12 @@ defmodule Kantele.World.Story.Liandan do
   alias Kantele.World.Story.Gift
   alias Kantele.World.Story.Lines
 
+  # LPC liandan.c:33 STORY_D->give_gift("/clone/fam/gift/dex2", ...)
+  @item "clone_lib:dex2"
+
+  @doc false
+  def item_id, do: @item
+
   defp messages(),
     do: [
       "两个童子拼命的煽火，只见炼丹炉中的火愈来愈旺。",
@@ -19,7 +25,7 @@ defmodule Kantele.World.Story.Liandan do
       "太上老君长叹一声，道：还是丢下去给凡人试试吧。",
       {:action,
        fn ->
-         case Gift.drop_to_random_room("gift/dex2", "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
+         case Gift.drop_to_random_room(@item, "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
            :none -> nil
            {:ok, _player} -> "炼丹时飞蹦而出的一颗仙丹滴溜溜滚落到某处。"
            {:error, _reason, _player} -> nil

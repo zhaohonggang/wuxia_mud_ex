@@ -5,6 +5,12 @@ defmodule Kantele.World.Story.Guanzhang do
   alias Kantele.World.Story.Gift
   alias Kantele.World.Story.Lines
 
+  # LPC guanzhang.c:34 STORY_D->give_gift("/clone/fam/gift/str2", ...)
+  @item "clone_lib:str2"
+
+  @doc false
+  def item_id, do: @item
+
   defp messages(),
     do: [
       "关羽：听说三弟你在长板桥一下子吓跑了几十万大军，好厉害啊。",
@@ -20,7 +26,7 @@ defmodule Kantele.World.Story.Guanzhang do
       "关羽狠狠的把赐元丹扔了出去。",
       {:action,
        fn ->
-         case Gift.drop_to_random_room("gift/str2", "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
+         case Gift.drop_to_random_room(@item, "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
            :none -> nil
            {:ok, _player} -> "“啪”的一声一颗仙丹掉落到人间。"
            {:error, _reason, _player} -> nil

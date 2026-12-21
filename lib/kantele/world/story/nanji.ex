@@ -5,6 +5,12 @@ defmodule Kantele.World.Story.Nanji do
   alias Kantele.World.Story.Gift
   alias Kantele.World.Story.Lines
 
+  # LPC nanji.c:33 STORY_D->give_gift("/clone/fam/gift/con2", ...)
+  @item "clone_lib:con2"
+
+  @doc false
+  def item_id, do: @item
+
   defp messages(),
     do: [
       "赤脚大仙：南极仙翁！您生日好。",
@@ -17,7 +23,7 @@ defmodule Kantele.World.Story.Nanji do
       "南极仙翁随手把丹药扔了出去。",
       {:action,
        fn ->
-         case Gift.drop_to_random_room("gift/con2", "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
+         case Gift.drop_to_random_room(@item, "\n“啪”的一声一颗仙丹掉到你面前。\n\n") do
            :none -> nil
            {:ok, _player} -> "据说铸骨丹就藏在刚长出来的西瓜肚子里，你听见“咚”的一声。"
            {:error, _reason, _player} -> nil

@@ -6,7 +6,8 @@ defmodule Kantele.World.Story.Bizhen do
 
   - **选人**（LPC `select_character`）：`combat_exp>=400000` ∧ `!story/bizhen`
     （`bizhen-qingzhang<1` 由 story/bizhen 标记覆盖，ex 中不单独建模）。
-  - **效果**（LPC `give_gift`）：掉 `misc/xuantie-ling` → 标记 `story/bizhen`
+  - **效果**（LPC `give_gift`）：掉 `tulong:xuantie_ling`（LPC `/d/tulong/tulong/obj/xuantie-ling`）
+    → 标记 `story/bizhen`
     → 私发「你得到了玄铁令。」→ rumor「听说玄铁令落在了X的手里。」。
   """
 
@@ -17,8 +18,11 @@ defmodule Kantele.World.Story.Bizhen do
   alias Kantele.World.Story.{Gift, Lines, PlayerEffect}
 
   @mark "story/bizhen"
-  @item "misc/xuantie-ling"
+  @item "tulong:xuantie_ling"
   @min_combat_exp 400_000
+
+  @doc false
+  def item_id, do: @item
 
   @impl true
   def init_state() do

@@ -6,7 +6,8 @@ defmodule Kantele.World.Story.Guigu do
 
   - **选人**（LPC `select_character`）：`literate>50` ∧ `!story/guigu`
     （LPC 中的 `!doing` 在 ex 中不单独建模，视为不做限制）。
-  - **效果**（LPC `give_gift`）：掉 `book/guigu` → rumor「听说X捡到了奇书《鬼谷神算》。」
+  - **效果**（LPC `give_gift`）：掉 `clone_lib:guigu`（LPC `/clone/book/guigu`）
+    → rumor「听说X捡到了奇书《鬼谷神算》。」
     （不落标记，无私发文本）。
   """
 
@@ -16,8 +17,11 @@ defmodule Kantele.World.Story.Guigu do
   alias Kantele.Communication
   alias Kantele.World.Story.{Gift, Lines}
 
-  @item "book/guigu"
+  @item "clone_lib:guigu"
   @mark "story/guigu"
+
+  @doc false
+  def item_id, do: @item
 
   @impl true
   def init_state() do

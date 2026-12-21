@@ -64193,13 +64193,22 @@ chats = [
       description = "传说此丹乃是天宫中的神品，凡人吃了可以平增膂力。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
       meta = {
         value = 100000
         weight = 50
         unit = "颗"
         base_unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "str"
+          point = 85
+          name = "先天膂力"
+          msg = "突然间你只觉双臂几乎爆裂，充满了力量。"
+        }
       }
     }
 
@@ -64212,13 +64221,22 @@ chats = [
       description = "传说此丹乃是天宫中的神品，凡人吃了可以平增悟性。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
       meta = {
         value = 100000
         weight = 50
         unit = "颗"
         base_unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "int"
+          point = 85
+          name = "先天悟性"
+          msg = "突然间你只觉灵台处一片空明，舒泰无比。"
+        }
       }
     }
 
@@ -64231,13 +64249,22 @@ chats = [
       description = "传说此丹乃是天宫中的神品，凡人吃了可以平增根骨。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
       meta = {
         value = 100000
         weight = 50
         unit = "颗"
         base_unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "con"
+          point = 85
+          name = "先天根骨"
+          msg = "突然你浑身骨骼响个不停，但随即又平和了下来。"
+        }
       }
     }
 
@@ -64250,13 +64277,22 @@ chats = [
       description = "传说此丹乃是天宫中的神品，凡人吃了可以平增身法。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
       meta = {
         value = 100000
         weight = 50
         unit = "颗"
         base_unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "dex"
+          point = 85
+          name = "先天身法"
+          msg = "突然你只觉全身轻飘飘的，有股腾云驾雾的感觉。"
+        }
       }
     }
 
@@ -65300,18 +65336,23 @@ chats = [
       description = "这是一包灰黑色的药粉，据说吃了可以增强根骨。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 10000
         weight = 50
         unit = "包"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "con"
+          point = 50
+          name = "先天根骨"
+          msg = "突然你浑身骨骼响个不停，但随即又平和了下来。"
+        }
       }
-      # LPC only_do_effect = 1
-      # LPC gift_type = "con"
-      # LPC gift_name = "先天根骨"
-      # LPC gift_point = 50
     }
 
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/con2
@@ -65321,18 +65362,23 @@ chats = [
       description = "这是一颗坚硬无比黑色丹药，据说吃了可以增强根骨。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 50000
         weight = 50
         unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "con"
+          point = 70
+          name = "先天根骨"
+          msg = "突然你浑身骨骼响个不停，但随即又平和了下来。"
+        }
       }
-      # LPC only_do_effect = 1
-      # LPC gift_type = "con"
-      # LPC gift_name = "先天根骨"
-      # LPC gift_point = 70
     }
 
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/dex1
@@ -65342,18 +65388,23 @@ chats = [
       description = "这是一块制作精致的糕点，据说吃了可以增强身法。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 10000
         weight = 50
         unit = "块"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "dex"
+          point = 50
+          name = "先天身法"
+          msg = "突然你只觉全身轻飘飘的，有股腾云驾雾的感觉。"
+        }
       }
-      # LPC only_do_effect = 1
-      # LPC gift_type = "dex"
-      # LPC gift_name = "先天身法"
-      # LPC gift_point = 50
     }
 
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/dex2
@@ -65363,18 +65414,23 @@ chats = [
       description = "这是一颗有着血色光泽的药丸，据说吃后可增强身法。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 50000
         weight = 50
         unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "dex"
+          point = 70
+          name = "先天身法"
+          msg = "突然你只觉全身轻飘飘的，有股腾云驾雾的感觉。"
+        }
       }
-      # LPC only_do_effect = 1
-      # LPC gift_type = "dex"
-      # LPC gift_name = "先天身法"
-      # LPC gift_point = 70
     }
 
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/int1
@@ -65384,18 +65440,23 @@ chats = [
       description = "这是一颗通体金黄的药丸，据说吃了可以增强悟性。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 10000
         weight = 50
         unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "int"
+          point = 50
+          name = "先天悟性"
+          msg = "突然间你只觉灵台处一片空明，舒泰无比。"
+        }
       }
-      # LPC only_do_effect = 1
-      # LPC gift_type = "int"
-      # LPC gift_name = "先天悟性"
-      # LPC gift_point = 50
     }
 
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/int2
@@ -65405,18 +65466,23 @@ chats = [
       description = "这是一颗葱绿剔透的药丸，据说吃了可以增强悟性。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 50000
         weight = 50
         unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "int"
+          point = 70
+          name = "先天悟性"
+          msg = "突然间你只觉灵台处一片空明，舒泰无比。"
+        }
       }
-      # LPC only_do_effect = 1
-      # LPC gift_type = "int"
-      # LPC gift_name = "先天悟性"
-      # LPC gift_point = 70
     }
 
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/str1
@@ -65426,18 +65492,23 @@ chats = [
       description = "这是一颗通体浑圆的药丸，据说吃了可以增强膂力。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 10000
         weight = 50
         unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "str"
+          point = 50
+          name = "先天膂力"
+          msg = "突然间你只觉双臂几乎爆裂，充满了力量。"
+        }
       }
-      # LPC only_do_effect = 1
-      # LPC gift_type = "str"
-      # LPC gift_name = "先天膂力"
-      # LPC gift_point = 50
     }
 
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/gift/str2
@@ -65447,20 +65518,93 @@ chats = [
       description = "这是一颗纯白无暇的药丸，据说吃了可以增强膂力。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 50000
         weight = 50
         unit = "颗"
+        # LPC only_do_effect = 1 + gift_type/gift_name/gift_point/gift_msg → effect.kind = "gift"
+        effect = {
+          kind = "gift"
+          type = "str"
+          point = 70
+          name = "先天膂力"
+          msg = "突然间你只觉双臂几乎爆裂，充满了力量。"
+        }
       }
-      # LPC only_do_effect = 1
-      # LPC gift_type = "str"
-      # LPC gift_name = "先天膂力"
-      # LPC gift_point = 70
     }
 
+# Source: C:/files/git/mud/clone/fam/gift/perwan.c
+# Zone: clone_lib
+
+    items "perwan" {
+      name = "萦香丸"
+      aliases = ["yingxiang wan", "yingxiang", "wan"]
+      description = "一颗圆圆的丹丸，据说吃了可以变美，是每个女子梦寐以求的灵丹妙药。"
+  verbs = [
+    "get",
+    "drop",
+    "eat"
+  ]
+      meta = {
+        value = 10000
+        weight = 200
+        unit = "粒"
+        # LPC only_do_effect = 1 → effect.kind = "perwan" 专用消费端
+        effect = {
+          kind = "perwan"
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/fam/gift/kardan.c
+# Zone: clone_lib
+
+    items "kardan" {
+      name = "福缘丹"
+      aliases = ["fuyuan dan", "fuyuan", "dan"]
+      description = "一颗圆圆的仙丹，据说吃了可以增加福缘。"
+  verbs = [
+    "get",
+    "drop",
+    "eat"
+  ]
+      meta = {
+        value = 10000
+        weight = 200
+        unit = "粒"
+        # LPC only_do_effect = 1 → effect.kind = "kardan" 专用消费端
+        effect = {
+          kind = "kardan"
+        }
+      }
+    }
+
+# Source: C:/files/git/mud/clone/fam/gift/youthdan.c
+# Zone: clone_lib
+
+    items "youthdan" {
+      name = "驻颜丹"
+      aliases = ["zhuyan dan", "zhuyan", "dan"]
+      description = "一颗晶莹剔透的丹丸，据说吃了可以返老还童，天颜永驻，是每个女子梦寐以求的灵丹妙药。"
+  verbs = [
+    "get",
+    "drop",
+    "eat"
+  ]
+      meta = {
+        value = 1000000
+        weight = 200
+        unit = "粒"
+        # LPC only_do_effect = 1 → effect.kind = "youthdan" 专用消费端
+        effect = {
+          kind = "youthdan"
+        }
+      }
+    }
 # Quest milestone gift (questd.c special_bonus): LPC /clone/fam/item/baxian
     items "baxian" {
       name = "八仙石"

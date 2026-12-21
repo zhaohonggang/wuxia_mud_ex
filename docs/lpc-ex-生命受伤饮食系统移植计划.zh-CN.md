@@ -12,6 +12,9 @@
 | T3 | 在 `CombatEvent.regen/2` 中，food/water 达到 0 时给玩家施加 hunger 条件；均 > 0 时移除 | P0 | 仅对玩家（is_player?）生效；NPC 不受饥饿影响 | ✅ 已完成 |
 | T4 | 添加测试：`test/kantele/condition/hunger_test.exs` | P0 | 覆盖 duration 4/7/13 分档；food/water 恢复后条件移除；非玩家不施加 | ✅ 已完成 |
 | T5 | 添加测试：`test/kantele/feature_damage_test.exs` 补充 heal_up 食物水扣减 + 接入 regen 的集成断言 | P0 | 确认 heal_up/1 被 regen 循环调用，food/water 确实递减 | ✅ 已完成 |
+| T6 | `eat` / `drink` 支持 `in <容器>` 语法（LPC `cmds/std/eat.c` / `drink.c`） | P1 | 从背包/房间容器取物后走原消费流程；`eat_command.ex` / `drink_command.ex` 拆分 `" in "` | ✅ 已完成（2026-12-21） |
+| T7 | `only_do_effect` 天赋仙丹 `do_effect`（LPC `clone/fam/gift/*.c`）+ `eat` 放宽 only_do_effect 入口 | P1 | 见 `docs/lpc-ex-丹药天赋系统移植计划.zh-CN.md`（G1–G5） | ✅ 已完成（2026-12-21） |
+| T8 | `food_remaining` 叠口消耗（LPC `eat.c` stackable）、`drink` 的 `can_drink` 分支、`kao`/`broil`（LPC `meat.h` 生肉烤熟） | P1 | 逐项对齐 LPC 文案与分支 | ✅ 已完成 |
 
 ## 2. 实现细节
 

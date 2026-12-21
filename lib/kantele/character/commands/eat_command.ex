@@ -30,6 +30,7 @@ defmodule Kantele.Character.EatCommand do
   alias Kantele.Character.CommandView
   alias Kantele.Character.Records
   alias Kantele.Item.Effect
+  alias Kantele.Item.Effect.Gift
   alias Kantele.Item.Effect.Naobaijin
   alias Kantele.Item.Effect.Pill
   alias Kantele.Character.Precepts
@@ -91,15 +92,19 @@ defmodule Kantele.Character.EatCommand do
       end)
 
     case container_instance do
-      nil -> nil
+      nil ->
+        nil
+
       container ->
         contents = Container.contents(container)
 
         case Enum.find(contents, fn inst ->
-          item = Kantele.World.Item.fetch(inst.item_id)
-          inst.id == item_name || item.callback_module.matches?(item, item_name)
-        end) do
-          nil -> nil
+               item = Kantele.World.Item.fetch(inst.item_id)
+               inst.id == item_name || item.callback_module.matches?(item, item_name)
+             end) do
+          nil ->
+            nil
+
           instance ->
             # 取出容器内物品放入背包，复用后续 eat 的 inventory 消费逻辑
             character = take_from_container(character, container, instance)
@@ -120,7 +125,11 @@ defmodule Kantele.Character.EatCommand do
     case Enum.find(character.inventory, &(&1.id == container_instance.id)) do
       nil ->
         # 容器在房间地面：走 Room 进程取出，再放入背包
-        case Kantele.World.Room.take_container_item(character.room_id, container_instance.id, instance.id) do
+        case Kantele.World.Room.take_container_item(
+               character.room_id,
+               container_instance.id,
+               instance.id
+             ) do
           {:ok, taken} ->
             %{character | inventory: [taken | character.inventory]}
 
@@ -145,7 +154,11 @@ defmodule Kantele.Character.EatCommand do
   end
 
   defp edible?(item) do
-    Verb.has_matching_verb?(item.verbs, :eat, %Verb.Context{location: "inventory/self"})
+    # LPC eat.c：`if (ob->query("only_do_effect")) return ob->do_effect(me);`
+    # —— only_do_effect 物品不经过 verbs 判定。EX 以 `meta.effect.kind` 承载
+    # （gift/perwan/kardan/youthdan，见 Kantele.Item.Effect.Gift）。
+    Verb.has_matching_verb?(item.verbs, :eat, %Verb.Context{location: "inventory/self"}) or
+      Gift.gift_effect?(item.meta || %{})
   end
 
   defp eat(conn, character, instance, item) do
@@ -157,6 +170,10 @@ defmodule Kantele.Character.EatCommand do
         conn
         |> render(CommandView, "text", %{text: "这块…还是生的，烤熟了再吃吧。\n"})
         |> prompt(CommandView, "prompt", %{})
+
+      # LPC only_do_effect 天赋仙丹（clone/fam/gift/*.c do_effect）
+      Gift.gift_effect?(meta) ->
+        eat_gift(conn, character, instance, item, meta)
 
       # LPC only_do_effect：只执行 do_effect，不消耗食物（如丹药、礼物等）
       Map.get(meta, :only_do_effect) || Map.get(meta, "only_do_effect") ->
@@ -183,6 +200,28 @@ defmodule Kantele.Character.EatCommand do
 
       true ->
         eat_food(conn, character, instance, item, meta)
+    end
+  end
+
+  # --- 天赋仙丹（LPC clone/fam/gift/*.c::do_effect）---------------------------
+
+  defp eat_gift(conn, character, instance, item, _meta) do
+    case Gift.apply(character, item) do
+      {:reject, text} ->
+        conn
+        |> render(CommandView, "text", %{text: text})
+        |> prompt(CommandView, "prompt", %{})
+
+      {:ok, character, %{vision: vision, self_text: self_text}} ->
+        character = %{character | inventory: drop_instance(character.inventory, instance)}
+
+        conn
+        |> put_character(character)
+        |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+        |> render_actor_vision(vision)
+        |> render_self_text(self_text)
+        |> prompt(CommandView, "prompt", %{})
+        |> save()
     end
   end
 
@@ -314,7 +353,7 @@ defmodule Kantele.Character.EatCommand do
 
       # LPC eat.c：food 已达上限则拒服，不能再塞
       is_integer(food_value) and food_value > 0 and
-        current_food >= Kantele.Feature.Damage.max_food_capacity(character) ->
+          current_food >= Kantele.Feature.Damage.max_food_capacity(character) ->
         conn
         |> render(CommandView, "text", %{text: "你已经吃太饱了，再也塞不下任何东西了。\n"})
         |> prompt(CommandView, "prompt", %{})
@@ -322,62 +361,87 @@ defmodule Kantele.Character.EatCommand do
       true ->
         vitals = vitals0
         stats = character.meta.stats || %{}
+
         case Effect.consume(vitals, stats, meta) do
-      {:reject, reason} ->
-        conn
-        |> render(CommandView, "text", %{text: "#{reason}\n"})
-        |> prompt(CommandView, "prompt", %{})
+          {:reject, reason} ->
+            conn
+            |> render(CommandView, "text", %{text: "#{reason}\n"})
+            |> prompt(CommandView, "prompt", %{})
 
-      {:ok, effect} ->
-        new_meta =
-          character.meta
-          |> Map.put(:vitals, effect.vitals)
-          |> Map.put(:stats, effect.stats)
+          {:ok, effect} ->
+            new_meta =
+              character.meta
+              |> Map.put(:vitals, effect.vitals)
+              |> Map.put(:stats, effect.stats)
 
-        # LPC eat.c：food_remaining stackable —— 每吃一口减 1，用完则销毁，否则保留
-        character =
-          if is_integer(food_remaining) and food_remaining > 0 do
-            new_remaining = food_remaining - 1
-            if new_remaining < 1 do
-              # 吃完，销毁实例
-              %{character | inventory: drop_instance(character.inventory, instance), meta: new_meta}
-            else
-              # 还有剩余，更新实例 meta 并保留
-              updated_instance = %{instance | attrs: Map.put(instance.attrs || %{}, "food_remaining", new_remaining)}
-              %{character | inventory: replace_instance(character.inventory, updated_instance), meta: new_meta}
-            end
-          else
-            # 无 food_remaining，按原逻辑销毁实例
-            %{character | inventory: drop_instance(character.inventory, instance), meta: new_meta}
-          end
+            # LPC eat.c：food_remaining stackable —— 每吃一口减 1，用完则销毁，否则保留
+            character =
+              if is_integer(food_remaining) and food_remaining > 0 do
+                new_remaining = food_remaining - 1
 
-        # 戒律：食肉破荤戒（item.meta.is_meat）→ 增 guilty（落盘由下方 save 统一处理）
-        character = if Precepts.meat_item?(item), do: Precepts.violate(character, :eat_meat), else: character
+                if new_remaining < 1 do
+                  # 吃完，销毁实例
+                  %{
+                    character
+                    | inventory: drop_instance(character.inventory, instance),
+                      meta: new_meta
+                  }
+                else
+                  # 还有剩余，更新实例 meta 并保留
+                  updated_instance = %{
+                    instance
+                    | attrs: Map.put(instance.attrs || %{}, "food_remaining", new_remaining)
+                  }
 
-        text = if is_integer(food_remaining) and food_remaining > 0 and (food_remaining - 1) < 1 do
-          narrator_finish(item)
-        else
-          narrator(item, effect)
+                  %{
+                    character
+                    | inventory: replace_instance(character.inventory, updated_instance),
+                      meta: new_meta
+                  }
+                end
+              else
+                # 无 food_remaining，按原逻辑销毁实例
+                %{
+                  character
+                  | inventory: drop_instance(character.inventory, instance),
+                    meta: new_meta
+                }
+              end
+
+            # 戒律：食肉破荤戒（item.meta.is_meat）→ 增 guilty（落盘由下方 save 统一处理）
+            character =
+              if Precepts.meat_item?(item),
+                do: Precepts.violate(character, :eat_meat),
+                else: character
+
+            text =
+              if is_integer(food_remaining) and food_remaining > 0 and food_remaining - 1 < 1 do
+                narrator_finish(item)
+              else
+                narrator(item, effect)
+              end
+
+            should_broadcast =
+              is_integer(food_remaining) and food_remaining > 0 and food_remaining - 1 < 1
+
+            conn =
+              if should_broadcast do
+                conn
+                |> put_character(character)
+                |> Helpers.broadcast_vision(character.room_id, "$N将剩下的#{item.name}吃得干干净净。\n",
+                  exclude_actor: true
+                )
+              else
+                conn
+                |> put_character(character)
+              end
+
+            conn
+            |> render(CommandView, "text", %{text: text})
+            |> prompt(CommandView, "prompt", %{})
+            |> save()
         end
-
-        should_broadcast = is_integer(food_remaining) and food_remaining > 0 and (food_remaining - 1) < 1
-
-        conn =
-          if should_broadcast do
-            conn
-            |> put_character(character)
-            |> Helpers.broadcast_vision(character.room_id, "$N将剩下的#{item.name}吃得干干净净。\n", exclude_actor: true)
-          else
-            conn
-            |> put_character(character)
-          end
-
-        conn
-        |> render(CommandView, "text", %{text: text})
-        |> prompt(CommandView, "prompt", %{})
-        |> save()
     end
-  end
   end
 
   # 食物/药效文案：药效（medicine）→ "服下...热气"；纯食物 → "吃下...肚子舒服"
@@ -404,7 +468,9 @@ defmodule Kantele.Character.EatCommand do
   end
 
   defp replace_instance(inventory, instance) do
-    Enum.map(inventory, fn inst -> if Map.get(inst, :id) == instance.id, do: instance, else: inst end)
+    Enum.map(inventory, fn inst ->
+      if Map.get(inst, :id) == instance.id, do: instance, else: inst
+    end)
   end
 
   defp save(conn) do
