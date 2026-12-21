@@ -3258,6 +3258,9 @@ chats = [
       jiali = 800
 }
 
+  # LPC d/death/npc/yanluo.c:92-100 的八个 ask_quest 闭包键（锁阳丹/炼制/炼丹/
+  # 任务/交差/期限/原料/药引）由 ask_handler 实现；下列 inquire about ... 占位
+  # 是转换器残留，AskCommand 优先分发 ask_handler，运行期不会读到。
   inquiries = [
     { key = "here" value = "这便是阎罗地府，到阳间一谈，嘿嘿，没人不怕！" },
     { key = "name" value = "哼！连老夫都不认得，想来是活的太久了！" },

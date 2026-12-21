@@ -78,11 +78,14 @@ defmodule Kantele.World.HellZhenTest do
   defp output(conn) do
     conn.output
     |> Enum.map(fn
-      %Kalevala.Character.Conn.Text{data: data} -> IO.iodata_to_binary(data)
+      %Kalevala.Character.Conn.Text{data: data} ->
+        IO.iodata_to_binary(data)
+
       %Kalevala.Character.Conn.EventText{text: %Kalevala.Character.Conn.Text{data: data}} ->
         IO.iodata_to_binary(data)
 
-      _ -> ""
+      _ ->
+        ""
     end)
     |> Enum.join()
   end
@@ -142,10 +145,12 @@ defmodule Kantele.World.HellZhenTest do
   describe "LPC invocation / check_status" do
     test "ap=1500；dp=force+martial-cognize；命中才扣血" do
       weak = character()
+
       assert %{ap: 1500, dp: 0, hit?: true, damage: 3000} =
                HellZhen.invocation(weak, fn n -> n end)
 
       strong = character(skills: %{"force" => 2000, "martial-cognize" => 2000})
+
       assert %{ap: 1500, dp: 4000, hit?: false, damage: 0} =
                HellZhen.invocation(strong, fn n -> n end)
     end
@@ -173,25 +178,15 @@ defmodule Kantele.World.HellZhenTest do
       assert HellZhen.gate_error(character(combat_exp: 1000)) =~ "经验不够"
       assert HellZhen.gate_error(character(env: %{})) =~ "元婴出世"
 
-      assert HellZhen.gate_error(
-               character(env: %{animaout: true, couple: "李四"})
-             ) =~ "家庭"
+      assert HellZhen.gate_error(character(env: %{animaout: true, couple: "李四"})) =~ "家庭"
 
-      assert HellZhen.gate_error(
-               character(env: %{animaout: true, bunch: "某帮"})
-             ) =~ "帮派"
+      assert HellZhen.gate_error(character(env: %{animaout: true, bunch: "某帮"})) =~ "帮派"
 
-      assert HellZhen.gate_error(
-               character(env: %{animaout: true, brothers: ["李四"]})
-             ) =~ "结义兄弟"
+      assert HellZhen.gate_error(character(env: %{animaout: true, brothers: ["李四"]})) =~ "结义兄弟"
 
-      assert HellZhen.gate_error(
-               character(env: %{animaout: true, league: "某盟"})
-             ) =~ "同盟"
+      assert HellZhen.gate_error(character(env: %{animaout: true, league: "某盟"})) =~ "同盟"
 
-      assert HellZhen.gate_error(
-               character(env: %{animaout: true, HellZhenPass: true})
-             ) =~ "免了吧"
+      assert HellZhen.gate_error(character(env: %{animaout: true, HellZhenPass: true})) =~ "免了吧"
 
       # 锁阳丹硬门：默认角色未完成锁阳丹任务，因此被拒
       assert HellZhen.gate_error(character()) =~ "锁阳丹"
@@ -244,28 +239,34 @@ defmodule Kantele.World.HellZhenTest do
   # ---------------------------------------------------------------------------
 
   describe "Yanluo.ask_specs/0 「锁阳丹」" do
-    test "check：无任务记录 → :ok 放行领取" do
-      assert Yanluo.ask_specs()["锁阳丹"].check.(character(), %Character{}) == :ok
+    # LPC yanluo.c:154 ask_quest() 的阳人门：活人不可领地府差事
+    defp ghost(c), do: %{c | meta: %{c.meta | env: %{ghost: true}}}
+
+    test "check：无任务记录的幽灵 → :ok 放行问询" do
+      assert Yanluo.ask_specs()["锁阳丹"].check.(ghost(character()), %Character{}) == :ok
     end
 
-    test "check：任务已解 → {:error, :done}" do
+    test "check：任务已解的幽灵 → LPC 谢绝文案" do
       solved_quests =
         Quest.new()
         |> Quest.set_solved(%{file: "hell_quest/锁阳丹"})
         |> elem(1)
 
-      c = character()
+      c = ghost(character())
       c = %{c | meta: %{c.meta | quests: solved_quests}}
-      assert {:error, :done} = Yanluo.ask_specs()["锁阳丹"].check.(c, %Character{})
+
+      assert {:error, "上次的事情真是多谢谢你了。"} = Yanluo.ask_specs()["锁阳丹"].check.(c, %Character{})
     end
 
-    test "check：任务在办中 → {:error, :duplicate}" do
+    test "check：任务在办中的幽灵 → LPC 催料文案" do
       spec = %{file: "hell_quest/锁阳丹", item: ["longdan", "hugu", "yumao", "jiake"]}
       {:ok, quests} = Quest.set_todo(Quest.new(), spec)
 
-      c = character()
+      c = ghost(character())
       c = %{c | meta: %{c.meta | quests: quests}}
-      assert {:error, :duplicate} = Yanluo.ask_specs()["锁阳丹"].check.(c, %Character{})
+
+      assert {:error, "我要的原料你都备齐了吗？你这人怎么这么罗嗦？"} =
+               Yanluo.ask_specs()["锁阳丹"].check.(c, %Character{})
     end
 
     test "execute 构造正确的 quest spec 并置入 PlayerMeta.quests" do
@@ -286,8 +287,33 @@ defmodule Kantele.World.HellZhenTest do
   describe "SuoyangdanAccept.handle/5" do
     test "发送 suoyangdan/give-ingredient 事件，数据包含 item_id/instance_id/from/to" do
       reply_to = self()
-      vitals = %Vitals{qi: 5000, max_qi: 5000, jing: 2000, max_jing: 2000, jingli: 2000, max_jingli: 3000, neili: 9000, max_neili: 10000}
-      stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, performs: MapSet.new(), combat_exp: 0, score: 0, potential: 0, learned_points: 0, weiwang: 0}
+
+      vitals = %Vitals{
+        qi: 5000,
+        max_qi: 5000,
+        jing: 2000,
+        max_jing: 2000,
+        jingli: 2000,
+        max_jingli: 3000,
+        neili: 9000,
+        max_neili: 10000
+      }
+
+      stats = %Stats{
+        str: 20,
+        dex: 20,
+        con: 20,
+        int: 20,
+        skills: %{},
+        mapped: %{},
+        performs: MapSet.new(),
+        combat_exp: 0,
+        score: 0,
+        potential: 0,
+        learned_points: 0,
+        weiwang: 0
+      }
+
       npc = %Character{
         id: "npc-yanluo",
         name: "十殿阎罗",
@@ -295,21 +321,23 @@ defmodule Kantele.World.HellZhenTest do
         inventory: [],
         meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Combat.new()}
       }
+
       item_instance = %Instance{id: "inst-longdan-1", item_id: "longdan"}
       data = %{reply_to: reply_to, from_id: "player-1"}
 
       SuoyangdanAccept.handle(build_conn(npc), npc, item_instance, data, "张三")
 
       assert_receive %Kalevala.Event{
-               topic: "suoyangdan/give-ingredient",
-               data: %{
-                 item_id: "longdan",
-                 instance_id: "inst-longdan-1",
-                 from_id: "player-1",
-                 to_id: "npc-yanluo",
-                 from_name: "张三"
-               }
-             }, 1000
+                       topic: "suoyangdan/give-ingredient",
+                       data: %{
+                         item_id: "longdan",
+                         instance_id: "inst-longdan-1",
+                         from_id: "player-1",
+                         to_id: "npc-yanluo",
+                         from_name: "张三"
+                       }
+                     },
+                     1000
     end
   end
 
@@ -338,6 +366,7 @@ defmodule Kantele.World.HellZhenTest do
         Enum.all?(["longdan", "hugu", "yumao", "jiake"], fn iid ->
           Quest.get_item(q5, spec, iid) >= 1
         end)
+
       assert all_collected == true
 
       # 置位已解
@@ -408,7 +437,9 @@ defmodule Kantele.World.HellZhenTest do
 
       assert_receive %Event{topic: "character/hell_zhen_step", data: %{phase: "check"}}, 1000
       assert_receive %Event{topic: "character/hell_zhen_step", data: %{phase: "interlude"}}, 1000
-      assert_receive %Event{topic: "character/hell_zhen_step", data: %{phase: "round", round: 2}}, 1000
+
+      assert_receive %Event{topic: "character/hell_zhen_step", data: %{phase: "round", round: 2}},
+                     1000
     end
 
     test "第 18 层不排 interlude，改排 winning" do
@@ -520,8 +551,8 @@ defmodule Kantele.World.HellZhenTest do
         Quest.new()
         |> Quest.set_solved(%{file: "hell_quest/锁阳丹"})
         |> elem(1)
-      granted_with_quest =
-        %{granted | meta: %{granted.meta | quests: solved_quests}}
+
+      granted_with_quest = %{granted | meta: %{granted.meta | quests: solved_quests}}
       assert HellZhen.gate_error(granted_with_quest) == nil
     end
   end

@@ -206,6 +206,12 @@ defmodule Kantele.Character.AskCommand do
             )
             |> prompt(CommandView, "prompt", %{})
 
+          {:ok, :silent, new_character} ->
+            # LPC ask_quest 自己发 message_vision/say/whisper，命令层不再追加回执
+            conn
+            |> put_character(new_character)
+            |> prompt(CommandView, "prompt", %{})
+
           {:ok, msg, new_character} ->
             # AskHandler 返回自定义成功消息 + 更新后的角色（如孟婆汤）
             conn

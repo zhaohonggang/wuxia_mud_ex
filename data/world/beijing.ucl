@@ -7478,6 +7478,8 @@ name = "喇嘛"
     str = 21
   }
 
+  # LPC d/beijing/npc/liandan_tongzi.c:32-39 的五个 ask_caiyao 闭包键由
+  # ask_handler 实现；下列 inquire about ... 占位是转换器残留。
   inquiries = [
     { key = "yaocai" value = " inquire about caiyao (unimplemented)" },
     { key = "草药" value = " inquire about caiyao (unimplemented)" },
@@ -7486,8 +7488,11 @@ name = "喇嘛"
     { key = "采药" value = " inquire about caiyao (unimplemented)" }
   ]
 
+  caiyao = 12
+  ask_handler = "Kantele.NPC.LiandanTongzi"
+
   accept = [
-    { kind = "any" accept = false msg = ["我什么时候叫你拿这个给我的？", "是谁帮你找的东西来敷衍我，别以为我小就好骗。", "你欺我小啊？拿这种东西骗我。", "好吧，让我来给你加工。", "你现在直接去丹房炼丹（liandan）就行了。"] }
+    { kind = "liandan_caiyao" msg = ["我什么时候叫你拿这个给我的？", "是谁帮你找的东西来敷衍我，别以为我小就好骗。", "你欺我小啊？拿这种东西骗我。", "好吧，让我来给你加工。", "你现在直接去丹房炼丹（liandan）就行了。"] }
   ]
     }
 

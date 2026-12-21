@@ -197,6 +197,9 @@ defmodule Kantele.Character.Events do
       # 锁阳丹药引回执（阎罗进程 → 玩家进程，收四味药引 + 置位已解）
       event("suoyangdan/give-ingredient", :suoyangdan_give_ingredient)
 
+      # 炼丹房小童收草药回执（小童进程 → 玩家进程，四道门 + 经验/潜能奖励）
+      event("liandan/caiyao", :liandan_caiyao)
+
       # 猎人收捕兽夹回执（猎人进程 → 玩家进程，置位 marks/hunter 放行捕猎教学）
       event("hunter/give-trap", :hunter_give_trap)
 

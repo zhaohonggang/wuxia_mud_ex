@@ -114,6 +114,9 @@ defmodule Kantele.Character.GiveEvent do
       {:suoyangdan} ->
         Kantele.World.SuoyangdanAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:liandan_caiyao} ->
+        Kantele.World.LiandanCaiyaoAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:hunter} ->
         Kantele.World.HunterAccept.handle(conn, npc, item_instance, data, from_name)
 
@@ -242,6 +245,9 @@ defmodule Kantele.Character.GiveEvent do
           {:wuxiuwen} ->
             acc
 
+          :liandan_caiyao ->
+            acc
+
           {:hunter} ->
             acc
 
@@ -288,6 +294,7 @@ defmodule Kantele.Character.GiveEvent do
               :forge -> {:forge}
               :wuxiuwen -> {:wuxiuwen}
               :suoyangdan -> {:suoyangdan}
+              :liandan_caiyao -> {:liandan_caiyao}
               :hunter -> {:hunter}
               :wudu_jinshe -> {:wudu_jinshe}
               :wudu_weapon -> {:wudu_weapon}
@@ -343,6 +350,9 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "suoyangdan"} = rule, item) do
     if rule.id == item.id, do: :suoyangdan, else: :miss
   end
+
+  # 炼丹房小童收草药：命中即交给 Kantele.World.LiandanCaiyaoAccept 处理
+  defp rule_hit(%{kind: "liandan_caiyao"}, _item), do: :liandan_caiyao
 
   # 猎人收捕兽夹：命中即交给 Kantele.World.HunterAccept 处理（衡阳猎人）
   defp rule_hit(%{kind: "hunter"} = rule, item) do
@@ -1259,6 +1269,110 @@ defmodule Kantele.Character.GiveEvent do
     {quests, rewards}
   end
 
+  # ---- 炼丹房小童收草药回执（小童进程 → 玩家进程）----
+  # LPC d/beijing/npc/liandan_tongzi.c:83-111 accept_object() 的四道门与奖励。
+  # 玩家侧才能安全改 temp/stats/inventory 并落盘，NPC 侧只投递事件。
+  def liandan_caiyao(conn, %{
+        data: %{item_id: item_id, instance_id: instance_id, from_id: from_id} = data
+      }) do
+    character = conn.character
+
+    if from_id == character.id do
+      caiyao = liandan_temp(character.meta.temp, :caiyao) || 0
+      room_id = Map.get(data, :room_id) || character.room_id
+
+      cond do
+        caiyao < 1 ->
+          npc_say(conn, room_id, "小童说道：我什么时候叫你拿这个给我的？")
+
+        caiyao == 1 ->
+          npc_say(conn, room_id, "小童说道：是谁帮你找的东西来敷衍我，别以为我小就好骗。")
+
+        true ->
+          item =
+            case Items.get(item_id),
+              do:
+                (
+                  {:ok, found} -> found
+                  _ -> nil
+                )
+
+          if item && String.contains?(item.name, "不知名草药") do
+            liandan_caiyao_success(conn, character, room_id, instance_id)
+          else
+            npc_say(conn, room_id, "小童说道：你欺我小啊？拿这种东西骗我。\n")
+          end
+      end
+    else
+      conn
+    end
+  end
+
+  defp liandan_caiyao_success(conn, character, room_id, instance_id) do
+    conn =
+      conn
+      |> npc_say(room_id, "小童说道：好吧，让我来给你加工。")
+      |> npc_say(room_id, "小童说道：你现在直接去丹房炼丹（liandan）就行了。")
+
+    exp = 2 + :rand.uniform(2) - 1
+    pot = 1 + :rand.uniform(2) - 1
+    stats = character.meta.stats || struct(Kantele.Character.Stats)
+    new_stats = %{stats | combat_exp: stats.combat_exp + exp, potential: stats.potential + pot}
+
+    # LPC：加完潜能后若超过 query_potential_limit() 则本次只报 1 点
+    pot =
+      if new_stats.potential > Kantele.Character.Stats.potential_limit(stats), do: 1, else: pot
+
+    inventory = Enum.reject(character.inventory, fn inst -> inst.id == instance_id end)
+
+    meta =
+      character.meta
+      |> PlayerMeta.delete_temp(:caiyao)
+      |> PlayerMeta.put_temp(:liandan, 2)
+      |> Map.put(:stats, new_stats)
+
+    character = %{character | inventory: inventory, meta: meta}
+    Records.save(character)
+
+    conn
+    |> put_character(character)
+    |> render(
+      CommandView,
+      "text",
+      %{text: "你获得了#{liandan_number(exp)}点经验和#{liandan_number(pot)}点潜能。\n"}
+    )
+    |> prompt(CommandView, "prompt", %{})
+  end
+
+  defp npc_say(conn, room_id, text) when is_binary(room_id) do
+    Helpers.broadcast_vision(conn, room_id, text)
+  end
+
+  defp npc_say(conn, _room_id, _text), do: conn
+
+  defp liandan_temp(temp, key) do
+    case Map.get(temp || %{}, key) || Map.get(temp || %{}, to_string(key)) do
+      nil ->
+        nil
+
+      value when is_binary(value) ->
+        case Integer.parse(value),
+          do:
+            (
+              {n, ""} -> n
+              _ -> nil
+            )
+
+      value ->
+        value
+    end
+  end
+
+  defp liandan_number(1), do: "一"
+  defp liandan_number(2), do: "二"
+  defp liandan_number(3), do: "三"
+  defp liandan_number(n), do: to_string(n)
+
   # ---- 猎人收捕兽夹回执（猎人进程 → 玩家进程）----
   # 猎人收下捕兽夹后，通过 `hunter/give-trap` 事件送达玩家：
   #   玩家侧移除该捕兽夹实例（LPC accept_object 返回 1 → 物品移入猎人背包），
@@ -1356,7 +1470,8 @@ defmodule Kantele.Character.GiveEvent do
           conn
           |> put_character(character)
           |> render(CommandView, "text", %{
-            text: "你把「楞伽经」交给了觉远大师。\n觉远大师满脸欢喜地对你道：施主宅心仁厚，日后必有大成，贫僧多谢了。\n无数好事之人贪图于此，乃是为了这本经书里所记载的一门武功。\n施主为人忠厚正直，倘若不嫌弃，贫僧倒是可以将这门武功的一部分传授于你。\n{HIC}觉远同意传授你「少林九阳功」。{NOR}\n"
+            text:
+              "你把「楞伽经」交给了觉远大师。\n觉远大师满脸欢喜地对你道：施主宅心仁厚，日后必有大成，贫僧多谢了。\n无数好事之人贪图于此，乃是为了这本经书里所记载的一门武功。\n施主为人忠厚正直，倘若不嫌弃，贫僧倒是可以将这门武功的一部分传授于你。\n{HIC}觉远同意传授你「少林九阳功」。{NOR}\n"
           })
           |> prompt(CommandView, "prompt", %{})
 

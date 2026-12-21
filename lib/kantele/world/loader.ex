@@ -1665,6 +1665,7 @@ defmodule Kantele.World.Loader do
            "wuxiuwen",
            "reborn",
            "suoyangdan",
+           "liandan_caiyao",
            "hunter",
            "wudu_jinshe",
            "wudu_weapon",

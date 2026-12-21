@@ -162,38 +162,42 @@ def load_lpc_npcs(area_filter=None):
     return result
 
 
+def _get_nested(ex_attrs, path):
+    """按路径取值；路径为元组时逐级查找；找不到返回 None。"""
+    val = ex_attrs
+    for p in path:
+        val = val.get(p, {}) if isinstance(val, dict) else None
+        if val is None:
+            return None
+    return val
+
+
 def compare(lpc_attrs, ex_attrs):
     """对比 LPC 和 EX 的 NPC 属性，返回差异列表。"""
     diffs = []
 
-    # 简单字段对比
+    # 简单字段对比：(LPC键, EX查找路径)
+    # str/int/con/dex/max_* 在 UCL 字符块顶层，combat_exp/jiali/attitude 在 combat 块内
     simple_fields = [
-        ('gender', 'gender'),
-        ('age', 'age'),
-        ('score', 'score'),
-        ('shen_type', 'shen_type'),
-        ('str', ('combat', 'str')),
-        ('int', ('combat', 'int')),
-        ('con', ('combat', 'con')),
-        ('dex', ('combat', 'dex')),
+        ('gender', ('gender',)),
+        ('age', ('age',)),
+        ('score', ('score',)),
+        ('shen_type', ('shen_type',)),
+        ('str', ('str',)),
+        ('int', ('int',)),
+        ('con', ('con',)),
+        ('dex', ('dex',)),
         ('combat_exp', ('combat', 'combat_exp')),
-        ('max_qi', ('combat', 'max_qi')),
-        ('max_jing', ('combat', 'max_jing')),
-        ('max_neili', ('combat', 'max_neili')),
+        ('max_qi', ('max_qi',)),
+        ('max_jing', ('max_jing',)),
+        ('max_neili', ('max_neili',)),
         ('jiali', ('combat', 'jiali')),
         ('attitude', ('combat', 'attitude')),
     ]
 
     for lpc_key, ex_path in simple_fields:
         lpc_val = lpc_attrs.get(lpc_key)
-        if isinstance(ex_path, tuple):
-            ex_val = ex_attrs
-            for p in ex_path:
-                ex_val = ex_val.get(p, {}) if isinstance(ex_val, dict) else None
-                if ex_val is None:
-                    break
-        else:
-            ex_val = ex_attrs.get(ex_path)
+        ex_val = _get_nested(ex_attrs, ex_path)
 
         # 只有 LPC 有值才比较
         if lpc_val is not None:

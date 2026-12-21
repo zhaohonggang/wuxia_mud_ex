@@ -9,11 +9,96 @@ defmodule Kantele.Character.AcceptCommand do
 
   use Kalevala.Character.Command
 
+  alias Kalevala.Event
   alias Kantele.Character.Combat
   alias Kantele.Character.CommandView
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Records
+  alias Kantele.NPC.Yanluo
+  alias Kantele.Scheduler
+  alias Kantele.World.Room
   alias Kantele.World.Story.Challenger
 
   def run(conn, _params) do
+    case maybe_yanluo_quest(conn) do
+      {:ok, conn} -> conn
+      :passthrough -> challenger_run(conn)
+    end
+  end
+
+  # LPC yanluo.c::add_action("do_accept", "accept")：阎罗问询后 accept 优先于
+  # 神秘挑战者的 accept（挑战者路径保持原样）。
+  defp maybe_yanluo_quest(conn) do
+    character = conn.character
+
+    case PlayerMeta.get_temp(character.meta, :yanluo_quest) do
+      %{npc_id: "death:yanluo"} = session ->
+        if character.room_id == Map.get(session, :room_id) do
+          accept_yanluo_quest(conn, character, session)
+        else
+          :passthrough
+        end
+
+      _ ->
+        :passthrough
+    end
+  end
+
+  defp accept_yanluo_quest(conn, character, session) do
+    room_id = Map.get(session, :room_id) || character.room_id
+
+    case Yanluo.accept_quest(character) do
+      {:ok, accepted} ->
+        Records.save(accepted)
+
+        if is_pid(accepted.pid) do
+          send(
+            accepted.pid,
+            {:room_message, "\n你决定帮助十殿阎罗寻找锁阳丹的四种原料。\n"}
+          )
+        end
+
+        Room.tell_room(%{id: room_id}, "\n十殿阎罗「哈哈哈」大笑几声。\n")
+
+        Room.tell_room(
+          %{id: room_id},
+          "十殿阎罗对#{accepted.name}说道：那老夫就多谢谢你了。\n"
+        )
+
+        # LPC call_out("give_gold", 2, me)：10,000,000 铜钱 = 一千两黄金
+        if is_pid(accepted.pid) do
+          Scheduler.schedule_once(2_000, fn ->
+            send(
+              accepted.pid,
+              {:room_message,
+               "\n十殿阎罗随手一挥，登时变出一大堆金子，递给你。\n" <>
+                 "十殿阎罗说道：你阳间的武器在这里召唤不回来，这里的黄金足够你购买武具。\n" <>
+                 "\n你获得了一千两黄金。\n"}
+            )
+
+            # casino/payout 是已注册的「角色进程加扁平铜钱」通用事件
+            send(accepted.pid, %Event{
+              from_pid: self(),
+              topic: "casino/payout",
+              data: %{amount: 10_000_000}
+            })
+          end)
+        end
+
+        {:ok,
+         conn
+         |> put_character(accepted)
+         |> prompt(CommandView, "prompt", %{})}
+
+      {:error, reason} ->
+        {:ok,
+         conn
+         |> render(CommandView, "text", %{text: "你暂时无法接受这桩差事：#{inspect(reason)}\n"})
+         |> prompt(CommandView, "prompt", %{})}
+    end
+  end
+
+  defp challenger_run(conn) do
     character = conn.character
 
     cond do
