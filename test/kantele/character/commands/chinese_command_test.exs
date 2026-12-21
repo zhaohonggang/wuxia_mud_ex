@@ -90,14 +90,14 @@ defmodule Kantele.Character.ChineseCommandTest do
     end
 
     test "无参数返回帮助" do
-      conn = ChineseCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = ChineseCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "查询、设置武功中文名称"
       assert text =~ "指令格式：chinese <英文>"
     end
 
     test "无参数（%{}）不报错" do
-      conn = ChineseCommand.run(build_conn(mortal()), %{})
+      conn = ChineseCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
       assert text =~ "查询、设置武功中文名称"
     end

@@ -90,13 +90,13 @@ defmodule Kantele.Character.CleartempCommandTest do
     end
 
     test "无参数返回帮助" do
-      conn = CleartempCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = CleartempCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "指令格式：cleartemp <玩家ID>"
     end
 
     test "无参数（%{}）不报错" do
-      conn = CleartempCommand.run(build_conn(mortal()), %{})
+      conn = CleartempCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
       assert text =~ "指令格式：cleartemp <玩家ID>"
     end

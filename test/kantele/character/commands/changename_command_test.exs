@@ -90,13 +90,13 @@ defmodule Kantele.Character.ChangenameCommandTest do
     end
 
     test "无参数返回提示" do
-      conn = ChangenameCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = ChangenameCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "你要修改哪一个玩家的中文名字？"
     end
 
     test "无参数（%{}）不报错" do
-      conn = ChangenameCommand.run(build_conn(mortal()), %{})
+      conn = ChangenameCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
       assert text =~ "你要修改哪一个玩家的中文名字？"
     end

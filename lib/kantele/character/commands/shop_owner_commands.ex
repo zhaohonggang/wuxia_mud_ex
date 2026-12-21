@@ -632,11 +632,15 @@ defmodule Kantele.Character.InviteCommand do
   end
 end
 
-defmodule Kantele.Character.BanCommand do
+defmodule Kantele.Character.ShopOwnerBanCommand do
   @moduledoc """
-  黑户：`ban [id]` / `ban - <id>` / `unwelcome`（LPC `shopd.c::do_ban` / `list_ban`）
+  店铺黑户：`ban [id]` / `ban - <id>` / `unwelcome`（LPC `shopd.c::do_ban` / `list_ban`）
 
   无参列出黑户；`- <id>` 取消；最多 30 人。
+
+  注意：此模块仅供店主使用。架构师的 `ban`（LPC cmds/arch/ban.c）由
+  `Kantele.Character.BanCommand`（ban_command.ex）独立实现，两者模块名不同，
+  避免编译时覆盖。
   """
 
   use Kalevala.Character.Command

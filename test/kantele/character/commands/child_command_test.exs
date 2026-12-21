@@ -90,13 +90,13 @@ defmodule Kantele.Character.ChildCommandTest do
     end
 
     test "无参数返回提示" do
-      conn = ChildCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = ChildCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "你要查看哪个文件？"
     end
 
     test "无参数（%{}）不报错" do
-      conn = ChildCommand.run(build_conn(mortal()), %{})
+      conn = ChildCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
       assert text =~ "你要查看哪个文件？"
     end

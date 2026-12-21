@@ -90,13 +90,13 @@ defmodule Kantele.Character.BanCommandTest do
     end
 
     test "无参数返回占位提示" do
-      conn = BanCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = BanCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "EX 暂无 ban 封禁列表机制"
     end
 
     test "无参数（%{}）不报错" do
-      conn = BanCommand.run(build_conn(mortal()), %{})
+      conn = BanCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
       assert text =~ "EX 暂无 ban 封禁列表机制"
     end

@@ -90,13 +90,13 @@ defmodule Kantele.Character.CalloutsCommandTest do
     end
 
     test "无参数返回占位提示" do
-      conn = CalloutsCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = CalloutsCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "EX 暂无 callouts 定时器列表机制"
     end
 
     test "无参数（%{}）不报错" do
-      conn = CalloutsCommand.run(build_conn(mortal()), %{})
+      conn = CalloutsCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
       assert text =~ "EX 暂无 callouts 定时器列表机制"
     end

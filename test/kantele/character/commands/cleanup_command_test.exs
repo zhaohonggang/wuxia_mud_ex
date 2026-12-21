@@ -90,13 +90,13 @@ defmodule Kantele.Character.CleanupCommandTest do
     end
 
     test "无参数返回格式提示" do
-      conn = CleanupCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = CleanupCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "指令格式：cleanup <档名>"
     end
 
     test "无参数（%{}）不报错" do
-      conn = CleanupCommand.run(build_conn(mortal()), %{})
+      conn = CleanupCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
       assert text =~ "指令格式：cleanup <档名>"
     end

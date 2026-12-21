@@ -90,13 +90,13 @@ defmodule Kantele.Character.BlockadeCommandTest do
     end
 
     test "无参数返回占位提示" do
-      conn = BlockadeCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = BlockadeCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "EX 暂无 blockade 封锁时空机制"
     end
 
     test "无参数（%{}）不报错" do
-      conn = BlockadeCommand.run(build_conn(mortal()), %{})
+      conn = BlockadeCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
       assert text =~ "EX 暂无 blockade 封锁时空机制"
     end

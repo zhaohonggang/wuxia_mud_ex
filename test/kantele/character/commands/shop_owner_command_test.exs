@@ -22,7 +22,7 @@ defmodule Kantele.Character.ShopOwnerCommandTest do
   alias Kalevala.Character
   alias Kalevala.Character.Conn
   alias Kantele.Economy.Shop
-  alias Kantele.Character.{BanCommand, InviteCommand, JiezhangCommand, ModifyCommand}
+  alias Kantele.Character.{ShopOwnerBanCommand, InviteCommand, JiezhangCommand, ModifyCommand}
   alias Kantele.Character.{StockCommand, UnstockCommand}
 
   setup do
@@ -340,12 +340,12 @@ defmodule Kantele.Character.ShopOwnerCommandTest do
       conn = build_conn(owner_char())
 
       assert String.contains?(
-               output_text(BanCommand.run(conn, %{"rest" => "player_wang"})),
+               output_text(ShopOwnerBanCommand.run(conn, %{"rest" => "player_wang"})),
                "列为了黑户"
              )
 
       assert String.contains?(
-               output_text(BanCommand.run(conn, %{"rest" => "player_wang"})),
+               output_text(ShopOwnerBanCommand.run(conn, %{"rest" => "player_wang"})),
                "早已被列为黑户"
              )
 
@@ -353,7 +353,7 @@ defmodule Kantele.Character.ShopOwnerCommandTest do
       assert shop.ban == ["player_wang"]
 
       assert String.contains?(
-               output_text(BanCommand.run(conn, %{"rest" => "- player_wang"})),
+               output_text(ShopOwnerBanCommand.run(conn, %{"rest" => "- player_wang"})),
                "取消了"
              )
 
@@ -364,7 +364,7 @@ defmodule Kantele.Character.ShopOwnerCommandTest do
     test "无参列出黑户" do
       assert {:ok, _} = Shop.update_shop("yangzhou_shop", %{ban: ["a", "b"]})
       conn = build_conn(owner_char())
-      text = output_text(BanCommand.run(conn, %{}))
+      text = output_text(ShopOwnerBanCommand.run(conn, %{}))
       assert String.contains?(text, "有如下玩家")
       assert String.contains?(text, "总共有 2 个黑户")
     end
@@ -382,9 +382,9 @@ defmodule Kantele.Character.ShopOwnerCommandTest do
       assert Map.get(parsed.params, "rest") == "player_li 8"
     end
 
-    test "unwelcome <id> → BanCommand" do
+    test "unwelcome <id> → ShopOwnerBanCommand" do
       assert {:ok, parsed} = Kantele.Character.Commands.parse("unwelcome player_wang")
-      assert parsed.module == BanCommand
+      assert parsed.module == ShopOwnerBanCommand
       assert Map.get(parsed.params, "rest") == "player_wang"
     end
   end
