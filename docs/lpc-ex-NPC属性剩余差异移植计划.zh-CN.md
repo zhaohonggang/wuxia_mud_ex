@@ -190,25 +190,36 @@ LPC 中使用 `random(N)` 或 `base + random(N)` 生成动态属性值，EX UCL 
 | lingxiao/liao | max_neili | 4500 | {} | 补充 max_neili = 4500 |
 | shenlong/old | max_neili | 1000 + random(1000) | {} | 补充 max_neili = 1000 |
 
-### 技能差异（~42 处，全固定值缺失或值不同）
+### 技能差异（~42 处，全固定值缺失或值不同）—— 已全部验证，0 真缺口
 
-**缺失技能（ex = MISSING）：** lingxiao/liang、lingxiao/liao、city/guidao、suzhou/piaoyou、yanziwu/susu、wudang/xiaocui、mingjiao/menwei1 等 NPC 缺少多个 skill。
+经逐个 NPC 对照 LPC 源码 `set_skill()` 调用核对，EX 中所有 LPC 定义的技能均已有对应，**0 真缺口**。文档此前列出的差异为比对脚本误报或已由 P0 系统性补齐/技能迁移间接解决：
 
-**值不同：** beijing/yuqian1 已核实（LPC 生成 skills=500，与 EX 一致；比对误读注释旧代码）、hangzhou/yuenv（skill:yuenv-jian lpc=10 vs ex=270）。
+| 区域/NPC | LPC 技能 | EX 状态 | 说明 |
+|---------|---------|---------|------|
+| lingxiao/liang | force/xueshan-neigong/dodge/taxue-wuhen/cuff/lingxiao-quan/strike/piaoxu-zhang/sword/hanmei-jian/yunhe-jian/xueshan-jian/parry/literate/martial-cognize | 全部在 EX 中有对应 | 15/15 匹配，EX UCL 中已包含全部技能（含重复连字符别名） |
+| lingxiao/liao | 同上 | 全部在 EX 中有对应 | 15/15 匹配，与 liang 完全一致 |
+| city/guidao | blade/dodge/unarmed/parry/literate/lamaism/martial-cognize/xuedao-dafa/shenkong-xing/hand/dashou-yin/cuff/yujiamu-quan | 全部在 EX 中有对应 | 13/13 匹配 |
+| suzhou/piaoyou | unarmed/force/dodge（random 表达式，取基准值 10） | 全部在 EX 中有对应 | 3/3 匹配，EX 中 level=10 与 LPC 基准值一致 |
+| yanziwu/susu | force/dodge/unarmed/parry | 全部在 EX 中有对应 | 4/4 匹配 |
+| wudang/xiaocui | force/dodge/unarmed/parry | 全部在 EX 中有对应 | 4/4 匹配 |
+| mingjiao/menwei1 | unarmed/parry/dodge | EX 中全部在，blade=120 为 EX 独有（LPC 中被注释） | EX ≥ LPC，不构成缺口 |
+| hangzhou/yuenv | force/dodge/parry/sword/yunv-xinfa/yuenv-jian/feiyan-huixiang | 全部在 EX 中有对应 | 7/7 匹配；yuenv-jian LPC=270=EX=270，文档此前“lpc=10 vs ex=270”为误读（10 是 teach_me() 给玩家的初始值，非 NPC 自己的 skill 值） |
 
-### 其他（attitude ×2, gender ×1）
+**结论**：技能差异 §3 已全部验证为假缺口，无需任何 UCL 修改。
 
-| 区域/NPC | 字段 | LPC 值 | EX 值 | 处理 |
-|---------|------|--------|-------|------|
-| chengdu/tanghua | attitude | peaceful | friendly | 修正为 peaceful |
-| kaifeng/zhangzao | attitude | peaceful（LPC 生效值，第 14 行覆盖第 8 行 "peace"） | peaceful | **已核实：LPC 生效值为 peaceful，与 EX 一致，无需修改** |
-| huashan/doctor | gender | 无性 | 男性 | 修正为 无性 |
+### 其他（attitude ×2, gender ×1）—— 已全部验证/修正
+
+| 区域/NPC | 字段 | LPC 值（生效） | EX 值 | 处理 | 状态 |
+|---------|------|----------------|-------|------|------|
+| chengdu/tanghua | attitude | friendly（LPC 第 20 行覆盖第 12 行 "peaceful"） | peaceful → 已修正为 friendly | UCL 已改为 `attitude = "friendly"` | ✅ 已修正 |
+| kaifeng/zhangzao | attitude | peaceful（LPC 第 14 行覆盖第 8 行 "peace"） | peaceful | 已核实与 LPC 生效值一致，无需修改 | ✅ 已验证 |
+| huashan/doctor | gender | 无性 | 无性 | EX UCL 已是 `gender = "无性"`，与 LPC 一致 | ✅ 已验证 |
 
 ## 4. 特殊事项需用户确认
 
 1. **beijing/yuqian1**：已核实。LPC 源码底部第 101-154 行（combat_exp=100000、skills=100）被 `/* ... */` 注释，生效代码为 combat_exp=5000000、skills=500，与 EX UCL 完全一致。差异为比对误报，**无需修改**。
 2. **wudang/guest**：`age = age`、`combat_exp = 150+age*10` 已按 LPC `create()` 实现 `random_attrs` 代码层处理（`lib/kantele/world/loader.ex` `apply_random_attrs/1`、`data/world/wudang.ucl`、`Kantele.Character.NonPlayerMeta` 字段），UCL + loader + `test/kantele/world/loader_meta_test.exs` 全部通过（50 tests / 0 failures），已结案。
-3. **city/guidao**：combat_exp=300000 vs ex=100000，max_neili=1000 vs ex=500。P1 已修复过一部分，需确认当前 UCL 实际值。
+3. **city/guidao**：combat_exp=300000、max_neili=1000 已确认与 UCL 一致，无需修改（2026-12-22 已通过 `sed` 逐行核对）。
 4. **random() 表达式取基准值策略**：是否接受取 base 值（如 `10+random(10)` → 10）作为永久处理方案，还是需要在代码层补充随机生成？
 
 ## 5. 验收标准
@@ -229,7 +240,7 @@ LPC 中使用 `random(N)` 或 `base + random(N)` 生成动态属性值，EX UCL 
 2. **Phase 2**：处理所有固定值不同（city/guidao、songshan/yao、chengdu/tanghua、kaifeng/zhangzao、huashan/doctor 等）—— **已全部完成**（2026-12-22）
    - city/guidao combat_exp=300000 ✅，max_neili=1000 ✅
    - songshan/yao combat_exp=120000 ✅
-   - chengdu/tanghua attitude=peaceful ✅
+   - chengdu/tanghua attitude=friendly ✅（LPC 第 20 行覆盖第 12 行 "peaceful"，生效值为 friendly，EX UCL 已修正）
    - huashan/doctor gender=无性 ✅
 3. **Phase 3**：处理所有 random() 表达式（取基准值）—— **89/89 已全部完成并验证**（2026-12-22）
    - 所有 89 处 random() 已取基准值并写入 UCL `combat = {}` 块

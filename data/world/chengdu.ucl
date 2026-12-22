@@ -2360,7 +2360,7 @@ chats = [
   age = 46
 
   combat = {
-    attitude = "peaceful"
+    attitude = "friendly"
     combat_exp = 50000
   }
 
