@@ -16,6 +16,7 @@ defmodule Kantele.Character.ItemCommand do
   alias Kantele.Character.Records
   alias Kantele.World.Container
   alias Kantele.World.Corpse
+  alias Kantele.Item, as: KItem
   alias Kantele.World.Item, as: WorldItem
   alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers
@@ -722,6 +723,8 @@ defmodule Kantele.Character.ItemCommand do
   # LPC do_put()：depot → 非容器 → 计数满 → no_put → 尸体对象 →
   # 自套 → move（重量闸在房间容器上复查）。每件独立判定，
   # 拒绝文案经 tell_object 直发（render_error 同效）。
+  # 功德箱捐款分支（LPC box.c::do_put）：目标功德箱 + 放入 silver + 数量>=5 + 乞丐(beggarlvl>0)
+  # 时执行捐款（消耗银子、减 beggarlvl、增箱子 amount、广播文案），不走普通 put_transfer。
   defp do_put(conn, character, instances, dest_instance, dest, opts \\ []) do
     item = WorldItem.instance_item(hd(instances))
     location = container_location(conn, character, dest_instance)
@@ -731,12 +734,140 @@ defmodule Kantele.Character.ItemCommand do
     dest_instance = current_dest_instance(character, dest_instance, location)
     dest = WorldItem.instance_item(dest_instance)
 
-    case put_rejection(conn, character, instances, dest_instance, dest, item, location) do
-      nil ->
-        put_transfer(conn, character, instances, dest_instance, dest, location, opts)
+    # --- 功德箱捐款（优先于普通 put）---
+    if charity_donation?(character, instances, dest, item) do
+      execute_charity_donation(conn, character, instances, dest_instance, dest, location)
+    else
+      case put_rejection(conn, character, instances, dest_instance, dest, item, location) do
+        nil ->
+          put_transfer(conn, character, instances, dest_instance, dest, location, opts)
 
-      {:reject, text} ->
-        tell(conn, text)
+        {:reject, text} ->
+          tell(conn, text)
+      end
+    end
+  end
+
+  # --- 功德箱捐款辅助（LPC box.c::do_put 捐款分支）---
+
+  defp charity_donation?(_character, _instances, dest, _item) do
+    dest.name == "功德箱"
+  end
+
+  defp execute_charity_donation(conn, character, instances, dest_instance, dest, location) do
+    # 筛选出 silver 货币实例
+    silver_instances =
+      Enum.filter(instances, fn instance ->
+        it = WorldItem.instance_item(instance)
+        KItem.is_currency?(it) and Map.get(it.meta || %{}, "money_id") == "silver"
+      end)
+
+    amount = length(silver_instances)
+
+    cond do
+      amount < 5 ->
+        tell(conn, "功德箱只接受每次不少于5两的白银捐款。\n")
+
+      true ->
+        # 玩家乞丐等级
+        lvl = beggarlvl_of(character)
+
+        cond do
+    lvl <= 0 ->
+      tell(conn, "你不是乞丐，无法在功德箱前捐款。\n")
+
+          true ->
+            first = hd(silver_instances)
+            unit = unit_of(first)
+            name = item_name_of(first)
+
+            # 广播捐款文案（LPC HIY 黄色：$N将一%s%s放进%s。）
+            text = "{npc}将一#{unit}#{name}放进#{dest.name}。\n"
+            conn = Helpers.broadcast_vision(conn, character.room_id, text)
+
+            # 从背包移除 silver 实例
+            silver_ids = Enum.map(silver_instances, & &1.id)
+            character =
+              %{character | inventory: Enum.reject(character.inventory, &(&1.id in silver_ids))}
+
+            # 减 beggarlvl（amount/5，不低于 0）
+            reduce = div(amount, 5)
+            character = update_beggarlvl(character, -reduce)
+
+            # 增加功德箱 amount（房间内走房间进程；背包内直接改 inventory）
+            character =
+              increase_box_amount(character, character.room_id, dest_instance, amount, location)
+
+            # 落盘
+            Records.save(character)
+            conn = put_character(conn, character)
+
+            conn
+        end
+    end
+  end
+
+  defp beggarlvl_of(character) do
+    case Map.get(character.meta, :family) do
+      family when is_map(family) ->
+        case Map.get(family, :beggarlvl) || Map.get(family, "beggarlvl") do
+          lvl when is_integer(lvl) -> lvl
+          _ -> env_beggarlvl(character)
+        end
+      _ ->
+        env_beggarlvl(character)
+    end
+  end
+
+  defp env_beggarlvl(character) do
+    case Map.get(Map.get(character.meta, :env, %{}), :beggarlvl) ||
+           Map.get(Map.get(character.meta, :env, %{}), "beggarlvl") do
+      lvl when is_integer(lvl) -> lvl
+      _ -> 0
+    end
+  end
+
+  defp update_beggarlvl(character, delta) do
+    family = Map.get(character.meta, :family) || %{}
+    current = Map.get(family, :beggarlvl) || Map.get(family, "beggarlvl") || 0
+
+    if is_integer(current) and current > 0 do
+      new_lvl = max(current + delta, 0)
+      new_family = Map.put(family, :beggarlvl, new_lvl)
+      %{character | meta: %{character.meta | family: new_family}}
+    else
+      env = Map.get(character.meta, :env) || %{}
+      current_env = Map.get(env, :beggarlvl) || Map.get(env, "beggarlvl") || 0
+      if is_integer(current_env) and current_env > 0 do
+        new_lvl = max(current_env + delta, 0)
+        new_env = Map.put(env, :beggarlvl, new_lvl)
+        %{character | meta: %{character.meta | env: new_env}}
+      else
+        character
+      end
+    end
+  end
+
+  defp increase_box_amount(character, room_id, dest_instance, amount, location) do
+    case location do
+      :inventory ->
+        new_inventory =
+          Enum.map(character.inventory, fn instance ->
+            if instance.id == dest_instance.id do
+              meta = Map.get(instance, :meta) || %{}
+              %{instance | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + amount)}
+            else
+              instance
+            end
+          end)
+        %{character | inventory: new_inventory}
+
+      :room ->
+        Room.update_item(room_id, dest_instance, fn box_instance ->
+          meta = Map.get(box_instance, :meta) || %{}
+          %{box_instance | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + amount)}
+        end)
+        character
     end
   end
 

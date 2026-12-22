@@ -913,4 +913,88 @@ defmodule Kantele.Character.ItemContainerCommandTest do
 
     Room.remove_item(@room_id, "box-1")
   end
+
+  describe "功德箱捐款（对应 LPC box.c::do_put）" do
+    @silver_id "test:dc_silver"
+    @box_id "test:dc_box"
+
+    setup do
+      Items.put(@silver_id, %Kalevala.World.Item{
+        id: @silver_id,
+        name: "白银",
+        verbs: [],
+        callback_module: Kantele.World.Item,
+        meta: %{"is_money" => true, "money_id" => "silver", "unit" => "两", "base_unit" => "两", "combined" => true}
+      })
+
+      Items.put(@box_id, %Kalevala.World.Item{
+        id: @box_id,
+        name: "功德箱",
+        verbs: [],
+        callback_module: Kantele.World.Item,
+        meta: %{"unit" => "个"}
+      })
+
+      :ok
+    end
+
+    test "捐款成功：5 两白银入功德箱，白银被移除，乞丐等级减 1，箱子 amount 增 5" do
+      silvers =
+        for i <- 1..5 do
+          with_def(inst("dc_silver-#{i}", @silver_id))
+        end
+
+      box = with_def(inst(@box_id, @box_id))
+      p = player(silvers ++ [box])
+      p = %{p | meta: %{p.meta | family: %{beggarlvl: 5}}}
+
+      conn = build_conn(p)
+      conn = ItemCommand.put(conn, %{"item" => "5 白银", "target" => @box_id})
+
+      updated = conn.private.update_character
+
+      refute Enum.any?(updated.inventory, &(&1.item_id == @silver_id))
+      assert Enum.any?(updated.inventory, &(&1.id == @box_id))
+
+      box_instance = Enum.find(updated.inventory, &(&1.id == @box_id))
+      assert Map.get(box_instance.meta, :amount) == 5
+      assert Map.get(updated.meta.family, :beggarlvl) == 4
+    end
+
+    test "捐款数量不足：3 两白银被拒，背包不动" do
+      silvers =
+        for i <- 1..3 do
+          with_def(inst("dc_silver-#{i}", @silver_id))
+        end
+
+      box = with_def(inst(@box_id, @box_id))
+      p = player(silvers ++ [box])
+      p = %{p | meta: %{p.meta | family: %{beggarlvl: 5}}}
+
+      conn = build_conn(p)
+      conn = ItemCommand.put(conn, %{"item" => "3 白银", "target" => @box_id})
+
+      assert output_text(conn) =~ "不少于5两"
+      # 拒绝路径不走 put_character，角色快照不变
+      assert length(p.inventory) == 4  # 3 白银 + 1 功德箱，全部留在背包
+    end
+
+    test "非乞丐捐款被拒：5 两白银，乞丐等级 0，背包不动" do
+      silvers =
+        for i <- 1..5 do
+          with_def(inst("dc_silver-#{i}", @silver_id))
+        end
+
+      box = with_def(inst(@box_id, @box_id))
+      p = player(silvers ++ [box])
+      # family 为空，beggarlvl 退化为 0
+
+      conn = build_conn(p)
+      conn = ItemCommand.put(conn, %{"item" => "5 白银", "target" => @box_id})
+
+      assert output_text(conn) =~ "你不是乞丐"
+      # 拒绝路径不走 put_character，角色快照不变
+      assert length(p.inventory) == 6  # 5 白银 + 1 功德箱，全部留在背包
+    end
+  end
 end

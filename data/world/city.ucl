@@ -8372,6 +8372,7 @@ direction = ~
         max_encumbrance = 100000
         no_get = 1
         no_drop = 1
+        amount = 30
       }
 
       # LPC: d/city/obj/box.c   (inherit ITEM)
@@ -8379,7 +8380,8 @@ direction = ~
       # 不进 clone_lib —— suzhou / tianlongsi 各自也有一个 items "box"，
       # 靠 loader 的本区优先解析互不干扰。
       # P0-1（2026-12-15）：is_container/max_encumbrance/no_get/no_drop 已落地；
-      #        捐款 do_put（begger 计数）与 amount(30) 计数仍未落地（专案）。
+      #        amount(30) 已落地（本行）；
+      #        捐款 do_put（begger 计数）仍未落地（见 item_command.ex 专案）。
     }
 
     characters "mafu" {

@@ -2685,6 +2685,30 @@ zones "clone_lib" {
       }
     }
 
+# Source: C:/files/git/mud/clone/money/silver.c
+# Zone: clone_lib
+
+    items "silver" {
+      name = "白银"
+      aliases = ["silver", "ingot", "silver_money"]
+      description = "白花花的银子，人见人爱的银子。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        # LPC base_value 100 / base_unit 两 / base_weight 37（silver.c）。
+        value = 100
+        weight = 37
+        unit = "些"
+        money_id = "silver"
+        base_unit = "两"
+        combined = 1
+        is_money = true
+      }
+    }
+
 # Source: C:/files/git/mud/clone/fam/pill/full1.c
 # Zone: clone_lib
 
