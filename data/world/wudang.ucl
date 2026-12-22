@@ -2603,6 +2603,23 @@ name = "进香客"
     { skill = "dodge" level = 20 }
   ]
 
+  random_attrs = {
+    age = {
+      base = 20
+      span = 40
+    }
+    combat_exp = {
+      base = 150
+      per_age = 10
+    }
+    money = {
+      silver = {
+        base = 3
+        per_age = 10
+      }
+    }
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/wudang/npc/mengmian.c by LPCConverter

@@ -850,4 +850,44 @@ defmodule Kantele.World.LoaderMetaTest do
     assert changjian.meta.is_container == false
     assert changjian.meta.max_encumbrance == nil
   end
+
+  # ---- P0 wudang/guest 进香客交叉随机属性（age → combat_exp / money） ----
+  #
+  # LPC d/wudang/npc/guest.c create()：
+  #   age = 20 + random(40)              # 20..59
+  #   set("combat_exp", 150 + age * 10)
+  #   add_money("silver", 3 + age / 10)  # 整除
+  #
+  # EX 对应：UCL 顶层 `random_attrs = {...}` 提供 base/span/per_age 规格，
+  # loader 逐实例掷骰后回填进 age / stats.combat_exp / money（见
+  # Loader.apply_random_attrs/1）。
+  test "wudang/guest 进香客按 LPC create() 生成交叉随机属性" do
+    world = Kantele.World.Loader.load()
+
+    guests =
+      Enum.filter(world.characters, fn ch ->
+        ch.meta.zone_id == "wudang" and ch.name == "进香客"
+      end)
+
+    assert length(guests) > 0, "应能在世界里找到 wudang 进香客实例"
+
+    for guest <- guests do
+      stats = guest.meta.stats
+      age = guest.meta.age
+
+      assert is_integer(age) and age >= 20 and age <= 59,
+             "进香客 age 应为 20 + random(40) → 20..59，实际 #{inspect(age)}"
+
+      assert stats.combat_exp == 150 + age * 10,
+             "进香客 combat_exp 应为 150 + age*10，实际 #{inspect(stats.combat_exp)} (age=#{age})"
+
+      money = guest.meta.money || %{}
+      silver = Map.get(money, "silver", 0)
+      assert silver == 3 + div(age, 10),
+             "进香客 silver 应为 3 + div(age, 10)，实际 #{silver} (age=#{age})"
+
+      assert guest.meta.coins == silver * 100,
+             "进香客 coins 应等于 silver * 100，实际 #{guest.meta.coins}"
+    end
+  end
 end

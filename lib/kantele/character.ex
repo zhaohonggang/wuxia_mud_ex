@@ -424,6 +424,10 @@ defmodule Kantele.Character.NonPlayerMeta do
     :age,
     :title,
     :nickname,
+    # LPC `create()` 交叉随机属性（age/combat_exp/money 互相关联）：UCL
+    # 顶层 `random_attrs = {...}` 提供 base/span/per_age 规格，loader
+    # 逐实例掷骰后回填（见 Loader.apply_random_attrs/1）。缺省 nil = 不随机。
+    :random_attrs,
     # LPC `set("nation", ...)`（摆擂挑战者的日本/天竺/西洋分支所需）。
     # 只放在 NPC meta：玩家国籍不在本移植范围，避免无谓 payload。
     :nation,

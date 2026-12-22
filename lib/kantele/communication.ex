@@ -73,4 +73,18 @@ defmodule Kantele.Communication do
         {:error, :announce_failed}
     end
   end
+
+  @doc """
+  向频道注册回调模块，支持自定义超时（供 SpawnController 等角色启动路径使用）
+
+  超时放宽到 30 秒：世界加载期（Kickoff.apply_world/3）顺序启动所有角色，
+  每个角色都要 Cache.register 一次 characters:<id> 频道，每次都会启动
+  Channel 子进程。角色数量多时累积延迟会超过 GenServer.call 默认 5000ms，
+  导致 NPC/玩家角色启动失败。与 P7 PunishDaemon 的 sys 公告无关，是预先
+  存在的启动竞态问题。
+  """
+  def register_with_timeout(channel_name, callback_module, options, timeout) do
+    cache_name = config([])[:cache_name]
+    GenServer.call(cache_name, {:register, {channel_name, callback_module, options}}, timeout)
+  end
 end

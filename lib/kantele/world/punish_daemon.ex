@@ -190,6 +190,9 @@ defmodule Kantele.World.PunishDaemon do
       deps: deps
     }
 
+    # LPC punishd.c::create: CHANNEL_D->do_channel(this_object(), "sys", "执法精灵已经启动。")
+    Communication.announce("sys", "执法精灵已经启动。")
+
     # 开机延迟后首轮
     state = schedule_next_scan(state)
     {:ok, state}
@@ -273,6 +276,9 @@ defmodule Kantele.World.PunishDaemon do
 
       return_empty()
     else
+      # LPC punishd.c::monitor: CHANNEL_D->do_channel(this_object(), "sys", "各大门派扫描所有在线玩家。")
+      Communication.announce("sys", "各大门派扫描所有在线玩家。")
+
       characters = state.deps.characters.()
       scanned_at = div(System.system_time(:second), 86_400)
 

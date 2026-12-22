@@ -922,6 +922,10 @@ defmodule Kantele.World.Loader do
         shen_type: numeric_or_nil(Map.get(character_data, :shen_type)) || 0,
         gender: string_or_nil(Map.get(character_data, :gender)),
         age: numeric_or_nil(Map.get(character_data, :age)),
+        # LPC `create()` 交叉随机属性（age → combat_exp / money）：规格写在
+        # UCL 顶层 `random_attrs = {...}`，由 build_room_characters/3 逐实例
+        # 掷骰后回填进 meta（见 apply_random_attrs/1）。
+        random_attrs: Map.get(character_data, :random_attrs),
         # #974：LPC `set("title"/"nickname", ...)`（顶层 UCL 键，582/443 条）。
         # Kalevala.Character struct 无这些字段，挂 meta 数据层（P7）。
         title: string_or_nil(Map.get(character_data, :title)),
@@ -3732,6 +3736,9 @@ defmodule Kantele.World.Loader do
           meta = %{meta | handing: resolve_single_ref(Map.get(meta, :handing), zone, zones)}
           meta = %{meta | quest: Map.get(meta, :quest)}
 
+          # LPC `create()` 交叉随机属性（age → combat_exp / money）：逐实例掷骰。
+          meta = apply_random_attrs(meta)
+
           [
             %Character{
               character
@@ -3755,6 +3762,63 @@ defmodule Kantele.World.Loader do
           []
       end
     end)
+  end
+
+  # LPC `create()` 里的交叉随机属性表达式：
+  #
+  #   age = base + random(span)                      # random(N) → 0..N-1
+  #   combat_exp = base + age * per_age              # 依赖刚掷出的 age
+  #   add_money(denom, base + age / per_age)         # LPC 整除，age/per_age 取整
+  #
+  # `:rand.uniform(span)` 返回 1..span，再 -1 对齐 LPC `random(span)` 的 0..span-1。
+  # 逐 NPC 实例掷一次骰子（与 LPC 每个 clone 独立执行 create() 一致），age 先定、
+  # combat_exp / money 再按 age 回填。random_attrs 为 nil 时原样返回。
+  defp apply_random_attrs(%Kantele.Character.NonPlayerMeta{} = meta) do
+    random_attrs = Map.get(meta, :random_attrs)
+
+    case random_attrs do
+      nil -> meta
+      %{}= attrs ->
+        age =
+          case Map.get(attrs, :age) do
+            nil -> meta.age
+            %{base: base, span: span} when is_integer(base) and is_integer(span) and span > 0 ->
+              base + :rand.uniform(span) - 1
+            _ -> meta.age
+          end
+
+        stats =
+          case Map.get(attrs, :combat_exp) do
+            nil -> meta.stats
+            %{base: base, per_age: per_age} when is_integer(base) and is_integer(per_age) ->
+              %{meta.stats | combat_exp: base + age * per_age}
+            _ -> meta.stats
+          end
+
+        money =
+          case Map.get(attrs, :money) do
+            nil -> meta.money
+            m when is_map(m) ->
+              Enum.reduce(m, meta.money || %{}, fn {denom, spec}, acc ->
+                case spec do
+                  %{base: base, per_age: per_age} when is_integer(base) and is_integer(per_age) ->
+                    Map.put(acc, to_string(denom), base + div(age, per_age))
+                  _ -> acc
+                end
+              end)
+              |> Money.normalize()
+            _ -> meta.money
+          end
+
+        coins =
+          case money do
+            nil -> meta.coins
+            m when is_map(m) -> Money.total_value(m)
+            _ -> meta.coins
+          end
+
+        %{meta | age: age, stats: stats, money: money, coins: coins}
+    end
   end
 
   defp attach_room_characters(zone, characters) do

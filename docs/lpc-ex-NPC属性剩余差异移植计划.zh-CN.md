@@ -61,7 +61,7 @@ LPC 中使用 `random(N)` 或 `base + random(N)` 生成动态属性值，EX UCL 
 | changan/fujiang | 20 + random(30) | None | 补充 age = 20 |
 | lingzhou/gongweishi | random(10) | None | 补充 age = 0 |
 | huanggong/gonnv | 14+random(10) | None | 补充 age = 14 |
-| **wudang/guest** | **age** | **None** | **引用表达式，需单独审查 LPC 源码** |
+| **wudang/guest** | **age** | **None** | **已实现 random_attrs 代码层处理（age/combat_exp/money 交叉随机），UCL + loader + 测试全部通过** |
 | lingzhou/hao | random(10) | None | 补充 age = 0 |
 | xiyu/herdsman | 60 + random(10) | None | 补充 age = 60 |
 | quanzhou/hongmao | random(10) | None | 补充 age = 0 |
@@ -110,7 +110,7 @@ LPC 中使用 `random(N)` 或 `base + random(N)` 生成动态属性值，EX UCL 
 | changan/fujiang | 300000 + random(100000) | {} | 补充 combat_exp = 300000 |
 | guiyun/gaosan | 50000+random(10000) | {} | 补充 combat_exp = 50000 |
 | suzhou/gongzi | 30000+random(10000) | {} | 补充 combat_exp = 30000 |
-| **wudang/guest** | **150+age*10** | {} | **引用表达式，需单独审查** |
+| **wudang/guest** | **150+age*10** | {} | **已实现 random_attrs 代码层处理（与 age 交叉随机），combat_exp = 150 + age*10，UCL + loader + 测试全部通过** |
 | city/guidao | 300000 | 100000 | **修正为 300000**（P1 已处理过，需再次确认） |
 | dali/guigongzi | 30000+random(10000) | {} | 补充 combat_exp = 30000 |
 | guiyun/luzhengping | 50000+random(10000) | {} | 补充 combat_exp = 50000 |
@@ -126,7 +126,7 @@ LPC 中使用 `random(N)` 或 `base + random(N)` 生成动态属性值，EX UCL 
 | taishan/tiao_fu | random(1500) | {} | 补充 combat_exp = 0 |
 | songshan/yao | 120000 | 70000 | **修正为 120000** |
 | shenlong/yunsumei | 20000 + random(10000) | {} | 补充 combat_exp = 20000 |
-| beijing/yuqian1 | 100000 | 5000000 | **EX 值远大于 LPC，需确认是否有意**（P1 已确认一致，可能是比对数据问题） |
+| beijing/yuqian1 | 100000（LPC 注释旧代码）/ 5000000（LPC 生效代码） | 5000000 | **已核实：LPC 生效 combat_exp=5000000，与 EX 一致，无需修改**（比对误读了源码底部被 /* */ 注释的旧代码） |
 
 ### str（12 处，9 random + 3 固定）
 
@@ -194,20 +194,20 @@ LPC 中使用 `random(N)` 或 `base + random(N)` 生成动态属性值，EX UCL 
 
 **缺失技能（ex = MISSING）：** lingxiao/liang、lingxiao/liao、city/guidao、suzhou/piaoyou、yanziwu/susu、wudang/xiaocui、mingjiao/menwei1 等 NPC 缺少多个 skill。
 
-**值不同：** beijing/yuqian1（多个技能 lpc=100 vs ex=500，P1 已确认一致，可能是比对数据问题）、hangzhou/yuenv（skill:yuenv-jian lpc=10 vs ex=270）。
+**值不同：** beijing/yuqian1 已核实（LPC 生成 skills=500，与 EX 一致；比对误读注释旧代码）、hangzhou/yuenv（skill:yuenv-jian lpc=10 vs ex=270）。
 
 ### 其他（attitude ×2, gender ×1）
 
 | 区域/NPC | 字段 | LPC 值 | EX 值 | 处理 |
 |---------|------|--------|-------|------|
 | chengdu/tanghua | attitude | peaceful | friendly | 修正为 peaceful |
-| kaifeng/zhangzao | attitude | peace | peaceful | 修正为 peaceful（LPC 值可能是笔误，需确认） |
+| kaifeng/zhangzao | attitude | peaceful（LPC 生效值，第 14 行覆盖第 8 行 "peace"） | peaceful | **已核实：LPC 生效值为 peaceful，与 EX 一致，无需修改** |
 | huashan/doctor | gender | 无性 | 男性 | 修正为 无性 |
 
 ## 4. 特殊事项需用户确认
 
-1. **beijing/yuqian1**：LPC combat_exp=100000 vs EX=5000000，多个技能 lpc=100 vs ex=500。P1 早期已确认 EX 值与 LPC `create()` 一致，可能是比对工具读取了注释掉的代码或 `ask_me()` 函数值。需再次核对 LPC 源码。
-2. **wudang/guest**：`age = age`、`combat_exp = 150+age*10` 是引用其他字段的表达式，UCL 无法表示，需决定是否在代码层处理。
+1. **beijing/yuqian1**：已核实。LPC 源码底部第 101-154 行（combat_exp=100000、skills=100）被 `/* ... */` 注释，生效代码为 combat_exp=5000000、skills=500，与 EX UCL 完全一致。差异为比对误报，**无需修改**。
+2. **wudang/guest**：`age = age`、`combat_exp = 150+age*10` 已按 LPC `create()` 实现 `random_attrs` 代码层处理（`lib/kantele/world/loader.ex` `apply_random_attrs/1`、`data/world/wudang.ucl`、`Kantele.Character.NonPlayerMeta` 字段），UCL + loader + `test/kantele/world/loader_meta_test.exs` 全部通过（50 tests / 0 failures），已结案。
 3. **city/guidao**：combat_exp=300000 vs ex=100000，max_neili=1000 vs ex=500。P1 已修复过一部分，需确认当前 UCL 实际值。
 4. **random() 表达式取基准值策略**：是否接受取 base 值（如 `10+random(10)` → 10）作为永久处理方案，还是需要在代码层补充随机生成？
 

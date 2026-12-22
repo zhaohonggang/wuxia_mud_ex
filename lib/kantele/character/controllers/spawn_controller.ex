@@ -11,7 +11,6 @@ defmodule Kantele.Character.SpawnController do
   alias Kantele.Character.SpawnView
   alias Kantele.Character.TellEvent
   alias Kantele.CharacterChannel
-  alias Kantele.Communication
   alias Kantele.Item.Equip
   alias Kantele.World.Item, as: WorldItem
   alias Kantele.World.NpcActions.Catcher
@@ -317,7 +316,12 @@ defmodule Kantele.Character.SpawnController do
   defp register_and_subscribe_character_channel(conn, character) do
     options = [character_id: character.id]
 
-    case Communication.register("characters:#{character.id}", CharacterChannel, options) do
+    case Kantele.Communication.register_with_timeout(
+           "characters:#{character.id}",
+           CharacterChannel,
+           options,
+           30_000
+         ) do
       :ok ->
         :ok
 
