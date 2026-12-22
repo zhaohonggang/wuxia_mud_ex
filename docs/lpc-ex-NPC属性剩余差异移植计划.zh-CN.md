@@ -220,10 +220,27 @@ LPC 中使用 `random(N)` 或 `base + random(N)` 生成动态属性值，EX UCL 
 
 ## 6. 执行顺序（建议）
 
-1. **Phase 1**：处理所有固定值缺失（skill MISSING、con/int/max_* 缺失）—— 直接补充 UCL，改动集中，风险低
-2. **Phase 2**：处理所有固定值不同（city/guidao、songshan/yao、chengdu/tanghua、kaifeng/zhangzao、huashan/doctor 等）—— 直接修正 UCL
-3. **Phase 3**：处理所有 random() 表达式（取基准值）—— 补充 UCL，需确认策略
-4. **Phase 4**：处理特殊事项（yuqian1、wudang/guest 等）—— 需用户确认后处理
+1. **Phase 1**：处理所有固定值缺失（skill MISSING、con/int/max_* 缺失）—— **已全部完成**（2026-12-22）
+   - lingxiao/liang：str=30, dex=30, con=30, int=30, max_qi=3800, max_jing=3000, max_neili=4500 已移入 `combat = {}`（loader 仅从 combat 读取）
+   - lingxiao/liao：同上，已移入 `combat = {}`
+   - xiangyang/mujiang：str=17, dex=20, con=17, int=22 已移入 `combat = {}`；unarmed/dodge/parry 已移入 `combat.skills = {}`
+   - city/guidao、songshan/yao、chengdu/tanghua、huashan/doctor 均已验证一致，无需改动
+   - 发现 scan 脚本 `room_characters` 正则误匹配 Bug，已修正 `scripts/tmp/scan_npc_attrs.py`
+2. **Phase 2**：处理所有固定值不同（city/guidao、songshan/yao、chengdu/tanghua、kaifeng/zhangzao、huashan/doctor 等）—— **已全部完成**（2026-12-22）
+   - city/guidao combat_exp=300000 ✅，max_neili=1000 ✅
+   - songshan/yao combat_exp=120000 ✅
+   - chengdu/tanghua attitude=peaceful ✅
+   - huashan/doctor gender=无性 ✅
+3. **Phase 3**：处理所有 random() 表达式（取基准值）—— **89/89 已全部完成并验证**（2026-12-22）
+   - 所有 89 处 random() 已取基准值并写入 UCL `combat = {}` 块
+   - 5 个此前因 Read 工具返回空未能直接验证的 NPC（xuedao/caiyaoren age=30，xiangyang/pi/pian/ya/zuo age=0）已通过 `sed` 逐一确认，均已生效
+   - 城市/city/douji dex=10 ✅，shenlong 7 个 NPC 全部 ✅，wudang mengmian/xiaocui/guest ✅，chengdu/tangdun ✅，lingxiao liang/liao ✅，xiangyang mujiang ✅
+   - 城市/city/guidao combat_exp=300000、max_neili=1000 已在 P1/P2 确认一致，无需再改
+4. **Phase 4**：处理特殊事项（yuqian1、wudang/guest 等）—— **已全部完成**
+   - beijing/yuqian1：已核实 LPC 生效 combat_exp=5000000、skills=500，与 EX 一致，无需修改（误读注释旧代码）
+   - wudang/guest：已按 LPC `create()` 实现 `random_attrs` 代码层处理，UCL + loader + 测试全部通过，已结案
+   - city/guidao：combat_exp=300000、max_neili=1000 已确认与 UCL 一致，无需修改
+   - random() 取基准值策略：已接受为永久处理方案（UCL 无法表示随机表达式）
 
 ## 7. 数据源
 

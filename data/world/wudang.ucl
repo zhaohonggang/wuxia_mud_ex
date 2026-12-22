@@ -2626,7 +2626,6 @@ name = "进香客"
 # Zone: wudang
 
     characters "mengmian" {
-        max_qi = 400
 name = "蒙面大汉"
       aliases = ["dahan"]
       description = "他是一个蒙面大汉。"
@@ -2644,6 +2643,7 @@ name = "蒙面大汉"
     max_neili = 300
     str = 30
         combat_exp = 2000
+    max_qi = 400
 }
 
   skills = [

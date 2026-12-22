@@ -3544,7 +3544,6 @@ item_desc = {
 # Zone: city
 
     characters "douji" {
-        dex = 10
 name = "斗鸡"
       aliases = ["dou ji", "ji"]
       description = "一只雄赳赳的斗鸡。"
@@ -3558,6 +3557,7 @@ name = "斗鸡"
     max_jing = 50
     max_qi = 50
     str = 10
+    dex = 10
   }
     }
 

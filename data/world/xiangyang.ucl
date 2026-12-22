@@ -4465,15 +4465,15 @@ name = "佐将"
     combat = {
       attitude = "friendly"
       combat_exp = 300
-    }
-    skills = {
       str = 17
       dex = 20
       con = 17
       int = 22
-      unarmed = 20
-      dodge = 20
-      parry = 20
+      skills = {
+        unarmed = 20
+        dodge = 20
+        parry = 20
+      }
     }
     vendor = {
       goods = [

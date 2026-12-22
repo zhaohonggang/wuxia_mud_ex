@@ -607,8 +607,6 @@ chats = [
 # Zone: shenlong
 
     characters "boy2" {
-              dex = 25
-str = 25
 age = 10
 shen_type = -1
 name = "年轻弟子"
@@ -623,6 +621,8 @@ name = "年轻弟子"
     max_neili = 200
     max_qi = 200
         combat_exp = 20000
+    str = 25
+    dex = 25
 }
 
   chat_chance = 3
@@ -658,8 +658,6 @@ chats = [
 # Zone: shenlong
 
     characters "boy3" {
-              dex = 25
-str = 25
 age = 10
 shen_type = -1
 name = "年轻弟子"
@@ -674,6 +672,8 @@ name = "年轻弟子"
     max_neili = 200
     max_qi = 200
         combat_exp = 20000
+    str = 25
+    dex = 25
 }
 
   chat_chance = 3
@@ -709,8 +709,6 @@ chats = [
 # Zone: shenlong
 
     characters "boy4" {
-              dex = 25
-str = 25
 age = 10
 shen_type = -1
 name = "年轻弟子"
@@ -725,6 +723,8 @@ name = "年轻弟子"
     max_neili = 200
     max_qi = 200
         combat_exp = 20000
+    str = 25
+    dex = 25
 }
 
   chat_chance = 3
@@ -847,8 +847,6 @@ chats = [
 # Zone: shenlong
 
     characters "fangyi" {
-              dex = 25
-str = 25
 age = 10
 shen_type = -1
 name = "方怡"
@@ -863,6 +861,8 @@ name = "方怡"
     max_neili = 200
     max_qi = 200
         combat_exp = 20000
+    str = 25
+    dex = 25
 }
 
   skills = [
@@ -934,8 +934,6 @@ chats = [
 # Zone: shenlong
 
     characters "mujianping" {
-            dex = 25
-str = 25
 age = 10
 name = "沐剑屏"
       aliases = ["mu jianping", "mu"]
@@ -950,6 +948,8 @@ name = "沐剑屏"
     max_neili = 200
     max_qi = 200
         combat_exp = 20000
+    str = 25
+    dex = 25
 }
 
   skills = [
@@ -975,11 +975,6 @@ name = "沐剑屏"
 # Zone: shenlong
 
     characters "old" {
-                    max_neili = 1000
-max_jing = 400
-max_qi = 800
-dex = 25
-str = 25
 age = 30
 shen_type = -1
 name = "老者"
@@ -991,6 +986,11 @@ name = "老者"
   combat = {
     attitude = "peaceful"
         combat_exp = 50000
+    str = 25
+    dex = 25
+    max_qi = 800
+    max_jing = 400
+    max_neili = 1000
 }
 
   skills = [
@@ -1013,8 +1013,6 @@ name = "老者"
 # Zone: shenlong
 
     characters "yunsumei" {
-              dex = 25
-str = 25
 age = 10
 shen_type = -1
 name = "云素梅"
@@ -1029,6 +1027,8 @@ name = "云素梅"
     max_neili = 200
     max_qi = 200
         combat_exp = 20000
+    str = 25
+    dex = 25
 }
 
   skills = [

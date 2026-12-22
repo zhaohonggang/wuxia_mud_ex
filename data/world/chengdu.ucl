@@ -2314,8 +2314,6 @@ direction = "up"
 # Zone: chengdu
 
     characters "tangdun" {
-              dex = 25
-str = 25
 age = 10
 shen_type = -1
 name = "唐钝"
@@ -2330,6 +2328,8 @@ name = "唐钝"
     max_neili = 200
     max_qi = 200
         combat_exp = 20000
+    str = 25
+    dex = 25
 }
 
   chat_chance = 3
