@@ -133,5 +133,31 @@
 4. 每个补齐的命令需写入 `docs/*移植计划*.md`
 
 ---
-审计脚本：`scripts/tmp/compare_commands.py`
-结果文件：`scripts/tmp/lpc_ex_command_compare.json`
+
+## 6. 2026-12-21 机械复核补记（当前状态）
+
+§2–§5 为历史初版快照；以下为按「LPC 命令文件 basename vs EX `commands.ex` `parse/3` 字面量动词」重新机械比对后的当前判定，作为唯一现状口径。
+
+### 6.1 玩家可见命令（`cmds/std` + `cmds/usr` + `cmds/skill` + `cmds/chat`）
+
+差集仅 8 项，逐条判定 **0 真缺口**：
+
+| 差集命令 | 判定 | 依据 |
+|---|---|---|
+| `dismiss` / `form` / `kick` / `with` | 非缺口 | 由 `team <子命令>` 覆盖（team_command 含 with/accept/refuse/dismiss/kick/form） |
+| `minimal_world_v2` | 非命令 | 目录产物，minimal_world 区已列入永久不做清单 |
+| `snoop` | INTENTIONAL_SKIP | W5 四项（ip/ipname/sameip/snoop）已决议永久不做 |
+| `qrcode` | INTENTIONAL_SKIP | `cmds/usr/qrcode.c` 依赖外部 socket 连 `qrenco.de`（5.9.243.188:80）生成二维码，属外部服务依赖，不移植 |
+
+§4 所列「核心玩家命令缺失 ~20 个」（buy/shop/practice/attack/drop/get/go/kill/put/wear 等）已在后续批次全部补齐：#5 店铺、#155 attack、P0-1 put、§63/§64 close/open、P2b、A-5 等；玩家可见命令表与 LPC 一一对应。
+
+### 6.2 `mudcore/cmds/`（player 11 + wizard 30）
+
+机械比对差集 17 项（`CRLF`/`all_inventory`/`call_other`/`children`/`colors`/`create_include`/`curl`/`emoji`/`functions`/`get_dir`/`heart_beats`/`livings`/`mudlists`/`objects`/`qrcode`/`unicode`/`users`/`variables`），判定 **INTENTIONAL_SKIP**：`mudcore/cmds/player/README.md` 明确「mudcore 框架演示用玩家指令，不建议游戏 LIB 集成」，均为 LPC 底层对象/efun/INTERMUD 调试演示命令，EX 为 Elixir/Phoenix 架构，无对应概念；`mudlists` 依赖的 `INTERMUD_D` 与既有 `mudlist`/`mudlist2` 同源（网络查询未建模，命令入口已占位）。
+
+### 6.3 管理员/巫师命令（`cmds/adm` + `cmds/arch` + `cmds/wiz` + `cmds/imm`）
+
+§4 所列「~80 个」中，入口与权限门类已由 Task #8 W1–W4（Mix VFS/status 替代）、P2b/P2c 命令批次（含 `f`/`sp`/`tongji`/`rinemote`/`telnet`/`updateall`/`updatei`/`edit`/`wizard` 与 11 个 `cmds/arch/` 命令）落地；剩余 `eval`/`dump`/`shutdown`/`profile`/`fcrypt`/`reclaim`/`recovermud` 等为 LPC 运行时内核操作，EX 无等价运行时，属架构差异，不单独按 LPC 复制。
+
+---
+历史审计脚本：`scripts/tmp/compare_commands.py`；结果文件：`scripts/tmp/lpc_ex_command_compare.json`

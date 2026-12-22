@@ -27,9 +27,9 @@
 
 | 优先级 | 角度 | LPC 关键文件 | EX 对应位置 | 审计目标 | 状态 |
 |--------|------|-------------|------------|---------|------|
-| P0 | NPC 基础属性全核对 | `d/*/npc/*.c` (`set("str")`/`set("con")`/`set("combat_exp")`/`set("max_kee")`等) | `data/world/*.ucl` `characters` 块 `stats` | 逐个 NPC 比对 str/con/dex/int/combat_exp/max_kee/max_sen/max_qi/max_jing/age/gender，缺失写入移植计划 | ⬜ 待开始 |
-| P1 | 武功/技能系统 | `kungfu/skill/*.c`, `kungfu/class/*.c`, `kungfu/special/*.c`, `kungfu/condition/*.c` | `lib/kantele/character/skills/`, 学习系统 | LPC 有但 EX 没有的武功/技能/特殊技能/状态条件，主动报告并建移植计划 | ⬜ 待开始 |
-| P2 | 命令系统 | `cmds/usr/`, `cmds/skill/`, `cmds/adm/`, `cmds/chat/` | `lib/kantele/command/` | LPC 有但 EX 没有的命令，逐项补齐或记为差异 | ⬜ 待开始 |
+| P0 | NPC 基础属性全核对 | `d/*/npc/*.c` (`set("str")`/`set("con")`/`set("combat_exp")`/`set("max_kee")`等) | `data/world/*.ucl` `characters` 块 `stats` | 逐个 NPC 比对 str/con/dex/int/combat_exp/max_kee/max_sen/max_qi/max_jing/age/gender，缺失写入移植计划 | ✅ 已完成（见 §5；jiali/shen_type 系统性补齐已落地） |
+| P1 | 武功/技能系统 | `kungfu/skill/*.c`, `kungfu/class/*.c`, `kungfu/special/*.c`, `kungfu/condition/*.c` | `lib/kantele/character/skills/`, 学习系统 | LPC 有但 EX 没有的武功/技能/特殊技能/状态条件，主动报告并建移植计划 | ✅ 已完成（719/719 覆盖，0 缺口） |
+| P2 | 命令系统 | `cmds/usr/`, `cmds/skill/`, `cmds/adm/`, `cmds/chat/` | `lib/kantele/command/` | LPC 有但 EX 没有的命令，逐项补齐或记为差异 | ✅ 已完成（玩家可见命令 0 真缺口；mudcore 演示命令判 INTENTIONAL_SKIP，见命令系统差异报告 §6） |
 | P3 | 门派系统 | `d/shaolin/`, `d/wudang/`, `d/emei/`, `d/gumu/`, `d/mingjiao/`, `d/wudu/`, `d/gaibang/`, `d/tangmen/`, `d/taohua/`, `d/xiaoyao/`, `d/huashan/`, `d/kunlun/`, `d/songshan/`, `d/taishan/`, `d/hengshan/` | `data/world/*.ucl` 对应区域 | 各门派 NPC、门派武功、掌门/长老是否在 EX 中都有对应 | ✅ 已完成 |
 | P4 | 技能升级门槛 | `feature/skill.c:278` | `lib/kantele/character/learn_gate.ex:54-58` | LPC 始终开启经验门槛，EX 默认关闭；确认是否记为已决定差异 | ✅ 已决议差异 |
 | P5 | 经济/商店系统 | `feature/vendor.c`, `feature/banker.c`, `feature/dealer.c`, `adm/daemons/shopd.c`, `adm/daemons/moneyd.c` | `lib/kantele/shop/`, `lib/kantele/economy/` | NPC 商品、货币、银行、交易机制是否对齐 | ✅ 已完成 |
@@ -90,4 +90,4 @@
 
 ---
 文档位置：`C:\files\git\wuxia_mud_ex\docs\lpc-ex-全量审计计划.zh-CN.md`
-下一步动作：开始 P0 NPC 基础属性全核对，逐区域读取 LPC `d/*/npc/*.c` 并与 EX `data/world/*.ucl` 对比。
+下一步动作：全部 P0–P15 审计角度已闭合；仅剩 UG-12 全量回归（等用户明确授权）。命令层当前复核见 `docs/lpc-ex-命令系统审计差异报告.zh-CN.md` §6。
