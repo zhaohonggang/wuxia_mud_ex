@@ -27,9 +27,9 @@
 - 遇到任何困难、障碍，都**积极、耐心地解决**，而不是逃避、偷懒、走捷径或找借口。
 - 发现缺口是「工作量」不是「麻烦」——主动承接、主动规划、主动完成。
 
-### 0.4 全量回归由用户决定（2026-11-19 用户确立 · 永久生效）
+### 0.4 全量回归由用户决定、一律分批执行（2026-11-19 用户确立 · 2026-12-22 用户增订 · 永久生效）
 
-1. **AI 永远不自行运行全量回归** —— 即不自行执行 `mix test`（全部 663 个测试文件），
+1. **AI 永远不自行运行全量回归** —— 即不自行执行 `mix test`（全部 663+ 个测试文件），
    也不自行分 chunk 跑完整套。
 2. 当某批改动按项目惯例「本该跑全量回归」时（见 §Dev Workflow 第 5 条），
    **不要跑**，改为把该批登记到 `docs/待全量回归清单.zh-CN.md`，然后**继续推进下一批**。
@@ -37,6 +37,15 @@
 4. **定向测试不受此限**：改动相关的测试文件（如 `mix test test/kantele/xxx_test.exs`）
    仍应自行运行 —— 改动是否正确必须自己验证，不得跳过。
 5. 禁令同样适用于后台/异步执行、脚本包装、或「只跑一部分 chunk」等任何变体。
+6. **获授权后的全量回归一律分批执行，禁止一次性全量**（2026-12-22 用户确立）：
+   按测试目录拆成若干批（如 `admin/ communication/ condition/ output/ util/`、
+   `character/commands/`、`combat/`、`economy/ item/`、`npc/`、`quest/`、`world/` 分块、
+   `web/`），每批独立跑一次 `mix test <目录>`，保证整轮顺利跑完、不 OOM、不生成 dump 文件。
+   **理由**：16GB Docker 内存下单次 `mix test`（全部 663+ 文件）反复 OOM（退出码 137，
+   4GB/8GB/16GB 单次全量均失败），一次性全量在本项目不可行；且测试用 ExUnit 随机 seed +
+   Ecto Sandbox 按文件隔离，分批结果与基线一致，无实证收益。故以后**不再做一次性全量**，
+   每次全量回归都分批进行。每批统一带
+   `unset DATABASE_URL; TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/ex_venture_test; ERL_CRASH_DUMP_BYTES=0`。
 
 ### 0.5 语法参考（写任何代码前必读 · 用户 2026-11-19 确立）
 
@@ -182,14 +191,18 @@ mix format --check-formatted
 # Lint（CI）
 mix credo --all --format=oneline
 
-# 全量测试 / 单文件 / 指定 seed —— 一律在容器内跑（容器是权威环境）
+# 单文件 / 指定 seed —— 一律在容器内跑（容器是权威环境）
 # 把最后一个参数换成测试文件路径或 --seed 即可：
 #   ... app mix test test/kantele/world/mirror_daemon_test.exs
-#   ... app mix test --seed 731933
+#   ... app mix test test/kantele/character --seed 731933
+# ⚠️ 全量回归一律分批执行（§0.4 第 6 条），禁止裸跑 `app mix test` 一次性全量（16GB 内存必 OOM）：
+#   按目录拆批，每批把 <目录> 换成 test/kantele/<子目录>（或若干子目录），逐批运行：
 docker compose -f docker-compose.dev.yml run --rm \
   -e MIX_ENV=test \
   -e TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/ex_venture_test \
-  app mix test
+  app mix test test/kantele/<子目录>
+# ⚠️ 须先 unset DATABASE_URL（详见 .workbuddy-ai/memory/MEMORY.md「Docker mix test 铁律」），
+#    并带 -e ERL_CRASH_DUMP_BYTES=0 不生成 dump 文件。
 
 # [Windows 辅助，非权威] 只在不想起容器时做单文件冒烟。
 # 注意：宿主 `_build_win13` 与容器 `_build` 不通用；两者结果不一致时以容器为准。
@@ -341,7 +354,8 @@ This ensures future passes can complete the conversion without re-reading LPC.
 3. `mix format && mix credo` (pre-commit)
 4. Targeted test in container (可选，仅在涉及核心逻辑变更或修复 Bug 时运行)：`docker compose -f docker-compose.dev.yml run --rm -e MIX_ENV=test -e TEST_DATABASE_URL=postgresql://postgres:postgres@db:ex_venture_test app mix test test/kantele/...`
 5. Full suite（**AI 不得自行运行 · §0.4**）：仅在用户审阅 `docs/待全量回归清单.zh-CN.md`
-   并明确指示后执行；同第 4 条命令，加 `--seed 731933`。
+   并明确指示后执行；**一律分批执行、禁止一次性全量**（§0.4 第 6 条）——按测试目录拆批，
+   逐批跑 `mix test <目录>`（同第 4 条命令，可加 `--seed 731933`），避免单次全量 OOM。
    未获指示时 —— 把本批改动登记到该清单，然后直接继续下一批。
 6. **Pre-commit check**: Before committing modified tracked files, compare with `git show HEAD:<file>` — if the new version loses significant info or is noticeably smaller, **do not commit**; investigate or report to user
 7. Commit by sect/family (not per-skill): `git commit -m "Shaolin: implement damo-jian performs"`
