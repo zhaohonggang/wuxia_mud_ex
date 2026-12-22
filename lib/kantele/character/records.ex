@@ -604,7 +604,8 @@ defmodule Kantele.Character.Records do
   end
 
   # 背包项：只存 `item_id` + 容器液体余量（`Liquid.serialize/1`）
-  # + 含沙射影毒针余量（`Needle.serialize/1`，LPC `set("zhen", N)`）。
+  # + 含沙射影毒针余量（`Needle.serialize/1`，LPC `set("zhen", N)`）
+  # + 可消耗余量（`Consumable.serialize/1`，LPC `food_remaining`/`remaining`/`mi_count`）。
   #
   # **不**存 `instance.meta` 全量 —— 秘籍的随机标题/技能按 LPC
   # 「驱动重启后重跑 `create()`」的语义每次登录重掷（见 restore_inventory/2 注释），
@@ -614,6 +615,7 @@ defmodule Kantele.Character.Records do
     %{item_id: instance.item_id}
     |> Map.merge(Kantele.World.Item.Liquid.serialize(instance))
     |> Map.merge(Kantele.World.Item.Needle.serialize(instance))
+    |> Map.merge(Kantele.World.Item.Consumable.serialize(instance))
     # P0-1 容器内容（LPC all_inventory(dest)）：每实例嵌套内容随背包落盘，
     # 与 Liquid/Needle 同为增量键；无内容时返回 %{}（旧格式兼容）。
     |> Map.merge(Kantele.World.Container.serialize(instance))
@@ -642,6 +644,7 @@ defmodule Kantele.Character.Records do
       instance
       |> Kantele.World.Item.Liquid.restore(entry)
       |> Kantele.World.Item.Needle.restore(entry)
+      |> Kantele.World.Item.Consumable.restore(entry)
       # P0-1：容器内容随背包恢复（双写两层，见 Kantele.World.Container）
       |> Kantele.World.Container.restore(entry)
       |> Kantele.World.Item.materialize_book()

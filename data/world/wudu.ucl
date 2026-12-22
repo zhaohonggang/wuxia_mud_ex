@@ -2591,16 +2591,18 @@ chats = [
     combat_exp = 200000
   }
 
+  # LPC `d/wudu/npc/daoren.c` ask_me()：五毒教弟子 + book_count 库存 + 发毒经上篇。
+  # 6 个 ask_me 别名共用同一 give_item 配置（门序：门派 → 库存 → 发放 + say + give vision）。
   inquiries = [
     { key = "here" value = "此乃炼丹房，可以在这里练制(lianzhi)各种毒药。" },
-    { key = "上篇" value = " inquire about me (unimplemented)" },
-    { key = "原料" value = " inquire about me (unimplemented)" },
+    { key = "上篇" value = { kind = "give_item" item = "wudu:dujing1" match = "du jing1" family = "五毒教" plain_denies = true count = "book_count" silent_success = true npc_say = "此毒经上记载了各种密药的练制方法，千万不可遗失了。" give_vision = "{npc}把一本毒经上篇交给{name}。" family_deny = "阁下与本派并无渊源，这话是从何而来？" exhausted = "你来晚了，毒经我已经给别人了。" } },
+    { key = "原料" value = { kind = "give_item" item = "wudu:dujing1" match = "du jing1" family = "五毒教" plain_denies = true count = "book_count" silent_success = true npc_say = "此毒经上记载了各种密药的练制方法，千万不可遗失了。" give_vision = "{npc}把一本毒经上篇交给{name}。" family_deny = "阁下与本派并无渊源，这话是从何而来？" exhausted = "你来晚了，毒经我已经给别人了。" } },
     { key = "毒经" value = "你打算炼毒么？可惜我这里只有毒经上篇。" },
-    { key = "毒经上篇" value = " inquire about me (unimplemented)" },
+    { key = "毒经上篇" value = { kind = "give_item" item = "wudu:dujing1" match = "du jing1" family = "五毒教" plain_denies = true count = "book_count" silent_success = true npc_say = "此毒经上记载了各种密药的练制方法，千万不可遗失了。" give_vision = "{npc}把一本毒经上篇交给{name}。" family_deny = "阁下与本派并无渊源，这话是从何而来？" exhausted = "你来晚了，毒经我已经给别人了。" } },
     { key = "毒药" value = "阁下可以在这里练制(lianzhi)各种毒药。" },
-    { key = "毒药配方" value = " inquire about me (unimplemented)" },
-    { key = "练毒" value = " inquire about me (unimplemented)" },
-    { key = "配方" value = " inquire about me (unimplemented)" }
+    { key = "毒药配方" value = { kind = "give_item" item = "wudu:dujing1" match = "du jing1" family = "五毒教" plain_denies = true count = "book_count" silent_success = true npc_say = "此毒经上记载了各种密药的练制方法，千万不可遗失了。" give_vision = "{npc}把一本毒经上篇交给{name}。" family_deny = "阁下与本派并无渊源，这话是从何而来？" exhausted = "你来晚了，毒经我已经给别人了。" } },
+    { key = "练毒" value = { kind = "give_item" item = "wudu:dujing1" match = "du jing1" family = "五毒教" plain_denies = true count = "book_count" silent_success = true npc_say = "此毒经上记载了各种密药的练制方法，千万不可遗失了。" give_vision = "{npc}把一本毒经上篇交给{name}。" family_deny = "阁下与本派并无渊源，这话是从何而来？" exhausted = "你来晚了，毒经我已经给别人了。" } },
+    { key = "配方" value = { kind = "give_item" item = "wudu:dujing1" match = "du jing1" family = "五毒教" plain_denies = true count = "book_count" silent_success = true npc_say = "此毒经上记载了各种密药的练制方法，千万不可遗失了。" give_vision = "{npc}把一本毒经上篇交给{name}。" family_deny = "阁下与本派并无渊源，这话是从何而来？" exhausted = "你来晚了，毒经我已经给别人了。" } }
   ]
 
   chat_chance = 2
@@ -3065,14 +3067,15 @@ chats = [
     combat_exp = 200000
   }
 
+  # LPC `d/wudu/npc/zhuge.c` ask_me()：已持有门 + 两句 say + 静默发放诸葛行军散。
   inquiries = [
     { key = "here" value = "此乃卧龙岗，乃我先祖读书之地也。" },
     { key = "name" value = "在下乃诸葛武候之第二十三代孙诸葛不亮是也。" },
     { key = "孔明先生" value = "此乃吾之先祖也，曾七擒孟获，平定了南疆。故而阁下若去 南疆，或许鄙人能助君一臂之力。" },
-    { key = "桃花峪" value = " inquire about me (unimplemented)" },
-    { key = "瘴气" value = " inquire about me (unimplemented)" },
+    { key = "桃花峪" value = { kind = "give_item" item = "wudu:xingjunsan" match = "xingjun san" unique = true silent_grant = true silent_success = true plain_denies = true npc_say_intro = "苗疆桃花峪瘴气险恶异常，但若带有我先祖所创之诸葛行军散当可无恙。" npc_say = "这包药要随身携带，切末离身啊，切记，切记！" already = "嘿，这东西又卖不了钱，你要那么多干嘛？" } },
+    { key = "瘴气" value = { kind = "give_item" item = "wudu:xingjunsan" match = "xingjun san" unique = true silent_grant = true silent_success = true plain_denies = true npc_say_intro = "苗疆桃花峪瘴气险恶异常，但若带有我先祖所创之诸葛行军散当可无恙。" npc_say = "这包药要随身携带，切末离身啊，切记，切记！" already = "嘿，这东西又卖不了钱，你要那么多干嘛？" } },
     { key = "诸葛亮" value = "阁下怎好直呼我先祖名讳？" },
-    { key = "诸葛行军散" value = " inquire about me (unimplemented)" }
+    { key = "诸葛行军散" value = { kind = "give_item" item = "wudu:xingjunsan" match = "xingjun san" unique = true silent_grant = true silent_success = true plain_denies = true npc_say_intro = "苗疆桃花峪瘴气险恶异常，但若带有我先祖所创之诸葛行军散当可无恙。" npc_say = "这包药要随身携带，切末离身啊，切记，切记！" already = "嘿，这东西又卖不了钱，你要那么多干嘛？" } }
   ]
 
   chat_chance = 2

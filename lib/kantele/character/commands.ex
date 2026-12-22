@@ -186,6 +186,16 @@ defmodule Kantele.Character.Commands do
     end)
   end
 
+  # LPC cmds/std/attack.c 首行即 `write("该指令暂时关闭！\n"); return 1;`，
+  # 其后的驯兽攻击逻辑是死代码；EX 只保留同文案占位，维持 LPC 命令表一一对应。
+  module(AttackCommand) do
+    parse("attack", :run, fn command ->
+      command |> spaces() |> text(:arg)
+    end)
+
+    parse("attack", :run_bare)
+  end
+
   module(DelayedCommand) do
     parse("delay", :run, fn command ->
       command |> spaces() |> text(:parse)

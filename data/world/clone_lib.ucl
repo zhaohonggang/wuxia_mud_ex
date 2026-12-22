@@ -12033,6 +12033,7 @@ chats = [
     max_qi = 1500
   }
 
+  # 五个 parent/supu/gaochang 占位由 Kantele.NPC.Liwenxiu 覆盖（含静态「白马李三」）
   inquiries = [
     { key = "父母" value = " inquire about parent (unimplemented)" },
     { key = "父母之仇" value = " inquire about parent (unimplemented)" },
@@ -12041,6 +12042,8 @@ chats = [
     { key = "高昌地图" value = " inquire about gaochang (unimplemented)" },
     { key = "高昌迷宫" value = " inquire about gaochang (unimplemented)" }
   ]
+
+  ask_handler = "Kantele.NPC.Liwenxiu"
 
   chat_chance = 3
 chats = [
@@ -12081,6 +12084,8 @@ chats = [
       name = "参客"
       aliases = ["shen ke", "shen", "ke"]
       description = "他是一个参客，常年在关外经营，颇为富有。"
+  # LPC d/guanwai/npc/shenke.c ask_me()：关外胡家送回关外。
+  ask_handler = "Kantele.NPC.MeInquiries"
   age = 65
   startroom = "beijing:majiu"
 
@@ -12795,6 +12800,13 @@ chats = [
   age = 33
   shen_type = 1
   # brain = brains.dealer  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
+  # LPC d/luoyang/npc/smith.c inherit /inherit/char/smith.c setup()：原转换器漏转基类 inquiries。
+  inquiries = {
+    job = { kind = "smith_job" }
+    工作 = { kind = "smith_job" }
+    repair = "你想要修(repair)点什么？"
+    修理 = "你想要修(repair)点什么？"
+  }
 
   combat = {
     attitude = "friendly"
@@ -14161,9 +14173,10 @@ chats = [
         weight = 750
         unit = "罐"
         no_sell = 1
+        mi_count = 5
+        only_do_effect = 1
       }
-      # LPC: inherit ITEM + inherit F_LIQUID
-      # 未落地：mi_count(5)、only_do_effect(1) —— Meta 无对应字段
+      # LPC d/gumu/obj/fengmi.c：inherit ITEM + inherit F_LIQUID
     }
 
 # 借用方 xiakedao/chashi 写的是 "/d/wudang/obj/mitao"
@@ -14183,9 +14196,9 @@ chats = [
         weight = 40
         unit = "碟"
         food = 30
+        food_remaining = 4
       }
-      # LPC: inherit ITEM + inherit F_FOOD，food 对应 set("food_supply", 30)
-      # 未落地：food_remaining(4) —— Meta 无对应字段
+      # LPC d/wudang/obj/mitao.c：inherit ITEM + inherit F_FOOD
     }
 
 # 借用方 xiakedao/chashi 写的是 "/d/wudang/obj/xiangcha"
@@ -14204,10 +14217,12 @@ chats = [
         value = 1000
         weight = 50
         unit = "杯"
+        remaining = 2
+        drink_supply = 25
+        only_do_effect = 1
+        can_drink = 1
       }
-      # LPC: inherit ITEM
-      # 未落地：drink_supply(25)、remaining(2)、only_do_effect(1)、can_drink(1)
-      #        —— Meta 无对应字段，饮用效果（补 water）走不了
+      # LPC d/wudang/obj/xiangcha.c：only_do_effect + can_drink
     }
 
 # LPC: C:/files/git/mud/clone/beast/jinshewang.c
@@ -31729,7 +31744,25 @@ chats = [
       learned = "你学会了「幻遁寒星」。\n"
       improve_skills = ["throwing", "pidi-shenzhen", "martial-cognize"]
     } },
-    { key = "斓蜈金针" value = " inquire about me (unimplemented)" },
+    { key = "斓蜈金针" value = {
+      kind = "give_item"
+      item = "lingjiu:jinzhen"
+      match = "lanwu jinzhen"
+      allowed_families = ["灵鹫宫", "碧磷洞"]
+      allowed_master_ids = ["xuzhu zi"]
+      master_before_gates = true
+      plain_denies = true
+      min_skill_levels = {
+        pidi_shenzhen = 100
+      }
+      count = "zhen_count"
+      give_vision = "{npc}拿出五十根斓蜈金针(Lanwu jinzhen)给{name}。"
+      success = "我这儿的斓蜈金针你先拿去用吧。"
+      family_deny = "滚开！我可没时间和你耗。"
+      master_deny = "让你师父来拿，这宝贝可不能乱送人。"
+      min_skill_deny = "你辟地神针的手法还不到家，拿了这针也没什么用。"
+      exhausted = "没了，没了！我老底都被你掀干净了。"
+    } },
     { key = "虚竹" value = "他是我们灵鹫宫新的主公，我们全部听他号令。" },
     { key = "虚竹子" value = "他是我们灵鹫宫新的主公，我们全部听他号令。" }
   ]
@@ -37059,6 +37092,8 @@ chats = [
     attitude = "friendly"
   }
 
+  # LPC kungfu/class/misc/xuxiake.c ask_map()：地图册查漏补全集。
+  ask_handler = "Kantele.NPC.Xuxiake"
   inquiries = [
     { key = "map" value = " inquire about map (unimplemented)" },
     { key = "地图" value = " inquire about map (unimplemented)" }
@@ -50573,6 +50608,8 @@ chats = [
   shen_type = -1
       aliases = ["shenlong_pang", "pang toutuo", "pang", "toutuo"]
       description = "这头陀身材奇高，而且瘦得出奇；脸上皮包骨头、双 目深陷，当真便如僵尸一般。"
+  # LPC kungfu/class/shenlong/pang.c ask_back()：神龙教弟子送回神龙岛空地。
+  ask_handler = "Kantele.NPC.BackGuides"
   title = "神龙教左护法"
   nickname = "辽东胖尊者"
   gender = "男性"
@@ -54914,8 +54951,19 @@ chats = [
     str = 22
   }
 
+  # LPC `kungfu/class/wudang/qingxu.c` ask_me()：武当弟子 + book_count 库存 + 发道德经下卷。
   inquiries = [
-    { key = "道德经" value = " inquire about me (unimplemented)" }
+    { key = "道德经" value = {
+      kind = "give_item"
+      item = "clone_lib:daodejing_ii"
+      match = "daode jing"
+      family = "武当派"
+      count = "book_count"
+      give_vision = "{npc}拿出道德经「下卷」(jing)给{name}。"
+      success = "好吧，这本「道德经」你拿回去好好钻研。"
+      family_deny = "与本派素无来往，不知此话从何谈起？"
+      exhausted = "你来晚了，本派的道德真经不在此处。"
+    } }
   ]
 
   skills = [
@@ -57291,18 +57339,127 @@ chats = [
     str = 30
   }
 
-  inquiries = [
-    { key = "上篇" value = "这个…毒经上篇你去问炼毒室的道人要吧。" },
-    { key = "下篇" value = "毒经下篇在教主手里，你去问她要吧。" },
-    { key = "中篇" value = " inquire about me (unimplemented)" },
-    { key = "夺命连环" value = " inquire about skill3 (unimplemented)" },
-    { key = "毒经" value = "你是要毒经上篇、中篇还是下篇？" },
-    { key = "毒经上篇" value = "这个…毒经上篇你去问炼毒室的道人要吧。" },
-    { key = "毒经下篇" value = "毒经下篇在教主手里，你去问她要吧。" },
-    { key = "毒经中篇" value = " inquire about me (unimplemented)" },
-    { key = "毒蟾掌" value = " inquire about skill2 (unimplemented)" },
-    { key = "腾蛇诀" value = " inquire about skill1 (unimplemented)" }
-  ]
+  # A-5-g: 已被 wudu.ucl:wudu_qiyunao 正本覆盖（loader 按 name 去重取正本）。
+  # 此跨区借用的旧转换器副本同步正本 inquiries，消除 3 个 skill + 2 个 me 占位。
+  inquiries = {
+    腾蛇诀 = {
+      perform_id = "xiewei-bian/teng"
+      skill = "xiewei-bian"
+      gate_order = "lpc_wudu"
+      max_shen = -20000
+      min_gongxian = 100
+      min_levels = {
+        xiewei_bian = 100
+      }
+      cost_gongxian = 100
+      maxed = "你不是已经会了吗？"
+      family_deny = "不是我们五毒教的人，何出此言？"
+      shen_deny = "像你这样心慈手软，就算学了这招也干不了大事！"
+      gongxian_deny = "你在教中所作的贡献还不够，这招我不忙传你。"
+      level_deny = {
+        xiewei_bian = "你的蝎尾鞭还不到家，要多练练！"
+      }
+    }
+    毒蟾掌 = {
+      perform_id = "tianchan-zhang/chan"
+      skill = "tianchan-zhang"
+      gate_order = "lpc_wudu"
+      max_shen = -35000
+      min_gongxian = 200
+      min_levels = {
+        force = 150
+        tianchan_zhang = 120
+      }
+      level_order = ["force", "tianchan-zhang"]
+      cost_gongxian = 200
+      maxed = "你不是已经会了吗？"
+      family_deny = "不是我们五毒教的人，何出此言？"
+      shen_deny = "像你这样心慈手软，就算学了这招也干不了大事！"
+      gongxian_deny = "你在教中所作的贡献还不够，这招我不忙传你。"
+      level_deny = {
+        force = "你的内功火候不够，练不成这招！"
+        tianchan_zhang = "你的天蟾掌法还不到家，要多练练！"
+      }
+    }
+    夺命连环 = {
+      perform_id = "wusheng-zhao/lian"
+      skill = "wusheng-zhao"
+      gate_order = "lpc_wudu"
+      max_shen = -40000
+      min_gongxian = 300
+      min_levels = {
+        force = 150
+        wusheng_zhao = 120
+      }
+      level_order = ["force", "wusheng-zhao"]
+      cost_gongxian = 300
+      maxed = "我不是已经教会你了吗？"
+      family_deny = "不是我们五毒教的人，何出此言？"
+      shen_deny = "像你这样心慈手软，就算学了这招也干不了大事！"
+      gongxian_deny = "你在教中所作的贡献还不够，这招我不忙传你。"
+      level_deny = {
+        force = "你的内功火候不够，练不成这招！"
+        wusheng_zhao = "你的五圣毒爪还不到家，要多练练！"
+      }
+    }
+    毒经中篇 = {
+      kind = "give_item"
+      item = "wudu:dujing2"
+      match = "dujing2"
+      unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "毒经中篇"
+      family = "五毒教"
+      max_shen = -10000
+      min_combat_exp = 100000
+      max_skill_levels = {
+        poison = 119
+      }
+      max_shen_deny = "你是怎么搞的？连杀人都不会？"
+      min_exp_deny = "你现在经验太浅，不用忙着去阅读毒经。"
+      max_skill_deny = "你用毒的造诣已经不浅了，这毒经不看也罢。"
+      owner_self_deny = "不就是你拿着么？怎么反倒问我来了？"
+      owner_lost_deny = "…嗯…毒经中篇现在不在我手里。"
+      owner_sect_deny = "毒经现在是你同门{name}在看，去找他吧。"
+      owner_outsider_deny = "我教的毒经现落在{name}的手中，你去把它夺回来吧！"
+      vision_name = "齐云敖"
+      success = "你拿去看吧，若有不解之处可以来问我。"
+      already = "不就是你拿着么？怎么反倒问我来了？"
+      family_deny = "你是哪里来的？跑来跟我罗嗦什么！"
+    }
+    中篇 = {
+      kind = "give_item"
+      item = "wudu:dujing2"
+      match = "dujing2"
+      unique = true
+      singleton = true
+      owner_check = true
+      owner_item_label = "毒经中篇"
+      family = "五毒教"
+      max_shen = -10000
+      min_combat_exp = 100000
+      max_skill_levels = {
+        poison = 119
+      }
+      max_shen_deny = "你是怎么搞的？连杀人都不会？"
+      min_exp_deny = "你现在经验太浅，不用忙着去阅读毒经。"
+      max_skill_deny = "你用毒的造诣已经不浅了，这毒经不看也罢。"
+      owner_self_deny = "不就是你拿着么？怎么反倒问我来了？"
+      owner_lost_deny = "…嗯…毒经中篇现在不在我手里。"
+      owner_sect_deny = "毒经现在是你同门{name}在看，去找他吧。"
+      owner_outsider_deny = "我教的毒经现落在{name}的手中，你去把它夺回来吧！"
+      vision_name = "齐云敖"
+      success = "你拿去看吧，若有不解之处可以来问我。"
+      already = "不就是你拿着么？怎么反倒问我来了？"
+      family_deny = "你是哪里来的？跑来跟我罗嗦什么！"
+    }
+    毒经 = "你是要毒经上篇、中篇还是下篇？"
+    上篇 = "这个…毒经上篇你去问炼毒室的道人要吧。"
+    毒经上篇 = "这个…毒经上篇你去问炼毒室的道人要吧。"
+    下篇 = "毒经下篇在教主手里，你去问她要吧。"
+    毒经下篇 = "毒经下篇在教主手里，你去问她要吧。"
+  }
 
   chat_chance = 2
 chats = [

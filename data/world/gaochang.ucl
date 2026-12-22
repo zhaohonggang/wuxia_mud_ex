@@ -778,6 +778,7 @@ item_desc = {
       jiali = 100
 }
 
+  # 五个 parent/supu/gaochang 占位由 Kantele.NPC.Liwenxiu 覆盖（含静态「白马李三」）
   inquiries = [
     { key = "父母" value = " inquire about parent (unimplemented)" },
     { key = "父母之仇" value = " inquire about parent (unimplemented)" },
@@ -786,6 +787,8 @@ item_desc = {
     { key = "高昌地图" value = " inquire about gaochang (unimplemented)" },
     { key = "高昌迷宫" value = " inquire about gaochang (unimplemented)" }
   ]
+
+  ask_handler = "Kantele.NPC.Liwenxiu"
 
   chat_chance = 3
 chats = [
@@ -829,6 +832,8 @@ chats = [
 name = "瓦耳拉齐"
       aliases = ["waer laqi", "waer", "laqi"]
       description = "他就是装神弄鬼的瓦耳拉齐。只见他面容枯槁， 由于长期不见阳光，皮肤惨白。"
+  # LPC d/gaochang/npc/waer.c ask_back()：首送迷宫外，再问拒绝（marks/back）。
+  ask_handler = "Kantele.NPC.BackGuides"
   gender = "男性"
   age = 45
 

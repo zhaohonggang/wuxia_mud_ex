@@ -34,6 +34,7 @@ defmodule Kantele.Character.DrinkTest do
     on_exit(fn ->
       Items.delete("global:potion")
       Items.delete("liuxi:sword")
+      Items.delete("test:p9_xiangcha")
     end)
 
     Items.put("global:potion", %Item{
@@ -50,6 +51,19 @@ defmodule Kantele.Character.DrinkTest do
       verbs: [@wield_verb],
       callback_module: Kantele.World.Item,
       meta: %Meta{damage: 22}
+    })
+
+    Items.put("test:p9_xiangcha", %Item{
+      id: "test:p9_xiangcha",
+      name: "香茶",
+      verbs: [],
+      callback_module: Kantele.World.Item,
+      meta: %Meta{
+        remaining: 2,
+        drink_supply: 25,
+        only_do_effect: true,
+        can_drink: true
+      }
     })
 
     :ok
@@ -120,6 +134,41 @@ defmodule Kantele.Character.DrinkTest do
     conn = run(build_conn(character([])), "金创药")
 
     assert output_text(conn) =~ "没有这样东西"
+  end
+
+  test "only_do_effect + can_drink 香茶按实例 remaining 递减" do
+    p = character(["test:p9_xiangcha"])
+    water0 = p.meta.vitals.water || 0
+
+    first = run(build_conn(p), "香茶")
+    updated = current_character(first)
+    assert output_text(first) =~ "有滋有味地品了几口"
+    assert updated.meta.vitals.water == water0 + 25
+
+    [tea] = updated.inventory
+    assert tea.meta["remaining"] == 1
+
+    second = run(build_conn(updated), "香茶")
+    assert output_text(second) =~ "一饮而尽"
+    assert current_character(second).inventory == []
+    assert current_character(second).meta.vitals.water == water0 + 50
+  end
+
+  test "only_do_effect 但 can_drink 未设时按 LPC 拒绝" do
+    item = %Item{
+      id: "test:p9_nodrink",
+      name: "只能吃的药",
+      verbs: [],
+      callback_module: Kantele.World.Item,
+      meta: %Meta{only_do_effect: true}
+    }
+
+    Items.put(item.id, item)
+    on_exit(fn -> Items.delete(item.id) end)
+
+    conn = run(build_conn(character([item.id])), "只能吃的药")
+    assert output_text(conn) =~ "怎么喝？"
+    assert current_character(conn).inventory != []
   end
 
   test "save 落盘失败不影响游戏进程" do

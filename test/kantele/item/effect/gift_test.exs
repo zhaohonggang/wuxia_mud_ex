@@ -276,6 +276,10 @@ defmodule Kantele.Item.Effect.GiftTest do
 
   describe "EatCommand 端到端" do
     test "only_do_effect 物品无 eat 动词也能吃：实例消耗、属性与计数写回" do
+      # point=70 的成功率是 70%；端到端链路无法注入 opts[:random]，用应用配置固定成功分支。
+      Application.put_env(:ex_venture, :gift_random, 0)
+      on_exit(fn -> Application.delete_env(:ex_venture, :gift_random) end)
+
       conn = EatCommand.run(build_conn(player()), %{"item_name" => "白虎赐元丹"})
       updated = conn.private.update_character || conn.character
 

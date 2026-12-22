@@ -6697,6 +6697,9 @@ chats = [
     jiali = 100
   }
 
+  # LPC d/beijing/npc/haigonggong.c ask_for_zigong()：四道门 + pending/zigong，
+  # 后续 decide 由 Kantele.World.NpcActions.Decide 在 beijing:dongchang 消费。
+  ask_handler = "Kantele.NPC.Haigonggong"
   inquiries = [
     { key = "zigong" value = " inquire about for zigong (unimplemented)" },
     { key = "自宫" value = " inquire about for zigong (unimplemented)" }
@@ -7510,6 +7513,9 @@ name = "喇嘛"
   shen_type = 1
   score = 300000
   # brain = brains.dealer  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
+  # LPC `d/beijing/npc/liandan_yaochun.c` ask_me/ask_yinzhen 由 AskHandler 覆盖；
+  # 以下 inquiries 保留转换器静态占位仅作兼容，实际优先走 ask_handler。
+  ask_handler = "Kantele.NPC.LiandanYaochun"
 
   combat = {
     attitude = "heroism"
@@ -8379,6 +8385,8 @@ name = "面馆伙计"
         combat_exp = 50000
 }
 
+  # LPC d/beijing/npc/shuanger.c ask_go()：威望门 + 跟随 + 改名/改 id/long。
+  ask_handler = "Kantele.NPC.Shuanger"
   inquiries = [
     { key = "你愿不愿意跟我走" value = " inquire about go (unimplemented)" }
   ]
@@ -8698,6 +8706,13 @@ chats = [
   age = 37
   shen_type = 1
   # brain = brains.dealer  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
+  # LPC d/beijing/npc/tiejiang.c inherit /inherit/char/smith.c setup()：原转换器漏转基类 inquiries。
+  inquiries = {
+    job = { kind = "smith_job" }
+    工作 = { kind = "smith_job" }
+    repair = "你想要修(repair)点什么？"
+    修理 = "你想要修(repair)点什么？"
+  }
 
   combat = {
     attitude = "peaceful"

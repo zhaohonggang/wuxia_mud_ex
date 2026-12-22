@@ -396,6 +396,8 @@ chats = [
       name = "谢烟客"
       aliases = ["xie yanke", "xie"]
       description = "摩天居士谢烟客乃天下第一奇人，武功高强，曾经散出 玄铁令三枚，誓言可以满足拥有此令的三人任何愿望。"
+  # LPC d/motianya/npc/xieyan.c ask_me()：碧针清掌「澎湃」绝招门序。
+  ask_handler = "Kantele.NPC.MeInquiries"
   nickname = "摩天居士"
   gender = "男性"
   age = 71

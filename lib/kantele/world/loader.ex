@@ -3430,6 +3430,14 @@ defmodule Kantele.World.Loader do
       can_apply_for_wimpy:
         to_bool(Map.get(meta, :can_apply_for_wimpy) || Map.get(item_data, :can_apply_for_wimpy)),
       liquid: parse_liquid(Map.get(meta, :liquid)),
+      # P9 consume 字段：解析器此前静默丢弃，导致三个 LPC 物品在 UCL 里
+      # 只能留「未落地」注释。运行时余量由 Item.Consumable 写实例 meta。
+      food_remaining: to_int(Map.get(meta, :food_remaining)),
+      only_do_effect: to_bool(Map.get(meta, :only_do_effect)),
+      can_drink: to_bool(Map.get(meta, :can_drink)),
+      remaining: to_int(Map.get(meta, :remaining)),
+      drink_supply: to_int(Map.get(meta, :drink_supply)),
+      mi_count: to_int(Map.get(meta, :mi_count)),
       can_make: Map.get(meta, :can_make),
       not_make: Map.get(meta, :not_make),
       power_point: Map.get(meta, :power_point),

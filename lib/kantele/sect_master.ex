@@ -28,11 +28,11 @@ defmodule Kantele.SectMaster do
   叛门惩罚判定（对照 master.ex:23 attempt_detach 的同门近似）。
   """
 
-alias Kantele.Character.Family
-alias Kantele.Character.Stats
-alias Kantele.Economy.Money
-alias Kantele.Npc.Master
-alias Kantele.Combat.Skills.BaihuaCuoquan
+  alias Kantele.Character.Family
+  alias Kantele.Character.Stats
+  alias Kantele.Economy.Money
+  alias Kantele.Npc.Master
+  alias Kantele.Combat.Skills.BaihuaCuoquan
 
   @doc "师父是否能教该技能（host 链：skills_event.ex:38-69）"
   def teachable?(teacher, student, skill) do
@@ -253,8 +253,7 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         if sid == "sword" do
           nil
         else
-          {:error,
-           deny_text(recognize, :deny_sword_only, "教你点基本剑法是看得起你，少跟我啰嗦！")}
+          {:error, deny_text(recognize, :deny_sword_only, "教你点基本剑法是看得起你，少跟我啰嗦！")}
         end
 
       temp_value(student, once_temp) not in [nil, false, 0, ""] ->
@@ -264,10 +263,9 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         {:refuse, ensure_lf(Map.fetch!(character_denies, personality)), once_effect}
 
       (is_integer(min_shen) and shen < min_shen) or
-          (is_integer(max_shen) and shen > max_shen) or
+        (is_integer(max_shen) and shen > max_shen) or
           (is_integer(max_weiwang) and weiwang > max_weiwang) ->
-        {:refuse,
-         deny_text(recognize, :shen_deny, "我风某从不和成名人士打交道，你走吧。"), once_effect}
+        {:refuse, deny_text(recognize, :shen_deny, "我风某从不和成名人士打交道，你走吧。"), once_effect}
 
       is_tuple(tier) ->
         {_below, msg} = tier
@@ -286,12 +284,10 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
          sword_mark}
 
       int < min_int and sid != "dugu-jiujian" ->
-        {:error,
-         deny_text(recognize, :int_tier_other_msg, "我只会剑法，要学其它的本事找别的师傅去吧！")}
+        {:error, deny_text(recognize, :int_tier_other_msg, "我只会剑法，要学其它的本事找别的师傅去吧！")}
 
       int < min_int ->
-        {:error,
-         deny_text(recognize, :int_tier_dugu_deny, "你这人算是聪明，可离独孤九剑还是差之甚远。")}
+        {:error, deny_text(recognize, :int_tier_dugu_deny, "你这人算是聪明，可离独孤九剑还是差之甚远。")}
 
       sid not in allowed ->
         {:error, deny_text(recognize, :deny_skill, "我只懂剑法，你想学就学，不想学就算了。")}
@@ -320,8 +316,7 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         {:error, deny_text(recognize, :family_deny, "你是谁？来干什么？")}
 
       allowed != [] and sid not in allowed ->
-        {:error,
-         deny_text(recognize, :wrong_skill_deny, "我只会毒功和医术，别的我就没法子教你啦！")}
+        {:error, deny_text(recognize, :wrong_skill_deny, "我只会毒功和医术，别的我就没法子教你啦！")}
 
       student_shen(student) < min_shen ->
         {:error, deny_text(recognize, :shen_deny, "你怎能走上邪路？我可不能教你。")}
@@ -370,7 +365,7 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
       is_binary(require_family) and student_family_name(student) != require_family ->
         {:error, deny_text(recognize, :family_deny, "滚开。")}
 
-      not (student_master_id(student) in master_ids) and
+      student_master_id(student) not in master_ids and
           family_beggarlvl(student) < min_beggarlvl ->
         {:error, deny_text(recognize, :master_deny, "你还不配。")}
 
@@ -492,7 +487,7 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
 
       # #1014 陆菲青：master_id 必须在白名单（陈家洛 / 无尘道长 / 赵半山）内。
       is_list(require_master_ids) and require_master_ids != [] and
-          not (student_master_id(student) in require_master_ids) ->
+          student_master_id(student) not in require_master_ids ->
         deny.(deny_text(recognize, :master_deny, "我与你师父不熟，这功夫不能传你。\n"))
 
       is_integer(min_shen) and min_shen > 0 and student_shen(student) < min_shen ->
@@ -775,11 +770,17 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
       teacher_family = student_family_name(teacher) || Map.get(teach, :family)
 
       case conf do
-        %{profile: "feng_lonely_sword"} = conf -> feng_lonely_sword_check(conf, student)
-        %{profile: "hong_dagou"} = conf -> hong_dagou_check(conf, student)
+        %{profile: "feng_lonely_sword"} = conf ->
+          feng_lonely_sword_check(conf, student)
+
+        %{profile: "hong_dagou"} = conf ->
+          hong_dagou_check(conf, student)
+
         %{profile: "hong_xianglong"} = conf ->
           hong_xianglong_check(conf, student, teacher_family)
-        _ -> nil
+
+        _ ->
+          nil
       end
     end
   end
@@ -799,14 +800,10 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         nil
 
       family_beggarlvl(student) < min_beggarlvl ->
-        {:error,
-         ensure_lf(Map.get(conf, :deny_beggarlvl) || "也不看看你是什么辈分，居然想学打狗棒法？")}
+        {:error, ensure_lf(Map.get(conf, :deny_beggarlvl) || "也不看看你是什么辈分，居然想学打狗棒法？")}
 
       student_shen(student) < min_shen ->
-        {:error,
-         ensure_lf(
-           Map.get(conf, :deny_shen) || "你的侠义正事还做得不够，这套杖法我暂时还不能传你。"
-         )}
+        {:error, ensure_lf(Map.get(conf, :deny_shen) || "你的侠义正事还做得不够，这套杖法我暂时还不能传你。")}
 
       true ->
         {:unlock, learn_text(conf, :learn_say), mark}
@@ -831,28 +828,22 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
 
     cond do
       same_family? and family_beggarlvl(student) < min_beggarlvl ->
-        {:error,
-         ensure_lf(Map.get(conf, :deny_beggarlvl) || "你要学降龙十八掌？等你升到本帮长老再说吧！")}
+        {:error, ensure_lf(Map.get(conf, :deny_beggarlvl) || "你要学降龙十八掌？等你升到本帮长老再说吧！")}
 
       not same_family? and not has_mark?(student, require_mark) ->
         {:error, ensure_lf(Map.get(conf, :deny_other_family) || "你是哪里来的？一边呆着去。")}
 
       student_shen(student) < min_shen ->
-        {:error,
-         ensure_lf(
-           Map.get(conf, :deny_shen) || "你的侠义正事还做得不够，我可不放心传你绝技。"
-         )}
+        {:error, ensure_lf(Map.get(conf, :deny_shen) || "你的侠义正事还做得不够，我可不放心传你绝技。")}
 
       skill_level(student, "xianglong-zhang") > 0 ->
-        {:error,
-         ensure_lf(Map.get(conf, :already_deny) || "你不是已经会了么？自己好好练吧。")}
+        {:error, ensure_lf(Map.get(conf, :already_deny) || "你不是已经会了么？自己好好练吧。")}
 
       true ->
         pending = Enum.filter(skills, fn s -> skill_level(student, s) < level end)
 
         if pending == [] do
-          {:error,
-           ensure_lf(Map.get(conf, :no_grant_deny) || "不是说了待到你融会贯通再来向我讨教吗？")}
+          {:error, ensure_lf(Map.get(conf, :no_grant_deny) || "不是说了待到你融会贯通再来向我讨教吗？")}
         else
           # LPC 先 say「十八路掌法」再逐项 write「对 X 有了一些领悟」，最后
           # say「融会贯通」并 notify_fail —— 整体仍是拒绝，故走 {:refuse, _, effects}。
@@ -876,10 +867,8 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         {:error, ensure_lf(Map.get(conf, :maxed_deny) || "你自己好好练吧！")}
 
       level > max_level ->
-        {:refuse,
-         ensure_lf(
-           Map.get(conf, :maxed_once_deny) || "这套剑法要靠自己勤练，以后你自己多加钻研吧！"
-         ), [{:set_temp, once_temp, 1}]}
+        {:refuse, ensure_lf(Map.get(conf, :maxed_once_deny) || "这套剑法要靠自己勤练，以后你自己多加钻研吧！"),
+         [{:set_temp, once_temp, 1}]}
 
       temp_value(student, first_temp) not in [nil, false, 0, ""] ->
         nil
@@ -905,7 +894,7 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
         {:unlock, nil, nil}
 
       # door2：侠义 >= 100000
-      student_shen(student) < 100000 ->
+      student_shen(student) < 100_000 ->
         {:error, "你的侠义正事做得不够，这招我不能传你。\n"}
 
       # door3 + door4：valid_learn 通过且未已会 baihua-cuoquan
@@ -1749,6 +1738,11 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
       # force 门槛在 max_neili **之前**（LPC baoxiang.c/shengdi.c 的逐条 return 序）；
       # force 与本招等级的文案走 level_deny map（每招两条不同文案）。
       "lpc_xuedao" -> inquiry_grant_xuedao(player_stats, npc_stats, config)
+      # A-5-g 茅十八 mao18.c::ask_skill1「断字诀」：已会 → 本招技能存在 →
+      # score 上界(500000) → force 下限 → 本招技能下限。无同门/贡献/杀气门，
+      # 且 score 是**上界**（`query("score") > 500000` 即拒），缺省/lpc_kunlun
+      # 均无法表达，故独立门序。
+      "lpc_mao18" -> inquiry_grant_mao18(player_stats, npc_stats, config)
       _ -> inquiry_grant_default(player_stats, npc_stats, config)
     end
   end
@@ -2331,6 +2325,45 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
 
       true ->
         {:ok, perform_id, cost}
+    end
+  end
+
+  # A-5-g LPC d/city/npc/mao18.c::ask_skill1「断字诀」门序：
+  #   1. `can_perform/wuhu-duanmendao/duan` → 已会
+  #   2. `query_skill("wuhu-duanmendao", 1) < 1` → 未学本招技能
+  #   3. `query("score") > 500000` → 成名大侠上界（注意是上界，不是贡献下限）
+  #   4. `query_skill("force") < 100` → 内功不足
+  #   5. `query_skill("wuhu-duanmendao", 1) < 60` → 本招技能不到家
+  # 无同门/贡献/杀气门（茅十八本就不是师父），故不共用 lpc_wudu/lpc_kunlun。
+  defp inquiry_grant_mao18(player_stats, _npc_stats, config) do
+    player = normalize_stats(player_stats)
+    perform_id = Map.get(config, "perform_id")
+    skill = Map.get(config, "skill")
+    max_score = Map.get(config, "max_score")
+    min_levels = Map.get(config, "min_levels", %{}) || %{}
+    order = Map.get(config, "level_order") || []
+
+    cond do
+      is_nil(perform_id) ->
+        {:error, deny_lf(config, "perform_deny", "这门绝招暂不外传。")}
+
+      perform_known?(player, perform_id) ->
+        {:error, deny_lf(config, "maxed", "这一招我不是已经教过你了吗？")}
+
+      is_binary(skill) and skill_level_of(player, skill) < 1 ->
+        {:error, deny_lf(config, "skill_deny", "你连五虎断门刀都没学，还谈什么绝招可言？")}
+
+      is_integer(max_score) and stat(player, :score) > max_score ->
+        {:error, deny_lf(config, "score_cap_deny", "你已是成名大侠，就算学会这招又有什么用？")}
+
+      failing = first_failing_ordered_level(player, order, min_levels) ->
+        {:error, ordered_level_deny(config, failing)}
+
+      not meets_levels?(player, min_levels) ->
+        {:error, level_deny_text(config, player, min_levels)}
+
+      true ->
+        {:ok, perform_id, 0}
     end
   end
 
@@ -3069,13 +3102,18 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
   # temp 门控：config 的 temp 为 map，要求 player stats map 中的 :temp 包含所有键值
   defp temp_failing?(player, req_temp) do
     case req_temp do
-      nil -> false
+      nil ->
+        false
+
       temp_map when is_map(temp_map) ->
         player_temp = Map.get(player, :temp) || %{}
+
         not Enum.all?(temp_map, fn {k, v} ->
           Map.get(player_temp, k) == v or Map.get(player_temp, String.to_atom(k)) == v
         end)
-      _ -> false
+
+      _ ->
+        false
     end
   end
 
@@ -3760,12 +3798,15 @@ alias Kantele.Combat.Skills.BaihuaCuoquan
           lvl when is_integer(lvl) -> lvl
           _ -> env_beggarlvl(character)
         end
-      _ -> env_beggarlvl(character)
+
+      _ ->
+        env_beggarlvl(character)
     end
   end
 
   defp env_beggarlvl(character) do
     env = student_env(character)
+
     case Map.get(env, :beggarlvl) || Map.get(env, "beggarlvl") do
       lvl when is_integer(lvl) -> lvl
       _ -> 0

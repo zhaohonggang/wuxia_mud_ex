@@ -36,7 +36,9 @@ defmodule Kantele.Item.Effect.Gift do
     并镜像进 `meta.env[:special_skills]`（与 `BornPlayer.grant/2` 同形，登录回灌）；
   - `message_vision` 的 `$N` 替换与房间广播由调用方（`EatCommand`）负责；
     本模块返回 `%{vision: 房间文案, self_text: 本人私发文案}`。
-  - 随机源可经 `opts[:random]` 注入 0..99 的整数（测试固定成败用）。
+  - 随机源可经 `opts[:random]` 注入 0..99 的整数（测试固定成败用）；
+    端到端测试亦可设置 `Application.put_env(:ex_venture, :gift_random, n)` 作为进程外注入点，
+    优先级低于 `opts[:random]`，生产环境未设置时行为不变。
 
   ## 已知差异（记录在案）
 
@@ -236,10 +238,11 @@ defmodule Kantele.Item.Effect.Gift do
 
   # ---- helpers ---------------------------------------------------------------
 
-  # LPC `random(n)` → 0..n-1；测试可经 opts[:random] 注入
+  # LPC `random(n)` → 0..n-1；测试可经 opts[:random] 或 :gift_random 应用配置注入。
   defp lpc_random(n, opts) do
-    case Keyword.get(opts, :random) do
-      value when is_integer(value) -> value
+    case {Keyword.get(opts, :random), Application.get_env(:ex_venture, :gift_random)} do
+      {value, _} when is_integer(value) -> value
+      {_, value} when is_integer(value) -> value
       _ -> :rand.uniform(n) - 1
     end
   end

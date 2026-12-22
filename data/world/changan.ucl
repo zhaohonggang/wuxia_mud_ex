@@ -4856,6 +4856,8 @@ chats = [
   title = "天国大匠"
   gender = "男性"
   age = 52
+  # LPC d/changan/npc/worker-liu.c heart_beat：在工部铜厂收货。
+  startroom = "changan:gongbu_tong"
 
   combat = {
     attitude = "friendly"
@@ -4883,6 +4885,8 @@ chats = [
   title = "天国大匠"
   gender = "男性"
   age = 48
+  # LPC d/changan/npc/worker-wang.c heart_beat：在工部石厂收货。
+  startroom = "changan:gongbu_shi"
 
   combat = {
     attitude = "friendly"

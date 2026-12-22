@@ -961,6 +961,8 @@ chats = [
 name = "小流氓"
       aliases = ["punk"]
       description = "这是一个游手好闲的小流氓。"
+  # LPC d/village/npc/punk.c ask_me()：王小二线索（marks/王）。
+  ask_handler = "Kantele.NPC.MeInquiries"
   gender = "男性"
   age = 18
 
@@ -1058,16 +1060,21 @@ chats = [
     { id = items.hammer.id }
   ]
 
-  inquiries = [
-    { key = "here" value = "这里是小人糊口的铺子，小人就住在後边的屋子。" },
-    { key = "job" value = " inquire about me (unimplemented)" },
-    { key = "name" value = "小人姓冯，村里人都叫我冯铁匠。" },
-    { key = "剑" value = "哦，那是给华山派岳掌门打的，小人用了三个月，总算没浪费那块好铁。 嗯，岳掌门前不久率门徒下山去了，不知什麽时候才会派人来取剑。" },
-    { key = "取剑" value = "小人一定要见了岳掌门的手信才能给剑。" },
-    { key = "工作" value = " inquire about me (unimplemented)" },
-    { key = "铁锤" value = "铁锤？小人做的铁锤坚固又耐用，一把只要三百文钱。" },
-    { key = "锄头" value = "锄头... 抱歉，锄头已经卖光了..." }
-  ]
+  # LPC `d/village/npc/smith.c` + `inherit/char/smith.c`：
+  # job/工作 → ask_me（SmithJob 三选一派活）；
+  # repair/修理 为基类 setup() 固定回话（原转换器漏转）。
+  inquiries = {
+    here = "这里是小人糊口的铺子，小人就住在後边的屋子。"
+    job = { kind = "smith_job" }
+    name = "小人姓冯，村里人都叫我冯铁匠。"
+    剑 = "哦，那是给华山派岳掌门打的，小人用了三个月，总算没浪费那块好铁。 嗯，岳掌门前不久率门徒下山去了，不知什麽时候才会派人来取剑。"
+    取剑 = "小人一定要见了岳掌门的手信才能给剑。"
+    工作 = { kind = "smith_job" }
+    铁锤 = "铁锤？小人做的铁锤坚固又耐用，一把只要三百文钱。"
+    锄头 = "锄头... 抱歉，锄头已经卖光了..."
+    repair = "你想要修(repair)点什么？"
+    修理 = "你想要修(repair)点什么？"
+  }
 
   skills = [
     { skill = "dodge" level = 70 },
@@ -1100,6 +1107,8 @@ chats = [
       name = "王小二"
       aliases = ["wang xiaoer", "wang"]
       description = "这是个典型的关西汉子，一脸彪悍之色。"
+  # LPC d/village/npc/wang.c ask_me()：偷鸡比划（marks/王2、marks/王3）。
+  ask_handler = "Kantele.NPC.MeInquiries"
   gender = "男性"
   age = 21
 

@@ -5946,6 +5946,7 @@ name = "贵公子"
       jiali = 100
 }
 
+  # 五个 for gongzi 占位由 Kantele.NPC.Huo 覆盖（LPC d/dali/npc/huo.c::ask_for_gongzi）
   inquiries = [
     { key = "gongzi" value = " inquire about for gongzi (unimplemented)" },
     { key = "payment" value = " inquire about for gongzi (unimplemented)" },
@@ -5953,6 +5954,8 @@ name = "贵公子"
     { key = "工资" value = " inquire about for gongzi (unimplemented)" },
     { key = "薪水" value = " inquire about for gongzi (unimplemented)" }
   ]
+
+  ask_handler = "Kantele.NPC.Huo"
 
   skills = [
     { skill = "force" level = 50 },
@@ -5977,6 +5980,8 @@ name = "贵公子"
       name = "家丁"
       aliases = ["jia ding", "ding"]
       description = "他是大理国镇南王府的家丁。"
+  # LPC d/dali/npc/jiading.c ask_me()：指点武功（ kurong-changong 30 + 家丁/婢女头衔门）。
+  ask_handler = "Kantele.NPC.MeInquiries"
   title = "大理镇南王府"
   gender = "男性"
   age = 40

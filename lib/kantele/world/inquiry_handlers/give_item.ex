@@ -490,6 +490,16 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   defp maybe_set_temp(conn, _config), do: conn
 
   defp broadcast(conn, data, config, item, item_id) do
+    # LPC `ob->move(me, 1)`（silent=1，如诸葛不亮 ask_me 发诸葛行军散）不广播；
+    # 仅 opt-in，老配置零影响。
+    if Map.get(config, "silent_grant") in [true, "true"] do
+      conn
+    else
+      broadcast_impl(conn, data, config, item, item_id)
+    end
+  end
+
+  defp broadcast_impl(conn, data, config, item, item_id) do
     case Map.get(data, :npc_room_id) do
       room_id when is_binary(room_id) ->
         npc_name = Map.get(config, "vision_name") || Map.get(data, :npc_name) || "对方"

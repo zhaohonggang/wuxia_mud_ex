@@ -3596,6 +3596,8 @@ name = "斗鸡"
       name = "王五"
       aliases = ["wang wu", "wang", "wu"]
       description = "这是个喝得醉醺醺的酒鬼，正盯着手中的酒杯喃喃地念叨着什麽。"
+  # LPC d/city/npc/guidao.c ask_me()：鬼刀身份揭示 + 开战。
+  ask_handler = "Kantele.NPC.MeInquiries"
   title = "醉仙楼酒客"
   gender = "男性"
   age = 40
@@ -4032,10 +4034,34 @@ chats = [
     jiali = 50
   }
 
-  inquiries = [
-    { key = "史松" value = "谁杀了史松这奸贼，我可以帮他提高江湖威望。" },
-    { key = "断字诀" value = " inquire about skill1 (unimplemented)" }
-  ]
+  # A-5-g: 断字诀 = LPC d/city/npc/mao18.c::ask_skill1（五门 + message_sort 演出）。
+  # 茅十八不是师父，故无同门/贡献/杀气门，score 是上界（成名大侠拒）。
+  inquiries = {
+    史松 = "谁杀了史松这奸贼，我可以帮他提高江湖威望。"
+    断字诀 = {
+      kind = "sect_master_grant"
+      perform_id = "wuhu-duanmendao/duan"
+      gate_order = "lpc_mao18"
+      skill = "wuhu-duanmendao"
+      max_score = 500000
+      level_order = ["force", "wuhu-duanmendao"]
+      min_levels = {
+        force = 100
+        wuhu_duanmendao = 60
+      }
+      level_deny = {
+        force = "你的内功火候尚需提高，练好了再来找我吧。"
+        wuhu_duanmendao = "你的五虎断门刀还练得不到家，自己下去练练再来吧！"
+      }
+      maxed = "这一招我不是已经教过你了吗？"
+      skill_deny = "你连五虎断门刀都没学，还谈什么绝招可言？"
+      score_cap_deny = "你已是成名大侠，就算学会这招又有什么用？"
+      msg_one = "{HIY}{nl}{npc}朝{name}微微点了点头，说道：“看好了！”说完{npc}一声断喝，猛然伏地，手中钢刀，携着开天辟地之势连出数刀，气势恢弘之极，顿时一片白光向前直滚而去！真可谓是惊天地，泣鬼神，直把{name}看得目瞪口呆。{nl}{nl}{NOR}"
+      emotes = "nod2"
+      npc_say = "招式便是如此，你自己下去练吧。"
+      learned = "{HIC}你学会了「断」字决。{nl}{NOR}"
+    }
+  }
 
   chat_chance = 2
 chats = [
@@ -4559,6 +4585,8 @@ chats = [
       name = "唐楠"
       aliases = ["tang nan", "tang", "nan"]
       description = "据说唐楠是四川唐家的后代。"
+  # LPC d/city/npc/tang.c ask_back()：大轮寺弟子经金轮九转密道返回。
+  ask_handler = "Kantele.NPC.BackGuides"
   title = "当铺老板"
   gender = "男性"
   age = 35
@@ -5295,7 +5323,8 @@ chats = [
   inquiries = [
     { key = "job" value = { kind = "jobs_job" } },
     { key = "书" value = "唉！书到用时方恨少。" },
-    { key = "买书" value = " inquire about buy (unimplemented)" },
+    # LPC d/city/npc/zhu.c ask_buy()：纯静态回话（无门控）。
+    { key = "买书" value = "我这可有不少读书人必读的书哟!" },
     { key = "借书" value = "借？你不还我到哪里找你？哼！" },
     { key = "工作" value = { kind = "jobs_job" } },
     { key = "抄书" value = { kind = "jobs_job" } }

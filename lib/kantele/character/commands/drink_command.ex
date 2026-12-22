@@ -44,7 +44,9 @@ defmodule Kantele.Character.DrinkCommand do
   alias Kantele.Character.Records
   alias Kantele.Item.Effect
   alias Kantele.World.Item.Liquid
+  alias Kantele.World.Item.Consumable
   alias Kantele.World.Container
+  alias Kantele.World.RoomActions.Helpers
   alias Kantele.World.Items
 
   # 单 clause：item_name 必填，container_name 可选（历史直接调用只给 item_name）
@@ -112,15 +114,19 @@ defmodule Kantele.Character.DrinkCommand do
       end)
 
     case container_instance do
-      nil -> nil
+      nil ->
+        nil
+
       container ->
         contents = Container.contents(container)
 
         case Enum.find(contents, fn inst ->
-          item = Kantele.World.Item.fetch(inst.item_id)
-          inst.id == item_name || item.callback_module.matches?(item, item_name)
-        end) do
-          nil -> nil
+               item = Kantele.World.Item.fetch(inst.item_id)
+               inst.id == item_name || item.callback_module.matches?(item, item_name)
+             end) do
+          nil ->
+            nil
+
           instance ->
             character = take_from_container(character, container, instance)
             {instance, Kantele.World.Item.fetch(instance.item_id), character}
@@ -140,7 +146,11 @@ defmodule Kantele.Character.DrinkCommand do
     case Enum.find(character.inventory, &(&1.id == container_instance.id)) do
       nil ->
         # 容器在房间地面：走 Room 进程取出，再放入背包
-        case Kantele.World.Room.take_container_item(character.room_id, container_instance.id, instance.id) do
+        case Kantele.World.Room.take_container_item(
+               character.room_id,
+               container_instance.id,
+               instance.id
+             ) do
           {:ok, taken} ->
             %{character | inventory: [taken | character.inventory]}
 
@@ -170,28 +180,85 @@ defmodule Kantele.Character.DrinkCommand do
 
   # ---- 只执行 do_effect 路径（LPC only_do_effect + can_drink） ----
 
-  defp drink_only_do_effect(conn, _character, _instance, item, meta) do
+  defp drink_only_do_effect(conn, character, instance, item, meta) do
     can_drink = Map.get(meta, :can_drink) || Map.get(meta, "can_drink")
 
-    if not can_drink do
+    if can_drink not in [true, 1] do
       conn
       |> render(CommandView, "text", %{text: "#{item.name}怎么喝？\n"})
       |> prompt(CommandView, "prompt", %{})
     else
-      effects = Map.get(meta, :effect) || Map.get(meta, "effect") || []
+      case Consumable.count(item, instance, :remaining) do
+        count when is_integer(count) ->
+          drink_counted(conn, character, instance, item, meta, count)
 
-      case Effect.do_effect(effects, %{item: item}) do
-        :ok ->
+        _ ->
+          drink_generic_effect(conn, character, item, meta)
+      end
+    end
+  end
+
+  # LPC d/wudang/obj/xiangcha.c::do_effect：补水 drink_supply、余量 -1，
+  # 归零时销毁容器并改用「一饮而尽」文案；最后一口仍不挂醉度（见 moduledoc）。
+  defp drink_counted(conn, character, instance, item, meta, count) do
+    cond do
+      count < 1 ->
+        text_only(conn, "#{item.name}里的茶已经被喝得一滴也不剩了。\n")
+
+      Map.get(character.meta.vitals || %{}, :water, 0) >=
+          Kantele.Feature.Damage.max_water_capacity(character) ->
+        text_only(conn, "你已经喝太多了，再也灌不下一滴水了。\n")
+
+      true ->
+        supply = Map.get(meta, :drink_supply) || 25
+        remaining = count - 1
+        character = add_water(character, supply)
+
+        inventory =
+          if remaining < 1 do
+            drop_instance(character.inventory, instance)
+          else
+            replace_instance(
+              character.inventory,
+              Consumable.put_count(instance, :remaining, remaining)
+            )
+          end
+
+        character = %{character | inventory: inventory}
+
+        vision =
+          if remaining < 1 do
+            "$N端起雕花小杯，把剩下的香茶一饮而尽。\n一股香气直入心脾，$N觉得精神好多了。\n"
+          else
+            "$N端起杯香茶，有滋有味地品了几口。\n一股香气直入心脾，$N觉得精神好多了。\n"
+          end
+
+        conn =
           conn
-          |> render(CommandView, "text", %{text: "你仰头喝下#{item.name}，感觉一股药力涌入四肢百骸。\n"})
+          |> put_character(character)
+          |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+          |> Helpers.render_to_player(String.replace(vision, "$N", "你"))
           |> prompt(CommandView, "prompt", %{})
           |> save()
 
-        _ ->
-          conn
-          |> render(CommandView, "text", %{text: "#{item.name}怎么喝？\n"})
-          |> prompt(CommandView, "prompt", %{})
-      end
+        conn
+    end
+  end
+
+  defp drink_generic_effect(conn, _character, item, meta) do
+    effects = Map.get(meta, :effect) || Map.get(meta, "effect") || []
+
+    case Effect.do_effect(effects, %{item: item}) do
+      :ok ->
+        conn
+        |> render(CommandView, "text", %{text: "你仰头喝下#{item.name}，感觉一股药力涌入四肢百骸。\n"})
+        |> prompt(CommandView, "prompt", %{})
+        |> save()
+
+      _ ->
+        conn
+        |> render(CommandView, "text", %{text: "#{item.name}怎么喝？\n"})
+        |> prompt(CommandView, "prompt", %{})
     end
   end
 
@@ -227,13 +294,19 @@ defmodule Kantele.Character.DrinkCommand do
 
     # LPC `ob->do_effect()` —— 每口液体都可能触发物品效果（如药酒回气血）：
     {conn, character} =
-      case Effect.consume(character.meta.vitals || %{}, character.meta.stats || %{}, item.meta || %{}) do
+      case Effect.consume(
+             character.meta.vitals || %{},
+             character.meta.stats || %{},
+             item.meta || %{}
+           ) do
         {:ok, effect} ->
           new_meta =
             character.meta
             |> Map.put(:vitals, effect.vitals)
             |> Map.put(:stats, effect.stats)
-          {conn, %{character | meta: %{character.meta | vitals: effect.vitals, stats: effect.stats}}}
+
+          {conn,
+           %{character | meta: %{character.meta | vitals: effect.vitals, stats: effect.stats}}}
 
         {:reject, _reason} ->
           {conn, character}
@@ -333,12 +406,8 @@ defmodule Kantele.Character.DrinkCommand do
           if effect.parts == [] do
             "你仰头喝下#{item.name}，顿觉神清气爽。\n"
           else
-            "你仰头喝下#{item.name}，一股暖流涌遍全身，伤势顿时好转。（#{
-              Enum.join(
-                effect.parts,
-                " "
-              )
-            }）\n"
+            "你仰头喝下#{item.name}，一股暖流涌遍全身，伤势顿时好转。（#{Enum.join(effect.parts,
+            " ")}）\n"
           end
 
         conn

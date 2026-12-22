@@ -81,6 +81,11 @@ defmodule Kantele.Character.Events do
       event("character/landscape_reward", :run)
     end
 
+    # A-5-i 下游：工匠收货奖励（LPC worker-wang/liu heart_beat 的 pay/bonus）。
+    module(TransitDeliveryEvent) do
+      event("transit/delivery", :run)
+    end
+
     module(TeleportEvent) do
       # 外部进程强制位移（LPC `ob->move(room)`：NPC 老鸨踢人出门）
       event("character/teleport", :run)
@@ -580,6 +585,8 @@ defmodule Kantele.Character.NonPlayerEvents do
       event("npc/inquiry_consume", :inquiry_consume)
       # #875 黑白子 ask_qipan 发放后 NPC 自补一把棋盘（LPC new + move + wield）。
       event("npc/replenish", :replenish)
+      # A-5-i 双儿 ask_go() 成功后 NPC 进程内改名 / 改 id / 改 long。
+      event("npc/rename", :rename)
     end
 
     # A-5-c C4：NPC 侧瞬移（康熙 ask_reward 门 1 的 move("/d/beijing/hg")，

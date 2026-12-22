@@ -319,7 +319,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   # 中文（非 ASCII）动作文案直接原样拼接，不加 "ed"；ASCII 英文动词变过去时
   # （smile → waved）；感叹词（haha/hehe/lol）和 "nod" 保持原形。
   # sep 仅在 ASCII 且以字母开头时加空格，避免 "丘处机 owered。" 多出空格。
-  @non_verb_emotes ~w(haha hehe lol)
+  @non_verb_emotes ~w(haha hehe lol nod nod2)
 
   def render_emote(npc_name, emote) when is_binary(npc_name) and is_binary(emote) do
     past =
@@ -397,6 +397,7 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
 
   defp gender_of(character) do
     env = Map.get(character.meta || %{}, :env) || %{}
+
     Map.get(env, :gender) || Map.get(env, "gender") ||
       Map.get(character.meta || %{}, :gender) || "男性"
   end

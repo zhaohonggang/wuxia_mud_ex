@@ -2,14 +2,22 @@ defmodule Kantele.Character.DriveCommand do
   @moduledoc """
   驾车命令：`drive <车辆> <方向>`
 
-  对应 LPC cmds/std/drive.c。
-  赶车向指定方向移动，需要 driving 技能和可驾驶的载具。
+  对应 LPC `cmds/std/drive.c`。守卫顺序按 LPC：参数 → 房间内车辆 →
+  `can_drive_by` → 方向 → 战斗 → 忙 → 驾车失败率。真正的移动交给
+  `Kantele.Character.MoveCommand`（等价 LPC `GO_CMD->main`），所以
+  `valid_leave` / 门 / 守卫 / 陷阱等全部沿用现有移动链；大车在移动成功后
+  由 `Kantele.Character.MoveEvent` 跟随玩家过门，避免绕过任何移动门槛。
   """
 
   use Kalevala.Character.Command
 
   alias Kantele.Character.CommandView
-  alias Kantele.Item.Transport
+  alias Kantele.Character.Combat
+  alias Kantele.Character.MoveCommand
+  alias Kantele.Character.Records
+  alias Kantele.Character.Stats
+  alias Kantele.World.Item
+  alias Kantele.World.Room
 
   @direction_map %{
     "n" => "north",
@@ -30,242 +38,159 @@ defmodule Kantele.Character.DriveCommand do
     "sw" => "southwest"
   }
 
-  @direction_chinese %{
-    "north" => "北",
-    "south" => "南",
-    "east" => "东",
-    "west" => "西",
-    "northup" => "北边",
-    "southup" => "南边",
-    "eastup" => "东边",
-    "westup" => "西边",
-    "northdown" => "北边",
-    "southdown" => "南边",
-    "eastdown" => "东边",
-    "westdown" => "西边",
-    "northeast" => "东北",
-    "northwest" => "西北",
-    "southeast" => "东南",
-    "southwest" => "西南"
-  }
+  def run(conn, %{"vehicle" => vehicle, "direction" => direction})
+      when is_binary(vehicle) and is_binary(direction) do
+    cond do
+      vehicle == "" -> fail(conn, "你要赶什么？\n")
+      direction == "" -> fail(conn, "你要往哪个方向赶？\n")
+      true -> do_drive(conn, vehicle, direction)
+    end
+  end
 
-  def run(conn, %{"vehicle" => vehicle, "direction" => direction}) do
+  def run(conn, %{"vehicle" => vehicle}) when is_binary(vehicle) do
+    if vehicle == "",
+      do: fail(conn, "你要赶什么？\n"),
+      else: fail(conn, "你要往哪个方向赶？\n")
+  end
+
+  def run(conn, _params), do: fail(conn, "你要赶什么？\n")
+
+  defp do_drive(conn, vehicle_name, direction_input) do
     character = conn.character
 
-    if vehicle == "" or direction == "" do
-      conn
-      |> render(CommandView, "text", %{text: "你要赶什么往哪个方向？\n"})
-      |> prompt(CommandView, "prompt", %{})
-    else
-      do_drive(conn, character, vehicle, direction)
-    end
-  end
+    case find_vehicle(character, vehicle_name) do
+      {:error, reason} ->
+        fail(conn, reason)
 
-  def run(conn, %{}) do
-    conn
-    |> render(CommandView, "text", %{text: "你要赶什么？\n"})
-    |> prompt(CommandView, "prompt", %{})
-  end
+      {:ok, item, instance} ->
+        case can_drive(character, instance) do
+          {:error, reason} ->
+            fail(conn, reason)
 
-  defp do_drive(conn, character, vehicle_name, direction_input) do
-    # 解析方向
-    direction = normalize_direction(direction_input)
+          :ok ->
+            case normalize_direction(direction_input) do
+              nil ->
+                fail(conn, "你不能往这个方向赶车。\n")
 
-    if !direction do
-      conn
-      |> render(CommandView, "text", %{text: "你不能往这个方向赶车。\n"})
-      |> prompt(CommandView, "prompt", %{})
-    else
-      # 查找载具
-      case find_vehicle(character, vehicle_name) do
-        {:ok, vehicle_item, _vehicle_instance} ->
-          # 检查是否可驾驶（Transport.can_drive_by?/1 接 opts map，对齐 mount.ex 的调用）
-          owner = Transport.query_owner(vehicle_item)
-          drive_opts = %{
-            owner: owner,
-            me: character.id,
-            owner_room: character.room_id,
-            my_room: character.room_id
-          }
+              direction ->
+                cond do
+                  Combat.fighting?(character.meta.combat || %Combat{}) ->
+                    fail(conn, "你现在正在和人家动手，没空赶车。\n")
 
-          if Transport.can_drive_by?(drive_opts) do
-            # 检查战斗/忙碌
-            if character.meta.combat.enemies != [] do
-              conn
-              |> render(CommandView, "text", %{text: "你现在正在和人家动手，没空赶车。\n"})
-              |> prompt(CommandView, "prompt", %{})
-            else
-              # 驾驶技能检定
-              driving_skill = character.meta.stats.skills["driving"] || 0
+                  Combat.busy?(character.meta.combat || %Combat{}) ->
+                    fail(conn, "你上一个动作还没有完成，先等等吧。\n")
 
-              if :rand.uniform(driving_skill + 100) < 50 do
-                conn
-                |> render(CommandView, "text", %{
-                  text: "#{character.name}手忙脚乱的折腾了半天，可是#{vehicle_item.name}一动不动。\n"
-                })
-                |> prompt(CommandView, "prompt", %{})
-
-                # busy 1 秒（简化）
-              else
-                # 尝试移动
-                case attempt_move(conn, character, vehicle_item, direction) do
-                  {:ok, new_conn} ->
-                    # 可能 busy
-                    if :rand.uniform(driving_skill + 100) < 30 do
-                      # 简化：不实现 busy，仅技能提升
-                      nil
-                    end
-
-                    # 技能提升
-                    if driving_skill > 0 && :rand.uniform(100) < 10 do
-                      # 简化：不实际提升技能
-                      nil
-                    end
-
-                    new_conn
-
-                  {:error, reason} ->
-                    conn
-                    |> render(CommandView, "text", %{text: reason <> "\n"})
-                    |> prompt(CommandView, "prompt", %{})
+                  true ->
+                    attempt_drive(conn, character, item, instance, direction)
                 end
-              end
             end
-          else
-            conn
-            |> render(CommandView, "text", %{text: "你看清楚了，这不是能驱使的车辆！\n"})
-            |> prompt(CommandView, "prompt", %{})
-          end
-
-        {:error, reason} ->
-          conn
-          |> render(CommandView, "text", %{text: reason <> "\n"})
-          |> prompt(CommandView, "prompt", %{})
-      end
+        end
     end
   end
 
+  # LPC `present(arg, environment(me))`：只看房间实例，不翻背包。
   defp find_vehicle(character, name) do
-    Enum.find(character.inventory, fn inst ->
-      # 用安全查找 + 本地匹配：定义缺失的占位物品也能匹配，不会因 Items.get!/1 崩掉 Foreman。
-      item = Kantele.World.Item.instance_item(inst)
-      Kantele.World.Item.matches?(item, name)
-    end)
-    |> case do
-      nil ->
-        {:error, "这里没有这样东西让你赶啊！"}
+    match =
+      character.room_id
+      |> Room.item_instances_by_id()
+      |> Enum.find(fn instance -> Item.matches?(Item.instance_item(instance), name) end)
 
-      instance ->
-        item = Kantele.World.Item.instance_item(instance)
-        {:ok, item, instance}
+    case match do
+      nil -> {:error, "这里没有这样东西让你赶啊！"}
+      instance -> {:ok, Item.instance_item(instance), instance}
     end
+  end
+
+  # LPC `feature/transport.c::can_drive_by`：无主 / 车主是我 / 车主不在同房间都放行；
+  # 车主本人就在同房间时给出带车主姓名的拒绝语。
+  defp can_drive(character, instance) do
+    owner_id = Map.get(instance.meta, "owner_id")
+
+    cond do
+      is_nil(owner_id) or owner_id == character.id ->
+        :ok
+
+      true ->
+        case Enum.find(Room.npc_characters_by_id(character.room_id), &(&1.id == owner_id)) do
+          nil -> :ok
+          owner -> {:error, "这是#{owner.name}的车，你乱动什么？\n"}
+        end
+    end
+  end
+
+  defp attempt_drive(conn, character, item, instance, direction) do
+    skill = Stats.skill(character.meta.stats || %Stats{}, "driving")
+    rng = drive_rng()
+
+    if lpc_random_lt?(rng, skill + 100, 50) do
+      conn
+      |> announce_fail(character, item)
+      |> start_busy(character, 1)
+    else
+      pending = %{
+        "instance_id" => instance.id,
+        "vehicle" => item.name,
+        "direction" => direction,
+        "busy_on_success" => lpc_random_lt?(rng, skill + 100, 30)
+      }
+
+      temp = (character.meta.temp || %{}) |> Map.put("drive/pending", pending)
+      character = %{character | meta: %{character.meta | temp: temp}}
+
+      conn
+      |> put_character(character)
+      |> MoveCommand.go(%{"direction" => direction})
+      |> save()
+    end
+  end
+
+  defp announce_fail(conn, character, item) do
+    Room.tell_room(
+      %{id: character.room_id},
+      "#{character.name}手忙脚乱的折腾了半天，可是#{item.name}一动不动。\n"
+    )
+
+    conn
+  end
+
+  defp start_busy(conn, character, rounds) do
+    combat = character.meta.combat || %Combat{}
+    combat = Combat.start_busy(combat, rounds)
+    character = %{character | meta: Map.put(character.meta, :combat, combat)}
+
+    conn
+    |> put_character(character)
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
   end
 
   defp normalize_direction(input) do
     cond do
       @direction_map[input] -> @direction_map[input]
-      Map.has_key?(@direction_chinese, input) -> input
+      input in Map.values(@direction_map) -> input
       true -> nil
     end
   end
 
-  defp attempt_move(conn, character, vehicle_item, direction) do
-    # 简化：直接尝试移动
-    # 实际应调用 GO_CMD 类似逻辑
-    room = get_room(conn)
-    exits = Map.get(room, :attrs, %{})["exits"] || %{}
-
-    if Map.has_key?(exits, direction) do
-      target_room_id = exits[direction]
-      # 移动玩家和载具
-      new_conn = move_character(conn, character, target_room_id, direction)
-
-      # 显示离开/到达消息
-      new_conn = show_move_messages(new_conn, character, vehicle_item, direction)
-
-      {:ok, new_conn}
-    else
-      {:error, "那个方向没有路。\n"}
-    end
+  # LPC `random(N)` 返回 0..N-1；Elixir `:rand.uniform/1` 返回 1..N，故 `<=`。
+  defp lpc_random_lt?(rng, span, threshold) when is_integer(span) and span > 0 do
+    rng.(span) <= threshold
   end
 
-  defp get_room(conn) do
-    Map.get(conn, :room) ||
-      Map.get(conn.private, :room) ||
-      Kantele.World.Room.snapshot(conn.character.room_id)
+  defp lpc_random_lt?(_rng, _span, _threshold), do: false
+
+  defp drive_rng do
+    Application.get_env(:ex_venture, :drive_rng, &:rand.uniform/1)
   end
 
-  defp move_character(conn, character, target_room_id, direction) do
-    # 简化：直接更新角色位置
-    new_character = %{character | room_id: target_room_id}
-    put_character(conn, new_character)
-  end
-
-  defp show_move_messages(conn, character, vehicle_item, direction) do
-    cdir = @direction_chinese[direction] || direction
-    reverse_dir = get_reverse_direction(direction)
-    rdir = @direction_chinese[reverse_dir] || reverse_dir
-
-    msgs = [
-      {:msg_leave, "$N一声吆喝，赶着$n向" <> cdir <> "驶去。", :msg_arrival,
-       "只听一声吆喝，$N赶着$n从" <> rdir <> "驶来。"},
-      {:msg_leave, "$N一言不发，只是赶着$n向" <> cdir <> "驶去。", :msg_arrival,
-       "只见$N闷头闷脑的赶着$n从" <> rdir <> "驶了过来。"},
-      {:msg_leave, "$N喝道：\"让开了！让开了\"，只见人和$n已经滚滚朝着" <> cdir <> "去了。", :msg_arrival,
-       "远远的只听一阵喝声，紧接着就见$N赶着$n滚滚的从" <> rdir <> "驶了过来。"},
-      {:msg_leave, "$N抹了抹汗，继续赶着$n往" <> cdir <> "去了。", :msg_arrival,
-       "只见$N一边抹汗，一边赶着$n从" <> rdir <> "驶了过来。"},
-      {:msg_leave, "只听隆隆声响，就见$N急冲冲的赶着$n奔" <> cdir <> "去了。", :msg_arrival,
-       "只听隆隆声响，就见$N急冲冲的赶着$n从" <> rdir <> "驶来。"}
-    ]
-
-    {_, msg_leave, _, msg_arrival} = Enum.random(msgs)
-
-    # 显示给玩家
-    room = get_room(conn)
-    leave_msg = interpolate(msg_leave, [character, vehicle_item])
-
+  defp fail(conn, text) do
     conn
-    |> render(CommandView, "text", %{text: leave_msg <> "\n"})
-    |> render(CommandView, "text", %{
-      text: "你赶着#{vehicle_item.name}到了#{Map.get(room, :attrs, %{})["short"] || "某处"}。\n"
-    })
-  end
-
-  defp interpolate(template, [character, vehicle]) do
-    template
-    |> String.replace("$N", character.name)
-    |> String.replace("$n", vehicle.name)
-  end
-
-  defp get_reverse_direction(dir) do
-    case dir do
-      "north" -> "south"
-      "south" -> "north"
-      "east" -> "west"
-      "west" -> "east"
-      "northup" -> "southdown"
-      "southup" -> "northdown"
-      "eastup" -> "westdown"
-      "westup" -> "eastdown"
-      "northdown" -> "southup"
-      "southdown" -> "northup"
-      "eastdown" -> "westup"
-      "westdown" -> "eastup"
-      "northeast" -> "southwest"
-      "northwest" -> "southeast"
-      "southeast" -> "northwest"
-      "southwest" -> "northeast"
-      "enter" -> "out"
-      "out" -> "enter"
-      "in" -> "out"
-      "climb" -> "climb"
-      _ -> dir
-    end
+    |> render(CommandView, "text", %{text: text})
+    |> prompt(CommandView, "prompt", %{})
   end
 
   defp save(conn) do
-    Kantele.Character.Records.save(conn.private.update_character || conn.character)
+    Records.save(conn.private.update_character || conn.character)
     conn
   end
 end

@@ -977,4 +977,29 @@ defmodule Kantele.Character.NpcAskEvent do
 
   defp npc_fighting?(%{meta: %{combat: %Combat{} = combat}}), do: Combat.fighting?(combat)
   defp npc_fighting?(_character), do: false
+
+  @doc """
+  LPC `set("name", new_name)` / `set("id", new_id)` / `set("long", ...)`：
+  双儿 `ask_go()` 成功后由 NPC 进程自改名（玩家进程不能直接改 NPC 状态）。
+  """
+  def rename(conn, %{data: %{name: new_name, host_id: host_id} = data})
+      when is_binary(new_name) and is_binary(host_id) do
+    npc = conn.character
+    meta = npc.meta
+
+    aliases =
+      ([Map.get(data, :alias) || host_id <> "'s shuang er"] ++ (Map.get(meta, :aliases) || []))
+      |> Enum.uniq()
+
+    env =
+      (Map.get(meta, :env) || %{})
+      |> Map.put("shuang_er_host_id", host_id)
+
+    meta = %{meta | aliases: aliases, env: env}
+    description = Map.get(data, :description) || Map.get(npc, :description)
+
+    put_character(conn, %{npc | name: new_name, description: description, meta: meta})
+  end
+
+  def rename(conn, _event), do: conn
 end

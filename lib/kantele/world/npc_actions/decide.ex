@@ -21,20 +21,26 @@ defmodule Kantele.World.NpcActions.Decide do
   > 注册表按 `room_id` 限定，仅 `xiangyang:qianzhuang` 一间房命中，对其它房间
   > 零影响（P7 dormant）。
 
-  ## @todo 未移植（会话提示早先已定：以实际代码为准，遇红区/外部依赖先记录）
-
   - `beijing:dongchang` —— 海公公（`d/beijing/npc/haigonggong.c`）：`pending/zigong`
-    标记命中后设 `gender=无性`/`class=eunach`、加 `combat_exp`、并调用
-    `unconcious()`。**昏迷/`unconcious` 属红区（本次不触碰）**；待红区解锁后补。
+    标记命中后设 `gender=无性`/`class=eunach`、加 `combat_exp`、全服 chat 广播并
+    调用 `unconcious()`（A-5-i 补完，与 `Kantele.NPC.Haigonggong` 的 ask 二连）。
+
+  ## @todo 未移植
+
   - `register:entry` —— 水笙（`d/register/npc/shuisheng.c`）：邮箱注册流程，
     Kantele 走 Web 账号，暂无对应机制（@todo）。
 
-  两者均返回 `:not_handled`（放行全局命令），与未注册时的 P7 行为一致。
+  未命中分支返回 `:not_handled`（放行全局命令），与未注册时的 P7 行为一致。
   """
   use Kantele.World.NpcAction
 
+  import Kalevala.Character.Conn, only: [put_character: 2]
+
+  alias Kantele.Character.Records
+  alias Kantele.Communication
   alias Kantele.World.Items
   alias Kantele.World.NpcActions.Helpers
+  alias Kantele.World.RoomActions.Break
 
   @letter "guiyun:xin"
   @shang_ling "clone_lib:shang_ling"
@@ -43,11 +49,58 @@ defmodule Kantele.World.NpcActions.Decide do
   def run(conn, %{verb: verb, room_id: room_id, npc: npc, trailing: trailing}) do
     case {verb, room_id} do
       {"decide", "guiyun:taihu"} -> xiaolu(conn, room_id, npc)
+      {"decide", "beijing:dongchang"} -> haigonggong(conn, room_id, npc)
       {"decide", "xiangyang:qianzhuang"} -> huangzhen(conn, room_id, npc)
       {"join", "xiangyang:qianzhuang"} -> huangzhen_join(conn, trailing)
       {"unjoin", "xiangyang:qianzhuang"} -> huangzhen_unjoin(conn, trailing)
       _ -> :not_handled
     end
+  end
+
+  # 海公公：LPC do_decide() 的 pending/zigong 二连。
+  # 消息里的 `$N` 是玩家、`$n` 是海公公本人（LPC message_vision 的实参次序）。
+  defp haigonggong(conn, room_id, npc) do
+    if Helpers.temp(conn, "pending/zigong") do
+      template =
+        "\e[1;36m海大富叹了口气，道：既然这样……小桂子，过来帮我给这位" <>
+          "\e[1;36m" <>
+          Helpers.respect(conn.character) <>
+          "\e[1;36m净身。\n海公公对$N\e[1;36m说道：好吧，你躺到案板上去，我这就要开始了。\n" <>
+          "\n$N\e[1;36m一咬牙，躺上案板，褪下了中衣。\n\n" <>
+          "\e[1;31m" <>
+          npc.name <>
+          "\e[1;31m摇了摇头，伸出长剑插到$N\e[1;31m两腿之间，飞速一剜………\n\n$N" <>
+          "\e[1;31m顿时惨叫一声昏了过去……\n\n\e[0m"
+
+      conn =
+        conn
+        |> Helpers.broadcast(room_id, template)
+        |> Helpers.delete_temp("pending/zigong")
+        |> Helpers.put_env("gender", "无性")
+        |> Helpers.put_env("class", "eunach")
+        |> add_combat_exp(1000)
+
+      Communication.announce(
+        "chat",
+        "东厂海大富今日为#{Break.current(conn).name}净身，行下入宫之礼。"
+      )
+
+      conn = Break.unconcious(conn)
+      Records.save(Break.current(conn))
+      conn
+    else
+      :not_handled
+    end
+  end
+
+  defp add_combat_exp(conn, amount) do
+    character = Break.current(conn)
+    stats = character.meta.stats
+
+    put_character(conn, %{
+      character
+      | meta: %{character.meta | stats: %{stats | combat_exp: stats.combat_exp + amount}}
+    })
   end
 
   # 陆小凤：命中标记 → 注销标记 + 发引荐书信；否则反问「你要决定干嘛？」

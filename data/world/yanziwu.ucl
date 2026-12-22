@@ -1095,6 +1095,8 @@ item_desc = {
       name = "阿朱"
       aliases = ["azhu", "zhu"]
       description = "这是个身穿红衣的女郎，大约十七八岁，一脸精灵顽皮的神气。 一张鹅蛋脸，眼珠灵动，别有一番动人风韵。"
+  # LPC d/yanziwu/npc/azhu.c ask_me()：易容术门派/年龄/性别四门。
+  ask_handler = "Kantele.NPC.MeInquiries"
   gender = "女性"
   age = 17
   shen_type = 1

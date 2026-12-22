@@ -1825,6 +1825,8 @@ name = "冯锡范"
       name = "赫尔苏"
       aliases = ["he ersu", "he", "ersu", "heersu"]
       description = "他是一个老参客，可是一贫如洗。"
+  # LPC d/guanwai/npc/heersu.c ask_me()：老山参询价（tmark/参）。
+  ask_handler = "Kantele.NPC.MeInquiries"
   title = "参客"
   nickname = "消息灵通"
   age = 65
@@ -1874,9 +1876,17 @@ name = "冯锡范"
   inquiries = [
     { key = "job" value = { kind = "jobs_job" } },
     { key = "mine" value = { kind = "jobs_job" } },
-    { key = "transit" value = " inquire about transit (unimplemented)" },
+    { key = "transit" value = {
+        kind = "transit_job"
+        profile = "guanwai"
+      }
+    },
     { key = "工作" value = { kind = "jobs_job" } },
-    { key = "运货" value = { kind = "jobs_job" } },
+    { key = "运货" value = {
+        kind = "transit_job"
+        profile = "guanwai"
+      }
+    },
     { key = "采矿" value = { kind = "jobs_job" } }
   ]
 
@@ -2061,6 +2071,8 @@ name = "焦文期"
       name = "参客"
       aliases = ["shen ke", "shen", "ke"]
       description = "他是一个参客，常年在关外经营，颇为富有。"
+  # LPC d/guanwai/npc/shenke.c ask_me()：关外胡家送回关外。
+  ask_handler = "Kantele.NPC.MeInquiries"
   age = 65
   startroom = "beijing:majiu"
 

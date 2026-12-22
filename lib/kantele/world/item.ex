@@ -307,6 +307,19 @@ defmodule Kantele.World.Item.Meta do
     :material,
     :food,
 
+    # LPC consume 类物品字段（eat.c / drink.c / F_FOOD / F_LIQUID）：
+    # - food_remaining 每份食物的可咬次数（初值，运行时余量在实例 meta）
+    # - only_do_effect 跳过普通食物/液体判定，直接走 do_effect
+    # - can_drink only_do_effect 物品能否被 drink 消费
+    # - remaining / drink_supply 茶水类 only_do_effect 的余量与补水量
+    # - mi_count 玉蜂蜜 only_do_effect 的余量
+    :food_remaining,
+    :only_do_effect,
+    :can_drink,
+    :remaining,
+    :drink_supply,
+    :mi_count,
+
     # LPC 食物任务扩展（#992 洪七公 accept_object，hong.c）：
     #   `set("food_supply", 1)` 标记「可食用物品」；
     #   `set("level", N)` 烹饪品质（<100 拒、<120 欠火候、>=200 触发情侣链）；

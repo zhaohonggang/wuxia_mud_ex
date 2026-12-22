@@ -1975,10 +1975,14 @@ name = "山贼头"
     { id = clone_lib.items.tiejia.id }
   ]
 
-  inquiries = [
-    { key = "job" value = " inquire about me (unimplemented)" },
-    { key = "工作" value = " inquire about me (unimplemented)" }
-  ]
+  # LPC `inherit/char/smith.c` setup() + `ask_me()`：
+  # job/工作 → SmithJob 三选一派活；repair/修理 为基类固定回话（原转换器漏转）。
+  inquiries = {
+    job = { kind = "smith_job" }
+    工作 = { kind = "smith_job" }
+    repair = "你想要修(repair)点什么？"
+    修理 = "你想要修(repair)点什么？"
+  }
 
   carry = [
     { id = items.cloth.id }

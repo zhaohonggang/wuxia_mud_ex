@@ -2665,6 +2665,8 @@ chats = [
       name = "凌霜华"
       aliases = ["ling shuanghua", "ling", "shuanghua"]
       description = "她长得清秀脱俗，真是人淡如菊。"
+  # LPC d/jingzhou/npc/shuanghua.c ask_me()：金波旬花解药提示（jinboxunhua）。
+  ask_handler = "Kantele.NPC.MeInquiries"
   gender = "女性"
   age = 18
   shen_type = 1
@@ -2716,6 +2718,13 @@ chats = [
   age = 33
   shen_type = 1
   # brain = brains.dealer  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
+  # LPC d/jingzhou/npc/smith.c inherit /inherit/char/smith.c setup()：原转换器漏转基类 inquiries。
+  inquiries = {
+    job = { kind = "smith_job" }
+    工作 = { kind = "smith_job" }
+    repair = "你想要修(repair)点什么？"
+    修理 = "你想要修(repair)点什么？"
+  }
 
   combat = {
     attitude = "friendly"

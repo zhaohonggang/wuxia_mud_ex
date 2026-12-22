@@ -4,16 +4,22 @@ defmodule Kantele.Character.MoveEvent do
   require Logger
 
   alias Kantele.Character.CommandView
+  alias Kantele.Character.Combat
+  alias Kantele.Character.LearnGate
   alias Kantele.Character.MoveView
   alias Kantele.Character.Presence
+  alias Kantele.Character.Records
+  alias Kantele.Character.Stats
   alias Kantele.Character.Team
   alias Kantele.World.Area
   alias Kantele.World.NpcActions.Helpers
+  alias Kantele.World.Room
   alias Kantele.World.SnowRegion
 
   def commit(conn, %{data: event}) do
     character = conn.character
     old_room = character.room_id
+    pending = Map.get(character.meta.temp || %{}, "drive/pending")
 
     conn = notify_enemies_left(conn, character)
     notify_followers(character, event.exit_name)
@@ -40,6 +46,10 @@ defmodule Kantele.Character.MoveEvent do
       |> unsubscribe("rooms:#{old_room}", [], &unsubscribe_error/2)
       |> subscribe("rooms:#{event.to}", [], &subscribe_error/2)
       |> event("room/look")
+
+    # `drive` 成功后的车辆跟随、驾车专属文案与技能提升。LPC drive.c 在
+    # GO_CMD->main 成功之后才做这些，故必须挂在移动成功事件上。
+    conn = finish_drive(conn, old_room, event.to, pending)
 
     # 出关寒冷（LPC gwxuedi.h valid_leave）：冬月离开关外房间以 3 倍系数结算寒冷伤害。
     # 经 snow/cold 事件落到玩家自身进程，由 SnowRegionEvent.cold 统一处理扣气/文案/冻伤。
@@ -152,9 +162,163 @@ defmodule Kantele.Character.MoveEvent do
   end
 
   def abort(conn, %{data: event}) do
+    pending = Map.get(conn.character.meta.temp || %{}, "drive/pending")
+
+    conn =
+      conn
+      |> render(MoveView, "fail", event)
+      |> abort_drive(pending)
+
+    conn =
+      if is_map(pending) do
+        clear_drive_pending(conn, pending, save: true)
+      else
+        conn
+      end
+
+    prompt(conn, CommandView, "prompt")
+  end
+
+  # GO_CMD->main 失败时 drive.c 的原文：query_fail_msg() +
+  # "你现在没法赶着<车辆>前进。\n"。移动失败的大车留在原房间，
+  # pending 必须清掉，否则下一次普通移动会误触发车辆跟随。
+  defp abort_drive(conn, %{"vehicle" => vehicle}) when is_binary(vehicle) do
+    render(conn, CommandView, "text", %{text: "你现在没法赶着#{vehicle}前进。\n"})
+  end
+
+  defp abort_drive(conn, _pending), do: conn
+
+  defp finish_drive(conn, _old_room, _to_room, nil), do: conn
+
+  defp finish_drive(conn, old_room, to_room, pending) when is_map(pending) do
+    character = conn.private.update_character || conn.character
+    instance_id = Map.get(pending, "instance_id")
+    vehicle = Map.get(pending, "vehicle") || "大车"
+    direction = Map.get(pending, "direction") || "north"
+
+    move_vehicle(old_room, to_room, instance_id, character.id)
+
+    {leave_msg, arrival_msg} = drive_messages(character, vehicle, direction)
+    Room.tell_room(%{id: old_room}, leave_msg, [character.pid])
+    Room.tell_room(%{id: to_room}, arrival_msg, [character.pid])
+
+    target_room = Room.snapshot(to_room)
+    short = Map.get(target_room.attrs || %{}, "short") || to_room
+
+    conn =
+      render(conn, CommandView, "text", %{
+        text: "你赶着#{vehicle}到了#{short}。\n"
+      })
+
+    {stats, _} = LearnGate.improve_skill(character.meta.stats || %Stats{}, "driving")
+
+    combat = character.meta.combat || %Combat{}
+
+    combat =
+      if Map.get(pending, "busy_on_success"), do: Combat.start_busy(combat, 1), else: combat
+
+    character = %{
+      character
+      | meta: %{character.meta | stats: stats, combat: combat}
+    }
+
+    conn = put_character(conn, character)
+    conn = clear_drive_pending(conn, pending, save: false)
+    Records.save(conn.private.update_character || conn.character)
     conn
-    |> render(MoveView, "fail", event)
-    |> prompt(CommandView, "prompt")
+  end
+
+  defp move_vehicle(old_room, to_room, instance_id, owner_id)
+       when is_binary(instance_id) and is_binary(to_room) do
+    case Room.get_item(old_room, instance_id) do
+      {:ok, instance} ->
+        :ok = Room.remove_item(old_room, instance_id)
+
+        :ok =
+          Room.add_item(to_room, %{
+            instance
+            | meta: Map.put(instance.meta, "owner_id", owner_id)
+          })
+
+      _ ->
+        :ok
+    end
+  end
+
+  defp move_vehicle(_old_room, _to_room, _instance_id, _owner_id), do: :ok
+
+  defp clear_drive_pending(conn, _pending, opts) do
+    character = conn.private.update_character || conn.character
+    meta = character.meta || %{}
+    temp = Map.delete(meta.temp || %{}, "drive/pending")
+    character = %{character | meta: %{meta | temp: temp}}
+    conn = put_character(conn, character)
+
+    if Keyword.get(opts, :save, false) do
+      Records.save(character)
+      conn
+    else
+      conn
+    end
+  end
+
+  @drive_dirs %{
+    "north" => "北",
+    "south" => "南",
+    "east" => "东",
+    "west" => "西",
+    "northup" => "北边",
+    "southup" => "南边",
+    "eastup" => "东边",
+    "westup" => "西边",
+    "northdown" => "北边",
+    "southdown" => "南边",
+    "eastdown" => "东边",
+    "westdown" => "东边",
+    "northeast" => "东北",
+    "northwest" => "西北",
+    "southeast" => "东南",
+    "southwest" => "西南"
+  }
+
+  @reverse_dirs %{
+    "north" => "south",
+    "south" => "north",
+    "east" => "west",
+    "west" => "east",
+    "northup" => "southdown",
+    "southup" => "northdown",
+    "eastup" => "westdown",
+    "westup" => "eastdown",
+    "northdown" => "southup",
+    "southdown" => "northup",
+    "eastdown" => "westup",
+    "westdown" => "eastup",
+    "northeast" => "southwest",
+    "northwest" => "southeast",
+    "southeast" => "northwest",
+    "southwest" => "northeast"
+  }
+
+  defp drive_messages(character, vehicle, direction) do
+    cdir = Map.get(@drive_dirs, direction) || direction
+    reverse_dir = Map.get(@reverse_dirs, direction) || direction
+    rdir = Map.get(@drive_dirs, reverse_dir) || reverse_dir
+
+    messages = [
+      {"#{character.name}一声吆喝，赶着#{vehicle}向#{cdir}驶去。\n",
+       "只听一声吆喝，#{character.name}赶着#{vehicle}从#{rdir}驶来。\n"},
+      {"#{character.name}一言不发，只是赶着#{vehicle}向#{cdir}驶去。\n",
+       "只见#{character.name}闷头闷脑的赶着#{vehicle}从#{rdir}驶了过来。\n"},
+      {"#{character.name}喝道：“让开了！让开了”，只见人和#{vehicle}已经滚滚朝着#{rdir}去了。\n",
+       "远远的只听一阵喝声，紧接着就见#{character.name}赶着#{vehicle}滚滚的从#{rdir}驶了过来。\n"},
+      {"#{character.name}抹了抹汗，继续赶着#{vehicle}往#{rdir}去了。\n",
+       "只见#{character.name}一边抹汗，一边赶着#{vehicle}从#{rdir}驶了过来。\n"},
+      {"只听隆隆声响，就见#{character.name}急冲冲的赶着#{vehicle}奔#{cdir}去了。\n",
+       "只听隆隆声响，就见#{character.name}急冲冲的赶着#{vehicle}从#{rdir}驶来。\n"}
+    ]
+
+    Enum.random(messages)
   end
 
   def notice(conn, %{data: event}) do

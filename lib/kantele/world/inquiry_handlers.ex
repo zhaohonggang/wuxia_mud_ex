@@ -26,6 +26,8 @@ defmodule Kantele.World.InquiryHandlers do
     "wuxiuwen_tools" => Kantele.World.InquiryHandlers.WuxiuwenTools,
     "hostile" => Kantele.World.InquiryHandlers.Hostile,
     "jobs_job" => Kantele.World.InquiryHandlers.JobsJob,
+    # A-5-i 监工 ask_transit()：石料/铜矿石押运领活链。
+    "transit_job" => Kantele.World.InquiryHandlers.TransitJob,
     # A-5-c C4：北京领赏（康熙 ask_reward 殿试链；御前侍卫传送链为 C5 并入）。
     "beijing_reward" => Kantele.World.InquiryHandlers.BeijingReward,
     # A-5-b：平一指/书童/厨娘的 ask_job() 领活链（按 profile 分流）。

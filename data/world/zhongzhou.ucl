@@ -2441,6 +2441,13 @@ name = "家丁"
   age = 33
   shen_type = 1
   # brain = brains.dealer  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
+  # LPC d/zhongzhou/npc/smith.c inherit /inherit/char/smith.c setup()：原转换器漏转基类 inquiries。
+  inquiries = {
+    job = { kind = "smith_job" }
+    工作 = { kind = "smith_job" }
+    repair = "你想要修(repair)点什么？"
+    修理 = "你想要修(repair)点什么？"
+  }
 
   combat = {
     attitude = "friendly"

@@ -28,6 +28,8 @@ defmodule Kantele.Character.EatCommand do
 
   alias Kalevala.Verb
   alias Kantele.Character.CommandView
+  alias Kantele.Character.ConditionEvent
+  alias Kantele.Character.Conditions
   alias Kantele.Character.Records
   alias Kantele.Item.Effect
   alias Kantele.Item.Effect.Gift
@@ -36,6 +38,7 @@ defmodule Kantele.Character.EatCommand do
   alias Kantele.Character.Precepts
   alias Kantele.World.Items
   alias Kantele.World.Container
+  alias Kantele.World.Item.Consumable
   alias Kantele.World.RoomActions.Helpers
 
   # 单 clause：item_name 必填，container_name 可选（历史直接调用只给 item_name）
@@ -158,7 +161,22 @@ defmodule Kantele.Character.EatCommand do
     # —— only_do_effect 物品不经过 verbs 判定。EX 以 `meta.effect.kind` 承载
     # （gift/perwan/kardan/youthdan，见 Kantele.Item.Effect.Gift）。
     Verb.has_matching_verb?(item.verbs, :eat, %Verb.Context{location: "inventory/self"}) or
-      Gift.gift_effect?(item.meta || %{})
+      Gift.gift_effect?(item.meta || %{}) or
+      truthy?(Map.get(item.meta || %{}, :only_do_effect)) or
+      is_integer(Consumable.definition(item, :food_remaining))
+  end
+
+  # LPC `!ob->query("food_remaining")`：只有显式整数余量才参与判定。
+  defp food_exhausted?(item, instance) do
+    case Consumable.count(item, instance, :food_remaining) do
+      count when is_integer(count) -> count < 1
+      _ -> false
+    end
+  end
+
+  defp fighting?(character) do
+    combat = character.meta.combat || %Kantele.Character.Combat{}
+    Map.get(combat, :enemies, []) != []
   end
 
   defp eat(conn, character, instance, item) do
@@ -178,6 +196,19 @@ defmodule Kantele.Character.EatCommand do
       # LPC only_do_effect：只执行 do_effect，不消耗食物（如丹药、礼物等）
       Map.get(meta, :only_do_effect) || Map.get(meta, "only_do_effect") ->
         eat_only_do_effect(conn, character, instance, item, meta)
+
+      # LPC eat.c：`if (!ob->query("food_remaining")) return notify_fail(...)`，
+      # 且此门在 is_fighting / plant / 饱食上限之前。
+      food_exhausted?(item, instance) ->
+        conn
+        |> render(CommandView, "text", %{text: "#{item.name}已经没什么好吃的了。\n"})
+        |> prompt(CommandView, "prompt", %{})
+
+      # LPC eat.c：`write("你边打架边吃东西也不怕弄坏了胃！\n")`
+      fighting?(character) ->
+        conn
+        |> render(CommandView, "text", %{text: "你边打架边吃东西也不怕弄坏了胃！\n"})
+        |> prompt(CommandView, "prompt", %{})
 
       # LPC plant 材质：直接嚼了几口吞下肚，物品销毁，不影响饱食度
       Map.get(meta, :material) == "plant" || Map.get(meta, "material") == "plant" ->
@@ -257,6 +288,70 @@ defmodule Kantele.Character.EatCommand do
   # --- 只执行 do_effect 路径（LPC only_do_effect） ---------------------------
 
   defp eat_only_do_effect(conn, character, instance, item, meta) do
+    case Consumable.count(item, instance, :mi_count) do
+      count when is_integer(count) ->
+        eat_mi(conn, character, instance, item, count)
+
+      _ ->
+        eat_generic_effect(conn, character, instance, item, meta)
+    end
+  end
+
+  # LPC d/gumu/obj/fengmi.c::do_effect：玉蜂蜜补 food/water 50、解玉蜂毒，
+  # 每次减 mi_count；已空或 food/water 双满时只给 LPC 原文提示。
+  defp eat_mi(conn, character, instance, item, count) do
+    vitals = character.meta.vitals || %{}
+    food = Map.get(vitals, :food, 0) || 0
+    water = Map.get(vitals, :water, 0) || 0
+
+    cond do
+      count < 1 ->
+        text_only(conn, "罐子里的玉蜂蜜已经被喝得一滴不剩了。\n")
+
+      water >= Kantele.Feature.Damage.max_water_capacity(character) and
+          food >= Kantele.Feature.Damage.max_food_capacity(character) ->
+        text_only(conn, "你已经吃太饱了，再也塞不下任何东西了。\n")
+
+      true ->
+        poisonous? =
+          Conditions.query_condition(%{conditions: get_session(conn, "conditions")}, "yufengdu") !=
+            nil
+
+        vitals = %{
+          vitals
+          | food: min(food + 50, Kantele.Feature.Damage.max_food_capacity(character)),
+            water: min(water + 50, Kantele.Feature.Damage.max_water_capacity(character))
+        }
+
+        character = %{
+          character
+          | meta: %{character.meta | vitals: vitals},
+            inventory:
+              replace_instance(
+                character.inventory,
+                Consumable.put_count(instance, :mi_count, count - 1)
+              )
+        }
+
+        conn = put_character(conn, character)
+        conn = if poisonous?, do: ConditionEvent.clear_named(conn, "yufengdu"), else: conn
+        vision = "$N拿起罐子，咕嘟咕嘟咽下几口玉蜂蜜。\n"
+
+        conn =
+          conn
+          |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+          |> render_actor_vision(vision)
+
+        conn =
+          if poisonous?,
+            do: render_self_text(conn, "你只觉体内残存的玉蜂毒慢慢消退，气脉随之一畅。\n"),
+            else: conn
+
+        conn |> prompt(CommandView, "prompt", %{}) |> save()
+    end
+  end
+
+  defp eat_generic_effect(conn, character, _instance, item, meta) do
     effects = Map.get(meta, :effect) || Map.get(meta, "effect") || []
 
     case Effect.do_effect(effects, %{character: character, item: item}) do
@@ -342,7 +437,7 @@ defmodule Kantele.Character.EatCommand do
     food_value = Map.get(meta, :food, 0)
     vitals0 = character.meta.vitals || %{}
     current_food = Map.get(vitals0, :food, 0) || 0
-    food_remaining = Map.get(meta, :food_remaining) || Map.get(meta, "food_remaining")
+    food_remaining = Consumable.count(item, instance, :food_remaining)
 
     cond do
       # LPC eat.c：food_remaining 已用完则拒服
@@ -388,10 +483,8 @@ defmodule Kantele.Character.EatCommand do
                   }
                 else
                   # 还有剩余，更新实例 meta 并保留
-                  updated_instance = %{
-                    instance
-                    | attrs: Map.put(instance.attrs || %{}, "food_remaining", new_remaining)
-                  }
+                  updated_instance =
+                    Consumable.put_count(instance, :food_remaining, new_remaining)
 
                   %{
                     character
@@ -414,27 +507,30 @@ defmodule Kantele.Character.EatCommand do
                 do: Precepts.violate(character, :eat_meat),
                 else: character
 
-            text =
-              if is_integer(food_remaining) and food_remaining > 0 and food_remaining - 1 < 1 do
-                narrator_finish(item)
-              else
-                narrator(item, effect)
-              end
+            # LPC eat.c：最后一口 "$N将剩下的X吃得干干净净。"；
+            # 其余 "$N拿出X咬了几口。"（prefix 为 "从<容器>中" 时由 find_eat_target 归一）。
+            {text, vision} =
+              cond do
+                is_integer(food_remaining) and food_remaining > 0 and food_remaining - 1 < 1 ->
+                  {
+                    narrator_finish(item),
+                    "$N将剩下的#{item.name}吃得干干净净。\n"
+                  }
 
-            should_broadcast =
-              is_integer(food_remaining) and food_remaining > 0 and food_remaining - 1 < 1
+                is_integer(food_remaining) and food_remaining > 1 ->
+                  {
+                    "你拿出#{item.name}咬了几口。\n",
+                    "$N拿出#{item.name}咬了几口。\n"
+                  }
+
+                true ->
+                  {narrator(item, effect), nil}
+              end
 
             conn =
-              if should_broadcast do
-                conn
-                |> put_character(character)
-                |> Helpers.broadcast_vision(character.room_id, "$N将剩下的#{item.name}吃得干干净净。\n",
-                  exclude_actor: true
-                )
-              else
-                conn
-                |> put_character(character)
-              end
+              conn
+              |> put_character(character)
+              |> maybe_bite_vision(character.room_id, vision)
 
             conn
             |> render(CommandView, "text", %{text: text})
@@ -463,6 +559,12 @@ defmodule Kantele.Character.EatCommand do
   # LPC eat.c：food_remaining 用完后 "$N将剩下的...吃得干干净净。"
   defp narrator_finish(item), do: "你将#{item.name}吃得干干净净。\n"
 
+  defp maybe_bite_vision(conn, _room_id, nil), do: conn
+
+  defp maybe_bite_vision(conn, room_id, vision) do
+    Helpers.broadcast_vision(conn, room_id, vision, exclude_actor: true)
+  end
+
   defp drop_instance(inventory, instance) do
     Enum.reject(inventory, &(&1.id == instance.id))
   end
@@ -471,6 +573,14 @@ defmodule Kantele.Character.EatCommand do
     Enum.map(inventory, fn inst ->
       if Map.get(inst, :id) == instance.id, do: instance, else: inst
     end)
+  end
+
+  defp truthy?(value), do: value not in [nil, false]
+
+  defp text_only(conn, text) do
+    conn
+    |> render(CommandView, "text", %{text: text})
+    |> prompt(CommandView, "prompt", %{})
   end
 
   defp save(conn) do
