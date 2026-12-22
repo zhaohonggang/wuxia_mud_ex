@@ -106,7 +106,20 @@ EX 现有任务系统测试：
 | 命令层（quest/quest_ask/quest2） | 对齐 |
 | 里程碑奖励（ob1~ob17，门贡，exp 门槛，1/200 随机） | 对齐 |
 | 开放任务心跳守护（过期+补货+频道公告） | 对齐 |
-| 开放任务品种 | **缺 4 种**（capture/judge/shen/trace）→ **须建移植计划** |
+| 开放任务品种 | ✅ 8 种齐全（capture/judge/shen/trace 已于 2026-12-18 落地，见 §5 补记） |
 | 并发上限 / 心跳节奏 / quest_size 常数 | 已决议差异（不做） |
 
-P7 任务系统审计完成：除 4 种开放任务品种缺口外，静态任务、状态机、命令层、里程碑奖励均已对齐。建议立即建立上述移植计划并补齐 4 个 generator 子模块 + QuestDaemon 类型注册 + 测试。
+P7 任务系统审计完成：静态任务、状态机、命令层、里程碑奖励、开放任务 8 种品种全部对齐（见 §5 补记）。
+
+---
+
+## 5. 2026-12-21 复核补记（缺口 1 / 缺口 2 已闭合）
+
+§4 所列「4 种开放任务品种缺口」与「专属奖励档缺口」已于 2026-12-18 落地，当前状态为 **0 真缺口**：
+
+- `lib/kantele/quest/generator/` 下 8 个子模块齐全：`capture.ex` / `judge.ex` / `shen.ex` / `trace.ex`（2026-12-18 新增），与 `deliver` / `supply` / `search` / `explore` 并列；
+- `lib/kantele/quest/generator.ex` `generate/2` 已分派全部 8 种；`lib/kantele/world/quest_daemon.ex` `@kinds` 已含 8 种；
+- `lib/kantele/quest/reward.ex` `base/1` 已补 `"capture"` / `"judge"` / `"shen"` / `"trace"` 四档（exp/potential/score/weiwang/coins）；
+- `test/kantele/quest/generator_test.exs` 显式覆盖 8 种（含 capture/judge/shen/trace），定向 9 tests / 0 failures（seed 0）。
+
+**残留设计差异（NEEDS_DESIGN，非「EX 没有」）**：EX 这四种为 v1「单委员 NPC 发放 + 前往 target_room 完成」模板；LPC `/clone/quest/{capture,judge,shen,trace}` 的多阶段动态生成追杀 NPC 链（NPC1→NPC2→NPC3，QUEST_OB 继承 + 动态 NPC 生成 + 死亡钩子联动）未建模。此为引擎级设计，不作为自动化待办推进；如需按 LPC 多阶段链对齐，须用户另行决策并单独立项。
