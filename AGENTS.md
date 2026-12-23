@@ -33,6 +33,7 @@
    也不自行分 chunk 跑完整套。
 2. 当某批改动按项目惯例「本该跑全量回归」时（见 §Dev Workflow 第 5 条），
    **不要跑**，改为把该批登记到 `docs/待全量回归清单.zh-CN.md`，然后**继续推进下一批**。
+   执行时使用 `scripts/run_full_regression.py` 辅助分批运行 `mix test <目录>`。
 3. 用户审阅该清单并明确指示后，才执行全量回归，并把结果回填到清单对应条目。
 4. **定向测试不受此限**：改动相关的测试文件（如 `mix test test/kantele/xxx_test.exs`）
    仍应自行运行 —— 改动是否正确必须自己验证，不得跳过。
@@ -46,6 +47,7 @@
    Ecto Sandbox 按文件隔离，分批结果与基线一致，无实证收益。故以后**不再做一次性全量**，
    每次全量回归都分批进行。每批统一带
    `unset DATABASE_URL; TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/ex_venture_test; ERL_CRASH_DUMP_BYTES=0`。
+7. **每次分批全量回归完成后，必须归档清单并同步文档/记忆**：执行 `scripts/run_full_regression.py` 运行全部批次，脚本会自动将 `docs/待全量回归清单.zh-CN.md` 移至 `docs/archived/` 并加日期后缀归档，并在原位置建立新的待办入口文件；随后同步更新 `.workbuddy-ai/memory/MEMORY.md` 与今日工作日志，移除「待授权/待办」中已完成的全量回归条目。commit/push 仍需用户明确授权并带 `character_metadata_backup.sql`。
 
 ### 0.5 语法参考（写任何代码前必读 · 用户 2026-11-19 确立）
 

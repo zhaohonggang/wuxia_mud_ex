@@ -3,7 +3,7 @@
 ## 铁律
 - LPC `C:\files\git\mud` → ex 完整移植、零信息丢失；真缺口 → 报告 + Task + `docs/*移植计划*.md`，严禁简化。ex 可多于 LPC，不可少于 LPC。
 - 禁自行全量回归（UG-12 已归档）；定向测试必跑。commit/push 需用户明确授权且带 `character_metadata_backup.sql`。
-- **全量回归一律分批，禁一次性全量（2026-12-22 确立，AGENTS.md §0.4.6）**：获授权后按测试目录拆批逐批 `mix test <目录>`，不 OOM、不生成 dump。理由：16GB Docker 单次全量（663+ 文件）反复 OOM（exit 137），ExUnit 随机 seed + Sandbox 按文件隔离使分批结果与基线一致。每批带 `unset DATABASE_URL; TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/ex_venture_test; ERL_CRASH_DUMP_BYTES=0`。
+- **全量回归一律分批，禁一次性全量（2026-12-22 确立，AGENTS.md §0.4.6）**：获授权后使用 `scripts/run_full_regression.py` 按测试目录拆批逐批运行 `mix test <目录>`，不 OOM、不生成 dump。理由：16GB Docker 单次全量（663+ 文件）反复 OOM（exit 137），ExUnit 随机 seed + Sandbox 按文件隔离使分批结果与基线一致。每批带 `unset DATABASE_URL; TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/ex_venture_test; ERL_CRASH_DUMP_BYTES=0`。
 - ex 改动 `mix compile` 必过；UCL 改动 `python scripts/validate_ucl.py <文件>` 必过；UTF-8、LF-only。
 - **数据库迁移铁律（AGENTS.md §0.6）**：只进 dev 库 `ex_venture_dev`（`127.0.0.1:15432`），禁跑 test/本地 5432 冒充；只增量加表/列/索引，禁删表/列/清表/重置库；必须删数据先完整告知用户等确认。撞历史欠账绕行最小增量 + 登记版本号；迁移后实查验证并记日志。
 - **构建产物处理（AGENTS.md）**：`.beam` 等构建产物不得直接删除，须移至 `c:\files\git\bak\<随机目录>` 由用户自删；禁 `rm -rf`/`del /F`/回收站。个人文件仍按安全规则（清单→确认→备份→回收站）。scripts/ Python 脚本删除已改 `move_to_bak()`。
@@ -14,13 +14,13 @@
 - **Docker mix test 铁律**：容器 `DATABASE_URL` 指向 dev 库，`ExVenture.Repo.init/1` 经 Vapor 回落会报 `KeyError: key :password not found`。**必须 `unset DATABASE_URL`** 再跑 `mix test`。写法：`docker compose -f docker-compose.dev.yml run --rm -e MIX_ENV=test -e TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/ex_venture_test -e ERL_CRASH_DUMP_BYTES=0 app sh -c 'unset DATABASE_URL; mix test ...'`。
 
 ## 当前状态
-HEAD `bedd12ec`（已推 origin/kalevala）。工作树仅剩 `scripts/tmp/*`、`nul` 及 BOM 目录等临时文件未提交（按铁律排除，不 commit）。
+HEAD `f6a82339`（已推 origin/kalevala，含 `.gitignore` 忽略 Windows 保留设备名 `nul`）。工作树有 4 个文件待提交：`docs/lpc-ex-团队PK帮会系统审计差异报告.zh-CN.md`（假缺口：§3 标题与 §3.1 副标题已改为“历史缺口，已在 §6 全部补齐”，与 §6.6 一致）、`scripts/run_full_regression.py`（全量回归辅助脚本，含自动归档步骤）、`.workbuddy-ai/memory/MEMORY.md`（UG-12 状态已更正为已完成，追加归档常设规则）、`.workbuddy-ai/memory/2026-12-23.md`（工作日志追加状态更正）。`scripts/tmp/*` 按铁律排除，不 commit。
 - **已完成并推送**：#6 VRM、#9 outdoors、#10 long、#11 recall/rideto、T1–T7 死亡惩罚、look2、chblk/unchblk、#1845–#1848、Team 移植 #125 全 7 阶段（commit `fc29aac5`/`cebc472c`）、P0 NPC 属性补齐（54 UCL/319 处）、全量回归分批 5 批（6981 测试/52 失败，commit `cebc472c`）、#4/#5/#7/#8、静态任务 #36–#40、文选/留言板、新闻 N1–N6、景观事件 #52–#56、P3/P5 审计、OpenQuest 多阶段动态追杀 NPC 链（capture/judge/shen/trace，15 tests 0 failures，已 commit `68b99704` + 文档 `bedd12ec`）。详见历史日志与 `docs/待全量回归清单.zh-CN.md`。
-- **2026-12-22 未提交批次**：P7 惩罚 sys 公告（52/0）；N1 `outdoors` 回填 372 房/58 UCL（40/0）；N4 房间描述回填 23 房/5 UCL（37/0）；N3 `rideto` 残余门槛（27→31 tests/0）；N3-npc 消费侧（见下）。
+- **2026-12-22 已落地历史**：P7 惩罚 sys 公告（52/0）；N1 `outdoors` 回填 372 房/58 UCL（40/0）；N4 房间描述回填 23 房/5 UCL（37/0）；N3 `rideto` 残余门槛（27→31 tests/0）；N3-npc 消费侧（见下）。现工作树干净，上述批次均已随各自 commit 合并。
 - **N3 `rideto` 已补齐（2026-12-22）**：`rideto_command.ex` 按 `cmds/usr/rideto.c` 逐行对齐——补 encumbrance_fault/sleeped/riding_not_here 三门 + 重排门序 + `home`/`family`(30 门派映射+80万经验+转世豁免)/`npc`；`killered?` 改读 `session.conditions` + `FingerD.wanted_killer_names()`；修复 6 处 `prompt(..., {})` 崩溃。
 - **N3-npc 消费侧已落地（2026-12-22，Task #212）**：新增 `lib/kantele/world/quest_target.ex`（`Kalevala.Cache` 模式 `id→房间` 运行时注册表，已在 `lib/kantele/world.ex` 监督树注册）；`rideto_command.ex` 的 `npc` 分支按 `yinzongxiang.c::find_room` + `rideto.c:232-244` 全量对齐（无香/无 `quest/id`/目标消失/命中四分支文案 + 引踪香燃烧四句 + 消耗 `clone_lib:yinzongxiang` + `Records.save` + `do_rideto` 离开/到达 vision 广播）；`quest/id` 从 `meta.env` 经 `TreeMap.query(env, [:quest, :id])` 读取。`rideto_command_test.exs` 31 tests（seed 0/1/2 全绿）+ 相邻 56/0。
 - **N3-npc 生产侧阶段 A–C 已全部落地（2026-12-22，Task #213）**：`lib/kantele/world/quest_target_npc.ex`（阶段 A：`@places` 30 地点/141 房、`place_npc`、`random_move`（MAX_MOVED=5 折返 + no_fight 排除）、`build_spec`（`npcd.c:init_npc_skill` 立方根技能等级 + `killed.c` 气血派生）、`build_character`、`spawn/move/despawn` 同步 QuestTarget）；`lib/kantele/world/sect_quest.ex`（阶段 B/C：`accept/3` 全门序 + 书信/追杀双分支 + `quest/*` 全字段 + `status/2`、`on_target_killed/2`、`deliver/3`、`cancel/3`、`check_timeout/2`、`clear_quest_env/1`）；`quest_command.ex` 端到端接线 `quest <NPC>`/裸 `quest`/`quest cancel`（`commands.ex` 解析可选 `:arg`）；`events.ex`+`quest_event.ex` 加 `quest/target-killed`、`quest/expired`；`combat_event.ex::notify_quest_target_killed/1`；`quest_daemon.ex::expire_sect_quests/0`。计划 `docs/师门任务动态目标NPC移植计划.zh-CN.md` 阶段 A–D 完结，定向 86/0（seed 0/1）+ 相邻 56/0。消费侧无需改动。
-- **待授权**：UG-12 分批全量回归（OpenQuest 批次已登记 `docs/待全量回归清单.zh-CN.md`，等待用户明确指示后按测试目录分批执行）。
+- **已完成**：UG-12 分批全量回归（2026-12-22，用户明确授权，按 AGENTS.md §0.4 分批执行；提交 `de10b110` 已 push 至 `origin/kalevala`，带 `character_metadata_backup.sql`，排除 `scripts/tmp/*` 与 `nul`；7688 测试 / 111 失败，**0 新增失败**，全部为基线已知红；`docs/待全量回归清单.zh-CN.md` 已加入归档声明并归档）。OpenQuest 代码已 commit `68b99704` + 文档 `bedd12ec` 并随 `d34cfd1f`/`f6a82339` 推送。
 
 ## 易错项（勿再踩）
 - `put_character/2` 只写 `private.update_character`，不改 `conn.character`；先本地算完再 `put_character`；落盘用 `Records.save/1`（永不 raise，无 check-out 时吞错），无 `save_character/1`。`Kalevala.Character`/`Conn.Private`/`PlayerMeta`/`Stats`/`Vitals` 不实现 Access，禁用 `get_in/2`，用 struct / `Map.get`。
@@ -43,3 +43,6 @@ equipment 6 / carry_character 5 / inquiry_sect_masters 15–19 / honghua OOM / s
 
 ## 决策与已完结（历史）
 - minimal_world 区 ❌ 永不做；NPC 商品迁移 vendor_goods→goods 已完；私聊离线回落等标记永不做；8 项已研究（build 除外 7 项对齐）不得自动作待办；shanzheng 归 UG-10；chblk/unchblk 已补齐（#1865）；W5（ip/ipname/sameip/snoop）列入永久不做。
+
+## 常设规则 · 分批全量回归后归档（2026-12-23 用户确立）
+每次分批全量回归完成后，使用 `scripts/run_full_regression.py` 运行全部批次；脚本会自动将 `docs/待全量回归清单.zh-CN.md` 移至 `docs/archived/` 并加日期后缀归档，并在原位置建立新的待办入口文件。随后同步更新 `.workbuddy-ai/memory/MEMORY.md` 与当日工作日志，移除「待授权/待办」中已完成的全量回归条目。commit/push 仍需用户明确授权并带 `character_metadata_backup.sql`。

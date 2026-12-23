@@ -53,9 +53,9 @@ EX `team_event.ex` + `team_command.ex` 完整移植 LPC `cmds/std/team/swear.c`�
 
 ---
 
-## 3. 团队系统 — 缺口 (❌)
+## 3. 团队系统 — 历史缺口（已在 §6 全部补齐，保留作取证）
 
-### 3.1 跟随逻辑未接线（跨随）
+### 3.1 跟随逻辑未接线（跨随，历史状态；当前已在 §6.6 补齐）
 
 **LPC**：`feature/team.c` 的 `follow_me/2` 由移动系统在 leader 移动时调用，队员自动跟随。
 
