@@ -2,23 +2,23 @@
 setlocal enabledelayedexpansion
 
 REM ============================================================
-REM  ExVenture / Kalevala MUD - å…¨é‡å›å½’è¾…åŠ©è„šæœ¬å…¥å£ (Windows)
-REM  ç”¨æ³•:
-REM    run_full_regression.bat                    è¿è¡Œå…¨éƒ¨å»ºè®®æ‰¹æ¬¡
+REM  ExVenture / Kalevala MUD - È«Á¿»Ø¹é¸¨Öú½Å±¾Èë¿Ú (Windows)
+REM  ÓÃ·¨:
+REM    run_full_regression.bat                    ÔËĞĞÈ«²¿½¨ÒéÅú´Î
 REM    run_full_regression.bat --batches admin communication
 REM    run_full_regression.bat --all-suggested
 REM ============================================================
 
-echo [run_full_regression] å¯åŠ¨å…¨é‡å›å½’è¾…åŠ©è„šæœ¬...
+echo [run_full_regression] Æô¶¯È«Á¿»Ø¹é¸¨Öú½Å±¾...
 
 python scripts/run_full_regression.py %*
 
 if errorlevel 1 (
     echo.
-    echo [run_full_regression] å…¨é‡å›å½’æ‰§è¡Œå¤±è´¥æˆ–æœªé€šè¿‡ã€‚
+    echo [run_full_regression] È«Á¿»Ø¹éÖ´ĞĞÊ§°Ü»òÎ´Í¨¹ı¡£
     exit /b 1
 )
 
 echo.
-echo [run_full_regression] å…¨é‡å›å½’å…¨éƒ¨æ‰¹æ¬¡é€šè¿‡ã€‚
+echo [run_full_regression] È«Á¿»Ø¹éÈ«²¿Åú´ÎÍ¨¹ı¡£
 exit /b 0
