@@ -513,7 +513,8 @@ direction = "west"
 ]
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -579,6 +580,9 @@ direction = "west"
   x = 0
   y = 0
   z = 3
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "liangong" {
@@ -1452,7 +1456,8 @@ item_desc = {
   y = 5
   z = -4
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 

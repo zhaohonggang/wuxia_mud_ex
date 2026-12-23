@@ -776,6 +776,9 @@ zones "kaifeng" {
   x = -2
   y = -15
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "gulou" {
@@ -845,6 +848,9 @@ zones "kaifeng" {
   x = 0
   y = -5
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_damen" {
@@ -877,6 +883,9 @@ zones "kaifeng" {
   x = 0
   y = -3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_guangchang" {
@@ -904,6 +913,9 @@ zones "kaifeng" {
   x = 0
   y = 3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_hguangchang" {
@@ -962,6 +974,9 @@ zones "kaifeng" {
   x = 0
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_huayuan" {
@@ -1065,6 +1080,9 @@ item_desc = {
   x = -1
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_jiashan" {
@@ -1082,6 +1100,9 @@ item_desc = {
   x = 0
   y = -4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_lianwu1" {
@@ -1109,6 +1130,9 @@ item_desc = {
   x = -1
   y = -4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_lianwu2" {
@@ -1137,6 +1161,9 @@ item_desc = {
   x = 1
   y = -4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_lianwu3" {
@@ -1188,6 +1215,9 @@ item_desc = {
   x = 1
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_penquan" {
@@ -1237,6 +1267,9 @@ item_desc = {
   x = 0
   y = -6
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_qguangchang" {
@@ -1291,6 +1324,9 @@ item_desc = {
   x = 0
   y = 5
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_road" {
@@ -1375,6 +1411,9 @@ item_desc = {
   x = -2
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_xiaojing1" {
@@ -1392,6 +1431,9 @@ item_desc = {
   x = 2
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_xiaojing2" {
@@ -1415,6 +1457,9 @@ item_desc = {
   actions = {
     move = "do_move"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hh_xiaozhu" {
@@ -2762,7 +2807,8 @@ direction = ~
   y = -8
   z = 0
   flags = [
-    "no_sleep_room"
+    "no_sleep_room",
+    "outdoors"
   ]
     }
 
@@ -2818,6 +2864,9 @@ direction = ~
   x = -8
   y = -7
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yuhuang" {
@@ -3043,6 +3092,9 @@ direction = ~
   x = -1
   y = -19
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zhulin1" {

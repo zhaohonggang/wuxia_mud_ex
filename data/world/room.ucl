@@ -39,7 +39,8 @@ zones "room" {
   y = 0
   z = 0
   flags = [
-    "no_sleep_room"
+    "no_sleep_room",
+    "outdoors"
   ]
     }
 
@@ -69,7 +70,8 @@ zones "room" {
   y = 0
   z = 2
   flags = [
-    "no_sleep_room"
+    "no_sleep_room",
+    "outdoors"
   ]
 doors = {
   east = { name = "木门"  other_side_dir = "west"  status = 1 }
@@ -95,7 +97,8 @@ doors = {
   y = 1
   z = 2
   flags = [
-    "sleep_room"
+    "sleep_room",
+    "outdoors"
   ]
   actions = {
     sit = "do_sit"
@@ -352,7 +355,8 @@ doors = {
   y = 0
   z = 6
   flags = [
-    "sleep_room"
+    "sleep_room",
+    "outdoors"
   ]
   actions = {
     sit = "do_sit"
@@ -399,7 +403,8 @@ doors = {
   y = 0
   z = 7
   flags = [
-    "no_sleep_room"
+    "no_sleep_room",
+    "outdoors"
   ]
     }
 
@@ -419,7 +424,8 @@ doors = {
   y = 0
   z = 6
   flags = [
-    "sleep_room"
+    "sleep_room",
+    "outdoors"
   ]
   actions = {
     sign = "do_sign"
@@ -585,7 +591,8 @@ doors = {
   y = 2
   z = 4
   flags = [
-    "no_sleep_room"
+    "no_sleep_room",
+    "outdoors"
   ]
 doors = {
   east = { name = "木门"  other_side_dir = "west"  status = 1 }
@@ -611,7 +618,8 @@ doors = {
   y = 0
   z = 6
   flags = [
-    "sleep_room"
+    "sleep_room",
+    "outdoors"
   ]
     }
 

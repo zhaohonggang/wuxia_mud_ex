@@ -11,6 +11,9 @@ zones "songshan" {
   x = 2
   y = 7
   z = 7
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "changlang" {

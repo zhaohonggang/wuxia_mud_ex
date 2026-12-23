@@ -23,6 +23,7 @@ defmodule Kantele.Character.QuestEvent do
   alias Kantele.Quest.MilestoneGifts
   alias Kantele.Quest.Reward
   alias Kantele.World.Item
+  alias Kantele.World.SectQuest
 
   def turnin_request(conn, %{data: data}) do
     character = conn.character
@@ -392,6 +393,40 @@ defmodule Kantele.Character.QuestEvent do
       _ -> :error
     end
   end
+
+  @doc """
+  LPC `killed.c:505-510 die()`：动态师门目标 NPC 被击杀后，给任务属主打
+  `quest/notice = "die"`（交付时由 `quest <师父>` 结算奖励并清 quest）。
+  """
+  def target_killed(conn, %{data: %{target_id: target_id}}) do
+    character = SectQuest.on_target_killed(current(conn), target_id)
+    Records.save(character)
+    put_character(conn, character)
+  end
+
+  def target_killed(conn, _), do: conn
+
+  @doc "师门任务逾期：清 `meta.env[:quest]` 并注销 `QuestTarget`。"
+  def expired(conn, %{data: %{target_id: target_id}}) do
+    character = SectQuest.clear_quest_env(current(conn))
+    Records.save(character)
+
+    if is_binary(target_id) and target_id != "" do
+      Kantele.World.QuestTargetNPC.despawn(target_id)
+    end
+
+    conn
+    |> put_character(character)
+    |> render(CommandView, "text", %{text: "师门任务期限已过，师父那边怕是等不及了。\n"})
+    |> prompt(CommandView, "prompt", %{})
+  end
+
+  def expired(conn, _), do: conn
+
+  defp current(%{private: %{update_character: character}}) when not is_nil(character),
+    do: character
+
+  defp current(%{character: character}), do: character
 
   defp publish_rumor(_), do: :ok
 

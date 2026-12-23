@@ -74,6 +74,9 @@ zones "xiangyang" {
   x = -1
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "bingying1" {
@@ -100,6 +103,9 @@ zones "xiangyang" {
   x = 3
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "bingying2" {
@@ -126,6 +132,9 @@ zones "xiangyang" {
   x = -1
   y = -3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "bingying3" {
@@ -152,6 +161,9 @@ zones "xiangyang" {
   x = -3
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "bingying4" {
@@ -425,6 +437,9 @@ item_desc = {
   x = -1
   y = -2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "duchang" {
@@ -1272,7 +1287,8 @@ direction = "east"
   z = 0
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -2797,6 +2813,9 @@ item_desc = {
   x = 1
   y = -1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yaopu" {

@@ -1591,7 +1591,11 @@ defmodule Kantele.Character.Commands do
   end
 
   module(QuestCommand) do
-    parse("quest", :run)
+    # LPC cmds/usr/quest.c：裸 quest 显示任务状态，quest <NPC> 领师门任务，quest cancel 取消
+    parse("quest", :run, fn command ->
+      command |> optional(text(NimbleParsec.empty(), :arg))
+    end)
+
     parse("myquest", :run)
     parse("任务", :run)
     parse("我的任务", :run)

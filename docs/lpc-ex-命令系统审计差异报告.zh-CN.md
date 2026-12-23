@@ -115,19 +115,17 @@
 | world_status | 世界状态 |
 | zhuneili | 注内力 |
 
-## 4. 结论
+## 4. 结论（已被 §6 机械复核覆盖，作为历史快照）
 
-**命令系统存在显著差距：** LPC 310 个命令 vs EX 228 个，缺失 115 个。
+§4 为审计初版快照，声称「LPC 310 vs EX 228，缺失 115 个」以及「核心玩家命令缺失 ~20 个 / 管理员命令缺失 ~80 个」。该结论已被 §6 2026-12-21 机械复核推翻：**真缺口为 0**。§4 所述「缺失」命令已在后续批次全部落地（店铺、attack、put/wear 等）或列入永久不做清单（W5 四项、snoop、qrcode、mudcore 演示命令等），其余为架构差异（LPC 内核运行时命令无 Elixir 等价）或 EX 特有命令。
 
-其中：
-- **核心玩家命令缺失 ~20 个**（buy/shop/practice/attack/drop/get/go/kill/put/wear 等），这些直接影响玩家体验，建议优先补齐
-- **管理员/巫师命令缺失 ~80 个**，这些主要影响运维，可根据实际需求选择性补齐
-- **W5 四项已决议永久不做**（ip/ipname/sameip/snoop）
-- **EX 特有命令 33 个**，非缺口，无需处理
+现状口径以 §6 为准。
 
 ## 5. 建议
 
-1. 优先补齐核心玩家命令（buy/shop/practice/attack/drop/get/go/kill/put/wear/apprentice 等）
+（已被 §6 覆盖，保留作为历史参考）
+
+1. 优先补齐核心玩家命令（buy/shop/practice/attack/drop/get/go/kill/put/wear/apprentice 等）——已全部落地，无需新增任务
 2. 管理员命令根据实际运维需求选择性补齐，不必全部复制
 3. W5 四项保持永久不做
 4. 每个补齐的命令需写入 `docs/*移植计划*.md`

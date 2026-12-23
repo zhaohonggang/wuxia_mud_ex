@@ -424,6 +424,9 @@ item_desc = {
   x = 7
   y = 13
   z = -9
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "house" {
@@ -448,6 +451,9 @@ item_desc = {
   x = 0
   y = -2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "houyuan" {
@@ -1289,6 +1295,9 @@ item_desc = {
   x = 1
   y = 4
   z = -4
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shop" {
@@ -2379,6 +2388,9 @@ doors = {
 doors = {
   north = { name = "竹门"  other_side_dir = "south"  status = 1 }
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaoyuan" {

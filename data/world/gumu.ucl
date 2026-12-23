@@ -245,6 +245,9 @@ item_desc = {
     niu = "do_niu"
     tang = "do_tang"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "houting" {
@@ -365,6 +368,9 @@ item_desc = {
   x = -2
   y = -8
   z = -10
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "liangong" {
@@ -455,6 +461,9 @@ item_desc = {
   actions = {
     think = "do_think"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "mishi2" {

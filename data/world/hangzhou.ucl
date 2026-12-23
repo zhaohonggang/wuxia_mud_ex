@@ -700,7 +700,8 @@ direction = "west"
 ]
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 

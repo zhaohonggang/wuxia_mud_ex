@@ -261,7 +261,8 @@ direction = "west"
 
 ]
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 

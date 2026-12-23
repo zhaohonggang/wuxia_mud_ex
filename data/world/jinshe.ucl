@@ -45,6 +45,9 @@ item_desc = {
     pull = "do_pull"
     think = "do_think"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shandong" {
@@ -71,6 +74,9 @@ item_desc = {
   x = -1
   y = -1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yongdao1" {
@@ -94,6 +100,9 @@ item_desc = {
   actions = {
     move = "do_move"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yongdao2" {

@@ -11,6 +11,9 @@ zones "item" {
   x = 0
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road1" {
@@ -35,6 +38,9 @@ zones "item" {
   x = 1
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road2" {
@@ -52,6 +58,9 @@ zones "item" {
   x = 2
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road3" {
@@ -69,6 +78,9 @@ zones "item" {
   x = 3
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road4" {
@@ -86,6 +98,9 @@ zones "item" {
   x = 4
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road5" {
@@ -104,7 +119,8 @@ zones "item" {
   y = 1
   z = 0
   flags = [
-    "no_sleep_room"
+    "no_sleep_room",
+    "outdoors"
   ]
     }
 

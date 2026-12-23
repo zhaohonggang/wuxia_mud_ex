@@ -136,6 +136,9 @@ item_desc = {
   x = -1
   y = -3
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "beijie" {
@@ -595,6 +598,9 @@ item_desc = {
   x = 0
   y = -4
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dongjie" {
@@ -621,6 +627,9 @@ item_desc = {
   x = 1
   y = -4
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dongmen" {
@@ -921,6 +930,9 @@ item_desc = {
   x = 3
   y = -4
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "guandao1" {
@@ -938,6 +950,9 @@ item_desc = {
   x = 2
   y = -4
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "guandao2" {
@@ -1030,6 +1045,9 @@ item_desc = {
   x = -3
   y = -1
   z = -1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "guchang" {
@@ -1454,6 +1472,9 @@ item_desc = {
     ci = "do_finger"
     da = "do_strike"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "liangong" {
@@ -1471,6 +1492,9 @@ item_desc = {
   x = 0
   y = -2
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "majiu" {
@@ -1617,6 +1641,9 @@ item_desc = {
   x = -1
   y = -5
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "nanjie" {
@@ -1725,6 +1752,9 @@ item_desc = {
 item_desc = {
  hua = "画中是一个中年道士的背影，看不出什么相貌，画中道人一手 指着天，画角题着「活死人像」几个字。"
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shandong" {
@@ -1780,6 +1810,9 @@ item_desc = {
   x = -2
   y = -3
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shanlu1" {
@@ -2316,6 +2349,9 @@ item_desc = {
   x = -2
   y = -2
   z = -1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaocun" {
@@ -2497,6 +2533,9 @@ item_desc = {
   x = -2
   y = -4
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xijie" {
@@ -2524,6 +2563,9 @@ item_desc = {
   x = -3
   y = -4
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "ximen" {
@@ -2626,6 +2668,9 @@ item_desc = {
   x = -2
   y = 4
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yuzhengong" {
@@ -2642,6 +2687,9 @@ item_desc = {
   x = -1
   y = -4
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zhongxin" {

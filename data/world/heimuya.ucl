@@ -184,6 +184,9 @@ direction = "west"
   x = 0
   y = 0
   z = 3
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "bridge" {
@@ -288,6 +291,9 @@ direction = ~
   x = 5
   y = -7
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "chitang" {
@@ -901,6 +907,9 @@ direction = "south"
   x = 0
   y = 3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "house1" {
@@ -2034,6 +2043,9 @@ item_desc = {
   x = 0
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang" {

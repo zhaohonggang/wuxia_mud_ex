@@ -173,6 +173,9 @@ item_desc = {
   x = -1
   y = 3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "changlang" {
@@ -565,7 +568,7 @@ item_desc = {
 
     rooms "jinshedong" {
       name = "金蛇洞"
-      description = ""
+      description = "这里是华山悬崖上的一个山洞，洞口有一根青藤摇晃着，洞内被修成\n一个简陋的石室，石室中空无一物，只是在石壁上刻有一些小字，凑过去\n一看，是十六个字：“重宝秘术  付与有缘  入我门来  遇祸莫怨”。"
   x = 0
   y = 0
   z = 3
@@ -579,6 +582,9 @@ item_desc = {
     climb = "do_climb"
     wa = "do_wa"
   }
+    flags = [
+      "outdoors"
+    ]
     }
   room_exits "jinshedong" {
     room_id = rooms.jinshedong.id
@@ -1463,6 +1469,9 @@ item_desc = {
   x = 0
   y = 0
   z = 8
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shandong" {
@@ -1574,6 +1583,9 @@ item_desc = {
   x = -1
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shop" {
@@ -1600,6 +1612,9 @@ item_desc = {
   actions = {
     zhengli = "do_zhengli"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shufang" {
@@ -1953,7 +1968,8 @@ behavior_config = {
   permit_function = "permit_pass"
 }
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -2159,6 +2175,9 @@ item_desc = {
   x = -6
   y = 8
   z = -12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yuquan" {

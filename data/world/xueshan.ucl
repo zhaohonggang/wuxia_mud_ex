@@ -355,6 +355,9 @@ item_desc = {
   x = 0
   y = 2
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dating" {
@@ -576,6 +579,9 @@ item_desc = {
   x = -3
   y = 0
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "kedian" {
@@ -879,6 +885,9 @@ item_desc = {
   x = 1
   y = 2
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang1" {
@@ -897,6 +906,9 @@ item_desc = {
   x = -1
   y = 2
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang2" {
@@ -915,6 +927,9 @@ item_desc = {
   x = 1
   y = 3
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang3" {
@@ -932,6 +947,9 @@ item_desc = {
   x = -1
   y = 3
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang4" {

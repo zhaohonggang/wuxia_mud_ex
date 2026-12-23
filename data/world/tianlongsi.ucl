@@ -655,6 +655,9 @@ item_desc = {
   x = 1
   y = -3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yuhuayuan" {

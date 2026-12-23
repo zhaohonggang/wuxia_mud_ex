@@ -1121,7 +1121,7 @@ item_desc = {
 
     rooms "dianmen" {
       name = "地安门广场"
-      description = ""
+      description = "这里就是地安门广场，灰色的城墙给人以庄严肃穆之感，往北通过紫禁城\n的地安门就是城郊了。远远望去，紫禁城的轮廓益发显得雄伟高大，一条护城\n河绕城而过。一条笔直的青石大道横贯东西，东边是地安门东街广场，西边是\n地安门西街广场。南边通过一条小桥就是皇宫的北门了。"
   x = 0
   y = -1
   z = 0
@@ -1260,7 +1260,7 @@ item_desc = {
 
     rooms "dongchang" {
       name = "东厂"
-      description = ""
+      description = "这里就是京城的特务机构----东厂。大厅内很是宽阔，这里警备深严，穿\n着制服的东厂官兵和太监在这里来回走动。大厅正中有一位年老的太监，看来\n是这里的总管了。"
   x = 1
   y = -4
   z = 0
@@ -1288,7 +1288,7 @@ item_desc = {
 
     rooms "dongchang_men" {
       name = "东厂大门"
-      description = ""
+      description = "这里就是京城的特务机构----东厂的大门。这里警备深严，不时有穿着制\n服的东厂官兵进进出出，望大门里望去，可以望见大门里面有许多太监。大门\n两旁的东厂官兵正如狼似虎的盯着你看，如果你不想找死的话，最好还是赶快\n离开的好。"
   x = 1
   y = -3
   z = 0
@@ -1543,6 +1543,9 @@ behavior_config = {
   permit_module = "Kantele.Npc.Guarder"
   permit_function = "permit_pass"
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "gate" {
@@ -1613,7 +1616,7 @@ behavior_config = {
 
     rooms "guozijian" {
       name = "国子监"
-      description = ""
+      description = "这里就是京城的国子监。国子监是朝廷培养人才的地方。高高低低的桌子\n排了两排。在这里不时可以看到三三两两的学生模样的人大声争辩着什么问题，\n还有一些老先生们蹙着眉头匆匆的走过，象是在思考着什么问题。"
   x = 1
   y = 1
   z = 0
@@ -1763,7 +1766,7 @@ behavior_config = {
 
     rooms "hg" {
       name = "皇宫大殿"
-      description = ""
+      description = "这里便是紫禁城的正门的大殿，寻常百姓是到不了这里来的，如果你以不\n正当的途径到了这里，还是赶快离开为好。"
   x = 0
   y = -3
   z = 0
@@ -1795,7 +1798,7 @@ behavior_config = {
 
     rooms "hg_w" {
       name = "皇宫偏殿"
-      description = ""
+      description = "这里便是紫禁城的正门的大殿，寻常百姓是到不了这里来的，如果你以不\n正当的途径到了这里，还是赶快离开为好。"
   x = -1
   y = -3
   z = 0
@@ -1822,7 +1825,7 @@ behavior_config = {
 
     rooms "hgmen_n" {
       name = "皇宫北门"
-      description = ""
+      description = "这里便是皇宫的北门，丈高的朱红大门敞开着，门上金色的铆钉闪闪发光。\n大门两旁站着两排神情严肃的卫兵，不停的打量着过往的行人。灿烂的阳光直\n射在巍峨雄伟的古城墙上，使得城墙上方“紫禁城”三个烁金大字显得格外的\n耀眼。东厂和西厂两个京城的特务机构架设在皇宫北门的左右两侧。从北方穿\n过地安门可以到达北京的北城郊。"
   x = 0
   y = -2
   z = 0
@@ -1856,7 +1859,7 @@ direction = "south"
 
     rooms "hgmen_s" {
       name = "皇宫正门"
-      description = ""
+      description = "这里便是皇宫的正门，丈高的朱红大门敞开着，门上金色的铆钉闪闪发光。\n大门两旁站着两排神情严肃的卫兵，不停的打量着过往的行人。灿烂的阳光直\n射在巍峨雄伟的古城墙上，使得城墙上方“紫禁城”三个烁金大字显得格外的\n耀眼。从南方的金水桥可以穿越护城河到达繁华的天安门广场。"
   x = 0
   y = -4
   z = 0
@@ -1916,7 +1919,7 @@ direction = "north"
 
     rooms "huangling" {
       name = "十三皇陵"
-      description = ""
+      description = "这里就是著名的明十三皇陵，相当的宏伟壮观。十三皇陵坐落于紫禁城的\n西郊，在这里游玩观赏的游人甚多。"
   x = -4
   y = 1
   z = 0
@@ -2850,7 +2853,7 @@ item_desc = {
 
     rooms "qiao" {
       name = "金水桥"
-      description = ""
+      description = "一座不大的拱桥，横架在紫禁城的护城河两岸，通过金水桥向北走便是紫\n禁城的正门了，那里守卫深严，坚实的城墙高高的耸立着。桥的南面是著名的\n天安门广场，在这便可以听见嘈杂的人声，过往穿梭其中的人们络绎不绝，热\n闹非凡。"
   x = 0
   y = -5
   z = 0
@@ -3532,6 +3535,9 @@ item_desc = {
   x = -1
   y = 8
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shufang" {
@@ -3684,7 +3690,7 @@ item_desc = {
 
     rooms "tiananmen" {
       name = "天安门广场"
-      description = ""
+      description = "这里就是天安门广场，灰色的城墙给人以庄严肃穆之感，再往北通过金水\n桥就是皇宫紫禁城了。远远望去，紫禁城的轮廓益发显得雄伟高大，一条护城\n河绕城而过。一条笔直的青石大道横贯东西，东边是东长安街广场，西边是西\n长安街广场。南边是宽阔繁华的长安街广场，往南经过凡陛桥一直延伸至天坛\n和永定门。"
   x = 0
   y = -6
   z = 0
@@ -4423,6 +4429,9 @@ direction = "west"
   x = 1
   y = -4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaochang" {
@@ -4485,7 +4494,7 @@ direction = "east"
 
     rooms "xichang" {
       name = "西厂"
-      description = ""
+      description = "这里就是京城的特务机构----西厂。大厅内很是宽阔，这里警备深严，穿\n着制服的西厂官兵和太监在这里来回走动。看来这里不宜久留，赶快离开为妙。"
   x = -1
   y = -4
   z = 0
@@ -4512,7 +4521,7 @@ direction = "east"
 
     rooms "xichang_men" {
       name = "西厂大门"
-      description = ""
+      description = "这里就是京城的特务机构----西厂的大门。这里警备深严，不时有穿着制\n服的西厂官兵进进出出，望大门里望去，可以望见大门里面有许多太监。大门\n两旁的西厂官兵正如狼似虎的盯着你看，如果你不想找死的话，最好还是赶快\n离开的好。"
   x = -1
   y = -3
   z = 0

@@ -484,7 +484,8 @@ defmodule Kantele.Character.CombatEvent do
   defp apply_armor_valid_damage(conn, character, attacker_fighter) do
     attacker_unarmed = is_nil(attacker_fighter.weapon_name) or attacker_fighter.weapon_name == ""
 
-    Enum.reduce(character.meta.combat.equipped, {conn, character}, fn {slot, snap}, {conn, character} ->
+    Enum.reduce(character.meta.combat.equipped, {conn, character}, fn {slot, snap},
+                                                                      {conn, character} ->
       {conn, character} = process_armor_slot(conn, character, slot, snap, attacker_unarmed)
       {conn, character}
     end)
@@ -1651,6 +1652,9 @@ defmodule Kantele.Character.CombatEvent do
     # Q4 入侵：外族 NPC 被击杀 → 通知 Invasion 守护进程（记录计数/全歼判定/广播）
     notify_invasion_killed(character, killer)
 
+    # N3-npc 阶段 C：动态师门目标 NPC 被击杀 → 注销 QuestTarget 并给任务属主打 quest/notice="die"
+    notify_quest_target_killed(character)
+
     enemy_ids = Enum.map(character.meta.combat.enemies, & &1.id)
 
     Enum.each(character.meta.combat.enemies, fn enemy ->
@@ -2076,6 +2080,33 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   # Q3-stretch：登记者匹配不上时静默（热路径只做一次 cast，开销可忽略）
+  defp notify_quest_target_killed(character) do
+    meta = character.meta || %{}
+    quester = Map.get(meta, :temp, %{}) |> Map.get("quester")
+
+    if is_binary(quester) and quester != "" do
+      Kantele.World.QuestTargetNPC.despawn(character.id)
+
+      case Enum.find(Kantele.Character.Presence.characters(), &(&1.id == quester)) do
+        %{pid: pid} when is_pid(pid) ->
+          send(pid, %Event{
+            from_pid: self(),
+            topic: "quest/target-killed",
+            data: %{target_id: character.id, target_name: character.name}
+          })
+
+        _ ->
+          :ok
+      end
+    end
+
+    :ok
+  rescue
+    _e -> :ok
+  catch
+    :exit, _reason -> :ok
+  end
+
   defp notify_challenger_killed(character, killer) do
     Kantele.World.Story.Challenger.on_died(character.id, killer)
   rescue

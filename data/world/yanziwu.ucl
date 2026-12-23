@@ -89,6 +89,9 @@ zones "yanziwu" {
   x = 2
   y = 2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "changlang" {
@@ -794,6 +797,9 @@ item_desc = {
     play = "do_tan"
     tan = "do_tan"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "tingyu" {

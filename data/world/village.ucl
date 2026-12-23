@@ -434,6 +434,9 @@ zones "village" {
   x = 1
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shop" {
@@ -523,6 +526,9 @@ item_desc = {
   x = 0
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "square" {

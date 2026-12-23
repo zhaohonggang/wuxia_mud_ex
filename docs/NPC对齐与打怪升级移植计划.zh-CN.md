@@ -22,22 +22,27 @@
 
 - **334/334 LPC NPC 均在 EX 中找到对应角色，不存在「lpc 有、ex 没有」的 NPC 缺失。** 存在性对齐已达成。
 - EX 侧多出 607 个角色（区域 ucl 中无 LPC 对应），属「ex 多于 lpc」的扩展内容，符合宪章，不做为缺失处理，但属性/技能若与 LPC 同名角色冲突仍需核对。
-- 110 个 NPC 存在**属性/技能差异**，需补齐或决策。
+- 110 个 NPC 存在**属性/技能差异**，其中 jiali/shen_type 系统性差异已由 P0 补齐（2026-12-18，209 jiali + 110 shen_type，276 个 NPC，54 个 UCL 文件，`validate_ucl.py` 通过，`mix compile` + 54 个相关测试 0 失败），剩余为个别 NPC 数据偏离，需逐一核对。
 
 ---
 
 ## 2. 差异分类（共 157 处差异行，涉及 110 个 NPC）
 
-### 2.1 系统性缺失：`jiali` 未随 NPC 迁移（约 86 个 NPC）
+### 2.1 `jiali` — P0 已完成（2026-12-18）
+
+> ⚠️ **本节已于 2026-12-18 全部落地，当前为 0 缺口。** jiali 系统性补齐已通过 `scripts/tmp/p0_fix_apply.py` 执行完毕（209 处 jiali，276 个 NPC，54 个 UCL 文件），`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败。EX NPC 生成时已带 LPC 设定的固定加力，战斗效果与 LPC 对齐。本节保留作历史取证，不再作为待办。
 
 LPC NPC 通过 `set("jiali", N)` 在创建时固定加力档位，攻击时每刀额外造成 `jiali` 点伤害并消耗内力。EX 中 `jiali` 存在（`lib/kantele/character/combat.ex` `jiali: 0`、`stats.ex` `jiali: 0`、`combat_event.ex` 扣内力逻辑），但：
-- EX `characters` UCL 的 `combat` 块**无 `jiali` 字段**；
-- EX NPC 生成时 `jiali` 恒为 0，仅玩家通过 `jiali` 命令手动设置；
-- 结果：EX NPC 不会像 LPC NPC 那样自带固定加力伤害，**战斗效果偏弱**。
 
-**差异示例**（LPC jiali → EX 缺失）：aobai 100、独臂神尼 100、冯锡范 30、归辛树 200、圣诞老人 550、老船夫 500、茅十八 50、阿二 240、浪翻云 200、李白 250 等。
+- EX `characters` UCL 的 `combat` 块**无 `jiali` 字段**（历史状态，已由 P0 补齐）；
+- EX NPC 生成时 `jiali` 恒为 0，仅玩家通过 `jiali` 命令手动设置（历史状态，已由 P0 补齐）；
+- 结果：EX NPC 不会像 LPC NPC 那样自带固定加力伤害，**战斗效果偏弱**（历史状态，已由 P0 补齐）。
 
-### 2.2 系统性缺失：`shen_type` 未随 NPC 迁移（47 个 NPC，LPC=-1 而 EX 缺失）
+**差异示例**（LPC jiali → EX 已补齐）：aobai 100、独臂神尼 100、冯锡范 30、归辛树 200、圣诞老人 550、老船夫 500、茅十八 50、阿二 240、浪翻云 200、李白 250 等。
+
+### 2.2 `shen_type` — P0 已完成（2026-12-18）
+
+> ⚠️ **本节已于 2026-12-18 全部落地，当前为 0 缺口。** shen_type 系统性补齐已通过 `scripts/tmp/p0_fix_apply.py` 执行完毕（110 处 shen_type，276 个 NPC，54 个 UCL 文件），`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败。EX NPC 生成时已带 LPC 设定的 `shen_type`，神值/正邪判定与 LPC 对齐。本节保留作历史取证，不再作为待办。
 
 47 个 LPC NPC 设定 `shen_type = -1`（邪派），EX 对应角色未携带 `shen_type`（缺省为 0）。影响神值/正邪判定。另 2 个反向差异（daotong LPC 缺失/EX=1；he LPC=-1/EX=0）。
 
@@ -75,10 +80,12 @@ LPC NPC 通过 `set("jiali", N)` 在创建时固定加力档位，攻击时每�
 
 ## 4. 修复建议与计划
 
-### P0（系统性，影响战斗效果，优先补齐）
+### P0（系统性，影响战斗效果，已完成）
 
-1. **给 EX `characters` UCL `combat` 块追加 `jiali` 字段**，并在 Loader/NPC 生成时读取，使 NPC 生成时带 LPC 设定的固定加力。范围：约 86 个 NPC。
-2. **给 EX `characters` UCL `combat` 块（或顶层）追加 `shen_type` 字段**，随 NPC 迁移。范围：47 个 NPC（LPC=-1）+ 2 个反向差异。
+> ⚠️ **P0 第 1、2 项已于 2026-12-18 全部落地。** jiali 字段已追加至 EX `characters` UCL `combat` 块并随 NPC 生成读取；`shen_type` 字段已追加并随 NPC 迁移。`scripts/tmp/p0_fix_apply.py` 执行无误，`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败。本项保留作历史取证，不再作为待办。
+
+1. **给 EX `characters` UCL `combat` 块追加 `jiali` 字段**，并在 Loader/NPC 生成时读取，使 NPC 生成时带 LPC 设定的固定加力。范围：约 86 个 NPC。（已完成，见 P0 系统性补齐）
+2. **给 EX `characters` UCL `combat` 块（或顶层）追加 `shen_type` 字段**，随 NPC 迁移。范围：47 个 NPC（LPC=-1）+ 2 个反向差异。（已完成，见 P0 系统性补齐）
 
 ### P1（个别 NPC 数据，需先核对 LPC 真值）
 

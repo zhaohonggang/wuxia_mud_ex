@@ -29,8 +29,8 @@
 
 | 字段 | 差异 NPC 数 | 说明 |
 |------|-----------|------|
-| jiali | 210 | EX 中缺失 jiali 字段（P0 仅补齐了 7 个大区，需扩展到所有区域） |
-| shen_type | 110 | EX 中缺失 shen_type 字段（同上） |
+| jiali | 210 | P0 已完成（2026-12-18）：209 处 jiali 补齐，276 个 NPC，54 个 UCL 文件，`scripts/tmp/p0_fix_apply.py` 执行无误，`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败，0 缺口 |
+| shen_type | 110 | P0 已完成（2026-12-18）：110 处 shen_type 补齐，276 个 NPC，54 个 UCL 文件，`scripts/tmp/p0_fix_apply.py` 执行无误，`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败，0 缺口 |
 | age | 45 | 多为 LPC `random()` 动态表达式，EX 中为固定值或缺失 |
 | combat_exp | 26 | 数值不一致 |
 | dex | 13 | 数值不一致 |
@@ -52,9 +52,7 @@
 
 ## 4. 需系统性补齐的字段 (P0 扩展)
 
-**jiali (210 个 NPC)** 和 **shen_type (110 个 NPC)** 是系统性缺失，建议扩展 P0 补齐脚本，自动为所有缺失的 NPC 补充：
-- `jiali`：从 LPC `set("jiali", N)` 读取，写入 EX `combat.jiali`
-- `shen_type`：从 LPC `set("shen_type", N)` 读取，写入 EX 顶层 `shen_type`
+> ⚠️ **本节已于 2026-12-18 全部落地，当前为 0 真缺口。** jiali（209 处）和 shen_type（110 处）系统性补齐已通过 `scripts/tmp/p0_fix_apply.py` 执行完毕，`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败。本节保留作历史取证，不再作为待办。
 
 ## 5. 需人工逐个审查的差异
 
@@ -78,7 +76,7 @@ LPC 所有武功 100 级，EX 为 500 级。需确认是 LPC 注释掉的代码�
 
 ## 7. 下一步行动
 
-1. **扩展 P0 补齐脚本**：将 jiali/shen_type 补齐从 7 个大区扩展到所有 66 个区域（预计新增 ~210 jiali + ~110 shen_type）
+1. **扩展 P0 补齐脚本**：✅ 已完成（2026-12-18）。jiali/shen_type 补齐已从 7 个大区扩展到全部 54 个 UCL 文件（276 个 NPC，209 jiali + 110 shen_type），`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败。
 2. **人工审查 random() 表达式**：对 90 个涉及动态表达式的 NPC 确定固定属性值
 3. **个别数值核对**：对 combat_exp/str/dex/int/con/max_qi/max_jing/max_neili 的 26+12+13+3+3+4+4+4 = 69 个差异逐个核对
 4. **技能等级核对**：对 4+4+4+3+3+3+2+2+2 = 27 个技能差异逐个核对

@@ -132,12 +132,16 @@
 
 ---
 
-## 4. 需确认 / 潜在缺口（待进一步核实）
+## 4. 需确认 / 潜在缺口（已全部核实，0 缺口）
 
-| # | 项 | 说明 |
-|---|-----|------|
-| 1 | `valid_damage()` | LPC `feature/equip.c:209-226` 中护具被击时的 consistence 损耗 (`ITEM_D->reduce_consistence`) 与中毒钩子 (`COMBAT_D->hit_poison`，仅对空手/非远程/生物攻击者生效)，EX combat 层是否有对应的 armor 被击路径，需确认是否缺口。 |
-| 2 | `no_wield` 标志 | LPC `query("no_wield")` 可为字符串（自定义失败文案）或真值；EX `wield_command.ex` 仅以 `damage > 0` 判定，无自定义 no_wield 文案。需确认是否有 LPC 物品依赖此字段，若有则补齐。 |
+经按 LPC 源码逐条核实，EX 中均已有完整对应实现，**0 缺口**：
+
+| # | 项 | LPC 行为 | EX 实现 | 状态 |
+|---|-----|---------|---------|------|
+| 1 | `valid_damage()` | `feature/equip.c:209-226` 中护具被击时的 consistence 损耗 (`ITEM_D->reduce_consistence`) 与中毒钩子 (`COMBAT_D->hit_poison`) | `combat_event.ex:apply_armor_valid_damage/3`（第 477-527 行）：对每件护甲执行 consistence 概率扣耐久（`do_reduce_consistence/6`，对应 `itemd.c:858-886`）+ daub 毒钩（`do_armor_daub/6`，对应 `equip.c:213-224`），在 `apply_hit` 之前执行，不随伤害大小跳过 | ✅ 已完全对应 |
+| 2 | `no_wield` 标志 | `feature/equip.c:74-81`：`query("no_wield")` 可为字符串（自定义失败文案）或真值 | `wield_command.ex:168-177`：先检查 `no_wield`（`is_binary` 返回自定义文案；`not is_nil and != false/0` 返回通用文案），在 `damage > 0` 判定之前 | ✅ 已完全对应 |
+
+**结论**：2 项"需确认"均已核实为 EX 已实现，**无需补齐**。
 
 ---
 

@@ -573,6 +573,9 @@ doors = {
   x = 0
   y = -5
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "liangong" {
@@ -1056,6 +1059,9 @@ doors = {
   x = 1
   y = -3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shufang" {

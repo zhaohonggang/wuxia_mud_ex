@@ -36,6 +36,9 @@ zones "xiaoyao" {
   x = 1
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "liangong" {

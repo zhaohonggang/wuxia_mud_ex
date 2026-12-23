@@ -735,7 +735,8 @@ direction = "west"
 ]
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -1254,6 +1255,9 @@ direction = "west"
   x = 0
   y = 0
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "taihu" {

@@ -203,6 +203,9 @@ zones "jingzhou" {
   x = -2
   y = 3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "caidi" {
@@ -374,6 +377,9 @@ item_desc = {
   x = 1
   y = -1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "datiepu" {
@@ -681,6 +687,9 @@ direction = "west"
   actions = {
     unlock = "do_unlock"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "houyuan" {
@@ -720,6 +729,9 @@ valid_leave = [
 }
 
 ]
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "huayuan" {
@@ -986,7 +998,8 @@ direction = "up"
 ]
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -2195,6 +2208,9 @@ direction = "north"
   x = -1
   y = 2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yaopu" {

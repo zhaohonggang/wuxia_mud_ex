@@ -39,6 +39,9 @@ zones "meizhuang" {
 item_desc = {
  bian = "这块匾已经很陈旧了，看起来摇摇晃晃的，似乎不大结实。"
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dating" {
@@ -242,7 +245,8 @@ item_desc = {
   y = 1
   z = 1
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -296,6 +300,9 @@ item_desc = {
   x = 0
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "hupan" {
@@ -592,6 +599,9 @@ item_desc = {
   x = 0
   y = 0
   z = 7
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shijie" {
@@ -714,6 +724,9 @@ item_desc = {
   x = 4
   y = -2
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaowu" {
@@ -811,6 +824,9 @@ item_desc = {
   x = 1
   y = -2
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang1" {
@@ -830,6 +846,9 @@ item_desc = {
   x = 1
   y = -1
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang2" {
@@ -849,6 +868,9 @@ item_desc = {
   x = 1
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang3" {

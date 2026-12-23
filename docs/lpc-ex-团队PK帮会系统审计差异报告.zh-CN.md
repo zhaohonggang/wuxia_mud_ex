@@ -10,9 +10,9 @@
 
 | 子系统 | LPC 关键文件 | EX 对应模块 | 状态 |
 |--------|-------------|------------|------|
-| 团队（跟随/组队/结义） | `feature/team.c`, `cmds/std/team.c` | `team.ex`, `team_command.ex`, `team_event.ex` | ⚠️ 跟随逻辑未接线 |
+| 团队（跟随/组队/结义） | `feature/team.c`, `cmds/std/team.c` | `team.ex`, `team_command.ex`, `team_event.ex` | ✅ 跟随逻辑已接线（G1 `notify_team/2` 已接入 `Team.follow?/3`） |
 | PK 屠人场 | `adm/daemons/pkd.c`, `cmds/usr/pkd.c` | `pkd.ex`, `pkd_command.ex`, `pkd_event.ex` | ✅ 完全对齐 |
-| 帮会/结社 | `adm/daemons/leagued.c`, `cmds/usr/league.c` | `league.ex`, `league_command.ex`, `league_event.ex` | ❌ 5 处缺口 |
+| 帮会/结社 | `adm/daemons/leagued.c`, `cmds/usr/league.c` | `league.ex`, `league_command.ex`, `league_event.ex` | ✅ 6 处缺口（G1–G6）已全部补齐 |
 
 ---
 

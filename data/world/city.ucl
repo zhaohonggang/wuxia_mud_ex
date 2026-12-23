@@ -140,7 +140,8 @@ item_desc = {
   y = 0
   z = 1
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
   room_exits "cangku" {
@@ -227,6 +228,9 @@ item_desc = {
 item_desc = {
  paizi = "##====================##         ##                    ##         ##      负责维修      ##         ##                    ##         ##  repair  <兵器id>  ##         ##                    ##         ##                    ##         ##====================##"
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "datiepu" {
@@ -388,6 +392,9 @@ item_desc = {
   x = -1
   y = -1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "duchang" {
@@ -450,6 +457,9 @@ item_desc = {
   x = 0
   y = 0
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
   room_exits "duchuan" {
     room_id = rooms.duchuan.id
@@ -1015,7 +1025,8 @@ direction = "west"
 ]
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -2914,6 +2925,9 @@ direction = "north"
 }
 
 ]
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yamen" {
@@ -2941,6 +2955,9 @@ direction = "north"
   x = 2
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yaopu" {

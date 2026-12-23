@@ -139,6 +139,10 @@ defmodule Kantele.Character.Events do
       event("quest/report", :report)
       event("quest/ask-result", :ask_result)
       event("quest/cancel-result", :cancel_result)
+      # LPC killed.c:505-510 die()：动态师门目标被击杀 → 打 quest/notice = "die"
+      event("quest/target-killed", :target_killed)
+      # LPC questd.c 师门任务逾期 → 清 quest + 注销 QuestTarget
+      event("quest/expired", :expired)
     end
 
     # LPC QUEST_D 静态任务：NPC 只转发 ask，玩家侧完成 doReward/doAssign。

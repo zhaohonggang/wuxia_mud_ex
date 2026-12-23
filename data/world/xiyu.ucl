@@ -109,6 +109,9 @@ zones "xiyu" {
   x = -2
   y = 4
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "cangku" {
@@ -271,7 +274,8 @@ direction = "west"
 ]
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -529,6 +533,9 @@ direction = "west"
 item_desc = {
  zihua = "##################################            ########　　　　　　　　　########            ########　古　威　德　星　########            ########　今　震　配　宿　########            ########　无　寰　天　老　########            ########　比　宇　地　仙　########            ########　　　　　　　　　########            ##################################"
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "riyuedong" {
@@ -622,6 +629,9 @@ item_desc = {
   x = 0
   y = -1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shamo1" {
@@ -662,6 +672,9 @@ item_desc = {
   x = 0
   y = 0
   z = 6
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shamo2" {
@@ -683,6 +696,9 @@ item_desc = {
   x = 0
   y = 0
   z = 7
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shamo3" {
@@ -1009,6 +1025,9 @@ item_desc = {
   x = -1
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "tianroad1" {
@@ -1033,6 +1052,9 @@ item_desc = {
   x = -1
   y = 1
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "tianroad2" {
@@ -1072,6 +1094,9 @@ item_desc = {
     jump = "do_jump"
     tiao = "do_jump"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "tianroad3" {
@@ -1106,6 +1131,9 @@ item_desc = {
     jump = "do_jump"
     tiao = "do_jump"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "tianroad4" {
@@ -1133,6 +1161,9 @@ item_desc = {
   x = -1
   y = 0
   z = 14
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "tianroad5" {
@@ -1157,6 +1188,9 @@ item_desc = {
   x = -2
   y = 0
   z = 15
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "tianroad6" {
@@ -1174,7 +1208,8 @@ item_desc = {
   y = 5
   z = 2
   flags = [
-    "water"
+    "water",
+    "outdoors"
   ]
     }
 
@@ -1202,6 +1237,9 @@ item_desc = {
   x = -4
   y = 5
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "wuchang3" {
@@ -1240,6 +1278,9 @@ item_desc = {
   x = -1
   y = 2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xxh1" {
@@ -1279,7 +1320,8 @@ behavior_config = {
   permit_function = "permit_pass"
 }
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
 item_desc = {
  duilian = "##############            ##############         ##############            ##############         ####      ####            ####      ####         ####　星　####            ####  日  ####         ####　 　 ####            ####      ####         ####  宿  ####            ####  月  ####         ####      ####            ####      ####         ####  海  ####            ####  洞  ####         ####      ####            ####      ####         ####  福  ####            ####  洞  ####         ####      ####            ####      ####         ####  地  ####            ####  天  ####         ####    　####            ####      ####         ##############            ##############         ##############            ##############"
@@ -1314,6 +1356,9 @@ item_desc = {
   x = 0
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xxh3" {
@@ -1341,6 +1386,9 @@ item_desc = {
   x = -2
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xxh4" {
@@ -1366,6 +1414,9 @@ item_desc = {
   x = -1
   y = 5
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xxh5" {
@@ -1423,6 +1474,9 @@ direction = ~
 }
 
 ]
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xxh6" {
@@ -1467,6 +1521,9 @@ direction = ~
   x = -2
   y = 3
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xxroad4" {
@@ -1491,6 +1548,9 @@ behavior_config = {
   permit_module = "Kantele.Npc.Guarder"
   permit_function = "permit_pass"
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_characters "xxroad5" {
@@ -1521,7 +1581,8 @@ behavior_config = {
   y = 5
   z = 2
   flags = [
-    "water"
+    "water",
+    "outdoors"
   ]
     }
 
@@ -1549,6 +1610,9 @@ behavior_config = {
   x = 0
   y = 0
   z = 14
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xxroad7" {
@@ -1567,6 +1631,9 @@ behavior_config = {
   x = -1
   y = 0
   z = 14
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xxroad8" {

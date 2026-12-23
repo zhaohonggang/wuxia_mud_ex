@@ -492,6 +492,9 @@ valid_leave = [
 doors = {
   south = { name = "油木大门"  other_side_dir = "north"  status = 1 }
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "jiangjungate" {
@@ -1027,6 +1030,9 @@ doors = {
   x = 2
   y = -2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaoyuan" {

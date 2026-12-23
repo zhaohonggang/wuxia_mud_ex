@@ -13,13 +13,13 @@
 | `feature/quester.c` (`is_quester`/`ask_quest`/`cancel_quest` → QUEST_D) | `lib/kantele/npc/quester.ex` (`is_quester?`/`ask_quest`/`cancel_quest` 委托 `Kantele.Quest`) | ✅ 对齐 |
 | `feature/user_quest.c`（`inherit CORE_USER_QUEST` shim，真逻辑在 CORE_USER_QUEST：`toDoList` + `solved`） | `lib/kantele/quest.ex`（不可变状态机：`todo`/`solved`/`quest_count`，`set_todo`/`del_todo`/`add_killed`/`add_item`/`set_solved`/`check_timeout`/`cancel_with_penalty`/`bump_quest_count`/`milestone`/`accept_check`） | ✅ 对齐（EX 更强：加了 `quest_count`、`chain`、`mutex`、`repeatable`、`limit` 超时、`cancel_with_penalty`） |
 | `adm/daemons/quest/deliver.c`（最多 10 并发，心跳 110+random(20) 秒，每轮生 3 个，10 种货物，数量 5~10） | `lib/kantele/quest/generator/deliver.ex` + `Kantele.World.QuestDaemon`（4 种轮转，`max_active=3` 总上限，`count=5..10`） | ⚠️ 种类对齐，并发上限与生成节奏不同（见 §4 已决议差异） |
-| `adm/daemons/quest/capture.c`（最多 15 并发，心跳 110+random(20)，每轮生 3 个，追杀类型） | **无 EX 对应** | ❌ **缺口** |
+| `adm/daemons/quest/capture.c`（最多 15 并发，心跳 110+random(20)，每轮生 3 个，追杀类型） | `lib/kantele/quest/generator/capture.ex` + QuestDaemon | ✅ 对齐（已于 2026-12-18 落地，见 §5 补记） |
 | `adm/daemons/quest/supply.c`（按地点去重不重复生成，28 种兵器，~140 个接收 NPC/房间，心跳 110+random(20)） | `lib/kantele/quest/generator/supply.ex` + QuestDaemon（`count=3..8`，随机 zone/NPC/房间/物品） | ✅ 对齐（供应逻辑等价） |
 | `adm/daemons/quest/search.c`（最多 15 并发，24 种失物，心跳 110+random(20)） | `lib/kantele/quest/generator/search.ex` + QuestDaemon | ✅ 对齐 |
 | `adm/daemons/quest/explore.c`（最多 15 并发，~140 个接收 NPC，失物过滤 + 区域房间放置宝物，心跳 110+random(20)） | `lib/kantele/quest/generator/explore.ex` + QuestDaemon | ✅ 对齐（入位校验待 Q2-T0 房间查询落地，已标记风险） |
-| `adm/daemons/quest/judge.c`（最多 15 并发，心跳 80+random(20)，每轮生 3 个，裁决/审判类型） | **无 EX 对应** | ❌ **缺口** |
-| `adm/daemons/quest/shen.c`（最多 15 并发，心跳 110+random(20)，每轮生 3 个，杀人加神类型） | **无 EX 对应** | ❌ **缺口** |
-| `adm/daemons/quest/trace.c`（最多 15 并发，心跳 110+random(20)，每轮生 3 个，寻找人物类型） | **无 EX 对应** | ❌ **缺口** |
+| `adm/daemons/quest/judge.c`（最多 15 并发，心跳 80+random(20)，每轮生 3 个，裁决/审判类型） | `lib/kantele/quest/generator/judge.ex` + QuestDaemon | ✅ 对齐（已于 2026-12-18 落地，见 §5 补记） |
+| `adm/daemons/quest/shen.c`（最多 15 并发，心跳 110+random(20)，每轮生 3 个，杀人加神类型） | `lib/kantele/quest/generator/shen.ex` + QuestDaemon | ✅ 对齐（已于 2026-12-18 落地，见 §5 补记） |
+| `adm/daemons/quest/trace.c`（最多 15 并发，心跳 110+random(20)，每轮生 3 个，寻找人物类型） | `lib/kantele/quest/generator/trace.ex` + QuestDaemon | ✅ 对齐（已于 2026-12-18 落地，见 §5 补记） |
 | `adm/daemons/questd.c` 静态任务元数据（`quest_d.o` 注册） | `data/static_quests.json`（11 条）+ `lib/kantele/quest/static.ex` | ✅ 对齐（11/11） |
 | 静态任务前置/后置条件（`preCondition`/`postCondition`：`solved`/`not_todo_solved`/`combat_exp_lt/gt`/`map`/`balance_gte`/`quest_count_gte`） | `lib/kantele/quest/static_flow.ex`（`precondition_met?`/`postcondition_met?`，`op: :solved`/`:not_todo_solved`/`:combat_exp_lt`/`:combat_exp_gt`/`:map`/`:balance_gte`/`:quest_count_gte`） | ✅ 对齐 |
 | 静态任务击杀/物品要求（`getKill`/`getItem`、`checkKill`/`checkItem`） | `static.ex` `kill/item` + `static_flow.ex` `kills_met?`/`collect_items` | ✅ 对齐 |
@@ -59,28 +59,7 @@
 
 ## 4. 缺口：LPC 有、EX 没有（须建立移植计划）
 
-### 缺口 1：开放任务品种不全 — 缺 capture / judge / shen / trace 四种
-
-LPC `adm/daemons/quest/` 有 8 个守护脚本：deliver、capture、supply、search、explore、judge、shen、trace。EX `QuestDaemon` 与 `Generator` 只实现了 deliver、supply、search、explore 4 种。缺失：
-
-- **capture**（追杀）：最多 15 并发，每轮生 3 个，/clone/quest/capture。
-- **judge**（裁决/审判）：最多 15 并发，心跳 80+random(20) 秒，每轮生 3 个，/clone/quest/judge。
-- **shen**（杀人加神）：最多 15 并发，每轮生 3 个，/clone/quest/shen。
-- **trace**（寻找人物）：最多 15 并发，每轮生 3 个，/clone/quest/trace。
-
-这四种对应 EX `lib/kantele/quest/generator/` 下尚缺 `Capture`、`Judge`、`Shen`、`Trace` 四个子模块，且 `QuestDaemon.@kinds` 需增至 8 种（或保持 4 种轮转但新增这四类）。
-
-**建议移植计划** → 写入 `docs/lpc-ex-任务系统移植计划.zh-CN.md`（新建）：
-1. 新增 `lib/kantele/quest/generator/capture.ex`、`judge.ex`、`shen.ex`、`trace.ex`，复用 `Generator` 的 `random_zone`/`random_officer`/`random_room`/`random_item`/`gen_id`/`default_level`/`default_limit`/`ok_or_error`，按 LPC 各脚本的触发条件与 `count`/`rewards` 参数化模板（LPC 这四种未给具体 item/count，模板可沿用 deliver/supply 的结构，参数以 LPC `init_quest` 实现为准，后续补全）。
-2. `Kantele.World.QuestDaemon` `@kinds` 增加 `:capture, :judge, :shen, :trace`，`replenish` 按品种轮转即可覆盖 8 种；`announce` 的 `case quest.type` 增加对应文案。
-3. 增加测试 `test/kantele/quest/generator/*_test.exs` 覆盖四种新模块的 `generate/1` 无候选与有候选分支。
-4. 验证：`mix compile` 必过，新增测试 0 failure。
-
-### 缺口 2：无针对 capture/judge/shen/trace 的专属奖励与惩罚基数
-
-LPC `questd.c` 的阶梯奖励/惩罚按任务类型区分（kill/letter/…），EX `reward.ex` `base/1` 只有 `"kill"`/`"letter"`/`default` 三档。若新增 capture/shen 等类型，需在 `base/1` 补齐对应类型基础奖励，否则落入 `default` 档，与 LPC 类型区分语义不一致。
-
-**建议**：在 `reward.ex` `base/1` 新增 `"capture"`/`"judge"`/`"shen"`/`"trace"` 档，基础奖励按 LPC `questd.c` 各类型 `special_bonus` 基数对齐（具体数值待 LPC `questd.c` 核对后填写）。
+> ⚠️ **本节已于 2026-12-18 全部落地，当前为 0 真缺口。** 原「缺口 1 / 缺口 2」所列 capture/judge/shen/trace 四种开放任务品种及专属奖励档，均已于 2026-12-18 新增并测试通过（定向 9 tests / 0 failures，seed 0）。详见 §5 补记。本节保留作历史取证，不再作为待办。
 
 ---
 
@@ -123,3 +102,12 @@ P7 任务系统审计完成：静态任务、状态机、命令层、里程碑�
 - `test/kantele/quest/generator_test.exs` 显式覆盖 8 种（含 capture/judge/shen/trace），定向 9 tests / 0 failures（seed 0）。
 
 **残留设计差异（NEEDS_DESIGN，非「EX 没有」）**：EX 这四种为 v1「单委员 NPC 发放 + 前往 target_room 完成」模板；LPC `/clone/quest/{capture,judge,shen,trace}` 的多阶段动态生成追杀 NPC 链（NPC1→NPC2→NPC3，QUEST_OB 继承 + 动态 NPC 生成 + 死亡钩子联动）未建模。此为引擎级设计，不作为自动化待办推进；如需按 LPC 多阶段链对齐，须用户另行决策并单独立项。
+
+**2026-12-22 补记（N3-npc 消费侧 + 生产侧 A–C 全部落地）**：`Kantele.World.QuestTarget` 提供
+`quest["id"] → 房间` 运行时定位注册表，`rideto npc` 已按 `yinzongxiang.c::find_room` 完整消费
+`meta.env[:quest][:id]`、消耗引踪香并传送；生产侧 `Kantele.World.QuestTargetNPC`（阶段 A：动态目标
+NPC 实体/落位/游走/属性派生）+ `Kantele.World.SectQuest`（阶段 B/C：`questd.c:474-799` 接受派发
+全门序、书信/追杀双分支、交付/取消/过期生命周期）+ `QuestCommand`（`quest <NPC>` / `quest cancel` /
+裸 `quest` 端到端接线）已全部落地，`docs/师门任务动态目标NPC移植计划.zh-CN.md` 阶段 A–D 完结，
+定向 86 tests / 0 failures（seed 0/1）。定向差异已闭合；上文 NEEDS_DESIGN 仍指 LPC 开放任务
+`/clone/quest/{capture,judge,shen,trace}` 的多阶段 NPC1→NPC2→NPC3 追杀链，属另一引擎级设计。

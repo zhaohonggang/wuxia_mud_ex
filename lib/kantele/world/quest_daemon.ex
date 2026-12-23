@@ -18,6 +18,7 @@ defmodule Kantele.World.QuestDaemon do
 
   alias Kantele.Quest.Generator
   alias Kantele.Scheduler
+  alias Kantele.World.SectQuest
 
   @kinds [:deliver, :supply, :search, :explore, :capture, :judge, :shen, :trace]
   @default_cycle_ms 60_000
@@ -141,9 +142,34 @@ defmodule Kantele.World.QuestDaemon do
   # ---- 一轮：回收 + 补货 ----
 
   defp run_round(state) do
+    expire_sect_quests()
+
     state
     |> expire()
     |> replenish()
+  end
+
+  # N3-npc 阶段 C：师门任务到期回收（对应 questd.c quest/limit 逾期）。
+  # 玩家进程内清 meta.env[:quest] 与 QuestTarget 由 quest/expired 事件落地。
+  defp expire_sect_quests do
+    now = :os.system_time(:second)
+
+    for character <- Kantele.Character.Presence.characters(),
+        {:expired, target_id} <- [SectQuest.check_timeout(character, now)],
+        pid = character.pid,
+        is_pid(pid) do
+      send(pid, %Kalevala.Event{
+        from_pid: self(),
+        topic: "quest/expired",
+        data: %{target_id: target_id}
+      })
+    end
+
+    :ok
+  rescue
+    _ -> :ok
+  catch
+    :exit, _ -> :ok
   end
 
   defp expire(%{quests: quests} = state) do

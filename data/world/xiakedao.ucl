@@ -84,6 +84,9 @@ item_desc = {
   actions = {
     push = "do_push"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dating" {
@@ -113,6 +116,9 @@ item_desc = {
   x = 0
   y = 2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dongmen" {
@@ -187,6 +193,9 @@ item_desc = {
   x = 0
   y = 0
   z = 5
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "haibin" {
@@ -219,6 +228,9 @@ item_desc = {
   actions = {
     enter = "do_enter"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "haigang" {
@@ -872,6 +884,9 @@ item_desc = {
 item_desc = {
  shibi = "石壁上有首诗：   	:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: 	::::::　　　　　　　　　　　　　　　　　　　　　　　　　　:::::: 	::::::　　　　　　　　　　　侠客行　　　　　　　　　　　　:::::: 	::::::　　　　　　　　　　　　　　　　　　　　　　　　　　:::::: 	::::::　赵客缦胡缨，吴钩霜雪明。银鞍照白马，飒沓如流星。　:::::: 	::::::　　　　　　　　　　　　　　　　　　　　　　　　　　:::::: 	::::::　十步杀一人，千里不留行，事了拂衣去，深藏身与名。　:::::: 	::::::　　　　　　　　　　　　　　　　　　　　　　　　　　:::::: 	::::::　闲过信陵饮，脱剑膝前横。将炙啖朱亥，持觞劝侯嬴。　:::::: 	::::::　　　　　　　　　　　　　　　　　　　　　　　　　　:::::: 	::::::　三杯吐然诺，五岳倒为轻。眼花耳热后，意气素霓生。　:::::: 	::::::　　　　　　　　　　　　　　　　　　　　　　　　　　:::::: 	::::::　救赵挥金锤，邯郸先震惊，千秋二壮士，煊赫大梁城。　:::::: 	::::::　　　　　　　　　　　　　　　　　　　　　　　　　　:::::: 	::::::　纵死侠骨香，不惭世上英，谁能书阁下，白首太玄经。　:::::: 	::::::　　　　　　　　　　　　　　　　　　　　　　　　　　:::::: 	::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shibi" {
@@ -1283,6 +1298,9 @@ item_desc = {
   x = 2
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shimen" {
@@ -1777,6 +1795,9 @@ item_desc = {
   x = 1
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shufang" {
@@ -1818,6 +1839,9 @@ item_desc = {
   x = 3
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "wuchang" {
@@ -1892,6 +1916,9 @@ item_desc = {
   actions = {
     move = "do_move"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaowu" {
@@ -1989,6 +2016,9 @@ item_desc = {
   x = 0
   y = 2
   z = 5
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xkroad3" {
@@ -2006,6 +2036,9 @@ item_desc = {
   x = 0
   y = 1
   z = 5
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xkroad4" {
@@ -2032,6 +2065,9 @@ item_desc = {
   x = 1
   y = 1
   z = 5
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xkroad5" {
@@ -2125,6 +2161,9 @@ item_desc = {
   x = -1
   y = 4
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yongdao1" {
@@ -2142,6 +2181,9 @@ item_desc = {
   x = -1
   y = 3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yongdao2" {
@@ -2191,6 +2233,9 @@ item_desc = {
   x = -1
   y = 0
   z = 5
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zhuwu" {

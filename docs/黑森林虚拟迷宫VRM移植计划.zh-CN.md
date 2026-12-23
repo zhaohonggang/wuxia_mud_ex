@@ -232,42 +232,60 @@ EX 里已有完全同构的先例（`area:<area>:<x>:<y>` 格房间），照抄�
 
 ## 九、本轮新发现的缺口（不在 #6 范围，另立任务）
 
-### N1（P1，数据）`outdoors` 房间标记几乎全缺
+### N1（P1，数据）`outdoors` 房间标记几乎全缺 —— **已回填（2026-12-22）**
 
 - LPC：`grep -rl 'set("outdoors"' d/ --include=*.c` → **2596 个文件**。
-- EX：`grep -rc '"outdoors"' data/world/*.ucl` 合计 **1**（仅 `liuxi.ucl` 一条）。
-- 转换器 `lpc_converter.ex:2681` 本来会写 `flags = ["outdoors"]`，说明 UCL 是**更早的
-  转换批次**产物，这批 flag 没跟上。
-- 受影响（都读 `flags` 里的 `outdoors`）：
-  - `look_view.ex:102/120` 户外天空描述
-  - `season_event.ex` 正午发病（`attrs["outdoors"]`）
-  - `recall` 的第一道门（`!outdoors` → `你所在环境不能使用recall指令😂`）
-  - `rideto` 的 `outdoors == "gaochang"` 门
-  - VRM `set_outdoors` 的语义
-- 后果：`recall` 的 `!outdoors` 门**现在不能加** —— 加了会把 recall 全服禁掉。
+- EX 回填前：仅 `liuxi.ucl` 1 个房间带 `"outdoors"` flag。
+- EX 回填后：`scripts/backfill_outdoors_flag.py` 从 `data/map/outdoors_by_room.json`
+  读取 1968 个户外房间 key，回填 **372 个房间**的 `flags = ["outdoors"]`，涉及
+  **58 个 UCL 文件**，全部通过 `validate_ucl.py`。102 个 room key 对应的 zone
+  尚未移植（无 UCL 文件），无需处理。
+- 受影响的消费端全部生效：
+  - `look_view.ex` `"outdoors" in flags` → 户外天象/室内光线判定
+  - `season_event.ex` `attrs["outdoors"]`（来自 snapshot，源自 `flags`）→ 正午发病
+  - `recall_command.ex` `outdoor_recall_denied?/1` → 门 10 `!outdoors` 现可安全生效
+  - `rideto_command.ex` `gaochang_outdoors?/1` → 高昌骑乘拦截现可安全生效
+- 测试：`test/kantele/world/room_flags_test.exs` 已更新（`liuxi:shanlu` 期待 `["outdoors"]`，
+  `liuxi:tiepupu` 期待 `[]`）。`recall_command_test` / `season_event_test` /
+  `room_flags_test` / `room_test` / `look_weather_test` / `ride_command_test`
+  → **40 tests / 0 failures**。
+- 备份：`tmp/backup-20261222-150711/`
 
-### N2（P2，命令层）`recall` 残余门槛
+### N2（P2，命令层）`recall` 残余门槛 —— **已解决（依赖 N1 已回填）**
 
 `cmds/usr/recall.c` 的三道门，EX 现状：
 
 | LPC 行 | 条件 | 文案 | EX |
 |---|---|---|---|
-| 10 | `!outdoors \|\| outdoors in {"gaochang"}` | `你所在环境不能使用recall指令😂` | ❌ 缺（依赖 N1） |
+| 10 | `!outdoors \|\| outdoors in {"gaochang"}` | `你所在环境不能使用recall指令😂` | ✅ 已生效（N1 回填后门 10 可安全工作） |
 | 12 | `env->is_area()` | `你目前不能使用recall指令😅` | ✅ 已有 |
-| 14 | `env->query("maze")` | `你目前不能使用recall指令😱` | ✅ 本轮补 |
+| 14 | `env->query("maze")` | `你目前不能使用recall指令😱` | ✅ VRM 已补 |
 
 另：LPC 按 `outdoors` 区域名查表得 `x/y` 坐标定点回城；EX 用「区域 `startroom` flag」
 代替。这是既有的机制差异，不在本轮范围。
 
-### N3（P2，命令层）`rideto` 残余门槛
+### N3（P2，命令层）`rideto` 残余门槛 —— **已补齐（2026-12-22，含 `npc` 消费侧）**
 
-`cmds/usr/rideto.c` 与 EX `RidetoCommand` 对比，本轮只补了 `no_ride || maze`。仍缺：
+`cmds/usr/rideto.c` 与 EX `RidetoCommand` 逐行对齐，本轮补齐全部残余门控与特殊目标：
 
-- `outdoors == "gaochang"` → `你发现在这里坐骑好象不听你的指挥！`（依赖 N1）
-- `me->query_condition("killer")` → `你有命案在身呢，你想肆无忌惮的在官道上溜达？！`
-- `present("letter", me)`（密函）→ `你身上带着密函！`
-- 坐牢 / `busy` / `riding` 不在身边的顺序与文案
-- `home` / `family` / `npc` 三种特殊目标（EX 只有静态 `@places` 表）
+- ✅ `outdoors == "gaochang"` → `你发现在这里坐骑好象不听你的指挥！`（依赖 N1 回填的 `outdoors` flag）
+- ✅ `no_ride || maze` → `你发现这里有点古怪，你的坐骑好象不听你的指挥！`
+- ✅ `me->query_condition("killer")` → `你有命案在身呢，你想肆无忌惮的在官道上溜达？！`（改读 `session.conditions` + `FingerD` 通缉名单；修复原 `Conditions.query_condition(character.meta, ...)` 因 `PlayerMeta` 无 `:conditions` 字段恒假的 bug）
+- ✅ 坐牢 / `busy` / `fighting` / `riding` 不在身边的顺序与文案（按 LPC 79–101 行重排门序；新补 `query_encumbrance() < 0` 负荷故障、`query_temp("sleeped")` 正躺着、`!present(riding->query("id"), me)` 坐骑不在身边三门；修复原 `prompt(CommandView, "prompt", {})` 空元组导致 6 个分支 `BadMapError` 崩溃的 bug）
+- ✅ `present("letter", me)`（密函）→ `你身上带着密函！`（LPC 原文被 `/* */` 注释，EX 侧保留）
+- ✅ `home` → `你还没有住房呢！`（EX 无私人房间系统，值恒 nil，与 LPC 无房玩家等价）
+- ✅ `family` → 30 门派任务使房间映射（含古墓派/绝情谷按 `master_name` 分支；32 个目标房间在 EX 全部存在）+ 80 万经验门槛（转世豁免）+ 无门派/不支持门派文案，逐字对齐 LPC 133–231 行
+- ✅ `npc` → 消费侧全量落地（2026-12-22）：新增 `Kantele.World.QuestTarget`（`id → 房间` 运行时注册表，等价 LPC `find_living` + `environment(npc)`）；`rideto_command.ex` 逐条对齐 `yinzongxiang.c::find_room()` + `rideto.c:232-244`：无香 → 「缺少神魂引踪香」；无 `quest/id` → 「你没有任务在身，折腾个啥。」+「坐骑变得迷茫」；目标不存在 → 「你的任务目标早就无影无踪了，还是想想其它办法吧。」+「坐骑变得迷茫」；命中 → 引踪香燃烧四句文案 + `destruct`（消耗 `clone_lib:yinzongxiang` 并 `Records.save`）+ 传送到 `environment(npc)`；`quest/id` 从 `meta.env` 经 `TreeMap.query` 读取（对应 LPC `set("quest/id")`）；并补 `do_rideto` 离开/到达的房间 vision 广播
+
+验收：`test/kantele/character/commands/rideto_command_test.exs` 扩至 31 tests（seed 0/1/2 全绿）+ `recall_command_test.exs`；`mix compile` / `mix format` 通过。
+
+**生产侧已补齐（N3-npc 生产侧阶段 A–C，2026-12-22）**：LPC `adm/daemons/questd.c:474-799`
+的师门任务接受派发与动态目标 NPC 生产链已在 EX 完整落地——
+`Kantele.World.QuestTargetNPC`（阶段 A：`new(killed.c)` + `NPC_D->place_npc`/`set_from_me`/
+`random_move` + `QuestTarget.register/move/unregister`）、
+`Kantele.World.SectQuest`（阶段 B/C：全门序 + 书信/追杀双分支 + `quest/*` 全字段 +
+交付/取消/过期生命周期）、`QuestCommand`（`quest <NPC>` / `quest cancel` / 裸 `quest` 端到端接线）。
+`rideto npc` 消费侧无需改动，详见 `docs/师门任务动态目标NPC移植计划.zh-CN.md`（阶段 A–D 完结）。
 
 ### N4（P2，数据）地府等 3 个区房间长描述丢失
 

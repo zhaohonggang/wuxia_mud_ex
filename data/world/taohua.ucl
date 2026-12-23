@@ -184,7 +184,8 @@ behavior_config = {
 }
   flags = [
     "no_beg",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -567,6 +568,9 @@ item_desc = {
   x = 1
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shufang" {
@@ -799,7 +803,8 @@ item_desc = {
   y = -1
   z = 0
   flags = [
-    "sleep_room"
+    "sleep_room",
+    "outdoors"
   ]
     }
 

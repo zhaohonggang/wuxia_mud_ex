@@ -329,6 +329,9 @@ zones "hengshan" {
   x = 0
   y = 2
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shandao1" {
@@ -346,6 +349,9 @@ zones "hengshan" {
   x = 0
   y = 3
   z = 3
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shandao2" {

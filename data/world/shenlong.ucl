@@ -94,6 +94,9 @@ zones "shenlong" {
   x = 0
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
   room_exits "dahai" {
     room_id = rooms.dahai.id
@@ -137,7 +140,8 @@ behavior_config = {
   permit_function = "permit_pass"
 }
   flags = [
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -384,6 +388,9 @@ item_desc = {
   x = 0
   y = -2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road2" {
@@ -409,6 +416,9 @@ item_desc = {
   x = 1
   y = -1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "wuchang" {
@@ -427,6 +437,9 @@ item_desc = {
   x = 1
   y = -2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "wuchang2" {
@@ -443,6 +456,9 @@ item_desc = {
   x = 2
   y = -1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "wuchang3" {

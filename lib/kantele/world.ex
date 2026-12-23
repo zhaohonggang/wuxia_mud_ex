@@ -348,6 +348,9 @@ defmodule Kantele.World do
       {Kantele.World.Arena, [id: Kantele.World.Arena, name: Kantele.World.Arena]},
       # FINGER_D 通缉告示牌（16 城门/关卡的 look_gaoshi 读它；P5-4p）
       {Kantele.World.FingerD, [id: Kantele.World.FingerD, name: Kantele.World.FingerD]},
+      # 师门任务动态目标 NPC 的 id → 房间运行时索引（rideto npc 消费侧读它）
+      {Kantele.World.QuestTarget,
+       [id: Kantele.World.QuestTarget, name: Kantele.World.QuestTarget]},
       {Kantele.World.Items, [id: Kantele.World.Items, name: Kantele.World.Items]},
       {Kalevala.World, [name: Kantele.World]},
       {Kantele.World.Kickoff, [name: Kantele.World.Kickoff, start: kickoff]}

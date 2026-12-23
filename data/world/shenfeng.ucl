@@ -44,6 +44,9 @@ item_desc = {
   actions = {
     zou = "do_zou"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "bridge2" {
@@ -756,6 +759,9 @@ item_desc = {
   x = 11
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "longmen" {
@@ -1013,6 +1019,9 @@ item_desc = {
           { key = "lang" weight = 100000 }
         ]
       }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaojing1" {
@@ -1030,6 +1039,9 @@ item_desc = {
   x = -2
   y = 3
   z = 2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaowu" {
@@ -1098,6 +1110,9 @@ item_desc = {
     tiao = "do_tiao"
     use = "do_use"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yongdao1" {
@@ -1115,6 +1130,9 @@ item_desc = {
   x = -1
   y = -2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yongdao2" {

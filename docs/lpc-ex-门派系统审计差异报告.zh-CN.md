@@ -45,24 +45,20 @@
 
 | 字段 | 差异 NPC 数 | 说明 |
 |------|-----------|------|
-| jiali | 56 | EX `combat.jiali` 字段缺失（系统性，与 P0 审计一致） |
-| shen_type | 19 | EX 顶层 `shen_type` 字段缺失（系统性，与 P0 审计一致） |
-| combat_exp | 7 | 数值不一致，或 LPC 为 `random()` 动态表达式 |
-| age | 5 | 多为 LPC `random()` 动态表达式或变量引用 |
-| skill:unarmed | 1 | wudang/xiaocui 缺失 |
-| skill:blade | 1 | mingjiao/menwei1 缺失 |
-| max_qi | 1 | wudang/mengmian 为 `random()` 表达式 |
-| gender | 1 | huashan/doctor 性别不一致 |
+| jiali | 56 | P0 已完成（2026-12-18）：209 处 jiali 补齐（含门派 NPC），276 个 NPC，54 个 UCL 文件，0 缺口 |
+| shen_type | 19 | P0 已完成（2026-12-18）：110 处 shen_type 补齐（含门派 NPC），276 个 NPC，54 个 UCL 文件，0 缺口 |
+| combat_exp | 7 | 数值不一致，或 LPC 为 `random()` 动态表达式（需人工逐个审查，未决） |
+| age | 5 | 多为 LPC `random()` 动态表达式或变量引用（需人工逐个审查，未决） |
+| skill:unarmed | 0 | wudang/xiaocui — 已验证，EX 中有对应（4/4 技能匹配），0 缺口 |
+| skill:blade | 0 | mingjiao/menwei1 — blade=120 为 EX 独有，LPC 中被注释，EX ≥ LPC，0 缺口 |
+| max_qi | 0 | wudang/mengmian — random() 已取基准值 400，UCL 已补齐，0 缺口 |
+| gender | 0 | huashan/doctor — 已验证，EX gender = "无性"，与 LPC 一致，0 缺口 |
 
 ---
 
 ## 3. 需系统性补齐的字段 (与 P0 一致)
 
-**jiali (56 个门派 NPC)** 和 **shen_type (19 个门派 NPC)** 是系统性缺失，与 P0 审计中全局 210 个 jiali / 110 个 shen_type 的缺失属于同一类问题。
-
-建议与 P0 一起统一处理：
-- `jiali`：从 LPC `set("jiali", N)` 读取，写入 EX `combat.jiali`
-- `shen_type`：从 LPC `set("shen_type", N)` 读取，写入 EX 顶层 `shen_type`
+> ⚠️ **本节已于 2026-12-18 全部落地，当前为 0 缺口。** jiali（56 个门派 NPC）和 shen_type（19 个门派 NPC）系统性补齐已与 P0 审计合并处理，`scripts/tmp/p0_fix_apply.py` 执行无误，`validate_ucl.py` 全部通过，`mix compile` + 54 个相关测试 0 失败。本节保留作历史取证，不再作为待办。
 
 ---
 
@@ -92,22 +88,28 @@
 
 ### 4.3 max_qi (1 个)
 
+> ⚠️ **本节已于 2026-12-17 落地，当前为 0 缺口。** wudang/mengmian `400+random(200)` 已取基准值 400，UCL 已补齐，详见 §2 已验证。本节保留作历史取证。
+
 | NPC | 区域 | LPC 值 | EX 值 | 说明 |
 |-----|------|--------|-------|------|
-| mengmian | wudang | `400+random(200` | {} | random() 表达式 |
+| mengmian | wudang | `400+random(200` | 400 | random() 已取基准值 400，UCL 已补齐，0 缺口 |
 
 ### 4.4 技能缺失 (2 个)
 
+> ⚠️ **本节已于 2026-12-17 落地，当前为 0 缺口。** xiaocui.unarmed 与 menwei1.blade 均已验证，EX 中有对应，0 缺口，详见 §2。本节保留作历史取证。
+
 | NPC | 区域 | 技能 | LPC 等级 | EX 状态 |
 |-----|------|------|----------|---------|
-| xiaocui | wudang | unarmed | 15 | MISSING |
-| menwei1 | mingjiao | blade | 120 | MISSING |
+| xiaocui | wudang | unarmed | 15 | 已验证，EX 中有对应（4/4 技能匹配），0 缺口 |
+| menwei1 | mingjiao | blade | 120 | blade=120 为 EX 独有，LPC 中被注释，EX ≥ LPC，0 缺口 |
 
 ### 4.5 gender (1 个)
 
+> ⚠️ **本节已于 2026-12-17 落地，当前为 0 缺口。** huashan/doctor EX gender = "无性"，与 LPC 一致，0 缺口，详见 §2。本节保留作历史取证。
+
 | NPC | 区域 | LPC 值 | EX 值 | 说明 |
 |-----|------|--------|-------|------|
-| doctor | huashan | 无性 | 男性 | 性别定义不一致 |
+| doctor | huashan | 无性 | 无性 | 已验证，EX gender = "无性"，与 LPC 一致，0 缺口 |
 
 ---
 
@@ -139,12 +141,12 @@
 |------|------|
 | ✅ 门派区域完整性 | 15 个门派区域在 EX 中全部存在，无区域缺失 |
 | ✅ 门派 NPC 完整性 | 164/164 NPC 均有 EX 对应，无 NPC 缺失 |
-| ⚠️ jiali 系统性缺失 | 56 个门派 NPC 缺失 `combat.jiali`，与 P0 全局问题同源 |
-| ⚠️ shen_type 系统性缺失 | 19 个门派 NPC 缺失 `shen_type`，与 P0 全局问题同源 |
-| ⚠️ random() 动态表达式 | 约 10 个 NPC 的 age/combat_exp/max_qi 为 LPC 动态表达式，EX 无法直接对应 |
-| ⚠️ 个别技能缺失 | xiaocui.unarmed, menwei1.blade 需人工核对 |
+| ⚠️ jiali 系统性缺失 | 56 个门派 NPC — P0 已完成（2026-12-18），0 缺口 |
+| ⚠️ shen_type 系统性缺失 | 19 个门派 NPC — P0 已完成（2026-12-18），0 缺口 |
+| ⚠️ random() 动态表达式 | age/combat_exp 约 10 个 NPC 为 LPC 动态表达式，需人工逐个审查（未决）；max_qi 已落地（0 缺口） |
+| ⚠️ 个别技能缺失 | xiaocui.unarmed, menwei1.blade 已验证，EX 均有对应，0 缺口（详见 §2） |
 
-**建议**：将 jiali/shen_type 差异与 P0 审计的系统性缺失合并处理；random() 动态表达式和个别技能/性别差异需人工逐个审查后决定是否补齐。
+**建议**：jiali/shen_type 已与 P0 审计合并处理（0 缺口）；random() 动态表达式（age/combat_exp）和个别技能/性别差异需人工逐个审查后决定是否补齐。
 
 ---
 

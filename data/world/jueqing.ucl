@@ -140,6 +140,9 @@ zones "jueqing" {
   x = 0
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dating" {
@@ -304,6 +307,9 @@ item_desc = {
   x = 0
   y = 0
   z = 4
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "house" {
@@ -370,6 +376,9 @@ item_desc = {
   x = 2
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "huayuan" {
@@ -855,6 +864,9 @@ item_desc = {
   x = -2
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shufang" {
@@ -1085,6 +1097,9 @@ item_desc = {
   x = 1
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaojing" {

@@ -1115,6 +1115,9 @@ zones "dali" {
   x = -1
   y = -10
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dating" {
@@ -2036,7 +2039,8 @@ direction = "west"
 ]
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -2217,6 +2221,9 @@ direction = "west"
   x = 3
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "liangong" {
@@ -3481,6 +3488,9 @@ item_desc = {
   x = 5
   y = -2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shufang" {
@@ -5158,6 +5168,9 @@ behavior_config = {
   x = -1
   y = -9
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang1" {
@@ -5176,6 +5189,9 @@ behavior_config = {
   x = -2
   y = -9
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang2" {
@@ -5193,6 +5209,9 @@ behavior_config = {
   x = 0
   y = -9
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang3" {
@@ -5211,6 +5230,9 @@ behavior_config = {
   x = 1
   y = -9
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang4" {

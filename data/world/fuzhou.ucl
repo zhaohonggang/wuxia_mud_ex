@@ -614,6 +614,9 @@ item_desc = {
   actions = {
     break = "do_break"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "houyuan" {
@@ -637,7 +640,8 @@ item_desc = {
 }
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -1385,6 +1389,9 @@ direction = ~
 }
 
 ]
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "yamen" {

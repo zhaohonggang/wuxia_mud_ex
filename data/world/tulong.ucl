@@ -344,6 +344,9 @@ item_desc = {
   actions = {
     accept = "do_accept"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "haigang" {
@@ -1363,6 +1366,9 @@ item_desc = {
   actions = {
     leave = "do_leave"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road1" {
@@ -1381,6 +1387,9 @@ item_desc = {
   x = 1
   y = 0
   z = 10
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road2" {
@@ -1398,6 +1407,9 @@ item_desc = {
   x = 1
   y = 1
   z = 10
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "road3" {
@@ -3263,6 +3275,9 @@ direction = "down"
   x = 0
   y = 0
   z = 11
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "baozang" {
@@ -3281,6 +3296,9 @@ direction = "down"
   x = 0
   y = 0
   z = 12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "changlang" {
@@ -3300,6 +3318,9 @@ direction = "down"
   x = 0
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "damen" {
@@ -3317,6 +3338,9 @@ direction = "down"
   x = 0
   y = 1
   z = 12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "dating" {
@@ -3403,6 +3427,9 @@ direction = "down"
   x = 0
   y = 3
   z = 12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "houting" {
@@ -3419,6 +3446,9 @@ direction = "down"
   x = 0
   y = 2
   z = 12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "houyuan" {
@@ -3435,6 +3465,9 @@ direction = "down"
   x = 0
   y = 0
   z = 11
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shimen" {
@@ -3472,6 +3505,9 @@ direction = "down"
   x = -1
   y = 2
   z = 13
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "songlin1" {
@@ -3492,6 +3528,9 @@ direction = "down"
   x = 1
   y = 1
   z = 13
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "songlin2" {
@@ -3511,6 +3550,9 @@ direction = "down"
   x = 0
   y = 2
   z = 13
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "songlin3" {
@@ -3530,6 +3572,9 @@ direction = "down"
   x = -1
   y = 1
   z = 13
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "songlin4" {
@@ -3617,6 +3662,9 @@ direction = "down"
   x = 0
   y = 1
   z = 13
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xuedi1" {
@@ -3640,6 +3688,9 @@ direction = "down"
   x = -1
   y = 1
   z = 12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang1" {
@@ -3657,6 +3708,9 @@ direction = "down"
   x = 1
   y = 1
   z = 12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang2" {
@@ -3674,6 +3728,9 @@ direction = "down"
   x = -1
   y = 2
   z = 12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang3" {
@@ -3692,6 +3749,9 @@ direction = "down"
   x = 1
   y = 2
   z = 12
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zoulang4" {

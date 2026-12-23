@@ -65,6 +65,9 @@ rooms "shulin" {
   x = 2
   y = 1
   z = 0
+flags = [
+  "outdoors"
+]
 }
 
 room_exits "shulin" {

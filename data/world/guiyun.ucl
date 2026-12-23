@@ -255,6 +255,9 @@ direction = "east"
   x = 1
   y = 2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "liangong" {

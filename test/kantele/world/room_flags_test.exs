@@ -10,9 +10,15 @@ defmodule Kantele.World.RoomFlagsTest do
   end
 
   test "未配置 flags 的房间默认为空列表" do
-    room = find_room("liuxi:shanlu")
+    room = find_room("liuxi:tiepupu")
 
     assert room.flags == []
+  end
+
+  test "liuxi:shanlu 带 outdoors flag（LPC set outdoors）" do
+    room = find_room("liuxi:shanlu")
+
+    assert room.flags == ["outdoors"]
   end
 
   defp find_room(room_id) do

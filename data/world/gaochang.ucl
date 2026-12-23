@@ -166,7 +166,8 @@ item_desc = {
   y = 6
   z = 0
       flags = [
-        "maze"
+        "maze",
+        "outdoors"
       ]
     }
 
@@ -658,7 +659,8 @@ valid_leave = [
 
 ]
       flags = [
-        "maze"
+        "maze",
+        "outdoors"
       ]
     }
 

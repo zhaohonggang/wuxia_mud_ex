@@ -350,7 +350,8 @@ direction = "westup"
 ]
   flags = [
     "no_sleep_room",
-    "startroom"
+    "startroom",
+    "outdoors"
   ]
     }
 
@@ -1371,6 +1372,9 @@ direction = "west"
   x = 0
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zhonglou" {

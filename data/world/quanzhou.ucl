@@ -152,6 +152,9 @@ item_desc = {
   x = 0
   y = 0
   z = 4
+    flags = [
+      "outdoors"
+    ]
     }
   room_exits "dahai" {
     room_id = rooms.dahai.id
@@ -483,6 +486,9 @@ doors = {
   x = -2
   y = 0
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "qinglong1" {
@@ -499,6 +505,9 @@ doors = {
   x = -1
   y = -1
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "qinglong2" {
@@ -515,6 +524,9 @@ doors = {
   x = -1
   y = 1
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "qinglong3" {
@@ -683,6 +695,9 @@ doors = {
   x = -2
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "westbridge" {
@@ -862,6 +877,9 @@ item_desc = {
 doors = {
   east = { name = "木门"  other_side_dir = "west"  status = 1 }
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zhulin" {

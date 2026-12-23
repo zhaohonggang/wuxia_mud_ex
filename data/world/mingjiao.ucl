@@ -2858,6 +2858,9 @@ direction = ~
   x = 9
   y = -13
   z = -11
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "westroad2" {

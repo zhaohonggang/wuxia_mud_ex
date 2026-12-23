@@ -120,6 +120,9 @@ item_desc = {
   x = 1
   y = 0
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "changlang" {
@@ -1973,6 +1976,9 @@ direction = "down"
   x = 3
   y = -22
   z = -4
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shop" {
@@ -2247,6 +2253,9 @@ item_desc = {
   actions = {
     climb = "do_climb"
   }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xuanya" {
@@ -2379,6 +2388,9 @@ item_desc = {
   x = 5
   y = -19
   z = -4
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zhongting" {

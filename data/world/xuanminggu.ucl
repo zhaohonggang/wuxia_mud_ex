@@ -11,6 +11,9 @@ zones "xuanminggu" {
   x = 5
   y = -5
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shanjiao" {
@@ -28,6 +31,9 @@ zones "xuanminggu" {
   x = 4
   y = -4
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shanlu1" {
@@ -45,6 +51,9 @@ zones "xuanminggu" {
   x = 0
   y = -2
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shanlu2" {
@@ -62,6 +71,9 @@ zones "xuanminggu" {
   x = 0
   y = -1
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shanlu3" {
@@ -79,6 +91,9 @@ zones "xuanminggu" {
   x = -1
   y = 1
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "shanlu4" {
@@ -96,6 +111,9 @@ zones "xuanminggu" {
   x = 6
   y = -5
   z = -3
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaolu1" {
@@ -113,6 +131,9 @@ zones "xuanminggu" {
   x = 3
   y = -3
   z = -2
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaolu2" {
@@ -130,6 +151,9 @@ zones "xuanminggu" {
   x = 2
   y = -3
   z = -1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xiaolu3" {
@@ -148,7 +172,8 @@ zones "xuanminggu" {
   y = 0
   z = 1
   flags = [
-    "sleep_room"
+    "sleep_room",
+    "outdoors"
   ]
     }
 
@@ -167,6 +192,9 @@ zones "xuanminggu" {
   x = -1
   y = 2
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xuanmingfeng" {
@@ -196,6 +224,9 @@ zones "xuanminggu" {
 item_desc = {
  room = "一间简陋的茅草屋，可以在里面休息练功。"
 }
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "xuanminggu" {
@@ -225,6 +256,9 @@ item_desc = {
   x = 1
   y = -3
   z = 0
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zulin1" {
@@ -253,6 +287,9 @@ item_desc = {
   x = 0
   y = -3
   z = 1
+    flags = [
+      "outdoors"
+    ]
     }
 
   room_exits "zulin2" {
