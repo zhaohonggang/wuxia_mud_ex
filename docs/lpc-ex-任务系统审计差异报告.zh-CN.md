@@ -101,7 +101,7 @@ P7 任务系统审计完成：静态任务、状态机、命令层、里程碑�
 - `lib/kantele/quest/reward.ex` `base/1` 已补 `"capture"` / `"judge"` / `"shen"` / `"trace"` 四档（exp/potential/score/weiwang/coins）；
 - `test/kantele/quest/generator_test.exs` 显式覆盖 8 种（含 capture/judge/shen/trace），定向 9 tests / 0 failures（seed 0）。
 
-**残留设计差异（NEEDS_DESIGN，非「EX 没有」）**：EX 这四种为 v1「单委员 NPC 发放 + 前往 target_room 完成」模板；LPC `/clone/quest/{capture,judge,shen,trace}` 的多阶段动态生成追杀 NPC 链（NPC1→NPC2→NPC3，QUEST_OB 继承 + 动态 NPC 生成 + 死亡钩子联动）未建模。此为引擎级设计，不作为自动化待办推进；如需按 LPC 多阶段链对齐，须用户另行决策并单独立项。
+**残留设计差异（NEEDS_DESIGN）→ 已关闭（2026-12-23）**：EX 这四种为 v1「单委员 NPC 发放 + 前往 target_room 完成」模板；LPC `/clone/quest/{capture,judge,shen,trace}` 的多阶段动态生成追杀 NPC 链（NPC1→NPC2→NPC3，QUEST_OB 继承 + 动态 NPC 生成 + 死亡钩子联动）已建模。此为引擎级设计，已全部落地；实现详情见下文 2026-12-23 补记。
 
 **2026-12-22 补记（N3-npc 消费侧 + 生产侧 A–C 全部落地）**：`Kantele.World.QuestTarget` 提供
 `quest["id"] → 房间` 运行时定位注册表，`rideto npc` 已按 `yinzongxiang.c::find_room` 完整消费
@@ -109,5 +109,22 @@ P7 任务系统审计完成：静态任务、状态机、命令层、里程碑�
 NPC 实体/落位/游走/属性派生）+ `Kantele.World.SectQuest`（阶段 B/C：`questd.c:474-799` 接受派发
 全门序、书信/追杀双分支、交付/取消/过期生命周期）+ `QuestCommand`（`quest <NPC>` / `quest cancel` /
 裸 `quest` 端到端接线）已全部落地，`docs/师门任务动态目标NPC移植计划.zh-CN.md` 阶段 A–D 完结，
-定向 86 tests / 0 failures（seed 0/1）。定向差异已闭合；上文 NEEDS_DESIGN 仍指 LPC 开放任务
-`/clone/quest/{capture,judge,shen,trace}` 的多阶段 NPC1→NPC2→NPC3 追杀链，属另一引擎级设计。
+定向 86 tests / 0 failures（seed 0/1）。定向差异已闭合；上文 NEEDS_DESIGN 已于 2026-12-23 关闭，见下文补记。
+
+**2026-12-23 补记（OpenQuest 引擎级设计关闭）**：LPC `/clone/quest/{capture,judge,shen,trace}` 的多阶段动态追杀 NPC 链已由 `lib/kantele/quest/open_quest.ex`（QUEST_OB 等价 GenServer）完整建模并全部落地：
+
+- `capture`：NPC1 → NPC2 → NPC3 三阶段追杀链（超时 1800 秒）；
+- `judge`：NPC1 → NPC2 两阶段裁决链（超时 900 秒，NPC2 死亡则任务取消）；
+- `shen`：单阶段杀人加神（NPC 死亡即任务完成，超时 1800 秒）；
+- `trace`：NPC1 → NPC2 两阶段寻人链（超时 900 秒）。
+
+实现已全部落地并验证：
+- `lib/kantele/quest/open_quest.ex`：任务状态机（ready → stage_2 → stage_3 → completed / expired / cancelled）、动态 NPC 規格/落地、超时自动取消、`npc_killed/2` 阶段推进、`cancel/1` 与 `get/1`；
+- `lib/kantele/world/quest_target_npc.ex`：`build_spec/1` 接收 `quest_ob` 选项，`build_character/2` 写入 `meta.temp["quest_ob"]`（死亡钩子联动所需）；
+- `lib/kantele/character/events/combat_event.ex`：`notify_open_quest_killed/1` 读取 NPC `meta.temp["quest_ob"]`，调用 `OpenQuest.npc_killed(task_id, character.id)`；
+- `lib/ex_venture/application.ex`：`OpenQuestRegistry` 注册在 `KalevalaSupervisor` 监督树；
+- `lib/kantele/world/quest_daemon.ex`：`spawn_open_quest/2` 在 `generate_one/2` 中为 capture/judge/shen/trace 调用 `OpenQuest.create/1`，并把 `open_quest_task_id` 与 `target_room` 写回任务记录；
+- `test/kantele/quest/open_quest_test.exs`：15 tests，0 failures（seed 0/1/2，Docker 容器内定向验证通过）。
+
+定向差异已闭合，**0 真缺点**。本项作为已完成批次登记至 `docs/待全量回归清单.zh-CN.md`，等待用户授权后在 Docker 容器按测试目录分批执行全量回归（AGENTS.md §0.4，禁一次性全量）。
+
