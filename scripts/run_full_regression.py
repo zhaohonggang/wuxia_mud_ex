@@ -100,7 +100,7 @@ def run_batch(batch_dir: str) -> Tuple[int, str, str]:
         f'unset DATABASE_URL; mix test {batch_dir}',
     ]
     print(f"\n=== 运行批次: {batch_dir} ===")
-    result = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
+    result = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, errors="replace")
     print(result.stdout)
     if result.stderr:
         print("STDERR:", result.stderr, file=sys.stderr)
@@ -128,8 +128,10 @@ def archive_checklist() -> Path:
     return archived_path
 
 
-def parse_failures(stdout: str) -> int:
+def parse_failures(stdout) -> int:
     """从 mix test 输出中粗略解析失败数（可根据实际输出格式调整）"""
+    if stdout is None:
+        return -1
     match = re.search(r"(\d+) failures", stdout)
     return int(match.group(1)) if match else -1
 
