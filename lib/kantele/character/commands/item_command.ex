@@ -285,7 +285,7 @@ defmodule Kantele.Character.ItemCommand do
     equipped = Map.get(combat, :equipped) || %{}
     cloth_snap = Map.get(equipped, :cloth)
 
-    if cloth_snap and is_map(cloth_snap) do
+    if cloth_snap && is_map(cloth_snap) do
       # 槽位快照不含 instance.meta，无法直接读 daub；退化为 snapshot 顶层 daub
       Map.get(snapshot, :daub)
     else
@@ -634,7 +634,7 @@ defmodule Kantele.Character.ItemCommand do
     combat = character.meta.combat
 
     cond do
-      Combat.fighting?(combat) ->
+      combat && Combat.fighting?(combat) ->
         render_error(conn, "你还在战斗中！只能一次拿一样。\n")
 
       true ->

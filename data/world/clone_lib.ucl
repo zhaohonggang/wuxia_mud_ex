@@ -15815,12 +15815,6 @@ chats = [
     max_qi = 6500
     str = 33
   }
-
-  apprentice = {
-    family = "段氏皇族"
-    deny_all = true
-    deny_msg = "我不收徒。"
-  }
   teach = {
     family = "段氏皇族"
     teach_skills = {
@@ -43632,17 +43626,17 @@ chats = [
     #   combat_exp > 100000 → say 看来… + set mark + return 0（放行）；
     #   否则 → 「你此时功力太浅，还是先学一些入门功夫吧。」（拒）
     # 与 SectMaster.check_mark_exp_unlock/3 形状一一对应（min_exp 严格 >，同 LPC）。
-    no_teach = {
-      bagua_dao = "八卦刀需由我夫君亲自传授。"
-      wai_bagua = {
+    no_teach = [
+      { bagua_dao = "八卦刀需由我夫君亲自传授。" },
+      { wai_bagua = {
         unlock = {
           mark = "can_learn/shanglaotai/wai-bagua"
           min_exp = 100000
           learned = "看来你武功已有了一定火候，我就替夫君传你外八卦神功。"
           locked = "你此时功力太浅，还是先学一些入门功夫吧。"
         }
-      }
-    }
+      } }
+    ]
   }
 
   # LPC tai.c:109-… attempt_apprentice 以 `if (! permit_recruit(ob)) return;` 开头，
@@ -63257,11 +63251,11 @@ chats = [
       martial_cognize = { max = 140 gongxian = 0 }
     }
     # LPC set("no_teach", ([...])) 逐技能拒绝文案（引擎消费端为 GAP #742，本处先原样落位）
-    no_teach = {
-      wai_bagua = "这个…外八卦神功…你还是找我爹或是我哥教你好了。"
-      nei_bagua = "我爹说过了，内八卦神功不能随便传授，你直接找我爹好了。"
-      bagua_dao = "八卦刀法向来便是由我父亲亲自教授。"
-    }
+    no_teach = [
+      { wai_bagua = "这个…外八卦神功…你还是找我爹或是我哥教你好了。" },
+      { nei_bagua = "我爹说过了，内八卦神功不能随便传授，你直接找我爹好了。" },
+      { bagua_dao = "八卦刀法向来便是由我父亲亲自教授。" }
+    ]
   }
 
   # LPC attempt_apprentice：permit_recruit → exp<20000 拒 → recruit。
@@ -63455,10 +63449,10 @@ chats = [
       literate = { max = 140 gongxian = 0 }
       martial_cognize = { max = 160 gongxian = 0 }
     }
-    no_teach = {
-      nei_bagua = "内八卦神功必须由我父亲亲自传授。"
-      bagua_dao = "八卦刀法向来便是由我父亲亲自教授。"
-    }
+    no_teach = [
+      { nei_bagua = "内八卦神功必须由我父亲亲自传授。" },
+      { bagua_dao = "八卦刀法向来便是由我父亲亲自教授。" }
+    ]
   }
 
   # LPC attempt_apprentice：permit_recruit → exp<100000 拒 → bagua-xinfa<80 拒 → recruit

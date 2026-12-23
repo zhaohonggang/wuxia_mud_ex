@@ -121,7 +121,7 @@ defp do_create(type, player_id, level, combat_exp, rng, now, opts) do
         end)
         {:error, reason}
 
-      %{^type => npcs_map} = _result ->
+      {:ok, npcs_map} ->
         task = %{
           id: task_id,
           type: type,
@@ -512,7 +512,7 @@ end
                              now: spec.born_time) do
       {:ok, spawned_spec} ->
         # NPC 已落地並註冊到 QuestTarget；記錄其 id 與房間
-        npcs = Map.put(acc, stage, %{spec | id: spawned_spec.id, room_id: spawned_spec.room_id, alive: true})
+        npcs = Map.put(acc, stage, Map.merge(spec, %{id: spawned_spec.id, room_id: spawned_spec.room_id, alive: true}))
         spawn_one(rest, npcs, task_id)
 
       {:error, _reason} ->

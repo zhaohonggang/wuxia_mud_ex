@@ -22,9 +22,15 @@ defimpl Kalevala.Meta.Trim, for: Map do
 end
 
 defimpl Kalevala.Meta.Access, for: Map do
-  def get(map, key), do: Map.get(map, key)
+  def get(map, key) when is_binary(key) do
+    Map.get(map, key) || Map.get(map, String.to_atom(key))
+  end
 
-  def put(map, key, value), do: Map.get(map, key, value)
+  def get(map, key) when is_atom(key) do
+    Map.get(map, key) || Map.get(map, Atom.to_string(key))
+  end
+
+  def put(map, key, value), do: Map.put(map, key, value)
 end
 
 defmodule Kalevala.Meta.Trimmed do

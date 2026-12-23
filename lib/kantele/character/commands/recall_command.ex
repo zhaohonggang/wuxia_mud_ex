@@ -60,9 +60,12 @@ defmodule Kantele.Character.RecallCommand do
   #   if (!outdoors || member_array(outdoors, no_recall) != -1) → deny
   # EX 侧 outdoors 是布尔 flag（Task #9 已回填）：无 flag 即 !outdoors；
   # zone 为 gaochang 即在 no_recall 名单内。
+  # 区域房间是虚拟房间（无注册进程），Room.flag? 恒假，若不排除会误判为
+  # 室外拒绝；LPC 中区域房间通常设 query("outdoors")，应走 is_area() 分支，
+  # 故对 Area.room_id? 显式返回 false，让后续 Area.room_id? 分支生效。
   defp outdoor_recall_denied?(room_id) when is_binary(room_id) do
     zone_id = room_id |> String.split(":", parts: 2) |> hd()
-    not Room.flag?(room_id, "outdoors") or zone_id == "gaochang"
+    not Area.room_id?(room_id) and (not Room.flag?(room_id, "outdoors") or zone_id == "gaochang")
   end
 
   defp outdoor_recall_denied?(_), do: true

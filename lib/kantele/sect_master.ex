@@ -2275,7 +2275,7 @@ defmodule Kantele.SectMaster do
       stat(player, :gongxian) < min_gongxian ->
         {:error, deny_lf(config, "gongxian_deny", "你为我欧阳家效力还不够，这招我先不忙传你。\n")}
 
-      failing = first_failing_ordered_level(player, order, min_levels) ->
+      failing = first_failing_ordered_level(player, order, min_levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       not meets_levels?(player, min_levels) ->
@@ -2317,7 +2317,7 @@ defmodule Kantele.SectMaster do
       stat(player, :gongxian) < min_gongxian ->
         {:error, deny_lf(config, "gongxian_deny", "你为我五毒教效力还不够，这招我先不忙传你。\n")}
 
-      failing = first_failing_ordered_level(player, order, min_levels) ->
+      failing = first_failing_ordered_level(player, order, min_levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       not meets_levels?(player, min_levels) ->
@@ -2356,7 +2356,7 @@ defmodule Kantele.SectMaster do
       is_integer(max_score) and stat(player, :score) > max_score ->
         {:error, deny_lf(config, "score_cap_deny", "你已是成名大侠，就算学会这招又有什么用？")}
 
-      failing = first_failing_ordered_level(player, order, min_levels) ->
+      failing = first_failing_ordered_level(player, order, min_levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       not meets_levels?(player, min_levels) ->
@@ -2407,7 +2407,7 @@ defmodule Kantele.SectMaster do
       is_integer(min_shen) and stat(player, :shen) < min_shen ->
         {:error, deny_lf(config, "shen_deny", "你的侠义正事还做得不够，这招我暂时还不能传你。")}
 
-      failing = first_failing_ordered_level(player, order, levels) ->
+      failing = first_failing_ordered_level(player, order, levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       not meets_named_levels?(player, levels) ->
@@ -2489,7 +2489,7 @@ defmodule Kantele.SectMaster do
            min_perform_skill => Map.get(levels, min_perform_skill)
          })}
 
-      failing = first_failing_ordered_level(player, order, levels) ->
+      failing = first_failing_ordered_level(player, order, levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       true ->
@@ -2542,13 +2542,13 @@ defmodule Kantele.SectMaster do
       is_integer(min_shen) and stat(player, :shen) < min_shen ->
         {:error, deny_lf(config, "shen_deny", "你的侠义正事还做得不够，这招老衲暂时还不能传你。\n")}
 
-      failing_pre = first_failing_ordered_level(player, pre_gongxian_order, levels) ->
+      failing_pre = first_failing_ordered_level(player, pre_gongxian_order, levels, config) ->
         {:error, ordered_level_deny(config, failing_pre)}
 
       stat(player, :gongxian) < min_gongxian ->
         {:error, deny_lf(config, "gongxian_deny", "你的贡献值不够，这招先不忙传你。\n")}
 
-      failing_post = first_failing_ordered_level(player, post_gongxian_order, levels) ->
+      failing_post = first_failing_ordered_level(player, post_gongxian_order, levels, config) ->
         {:error, ordered_level_deny(config, failing_post)}
 
       true ->
@@ -2619,7 +2619,7 @@ defmodule Kantele.SectMaster do
            min_perform_skill => Map.get(levels, min_perform_skill)
          })}
 
-      failing = first_failing_ordered_level(player, order, levels) ->
+      failing = first_failing_ordered_level(player, order, levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       true ->
@@ -2738,7 +2738,7 @@ defmodule Kantele.SectMaster do
       is_integer(min_shen) and stat(player, :shen) < min_shen ->
         {:error, deny_lf(config, "shen_deny", "你目前所做的侠义正事不够，这招暂时还不能传你。\n")}
 
-      failing = first_failing_ordered_level(player, order, levels) ->
+      failing = first_failing_ordered_level(player, order, levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       true ->
@@ -2788,7 +2788,7 @@ defmodule Kantele.SectMaster do
       stat(player, :gongxian) < min_gongxian ->
         {:error, deny_lf(config, "gongxian_deny", "你对本派所作出的贡献不够，这一招我暂时还不能传你。\n")}
 
-      failing = first_failing_ordered_level(player, order, levels) ->
+      failing = first_failing_ordered_level(player, order, levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       is_integer(min_shen) and stat(player, :shen) < min_shen ->
@@ -2833,7 +2833,7 @@ defmodule Kantele.SectMaster do
            "你对本庄所作出的贡献不够，这一招我暂时还不能传你。\n"
          )}
 
-      failing = first_failing_ordered_level(player, order, levels) ->
+      failing = first_failing_ordered_level(player, order, levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       true ->
@@ -2862,7 +2862,7 @@ defmodule Kantele.SectMaster do
       perform_known?(player, perform_id) ->
         {:error, deny_lf(config, "maxed", "绝技你已经学会了，剩下的就要靠你自己多练习了。")}
 
-      failing = first_failing_jiumozhi_level(player, order, min_levels) ->
+      failing = first_failing_jiumozhi_level(player, order, min_levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       is_integer(max_shen) and stat(player, :shen) > max_shen ->
@@ -2899,7 +2899,7 @@ defmodule Kantele.SectMaster do
       is_integer(max_shen) and stat(player, :shen) > max_shen ->
         {:error, deny_lf(config, "max_shen_deny", "你为人太过心软，这招暂时还不能传你。")}
 
-      failing = first_failing_jiumozhi_level(player, order, min_levels) ->
+      failing = first_failing_jiumozhi_level(player, order, min_levels, config) ->
         {:error, ordered_level_deny(config, failing)}
 
       true ->
@@ -2938,21 +2938,36 @@ defmodule Kantele.SectMaster do
 
   def riyue_grant(_player_stats, _config), do: {:error, "这门功夫暂不外传。\n"}
 
-  defp first_failing_ordered_level(player, order, levels)
+  defp first_failing_ordered_level(player, order, levels, config)
        when is_list(order) and is_map(levels) do
     Enum.find(order, fn key ->
-      value = Map.get(levels, key)
+      min =
+        cond do
+          # max_neili 伪键已被 loader 从 min_levels 移出，改存 config["min_max_neili"]；
+          # 此处在有序链中遇到 max-neili 时，须从 config 读取内力门槛（对应 LPC query("max_neili")）。
+          key in ["max-neili", "max_neili"] ->
+            Map.get(config, "min_max_neili")
+          true ->
+            Map.get(levels, key)
+        end
 
-      case value do
-        min when is_integer(min) -> named_level_value(player, key) < min
+      case min do
+        m when is_integer(m) -> named_level_value(player, key) < m
         _ -> false
       end
     end)
   end
 
-  defp first_failing_ordered_level(player, _order, levels) when is_map(levels) do
+  defp first_failing_ordered_level(player, _order, levels, config) when is_map(levels) do
     Enum.find(levels, fn {key, min} ->
-      is_integer(min) and named_level_value(player, key) < min
+      m =
+        cond do
+          key in ["max-neili", "max_neili"] ->
+            Map.get(config, "min_max_neili")
+          true ->
+            min
+        end
+      is_integer(m) and named_level_value(player, key) < m
     end)
     |> case do
       {key, _min} -> key
@@ -2960,7 +2975,7 @@ defmodule Kantele.SectMaster do
     end
   end
 
-  defp first_failing_ordered_level(_player, _order, _levels), do: nil
+  defp first_failing_ordered_level(_player, _order, _levels, _config), do: nil
 
   # #837 双技能存在门：presence_skills 为空时退回单一 `skill`，与旧版逐字等价。
   defp first_missing_presence_skill(player, presence_skills, primary_skill) do
@@ -2995,17 +3010,24 @@ defmodule Kantele.SectMaster do
   # 鸠摩智两条绝授的 min_levels 混用真技能与 max_neili 伪键：
   # 显式 level_order 时走有序链；未配置时也必须按命名值取，不能退回
   # `meets_levels?/2` 的纯技能查表（否则 max_neili=5000 会被当成技能 0）。
-  defp first_failing_jiumozhi_level(player, order, levels)
+  defp first_failing_jiumozhi_level(player, order, levels, config)
        when is_list(order) and order != [] and is_map(levels),
-       do: first_failing_ordered_level(player, order, levels)
+       do: first_failing_ordered_level(player, order, levels, config)
 
-  defp first_failing_jiumozhi_level(player, _order, levels) when is_map(levels) do
+  defp first_failing_jiumozhi_level(player, _order, levels, config) when is_map(levels) do
     Enum.find_value(levels, fn {key, min} ->
-      if is_integer(min) and named_level_value(player, key) < min, do: key, else: nil
+      m =
+        cond do
+          key in ["max-neili", "max_neili"] ->
+            Map.get(config, "min_max_neili")
+          true ->
+            min
+        end
+      if is_integer(m) and named_level_value(player, key) < m, do: key, else: nil
     end)
   end
 
-  defp first_failing_jiumozhi_level(_player, _order, _levels), do: nil
+  defp first_failing_jiumozhi_level(_player, _order, _levels, _config), do: nil
 
   # UCL 键经 loader 归一：max_neili → "max-neili"，其余技能 id 用连字符。
   defp named_level_value(player, key) when key in ["dex", "dexterity"],
@@ -3038,9 +3060,9 @@ defmodule Kantele.SectMaster do
 
   # #811：masterd.c 原路径的 level_order 只在显式配置时启用，
   # 未配置时保持绝情谷等老配置的原有 map 遍历行为（零回归）。
-  defp first_failing_lpc_level(player, %{"level_order" => order}, levels)
+  defp first_failing_lpc_level(player, %{"level_order" => order} = config, levels)
        when is_list(order),
-       do: first_failing_ordered_level(player, order, levels)
+       do: first_failing_ordered_level(player, order, levels, config)
 
   defp first_failing_lpc_level(_player, _config, _levels), do: nil
 
@@ -3360,8 +3382,8 @@ defmodule Kantele.SectMaster do
 
   defp masterd_maxed_text(config) do
     case Map.get(config, "maxed") do
-      text when is_binary(text) and byte_size(text) > 0 -> ensure_lf(text)
-      _ -> Enum.random(@masterd_maxed_variants) |> ensure_lf()
+      text when is_binary(text) and byte_size(text) > 0 -> text
+      _ -> Enum.random(@masterd_maxed_variants)
     end
   end
 

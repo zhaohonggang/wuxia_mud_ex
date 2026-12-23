@@ -1499,10 +1499,23 @@ defmodule Kantele.World.Loader do
   defp roll_inquiry_count(value), do: value
 
   defp parse_inquiry_value(value) when is_map(value) do
-    Enum.into(value, %{}, fn {key, val} ->
-      key = to_string(key)
-      {key, normalize_inquiry_field(key, val)}
-    end)
+    result =
+      Enum.into(value, %{}, fn {key, val} ->
+        key = to_string(key)
+        {key, normalize_inquiry_field(key, val)}
+      end)
+
+    # LPC `query("max_neili")` 门槛：UCL 写在 `min_levels.max_neili` 内，
+    # 转换时提取为顶层 `min_max_neili`，并从 min_levels 中移除该伪键，
+    # 使 min_levels 只保留真实技能门槛（与 LPC 原版对齐）。
+    case Map.get(result, "min_levels") do
+      %{"max-neili" => max_neili} ->
+        result
+        |> Map.put("min_max_neili", int_value(max_neili))
+        |> Map.update!("min_levels", &Map.delete(&1, "max-neili"))
+      _ ->
+        result
+    end
   end
 
   defp parse_inquiry_value(value), do: to_string(value)
@@ -2155,33 +2168,67 @@ defmodule Kantele.World.Loader do
     {no_teach, no_teach_deny, no_teach_unlock, no_teach_check} =
       case Map.get(teach, :no_teach) do
         list when is_list(list) ->
-          {Enum.map(list, &to_string/1), %{}, %{}, %{}}
+          {raw_skills, denies, unlocks, checks} =
+            Enum.reduce(list, {[], %{}, %{}, %{}}, fn
+              element, {skills, denies, unlocks, checks} ->
+                cond do
+                  is_binary(element) ->
+                    skill_id = String.replace(element, "_", "-")
+                    {[skill_id | skills], Map.put(denies, skill_id, ""), unlocks, checks}
+
+                  is_map(element) ->
+                    {skill, conf} = List.first(Map.to_list(element))
+                    skill_id = String.replace(to_string(skill), "_", "-")
+                    case conf do
+                      %{unlock: _} = unlock_conf ->
+                        unlock = Map.get(unlock_conf, :unlock, %{})
+                        {[skill_id | skills], Map.put(denies, skill_id, ""),
+                         Map.put(unlocks, skill_id, normalize_unlock(unlock)), checks}
+
+                      %{check: _} = check_conf ->
+                        {[skill_id | skills], Map.put(denies, skill_id, ""), unlocks,
+                         Map.put(checks, skill_id, normalize_teach_check(check_conf))}
+
+                      reason when is_binary(reason) ->
+                        {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks, checks}
+
+                      _ ->
+                        {[skill_id | skills], Map.put(denies, skill_id, ""), unlocks, checks}
+                    end
+
+                  true ->
+                    {skills, denies, unlocks, checks}
+                end
+            end)
+          {Enum.reverse(raw_skills), denies, unlocks, checks}
 
         map when is_map(map) ->
-          Enum.reduce(map, {[], %{}, %{}, %{}}, fn
-            {skill, %{check: _} = conf}, {skills, denies, unlocks, checks} ->
-              skill_id = String.replace(to_string(skill), "_", "-")
+          {raw_skills, denies, unlocks, checks} =
+            Enum.reduce(map, {[], %{}, %{}, %{}}, fn
+              {skill, %{check: _} = conf}, {skills, denies, unlocks, checks} ->
+                skill_id = String.replace(to_string(skill), "_", "-")
 
-              {[skill_id | skills], Map.put(denies, skill_id, ""), unlocks,
-               Map.put(checks, skill_id, normalize_teach_check(conf))}
+                {[skill_id | skills], Map.put(denies, skill_id, ""), unlocks,
+                 Map.put(checks, skill_id, normalize_teach_check(conf))}
 
-            {skill, %{unlock: _} = conf}, {skills, denies, unlocks, checks} ->
-              skill_id = String.replace(to_string(skill), "_", "-")
+              {skill, %{unlock: _} = conf}, {skills, denies, unlocks, checks} ->
+                skill_id = String.replace(to_string(skill), "_", "-")
 
-              unlock =
-                case Map.get(conf, :unlock) do
-                  u when is_map(u) -> u
-                  _ -> %{}
-                end
+                unlock =
+                  case Map.get(conf, :unlock) do
+                    u when is_map(u) -> u
+                    _ -> %{}
+                  end
 
-              {[skill_id | skills], Map.put(denies, skill_id, ""),
-               Map.put(unlocks, skill_id, normalize_unlock(unlock)), checks}
+                {[skill_id | skills], Map.put(denies, skill_id, ""),
+                 Map.put(unlocks, skill_id, normalize_unlock(unlock)), checks}
 
-            {skill, reason}, {skills, denies, unlocks, checks} ->
-              skill_id = String.replace(to_string(skill), "_", "-")
+              {skill, reason}, {skills, denies, unlocks, checks} ->
+                skill_id = String.replace(to_string(skill), "_", "-")
 
-              {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks, checks}
-          end)
+                {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks, checks}
+            end)
+          {raw_skills, denies, unlocks, checks}
 
         _ ->
           {[], %{}, %{}, %{}}
@@ -3058,7 +3105,8 @@ defmodule Kantele.World.Loader do
 
   defp parse_coagents(_), do: nil
 
-  # map 形态（LPC 原生）：取 id / startroom / help_msg 三键，归一为字符串键 map。
+  # map 形态（LPC 原生）：取 id / startroom 两键，help_msg 仅在非 nil 时包含，
+  # 避免多出 `"help_msg" => nil` 导致与测试期望的 map 形状不一致。
   # 缺 id 的 map 视为无效项（Guarder.kill_enemy 会跳过非 map/无 id 项）。
   #
   # `help_msg`（GAP #912）：对应 LPC 各 NPC `kill_ob` 覆写里那句
@@ -3071,12 +3119,18 @@ defmodule Kantele.World.Loader do
     if is_nil(id) or id == "" do
       nil
     else
-      %{
+      base = %{
         "id" => to_string(id),
         "startroom" =>
-          present_or_nil(Map.get(coagent, :startroom) || Map.get(coagent, "startroom")),
-        "help_msg" => present_or_nil(Map.get(coagent, :help_msg) || Map.get(coagent, "help_msg"))
+          present_or_nil(Map.get(coagent, :startroom) || Map.get(coagent, "startroom"))
       }
+
+      help_msg = present_or_nil(Map.get(coagent, :help_msg) || Map.get(coagent, "help_msg"))
+      if is_nil(help_msg) do
+        base
+      else
+        Map.put(base, "help_msg", help_msg)
+      end
     end
   end
 
@@ -3085,7 +3139,7 @@ defmodule Kantele.World.Loader do
     if coagent == "" do
       nil
     else
-      %{"id" => coagent, "startroom" => nil, "help_msg" => nil}
+      %{"id" => coagent, "startroom" => nil}
     end
   end
 

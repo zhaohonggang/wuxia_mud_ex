@@ -77,7 +77,7 @@ defmodule Kantele.Character.EfunCommandTest do
   defp output_text(conn) do
     conn.output
     |> Enum.flat_map(fn
-      %Kantele.Character.Conn.Text{data: data} -> [IO.iodata_to_binary(data)]
+      %Kalevala.Character.Conn.Text{data: data} -> [IO.iodata_to_binary(data)]
       _ -> []
     end)
     |> Enum.join("")

@@ -107,7 +107,7 @@ defmodule Kantele.World.KunlunCombatChatTest do
     end
 
     test "战斗中 → :skip（LPC !is_fighting()）" do
-      fighting = Combat.add_enemy(Combat.new(), %{id: "enemy:1", name: "敌人"})
+      {fighting, _is_new} = Combat.add_enemy(Combat.new(), %{id: "enemy:1", name: "敌人"})
       assert NpcGreeting.greet(hezudao_npc(fighting), player()) == :skip
     end
 

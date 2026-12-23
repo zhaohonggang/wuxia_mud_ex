@@ -310,9 +310,10 @@ defmodule Kantele.Character.WieldCommand do
   end
 
   # 槽位白名单固定，字符串→原子安全；nil 表示不可穿戴。
-  # Meta 可能是字符串键（UCL loader 产出）或原子键，Kalevala.Meta.get 双形态兼容。
+  # Meta 可能是字符串键（UCL loader 产出）或原子键，双形态兼容。
   defp armor_slot(meta) do
-    case Meta.normalize_armor_type(Kalevala.Meta.get(meta, "armor_type")) do
+    armor_type = Kalevala.Meta.get(meta, "armor_type") || Kalevala.Meta.get(meta, :armor_type)
+    case Meta.normalize_armor_type(armor_type) do
       nil -> nil
       type -> String.to_atom(type)
     end
