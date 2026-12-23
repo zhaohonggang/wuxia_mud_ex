@@ -89,18 +89,31 @@ defmodule Kantele.World.CrossZoneNpcTest do
     refute MapSet.member?(keys, :kaifeng_guanbing)
     refute MapSet.member?(keys, :guanbing)
 
-    # clone_lib 里不该再有**完全裸**的共享 NPC ID。
-    # （历史遗留的 dao_ke / jian_ke / seng_ren / tiao_fu 带下划线所以落在
-    #   下面这个断言之外：hangzhou / hengyang / shaolin / taishan 还在用裸
-    #   引用指它们，删掉会凭空多出悬空引用，等那些区也 namespacing 完再清。）
+    # clone_lib 里不该再有**完全裸**的共享 NPC ID（跨区借用应 namespacing）。
+    # 但有两类合法例外必须保留裸 ID：
+    #   1. 历史遗留的 dao_ke / jian_ke / seng_ren / tiao_fu（带下划线，落在
+    #      本断言之外）：hangzhou / hengyang / shaolin / taishan 还在用裸引用指它们，
+    #      删掉会凭空多出悬空引用，等那些区也 namespacing 完再清。
+    #   2. 11 个裸蛇类模板（对应 LPC `/clone/beast/<key>.c`）：舞蛇曲 WusheQu
+    #      运行时按房间 `quarrys` 表的裸 key 查 `find_npc_definition("clone_lib:" <> key)`
+    #      取原型（含 is_snake 标记 / snake_poison 毒液表），是硬依赖，不能加前缀改名。
+    snake_templates = [
+      :caihuashe, :dushe, :fushe, :jinshe, :jinshewang, :mangshe,
+      :qingshe, :wangshe, :wubushe, :xuanmang, :yanjingshe
+    ]
+
     bare =
       clone.characters
       |> Enum.map(&elem(&1, 0))
-      |> Enum.filter(&(not String.contains?(Atom.to_string(&1), "_")))
+      |> Enum.filter(fn key ->
+        str = Atom.to_string(key)
+        not String.contains?(str, "_") and key not in snake_templates
+      end)
 
     assert bare == []
 
     legacy = [:dao_ke, :jian_ke, :seng_ren, :tiao_fu]
     assert Enum.all?(legacy, &MapSet.member?(keys, &1))
+    assert Enum.all?(snake_templates, &MapSet.member?(keys, &1))
   end
 end

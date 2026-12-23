@@ -22,13 +22,20 @@ defmodule Kantele.Combat.Broadcast do
 
     # 引擎增强：自动拼接 ahinfo 缓冲区（LPC message_combatd 后清空缓冲区）
     # 使用 Kalevala.Character.Conn.character/1 读取，以拿到 put_character 已更新的角色
+    # 仅当 ahinfo 非空时才清空并 put_character；否则 publish 只是广播文案，
+    # 不应凭空产生 update_character（失手/忽略分支要求目标角色不动）。
     character = character(conn)
     ahinfo = character.meta.combat.ahinfo
     final_text = if ahinfo != "", do: interpolated <> ahinfo, else: interpolated
 
-    combat = Combat.clear_ahinfo(character.meta.combat)
-    character = %{character | meta: %{character.meta | combat: combat}}
-    conn = put_character(conn, character)
+    conn =
+      if ahinfo != "" do
+        combat = Combat.clear_ahinfo(character.meta.combat)
+        character = %{character | meta: %{character.meta | combat: combat}}
+        put_character(conn, character)
+      else
+        conn
+      end
 
     publish_message(
       conn,

@@ -132,7 +132,8 @@ defmodule Kantele.World.MingjiaoTeachingTest do
       xi = inquiry(zw, "吸焰令")
       assert xi["perform_id"] == "shenghuo-ling/xi"
       assert xi["skill"] == "shenghuo-ling"
-      assert xi["min_levels"] == %{"shenghuo-ling" => 140, "max-neili" => 2000}
+      assert xi["min_levels"] == %{"shenghuo-ling" => 140}
+      assert xi["min_max_neili"] == 2000
       assert xi["level_order"] == ["shenghuo-ling", "max-neili"]
       assert xi["min_shen"] == 100_000
       assert xi["min_gongxian"] == 800
@@ -145,10 +146,10 @@ defmodule Kantele.World.MingjiaoTeachingTest do
       assert free["min_levels"] == %{
                "jiuyang-shengong" => 220,
                "sword" => 240,
-               "force" => 240,
-               "max-neili" => 5500
+               "force" => 240
              }
 
+      assert free["min_max_neili"] == 5500
       assert free["level_order"] == ["jiuyang-shengong", "sword", "force", "max-neili"]
       refute Map.has_key?(free, "min_shen")
 

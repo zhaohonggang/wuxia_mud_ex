@@ -189,10 +189,6 @@ defmodule Kantele.Combat.Skills.SurgeForce.Roar do
 
   @impl true
   def resolve_incoming(conn, character, attacker, data) do
-    # LPC: ob[i]->kill_ob(me)，受害者对攻击方建立战斗关系（无论是否造成伤害）
-    character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, ref(attacker))}}
-    conn = put_character(conn, character)
-
     rng = Map.get(data, :rng, &:rand.uniform/1)
     skill = Map.get(data, :skill, 0)
 
@@ -212,9 +208,14 @@ defmodule Kantele.Combat.Skills.SurgeForce.Roar do
     con = Stats.skill(character.meta.stats, "con") || character.meta.stats.con || 20
 
     if div(skill, 2) + Engine.rand(rng, max(div(skill, 2), 1)) < con * 2 do
+      # con 对抗通过，受害者抵挡攻击，不建立敌对关系，角色不动
       Performs.feedback(attacker, %{neili_cost: 0, busy: 0})
       conn
     else
+      # LPC: ob[i]->kill_ob(me)，受害者对攻击方建立战斗关系（无论是否造成伤害）
+      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, ref(attacker))}}
+      conn = put_character(conn, character)
+
       max_neili = character.meta.vitals.max_neili
       damage = skill - div(max_neili, 10)
 

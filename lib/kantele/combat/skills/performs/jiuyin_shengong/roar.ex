@@ -16,6 +16,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Roar do
   alias Kalevala.Event
   alias Kantele.Character.CommandView
   alias Kantele.Character.Combat
+  alias Kantele.Character.Stats
   alias Kantele.Combat.Broadcast
   alias Kantele.Combat.Engine
   alias Kantele.Combat.Messages

@@ -1,6 +1,10 @@
 defmodule Kantele.Character.InGameCommandsTest do
   use ExUnit.Case, async: false
 
+  # reload 触发完整世界加载（Kickoff.reload 同步加载 700+ 文件）约 65s，
+  # 超过 ExUnit 默认 60s；仅本模块放宽超时，其余断言不变。
+  @moduletag timeout: 180_000
+
   import Kalevala.ConnTest
 
   alias Kantele.Character.PlayerMeta
