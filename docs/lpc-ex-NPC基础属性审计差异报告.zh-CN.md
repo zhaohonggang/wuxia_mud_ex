@@ -2,7 +2,7 @@
 
 > 审计角度：P0 NPC 基础属性全核对
 > 审计范围：LPC `d/*/npc/*.c` (66 个区域, 755 个 NPC) vs EX `data/world/*.ucl` (characters 块)
-> 审计结论：744/755 匹配，11 缺失（全部在 LPC 独有区域 minimal_world/minimal_world_v2），307 个有属性差异
+> 审计结论：744/755 匹配，11 缺失（全部在 LPC 独有区域 minimal_world/minimal_world_v2，已由用户决议不做，见 §2），307 个有属性差异
 
 ## 1. 总体统计
 
@@ -14,7 +14,7 @@
 | 有属性差异 | 307 |
 | 涉及 random() 动态表达式 | 90 |
 
-## 2. EX 中缺失的 NPC (11 个)
+## 2. EX 中缺失的 NPC (11 个，已决不做)
 
 全部位于 LPC 独有区域，EX 中无对应 `.ucl` 文件：
 
@@ -23,7 +23,7 @@
 | minimal_world_v2 | 7 |
 | minimal_world | 4 |
 
-这些区域是 LPC 独有（EX 中无对应区域文件），属于「LPC 有、EX 没有」的区域级缺口，需单独建立区域移植计划。
+这些区域是 LPC 独有（EX 中无对应区域文件），已由用户决议**不做**（minimal_world 区 ❌ 永不做，见 「决策与已完结」），属「已决不做」而非待办缺口，不再跟踪。
 
 ## 3. 差异字段统计 (Top 20)
 
@@ -80,7 +80,7 @@ LPC 所有武功 100 级，EX 为 500 级。需确认是 LPC 注释掉的代码�
 2. **人工审查 random() 表达式**：对 90 个涉及动态表达式的 NPC 确定固定属性值
 3. **个别数值核对**：对 combat_exp/str/dex/int/con/max_qi/max_jing/max_neili 的 26+12+13+3+3+4+4+4 = 69 个差异逐个核对
 4. **技能等级核对**：对 4+4+4+3+3+3+2+2+2 = 27 个技能差异逐个核对
-5. **minimal_world/minimal_world_v2 区域**：建立区域级移植计划，补齐 11 个缺失 NPC
+5. **minimal_world/minimal_world_v2 区域**：❌ 用户已决议不做（永不做），已移出待办，不再作为缺口跟踪。
 
 ---
 审计脚本：`scripts/tmp/extract_all_lpc_npcs.py`、`scripts/tmp/compare_lpc_ex_npcs.py`
