@@ -70,3 +70,7 @@ __pycache__/
 
 # Runtime log written by Kantele.World.ObjectClone.write_log/3 during tests.
 /static/clone/
+
+# Windows 保留设备名（CON/PRN/AUX/NUL/COM1/LPT1 等），无法被 mv/del 移动或删除，
+# 永久忽略，不纳入版本控制（已按铁律排除 commit）。
+nul
