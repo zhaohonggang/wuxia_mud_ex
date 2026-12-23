@@ -64,6 +64,7 @@ defmodule Kantele.Character.CombatEvent do
   alias Kantele.World.Story.{ChallengeCombat, Gift}
   alias Kantele.Feature.Damage
   alias Kantele.Quest
+  alias Kantele.Quest.OpenQuest
 
   @tick_interval 1000
   @regen_interval 15_000
@@ -1655,6 +1656,10 @@ defmodule Kantele.Character.CombatEvent do
     # N3-npc 阶段 C：动态师门目标 NPC 被击杀 → 注销 QuestTarget 并给任务属主打 quest/notice="die"
     notify_quest_target_killed(character)
 
+    # LPC QUEST_OB 多階段追殺鏈：讀 NPC meta.temp["quest_ob"]（= OpenQuest task_id），
+    # 通知對應 GenServer 推進階段（NPC1→NPC2→NPC3 / NPC1→NPC2 / 單階段殺人）
+    notify_open_quest_killed(character)
+
     enemy_ids = Enum.map(character.meta.combat.enemies, & &1.id)
 
     Enum.each(character.meta.combat.enemies, fn enemy ->
@@ -2098,6 +2103,24 @@ defmodule Kantele.Character.CombatEvent do
         _ ->
           :ok
       end
+    end
+
+    :ok
+  rescue
+    _e -> :ok
+  catch
+    :exit, _reason -> :ok
+  end
+
+  # LPC QUEST_OB 多階段追殺鏈死亡鉤子：讀取 NPC meta.temp["quest_ob"]（OpenQuest task_id），
+  # 呼叫對應 GenServer 的 npc_killed/2 推進任務階段。fail-safe：任務不存在或 NPC 不屬於
+  # 該任務時靜默忽略，不影響主死亡流程。
+  defp notify_open_quest_killed(character) do
+    meta = character.meta || %{}
+    task_id = Map.get(meta, :temp, %{}) |> Map.get("quest_ob")
+
+    if is_binary(task_id) and task_id != "" do
+      OpenQuest.npc_killed(task_id, character.id)
     end
 
     :ok

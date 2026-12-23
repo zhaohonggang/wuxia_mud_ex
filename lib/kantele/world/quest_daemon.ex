@@ -17,6 +17,7 @@ defmodule Kantele.World.QuestDaemon do
   require Logger
 
   alias Kantele.Quest.Generator
+  alias Kantele.Quest.OpenQuest
   alias Kantele.Scheduler
   alias Kantele.World.SectQuest
 
@@ -215,6 +216,9 @@ defmodule Kantele.World.QuestDaemon do
 
     case result do
       {:ok, quest} ->
+        # capture / judge / shen / trace：额外落地 OpenQuest 多阶段动态追杀 NPC 链
+        quest = spawn_open_quest(quest)
+
         {state, quest} = {register(state, quest), quest}
         announce(quest)
         Logger.info("QuestDaemon 生成开放任务 #{quest.id}（#{quest.type}，委员 #{quest.officer_npc}）")
@@ -222,6 +226,38 @@ defmodule Kantele.World.QuestDaemon do
 
       {:error, reason} ->
         {state, {:error, reason}}
+    end
+  end
+
+  # 为 capture / judge / shen / trace 启动 OpenQuest 多阶段追杀任务，
+  # 并把 task_id 写回 quest 记录；失败时降级为纯 v1 模板（不阻断补货）。
+  defp spawn_open_quest(quest) do
+    type = String.to_atom(quest.type)
+
+    case type do
+      t when t in [:capture, :judge, :shen, :trace] ->
+        case OpenQuest.create(
+               type: type,
+               player_id: "",
+               level: quest.level,
+               combat_exp: 100_000
+             ) do
+          {:ok, task} ->
+            npc1 = Map.get(task.npcs, :npc1)
+            quest_with_room =
+              if npc1 and npc1.room_id do
+                Map.put(quest, :target_room, npc1.room_id)
+              else
+                quest
+              end
+            Map.put(quest_with_room, :open_quest_task_id, task.id)
+
+          {:error, _reason} ->
+            quest
+        end
+
+      _ ->
+        quest
     end
   end
 

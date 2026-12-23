@@ -71,6 +71,7 @@ defmodule ExVenture.Application.KalevalaSupervisor do
       {Kalevala.Help, [name: Kantele.Help]},
       {Kantele.World, []},
       {Kantele.World.QuestDaemon, []},
+      {Registry, [keys: :unique, partition: :none, name: OpenQuestRegistry]},
       {Kantele.World.GameTime, []},
       {Kantele.World.Weather, []},
       {Kantele.World.SeasonEvent, []},

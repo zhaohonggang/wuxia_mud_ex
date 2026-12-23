@@ -365,6 +365,7 @@ defmodule Kantele.World.QuestTargetNPC do
     rng = Map.get(opts, :rng, &:rand.uniform/1)
     now = Map.get(opts, :now) || System.system_time(:second)
     quester = Map.get(opts, :quester, "")
+    quest_ob = Map.get(opts, :quest_ob, nil)
     level = Map.get(opts, :level, 0)
     reborn = Map.get(opts, :reborn, 0)
     combat_exp = Map.get(opts, :combat_exp, 0) || 0
@@ -454,8 +455,10 @@ defmodule Kantele.World.QuestTargetNPC do
           place: place,
           room_id: room_id,
           quester: quester,
+          quest_ob: quest_ob,
           level: level,
           reborn: reborn,
+          combat_exp: combat_exp,
           born_time: now,
           dest_time: dest_time(place, now),
           silver: 10 + rng.(20) - 1,
@@ -588,6 +591,7 @@ defmodule Kantele.World.QuestTargetNPC do
       },
       temp: %{
         "quester" => Map.get(spec, :quester),
+        "quest_ob" => Map.get(spec, :quest_ob),
         "born_time" => Map.get(spec, :born_time),
         "dest_time" => Map.get(spec, :dest_time),
         "place" => Map.get(spec, :place)
