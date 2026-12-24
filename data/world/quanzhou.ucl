@@ -912,7 +912,7 @@ doors = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -937,9 +937,9 @@ doors = {
   }
 
   goods = [
-    { id = items.flower_shoe.id },
-    { id = items.pink_cloth.id },
-    { id = items.xiuhua.id },
+    { id = quanzhou.items.flower_shoe.id },
+    { id = quanzhou.items.pink_cloth.id },
+    { id = quanzhou.items.xiuhua.id },
     { id = city.items.goldring.id },
     { id = city.items.necklace.id }
   ]
@@ -994,7 +994,7 @@ doors = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1020,7 +1020,7 @@ doors = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1052,7 +1052,7 @@ name = "红毛鬼"
   }
 
   carry = [
-    { id = items.huoqiang.id }
+    { id = quanzhou.items.huoqiang.id }
   ]
 
 
@@ -1096,8 +1096,8 @@ name = "刘国轩"
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
 
@@ -1135,7 +1135,7 @@ name = "倭寇"
 
 
   carry = [
-    { id = items.wodao.id }
+    { id = quanzhou.items.wodao.id }
   ]
 
 
@@ -1166,8 +1166,8 @@ name = "倭寇"
   }
 
   goods = [
-    { id = items.yadan.id },
-    { id = items.zongzi.id },
+    { id = quanzhou.items.yadan.id },
+    { id = quanzhou.items.zongzi.id },
     { id = city.items.jitui.id },
     { id = city.items.jiudai.id },
     { id = city.items.baozi.id }
@@ -1175,7 +1175,7 @@ name = "倭寇"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1575,8 +1575,8 @@ name = "倭寇"
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -1649,7 +1649,7 @@ name = "倭寇"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

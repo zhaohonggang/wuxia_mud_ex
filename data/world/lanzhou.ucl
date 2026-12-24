@@ -1034,7 +1034,7 @@ direction = "west"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1085,7 +1085,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1116,7 +1116,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1142,7 +1142,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1169,7 +1169,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1197,7 +1197,7 @@ name = "流氓头"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1241,7 +1241,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1276,7 +1276,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1309,13 +1309,13 @@ chats = [
   }
 
   goods = [
-    { id = items.tangbo.id },
-    { id = items.kaoya.id },
-    { id = items.huasen.id }
+    { id = lanzhou.items.tangbo.id },
+    { id = lanzhou.items.kaoya.id },
+    { id = lanzhou.items.huasen.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1348,14 +1348,14 @@ chats = [
   }
 
   goods = [
-    { id = items.jiudai.id },
-    { id = items.jiouhulu.id },
-    { id = items.maoniurou.id },
-    { id = items.gourou.id }
+    { id = clone_lib.items.jiudai.id },
+    { id = lanzhou.items.jiouhulu.id },
+    { id = lanzhou.items.maoniurou.id },
+    { id = clone_lib.items.gourou.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1393,11 +1393,11 @@ chats = [
   }
 
   goods = [
-    { id = items.tanghulu.id },
-    { id = items.stick.id },
-    { id = items.shoes.id },
-    { id = items.bottle.id },
-    { id = items.kaoya.id }
+    { id = lanzhou.items.tanghulu.id },
+    { id = lanzhou.items.stick.id },
+    { id = lanzhou.items.shoes.id },
+    { id = lanzhou.items.bottle.id },
+    { id = lanzhou.items.kaoya.id }
   ]
 
   skills = [
@@ -1407,7 +1407,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1766,8 +1766,8 @@ chats = [
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -1830,7 +1830,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1864,8 +1864,8 @@ chats = [
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
     }
@@ -1887,7 +1887,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1930,8 +1930,8 @@ chats = [
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
 

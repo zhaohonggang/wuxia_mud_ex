@@ -218,8 +218,8 @@ zones "huanggong" {
   room_items "shanfang" {
     room_id = rooms.shanfang.id
     items = [
-      { id = items.yuchi.id },
-      { id = items.nverhong.id }    ]
+      { id = huanggong.items.yuchi.id },
+      { id = huanggong.items.nverhong.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/huanggong/shufang.c by LPCConverter
@@ -351,7 +351,7 @@ name = "宫女"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -386,7 +386,7 @@ name = "侍卫"
 
 
   carry = [
-    { id = items.gangdao.id }
+    { id = clone_lib.items.gangdao.id }
   ]
 
     }
@@ -421,7 +421,7 @@ name = "侍卫"
 
 
   carry = [
-    { id = items.gangdao.id }
+    { id = clone_lib.items.gangdao.id }
   ]
 
     }
@@ -450,7 +450,7 @@ name = "太监"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

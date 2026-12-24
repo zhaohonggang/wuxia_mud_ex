@@ -24,7 +24,7 @@ zones "xiaoyao" {
   room_items "bingqif" {
     room_id = rooms.bingqif.id
     items = [
-      { id = items.blade.id }    ]
+      { id = clone_lib.items.blade.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiaoyao/liangong.c by LPCConverter
@@ -586,8 +586,8 @@ name = "蒙面人"
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -620,7 +620,7 @@ name = "蒙面人"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 

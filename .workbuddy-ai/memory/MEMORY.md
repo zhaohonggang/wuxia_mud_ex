@@ -14,10 +14,11 @@
 - Windows 工具链：`win_toolchain.cmd` 进入对齐 shell；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 当前状态
-- HEAD `3d7a3090`（已推 origin/kalevala）。
-- 工作树有 6 个未提交改动：`commands.ex`、`message_sort.ex`、`look_view_static_quest_test.exs`、`team_command_test.exs`、`character_metadata_backup.sql`、`2026-12-23.md`。
-- `m0Jely` 已绿：`inquiry_handlers_city_smith_back_test.exs` 7 tests / 0 failures（`$p` 旁观者渲染修复）。
-- 待提交推送，随后请用户运行 `scripts/run_full_regression.py` 全量回归（27 批次）。
+- HEAD `92d8e13f`（已推 origin/kalevala）。
+- 工作树未提交改动：`commands.ex`、`fanliangyi_event.ex`、`broadcast.ex`、`quest_daemon.ex`、`run_full_regression.py`、`data/world/*.ucl`（69 文件，UCL 验证全络，已修复 loader 崩溃回归）、`character_metadata_backup.sql`、`.workbuddy-ai/memory/2026-12-24.md`、`scripts/fix_ucl_item_refs.py`。
+- UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处未找到保留待人工复核）。
+- `mix compile` exit 0；定向测试 21/0（bank ban、fanliangyi 5、poqi_end 1）。
+- 待提交推送（需用户明确授权，随 `character_metadata_backup.sql`），随后请用户运行 `scripts/run_full_regression.py` 全量回归剩余批次。
 
 ## 易错项（勿再踩）
 - `put_character/2` 只写 `private.update_character`；落盘用 `Records.save/1`；禁 `get_in/2`，用 struct / `Map.get`。Repo 是 `ExVenture.Repo`。

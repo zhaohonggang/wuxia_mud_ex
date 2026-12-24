@@ -148,7 +148,7 @@ zones "baituo" {
   room_items "caomeide" {
     room_id = rooms.caomeide.id
     items = [
-      { id = items.caomei.id }    ]
+      { id = baituo.items.caomei.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/baituo/caoping.c by LPCConverter
@@ -309,8 +309,8 @@ direction = "in"
   room_items "chaifang" {
     room_id = rooms.chaifang.id
     items = [
-      { id = items.ganchai.id },
-      { id = items.chaidao.id }    ]
+      { id = baituo.items.ganchai.id },
+      { id = clone_lib.items.chaidao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/baituo/changlang.c by LPCConverter
@@ -367,8 +367,8 @@ direction = "in"
   room_items "chufang" {
     room_id = rooms.chufang.id
     items = [
-      { id = items.doujiang.id },
-      { id = items.cake.id }    ]
+      { id = baituo.items.doujiang.id },
+      { id = baituo.items.cake.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/baituo/damen.c by LPCConverter
@@ -1091,8 +1091,8 @@ doors = {
   room_items "wuqiku" {
     room_id = rooms.wuqiku.id
     items = [
-      { id = items.zheng.id },
-      { id = items.gangzhang.id }    ]
+      { id = baituo.items.zheng.id },
+      { id = clone_lib.items.gangzhang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/baituo/xiaolu1.c by LPCConverter
@@ -1421,8 +1421,8 @@ doors = {
   }
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.caomei.id }
+    { id = clone_lib.items.cloth.id },
+    { id = baituo.items.caomei.id }
   ]
 
     }
@@ -1448,7 +1448,7 @@ name = "厨师"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1481,7 +1481,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1518,8 +1518,8 @@ chats = [
 
 
   carry = [
-    { id = items.baipao.id },
-    { id = items.key.id }
+    { id = clone_lib.items.baipao.id },
+    { id = baituo.items.key.id }
   ]
 
     }
@@ -1558,7 +1558,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1596,7 +1596,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1639,7 +1639,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   coagents = [
@@ -1658,7 +1658,7 @@ chats = [
 
   # LPC d/baituo/npc/lingshe.c die(): new obj/shedan → move(environment())
   loot = [
-    { id = items.shedan.id }
+    { id = clone_lib.items.shedan.id }
   ]
 
   combat = {
@@ -1696,7 +1696,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1734,7 +1734,7 @@ chats = [
 
 
   carry = [
-    { id = items.dadao.id }
+    { id = clone_lib.items.dadao.id }
   ]
 
 
@@ -1801,8 +1801,8 @@ name = "花花公子"
 
 
   carry = [
-    { id = items.jinduan.id },
-    { id = items.zhe_shan.id }
+    { id = clone_lib.items.jinduan.id },
+    { id = city.items.zhe_shan.id }
   ]
 
     }
@@ -1828,9 +1828,9 @@ name = "花花公子"
   }
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.chaidao.id },
-    { id = items.ganchai.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.chaidao.id },
+    { id = baituo.items.ganchai.id }
   ]
 
     }
@@ -1860,7 +1860,7 @@ name = "小山贼"
 }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1890,8 +1890,8 @@ name = "山贼"
   }
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.dadao.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.dadao.id }
   ]
 
     }
@@ -1921,8 +1921,8 @@ name = "山贼头"
   }
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.dadao.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.dadao.id }
   ]
 
     }
@@ -1951,8 +1951,8 @@ name = "山贼头"
   }
 
   carry = [
-    { id = items.dadao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.dadao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1993,7 +1993,7 @@ name = "山贼头"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2009,7 +2009,7 @@ name = "山贼头"
 
   # LPC d/baituo/npc/snake.c die(): new __DIR__"obj/shedan" → move(environment())
   loot = [
-    { id = items.shedan.id }
+    { id = clone_lib.items.shedan.id }
   ]
 
   combat = {
@@ -2052,7 +2052,7 @@ name = "舞蛇人"
 }
 
   goods = [
-    { id = items.fen.id }
+    { id = baituo.items.fen.id }
   ]
 
   inquiries = [
@@ -2077,7 +2077,7 @@ chats = [
 
 
   carry = [
-    { id = items.baipao.id }
+    { id = clone_lib.items.baipao.id }
   ]
 
 
@@ -2129,7 +2129,7 @@ name = "教练"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2171,7 +2171,7 @@ name = "白衣少女"
 
 
   carry = [
-    { id = items.baipao.id }
+    { id = clone_lib.items.baipao.id }
   ]
 
     }
@@ -2197,7 +2197,7 @@ name = "白衣少女"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2241,7 +2241,7 @@ name = "小青"
 
 
   carry = [
-    { id = items.qingpao.id }
+    { id = baituo.items.qingpao.id }
   ]
 
     }
@@ -2267,7 +2267,7 @@ name = "小青"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2305,7 +2305,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3248,7 +3248,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3276,7 +3276,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 

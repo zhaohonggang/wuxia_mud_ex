@@ -174,8 +174,8 @@ zones "wudang" {
   room_items "chashi" {
     room_id = rooms.chashi.id
     items = [
-      { id = items.mitao.id },
-      { id = items.dawancha.id }    ]
+      { id = wudang.items.mitao.id },
+      { id = wudang.items.dawancha.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/donglang1.c by LPCConverter
@@ -680,7 +680,7 @@ valid_leave = [
   room_items "liangongfang" {
     room_id = rooms.liangongfang.id
     items = [
-      { id = items.zhujian.id }    ]
+      { id = clone_lib.items.zhujian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/mozhenjing.c by LPCConverter
@@ -774,8 +774,8 @@ direction = ~
   room_items "nanyan1" {
     room_id = rooms.nanyan1.id
     items = [
-      { id = items.table.id },
-      { id = items.corpse.id }    ]
+      { id = wudang.items.table.id },
+      { id = clone_lib.items.corpse.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/nanyan2.c by LPCConverter
@@ -807,8 +807,8 @@ direction = ~
   room_items "nanyan2" {
     room_id = rooms.nanyan2.id
     items = [
-      { id = items.table.id },
-      { id = items.corpse.id }    ]
+      { id = wudang.items.table.id },
+      { id = clone_lib.items.corpse.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/nanyan3.c by LPCConverter
@@ -840,8 +840,8 @@ direction = ~
   room_items "nanyan3" {
     room_id = rooms.nanyan3.id
     items = [
-      { id = items.table.id },
-      { id = items.corpse.id }    ]
+      { id = wudang.items.table.id },
+      { id = clone_lib.items.corpse.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/nanyan4.c by LPCConverter
@@ -873,8 +873,8 @@ direction = ~
   room_items "nanyan4" {
     room_id = rooms.nanyan4.id
     items = [
-      { id = items.table.id },
-      { id = items.corpse.id }    ]
+      { id = wudang.items.table.id },
+      { id = clone_lib.items.corpse.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/nanyanfeng.c by LPCConverter
@@ -2248,7 +2248,7 @@ item_desc = {
   room_items "wdroad8" {
     room_id = rooms.wdroad8.id
     items = [
-      { id = items.shitou.id }    ]
+      { id = wudang.items.shitou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/wdroad9.c by LPCConverter
@@ -2590,7 +2590,7 @@ name = "张三"
 
 
   carry = [
-    { id = items.mask.id }
+    { id = clone_lib.items.mask.id }
   ]
 
     }
@@ -2672,7 +2672,7 @@ name = "蒙面大汉"
 
 
   carry = [
-    { id = items.gangdao.id }
+    { id = clone_lib.items.gangdao.id }
   ]
 
 
@@ -2706,8 +2706,8 @@ name = "土匪"
 
 
   carry = [
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2736,7 +2736,7 @@ name = "土匪"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2772,8 +2772,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2820,7 +2820,7 @@ name = "小喽罗"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2846,7 +2846,7 @@ name = "小土匪"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3307,7 +3307,7 @@ name = "小翠"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3837,7 +3837,7 @@ characters "wudang_zhang" {
 
   # 随身装备（LPC carry_object("/d/wudang/obj/greyrobe")->wear()）
   carry = [
-    { id = items.greyrobe.id }
+    { id = wudang.items.greyrobe.id }
   ]
 }
 
@@ -3939,7 +3939,7 @@ characters "wudang_guxu" {
 
   # 随身装备（LPC carry_object(...)->wear()）
   carry = [
-    { id = items.greenrobe.id }
+    { id = wudang.items.greenrobe.id }
   ]
   prepared = {
     strike = "wudang-zhang"
@@ -4160,7 +4160,7 @@ characters "wudang_shan" {
 
   # 随身装备（LPC carry_object(...)->wear()）
   carry = [
-    { id = items.whiterobe.id }
+    { id = wudang.items.whiterobe.id }
   ]
   prepared = {
     strike = "yitian-zhang"
@@ -4289,7 +4289,7 @@ characters "wudang_xi" {
 
   # 随身装备（LPC carry_object(...)->wear()）
   carry = [
-    { id = items.whiterobe.id }
+    { id = wudang.items.whiterobe.id }
   ]
   prepared = {
     strike = "wudang-zhang"
@@ -4415,7 +4415,7 @@ characters "wudang_yin" {
 
   # 随身装备（LPC carry_object(...)->wear()）
   carry = [
-    { id = items.whiterobe.id }
+    { id = wudang.items.whiterobe.id }
   ]
   prepared = {
     strike = "wudang-zhang"
@@ -4550,7 +4550,7 @@ characters "wudang_yu" {
 
   # 随身装备（LPC carry_object(...)->wear()）
   carry = [
-    { id = items.whiterobe.id }
+    { id = wudang.items.whiterobe.id }
   ]
   prepared = {
     claw = "huzhua-shou"

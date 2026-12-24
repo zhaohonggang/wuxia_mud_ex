@@ -361,8 +361,8 @@ zones "lingjiu" {
   room_items "chufang" {
     room_id = rooms.chufang.id
     items = [
-      { id = items.suanmei.id },
-      { id = items.gao.id }    ]
+      { id = lingjiu.items.suanmei.id },
+      { id = lingjiu.items.gao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/lingjiu/daban.c by LPCConverter
@@ -919,7 +919,7 @@ item_desc = {
   room_items "wuqiku" {
     room_id = rooms.wuqiku.id
     items = [
-      { id = items.zhujian.id }    ]
+      { id = clone_lib.items.zhujian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/lingjiu/xianchou.c by LPCConverter
@@ -1140,8 +1140,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.qingyi.id },
-    { id = items.doupeng.id }
+    { id = clone_lib.items.qingyi.id },
+    { id = lingjiu.items.doupeng.id }
   ]
 
     }
@@ -1441,7 +1441,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1463,7 +1463,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

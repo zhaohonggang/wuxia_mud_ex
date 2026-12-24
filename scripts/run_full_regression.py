@@ -75,6 +75,16 @@ KANTELE_TEST_DIR = REPO_ROOT / "test" / "kantele"
 FILES_PER_BATCH = 40  # 每片最多 40 个 .exs，避免单次加载全部世界数据 OOM
 
 
+def safe_print(text: str, file=sys.stdout) -> None:
+    """安全打印：遇到当前编码不可编码的字符（如 Windows gbk 环境下的 �）时替换，
+    避免 UnicodeEncodeError 中断回归脚本。"""
+    enc = getattr(file, "encoding", None) or "utf-8"
+    try:
+        print(text, file=file)
+    except UnicodeEncodeError:
+        print(text.encode(enc, errors="replace").decode(enc, errors="replace"), file=file)
+
+
 def build_suggested_batches() -> List[str]:
     """构造建议批次：基础目录 + 未覆盖 .exs 的分片（100% 覆盖，无重复无遗漏）。"""
     batches = list(BASE_BATCHES)
@@ -136,9 +146,9 @@ def run_batch(batch_dir: str) -> Tuple[int, str, str]:
     ]
     print(f"\n=== 运行批次: {batch_dir} ===")
     result = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, errors="replace")
-    print(result.stdout)
+    safe_print(result.stdout)
     if result.stderr:
-        print("STDERR:", result.stderr, file=sys.stderr)
+        safe_print("STDERR: " + result.stderr, file=sys.stderr)
     return result.returncode, result.stdout, result.stderr
 
 
@@ -178,7 +188,7 @@ def parse_failures(stdout) -> int:
     """从 mix test 输出中粗略解析失败数（可根据实际输出格式调整）"""
     if stdout is None:
         return -1
-    match = re.search(r"(\d+) failures", stdout)
+    match = re.search(r"(\d+) failure", stdout)
     return int(match.group(1)) if match else -1
 
 

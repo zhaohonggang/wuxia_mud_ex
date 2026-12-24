@@ -617,7 +617,7 @@ direction = ~
   room_items "houyuan2" {
     room_id = rooms.houyuan2.id
     items = [
-      { id = items.mei.id }    ]
+      { id = lingxiao.items.mei.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/lingxiao/huajing.c by LPCConverter
@@ -652,7 +652,7 @@ direction = ~
   room_items "huajing" {
     room_id = rooms.huajing.id
     items = [
-      { id = items.mei.id }        ]
+      { id = lingxiao.items.mei.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/lingxiao/iceroad1.c by LPCConverter
@@ -972,7 +972,7 @@ direction = ~
   room_items "meiroad1" {
     room_id = rooms.meiroad1.id
     items = [
-      { id = items.ban.id }    ]
+      { id = lingxiao.items.ban.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/lingxiao/meiroad2.c by LPCConverter
@@ -1010,7 +1010,7 @@ direction = ~
   room_items "meiroad2" {
     room_id = rooms.meiroad2.id
     items = [
-      { id = items.ban.id }        ]
+      { id = lingxiao.items.ban.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/lingxiao/meiroad3.c by LPCConverter
@@ -1042,7 +1042,7 @@ direction = ~
   room_items "meiroad3" {
     room_id = rooms.meiroad3.id
     items = [
-      { id = items.ban.id }    ]
+      { id = lingxiao.items.ban.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/lingxiao/muwu.c by LPCConverter
@@ -1133,7 +1133,7 @@ doors = {
   room_items "qianyuan" {
     room_id = rooms.qianyuan.id
     items = [
-      { id = items.ban.id }        ]
+      { id = lingxiao.items.ban.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/lingxiao/qihan.c by LPCConverter
@@ -1549,7 +1549,7 @@ item_desc = {
   room_items "ting" {
     room_id = rooms.ting.id
     items = [
-      { id = items.ban.id }    ]
+      { id = lingxiao.items.ban.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/lingxiao/walle1.c by LPCConverter
@@ -2109,10 +2109,10 @@ chats = [
 
 
   carry = [
-    { id = items.mudao.id },
-    { id = items.xian_cloth.id },
-    { id = items.boots.id },
-    { id = items.belt.id }
+    { id = clone_lib.items.mudao.id },
+    { id = city.items.xian_cloth.id },
+    { id = city.items.boots.id },
+    { id = city.items.belt.id }
   ]
 
   chat_chance_combat = 80
@@ -2149,7 +2149,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2212,8 +2212,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2268,8 +2268,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2311,7 +2311,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2375,8 +2375,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2430,8 +2430,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2484,7 +2484,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2539,8 +2539,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2596,8 +2596,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2634,7 +2634,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2686,7 +2686,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -3095,7 +3095,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3123,7 +3123,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 

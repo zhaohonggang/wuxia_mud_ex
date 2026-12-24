@@ -228,8 +228,8 @@ direction = ~
   room_items "bingqi" {
     room_id = rooms.bingqi.id
     items = [
-      { id = items.ganggou.id },
-      { id = items.woodjian.id }    ]
+      { id = wudu.items.ganggou.id },
+      { id = wudu.items.woodjian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/caodi.c by LPCConverter
@@ -321,8 +321,8 @@ valid_leave = [
   room_items "chufang" {
     room_id = rooms.chufang.id
     items = [
-      { id = items.ganchai.id },
-      { id = items.hulu.id }    ]
+      { id = wudu.items.ganchai.id },
+      { id = wudu.items.hulu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/cun1.c by LPCConverter
@@ -614,9 +614,9 @@ item_desc = {
   room_items "dijiao" {
     room_id = rooms.dijiao.id
     items = [
-      { id = items.shibing.id },
-      { id = items.huluobu.id },
-      { id = items.tudou.id }    ]
+      { id = wudu.items.shibing.id },
+      { id = wudu.items.huluobu.id },
+      { id = wudu.items.tudou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/dongxue.c by LPCConverter
@@ -654,12 +654,12 @@ rooms "dongxue" {
     sets = [
       {
         refs = [
-          { id = items.duanchang.id }
+          { id = wudu.items.duanchang.id }
         ]
       },
       {
         refs = [
-          { id = items.tongpai.id }
+          { id = wudu.items.tongpai.id }
         ]
       }
     ]
@@ -1065,7 +1065,7 @@ item_desc = {
   room_items "midao" {
     room_id = rooms.midao.id
     items = [
-      { id = items.huoba.id }    ]
+      { id = wudu.items.huoba.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/midao2.c by LPCConverter
@@ -1542,9 +1542,9 @@ item_desc = {
   room_items "minju8" {
     room_id = rooms.minju8.id
     items = [
-      { id = items.qhcwan.id },
-      { id = items.shourou2.id },
-      { id = items.shourou1.id }    ]
+      { id = wudu.items.qhcwan.id },
+      { id = wudu.items.shourou2.id },
+      { id = wudu.items.shourou1.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/minju9.c by LPCConverter
@@ -1945,7 +1945,7 @@ item_desc = {
   room_items "shufang" {
     room_id = rooms.shufang.id
     items = [
-      { id = items.book2.id }    ]
+      { id = wudu.items.book2.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/sl1.c by LPCConverter
@@ -2170,7 +2170,7 @@ valid_leave = [
   room_items "tree" {
     room_id = rooms.tree.id
     items = [
-      { id = items.xiang.id }    ]
+      { id = wudu.items.xiang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/wandu1.c by LPCConverter
@@ -2582,7 +2582,7 @@ item_desc = {
   room_items "yaoshi" {
     room_id = rooms.yaoshi.id
     items = [
-      { id = items.zhulou.id }    ]
+      { id = wudu.items.zhulou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/zhushe.c by LPCConverter
@@ -2629,7 +2629,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2668,7 +2668,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2695,7 +2695,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2722,7 +2722,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2762,8 +2762,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.hanyan.id }
+    { id = clone_lib.items.cloth.id },
+    { id = wudu.items.hanyan.id }
   ]
 
     }
@@ -2856,8 +2856,8 @@ chats = [
 
 
   carry = [
-    { id = items.ganggou.id },
-    { id = items.jinyi.id }
+    { id = wudu.items.ganggou.id },
+    { id = wudu.items.jinyi.id }
   ]
 
     }
@@ -2883,7 +2883,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2921,7 +2921,7 @@ name = "五毒教徒"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2948,7 +2948,7 @@ name = "五毒教徒"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2984,8 +2984,8 @@ name = "五毒教徒"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.zhulou2.id }
+    { id = clone_lib.items.cloth.id },
+    { id = wudu.items.zhulou2.id }
   ]
 
     }
@@ -3027,7 +3027,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3049,9 +3049,9 @@ chats = [
   }
 
   goods = [
-    { id = items.jitui.id },
-    { id = items.baozi.id },
-    { id = items.flagon.id }
+    { id = clone_lib.items.jitui.id },
+    { id = clone_lib.items.baozi.id },
+    { id = wudu.items.flagon.id }
   ]
 
   skills = [
@@ -3063,7 +3063,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3095,7 +3095,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3136,7 +3136,7 @@ chats = [
 
 
   carry = [
-    { id = items.jinyi.id }
+    { id = wudu.items.jinyi.id }
   ]
 
     }
@@ -3174,7 +3174,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3212,7 +3212,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3240,7 +3240,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3287,7 +3287,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4440,7 +4440,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4709,7 +4709,7 @@ characters "wudu_qiyunao" {
 
   # 随身装备（LPC carry_object("/d/wudu/npc/obj/jinyi")->wear()）
   carry = [
-    { id = items.jinyi.id }
+    { id = wudu.items.jinyi.id }
   ]
   prepared = {
     claw = "wusheng-zhao"

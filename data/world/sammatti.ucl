@@ -54,10 +54,10 @@ room_items "town_square" {
 
   items = [
     {
-      id = items.global_longsword.id
+      id = clone_lib.items.global_longsword.id
     },
     {
-      id = items.global_potion.id
+      id = clone_lib.items.global_potion.id
     }
   ]
 }

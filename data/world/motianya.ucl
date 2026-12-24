@@ -327,8 +327,8 @@ direction = "east"
   }
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.knife.id }
+    { id = clone_lib.items.cloth.id },
+    { id = xiakedao.items.knife.id }
   ]
 
     }
@@ -383,8 +383,8 @@ chats = [
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -442,7 +442,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 

@@ -79,9 +79,9 @@ zones "luoyang" {
   room_items "bingqiku" {
     room_id = rooms.bingqiku.id
     items = [
-      { id = items.changjian.id },
-      { id = items.gangdao.id },
-      { id = items.dagger.id }    ]
+      { id = clone_lib.items.changjian.id },
+      { id = clone_lib.items.gangdao.id },
+      { id = clone_lib.items.dagger.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/luoyang/bingyin.c by LPCConverter
@@ -3760,14 +3760,14 @@ direction = "up"
   }
 
   goods = [
-    { id = items.taoci.id },
-    { id = items.taoci2.id },
-    { id = items.taoci3.id },
-    { id = items.taoci4.id },
-    { id = items.taoci5.id },
-    { id = items.taoci6.id },
-    { id = items.taoci7.id },
-    { id = items.taoci8.id }
+    { id = luoyang.items.taoci.id },
+    { id = luoyang.items.taoci2.id },
+    { id = luoyang.items.taoci3.id },
+    { id = luoyang.items.taoci4.id },
+    { id = luoyang.items.taoci5.id },
+    { id = luoyang.items.taoci6.id },
+    { id = luoyang.items.taoci7.id },
+    { id = luoyang.items.taoci8.id }
   ]
 
   skills = [
@@ -3777,7 +3777,7 @@ direction = "up"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3847,7 +3847,7 @@ direction = "up"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3914,8 +3914,8 @@ chats = [
 
 
   carry = [
-    { id = items.baipao.id },
-    { id = items.changjian.id },
+    { id = clone_lib.items.baipao.id },
+    { id = clone_lib.items.changjian.id },
     # LPC d/luoyang/npc/lang.c:78-79 random(4)==1 携带「破书残章」并置 temp/jinzhong。
     { id = clone_lib.items.zhaobook.id singleton = true chance = 4 }
   ]
@@ -3949,7 +3949,7 @@ chats = [
   }
 
   carry = [
-    { id = items.nvcloth.id }
+    { id = beijing.items.nvcloth.id }
   ]
 
 
@@ -3985,7 +3985,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4056,8 +4056,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
 
@@ -4103,7 +4103,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -4154,7 +4154,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -4187,7 +4187,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -4220,14 +4220,14 @@ chats = [
   }
 
   goods = [
-    { id = items.taoci.id },
-    { id = items.taoci2.id },
-    { id = items.taoci3.id },
-    { id = items.taoci4.id },
-    { id = items.taoci5.id },
-    { id = items.taoci6.id },
-    { id = items.taoci7.id },
-    { id = items.taoci8.id },
+    { id = luoyang.items.taoci.id },
+    { id = luoyang.items.taoci2.id },
+    { id = luoyang.items.taoci3.id },
+    { id = luoyang.items.taoci4.id },
+    { id = luoyang.items.taoci5.id },
+    { id = luoyang.items.taoci6.id },
+    { id = luoyang.items.taoci7.id },
+    { id = luoyang.items.taoci8.id },
     { id = kaifeng.items.ciwan.id },
     { id = kaifeng.items.luowenhai.id },
     { id = kaifeng.items.bibohu.id }
@@ -4241,7 +4241,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -4279,7 +4279,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -4330,7 +4330,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4385,7 +4385,7 @@ chats = [
   carry = [
     # LPC d/luoyang/npc/tianlong.c:65-73 单件「大天龙指」：无人持有且 random(10)==1 才给出。
     { id = clone_lib.items.tianlongzhi.id singleton = true chance = 10 },
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -4435,7 +4435,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -4467,11 +4467,11 @@ chats = [
   }
 
   goods = [
-    { id = items.guo1.id },
-    { id = items.guo2.id },
-    { id = items.guo3.id },
-    { id = items.guo4.id },
-    { id = items.guo5.id }
+    { id = luoyang.items.guo1.id },
+    { id = luoyang.items.guo2.id },
+    { id = luoyang.items.guo3.id },
+    { id = luoyang.items.guo4.id },
+    { id = luoyang.items.guo5.id }
   ]
 
   skills = [
@@ -4481,7 +4481,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -4518,7 +4518,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4558,7 +4558,7 @@ chats = [
 
 
   carry = [
-    { id = items.choupao.id }
+    { id = changan.items.choupao.id }
   ]
 
 
@@ -4597,11 +4597,11 @@ chats = [
     { id = city.items.huyao.id },
     { id = city.items.tieshou.id },
     { id = city.items.jinsijia.id },
-    { id = items.armor1.id },
-    { id = items.head1.id },
-    { id = items.wanlun1.id },
-    { id = items.hand.id },
-    { id = items.finger.id }
+    { id = luoyang.items.armor1.id },
+    { id = luoyang.items.head1.id },
+    { id = luoyang.items.wanlun1.id },
+    { id = luoyang.items.hand.id },
+    { id = luoyang.items.finger.id }
   ]
 
   skills = [
@@ -4655,13 +4655,13 @@ chats = [
     { id = clone_lib.items.wolfarrow.id },
     { id = clone_lib.items.bow.id },
     { id = clone_lib.items.longbow.id },
-    { id = items.sword1.id },
-    { id = items.blade1.id },
-    { id = items.club1.id },
-    { id = items.whip1.id },
-    { id = items.staff1.id },
-    { id = items.hammer1.id },
-    { id = items.dagger1.id }
+    { id = luoyang.items.sword1.id },
+    { id = luoyang.items.blade1.id },
+    { id = luoyang.items.club1.id },
+    { id = luoyang.items.whip1.id },
+    { id = luoyang.items.staff1.id },
+    { id = luoyang.items.hammer1.id },
+    { id = luoyang.items.dagger1.id }
   ]
 
   skills = [
@@ -5469,7 +5469,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5503,8 +5503,8 @@ chats = [
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
     }
@@ -5528,7 +5528,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5558,8 +5558,8 @@ chats = [
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }
@@ -5581,7 +5581,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5624,8 +5624,8 @@ chats = [
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
 
@@ -5664,7 +5664,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -5713,7 +5713,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

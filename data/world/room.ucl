@@ -732,8 +732,8 @@ doors = {
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 

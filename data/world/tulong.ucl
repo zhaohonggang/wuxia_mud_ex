@@ -213,7 +213,7 @@ zones "tulong" {
   room_items "boat2" {
     room_id = rooms.boat2.id
     items = [
-      { id = items.stone.id }    ]
+      { id = tulong.items.stone.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/tulong/tulong/boat3.c by LPCConverter
@@ -397,7 +397,7 @@ item_desc = {
   room_items "huichang_back" {
     room_id = rooms.huichang_back.id
     items = [
-      { id = items.ding.id }    ]
+      { id = tulong.items.ding.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/tulong/tulong/huichang.c by LPCConverter
@@ -433,7 +433,7 @@ item_desc = {
   room_items "huichang" {
     room_id = rooms.huichang.id
     items = [
-      { id = items.ding.id }    ]
+      { id = tulong.items.ding.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/tulong/tulong/shatan.c by LPCConverter
@@ -484,7 +484,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.jiaofu.id }
+    { id = tulong.items.jiaofu.id }
   ]
 
   chat_chance_combat = 2
@@ -519,8 +519,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.jiaofu.id },
-    { id = items.hammer.id }
+    { id = tulong.items.jiaofu.id },
+    { id = clone_lib.items.hammer.id }
   ]
 
 
@@ -564,7 +564,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth6.id }
+    { id = beijing.items.cloth6.id }
   ]
 
 
@@ -642,7 +642,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.bosi.id }
+    { id = tulong.items.bosi.id }
   ]
 
   chat_chance_combat = 120
@@ -663,8 +663,8 @@ item_desc = {
   }
 
   carry = [
-    { id = items.jiaofu.id },
-    { id = items.flag.id }
+    { id = tulong.items.jiaofu.id },
+    { id = tulong.items.flag.id }
   ]
 
     }
@@ -683,8 +683,8 @@ item_desc = {
   }
 
   carry = [
-    { id = items.jiaofu.id },
-    { id = items.flag.id }
+    { id = tulong.items.jiaofu.id },
+    { id = tulong.items.flag.id }
   ]
 
     }
@@ -742,7 +742,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.bosi.id }
+    { id = tulong.items.bosi.id }
   ]
 
   chat_chance_combat = 120
@@ -769,7 +769,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth6.id }
+    { id = beijing.items.cloth6.id }
   ]
 
 
@@ -847,7 +847,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.bosi.id }
+    { id = tulong.items.bosi.id }
   ]
 
   chat_chance_combat = 120
@@ -882,8 +882,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.jiaofu.id },
-    { id = items.hammer.id }
+    { id = tulong.items.jiaofu.id },
+    { id = clone_lib.items.hammer.id }
   ]
 
 
@@ -961,7 +961,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth6.id }
+    { id = beijing.items.cloth6.id }
   ]
 
 
@@ -1006,7 +1006,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = beijing.items.cloth1.id }
   ]
 
@@ -1788,7 +1788,7 @@ direction = "down"
   room_items "was_lou4" {
     room_id = rooms.was_lou4.id
     items = [
-      { id = items.shelf.id }    ]
+      { id = tulong.items.shelf.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/tulong/yitian/was_piandiane.c by LPCConverter
@@ -1937,8 +1937,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.jiasha.id },
-    { id = items.tongbo.id }
+    { id = clone_lib.items.jiasha.id },
+    { id = tulong.items.tongbo.id }
   ]
 
   chat_chance_combat = 20
@@ -1974,8 +1974,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.jiasha.id },
-    { id = items.tiezhang.id }
+    { id = clone_lib.items.jiasha.id },
+    { id = tulong.items.tiezhang.id }
   ]
 
   chat_chance_combat = 20
@@ -2011,7 +2011,7 @@ direction = "down"
 
 
   carry = [
-    { id = items.jiasha.id },
+    { id = clone_lib.items.jiasha.id },
     { id = beijing.items.blade1.id }
   ]
 
@@ -2048,8 +2048,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.jiasha.id },
-    { id = items.sword2.id }
+    { id = clone_lib.items.jiasha.id },
+    { id = beijing.items.sword2.id }
   ]
 
   chat_chance_combat = 20
@@ -2105,7 +2105,7 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2184,8 +2184,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.jian.id },
-    { id = items.cloth.id }
+    { id = tulong.items.jian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2241,7 +2241,7 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2303,7 +2303,7 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2348,8 +2348,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.spear.id },
-    { id = items.guanfu6.id }
+    { id = tulong.items.spear.id },
+    { id = beijing.items.guanfu6.id }
   ]
 
 
@@ -2392,8 +2392,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.spear.id },
-    { id = items.guanfu6.id }
+    { id = tulong.items.spear.id },
+    { id = beijing.items.guanfu6.id }
   ]
 
 
@@ -2452,8 +2452,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.zhujian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.zhujian.id }
   ]
 
 
@@ -2528,7 +2528,7 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 100
@@ -2581,8 +2581,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gong.id }
+    { id = clone_lib.items.cloth.id },
+    { id = tulong.items.gong.id }
   ]
 
   chat_chance_combat = 200
@@ -2632,7 +2632,7 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 100
@@ -2685,8 +2685,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gong.id }
+    { id = clone_lib.items.cloth.id },
+    { id = tulong.items.gong.id }
   ]
 
   chat_chance_combat = 200
@@ -2735,8 +2735,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gong.id }
+    { id = clone_lib.items.cloth.id },
+    { id = tulong.items.gong.id }
   ]
 
   chat_chance_combat = 200
@@ -2785,8 +2785,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gong.id }
+    { id = clone_lib.items.cloth.id },
+    { id = tulong.items.gong.id }
   ]
 
   chat_chance_combat = 200
@@ -2835,8 +2835,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gong.id }
+    { id = clone_lib.items.cloth.id },
+    { id = tulong.items.gong.id }
   ]
 
   chat_chance_combat = 200
@@ -2891,8 +2891,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.female2_cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.female2_cloth.id }
   ]
 
 
@@ -2965,8 +2965,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gong.id }
+    { id = clone_lib.items.cloth.id },
+    { id = tulong.items.gong.id }
   ]
 
   chat_chance_combat = 200
@@ -3021,8 +3021,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.female2_cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.female2_cloth.id }
   ]
 
   chat_chance_combat = 60
@@ -3071,8 +3071,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gong.id }
+    { id = clone_lib.items.cloth.id },
+    { id = tulong.items.gong.id }
   ]
 
   chat_chance_combat = 200
@@ -3121,8 +3121,8 @@ direction = "down"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gong.id }
+    { id = clone_lib.items.cloth.id },
+    { id = tulong.items.gong.id }
   ]
 
   chat_chance_combat = 200
@@ -3811,7 +3811,7 @@ direction = "down"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3833,7 +3833,7 @@ direction = "down"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

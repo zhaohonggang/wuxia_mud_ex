@@ -170,7 +170,7 @@ zones "item" {
 
 
   carry = [
-    { id = items.dao_cloth.id }
+    { id = clone_lib.items.dao_cloth.id }
   ]
 
 

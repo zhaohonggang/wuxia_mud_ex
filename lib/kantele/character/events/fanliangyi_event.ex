@@ -45,9 +45,11 @@ defmodule Kantele.Character.FanliangyiEvent do
         })
         |> prompt(CommandView, "prompt", %{})
 
-      {:error, _reason} ->
+      {:error, reason} ->
         # LPC 队友侧校验不过静默忽略，不回执队长文案
         conn
+        |> render(CommandView, "text", %{text: reason})
+        |> prompt(CommandView, "prompt", %{})
     end
   end
 

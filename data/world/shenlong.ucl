@@ -51,9 +51,9 @@ zones "shenlong" {
   room_items "caoping" {
     room_id = rooms.caoping.id
     items = [
-      { id = items.hua3.id },
-      { id = items.hua3.id },
-      { id = [items.hua.id,items.hua2.id] }    ]
+      { id = shenlong.items.hua3.id },
+      { id = shenlong.items.hua3.id },
+      { id = [shenlong.items.hua.id,shenlong.items.hua2.id] }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenlong/chufang.c by LPCConverter
@@ -81,8 +81,8 @@ zones "shenlong" {
   room_items "chufang" {
     room_id = rooms.chufang.id
     items = [
-      { id = items.jitui.id },
-      { id = items.jiudai.id }    ]
+      { id = clone_lib.items.jitui.id },
+      { id = clone_lib.items.jiudai.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenlong/dahai.c by LPCConverter
@@ -612,9 +612,9 @@ chats = [
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -663,9 +663,9 @@ chats = [
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -714,9 +714,9 @@ chats = [
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -765,9 +765,9 @@ chats = [
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -804,7 +804,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -852,9 +852,9 @@ chats = [
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -893,9 +893,9 @@ name = "方怡"
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -939,9 +939,9 @@ chats = [
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -980,9 +980,9 @@ name = "沐剑屏"
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1019,8 +1019,8 @@ name = "老者"
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1059,9 +1059,9 @@ name = "云素梅"
 
 
   carry = [
-    { id = items.xionghuang.id },
-    { id = items.duanjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.xionghuang.id },
+    { id = clone_lib.items.duanjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1109,7 +1109,7 @@ name = "章老三"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1348,7 +1348,7 @@ name = "章老三"
       ]
 
       carry = [
-        { id = items.duanjian.id }
+        { id = clone_lib.items.duanjian.id }
       ]
 
       init = {
@@ -1434,7 +1434,7 @@ name = "章老三"
     ]
 
       carry = [
-        { id = items.cloth.id }
+        { id = clone_lib.items.cloth.id }
       ]
 
       init = {

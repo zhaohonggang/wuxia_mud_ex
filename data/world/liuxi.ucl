@@ -169,19 +169,19 @@ room_items "tiepupu" {
 
   items = [
     {
-      id = items.changjian.id
+      id = clone_lib.items.changjian.id
     },
     {
-      id = items.bupao.id
+      id = clone_lib.items.bupao.id
     },
     {
-      id = items.douli.id
+      id = liuxi.items.douli.id
     },
     {
-      id = items.yaodai.id
+      id = clone_lib.items.yaodai.id
     },
     {
-      id = items.peiyuan_dan.id
+      id = liuxi.items.peiyuan_dan.id
     }
   ]
 }
@@ -192,10 +192,10 @@ room_items "guangchang" {
 
   items = [
     {
-      id = items.baozi.id
+      id = clone_lib.items.baozi.id
     },
     {
-      id = items.jianpu.id
+      id = liuxi.items.jianpu.id
     }
   ]
 }
@@ -1336,8 +1336,8 @@ characters "heihu" {
 
   # 击杀掉落（A11/N6）：血玉牌（送还阿婆的任务物）+ 黑虎皮（Q1-T4 郭府差事）
   loot = [
-    { id = items.yupai.id },
-    { id = items.hupi.id }
+    { id = liuxi.items.yupai.id },
+    { id = clone_lib.items.hupi.id }
   ]
 
   combat = {
@@ -1410,14 +1410,14 @@ characters "xiaoer" {
   description = "张记铁铺的年轻伙计，围着油布围裙，一边擦着柜台一边招呼客人。"
 
   goods = [
-    { id = items.baozi.id },
-    { id = items.peiyuan_dan.id },
-    { id = items.changjian.id },
-    { id = items.bupao.id },
-    { id = items.douli.id },
-    { id = items.yaodai.id },
-    { id = items.shuxiu.id },
-    { id = items.xieshi.id }
+    { id = clone_lib.items.baozi.id },
+    { id = liuxi.items.peiyuan_dan.id },
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.bupao.id },
+    { id = liuxi.items.douli.id },
+    { id = clone_lib.items.yaodai.id },
+    { id = liuxi.items.shuxiu.id },
+    { id = liuxi.items.xieshi.id }
   ]
 
   inquiries = {
@@ -1467,7 +1467,7 @@ characters "apo" {
 
   turn_in = {
     quest = "song-yupai"
-    item = items.yupai.id
+    item = liuxi.items.yupai.id
     prompt = "阿婆拉着你的手喃喃道：老婆子的孙女上月进山烧香，被那孽畜惊了马，人虽回来了，陪嫁的玉牌却丢在了山里……你若见着，务必替我讨回来。"
     rumor = "听说柳溪镇来了位少年英雄，寻回了王家小姐遗落山中的血玉牌！"
     rewards = {
@@ -1601,7 +1601,7 @@ characters "butong" {
 
   turn_in = {
     quest = "_0_tutorial_shimen5"
-    item = items.xieshi.id
+    item = liuxi.items.xieshi.id
     prompt = "周不通捋须笑道：「入了师门，头一件事便是知礼。你拿份谢师礼来，全了拜师的规矩，老头子再给你指条明路。」"
     rewards = {
       exp = 600
@@ -1813,7 +1813,7 @@ characters "wangtiefu" {
   description = "张记铁铺的老师傅，古铜色的脸庞被炉火熏得发亮，抡起铁锤来虎虎生风。"
 
   goods = [
-    { id = items.tiekuai.id }
+    { id = liuxi.items.tiekuai.id }
   ]
 
   inquiries = {
@@ -1836,7 +1836,7 @@ characters "wangtiefu" {
 
   turn_in = {
     quest = "_0_tutorial_datie"
-    item = items.tiekuai.id
+    item = liuxi.items.tiekuai.id
     prompt = "王铁匠掂了掂铁块，赞道：「好铁！有心人呐。拿去，这是老夫给你配的护腕。」"
     rewards = {
       exp = 100
@@ -1872,7 +1872,7 @@ characters "qianzhang" {
   description = "钱庄的掌柜，圆脸善目，据说他记性极好，镇上谁家存了银子、取了几回，他门儿清。"
 
   goods = [
-    { id = items.yinpiao.id }
+    { id = liuxi.items.yinpiao.id }
   ]
 
   inquiries = {
@@ -1893,7 +1893,7 @@ characters "qianzhang" {
 
   turn_in = {
     quest = "_0_tutorial_cunqian"
-    item = items.yinpiao.id
+    item = liuxi.items.yinpiao.id
     prompt = "钱掌柜在账本上记了一笔，笑眯眯道：「银票入账，利钱记下。往后用钱，随时来取。」"
     rewards = {
       exp = 120
@@ -1927,7 +1927,7 @@ characters "asao" {
   description = "广场边上支着蒸笼的嫂子，围裙上沾着面粉，一手掀笼一手扬声吆喝：热乎的肉包子——"
 
   goods = [
-    { id = items.baozi.id }
+    { id = clone_lib.items.baozi.id }
   ]
 
   inquiries = {
@@ -1948,7 +1948,7 @@ characters "asao" {
 
   turn_in = {
     quest = "_0_tutorial_baozi"
-    item = items.baozi.id
+    item = clone_lib.items.baozi.id
     prompt = "包子嫂把包子掰开看了一眼，笑道：「好个实诚的后生，这包子就当我请你的，路上吃。」"
     rewards = {
       exp = 150
@@ -1999,7 +1999,7 @@ characters "guanguan" {
 
   turn_in = {
     quest = "_0_tutorial_guofu"
-    item = items.hupi.id
+    item = clone_lib.items.hupi.id
     prompt = "郭府管家接过虎皮，抚掌道：「好一条猛虎！我这就替你向老爷请赏，除虎的俊杰，镇上自当另眼相看。」"
     rewards = {
       exp = 300
@@ -2052,7 +2052,7 @@ characters "dashixiong" {
 
   turn_in = {
     quest = "_0_tutorial_baishi"
-    item = items.shuxiu.id
+    item = liuxi.items.shuxiu.id
     prompt = "张青崖接过束脩，郑重抱拳：「礼数周全，师父那边我自会引荐。你且去寻王重九师父拜师吧。」"
     rewards = {
       exp = 250
@@ -2089,7 +2089,7 @@ characters "miaozhu" {
   description = "子虚观里看管香火的庙祝，白发皤皤，手里执着一把长香，走到哪儿都带着一缕清烟。"
 
   goods = [
-    { id = items.xiang.id }
+    { id = liuxi.items.xiang.id }
   ]
 
   inquiries = {
@@ -2110,7 +2110,7 @@ characters "miaozhu" {
 
   turn_in = {
     quest = "_0_tutorial_qifu"
-    item = items.xiang.id
+    item = liuxi.items.xiang.id
     prompt = "庙祝把佛香插进香炉，合十道：「善哉。祈福已毕，你这一身去见周老先生，该是出师的时候了。」"
     rewards = {
       exp = 200

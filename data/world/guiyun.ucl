@@ -729,8 +729,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.18niou.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.18niou.id }
   ]
 
   chat_chance_combat = 120
@@ -759,7 +759,7 @@ name = "段天德"
 
 
   carry = [
-    { id = items.junfu.id }
+    { id = clone_lib.items.junfu.id }
   ]
 
     }
@@ -804,8 +804,8 @@ name = "段天德"
 
 
   carry = [
-    { id = items.panguan_bi.id },
-    { id = items.cloth.id }
+    { id = meizhuang.items.panguan_bi.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -850,8 +850,8 @@ name = "段天德"
 
 
   carry = [
-    { id = items.jiujiebian.id },
-    { id = items.cloth.id }
+    { id = guiyun.items.jiujiebian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -896,8 +896,8 @@ name = "段天德"
 
 
   carry = [
-    { id = items.shortblade.id },
-    { id = items.cloth.id }
+    { id = guiyun.items.shortblade.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -961,8 +961,8 @@ name = "段天德"
 
 
   carry = [
-    { id = items.changbian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changbian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1026,8 +1026,8 @@ name = "段天德"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1059,7 +1059,7 @@ name = "段天德"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1086,7 +1086,7 @@ name = "段天德"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1118,7 +1118,7 @@ name = "段天德"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1187,8 +1187,8 @@ name = "段天德"
 
 
   carry = [
-    { id = items.gangzhang.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangzhang.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1233,8 +1233,8 @@ name = "段天德"
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1301,9 +1301,9 @@ name = "段天德"
 
 
   carry = [
-    { id = items.biandan.id },
-    { id = items.axe.id },
-    { id = items.green_cloth.id }
+    { id = guiyun.items.biandan.id },
+    { id = guiyun.items.axe.id },
+    { id = guiyun.items.green_cloth.id }
   ]
 
     }
@@ -1337,7 +1337,7 @@ name = "段天德"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   prepared = {
@@ -1405,8 +1405,8 @@ name = "段天德"
 
 
   carry = [
-    { id = items.gancheng.id },
-    { id = items.cloth.id }
+    { id = guiyun.items.gancheng.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1438,7 +1438,7 @@ name = "段天德"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1475,7 +1475,7 @@ name = "段天德"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   init = {
@@ -1522,7 +1522,7 @@ name = "完颜洪烈"
 
 
   carry = [
-    { id = items.male1_cloth.id }
+    { id = clone_lib.items.male1_cloth.id }
   ]
 
     }
@@ -1576,8 +1576,8 @@ name = "完颜洪烈"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.male1_cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.male1_cloth.id }
   ]
 
   chat_chance_combat = 80
@@ -1606,7 +1606,7 @@ name = "完颜洪烈"
 
 
   carry = [
-    { id = items.red_cloth.id }
+    { id = guiyun.items.red_cloth.id }
   ]
 
     }
@@ -1633,7 +1633,7 @@ name = "完颜洪烈"
 
 
   carry = [
-    { id = items.red_cloth.id }
+    { id = guiyun.items.red_cloth.id }
   ]
 
     }
@@ -1687,8 +1687,8 @@ name = "完颜洪烈"
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1757,8 +1757,8 @@ name = "完颜洪烈"
 
 
   carry = [
-    { id = items.jiandao.id },
-    { id = items.cloth.id }
+    { id = guiyun.items.jiandao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1823,8 +1823,8 @@ name = "完颜洪烈"
 
 
   carry = [
-    { id = items.zheshan.id },
-    { id = items.cloth.id }
+    { id = guiyun.items.zheshan.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

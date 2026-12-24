@@ -54,7 +54,7 @@ item_desc = {
   room_items "bayankala" {
     room_id = rooms.bayankala.id
     items = [
-      { id = items.da_shitou.id }    ]
+      { id = kunlun.items.da_shitou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kunlun/chufang.c by LPCConverter
@@ -86,9 +86,9 @@ item_desc = {
   room_items "chufang" {
     room_id = rooms.chufang.id
     items = [
-      { id = items.rice.id },
-      { id = items.xiangcha.id },
-      { id = items.kaoya.id }    ]
+      { id = kunlun.items.rice.id },
+      { id = kunlun.items.xiangcha.id },
+      { id = kunlun.items.kaoya.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kunlun/conglinggu.c by LPCConverter
@@ -113,12 +113,12 @@ item_desc = {
   room_items "conglinggu" {
     room_id = rooms.conglinggu.id
     items = [
-      { id = items.huangqi.id },
-      { id = items.chongcao.id },
-      { id = items.qianjinzi.id },
-      { id = items.fuzi.id },
-      { id = items.renshen.id },
-      { id = items.mahuang.id }    ]
+      { id = clone_lib.items.huangqi.id },
+      { id = clone_lib.items.chongcao.id },
+      { id = clone_lib.items.qianjinzi.id },
+      { id = clone_lib.items.fuzi.id },
+      { id = clone_lib.items.renshen.id },
+      { id = clone_lib.items.mahuang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kunlun/elang01.c by LPCConverter
@@ -591,7 +591,7 @@ doors = {
   room_items "liangong" {
     room_id = rooms.liangong.id
     items = [
-      { id = items.zhujian.id }    ]
+      { id = clone_lib.items.zhujian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kunlun/pingfeng.c by LPCConverter
@@ -1222,7 +1222,7 @@ doors = {
 
 
   carry = [
-    { id = items.pao4.id }
+    { id = kunlun.items.pao4.id }
   ]
 
     }
@@ -1263,8 +1263,8 @@ doors = {
 
 
   carry = [
-    { id = items.sword.id },
-    { id = items.pao4.id }
+    { id = kunlun.items.sword.id },
+    { id = kunlun.items.pao4.id }
   ]
 
     }
@@ -1307,8 +1307,8 @@ doors = {
 
 
   carry = [
-    { id = items.sword.id },
-    { id = items.pao4.id }
+    { id = kunlun.items.sword.id },
+    { id = kunlun.items.pao4.id }
   ]
 
     }
@@ -1352,8 +1352,8 @@ doors = {
 
 
   carry = [
-    { id = items.sword.id },
-    { id = items.pao4.id }
+    { id = kunlun.items.sword.id },
+    { id = kunlun.items.pao4.id }
   ]
 
     }
@@ -1374,7 +1374,7 @@ doors = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1408,7 +1408,7 @@ doors = {
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2006,8 +2006,8 @@ doors = {
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -2080,8 +2080,8 @@ doors = {
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }

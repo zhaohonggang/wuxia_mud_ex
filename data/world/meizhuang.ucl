@@ -210,7 +210,7 @@ item_desc = {
   room_items "dingduan" {
     room_id = rooms.dingduan.id
     items = [
-      { id = items.hongchou.id }    ]
+      { id = meizhuang.items.hongchou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/gate.c by LPCConverter
@@ -387,7 +387,7 @@ item_desc = {
   room_items "lingmu" {
     room_id = rooms.lingmu.id
     items = [
-      { id = items.qunxing_tu.id }    ]
+      { id = clone_lib.items.qunxing_tu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/mishi.c by LPCConverter
@@ -420,7 +420,7 @@ item_desc = {
   room_items "mishi" {
     room_id = rooms.mishi.id
     items = [
-      { id = items.tizi.id }    ]
+      { id = meizhuang.items.tizi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/mishi2.c by LPCConverter
@@ -450,7 +450,7 @@ item_desc = {
   room_items "mishi2" {
     room_id = rooms.mishi2.id
     items = [
-      { id = items.guanmu.id }    ]
+      { id = meizhuang.items.guanmu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/neitang.c by LPCConverter
@@ -544,8 +544,8 @@ item_desc = {
   room_items "qishi" {
     room_id = rooms.qishi.id
     items = [
-      { id = items.qizi.id },
-      { id = items.qipan.id }    ]
+      { id = meizhuang.items.qizi.id },
+      { id = clone_lib.items.qipan.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/senlin1.c by LPCConverter
@@ -642,8 +642,8 @@ item_desc = {
   room_items "shushi" {
     room_id = rooms.shushi.id
     items = [
-      { id = items.maobi.id },
-      { id = items.panguanbi.id }        ]
+      { id = meizhuang.items.maobi.id },
+      { id = meizhuang.items.panguanbi.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/tianjing.c by LPCConverter
@@ -746,7 +746,7 @@ item_desc = {
   room_items "xiaowu" {
     room_id = rooms.xiaowu.id
     items = [
-      { id = items.qin.id }        ]
+      { id = clone_lib.items.qin.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/xiaoyuan.c by LPCConverter
@@ -903,7 +903,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -946,8 +946,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
     }
@@ -984,8 +984,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.panguan_bi.id },
-    { id = items.qingyi.id }
+    { id = meizhuang.items.panguan_bi.id },
+    { id = clone_lib.items.qingyi.id }
   ]
 
     }
@@ -1070,7 +1070,7 @@ item_desc = {
 
   carry = [
     { id = wudang.items.bluecloth.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.changjian.id }
   ]
 
   prepared = {
@@ -1129,8 +1129,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gangdao.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.gangdao.id }
   ]
 
   chat_chance_combat = 100

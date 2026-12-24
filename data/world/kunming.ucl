@@ -85,7 +85,7 @@ zones "kunming" {
   room_items "chapu" {
     room_id = rooms.chapu.id
     items = [
-      { id = items.yantong.id }    ]
+      { id = kunming.items.yantong.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kunming/dangpu.c by LPCConverter
@@ -955,7 +955,7 @@ item_desc = {
   room_items "shufan" {
     room_id = rooms.shufan.id
     items = [
-      { id = items.pingfeng.id }    ]
+      { id = kunming.items.pingfeng.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kunming/wangfu.c by LPCConverter
@@ -1409,12 +1409,12 @@ direction = "west"
   }
 
   goods = [
-    { id = items.yan.id },
-    { id = items.wan.id }
+    { id = kunming.items.yan.id },
+    { id = kunming.items.wan.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1476,7 +1476,7 @@ direction = "west"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1514,8 +1514,8 @@ direction = "west"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.armor.id }
+    { id = clone_lib.items.changjian.id },
+    { id = kunming.items.armor.id }
   ]
 
     }
@@ -1554,8 +1554,8 @@ name = "吴三桂"
 
 
   carry = [
-    { id = items.huoqiang.id },
-    { id = items.goldcloth2.id }
+    { id = kunming.items.huoqiang.id },
+    { id = beijing.items.goldcloth2.id }
   ]
 
 
@@ -1594,7 +1594,7 @@ name = "吴三桂"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2097,8 +2097,8 @@ name = "吴三桂"
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -2161,7 +2161,7 @@ name = "吴三桂"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2195,8 +2195,8 @@ name = "吴三桂"
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
     }
@@ -2239,8 +2239,8 @@ name = "吴三桂"
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
 
@@ -2279,7 +2279,7 @@ name = "吴三桂"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 

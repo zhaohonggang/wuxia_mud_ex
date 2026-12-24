@@ -325,8 +325,8 @@ item_desc = {
   room_items "house" {
     room_id = rooms.house.id
     items = [
-      { id = items.gumu_fengmi.id },
-      { id = items.gumu_fengmi.id }    ]
+      { id = clone_lib.items.gumu_fengmi.id },
+      { id = clone_lib.items.gumu_fengmi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/jueqing/houshan.c by LPCConverter
@@ -1259,7 +1259,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1304,8 +1304,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1351,8 +1351,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.lvshan.id }
+    { id = clone_lib.items.changjian.id },
+    { id = jueqing.items.lvshan.id }
   ]
 
     }
@@ -1399,8 +1399,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.lvshan.id }
+    { id = clone_lib.items.changjian.id },
+    { id = jueqing.items.lvshan.id }
   ]
 
     }

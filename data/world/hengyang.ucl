@@ -2059,11 +2059,11 @@ item_desc = {
   }
 
   # 树林（猎人所在）放一堆篝火：狩猎得生肉后可就地烤成熟肉（对齐 LPC needfire.c）。
-  # 引用走 items.needfire.id → 本区无 needfire，回退 clone_lib:needfire（loader 的
+  # 引用走 clone_lib.items.needfire.id → 本区无 needfire，回退 clone_lib:needfire（loader 的
   # dereference_in_clone 链路）。
   room_items "shulin1_campfire" {
     room_id = rooms.shulin1.id
-    items = [ { id = items.needfire.id } ]
+    items = [ { id = clone_lib.items.needfire.id } ]
   }
 
 # Generated from C:/files/git/mud/d/hengyang/shuzhuangtai.c by LPCConverter
@@ -2677,7 +2677,7 @@ behavior_config = {
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2715,7 +2715,7 @@ behavior_config = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2744,8 +2744,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2788,8 +2788,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2845,7 +2845,7 @@ behavior_config = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2879,24 +2879,24 @@ behavior_config = {
   }
 
   goods = [
-    { id = items.jiuxiaoqin.id },
-    { id = items.zhongnishi.id },
-    { id = items.jiaoyeqin.id },
-    { id = items.honghuqin.id },
-    { id = items.huqin.id },
-    { id = items.zhuxiao.id },
-    { id = items.shixuanqin_zhanguo.id },
-    { id = items.qin_jueyin.id },
-    { id = items.qin_konggu.id },
-    { id = items.qin_jimo.id },
-    { id = items.qin_tianlai.id },
-    { id = items.zhuxiao_youlan.id },
-    { id = items.zhuxiao_shuiyun.id },
-    { id = items.zhuxiao_liuquan.id },
-    { id = items.zhuxiao_qingyin.id },
-    { id = items.yuepu_book.id },
-    { id = items.yueqi_book.id },
-    { id = items.huxian_book.id }
+    { id = hengyang.items.jiuxiaoqin.id },
+    { id = hengyang.items.zhongnishi.id },
+    { id = hengyang.items.jiaoyeqin.id },
+    { id = hengyang.items.honghuqin.id },
+    { id = hengyang.items.huqin.id },
+    { id = hengyang.items.zhuxiao.id },
+    { id = hengyang.items.shixuanqin_zhanguo.id },
+    { id = hengyang.items.qin_jueyin.id },
+    { id = hengyang.items.qin_konggu.id },
+    { id = hengyang.items.qin_jimo.id },
+    { id = hengyang.items.qin_tianlai.id },
+    { id = hengyang.items.zhuxiao_youlan.id },
+    { id = hengyang.items.zhuxiao_shuiyun.id },
+    { id = hengyang.items.zhuxiao_liuquan.id },
+    { id = hengyang.items.zhuxiao_qingyin.id },
+    { id = hengyang.items.yuepu_book.id },
+    { id = hengyang.items.yueqi_book.id },
+    { id = hengyang.items.huxian_book.id }
   ]
 
   inquiries = [
@@ -2910,8 +2910,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.female_shoe.id },
-    { id = items.female1.id }
+    { id = clone_lib.items.female_shoe.id },
+    { id = hengyang.items.female1.id }
   ]
 
 
@@ -2947,7 +2947,7 @@ behavior_config = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2985,7 +2985,7 @@ behavior_config = {
 
 
   carry = [
-    { id = items.changjian.id }
+    { id = clone_lib.items.changjian.id }
   ]
 
     }
@@ -3029,7 +3029,7 @@ behavior_config = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3059,7 +3059,7 @@ behavior_config = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3088,8 +3088,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3113,7 +3113,7 @@ behavior_config = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3157,8 +3157,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.female1_cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.female1_cloth.id }
   ]
 
     }
@@ -3202,8 +3202,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.male1_cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.male1_cloth.id }
   ]
 
     }
@@ -3229,7 +3229,7 @@ behavior_config = {
 
   goods = [
     { id = xiyu.items.fire.id },
-    { id = items.mujian.id },
+    { id = hengyang.items.mujian.id },
     { id = item.items.chanhs.id },
     { id = city.items.rrose.id },
     { id = city.items.yrose.id },
@@ -3245,7 +3245,7 @@ behavior_config = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3325,8 +3325,8 @@ chats = [
 
 
   carry = [
-    { id = items.baipao.id },
-    { id = items.gangdao.id }
+    { id = clone_lib.items.baipao.id },
+    { id = clone_lib.items.gangdao.id }
   ]
 
 
@@ -3386,7 +3386,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3414,7 +3414,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3452,7 +3452,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3498,8 +3498,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
     }
@@ -3520,7 +3520,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3583,7 +3583,7 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = emei.items.ycloth.id }
   ]
 

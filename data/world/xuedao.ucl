@@ -245,7 +245,7 @@ zones "xuedao" {
   room_items "shandong1" {
     room_id = rooms.shandong1.id
     items = [
-      { id = items.dachang.id }    ]
+      { id = xuedao.items.dachang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xuedao/shandong2.c by LPCConverter
@@ -659,7 +659,7 @@ name = "采药人"
 
 
   carry = [
-    { id = items.yaochu.id }
+    { id = xiyu.items.yaochu.id }
   ]
 
     }
@@ -688,7 +688,7 @@ name = "采药人"
   }
 
   carry = [
-    { id = items.y_jiasha.id }
+    { id = clone_lib.items.y_jiasha.id }
   ]
 
     }
@@ -1179,7 +1179,7 @@ name = "采药人"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

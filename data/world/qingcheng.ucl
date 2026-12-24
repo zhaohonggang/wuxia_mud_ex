@@ -508,7 +508,7 @@ name = "方人智"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -541,7 +541,7 @@ name = "余沧海"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -574,7 +574,7 @@ name = "洪人雄"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -607,7 +607,7 @@ name = "侯人英"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -639,7 +639,7 @@ name = "侯人英"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -671,7 +671,7 @@ name = "侯人英"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -713,7 +713,7 @@ name = "罗人杰"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -746,7 +746,7 @@ name = "申人俊"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -779,7 +779,7 @@ name = "于人豪"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 
@@ -820,7 +820,7 @@ name = "余人彦"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.bluecloth.id }
   ]
 

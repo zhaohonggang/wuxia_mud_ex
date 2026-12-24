@@ -215,8 +215,8 @@ item_desc = {
   room_items "cangjingge" {
     room_id = rooms.cangjingge.id
     items = [
-      { id = [items.fojing10.id,items.fojing11.id] },
-      { id = [items.fojing20.id,items.fojing21.id] }        ]
+      { id = [emei.items.fojing10.id,emei.items.fojing11.id] },
+      { id = [emei.items.fojing20.id,emei.items.fojing21.id] }        ]
   }
 
 # Generated from C:/files/git/mud/d/emei/cangjinglou.c by LPCConverter
@@ -255,8 +255,8 @@ direction = "south"
     room_id = rooms.cangjinglou.id
     items = [
       
-      { id = [items.fojing10.id,items.fojing11.id] },
-      { id = [items.fojing20.id,items.fojing21.id] }    ]
+      { id = [emei.items.fojing10.id,emei.items.fojing11.id] },
+      { id = [emei.items.fojing20.id,emei.items.fojing21.id] }    ]
   }
 
 # Generated from C:/files/git/mud/d/emei/caopeng.c by LPCConverter
@@ -335,9 +335,9 @@ direction = "south"
   room_items "chuwujian" {
     room_id = rooms.chuwujian.id
     items = [
-      { id = items.fuchen.id },
-      { id = items.zhujian.id },
-      { id = items.yaodai.id }        ]
+      { id = emei.items.fuchen.id },
+      { id = clone_lib.items.zhujian.id },
+      { id = clone_lib.items.yaodai.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/emei/dgtsheshenya.c by LPCConverter
@@ -681,7 +681,7 @@ doors = {
   room_items "hcadadian" {
     room_id = rooms.hcadadian.id
     items = [
-      { id = items.xiang.id }    ]
+      { id = emei.items.xiang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/emei/hcaeast.c by LPCConverter
@@ -928,7 +928,7 @@ item_desc = {
   room_items "hcazhaitang" {
     room_id = rooms.hcazhaitang.id
     items = [
-      { id = items.qingshui_hulu.id }    ]
+      { id = emei.items.qingshui_hulu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/emei/hcazhengdian.c by LPCConverter
@@ -2502,8 +2502,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2561,8 +2561,8 @@ name = "大青蛙"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2614,7 +2614,7 @@ name = "大青蛙"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2690,7 +2690,7 @@ name = "大青蛙"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2731,7 +2731,7 @@ name = "大青蛙"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2771,7 +2771,7 @@ name = "大青蛙"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

@@ -245,7 +245,7 @@ defmodule Kantele.World.QuestDaemon do
           {:ok, task} ->
             npc1 = Map.get(task.npcs, :npc1)
             quest_with_room =
-              if npc1 and npc1.room_id do
+              if npc1 && npc1.room_id do
                 Map.put(quest, :target_room, npc1.room_id)
               else
                 quest

@@ -283,7 +283,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 200
@@ -336,9 +336,9 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth3.id },
-    { id = items.chijian.id },
-    { id = items.miji2.id }
+    { id = sky.items.cloth3.id },
+    { id = sky.items.chijian.id },
+    { id = sky.items.miji2.id }
   ]
 
   chat_chance_combat = 100
@@ -394,9 +394,9 @@ item_desc = {
 
   carry = [
     { id = sky.items.cloth2.id },
-    { id = items.jingzhongyue.id },
-    { id = items.heshibi.id },
-    { id = items.jue.id }
+    { id = sky.items.jingzhongyue.id },
+    { id = sky.items.heshibi.id },
+    { id = sky.items.jue.id }
   ]
 
   chat_chance_combat = 100
@@ -459,8 +459,8 @@ chats = [
 
   carry = [
     { id = sky.items.cloth1.id },
-    { id = items.renou.id },
-    { id = items.tianxiadan.id }
+    { id = sky.items.renou.id },
+    { id = sky.items.tianxiadan.id }
   ]
 
   chat_chance_combat = 100
@@ -515,9 +515,9 @@ chats = [
 
 
   carry = [
-    { id = items.pangukai.id },
-    { id = items.chiyoujian.id },
-    { id = items.miji3.id }
+    { id = sky.items.pangukai.id },
+    { id = sky.items.chiyoujian.id },
+    { id = sky.items.miji3.id }
   ]
 
   chat_chance_combat = 100
@@ -571,8 +571,8 @@ chats = [
 
 
   carry = [
-    { id = items.miji1.id },
-    { id = items.cloth.id }
+    { id = sky.items.miji1.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 80
@@ -631,9 +631,9 @@ chats = [
 
   carry = [
     { id = sky.items.cloth1.id },
-    { id = items.hands.id },
-    { id = items.yishu.id },
-    { id = items.sheli.id }
+    { id = sky.items.hands.id },
+    { id = sky.items.yishu.id },
+    { id = sky.items.sheli.id }
   ]
 
   chat_chance_combat = 100

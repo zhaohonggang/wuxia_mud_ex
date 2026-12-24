@@ -677,7 +677,7 @@ item_desc = {
   room_items "qinglongtan" {
     room_id = rooms.qinglongtan.id
     items = [
-      { id = items.shuizao.id }    ]
+      { id = death.items.shuizao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/death/road1.c by LPCConverter
@@ -1334,7 +1334,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1397,7 +1397,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1460,7 +1460,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1523,7 +1523,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1586,7 +1586,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1649,7 +1649,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1712,7 +1712,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1775,7 +1775,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1838,7 +1838,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1901,7 +1901,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1955,8 +1955,8 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.blade.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.blade.id }
   ]
 
     }
@@ -2010,8 +2010,8 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gangzhang.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.gangzhang.id }
   ]
 
     }
@@ -2076,8 +2076,8 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
     }
@@ -2133,7 +2133,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2187,7 +2187,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2239,7 +2239,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2289,7 +2289,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2349,7 +2349,7 @@ direction = ~
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2527,7 +2527,7 @@ chats = [
 
   carry = [
     { id = death.items.cloth1.id },
-    { id = items.suolian.id }
+    { id = death.items.suolian.id }
   ]
 
   ask_handler = "Kantele.NPC.Wuchang"
@@ -2666,8 +2666,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.spin.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.spin.id }
   ]
 
 
@@ -2751,7 +2751,7 @@ chats = [
 
   carry = [
     { id = death.items.cloth1.id },
-    { id = items.suolian.id }
+    { id = death.items.suolian.id }
   ]
 
   ask_handler = "Kantele.NPC.Wuchang"
@@ -2817,7 +2817,7 @@ chats = [
 
   carry = [
     { id = death.items.armor1.id },
-    { id = items.armor2.id },
+    { id = death.items.armor2.id },
     { id = death.items.blade1.id }
   ]
 
@@ -2866,7 +2866,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth3.id }
+    { id = death.items.cloth3.id }
   ]
 
     }
@@ -2926,7 +2926,7 @@ chats = [
 
   carry = [
     { id = death.items.armor1.id },
-    { id = items.armor2.id },
+    { id = death.items.armor2.id },
     { id = death.items.blade1.id }
   ]
 
@@ -3041,7 +3041,7 @@ chats = [
 
   carry = [
     { id = death.items.cloth4.id },
-    { id = items.qise.id }
+    { id = death.items.qise.id }
   ]
 
   chat_chance_combat = 100
@@ -3068,86 +3068,86 @@ chats = [
   }
 
   goods = [
-    { id = items.weapon1.id },
-    { id = items.weapon2.id },
-    { id = items.weapon3.id },
-    { id = items.weapon4.id },
-    { id = items.weapon5.id },
-    { id = items.weapon6.id },
-    { id = items.weapon7.id },
-    { id = items.weapon8.id },
-    { id = items.weapon9.id },
-    { id = items.weapon10.id },
-    { id = items.weapon11.id },
-    { id = items.weapon12.id },
-    { id = items.weapon13.id },
-    { id = items.weapon14.id },
-    { id = items.weapon15.id },
-    { id = items.weapon16.id },
-    { id = items.weapon17.id },
-    { id = items.weapon18.id },
-    { id = items.weapon19.id },
-    { id = items.weapon20.id },
-    { id = items.weapon21.id },
-    { id = items.weapon22.id },
-    { id = items.weapon23.id },
-    { id = items.weapon24.id },
-    { id = items.weapon25.id },
-    { id = items.weapon26.id },
-    { id = items.weapon27.id },
-    { id = items.weapon28.id },
-    { id = items.weapon29.id },
-    { id = items.weapon30.id },
-    { id = items.weapon31.id },
-    { id = items.weapon32.id },
-    { id = items.weapon33.id },
-    { id = items.weapon34.id },
-    { id = items.weapon35.id },
-    { id = items.weapon36.id },
-    { id = items.weapon37.id },
-    { id = items.weapon38.id },
-    { id = items.weapon39.id },
-    { id = items.weapon40.id },
-    { id = items.weapon41.id },
-    { id = items.weapon42.id },
-    { id = items.weapon43.id },
-    { id = items.weapon44.id },
-    { id = items.weapon45.id },
-    { id = items.weapon46.id },
-    { id = items.weapon47.id },
-    { id = items.weapon48.id },
-    { id = items.weapon49.id },
-    { id = items.weapon50.id },
-    { id = items.weapon51.id },
-    { id = items.weapon52.id },
-    { id = items.weapon53.id },
-    { id = items.weapon54.id },
-    { id = items.weapon55.id },
-    { id = items.weapon56.id },
-    { id = items.weapon57.id },
-    { id = items.weapon58.id },
-    { id = items.weapon59.id },
-    { id = items.weapon60.id },
-    { id = items.weapon61.id },
-    { id = items.weapon62.id },
-    { id = items.weapon63.id },
-    { id = items.weapon64.id },
-    { id = items.weapon65.id },
-    { id = items.weapon66.id },
-    { id = items.weapon67.id },
-    { id = items.weapon68.id },
-    { id = items.weapon69.id },
-    { id = items.weapon70.id },
-    { id = items.weapon71.id },
-    { id = items.weapon72.id },
-    { id = items.weapon73.id },
-    { id = items.weapon74.id },
-    { id = items.weapon75.id },
-    { id = items.weapon76.id },
-    { id = items.weapon77.id },
-    { id = items.weapon78.id },
-    { id = items.weapon79.id },
-    { id = items.weapon80.id }
+    { id = death.items.weapon1.id },
+    { id = death.items.weapon2.id },
+    { id = death.items.weapon3.id },
+    { id = death.items.weapon4.id },
+    { id = death.items.weapon5.id },
+    { id = death.items.weapon6.id },
+    { id = death.items.weapon7.id },
+    { id = death.items.weapon8.id },
+    { id = death.items.weapon9.id },
+    { id = death.items.weapon10.id },
+    { id = death.items.weapon11.id },
+    { id = death.items.weapon12.id },
+    { id = death.items.weapon13.id },
+    { id = death.items.weapon14.id },
+    { id = death.items.weapon15.id },
+    { id = death.items.weapon16.id },
+    { id = death.items.weapon17.id },
+    { id = death.items.weapon18.id },
+    { id = death.items.weapon19.id },
+    { id = death.items.weapon20.id },
+    { id = death.items.weapon21.id },
+    { id = death.items.weapon22.id },
+    { id = death.items.weapon23.id },
+    { id = death.items.weapon24.id },
+    { id = death.items.weapon25.id },
+    { id = death.items.weapon26.id },
+    { id = death.items.weapon27.id },
+    { id = death.items.weapon28.id },
+    { id = death.items.weapon29.id },
+    { id = death.items.weapon30.id },
+    { id = death.items.weapon31.id },
+    { id = death.items.weapon32.id },
+    { id = death.items.weapon33.id },
+    { id = death.items.weapon34.id },
+    { id = death.items.weapon35.id },
+    { id = death.items.weapon36.id },
+    { id = death.items.weapon37.id },
+    { id = death.items.weapon38.id },
+    { id = death.items.weapon39.id },
+    { id = death.items.weapon40.id },
+    { id = death.items.weapon41.id },
+    { id = death.items.weapon42.id },
+    { id = death.items.weapon43.id },
+    { id = death.items.weapon44.id },
+    { id = death.items.weapon45.id },
+    { id = death.items.weapon46.id },
+    { id = death.items.weapon47.id },
+    { id = death.items.weapon48.id },
+    { id = death.items.weapon49.id },
+    { id = death.items.weapon50.id },
+    { id = death.items.weapon51.id },
+    { id = death.items.weapon52.id },
+    { id = death.items.weapon53.id },
+    { id = death.items.weapon54.id },
+    { id = death.items.weapon55.id },
+    { id = death.items.weapon56.id },
+    { id = death.items.weapon57.id },
+    { id = death.items.weapon58.id },
+    { id = death.items.weapon59.id },
+    { id = death.items.weapon60.id },
+    { id = death.items.weapon61.id },
+    { id = death.items.weapon62.id },
+    { id = death.items.weapon63.id },
+    { id = death.items.weapon64.id },
+    { id = death.items.weapon65.id },
+    { id = death.items.weapon66.id },
+    { id = death.items.weapon67.id },
+    { id = death.items.weapon68.id },
+    { id = death.items.weapon69.id },
+    { id = death.items.weapon70.id },
+    { id = death.items.weapon71.id },
+    { id = death.items.weapon72.id },
+    { id = death.items.weapon73.id },
+    { id = death.items.weapon74.id },
+    { id = death.items.weapon75.id },
+    { id = death.items.weapon76.id },
+    { id = death.items.weapon77.id },
+    { id = death.items.weapon78.id },
+    { id = death.items.weapon79.id },
+    { id = death.items.weapon80.id }
   ]
 
   skills = [
@@ -3387,7 +3387,7 @@ chats = [
   }
 
   goods = [
-    { id = items.armor1.id }
+    { id = death.items.armor1.id }
   ]
 
   skills = [
@@ -3400,7 +3400,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth5.id }
+    { id = death.items.cloth5.id }
   ]
 
 
@@ -6518,7 +6518,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 200
@@ -6551,8 +6551,8 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth3.id },
-    { id = items.chijian.id }
+    { id = death.items.cloth3.id },
+    { id = death.items.chijian.id }
   ]
 
   chat_chance_combat = 100
@@ -6586,7 +6586,7 @@ item_desc = {
 
   carry = [
     { id = sky.items.cloth2.id },
-    { id = items.jingzhongyue.id }
+    { id = death.items.jingzhongyue.id }
   ]
 
   chat_chance_combat = 100
@@ -6629,7 +6629,7 @@ chats = [
 
   carry = [
     { id = sky.items.cloth1.id },
-    { id = items.renou.id }
+    { id = death.items.renou.id }
   ]
 
   chat_chance_combat = 100
@@ -6662,8 +6662,8 @@ chats = [
   }
 
   carry = [
-    { id = items.pangukai.id },
-    { id = items.chiyoujian.id }
+    { id = death.items.pangukai.id },
+    { id = death.items.chiyoujian.id }
   ]
 
   chat_chance_combat = 100
@@ -6729,8 +6729,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.zhujian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.zhujian.id }
   ]
 
 
@@ -6798,8 +6798,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
   chat_chance_combat = 200
@@ -6834,7 +6834,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 80
@@ -6868,7 +6868,7 @@ chats = [
 
   carry = [
     { id = sky.items.cloth1.id },
-    { id = items.hands.id }
+    { id = death.items.hands.id }
   ]
 
   chat_chance_combat = 100

@@ -231,11 +231,11 @@ direction = "north"
   room_items "dadian" {
     room_id = rooms.dadian.id
     items = [
-      { id = items.yufu.id },
-      { id = items.yudao.id },
-      { id = items.yujian.id },
-      { id = items.skeleton.id },
-      { id = items.skeleton1.id }    ]
+      { id = shenfeng.items.yufu.id },
+      { id = shenfeng.items.yudao.id },
+      { id = shenfeng.items.yujian.id },
+      { id = shenfeng.items.skeleton.id },
+      { id = shenfeng.items.skeleton1.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenfeng/diantang.c by LPCConverter
@@ -264,9 +264,9 @@ doors = {
   room_items "diantang" {
     room_id = rooms.diantang.id
     items = [
-      { id = items.yudao.id },
-      { id = items.yujian.id },
-      { id = items.skeleton.id }    ]
+      { id = shenfeng.items.yudao.id },
+      { id = shenfeng.items.yujian.id },
+      { id = shenfeng.items.skeleton.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenfeng/feicui1.c by LPCConverter
@@ -302,7 +302,7 @@ item_desc = {
   room_items "feicui1" {
     room_id = rooms.feicui1.id
     items = [
-      { id = items.skeleton3.id }    ]
+      { id = shenfeng.items.skeleton3.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenfeng/feicui2.c by LPCConverter
@@ -956,9 +956,9 @@ item_desc = {
   room_items "shibi" {
     room_id = rooms.shibi.id
     items = [
-      { id = items.gold.id },
-      { id = items.bixue.id },
-      { id = items.skeleton.id }    ]
+      { id = clone_lib.items.gold.id },
+      { id = shenfeng.items.bixue.id },
+      { id = shenfeng.items.skeleton.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenfeng/shishi.c by LPCConverter
@@ -1208,10 +1208,10 @@ item_desc = {
   room_items "yongdao4" {
     room_id = rooms.yongdao4.id
     items = [
-      { id = items.yufu.id },
-      { id = items.yudao.id },
-      { id = items.yujian.id },
-      { id = items.skeleton.id }    ]
+      { id = shenfeng.items.yufu.id },
+      { id = shenfeng.items.yudao.id },
+      { id = shenfeng.items.yujian.id },
+      { id = shenfeng.items.skeleton.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenfeng/yongdao5.c by LPCConverter
@@ -1265,8 +1265,8 @@ doors = {
   room_items "yushi" {
     room_id = rooms.yushi.id
     items = [
-      { id = items.skeleton.id },
-      { id = items.skeleton2.id }    ]
+      { id = shenfeng.items.skeleton.id },
+      { id = shenfeng.items.skeleton2.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenfeng/npc/aman.c by LPCConverter
@@ -1297,7 +1297,7 @@ doors = {
   ]
 
   carry = [
-    { id = items.qcloth.id }
+    { id = shenfeng.items.qcloth.id }
   ]
 
     }
@@ -1335,8 +1335,8 @@ chats = [
 
 
   carry = [
-    { id = items.wandao.id },
-    { id = items.changpao.id }
+    { id = clone_lib.items.wandao.id },
+    { id = clone_lib.items.changpao.id }
   ]
 
     }
@@ -1387,7 +1387,7 @@ chats = [
 
 
   carry = [
-    { id = items.duandao.id },
+    { id = shenfeng.items.duandao.id },
     { id = shenfeng.items.ycloth.id }
   ]
 
@@ -1455,12 +1455,12 @@ chats = [
   goods = [
     { id = xiyu.items.fire.id },
     { id = city.items.jiudai.id },
-    { id = items.dogrou.id },
-    { id = items.hulu.id }
+    { id = shenfeng.items.dogrou.id },
+    { id = shenfeng.items.hulu.id }
   ]
 
   carry = [
-    { id = items.yan_dress.id }
+    { id = city.items.yan_dress.id }
   ]
 
 
@@ -1504,7 +1504,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1553,7 +1553,7 @@ chats = [
 
 
   carry = [
-    { id = items.duandao.id },
+    { id = shenfeng.items.duandao.id },
     { id = shenfeng.items.ycloth.id }
   ]
 

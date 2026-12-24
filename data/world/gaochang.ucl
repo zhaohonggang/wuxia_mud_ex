@@ -757,7 +757,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.fake_map.id }
+    { id = gaochang.items.fake_map.id }
   ]
 
     }
@@ -814,10 +814,10 @@ chats = [
 
 
   carry = [
-    { id = items.liuxingchui.id },
+    { id = gaochang.items.liuxingchui.id },
     { id = city.items.hat.id },
-    { id = items.boots.id },
-    { id = items.xian_cloth.id }
+    { id = city.items.boots.id },
+    { id = city.items.xian_cloth.id }
   ]
 
 
@@ -863,8 +863,8 @@ name = "瓦耳拉齐"
 
 
   carry = [
-    { id = items.liuxingchui.id },
-    { id = items.cloth.id }
+    { id = gaochang.items.liuxingchui.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 

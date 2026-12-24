@@ -217,7 +217,7 @@ item_desc = {
   room_items "doushuai" {
     room_id = rooms.doushuai.id
     items = [
-      { id = items.xianglu.id }    ]
+      { id = tianlongsi.items.xianglu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/tianlongsi/huangtianmen.c by LPCConverter
@@ -718,7 +718,7 @@ item_desc = {
   }
 
   goods = [
-    { id = items.xiang.id }
+    { id = tianlongsi.items.xiang.id }
   ]
 
   inquiries = [
@@ -726,7 +726,7 @@ item_desc = {
   ]
 
   carry = [
-    { id = items.c_jiasha.id }
+    { id = clone_lib.items.c_jiasha.id }
   ]
 
 
@@ -771,7 +771,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.c_jiasha.id }
+    { id = clone_lib.items.c_jiasha.id }
   ]
 
     }
@@ -814,7 +814,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.y_jiasha.id }
+    { id = clone_lib.items.y_jiasha.id }
   ]
 
     }

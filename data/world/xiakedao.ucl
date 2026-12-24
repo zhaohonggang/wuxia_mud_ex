@@ -46,8 +46,8 @@ valid_leave = [
   room_items "chashi" {
     room_id = rooms.chashi.id
     items = [
-      { id = items.wudang_mitao.id },
-      { id = items.wudang_xiangcha.id }    ]
+      { id = clone_lib.items.wudang_mitao.id },
+      { id = clone_lib.items.wudang_xiangcha.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiakedao/dahai.c by LPCConverter
@@ -952,7 +952,7 @@ item_desc = {
   room_items "shidong10" {
     room_id = rooms.shidong10.id
     items = [
-      { id = items.baihongjian.id }    ]
+      { id = xiakedao.items.baihongjian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiakedao/shidong2.c by LPCConverter
@@ -1871,11 +1871,11 @@ item_desc = {
   room_items "wuqiku" {
     room_id = rooms.wuqiku.id
     items = [
-      { id = items.zhujian.id },
-      { id = items.zhubang.id },
-      { id = items.changbian.id },
-      { id = items.duanjian.id },
-      { id = items.gangdao.id }    ]
+      { id = clone_lib.items.zhujian.id },
+      { id = clone_lib.items.zhubang.id },
+      { id = clone_lib.items.changbian.id },
+      { id = clone_lib.items.duanjian.id },
+      { id = clone_lib.items.gangdao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiakedao/xiaodian.c by LPCConverter
@@ -2281,7 +2281,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2329,8 +2329,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2356,7 +2356,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2397,7 +2397,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2438,7 +2438,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2538,7 +2538,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.bcloth.id }
+    { id = xiakedao.items.bcloth.id }
   ]
 
 
@@ -2572,7 +2572,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2598,7 +2598,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2654,8 +2654,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.whiterobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = wudang.items.whiterobe.id }
   ]
 
     }
@@ -2686,7 +2686,7 @@ item_desc = {
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2742,7 +2742,7 @@ item_desc = {
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2788,7 +2788,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.gangdao.id }
+    { id = clone_lib.items.gangdao.id }
   ]
 
   prepared = {
@@ -2860,7 +2860,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   prepared = {
@@ -2954,7 +2954,7 @@ chats = [
   carry = [
     # LPC d/xiakedao/npc/sun.c:64-71 单件「七星指」：无人持有且 random(10)==1 才给出。
     { id = clone_lib.items.qixingzhi.id singleton = true chance = 10 },
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -3048,8 +3048,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.whiterobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = wudang.items.whiterobe.id }
   ]
 
     }
@@ -3072,13 +3072,13 @@ chats = [
   }
 
   goods = [
-    { id = items.jitui.id },
-    { id = items.jiudai.id },
-    { id = items.baozi.id }
+    { id = clone_lib.items.jitui.id },
+    { id = clone_lib.items.jiudai.id },
+    { id = clone_lib.items.baozi.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3816,7 +3816,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

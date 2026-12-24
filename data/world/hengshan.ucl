@@ -593,7 +593,7 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = shaolin.items.cheng_cloth.id }
   ]
 
@@ -647,7 +647,7 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = shaolin.items.xuan_cloth.id }
   ]
 
@@ -692,7 +692,7 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = shaolin.items.cheng_cloth.id }
   ]
 
@@ -736,8 +736,8 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -781,7 +781,7 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = shaolin.items.cheng_cloth.id }
   ]
 
@@ -826,7 +826,7 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = shaolin.items.cheng_cloth.id }
   ]
 
@@ -872,7 +872,7 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = shaolin.items.xuan_cloth.id }
   ]
 
@@ -899,7 +899,7 @@ zones "hengshan" {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -943,7 +943,7 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = shaolin.items.xuan_cloth.id }
   ]
 
@@ -988,8 +988,8 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1033,7 +1033,7 @@ zones "hengshan" {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = shaolin.items.cheng_cloth.id }
   ]
 

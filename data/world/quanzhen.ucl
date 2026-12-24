@@ -211,9 +211,9 @@ item_desc = {
   room_items "chanfang1" {
     room_id = rooms.chanfang1.id
     items = [
-      { id = items.gangjian.id },
-      { id = items.gangdao.id },
-      { id = items.tiejia.id }    ]
+      { id = clone_lib.items.gangjian.id },
+      { id = clone_lib.items.gangdao.id },
+      { id = clone_lib.items.tiejia.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/quanzhen/chanfang2.c by LPCConverter
@@ -285,7 +285,7 @@ item_desc = {
   room_items "chufang" {
     room_id = rooms.chufang.id
     items = [
-      { id = items.ganchai.id }    ]
+      { id = quanzhen.items.ganchai.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/quanzhen/cuipingfeng.c by LPCConverter
@@ -836,7 +836,7 @@ item_desc = {
   room_items "fu_mishi" {
     room_id = rooms.fu_mishi.id
     items = [
-      { id = items.xuejie.id }    ]
+      { id = clone_lib.items.xuejie.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/quanzhen/fu-woshi.c by LPCConverter
@@ -2736,8 +2736,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -2787,7 +2787,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2813,7 +2813,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2842,7 +2842,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
     }
@@ -2871,7 +2871,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
     }
@@ -2903,7 +2903,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2936,7 +2936,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2962,7 +2962,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2990,7 +2990,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3031,7 +3031,7 @@ chats = [
 
 
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
     }
@@ -3058,7 +3058,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3084,7 +3084,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3112,7 +3112,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3145,7 +3145,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3179,7 +3179,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3206,9 +3206,9 @@ chats = [
   }
 
   goods = [
-    { id = items.stick.id },
-    { id = items.bottle.id },
-    { id = items.egg.id },
+    { id = quanzhen.items.stick.id },
+    { id = quanzhen.items.bottle.id },
+    { id = quanzhen.items.egg.id },
     { id = xiyu.items.fire.id }
   ]
 
@@ -3238,7 +3238,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3282,8 +3282,8 @@ chats = [
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }
@@ -3309,7 +3309,7 @@ name = "香客"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3332,14 +3332,14 @@ name = "香客"
   }
 
   goods = [
-    { id = items.jitui.id },
-    { id = items.jiudai.id },
-    { id = items.baozi.id },
-    { id = items.kaoya.id }
+    { id = clone_lib.items.jitui.id },
+    { id = clone_lib.items.jiudai.id },
+    { id = clone_lib.items.baozi.id },
+    { id = quanzhen.items.kaoya.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3372,14 +3372,14 @@ name = "香客"
   }
 
   goods = [
-    { id = items.jitui.id },
-    { id = items.jiudai.id },
-    { id = items.baozi.id },
-    { id = items.kaoya.id }
+    { id = clone_lib.items.jitui.id },
+    { id = clone_lib.items.jiudai.id },
+    { id = clone_lib.items.baozi.id },
+    { id = quanzhen.items.kaoya.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3440,7 +3440,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   prepared = {
@@ -3471,7 +3471,7 @@ name = "游客"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3498,7 +3498,7 @@ name = "游客"
 
 
   carry = [
-    { id = items.jinduan.id }
+    { id = clone_lib.items.jinduan.id }
   ]
 
     }
@@ -3520,8 +3520,8 @@ name = "游客"
   }
 
   goods = [
-    { id = items.kaoya.id },
-    { id = items.jiudai.id }
+    { id = quanzhen.items.kaoya.id },
+    { id = clone_lib.items.jiudai.id }
   ]
 
   skills = [
@@ -3532,7 +3532,7 @@ name = "游客"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3609,8 +3609,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = quanzhen.items.grayrobe.id }
   ]
 
     }
@@ -3682,8 +3682,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = quanzhen.items.grayrobe.id }
   ]
 
     }
@@ -3739,8 +3739,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = quanzhen.items.grayrobe.id }
   ]
 
 
@@ -3802,8 +3802,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = quanzhen.items.grayrobe.id }
   ]
 
     }
@@ -3858,8 +3858,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -4582,7 +4582,7 @@ name = "游客"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4616,8 +4616,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
     }
@@ -4660,8 +4660,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
 

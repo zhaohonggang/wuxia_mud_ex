@@ -61,8 +61,8 @@ item_desc = {
   room_items "shandong" {
     room_id = rooms.shandong.id
     items = [
-      { id = items.jinshe_zhui.id },
-      { id = items.skeleton.id }    ]
+      { id = jinshe.items.jinshe_zhui.id },
+      { id = jinshe.items.skeleton.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/jinshe/yongdao1.c by LPCConverter

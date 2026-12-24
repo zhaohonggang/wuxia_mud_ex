@@ -25,7 +25,8 @@ defmodule Kantele.Combat.Broadcast do
     # 仅当 ahinfo 非空时才清空并 put_character；否则 publish 只是广播文案，
     # 不应凭空产生 update_character（失手/忽略分支要求目标角色不动）。
     character = character(conn)
-    ahinfo = character.meta.combat.ahinfo
+    combat = character.meta.combat
+    ahinfo = combat && combat.ahinfo || ""
     final_text = if ahinfo != "", do: interpolated <> ahinfo, else: interpolated
 
     conn =

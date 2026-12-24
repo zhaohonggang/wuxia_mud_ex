@@ -29,7 +29,7 @@ zones "kaifeng" {
   room_items "8bao" {
     room_id = rooms.8bao.id
     items = [
-      { id = items.milexiang.id }    ]
+      { id = kaifeng.items.milexiang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/caidi.c by LPCConverter
@@ -162,7 +162,7 @@ zones "kaifeng" {
   room_items "caifang" {
     room_id = rooms.caifang.id
     items = [
-      { id = items.chaihe1.id }    ]
+      { id = kaifeng.items.chaihe1.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/cangjing.c by LPCConverter
@@ -215,10 +215,10 @@ zones "kaifeng" {
   room_items "cangjing2" {
     room_id = rooms.cangjing2.id
     items = [
-      { id = items.jing4.id },
-      { id = items.jing3.id },
-      { id = items.jing2.id },
-      { id = items.jing1.id }    ]
+      { id = kaifeng.items.jing4.id },
+      { id = kaifeng.items.jing3.id },
+      { id = kaifeng.items.jing2.id },
+      { id = kaifeng.items.jing1.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/chufang.c by LPCConverter
@@ -453,7 +453,7 @@ zones "kaifeng" {
   room_items "daxiong" {
     room_id = rooms.daxiong.id
     items = [
-      { id = items.rulaixiang.id }    ]
+      { id = kaifeng.items.rulaixiang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/eroad.c by LPCConverter
@@ -764,7 +764,7 @@ zones "kaifeng" {
   room_items "guandi" {
     room_id = rooms.guandi.id
     items = [
-      { id = items.guanyu.id }    ]
+      { id = kaifeng.items.guanyu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/gulou.c by LPCConverter
@@ -808,9 +808,9 @@ zones "kaifeng" {
   room_items "hh_bingqi" {
     room_id = rooms.hh_bingqi.id
     items = [
-      { id = items.changjian.id },
-      { id = items.gangdao.id },
-      { id = items.zhubang.id }    ]
+      { id = clone_lib.items.changjian.id },
+      { id = clone_lib.items.gangdao.id },
+      { id = clone_lib.items.zhubang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/hh_chufang.c by LPCConverter
@@ -2165,7 +2165,7 @@ direction = ~
   room_items "qianshou" {
     room_id = rooms.qianshou.id
     items = [
-      { id = items.guanyin.id }    ]
+      { id = kaifeng.items.guanyin.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/qianyuan.c by LPCConverter
@@ -2362,7 +2362,7 @@ direction = ~
   room_items "sanqing" {
     room_id = rooms.sanqing.id
     items = [
-      { id = items.sanqingxiang.id }    ]
+      { id = kaifeng.items.sanqingxiang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/shanlu1.c by LPCConverter
@@ -2900,7 +2900,7 @@ direction = ~
   room_items "yuhuang2" {
     room_id = rooms.yuhuang2.id
     items = [
-      { id = items.yudixiang.id }    ]
+      { id = kaifeng.items.yudixiang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/yushi.c by LPCConverter
@@ -2952,7 +2952,7 @@ direction = ~
   room_items "yushi2" {
     room_id = rooms.yushi2.id
     items = [
-      { id = items.zaopeng.id }    ]
+      { id = kaifeng.items.zaopeng.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/yuwang.c by LPCConverter
@@ -3007,7 +3007,7 @@ direction = ~
   room_items "yuwangmiao" {
     room_id = rooms.yuwangmiao.id
     items = [
-      { id = items.dayu.id }    ]
+      { id = kaifeng.items.dayu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/zhonglou.c by LPCConverter
@@ -3060,7 +3060,7 @@ direction = ~
   room_items "zhongyuan" {
     room_id = rooms.zhongyuan.id
     items = [
-      { id = items.tiefutu.id }    ]
+      { id = kaifeng.items.tiefutu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/zhulin.c by LPCConverter
@@ -3206,7 +3206,7 @@ direction = ~
 
 
   carry = [
-    { id = items.goldcloth2.id }
+    { id = beijing.items.goldcloth2.id }
   ]
 
     }
@@ -3271,7 +3271,7 @@ direction = ~
 
 
   carry = [
-    { id = items.guanfu4.id }
+    { id = beijing.items.guanfu4.id }
   ]
 
 
@@ -3308,8 +3308,8 @@ direction = ~
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -3366,8 +3366,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.caikuang.id }
+    { id = clone_lib.items.cloth.id },
+    { id = kaifeng.items.caikuang.id }
   ]
 
 
@@ -3402,8 +3402,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3433,7 +3433,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3481,7 +3481,7 @@ chats = [
 
 
   carry = [
-    { id = items.jiedao.id },
+    { id = clone_lib.items.jiedao.id },
     { id = kaifeng.items.xuan_cloth.id }
   ]
 
@@ -3508,7 +3508,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.piqiu.id }
+    { id = guanwai.items.piqiu.id }
   ]
 
 
@@ -3561,7 +3561,7 @@ chats = [
 
 
   carry = [
-    { id = items.jiedao.id },
+    { id = clone_lib.items.jiedao.id },
     { id = kaifeng.items.cheng_cloth.id }
   ]
 
@@ -3596,7 +3596,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3625,7 +3625,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3659,7 +3659,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3682,13 +3682,13 @@ chats = [
   }
 
   goods = [
-    { id = items.ciwan.id },
-    { id = items.luowenhai.id },
-    { id = items.bibohu.id }
+    { id = kaifeng.items.ciwan.id },
+    { id = kaifeng.items.luowenhai.id },
+    { id = kaifeng.items.bibohu.id }
   ]
 
   carry = [
-    { id = items.jinduan.id }
+    { id = clone_lib.items.jinduan.id }
   ]
 
 
@@ -3728,7 +3728,7 @@ chats = [
 
 
   carry = [
-    { id = items.guanfu5.id }
+    { id = beijing.items.guanfu5.id }
   ]
 
     }
@@ -3785,7 +3785,7 @@ chats = [
 
 
   carry = [
-    { id = items.dao_cloth.id }
+    { id = clone_lib.items.dao_cloth.id }
   ]
 
     }
@@ -3818,7 +3818,7 @@ chats = [
 
 
   carry = [
-    { id = items.dao_cloth.id }
+    { id = clone_lib.items.dao_cloth.id }
   ]
 
     }
@@ -3847,7 +3847,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3881,7 +3881,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.piqiu.id }
+    { id = guanwai.items.piqiu.id }
   ]
 
 
@@ -3914,7 +3914,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3942,7 +3942,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3970,7 +3970,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4007,7 +4007,7 @@ chats = [
 
   carry = [
     { id = kaifeng.items.xuan_cloth.id },
-    { id = items.chuihuo.id }
+    { id = kaifeng.items.chuihuo.id }
   ]
 
     }
@@ -4035,7 +4035,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4071,7 +4071,7 @@ chats = [
 
   carry = [
     { id = kaifeng.items.xuan_cloth.id },
-    { id = items.caidao.id }
+    { id = kaifeng.items.caidao.id }
   ]
 
     }
@@ -4100,7 +4100,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4128,7 +4128,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4161,7 +4161,7 @@ chats = [
 
 
   carry = [
-    { id = items.dao_cloth.id }
+    { id = clone_lib.items.dao_cloth.id }
   ]
 
     }
@@ -4189,7 +4189,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4239,8 +4239,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.changbian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.changbian.id }
   ]
 
     }
@@ -4287,8 +4287,8 @@ chats = [
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
 
@@ -4327,7 +4327,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4356,7 +4356,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4403,8 +4403,8 @@ chats = [
 
 
   carry = [
-    { id = items.sword4.id },
-    { id = items.guanfu5.id }
+    { id = beijing.items.sword4.id },
+    { id = beijing.items.guanfu5.id }
   ]
 
 
@@ -4494,7 +4494,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -4585,7 +4585,7 @@ chats = [
 
 
   carry = [
-    { id = items.guanfu4.id }
+    { id = beijing.items.guanfu4.id }
   ]
 
     }
@@ -5759,7 +5759,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5787,7 +5787,7 @@ chats = [
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 

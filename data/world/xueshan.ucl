@@ -309,8 +309,8 @@ item_desc = {
   room_items "chufang" {
     room_id = rooms.chufang.id
     items = [
-      { id = items.cha.id },
-      { id = items.nailao.id }    ]
+      { id = xueshan.items.cha.id },
+      { id = xueshan.items.nailao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xueshan/dadian.c by LPCConverter
@@ -618,10 +618,10 @@ item_desc = {
   room_items "kufang" {
     room_id = rooms.kufang.id
     items = [
-      { id = items.zhujian.id },
-      { id = items.gangdao.id },
-      { id = items.mugun.id },
-      { id = items.falun.id }    ]
+      { id = clone_lib.items.zhujian.id },
+      { id = clone_lib.items.gangdao.id },
+      { id = xueshan.items.mugun.id },
+      { id = xueshan.items.falun.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xueshan/midao.c by LPCConverter
@@ -1001,8 +1001,8 @@ name = "守寺僧兵"
 
 
   carry = [
-    { id = items.senggun.id },
-    { id = items.b_jiasha.id }
+    { id = xueshan.items.senggun.id },
+    { id = xueshan.items.b_jiasha.id }
   ]
 
     }
@@ -1052,7 +1052,7 @@ name = "守寺僧兵"
   }
 
   carry = [
-    { id = items.y_jiasha.id }
+    { id = clone_lib.items.y_jiasha.id }
   ]
 
     }
@@ -1090,7 +1090,7 @@ name = "守寺僧兵"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1128,12 +1128,12 @@ name = "守寺僧兵"
   }
 
   goods = [
-    { id = items.niupidai.id },
-    { id = items.qingke_m.id }
+    { id = xueshan.items.niupidai.id },
+    { id = xueshan.items.qingke_m.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1173,7 +1173,7 @@ name = "守寺僧兵"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1699,7 +1699,7 @@ name = "守寺僧兵"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

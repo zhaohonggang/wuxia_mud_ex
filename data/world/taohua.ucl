@@ -24,7 +24,7 @@ zones "taohua" {
   room_items "bingqi" {
     room_id = rooms.bingqi.id
     items = [
-      { id = items.taojian.id }    ]
+      { id = taohua.items.taojian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/taohua/chufang.c by LPCConverter
@@ -143,24 +143,24 @@ item_desc = {
         refs = [
           { id = characters.yapu.id },
           { id = characters.yapu.id },
-          { id = items.bagua.id },
-          { id = items.xiang.id },
-          { id = items.zhuxiao.id }
+          { id = taohua.items.bagua.id },
+          { id = taohua.items.xiang.id },
+          { id = taohua.items.zhuxiao.id }
         ]
       },
       {
         refs = [
           { id = characters.yapu.id },
           { id = characters.yapu.id },
-          { id = items.xiang.id },
-          { id = items.zhuxiao.id }
+          { id = taohua.items.xiang.id },
+          { id = taohua.items.zhuxiao.id }
         ]
       },
       {
         refs = [
           { id = characters.yapu.id },
           { id = characters.yapu.id },
-          { id = items.zhuxiao.id }
+          { id = taohua.items.zhuxiao.id }
         ]
       }
     ]
@@ -284,7 +284,7 @@ item_desc = {
   room_items "houyuan" {
     room_id = rooms.houyuan.id
     items = [
-      { id = items.shizi.id }    ]
+      { id = taohua.items.shizi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/taohua/lantian.c by LPCConverter
@@ -379,43 +379,43 @@ item_desc = {
     sets = [
       {
         refs = [
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.haoyue.id },
-          { id = items.lv5b.id }
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.haoyue.id },
+          { id = clone_lib.items.lv5b.id }
         ]
       },
       {
         refs = [
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.lv5a.id }
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.lv5a.id }
         ]
       },
       {
         refs = [
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.gold.id },
-          { id = items.lv5d.id }
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.gold.id },
+          { id = clone_lib.items.lv5d.id }
         ]
       },
       {
         refs = [
-          { id = items.gold.id }
+          { id = clone_lib.items.gold.id }
         ]
       }
     ]
@@ -590,9 +590,9 @@ item_desc = {
   room_items "shufang" {
     room_id = rooms.shufang.id
     items = [
-      { id = [items.yijing0.id,items.yijing1.id,items.yijing2.id,items.yijing3.id] },
-      { id = [items.yijing0.id,items.yijing1.id,items.yijing2.id,items.yijing3.id] },
-      { id = items.jiuzhang.id }    ]
+      { id = [clone_lib.items.yijing0.id,clone_lib.items.yijing1.id,clone_lib.items.yijing2.id,clone_lib.items.yijing3.id] },
+      { id = [clone_lib.items.yijing0.id,clone_lib.items.yijing1.id,clone_lib.items.yijing2.id,clone_lib.items.yijing3.id] },
+      { id = clone_lib.items.jiuzhang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/taohua/siguoshi.c by LPCConverter
@@ -871,7 +871,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -902,7 +902,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -938,7 +938,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -976,7 +976,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1009,7 +1009,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1052,7 +1052,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1085,7 +1085,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

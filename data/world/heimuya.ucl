@@ -373,8 +373,8 @@ direction = ~
   room_items "chufang1" {
     room_id = rooms.chufang1.id
     items = [
-      { id = items.tea.id },
-      { id = items.sherou.id }    ]
+      { id = heimuya.items.tea.id },
+      { id = clone_lib.items.sherou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/heimuya/chufang2.c by LPCConverter
@@ -405,8 +405,8 @@ direction = ~
   room_items "chufang2" {
     room_id = rooms.chufang2.id
     items = [
-      { id = items.tea.id },
-      { id = items.sherou.id }    ]
+      { id = heimuya.items.tea.id },
+      { id = clone_lib.items.sherou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/heimuya/dating1.c by LPCConverter
@@ -2082,8 +2082,8 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.caomei.id }
+    { id = clone_lib.items.cloth.id },
+    { id = baituo.items.caomei.id }
   ]
 
     }
@@ -2122,8 +2122,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2170,7 +2170,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2217,8 +2217,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2267,7 +2267,7 @@ name = "日月弟子"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2316,7 +2316,7 @@ name = "日月弟子"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2365,8 +2365,8 @@ name = "日月弟子"
 
 
   carry = [
-    { id = items.changbian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changbian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2414,8 +2414,8 @@ name = "青旗弟子"
 
 
   carry = [
-    { id = items.gangzhang.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangzhang.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2483,8 +2483,8 @@ name = "青旗弟子"
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2522,7 +2522,7 @@ name = "青旗弟子"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2543,7 +2543,7 @@ name = "青旗弟子"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2574,7 +2574,7 @@ name = "青旗弟子"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2605,7 +2605,7 @@ name = "侍女"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2635,8 +2635,8 @@ name = "杨莲亭"
 
 
   carry = [
-    { id = items.yaoshi.id },
-    { id = items.zaohong.id }
+    { id = heimuya.items.yaoshi.id },
+    { id = heimuya.items.zaohong.id }
   ]
 
     }
@@ -2664,7 +2664,7 @@ name = "杨莲亭"
 
 
   carry = [
-    { id = items.zichoush.id }
+    { id = heimuya.items.zichoush.id }
   ]
 
     }
@@ -3434,7 +3434,7 @@ name = "杨莲亭"
 
       # LPC ren.c: carry_object("/d/heimuya/npc/obj/zaohong")->wear()
       carry = [
-        { id = items.zaohong.id }
+        { id = heimuya.items.zaohong.id }
       ]
   prepared = {
     strike = "guzhuo-zhang"
@@ -3486,7 +3486,7 @@ name = "杨莲亭"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3653,7 +3653,7 @@ name = "杨莲亭"
 
   carry = [
     { id = heimuya.items.zhen.id },
-    { id = items.changpao.id }
+    { id = clone_lib.items.changpao.id }
   ]
 
   prepared = {

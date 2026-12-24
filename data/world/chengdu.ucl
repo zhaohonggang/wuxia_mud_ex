@@ -472,7 +472,7 @@ direction = "west"
   room_items "minju" {
     room_id = rooms.minju.id
     items = [
-      { id = items.shelf.id }    ]
+      { id = chengdu.items.shelf.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/chengdu/nanheqiaos.c by LPCConverter
@@ -2038,7 +2038,7 @@ direction = "up"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2102,56 +2102,56 @@ direction = "up"
 
 
   carry = [
-    { id = items.expert_sword.id },
-    { id = items.expert_sword.id },
-    { id = items.expert_sword.id },
-    { id = items.expert_sword.id },
-    { id = items.expert_sword.id },
-    { id = items.expert_blade.id },
-    { id = items.expert_blade.id },
-    { id = items.expert_blade.id },
-    { id = items.expert_blade.id },
-    { id = items.expert_blade.id },
-    { id = items.expert_dagger.id },
-    { id = items.expert_dagger.id },
-    { id = items.expert_dagger.id },
-    { id = items.expert_dagger.id },
-    { id = items.expert_dagger.id },
-    { id = items.expert_unarmed.id },
-    { id = items.expert_unarmed.id },
-    { id = items.expert_unarmed.id },
-    { id = items.expert_unarmed.id },
-    { id = items.expert_unarmed.id },
-    { id = items.expert_dodge.id },
-    { id = items.expert_dodge.id },
-    { id = items.expert_dodge.id },
-    { id = items.expert_dodge.id },
-    { id = items.expert_dodge.id },
-    { id = items.expert_parry.id },
-    { id = items.expert_parry.id },
-    { id = items.expert_parry.id },
-    { id = items.expert_parry.id },
-    { id = items.expert_parry.id },
-    { id = items.expert_force.id },
-    { id = items.expert_force.id },
-    { id = items.expert_force.id },
-    { id = items.expert_force.id },
-    { id = items.expert_force.id },
-    { id = items.expert_staff.id },
-    { id = items.expert_staff.id },
-    { id = items.expert_staff.id },
-    { id = items.expert_staff.id },
-    { id = items.expert_staff.id },
-    { id = items.expert_whip.id },
-    { id = items.expert_whip.id },
-    { id = items.expert_whip.id },
-    { id = items.expert_whip.id },
-    { id = items.expert_whip.id },
-    { id = items.expert_throwing.id },
-    { id = items.expert_throwing.id },
-    { id = items.expert_throwing.id },
-    { id = items.expert_throwing.id },
-    { id = items.expert_throwing.id }
+    { id = clone_lib.items.expert_sword.id },
+    { id = clone_lib.items.expert_sword.id },
+    { id = clone_lib.items.expert_sword.id },
+    { id = clone_lib.items.expert_sword.id },
+    { id = clone_lib.items.expert_sword.id },
+    { id = clone_lib.items.expert_blade.id },
+    { id = clone_lib.items.expert_blade.id },
+    { id = clone_lib.items.expert_blade.id },
+    { id = clone_lib.items.expert_blade.id },
+    { id = clone_lib.items.expert_blade.id },
+    { id = clone_lib.items.expert_dagger.id },
+    { id = clone_lib.items.expert_dagger.id },
+    { id = clone_lib.items.expert_dagger.id },
+    { id = clone_lib.items.expert_dagger.id },
+    { id = clone_lib.items.expert_dagger.id },
+    { id = clone_lib.items.expert_unarmed.id },
+    { id = clone_lib.items.expert_unarmed.id },
+    { id = clone_lib.items.expert_unarmed.id },
+    { id = clone_lib.items.expert_unarmed.id },
+    { id = clone_lib.items.expert_unarmed.id },
+    { id = clone_lib.items.expert_dodge.id },
+    { id = clone_lib.items.expert_dodge.id },
+    { id = clone_lib.items.expert_dodge.id },
+    { id = clone_lib.items.expert_dodge.id },
+    { id = clone_lib.items.expert_dodge.id },
+    { id = clone_lib.items.expert_parry.id },
+    { id = clone_lib.items.expert_parry.id },
+    { id = clone_lib.items.expert_parry.id },
+    { id = clone_lib.items.expert_parry.id },
+    { id = clone_lib.items.expert_parry.id },
+    { id = clone_lib.items.expert_force.id },
+    { id = clone_lib.items.expert_force.id },
+    { id = clone_lib.items.expert_force.id },
+    { id = clone_lib.items.expert_force.id },
+    { id = clone_lib.items.expert_force.id },
+    { id = clone_lib.items.expert_staff.id },
+    { id = clone_lib.items.expert_staff.id },
+    { id = clone_lib.items.expert_staff.id },
+    { id = clone_lib.items.expert_staff.id },
+    { id = clone_lib.items.expert_staff.id },
+    { id = clone_lib.items.expert_whip.id },
+    { id = clone_lib.items.expert_whip.id },
+    { id = clone_lib.items.expert_whip.id },
+    { id = clone_lib.items.expert_whip.id },
+    { id = clone_lib.items.expert_whip.id },
+    { id = clone_lib.items.expert_throwing.id },
+    { id = clone_lib.items.expert_throwing.id },
+    { id = clone_lib.items.expert_throwing.id },
+    { id = clone_lib.items.expert_throwing.id },
+    { id = clone_lib.items.expert_throwing.id }
   ]
 
 
@@ -2189,56 +2189,56 @@ direction = "up"
 
 
   carry = [
-    { id = items.advance_sword.id },
-    { id = items.advance_sword.id },
-    { id = items.advance_sword.id },
-    { id = items.advance_sword.id },
-    { id = items.advance_sword.id },
-    { id = items.advance_blade.id },
-    { id = items.advance_blade.id },
-    { id = items.advance_blade.id },
-    { id = items.advance_blade.id },
-    { id = items.advance_blade.id },
-    { id = items.advance_dagger.id },
-    { id = items.advance_dagger.id },
-    { id = items.advance_dagger.id },
-    { id = items.advance_dagger.id },
-    { id = items.advance_dagger.id },
-    { id = items.advance_unarmed.id },
-    { id = items.advance_unarmed.id },
-    { id = items.advance_unarmed.id },
-    { id = items.advance_unarmed.id },
-    { id = items.advance_unarmed.id },
-    { id = items.advance_dodge.id },
-    { id = items.advance_dodge.id },
-    { id = items.advance_dodge.id },
-    { id = items.advance_dodge.id },
-    { id = items.advance_dodge.id },
-    { id = items.advance_parry.id },
-    { id = items.advance_parry.id },
-    { id = items.advance_parry.id },
-    { id = items.advance_parry.id },
-    { id = items.advance_parry.id },
-    { id = items.advance_force.id },
-    { id = items.advance_force.id },
-    { id = items.advance_force.id },
-    { id = items.advance_force.id },
-    { id = items.advance_force.id },
-    { id = items.advance_staff.id },
-    { id = items.advance_staff.id },
-    { id = items.advance_staff.id },
-    { id = items.advance_staff.id },
-    { id = items.advance_staff.id },
-    { id = items.advance_whip.id },
-    { id = items.advance_whip.id },
-    { id = items.advance_whip.id },
-    { id = items.advance_whip.id },
-    { id = items.advance_whip.id },
-    { id = items.advance_throwing.id },
-    { id = items.advance_throwing.id },
-    { id = items.advance_throwing.id },
-    { id = items.advance_throwing.id },
-    { id = items.advance_throwing.id }
+    { id = clone_lib.items.advance_sword.id },
+    { id = clone_lib.items.advance_sword.id },
+    { id = clone_lib.items.advance_sword.id },
+    { id = clone_lib.items.advance_sword.id },
+    { id = clone_lib.items.advance_sword.id },
+    { id = clone_lib.items.advance_blade.id },
+    { id = clone_lib.items.advance_blade.id },
+    { id = clone_lib.items.advance_blade.id },
+    { id = clone_lib.items.advance_blade.id },
+    { id = clone_lib.items.advance_blade.id },
+    { id = clone_lib.items.advance_dagger.id },
+    { id = clone_lib.items.advance_dagger.id },
+    { id = clone_lib.items.advance_dagger.id },
+    { id = clone_lib.items.advance_dagger.id },
+    { id = clone_lib.items.advance_dagger.id },
+    { id = clone_lib.items.advance_unarmed.id },
+    { id = clone_lib.items.advance_unarmed.id },
+    { id = clone_lib.items.advance_unarmed.id },
+    { id = clone_lib.items.advance_unarmed.id },
+    { id = clone_lib.items.advance_unarmed.id },
+    { id = clone_lib.items.advance_dodge.id },
+    { id = clone_lib.items.advance_dodge.id },
+    { id = clone_lib.items.advance_dodge.id },
+    { id = clone_lib.items.advance_dodge.id },
+    { id = clone_lib.items.advance_dodge.id },
+    { id = clone_lib.items.advance_parry.id },
+    { id = clone_lib.items.advance_parry.id },
+    { id = clone_lib.items.advance_parry.id },
+    { id = clone_lib.items.advance_parry.id },
+    { id = clone_lib.items.advance_parry.id },
+    { id = clone_lib.items.advance_force.id },
+    { id = clone_lib.items.advance_force.id },
+    { id = clone_lib.items.advance_force.id },
+    { id = clone_lib.items.advance_force.id },
+    { id = clone_lib.items.advance_force.id },
+    { id = clone_lib.items.advance_staff.id },
+    { id = clone_lib.items.advance_staff.id },
+    { id = clone_lib.items.advance_staff.id },
+    { id = clone_lib.items.advance_staff.id },
+    { id = clone_lib.items.advance_staff.id },
+    { id = clone_lib.items.advance_whip.id },
+    { id = clone_lib.items.advance_whip.id },
+    { id = clone_lib.items.advance_whip.id },
+    { id = clone_lib.items.advance_whip.id },
+    { id = clone_lib.items.advance_whip.id },
+    { id = clone_lib.items.advance_throwing.id },
+    { id = clone_lib.items.advance_throwing.id },
+    { id = clone_lib.items.advance_throwing.id },
+    { id = clone_lib.items.advance_throwing.id },
+    { id = clone_lib.items.advance_throwing.id }
   ]
 
 
@@ -2276,7 +2276,7 @@ direction = "up"
 
 
   carry = [
-    { id = items.gangdao.id }
+    { id = clone_lib.items.gangdao.id }
   ]
 
     }
@@ -2309,7 +2309,7 @@ direction = "up"
 
 
   carry = [
-    { id = items.gangdao.id }
+    { id = clone_lib.items.gangdao.id }
   ]
 
     }
@@ -2382,7 +2382,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2406,10 +2406,10 @@ chats = [
   }
 
   goods = [
-    { id = items.feihuangshi.id },
-    { id = items.flower_leaf.id },
-    { id = items.tea_leaf.id },
-    { id = items.tielianzi.id }
+    { id = clone_lib.items.feihuangshi.id },
+    { id = clone_lib.items.flower_leaf.id },
+    { id = clone_lib.items.tea_leaf.id },
+    { id = clone_lib.items.tielianzi.id }
   ]
 
   skills = [
@@ -2419,7 +2419,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2453,7 +2453,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2475,7 +2475,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2512,13 +2512,13 @@ chats = [
   }
 
   goods = [
-    { id = items.jitui.id },
-    { id = items.jiudai.id },
-    { id = items.baozi.id }
+    { id = clone_lib.items.jitui.id },
+    { id = clone_lib.items.jiudai.id },
+    { id = clone_lib.items.baozi.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2600,9 +2600,9 @@ chats = [
 
 
   carry = [
-    { id = items.jitui.id },
-    { id = items.jiudai.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.jitui.id },
+    { id = clone_lib.items.jiudai.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2646,7 +2646,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3043,8 +3043,8 @@ chats = [
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -3107,7 +3107,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3130,7 +3130,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3159,8 +3159,8 @@ chats = [
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }

@@ -78,7 +78,7 @@ zones "huanghe" {
   room_items "caodi2" {
     room_id = rooms.caodi2.id
     items = [
-      { id = items.eluanshi.id }    ]
+      { id = huanghe.items.eluanshi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/huanghe/dacaigou.c by LPCConverter
@@ -867,8 +867,8 @@ item_desc = {
   room_items "shixiazi" {
     room_id = rooms.shixiazi.id
     items = [
-      { id = items.city_shitou.id },
-      { id = items.eluanshi.id }    ]
+      { id = clone_lib.items.city_shitou.id },
+      { id = huanghe.items.eluanshi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/huanghe/shulin1.c by LPCConverter
@@ -906,7 +906,7 @@ item_desc = {
   room_items "shulin1" {
     room_id = rooms.shulin1.id
     items = [
-      { id = items.shuzhi.id }    ]
+      { id = huanghe.items.shuzhi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/huanghe/shulin2.c by LPCConverter
@@ -1435,7 +1435,7 @@ name = "大汉"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1459,8 +1459,8 @@ name = "大汉"
   }
 
   carry = [
-    { id = items.tieqiao.id },
-    { id = items.cloth.id }
+    { id = huanghe.items.tieqiao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1494,8 +1494,8 @@ name = "大汉"
 
 
   carry = [
-    { id = items.fork.id },
-    { id = items.cloth.id }
+    { id = huanghe.items.fork.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1524,7 +1524,7 @@ name = "大汉"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1562,7 +1562,7 @@ name = "大汉"
 
 
   carry = [
-    { id = items.changpao.id }
+    { id = clone_lib.items.changpao.id }
   ]
 
     }
@@ -1599,8 +1599,8 @@ name = "马青雄"
 
 
   carry = [
-    { id = items.changbian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changbian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1635,8 +1635,8 @@ name = "马贼"
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
 
@@ -1685,8 +1685,8 @@ name = "蒙面人"
 
 
   carry = [
-    { id = items.fenshuici.id },
-    { id = items.shuikao.id }
+    { id = huanghe.items.fenshuici.id },
+    { id = huanghe.items.shuikao.id }
   ]
 
     }
@@ -1758,8 +1758,8 @@ name = "彭连虎"
 
 
   carry = [
-    { id = items.axe.id },
-    { id = items.cloth.id }
+    { id = huanghe.items.axe.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1783,8 +1783,8 @@ name = "彭连虎"
   }
 
   carry = [
-    { id = items.futou.id },
-    { id = items.cloth.id }
+    { id = huanghe.items.futou.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1820,7 +1820,7 @@ name = "彭连虎"
 
   carry = [
     { id = hangzhou.items.tiejiang.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }
@@ -1855,8 +1855,8 @@ name = "彭连虎"
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1891,8 +1891,8 @@ name = "彭连虎"
 
 
   carry = [
-    { id = items.changqiang.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changqiang.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1947,7 +1947,7 @@ name = "彭连虎"
   carry = [
     # LPC d/huanghe/npc/wudong.c:65-72 单件「祁连五绝指」：无人持有且 random(10)==1 才给出。
     { id = clone_lib.items.qilian.id singleton = true chance = 10 },
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -1979,7 +1979,7 @@ name = "彭连虎"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2017,8 +2017,8 @@ name = "彭连虎"
 
 
   carry = [
-    { id = items.changqiang.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.changqiang.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
     }
@@ -2054,7 +2054,7 @@ name = "彭连虎"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2479,8 +2479,8 @@ name = "彭连虎"
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -2553,8 +2553,8 @@ name = "彭连虎"
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }

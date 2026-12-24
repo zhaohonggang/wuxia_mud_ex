@@ -24,10 +24,10 @@ zones "tiezhang" {
   room_items "bqshi" {
     room_id = rooms.bqshi.id
     items = [
-      { id = items.gangdao.id },
-      { id = items.gangjian.id },
-      { id = items.gangzhang.id },
-      { id = items.changbian.id }    ]
+      { id = clone_lib.items.gangdao.id },
+      { id = clone_lib.items.gangjian.id },
+      { id = clone_lib.items.gangzhang.id },
+      { id = clone_lib.items.changbian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/tiezhang/chufang.c by LPCConverter
@@ -52,9 +52,9 @@ zones "tiezhang" {
   room_items "chufang" {
     room_id = rooms.chufang.id
     items = [
-      { id = items.hsnr.id },
-      { id = items.ruzhu.id },
-      { id = items.fan.id }    ]
+      { id = tiezhang.items.hsnr.id },
+      { id = tiezhang.items.ruzhu.id },
+      { id = tiezhang.items.fan.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/tiezhang/dezj.c by LPCConverter
@@ -1446,7 +1446,7 @@ name = "黑衣帮众"
 
 
   carry = [
-    { id = items.black_cloth.id }
+    { id = tiezhang.items.black_cloth.id }
   ]
 
     }
@@ -1490,7 +1490,7 @@ name = "黑衣帮众"
 
 
   carry = [
-    { id = items.black_cloth.id }
+    { id = tiezhang.items.black_cloth.id }
   ]
 
     }
@@ -1530,8 +1530,8 @@ name = "黑衣帮众"
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.green_cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = tiezhang.items.green_cloth.id }
   ]
 
     }
@@ -1663,7 +1663,7 @@ name = "黑衣帮众"
 
 
   carry = [
-    { id = items.black_cloth.id }
+    { id = tiezhang.items.black_cloth.id }
   ]
 
     }
@@ -1708,7 +1708,7 @@ name = "灰衣帮众"
 
 
   carry = [
-    { id = items.black_cloth.id }
+    { id = tiezhang.items.black_cloth.id }
   ]
 
     }
@@ -1753,7 +1753,7 @@ name = "麻衣长老"
 
 
   carry = [
-    { id = items.black_cloth.id }
+    { id = tiezhang.items.black_cloth.id }
   ]
 
     }
@@ -1783,7 +1783,7 @@ name = "麻衣长老"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 

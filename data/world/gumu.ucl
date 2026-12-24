@@ -1546,7 +1546,7 @@ item_desc = {
   room_items "xiaowu1" {
     room_id = rooms.xiaowu1.id
     items = [
-      { id = items.fengmi.id }    ]
+      { id = gumu.items.fengmi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/gumu/xiaowu2.c by LPCConverter
@@ -1572,7 +1572,7 @@ item_desc = {
   room_items "xiaowu2" {
     room_id = rooms.xiaowu2.id
     items = [
-      { id = items.fengmi.id }    ]
+      { id = gumu.items.fengmi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/gumu/xiaowu3.c by LPCConverter
@@ -1597,7 +1597,7 @@ item_desc = {
   room_items "xiaowu3" {
     room_id = rooms.xiaowu3.id
     items = [
-      { id = items.ping.id }    ]
+      { id = gumu.items.ping.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/gumu/xiuxishi.c by LPCConverter
@@ -1721,8 +1721,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -1853,7 +1853,7 @@ item_desc = {
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

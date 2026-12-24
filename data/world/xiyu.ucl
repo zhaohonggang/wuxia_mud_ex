@@ -125,12 +125,12 @@ zones "xiyu" {
   room_items "cangku" {
     room_id = rooms.cangku.id
     items = [
-      { id = items.hulu.id },
-      { id = items.menghan_yao.id },
-      { id = items.xxqingxin_san.id },
-      { id = items.shoutao.id },
-      { id = items.muding.id },
-      { id = items.dujing_1.id }    ]
+      { id = xiyu.items.hulu.id },
+      { id = xiyu.items.menghan_yao.id },
+      { id = xiyu.items.xxqingxin_san.id },
+      { id = xiyu.items.shoutao.id },
+      { id = clone_lib.items.muding.id },
+      { id = clone_lib.items.dujing_1.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/houdong.c by LPCConverter
@@ -355,7 +355,7 @@ direction = "west"
   room_items "luzhou" {
     room_id = rooms.luzhou.id
     items = [
-      { id = items.hamigua.id }    ]
+      { id = xiyu.items.hamigua.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/majiu.c by LPCConverter
@@ -1149,7 +1149,7 @@ item_desc = {
   room_items "tianroad4" {
     room_id = rooms.tianroad4.id
     items = [
-      { id = items.xuelian1.id }    ]
+      { id = clone_lib.items.xuelian1.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/tianroad5.c by LPCConverter
@@ -1225,7 +1225,7 @@ item_desc = {
   room_items "wuchang2" {
     room_id = rooms.wuchang2.id
     items = [
-      { id = items.yangrou.id }    ]
+      { id = clone_lib.items.yangrou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/wuchang3.c by LPCConverter
@@ -1437,7 +1437,7 @@ item_desc = {
   room_items "xxh5" {
     room_id = rooms.xxh5.id
     items = [
-      { id = items.yangrou.id }    ]
+      { id = clone_lib.items.yangrou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/xxh6.c by LPCConverter
@@ -1598,7 +1598,7 @@ behavior_config = {
   room_items "xxroad6" {
     room_id = rooms.xxroad6.id
     items = [
-      { id = items.yangrou.id }    ]
+      { id = clone_lib.items.yangrou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/xxroad7.c by LPCConverter
@@ -1701,8 +1701,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.wcloth.id },
-    { id = items.dongbula.id }
+    { id = clone_lib.items.wcloth.id },
+    { id = xiyu.items.dongbula.id }
   ]
 
 
@@ -1737,8 +1737,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.wcloth.id },
-    { id = items.changbian.id }
+    { id = clone_lib.items.wcloth.id },
+    { id = clone_lib.items.changbian.id }
   ]
 
     }
@@ -1771,8 +1771,8 @@ behavior_config = {
 
 
   carry = [
-    { id = items.blade.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.blade.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
 
@@ -1842,8 +1842,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.tongbo.id }
+    { id = clone_lib.items.cloth.id },
+    { id = xiyu.items.tongbo.id }
   ]
 
     }
@@ -1924,8 +1924,8 @@ name = "采花子"
 
 
   carry = [
-    { id = items.yaochu.id },
-    { id = items.xuelian1.id }
+    { id = xiyu.items.yaochu.id },
+    { id = clone_lib.items.xuelian1.id }
   ]
 
     }
@@ -1971,8 +1971,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.tonggu.id }
+    { id = clone_lib.items.cloth.id },
+    { id = xiyu.items.tonggu.id }
   ]
 
     }
@@ -2018,8 +2018,8 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.tonghao.id }
+    { id = clone_lib.items.cloth.id },
+    { id = xiyu.items.tonghao.id }
   ]
 
     }
@@ -2062,8 +2062,8 @@ chats = [
 
 
   carry = [
-    { id = items.wcloth.id },
-    { id = items.bian.id }
+    { id = clone_lib.items.wcloth.id },
+    { id = clone_lib.items.bian.id }
   ]
 
     }
@@ -2089,7 +2089,7 @@ chats = [
   }
 
   carry = [
-    { id = items.wcloth.id }
+    { id = clone_lib.items.wcloth.id }
   ]
 
     }
@@ -2113,11 +2113,11 @@ chats = [
   }
 
   goods = [
-    { id = items.hu.id },
-    { id = items.nang.id },
-    { id = items.fire.id },
-    { id = items.hamigua.id },
-    { id = items.dongbula.id }
+    { id = xiyu.items.hu.id },
+    { id = xiyu.items.nang.id },
+    { id = xiyu.items.fire.id },
+    { id = xiyu.items.hamigua.id },
+    { id = xiyu.items.dongbula.id }
   ]
 
   skills = [
@@ -2127,7 +2127,7 @@ chats = [
 
 
   carry = [
-    { id = items.wcloth.id }
+    { id = clone_lib.items.wcloth.id }
   ]
 
 
@@ -2153,7 +2153,7 @@ chats = [
 
   # LPC d/xiyu/npc/shachong.c die(): new __DIR__"shachongke" → move(environment())
   loot = [
-    { id = items.shachongke.id }
+    { id = xiyu.items.shachongke.id }
   ]
 
   combat = {
@@ -2243,8 +2243,8 @@ chats = [
 
 
   carry = [
-    { id = items.wandao.id },
-    { id = items.changpao.id }
+    { id = clone_lib.items.wandao.id },
+    { id = clone_lib.items.changpao.id }
   ]
 
     }
@@ -2269,7 +2269,7 @@ chats = [
   }
 
   carry = [
-    { id = items.wcloth.id }
+    { id = clone_lib.items.wcloth.id }
   ]
 
   chat_chance_combat = 50
@@ -2305,8 +2305,8 @@ name = "武将"
 
 
   carry = [
-    { id = items.gangjian.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangjian.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
 
@@ -3105,7 +3105,7 @@ name = "武将"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

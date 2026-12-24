@@ -699,11 +699,15 @@ defmodule Kantele.Character.Commands do
 
   module(BanCommand) do
     parse("ban", :run, fn command ->
-      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
+      command
+      |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("禁止", :run, fn command ->
-      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
+      command
+      |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9, 0x4E00..0x9FFF]))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 

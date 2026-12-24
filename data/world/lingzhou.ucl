@@ -649,7 +649,7 @@ doors = {
   room_items "luorilin2" {
     room_id = rooms.luorilin2.id
     items = [
-      { id = items.shuzhi.id } ]
+      { id = lingzhou.items.shuzhi.id } ]
   }
 
 # Generated from C:/files/git/mud/d/lingzhou/majiu.c by LPCConverter
@@ -1331,7 +1331,7 @@ doors = {
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1371,8 +1371,8 @@ name = "皇宫卫士"
 
 
   carry = [
-    { id = items.tiejia.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.tiejia.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
     }
@@ -1409,8 +1409,8 @@ name = "郝连铁树"
 
 
   carry = [
-    { id = items.tiejia.id },
-    { id = items.changqiang.id }
+    { id = clone_lib.items.tiejia.id },
+    { id = clone_lib.items.changqiang.id }
   ]
 
     }
@@ -1498,7 +1498,7 @@ name = "南海鳄神"
 
 
   carry = [
-    { id = items.bupao.id }
+    { id = clone_lib.items.bupao.id }
   ]
 
     }
@@ -1533,7 +1533,7 @@ name = "努儿海"
 
 
   carry = [
-    { id = items.tiejia.id }
+    { id = clone_lib.items.tiejia.id }
   ]
 
 
@@ -1575,8 +1575,8 @@ name = "石人武士"
 
 
   carry = [
-    { id = items.tiejia.id },
-    { id = items.changqiang.id }
+    { id = clone_lib.items.tiejia.id },
+    { id = clone_lib.items.changqiang.id }
   ]
 
     }
@@ -1630,8 +1630,8 @@ name = "石人武士"
   }
 
   goods = [
-    { id = items.paomo.id },
-    { id = items.kaoyangtui.id },
+    { id = lingzhou.items.paomo.id },
+    { id = lingzhou.items.kaoyangtui.id },
     { id = xiyu.items.nang.id },
     { id = xiyu.items.hu.id },
     { id = xiyu.items.yangrou.id }
@@ -1639,7 +1639,7 @@ name = "石人武士"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -1683,8 +1683,8 @@ name = "校尉"
 
 
   carry = [
-    { id = items.junfu.id },
-    { id = items.wandao.id }
+    { id = clone_lib.items.junfu.id },
+    { id = clone_lib.items.wandao.id }
   ]
 
     }
@@ -1719,8 +1719,8 @@ name = "西夏兵"
 
 
   carry = [
-    { id = items.changqiang.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.changqiang.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }
@@ -1768,8 +1768,8 @@ name = "叶二娘"
 
 
   carry = [
-    { id = items.bupao.id },
-    { id = items.gangdao.id }
+    { id = clone_lib.items.bupao.id },
+    { id = clone_lib.items.gangdao.id }
   ]
 
     }
@@ -1804,8 +1804,8 @@ name = "一品堂武士"
 
 
   carry = [
-    { id = items.tiejia.id },
-    { id = items.gangdao.id }
+    { id = clone_lib.items.tiejia.id },
+    { id = clone_lib.items.gangdao.id }
   ]
 
     }
@@ -1850,7 +1850,7 @@ name = "云中鹤"
 
 
   carry = [
-    { id = items.bupao.id }
+    { id = clone_lib.items.bupao.id }
   ]
 
     }
@@ -1880,7 +1880,7 @@ name = "云中鹤"
 }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2095,7 +2095,7 @@ name = "云中鹤"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

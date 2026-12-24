@@ -227,7 +227,7 @@ direction = "south"
   room_items "road1" {
     room_id = rooms.road1.id
     items = [
-      { id = items.shikuai.id }    ]
+      { id = foshan.items.shikuai.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/foshan/road10.c by LPCConverter
@@ -257,7 +257,7 @@ direction = "south"
   room_items "road10" {
     room_id = rooms.road10.id
     items = [
-      { id = items.hua3.id }    ]
+      { id = foshan.items.hua3.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/foshan/road11.c by LPCConverter
@@ -286,7 +286,7 @@ direction = "south"
   room_items "road11" {
     room_id = rooms.road11.id
     items = [
-      { id = items.shikuai.id }    ]
+      { id = foshan.items.shikuai.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/foshan/road12.c by LPCConverter
@@ -347,7 +347,7 @@ direction = "south"
   room_items "road13" {
     room_id = rooms.road13.id
     items = [
-      { id = items.shuzhi.id }    ]
+      { id = foshan.items.shuzhi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/foshan/road14.c by LPCConverter
@@ -376,7 +376,7 @@ direction = "south"
   room_items "road14" {
     room_id = rooms.road14.id
     items = [
-      { id = items.hua3.id }    ]
+      { id = foshan.items.hua3.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/foshan/road2.c by LPCConverter
@@ -405,7 +405,7 @@ direction = "south"
   room_items "road2" {
     room_id = rooms.road2.id
     items = [
-      { id = items.hua1.id }    ]
+      { id = foshan.items.hua1.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/foshan/road3.c by LPCConverter
@@ -534,7 +534,7 @@ direction = "south"
   room_items "road7" {
     room_id = rooms.road7.id
     items = [
-      { id = items.shuzhi.id }    ]
+      { id = foshan.items.shuzhi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/foshan/road8.c by LPCConverter
@@ -591,7 +591,7 @@ direction = "south"
   room_items "road9" {
     room_id = rooms.road9.id
     items = [
-      { id = items.hua2.id }    ]
+      { id = foshan.items.hua2.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/foshan/southgate.c by LPCConverter
@@ -887,7 +887,7 @@ direction = "south"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -922,7 +922,7 @@ direction = "south"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -962,8 +962,8 @@ direction = "south"
 
 
   carry = [
-    { id = items.fu_cloth.id },
-    { id = items.jade_belt.id }
+    { id = city.items.fu_cloth.id },
+    { id = city.items.jade_belt.id }
   ]
 
     }
@@ -989,7 +989,7 @@ direction = "south"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1016,7 +1016,7 @@ direction = "south"
 
 
   carry = [
-    { id = items.magcloth.id }
+    { id = foshan.items.magcloth.id }
   ]
 
     }
@@ -1043,7 +1043,7 @@ direction = "south"
 
 
   carry = [
-    { id = items.magcloth.id }
+    { id = foshan.items.magcloth.id }
   ]
 
     }
@@ -1098,7 +1098,7 @@ direction = "south"
   carry = [
     # LPC d/foshan/npc/youming.c:65-72 单件「幽冥指」：无人持有且 random(10)==1 才给出。
     { id = clone_lib.items.youmingzhi.id singleton = true chance = 10 },
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -1126,7 +1126,7 @@ direction = "south"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
       engage = {
@@ -1171,7 +1171,7 @@ direction = "south"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1207,8 +1207,8 @@ chats = [
 
 
   carry = [
-    { id = items.caidao.id },
-    { id = items.cloth.id }
+    { id = foshan.items.caidao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1234,7 +1234,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1620,7 +1620,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -1643,7 +1643,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

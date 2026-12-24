@@ -48,8 +48,8 @@ zones "hangzhou" {
   room_items "baoshishan" {
     room_id = rooms.baoshishan.id
     items = [
-      { id = items.shitou.id },
-      { id = items.eluanshi.id }    ]
+      { id = hangzhou.items.shitou.id },
+      { id = hangzhou.items.eluanshi.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/hangzhou/baoshuta.c by LPCConverter
@@ -2899,8 +2899,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.tiedan.id }
+    { id = clone_lib.items.cloth.id },
+    { id = hangzhou.items.tiedan.id }
   ]
 
     }
@@ -2949,7 +2949,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   prepared = {
@@ -3002,7 +3002,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   prepared = {
@@ -3063,8 +3063,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.jinduan.id },
-    { id = items.yaodai.id }
+    { id = clone_lib.items.jinduan.id },
+    { id = clone_lib.items.yaodai.id }
   ]
 
   chat_chance_combat = 80
@@ -3160,9 +3160,9 @@ item_desc = {
 
 
   carry = [
-    { id = items.cuiyu.id },
-    { id = items.huangshan.id },
-    { id = items.shortsword.id }
+    { id = hangzhou.items.cuiyu.id },
+    { id = hangzhou.items.huangshan.id },
+    { id = hangzhou.items.shortsword.id }
   ]
 
   chat_chance_combat = 120
@@ -3213,7 +3213,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
+    { id = clone_lib.items.cloth.id },
     { id = hangzhou.items.tiejiang.id }
   ]
 
@@ -3279,7 +3279,7 @@ item_desc = {
 
   carry = [
     { id = wudang.items.greyrobe.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.changjian.id }
   ]
 
   chat_chance_combat = 60
@@ -3338,8 +3338,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.jinduan.id },
-    { id = items.gangdao.id }
+    { id = clone_lib.items.jinduan.id },
+    { id = clone_lib.items.gangdao.id }
   ]
 
   prepared = {
@@ -3391,8 +3391,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.tiedan.id }
+    { id = clone_lib.items.cloth.id },
+    { id = hangzhou.items.tiedan.id }
   ]
 
     }
@@ -3441,8 +3441,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
   prepared = {
@@ -3497,7 +3497,7 @@ item_desc = {
 
   carry = [
     { id = wudang.items.bluecloth.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.changjian.id }
   ]
 
     }
@@ -3547,7 +3547,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   coagents = [
@@ -3603,7 +3603,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = wudang.items.greyrobe.id }
   ]
 
@@ -3660,8 +3660,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.changbian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.changbian.id }
   ]
 
     }
@@ -3714,8 +3714,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.gangdao.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.gangdao.id }
   ]
 
     }
@@ -3767,8 +3767,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.tiebian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = hangzhou.items.tiebian.id }
   ]
 
   coagents = [
@@ -3840,9 +3840,9 @@ item_desc = {
 
 
   carry = [
-    { id = items.jinduan.id },
-    { id = items.yaodai.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.jinduan.id },
+    { id = clone_lib.items.yaodai.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
   coagents = [
@@ -3902,8 +3902,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.gangzhang.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangzhang.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
       engage = {
@@ -3974,9 +3974,9 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.jili.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.jili.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 70
@@ -4038,8 +4038,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.tiedan.id }
+    { id = clone_lib.items.cloth.id },
+    { id = hangzhou.items.tiedan.id }
   ]
 
       engage = {
@@ -4091,8 +4091,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.jinduan.id },
-    { id = items.gangdao.id }
+    { id = clone_lib.items.jinduan.id },
+    { id = clone_lib.items.gangdao.id }
   ]
 
     }
@@ -4301,7 +4301,7 @@ name = "白振"
 
 
   carry = [
-    { id = items.tiejia.id }
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }
@@ -4327,7 +4327,7 @@ name = "白振"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4361,7 +4361,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4397,8 +4397,8 @@ name = "褚圆"
 
 
   carry = [
-    { id = items.tiejia.id },
-    { id = items.changjian.id }
+    { id = clone_lib.items.tiejia.id },
+    { id = clone_lib.items.changjian.id }
   ]
 
     }
@@ -4453,7 +4453,7 @@ name = "褚圆"
   carry = [
     # LPC d/hangzhou/npc/dabei.c:68-75 单件「莲花指」：无人持有且 random(10)==1 才给出。
     { id = clone_lib.items.lianhuazhi.id singleton = true chance = 10 },
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -4484,8 +4484,8 @@ name = "褚圆"
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4511,7 +4511,7 @@ name = "褚圆"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4538,7 +4538,7 @@ name = "褚圆"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4585,8 +4585,8 @@ name = "褚圆"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4616,8 +4616,8 @@ name = "褚圆"
 
 
   carry = [
-    { id = items.changqiang.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.changqiang.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
     }
@@ -4659,7 +4659,7 @@ name = "褚圆"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4688,8 +4688,8 @@ name = "褚圆"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4742,7 +4742,7 @@ chats = [
 
 
   carry = [
-    { id = items.changbian.id }
+    { id = clone_lib.items.changbian.id }
   ]
 
 
@@ -4783,8 +4783,8 @@ name = "李可秀"
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.tiejia.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.tiejia.id }
   ]
 
     }
@@ -4811,7 +4811,7 @@ name = "李可秀"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4838,7 +4838,7 @@ name = "李可秀"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -4885,7 +4885,7 @@ name = "李可秀"
 
 
   carry = [
-    { id = items.changjian.id },
+    { id = clone_lib.items.changjian.id },
     { id = fuzhou.items.pink_cloth.id }
   ]
 
@@ -4924,7 +4924,7 @@ name = "龙骏"
 
 
   carry = [
-    { id = items.tiejia.id }
+    { id = clone_lib.items.tiejia.id }
   ]
 
   chat_chance_combat = 120
@@ -4972,8 +4972,8 @@ name = "龙骏"
 
 
   carry = [
-    { id = items.gangdao.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.gangdao.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5012,7 +5012,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 50
@@ -5047,7 +5047,7 @@ chats = [
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5069,7 +5069,7 @@ chats = [
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -5104,8 +5104,8 @@ name = "绿营清兵"
 
 
   carry = [
-    { id = items.changqiang.id },
-    { id = items.junfu.id }
+    { id = clone_lib.items.changqiang.id },
+    { id = clone_lib.items.junfu.id }
   ]
 
     }
@@ -5152,7 +5152,7 @@ name = "绿营清兵"
 
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5190,7 +5190,7 @@ name = "绿营清兵"
 
 
   carry = [
-    { id = items.dao_cloth.id }
+    { id = clone_lib.items.dao_cloth.id }
   ]
 
     }
@@ -5254,7 +5254,7 @@ name = "绿营清兵"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5277,7 +5277,7 @@ name = "绿营清兵"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -5315,8 +5315,8 @@ chats = [
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.whiterobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = wudang.items.whiterobe.id }
   ]
 
     }
@@ -5370,17 +5370,17 @@ chats = [
   }
 
   goods = [
-    { id = items.pork.id },
-    { id = items.fish.id },
-    { id = items.baozi.id },
-    { id = items.shrimp.id },
-    { id = items.chicken.id },
-    { id = items.geng.id },
-    { id = items.jiuping.id }
+    { id = hangzhou.items.pork.id },
+    { id = clone_lib.items.fish.id },
+    { id = clone_lib.items.baozi.id },
+    { id = hangzhou.items.shrimp.id },
+    { id = hangzhou.items.chicken.id },
+    { id = hangzhou.items.geng.id },
+    { id = hangzhou.items.jiuping.id }
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -5445,8 +5445,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.whiterobe.id }
+    { id = clone_lib.items.changjian.id },
+    { id = wudang.items.whiterobe.id }
   ]
 
   prepared = {
@@ -5498,8 +5498,8 @@ name = "游客"
 
 
   carry = [
-    { id = items.cloth.id },
-    { id = items.zhujian.id }
+    { id = clone_lib.items.cloth.id },
+    { id = clone_lib.items.zhujian.id }
   ]
 
   chat_chance_combat = 120
@@ -5974,7 +5974,7 @@ name = "游客"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }

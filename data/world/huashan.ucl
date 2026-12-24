@@ -52,7 +52,7 @@ direction = ~
   room_items "bingqifang" {
     room_id = rooms.bingqifang.id
     items = [
-      { id = items.zhujian.id }    ]
+      { id = clone_lib.items.zhujian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/huashan/buwei1.c by LPCConverter
@@ -1628,7 +1628,7 @@ item_desc = {
   room_items "shufang" {
     room_id = rooms.shufang.id
     items = [
-      { id = items.zhengqi_book.id }    ]
+      { id = clone_lib.items.zhengqi_book.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/huashan/siguoya.c by LPCConverter
@@ -2303,7 +2303,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id }
+    { id = clone_lib.items.changjian.id }
   ]
 
     
@@ -2343,7 +2343,7 @@ item_desc = {
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2404,8 +2404,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     
@@ -2454,8 +2454,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -2493,7 +2493,7 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id }
+    { id = clone_lib.items.changjian.id }
   ]
 
     }
@@ -2544,8 +2544,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2617,8 +2617,8 @@ item_desc = {
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 80
@@ -2671,8 +2671,8 @@ name = "林平之"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   # 击杀掉落辟邪剑谱（匹配 LPC d/huashan/npc/lin-pingzhi.c die() 行为）
@@ -2729,8 +2729,8 @@ name = "林平之"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -2795,8 +2795,8 @@ name = "林平之"
 
 
   carry = [
-    { id = items.changjian.id },
-    { id = items.cloth.id }
+    { id = clone_lib.items.changjian.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
   chat_chance_combat = 80
@@ -2907,8 +2907,8 @@ name = "林平之"
 
 
   carry = [
-    { id = items.green_water_sword.id },
-    { id = items.cloth.id }
+    { id = huashan.items.green_water_sword.id },
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3163,7 +3163,7 @@ name = "林平之"
   }
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
     }
@@ -3191,7 +3191,7 @@ name = "林平之"
   ]
 
   carry = [
-    { id = items.cloth.id }
+    { id = clone_lib.items.cloth.id }
   ]
 
 
@@ -3319,8 +3319,8 @@ name = "林平之"
         { kind = "ultra" action = "dugubook" id = "clone_lib:dugubook" }
       ]
       carry = [
-        { id = items.zhujian.id },
-        { id = items.cloth.id }
+        { id = clone_lib.items.zhujian.id },
+        { id = clone_lib.items.cloth.id }
       ]
     }
 
