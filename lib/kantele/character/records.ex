@@ -218,12 +218,12 @@ defmodule Kantele.Character.Records do
     with {:ok, record} <- ensure_record(name) do
       metadata =
         Metadata.changeset(record, %{
-          str: stats.str,
-          dex: stats.dex,
-          con: stats.con,
-          int: stats.int,
-          combat_exp: stats.combat_exp,
-          potential: stats.potential,
+          str: stats.str || 0,
+          dex: stats.dex || 0,
+          con: stats.con || 0,
+          int: stats.int || 0,
+          combat_exp: stats.combat_exp || 0,
+          potential: stats.potential || 0,
           learned_points: stats.learned_points || 0,
           max_neili: vitals.max_neili || 200,
           max_jingli: vitals.max_jingli || 0,
@@ -263,8 +263,8 @@ defmodule Kantele.Character.Records do
           # - character 人格（转世设"国士无双"，普通玩家恒 nil）
           # - gender 回写 env.gender 的当前值，闭合读/写环；缺失时兜底 "男性"，
           #   否则写入 nil 会撞数据库 gender 列 NOT NULL 约束（not_null_violation）。
-          per: stats.per,
-          kar: stats.kar,
+          per: stats.per || 0,
+          kar: stats.kar || 0,
           env: meta.env,
           personality: meta.character,
           guilty: meta.guilty || 0,
