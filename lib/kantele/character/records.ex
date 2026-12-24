@@ -234,8 +234,9 @@ defmodule Kantele.Character.Records do
           gongxian: stats.gongxian || 0,
           shen: stats.shen || 0,
           family: serialize_family(meta.family),
-          skills: stats.skills,
-          mapped: stats.mapped,
+          # %Stats{} 空结构体 skills/mapped 为 nil，NOT NULL 列需兜底空 map
+          skills: stats.skills || %{},
+          mapped: stats.mapped || %{},
           # performs 运行态是 MapSet；兜底 nil/列表，避免 MapSet.to_list/1 FunctionClauseError
           performs: MapSet.new(stats.performs || []) |> MapSet.to_list(),
           inventory: Enum.map(character.inventory, &serialize_inventory_item/1),
