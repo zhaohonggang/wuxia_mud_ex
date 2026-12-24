@@ -355,11 +355,11 @@ defmodule Kantele.Character.Commands do
   module(WimpyCommand) do
     # 裸 wimpy 显示当前阈值（wimpy_command.ex show_setting/1）
     parse("wimpy", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("自动逃跑", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -415,7 +415,7 @@ defmodule Kantele.Character.Commands do
   # LPC cmds/usr/findwp.c：无参列出可寻找物品，带参接整段物品 ID。
   module(FindwpCommand) do
     parse("findwp", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :item))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:item))
     end)
   end
 
@@ -699,11 +699,11 @@ defmodule Kantele.Character.Commands do
 
   module(BanCommand) do
     parse("ban", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("禁止", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -819,7 +819,7 @@ defmodule Kantele.Character.Commands do
       command
       |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9, 0x4E00..0x9FFF]))
       |> spaces()
-      |> optional(text(NimbleParsec.empty(), :arg))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -1593,7 +1593,7 @@ defmodule Kantele.Character.Commands do
   module(QuestCommand) do
     # LPC cmds/usr/quest.c：裸 quest 显示任务状态，quest <NPC> 领师门任务，quest cancel 取消
     parse("quest", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("myquest", :run)
@@ -1878,35 +1878,35 @@ defmodule Kantele.Character.Commands do
     parse("recover", :recover, fn command ->
       command
       |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
-      |> optional(text(NimbleParsec.empty(), :arg))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("flyto", :flyto, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("cpemote", :cpemote, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("edemote", :edemote, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("rnemote", :rnemote, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("giftall", :giftall, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("giveall", :giveall, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("msg", :msg, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("profile", :profile, fn command ->
@@ -1914,7 +1914,7 @@ defmodule Kantele.Character.Commands do
     end)
 
     parse("query", :query, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -1922,7 +1922,7 @@ defmodule Kantele.Character.Commands do
   # 由该模块按 arch 权限分流到 SecurityCommand.ban/2，保留店铺黑户别名。
   module(SecurityCommand) do
     parse("kickout", :kickout, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -1932,7 +1932,7 @@ defmodule Kantele.Character.Commands do
   # findusr 必须注册在 find 之前，避免同前缀吞词。
   module(WizardDiagnosticsCommand) do
     parse("examine", :examine, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("findusr", :findusr, fn command ->
@@ -1948,18 +1948,18 @@ defmodule Kantele.Character.Commands do
     end)
 
     parse("ilist", :ilist, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("ulist", :ulist)
     parse("qload", :qload)
 
     parse("whohave", :whohave, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :id))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:id))
     end)
 
     parse("cost", :cost, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :cmd))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:cmd))
     end)
 
     parse("weight", :weight, fn command ->
@@ -2007,13 +2007,13 @@ defmodule Kantele.Character.Commands do
   # 会被误判成合法的 league 榜）。
   module(Top2Command) do
     parse("top2", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :category))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:category))
     end)
   end
 
   module(ToppCommand) do
     parse("topp", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :category))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:category))
     end)
   end
 
@@ -2035,11 +2035,11 @@ defmodule Kantele.Character.Commands do
   # 游戏记录（LPC cmds/usr/record.c）：无参看自己，带参为巫师看他人。
   module(RecordCommand) do
     parse("record", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :name))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:name))
     end)
 
     parse("记录", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :name))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:name))
     end)
   end
 
@@ -2151,19 +2151,19 @@ defmodule Kantele.Character.Commands do
 
   module(ComeCommand) do
     parse("come", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :target))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:target))
     end)
   end
 
   module(TrainCommand) do
     parse("train", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :target))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:target))
     end)
   end
 
   module(StopCommand) do
     parse("stop", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :target))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:target))
     end)
   end
 
@@ -2182,12 +2182,12 @@ defmodule Kantele.Character.Commands do
     # 裸 `remove` 与 `remove <物品>` 共用一条规则（同名 parse 函数不可重复注册）。
     # 裸命令落到 run/2 的「你要脱掉什么？」，带参走 remove all / 单件脱卸。
     parse("remove", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :item_name))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:item_name))
     end)
 
     # 中文别名（A8/N1）：脱 → remove
     parse("脱", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :item_name))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:item_name))
     end)
   end
 
@@ -2234,7 +2234,7 @@ defmodule Kantele.Character.Commands do
     parse("to", :run, fn command ->
       command
       |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9, 0x4E00..0x9FFF]))
-      |> optional(text(NimbleParsec.empty(), :rest))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:rest))
     end)
   end
 
@@ -2262,11 +2262,11 @@ defmodule Kantele.Character.Commands do
   # LPC skip.c：skip / skip all / . 读取接收方 temp["tell_list"] 缓冲。
   module(SkipCommand) do
     parse("skip", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse(".", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -2370,7 +2370,7 @@ defmodule Kantele.Character.Commands do
     parse("set", :run, fn command ->
       command
       |> lookahead_not(utf8_string([not: ?\s], min: 1))
-      |> optional(text(NimbleParsec.empty(), :rest))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:rest))
     end)
   end
 
@@ -2481,7 +2481,7 @@ defmodule Kantele.Character.Commands do
   module(FuseCommand) do
     parse("fuse", :run, fn command ->
       command
-      |> optional(text(NimbleParsec.empty(), :rest))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:rest))
     end)
   end
 
@@ -2555,7 +2555,7 @@ defmodule Kantele.Character.Commands do
 
   module(LogCommand) do
     parse("log", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -2713,15 +2713,15 @@ defmodule Kantele.Character.Commands do
 
   module(HorseCommand) do
     parse("horse", :run, fn command ->
-      command |> spaces() |> word(:name) |> optional(text(NimbleParsec.empty(), :rest))
+      command |> spaces() |> word(:name) |> optional(spaces(NimbleParsec.empty()) |> text(:rest))
     end)
 
     parse("买马", :run, fn command ->
-      command |> spaces() |> word(:name) |> optional(text(NimbleParsec.empty(), :rest))
+      command |> spaces() |> word(:name) |> optional(spaces(NimbleParsec.empty()) |> text(:rest))
     end)
 
     parse("buy_mount", :run, fn command ->
-      command |> spaces() |> word(:name) |> optional(text(NimbleParsec.empty(), :rest))
+      command |> spaces() |> word(:name) |> optional(spaces(NimbleParsec.empty()) |> text(:rest))
     end)
   end
 
@@ -2731,61 +2731,61 @@ defmodule Kantele.Character.Commands do
 
   module(CdCommand) do
     parse("cd", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(LsCommand) do
     parse("ls", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CatCommand) do
     parse("cat", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(MoreCommand) do
     parse("more", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(MkdirCommand) do
     parse("mkdir", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(RmCommand) do
     parse("rm", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(MvCommand) do
     parse("mv", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(StatusCommand) do
     parse("status", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CpCommand) do
     parse("cp", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(EvalCommand) do
     parse("eval", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -2794,13 +2794,13 @@ defmodule Kantele.Character.Commands do
     parse("clear", :run, fn command ->
       command
       |> lookahead_not(utf8_string([not: ?\s], min: 1))
-      |> optional(text(NimbleParsec.empty(), :arg))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(FcryptCommand) do
     parse("fcrypt", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -2809,7 +2809,7 @@ defmodule Kantele.Character.Commands do
     parse("f", :run, fn command ->
       command
       |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
-      |> optional(text(NimbleParsec.empty(), :arg))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -2818,109 +2818,109 @@ defmodule Kantele.Character.Commands do
     parse("sp", :run, fn command ->
       command
       |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
-      |> optional(text(NimbleParsec.empty(), :arg))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(TongjiCommand) do
     parse("tongji", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(AuthCommand) do
     parse("auth", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CacheCommand) do
     parse("cache", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CheckuserCommand) do
     parse("checkuser", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(ChklogCommand) do
     parse("chklog", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(DumpCommand) do
     parse("dump", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(GuileiCommand) do
     parse("guilei", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(LinuxCommand) do
     parse("linux", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(ReclaimCommand) do
     parse("reclaim", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(RinemoteCommand) do
     parse("rinemote", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(TelnetCommand) do
     parse("telnet", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(UpdateallCommand) do
     parse("updateall", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(UpdateiCommand) do
     parse("updatei", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(EditCommand) do
     parse("edit", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(WizardCommand) do
     parse("wizard", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CommandCommand) do
     parse("command", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(EnterworldCommand) do
     parse("enterworld", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -2930,19 +2930,19 @@ defmodule Kantele.Character.Commands do
 
   module(InputCommand) do
     parse("input", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(SetenvCommand) do
     parse("setenv", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(MobileCommand) do
     parse("mobile", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -2951,217 +2951,217 @@ defmodule Kantele.Character.Commands do
     parse("mudlist", :run, fn command ->
       command
       |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
-      |> optional(text(NimbleParsec.empty(), :arg))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(Mudlist2Command) do
     parse("mudlist2", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CostCommand) do
     parse("cost", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CpemoteCommand) do
     parse("cpemote", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(EdemoteCommand) do
     parse("edemote", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(BlockadeCommand) do
     parse("blockade", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(BoardCommand) do
     parse("board", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CalloutsCommand) do
     parse("callouts", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(ChangenameCommand) do
     parse("changename", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(ChildCommand) do
     parse("child", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(ChineseCommand) do
     parse("chinese", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CleanupCommand) do
     parse("cleanup", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CleartempCommand) do
     parse("cleartemp", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(CmdCommand) do
     parse("cmd", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(ConfigCommand) do
     parse("config", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(DataCommand) do
     parse("data", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(DualCommand) do
     parse("dual", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(EndlogCommand) do
     parse("endlog", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(ExamineCommand) do
     parse("examine", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(FindCommand) do
     parse("find", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(FindusrCommand) do
     parse("findusr", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(FreeCommand) do
     parse("free", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(GetidCommand) do
     parse("getid", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(KickoutCommand) do
     parse("kickout", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(OverviewCommand) do
     parse("overview", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(P2Command) do
     parse("p2", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(QdelCommand) do
     parse("qdel", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(QinfoCommand) do
     parse("qinfo", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(RecovermudCommand) do
     parse("recovermud", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(RehashCommand) do
     parse("rehash", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(SpyCommand) do
     parse("spy", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(Status1Command) do
     parse("status1", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(WhichCommand) do
     parse("which", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(WizlockCommand) do
     parse("wizlock", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(EfunCommand) do
     parse("efun", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
   module(TestCommand) do
     parse("test", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 end

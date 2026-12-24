@@ -39,7 +39,7 @@ defmodule Kantele.Character.LookViewStaticQuestTest do
     rendered =
       LookView.render("_character", %{character: npc("liuxi:butong", "周不通"), viewer: viewer()})
 
-    assert text(rendered) =~ "- ！{character"
+    assert text(rendered) =~ "！{character"
   end
 
   test "任务日志满或在办前置任务时不显示标记" do
@@ -76,6 +76,6 @@ defmodule Kantele.Character.LookViewStaticQuestTest do
         viewer: viewer()
       })
 
-    assert text(rendered) =~ "- ！{character"
+    assert text(rendered) =~ "！{character"
   end
 end

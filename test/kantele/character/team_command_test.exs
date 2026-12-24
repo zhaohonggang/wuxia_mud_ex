@@ -512,7 +512,7 @@ defmodule Kantele.Character.TeamCommandTest do
       team = team_with([member("player-1", self(), "张三")])
 
       conn =
-        TeamCommand.run(build_conn(player(team: team, weiwang: 60000)), %{"rest" => "swear 日月神教"})
+        TeamCommand.run(build_conn(player(team: team, weiwang: 60000)), %{"rest" => "swear 测试帮会"})
 
       # 命令层放行，房间层校验人数；此处仅确认命令层不误拦威望足够的队长
       assert [%Event{topic: "team_swear/start"}] = conn.events
@@ -628,13 +628,13 @@ defmodule Kantele.Character.TeamCommandTest do
     test "威望足够且名字合法：发 team_swear/start 事件带成员与 phase" do
       conn =
         TeamCommand.run(build_conn(player(team: leader_team(), weiwang: 50000)), %{
-          "rest" => "swear 日月神教"
+          "rest" => "swear 测试帮会"
         })
 
       assert [
                %Event{
                  topic: "team_swear/start",
-                 data: %{phase: "start", name: "日月神教", members: members}
+                 data: %{phase: "start", name: "测试帮会", members: members}
                }
              ] = conn.events
 

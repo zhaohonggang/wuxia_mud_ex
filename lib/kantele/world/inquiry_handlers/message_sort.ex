@@ -61,7 +61,7 @@ defmodule Kantele.World.InquiryHandlers.MessageSort do
                   text,
                   npc_name,
                   asker_name,
-                  Helpers.gender_pronoun(asker_gender),
+                  asker_name,
                   character
                 )
 
