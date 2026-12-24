@@ -225,7 +225,7 @@ defmodule Kantele.Character.Records do
           combat_exp: stats.combat_exp,
           potential: stats.potential,
           learned_points: stats.learned_points || 0,
-          max_neili: vitals.max_neili,
+          max_neili: vitals.max_neili || 200,
           max_jingli: vitals.max_jingli || 0,
           coins: meta.coins || 0,
           bank_coins: meta.bank_coins || 0,
@@ -239,7 +239,10 @@ defmodule Kantele.Character.Records do
           # performs 运行态是 MapSet；兜底 nil/列表，避免 MapSet.to_list/1 FunctionClauseError
           performs: MapSet.new(stats.performs || []) |> MapSet.to_list(),
           inventory: Enum.map(character.inventory, &serialize_inventory_item/1),
-          equipment: serialized_equipment(meta.combat.equipped),
+          # meta.combat 可能为 nil（手工构造测试角色），守卫避免 nil.equipped 抛
+          # UndefinedFunctionError{module: nil, function: :equipped}；equipped 为 nil 时
+          # 兜底空 map，serialized_equipment(%{}) 返回 %{}。
+          equipment: serialized_equipment(Map.get(meta.combat || %{}, :equipped) || %{}),
           nickname: meta.nickname,
           title: meta.title || "",
           option: meta.option || %{},

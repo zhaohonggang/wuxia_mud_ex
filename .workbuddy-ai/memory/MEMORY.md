@@ -15,7 +15,7 @@
 
 ## 当前状态
 - HEAD `ba1dcd80`（已推 origin/kalevala）。
-- 工作树有未提交改动：`config/config.exs`、`lib/kantele/npc/xiaoer.ex`、`lib/kantele/world/loader.ex`（日志强制 UTF-8 编码，`IO.puts` 中文输出已替换为 `Logger`）、`character_metadata_backup.sql`、`MEMORY.md` 与 `2026-12-24.md`（本次更新）；`4.txt/4_clean.txt` 为临时诊断文件，未提交。
+- 工作树有未提交改动：`config/config.exs`、`lib/kantele/npc/xiaoer.ex`、`lib/kantele/world/loader.ex`（日志强制 UTF-8 编码，`IO.puts` 中文输出已替换为 `Logger`）、`character_metadata_backup.sql`、`MEMORY.md` 与 `2026-12-24.md`（本次更新）；`test/kantele/character/player_misc_commands_test.exs`（rideto 测试 fixture 补全，见下）；`4.txt/4_clean.txt` 为临时诊断文件，未提交。
 - UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处在 clone_lib.ucl 内部自引用无需改动）。
 - `mix compile` exit 0；定向测试：
   - test/kantele/combat/t2_self_buffs_test.exs：38 tests / 0 failures（静默忽略修复）
@@ -28,7 +28,35 @@
   * records.ex save/1：`MapSet.to_list(meta.stats.performs)` 非 MapSet 参数 → `MapSet.new(stats.performs || []) |> MapSet.to_list()`，避免 `FunctionClauseError`
   * records.ex save/1：`gender: Map.get(meta.env, :gender)` 缺失 → `|| "男性"` 兜底，避免 Postgrex `gender not_null_violation`
   * zz_promoter_env_test.exs：中文 `IO.puts` → `Logger.warning`，消除 GBK 乱码
-- `mix compile` exit 0；record_test.exs 21/0；zz_promoter_env_test.exs 5/0。
+- `mix compile` exit 0；record_test.exs 21/0；zz_promoter_env_test.exs 5/0；player_misc_commands_test.exs 47/0（rideto 3 处失败已修复，见下）。
+
+### records.ex save/1 新增 2 处 nil 守卫（6.txt 分析发现，已修复）
+
+- 文件：`lib/kantele/character/records.ex`
+- 缺陷 1（line 228）：`max_neili: vitals.max_neili` 缺少 `|| 200` 兜底。`%Vials{}` 空结构体的所有字段默认 nil（只有 `Vials.new()` 设 `max_neili: 200`），导致 `max_neili` 写入 null，撞 DB `not_null_violation`。对比 `max_jingli: vitals.max_jingli || 0` 已有守卫。
+  - 修复：`max_neili: vitals.max_neili || 200`
+- 缺陷 2（line 242）：`equipment: serialized_equipment(meta.combat.equipped)`，`meta.combat` 为 nil 时 `nil.equipped` → `UndefinedFunctionError{module: nil, function: :equipped, arity: 0}`。
+  - 修复：`equipment: serialized_equipment(Map.get(meta.combat || %{}, :equipped) || %{})`
+- 验证：`mix compile` exit 0；`record_test.exs` 21/0；`player_misc_commands_test.exs` 47/0；`drive_command_test.exs` + `hatred_command_test.exs` + `equipment_test.exs` 30/0。
+
+### rideto 测试 fixture 修复（未 commit）
+
+- 文件：`test/kantele/character/player_misc_commands_test.exs`
+- 问题：`RidetoCommand.run/2` 的 `cond` 门按顺序判定，`!has_riding?`（line 155）先于 `is_ghost?`（line 166），`riding_not_here?`（line 161）先于 `resolve_place`（line 196）。三个测试仅设 `meta.riding` 而未填 `meta.carrying`，导致 `Carry.find/2`（查 `meta.carrying` 列表，非 `inventory`）命中 `nil`，提前输出「你还没有坐骑！」/「你的坐骑不在你身边！」，阻断后续门：
+  - line 237 「幽灵状态」：应输出「等你还了阳再说吧」
+  - line 252 「未知地点」：应输出「这个地方无法乘坐骑去」
+  - line 259 「成功传送到目标房间」：应传送至 `shaolin:shanmen`
+- 修复：
+  1. `player/1` helper 新增 `carrying: Map.get(attrs, :carrying, [])` 至 `PlayerMeta`。
+  2. 三个测试均补 `carrying: [%{id: "m-1", name: "马"}]` 与 `riding: %{instance_id: "m-1", item_id: "test:horse", name: "马"}`，使 cond 链走到 `is_ghost?` / `resolve_place` 分支。
+- 验证：`mix test test/kantele/character/player_misc_commands_test.exs` → 47 tests, 0 failures。
+
+### Shop DB 日志 mojibake 修复（未 commit）
+
+- 文件：`lib/kantele/economy/shop.ex`
+- 问题：`load_shop_from_db/1` 和 `save_shop_to_db/1` 中 `Logger.warning` 直接输出 `Exception.message(exception)` 和 `inspect(reason)`，底层 Ecto/DBConnection 在 Windows GBK 环境下返回的原始中文字节被 Logger 当作 UTF-8 输出，导致 mojibake（如 "鍔犺浇寮傚父..." 即 "加载失败..." 的误解码）。
+- 修复：新增 `safe_message/1` 私有函数，对异常消息做 UTF-8 有效性检查，无效字节转义为 `\xHH` 形式，ASCII 字符保持原样。4 处 `Logger.warning` 调用均包装 `safe_message(...)`。
+- 验证：待 `mix compile` 通过后确认（代码仅使用 `String.valid?/1`、`binary_to_list/1`、`Enum.map_join/2` 等标准库函数）。
 
 ## 易错项（勿再踩）
 - `put_character/2` 只写 `private.update_character`；落盘用 `Records.save/1`；禁 `get_in/2`，用 struct / `Map.get`。Repo 是 `ExVenture.Repo`。

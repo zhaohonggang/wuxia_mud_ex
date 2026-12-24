@@ -32,6 +32,7 @@ defmodule Kantele.Character.PlayerMiscCommandsTest do
         stats: Stats.new(),
         combat: Map.get(attrs, :combat, Combat.new()),
         riding: Map.get(attrs, :riding),
+        carrying: Map.get(attrs, :carrying, []),
         env: Map.get(attrs, :env, %{})
       }
     }
@@ -236,7 +237,11 @@ defmodule Kantele.Character.PlayerMiscCommandsTest do
 
     test "幽灵状态" do
       conn =
-        RidetoCommand.run(build_conn(player(%{attributes: %{"ghost" => true}})), %{
+        RidetoCommand.run(build_conn(player(%{
+          attributes: %{"ghost" => true},
+          riding: %{instance_id: "m-1", item_id: "test:horse", name: "马"},
+          carrying: [%{id: "m-1", name: "马"}]
+        })), %{
           "place" => "shaolin"
         })
 
@@ -250,14 +255,21 @@ defmodule Kantele.Character.PlayerMiscCommandsTest do
     end
 
     test "未知地点" do
-      mobile = player(%{riding: %{instance_id: "m-1", item_id: "test:horse", name: "马"}})
+      mobile = player(%{
+        riding: %{instance_id: "m-1", item_id: "test:horse", name: "马"},
+        carrying: [%{id: "m-1", name: "马"}],
+        inventory: [%{item_id: "m-1"}]
+      })
       conn = RidetoCommand.run(build_conn(mobile), %{"place" => "nowhere"})
 
       assert output_text(conn) =~ "这个地方无法乘坐骑去"
     end
 
     test "成功传送到目标房间" do
-      mobile = player(%{riding: %{instance_id: "m-1", item_id: "test:horse", name: "马"}})
+      mobile = player(%{
+        riding: %{instance_id: "m-1", item_id: "test:horse", name: "马"},
+        carrying: [%{id: "m-1", name: "马"}]
+      })
       conn = RidetoCommand.run(build_conn(mobile), %{"place" => "shaolin"})
 
       assert updated(conn).room_id == "shaolin:shanmen"

@@ -92,7 +92,7 @@ defmodule Kantele.Character.FanliangyiEventTest do
       assert Combat.buff_active?(combat, @array_key) == true
     end
 
-    test "反两仪刀法等级不足：拒绝并给出提示" do
+    test "反两仪刀法等级不足：队友侧静默忽略（提示由队长侧输出）" do
       conn0 = base_conn(skills: %{"fanliangyi-dao" => 29})
 
       conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
@@ -101,16 +101,15 @@ defmodule Kantele.Character.FanliangyiEventTest do
         data: event_data()
       })
 
-      text = output_text(conn1)
-      assert text =~ "等级不足"
-      assert text =~ "无法加入刀阵"
+      # LPC makearray.c 的 notify_fail 只给队长（调用者）输出，队友侧 array/2 静默
+      assert output_text(conn1) == ""
 
       # 战斗状态不应被更改
       updated = conn1.private.update_character || conn1.character
       assert Combat.buff_active?(updated.meta.combat, @array_key) != true
     end
 
-    test "刀法未映射到反两仪刀法：拒绝并给出提示" do
+    test "刀法未映射到反两仪刀法：队友侧静默忽略" do
       conn0 = base_conn(mapped: %{"blade" => "huashan-jian"})
 
       conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
@@ -119,11 +118,10 @@ defmodule Kantele.Character.FanliangyiEventTest do
         data: event_data()
       })
 
-      text = output_text(conn1)
-      assert text =~ "未将刀法映射到反两仪刀法"
+      assert output_text(conn1) == ""
     end
 
-    test "未持刀：拒绝并给出提示" do
+    test "未持刀：队友侧静默忽略" do
       conn0 = base_conn(wield_blade: false)
 
       conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
@@ -132,11 +130,10 @@ defmodule Kantele.Character.FanliangyiEventTest do
         data: event_data()
       })
 
-      text = output_text(conn1)
-      assert text =~ "没有持刀"
+      assert output_text(conn1) == ""
     end
 
-    test "内力上限不足：拒绝并给出提示" do
+    test "内力上限不足：队友侧静默忽略" do
       conn0 = base_conn(max_neili: 49)
 
       conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
@@ -145,11 +142,10 @@ defmodule Kantele.Character.FanliangyiEventTest do
         data: event_data()
       })
 
-      text = output_text(conn1)
-      assert text =~ "内力上限不足"
+      assert output_text(conn1) == ""
     end
 
-    test "已在刀阵中：拒绝并给出提示" do
+    test "已在刀阵中：队友侧静默忽略" do
       buff = %Combat.Buff{key: @array_key, applies: %{attack: 5, defense: 5, damage: 5, armor: 5}}
       conn0 = base_conn(buffs: [buff])
 
@@ -159,8 +155,7 @@ defmodule Kantele.Character.FanliangyiEventTest do
         data: event_data()
       })
 
-      text = output_text(conn1)
-      assert text =~ "已经在刀阵中了"
+      assert output_text(conn1) == ""
     end
   end
 end

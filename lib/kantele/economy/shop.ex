@@ -411,12 +411,12 @@ defmodule Kantele.Economy.Shop do
     end
   rescue
     exception ->
-      Logger.warning("Shop DB 加载失败，降级用默认态：#{shop_id} #{Exception.message(exception)}")
+      Logger.warning("Shop DB 加载失败，降级用默认态：#{shop_id} #{safe_message(Exception.message(exception))}")
 
       :error
   catch
     kind, reason ->
-      Logger.warning("Shop DB 加载异常，降级用默认态：#{shop_id} #{kind} #{inspect(reason)}")
+      Logger.warning("Shop DB 加载异常，降级用默认态：#{shop_id} #{kind} #{safe_message(inspect(reason))}")
       :error
   end
 
@@ -434,11 +434,32 @@ defmodule Kantele.Economy.Shop do
     end
   rescue
     exception ->
-      Logger.warning("Shop DB 保存失败（数据未落盘）：#{shop_id} #{Exception.message(exception)}")
+      Logger.warning("Shop DB 保存失败（数据未落盘）：#{shop_id} #{safe_message(Exception.message(exception))}")
       :ok
   catch
     kind, reason ->
-      Logger.warning("Shop DB 保存异常（数据未落盘）：#{shop_id} #{kind} #{inspect(reason)}")
+      Logger.warning("Shop DB 保存异常（数据未落盘）：#{shop_id} #{kind} #{safe_message(inspect(reason))}")
       :ok
   end
+
+  # 将可能包含非 UTF-8 字节（如底层 Ecto/DBConnection 在 Windows GBK 环境下
+  # 返回的原始中文字节）的异常消息清理为可安全输出的 UTF-8 字符串，
+  # 避免 Logger 输出 mojibake（如 "鍔犺浇寮傚父..."）。
+  # 无效字节会被转义为 \xHH 形式，ASCII 字符保持原样。
+  defp safe_message(msg) when is_binary(msg) do
+    if String.valid?(msg) do
+      msg
+    else
+      # binary/1 按字节拆分，不依赖 UTF-8 有效性，可安全处理含原始
+      # GBK 中文字节的二进制；ASCII 字节保持原样，其余转义为 \xHH。
+      msg
+      |> :binary.bin_to_list()
+      |> Enum.map_join(fn
+        c when c in 0..127 -> <<c>>
+        c -> <<"\\x#{:integer.to_string(c, 16)}">>
+      end)
+    end
+  end
+
+  defp safe_message(msg), do: inspect(msg)
 end
