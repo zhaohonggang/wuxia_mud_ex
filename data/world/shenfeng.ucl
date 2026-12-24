@@ -956,7 +956,7 @@ item_desc = {
   room_items "shibi" {
     room_id = rooms.shibi.id
     items = [
-      { id = clone_lib.items.gold.id },
+      { id = shenfeng.items.gold.id },
       { id = shenfeng.items.bixue.id },
       { id = shenfeng.items.skeleton.id }    ]
   }

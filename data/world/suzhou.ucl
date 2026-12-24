@@ -2783,8 +2783,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = suzhou.items.blade.id },
+    { id = suzhou.items.junfu.id }
   ]
 
 

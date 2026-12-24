@@ -1871,11 +1871,11 @@ item_desc = {
   room_items "wuqiku" {
     room_id = rooms.wuqiku.id
     items = [
-      { id = clone_lib.items.zhujian.id },
-      { id = clone_lib.items.zhubang.id },
-      { id = clone_lib.items.changbian.id },
+      { id = xiakedao.items.zhujian.id },
+      { id = xiakedao.items.zhubang.id },
+      { id = xiakedao.items.changbian.id },
       { id = clone_lib.items.duanjian.id },
-      { id = clone_lib.items.gangdao.id }    ]
+      { id = xiakedao.items.gangdao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiakedao/xiaodian.c by LPCConverter
@@ -2329,7 +2329,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.gangdao.id },
+    { id = xiakedao.items.gangdao.id },
     { id = clone_lib.items.cloth.id }
   ]
 
@@ -2788,7 +2788,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.gangdao.id }
+    { id = xiakedao.items.gangdao.id }
   ]
 
   prepared = {
@@ -3072,9 +3072,9 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.jitui.id },
-    { id = clone_lib.items.jiudai.id },
-    { id = clone_lib.items.baozi.id }
+    { id = xiakedao.items.jitui.id },
+    { id = xiakedao.items.jiudai.id },
+    { id = xiakedao.items.baozi.id }
   ]
 
   carry = [

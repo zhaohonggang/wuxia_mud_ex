@@ -155,8 +155,8 @@ item_desc = {
   room_items "cangku" {
     room_id = rooms.cangku.id
     items = [
-      { id = clone_lib.items.jitui.id },
-      { id = clone_lib.items.jiudai.id }    ]
+      { id = city.items.jitui.id },
+      { id = city.items.jiudai.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/city/chaguan.c by LPCConverter
@@ -1166,7 +1166,7 @@ direction = "west"
   room_items "liaotian" {
     room_id = rooms.liaotian.id
     items = [
-      { id = clone_lib.items.peanut.id },
+      { id = city.items.peanut.id },
       { id = city.items.fruit.id },
       { id = city.items.mint.id }    ]
   }
@@ -1263,8 +1263,8 @@ direction = ~
   room_items "ma_bingqi" {
     room_id = rooms.ma_bingqi.id
     items = [
-      { id = clone_lib.items.changjian.id },
-      { id = clone_lib.items.gangdao.id }    ]
+      { id = city.items.changjian.id },
+      { id = city.items.gangdao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/city/ma_chufang.c by LPCConverter
@@ -3182,8 +3182,8 @@ item_desc = {
   }
 
   goods = [
-    { id = clone_lib.items.peanut.id },
-    { id = clone_lib.items.tofu.id }
+    { id = city.items.peanut.id },
+    { id = city.items.tofu.id }
   ]
 
   inquiries = [
@@ -3192,7 +3192,7 @@ item_desc = {
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -3280,8 +3280,8 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.gangdao.id },
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -3315,7 +3315,7 @@ item_desc = {
 
   carry = [
     { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = city.items.junfu.id }
   ]
 
 
@@ -3477,8 +3477,8 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.gangjian.id },
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.gangjian.id },
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -3510,7 +3510,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -3547,7 +3547,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -3601,7 +3601,7 @@ name = "斗鸡"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -3656,8 +3656,8 @@ name = "斗鸡"
 
 
   carry = [
-    { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.gangdao.id },
+    { id = city.items.cloth.id }
   ]
 
   chat_chance_combat = 15
@@ -3686,7 +3686,7 @@ name = "斗鸡"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -3712,7 +3712,7 @@ name = "斗鸡"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -3760,7 +3760,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -3796,7 +3796,7 @@ chats = [
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -3824,12 +3824,12 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.jinchuang.id },
-    { id = clone_lib.items.yangjing.id }
+    { id = city.items.jinchuang.id },
+    { id = city.items.yangjing.id }
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -3861,7 +3861,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -3917,7 +3917,7 @@ chats = [
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -3950,7 +3950,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -3978,7 +3978,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -4110,8 +4110,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.gangdao.id },
+    { id = city.items.cloth.id }
   ]
 
 
@@ -4242,7 +4242,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -4384,8 +4384,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.jitui.id },
-    { id = clone_lib.items.jiudai.id }
+    { id = city.items.jitui.id },
+    { id = city.items.jiudai.id }
   ]
 
 
@@ -4495,7 +4495,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -4590,7 +4590,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -4627,7 +4627,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -4880,8 +4880,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.gangjian.id },
-    { id = clone_lib.items.tiejia.id }
+    { id = city.items.gangjian.id },
+    { id = city.items.tiejia.id }
   ]
 
     }
@@ -4918,7 +4918,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -4978,9 +4978,9 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.jitui.id },
-    { id = clone_lib.items.jiudai.id },
-    { id = clone_lib.items.baozi.id },
+    { id = city.items.jitui.id },
+    { id = city.items.jiudai.id },
+    { id = city.items.baozi.id },
     { id = city.items.kaoya.id },
     { id = clone_lib.items.food.id },
     { id = clone_lib.items.water.id }
@@ -4988,7 +4988,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -5033,7 +5033,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id },
+    { id = city.items.cloth.id },
     { id = city.items.yaofen.id }
   ]
 
@@ -5090,7 +5090,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
 
@@ -5233,7 +5233,7 @@ chats = [
   carry = [
     { id = city.items.goldring.id },
     { id = city.items.necklace.id },
-    { id = clone_lib.items.changjian.id },
+    { id = city.items.changjian.id },
     { id = city.items.pink_cloth.id },
     { id = city.items.flower_shoe.id }
   ]
@@ -5264,7 +5264,7 @@ chats = [
     { id = city.items.belt.id },
     { id = city.items.boots.id },
     { id = city.items.bu_shoes.id },
-    { id = clone_lib.items.cloth.id },
+    { id = city.items.cloth.id },
     { id = city.items.color_dress.id },
     { id = city.items.fu_cloth.id },
     { id = city.items.gui_dress.id },
@@ -8443,7 +8443,7 @@ direction = ~
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }
@@ -8567,7 +8567,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = city.items.cloth.id }
   ]
 
     }

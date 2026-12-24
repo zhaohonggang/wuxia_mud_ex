@@ -79,8 +79,8 @@ zones "luoyang" {
   room_items "bingqiku" {
     room_id = rooms.bingqiku.id
     items = [
-      { id = clone_lib.items.changjian.id },
-      { id = clone_lib.items.gangdao.id },
+      { id = luoyang.items.changjian.id },
+      { id = luoyang.items.gangdao.id },
       { id = clone_lib.items.dagger.id }    ]
   }
 
@@ -3915,7 +3915,7 @@ chats = [
 
   carry = [
     { id = clone_lib.items.baipao.id },
-    { id = clone_lib.items.changjian.id },
+    { id = luoyang.items.changjian.id },
     # LPC d/luoyang/npc/lang.c:78-79 random(4)==1 携带「破书残章」并置 temp/jinzhong。
     { id = clone_lib.items.zhaobook.id singleton = true chance = 4 }
   ]
@@ -4057,7 +4057,7 @@ chats = [
 
   carry = [
     { id = clone_lib.items.cloth.id },
-    { id = clone_lib.items.changjian.id }
+    { id = luoyang.items.changjian.id }
   ]
 
 

@@ -680,7 +680,7 @@ valid_leave = [
   room_items "liangongfang" {
     room_id = rooms.liangongfang.id
     items = [
-      { id = clone_lib.items.zhujian.id }    ]
+      { id = wudang.items.zhujian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/mozhenjing.c by LPCConverter
@@ -775,7 +775,7 @@ direction = ~
     room_id = rooms.nanyan1.id
     items = [
       { id = wudang.items.table.id },
-      { id = clone_lib.items.corpse.id }    ]
+      { id = wudang.items.corpse.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/nanyan2.c by LPCConverter
@@ -808,7 +808,7 @@ direction = ~
     room_id = rooms.nanyan2.id
     items = [
       { id = wudang.items.table.id },
-      { id = clone_lib.items.corpse.id }    ]
+      { id = wudang.items.corpse.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/nanyan3.c by LPCConverter
@@ -841,7 +841,7 @@ direction = ~
     room_id = rooms.nanyan3.id
     items = [
       { id = wudang.items.table.id },
-      { id = clone_lib.items.corpse.id }    ]
+      { id = wudang.items.corpse.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/nanyan4.c by LPCConverter
@@ -874,7 +874,7 @@ direction = ~
     room_id = rooms.nanyan4.id
     items = [
       { id = wudang.items.table.id },
-      { id = clone_lib.items.corpse.id }    ]
+      { id = wudang.items.corpse.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudang/nanyanfeng.c by LPCConverter

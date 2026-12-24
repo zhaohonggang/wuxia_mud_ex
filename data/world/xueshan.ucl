@@ -618,8 +618,8 @@ item_desc = {
   room_items "kufang" {
     room_id = rooms.kufang.id
     items = [
-      { id = clone_lib.items.zhujian.id },
-      { id = clone_lib.items.gangdao.id },
+      { id = xueshan.items.zhujian.id },
+      { id = xueshan.items.gangdao.id },
       { id = xueshan.items.mugun.id },
       { id = xueshan.items.falun.id }    ]
   }
@@ -1052,7 +1052,7 @@ name = "守寺僧兵"
   }
 
   carry = [
-    { id = clone_lib.items.y_jiasha.id }
+    { id = xueshan.items.y_jiasha.id }
   ]
 
     }

@@ -222,8 +222,8 @@ zones "dali" {
   room_items "bingqiku" {
     room_id = rooms.bingqiku.id
     items = [
-      { id = clone_lib.items.zhujian.id },
-      { id = clone_lib.items.changbian.id }    ]
+      { id = dali.items.zhujian.id },
+      { id = dali.items.changbian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/dali/bingying.c by LPCConverter
@@ -5300,7 +5300,7 @@ behavior_config = {
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.junfu.id }
+    { id = dali.items.junfu.id }
   ]
 
 
@@ -5651,7 +5651,7 @@ name = "恶奴"
 
   carry = [
     { id = dali.items.kenao.id },
-    { id = clone_lib.items.yaoqin.id }
+    { id = dali.items.yaoqin.id }
   ]
 
     }
@@ -6084,7 +6084,7 @@ name = "贵公子"
 
   carry = [
     { id = clone_lib.items.gangjian.id },
-    { id = clone_lib.items.tiejia.id }
+    { id = dali.items.tiejia.id }
   ]
 
       engage = {
@@ -6945,7 +6945,7 @@ chats = [
 
   carry = [
     { id = dali.items.mandao.id },
-    { id = clone_lib.items.hupi.id }
+    { id = dali.items.hupi.id }
   ]
 
     }
@@ -7055,7 +7055,7 @@ chats = [
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.tiejia.id }
+    { id = dali.items.tiejia.id }
   ]
 
     }
@@ -7089,7 +7089,7 @@ chats = [
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.junfu.id }
+    { id = dali.items.junfu.id }
   ]
 
     }

@@ -3753,8 +3753,8 @@ name = "姨太太"
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = zhongzhou.items.blade.id },
+    { id = zhongzhou.items.junfu.id }
   ]
 
 

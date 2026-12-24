@@ -51,15 +51,16 @@ def get_prefix(key, zone_id, key_to_zones, clone_items):
     if not zones:
         return None  # not found anywhere -> leave for manual review
 
-    if key in clone_items:
-        return CLONE_LIB
-
     if len(zones) == 1:
         return list(zones)[0]
 
-    # Ambiguous: current zone is one of the defining zones -> use it
+    # Ambiguous: current zone defines the key -> use current zone (prefer local over clone_lib)
     if zone_id in zones:
         return zone_id
+
+    # Current zone doesn't define it but clone_lib does -> fall back to clone_lib
+    if key in clone_items:
+        return CLONE_LIB
 
     # Ambiguous but current zone doesn't define it -> first zone alphabetically
     return sorted(zones)[0]

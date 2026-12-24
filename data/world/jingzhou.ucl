@@ -23,8 +23,8 @@ zones "jingzhou" {
   }
 
   goods = [
-    { id = clone_lib.items.peanut.id },
-    { id = clone_lib.items.tofu.id }
+    { id = jingzhou.items.peanut.id },
+    { id = jingzhou.items.tofu.id }
   ]
 
   inquiries = [
@@ -33,7 +33,7 @@ zones "jingzhou" {
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
 
@@ -808,8 +808,8 @@ doors = {
 
 
   carry = [
-    { id = clone_lib.items.gangjian.id },
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.gangjian.id },
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -2051,7 +2051,7 @@ direction = "north"
     room_id = rooms.xiaoyuan.id
     items = [
       { id = jingzhou.items.lvju.id },
-      { id = clone_lib.items.juhua.id }    ]
+      { id = jingzhou.items.juhua.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/jingzhou/xidajie1.c by LPCConverter
@@ -2340,8 +2340,8 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.junfu.id }
+    { id = jingzhou.items.gangdao.id },
+    { id = jingzhou.items.junfu.id }
   ]
 
 
@@ -2391,7 +2391,7 @@ item_desc = {
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -2426,7 +2426,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
 
@@ -2457,7 +2457,7 @@ item_desc = {
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -2484,7 +2484,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -2518,7 +2518,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id },
+    { id = jingzhou.items.cloth.id },
     { id = clone_lib.items.mbook5.id },
     { id = clone_lib.items.mbook5.id },
     { id = clone_lib.items.mbook5.id },
@@ -2556,7 +2556,7 @@ item_desc = {
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
 
@@ -2621,7 +2621,7 @@ item_desc = {
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -2664,7 +2664,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
 
@@ -2748,14 +2748,14 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.changjian.id },
+    { id = jingzhou.items.changjian.id },
     { id = jingzhou.items.armor.id },
     { id = jingzhou.items.beixin.id },
-    { id = clone_lib.items.gangdao.id }
+    { id = jingzhou.items.gangdao.id }
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -2790,8 +2790,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.gangjian.id },
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.gangjian.id },
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -2830,7 +2830,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -4345,7 +4345,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -4414,7 +4414,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -4436,7 +4436,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
     }
@@ -4519,7 +4519,7 @@ chats = [
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = jingzhou.items.cloth.id }
   ]
 
 

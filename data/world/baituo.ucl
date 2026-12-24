@@ -310,7 +310,7 @@ direction = "in"
     room_id = rooms.chaifang.id
     items = [
       { id = baituo.items.ganchai.id },
-      { id = clone_lib.items.chaidao.id }    ]
+      { id = baituo.items.chaidao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/baituo/changlang.c by LPCConverter
@@ -1092,7 +1092,7 @@ doors = {
     room_id = rooms.wuqiku.id
     items = [
       { id = baituo.items.zheng.id },
-      { id = clone_lib.items.gangzhang.id }    ]
+      { id = baituo.items.gangzhang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/baituo/xiaolu1.c by LPCConverter
@@ -1518,7 +1518,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.baipao.id },
+    { id = baituo.items.baipao.id },
     { id = baituo.items.key.id }
   ]
 
@@ -1658,7 +1658,7 @@ chats = [
 
   # LPC d/baituo/npc/lingshe.c die(): new obj/shedan → move(environment())
   loot = [
-    { id = clone_lib.items.shedan.id }
+    { id = baituo.items.shedan.id }
   ]
 
   combat = {
@@ -1734,7 +1734,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.dadao.id }
+    { id = baituo.items.dadao.id }
   ]
 
 
@@ -1829,7 +1829,7 @@ name = "花花公子"
 
   carry = [
     { id = clone_lib.items.cloth.id },
-    { id = clone_lib.items.chaidao.id },
+    { id = baituo.items.chaidao.id },
     { id = baituo.items.ganchai.id }
   ]
 
@@ -1891,7 +1891,7 @@ name = "山贼"
 
   carry = [
     { id = clone_lib.items.cloth.id },
-    { id = clone_lib.items.dadao.id }
+    { id = baituo.items.dadao.id }
   ]
 
     }
@@ -1922,7 +1922,7 @@ name = "山贼头"
 
   carry = [
     { id = clone_lib.items.cloth.id },
-    { id = clone_lib.items.dadao.id }
+    { id = baituo.items.dadao.id }
   ]
 
     }
@@ -1951,7 +1951,7 @@ name = "山贼头"
   }
 
   carry = [
-    { id = clone_lib.items.dadao.id },
+    { id = baituo.items.dadao.id },
     { id = clone_lib.items.cloth.id }
   ]
 
@@ -2009,7 +2009,7 @@ name = "山贼头"
 
   # LPC d/baituo/npc/snake.c die(): new __DIR__"obj/shedan" → move(environment())
   loot = [
-    { id = clone_lib.items.shedan.id }
+    { id = baituo.items.shedan.id }
   ]
 
   combat = {
@@ -2077,7 +2077,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = baituo.items.baipao.id }
   ]
 
 
@@ -2171,7 +2171,7 @@ name = "白衣少女"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = baituo.items.baipao.id }
   ]
 
     }

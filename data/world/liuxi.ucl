@@ -169,16 +169,16 @@ room_items "tiepupu" {
 
   items = [
     {
-      id = clone_lib.items.changjian.id
+      id = liuxi.items.changjian.id
     },
     {
-      id = clone_lib.items.bupao.id
+      id = liuxi.items.bupao.id
     },
     {
       id = liuxi.items.douli.id
     },
     {
-      id = clone_lib.items.yaodai.id
+      id = liuxi.items.yaodai.id
     },
     {
       id = liuxi.items.peiyuan_dan.id
@@ -192,7 +192,7 @@ room_items "guangchang" {
 
   items = [
     {
-      id = clone_lib.items.baozi.id
+      id = liuxi.items.baozi.id
     },
     {
       id = liuxi.items.jianpu.id
@@ -1337,7 +1337,7 @@ characters "heihu" {
   # 击杀掉落（A11/N6）：血玉牌（送还阿婆的任务物）+ 黑虎皮（Q1-T4 郭府差事）
   loot = [
     { id = liuxi.items.yupai.id },
-    { id = clone_lib.items.hupi.id }
+    { id = liuxi.items.hupi.id }
   ]
 
   combat = {
@@ -1410,12 +1410,12 @@ characters "xiaoer" {
   description = "张记铁铺的年轻伙计，围着油布围裙，一边擦着柜台一边招呼客人。"
 
   goods = [
-    { id = clone_lib.items.baozi.id },
+    { id = liuxi.items.baozi.id },
     { id = liuxi.items.peiyuan_dan.id },
-    { id = clone_lib.items.changjian.id },
-    { id = clone_lib.items.bupao.id },
+    { id = liuxi.items.changjian.id },
+    { id = liuxi.items.bupao.id },
     { id = liuxi.items.douli.id },
-    { id = clone_lib.items.yaodai.id },
+    { id = liuxi.items.yaodai.id },
     { id = liuxi.items.shuxiu.id },
     { id = liuxi.items.xieshi.id }
   ]
@@ -1927,7 +1927,7 @@ characters "asao" {
   description = "广场边上支着蒸笼的嫂子，围裙上沾着面粉，一手掀笼一手扬声吆喝：热乎的肉包子——"
 
   goods = [
-    { id = clone_lib.items.baozi.id }
+    { id = liuxi.items.baozi.id }
   ]
 
   inquiries = {
@@ -1948,7 +1948,7 @@ characters "asao" {
 
   turn_in = {
     quest = "_0_tutorial_baozi"
-    item = clone_lib.items.baozi.id
+    item = liuxi.items.baozi.id
     prompt = "包子嫂把包子掰开看了一眼，笑道：「好个实诚的后生，这包子就当我请你的，路上吃。」"
     rewards = {
       exp = 150
@@ -1999,7 +1999,7 @@ characters "guanguan" {
 
   turn_in = {
     quest = "_0_tutorial_guofu"
-    item = clone_lib.items.hupi.id
+    item = liuxi.items.hupi.id
     prompt = "郭府管家接过虎皮，抚掌道：「好一条猛虎！我这就替你向老爷请赏，除虎的俊杰，镇上自当另眼相看。」"
     rewards = {
       exp = 300

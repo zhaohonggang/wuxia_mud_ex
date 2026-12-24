@@ -2406,10 +2406,10 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.feihuangshi.id },
-    { id = clone_lib.items.flower_leaf.id },
-    { id = clone_lib.items.tea_leaf.id },
-    { id = clone_lib.items.tielianzi.id }
+    { id = chengdu.items.feihuangshi.id },
+    { id = chengdu.items.flower_leaf.id },
+    { id = chengdu.items.tea_leaf.id },
+    { id = chengdu.items.tielianzi.id }
   ]
 
   skills = [
@@ -2512,9 +2512,9 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.jitui.id },
-    { id = clone_lib.items.jiudai.id },
-    { id = clone_lib.items.baozi.id }
+    { id = chengdu.items.jitui.id },
+    { id = chengdu.items.jiudai.id },
+    { id = chengdu.items.baozi.id }
   ]
 
   carry = [
@@ -2600,8 +2600,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.jitui.id },
-    { id = clone_lib.items.jiudai.id },
+    { id = chengdu.items.jitui.id },
+    { id = chengdu.items.jiudai.id },
     { id = clone_lib.items.cloth.id }
   ]
 
@@ -3043,8 +3043,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = chengdu.items.blade.id },
+    { id = chengdu.items.junfu.id }
   ]
 
 

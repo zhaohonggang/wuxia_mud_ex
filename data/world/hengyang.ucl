@@ -2910,7 +2910,7 @@ behavior_config = {
 
 
   carry = [
-    { id = clone_lib.items.female_shoe.id },
+    { id = hengyang.items.female_shoe.id },
     { id = hengyang.items.female1.id }
   ]
 

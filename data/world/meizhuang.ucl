@@ -545,7 +545,7 @@ item_desc = {
     room_id = rooms.qishi.id
     items = [
       { id = meizhuang.items.qizi.id },
-      { id = clone_lib.items.qipan.id }    ]
+      { id = meizhuang.items.qipan.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/senlin1.c by LPCConverter
@@ -746,7 +746,7 @@ item_desc = {
   room_items "xiaowu" {
     room_id = rooms.xiaowu.id
     items = [
-      { id = clone_lib.items.qin.id }        ]
+      { id = meizhuang.items.qin.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/meizhuang/xiaoyuan.c by LPCConverter
@@ -985,7 +985,7 @@ item_desc = {
 
   carry = [
     { id = meizhuang.items.panguan_bi.id },
-    { id = clone_lib.items.qingyi.id }
+    { id = meizhuang.items.qingyi.id }
   ]
 
     }

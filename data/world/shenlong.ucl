@@ -82,7 +82,7 @@ zones "shenlong" {
     room_id = rooms.chufang.id
     items = [
       { id = clone_lib.items.jitui.id },
-      { id = clone_lib.items.jiudai.id }    ]
+      { id = shenlong.items.jiudai.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shenlong/dahai.c by LPCConverter
@@ -612,7 +612,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.duanjian.id },
     { id = clone_lib.items.cloth.id }
   ]
@@ -663,7 +663,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.duanjian.id },
     { id = clone_lib.items.cloth.id }
   ]
@@ -714,7 +714,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.duanjian.id },
     { id = clone_lib.items.cloth.id }
   ]
@@ -765,7 +765,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.duanjian.id },
     { id = clone_lib.items.cloth.id }
   ]
@@ -852,7 +852,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.changjian.id },
     { id = clone_lib.items.cloth.id }
   ]
@@ -893,7 +893,7 @@ name = "方怡"
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.duanjian.id },
     { id = clone_lib.items.cloth.id }
   ]
@@ -939,7 +939,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.duanjian.id },
     { id = clone_lib.items.cloth.id }
   ]
@@ -980,7 +980,7 @@ name = "沐剑屏"
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.duanjian.id },
     { id = clone_lib.items.cloth.id }
   ]
@@ -1019,7 +1019,7 @@ name = "老者"
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.cloth.id }
   ]
 
@@ -1059,7 +1059,7 @@ name = "云素梅"
 
 
   carry = [
-    { id = clone_lib.items.xionghuang.id },
+    { id = shenlong.items.xionghuang.id },
     { id = clone_lib.items.duanjian.id },
     { id = clone_lib.items.cloth.id }
   ]

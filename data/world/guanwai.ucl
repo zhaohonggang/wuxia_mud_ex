@@ -453,7 +453,7 @@ zones "guanwai" {
   room_items "jingxiu" {
     room_id = rooms.jingxiu.id
     items = [
-      { id = clone_lib.items.mudao.id }    ]
+      { id = guanwai.items.mudao.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/guanwai/jishi.c by LPCConverter
@@ -1988,7 +1988,7 @@ name = "焦文期"
   }
 
   goods = [
-    { id = clone_lib.items.gourou.id },
+    { id = guanwai.items.gourou.id },
     { id = guanwai.items.gouroutang.id },
     { id = guanwai.items.map.id }
   ]
@@ -2983,8 +2983,8 @@ name = "玉真子"
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = guanwai.items.blade.id },
+    { id = guanwai.items.junfu.id }
   ]
 
 

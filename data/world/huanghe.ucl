@@ -1562,7 +1562,7 @@ name = "大汉"
 
 
   carry = [
-    { id = clone_lib.items.changpao.id }
+    { id = huanghe.items.changpao.id }
   ]
 
     }
@@ -2018,7 +2018,7 @@ name = "彭连虎"
 
   carry = [
     { id = clone_lib.items.changqiang.id },
-    { id = clone_lib.items.junfu.id }
+    { id = huanghe.items.junfu.id }
   ]
 
     }
@@ -2479,8 +2479,8 @@ name = "彭连虎"
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = huanghe.items.blade.id },
+    { id = huanghe.items.junfu.id }
   ]
 
 

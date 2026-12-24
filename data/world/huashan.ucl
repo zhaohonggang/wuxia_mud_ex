@@ -52,7 +52,7 @@ direction = ~
   room_items "bingqifang" {
     room_id = rooms.bingqifang.id
     items = [
-      { id = clone_lib.items.zhujian.id }    ]
+      { id = huashan.items.zhujian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/huashan/buwei1.c by LPCConverter
@@ -3319,7 +3319,7 @@ name = "林平之"
         { kind = "ultra" action = "dugubook" id = "clone_lib:dugubook" }
       ]
       carry = [
-        { id = clone_lib.items.zhujian.id },
+        { id = huashan.items.zhujian.id },
         { id = clone_lib.items.cloth.id }
       ]
     }

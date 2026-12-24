@@ -919,7 +919,7 @@ item_desc = {
   room_items "wuqiku" {
     room_id = rooms.wuqiku.id
     items = [
-      { id = clone_lib.items.zhujian.id }    ]
+      { id = lingjiu.items.zhujian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/lingjiu/xianchou.c by LPCConverter
@@ -1140,7 +1140,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.qingyi.id },
+    { id = lingjiu.items.qingyi.id },
     { id = lingjiu.items.doupeng.id }
   ]
 

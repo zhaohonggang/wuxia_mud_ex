@@ -1550,7 +1550,7 @@ name = "白二"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1576,7 +1576,7 @@ name = "白二"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1614,7 +1614,7 @@ name = "白二"
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
 
@@ -1659,7 +1659,7 @@ name = "陈七"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1689,7 +1689,7 @@ name = "陈七"
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1716,7 +1716,7 @@ name = "陈七"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1742,7 +1742,7 @@ name = "陈七"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1792,7 +1792,7 @@ name = "陈七"
 
   carry = [
     { id = clone_lib.items.changjian.id },
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1822,7 +1822,7 @@ name = "陈七"
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1856,7 +1856,7 @@ name = "陈七"
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -1917,7 +1917,7 @@ name = "陈七"
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
 
@@ -1955,7 +1955,7 @@ name = "陈七"
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
 
@@ -2000,7 +2000,7 @@ name = "陈七"
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
 
@@ -2039,7 +2039,7 @@ name = "陈七"
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -2550,8 +2550,8 @@ name = "陈七"
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = fuzhou.items.blade.id },
+    { id = fuzhou.items.junfu.id }
   ]
 
 
@@ -2624,7 +2624,7 @@ name = "陈七"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }
@@ -2647,7 +2647,7 @@ name = "陈七"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = fuzhou.items.cloth.id }
   ]
 
     }

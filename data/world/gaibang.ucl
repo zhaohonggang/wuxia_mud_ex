@@ -30,7 +30,7 @@ zones "gaibang" {
   room_items "chucang" {
     room_id = rooms.chucang.id
     items = [
-      { id = clone_lib.items.gangdao.id },
+      { id = gaibang.items.gangdao.id },
       { id = gaibang.items.staff.id }    ]
   }
 
@@ -191,7 +191,7 @@ item_desc = {
 
   carry = [
     { id = gaibang.items.staff.id },
-    { id = clone_lib.items.cloth.id }
+    { id = gaibang.items.cloth.id }
   ]
 
     }
@@ -244,7 +244,7 @@ item_desc = {
 
   carry = [
     { id = gaibang.items.staff.id },
-    { id = clone_lib.items.cloth.id }
+    { id = gaibang.items.cloth.id }
   ]
 
     }
@@ -297,7 +297,7 @@ item_desc = {
 
   carry = [
     { id = gaibang.items.staff.id },
-    { id = clone_lib.items.cloth.id }
+    { id = gaibang.items.cloth.id }
   ]
 
     }
@@ -352,7 +352,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = gaibang.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -409,7 +409,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = gaibang.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -467,7 +467,7 @@ item_desc = {
 
   carry = [
     { id = gaibang.items.staff.id },
-    { id = clone_lib.items.cloth.id }
+    { id = gaibang.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -525,7 +525,7 @@ item_desc = {
 
   carry = [
     { id = gaibang.items.staff.id },
-    { id = clone_lib.items.cloth.id }
+    { id = gaibang.items.cloth.id }
   ]
 
   chat_chance_combat = 120

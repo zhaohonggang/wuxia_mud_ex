@@ -1001,7 +1001,7 @@ item_desc = {
   room_items "beilin3" {
     room_id = rooms.beilin3.id
     items = [
-      { id = clone_lib.items.book_stone.id }    ]
+      { id = shaolin.items.book_stone.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shaolin/bydian.c by LPCConverter
@@ -1180,7 +1180,7 @@ direction = ~
   room_items "damodong" {
     room_id = rooms.damodong.id
     items = [
-      { id = clone_lib.items.book_bamboo.id }    ]
+      { id = shaolin.items.book_bamboo.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/shaolin/dmyuan.c by LPCConverter
@@ -4528,8 +4528,8 @@ doors = {
   room_items "wuqiku" {
     room_id = rooms.wuqiku.id
     items = [
-      { id = clone_lib.items.zhujian.id },
-      { id = clone_lib.items.mudao.id }        ]
+      { id = shaolin.items.zhujian.id },
+      { id = shaolin.items.mudao.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/shaolin/wuxing0.c by LPCConverter
@@ -5578,8 +5578,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.changjian.id },
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.changjian.id },
+    { id = shaolin.items.cloth.id }
   ]
 
   prepared = {
@@ -5671,8 +5671,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.jiedao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.jiedao.id },
+    { id = shaolin.items.cloth.id }
   ]
 
     }
@@ -5720,8 +5720,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.jiedao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.jiedao.id },
+    { id = shaolin.items.cloth.id }
   ]
 
     }
@@ -5769,8 +5769,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.jiedao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.jiedao.id },
+    { id = shaolin.items.cloth.id }
   ]
 
     }
@@ -5834,7 +5834,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.cloth.id }
   ]
 
     }
@@ -5862,7 +5862,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.cloth.id }
   ]
 
     }
@@ -5921,7 +5921,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.cloth.id }
   ]
 
     }
@@ -6058,7 +6058,7 @@ chats = [
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.cloth.id }
   ]
 
 
@@ -6103,7 +6103,7 @@ chats = [
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.cloth.id }
   ]
 
 
@@ -6134,7 +6134,7 @@ name = "小孩"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.cloth.id }
   ]
 
     }
@@ -6282,7 +6282,7 @@ name = "小孩"
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.cloth.id }
   ]
 
     }
@@ -8007,8 +8007,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = shaolin.items.blade.id },
+    { id = shaolin.items.junfu.id }
   ]
 
 
@@ -8077,7 +8077,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = shaolin.items.cloth.id }
   ]
 
     }

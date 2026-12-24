@@ -3038,7 +3038,7 @@ direction = ~
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3113,7 +3113,7 @@ direction = ~
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3165,7 +3165,7 @@ direction = ~
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3217,7 +3217,7 @@ direction = ~
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3269,7 +3269,7 @@ direction = ~
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3363,7 +3363,7 @@ direction = ~
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
   coagents = [
@@ -3415,7 +3415,7 @@ direction = ~
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3570,7 +3570,7 @@ name = "猴子"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
   coagents = [
@@ -3644,7 +3644,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
   coagents = [
@@ -3699,7 +3699,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3752,7 +3752,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
   coagents = [
@@ -3805,8 +3805,8 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.qimeigun.id },
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.qimeigun.id },
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3855,7 +3855,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3904,7 +3904,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -3953,7 +3953,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -4002,7 +4002,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -4051,7 +4051,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -4101,7 +4101,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -4152,7 +4152,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
   coagents = [
@@ -4209,7 +4209,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
   coagents = [
@@ -4265,7 +4265,7 @@ name = "野羊"
 
   carry = [
     { id = mingjiao.items.langyabang.id },
-    { id = clone_lib.items.baipao.id }
+    { id = mingjiao.items.baipao.id }
   ]
 
     }
@@ -5474,7 +5474,7 @@ name = "野羊"
 
 
   carry = [
-    { id = clone_lib.items.changjian.id },
+    { id = mingjiao.items.changjian.id },
     { id = clone_lib.items.female2_cloth.id }
   ]
 

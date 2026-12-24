@@ -3049,8 +3049,8 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.jitui.id },
-    { id = clone_lib.items.baozi.id },
+    { id = wudu.items.jitui.id },
+    { id = wudu.items.baozi.id },
     { id = wudu.items.flagon.id }
   ]
 

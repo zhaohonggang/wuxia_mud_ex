@@ -336,8 +336,8 @@ direction = "south"
     room_id = rooms.chuwujian.id
     items = [
       { id = emei.items.fuchen.id },
-      { id = clone_lib.items.zhujian.id },
-      { id = clone_lib.items.yaodai.id }        ]
+      { id = emei.items.zhujian.id },
+      { id = emei.items.yaodai.id }        ]
   }
 
 # Generated from C:/files/git/mud/d/emei/dgtsheshenya.c by LPCConverter

@@ -808,9 +808,9 @@ zones "kaifeng" {
   room_items "hh_bingqi" {
     room_id = rooms.hh_bingqi.id
     items = [
-      { id = clone_lib.items.changjian.id },
-      { id = clone_lib.items.gangdao.id },
-      { id = clone_lib.items.zhubang.id }    ]
+      { id = kaifeng.items.changjian.id },
+      { id = kaifeng.items.gangdao.id },
+      { id = kaifeng.items.zhubang.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/kaifeng/hh_chufang.c by LPCConverter
@@ -3402,7 +3402,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.changjian.id },
+    { id = kaifeng.items.changjian.id },
     { id = clone_lib.items.cloth.id }
   ]
 
@@ -3785,7 +3785,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.dao_cloth.id }
+    { id = kaifeng.items.dao_cloth.id }
   ]
 
     }
@@ -3818,7 +3818,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.dao_cloth.id }
+    { id = kaifeng.items.dao_cloth.id }
   ]
 
     }
@@ -4161,7 +4161,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.dao_cloth.id }
+    { id = kaifeng.items.dao_cloth.id }
   ]
 
     }

@@ -1034,7 +1034,7 @@ direction = "west"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
     }
@@ -1085,7 +1085,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
 
@@ -1116,7 +1116,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
     }
@@ -1142,7 +1142,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
     }
@@ -1169,7 +1169,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
     }
@@ -1197,7 +1197,7 @@ name = "流氓头"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
     }
@@ -1241,7 +1241,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
 
@@ -1276,7 +1276,7 @@ chats = [
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
 
@@ -1315,7 +1315,7 @@ chats = [
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
 
@@ -1348,14 +1348,14 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.jiudai.id },
+    { id = lanzhou.items.jiudai.id },
     { id = lanzhou.items.jiouhulu.id },
     { id = lanzhou.items.maoniurou.id },
-    { id = clone_lib.items.gourou.id }
+    { id = lanzhou.items.gourou.id }
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
 
@@ -1407,7 +1407,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
 
@@ -1766,8 +1766,8 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = lanzhou.items.blade.id },
+    { id = lanzhou.items.junfu.id }
   ]
 
 
@@ -1830,7 +1830,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
     }
@@ -1887,7 +1887,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = lanzhou.items.cloth.id }
   ]
 
     }

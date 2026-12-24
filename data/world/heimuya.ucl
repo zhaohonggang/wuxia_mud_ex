@@ -374,7 +374,7 @@ direction = ~
     room_id = rooms.chufang1.id
     items = [
       { id = heimuya.items.tea.id },
-      { id = clone_lib.items.sherou.id }    ]
+      { id = heimuya.items.sherou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/heimuya/chufang2.c by LPCConverter
@@ -406,7 +406,7 @@ direction = ~
     room_id = rooms.chufang2.id
     items = [
       { id = heimuya.items.tea.id },
-      { id = clone_lib.items.sherou.id }    ]
+      { id = heimuya.items.sherou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/heimuya/dating1.c by LPCConverter
@@ -2082,7 +2082,7 @@ item_desc = {
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id },
+    { id = heimuya.items.cloth.id },
     { id = baituo.items.caomei.id }
   ]
 
@@ -2123,7 +2123,7 @@ item_desc = {
 
   carry = [
     { id = clone_lib.items.changjian.id },
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
 
@@ -2170,7 +2170,7 @@ item_desc = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
 
@@ -2218,7 +2218,7 @@ item_desc = {
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
 
@@ -2267,7 +2267,7 @@ name = "日月弟子"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
 
@@ -2316,7 +2316,7 @@ name = "日月弟子"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
 
@@ -2366,7 +2366,7 @@ name = "日月弟子"
 
   carry = [
     { id = clone_lib.items.changbian.id },
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
 
@@ -2415,7 +2415,7 @@ name = "青旗弟子"
 
   carry = [
     { id = clone_lib.items.gangzhang.id },
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
 
@@ -2484,7 +2484,7 @@ name = "青旗弟子"
 
   carry = [
     { id = clone_lib.items.gangdao.id },
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
   chat_chance_combat = 120
@@ -2522,7 +2522,7 @@ name = "青旗弟子"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
     }
@@ -2543,7 +2543,7 @@ name = "青旗弟子"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
     }
@@ -2574,7 +2574,7 @@ name = "青旗弟子"
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
 
@@ -2605,7 +2605,7 @@ name = "侍女"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
     }
@@ -3486,7 +3486,7 @@ name = "杨莲亭"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = heimuya.items.cloth.id }
   ]
 
     }

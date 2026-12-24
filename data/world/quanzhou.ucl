@@ -912,7 +912,7 @@ doors = {
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = quanzhou.items.cloth.id }
   ]
 
     }
@@ -994,7 +994,7 @@ doors = {
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = quanzhou.items.cloth.id }
   ]
 
     }
@@ -1020,7 +1020,7 @@ doors = {
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = quanzhou.items.cloth.id }
   ]
 
 
@@ -1175,7 +1175,7 @@ name = "倭寇"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = quanzhou.items.cloth.id }
   ]
 
 
@@ -1575,8 +1575,8 @@ name = "倭寇"
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = quanzhou.items.blade.id },
+    { id = quanzhou.items.junfu.id }
   ]
 
 
@@ -1649,7 +1649,7 @@ name = "倭寇"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = quanzhou.items.cloth.id }
   ]
 
     }

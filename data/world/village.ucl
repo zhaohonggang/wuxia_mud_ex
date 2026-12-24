@@ -737,7 +737,7 @@ item_desc = {
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -763,7 +763,7 @@ name = "翠花"
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -795,7 +795,7 @@ name = "翠花"
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -828,7 +828,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -854,7 +854,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -880,7 +880,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -919,7 +919,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
   chat_chance_combat = 50
@@ -954,7 +954,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -997,7 +997,7 @@ chats = [
 
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -1031,7 +1031,7 @@ chats = [
   ]
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
 
@@ -1063,7 +1063,7 @@ chats = [
   }
 
   goods = [
-    { id = clone_lib.items.hammer.id }
+    { id = village.items.hammer.id }
   ]
 
   # LPC `d/village/npc/smith.c` + `inherit/char/smith.c`：
@@ -1192,7 +1192,7 @@ chats = [
 
   carry = [
     { id = clone_lib.items.gangjian.id },
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }
@@ -1441,7 +1441,7 @@ chats = [
   }
 
   carry = [
-    { id = clone_lib.items.cloth.id }
+    { id = village.items.cloth.id }
   ]
 
     }

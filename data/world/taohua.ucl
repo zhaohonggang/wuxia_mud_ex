@@ -379,43 +379,43 @@ item_desc = {
     sets = [
       {
         refs = [
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
           { id = clone_lib.items.haoyue.id },
           { id = clone_lib.items.lv5b.id }
         ]
       },
       {
         refs = [
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
           { id = clone_lib.items.lv5a.id }
         ]
       },
       {
         refs = [
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
-          { id = clone_lib.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
+          { id = taohua.items.gold.id },
           { id = clone_lib.items.lv5d.id }
         ]
       },
       {
         refs = [
-          { id = clone_lib.items.gold.id }
+          { id = taohua.items.gold.id }
         ]
       }
     ]

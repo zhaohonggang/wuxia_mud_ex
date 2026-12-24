@@ -24,10 +24,10 @@ zones "tiezhang" {
   room_items "bqshi" {
     room_id = rooms.bqshi.id
     items = [
-      { id = clone_lib.items.gangdao.id },
-      { id = clone_lib.items.gangjian.id },
-      { id = clone_lib.items.gangzhang.id },
-      { id = clone_lib.items.changbian.id }    ]
+      { id = tiezhang.items.gangdao.id },
+      { id = tiezhang.items.gangjian.id },
+      { id = tiezhang.items.gangzhang.id },
+      { id = tiezhang.items.changbian.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/tiezhang/chufang.c by LPCConverter
@@ -1530,7 +1530,7 @@ name = "黑衣帮众"
 
 
   carry = [
-    { id = clone_lib.items.gangdao.id },
+    { id = tiezhang.items.gangdao.id },
     { id = tiezhang.items.green_cloth.id }
   ]
 

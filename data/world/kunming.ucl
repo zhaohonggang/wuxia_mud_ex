@@ -1514,7 +1514,7 @@ direction = "west"
 
 
   carry = [
-    { id = clone_lib.items.changjian.id },
+    { id = kunming.items.changjian.id },
     { id = kunming.items.armor.id }
   ]
 
@@ -2097,8 +2097,8 @@ name = "吴三桂"
 
 
   carry = [
-    { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = kunming.items.blade.id },
+    { id = kunming.items.junfu.id }
   ]
 
 

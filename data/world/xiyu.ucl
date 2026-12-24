@@ -130,7 +130,7 @@ zones "xiyu" {
       { id = xiyu.items.xxqingxin_san.id },
       { id = xiyu.items.shoutao.id },
       { id = clone_lib.items.muding.id },
-      { id = clone_lib.items.dujing_1.id }    ]
+      { id = xiyu.items.dujing_1.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/houdong.c by LPCConverter
@@ -1225,7 +1225,7 @@ item_desc = {
   room_items "wuchang2" {
     room_id = rooms.wuchang2.id
     items = [
-      { id = clone_lib.items.yangrou.id }    ]
+      { id = xiyu.items.yangrou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/wuchang3.c by LPCConverter
@@ -1437,7 +1437,7 @@ item_desc = {
   room_items "xxh5" {
     room_id = rooms.xxh5.id
     items = [
-      { id = clone_lib.items.yangrou.id }    ]
+      { id = xiyu.items.yangrou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/xxh6.c by LPCConverter
@@ -1598,7 +1598,7 @@ behavior_config = {
   room_items "xxroad6" {
     room_id = rooms.xxroad6.id
     items = [
-      { id = clone_lib.items.yangrou.id }    ]
+      { id = xiyu.items.yangrou.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/xiyu/xxroad7.c by LPCConverter
@@ -1772,7 +1772,7 @@ behavior_config = {
 
   carry = [
     { id = clone_lib.items.blade.id },
-    { id = clone_lib.items.junfu.id }
+    { id = xiyu.items.junfu.id }
   ]
 
 
@@ -2244,7 +2244,7 @@ chats = [
 
   carry = [
     { id = clone_lib.items.wandao.id },
-    { id = clone_lib.items.changpao.id }
+    { id = xiyu.items.changpao.id }
   ]
 
     }
