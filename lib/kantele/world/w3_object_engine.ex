@@ -77,15 +77,31 @@ defmodule Kantele.World.W3ObjectEngine do
       parent: nil
     }
 
-    :ets.insert(@table, {{:object, id}, entry})
+    try do
+      :ets.insert(@table, {{:object, id}, entry})
+    rescue
+      ArgumentError -> :ok
+    end
+
     :ok
   end
 
   @doc """
   查询对象条目，`id` 不存在时返回 `nil`。
+
+  表可能随 owner 进程退出被回收，先 `ensure_table()` 补建，再 `try/rescue`
+  兜底，避免 ArgumentError 向上抛出崩溃调用方。
   """
   def lookup(id) do
-    case :ets.lookup(@table, {:object, id}) do
+    ensure_table()
+
+    rows = try do
+      :ets.lookup(@table, {:object, id})
+    rescue
+      ArgumentError -> []
+    end
+
+    case rows do
       [{{:object, ^id}, entry}] -> entry
       [] -> nil
     end
@@ -98,7 +114,11 @@ defmodule Kantele.World.W3ObjectEngine do
     key = {:object, id}
 
     if :ets.member(@table, key) do
-      :ets.delete(@table, key)
+      try do
+        :ets.delete(@table, key)
+      rescue
+        ArgumentError -> :ok
+      end
       :ok
     else
       {:error, :not_found}
@@ -109,7 +129,15 @@ defmodule Kantele.World.W3ObjectEngine do
   列出所有已注册对象的 ID。
   """
   def list do
-    :ets.select(@table, [{{{:object, :"$1"}, :_}, [], [:"$1"]}])
+    ensure_table()
+
+    ids = try do
+      :ets.select(@table, [{{{:object, :"$1"}, :_}, [], [:"$1"]}])
+    rescue
+      ArgumentError -> []
+    end
+
+    ids
   end
 
   @doc """
@@ -122,8 +150,13 @@ defmodule Kantele.World.W3ObjectEngine do
       @default_state
     else
       objects =
-        :ets.select(@table, [{{{:object, :"$1"}, :"$2"}, [], [{{:"$1", :"$2"}}]}])
-        |> Map.new()
+        rows = try do
+          :ets.select(@table, [{{{:object, :"$1"}, :"$2"}, [], [{{:"$1", :"$2"}}]}])
+        rescue
+          ArgumentError -> []
+        end
+
+        Map.new(rows)
 
       %{@default_state | objects: objects, system: scheduled_system()}
     end
@@ -132,7 +165,13 @@ defmodule Kantele.World.W3ObjectEngine do
   defp scheduled_system do
     key = @system_key
 
-    case :ets.lookup(@table, key) do
+    rows = try do
+      :ets.lookup(@table, key)
+    rescue
+      ArgumentError -> []
+    end
+
+    case rows do
       [{^key, info}] -> info
       [] -> nil
     end

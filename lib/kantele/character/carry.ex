@@ -106,14 +106,18 @@ defmodule Kantele.Character.Carry do
 
     with carried_id when is_binary(carried_id) <- Map.get(carried, :id),
          carrier_id when is_binary(carrier_id) <- Map.get(carrier, :id) do
-      :ets.insert(@table, {
-        carried_id,
-        %{
-          id: carrier_id,
-          name: Map.get(carrier, :name),
-          pid: Map.get(carrier, :pid)
-        }
-      })
+      try do
+        :ets.insert(@table, {
+          carried_id,
+          %{
+            id: carrier_id,
+            name: Map.get(carrier, :name),
+            pid: Map.get(carrier, :pid)
+          }
+        })
+      rescue
+        ArgumentError -> :ok
+      end
 
       :ok
     else
@@ -125,7 +129,11 @@ defmodule Kantele.Character.Carry do
   @spec unmark(term()) :: :ok
   def unmark(carried_id) do
     if is_binary(carried_id) and :ets.whereis(@table) != :undefined do
-      :ets.delete(@table, carried_id)
+      try do
+        :ets.delete(@table, carried_id)
+      rescue
+        ArgumentError -> :ok
+      end
     end
 
     :ok
@@ -143,7 +151,13 @@ defmodule Kantele.Character.Carry do
         nil
 
       _ ->
-        case :ets.lookup(@table, carried_id) do
+        rows = try do
+          :ets.lookup(@table, carried_id)
+        rescue
+          ArgumentError -> []
+        end
+
+        case rows do
           [{^carried_id, carrier}] -> carrier
           _ -> nil
         end
