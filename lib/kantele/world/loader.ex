@@ -4148,7 +4148,7 @@ defmodule Kantele.World.Loader do
         "  或引用了本区没有定义的 id（characters / items 都只在本区解析）"
       ]
 
-      IO.puts(Enum.join(head ++ kinds ++ top ++ tail, "\n"))
+      Logger.warning(Enum.join(head ++ kinds ++ top ++ tail, "\n"))
       :ok
     end
   end

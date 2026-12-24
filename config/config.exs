@@ -36,10 +36,11 @@ config :ex_venture, Web.Endpoint,
 # 故直接关闭。
 config :tzdata, :update, false
 
-# Configures Elixir's Logger
+# Configures Elixir's Logger（强制 UTF-8 输出，避免 Windows GBK 控制台乱码）
 config :logger, :console,
   format: "$time $metadata[$level] $message\n",
-  metadata: [:request_id]
+  metadata: [:request_id],
+  encoding: :utf8
 
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason

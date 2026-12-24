@@ -14,11 +14,15 @@
 - Windows 工具链：`win_toolchain.cmd` 进入对齐 shell；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 当前状态
-- HEAD `92d8e13f`（已推 origin/kalevala）。
-- 工作树未提交改动：`commands.ex`、`fanliangyi_event.ex`、`broadcast.ex`、`quest_daemon.ex`、`run_full_regression.py`、`data/world/*.ucl`（69 文件，UCL 验证全络，已修复 loader 崩溃回归）、`character_metadata_backup.sql`、`.workbuddy-ai/memory/2026-12-24.md`、`scripts/fix_ucl_item_refs.py`。
-- UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处未找到保留待人工复核）。
-- `mix compile` exit 0；定向测试 21/0（bank ban、fanliangyi 5、poqi_end 1）。
-- 待提交推送（需用户明确授权，随 `character_metadata_backup.sql`），随后请用户运行 `scripts/run_full_regression.py` 全量回归剩余批次。
+- HEAD `ba1dcd80`（已推 origin/kalevala）。
+- 工作树有未提交改动：`config/config.exs`、`lib/kantele/npc/xiaoer.ex`、`lib/kantele/world/loader.ex`（日志强制 UTF-8 编码，`IO.puts` 中文输出已替换为 `Logger`）、`character_metadata_backup.sql`、`MEMORY.md` 与 `2026-12-24.md`（本次更新）；`4.txt/4_clean.txt` 为临时诊断文件，未提交。
+- UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处在 clone_lib.ucl 内部自引用无需改动）。
+- `mix compile` exit 0；定向测试：
+  - test/kantele/combat/t2_self_buffs_test.exs：38 tests / 0 failures（静默忽略修复）
+  - test/kantele/quest/tutorial_step_wiring_test.exs：4 tests / 0 failures（hupi 引用修正为 liuxi.items.hupi.id）
+- 全量回归（4.txt）：5 个失败，4 已修复（combat 1 + quest 3）；shop_test 1 个失败为 DB 连接超时（基础设施问题，非代码缺陷）。
+- 待办：用户重新运行全量回归 `scripts/run_full_regression.py --all-suggested` 验证 shop_test 是否随机通过。
+- 本次提交内容：`config :logger, :console` 加 `encoding: :utf8`；`xiaoer.ex` 与 `loader.ex` 中中文 `IO.puts` 替换为 `Logger.info` / `Logger.warning`，避免 Windows GBK 控制台输出乱码。
 
 ## 易错项（勿再踩）
 - `put_character/2` 只写 `private.update_character`；落盘用 `Records.save/1`；禁 `get_in/2`，用 struct / `Map.get`。Repo 是 `ExVenture.Repo`。

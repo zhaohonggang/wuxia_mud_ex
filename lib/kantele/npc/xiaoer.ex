@@ -114,7 +114,7 @@ defmodule Kantele.NPC.Xiaoer do
     # 清理闲置玩家（实际移动需跨进程，这里记录日志）
     Enum.each(room_snapshot.private.characters, fn character ->
       if character.id != npc.id and PlayerMeta.get_temp(character.meta, "idle_count") > 3 do
-        IO.puts("[Xiaoer] #{character.name} 发呆太久，被店小二请出去了。")
+        Logger.info("[Xiaoer] #{character.name} 发呆太久，被店小二请出去了。")
       else
         # 增加闲置计数
         # 实际需通过事件更新角色状态
@@ -126,7 +126,7 @@ defmodule Kantele.NPC.Xiaoer do
       item = Kantele.World.Item.fetch(item_instance.item_id)
 
       if Kantele.Item.is_corpse?(item) do
-        IO.puts("[Xiaoer] 清理了 #{item.name}。")
+        Logger.info("[Xiaoer] 清理了 #{item.name}。")
       end
     end)
   end
