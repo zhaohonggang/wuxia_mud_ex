@@ -210,28 +210,34 @@ defmodule Kantele.Character.Records do
     wpk_notgood = Map.get(temp, :WPK_NOTGOOD, 0)
     wpk_notbad = Map.get(temp, :WPK_NOTBAD, 0)
 
+    # vitals / stats 可能为 nil（如测试手工构造的角色未初始化），
+    # 兜底为空结构体，避免 nil.字段 被 Elixir 解析为 nil.函数() 调用而抛 UndefinedFunctionError。
+    vitals = meta.vitals || %Kantele.Character.Vitals{}
+    stats = meta.stats || %Kantele.Character.Stats{}
+
     with {:ok, record} <- ensure_record(name) do
       metadata =
         Metadata.changeset(record, %{
-          str: meta.stats.str,
-          dex: meta.stats.dex,
-          con: meta.stats.con,
-          int: meta.stats.int,
-          combat_exp: meta.stats.combat_exp,
-          potential: meta.stats.potential,
-          learned_points: meta.stats.learned_points || 0,
-          max_neili: meta.vitals.max_neili,
-          max_jingli: meta.vitals.max_jingli || 0,
+          str: stats.str,
+          dex: stats.dex,
+          con: stats.con,
+          int: stats.int,
+          combat_exp: stats.combat_exp,
+          potential: stats.potential,
+          learned_points: stats.learned_points || 0,
+          max_neili: vitals.max_neili,
+          max_jingli: vitals.max_jingli || 0,
           coins: meta.coins || 0,
           bank_coins: meta.bank_coins || 0,
-          score: meta.stats.score || 0,
-          weiwang: meta.stats.weiwang || 0,
-          gongxian: meta.stats.gongxian || 0,
-          shen: meta.stats.shen || 0,
+          score: stats.score || 0,
+          weiwang: stats.weiwang || 0,
+          gongxian: stats.gongxian || 0,
+          shen: stats.shen || 0,
           family: serialize_family(meta.family),
-          skills: meta.stats.skills,
-          mapped: meta.stats.mapped,
-          performs: MapSet.to_list(meta.stats.performs),
+          skills: stats.skills,
+          mapped: stats.mapped,
+          # performs 运行态是 MapSet；兜底 nil/列表，避免 MapSet.to_list/1 FunctionClauseError
+          performs: MapSet.new(stats.performs || []) |> MapSet.to_list(),
           inventory: Enum.map(character.inventory, &serialize_inventory_item/1),
           equipment: serialized_equipment(meta.combat.equipped),
           nickname: meta.nickname,
@@ -252,13 +258,14 @@ defmodule Kantele.Character.Records do
           # - per/kar 取 Stats 真实值（由 washto 分配）
           # - env 整表落盘（gender/born/surname/registered/reborn 计数/三关标记/startroom）
           # - character 人格（转世设"国士无双"，普通玩家恒 nil）
-          # - gender 回写 env.gender 的当前值，闭合读/写环（既有缺口：save 之前没写 gender）
-          per: meta.stats.per,
-          kar: meta.stats.kar,
+          # - gender 回写 env.gender 的当前值，闭合读/写环；缺失时兜底 "男性"，
+          #   否则写入 nil 会撞数据库 gender 列 NOT NULL 约束（not_null_violation）。
+          per: stats.per,
+          kar: stats.kar,
           env: meta.env,
           personality: meta.character,
           guilty: meta.guilty || 0,
-          gender: Map.get(meta.env, :gender),
+          gender: Map.get(meta.env, :gender) || "男性",
           # 拱猪持久统计（after_hand 写入，重登恢复）：
           pig_played: meta.pig_played || 0,
           pig_score: meta.pig_score || 0,

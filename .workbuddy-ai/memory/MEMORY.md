@@ -22,7 +22,13 @@
   - test/kantele/quest/tutorial_step_wiring_test.exs：4 tests / 0 failures（hupi 引用修正为 liuxi.items.hupi.id）
 - 全量回归（4.txt）：5 个失败，4 已修复（combat 1 + quest 3）；shop_test 1 个失败为 DB 连接超时（基础设施问题，非代码缺陷）。
 - 待办：用户重新运行全量回归 `scripts/run_full_regression.py --all-suggested` 验证 shop_test 是否随机通过。
-- 本次提交内容：`config :logger, :console` 加 `encoding: :utf8`；`xiaoer.ex` 与 `loader.ex` 中中文 `IO.puts` 替换为 `Logger.info` / `Logger.warning`，避免 Windows GBK 控制台输出乱码。
+- 本次提交内容（96762d70）：`config :logger, :console` 加 `encoding: :utf8`；`xiaoer.ex` 与 `loader.ex` 中中文 `IO.puts` 替换为 `Logger.info` / `Logger.warning`，避免 Windows GBK 控制台输出乱码。
+- 新增未提交改动：`lib/kantele/character/records.ex`、`test/kantele/combat/zz_promoter_env_test.exs`（全量回归 5.txt 新发现的 3 个代码缺陷 + 1 处中文 IO.puts）：
+  * records.ex save/1：`meta.vitals`/`meta.stats` 可能为 nil → 兜底空结构体，避免 `nil.max_neili` 产生 `UndefinedFunctionError{module: nil, function: :max_neili, arity: 0}`
+  * records.ex save/1：`MapSet.to_list(meta.stats.performs)` 非 MapSet 参数 → `MapSet.new(stats.performs || []) |> MapSet.to_list()`，避免 `FunctionClauseError`
+  * records.ex save/1：`gender: Map.get(meta.env, :gender)` 缺失 → `|| "男性"` 兜底，避免 Postgrex `gender not_null_violation`
+  * zz_promoter_env_test.exs：中文 `IO.puts` → `Logger.warning`，消除 GBK 乱码
+- `mix compile` exit 0；record_test.exs 21/0；zz_promoter_env_test.exs 5/0。
 
 ## 易错项（勿再踩）
 - `put_character/2` 只写 `private.update_character`；落盘用 `Records.save/1`；禁 `get_in/2`，用 struct / `Map.get`。Repo 是 `ExVenture.Repo`。

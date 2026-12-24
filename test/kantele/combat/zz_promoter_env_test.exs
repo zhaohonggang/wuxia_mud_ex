@@ -153,8 +153,8 @@ defmodule Kantele.Combat.PromoterEnvTest do
     expected = Enum.sort(@known_broken)
 
     if actual != expected do
-      IO.puts("perform 冒烟失败 #{length(failures)} 个：")
-      Enum.each(failures, fn {p, r} -> IO.puts("  #{p} -> #{inspect(r)}") end)
+      Logger.warning("perform 冒烟失败 #{length(failures)} 个：")
+      Enum.each(failures, fn {p, r} -> Logger.warning("  #{p} -> #{inspect(r)}") end)
     end
 
     assert actual == expected, """
