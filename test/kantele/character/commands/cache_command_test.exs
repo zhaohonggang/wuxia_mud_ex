@@ -68,18 +68,23 @@ defmodule Kantele.Character.CacheCommandTest do
   end
 
   setup do
+    # Presence 是 KalevalaSupervisor 下的常驻进程，测试不可 stop 它：
+    # 反复 stop 常驻进程会触发监督重启风暴，连带 Repo / World.Items 崩溃。
+    # 仅当本测试自行 start_link 成功（非常驻场景）时才负责停止。
     case Presence.start_link([]) do
-      {:ok, _pid} -> :ok
-      {:error, {:already_started, _pid}} -> :ok
+      {:ok, _pid} ->
+        on_exit(fn ->
+          case Process.whereis(Presence) do
+            pid when is_pid(pid) ->
+              if Process.alive?(pid), do: GenServer.stop(Presence, :normal, :infinity)
+            _ -> :ok
+          end
+        end)
+
+      {:error, {:already_started, _pid}} ->
+        :ok
     end
-    on_exit(fn ->
-      case Process.whereis(Presence) do
-        nil -> :ok
-        pid when is_pid(pid) ->
-          if Process.alive?(pid), do: GenServer.stop(Presence, :normal, :infinity)
-        _ -> :ok
-      end
-    end)
+
     :ok
   end
 

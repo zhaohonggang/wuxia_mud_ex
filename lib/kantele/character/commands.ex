@@ -1874,8 +1874,11 @@ defmodule Kantele.Character.Commands do
 
   # W2 运营/活动命令（Task #8）。immortal/admin 门在命令模块内按 LPC 校验。
   module(WizardOperationsCommand) do
+    # 词边界：recover 后紧跟字母数字时让位给 recovermud（LPC cmds/arch/recovermud.c）
     parse("recover", :recover, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command
+      |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
+      |> optional(text(NimbleParsec.empty(), :arg))
     end)
 
     parse("flyto", :flyto, fn command ->
@@ -1933,11 +1936,11 @@ defmodule Kantele.Character.Commands do
     end)
 
     parse("findusr", :findusr, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :name))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:name))
     end)
 
     parse("find", :find, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
 
     parse("status1", :status1, fn command ->
@@ -2270,7 +2273,7 @@ defmodule Kantele.Character.Commands do
   # LPC cmds/usr/idle.c：发呆神功，让目标玩家无法说话一段时间。
   module(IdleCommand) do
     parse("idle", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command |> optional(spaces(NimbleParsec.empty()) |> text(:arg))
     end)
   end
 
@@ -2485,7 +2488,7 @@ defmodule Kantele.Character.Commands do
   module(ShowCommand) do
     parse("show", :run, fn command ->
       command
-      |> optional(text(NimbleParsec.empty(), :rest))
+      |> optional(spaces(NimbleParsec.empty()) |> text(:rest))
     end)
   end
 
@@ -2802,14 +2805,20 @@ defmodule Kantele.Character.Commands do
   end
 
   module(FCommand) do
+    # 词边界：f 后紧跟字母数字时让位给 free（LPC cmds/arch/free.c）
     parse("f", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command
+      |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
+      |> optional(text(NimbleParsec.empty(), :arg))
     end)
   end
 
   module(SpCommand) do
+    # 词边界：sp 后紧跟字母数字时让位给 spy（LPC cmds/arch/spy.c）
     parse("sp", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command
+      |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
+      |> optional(text(NimbleParsec.empty(), :arg))
     end)
   end
 
@@ -2938,8 +2947,11 @@ defmodule Kantele.Character.Commands do
   end
 
   module(MudlistCommand) do
+    # 词边界：mudlist 后紧跟字母数字时让位给 mudlist2（LPC cmds/usr/mudlist2.c）
     parse("mudlist", :run, fn command ->
-      command |> optional(text(NimbleParsec.empty(), :arg))
+      command
+      |> lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))
+      |> optional(text(NimbleParsec.empty(), :arg))
     end)
   end
 

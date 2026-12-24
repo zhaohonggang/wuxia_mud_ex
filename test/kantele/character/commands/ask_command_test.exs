@@ -35,6 +35,10 @@ defmodule Kantele.Character.AskCommandTest do
         setup_done: true,
         env: Map.merge(
           %{
+            # 大宗师判据以 opinion/ultra（Reborn.ultrap?/1）为准，不再以
+            # combat_exp 阈值代理（见 reborn.ex:113、reborn_test.exs:310）；
+            # 不置 ultrap 会先被 Dizangwang.check 的大宗师门拦截，走不到后续分支。
+            ultrap: true,
             HellZhenPass: true,
             DiZangPass: true,
             SkyPass: true,

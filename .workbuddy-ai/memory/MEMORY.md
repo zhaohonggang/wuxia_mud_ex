@@ -37,6 +37,8 @@ HEAD `14185693`（已推 origin/kalevala，工作树干净，含 `.gitignore` �
 - LPC 周日时刻测试按 UTC+8 起算；`ChineseNumber.to_chinese(2)` 是「二」不是「两」。
 - `Kalevala.Cache` 模式（Arena/FingerD/QuestTarget）：`put/2` 走 GenServer.call（须在监督树注册），`get/1` 是 ETS 直读（可 fail-safe rescue+catch）；ETS 表 `:protected`，写/删须走 cache 进程。
 - 动态 NPC 构建：`brain` 在 `%Kalevala.Character{}` 层（`NullNode`），**不在** `NonPlayerMeta`；`NonPlayerMeta.initial_events` 必填 `[]`（否则 `SpawnController.init` 对 nil `Enum.reduce` 崩）；`opts` 用 `Enum.into(opts, %{})` 归一化兼容 keyword list；`NameGenerator.random_name` 的 rng 不能用常量（会卡死 `pick_distinct`），需独立 `name_rng`。
+- `Kalevala.Character.Command.Router`：`@sorted_parse_functions = Enum.reverse(@parse_functions)`，实测**先注册先匹配**；短命令 `optional(text(:arg))` 无词边界会吞长命令，须 `lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))`；`spaces/1` 是宏须传参 `spaces(NimbleParsec.empty())`（`spaces()` 报 `undefined function spaces/0`）。
+- **常驻 `Presence` 测试铁律**：不可在 on_exit `GenServer.stop(Presence)`（触发 `KalevalaSupervisor` 重启风暴连带 Repo/Items 崩）；只在自己 `start_link` 成功时 stop。且因常驻不再清表，跨文件 `Presence.track` 残留累积，故 `character/commands` 与 `character/` 顶层等分属不同批的测试**不可人为合并跑**，须按真实分批各自验证。
 
 ## 已知既有红（2026-12-23 全部归零/处置）
 **全部基线已知红已修复（详见 `docs/基线已知红修复计划.zh-CN.md`）**：
@@ -47,6 +49,15 @@ HEAD `14185693`（已推 origin/kalevala，工作树干净，含 `.gitignore` �
 - `in_game_commands_test.exs` 加 `@moduletag timeout: 180_000`（reload 加载 700+ 文件约 65s > 60s 默认超时）→ 664/0。
 - honghua OOM：`honghua_teaching_test.exs` 已于 commit `73665145` 按用户指示移至 `c:/files/git/bak/99f049ef`（非删除），当前测试集无此文件。
 判据：前后同数即 0 新增；现基线已清零，任何新失败均为真回归。
+
+## 47 个 character/commands 历史既有失败已逐项修复（2026-12-23，计划 `docs/character-commands-历史失败修复计划.zh-CN.md`）
+- 审计：47 = 22 确定性失败（A 路由 12 / B 权限文案 6 / C 前导空格 1 / D 地藏王转世 3）+ 25 批内连锁（E）。
+- **E 类 25 个**：常驻 `Presence`（`application.ex:94`）被 9 个测试 `on_exit` 无条件 `GenServer.stop` 触发监督重启风暴，连带 Repo/World.Items 崩 → 改为「仅本测试 start_link 成功才 stop」。
+- **A 类 8 个同名重复**：独立 `*Command` 是 P2c 占位 stub，真实实现在聚合模块（`WizardDiagnosticsCommand`/`WizardOperationsCommand`/`SecurityCommand`），实测 `Router` 先注册先匹配 → 改 stub 测试断言对齐真实模块，不改实现。
+- **A 类 4 个前缀吞词**：`commands.ex` 给 `sp`/`recover`/`mudlist`/`f` 加 `lookahead_not(utf8_char([?a..?z, ?A..?Z, ?0..?9]))`。
+- **B/C/D 类**：LPC 权限门在无参提示前（测试改 `wizard()`）；`command/1` 不吞空格 → `show`/`findusr`/`find`/`idle` 加 `spaces(NimbleParsec.empty())`；大宗师以 `opinion/ultra` 为准（`reborn.ex:113`）→ `ask_command_test`/`death_chain_test` 补 `ultrap: true`。
+- 次生：`W3ObjectEngine.schedule_system/3` `:w3_objects` 表 owner 随测试进程退出回收竞态 → ArgumentError 补建表重试。
+- 验证：`commands --seed 0/1/2/3/42` 全 **724/0**，相邻 8 文件 **162/0**，`mix compile` exit 0。
 
 ## 决策与已完结（历史）
 - minimal_world 区 ❌ 永不做；NPC 商品迁移 vendor_goods→goods 已完；私聊离线回落等标记永不做；8 项已研究（build 除外 7 项对齐）不得自动作待办；shanzheng 归 UG-10；chblk/unchblk 已补齐（#1865）；W5（ip/ipname/sameip/snoop）列入永久不做。

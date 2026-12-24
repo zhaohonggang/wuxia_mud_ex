@@ -75,7 +75,9 @@ defmodule Kantele.World.DeathChainTest do
   # 满足阎罗 ask_zhuan 全部已移植前置：大宗师（Ex 以 combat_exp>=800M 建模）
   # + 元婴出世 + 无家室/帮派/兄弟/同盟 + 未通关地狱 + 锁阳丹任务已解（第九门）。
   defp qualified_character(env \\ %{}) do
-    c = character(Map.merge(%{animaout: true}, env))
+    # 大宗师判据以 opinion/ultra（Reborn.ultrap?/1）为准，不再以 combat_exp 代理
+    # （见 reborn.ex:113、hell_zhen.ex:229、ask_command_test.exs 同处修复）。
+    c = character(Map.merge(%{ultrap: true, animaout: true}, env))
     stats = Map.put(c.meta.stats, :combat_exp, 900_000_000)
     solved_quests =
       Quest.new()

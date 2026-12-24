@@ -85,18 +85,20 @@ defmodule Kantele.Character.EdemoteCommandTest do
 
   describe "edemote 命令" do
     test "路由解析" do
+      # LPC cmds/imm/edemote.c 的真实实现在聚合模块 Kantele.Character.WizardOperationsCommand（先注册先匹配）；
+      # 本目录的 EdemoteCommand 是 P2c 占位 stub，不参与实际路由（保留作备用入口）。
       {:ok, parsed} = Commands.parse("edemote")
-      assert parsed.module == EdemoteCommand
+      assert parsed.module == Kantele.Character.WizardOperationsCommand
     end
 
     test "无参数返回提示" do
-      conn = EdemoteCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = EdemoteCommand.run(build_conn(wizard()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "你要编辑什么 emote？"
     end
 
     test "无参数（%{}）不报错" do
-      conn = EdemoteCommand.run(build_conn(mortal()), %{})
+      conn = EdemoteCommand.run(build_conn(wizard()), %{})
       text = output_text(conn)
       assert text =~ "你要编辑什么 emote？"
     end

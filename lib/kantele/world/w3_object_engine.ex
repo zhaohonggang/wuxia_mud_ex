@@ -166,7 +166,15 @@ defmodule Kantele.World.W3ObjectEngine do
       dry_run: not allow_system_actions?()
     }
 
-    :ets.insert(@table, {@system_key, info})
+    # 表 owner 是调用 ensure!/start_link 的进程；测试进程退出会回收表，
+    # ensure_table 与 insert 之间可能发生竞态，失败时补建表重试一次。
+    try do
+      :ets.insert(@table, {@system_key, info})
+    rescue
+      ArgumentError ->
+        ensure_table()
+        :ets.insert(@table, {@system_key, info})
+    end
 
     if allow_system_actions?() and Process.whereis(__MODULE__) do
       Process.send_after(__MODULE__, {:system_action, action}, delay_ms)

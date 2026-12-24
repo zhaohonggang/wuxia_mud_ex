@@ -85,8 +85,10 @@ defmodule Kantele.Character.FindusrCommandTest do
 
   describe "findusr 命令" do
     test "路由解析" do
+      # LPC cmds/arch/findusr.c 的真实实现在聚合模块 Kantele.Character.WizardDiagnosticsCommand（先注册先匹配）；
+      # 本目录的 FindusrCommand 是 P2c 占位 stub，不参与实际路由（保留作备用入口）。
       {:ok, parsed} = Commands.parse("findusr")
-      assert parsed.module == FindusrCommand
+      assert parsed.module == Kantele.Character.WizardDiagnosticsCommand
     end
 
     test "无参数返回占位提示" do

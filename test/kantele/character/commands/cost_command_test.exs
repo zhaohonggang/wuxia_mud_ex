@@ -85,18 +85,20 @@ defmodule Kantele.Character.CostCommandTest do
 
   describe "cost 命令" do
     test "路由解析" do
+      # LPC cmds/wiz/cost.c 的真实实现在聚合模块 Kantele.Character.WizardDiagnosticsCommand（先注册先匹配）；
+      # 本目录的 CostCommand 是 P2c 占位 stub，不参与实际路由（保留作备用入口）。
       {:ok, parsed} = Commands.parse("cost")
-      assert parsed.module == CostCommand
+      assert parsed.module == Kantele.Character.WizardDiagnosticsCommand
     end
 
     test "无参数返回格式提示" do
-      conn = CostCommand.run(build_conn(mortal()), %{"arg" => ""})
+      conn = CostCommand.run(build_conn(wizard()), %{"arg" => ""})
       text = output_text(conn)
       assert text =~ "指令格式：cost <指令>"
     end
 
     test "无参数（%{}）不报错" do
-      conn = CostCommand.run(build_conn(mortal()), %{})
+      conn = CostCommand.run(build_conn(wizard()), %{})
       text = output_text(conn)
       assert text =~ "指令格式：cost <指令>"
     end

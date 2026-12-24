@@ -85,8 +85,10 @@ defmodule Kantele.Character.FindCommandTest do
 
   describe "find 命令" do
     test "路由解析" do
+      # LPC cmds/arch/find.c 的真实实现在聚合模块 Kantele.Character.WizardDiagnosticsCommand（先注册先匹配）；
+      # 本目录的 FindCommand 是 P2c 占位 stub，不参与实际路由（保留作备用入口）。
       {:ok, parsed} = Commands.parse("find")
-      assert parsed.module == FindCommand
+      assert parsed.module == Kantele.Character.WizardDiagnosticsCommand
     end
 
     test "无参数返回占位提示" do

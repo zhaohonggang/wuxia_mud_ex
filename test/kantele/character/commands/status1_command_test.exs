@@ -85,8 +85,10 @@ defmodule Kantele.Character.Status1CommandTest do
 
   describe "status1 命令" do
     test "路由解析" do
+      # LPC cmds/arch/status1.c 的真实实现在聚合模块 Kantele.Character.WizardDiagnosticsCommand（先注册先匹配）；
+      # 本目录的 Status1Command 是 P2c 占位 stub，不参与实际路由（保留作备用入口）。
       {:ok, parsed} = Commands.parse("status1")
-      assert parsed.module == Status1Command
+      assert parsed.module == Kantele.Character.WizardDiagnosticsCommand
     end
 
     test "无参数返回占位提示" do
