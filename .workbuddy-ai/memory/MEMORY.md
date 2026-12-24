@@ -14,7 +14,7 @@
 - Windows 工具链：`win_toolchain.cmd` 进入对齐 shell；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 当前状态
-- HEAD `4aac21ee`（已推 origin/kalevala）。
+- HEAD `d755166d`（已推 origin/kalevala）。
 - 工作树干净（仅剩 2.txt~8.txt 等临时诊断文件未跟踪，不入库）。
 - UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处在 clone_lib.ucl 内部自引用无需改动）。
 - `mix compile` exit 0；定向测试：
@@ -67,6 +67,13 @@
 - 问题：`load_shop_from_db/1` 和 `save_shop_to_db/1` 中 `Logger.warning` 直接输出 `Exception.message(exception)` 和 `inspect(reason)`，底层 Ecto/DBConnection 在 Windows GBK 环境下返回的原始中文字节被 Logger 当作 UTF-8 输出，导致 mojibake（如 "鍔犺浇寮傚父..." 即 "加载失败..." 的误解码）。
 - 修复：新增 `safe_message/1` 私有函数，对异常消息做 UTF-8 有效性检查，无效字节转义为 `\xHH` 形式，ASCII 字符保持原样。4 处 `Logger.warning` 调用均包装 `safe_message(...)`。
 - 验证：待 Docker 环境稳定后运行 `mix compile` 和 `mix test test/kantele/economy/shop_test.exs`（代码仅使用 `String.valid?/1`、`:binary.bin_to_list/1`、`Enum.map_join/2` 等标准库函数）。
+
+### safe_message 扩展至 analecta/board/news 三个 DB 服务（已 commit d755166d）
+
+- 文件：`lib/kantele/world/analecta_service.ex`、`lib/kantele/world/board_service.ex`、`lib/kantele/world/news_service.ex`
+- 问题：三个文件的 `safe_fetch/2` 中 `Logger.warning` 输出 `Exception.message(exception)` 和 `inspect(reason)`，**未包装** `safe_message`，底层 Ecto/DBConnection 异常若含中文，在 Windows GBK 环境下同样会 mojibake。
+- 修复：逐文件新增 `safe_message/1`（与 shop.ex 实现一致），2 处 `Logger.warning` 均包装 `safe_message(...)`，完成所有 DB 服务的 mojibake 堵塞。
+- 验证：`mix compile` exit 0。
 
 ## 易错项（勿再踩）
 - `put_character/2` 只写 `private.update_character`；落盘用 `Records.save/1`；禁 `get_in/2`，用 struct / `Map.get`。Repo 是 `ExVenture.Repo`。
