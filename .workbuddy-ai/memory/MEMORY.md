@@ -14,7 +14,7 @@
 - Windows 工具链：`win_toolchain.cmd` 进入对齐 shell；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 当前状态
-- HEAD `d755166d`（已推 origin/kalevala）。
+- HEAD `a80ae00d`（已推 origin/kalevala）。
 - 工作树干净（仅剩 2.txt~8.txt 等临时诊断文件未跟踪，不入库）。
 - UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处在 clone_lib.ucl 内部自引用无需改动）。
 - `mix compile` exit 0；定向测试：
@@ -74,6 +74,15 @@
 - 问题：三个文件的 `safe_fetch/2` 中 `Logger.warning` 输出 `Exception.message(exception)` 和 `inspect(reason)`，**未包装** `safe_message`，底层 Ecto/DBConnection 异常若含中文，在 Windows GBK 环境下同样会 mojibake。
 - 修复：逐文件新增 `safe_message/1`（与 shop.ex 实现一致），2 处 `Logger.warning` 均包装 `safe_message(...)`，完成所有 DB 服务的 mojibake 堵塞。
 - 验证：`mix compile` exit 0。
+
+### records.ex save/1 新增 skills/mapped || %{}| 守卫（9.txt 分析发现，已 commit a80ae00d）
+
+- 文件：`lib/kantele/character/records.ex`
+- 问题：`%Stats{}` 空结构体 `skills`/`mapped` 字段为 nil，`save/1` 直接写入 NOT NULL 列，导致 Postgrex `not_null_violation`（9.txt 中复现：`null value in column "skills" violates not-null constraint`）。
+- 修复：加 `|| %{}` 兜底空 map：
+  - `skills: stats.skills || %{}`
+  - `mapped: stats.mapped || %{}`
+- 验证：`mix compile` exit 0；`record_test.exs` 21/0。
 
 ## 易错项（勿再踩）
 - `put_character/2` 只写 `private.update_character`；落盘用 `Records.save/1`；禁 `get_in/2`，用 struct / `Map.get`。Repo 是 `ExVenture.Repo`。
