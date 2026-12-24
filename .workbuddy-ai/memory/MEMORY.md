@@ -14,7 +14,7 @@
 - Windows 工具链：`win_toolchain.cmd` 进入对齐 shell；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 当前状态
-- HEAD `a80ae00d`（已推 origin/kalevala）。
+- HEAD `777b6faa`（已推 origin/kalevala）。
 - 工作树干净（仅剩 2.txt~8.txt 等临时诊断文件未跟踪，不入库）。
 - UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处在 clone_lib.ucl 内部自引用无需改动）。
 - `mix compile` exit 0；定向测试：
@@ -89,6 +89,7 @@
 - `render`/`text/2` 返回新 conn 必须接住；`prompt(CommandView, "prompt", %{})`；命令路由先注册先匹配，`look2` 须注册在前。
 - `Access.wizardp/1`：`Map.get(character.attributes, "wiz_level", 0) >= 1`。常驻 `Presence` 测试不可在 on_exit 无条件 `GenServer.stop`，只在自己 start_link 成功时 stop；跨文件 `Presence.track` 残留累积，不同批不可人为合并跑。
 - `Kalevala.Cache` 模式（Arena/FingerD/QuestTarget）：`put/2` 走 GenServer.call，`get/1` 是 ETS 直读；ETS 表 `:protected`，写/删须走 cache 进程。
+- ETS 公共命名表 owner 竞态（W3ObjectEngine `:w3_objects`、Carry `:kantele_carried`）：表 owner 是创建进程，测试进程退出后表被回收。所有 `:ets.lookup`/`:ets.insert`/`:ets.delete` 必须先 `ensure_table()`，再 `try/rescue ArgumentError` 兜底，表缺失时静默返回缺省值（`nil`/`[]`/`:ok`），不得向上抛异常。
 - 动态 NPC：`brain` 在 `%Kalevala.Character{}` 层（`NullNode`），不在 `NonPlayerMeta`；`initial_events` 必填 `[]`；`opts` 用 `Enum.into(opts, %{})` 归一化；`random_name` 需独立 `name_rng`。
 - `Command.Router`：先注册先匹配；短命令 `optional(text(:arg))` 须 `lookahead_not(...)`；`spaces/1` 需传参 `spaces(NimbleParsec.empty())`。
 - Elixir：`and`/`or` 两侧必须 boolean；`if/else` 变量不逃逸；模块属性匿名 fn 用 `&__MODULE__.fun/1`；`Enum.each`/`for` 内重绑定外层累加器无效（用 `Enum.map`/`reduce`）。
