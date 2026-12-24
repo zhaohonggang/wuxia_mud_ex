@@ -191,13 +191,28 @@ defmodule Kantele.World.BoardService do
     fun.()
   rescue
     exception ->
-      Logger.warning("BoardService DB 操作失败，降级处理：#{Exception.message(exception)}")
+      Logger.warning("BoardService DB 操作失败，降级处理：#{safe_message(Exception.message(exception))}")
       fallback
   catch
     kind, reason ->
-      Logger.warning("BoardService DB 操作异常，降级处理：#{kind} #{inspect(reason)}")
+      Logger.warning("BoardService DB 操作异常，降级处理：#{kind} #{safe_message(inspect(reason))}")
       fallback
   end
+
+  defp safe_message(msg) when is_binary(msg) do
+    if String.valid?(msg) do
+      msg
+    else
+      msg
+      |> :binary.bin_to_list()
+      |> Enum.map_join(fn
+        c when c in 0..127 -> <<c>>
+        c -> <<"\\x#{:integer.to_string(c, 16)}">>
+      end)
+    end
+  end
+
+  defp safe_message(msg), do: inspect(msg)
 
   # LPC `done_post`：`if (sizeof(notes) > BOARD_CAPACITY) notes = notes[BOARD_CAPACITY/2..BOARD_CAPACITY];`
   defp truncate(board_id, notes) do

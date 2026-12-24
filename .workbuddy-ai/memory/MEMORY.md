@@ -14,7 +14,7 @@
 - Windows 工具链：`win_toolchain.cmd` 进入对齐 shell；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 当前状态
-- HEAD `ee5d64d4`（已推 origin/kalevala）。
+- HEAD `4aac21ee`（已推 origin/kalevala）。
 - 工作树干净（仅剩 2.txt~8.txt 等临时诊断文件未跟踪，不入库）。
 - UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处在 clone_lib.ucl 内部自引用无需改动）。
 - `mix compile` exit 0；定向测试：
@@ -38,6 +38,16 @@
 - 缺陷 2（line 242）：`equipment: serialized_equipment(meta.combat.equipped)`，`meta.combat` 为 nil 时 `nil.equipped` → `UndefinedFunctionError{module: nil, function: :equipped, arity: 0}`。
   - 修复：`equipment: serialized_equipment(Map.get(meta.combat || %{}, :equipped) || %{})`
 - 验证：`mix compile` exit 0；`record_test.exs` 21/0；`player_misc_commands_test.exs` 47/0；`drive_command_test.exs` + `hatred_command_test.exs` + `equipment_test.exs` 30/0。
+
+### records.ex save/1 新增 8 处 Stats 字段 || 0 守卫（8.txt 分析发现，已 commit 4aac21ee）
+
+- 文件：`lib/kantele/character/records.ex`
+- 问题：`%Stats{}` 空结构体所有字段默认 nil，`save/1` 直接写入 `str`/`dex`/`con`/`int`/`combat_exp`/`potential`/`per`/`kar` 到 NOT NULL 列，导致 Postgrex `not_null_violation`（`combat_exp` 和 `str` 在 8.txt 中已复现）。
+- 修复：全部加 `|| 0` 兜底：
+  - `str: stats.str || 0`、`dex: stats.dex || 0`、`con: stats.con || 0`、`int: stats.int || 0`
+  - `combat_exp: stats.combat_exp || 0`、`potential: stats.potential || 0`
+  - `per: stats.per || 0`、`kar: stats.kar || 0`
+- 验证：`mix compile` exit 0；`record_test.exs` 21/0；`zhuneili_command_test.exs` 11/0；`player_misc_commands_test.exs` 47/0。
 
 ### rideto 测试 fixture 修复（已 commit ee5d64d4）
 

@@ -150,13 +150,28 @@ defmodule Kantele.World.NewsService do
     fun.()
   rescue
     exception ->
-      Logger.warning("NewsService DB 操作失败，降级处理：#{Exception.message(exception)}")
+      Logger.warning("NewsService DB 操作失败，降级处理：#{safe_message(Exception.message(exception))}")
       fallback
   catch
     kind, reason ->
-      Logger.warning("NewsService DB 操作异常，降级处理：#{kind} #{inspect(reason)}")
+      Logger.warning("NewsService DB 操作异常，降级处理：#{kind} #{safe_message(inspect(reason))}")
       fallback
   end
+
+  defp safe_message(msg) when is_binary(msg) do
+    if String.valid?(msg) do
+      msg
+    else
+      msg
+      |> :binary.bin_to_list()
+      |> Enum.map_join(fn
+        c when c in 0..127 -> <<c>>
+        c -> <<"\\x#{:integer.to_string(c, 16)}">>
+      end)
+    end
+  end
+
+  defp safe_message(msg), do: inspect(msg)
 
   defp fetch_notes do
     Repo.all(from n in News, order_by: [asc: n.time, asc: n.id])
