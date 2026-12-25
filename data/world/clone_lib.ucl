@@ -10195,7 +10195,7 @@ zones "clone_lib" {
 
   carry = [
     { id = items.cloth.id },
-    { id = items.caomei.id }
+    { id = baituo.items.caomei.id }
   ]
 
     }
@@ -10292,11 +10292,11 @@ zones "clone_lib" {
   }
 
   goods = [
-    { id = items.luobo.id },
-    { id = items.huluobo.id },
-    { id = items.baicai.id },
-    { id = items.dacong.id },
-    { id = items.tudou.id }
+    { id = beijing.items.luobo.id },
+    { id = beijing.items.huluobo.id },
+    { id = beijing.items.baicai.id },
+    { id = beijing.items.dacong.id },
+    { id = beijing.items.tudou.id }
   ]
 
   chat_chance = 10
@@ -10453,7 +10453,7 @@ chats = [
   }
 
   carry = [
-    { id = items.nvcloth.id }
+    { id = beijing.items.nvcloth.id }
   ]
 
     }
@@ -10477,7 +10477,7 @@ chats = [
   }
 
   carry = [
-    { id = items.nvcloth.id }
+    { id = beijing.items.nvcloth.id }
   ]
 
     }
@@ -10501,7 +10501,7 @@ chats = [
   }
 
   carry = [
-    { id = items.nvcloth.id }
+    { id = beijing.items.nvcloth.id }
   ]
 
     }
@@ -10525,7 +10525,7 @@ chats = [
   }
 
   carry = [
-    { id = items.nvcloth.id }
+    { id = beijing.items.nvcloth.id }
   ]
 
     }
@@ -10597,7 +10597,7 @@ chats = [
 
 
   carry = [
-    { id = items.blade2.id },
+    { id = beijing.items.blade2.id },
     { id = items.cloth.id }
   ]
 
@@ -10670,7 +10670,7 @@ chats = [
 
 
   carry = [
-    { id = items.jinvcloth.id }
+    { id = beijing.items.jinvcloth.id }
   ]
 
     }
@@ -11014,10 +11014,10 @@ chats = [
   }
 
   goods = [
-    { id = items.tea1.id },
-    { id = items.tea2.id },
-    { id = items.tea3.id },
-    { id = items.tea4.id }
+    { id = beijing.items.tea1.id },
+    { id = beijing.items.tea2.id },
+    { id = beijing.items.tea3.id },
+    { id = beijing.items.tea4.id }
   ]
 
   chat_chance = 2
@@ -11331,7 +11331,7 @@ chats = [
 
 
   carry = [
-    { id = items.choupao.id }
+    { id = changan.items.choupao.id }
   ]
 
 
@@ -11668,7 +11668,7 @@ chats = [
 
   carry = [
     { id = death.items.armor1.id },
-    { id = items.armor2.id },
+    { id = death.items.armor2.id },
     { id = death.items.blade1.id }
   ]
 
@@ -12091,10 +12091,10 @@ chats = [
 
 
   carry = [
-    { id = items.liuxingchui.id },
+    { id = gaochang.items.liuxingchui.id },
     { id = city.items.hat.id },
-    { id = items.boots.id },
-    { id = items.xian_cloth.id }
+    { id = city.items.boots.id },
+    { id = city.items.xian_cloth.id }
   ]
 
 
@@ -12285,7 +12285,7 @@ chats = [
 
 
   carry = [
-    { id = items.fork.id },
+    { id = huanghe.items.fork.id },
     { id = items.cloth.id }
   ]
 
@@ -12576,11 +12576,11 @@ chats = [
   }
 
   goods = [
-    { id = guanwai.items.piqiu.id }
+    { id = guanwai.guanwai.items.piqiu.id }
   ]
 
   carry = [
-    { id = items.piqiu.id }
+    { id = guanwai.items.piqiu.id }
   ]
 
 
@@ -12772,7 +12772,7 @@ chats = [
 
 
   carry = [
-    { id = items.guanfu4.id }
+    { id = beijing.items.guanfu4.id }
   ]
 
     }
@@ -12798,9 +12798,9 @@ chats = [
 
   goods = [
     { id = xiyu.items.fire.id },
-    { id = quanzhen.items.stick.id },
-    { id = quanzhen.items.bottle.id },
-    { id = quanzhen.items.egg.id }
+    { id = quanzhen.lanzhou.items.stick.id },
+    { id = quanzhen.lanzhou.items.bottle.id },
+    { id = quanzhen.quanzhen.items.egg.id }
   ]
 
   carry = [
@@ -12978,7 +12978,7 @@ chats = [
 
   carry = [
     { id = items.cloth.id },
-    { id = items.knife.id }
+    { id = xiakedao.items.knife.id }
   ]
 
     }
@@ -12992,7 +12992,7 @@ chats = [
   age = 21
 
   carry = [
-    { id = items.qunzi.id }
+    { id = city.items.qunzi.id }
   ]
 
 
@@ -13164,9 +13164,9 @@ chats = [
   }
 
   goods = [
-    { id = items.stick.id },
-    { id = items.bottle.id },
-    { id = items.egg.id },
+    { id = lanzhou.items.stick.id },
+    { id = lanzhou.items.bottle.id },
+    { id = quanzhen.items.egg.id },
     { id = xiyu.items.fire.id }
   ]
 
@@ -13236,7 +13236,7 @@ chats = [
 
 
   carry = [
-    { id = items.nvcloth.id }
+    { id = beijing.items.nvcloth.id }
   ]
 
     }
@@ -13675,10 +13675,10 @@ chats = [
   }
 
   goods = [
-    { id = items.stick.id },
-    { id = items.shoes.id },
-    { id = items.bottle.id },
-    { id = items.egg.id }
+    { id = lanzhou.items.stick.id },
+    { id = city.items.shoes.id },
+    { id = lanzhou.items.bottle.id },
+    { id = quanzhen.items.egg.id }
   ]
 
   carry = [
@@ -14067,7 +14067,7 @@ chats = [
 
 
   carry = [
-    { id = items.moon_dress.id }
+    { id = city.items.moon_dress.id }
   ]
 
 
@@ -15448,7 +15448,7 @@ chats = [
 
   carry = [
     { id = items.junfu.id },
-    { id = items.shutonggun.id }
+    { id = heimuya.items.shutonggun.id }
   ]
 
   prepared = {
@@ -15662,7 +15662,7 @@ chats = [
 
   carry = [
     { id = items.junfu.id },
-    { id = items.dafu.id }
+    { id = heimuya.items.dafu.id }
   ]
 
   prepared = {
@@ -16082,7 +16082,7 @@ chats = [
 
   carry = [
     { id = items.junfu.id },
-    { id = items.panguanbi.id }
+    { id = meizhuang.items.panguanbi.id }
   ]
 
   prepared = {
@@ -19157,7 +19157,7 @@ teach = {
 
 
   carry = [
-    { id = items.sha_dress.id }
+    { id = city.items.sha_dress.id }
   ]
 
   prepared = {
@@ -19327,7 +19327,7 @@ teach = {
 
 
   carry = [
-    { id = items.jian.id },
+    { id = tulong.items.jian.id },
     { id = items.cloth.id }
   ]
 
@@ -22550,9 +22550,9 @@ teach = {
 
 
   carry = [
-    { id = items.cuiyu.id },
-    { id = items.huangshan.id },
-    { id = items.shortsword.id }
+    { id = hangzhou.items.cuiyu.id },
+    { id = hangzhou.items.huangshan.id },
+    { id = hangzhou.items.shortsword.id }
   ]
 
     }
@@ -24097,9 +24097,9 @@ teach = {
 
 
   carry = [
-    { id = items.fu_cloth.id },
-    { id = items.jade_belt.id },
-    { id = items.scarf.id }
+    { id = city.items.fu_cloth.id },
+    { id = city.items.jade_belt.id },
+    { id = city.items.scarf.id }
   ]
 
   prepared = {
@@ -31627,7 +31627,7 @@ chats = [
 
   carry = [
     { id = items.diaogan.id },
-    { id = items.color_dress.id }
+    { id = city.items.color_dress.id }
   ]
 
   prepared = {
@@ -33226,7 +33226,7 @@ chats = [
 
   carry = [
     { id = items.changjian.id },
-    { id = items.xian_cloth.id }
+    { id = city.items.xian_cloth.id }
   ]
 
   prepared = {
@@ -34976,7 +34976,7 @@ chats = [
 
   carry = [
     { id = items.cloth.id },
-    { id = items.panguanbi.id }
+    { id = meizhuang.items.panguanbi.id }
   ]
 
   prepared = {
@@ -35038,7 +35038,7 @@ chats = [
   }
 
   carry = [
-    { id = items.zi_dress.id }
+    { id = city.items.zi_dress.id }
   ]
 
     }
@@ -38055,9 +38055,9 @@ chats = [
   }
 
   carry = [
-    { id = items.shezhang.id },
+    { id = baituo.items.shezhang.id },
     { id = items.cloth.id },
-    { id = items.tiezheng.id }
+    { id = baituo.items.tiezheng.id }
   ]
 
   chat_chance_combat = 120
@@ -38327,7 +38327,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.xing", "perform finger.zhi"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -38406,7 +38406,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.xing", "perform finger.zhi"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -38484,7 +38484,7 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["recover", "perform sword.xing", "perform strike.lian"]
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -38562,7 +38562,7 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["recover", "perform sword.xing", "perform strike.lian"]
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -38699,7 +38699,7 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["perform hand.po", "powerup", "recover"]
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -38776,7 +38776,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.xing", "perform finger.zhi"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -38864,7 +38864,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.chan", "perform sword.ding", "perform strike.lian"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -39046,7 +39046,7 @@ chats = [
   chat_msg_combat = ["perform sword.ding", "perform sword.chan", "perform hand.po", "perform strike.ju", "powerup", "recover"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -39204,7 +39204,7 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["perform hand.po", "perform parry.suo", "perform strike.ju", "recover", "powerup"]
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -39282,7 +39282,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.xing", "perform finger.zhi"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -39368,7 +39368,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.xing", "perform finger.zhi", "perform strike.lian"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -39525,7 +39525,7 @@ chats = [
   chat_msg_combat = ["check_body", "perform sword.ding", "perform sword.chan", "perform hand.po", "perform strike.ju", "powerup", "recover"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   init = {
@@ -39608,7 +39608,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.xing", "perform finger.zhi"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -39744,7 +39744,7 @@ chats = [
   chat_msg_combat = ["perform whip.bai", "perform finger.zhi", "perform strike.lian", "powerup", "recover"]
   carry = [
     { id = beijing.items.fuchen.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -39890,7 +39890,7 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["perform hand.po", "perform strike.ju", "powerup", "recover"]
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   prepared = {
@@ -40362,7 +40362,7 @@ chats = [
   chat_msg_combat = ["perform sword.chan", "perform sword.ding", "perform strike.ju", "powerup", "recover"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   apprentice = {
@@ -40453,7 +40453,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.xing", "perform finger.zhi"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   apprentice = {
@@ -40633,7 +40633,7 @@ chats = [
   chat_msg_combat = ["perform sword.xing", "perform finger.zhi", "perform strike.lian", "powerup", "recover"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   apprentice = {
@@ -40720,7 +40720,7 @@ chats = [
   chat_chance_combat = 120
   chat_msg_combat = ["recover", "perform sword.xing", "perform strike.lian"]
   carry = [
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   apprentice = {
@@ -40800,7 +40800,7 @@ chats = [
   chat_msg_combat = ["recover", "perform sword.xing", "perform finger.zhi"]
   carry = [
     { id = items.changjian.id },
-    { id = items.grayrobe.id }
+    { id = quanzhen.items.grayrobe.id }
   ]
 
   apprentice = {
@@ -41668,7 +41668,7 @@ chats = [
   }
 
   carry = [
-    { id = items.jinpao.id }
+    { id = heimuya.items.jinpao.id }
   ]
 
   prepared = {
@@ -41806,7 +41806,7 @@ chats = [
   }
 
   carry = [
-    { id = items.jinpao.id }
+    { id = heimuya.items.jinpao.id }
   ]
 
   prepared = {
@@ -41936,7 +41936,7 @@ chats = [
   }
 
   carry = [
-    { id = items.jinpao.id },
+    { id = heimuya.items.jinpao.id },
     { id = items.gangdao.id }
   ]
 
@@ -42051,7 +42051,7 @@ chats = [
   }
 
   carry = [
-    { id = items.jinpao.id },
+    { id = heimuya.items.jinpao.id },
     { id = items.gangdao.id }
   ]
 
@@ -42112,7 +42112,7 @@ chats = [
 
 
   carry = [
-    { id = items.jinpao.id }
+    { id = heimuya.items.jinpao.id }
   ]
 
   coagents = [
@@ -42371,7 +42371,7 @@ chats = [
 
 
   carry = [
-    { id = items.jinpao.id }
+    { id = heimuya.items.jinpao.id }
   ]
 
   prepared = {
@@ -42556,7 +42556,7 @@ chats = [
   }
 
   carry = [
-    { id = items.jinpao.id },
+    { id = heimuya.items.jinpao.id },
     { id = items.gangdao.id }
   ]
 
@@ -42626,7 +42626,7 @@ chats = [
 
   carry = [
     { id = items.tongchui.id },
-    { id = items.jinpao.id }
+    { id = heimuya.items.jinpao.id }
   ]
 
   prepared = {
@@ -42690,7 +42690,7 @@ chats = [
 
 
   carry = [
-    { id = items.jinpao.id },
+    { id = heimuya.items.jinpao.id },
     { id = items.gangdao.id }
   ]
 
@@ -42853,7 +42853,7 @@ chats = [
   }
 
   carry = [
-    { id = items.jinpao.id }
+    { id = heimuya.items.jinpao.id }
   ]
 
   prepared = {
@@ -42933,8 +42933,8 @@ chats = [
   }
 
   carry = [
-    { id = items.belt.id },
-    { id = items.moon_dress.id }
+    { id = city.items.belt.id },
+    { id = city.items.moon_dress.id }
   ]
 
 
@@ -43009,8 +43009,8 @@ chats = [
 
 
   carry = [
-    { id = items.shutonggun.id },
-    { id = items.jinpao.id }
+    { id = heimuya.items.shutonggun.id },
+    { id = heimuya.items.jinpao.id }
   ]
 
   prepared = {
@@ -43083,7 +43083,7 @@ chats = [
 
   carry = [
     { id = items.leizhendang.id },
-    { id = items.jinpao.id }
+    { id = heimuya.items.jinpao.id }
   ]
 
   prepared = {
@@ -47432,7 +47432,7 @@ chats = [
 
 
   carry = [
-    { id = items.sword3.id }
+    { id = beijing.items.sword3.id }
   ]
 
   prepared = {
@@ -52925,7 +52925,7 @@ chats = [
 
   carry = [
     { id = items.ruanwei.id },
-    { id = items.shudai.id }
+    { id = taohua.items.shudai.id }
   ]
 
   prepared = {
@@ -52982,7 +52982,7 @@ chats = [
 
 
   carry = [
-    { id = items.b_jiasha.id }
+    { id = xueshan.items.b_jiasha.id }
   ]
 
   prepared = {
@@ -53045,7 +53045,7 @@ chats = [
 
 
   carry = [
-    { id = items.b_jiasha.id }
+    { id = xueshan.items.b_jiasha.id }
   ]
 
   prepared = {
@@ -53108,7 +53108,7 @@ chats = [
 
 
   carry = [
-    { id = items.b_jiasha.id }
+    { id = xueshan.items.b_jiasha.id }
   ]
 
   prepared = {
@@ -53171,7 +53171,7 @@ chats = [
 
 
   carry = [
-    { id = items.b_jiasha.id }
+    { id = xueshan.items.b_jiasha.id }
   ]
 
   prepared = {
@@ -57099,7 +57099,7 @@ chats = [
   carry = [
     { id = items.zhusuo.id singleton = true fallback = { id = items.jinwugou.id singleton = true fallback = items.changbian.id } },
     { id = items.sheying.id singleton = true },
-    { id = items.moon_dress.id }
+    { id = city.items.moon_dress.id }
   ]
   # LPC hetieshou.c attempt_apprentice：wudu.h permit_recruit 四门 -> shen>-1000
   # -> shen>-50000 -> combat_exp<350000 -> wudu-xinfa>=120 -> wudu-qishu>=120；
@@ -58389,7 +58389,7 @@ chats = [
 
 
   carry = [
-    { id = items.color_dress.id }
+    { id = city.items.color_dress.id }
   ]
 
   prepared = {
@@ -62294,7 +62294,7 @@ chats = [
   }
 
   carry = [
-    { id = items.b_jiasha.id },
+    { id = xueshan.items.b_jiasha.id },
     { id = items.sengmao.id },
     { id = items.gangchu.id }
   ]
@@ -62420,7 +62420,7 @@ chats = [
 
   carry = [
     { id = items.gushan.id },
-    { id = items.fu_cloth.id }
+    { id = city.items.fu_cloth.id }
   ]
 
   prepared = {
