@@ -2,6 +2,9 @@ defmodule Kantele.Character.Carry do
   @moduledoc """
   非活体角色搬运链路（LPC `cmds/std/get.c` / `drop.c` / `give.c` 的角色对象分支）。
 
+  作为受监督的 GenServer 运行，公共 ETS 表 `:kantele_carried` 由本进程持有，
+  测试进程退出不会导致表被回收，从根本上避免 `ArgumentError` 竞态。
+
   ## LPC 语义
 
   LPC 里「人」和「物」是同一套 object 体系：昏迷（`!living(ob)`）的角色就是一个
@@ -59,6 +62,18 @@ defmodule Kantele.Character.Carry do
   未来接入真实体重。
   """
 
+  use GenServer
+
+  @doc "启动监督下的 Carry GenServer，持有 `:kantele_carried` ETS 表。"
+  def start_link(opts \\ []) do
+    GenServer.start_link(__MODULE__, opts, name: __MODULE__)
+  end
+
+  def init(_opts) do
+    init_table()
+    {:ok, %{}}
+  end
+
   alias Kantele.Character.Family
 
   @table :kantele_carried
@@ -73,8 +88,8 @@ defmodule Kantele.Character.Carry do
   创建反查表（幂等）。与 `Kantele.World.SingletonItems.init/0` 同款：
   由长命进程首次调用时建表，表未建时所有读接口安全降级。
   """
-  @spec init() :: :ok
-  def init do
+  @spec init_table() :: :ok
+  def init_table do
     if :ets.whereis(@table) == :undefined do
       :ets.new(@table, [:named_table, :public, :set, read_concurrency: true])
     end
@@ -88,7 +103,7 @@ defmodule Kantele.Character.Carry do
   @doc "清空反查表。仅供测试隔离使用，生产路径不调用。"
   @spec reset() :: :ok
   def reset do
-    init()
+    init_table()
     :ets.delete_all_objects(@table)
     :ok
   end
@@ -102,7 +117,7 @@ defmodule Kantele.Character.Carry do
   """
   @spec mark(map(), map()) :: :ok
   def mark(carried, carrier) do
-    init()
+    init_table()
 
     with carried_id when is_binary(carried_id) <- Map.get(carried, :id),
          carrier_id when is_binary(carrier_id) <- Map.get(carrier, :id) do

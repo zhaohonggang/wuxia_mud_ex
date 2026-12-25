@@ -15,6 +15,8 @@ import Config
 # 注意：**不要**读 DATABASE_URL —— compose 里它指向 dev 库，读了会让测试误连开发库。
 config :ex_venture, ExVenture.Repo,
   pool: Ecto.Adapters.SQL.Sandbox,
+  pool_size: 25,
+  checkout_timeout: 30_000,
   url:
     System.get_env("TEST_DATABASE_URL") ||
       "postgresql://postgres:postgres@localhost:15432/ex_venture_test"

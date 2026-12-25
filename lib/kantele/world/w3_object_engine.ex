@@ -150,13 +150,12 @@ defmodule Kantele.World.W3ObjectEngine do
       @default_state
     else
       objects =
-        rows = try do
+        try do
           :ets.select(@table, [{{{:object, :"$1"}, :"$2"}, [], [{{:"$1", :"$2"}}]}])
         rescue
           ArgumentError -> []
         end
-
-        Map.new(rows)
+        |> Map.new()
 
       %{@default_state | objects: objects, system: scheduled_system()}
     end

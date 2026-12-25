@@ -14,14 +14,21 @@
 - Windows 工具链：`win_toolchain.cmd` 进入对齐 shell；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 当前状态
-- HEAD `777b6faa`（已推 origin/kalevala）。
+- HEAD `777b6faa`（已推 origin/kalevala），工作树有未提交的结构性修复（待用户授权 commit/push）。
 - 工作树干净（仅剩 2.txt~8.txt 等临时诊断文件未跟踪，不入库）。
 - UCL 验证：`python scripts/validate_ucl.py data/world/*.ucl` 全部通过（69 文件，5 项检查全绿；2457 处引用已加前缀，703 处在 clone_lib.ucl 内部自引用无需改动）。
 - `mix compile` exit 0；定向测试：
-  - test/kantele/combat/t2_self_buffs_test.exs：38 tests / 0 failures（静默忽略修复）
-  - test/kantele/quest/tutorial_step_wiring_test.exs：4 tests / 0 failures（hupi 引用修正为 liuxi.items.hupi.id）
+  - test/kantele/combat/t2_self_buffs_test.exs：38 tests / 0 failures
+  - test/kantele/quest/tutorial_step_wiring_test.exs：4 tests / 0 failures
+  - test/kantele/character/carry_test.exs + test/kantele/world/w3_object_engine_test.exs + test/kantele/economy/shop_test.exs：51 tests / 0 failures
 - 全量回归（4.txt）：5 个失败，4 已修复（combat 1 + quest 3）；shop_test 1 个失败为 DB 连接超时（基础设施问题，非代码缺陷）。
 - 待办：用户重新运行全量回归 `scripts/run_full_regression.py --all-suggested` 验证 shop_test 是否随机通过。
+
+### 本次结构性修复（未提交）
+1. `config/test.exs`：Ecto Repo 加 `pool_size: 25`、`checkout_timeout: 30_000`，避免全量回归时 DB 连接池耗尽导致 `shop_test.exs` 等失败。
+2. `lib/kantele/character/carry.ex`：改用 `use GenServer` + `start_link/1`/`init/1`，原 `init/0` 重命名为 `init_table/0`。GenServer 持有 `:kantele_carried` ETS 表，测试进程退出不回收表，从根本避免 `ArgumentError` 所有权竞态。
+3. `lib/ex_venture/application.ex`：将 `{Kantele.Character.Carry, []}` 加入 `KalevalaSupervisor` 监督树 children。W3ObjectEngine **未**加入监督树（已有 try/rescue 保护，加监督后会破坏 ETS 表跨测试隔离，导致 w3_object_engine_test 失败）。
+4. `lib/kantele/world/w3_object_engine.ex`：修复 `read_state/0` 中 `Map.new(rows)` 返回值被丢弃的 bug（`objects` 仍绑定原始 tuple 列表），改为管道 `... |> Map.new()` 直接绑定。
 - 本次提交内容（96762d70）：`config :logger, :console` 加 `encoding: :utf8`；`xiaoer.ex` 与 `loader.ex` 中中文 `IO.puts` 替换为 `Logger.info` / `Logger.warning`，避免 Windows GBK 控制台输出乱码。
 - 新增已提交改动（commit 8c46ad0c）：`lib/kantele/character/records.ex`、`test/kantele/combat/zz_promoter_env_test.exs`（全量回归 5.txt 新发现的 3 个代码缺陷 + 1 处中文 IO.puts）：
   * records.ex save/1：`meta.vitals`/`meta.stats` 可能为 nil → 兜底空结构体，避免 `nil.max_neili` 产生 `UndefinedFunctionError{module: nil, function: :max_neili, arity: 0}`
