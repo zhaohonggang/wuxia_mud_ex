@@ -30,6 +30,7 @@ defmodule Kantele.Character.EatCommand do
   alias Kantele.Character.CommandView
   alias Kantele.Character.ConditionEvent
   alias Kantele.Character.Conditions
+  alias Kantele.Character.NeiliLimit
   alias Kantele.Character.Records
   alias Kantele.Item.Effect
   alias Kantele.Item.Effect.Gift
@@ -193,6 +194,11 @@ defmodule Kantele.Character.EatCommand do
       Gift.gift_effect?(meta) ->
         eat_gift(conn, character, instance, item, meta)
 
+      # LPC d/huanggong/obj/yuchanda.c::do_effect：max_neili < limit 时 +1，
+      # 然后 message_vision + destruct。only_do_effect 物品，单次消耗。
+      yuchanda?(meta) ->
+        eat_yuchanda(conn, character, instance, item, meta)
+
       # LPC only_do_effect：只执行 do_effect，不消耗食物（如丹药、礼物等）
       Map.get(meta, :only_do_effect) || Map.get(meta, "only_do_effect") ->
         eat_only_do_effect(conn, character, instance, item, meta)
@@ -270,12 +276,50 @@ defmodule Kantele.Character.EatCommand do
     end
   end
 
+  defp yuchanda?(meta) do
+    case Map.get(meta, :effect) do
+      %{kind: "yuchanda"} -> true
+      _ -> false
+    end
+  end
+
   # --- 脑白金（LPC clone/fam/max/naobaijin.c::do_effect） -------------------
 
   defp eat_naobaijin(conn, character, instance, item) do
     {character, vision} = Naobaijin.apply(character, item)
 
     character = %{character | inventory: drop_instance(character.inventory, instance)}
+
+    conn
+    |> put_character(character)
+    |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+    |> render_actor_vision(vision)
+    |> prompt(CommandView, "prompt", %{})
+    |> save()
+  end
+
+  # --- 雪参玉蟾丹（LPC d/huanggong/obj/yuchanda.c::do_effect） ---------------
+
+  defp eat_yuchanda(conn, character, instance, _item, _meta) do
+    stats = character.meta.stats || %{}
+    vitals = character.meta.vitals || %{}
+
+    max_neili = Map.get(vitals, :max_neili, 0) || 0
+    limit = NeiliLimit.current(stats, character)
+
+    new_vitals =
+      if max_neili < limit do
+        %{vitals | max_neili: max_neili + 1}
+      else
+        vitals
+      end
+
+    character =
+      %{character
+      | meta: %{character.meta | vitals: new_vitals},
+        inventory: drop_instance(character.inventory, instance)}
+
+    vision = "$N吃下一颗雪参玉蟾丹，只觉全身气血一畅，内力增加了！\n"
 
     conn
     |> put_character(character)

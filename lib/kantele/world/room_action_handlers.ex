@@ -97,6 +97,8 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_knock" => {Kantele.World.RoomActions.MessageOnly, :run}
     },
     "huanggong:inwell" => %{
+      "do_climb" => {Kantele.World.RoomActions.Huanggong.Inwell, :run},
+      "do_jump" => {Kantele.World.RoomActions.Huanggong.Inwell, :run},
       "do_reach" => {Kantele.World.RoomActions.MessageOnly, :run}
     },
     # 状态变更样板：开/关密道（set/delete("exits/down") + 查 born_family + 广播）

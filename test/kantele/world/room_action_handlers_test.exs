@@ -6,6 +6,7 @@ defmodule Kantele.World.RoomActionHandlersTest do
   alias Kantele.World.RoomActions.Changan.Kzsleep.Bed
   alias Kantele.World.RoomActions.Emei.Shierpan3.Clap
   alias Kantele.World.RoomActions.Hengyang.Furong1.Climb
+  alias Kantele.World.RoomActions.Huanggong.Inwell
   alias Kantele.World.RoomActions.Huashan.Lianhua.Tiao
   alias Kantele.World.RoomActions.Jueqing.Duanchang
   alias Kantele.World.RoomActions.Jueqing.Jianshi
@@ -26,6 +27,12 @@ defmodule Kantele.World.RoomActionHandlersTest do
 
       assert {:ok, {MessageOnly, :run}} =
                RoomActionHandlers.lookup("huanggong:inwell", "do_reach")
+
+      assert {:ok, {Inwell, :run}} =
+               RoomActionHandlers.lookup("huanggong:inwell", "do_climb")
+
+      assert {:ok, {Inwell, :run}} =
+               RoomActionHandlers.lookup("huanggong:inwell", "do_jump")
 
       assert {:ok, {Move, :run}} = RoomActionHandlers.lookup("baituo:neishi", "do_move")
 

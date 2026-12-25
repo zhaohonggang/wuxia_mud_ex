@@ -36,7 +36,7 @@
 | 10 | data/world/jinshe.comments.txt | 142 | 已完成（8 块，全实现；shandong do_think/do_pull 缺口已补齐，shanbi do_break、yongdao2 do_move、bigbox/smallbox do_open、jinshe-jian/jinshe-zhui create/clonep、skeleton do_mai 均已实现→`jinshe_comments.md`；`.comments.txt` 已清空） | jinshe_comments.md |
 | 11 | data/world/item.comments.txt | 147 | 已完成（8 块：zhang.c do_show/do_summon 缺 NPC 专属 handler ⚠️，其余 accept_object/accept_fight/ask_me 等 via UCL + 战斗系统等价 ✅；7 个 obj 文件 butian/chanhs/hantie/jingtie/tiancs/wujins/xuantie create/clonep via UCL items 全 ✅→`item_comments.md`；`.comments.txt` 已清空） | item_comments.md |
 | 12 | data/world/xuedao.comments.txt | 155 | 已完成（7 块，全实现；sroad7 雪崩 valid_leave 缺口已补齐，新建 trap/xuedao_avalanche.ex + trap.ex dispatch + xuedao.ucl 条件→`xuedao_comments.md`；`.comments.txt` 已清空） | xuedao_comments.md |
-| 13 | data/world/huanggong.comments.txt | 159 | 待处理 | huanggong_comments.md |
+| 13 | data/world/huanggong.comments.txt | 159 | 已完成（8 块，3 新补齐缺口 → inwell do_climb/do_jump、shiwei/shiwei2 init、yuchanda do_effect；shufang do_press 空目标、zoulang1 look_writing 未引用，合理跳过）→`huanggong_comments.md`；`.comments.txt` 已清空。 | huanggong_comments.md |
 | 14 | data/world/tianlongsi.comments.txt | 177 | 待处理 | tianlongsi_comments.md |
 | 15 | data/world/xiaoyao.comments.txt | 212 | 待处理 | xiaoyao_comments.md |
 | 16 | data/world/gaibang.comments.txt | 216 | 待处理 | gaibang_comments.md |
@@ -113,4 +113,5 @@
 - 已完成：`jinshe.comments.txt`（第 10 个，142 行，8 块，全实现→`jinshe_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`item.comments.txt`（第 11 个，147 行，8 块 zhang.c + 7 obj，do_show/do_summon 缺 NPC 专属 handler ⚠️，其余全 ✅→`item_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`xuedao.comments.txt`（第 12 个，155 行，7 块，全实现；sroad7 雪崩缺口已补齐→`xuedao_comments.md`；`.comments.txt` 已清空）。
-- 下一：`huanggong.comments.txt`（第 13 个，159 行→`huanggong_comments.md`）。
+- 已完成：`huanggong.comments.txt`（第 13 个，159 行，8 块；3 新补齐缺口 → inwell do_climb/do_jump、shiwei/shiwei2 init、yuchanda do_effect；shufang do_press 空目标、zoulang1 look_writing 未引用，合理跳过→`huanggong_comments.md`；`.comments.txt` 已清空）。
+- 下一：`tianlongsi.comments.txt`（第 14 个，177 行→`tianlongsi_comments.md`）。

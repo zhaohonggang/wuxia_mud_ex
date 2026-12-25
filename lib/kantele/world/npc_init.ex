@@ -29,15 +29,25 @@ defmodule Kantele.World.NpcInit do
   返回 `{:vision, text}` 交给 `MoveEvent` 广播，`:skip` 表示无额外反应。
   """
 
-  alias Kalevala.Event
-  alias Kantele.Character.BeastTaming
-  alias Kantele.Character.PlayerMeta
-  alias Kantele.World.DaoguoRepair
-  alias Kantele.World.NpcActions.{CallOut, NpcAttack}
-  alias Kantele.World.Room
-  alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
+alias Kalevala.Event
+alias Kantele.Character.BeastTaming
+alias Kantele.Character.PlayerMeta
+alias Kantele.World.DaoguoRepair
+alias Kantele.World.NpcActions.{CallOut, NpcAttack}
+alias Kantele.World.Room
+alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
 
-  @ding_names ["丁春秋", "xingxiu_ding", "ding chunqiu", "ding"]
+import Kalevala.Character.Conn
+
+@ding_names ["丁春秋", "xingxiu_ding", "ding chunqiu", "ding"]
+
+# #13 皇宫侍卫（d/huanggong/npc/shiwei.c, shiwei2.c）：
+# init() 两条独立 if 分支（非 if/else）：
+#   1. interactive(ob) && query_condition("killer") → remove_call_out("kill_ob"); call_out("kill_ob", 1, ob)
+#   2. interactive(ob) && !is_fighting() && random(10)==1 → shout + remove_call_out("kill_ob"); call_out("kill_ob", 1, ob)
+# ex 侧：条件读 session.conditions（get_session），杀手立即 CallOut 杀；非杀手 10% 概率大喝 + CallOut 杀。
+@shiwei_names ["侍卫", "shiwei", "shiwei2", "shi wei", "shi", "wei"]
+@shiwei_kill_msg "\n侍卫忽然对{name}大喝一声：何方刁民，竟敢在此撒野！看刀！\n"
   @ding_kill_msg "丁春秋说道：好家伙，原来你偷了我的神木王鼎！受死吧！\n"
 
   # #924 司徒焚（kungfu/class/tiezhang/fen.c:133-174）：
@@ -58,7 +68,7 @@ defmodule Kantele.World.NpcInit do
                        "这位{respect}，鳌府的宝贝可不少啊，你要有什么不明白的，尽管问我吧。\n"
 
   @doc "玩家进屋时触发 NPC 的 init()；返回 `{:vision, 文案}` 或 `:skip`。"
-  def init(npc, player) do
+  def init(npc, player, conn) do
     cond do
       daoguo_mu_ren_init?(npc) ->
         trigger_daoguo_repair_init(npc)
@@ -79,6 +89,9 @@ defmodule Kantele.World.NpcInit do
 
       liu_zhengfeng_init?(npc, player) ->
         trigger_liu_zhengfeng_init(npc, player)
+
+      shiwei_init?(npc, player) ->
+        trigger_shiwei_init(npc, player, conn)
 
       true ->
         case ultra_init(npc, player) do
@@ -401,5 +414,48 @@ defmodule Kantele.World.NpcInit do
     end
   rescue
     _ -> :skip
+  end
+
+  # ---- #13 皇宫侍卫 init()：通缉犯立即开战，否则 10% 概率大喝开战 ----
+
+  defp shiwei_init?(npc, player) do
+    is_map(npc) and is_map(player) and shiwei?(npc)
+  end
+
+  defp shiwei?(%{name: name}) when is_binary(name), do: name in @shiwei_names
+  defp shiwei?(%{meta: %{aliases: aliases}}) when is_list(aliases) do
+    Enum.any?(aliases, &(&1 in @shiwei_names))
+  end
+  defp shiwei?(_), do: false
+
+  defp trigger_shiwei_init(npc, player, conn) do
+    # LPC 两条独立 if 分支（非 if/else）：
+    #   1. killer 条件 → 立即 call_out kill_ob（无台词）
+    #   2. interactive && !fighting && random(10)==1 → 大喝 + call_out kill_ob
+    if killer?(conn) do
+      CallOut.schedule(npc, __MODULE__, :shiwei_kill_ob, 1, [NpcAttack.ref(player)])
+    end
+
+    shout = if not fighting?(npc) and :random.uniform(10) == 1 do
+      CallOut.schedule(npc, __MODULE__, :shiwei_kill_ob, 1, [NpcAttack.ref(player)])
+      String.replace(@shiwei_kill_msg, "{name}", player.name)
+    end
+
+    case shout do
+      nil -> :skip
+      text -> {:vision, text}
+    end
+  end
+
+  defp killer?(conn) do
+    conds = get_session(conn, "conditions")
+    is_map(conds) and Map.has_key?(conds, "killer")
+  end
+
+  @doc "LPC shiwei.c init() → call_out kill_ob：NPC 向玩家发起双向 kill。"
+  def shiwei_kill_ob(conn, player_ref) do
+    npc = conn.character
+    NpcAttack.kill_ob(npc, player_ref)
+    conn
   end
 end

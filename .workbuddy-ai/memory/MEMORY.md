@@ -20,10 +20,10 @@
 - `test/kantele/world/room_action_handlers_test.exs`：8 tests, 0 failures（已补 `motianya:mtyadi` 到 expected list；`jinshe:shandong` do_think/do_pull 已注册并通过断言）。
 
 ## .comments.txt 清理进度
-- 第 11 个 `item.comments.txt`（147 行，8 块）→ `docs/comments/item_comments.md`，zhang.c do_show/do_summon 缺 NPC 专属 handler ⚠️，其余 7 obj 全 ✅，`.comments.txt` 已清空。
-- 第 12 个 `xuedao.comments.txt`（155 行，7 块）→ `docs/comments/xuedao_comments.md`，sroad7 雪崩 valid_leave 缺口已补齐（新建 `lib/kantele/world/trap/xuedao_avalanche.ex`、`trap.ex` dispatch、`xuedao.ucl` 条件），`mix compile` exit 0、`validate_ucl.py xuedao.ucl` 通过，`.comments.txt` 已清空，计划表已标记已完成，下一是 #13 `huanggong.comments.txt`（159 行）。
-- 已完成：tangmen、wizard、qingcheng、motianya、hengshan、pk、songshan、jinshe、item、xuedao（共 10 个文件）。
-- 待处理：huanggong、tianlongsi、xiaoyao、gaibang、register、taishan、lingzhou、foshan、village、gaochang、lingjiu、shenlong、huanghe、quanzhou、gumu、lanzhou、room、kunlun、sky、jueqing、xueshan、suzhou、zhongzhou、kunming、guiyun、taohua、yanziwu、meizhuang、fuzhou、shenfeng、xiangyang、wuguan、wudang、lingxiao、chengdu、emei、guanwai、heimuya、tiezhang、baituo、wanjiegu、xiyu、luoyang、hangzhou、quanzhen、kaifeng、huashan、tulong、xiakedao、wudu、jingzhou、dali、hengyang、mingjiao、changan、shaolin、test、death、beijing、city（共 53 个文件）。
+- 第 12 个 `xuedao.comments.txt`（155 行，7 块）→ `docs/comments/xuedao_comments.md`，sroad7 雪崩 valid_leave 缺口已补齐，`.comments.txt` 已清空，计划表已标记已完成。
+- 第 13 个 `huanggong.comments.txt`（159 行，8 块）→ `docs/comments/huanggong_comments.md`，3 缺口已补齐（inwell do_climb/do_jump → `room_actions/huanggong/inwell.ex` + `room_action_handlers.ex`；shiwei/shiwei2 init → `npc_init.ex` + `move_event.ex` 传 conn；yuchanda do_effect → `eat_command.ex` + `huanggong.ucl` `only_do_effect`+`effect`），shufang do_press（空目标 mishi.c 缺失，跳过）、zoulang1 look_writing（未引用，跳过），`.comments.txt` 已清空，计划表已标记已完成，下一是 #14 `tianlongsi.comments.txt`（177 行）。
+- 已完成：tangmen、wizard、qingcheng、motianya、hengshan、pk、songshan、jinshe、item、xuedao、huanggong（共 11 个文件）。
+- 待处理：tianlongsi、xiaoyao、gaibang、register、taishan、lingzhou、foshan、village、gaochang、lingjiu、shenlong、huanghe、quanzhou、gumu、lanzhou、room、kunlun、sky、jueqing、xueshan、suzhou、zhongzhou、kunming、guiyun、taohua、yanziwu、meizhuang、fuzhou、shenfeng、xiangyang、wuguan、wudang、lingxiao、chengdu、emei、guanwai、heimuya、tiezhang、baituo、wanjiegu、xiyu、luoyang、hangzhou、quanzhen、kaifeng、huashan、tulong、xiakedao、wudu、jingzhou、dali、hengyang、mingjiao、changan、shaolin、test、death、beijing、city（共 52 个文件）。
 
 ## UCL 项引用警告修复（本次）
 - **根本原因**：`clone_lib.ucl` 中的商品/装备引用使用未加区前缀的 `items.<key>.id`，但对应物品定义在别的区（非 clone_lib）。loader 的 `global_item_fallback` 扫描全区，唯一命中时 warn `item_ref_global_fallback`，多区同名时 warn `item_ref_ambiguous`。

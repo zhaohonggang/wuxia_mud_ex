@@ -496,6 +496,10 @@ name = "太监"
       meta = {
         value = 10000
         unit = "丸"
+        only_do_effect = true
+        effect = {
+          kind = "yuchanda"
+        }
       }
     }
 

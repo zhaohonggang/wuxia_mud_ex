@@ -395,7 +395,7 @@ defmodule Kantele.Character.MoveEvent do
         conn
 
       true ->
-        case Kantele.World.NpcInit.init(npc, character) do
+        case Kantele.World.NpcInit.init(npc, character, conn) do
           {:vision, text} ->
             room = %Kantele.World.Room{id: npc.room_id}
             Kantele.World.Room.tell_room(room, render_greeting(text, npc, character))
