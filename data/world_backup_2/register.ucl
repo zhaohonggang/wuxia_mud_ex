@@ -1,0 +1,363 @@
+zones "register" {
+  name = "register"
+}
+
+# Generated from C:/files/git/mud/d/register/entry.c by LPCConverter
+# Zone: register
+
+    rooms "entry" {
+      name = "世外桃源"
+      description = "世 外 外 源 只见这里桃花如画，春意盎然。小桥流水，落英缤纷，好一番诗情 雅意。河边耸立着一块大石，一位女子轻妆素裹，倚石凝眉，似乎有着 说不尽的哀思。旁边一位男子英武挺拔，傲然而立。大石的旁边有一块 牌子(paizi)，你也许应该仔细看看。"
+  x = 0
+  y = 0
+  z = 0
+item_desc = {
+ paizi = "请从这里不同方向的出口选择你的内在品质(help gift)。"
+}
+    }
+
+  room_exits "entry" {
+    room_id = rooms.entry.id
+    up = rooms.prison.id
+    east = rooms.roome.id
+    south = rooms.rooms.id
+    west = rooms.roomw.id
+    north = rooms.roomn.id
+    }
+
+
+  room_characters "entry" {
+    room_id = rooms.entry.id
+    characters = [
+      { id = characters.shuisheng.id },
+      { id = characters.diyun.id }    ]
+  }
+
+# Generated from C:/files/git/mud/d/register/prison.c by LPCConverter
+# Zone: register
+
+    rooms "prison" {
+      name = "第十八层地狱"
+      description = "这里极度阴森，你感到无数的鬼魂到处游荡，骇得你大气也不敢透 一口，只想赶快离开这里。也不知道在这里会呆多久，想到这里，你不 禁感到深深的懊恼。     旁边有一个牌子(paizi)。"
+  x = 0
+  y = 0
+  z = 1
+item_desc = {
+ paizi = "第十八层地狱，你想翻身？那就试试！"
+}
+  actions = {
+    drink = "do_drink"
+    drop = "do_drop"
+    eat = "do_eat"
+    give = "do_give"
+    suicide = "do_suicide"
+  }
+    }
+  room_exits "prison" {
+    room_id = rooms.prison.id
+    down = rooms.entry.id
+    up = rooms.yanluodian.id
+    }
+
+# Generated from C:/files/git/mud/d/register/roome.c by LPCConverter
+# Zone: register
+
+    rooms "roome" {
+      name = "桃源竹屋"
+      description = "桃 源 竹 屋 这里是桃源东侧的一间小竹屋，屋内清欣雅致，朴素异常。竹屋的 正堂上立着一位气宇轩昂的大汉，双目精光四射，炯炯有神。他看见你 的到来，当即拱手一笑。"
+  x = 1
+  y = 0
+  z = 0
+    }
+
+  room_exits "roome" {
+    room_id = rooms.roome.id
+    out = city.rooms.guangchang.id
+    west = rooms.entry.id
+    }
+
+
+  room_characters "roome" {
+    room_id = rooms.roome.id
+    characters = [
+      { id = characters.lu.id }    ]
+  }
+
+# Generated from C:/files/git/mud/d/register/roomn.c by LPCConverter
+# Zone: register
+
+    rooms "roomn" {
+      name = "桃源茅屋"
+      description = "桃 源 茅 屋 这里是桃源北侧的一间小茅屋，屋内几乎没有任何陈设，简单的出 乎意料。屋内坐着一位坦胸露乳的大汉，正大碗酒、大块肉的落肚，看 见你进来，只是略略一点头。"
+  x = 0
+  y = 1
+  z = 0
+    }
+
+  room_exits "roomn" {
+    room_id = rooms.roomn.id
+    out = city.rooms.guangchang.id
+    south = rooms.entry.id
+    }
+
+
+  room_characters "roomn" {
+    room_id = rooms.roomn.id
+    characters = [
+      { id = characters.li.id }    ]
+  }
+
+# Generated from C:/files/git/mud/d/register/rooms.c by LPCConverter
+# Zone: register
+
+    rooms "rooms" {
+      name = "桃源瓦房"
+      description = "桃 源 瓦 房 这里是桃源南侧的一间小瓦房，瓦房内布置的非常舒适，只见一个 小鬼正舒舒服服的靠在椅子上，轻摇手中羽扇，有如关羽之长，宛若诸 葛之亮。正笑吟吟的看着你进来。"
+  x = 0
+  y = -1
+  z = 0
+    }
+
+  room_exits "rooms" {
+    room_id = rooms.rooms.id
+    out = city.rooms.guangchang.id
+    north = rooms.entry.id
+    }
+
+
+  room_characters "rooms" {
+    room_id = rooms.rooms.id
+    characters = [
+      { id = characters.wei.id }    ]
+  }
+
+# Generated from C:/files/git/mud/d/register/roomw.c by LPCConverter
+# Zone: register
+
+    rooms "roomw" {
+      name = "桃源石屋"
+      description = "桃 源 石 屋 这里是桃源西侧的一间小石屋，看不出有什么特别。屋中立着一位 看似正气凛然的大汉，正目不转睛地盯着你看。"
+  x = -1
+  y = 0
+  z = 0
+    }
+
+  room_exits "roomw" {
+    room_id = rooms.roomw.id
+    out = city.rooms.guangchang.id
+    east = rooms.entry.id
+    }
+
+
+  room_characters "roomw" {
+    room_id = rooms.roomw.id
+    characters = [
+      { id = characters.hua.id }    ]
+  }
+
+# Generated from C:/files/git/mud/d/register/yanluodian.c by LPCConverter
+# Zone: register
+
+    rooms "yanluodian" {
+      name = "阎罗殿"
+      description = "这里阴深恐怖，让人感觉到一阵阵的寒意，两旁列着牛头马面，冥 府狱卒，各个威严肃穆。十殿阎罗，尽皆在此，地藏王正坐在大堂之上， 不怒自威，你的腿脚不禁都有些软了。 大殿角落有一个石头砌成的池子，其中水清澈却不见底，不知道它 究竟有多深。"
+  x = 0
+  y = 0
+  z = 2
+item_desc = {
+ paizi = "投胎乃人生大事，切记不可草率！  选好先天属性(指令：washto)之后再投胎(指令：born <中文地名>)吧。"
+}
+  actions = {
+    born = "do_born"
+    washto = "do_wash"
+  }
+    }
+  room_exits "yanluodian" {
+    room_id = rooms.yanluodian.id
+    down = rooms.prison.id
+    }
+
+  room_characters "yanluodian" {
+    room_id = rooms.yanluodian.id
+    characters = [
+      { id = characters.dizangwang.id },
+      { id = characters.death_niutou.id }    ]
+  }
+
+# Generated from C:/files/git/mud/d/register/npc/diyun.c by LPCConverter
+# Zone: register
+
+    characters "diyun" {
+      name = "狄云"
+      aliases = ["di yun", "di", "yun"]
+      description = "他英武刚正，有一股豪迈之气。"
+  gender = "男性"
+  age = 25
+  shen_type = 1
+
+  combat = {
+    attitude = "peaceful"
+  }
+
+  carry = [
+    { id = clone_lib.items.cloth.id }
+  ]
+
+    }
+
+# Generated from C:/files/git/mud/d/register/npc/dizangwang.c by LPCConverter
+# Zone: register
+
+    characters "dizangwang" {
+      name = "地藏王"
+      aliases = ["dizang wang", "dizang", "wang"]
+      description = "他容貌威严，不可一世，乃是掌管人间生死的神仙。"
+  title = "幽冥地府生死之神"
+  nickname = "幽冥之主"
+  gender = "男性"
+  age = 9999
+  shen_type = 0
+
+  combat = {
+    attitude = "peaceful"
+  }
+
+  # #1044 LPC hell/dizangwang.c:78-87 attempt_apprentice 按 born 双分支拒绝：
+  # 无 born → 洗脱筋骨/投胎；有 born → 滚。UCL 字符串键受限，用
+  # [{ born = "(none)" | "*" msg = ... }] 编码（"(none)"=born 未定义，"*"=任意已定义）。
+  apprentice = {
+    deny_all = true
+    deny_msg = "地藏王说道：滚！给我一边儿去！"
+    deny_msg_by_born = [
+      { born = "(none)" msg = "地藏王说道：你快投胎去，在这里瞎搅和什么？" },
+      { born = "*" msg = "地藏王说道：滚！给我一边儿去！" }
+    ]
+  }
+
+  carry = [
+    { id = death.items.cloth2.id }
+  ]
+
+  ask_handler = "Kantele.NPC.Dizangwang"
+
+
+  greetings = [
+    { line = "{npc}一脚把{name}踢得无影无踪。  {expr}" },
+    { line = "{npc}跌落地上，捂着屁股哇哇叫了几声。 {expr}" }
+  ]
+    }
+
+# Generated from C:/files/git/mud/d/register/npc/hua.c by LPCConverter
+# Zone: register
+
+    characters "hua" {
+      name = "花铁干"
+      aliases = ["hua tiegan", "hua", "tiegan"]
+      description = "他一脸来上去大义凛然，却总让感觉有点什么不对。"
+  gender = "男性"
+  age = 41
+
+  combat = {
+    attitude = "peaceful"
+  }
+
+  carry = [
+    { id = clone_lib.items.cloth.id }
+  ]
+
+    }
+
+# Generated from C:/files/git/mud/d/register/npc/li.c by LPCConverter
+# Zone: register
+
+    characters "li" {
+      name = "李自成"
+      aliases = ["li zicheng", "li", "zicheng"]
+      description = "他面透煞气，暴戾异常，看得你心里毛毛的。"
+  gender = "男性"
+  age = 49
+
+  combat = {
+    attitude = "peaceful"
+  }
+
+  carry = [
+    { id = clone_lib.items.cloth.id }
+  ]
+
+    }
+
+# Generated from C:/files/git/mud/d/register/npc/lu.c by LPCConverter
+# Zone: register
+
+    characters "lu" {
+      name = "陆天抒"
+      aliases = ["lu tianshu", "lu", "tianshu"]
+      description = "他一脸正气，眉宇之间乃显侠义雄风。"
+  gender = "男性"
+  age = 45
+  shen_type = 1
+
+  combat = {
+    attitude = "peaceful"
+  }
+
+  carry = [
+    { id = clone_lib.items.cloth.id }
+  ]
+
+    }
+
+# Generated from C:/files/git/mud/d/register/npc/shuisheng.c by LPCConverter
+# Zone: register
+
+    characters "shuisheng" {
+      name = "水笙"
+      aliases = ["shui sheng", "shui", "sheng"]
+      description = "她轻妆淡抹，眉目之中深深的透露哀思。"
+  gender = "女性"
+  age = 22
+  shen_type = 1
+
+  combat = {
+    attitude = "peaceful"
+  }
+
+  carry = [
+    { id = clone_lib.items.cloth.id }
+  ]
+
+
+  init = {
+    greet_delay = 0
+    add_actions = ["register", "decide"]
+  }
+
+  greetings = [
+    { line = "{npc}被昏昏沉沉的扔了出去。 {expr}" },
+    { line = "啪的一声，{npc}被扔到了地上。 {expr}" },
+    { line = "{npc}被昏昏沉沉的扔了出去。 {expr}" },
+    { line = "啪的一声，{npc}被扔到了地上。 {expr}" }
+  ]
+    }
+
+# Generated from C:/files/git/mud/d/register/npc/wei.c by LPCConverter
+# Zone: register
+
+    characters "wei" {
+      name = "韦小宝"
+      aliases = ["wei xiaobao", "wei", "xiaobao"]
+      description = "他一脸顽皮像，眼神中透露着狡黠，没有半点正经。"
+  gender = "男性"
+  age = 21
+  shen_type = 1
+
+  combat = {
+    attitude = "peaceful"
+  }
+
+  carry = [
+    { id = clone_lib.items.cloth.id }
+  ]
+
+    }

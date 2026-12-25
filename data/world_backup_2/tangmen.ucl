@@ -1,0 +1,56 @@
+zones "tangmen" {
+  name = "tangmen"
+}
+
+# Generated from C:/files/git/mud/d/tangmen/obj/feidao.c by LPCConverter
+# Zone: tangmen
+
+    items "feidao" {
+      name = "小飞刀"
+      aliases = ["xiao feidao", "feidao"]
+      description = "一把雪亮的飞刀。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        damage = 15
+        skill_type = "throwing"
+        value = 500
+        weight = 1000
+        unit = "些"
+        material = "steel"
+        base_unit = "把"
+      }
+    }
+
+# Generated from C:/files/git/mud/d/tangmen/obj/jili.c by LPCConverter
+# Zone: tangmen
+
+    items "jili" {
+      name = "毒蒺藜"
+      aliases = ["du jili", "jili"]
+      description = "毒蒺藜是淬毒暗器，寸许大小，发出诡异的光。"
+  verbs = [
+    "get",
+    "drop",
+    "wield",
+    "unwield"
+  ]
+
+  messages = {
+    wield = "{npc}迅速地从身上摸出一些毒蒺藜，捏在手中就待发出！"
+    unwield = "{npc}将手里剩下的毒蒺藜一抖就不见了。"
+  }
+
+      meta = {
+        damage = 50
+        skill_type = "throwing"
+        value = 0
+        weight = 300
+        unit = "些"
+        material = "iron"
+        base_unit = "枚"
+      }
+    }
