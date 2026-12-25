@@ -44,6 +44,7 @@ defmodule Kantele.World.Trap do
   alias Kantele.World.Trap.Wuxing
   alias Kantele.World.Trap.ShaolinGate
   alias Kantele.World.Trap.TaohuaMaze
+  alias Kantele.World.Trap.XuedaoAvalanche
 
   @doc """
   房间 + 移动者 + 方向 -> `{:allow, effects}` | `{:block, msg, effects}`
@@ -89,6 +90,7 @@ defmodule Kantele.World.Trap do
           String.contains?(c, "->refuse(") -> :arena
           String.contains?(c, "shaolin_gate(") -> :shaolin_gate
           String.contains?(c, "taohua_maze(") -> :taohua_maze
+          String.contains?(c, "xuedao_avalanche(") -> :xuedao_avalanche
           true -> nil
         end
 
@@ -126,6 +128,11 @@ defmodule Kantele.World.Trap do
       skill_level_of(mover, "qimen-wuxing")
     )
   end
+
+  # 血刀道 sroad7.c 雪崩陷阱：southdown 方向触发，掷骰判定气伤/气创并
+  # 强制传送到 sroad8（逃命）或 sroad5（埋没）。
+  defp run(:xuedao_avalanche, _room, mover, dir),
+    do: XuedaoAvalanche.evaluate(mover, dir, nil)
 
   defp temp_of(mover), do: Map.get(Map.get(mover, :meta) || %{}, :temp) || %{}
 

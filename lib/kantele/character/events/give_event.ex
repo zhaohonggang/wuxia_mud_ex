@@ -154,6 +154,9 @@ defmodule Kantele.Character.GiveEvent do
       {:gaibang_jian} ->
         Kantele.World.GaibangJianAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:xieyan, _rule} ->
+        Kantele.World.XieyanAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:xuedao_laozu} ->
         Kantele.World.XuedaoLaozuAccept.handle(conn, npc, item_instance, data, from_name)
 
@@ -375,6 +378,11 @@ defmodule Kantele.Character.GiveEvent do
     if item.id in ["clone_lib:jinwugou", "clone_lib:zhusuo"],
       do: :wudu_weapon,
       else: :miss
+  end
+
+  # #xieyan 谢烟客收玄铁令：id 匹配即交给 XieyanAccept 处理（置 can_learn 标记、销毁物品）
+  defp rule_hit(%{kind: "xieyan"} = rule, item) do
+    if rule.id == item.id, do: {:xieyan, rule}, else: :miss
   end
 
   # #756 昆仑何足道还剑两极剑：命中即交给 KunlunLiangjiAccept 处理。

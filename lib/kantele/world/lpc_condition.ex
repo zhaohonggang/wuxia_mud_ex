@@ -33,7 +33,7 @@ defmodule Kantele.World.LpcCondition do
 
   # 本项目实现的内建函数与对象方法。**不在表里的**（check_dirs / check_out /
   # refuse 等自定义函数）视为不可执行：解析期就拒掉，避免「能解析但求值时才炸」。
-  @known_funcs ~w(present environment objectp living userp wizardp this_object this_player id)
+  @known_funcs ~w(present environment objectp living userp wizardp this_object this_player id random)
   @known_methods ~w(query query_temp query_skill query_condition id)
 
   @doc """
@@ -660,6 +660,19 @@ defmodule Kantele.World.LpcCondition do
 
       _ ->
         nil
+    end
+  end
+
+  # LPC `random(n)`：返回 0..n-1 的随机整数。`random(0)` 返回 0。
+  defp apply_func("random", args, _ctx) do
+    case eval_args(args, %{}) do
+      [n | _] ->
+        case to_int(n) do
+          limit when limit > 0 -> :rand.uniform(limit) - 1
+          _ -> 0
+        end
+      _ ->
+        0
     end
   end
 

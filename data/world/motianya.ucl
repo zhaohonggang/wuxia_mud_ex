@@ -387,6 +387,15 @@ chats = [
     { id = clone_lib.items.cloth.id }
   ]
 
+  # LPC d/motianya/npc/shizhongyu.c::die()：死亡前在房间内说两句遗言，
+  # 然后走标准 NPC 死亡流程（对应 ex combat_event.ex maybe_npc_custom_death/2）。
+  death = {
+    msgs = [
+      "\n石中玉说道：我还有个心愿没了，希望你能帮我照顾叮当！\n",
+      "石中玉喊着叮当的名字，死了！\n"
+    ]
+  }
+
     }
 
 # Generated from C:/files/git/mud/d/motianya/npc/xieyan.c by LPCConverter
@@ -447,6 +456,7 @@ chats = [
 
 
   accept = [
+    { kind = "xieyan" id = "misc/xuantie-ling" },
     { kind = "any" accept = false }
   ]
     }

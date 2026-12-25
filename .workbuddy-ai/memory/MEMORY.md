@@ -14,9 +14,16 @@
 - Windows 工具链：`win_toolchain.cmd` 进入对齐 shell；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 当前状态
-- HEAD `777b6faa`（已推 origin/kalevala），工作树有未提交的结构性修复 + UCL 项引用警告修复（待用户授权 commit/push）。
+- HEAD `777b6faa`（已推 origin/kalevala），工作树有未提交的结构性修复 + UCL 项引用警告修复 + jinshe comments 迁移（待用户授权 commit/push）。
 - `mix compile` exit 0；`validate_ucl.py data/world/clone_lib.ucl` / `guanwai.ucl` 全部通过。
 - Loader 运行后 **0 条 unresolved refs**（此前 112：93 global_fallback / 19 ambiguous，均已清零）。
+- `test/kantele/world/room_action_handlers_test.exs`：8 tests, 0 failures（已补 `motianya:mtyadi` 到 expected list；`jinshe:shandong` do_think/do_pull 已注册并通过断言）。
+
+## .comments.txt 清理进度
+- 第 11 个 `item.comments.txt`（147 行，8 块）→ `docs/comments/item_comments.md`，zhang.c do_show/do_summon 缺 NPC 专属 handler ⚠️，其余 7 obj 全 ✅，`.comments.txt` 已清空。
+- 第 12 个 `xuedao.comments.txt`（155 行，7 块）→ `docs/comments/xuedao_comments.md`，sroad7 雪崩 valid_leave 缺口已补齐（新建 `lib/kantele/world/trap/xuedao_avalanche.ex`、`trap.ex` dispatch、`xuedao.ucl` 条件），`mix compile` exit 0、`validate_ucl.py xuedao.ucl` 通过，`.comments.txt` 已清空，计划表已标记已完成，下一是 #13 `huanggong.comments.txt`（159 行）。
+- 已完成：tangmen、wizard、qingcheng、motianya、hengshan、pk、songshan、jinshe、item、xuedao（共 10 个文件）。
+- 待处理：huanggong、tianlongsi、xiaoyao、gaibang、register、taishan、lingzhou、foshan、village、gaochang、lingjiu、shenlong、huanghe、quanzhou、gumu、lanzhou、room、kunlun、sky、jueqing、xueshan、suzhou、zhongzhou、kunming、guiyun、taohua、yanziwu、meizhuang、fuzhou、shenfeng、xiangyang、wuguan、wudang、lingxiao、chengdu、emei、guanwai、heimuya、tiezhang、baituo、wanjiegu、xiyu、luoyang、hangzhou、quanzhen、kaifeng、huashan、tulong、xiakedao、wudu、jingzhou、dali、hengyang、mingjiao、changan、shaolin、test、death、beijing、city（共 53 个文件）。
 
 ## UCL 项引用警告修复（本次）
 - **根本原因**：`clone_lib.ucl` 中的商品/装备引用使用未加区前缀的 `items.<key>.id`，但对应物品定义在别的区（非 clone_lib）。loader 的 `global_item_fallback` 扫描全区，唯一命中时 warn `item_ref_global_fallback`，多区同名时 warn `item_ref_ambiguous`。

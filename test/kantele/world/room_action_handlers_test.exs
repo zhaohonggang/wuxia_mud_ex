@@ -164,6 +164,7 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "jingzhou:houyuan",
                  "jingzhou:luan2",
                  "jinshe:shanbi",
+                 "jinshe:shandong",
                  "jinshe:yongdao2",
                  "jueqing:duanchang",
                  "jueqing:eyutan1",
@@ -188,6 +189,7 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "mingjiao:gudi3",
                  "mingjiao:shandong",
                  "mingjiao:tohsq3",
+                 "motianya:mtyadi",
                  "quanzhen:diziju",
                  "quanzhen:fu_woshi",
                  "register:prison",
@@ -280,6 +282,8 @@ defmodule Kantele.World.RoomActionHandlersTest do
       assert RoomActionHandlers.registered?("fuzhou:laozhai", "do_break")
       assert RoomActionHandlers.registered?("huashan:sgyhole1", "do_break")
       assert RoomActionHandlers.registered?("jinshe:shanbi", "do_break")
+      assert RoomActionHandlers.registered?("jinshe:shandong", "do_think")
+      assert RoomActionHandlers.registered?("jinshe:shandong", "do_pull")
       assert RoomActionHandlers.registered?("lingxiao:wave", "do_break")
       assert RoomActionHandlers.registered?("mingjiao:shandong", "do_break")
       assert RoomActionHandlers.registered?("xiakedao:midao4", "do_break")

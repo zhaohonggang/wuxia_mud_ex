@@ -128,6 +128,10 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_climb" => {Kantele.World.RoomActions.Hengyang.Furong1.Climb, :run},
       "do_pull" => {Kantele.World.RoomActions.Hengyang.Furong1.Pull, :run}
     },
+    # 摩天崖崖底：爬铁链(lian)上崖顶，轻功>80 成功，否则摔下扣 qi
+    "motianya:mtyadi" => %{
+      "do_climb" => {Kantele.World.RoomActions.Motianya.MtyadiClimb, :run}
+    },
     "hengyang:zigaihole" => %{
       "do_move" => {Kantele.World.RoomActions.Hengyang.Zigaihole.Move, :run}
     },
@@ -511,6 +515,10 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "jinshe:yongdao2" => %{
       "do_move" => {Kantele.World.RoomActions.Jinshe.Yongdao2.Move, :run}
+    },
+    "jinshe:shandong" => %{
+      "do_think" => {Kantele.World.RoomActions.Jinshe.Shandong, :run},
+      "do_pull" => {Kantele.World.RoomActions.Jinshe.Shandong, :run}
     },
     "kaifeng:hh_xiaozhu" => %{
       "do_move" => {Kantele.World.RoomActions.Kaifeng.HhXiaozhu.Move, :run}

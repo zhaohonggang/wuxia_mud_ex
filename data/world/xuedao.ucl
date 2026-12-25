@@ -482,6 +482,16 @@ behavior_config = {
       flags = [
         "outdoors"
       ]
+      # LPC d/xuedao/sroad7.c valid_leave：southdown 方向触发雪崩，掷骰判定
+      # 气伤/气创并强制传送到 sroad8（逃命）或 sroad5（埋没）。原文拼写为
+      # "southup"（笔误，实际出口为 southdown），ex 以实际出口触发。
+      # 完整分支由 Kantele.World.Trap.XuedaoAvalanche 复刻（转换器把
+      # valid_leave 整段丢了）。
+      valid_leave = [
+        {
+          condition = "xuedao_avalanche(me, dir)"
+        }
+      ]
     }
 
   room_exits "sroad7" {

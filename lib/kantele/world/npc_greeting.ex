@@ -116,6 +116,9 @@ defmodule Kantele.World.NpcGreeting do
   # 按属性分支问候
   defp handler("city:yanruyu"), do: &__MODULE__.CityYanruyu.greet/2
 
+  # 青城 贾人达：按玩家性别分叉台词（女性→暧昧，男性→骂人）
+  defp handler("qingcheng:jia"), do: &__MODULE__.QingchengJia.greet/2
+
   defp handler(_), do: nil
 
   defp guanjia(job, tool_id, action) do
@@ -717,5 +720,30 @@ defmodule Kantele.World.NpcGreeting do
     end
 
     defp combat_exp(_), do: 0
+  end
+
+  defmodule QingchengJia do
+    @moduledoc """
+    青城 贾人达（`d/qingcheng/npc/jia.c` `greeting()`）：
+    按玩家性别分叉台词：女性 → 暧昧调戏；男性/其他 → 白眼骂人。
+
+    LPC：
+        void greeting(object ob) {
+            if (ob->query("gender")=="女性")
+                say("贾人达嬉皮笑脸道：这位花姑娘身材硬是要得。一张脸蛋嘛，
+                却是钉鞋踏烂泥，翻转石榴皮，格老子好一张大麻皮！\n");
+            else say("贾人达白了白眼：格老子的，你这兔儿爷骂谁？\n");
+                return;
+        }
+    """
+    alias Kantele.World.NpcGreeting.PlayerState
+
+    def greet(npc, player) do
+      if PlayerState.gender(player) == "女性" do
+        {:say, ["#{npc.name}嬉皮笑脸道：这位花姑娘身材硬是要得。一张脸蛋嘛，却是钉鞋踏烂泥，翻转石榴皮，格老子好一张大麻皮！"]}
+      else
+        {:say, ["#{npc.name}白了白眼：格老子的，你这兔儿爷骂谁？"]}
+      end
+    end
   end
 end

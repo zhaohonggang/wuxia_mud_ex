@@ -1,5 +1,5 @@
 -- character_metadata backup (auto-generated on game start)
--- Generated at: ~U[2026-12-25 16:20:08.209452Z]
+-- Generated at: ~U[2026-12-25 20:38:09.720203Z]
 
 INSERT INTO character_metadata (id, character_id, str, dex, con, int, combat_exp, potential, learned_points, max_neili, max_jingli, coins, bank_coins, score, weiwang, gongxian, shen, family, gender, skills, mapped, performs, inventory, equipment, nickname, title, option, alias_commands, bag, quest, league, brothers, spouse, schedule, tianshu_books, jifen, marks, env, personality, per, kar, setup_done, inserted_at, updated_at) VALUES (2, 2, 20, 20, 20, 20, 0, 100, 0, 100, 0, 100, 0, 0, 0, 0, 0, '{}', '男性', '{"dodge":60,"force":20,"parry":60,"sword":60,"unarmed":60}', '{}', '[]', '[{"item_id":"liuxi:changjian"}]', '{}', NULL, '', '{}', '{}', '{}', '{"quest_count":0,"solved":[],"todo":{}}', '{}', '[]', '{}', NULL, '{}', 0, '{}', '{"gender":"男性","last_read_news":1797313176,"setup_done":false}', NULL, 20, 0, false, '~N[2026-12-15 05:39:34]', '~N[2026-12-15 05:39:36]');
 

@@ -230,16 +230,19 @@ zones "songshan" {
 valid_leave = [
 {
   direction = "up"
+  condition = "random((int)me->query_skill('dodge')) <= 20 && dir == 'up'"
   message = "你使劲儿一蹦，离瀑布顶还有数丈远就掉了下来，摔的鼻青脸肿。"
 }
 ,
 {
   direction = "up"
+  condition = "random((int)me->query_skill('dodge')) <= 35 && dir == 'up'"
   message = "你奋力一跃，却离瀑布顶还有一丈多远，看来是白费力气。"
 }
 ,
 {
   direction = "up"
+  condition = "random((int)me->query_skill('dodge')) <= 60 && dir == 'up'"
   message = "你纵身而起，离瀑布顶只差一点点了，再加把劲。"
 }
 
@@ -705,6 +708,10 @@ name = "卜沉"
   gender = "男性"
   age = 50
   shen_type = 1
+
+  init = {
+    add_actions = ["serve"]
+  }
 
   combat = {
     combat_exp = 7500

@@ -194,6 +194,9 @@ defmodule Kantele.World.NpcActionHandlers do
     "wuguan:guofu_fanting" => %{
       "serve" => {Kantele.World.NpcActions.Serve, :run}
     },
+    "songshan:chufang" => %{
+      "serve" => {Kantele.World.NpcActions.Serve, :run}
+    },
     "wuguan:guofu_dayuan2" => %{
       "task" => {Kantele.World.NpcActions.Task, :run}
     },

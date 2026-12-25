@@ -16,6 +16,15 @@ defmodule Kantele.Character.MoveEvent do
   alias Kantele.World.Room
   alias Kantele.World.SnowRegion
 
+  # 按房间 id + 方向广播离开消息（对应 LPC valid_leave 中 return 1 后的
+  # message_vision）。ex 的 exit_vetoes 只负责「阻断」语义，本机制负责
+  # 「允许离开 + 广播」的副作用，不影响阻断逻辑。
+  @room_leave_messages %{
+    "pk:ready" => %{
+      "south" => "$N四处张望了一下，溜出了休息室。\n"
+    }
+  }
+
   def commit(conn, %{data: event}) do
     character = conn.character
     old_room = character.room_id
@@ -42,6 +51,7 @@ defmodule Kantele.Character.MoveEvent do
       conn
       |> put_character(character)
       |> move(:from, old_room, MoveView, "leave", %{})
+      |> broadcast_room_leave_message(old_room, event.exit_name)
       |> move(:to, event.to, MoveView, "enter", %{})
       |> unsubscribe("rooms:#{old_room}", [], &unsubscribe_error/2)
       |> subscribe("rooms:#{event.to}", [], &subscribe_error/2)
@@ -61,6 +71,29 @@ defmodule Kantele.Character.MoveEvent do
 
     conn
   end
+
+  # 按 {old_room, exit_name} 查表广播离开消息；命中则向旧房间广播（排除
+  # 离开者本人），未命中则原样放行。不修改任何阻断逻辑。
+  defp broadcast_room_leave_message(conn, old_room, exit_name)
+       when is_binary(old_room) and is_binary(exit_name) do
+    case Map.get(@room_leave_messages, old_room) do
+      nil ->
+        conn
+
+      dir_msgs ->
+        case Map.get(dir_msgs, exit_name) do
+          nil ->
+            conn
+
+          msg ->
+            msg = String.replace(msg, "$N", conn.character.name)
+            Room.tell_room(%{id: old_room}, msg, [conn.character.pid])
+            conn
+        end
+    end
+  end
+
+  defp broadcast_room_leave_message(conn, _old_room, _exit_name), do: conn
 
   # 触发跟随者沿同一出口移动（Batch 5 follow）：只通知存活进程
   defp notify_followers(character, exit_name) when is_binary(exit_name) and exit_name != "" do
@@ -386,6 +419,10 @@ defmodule Kantele.Character.MoveEvent do
       is_nil(npc) || String.starts_with?(npc.id, "player:") ->
         :ok
 
+      # LPC `init()` 里的 `!is_fighting()`：NPC 在战斗时不问候
+      fighting?(npc) ->
+        :ok
+
       true ->
         # 先查逐 NPC 条件问候派发（LPC greeting() 忠实移植）；未注册回退静态池。
         case Kantele.World.NpcGreeting.greet(npc, character) do
@@ -475,6 +512,10 @@ defmodule Kantele.Character.MoveEvent do
 
   # trimmed 角色 / 无 meta 时 Helpers.respect/1 仍能按缺省（男性/20岁/无身份）返回。
   defp respect_of(player), do: Helpers.respect(player)
+
+  # LPC `!is_fighting()`：NPC 在战斗时不问候。`meta.combat` 非空即战斗中。
+  defp fighting?(%{meta: %{combat: %Combat{} = combat}}), do: Combat.fighting?(combat)
+  defp fighting?(_), do: false
 
   def unsubscribe_error(conn, error) do
     Logger.error("Tried to unsubscribe from the old room and failed - #{inspect(error)}")

@@ -196,11 +196,48 @@ defmodule Kantele.SectMaster do
       "gaibang_ada" ->
         gaibang_ada_recognize(recognize, student, skill)
 
+      # #motianya 谢烟客 xieyan.c:84-106 recognize_apprentice：
+      # 须持 can_learn/xieyanke/bizhen-qingzhang 标记，且只教 bizhen-qingzhang，
+      # 等级上限 100。
+      "xieyan" ->
+        xieyan_recognize(recognize, teacher, student, skill)
+
       _ ->
         case recognize_tuition(recognize, student) do
           nil -> check_recognize_gates(recognize, teacher, student, skill)
           charged -> charged
         end
+    end
+  end
+
+  # #motianya 谢烟客 xieyan.c:84-106 recognize_apprentice：
+  # 须持 can_learn/xieyanke/bizhen-qingzhang 标记，且只教 bizhen-qingzhang，
+  # 等级上限 100。
+  defp xieyan_recognize(recognize, _teacher, student, skill) do
+    sid = skill_id(skill)
+    mark = Map.get(recognize, :mark) || "can_learn/xieyanke/bizhen-qingzhang"
+    allowed_skill = Map.get(recognize, :allowed_skill) || "bizhen-qingzhang"
+    max_level = Map.get(recognize, :max_skill_level) || 100
+
+    cond do
+      not has_mark?(student, mark) ->
+        {:error,
+         deny_text(recognize, :mark_deny, "你是什么东西？给我滚开！\n")}
+
+      sid != allowed_skill ->
+        {:error,
+         deny_text(
+           recognize,
+           :wrong_skill_deny,
+           "我说过只传授你这套掌法，你不学就算了。\n"
+         )}
+
+      skill_level(student, sid) > max_level ->
+        {:error,
+         deny_text(recognize, :maxed_deny, "够了，剩下的自己去练。\n")}
+
+      true ->
+        nil
     end
   end
 
