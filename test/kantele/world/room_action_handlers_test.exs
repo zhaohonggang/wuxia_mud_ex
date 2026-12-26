@@ -28,11 +28,9 @@ defmodule Kantele.World.RoomActionHandlersTest do
       assert {:ok, {MessageOnly, :run}} =
                RoomActionHandlers.lookup("huanggong:inwell", "do_reach")
 
-      assert {:ok, {Inwell, :run}} =
-               RoomActionHandlers.lookup("huanggong:inwell", "do_climb")
+      assert {:ok, {Inwell, :run}} = RoomActionHandlers.lookup("huanggong:inwell", "do_climb")
 
-      assert {:ok, {Inwell, :run}} =
-               RoomActionHandlers.lookup("huanggong:inwell", "do_jump")
+      assert {:ok, {Inwell, :run}} = RoomActionHandlers.lookup("huanggong:inwell", "do_jump")
 
       assert {:ok, {Move, :run}} = RoomActionHandlers.lookup("baituo:neishi", "do_move")
 
@@ -134,15 +132,15 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "emei:st1",
                  "emei:st2",
                  "emei:xiaoshulin1",
-                "foshan:pm_restroom",
-                "foshan:pmc",
-                "fuzhou:houyuan",
-                "fuzhou:laozhai",
-                "gaibang:mishi",
-                "gaibang:undertre",
-                "gaochang:dadian",
-                "gaochang:entrance",
-                "guanwai:jingxiu",
+                 "foshan:pm_restroom",
+                 "foshan:pmc",
+                 "fuzhou:houyuan",
+                 "fuzhou:laozhai",
+                 "gaibang:mishi",
+                 "gaibang:undertre",
+                 "gaochang:dadian",
+                 "gaochang:entrance",
+                 "guanwai:jingxiu",
                  "guanwai:xiuxishi",
                  "guiyun:matou",
                  "guiyun:taihu",
@@ -216,9 +214,9 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "quanzhou:chiqian",
                  "quanzhou:haigang",
                  "quanzhou:penghu",
-                "register:prison",
-                "register:yanluodian",
-                "room:houyuan",
+                 "register:prison",
+                 "register:yanluodian",
+                 "room:houyuan",
                  "room:huayuan",
                  "room:qianting",
                  "room:shufang",
@@ -231,18 +229,18 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "shenfeng:shenfeng",
                  "shenfeng:yongdao3",
                  "shenfeng:yushi",
-                "shenlong:haitan",
-                "shenlong:lin1",
-                "shenlong:zhang3",
-                "sky:sky1",
-                "sky:sky2",
-                "sky:sky3",
-                "sky:sky4",
-                "sky:sky5",
-                "taishan:shijin",
-                "tianlongsi:doushuai",
-                "tianlongsi:sanwugong",
-                "tiezhang:mishi",
+                 "shenlong:haitan",
+                 "shenlong:lin1",
+                 "shenlong:zhang3",
+                 "sky:sky1",
+                 "sky:sky2",
+                 "sky:sky3",
+                 "sky:sky4",
+                 "sky:sky5",
+                 "taishan:shijin",
+                 "tianlongsi:doushuai",
+                 "tianlongsi:sanwugong",
+                 "tiezhang:mishi",
                  "tiezhang:wmfeng",
                  "tulong:boat2",
                  "village:temple1",
@@ -264,13 +262,16 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "xiakedao:gudi",
                  "xiakedao:midao4",
                  "xiakedao:xiaowu",
-                "xiakedao:yadi",
-                "xiaoyao:shantang",
-                "xuedao:sroad8",
+                 "xiakedao:yadi",
+                 "xiaoyao:shantang",
+                 "xuedao:sroad8",
                  "xueshan:chanshi",
                  "yanziwu:huanshi",
                  "yanziwu:lanyue",
-                 "yanziwu:tingyu"
+                 "yanziwu:tingyu",
+                 "zhongzhou:miaojia_chufang",
+                 "zhongzhou:miaojia_houyuan",
+                 "zhongzhou:miaojia_shufang"
                ]
 
       assert RoomActionHandlers.registered?("huashan:lianhua", "do_tiao")

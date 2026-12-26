@@ -818,6 +818,18 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "sky:sky5" => %{
       "do_move" => {Kantele.World.RoomActions.Sky.Yunti, :run}
+    },
+
+    # #35 中原苗家：chufang do_serve、houyuan do_think、shufang do_think/do_canwu
+    "zhongzhou:miaojia_chufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Zhongzhou.MiaojiaChufang, :run}
+    },
+    "zhongzhou:miaojia_houyuan" => %{
+      "do_think" => {Kantele.World.RoomActions.Zhongzhou.MiaojiaHouyuan, :run}
+    },
+    "zhongzhou:miaojia_shufang" => %{
+      "do_think" => {Kantele.World.RoomActions.Zhongzhou.MiaojiaShufang, :run},
+      "do_canwu" => {Kantele.World.RoomActions.Zhongzhou.MiaojiaShufang, :run}
     }
   }
 

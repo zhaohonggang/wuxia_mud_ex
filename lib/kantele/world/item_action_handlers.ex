@@ -73,7 +73,11 @@ defmodule Kantele.World.ItemActionHandlers do
     "do_clear" => {Kantele.World.ItemActions.Paper, :run},
     # #31 天界双宝（d/sky/obj/{heshibi,sheli}.c）：xi 吸能 7 拍链
     "do_xi_heshibi" => {Kantele.World.ItemActions.SkyXi, :run},
-    "do_xi_sheli" => {Kantele.World.ItemActions.SkyXi, :run}
+    "do_xi_sheli" => {Kantele.World.ItemActions.SkyXi, :run},
+    # #36 昆明水烟筒（d/kunming/npc/obj/yantong.c）：fire yan 消耗水烟、加精
+    "do_fire_yantong" => {Kantele.World.ItemActions.KunmingYantong, :run},
+    # #36 昆明四十二章经一（d/kunming/obj/book14_1.c）：tear 封皮取羊皮图
+    "do_tear_book14_1" => {Kantele.World.ItemActions.KunmingBook, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

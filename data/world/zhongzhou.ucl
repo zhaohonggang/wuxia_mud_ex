@@ -736,11 +736,16 @@ item_desc = {
   z = 0
 valid_leave = [
 {
-   condition = "((string)me->query('family/family_name') != '中原苗家' & objectp(present('miao renfeng',environment(me)))) && (dir == 'north' || dir == 'south')"
-direction = ~
+   condition = "zhongzhou_miaojia_houting(me, dir)"
+direction = "north"
   message = "苗人凤眉头微微一皱，喝道：阁下未免太过放肆，是瞧不起苗某人吗？"
 }
-
+,
+{
+   condition = "zhongzhou_miaojia_houting(me, dir)"
+direction = "south"
+  message = "苗人凤眉头微微一皱，喝道：阁下未免太过放肆，是瞧不起苗某人吗？"
+}
 ]
   flags = [
     "startroom"
@@ -825,6 +830,13 @@ item_desc = {
   x = 1
   y = 4
   z = 0
+behavior = "guarded_exit"
+behavior_config = {
+  guard_npc = "zhong zhaowen"
+  guard_directions = ["east"]
+  permit_module = "Kantele.Npc.Guarder"
+  permit_function = "permit_pass"
+}
     }
 
   room_exits "miaojia_men" {
@@ -2735,6 +2747,11 @@ name = "姨太太"
     greet_delay = 0
     add_actions = ["list", "buy", "sell", "value"]
   }
+
+  # LPC d/zhongzhou/npc/zhousongtian.c::unconcious() { die(); }
+  unconcious = "die"
+  # LPC d/zhongzhou/npc/zhousongtian.c::die() message_vision("\n{npc}死了。\n", this_object())
+  death_msg = "\n{npc}死了。\n"
     }
 
 # Generated from C:/files/git/mud/d/zhongzhou/npc/obj/baozi.c by LPCConverter
@@ -2755,6 +2772,7 @@ name = "姨太太"
         weight = 80
         unit = "个"
         food = 20
+        food_remaining = 3
       }
     }
 
@@ -2885,6 +2903,26 @@ name = "姨太太"
         unit = "根"
         material = "bone"
         food = 20
+        food_remaining = 4
+        # LPC d/zhongzhou/npc/obj/jitui.c::finish_eat() 啃完后变为「啃得精光的鸡腿骨头」
+        finish_eat_to = "zhongzhou:jitui_bone"
+      }
+    }
+
+# LPC d/zhongzhou/npc/obj/jitui.c::finish_eat() 吃尽后原地变身为骨头（weight 150）
+    items "jitui_bone" {
+      name = "啃得精光的鸡腿骨头"
+      aliases = ["bone"]
+      description = "一根啃得精光的鸡腿骨头。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        weight = 150
+        unit = "根"
+        material = "bone"
       }
     }
 
@@ -2914,6 +2952,7 @@ name = "姨太太"
         weight = 2000
         unit = "根"
         material = "steel"
+        rigidity = 100
       }
     }
 
@@ -2943,6 +2982,7 @@ name = "姨太太"
         weight = 2000
         unit = "副"
         material = "steel"
+        rigidity = 100
       }
     }
 
@@ -2991,6 +3031,7 @@ name = "姨太太"
         weight = 2000
         unit = "面"
         material = "steel"
+        rigidity = 100
       }
     }
 

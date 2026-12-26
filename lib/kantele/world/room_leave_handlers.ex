@@ -57,6 +57,13 @@ defmodule Kantele.World.RoomLeaveHandlers do
       }
     },
 
+    # LPC d/kunming/kedian1.c valid_leave：dir == "eastdown" 时 me->delete_temp("rent_paid")。
+    "kunming:kedian1" => %{
+      delete_temp_on_exit: %{
+        "eastdown" => ["rent_paid"]
+      }
+    },
+
     # LPC d/kunlun/bainiushan.c::valid_leave：任意方向离开都 me->delete_temp("marks/wo")。
     "kunlun:bainiushan" => %{
       delete_temp_on_exit: %{
@@ -104,7 +111,6 @@ defmodule Kantele.World.RoomLeaveHandlers do
         "west" => ["marks/王"]
       }
     },
-
     "register:entry" => %{
       npcs: ["shuisheng", "diyun"],
       leave: "狄云对$N一抱拳，道：人生路全靠自己走，朋友走好！\n",

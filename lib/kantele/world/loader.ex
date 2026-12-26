@@ -1514,6 +1514,7 @@ defmodule Kantele.World.Loader do
         result
         |> Map.put("min_max_neili", int_value(max_neili))
         |> Map.update!("min_levels", &Map.delete(&1, "max-neili"))
+
       _ ->
         result
     end
@@ -1708,7 +1709,9 @@ defmodule Kantele.World.Loader do
            # 老秀才 / 苏州老夫子收费授艺：accept_object 按 value/250、value/50
            # 累加 mark/朱、mark/朱2（见 HuangheXiucaiAccept / SuzhouJiaoxiAccept）。
            "huanghe_xiucai",
-           "suzhou_jiaoxi"
+           "suzhou_jiaoxi",
+           # 昆明元财收 >= 5000 钱/set_temp("rent_paid", 1)（见 KunmingLaobanAccept）。
+           "kunming_laoban"
          ] do
         %{
           kind: kind,
@@ -2184,9 +2187,11 @@ defmodule Kantele.World.Loader do
                   is_map(element) ->
                     {skill, conf} = List.first(Map.to_list(element))
                     skill_id = String.replace(to_string(skill), "_", "-")
+
                     case conf do
                       %{unlock: _} = unlock_conf ->
                         unlock = Map.get(unlock_conf, :unlock, %{})
+
                         {[skill_id | skills], Map.put(denies, skill_id, ""),
                          Map.put(unlocks, skill_id, normalize_unlock(unlock)), checks}
 
@@ -2195,7 +2200,8 @@ defmodule Kantele.World.Loader do
                          Map.put(checks, skill_id, normalize_teach_check(check_conf))}
 
                       reason when is_binary(reason) ->
-                        {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks, checks}
+                        {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)),
+                         unlocks, checks}
 
                       _ ->
                         {[skill_id | skills], Map.put(denies, skill_id, ""), unlocks, checks}
@@ -2205,6 +2211,7 @@ defmodule Kantele.World.Loader do
                     {skills, denies, unlocks, checks}
                 end
             end)
+
           {Enum.reverse(raw_skills), denies, unlocks, checks}
 
         map when is_map(map) ->
@@ -2231,8 +2238,10 @@ defmodule Kantele.World.Loader do
               {skill, reason}, {skills, denies, unlocks, checks} ->
                 skill_id = String.replace(to_string(skill), "_", "-")
 
-                {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks, checks}
+                {[skill_id | skills], Map.put(denies, skill_id, to_string(reason)), unlocks,
+                 checks}
             end)
+
           {raw_skills, denies, unlocks, checks}
 
         _ ->
@@ -3133,6 +3142,7 @@ defmodule Kantele.World.Loader do
       }
 
       help_msg = present_or_nil(Map.get(coagent, :help_msg) || Map.get(coagent, "help_msg"))
+
       if is_nil(help_msg) do
         base
       else
@@ -3499,6 +3509,8 @@ defmodule Kantele.World.Loader do
       # P9 consume 字段：解析器此前静默丢弃，导致三个 LPC 物品在 UCL 里
       # 只能留「未落地」注释。运行时余量由 Item.Consumable 写实例 meta。
       food_remaining: to_int(Map.get(meta, :food_remaining)),
+      finish_eat_to: Map.get(meta, :finish_eat_to),
+      rigidity: to_int(Map.get(meta, :rigidity)),
       only_do_effect: to_bool(Map.get(meta, :only_do_effect)),
       can_drink: to_bool(Map.get(meta, :can_drink)),
       remaining: to_int(Map.get(meta, :remaining)),
@@ -3842,37 +3854,53 @@ defmodule Kantele.World.Loader do
     random_attrs = Map.get(meta, :random_attrs)
 
     case random_attrs do
-      nil -> meta
-      %{}= attrs ->
+      nil ->
+        meta
+
+      %{} = attrs ->
         age =
           case Map.get(attrs, :age) do
-            nil -> meta.age
+            nil ->
+              meta.age
+
             %{base: base, span: span} when is_integer(base) and is_integer(span) and span > 0 ->
               base + :rand.uniform(span) - 1
-            _ -> meta.age
+
+            _ ->
+              meta.age
           end
 
         stats =
           case Map.get(attrs, :combat_exp) do
-            nil -> meta.stats
+            nil ->
+              meta.stats
+
             %{base: base, per_age: per_age} when is_integer(base) and is_integer(per_age) ->
               %{meta.stats | combat_exp: base + age * per_age}
-            _ -> meta.stats
+
+            _ ->
+              meta.stats
           end
 
         money =
           case Map.get(attrs, :money) do
-            nil -> meta.money
+            nil ->
+              meta.money
+
             m when is_map(m) ->
               Enum.reduce(m, meta.money || %{}, fn {denom, spec}, acc ->
                 case spec do
                   %{base: base, per_age: per_age} when is_integer(base) and is_integer(per_age) ->
                     Map.put(acc, to_string(denom), base + div(age, per_age))
-                  _ -> acc
+
+                  _ ->
+                    acc
                 end
               end)
               |> Money.normalize()
-            _ -> meta.money
+
+            _ ->
+              meta.money
           end
 
         coins =

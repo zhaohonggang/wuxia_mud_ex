@@ -169,6 +169,9 @@ defmodule Kantele.Character.GiveEvent do
       {:suzhou_jiaoxi} ->
         Kantele.World.SuzhouJiaoxiAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:kunming_laoban} ->
+        Kantele.World.KunmingLaobanAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
           conn,
@@ -302,6 +305,9 @@ defmodule Kantele.Character.GiveEvent do
           {:suzhou_jiaoxi} ->
             acc
 
+          {:kunming_laoban} ->
+            acc
+
           {:shaolin_promotion, _rule} ->
             acc
 
@@ -330,6 +336,7 @@ defmodule Kantele.Character.GiveEvent do
               :huanghe_mazei -> {:huanghe_mazei}
               :huanghe_xiucai -> {:huanghe_xiucai}
               :suzhou_jiaoxi -> {:suzhou_jiaoxi}
+              :kunming_laoban -> {:kunming_laoban}
               :miss -> acc
             end
         end
@@ -478,6 +485,7 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "huanghe_mazei"}, _item), do: :huanghe_mazei
   defp rule_hit(%{kind: "huanghe_xiucai"}, _item), do: :huanghe_xiucai
   defp rule_hit(%{kind: "suzhou_jiaoxi"}, _item), do: :suzhou_jiaoxi
+  defp rule_hit(%{kind: "kunming_laoban"}, _item), do: :kunming_laoban
 
   defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）

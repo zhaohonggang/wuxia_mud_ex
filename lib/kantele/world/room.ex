@@ -1,7 +1,7 @@
 defmodule Kantele.World.Room do
   @moduledoc """
   Callbacks for a Kalevala room
-  
+
   对应 LPC inherit/room/room.c，包括：
   - Room.reset/0 - 房间重置逻辑
   - Room.Const - 房间常量
@@ -87,13 +87,13 @@ defmodule Kantele.World.Room do
     valid_startroom: true,
 
     # LPC `set("exercise_improve", N)`：打坐时每跳内力增益的额外加成
-    #（对应 cmds/skill/exercise.c exercising/1 中的
+    # （对应 cmds/skill/exercise.c exercising/1 中的
     # `environment(me)->query("exercise_improve")`）。整数，可为负。
     # 例：lingjiu:xuanbing（玄冰室）按玩家 force 技能动态返回 force/10 或 -20。
     exercise_improve: 0,
 
     # LPC `set("practice_improve", N)`：练习时技能提升的百分比加成
-    #（对应 cmds/skill/practice.c 中的
+    # （对应 cmds/skill/practice.c 中的
     # `improve += improve * where->query("practice_improve") / 100`）。
     # 整数，如 15 表示 +15%。LPC 主世界中该属性目前无激活值（panlong/lianwu.c
     # 处于注释状态），字段先落地保持与 LPC 字段集同步。
@@ -115,16 +115,16 @@ defmodule Kantele.World.Room do
 
   @doc """
   Forward an event to the Events router
-  
+
   Used in the `Callbacks` protocol.
   """
   def event(context, event), do: Events.call(context, event)
 
   @doc """
   Load an item based on room information
-  
+
   Used in the `Callbacks` protocol.
-  
+
   实例已挂真实定义（wuji 书册的随机标题副本）时直接用它，否则回退世界定义。
   """
   def load_item(%{item: %Kalevala.World.Item{} = item} = _item_instance)
@@ -136,14 +136,14 @@ defmodule Kantele.World.Room do
 
   @doc """
   房间 flag 判定（对应 LPC `room->query("<flag>")`）
-  
+
   flags 是 UCL 顶层的字符串列表（转换器 `build_room_flags` 白名单
   no_fight/no_steal/no_sleep_room/outdoors/water + B1 回填的
   sleep_room/no_beg/startroom），如 `["no_fight", "no_steal"]`。
   `parse_flags/1` 本身**没有白名单**，所以手工加的 flag 照样生效 ——
   例如 `maze`（`d/gaochang/*` 的 `set("maze", 1)`，回填脚本
   `scripts/backfill_gaochang_maze_flag.py`）与 `no_ride`。
-  
+
   **历史坑（R6）**：room.ex 曾有若干处直读 `context.data.no_steal` 等**结构体
   不存在的字段**（Room defstruct 只有 `flags`）→ 每次求值都抛 `KeyError`
   （steal/attempt 三个条件全踩中、search 的 no_search 同理）。房间事件里的
@@ -160,7 +160,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   向房间内所有人发消息（对应 LPC tell_room/2）
-  
+
   `except` 可排除特定 pid/列表（如发送者不想看自己的 echo）。
   """
   def tell_room(room, message, except \\ nil) do
@@ -183,24 +183,24 @@ defmodule Kantele.World.Room do
 
   @doc """
   房间内 vision 消息 —— **已废弃，不要使用**（对应 LPC message_vision/1）
-  
+
   ## 为什么废弃
-  
+
   本函数 `send(pid, {:vision_message, template, bindings})`，但全库**没有任何
   进程处理 `{:vision_message, ...}`** —— 角色进程（`Kalevala.Character.Foreman`）
   只处理 `{:room_message, ...}`。所以调用它等于把消息扔进黑洞，玩家看不到任何
   东西。（`ganjiang_event` 的 6 段锻造 vision 曾因此全部丢失。）
-  
+
   ## 该用什么
-  
+
   从**持有 conn 的命令/事件**里广播，走房间频道的 vision 事件，由
   `Kantele.Character.VisionEvent` + `VisionView` 按接收者渲染「你」/姓名：
-  
+
       alias Kantele.World.RoomActions.Helpers
       Helpers.broadcast_vision(conn, room_id, "$N长啸一声……")
-  
+
   纯文本、不需要 `$N` 分流的场景用 `tell_room/3`（`{:room_message, ...}` 有处理器）。
-  
+
   保留本函数只为不破坏既有 API 形状；**新代码不要调用**。
   """
   def message_vision(room, template, bindings) do
@@ -217,32 +217,32 @@ defmodule Kantele.World.Room do
 
   @doc """
   房间级一次性定时器（对应 LPC `call_out/set_timer`）—— **当前不可用**。
-  
+
   ## 为什么不可用
-  
+
   本函数把 `{:room_timer, ref, data, room_id}` 投给 `self()`，即**调用方**，
   而不是房间进程；而房间进程（`Kalevala.World.Room`）**没有**
   `handle_info({:room_timer, ...})` 子句。所以：
-  
+
   - 在角色进程里调用 → 该消息落到角色 Foreman，无匹配子句（只记日志）；
   - 在房间进程里调用 → 房间 GenServer 无匹配子句。
-  
+
   也就是说「到期后回调房间逻辑」这层语义**从未接通**，全库也**没有任何调用方**
   （`grep` 可验）。保留本函数只为不破坏既有 API 形状，**不要用它移植
   `call_out`**。
-  
+
   ## 移植 `call_out` 该用什么
-  
+
   `:timer.apply_after/4` 在独立进程里回调一个模块函数，回调体只用**按 room_id**
   的运行时原语，不需要 `conn`：
-  
+
       :timer.apply_after(8_000, __MODULE__, :close_hole, [room_id])
-  
+
       def close_hole(room_id) do
         Room.put_state_by_id(room_id, "status", 0)
         Room.tell_room(%Room{id: room_id}, "一阵轧轧声过后，铜镜又缓缓的落下。\\n")
       end
-  
+
   `Room.put_state_by_id/3` 走 `:sys.replace_state/2`（任何进程可调，房间不存在时
   返回 `:error`），`Room.tell_room/2` 只做 `send` —— 两者都不会因调用方不是房间
   进程而失败。现成范例见 `lib/kantele/scheduler.ex` 的 `schedule_once/2` 与
@@ -293,14 +293,14 @@ defmodule Kantele.World.Room do
 
   @doc """
   移动前置校验（对应 LPC valid_leave/4）
-  
+
   返回 `:ok` 放行；`{:error, reason}` 拦截并提示 `reason`。
   """
   def valid_leave(_room, _character, _dir, _enter_room), do: :ok
 
   @doc """
   查看房间墙上器物/菜单文本（对应 LPC set("item_desc", ...) 的 look <关键词>）。
-  
+
   按关键词精确匹配，退化到前缀匹配（LPC 物品 con 名惯例）；静态条目返回文本，
   动态闭包条目返回 nil（由 `item_desc_entry/2` 交给 handler）。
   """
@@ -313,7 +313,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   解析 item_desc 条目（P5-4d）。
-  
+
   - `{:static, text}`：普通文本条目
   - `{:dynamic, config}`：LPC closure 条目，`config["kind"]` 指定 handler
   - `nil`：未找到
@@ -347,7 +347,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   获取运行中房间的实时快照（物品、角色等），供命令在运行时读取。
-  
+
   房间未启动或不存在时返回一个空快照（`items`/`private` 始终存在，避免命令读
   `room.items` 等字段时抛 KeyError）。
   """
@@ -429,11 +429,11 @@ defmodule Kantele.World.Room do
 
   @doc """
   房间级动词注册（对应 LPC add_action/2）
-  
+
   把自定义动词绑定到房间实例，玩家输入时优先匹配房间动词。
   `verbs` 为 `%{verb_name => {module, function, args}}` 或
   `%{verb_name => {module, function, args, :help_text}}`。
-  
+
   返回更新后的 room（将 verbs 存入 `dynamic_exits[:verbs]` 兼容字段）。
   """
   def add_action(room, verbs) when is_map(verbs) do
@@ -443,13 +443,13 @@ defmodule Kantele.World.Room do
 
   @doc """
   解析房间动词（P5-1b）：在 UCL 加载的 `actions` 映射里查找玩家输入的 verb。
-  
+
   `actions` 是 `%{verb => handler_fn_name}`（handler 为 LPC 函数名字符串，
   如 `%{"move" => "do_move"}`，由 P5-1a2 回填）。本函数只做**查找**，不执行；
   真正的执行由对象级 verb 分发路由（P5-1b-2）通过
   `Kantele.World.RoomActionHandlers.lookup/1` 把 handler 名解析为 Elixir
   `{module, function}` 后完成。
-  
+
   返回 `{:ok, handler}` | `{:error, :no_such_action}`。verb **大小写敏感**
   （LPC 动词区分大小写，玩家输入与 UCL 键原样匹配）。
   """
@@ -464,7 +464,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   兼容旧契约的房间动词入口（P5-1b 起改为委托 `resolve_action/2`）。
-  
+
   旧实现从 `dynamic_exits[:verbs]` 读取 `{module, fun, args}` 元组并直接 `apply`，
   但转换后的 UCL 数据落在 `actions` 字段（handler 为字符串），且本函数当前无调用方。
   现改为：查到返回 `{:ok, handler}`（字符串，交由上层路由解析执行），查不到返回
@@ -480,7 +480,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   按 room_id 取房间的 `actions` 映射（P5-1b-2 运行时取数）。
-  
+
   引擎不会把房间塞进 `conn.private.room`（恒为 nil），而 `snapshot/1` 返回的精简
   map 也不含 `actions` 字段；本函数直接查房间进程的 `state.data`（即加载后的
   `Kantele.World.Room` 结构体，含 `actions`），提取 verb→handler 映射。房间进程
@@ -502,12 +502,12 @@ defmodule Kantele.World.Room do
 
   @doc """
   按 room_id 取房间内角色（含 NPC 与玩家）的裁剪快照列表（P5-1c-2 运行时取数）。
-  
+
   与 `actions_by_id/1` 同源：引擎不会把房间塞进 `conn.private.room`（恒为 nil），
   故 `NpcActionDispatcher` 需要从房间进程直接取 `state.private.characters`。这些
   条目是经 `Meta.trim` 裁剪过的 `Kalevala.Character` 快照（含 `:init`，见
   `Kantele.Character.NonPlayerMeta.Trim`），`meta.init.add_actions` 即 NPC 私有动词表。
-  
+
   房间进程不存在时返回 `[]`（安全降级，调用方仍走 `:not_handled` 放行全局命令）。
   """
   def npc_characters_by_id(room_id) when is_binary(room_id) do
@@ -526,7 +526,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   取 `conn` 所在房间的角色快照。
-  
+
   生产路径走房间进程（`npc_characters_by_id/1`）；单测可直接注入
   `conn.private.room = %{characters: [...]}`（与 `NpcActionDispatcher` 同一约定），
   免得为了「玩家在不在场」造一个真房间进程。
@@ -552,7 +552,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   按 room_id 取房间内地面上物品实例（`state.private.item_instances`）。
-  
+
   同 `npc_characters_by_id/1` 的取数路径，供 NPC 私有动作（如田嫂 `do_yao` 的
   `present("baozi", environment())`）判断「房间地上是否已有某物」。房间进程不存在
   时返回 `[]`（安全降级）。
@@ -575,7 +575,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   将物品实例放入房间（对应 LPC move_object/2）。
-  
+
   房间物品实例存放在房间进程 `state.private.item_instances` 中，由 `:sys.replace_state/2`
   原位更新，无需 GenServer.call。房间进程不存在时返回 `:error`。
   """
@@ -600,7 +600,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   从房间移除指定 id 的物品实例（对应 LPC destruct_object）。
-  
+
   房间进程不存在时返回 `:error`；物品不存在时返回 `:ok`（幂等）。
   """
   def remove_item(room_id, item_instance_id)
@@ -626,7 +626,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   按实例 id 读取房间内的**未裁剪**物品实例（对应 LPC `present(id, environment())`）。
-  
+
   与 `snapshot/1` 的区别：`snapshot/1` 返回列表，`Context.new/1` 会把
   `item_instance.meta` 经 `Meta.trim/1` 裁成空 map（Map 的 Trim 实现返回 `%{}`），
   但**不会**动 `item_instance.item`。因此「尸体容器内装了什么」这类**每实例**状态
@@ -653,7 +653,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   原位替换房间内某物品实例（对应 LPC 改 `corpse->set_name()` / 腐烂阶段）。
-  
+
   `fun` 接收旧实例、返回新实例；实例不存在时原样不动并返回 `:error`。
   """
   def update_item(room_id, item_instance_id, fun)
@@ -694,7 +694,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   从尸体容器里取出一件物品（对应 LPC `get <item> from <corpse>`）。
-  
+
   房间进程内部完成「读内容 → 移除该条 → 写回」，返回 `{:ok, item_instance}`；
   尸体不存在 / 物品不在其中返回 `{:error, reason}`。调用方负责把返回的实例
   放进玩家背包（房间 pickup 事件只会从地面取物，处理不了容器内容）。
@@ -730,7 +730,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   从普通容器（房间内实例）里取出一件物品（对应 LPC `get <item> from <容器>`）。
-  
+
   与 `take_corpse_item/3` 同一骨架，仅内容读写换 `Container` 的双层口径；
   房间进程内部完成「读内容 → 移除该条 → 写回」，返回 `{:ok, instance}`。
   容器不存在 / 物品不在其中返回 `{:error, reason}`。
@@ -767,7 +767,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   把一件物品实例放入房间内的容器（对应 LPC `put ... in <房间容器>` 的 `move`）。
-  
+
   容量判定须在房间进程内以**现行内容**为准（`fun` 接收当前内容列表、
   返回 `{:ok, new_contents}` 放行或 `:full` 拒绝），避免命令层快照
   在并发下过期。容器不存在返回 `{:error, :no_container}`。
@@ -898,7 +898,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   运行期：在房间进程上设置动态出口（对应 LPC `set("exits/<dir>", target)`）。
-  
+
   房间进程不存在时返回 `:error`（安全降级，不崩溃）。
   """
   def set_exit(room_id, exit_name, target_room_id) when is_binary(room_id) do
@@ -916,7 +916,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   运行期：移除房间进程上**全部**出口（对应 LPC `delete("exits")`）。
-  
+
   #913 枯荣 `close_exit()` 用 `here->delete("exits")` 一次性封死整个房间，
   与逐个方向 `delete_exit/2` 不同（LPC 原文就是整表删除）。
   """
@@ -942,13 +942,13 @@ defmodule Kantele.World.Room do
 
   @doc """
   运行期：读取房间进程上的临时状态（对应 LPC `query_temp/1`）。
-  
+
   房间进程不存在时返回 `nil`（安全降级，不崩溃）。LPC 的 `set_temp/query_temp`
   只存在于房间对象生命周期内，本实现同样不落库。
   """
   @doc """
   LPC `set("long", ...)` 等价：房间描述可被运行期覆盖。
-  
+
   房间 state 的 `"long"` 键优先（`tulong/tulong/boat2.c` 的 `do_dao` 砸断桅杆后
   改写房间描述），缺省回静态 `description`（`nil` 表示没有覆盖）。
   写入侧用 `Room.put_state_by_id(room_id, "long", text)`；`Room.LookEvent`
@@ -979,7 +979,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   运行期：房间是否带某个 flag（对应 LPC `environment(me)->query("<flag>")`）。
-  
+
   房间 flags 由 UCL 的 `flags = [ "no_fight" ... ]` 声明（loader `parse_flags/1`），
   与 `state`（`set("xxx", N)` 的数值属性）分属两条通道。技能/物品动作在
   `do_effect` 里判 `no_fight` 时走本函数；房间进程不存在时返回 `false`
@@ -1022,7 +1022,7 @@ defmodule Kantele.World.Room do
 
   @doc """
   运行期更新房间 data（A5 `sa` 管理命令经 `Area.refresh_room/3` 使用）。
-  
+
   房间进程不存在时返回 `:error`，不抛异常；函数只改展示字段，不碰私有状态。
   """
   def update_data(room_id, fun) when is_binary(room_id) and is_function(fun, 1) do
@@ -1092,11 +1092,11 @@ defmodule Kantele.World.Room do
 
   @doc """
   Handle requesting picking up an item
-  
+
   Used in the `Callbacks` protocol.
-  
+
   Checks if the item has the verb to pick up in a room before allowing.
-  
+
   If the instance id is `nil` then the event `item_name` is considered and id
   and searched accordingly before checking for the appropriate verb.
   """
@@ -1404,7 +1404,7 @@ defmodule Kantele.World.Room do
         :allow ->
           # 带副作用的陷阱（LPC 里那几个不是纯谓词的自定义函数）：
           # 五行迷宫等。判定是纯计算，副作用作为事件下发给角色进程执行。
-          case check_traps(room, mover, event.data.exit_name) do
+          case check_traps(room, context, mover, event.data.exit_name) do
             {:block, trap_msg, effects} ->
               dispatch_trap_effects(mover, effects)
               {:abort, event, {:trapped, trap_msg}}
@@ -1491,7 +1491,7 @@ defmodule Kantele.World.Room do
     # 公开：便于单测直接验证「玩家在场时是否真的被拦」
     @doc """
     valid_leave 阻挡条件判定：返回 `:allow` 或 `{:deny, message}`。
-    
+
     调用点见 `movement_request/4`。开关 `config :ex_venture, enforce_exit_vetoes`
     （默认关）；条件解析不了/求值失败/方向未限定一律放行。
     """
@@ -1499,8 +1499,19 @@ defmodule Kantele.World.Room do
     # 必须放在 check_exit_vetoes **之前** —— 五行迷宫的 west 陷阱在 UCL 里
     # 是一条没有 condition 的 valid_leave（会被 is_nil(condition) 跳过），
     # 而 north 的计数逻辑转换器整段丢了，只能由这里补。
-    defp check_traps(room, mover, dir) do
-      Kantele.World.Trap.dispatch(room, mover, dir)
+    defp check_traps(room, context, mover, dir) do
+      # 房间进程里的 NPC 列表挂在 `context.characters`（Kalevala.World.Room.Private），
+      # 不在房间 data struct 上；而守卫类 trap（如 kunming_qinbing_guard /
+      # zhongzhou_miaojia_houting）按 `present("...", environment(me))` 需要读在场 NPC。
+      # 这里给 trap 一张带 characters 的只读视图，原 room struct 仍供门/出口判定使用。
+      trap_room =
+        if Map.has_key?(room, :characters) do
+          room
+        else
+          Map.put(room, :characters, Map.get(context, :characters) || [])
+        end
+
+      Kantele.World.Trap.dispatch(trap_room, mover, dir)
     end
 
     # 副作用由角色进程执行 —— meta 只有它能安全地改并落盘
@@ -1798,7 +1809,7 @@ end
 defmodule Kantele.World.Room.NameMatch do
   @moduledoc """
   房间转发用角色名匹配：全名精确或首个词前缀
-  
+
   双语名（如"店小二 Xiaoer"）允许玩家只输入中文名"店小二"；
   与 Kalevala.Character.matches?/2 的全名精确匹配不同。
   """
@@ -1816,10 +1827,10 @@ end
 defmodule Kantele.World.Room.ShopRequestEvent do
   @moduledoc """
   商店请求转发（A10/N2）
-  
+
   把 `list`/`buy` 转给房间内的 NPC：指名则只找该角色，未指名则广播给
   全场非玩家，由带 goods 的商人应答。
-  
+
   注：`Context.new/1` 只清空 `inventory`，`meta` 是**完整保留**的（早先这里
   写的「角色被 Trimmed，无法直接看 meta」不成立）。之所以仍用广播而不是
   由房间按 goods 挑人：挑人需要在房间侧复刻 `NpcShopEvent` 的物品名匹配
@@ -1996,11 +2007,11 @@ defmodule Kantele.World.Room.DetachRequestEvent do
   **首个**匹配 NPC（对应 LPC `present/2` 只命中一个；旧口径转给全部
   匹配者会产生多回执竞态），是否确为嫡传与惩罚由玩家侧据 NPC 回执
   判定（玩家侧校验）。
-  
+
   未命中/自指/目标已死时直接向请求者进程发 `family/detach-outcome`
   回执（kind 分流，文案由玩家侧 `DetachEvent.detach_outcome/2` 渲染）；
   命中则转 `family/detach` 给目标进程（NPC 侧回 `family/detach-result`）。
-  
+
   角色判定：`is_character()` 在 EX 以 meta 形态分发——target 进程为
   玩家/NPC 角色进程时其 meta 含 vitals 或 teach/family 配置——房间
   快照只判 name/id 匹配与存活（快照 vitals 可得时），is_character
@@ -2108,7 +2119,7 @@ end
 defmodule Kantele.World.Room.ExpellRequestEvent do
   @moduledoc """
   逐出师门转发（LPC `cmds/skill/expell.c`）：师父（玩家）在当前房间指定弟子。
-  
+
   LPC 四道门依次为「目标存在 / 是生物 / 是玩家 / 是我的弟子」。房间上下文
   只含角色（无独立物品对象）：目标不存在对应首门，NPC 对应「不是玩家」门；
   「不是生物」在本层不可达。校验通过后广播两种文案之一（取决于弟子是否已有
@@ -2397,9 +2408,9 @@ defmodule Kantele.World.Room.GiveCarriedCharacterRequestEvent do
   @moduledoc """
   把**背着的非活体角色**交给 NPC（对应 LPC `cmds/std/give.c::do_give` 里
   `obj` 是角色对象的那条路径）。
-  
+
   LPC 原文：
-  
+
       if (living(obj))
       {
           tell_object(me, "天哪！你怎么连活人生意也做？\\n");
@@ -2408,11 +2419,11 @@ defmodule Kantele.World.Room.GiveCarriedCharacterRequestEvent do
       ...
       message_vision("$N拿出" + obj->short() + "给$n。\\n", me, who);
       r = who->accept_object(me, obj);
-  
+
   与 `GiveCharacterRequestEvent`（跟随者转让，Task #1297）的区别：
   后者传的是 `meta.followers` 里的跟随者（人不离身，只换领袖），本事件
   传的是 `meta.carrying` 里被背着的人（要真正转移环境）。
-  
+
   目标 NPC 必须是**活体**（LPC `give.c` 早退：`if (!living(who)) return
   notify_fail("你还是得等人家醒了再说吧。\\n")`）。
   """
@@ -2556,13 +2567,13 @@ end
 defmodule Kantele.World.Room.CutRequestEvent do
   @moduledoc """
   解剖转发（`cmds/std/cut.c`）：把 `cut` 的 `room/cut` 事件按名字解析目标：
-  
+
   - 角色型尸体：应用 cut.c 前置守卫（割自己 / 活人），把 `characters/cut`
     转给尸体进程做 do_cut（部位校验 + 产物入包）；
   - 物品型可割物（猪尸 pigdie / 再割产物 / 物品尸体）：房间内本地执行
     `Cutable.outcome`，回写 been_cut 后经 `cut/result` 回执玩家
     （统一口径：产物入包 / 落地面由玩家侧 CutEvent 处置）。
-  
+
   角色目标优先；无角色命中才找物品（二者同名时 LPC present 先角色后物）。
   """
 
@@ -2872,7 +2883,7 @@ end
 defmodule Kantele.World.Room.TeamRequestEvent do
   @moduledoc """
   队伍房间转发（Batch 6）：
-  
+
   - `team/invite`：把组队邀请按名字解析到同房目标，向目标发 `team/invite-request`
   - `team/attack`：队长全队攻击，为每位队员与目标建立战斗
   """
@@ -3098,10 +3109,10 @@ end
 defmodule Kantele.World.Room.TeamSwearEvent do
   @moduledoc """
   队伍结义（LPC `cmds/std/team/swear.c` 全量移植）。
-  
+
   跨角色状态机放房间层，accept 列表存队长 `meta.temp`（忠实 LPC
   `ob->query_temp("pending/team_swear/accept")`）：
-  
+
   - `team_swear/start`（队长）：全队合法性校验（同房间/living/playerp/
     not fighting/无 league）→ message_vision 提议 → 给队长发 pending、
     给每个成员发 request（提示 right/refuse）
@@ -3110,7 +3121,7 @@ defmodule Kantele.World.Room.TeamSwearEvent do
   - `team_swear/finalize`（队长，全员同意后）：二次校验 + base 计算 +
     create_league + rumor 广播 + 全员 joined
   - `team_swear/cancel`（队长）：取消喊话 + 全员清 pending
-  
+
   EX 与 LPC 差异：LPC 用 `pending/answer/<id>/right|refuse` 绑定回调，
   EX 走 `right/refuse` 命令 + `team_swear/answer` 房间事件转发。
   """
@@ -3523,7 +3534,7 @@ end
 defmodule Kantele.World.Room.StealRequestEvent do
   @moduledoc """
   偷窃请求处理：转发 steal/attempt，完成偷窃判定并延时返回结果。
-  
+
   成功率 = stealing_skill * 5 vs victim's jing * 2 + item_weight / 25
   偷窃成功：转移物品，技能提升，阅历+1，精-10，忙2
   偷窃失败：被发现，忙3，精-15~25，若目标为NPC则进入战斗
@@ -3706,12 +3717,12 @@ end
 defmodule Kantele.World.Room.BegRequestEvent do
   @moduledoc """
   乞讨请求处理：转发 beg/attempt，完成乞讨判定并跨进程结算。
-  
+
   对应 LPC cmds/std/beg.c。仅 丐帮 可乞讨（命令层已拦）。房间进程解析 victim、
   广播 vision、裁定成败，再分别向 victim → `beg/debit`、beggar → `beg/credit`
   发跨进程事件（与 casino/payout 同款：房间事件不回写 context.characters，
   跨角色改币必须在角色进程落盘）。
-  
+
   ## 与 LPC 差异
   - LPC 钱是 4 个独立钱物对象，`beg.c` 取 victim 面值最大的那个、转移其 amount/5
     （至少 1）；本引擎 `meta.coins` 是单一扁平整数池，故转移 victim 整池 1/5。
@@ -3947,12 +3958,12 @@ end
 defmodule Kantele.World.Room.CheckRequestEvent do
   @moduledoc """
   查探请求处理：对应 LPC check.c 的完整逻辑。
-  
+
   前置条件：
   - 请求者必须是丐帮成员
   - 请求者的 checking 技能等级 >= 30
   - 房间中必须有可交谈的 NPC
-  
+
   成功率 = (checking_skill * 10 + jing * 3) vs (target_jing * 2)
   成功时向请求者显示目标的一个随机技能。
   """
@@ -4110,7 +4121,7 @@ end
 defmodule Kantele.World.Room.SearchRequestEvent do
   @moduledoc """
   搜寻请求处理：对应 LPC search.c 的简化逻辑。
-  
+
   消耗 30 气 + 30 精，根据积分随机获取物品。
   """
 
@@ -4274,7 +4285,7 @@ end
 defmodule Kantele.World.Room.BrothersBreakEvent do
   @moduledoc """
   断义事件：在同房间寻找被断义方，转发 brothers/broken 让其更新内存名单。
-  
+
   对应 LPC brothers.c 中「兄弟在场则 message_vision」的逻辑；若对方不在同房间，
   则由 BrothersCommand 直接改其持久化 Metadata.brothers（离线亦可）。
   """
@@ -4318,12 +4329,12 @@ end
 defmodule Kantele.World.Room.SmashStrikeEvent do
   @moduledoc """
   雷劈事件：在同房间按名字找目标，转发 `character/smitten` 让目标自己结算死亡。
-  
+
   对应 LPC `cmds/arch/smash.c` 的 `present(arg, environment(me))` 分支。
   LPC 在 `wiz_level(me) < wiz_level(ob)` 时给出「身上冒着缕缕青烟，却没有
   半点事情」的无伤回执；本端口在转发前做同一比较，等级不足则不转发。
   与 `brothers/break` 同构的 2-hop 转发（房间找人 → 角色进程自己结算）。
-  
+
   与 LPC 的已知差异：本端口只查同房间（LPC 还会 `find_player`/`find_living`/
   `find_object` 跨房间找），且无 `query_site_privilege("smash")` 的 npc/all 分档。
   """
@@ -4376,7 +4387,7 @@ end
 defmodule Kantele.World.Room.SwearAnswerEvent do
   @moduledoc """
   结拜应答处理：把 right/refuse 事件转给请求方，并完成结拜记录。
-  
+
   - `right`：把双方写入对方结义名单（swear/joined），双方各自落盘
   - `refuse`：通知请求方被拒绝
   - `swear/cancel`：请求方取消，清除被邀方的待处理状态
@@ -4537,7 +4548,7 @@ end
 defmodule Kantele.World.Room.EngageAnswerEvent do
   @moduledoc """
   求婚应答处理：把 accede 事件转给求婚方，并完成婚约（双写 meta.spouse）。
-  
+
   - `engage/answer`（应婚）：双方互写 spouse（engage/joined）
   - `engage/cancel`（求婚方取消）：清除被求婚方的待处理状态
   """
@@ -4919,6 +4930,7 @@ defmodule Kantele.World.Room.LookEvent do
     Enum.any?(characters, fn c ->
       meta = Map.get(c, :meta) || %{}
       aliases = Map.get(meta, :aliases) || Map.get(c, :aliases) || []
+
       haystacks =
         [Map.get(c, :name), Map.get(c, :id) | List.wrap(aliases)]
         |> Enum.reject(&is_nil/1)
@@ -4947,7 +4959,7 @@ end
 defmodule Kantele.World.Room.HintsEvent do
   @moduledoc """
   `hints` 主动查看当前房间的全部可交互命令（完整版，不做行数截断）。
-  
+
   与 `LookEvent` 自动带出的简短提示共用 `InteractionHints` 聚合器；
   显式命令不受 `option hints_hidden` 影响（对齐 `map` / `map_hidden` 的关系）。
   """
@@ -5134,7 +5146,7 @@ end
 defmodule Kantele.World.Room.CombatEvent do
   @moduledoc """
   房间侧战斗解析（对应 combatd.c 的环境职责）
-  
+
   - `combat/attack`：按名字找到目标，向双方发 `combat/start`
   - `combat/strike`：校验双方同场后跑命中管线，广播文案并结算受击方
   - `combat/aggressive`：aggressive NPC 挑选在场玩家开战

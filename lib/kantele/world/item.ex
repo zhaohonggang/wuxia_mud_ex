@@ -329,6 +329,10 @@ defmodule Kantele.World.Item.Meta do
     :food_supply,
     :level,
     :by,
+    # LPC `finish_eat()`（如 d/zhongzhou/npc/obj/jitui.c 吃尽鸡腿后原地变为骨头）
+    # 与武器 `set("rigidity", 100)`（kusang/lingpai/zhaohun）原样落地，免信息丢失。
+    :finish_eat_to,
+    :rigidity,
     :medicine,
     :effect,
     :book,

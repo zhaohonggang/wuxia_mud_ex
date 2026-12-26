@@ -526,12 +526,26 @@ defmodule Kantele.Character.EatCommand do
                 new_remaining = food_remaining - 1
 
                 if new_remaining < 1 do
-                  # 吃完，销毁实例
-                  %{
-                    character
-                    | inventory: drop_instance(character.inventory, instance),
-                      meta: new_meta
-                  }
+                  # LPC `finish_eat()`：部分食物吃尽后原地变为另一物品
+                  # （如 d/zhongzhou/npc/obj/jitui.c 炸鸡腿 → 啃得精光的鸡腿骨头）。
+                  case Map.get(meta, :finish_eat_to) || Map.get(meta, "finish_eat_to") do
+                    nil ->
+                      # 吃完，销毁实例
+                      %{
+                        character
+                        | inventory: drop_instance(character.inventory, instance),
+                          meta: new_meta
+                      }
+
+                    finish_to ->
+                      # 保留实例 id，只换定义与实例 meta（LPC 是同一 object 改属性）。
+                      transformed = %{instance | item_id: finish_to, meta: %{}}
+                      %{
+                        character
+                        | inventory: replace_instance(character.inventory, transformed),
+                          meta: new_meta
+                      }
+                  end
                 else
                   # 还有剩余，更新实例 meta 并保留
                   updated_instance =

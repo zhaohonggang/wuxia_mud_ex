@@ -342,7 +342,7 @@ item_desc = {
   z = 0
 valid_leave = [
 {
-   condition = "! me->query_temp('rent_paid') && dir == 'westup'"
+   condition = "kunming_kedian(me, dir)"
 direction = "westup"
   message = "元财对你赔笑道：这位客官，请先这里付了钱再上楼住店。"
 }
@@ -969,7 +969,7 @@ item_desc = {
   z = 0
 valid_leave = [
 {
-   condition = "dir == 'north' && objectp(present('qin bing',environment(me)))"
+   condition = "kunming_qinbing_guard(me, dir)"
 direction = "north"
   message = "亲兵拦住你说道：王府大院，闲杂人等一律回避。"
 }
@@ -1184,7 +1184,7 @@ direction = "north"
   z = 0
 valid_leave = [
 {
-   condition = "dir == 'west' && objectp(present('qin bing',environment(me)))"
+   condition = "kunming_qinbing_guard(me, dir)"
 direction = "west"
   message = "亲兵拦住你说道：王爷吩咐了，没有他的允许，任何人不得进入打扰。"
 }
@@ -1446,7 +1446,7 @@ direction = "west"
   }
 
   accept = [
-    { kind = "money" min = 5000 accept = true msg = "元财一哈腰，说道：多谢客官，楼上请。" },
+    { kind = "kunming_laoban" accept = true msg = "元财一哈腰，说道：多谢客官，楼上请。" },
     { kind = "any" accept = false }
   ]
     }
@@ -1484,6 +1484,9 @@ direction = "west"
     greet_delay = 0
     add_actions = ["list", "buy", "sell", "value"]
   }
+
+  unconcious = "die"
+  death_msg = "\n{npc}死了。\n"
     }
 
 # Generated from C:/files/git/mud/d/kunming/npc/qinbing.c by LPCConverter
@@ -1567,6 +1570,8 @@ name = "吴三桂"
     { line = "吴三桂喝道：“什么人！居然敢擅闯本王府！”  只见吴三桂举手一抬，听得“轰”的一声，一团火焰从枪口窜出。" },
     { line = "吴三桂瞪着你，磨了磨牙。" }
   ]
+
+  unconcious = "die"
     }
 
 # Generated from C:/files/git/mud/d/kunming/npc/xiaoer.c by LPCConverter
@@ -1648,6 +1653,7 @@ name = "吴三桂"
         weight = 80
         unit = "个"
         food = 20
+        food_remaining = 3
       }
     }
 
@@ -1748,6 +1754,7 @@ name = "吴三桂"
         weight = 60
         unit = "碟"
         food = 30
+        food_remaining = 1
       }
     }
 
@@ -1804,6 +1811,25 @@ name = "吴三桂"
         unit = "根"
         material = "bone"
         food = 15
+        food_remaining = 4
+        finish_eat_to = "kunming:jitui_bone"
+      }
+    }
+
+# LPC d/kunming/npc/obj/jitui.c::finish_eat：啃尽后原地变鸡腿骨头
+    items "jitui_bone" {
+      name = "啃得精光的鸡腿骨头"
+      aliases = ["bone"]
+      description = "一根啃得精光的鸡腿骨头。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        weight = 150
+        unit = "根"
+        material = "bone"
       }
     }
 
@@ -1823,6 +1849,7 @@ name = "吴三桂"
         value = 100
         weight = 700
         unit = "个"
+        max_liquid = 15
         liquid = {
             type = "alcohol"
             name = "米酒"
@@ -1850,6 +1877,7 @@ name = "吴三桂"
         weight = 200
         unit = "只"
         food = 60
+        food_remaining = 3
       }
     }
 
@@ -1865,6 +1893,9 @@ name = "吴三桂"
     greet_delay = 0
     add_actions = ["fire"]
   }
+  actions = [
+    { verb = "fire" handler = "do_fire_yantong" }
+  ]
   verbs = [
     "get",
     "drop",
@@ -1894,6 +1925,9 @@ name = "吴三桂"
       name = "四十二章经一"
       aliases = ["book1"]
       description = "一本镶黄旗的经书,封皮(binding)很精致。"
+  actions = [
+    { verb = "tear" handler = "do_tear_book14_1" }
+  ]
   verbs = [
     "get",
     "drop"
@@ -1941,6 +1975,13 @@ name = "吴三桂"
         value = 0
         weight = 50
         unit = "个"
+        max_liquid = 4
+        liquid = {
+            type = "tea"
+            name = "茶水"
+            remaining = 4
+            drunk_supply = 0
+        }
       }
     }
 

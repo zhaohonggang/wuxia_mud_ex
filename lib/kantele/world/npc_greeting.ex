@@ -35,6 +35,8 @@ defmodule Kantele.World.NpcGreeting do
       "ouyang_ouyangke" -> &__MODULE__.OuyangKe.greet/2
       "quanzhen_qiu" -> &Kantele.NPC.QiuChuji.greet/2
       "gongzi ge" -> &__MODULE__.SuzhouGongzi.greet/2
+      # 昆明吴三桂：区域块经 loader 生成 hash id，按别名派发（见 KunmingWusangui）
+      "wu sangui" -> &__MODULE__.KunmingWusangui.greet/2
       _ -> nil
     end)
   end
@@ -69,6 +71,7 @@ defmodule Kantele.World.NpcGreeting do
   defp handler("gaochang:liwenxiu"), do: &__MODULE__.GaochangLiwenxiu.greet/2
   defp handler("xiyu:caihua"), do: &__MODULE__.XiyuCaihua.greet/2
   defp handler("suzhou:gongzi"), do: &__MODULE__.SuzhouGongzi.greet/2
+  defp handler("kunming:wusangui"), do: &__MODULE__.KunmingWusangui.greet/2
 
   # 妓院老鸨（三家同构：太监被踢出门，和尚/女性另有台词）
   defp handler("luoyang:laobao"),
@@ -363,19 +366,19 @@ defmodule Kantele.World.NpcGreeting do
       female = PlayerState.gender(player) == "女性"
 
       lines =
-        (if bonze do
-           [
-             "#{npc.name}说道：呵！{respect}也来光顾我们群玉楼啊。",
-             "#{npc.name}说道：快请上楼吧！"
-           ]
-         else
-           []
-         end) ++
-          (if female do
-             ["#{npc.name}说道：哎呀，这位{respect}也来逛窑子，成何体同。"]
-           else
-             []
-           end) ++
+        if bonze do
+          [
+            "#{npc.name}说道：呵！{respect}也来光顾我们群玉楼啊。",
+            "#{npc.name}说道：快请上楼吧！"
+          ]
+        else
+          []
+        end ++
+          if female do
+            ["#{npc.name}说道：哎呀，这位{respect}也来逛窑子，成何体同。"]
+          else
+            []
+          end ++
           ["#{npc.name}说道：楼上的姑娘们，有客人来了！"]
 
       {:say, lines}
@@ -523,8 +526,7 @@ defmodule Kantele.World.NpcGreeting do
       lines = [
         "#{npc.name}说道：#{opts[:insult]}",
         {:vision, "#{player.name}被#{opts[:kicker]}一脚踢出门外。", nil, player.pid},
-        {:vision, "#{player.name}被人从#{house}里踢了出来，#{opts[:landing]}", opts[:room_id],
-         player.pid}
+        {:vision, "#{player.name}被人从#{house}里踢了出来，#{opts[:landing]}", opts[:room_id], player.pid}
       ]
 
       {:say, lines, {:teleport, opts[:room_id]}}
@@ -535,23 +537,23 @@ defmodule Kantele.World.NpcGreeting do
       female = PlayerState.gender(player) == "女性"
       house = opts[:house]
 
-      (if bonze do
-         [
-           "#{npc.name}说道：呦，{respect}也来光顾我们#{house}啊。",
-           "#{npc.name}说道：想当年我接过一个西藏喇嘛，他上床前一定要念经，一面念经，眼珠子就骨溜溜的瞧着我。"
-         ]
-       else
-         []
-       end) ++
-        (if female do
-           [
-             "#{npc.name}说道：#{opts[:female_line]}",
-             "#{npc.name}叹了口气。",
-             "#{npc.name}说道：#{opts[:son_line]}"
-           ]
-         else
-           []
-         end) ++
+      if bonze do
+        [
+          "#{npc.name}说道：呦，{respect}也来光顾我们#{house}啊。",
+          "#{npc.name}说道：想当年我接过一个西藏喇嘛，他上床前一定要念经，一面念经，眼珠子就骨溜溜的瞧着我。"
+        ]
+      else
+        []
+      end ++
+        if female do
+          [
+            "#{npc.name}说道：#{opts[:female_line]}",
+            "#{npc.name}叹了口气。",
+            "#{npc.name}说道：#{opts[:son_line]}"
+          ]
+        else
+          []
+        end ++
         ["#{npc.name}说道：楼上楼下的姑娘们，客人来了！"]
     end
   end
@@ -876,6 +878,48 @@ defmodule Kantele.World.NpcGreeting do
         {:say, [Enum.random(@lines)]}
       else
         :skip
+      end
+    end
+  end
+
+  defmodule KunmingWusangui do
+    @moduledoc """
+    昆明 吴三桂（`d/kunming/npc/wusangui.c:43-64` `greeting()`）：
+
+    ```c
+    if (stringp(startroom = query("startroom")) && find_object(startroom) == environment())
+    {
+        say(CYN "吴三桂喝道：“什么人！居然敢擅闯本王府！”\\n\\n" NOR +
+            HIR "只见吴三桂举手一抬，听得“轰”的一声，一团火焰从枪口窜出。\\n" NOR);
+        tell_object(ob, HIR "你躲避不及，只觉胸口一阵剧疼，鲜血狂涌而出！\\n" NOR);
+        ob->receive_wound("qi", 90);
+    } else
+        say(CYN "吴三桂瞪着你，磨了磨牙。\\n" NOR);
+    ```
+
+    LPC 原文件并未给吴三桂 `set("startroom")`，故实际恒走「瞪着你，磨了磨牙」；
+    本 handler 保留 `startroom` 开枪分支（经 `{:trap_effects, ...}` 下发
+    `{:text, ...}` + `{:wound, :qi, 90}`），供 UCL 填入 `startroom` 后自动生效。
+    """
+
+    def greet(npc, _player) do
+      meta = npc.meta || %{}
+      startroom = Map.get(meta, :startroom) || Map.get(meta, "startroom")
+      room_id = Map.get(npc, :room_id)
+
+      if is_binary(startroom) and startroom != "" and startroom == room_id do
+        {:say,
+         [
+           "吴三桂喝道：“什么人！居然敢擅闯本王府！”\n\n",
+           "只见吴三桂举手一抬，听得“轰”的一声，一团火焰从枪口窜出。"
+         ],
+         {:trap_effects,
+          [
+            {:text, "你躲避不及，只觉胸口一阵剧疼，鲜血狂涌而出！\n"},
+            {:wound, :qi, 90}
+          ]}}
+      else
+        {:say, ["吴三桂瞪着你，磨了磨牙。"]}
       end
     end
   end
