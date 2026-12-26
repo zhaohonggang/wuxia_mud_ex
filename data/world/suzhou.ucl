@@ -175,7 +175,7 @@ zones "suzhou" {
   y = 1
   z = 0
       item_desc = {
-  lian = "          #============#            #============#\n          #||--------||#            #||--------||#\n          #||#      #||#            #||#      #||#\n          #||#　舞　#||#            #||#  歌  #||#\n          #||#　 　 #||#            #||#      #||#\n          #||#  低  #||#            #||#  尽  #||#\n          #||#      #||#            #||#      #||#\n          #||#  杨  #||#            #||#  桃  #||#\n          #||#      #||#            #||#      #||#\n          #||#  柳  #||#            #||#  花  #||#\n          #||#      #||#            #||#      #||#\n          #||#  搂  #||#            #||#  扇  #||#\n          #||#    　#||#            #||#      #||#\n          #||#  心  #||#            #||#  底  #||#\n          #||#    　#||#            #||#      #||#\n          #||#  月  #||#            #||#  风  #||#\n          #||#    　#||#            #||#      #||#\n          #||--------||#            #||--------||#\n          #============#            #============#"
+  lian = "\n             ##############            ##############\n             ##############            ##############\n             ####      ####            ####      ####\n             ####　清　####            ####  近  ####\n             ####　 　 ####            ####      ####\n             ####  风  ####            ####  水  ####\n             ####      ####            ####      ####\n             ####  明  ####            ####  远  ####\n             ####      ####            ####      ####\n             ####  月  ####            ####  山  ####\n             ####      ####            ####      ####\n             ####  本  ####            ####  皆  ####\n             ####    　####            ####      ####\n             ####  无  ####            ####  有  ####\n             ####    　####            ####      ####\n             ####  价  ####            ####  情  ####\n             ####    　####            ####      ####\n             ##############            ##############\n             ##############            ##############\n\n"
   }
       flags = [
         "outdoors"
@@ -721,15 +721,15 @@ item_desc = {
 }
 valid_leave = [
 {
-   condition = "!me->query_temp('rent_paid') && dir == 'up'"
+   condition = "suzhou_kedian(me, dir)"
 direction = "up"
-  message = "店小二一下挡在楼梯前，白眼一翻：怎麽着，想白住啊！"
+  message = ""
 }
 ,
 {
-   condition = "me->query_temp('rent_paid') && dir == 'west'"
+   condition = "suzhou_kedian(me, dir)"
 direction = "west"
-  message = "店小二跑到门边拦住：客官已经付了银子，怎麽不住店就走了呢！ 旁人还以为小店伺候不周呢！"
+  message = ""
 }
 
 ]
@@ -1973,10 +1973,19 @@ name = "公子哥"
   ]
 
 
+  # LPC d/suzhou/npc/jiaoxi.c accept_object：收 >=500 银两按 value/50 累加
+  # mark/朱2（见 Kantele.World.SuzhouJiaoxiAccept）。
   accept = [
-    { kind = "money" min = 500 accept = true msg = "老夫子同意指点{npc}一些读书写字的问题。" },
-    { kind = "any" accept = true msg = ["老夫子同意指点{npc}一些读书写字的问题。"] }
+    { kind = "suzhou_jiaoxi" }
   ]
+
+  # LPC d/suzhou/npc/jiaoxi.c recognize_apprentice：须持 mark/朱2 且每次消耗 1。
+  teach = {
+    recognize = {
+      profile = "suzhou_jiaoxi"
+      mark = "mark/朱2"
+    }
+  }
     }
 
 # Generated from C:/files/git/mud/d/suzhou/npc/kid.c by LPCConverter
@@ -2355,6 +2364,8 @@ chats = [
     greet_delay = 0
     add_actions = ["list", "buy", "sell", "value"]
   }
+
+  death_msg = "\n{npc}死了。\n"
     }
 
 # Generated from C:/files/git/mud/d/suzhou/npc/yayi.c by LPCConverter
@@ -2402,6 +2413,7 @@ chats = [
         unit = "碗"
         material = "meat"
         food = 25
+        food_remaining = 10
       }
     }
 
@@ -2423,6 +2435,7 @@ chats = [
         unit = "盆"
         material = "meat"
         food = 20
+        food_remaining = 10
       }
     }
 
@@ -2444,6 +2457,7 @@ chats = [
         unit = "碗"
         material = "meat"
         food = 35
+        food_remaining = 20
       }
     }
 
@@ -2456,13 +2470,16 @@ chats = [
       description = "一碗香气扑鼻的荷叶冬笋汤。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "drink"
   ]
 
       meta = {
         value = 150
         weight = 50
         unit = "碗"
+        max_liquid = 4
+        can_drink = true
         liquid = {
             type = "water"
             name = "荷叶冬笋汤"
@@ -2490,6 +2507,7 @@ chats = [
         unit = "碟"
         material = "meat"
         food = 25
+        food_remaining = 10
       }
     }
 
@@ -2511,6 +2529,7 @@ chats = [
         unit = "盆"
         material = "meat"
         food = 20
+        food_remaining = 8
       }
     }
 
@@ -2552,6 +2571,7 @@ chats = [
         weight = 3000
         unit = "个"
         material = "wood"
+        amount = 30
 
       is_container = true
       max_encumbrance = 5000

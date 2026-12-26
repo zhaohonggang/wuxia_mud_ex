@@ -1014,7 +1014,8 @@ defmodule Kantele.World.Loader do
         startroom: string_or_nil(Map.get(character_data, :startroom)),
         # #913：LPC 自定义 `die(object killer)`（kurong.c）——掉落/文案/开门。
         death: parse_death(Map.get(character_data, :death)),
-        unconcious: string_or_nil(Map.get(character_data, :unconcious))
+        unconcious: string_or_nil(Map.get(character_data, :unconcious)),
+        death_msg: string_or_nil(Map.get(character_data, :death_msg))
       }
     }
 
@@ -1703,7 +1704,11 @@ defmodule Kantele.World.Loader do
            "hongqigong",
            # 简长老收破布升袋：LPC jian.c accept_object（#995），
            # 由 Kantele.World.GaibangJianAccept 处理。
-           "gaibang_jian"
+           "gaibang_jian",
+           # 老秀才 / 苏州老夫子收费授艺：accept_object 按 value/250、value/50
+           # 累加 mark/朱、mark/朱2（见 HuangheXiucaiAccept / SuzhouJiaoxiAccept）。
+           "huanghe_xiucai",
+           "suzhou_jiaoxi"
          ] do
         %{
           kind: kind,
@@ -3536,6 +3541,7 @@ defmodule Kantele.World.Loader do
       # 与 no_put 同类，转换器与回填脚本写在 meta 块内，loader 照单装盒。
       # is_depot 字段预留（全库无 depot 对象定义，见 Item.Meta 注释）。
       is_container: to_bool(Map.get(meta, :is_container)),
+      amount: to_int(Map.get(meta, :amount)),
       max_encumbrance: to_int(Map.get(meta, :max_encumbrance)),
       no_get_from: Map.get(meta, :no_get_from),
       is_depot: to_bool(Map.get(meta, :is_depot)),

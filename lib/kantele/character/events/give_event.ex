@@ -166,6 +166,9 @@ defmodule Kantele.Character.GiveEvent do
       {:huanghe_xiucai} ->
         Kantele.World.HuangheXiucaiAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:suzhou_jiaoxi} ->
+        Kantele.World.SuzhouJiaoxiAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
           conn,
@@ -296,6 +299,9 @@ defmodule Kantele.Character.GiveEvent do
           {:huanghe_xiucai} ->
             acc
 
+          {:suzhou_jiaoxi} ->
+            acc
+
           {:shaolin_promotion, _rule} ->
             acc
 
@@ -323,6 +329,7 @@ defmodule Kantele.Character.GiveEvent do
               {:xuedao_laozu} = match -> match
               :huanghe_mazei -> {:huanghe_mazei}
               :huanghe_xiucai -> {:huanghe_xiucai}
+              :suzhou_jiaoxi -> {:suzhou_jiaoxi}
               :miss -> acc
             end
         end
@@ -470,6 +477,7 @@ defmodule Kantele.Character.GiveEvent do
   # 黄河马贼 / 老秀才收钱：交给带玩家 temp 副作用的专用 accept 处理器。
   defp rule_hit(%{kind: "huanghe_mazei"}, _item), do: :huanghe_mazei
   defp rule_hit(%{kind: "huanghe_xiucai"}, _item), do: :huanghe_xiucai
+  defp rule_hit(%{kind: "suzhou_jiaoxi"}, _item), do: :suzhou_jiaoxi
 
   defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）

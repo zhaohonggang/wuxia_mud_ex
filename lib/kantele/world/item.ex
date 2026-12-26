@@ -518,7 +518,9 @@ defmodule Kantele.World.Item.Meta do
     {:is_container, false},
     {:max_encumbrance, nil},
     {:no_get_from, nil},
-    {:is_depot, false}
+    {:is_depot, false},
+    # 慈善箱/功德箱 `set("amount", 30)`（LPC d/city/obj/box.c / d/suzhou/obj/box.c）
+    {:amount, nil}
   ]
 
   @doc """

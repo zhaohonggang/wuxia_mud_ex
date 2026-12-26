@@ -1665,13 +1665,28 @@ defmodule Kantele.Character.CombatEvent do
     put_character(conn, character)
   end
 
+  @doc false
+  # LPC 自定义 `die()` 的专属死亡广播（如 d/suzhou/npc/wang.c 的 "\n$N死了。\n"）。
+  # UCL 侧按规范写 `{npc}` 占位符，Elias 把 `\n` 存成字面反斜杠-n，此处还原换行。
+  def death_broadcast(character) do
+    case Map.get(character.meta, :death_msg) do
+      nil ->
+        Messages.death_msg()
+
+      template ->
+        template
+        |> String.replace("\\n", "\n")
+        |> String.replace("{npc}", character.name)
+    end
+  end
+
   defp die(conn, character, killer) do
     # 决斗结算：倒在 competitor 手下即败者，清理自身决斗状态（胜负广播在胜者端）
     conn = announce_duel_result(conn, character, killer)
     # 摆擂 win() 会改 weiwang；必须用暂存后的角色继续后续奖励/落盘，
     # 否则旧快照会在 put_character 时把威望惩罚覆盖掉。
     character = current_character(conn)
-    conn = Broadcast.publish(conn, Messages.death_msg(), n1: character.name)
+    conn = Broadcast.publish(conn, death_broadcast(character), n1: character.name)
 
     # 击杀奖励：经验/潜能之外顺带掉落少量铜钱（A10/N2）与门派贡献（A11/N5）
     # 注意玩家死亡时 meta 为 PlayerMeta（无 loot 字段），需 Map.get 兼容

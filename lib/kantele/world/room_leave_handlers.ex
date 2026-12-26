@@ -50,6 +50,13 @@ defmodule Kantele.World.RoomLeaveHandlers do
       }
     },
 
+    # LPC d/suzhou/kedian3.c valid_leave：dir == "out" 时 me->delete_temp("rent_paid")。
+    "suzhou:kedian3" => %{
+      delete_temp_on_exit: %{
+        "out" => ["rent_paid"]
+      }
+    },
+
     # LPC d/kunlun/bainiushan.c::valid_leave：任意方向离开都 me->delete_temp("marks/wo")。
     "kunlun:bainiushan" => %{
       delete_temp_on_exit: %{

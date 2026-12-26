@@ -535,7 +535,10 @@ defmodule Kantele.Character.NonPlayerMeta do
     # #977 LPC `unconcious()` 覆写：当前仅 `"die"`（马钰/王重阳
     # `unconcious() { die(); }`）。`Feature.Damage.unconcious/1` 命中时
     # 直接转 `die/2`，不进昏迷/自动复活路径。
-    {:unconcious, nil}
+    {:unconcious, nil},
+    # LPC 自定义 `die()` 的死亡广播文案覆写（如 d/suzhou/npc/wang.c
+    # `message_vision("\n$N死了。\n", this_object())`）；nil = 用 Messages.death_msg/0。
+    {:death_msg, nil}
   ]
 
   defimpl Kalevala.Meta.Trim do

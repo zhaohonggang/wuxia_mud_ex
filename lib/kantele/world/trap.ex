@@ -55,6 +55,7 @@ defmodule Kantele.World.Trap do
   alias Kantele.World.Trap.XueshanShenghu
   alias Kantele.World.Trap.XueshanFamilyGuard
   alias Kantele.World.Trap.XueshanBieyuan
+  alias Kantele.World.Trap.SuzhouKedian
 
   @doc """
   房间 + 移动者 + 方向 -> `{:allow, effects}` | `{:block, msg, effects}`
@@ -111,6 +112,7 @@ defmodule Kantele.World.Trap do
           String.contains?(c, "xueshan_shenghu(") -> :xueshan_shenghu
           String.contains?(c, "xueshan_family_guard(") -> :xueshan_family_guard
           String.contains?(c, "xueshan_bieyuan(") -> :xueshan_bieyuan
+          String.contains?(c, "suzhou_kedian(") -> :suzhou_kedian
           true -> nil
         end
 
@@ -183,6 +185,9 @@ defmodule Kantele.World.Trap do
 
   defp run(:xueshan_bieyuan, room, mover, dir),
     do: XueshanBieyuan.evaluate(mover, dir, room)
+
+  defp run(:suzhou_kedian, _room, mover, dir),
+    do: SuzhouKedian.evaluate(mover, dir)
 
   defp temp_of(mover), do: Map.get(Map.get(mover, :meta) || %{}, :temp) || %{}
 

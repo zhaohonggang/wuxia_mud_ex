@@ -204,7 +204,13 @@ defmodule Kantele.SectMaster do
 
       # #25 老秀才 xiucai.c:28-34：须持 mark/朱，每次求教消耗 1 点。
       "huanghe_xiucai" ->
-        huanghe_xiucai_recognize(recognize, student)
+        huanghe_xiucai_recognize(recognize, student, "mark/朱",
+          "老秀才说道：您太客气了，这怎么敢当？")
+
+      # #34 苏州老夫子 jiaoxi.c:31-35：须持 mark/朱2，每次求教消耗 1 点。
+      "suzhou_jiaoxi" ->
+        huanghe_xiucai_recognize(recognize, student, "mark/朱2",
+          "老夫子说道：你还没交足学费，且先去筹些银子来。")
 
       _ ->
         case recognize_tuition(recognize, student) do
@@ -245,13 +251,13 @@ defmodule Kantele.SectMaster do
     end
   end
 
-  # #25 老秀才 `recognize_apprentice`（d/huanghe/npc/xiucai.c:28-34）：
-  #   if (!(int)ob->query_temp("mark/朱")) return 0;
-  #   ob->add_temp("mark/朱", -1);
+  # #25 老秀才 / #34 苏州老夫子 `recognize_apprentice`：
+  #   if (!(int)ob->query_temp(mark)) return 0;
+  #   ob->add_temp(mark, -1);
   #   return 1;
-  # 首次收费由 HuangheXiucaiAccept 按 value/250 累加 mark/朱。
-  defp huanghe_xiucai_recognize(recognize, student) do
-    mark = Map.get(recognize, :mark) || "mark/朱"
+  # 首次收费由 HuangheXiucaiAccept / SuzhouJiaoxiAccept 累加 mark。
+  defp huanghe_xiucai_recognize(recognize, student, default_mark, default_deny) do
+    mark = Map.get(recognize, :mark) || default_mark
     temp = Map.get(meta_of(student), :temp) || %{}
     value = Map.get(temp, mark) || 0
 
@@ -259,7 +265,7 @@ defmodule Kantele.SectMaster do
       {:unlock, "", nil, [{:add_temp, mark, -1}]}
     else
       # LPC learn.c 的 reject_msg 随机三句之一，取首句作确定性拒绝文案。
-      {:error, deny_text(recognize, :mark_deny, "老秀才说道：您太客气了，这怎么敢当？")}
+      {:error, deny_text(recognize, :mark_deny, default_deny)}
     end
   end
 

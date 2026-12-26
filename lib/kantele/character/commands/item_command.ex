@@ -750,8 +750,9 @@ defmodule Kantele.Character.ItemCommand do
 
   # --- 功德箱捐款辅助（LPC box.c::do_put 捐款分支）---
 
+  # 功德箱（d/city/obj/box.c）与慈善箱（d/suzhou/obj/box.c）同构，仅名称不同。
   defp charity_donation?(_character, _instances, dest, _item) do
-    dest.name == "功德箱"
+    dest.name in ["功德箱", "慈善箱"]
   end
 
   defp execute_charity_donation(conn, character, instances, dest_instance, dest, location) do
@@ -766,15 +767,15 @@ defmodule Kantele.Character.ItemCommand do
 
     cond do
       amount < 5 ->
-        tell(conn, "功德箱只接受每次不少于5两的白银捐款。\n")
+        tell(conn, "#{dest.name}只接受每次不少于5两的白银捐款。\n")
 
       true ->
         # 玩家乞丐等级
         lvl = beggarlvl_of(character)
 
         cond do
-    lvl <= 0 ->
-      tell(conn, "你不是乞丐，无法在功德箱前捐款。\n")
+          lvl <= 0 ->
+            tell(conn, "你不是乞丐，无法在#{dest.name}前捐款。\n")
 
           true ->
             first = hd(silver_instances)
@@ -849,13 +850,18 @@ defmodule Kantele.Character.ItemCommand do
   end
 
   defp increase_box_amount(character, room_id, dest_instance, amount, location) do
+    # LPC `add("amount", amount)` 在箱子对象原有初值（30）上累加；EX 初值在
+    # 物品定义 meta.amount，实例 meta 只累积增量，故此处取二者之和。
+    dest_meta = WorldItem.instance_item(dest_instance).meta || %{}
+    base = Map.get(dest_meta, :amount) || Map.get(dest_meta, "amount") || 0
+
     case location do
       :inventory ->
         new_inventory =
           Enum.map(character.inventory, fn instance ->
             if instance.id == dest_instance.id do
               meta = Map.get(instance, :meta) || %{}
-              %{instance | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + amount)}
+              %{instance | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + base + amount)}
             else
               instance
             end
@@ -863,9 +869,9 @@ defmodule Kantele.Character.ItemCommand do
         %{character | inventory: new_inventory}
 
       :room ->
-        Room.update_item(room_id, dest_instance, fn box_instance ->
+        Room.update_item(room_id, dest_instance.id, fn box_instance ->
           meta = Map.get(box_instance, :meta) || %{}
-          %{box_instance | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + amount)}
+          %{box_instance | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + base + amount)}
         end)
         character
     end

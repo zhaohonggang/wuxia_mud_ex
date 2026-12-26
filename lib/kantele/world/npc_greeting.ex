@@ -34,6 +34,7 @@ defmodule Kantele.World.NpcGreeting do
       "xiakedao_mu" -> &__MODULE__.XiakedaoMu.greet/2
       "ouyang_ouyangke" -> &__MODULE__.OuyangKe.greet/2
       "quanzhen_qiu" -> &Kantele.NPC.QiuChuji.greet/2
+      "gongzi ge" -> &__MODULE__.SuzhouGongzi.greet/2
       _ -> nil
     end)
   end
@@ -67,6 +68,7 @@ defmodule Kantele.World.NpcGreeting do
   defp handler("changan:lingfeixue"), do: &__MODULE__.ChanganLingfeixue.greet/2
   defp handler("gaochang:liwenxiu"), do: &__MODULE__.GaochangLiwenxiu.greet/2
   defp handler("xiyu:caihua"), do: &__MODULE__.XiyuCaihua.greet/2
+  defp handler("suzhou:gongzi"), do: &__MODULE__.SuzhouGongzi.greet/2
 
   # 妓院老鸨（三家同构：太监被踢出门，和尚/女性另有台词）
   defp handler("luoyang:laobao"),
@@ -840,6 +842,40 @@ defmodule Kantele.World.NpcGreeting do
         {:say, ["#{npc.name}嬉皮笑脸道：这位花姑娘身材硬是要得。一张脸蛋嘛，却是钉鞋踏烂泥，翻转石榴皮，格老子好一张大麻皮！"]}
       else
         {:say, ["#{npc.name}白了白眼：格老子的，你这兔儿爷骂谁？"]}
+      end
+    end
+  end
+
+  defmodule SuzhouGongzi do
+    @moduledoc """
+    苏州 公子哥（`d/suzhou/npc/gongzi.c` `greeting()`）：
+    只对女性玩家问候，两句随机调戏台词，男性玩家静默跳过。
+
+    ```c
+    if (!ob || environment(ob) != environment()) return;
+    if (ob->query("gender") == "女性") {
+        if (random(2) == 1)
+            say(" 公子哥拧了一下" + ob->query("name") + "的脸蛋，一脸坏笑道：" +
+                RANK_D->query_respect(ob) + "长得好象还很不赖嘛，陪我玩玩可好？\n");
+        else
+            say(" 公子哥一眼看到" + ob->query("name") + "顿时大乐：这位" +
+                RANK_D->query_respect(ob) + "来得正好，走，乐乐去？\n");
+    }
+    ```
+    """
+
+    alias Kantele.World.NpcGreeting.PlayerState
+
+    @lines [
+      " 公子哥拧了一下{name}的脸蛋，一脸坏笑道：{respect}长得好象还很不赖嘛，陪我玩玩可好？\n",
+      " 公子哥一眼看到{name}顿时大乐：这位{respect}来得正好，走，乐乐去？\n"
+    ]
+
+    def greet(_npc, player) do
+      if PlayerState.gender(player) == "女性" do
+        {:say, [Enum.random(@lines)]}
+      else
+        :skip
       end
     end
   end

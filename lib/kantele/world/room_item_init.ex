@@ -30,6 +30,7 @@ defmodule Kantele.World.RoomItemInit do
 
   alias Kalevala.Character.Conn
   alias Kantele.Character.ConditionEvent
+  alias Kantele.Character.Records
   alias Kantele.Character.Conditions
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
@@ -200,7 +201,75 @@ defmodule Kantele.World.RoomItemInit do
     end
   end
 
+  # LPC d/city/obj/box.c / d/suzhou/obj/box.c init()：combat_exp <= -500 的玩家
+  # 进入放有慈善箱/功德箱（amount >= 10）的房间时，50% 概率看到箱中银两闪光，
+  # 箱子 amount +10，玩家 combat_exp +1。
+  def on_enter(conn, room_id, _present_fun)
+       when room_id in ["city:wumiao", "suzhou:zijinan"] do
+    case conn.character do
+      %{id: "player:" <> _} = character ->
+        if combat_exp_of(character) <= -500 do
+          case Enum.find(Room.item_instances_by_id(room_id), &charity_box?/1) do
+            nil -> conn
+            box_instance -> charity_box_sparkle(conn, room_id, box_instance, character)
+          end
+        else
+          conn
+        end
+
+      _ ->
+        conn
+    end
+  end
+
   def on_enter(conn, _room_id, _present_fun), do: conn
+
+  @doc "慈善箱/功德箱 init() 闪光分支（可单测注入 `conn.private[:charity_box_roll]`）。"
+  def charity_box_sparkle(conn, room_id, box_instance, character \\ nil) do
+    character = character || conn.character
+    meta = Map.get(box_instance, :meta) || %{}
+    base = Map.get(Room.load_item(box_instance), :meta, %{}) || %{}
+    amount = Map.get(meta, :amount, Map.get(base, :amount, 30)) || 30
+
+    roll = Map.get(conn.private || %{}, :charity_box_roll)
+    hit? = if is_integer(roll), do: roll == 1, else: :rand.uniform(2) == 1
+
+    if is_integer(amount) and amount >= 10 and hit? do
+      Room.update_item(room_id, box_instance.id, fn inst ->
+        m = Map.get(inst, :meta) || %{}
+        %{inst | meta: Map.put(m, :amount, amount + 10)}
+      end)
+
+      stats = Map.get(character.meta || %{}, :stats) || Stats.new()
+      stats = %{stats | combat_exp: (Map.get(stats, :combat_exp) || 0) + 1}
+      character = %{character | meta: %{character.meta | stats: stats}}
+      Records.save(character)
+
+      box_name =
+        case Room.load_item(box_instance) do
+          %{name: name} when is_binary(name) -> name
+          _ -> "功德箱"
+        end
+
+      conn
+      |> put_character(character)
+      |> RoomHelpers.render_to_player("\n你忽然看到#{box_name}里有什麽东西在闪闪发光！\n\n")
+    else
+      conn
+    end
+  end
+
+  defp combat_exp_of(character) do
+    stats = Map.get(character.meta || %{}, :stats) || %{}
+    Map.get(stats, :combat_exp) || 0
+  end
+
+  defp charity_box?(instance) do
+    case Room.load_item(instance) do
+      %{name: name} when is_binary(name) -> name in ["功德箱", "慈善箱"]
+      _ -> false
+    end
+  end
 
   # LPC `30 + (int)me->query_condition("flower_poison")`
   defp add_condition(conn) do

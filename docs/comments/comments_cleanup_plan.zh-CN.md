@@ -57,7 +57,7 @@
 | 31 | data/world/sky.comments.txt | 470 | 已完成（30 块，6 类缺口已补齐 → sky1–sky5 do_move 云梯逐层上升与守卫拦阻、kou/xu kill_ob 同伴互救、heshibi/sheli xi 吸能 7 拍链、5 本秘籍 book.skill 全名、shenjiu 天乙神酒 do_eat、tianxiadan 天霞神丹 do_effect + loader 顶层别名落地；4 项差异记录 →`sky_comments.md`；`.comments.txt` 已清空） | sky_comments.md |
 | 32 | data/world/jueqing.comments.txt | 476 | 已完成（20 块，4 类缺口已补齐 → chufang do_serve 绝情谷门控+馒头清水 ricewater 发物、shanyao 绿衫少女把守 eastup、shanzhuang 樊一翁把守 in、dizi2/jueqing_fan meta.guarder；其余 16 块由既有 handler/UCL 覆盖，差异记录 →`jueqing_comments.md`；`.comments.txt` 已清空） | jueqing_comments.md |
 | 33 | data/world/xueshan.comments.txt | 482 | 已完成（28 块，8 类缺口已补齐 → bieyuan 僧兵静默拦阻、cangjingge 6 选 1×3 随机典籍、cedian1/2 活佛门控、shanmen 葛伦布把守 north、shenghu 圣湖 1/5 步迷阵、seng-bing1 init 三级警告+kill_ob、turou food_remaining、cha 奶茶五口饮尽、xuelian 满血拒服；其余由既有 handler/UCL 覆盖，差异记录 →`xueshan_comments.md`；`.comments.txt` 已清空） | xueshan_comments.md |
-| 34 | data/world/suzhou.comments.txt | 492 | 待处理 | suzhou_comments.md |
+| 34 | data/world/suzhou.comments.txt | 492 | 已完成（24 块，8 类缺口已补齐 → canlangting 楹联、kedian 房租门控 trap、kedian3 离店清标记、gongzi 女性专属问候、jiaoxi 付费授艺 mark/朱2、wang 自定义死亡广播、6 件食物余量+汤液、慈善箱 amount/捐款/闪光；其余由既有 handler/UCL 覆盖，差异记录 →`suzhou_comments.md`；`.comments.txt` 已清空） | suzhou_comments.md |
 | 35 | data/world/zhongzhou.comments.txt | 497 | 待处理 | zhongzhou_comments.md |
 | 36 | data/world/kunming.comments.txt | 500 | 待处理 | kunming_comments.md |
 | 37 | data/world/guiyun.comments.txt | 509 | 待处理 | guiyun_comments.md |
@@ -129,4 +129,5 @@
 - 已完成：`kunlun.comments.txt`（第 30 个，470 行，24 块，5 类缺口已补齐 → bainiushan do_wo/do_breathe/delete_done/valid_leave 清 marks/wo、fufengshan do_climb 摔落与登顶、qianting/sanshengtang 西华子/班淑娴守卫门、lyj_book 书名与 ItemStudy 派发键、xiangcha do_drink 补水回精余量；4 项差异记录 →`kunlun_comments.md`；`.comments.txt` 已清空；定向测试 13 tests, 0 failures）。
 - 已完成：`sky.comments.txt`（第 31 个，470 行，30 块，6 类缺口已补齐 → sky1–sky5 do_move 云梯上升与守卫拦阻、kou/xu kill_ob 同伴互救 coagents、heshibi/sheli xi 7 拍吸能与奖励/死亡、5 本秘籍 book.skill 全名、shenjiu 天乙神酒 drink 29/30 女儿红、tianxiadan 天霞神丹 eat，并修复 loader 顶层物品别名丢失；4 项差异记录 →`sky_comments.md`；`.comments.txt` 已清空；定向测试 14 tests, 0 failures，更广回归 78 tests, 0 failures）。
 - 已完成：`xueshan.comments.txt`（第 33 个，482 行，28 块，8 类缺口已补齐 → bieyuan/cangjingge/cedian1/2/shanmen/shenghu 五处房间行为、seng-bing1 init 三级警告、turou food_remaining、cha 奶茶与 xuelian 雪莲；差异记录 →`xueshan_comments.md`；`.comments.txt` 已清空；定向测试 7 tests, 0 failures；更广回归 96 tests, 0 failures）。
-- 下一：`suzhou.comments.txt`（第 34 个）。
+- 已完成：`suzhou.comments.txt`（第 34 个，492 行，24 块，8 类缺口已补齐 → canlangting 楹联、kedian/kedian3 valid_leave、gongzi 女性专属问候、jiaoxi 付费授艺、wang 自定义死亡广播、食物余量与汤液、慈善箱捐款与闪光；差异记录 →`suzhou_comments.md`；`.comments.txt` 已清空；定向测试 7 tests, 0 failures；更广回归 126 tests, 0 failures）。
+- 下一：`zhongzhou.comments.txt`（第 35 个）。
