@@ -797,6 +797,23 @@ defmodule Kantele.World.RoomActionHandlers do
     # 村庄：玄坛庙 do_enter("hole") — marks/王 时钻洞进小棚子，见 village/temple1/enter.ex
     "village:temple1" => %{
       "do_enter" => {Kantele.World.RoomActions.Village.Temple1.Enter, :run}
+    },
+
+    # #31 天界云梯 do_move（d/sky/sky1.c–sky5.c，守卫拦阻 + 逐层瞬移）
+    "sky:sky1" => %{
+      "do_move" => {Kantele.World.RoomActions.Sky.Yunti, :run}
+    },
+    "sky:sky2" => %{
+      "do_move" => {Kantele.World.RoomActions.Sky.Yunti, :run}
+    },
+    "sky:sky3" => %{
+      "do_move" => {Kantele.World.RoomActions.Sky.Yunti, :run}
+    },
+    "sky:sky4" => %{
+      "do_move" => {Kantele.World.RoomActions.Sky.Yunti, :run}
+    },
+    "sky:sky5" => %{
+      "do_move" => {Kantele.World.RoomActions.Sky.Yunti, :run}
     }
   }
 

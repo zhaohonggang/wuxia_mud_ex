@@ -3506,7 +3506,9 @@ defmodule Kantele.World.Loader do
       material_attrib: Map.get(meta, :material_attrib),
       material_name: Map.get(meta, :material_name),
       item_make: to_bool(Map.get(meta, :item_make)),
-      aliases: parse_aliases(Map.get(meta, :aliases)),
+      # 转换器把 LPC set_name 的别名写在 items 块顶层 `aliases = [...]`；
+      # 早期只读 meta.aliases 导致这些别名在运行时全部丢失（#31 天乙神酒 drink jiu 等）。
+      aliases: parse_aliases(Map.get(meta, :aliases) || Map.get(item_data, :aliases)),
       # 生肉 / 篝火 / 火折 / 尸体容器闭环（LPC meat.h / needfire.c / fire.c / corpse.c）
       raw_meat: to_bool(Map.get(meta, :raw_meat)),
       broil_to: Map.get(meta, :broil_to),

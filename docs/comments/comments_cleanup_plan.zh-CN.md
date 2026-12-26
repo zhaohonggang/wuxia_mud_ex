@@ -54,7 +54,7 @@
 | 28 | data/world/lanzhou.comments.txt | 430 | 已完成（25 块，2 缺口已补齐 → guangchang do_zuan、kedian3 删 rent_paid；4 项差异记录 →`lanzhou_comments.md`；`.comments.txt` 已清空） | lanzhou_comments.md |
 | 29 | data/world/room.comments.txt | 467 | 已完成（22 块，6 类缺口已补齐 → 后院/后花园藤椅 do_sit + has_sit 离房清除与起身文案、金临 accept_ask、免费卡 long/fee_free、宣纸 do_draw/do_clear、书房 do_sign、馒头/米饭 food_remaining；7 项差异记录 →`room_comments.md`；`.comments.txt` 已清空） | room_comments.md |
 | 30 | data/world/kunlun.comments.txt | 470 | 已完成（24 块，5 类缺口已补齐 → bainiushan 青石卧/吐纳/延迟清 marks/done、fufengshan 攀崖摔落、qianting/sanshengtang 守卫门、lyj_book 书名与派发键、xiangcha 香茶 do_drink；4 项差异记录 →`kunlun_comments.md`；`.comments.txt` 已清空） | kunlun_comments.md |
-| 31 | data/world/sky.comments.txt | 470 | 待处理 | sky_comments.md |
+| 31 | data/world/sky.comments.txt | 470 | 已完成（30 块，6 类缺口已补齐 → sky1–sky5 do_move 云梯逐层上升与守卫拦阻、kou/xu kill_ob 同伴互救、heshibi/sheli xi 吸能 7 拍链、5 本秘籍 book.skill 全名、shenjiu 天乙神酒 do_eat、tianxiadan 天霞神丹 do_effect + loader 顶层别名落地；4 项差异记录 →`sky_comments.md`；`.comments.txt` 已清空） | sky_comments.md |
 | 32 | data/world/jueqing.comments.txt | 476 | 待处理 | jueqing_comments.md |
 | 33 | data/world/xueshan.comments.txt | 482 | 待处理 | xueshan_comments.md |
 | 34 | data/world/suzhou.comments.txt | 492 | 待处理 | suzhou_comments.md |
@@ -127,4 +127,5 @@
 - 已完成：`lanzhou.comments.txt`（第 28 个，430 行，25 块，2 缺口已补齐 → guangchang do_zuan 钻地道、kedian3 离房删 rent_paid；4 项差异记录 →`lanzhou_comments.md`；`.comments.txt` 已清空；定向测试 19 tests, 0 failures）。
 - 已完成：`room.comments.txt`（第 29 个，467 行，22 块，6 类缺口已补齐 → caihong/houyuan & panlong/huayuan do_sit + has_sit 离房清除与起身文案、jinlin accept_ask、obj/{advance,card,super,ultracard} long/fee_free、obj/paper do_draw/do_clear、panlong/shufang do_sign、roomobj/{mantou,rice} food_remaining；7 项差异记录 →`room_comments.md`；`.comments.txt` 已清空；定向测试 14 tests, 0 failures）。
 - 已完成：`kunlun.comments.txt`（第 30 个，470 行，24 块，5 类缺口已补齐 → bainiushan do_wo/do_breathe/delete_done/valid_leave 清 marks/wo、fufengshan do_climb 摔落与登顶、qianting/sanshengtang 西华子/班淑娴守卫门、lyj_book 书名与 ItemStudy 派发键、xiangcha do_drink 补水回精余量；4 项差异记录 →`kunlun_comments.md`；`.comments.txt` 已清空；定向测试 13 tests, 0 failures）。
-- 下一：`sky.comments.txt`（第 31 个，470 行→`sky_comments.md`）。
+- 已完成：`sky.comments.txt`（第 31 个，470 行，30 块，6 类缺口已补齐 → sky1–sky5 do_move 云梯上升与守卫拦阻、kou/xu kill_ob 同伴互救 coagents、heshibi/sheli xi 7 拍吸能与奖励/死亡、5 本秘籍 book.skill 全名、shenjiu 天乙神酒 drink 29/30 女儿红、tianxiadan 天霞神丹 eat，并修复 loader 顶层物品别名丢失；4 项差异记录 →`sky_comments.md`；`.comments.txt` 已清空；定向测试 14 tests, 0 failures，更广回归 78 tests, 0 failures）。
+- 下一：`jueqing.comments.txt`（第 32 个，476 行→`jueqing_comments.md`）。

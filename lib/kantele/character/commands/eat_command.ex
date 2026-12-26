@@ -66,12 +66,19 @@ defmodule Kantele.Character.EatCommand do
         |> prompt(CommandView, "prompt", %{})
 
       {instance, item, character} ->
-        if edible?(item) do
-          eat(conn, character, instance, item)
-        else
-          conn
-          |> render(CommandView, "text", %{text: "#{item.name} 可不能这么往嘴里塞。\n"})
-          |> prompt(CommandView, "prompt", %{})
+        # 逐物品自定义 do_effect（LPC `only_do_effect = 1` 的 do_effect(object me)）
+        case Kantele.World.ItemEats.eat(conn, instance, item, character) do
+          {:done, conn} ->
+            conn
+
+          :fallback ->
+            if edible?(item) do
+              eat(conn, character, instance, item)
+            else
+              conn
+              |> render(CommandView, "text", %{text: "#{item.name} 可不能这么往嘴里塞。\n"})
+              |> prompt(CommandView, "prompt", %{})
+            end
         end
     end
   end

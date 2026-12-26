@@ -12,7 +12,7 @@ defmodule Kantele.World.ItemDrinks do
 
   import Kalevala.Character.Conn, only: [put_character: 2]
 
-  alias Kantele.Character.{CommandView, Combat, Records}
+  alias Kantele.Character.{CommandView, Combat, ConditionEvent, LearnGate, Records, Stats}
   alias Kantele.World.Item.Consumable
   alias Kantele.World.RoomActions.Helpers
 
@@ -26,6 +26,8 @@ defmodule Kantele.World.ItemDrinks do
 
   defp handler("kunlun:xiangcha"), do: &__MODULE__.KunlunXiangcha.drink/4
   defp handler("kunlun:items.xiangcha"), do: &__MODULE__.KunlunXiangcha.drink/4
+  defp handler("sky:shenjiu"), do: &__MODULE__.SkyShenjiu.drink/4
+  defp handler("sky:items.shenjiu"), do: &__MODULE__.SkyShenjiu.drink/4
   defp handler(_), do: nil
 
   defmodule KunlunXiangcha do
@@ -113,6 +115,87 @@ defmodule Kantele.World.ItemDrinks do
         |> prompt(CommandView, "prompt", %{})
 
       {:done, conn}
+    end
+
+    defp fail(conn, text) do
+      conn
+      |> render(CommandView, "text", %{text: text})
+      |> prompt(CommandView, "prompt", %{})
+    end
+  end
+
+  defmodule SkyShenjiu do
+    @moduledoc "`d/sky/obj/shenjiu.c::do_eat`：天乙神酒（29/30 普通女儿红，1/30 全满 + 醉酒）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2, render: 4, prompt: 4]
+
+    @busy "急什么，小心别噎着了。\n"
+    @ordinary "$N喝了几口，却发现瓶内所装不过是普通的女儿红。\n"
+    @special "$N一仰头，将天乙神酒喝了下去，精神顿时为之一振。\n"
+
+    def drink(conn, instance, _item, character) do
+      cond do
+        Combat.busy?(character.meta.combat) ->
+          {:done, fail(conn, @busy)}
+
+        true ->
+          roll = Map.get(conn.private, :sky_shenjiu_roll)
+          lucky? = if is_integer(roll), do: roll <= 1, else: :rand.uniform(30) <= 1
+          apply_drink(conn, character, instance, lucky?)
+      end
+    end
+
+    defp apply_drink(conn, character, instance, false) do
+      conn =
+        conn
+        |> Helpers.broadcast_vision(character.room_id, @ordinary, exclude_actor: true)
+        |> Helpers.render_to_player(String.replace(@ordinary, "$N", "你"))
+        |> destroy_instance(character, instance)
+        |> prompt(CommandView, "prompt", %{})
+
+      {:done, conn}
+    end
+
+    defp apply_drink(conn, character, instance, true) do
+      vitals = character.meta.vitals || %{}
+      stats = character.meta.stats || %Stats{}
+
+      vitals = %{
+        vitals
+        | qi: vitals.max_qi || 0,
+          jing: vitals.max_jing || 0,
+          jingli: vitals.max_jingli || 0,
+          neili: vitals.max_neili || 0
+      }
+
+      {stats, _} = LearnGate.improve_skill(stats, "force")
+      combat = Combat.start_busy(character.meta.combat || %Combat{}, 6)
+      character = %{character | meta: %{character.meta | vitals: vitals, stats: stats, combat: combat}}
+      Records.save(character)
+
+      level = 500 + :rand.uniform(500) - 1
+      duration = 500 + :rand.uniform(500) - 1
+
+      conn =
+        conn
+        |> put_character(character)
+        |> Helpers.broadcast_vision(character.room_id, @special, exclude_actor: true)
+        |> Helpers.render_to_player(String.replace(@special, "$N", "你"))
+        |> destroy_instance(character, instance)
+        |> ConditionEvent.grant("drunk", %{
+          "level" => level,
+          "id" => character.id,
+          "duration" => duration
+        })
+        |> prompt(CommandView, "prompt", %{})
+
+      {:done, conn}
+    end
+
+    defp destroy_instance(conn, character, instance) do
+      character = %{character | inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))}
+      Records.save(character)
+      put_character(conn, character)
     end
 
     defp fail(conn, text) do

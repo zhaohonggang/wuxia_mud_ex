@@ -1,0 +1,85 @@
+defmodule Kantele.World.ItemEats do
+  @moduledoc """
+  逐物品自定义 `do_effect` 行为（LPC `only_do_effect = 1` 物品的 `do_effect(object me)`）。
+
+  与 `Kantele.World.ItemDrinks` 同构，按**物品定义 id** 派发，返回
+  `{:done, conn}` 或 `:fallback`（交回 `EatCommand` 通用流程）。
+
+  当前收录：`sky:tianxiadan`（`d/sky/obj/tianxiadan.c::do_effect`）。
+  """
+
+  import Kalevala.Character.Conn, only: [put_character: 2]
+
+  alias Kantele.Character.{CommandView, Combat, LearnGate, Records, Stats}
+  alias Kantele.World.RoomActions.Helpers
+
+  @doc "按物品定义 id 派发自定义服用；无自定义行为返回 `:fallback`。"
+  def eat(conn, instance, item, character) do
+    case handler(Map.get(item, :id)) do
+      nil -> :fallback
+      fun -> fun.(conn, instance, item, character)
+    end
+  end
+
+  defp handler("sky:tianxiadan"), do: &__MODULE__.SkyTianxiadan.eat/4
+  defp handler("sky:items.tianxiadan"), do: &__MODULE__.SkyTianxiadan.eat/4
+  defp handler(_), do: nil
+
+  defmodule SkyTianxiadan do
+    @moduledoc "`d/sky/obj/tianxiadan.c::do_effect`：天霞神丹（忙门、全满、内力 +1、忙 6、销毁）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2, render: 4, prompt: 4]
+
+    @busy "急什么，小心别噎着了。\n"
+    @vision "$N吃下一粒天霞神丹，再也感觉不到任何疲惫。\n"
+
+    def eat(conn, instance, _item, character) do
+      if Combat.busy?(character.meta.combat) do
+        {:done, fail(conn, @busy)}
+      else
+        vitals = character.meta.vitals || %{}
+        stats = character.meta.stats || %Stats{}
+
+        vitals = %{
+          vitals
+          | qi: vitals.max_qi || 0,
+            jing: vitals.max_jing || 0,
+            jingli: vitals.max_jingli || 0,
+            neili: vitals.max_neili || 0
+        }
+
+        {stats, _} = LearnGate.improve_skill(stats, "force")
+        combat = Combat.start_busy(character.meta.combat || %Combat{}, 6)
+
+        character = %{
+          character
+          | meta: %{
+              character.meta
+              | vitals: vitals,
+                stats: stats,
+                combat: combat,
+                temp: Map.put(character.meta.temp || %{}, "last_eat/dan(full)", System.system_time(:second))
+            },
+            inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+        }
+
+        Records.save(character)
+
+        conn =
+          conn
+          |> put_character(character)
+          |> Helpers.broadcast_vision(character.room_id, @vision, exclude_actor: true)
+          |> Helpers.render_to_player(String.replace(@vision, "$N", "你"))
+          |> prompt(CommandView, "prompt", %{})
+
+        {:done, conn}
+      end
+    end
+
+    defp fail(conn, text) do
+      conn
+      |> render(CommandView, "text", %{text: text})
+      |> prompt(CommandView, "prompt", %{})
+    end
+  end
+end

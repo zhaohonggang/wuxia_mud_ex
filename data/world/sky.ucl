@@ -401,6 +401,10 @@ item_desc = {
 
   chat_chance_combat = 100
   chat_msg_combat = ["blade.bafa", "powerup", "shield"]
+
+  coagents = [
+    { id = "xu ziling" startroom = "sky:sky4" help_msg = "{npc}大怒道：阁下欺人太甚，别怪我无情！\n" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/sky/npc/li.c by LPCConverter
@@ -638,6 +642,10 @@ chats = [
 
   chat_chance_combat = 100
   chat_msg_combat = ["hand.jie", "powerup", "shield"]
+
+  coagents = [
+    { id = "kou zhong" startroom = "sky:sky4" help_msg = "{npc}大怒道：阁下欺人太甚，别怪我无情！\n" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/sky/npc/obj/chijian.c by LPCConverter
@@ -892,6 +900,10 @@ chats = [
     "drop"
   ]
 
+  actions = [
+    { verb = "xi" handler = "do_xi_heshibi" }
+  ]
+
       meta = {
         value = 3000000
         weight = 10000
@@ -923,7 +935,7 @@ chats = [
         unit = "本"
         material = "paper"
         book = {
-          skill = "changsheng"
+          skill = "changsheng-jue"
           max_skill = 250
           exp_required = 100000
           jing_cost = 50
@@ -950,7 +962,7 @@ chats = [
         unit = "本"
         material = "paper"
         book = {
-          skill = "tiexian"
+          skill = "tiexian-quan"
           max_skill = 150
           exp_required = 0
           jing_cost = 20
@@ -977,7 +989,7 @@ chats = [
         unit = "本"
         material = "paper"
         book = {
-          skill = "siji"
+          skill = "siji-jianfa"
           max_skill = 150
           exp_required = 0
           jing_cost = 50
@@ -1004,7 +1016,7 @@ chats = [
         unit = "本"
         material = "paper"
         book = {
-          skill = "feilong"
+          skill = "feilong-shou"
           max_skill = 150
           exp_required = 0
           jing_cost = 100
@@ -1023,6 +1035,10 @@ chats = [
   verbs = [
     "get",
     "drop"
+  ]
+
+  actions = [
+    { verb = "xi" handler = "do_xi_sheli" }
   ]
 
       meta = {
@@ -1065,6 +1081,7 @@ chats = [
       meta = {
         value = 0
         unit = "粒"
+        only_do_effect = true
       }
     }
 
@@ -1086,7 +1103,7 @@ chats = [
         unit = "本"
         material = "paper"
         book = {
-          skill = "badao"
+          skill = "badao-daofa"
           max_skill = 150
           exp_required = 500000
           jing_cost = 80

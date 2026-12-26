@@ -233,6 +233,11 @@ defmodule Kantele.World.RoomActionHandlersTest do
                 "shenlong:haitan",
                 "shenlong:lin1",
                 "shenlong:zhang3",
+                "sky:sky1",
+                "sky:sky2",
+                "sky:sky3",
+                "sky:sky4",
+                "sky:sky5",
                 "taishan:shijin",
                 "tianlongsi:doushuai",
                 "tianlongsi:sanwugong",
@@ -428,6 +433,10 @@ defmodule Kantele.World.RoomActionHandlersTest do
       # 高昌：大殿 do_think、大门 do_turn
       assert RoomActionHandlers.registered?("gaochang:dadian", "do_think")
       assert RoomActionHandlers.registered?("gaochang:entrance", "do_turn")
+      # #31 天界云梯 do_move
+      for room <- ~w(sky:sky1 sky:sky2 sky:sky3 sky:sky4 sky:sky5) do
+        assert RoomActionHandlers.registered?(room, "do_move")
+      end
     end
   end
 end
