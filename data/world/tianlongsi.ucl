@@ -448,6 +448,9 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+      item_desc = {
+        zhuozi = { kind = "zhuozi_look" }
+      }
     }
 
   room_exits "tading" {
@@ -722,7 +725,7 @@ item_desc = {
   ]
 
   inquiries = [
-    { key = "舍利子" value = "(:ask_me():)" }
+    { key = "舍利子" value = { kind = "tianlongsi_ask_me" } }
   ]
 
   carry = [
@@ -828,7 +831,8 @@ item_desc = {
       description = "这是装舍利子的盒子,你似乎应该交还失主。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "open"
   ]
 
       meta = {
@@ -850,7 +854,8 @@ item_desc = {
       description = "这是一柱香,你可以点燃它(dian)。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "dian"
   ]
 
       meta = {
@@ -870,7 +875,8 @@ item_desc = {
       description = "这是一个庙里常见的香炉，用来让善男信女们插香(pushin)进愿。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "pushin"
   ]
 
       meta = {

@@ -25,10 +25,11 @@ defmodule Kantele.World.NpcActions.Decide do
     标记命中后设 `gender=无性`/`class=eunach`、加 `combat_exp`、全服 chat 广播并
     调用 `unconcious()`（A-5-i 补完，与 `Kantele.NPC.Haigonggong` 的 ask 二连）。
 
-  ## @todo 未移植
+  ## 已移出
 
-  - `register:entry` —— 水笙（`d/register/npc/shuisheng.c`）：邮箱注册流程，
-    Kantele 走 Web 账号，暂无对应机制（@todo）。
+  - `register:entry` —— 水笙（`d/register/npc/shuisheng.c`）：邮箱注册 `decide`
+    分支已由 `Kantele.World.NpcActions.RegisterEmail` 落地（#17），与 `register`
+    共用一份模块，本模块不再分派该房间。
 
   未命中分支返回 `:not_handled`（放行全局命令），与未注册时的 P7 行为一致。
   """

@@ -715,9 +715,11 @@ doors = {
   x = 0
   y = 0
   z = 7
+  # LPC d/quanzhou/xijie.c valid_leave：男玩家非巫师不得向西进杂货铺，
+  # 判定见 Kantele.World.Trap.QuanzhouXijieGuard。
 valid_leave = [
 {
-   condition = "dir == 'west' && ((string)me->query('gender') =='男性') && !wizardp(me)"
+   condition = "quanzhou_xijie_guard(me, dir)"
 direction = "west"
   message = "你个大老爷们儿去那干嘛！！"
 }
@@ -981,6 +983,9 @@ doors = {
     max_neili = 1000
   }
 
+  # LPC d/quanzhou/npc/chuanfu.c::unconcious() { ::die(); }
+  unconcious = "die"
+
   inquiries = [
     { key = "出海" value = "那儿不是有船么？别来烦我。" }
   ]
@@ -1060,8 +1065,9 @@ name = "红毛鬼"
     greet_delay = 1
   }
 
+  # LPC d/quanzhou/npc/hongmao.c greeting：按 startroom 条件分支，
+  # 由 Kantele.World.NpcGreeting.QuanzhouHongmao 派发；静态池仅存默认分支。
   greetings = [
-    { line = "红毛鬼抬手就是一枪，“砰”的一团火焰从枪口窜出。" },
     { line = "红毛鬼瞪着你，看了半天。" }
   ]
     }

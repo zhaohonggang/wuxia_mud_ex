@@ -67,6 +67,16 @@ defmodule Kantele.World.RoomActionHandlers do
   }
 
   @registry %{
+    # #26 泉州/澎湖/赤嵌三处 `enter chuan|zhou` 登船（含海上航程与到岸文案）
+    "quanzhou:chiqian" => %{
+      "do_enter" => {Kantele.World.RoomActions.Quanzhou.Enter, :run}
+    },
+    "quanzhou:haigang" => %{
+      "do_enter" => {Kantele.World.RoomActions.Quanzhou.Enter, :run}
+    },
+    "quanzhou:penghu" => %{
+      "do_enter" => {Kantele.World.RoomActions.Quanzhou.Enter, :run}
+    },
     "huashan:lianhua" => %{
       "do_tiao" => {Kantele.World.RoomActions.Huashan.Lianhua.Tiao, :run}
     },
@@ -91,6 +101,10 @@ defmodule Kantele.World.RoomActionHandlers do
     "emei:ssyb" => %{
       "do_climb" => {Kantele.World.RoomActions.VisionMove, :run},
       "do_bai" => {Kantele.World.RoomActions.LonelyBook, :run}
+    },
+    # 石经峪：du / study 研读金刚经，损精 + 佛学心得（do_study 专用模块）
+    "taishan:shijin" => %{
+      "do_study" => {Kantele.World.RoomActions.Taishan.Shinjin, :run}
     },
     # 纯消息 / 简单分支：走数据驱动的 MessageOnly（见 room_actions/message_only.ex）
     "hangzhou:liuzhuang" => %{
@@ -122,6 +136,11 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_give" => {Kantele.World.RoomActions.MessageOnly, :run},
       "do_drop" => {Kantele.World.RoomActions.MessageOnly, :run}
     },
+    # #17 阎罗殿：忘忧池洗点(washto)与投胎(born)，对应 yanluodian.c init()
+    "register:yanluodian" => %{
+      "do_wash" => {Kantele.World.RoomActions.Register.Yanluodian.Wash, :run},
+      "do_born" => {Kantele.World.RoomActions.Register.Yanluodian.Born, :run}
+    },
     # 位移样板（me->move(__DIR__"x") → Helpers.move_to/2 → Teleport.teleport/2）
     "lingxiao:juegu" => %{
       "do_pan" => {Kantele.World.RoomActions.Lingxiao.Juegu.Pan, :run}
@@ -151,7 +170,40 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_jump" => {Kantele.World.RoomActions.VisionMove, :run}
     },
     "gumu:taiyi2" => %{
-      "do_climb" => {Kantele.World.RoomActions.VisionMove, :run}
+      "do_climb" => {Kantele.World.RoomActions.VisionMove, :run},
+      "do_swim" => {Kantele.World.RoomActions.Gumu.Taiyi2.Swim, :run}
+    },
+    # #27 古墓：寒水潭潜(qian tan)、密室参悟(think wall)、正厅寒玉床(sleep)
+    "gumu:hanshuitan" => %{
+      "do_qian" => {Kantele.World.RoomActions.Gumu.Hanshuitan.Qian, :run}
+    },
+    "gumu:mishi2" => %{
+      "do_think" => {Kantele.World.RoomActions.Gumu.Mishi2.Think, :run}
+    },
+    "gumu:zhengting" => %{
+      "do_sleep" => {Kantele.World.RoomActions.Gumu.Zhengting.Sleep, :run}
+    },
+    # #28 兰州广场：明教弟子 zuan 钻地道入 mingjiao:didao2
+    "lanzhou:guangchang" => %{
+      "do_zuan" => {Kantele.World.RoomActions.Lanzhou.Guangchang.Zuan, :run}
+    },
+    # #29 私人宅院后院/后花园藤椅 sit（has_sit 离房清除由 RoomLeaveHandlers 负责）
+    "room:houyuan" => %{
+      "do_sit" => {Kantele.World.RoomActions.Room.Sit, :run}
+    },
+    "room:huayuan" => %{
+      "do_sit" => {Kantele.World.RoomActions.Room.Sit, :run}
+    },
+    "room:shufang" => %{
+      "do_sign" => {Kantele.World.RoomActions.Room.Shufang.Sign, :run}
+    },
+    # #30 白牛山青石卧/吐纳、扶峰山攀崖
+    "kunlun:bainiushan" => %{
+      "do_wo" => {Kantele.World.RoomActions.Kunlun.Bainiushan.Wo, :run},
+      "do_breathe" => {Kantele.World.RoomActions.Kunlun.Bainiushan.Breathe, :run}
+    },
+    "kunlun:fufengshan" => %{
+      "do_climb" => {Kantele.World.RoomActions.Kunlun.Fufengshan.Climb, :run}
     },
     "emei:hcawest" => %{
       "do_jump" => {Kantele.World.RoomActions.VisionMove, :run}
@@ -247,7 +299,13 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "foshan:pm_restroom" => %{
       "do_open" => {Kantele.World.RoomActions.Foshan.PmRestroom.Open, :run},
-      "do_close" => {Kantele.World.RoomActions.Foshan.PmRestroom.Close, :run}
+      "do_close" => {Kantele.World.RoomActions.Foshan.PmRestroom.Close, :run},
+      "do_look" => {Kantele.World.RoomActions.Foshan.PmRestroom.Look, :run}
+    },
+
+    # 佛山：英雄会馆后厅 do_look（看牌子/看板显示帮助），见 foshan/pmc/look.ex
+    "foshan:pmc" => %{
+      "do_look" => {Kantele.World.RoomActions.Foshan.Pmc.Look, :run}
     },
     "meizhuang:didao3" => %{
       "do_open" => {Kantele.World.RoomActions.Meizhuang.Didao3.Pull, :run}
@@ -456,6 +514,15 @@ defmodule Kantele.World.RoomActionHandlers do
     "shenlong:lin1" => %{
       "do_kan" => {Kantele.World.RoomActions.Shenlong.Lin1.Kan, :run}
     },
+    # 海滩：enter chuan 上船前往大海（haitan.c do_enter）
+    "shenlong:haitan" => %{
+      "do_enter" => {Kantele.World.RoomActions.Shenlong.Haitan.Enter, :run}
+    },
+
+    # 章老三：join shenlongjiao 加入神龙教（zhang3.c do_join）
+    "shenlong:zhang3" => %{
+      "do_join" => {Kantele.World.RoomActions.Shenlong.Zhang3.Join, :run}
+    },
     "xiakedao:gudi" => %{
       "do_mai" => {Kantele.World.RoomActions.Xiakedao.Gudi.Mai, :run}
     },
@@ -642,6 +709,19 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_cross" => {Kantele.World.RoomActions.Vehicle.Trigger, :run},
       "do_shang" => {Kantele.World.RoomActions.Vehicle.Trigger, :run}
     },
+    # 逍遥派酒家 order（点菜，发放米饭+水碗，按房间 state :ricewater 计数）。
+    # UCL shantang 已挂 actions = { order = "do_order" }。
+    "xiaoyao:shantang" => %{
+      "do_order" => {Kantele.World.RoomActions.Xiaoyao.Shanthang.Order, :run}
+    },
+    # 天龙寺：三无宫 dian（点燃香，置 marks/dian_temp）、兜率大士院 pushin（插香，
+    # random 命中则发锦盒）。UCL 已在 xiang/xianglu 加对应动词，此处注册 room 级 handler。
+    "tianlongsi:sanwugong" => %{
+      "do_dian" => {Kantele.World.RoomActions.Tianlongsi.Dian, :run}
+    },
+    "tianlongsi:doushuai" => %{
+      "do_pushin" => {Kantele.World.RoomActions.Tianlongsi.Pushin, :run}
+    },
     # ---- 无间道（P4-F）：say/enter/smash 三动词 ----
     # LPC `d/death/liudaolunhui/wujiandao.c` 的 init() 注册了 say/enter/smash 三动词。
     # do_say：诵诗授予无间闪电；do_enter：转世进入动画；do_smash：无间闪电神力攻击。
@@ -682,6 +762,41 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "city:wumiao2" => %{
       "do_pray" => {Kantele.World.RoomActions.City.Wumiao2.Pray, :run}
+    },
+
+    # ---- 丐帮：密室参悟杖法 / 树洞下密道 goto（#16 gaibang.comments.txt）----
+    # LPC `d/gaibang/mishi.c:do_think`（think wall）与
+    # `d/gaibang/undertre.c:do_goto`（goto <城市>，含 3 秒延时 arrival）。
+    "gaibang:mishi" => %{
+      "do_think" => {Kantele.World.RoomActions.Gaibang.Mishi.Think, :run}
+    },
+    "gaibang:undertre" => %{
+      "do_goto" => {Kantele.World.RoomActions.Gaibang.Undertre.Goto, :run}
+    },
+
+    # 灵州：努儿海 do_join("join yipintang") — 一品堂接引，见 lingzhou/nuerhai_join.ex
+    "lingzhou:yipinjieyin" => %{
+      "do_join" => {Kantele.World.RoomActions.Lingzhou.Nuerhai.Join, :run}
+    },
+
+    # 高昌大殿：do_think 参悟佛像基本拳脚（gaochang/dadian.c）
+    "gaochang:dadian" => %{
+      "do_think" => {Kantele.World.RoomActions.Gaochang.Dadian.Think, :run}
+    },
+
+    # 高昌大门：do_turn 扭门环开密道（gaochang/entrance.c）
+    "gaochang:entrance" => %{
+      "do_turn" => {Kantele.World.RoomActions.Gaochang.Entrance.Turn, :run}
+    },
+
+    # 灵鹫宫百丈涧：do_zou 走铁索向仙愁门（lingjiu/jian.c）
+    "lingjiu:jian" => %{
+      "do_zou" => {Kantele.World.RoomActions.Lingjiu.Jian.Zou, :run}
+    },
+
+    # 村庄：玄坛庙 do_enter("hole") — marks/王 时钻洞进小棚子，见 village/temple1/enter.ex
+    "village:temple1" => %{
+      "do_enter" => {Kantele.World.RoomActions.Village.Temple1.Enter, :run}
     }
   }
 

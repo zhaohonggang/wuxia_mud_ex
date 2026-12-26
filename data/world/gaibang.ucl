@@ -43,6 +43,13 @@ zones "gaibang" {
   x = 0
   y = 0
   z = 1
+behavior = "guarded_exit"
+behavior_config = {
+  guard_npc = "li sheng"
+  guard_directions = ["down"]
+  permit_module = "Kantele.Npc.Guarder"
+  permit_function = "permit_pass"
+}
     }
 
   room_exits "inhole" {
@@ -189,8 +196,9 @@ item_desc = {
   ]
 
 
+  # LPC 1dai.c: if (random(3) > 1) carry_object(staff)->wield() → 1/3 携带竹棒
   carry = [
-    { id = gaibang.items.staff.id },
+    { id = gaibang.items.staff.id chance = 3 },
     { id = gaibang.items.cloth.id }
   ]
 

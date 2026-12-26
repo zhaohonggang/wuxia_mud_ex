@@ -70,6 +70,16 @@ defmodule Kantele.Npc.EngageRule do
     Kantele.NPC.ZhouBotong.engage_decide(npc, attacker, type)
   end
 
+  # 泰山江百胜 accept_fight：fight_times >= 10 拒绝，< 10 放行并启动 checking 循环。
+  defp dynamic_decide("Kantele.NPC.Taishan.Jiang", npc, attacker, type) do
+    Kantele.NPC.Taishan.Jiang.engage_decide(npc, attacker, type)
+  end
+
+  # #9xx 王语嫣 accept_kill：聊天警告 + 段誉 help_girl（返回 :allow，放行至 do_decide）。
+  defp dynamic_decide("Kantele.NPC.WangYuyan", npc, attacker, type) do
+    Kantele.NPC.WangYuyan.engage_decide(npc, attacker, type)
+  end
+
   defp dynamic_decide(_, _npc, _attacker, _type), do: :allow
 
   @doc "是否为 competition 型接受规则（#968 周伯通 accept_fight）"

@@ -160,6 +160,12 @@ defmodule Kantele.Character.GiveEvent do
       {:xuedao_laozu} ->
         Kantele.World.XuedaoLaozuAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:huanghe_mazei} ->
+        Kantele.World.HuangheMazeiAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:huanghe_xiucai} ->
+        Kantele.World.HuangheXiucaiAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
           conn,
@@ -284,6 +290,12 @@ defmodule Kantele.Character.GiveEvent do
           {:xuedao_laozu} ->
             acc
 
+          {:huanghe_mazei} ->
+            acc
+
+          {:huanghe_xiucai} ->
+            acc
+
           {:shaolin_promotion, _rule} ->
             acc
 
@@ -309,6 +321,8 @@ defmodule Kantele.Character.GiveEvent do
               {:jiumozhi_book, _rule} = match -> match
               {:gaibang_jian} = match -> match
               {:xuedao_laozu} = match -> match
+              :huanghe_mazei -> {:huanghe_mazei}
+              :huanghe_xiucai -> {:huanghe_xiucai}
               :miss -> acc
             end
         end
@@ -452,6 +466,10 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "shaolin_lengjia"} = rule, item) do
     if rule.id == item.id, do: {:shaolin_lengjia, rule}, else: :miss
   end
+
+  # 黄河马贼 / 老秀才收钱：交给带玩家 temp 副作用的专用 accept 处理器。
+  defp rule_hit(%{kind: "huanghe_mazei"}, _item), do: :huanghe_mazei
+  defp rule_hit(%{kind: "huanghe_xiucai"}, _item), do: :huanghe_xiucai
 
   defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）
@@ -814,6 +832,8 @@ defmodule Kantele.Character.GiveEvent do
       |> apply_stats_delta(Map.get(data, :stats_delta) || %{})
       |> apply_family_patch(Map.get(data, :family_patch) || %{})
       |> delete_temp_keys(Map.get(data, :temp_delete) || [])
+      |> add_temp_keys(Map.get(data, :temp_add) || %{})
+      |> set_temp_keys(Map.get(data, :temp_set) || %{})
 
     # LPC 第 264-268 行：count > 10 → tell_object + set ke
     {character, ke_line} = maybe_unlock_lingshe(character)
@@ -899,6 +919,30 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   defp delete_temp_keys(character, _keys), do: character
+
+  # 赠与回执的 temp 自增（LPC ob->add_temp("mark/朱", n)）。
+  defp add_temp_keys(character, adds) when is_map(adds) and map_size(adds) > 0 do
+    meta =
+      Enum.reduce(adds, character.meta, fn {key, delta}, acc ->
+        PlayerMeta.add_temp(acc, key, delta)
+      end)
+
+    %{character | meta: meta}
+  end
+
+  defp add_temp_keys(character, _adds), do: character
+
+  # 赠与回执的 temp 写值（LPC ob->set_temp("mark/朱", 0)）。
+  defp set_temp_keys(character, sets) when is_map(sets) and map_size(sets) > 0 do
+    meta =
+      Enum.reduce(sets, character.meta, fn {key, value}, acc ->
+        PlayerMeta.put_temp(acc, key, value)
+      end)
+
+    %{character | meta: meta}
+  end
+
+  defp set_temp_keys(character, _sets), do: character
 
   defp reply_character_object(data, payload) do
     case Map.get(data, :reply_to) do

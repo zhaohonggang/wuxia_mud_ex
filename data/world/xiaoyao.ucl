@@ -484,9 +484,16 @@ behavior_config = {
   x = 1
   y = 0
   z = 0
-      flags = [
-        "outdoors"
-      ]
+    flags = [
+      "outdoors"
+    ]
+behavior = "guarded_exit"
+behavior_config = {
+  guard_npc = "gou du"
+  guard_directions = ["west"]
+  permit_module = "Kantele.Npc.Guarder"
+  permit_function = "permit_pass"
+}
     }
 
   room_exits "xiaodao4" {
@@ -625,9 +632,9 @@ name = "蒙面人"
 
 
   engage = {
-    fight = { accept = false }
-    hit = { accept = false }
-    kill = { accept = true }
+    fight = { accept = false msg = "王语嫣说道：小女子不会武功，这位{respect}放过我吧！" }
+    hit = { accept = false msg = "这么美丽的女子你也下得了手？" }
+    kill = { accept = true handler = "Kantele.NPC.WangYuyan" }
   }
     }
 

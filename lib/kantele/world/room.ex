@@ -1193,7 +1193,16 @@ defmodule Kantele.World.Room do
           :allow
 
         :guard ->
-          check_guarders_for_dir(room, context, mover)
+          # LPC `mumen.c::valid_leave` 仅在 `me->query("family")` 存在时才调用
+          # 孙婆婆的 `permit_pass`；无门派者直接走 `::valid_leave`。用
+          # `require_family = true` 如实表达这道前置门，避免把无门派玩家误拦。
+          cfg = Map.get(room, :behavior_config) || %{}
+
+          if Map.get(cfg, :require_family) in [true, "true"] and is_nil(mover_family(mover)) do
+            :allow
+          else
+            check_guarders_for_dir(room, context, mover)
+          end
       end
     end
 
@@ -4697,7 +4706,7 @@ defmodule Kantele.World.Room.LookEvent do
 
     context =
       context
-      |> assign(:room, with_long_description(context.data))
+      |> assign(:room, with_long_description(context.data, characters))
       |> assign(:characters, characters)
       |> assign(:item_instances, item_instances)
       # LPC `QUEST_D->hasQuest(this_player(), ob)` 需要当前查看者；LookView 用它
@@ -4819,12 +4828,109 @@ defmodule Kantele.World.Room.LookEvent do
   # `long_description/1` 无覆盖返回 nil，而无条件写 `description: nil` 会让
   # `LookView` 把 nil 混进文本列表 → `Kalevala.Output.Tags.parse_string(nil, ...)`
   # FunctionClauseError（任何一次 look 都崩，websocket 连接进程直接退出）。
-  defp with_long_description(room) do
-    case Kantele.World.Room.long_description(room) do
-      text when is_binary(text) and text != "" -> %{room | description: text}
-      _other -> room
+  #
+  # `characters` 为房间内角色快照，供依赖 `present(<npc>, this_object())`
+  # 的动态 long() 使用（如逍遥青草坪的 zhenlong / 杜若 / 段誉 分支）。
+  defp with_long_description(room, characters) do
+    base =
+      case Kantele.World.Room.long_description(room) do
+        text when is_binary(text) and text != "" -> text
+        _other -> Map.get(room, :description, "")
+      end
+
+    description = dynamic_long(base, room, characters)
+
+    %{room | description: description}
+  end
+
+  # LPC room `long()` 动态分支：按 room id + 场内角色追加文字。
+  # 目前仅青草坪（xiaoyao.qingcaop）启用；其它房间原样返回 base。
+  defp dynamic_long(base, room, characters) do
+    cond do
+      # 逍遥·青草坪：long() 按 zhenlong 状态与在场 NPC 分叉
+      String.contains?(room.id || "", "qingcaop") ->
+        qingcaop_long(base, room, characters)
+
+      true ->
+        base
     end
   end
+
+  # LPC d/xiaoyao/qingcaop.c long()：
+  #   query("zhenlong") 恒为 1（create() 中 set，全库无清除）→ 棋盘段；
+  #   present("duan yanqing") → 怪客段（末句随 zhenlong 选「棋盘。」/「众人。」）；
+  #   present("duan yu") → 有王语嫣/无王语嫣两段；
+  #   最终 `query("long") + sort_string(msg, 54)`（sort_string 仅 54 列折行）。
+  # 精确判定在场 NPC：先比中文名，再比 id 与 meta.aliases（含 "duan yu" 等拼音别名）。
+  defp qingcaop_long(base, room, characters) do
+    zhenlong? = zhenlong?(room_state(room))
+
+    msg =
+      if zhenlong? do
+        "    空地中间摆了一副棋盘，上面放了不少的子。一旁围着不少的人在观看，有的冥神思索，有的看似漫不经心。"
+      else
+        "    "
+      end
+
+    msg =
+      if character_present?(characters, "duan yanqing", "段延庆") do
+        msg <>
+          "旁边一怪客一袭青衫、容貌丑陋，冷酷异常，冷冷的看着" <>
+          if(zhenlong?, do: "棋盘。", else: "众人。")
+      else
+        msg
+      end
+
+    msg =
+      if character_present?(characters, "duan yu", "段誉") do
+        msg <>
+          if character_present?(characters, "wang yuyan", "王语嫣") do
+            "有一人最是奇特，长得风度翩翩，颇具富贵气相，却总是瞅着身旁一女子，色迷迷的样子真是让人心中窃笑。"
+          else
+            "有一人却是失魂落魄，六神无主，仿佛不见了什么重要东西似的。"
+          end
+      else
+        msg
+      end
+
+    base <> msg
+  end
+
+  # 从 room 结构体中取 state Map（Kalevala.World.Room 结构体的 :state 字段）
+  defp room_state(%{state: state}) when is_map(state), do: state
+  defp room_state(_), do: %{}
+
+  # LPC create() 中 set("zhenlong", 1) 且全库无清除 → 缺省为真；仅当显式 false/0 时关闭。
+  defp zhenlong?(state) do
+    case Map.get(state, "zhenlong") || Map.get(state, :zhenlong) do
+      nil -> true
+      false -> false
+      0 -> false
+      "0" -> false
+      _ -> true
+    end
+  end
+
+  defp character_present?(characters, alias_name, cn_name) when is_list(characters) do
+    keys =
+      [alias_name, cn_name, String.replace(alias_name, " ", "")]
+      |> Enum.map(&String.downcase/1)
+
+    Enum.any?(characters, fn c ->
+      meta = Map.get(c, :meta) || %{}
+      aliases = Map.get(meta, :aliases) || Map.get(c, :aliases) || []
+      haystacks =
+        [Map.get(c, :name), Map.get(c, :id) | List.wrap(aliases)]
+        |> Enum.reject(&is_nil/1)
+        |> Enum.map(&(to_string(&1) |> String.downcase()))
+
+      Enum.any?(keys, fn key ->
+        Enum.any?(haystacks, fn text -> text == key or String.contains?(text, key) end)
+      end)
+    end)
+  end
+
+  defp character_present?(_characters, _alias_name, _cn_name), do: false
 
   defp dead?(%{status: status, id: id}) when is_binary(status) do
     String.contains?(status, "尸体") or StatusTracker.dead?(id)

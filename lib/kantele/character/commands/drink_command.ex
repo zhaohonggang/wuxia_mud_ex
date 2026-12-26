@@ -75,22 +75,33 @@ defmodule Kantele.Character.DrinkCommand do
       {instance, item, character} ->
         meta = item.meta || %{}
 
-        # LPC drink.c：only_do_effect 优先于液体判定
-        cond do
-          Map.get(meta, :only_do_effect) || Map.get(meta, "only_do_effect") ->
-            drink_only_do_effect(conn, character, instance, item, meta)
-
-          Liquid.state(item, instance) != nil ->
-            drink_container(conn, character, instance, item)
-
-          drinkable?(item) ->
-            drink_effect(conn, character, instance, item)
-
-          true ->
+        # 逐物品自定义 do_drink（LPC `add_action("do_drink", "drink")` 的移植）
+        case Kantele.World.ItemDrinks.drink(conn, instance, item, character) do
+          {:done, conn} ->
             conn
-            |> render(CommandView, "text", %{text: "#{item.name} 可没法往嘴里灌。\n"})
-            |> prompt(CommandView, "prompt", %{})
+
+          :fallback ->
+            drink_fallback(conn, character, instance, item, meta)
         end
+    end
+  end
+
+  defp drink_fallback(conn, character, instance, item, meta) do
+    # LPC drink.c：only_do_effect 优先于液体判定
+    cond do
+      Map.get(meta, :only_do_effect) || Map.get(meta, "only_do_effect") ->
+        drink_only_do_effect(conn, character, instance, item, meta)
+
+      Liquid.state(item, instance) != nil ->
+        drink_container(conn, character, instance, item)
+
+      drinkable?(item) ->
+        drink_effect(conn, character, instance, item)
+
+      true ->
+        conn
+        |> render(CommandView, "text", %{text: "#{item.name} 可没法往嘴里灌。\n"})
+        |> prompt(CommandView, "prompt", %{})
     end
   end
 

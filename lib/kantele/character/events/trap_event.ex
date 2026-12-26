@@ -7,6 +7,7 @@ defmodule Kantele.Character.TrapEvent do
   本模块负责真正落地：
 
     * `{:set_temp, key, value}`  -> LPC `set_temp/3`
+    * `{:add_temp, key, delta}`  -> LPC `add_temp/3`
     * `{:delete_temp, key}`      -> LPC `delete_temp("bagua/count")`（删单个键）
     * `{:delete_prefix, prefix}` -> LPC `delete_temp("wuxing")`（删整棵子树）
     * `{:force_move, room_id}`   -> LPC `me->move(...)`
@@ -15,6 +16,7 @@ defmodule Kantele.Character.TrapEvent do
     * `{:damage, type, amount}`  -> LPC `me->receive_damage("jing", 50)`
     * `{:wound, type, amount}`   -> LPC `me->receive_wound("qi", 50)`
     * `{:faint}`                 -> LPC `me->unconcious()`
+    * `{:start_busy_if_idle, n}` -> LPC `if (!ob->is_busy()) ob->start_busy(n)`
     * `{:set_guilty, n}`         -> LPC `me->set("guilty", n)`（少林戒律院分支）
     * `{:set_env, key, value}`   -> LPC `me->set("combat/K_record", ...)` 等 set() 属性
     * `{:set_mark, key, value}`  -> LPC `me->set("story/sanfenjian", 1)`（剧情标记）
@@ -38,6 +40,7 @@ defmodule Kantele.Character.TrapEvent do
 
   import Kalevala.Character.Conn
 
+  alias Kantele.Character.Combat
   alias Kantele.Character.CommandView
   alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Records
@@ -88,6 +91,12 @@ defmodule Kantele.Character.TrapEvent do
   defp apply_effect(conn, {:set_temp, key, value}, texts) do
     # LPC set_temp/3
     meta = PlayerMeta.put_temp(current(conn).meta, key, value)
+    {stage(conn, %{current(conn) | meta: meta}), texts}
+  end
+
+  defp apply_effect(conn, {:add_temp, key, delta}, texts) do
+    # LPC add_temp/3：缺失键从 0 起步累加（如老秀才每次求教消耗 mark/朱 1 点）。
+    meta = PlayerMeta.add_temp(current(conn).meta, key, delta)
     {stage(conn, %{current(conn) | meta: meta}), texts}
   end
 
@@ -235,6 +244,19 @@ defmodule Kantele.Character.TrapEvent do
   defp apply_effect(conn, {:wound, type, amount}, texts) do
     # LPC me->receive_wound("qi", 50)
     {apply_feature(conn, &Damage.receive_wound(&1, type, amount), :receive_wound), texts}
+  end
+
+  # LPC `if (! ob->is_busy()) ob->start_busy(3)`（物品驱蜂打中对手时）
+  defp apply_effect(conn, {:start_busy_if_idle, rounds}, texts) do
+    character = current(conn)
+    combat = character.meta.combat || %Combat{}
+
+    if Combat.busy?(combat) do
+      {conn, texts}
+    else
+      {stage(conn, %{character | meta: %{character.meta | combat: Combat.start_busy(combat, rounds)}}),
+       texts}
+    end
   end
 
   defp apply_effect(conn, {:faint}, texts) do

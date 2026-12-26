@@ -23,6 +23,8 @@ defmodule Kantele.Character.CatcherCaptureEvent do
   alias Kantele.Character.CommandView
   alias Kantele.Character.ConditionEvent
   alias Kantele.Character.Teleport
+  alias Kantele.World.RegisterPrison
+  alias Kantele.World.Room
   alias Kantele.World.RoomActions.Break
   alias Kantele.World.RoomActions.Helpers
 
@@ -38,8 +40,23 @@ defmodule Kantele.Character.CatcherCaptureEvent do
     minutes = normalize_minutes(Map.get(data, :minutes, @minutes))
     by = Map.get(data, :by, "张召重")
 
+    # LPC get_into_prison：已在狱中属越狱抓回（catch_back），否则初次收押（catch_ob）。
+    # 必须在 Prison.capture 覆写刑期前判定。
+    caught_back? = Prison.in_prison?(name)
+    old_room = character.room_id
+
     # LPC get_into_prison 无 sender 时不发额外 rumor（捕快已在 catch_ob 里发过）。
     _ = Prison.capture(name, by, minutes, room_id)
+
+    {template, others_text} =
+      if caught_back?, do: RegisterPrison.catch_back(name), else: RegisterPrison.catch_ob(name)
+
+    broadcast_prison_text(
+      old_room,
+      String.replace(template, "$N", name),
+      others_text,
+      character.pid
+    )
 
     character = apply_prison_state(character, room_id)
     conn = put_character(conn, character)
@@ -102,6 +119,15 @@ defmodule Kantele.Character.CatcherCaptureEvent do
 
   defp normalize_minutes(minutes) when is_integer(minutes) and minutes > 0, do: minutes
   defp normalize_minutes(_), do: @minutes
+
+  # LPC catch_ob/catch_back 两段 message_vision（第一段含行动者自己，第二段排除）。
+  defp broadcast_prison_text(room_id, template, others_text, player_pid)
+       when is_binary(room_id) do
+    Room.tell_room(%{id: room_id}, template, [player_pid])
+    Room.tell_room(%{id: room_id}, others_text, [player_pid])
+  end
+
+  defp broadcast_prison_text(_room_id, _template, _others_text, _player_pid), do: :ok
 
   # LPC: set("startroom", prison); set("jing"/"eff_jing"/"qi"/"eff_qi", 1);
   #      set("jingli"/"neili", 0); delete("combat/need_catch")。

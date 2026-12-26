@@ -20,6 +20,7 @@ defmodule Kantele.Character.Events do
   alias Kantele.Character.ClosedStepEvent
   alias Kantele.Character.NewsAutoNoticeEvent
   alias Kantele.Character.SuicideStepEvent
+  alias Kantele.Character.TempClearEvent
   alias Kantele.Character.LandscapeRewardEvent
   alias Kantele.Character.TrapEvent
   alias Kantele.Character.VisionEvent
@@ -49,6 +50,11 @@ defmodule Kantele.Character.Events do
     # （会话态 + 角色进程自投递；必须注册在玩家首个 scope，见 N6 路由坑）
     module(SuicideStepEvent) do
       event("character/suicide_step", :step)
+    end
+
+    # #30 白牛山 do_breathe 的 call_out("delete_done", 5, me) 延迟清 temp
+    module(TempClearEvent) do
+      event("character/temp_clear", :call)
     end
 
     module(ConditionEvent) do
@@ -462,9 +468,10 @@ defmodule Kantele.Character.Events do
       event("yitian/result", :result)
     end
 
-    # NPC init() 回执（#1245 庄允城威望写入 + tell）。
+    # NPC init() 回执（#1245 庄允城威望写入 + tell；#17 register NPC 私有文案/发物/踢出）。
     module(NpcInitEvent) do
       event("npc/init/weiwang", :weiwang)
+      event("npc/init/effects", :effects)
     end
   end
 end

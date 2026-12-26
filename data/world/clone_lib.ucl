@@ -20198,6 +20198,14 @@ teach = {
     strike = "shenlong-baiwei"
   }
 
+  # LPC li.c inherit F_GUARDER：d/gaibang/inhole.c valid_leave 黎生 permit_pass。
+  # 采用 feature/guarder.c 默认文案（不自定义 guarder/refuse_*）。
+  meta = {
+    guarder = {
+      family = "丐帮"
+      msgs = {}
+    }
+  }
     }
 
 # LPC: C:/files/git/mud/kungfu/class/gaibang/liang.c
@@ -58212,6 +58220,18 @@ chats = [
     strike = "panyang-zhang"
   }
 
+  meta = {
+    guarder = {
+      family = "逍遥派"
+      msgs = {
+        refuse_other = "{npc}对{name}冷喝道：此处乃逍遥派禁地，旁人不得入内。"
+        pass = [
+          "{npc}点了点头。",
+          "{npc}对{name}说道：去吧。"
+        ]
+      }
+    }
+  }
     }
 
 # LPC: C:/files/git/mud/kungfu/class/xiaoyao/kanggl.c

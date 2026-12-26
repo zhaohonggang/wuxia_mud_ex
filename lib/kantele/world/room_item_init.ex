@@ -31,13 +31,19 @@ defmodule Kantele.World.RoomItemInit do
   alias Kalevala.Character.Conn
   alias Kantele.Character.ConditionEvent
   alias Kantele.Character.Conditions
+  alias Kantele.Character.Stats
+  alias Kantele.Character.Vitals
   alias Kantele.World.Item
   alias Kantele.World.Room
+  alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
 
   @poison_name "flower_poison"
   @poison_keyword "duanchang hua"
   @poison_base 30
   @poison_msg "你只觉一股淡香袭来,顿时脑中一阵麻木！\n"
+
+  # d/huanghe/shamo.c / shamo1.c init()：口渴广播
+  @shamo_thirst_msg "满天黄沙，$N感到喉咙冒烟，干渴难熬！\n"
 
   # d/city/ma_chufang.c：五毒教密信 + 密道提示框（色码已剥离）
   @ma_chufang_hint "\n你突然发现一只色彩斑斓的蜘蛛，竟似五毒教的独门密信。\n" <>
@@ -114,6 +120,86 @@ defmodule Kantele.World.RoomItemInit do
     end
   end
 
+  # LPC d/gaochang/shulin9.c / shulin10.c / shulin11.c / shulin12.c / shulin13.c init()：
+  # 进入迷宫甬道时，userp(me) 且 random(2) == 0，触发坠石机关，受 qi 伤害。
+  # 五间迷宫房共用同一逻辑。
+  def on_enter(conn, room_id, _present_fun)
+       when room_id in ["gaochang:shulin9", "gaochang:shulin10", "gaochang:shulin11",
+                        "gaochang:shulin12", "gaochang:shulin13"] do
+    case conn.character do
+      %{id: "player:" <> _} = character ->
+        if :rand.uniform(2) == 1 do
+          # LPC random(2) == 0：ex :rand.uniform(2) 返回 1..2，命中率等价（1/2）
+          vitals = Map.get(character.meta, :vitals) || %{}
+          new_vitals =
+            vitals
+            |> Vitals.damage(:qi, 30)
+            |> Vitals.wound(:qi, 30)
+
+          character = %{character | meta: %{character.meta | vitals: new_vitals}}
+          Records.save(character)
+
+          conn
+          |> put_character(character)
+          |> render_falling_rock()
+        else
+          conn
+        end
+
+      _ ->
+        conn
+    end
+  end
+
+  # LPC d/taishan/longmen.c init()：进入龙门时，dodge <= 10 掉下山崖，受 qi 伤害
+  # 并被移至 daizong，房间内广播摔落文案。
+  def on_enter(conn, "taishan:longmen", _present_fun) do
+    case conn.character do
+      %{id: "player:" <> _} = character ->
+        meta = character.meta || %{}
+        stats = Map.get(meta, :stats) || Map.get(meta, "stats")
+        vitals = Map.get(meta, :vitals) || Map.get(meta, "vitals")
+
+        cond do
+          is_map(stats) and is_map(vitals) and longmen_fall?(stats) ->
+            conn
+            |> apply_longmen_qi_damage(vitals)
+            |> broadcast_longmen_fall_vision()
+            |> RoomHelpers.move_to("taishan:daizong")
+            |> RoomHelpers.render_to_player("你从山上滚了下来，只觉得浑身无处不疼，还受了几处伤。\n")
+            |> broadcast_longmen_arrival_vision()
+
+          true ->
+            conn
+        end
+
+      _ ->
+        conn
+    end
+  end
+
+  # LPC d/huanghe/shamo.c / shamo1.c init()：每进一次沙漠扣饮水 10（下限 0），
+  # 并广播「满天黄沙，$N感到喉咙冒烟，干渴难熬！」。
+  def on_enter(conn, room_id, _present_fun)
+       when room_id in ["huanghe:shamo", "huanghe:shamo1"] do
+    case conn.character do
+      %{id: "player:" <> _} = character ->
+        meta = character.meta || %{}
+        vitals = Map.get(meta, :vitals) || %{}
+        water = Map.get(vitals, :water, 0) || 0
+        new_vitals = Map.put(vitals, :water, max(0, water - 10))
+        character = %{character | meta: %{meta | vitals: new_vitals}}
+        Records.save(character)
+
+        conn
+        |> put_character(character)
+        |> then(&RoomHelpers.broadcast_vision(&1, room_id, @shamo_thirst_msg))
+
+      _ ->
+        conn
+    end
+  end
+
   def on_enter(conn, _room_id, _present_fun), do: conn
 
   # LPC `30 + (int)me->query_condition("flower_poison")`
@@ -168,6 +254,58 @@ defmodule Kantele.World.RoomItemInit do
   end
 
   defp render_hint(conn, text) do
+    entry = %Conn.Text{data: text, newline: true}
+    Map.put(conn, :output, conn.output ++ [entry])
+  end
+
+  # ---- taishan:longmen init() 掉山崖辅助 ----
+
+  # LPC `random((int)me->query_skill("dodge")) <= 10`：ex 里 `:rand.uniform/1` 返回 1..n，
+  # 与 LPC `random/1`（0..n-1）概率略有差异（10/n vs 11/n），可接受。
+  defp longmen_fall?(%{skills: skills}) when is_map(skills) do
+    dodge = Map.get(skills, "dodge", 0)
+    dodge > 0 and :rand.uniform(dodge) <= 10
+  end
+
+  defp longmen_fall?(_), do: false
+
+  defp apply_longmen_qi_damage(conn, vitals) do
+    new_vitals =
+      vitals
+      |> Vitals.damage(:qi, 50)
+      |> Vitals.wound(:qi, 50)
+
+    character = conn.character
+    meta = %{character.meta | vitals: new_vitals}
+    character = %{character | meta: meta}
+    Records.save(character)
+    put_character(conn, character)
+  end
+
+  # LPC `message_vision(HIR"$N一不小心脚下踏了个空，... 啊...！\n"NOR, me)`
+  defp broadcast_longmen_fall_vision(conn) do
+    character = conn.character
+    name = character.name
+    text = "$N一不小心脚下踏了个空，... 啊...！\n"
+    Room.tell_room(%{id: "taishan:longmen"}, text, [character.pid])
+    conn
+  end
+
+  # LPC `tell_object(me, HIR"你从山上滚了下来，只觉得浑身无处不疼，还受了几处伤。\n"NOR)`
+  # 在 move_to 之后由调用方通过 RoomHelpers.render_to_player 发送。
+
+  # LPC `message("vision", ..., environment(me), me)`：me 已移至 daizong，在 daizong 广播，排除行动者。
+  defp broadcast_longmen_arrival_vision(conn) do
+    character = conn.character
+    name = character.name
+    text = "只见#{name}从山上骨碌碌地滚了下来，躺在地上半天爬不起来！\n"
+    Room.tell_room(%{id: "taishan:daizong"}, text, [character.pid])
+    conn
+  end
+
+  defp render_falling_rock(conn) do
+    text = "你一不小心触动了机关，顿时只听得头上一阵巨响，一块巨石当头落下。\n" <>
+           "一声惨叫，痛得几乎失去了知觉……\n"
     entry = %Conn.Text{data: text, newline: true}
     Map.put(conn, :output, conn.output ++ [entry])
   end

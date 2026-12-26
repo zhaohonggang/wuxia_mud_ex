@@ -41,6 +41,9 @@ import Kalevala.Character.Conn
 
 @ding_names ["丁春秋", "xingxiu_ding", "ding chunqiu", "ding"]
 
+# #17 register 区 NPC init()（陆天抒/李自成/韦小宝/花铁干/水笙/地藏王）
+@register_names ["陆天抒", "李自成", "韦小宝", "花铁干", "水笙", "地藏王"]
+
 # #13 皇宫侍卫（d/huanggong/npc/shiwei.c, shiwei2.c）：
 # init() 两条独立 if 分支（非 if/else）：
 #   1. interactive(ob) && query_condition("killer") → remove_call_out("kill_ob"); call_out("kill_ob", 1, ob)
@@ -70,6 +73,9 @@ import Kalevala.Character.Conn
   @doc "玩家进屋时触发 NPC 的 init()；返回 `{:vision, 文案}` 或 `:skip`。"
   def init(npc, player, conn) do
     cond do
+      register_init?(npc) ->
+        Kantele.World.NpcInit.Register.init(npc, player)
+
       daoguo_mu_ren_init?(npc) ->
         trigger_daoguo_repair_init(npc)
 
@@ -93,6 +99,9 @@ import Kalevala.Character.Conn
       shiwei_init?(npc, player) ->
         trigger_shiwei_init(npc, player, conn)
 
+      taishan_init?(npc, player) ->
+        Kantele.World.NpcInit.Taishan.init(npc, player, conn)
+
       true ->
         case ultra_init(npc, player) do
           text when is_binary(text) and text != "" -> {:vision, text}
@@ -100,6 +109,9 @@ import Kalevala.Character.Conn
         end
     end
   end
+
+  defp register_init?(%{name: name}) when is_binary(name), do: name in @register_names
+  defp register_init?(_), do: false
 
   # ---- inherit/char/snake.c init()：无雄黄且蛇毒奇巧 < 100 的玩家自动开战 ----
   #
@@ -421,6 +433,16 @@ import Kalevala.Character.Conn
   defp shiwei_init?(npc, player) do
     is_map(npc) and is_map(player) and shiwei?(npc)
   end
+
+  defp taishan_init?(%{name: name} = npc, player) when is_binary(name) and is_map(player) do
+    name in ["刀客", "剑客", "白衣武士", "红衣武士", "青衣武士"]
+  end
+
+  defp taishan_init?(%{meta: %{aliases: aliases}} = npc, player) when is_list(aliases) and is_map(player) do
+    Enum.any?(aliases, &(&1 in ["刀客", "剑客", "白衣武士", "红衣武士", "青衣武士"]))
+  end
+
+  defp taishan_init?(_npc, _player), do: false
 
   defp shiwei?(%{name: name}) when is_binary(name), do: name in @shiwei_names
   defp shiwei?(%{meta: %{aliases: aliases}}) when is_list(aliases) do

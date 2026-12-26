@@ -10,7 +10,8 @@ defmodule Kantele.World.Item.Consumable do
   - 实例键缺失时回落到定义值，旧存档行为不变。
   """
 
-  @keys [:food_remaining, :remaining, :mi_count]
+  # #27 `d/gumu/obj/ping.c::create()` 的 `set("jian", 5)`（蜂浆瓶余量）。
+  @keys [:food_remaining, :remaining, :mi_count, :jian]
 
   @doc "定义侧初值；无该概念返回 nil。"
   def definition(%Kalevala.World.Item{} = item, key) when key in @keys do

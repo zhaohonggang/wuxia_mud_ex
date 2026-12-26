@@ -134,18 +134,26 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "emei:st1",
                  "emei:st2",
                  "emei:xiaoshulin1",
-                 "foshan:pm_restroom",
-                 "fuzhou:houyuan",
-                 "fuzhou:laozhai",
-                 "guanwai:jingxiu",
+                "foshan:pm_restroom",
+                "foshan:pmc",
+                "fuzhou:houyuan",
+                "fuzhou:laozhai",
+                "gaibang:mishi",
+                "gaibang:undertre",
+                "gaochang:dadian",
+                "gaochang:entrance",
+                "guanwai:jingxiu",
                  "guanwai:xiuxishi",
                  "guiyun:matou",
                  "guiyun:taihu",
+                 "gumu:hanshuitan",
                  "gumu:houting",
                  "gumu:mishi1",
+                 "gumu:mishi2",
                  "gumu:mumen",
                  "gumu:taiyi1",
                  "gumu:taiyi2",
+                 "gumu:zhengting",
                  "hangzhou:liuzhuang",
                  "hangzhou:loveroom",
                  "heimuya:huoting",
@@ -185,11 +193,16 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "jueqing:underya2",
                  "jueqing:xiangfang1",
                  "kaifeng:hh_xiaozhu",
+                 "kunlun:bainiushan",
+                 "kunlun:fufengshan",
+                 "lanzhou:guangchang",
+                 "lingjiu:jian",
                  "lingxiao:didi",
                  "lingxiao:gate",
                  "lingxiao:juegu",
                  "lingxiao:shanya",
                  "lingxiao:wave",
+                 "lingzhou:yipinjieyin",
                  "meizhuang:didao3",
                  "meizhuang:gate",
                  "meizhuang:tianjing",
@@ -199,8 +212,15 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "motianya:mtyadi",
                  "quanzhen:diziju",
                  "quanzhen:fu_woshi",
-                 "register:prison",
+                 "quanzhou:chiqian",
+                 "quanzhou:haigang",
+                 "quanzhou:penghu",
+                "register:prison",
+                "register:yanluodian",
+                "room:houyuan",
+                 "room:huayuan",
                  "room:qianting",
+                 "room:shufang",
                  "room:zoudao",
                  "shaolin:beilin2",
                  "shaolin:guangchang1",
@@ -210,10 +230,16 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "shenfeng:shenfeng",
                  "shenfeng:yongdao3",
                  "shenfeng:yushi",
-                 "shenlong:lin1",
-                 "tiezhang:mishi",
+                "shenlong:haitan",
+                "shenlong:lin1",
+                "shenlong:zhang3",
+                "taishan:shijin",
+                "tianlongsi:doushuai",
+                "tianlongsi:sanwugong",
+                "tiezhang:mishi",
                  "tiezhang:wmfeng",
                  "tulong:boat2",
+                 "village:temple1",
                  "wanjiegu:entrance",
                  "wanjiegu:grassland",
                  "wanjiegu:tree_hole",
@@ -232,8 +258,9 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "xiakedao:gudi",
                  "xiakedao:midao4",
                  "xiakedao:xiaowu",
-                 "xiakedao:yadi",
-                 "xuedao:sroad8",
+                "xiakedao:yadi",
+                "xiaoyao:shantang",
+                "xuedao:sroad8",
                  "xueshan:chanshi",
                  "yanziwu:huanshi",
                  "yanziwu:lanyue",
@@ -273,6 +300,8 @@ defmodule Kantele.World.RoomActionHandlersTest do
       assert RoomActionHandlers.registered?("lingxiao:shanya", "do_open")
       assert RoomActionHandlers.registered?("foshan:pm_restroom", "do_open")
       assert RoomActionHandlers.registered?("foshan:pm_restroom", "do_close")
+      assert RoomActionHandlers.registered?("foshan:pm_restroom", "do_look")
+      assert RoomActionHandlers.registered?("foshan:pmc", "do_look")
       assert RoomActionHandlers.registered?("meizhuang:didao3", "do_open")
       # 剑冢埋剑谜题（P5-4i）
       assert RoomActionHandlers.registered?("huashan:jianzhong", "do_move")
@@ -394,6 +423,11 @@ defmodule Kantele.World.RoomActionHandlersTest do
       # city:guangchang 的 climb/enter 房间动作已移植
       assert RoomActionHandlers.registered?("city:guangchang", "do_climb")
       assert RoomActionHandlers.registered?("city:guangchang", "do_enter")
+      # 村庄：玄坛庙 do_enter("hole") 已移植
+      assert RoomActionHandlers.registered?("village:temple1", "do_enter")
+      # 高昌：大殿 do_think、大门 do_turn
+      assert RoomActionHandlers.registered?("gaochang:dadian", "do_think")
+      assert RoomActionHandlers.registered?("gaochang:entrance", "do_turn")
     end
   end
 end

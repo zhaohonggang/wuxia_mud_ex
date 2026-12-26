@@ -453,6 +453,14 @@ zones "lingjiu" {
       flags = [
         "outdoors"
       ]
+
+  valid_leave = [
+    {
+      condition = "lingjiu_damen_guard(me, dir)"
+      direction = "north"
+      message = "梅剑冷冷地说道：「此处乃独尊厅大门，非经门主许可，旁人不得入內。」"
+    }
+  ]
     }
 
   room_exits "damen" {
@@ -656,6 +664,14 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+
+  valid_leave = [
+    {
+      condition = "lingjiu_men2_guard(me, dir)"
+      direction = "east"
+      message = "竹剑挡住门口，说道：「书房内无要事，请勿擅入。」"
+    }
+  ]
     }
 
   room_exits "men2" {

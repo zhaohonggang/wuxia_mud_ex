@@ -14,6 +14,7 @@ defmodule Kantele.Character.MoveEvent do
   alias Kantele.World.Area
   alias Kantele.World.NpcActions.Helpers
   alias Kantele.World.Room
+  alias Kantele.World.RoomLeaveHandlers
   alias Kantele.World.SnowRegion
 
   # 按房间 id + 方向广播离开消息（对应 LPC valid_leave 中 return 1 后的
@@ -52,6 +53,7 @@ defmodule Kantele.Character.MoveEvent do
       |> put_character(character)
       |> move(:from, old_room, MoveView, "leave", %{})
       |> broadcast_room_leave_message(old_room, event.exit_name)
+      |> then(&RoomLeaveHandlers.run(&1, old_room, event.exit_name))
       |> move(:to, event.to, MoveView, "enter", %{})
       |> unsubscribe("rooms:#{old_room}", [], &unsubscribe_error/2)
       |> subscribe("rooms:#{event.to}", [], &subscribe_error/2)
@@ -494,6 +496,20 @@ defmodule Kantele.Character.MoveEvent do
   # LPC qiu.c greeting 的 `kill_ob(ob)`：台词播完后由 NPC 向玩家发起 kill。
   defp run_greeting_action(npc, character, {:kill, _player}) do
     Kantele.World.NpcActions.NpcAttack.kill_ob(npc, character)
+    :ok
+  end
+
+  # LPC greeting() 中对玩家 set_temp / delete_temp 的副作用（如马贼设 mazei 标记）。
+  # meta 只有角色进程能安全修改并落盘，故经 trap/effect 事件投回。
+  defp run_greeting_action(npc, character, {:trap_effects, effects}) when is_list(effects) do
+    if is_pid(Map.get(character, :pid)) do
+      send(character.pid, %Kalevala.Event{
+        from_pid: if(is_pid(Map.get(npc, :pid)), do: npc.pid, else: self()),
+        topic: "trap/effect",
+        data: %{effects: effects}
+      })
+    end
+
     :ok
   end
 

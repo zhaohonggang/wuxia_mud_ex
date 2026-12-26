@@ -65,7 +65,12 @@ defmodule Kantele.World.ItemActionHandlers do
     # `do_read` 冲突；实现见 `Kantele.World.ItemActions.Board`。
     "board_post" => {Kantele.World.ItemActions.Board, :run},
     "board_read" => {Kantele.World.ItemActions.Board, :run},
-    "board_discard" => {Kantele.World.ItemActions.Board, :run}
+    "board_discard" => {Kantele.World.ItemActions.Board, :run},
+    # #27 古墓蜂浆瓶（d/gumu/obj/ping.c）：战斗中 qufeng 驱蜂伤敌
+    "do_qufeng" => {Kantele.World.ItemActions.QuFeng, :run},
+    # #29 画纸（d/room/obj/paper.c）：draw / clear 作画与抹除
+    "do_draw" => {Kantele.World.ItemActions.Paper, :run},
+    "do_clear" => {Kantele.World.ItemActions.Paper, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

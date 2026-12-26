@@ -172,6 +172,10 @@ doors = {
   accept = [
     { kind = "any" accept = false }
   ]
+
+  inquiries = [
+    { key = "" value = { kind = "jinlin_ask" } }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/room/obj/advance.c by LPCConverter
@@ -180,7 +184,7 @@ doors = {
     items "advance" {
       name = "免费卡"
       aliases = ["card", "fee free card"]
-      description = ""
+      description = "这是一张高级住房免费卡，凭这张卡可以免费购买一套价格一千两黄金以下的住房一套。\n"
   verbs = [
     "get",
     "drop"
@@ -192,6 +196,7 @@ doors = {
         unit = "张"
         material = "paper"
         no_sell = 1
+        fee_free = 10000000
       }
     }
 
@@ -201,7 +206,7 @@ doors = {
     items "card" {
       name = "免费卡"
       aliases = ["card", "fee free card"]
-      description = ""
+      description = "这是一张住房免费卡，凭这张卡可以免费购买一套价格二千五百两黄金以下的住房一套。\n"
   verbs = [
     "get",
     "drop"
@@ -213,6 +218,7 @@ doors = {
         unit = "张"
         material = "paper"
         no_sell = 1
+        fee_free = 25000000
       }
     }
 
@@ -226,6 +232,10 @@ doors = {
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "draw" handler = "do_draw" },
+    { verb = "clear" handler = "do_clear" }
   ]
 
       meta = {
@@ -242,7 +252,7 @@ doors = {
     items "super" {
       name = "免费卡"
       aliases = ["card", "fee free card"]
-      description = ""
+      description = "这是一张超级住房免费卡，凭这张卡可以免费购买一套价格二万两黄金以下的住房一套。\n"
   verbs = [
     "get",
     "drop"
@@ -254,6 +264,7 @@ doors = {
         unit = "张"
         material = "paper"
         no_sell = 1
+        fee_free = 200000000
       }
     }
 
@@ -263,7 +274,7 @@ doors = {
     items "ultracard" {
       name = "免费卡"
       aliases = ["card", "fee free card"]
-      description = "这是一张无上住房免费卡，凭这张卡可以免费购买任何住房。"
+      description = "这是一张无上住房免费卡，凭这张卡可以免费购买任何住房。\n"
   verbs = [
     "get",
     "drop"
@@ -275,6 +286,7 @@ doors = {
         unit = "张"
         material = "paper"
         no_sell = 1
+        fee_free = 2000000000
       }
     }
 
@@ -883,6 +895,7 @@ doors = {
         weight = 200
         unit = "个"
         food = 30
+        food_remaining = 4
       }
     }
 
@@ -925,6 +938,7 @@ doors = {
         unit = "碗"
         material = "rice"
         food = 30
+        food_remaining = 4
       }
     }
 

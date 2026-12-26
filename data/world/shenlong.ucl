@@ -790,7 +790,7 @@ chats = [
   }
 
   inquiries = [
-    { key = "出海" value = "(: chu_hai :)" },
+    { key = "出海" value = { kind = "shenlong_chuanfu" } },
     { key = "灵蛇岛" value = "灵蛇岛上有一帮大恶人，千万不能去！" },
     { key = "神龙岛" value = "神龙岛上有一帮大恶人，千万不能去！" }
   ]

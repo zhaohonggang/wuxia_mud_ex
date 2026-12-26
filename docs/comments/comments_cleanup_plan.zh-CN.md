@@ -37,23 +37,23 @@
 | 11 | data/world/item.comments.txt | 147 | 已完成（8 块：zhang.c do_show/do_summon 缺 NPC 专属 handler ⚠️，其余 accept_object/accept_fight/ask_me 等 via UCL + 战斗系统等价 ✅；7 个 obj 文件 butian/chanhs/hantie/jingtie/tiancs/wujins/xuantie create/clonep via UCL items 全 ✅→`item_comments.md`；`.comments.txt` 已清空） | item_comments.md |
 | 12 | data/world/xuedao.comments.txt | 155 | 已完成（7 块，全实现；sroad7 雪崩 valid_leave 缺口已补齐，新建 trap/xuedao_avalanche.ex + trap.ex dispatch + xuedao.ucl 条件→`xuedao_comments.md`；`.comments.txt` 已清空） | xuedao_comments.md |
 | 13 | data/world/huanggong.comments.txt | 159 | 已完成（8 块，3 新补齐缺口 → inwell do_climb/do_jump、shiwei/shiwei2 init、yuchanda do_effect；shufang do_press 空目标、zoulang1 look_writing 未引用，合理跳过）→`huanggong_comments.md`；`.comments.txt` 已清空。 | huanggong_comments.md |
-| 14 | data/world/tianlongsi.comments.txt | 177 | 待处理 | tianlongsi_comments.md |
-| 15 | data/world/xiaoyao.comments.txt | 212 | 待处理 | xiaoyao_comments.md |
-| 16 | data/world/gaibang.comments.txt | 216 | 待处理 | gaibang_comments.md |
-| 17 | data/world/register.comments.txt | 258 | 待处理 | register_comments.md |
-| 18 | data/world/taishan.comments.txt | 283 | 待处理 | taishan_comments.md |
-| 19 | data/world/lingzhou.comments.txt | 284 | 待处理 | lingzhou_comments.md |
-| 20 | data/world/foshan.comments.txt | 291 | 待处理 | foshan_comments.md |
-| 21 | data/world/village.comments.txt | 305 | 待处理 | village_comments.md |
-| 22 | data/world/gaochang.comments.txt | 320 | 待处理 | gaochang_comments.md |
-| 23 | data/world/lingjiu.comments.txt | 323 | 待处理 | lingjiu_comments.md |
-| 24 | data/world/shenlong.comments.txt | 360 | 待处理 | shenlong_comments.md |
-| 25 | data/world/huanghe.comments.txt | 378 | 待处理 | huanghe_comments.md |
-| 26 | data/world/quanzhou.comments.txt | 422 | 待处理 | quanzhou_comments.md |
-| 27 | data/world/gumu.comments.txt | 423 | 待处理 | gumu_comments.md |
-| 28 | data/world/lanzhou.comments.txt | 430 | 待处理 | lanzhou_comments.md |
-| 29 | data/world/room.comments.txt | 467 | 待处理 | room_comments.md |
-| 30 | data/world/kunlun.comments.txt | 470 | 待处理 | kunlun_comments.md |
+| 14 | data/world/tianlongsi.comments.txt | 177 | 已完成（7 块，3 新补齐缺口 → tading look/zhuozi_look、laoniansengren ask_me/tianlongsi_ask_me、box do_open+open verb、xiang do_dian+dian verb、xianglu do_pushin+pushin verb；banruotai long()、munitang do_quit/do_exit/long()、laoniansengren greeting() 均由既有机制覆盖）→`tianlongsi_comments.md`；`.comments.txt` 已清空。 | tianlongsi_comments.md |
+| 15 | data/world/xiaoyao.comments.txt | 212 | 已完成（10 块，4 新补齐缺口 → qingcaop long()、shantang do_order+reset、xiaodao4 狗都守卫、wangyuyan accept_kill/fight/hit+long 性别三分支；6 个 obj create/clonep/is_container 由 UCL items 覆盖）→`xiaoyao_comments.md`；`.comments.txt` 已清空。 | xiaoyao_comments.md |
+| 16 | data/world/gaibang.comments.txt | 216 | 已完成（10 块，4 新补齐缺口 → inhole 黎生守卫、mishi do_think、undertre do_goto/arrival/look_map、po-bu long()；1dai 竹棒 1/3 carry 补齐；midao 临时容器与 5 个 obj clonep 由 UCL/引擎覆盖；发现上游新缺口 fight.h:lost() 破布发放链，已建任务 #285 并登记计划）→`gaibang_comments.md`；`.comments.txt` 已清空。 | gaibang_comments.md |
+| 17 | data/world/register.comments.txt | 258 | 已完成（13 块，新补齐 register 五间房 valid_leave、yanluodian washto/born、shuisheng register/decide、6 名 register NPC init、prison catch_back/catch_ob/free_ob + arch free 释放链）→`register_comments.md`；`.comments.txt` 已清空。 | register_comments.md |
+| 18 | data/world/taishan.comments.txt | 283 | 已完成（15 块，全实现；kedian 付房钱 valid_leave、kedian2 下楼删 rent_paid、longmen 掉山崖、nantian 北上守门、shijin do_study、dao-ke/jian-ke/wei-shi1/2/3 迎宾、jiang accept_fight/checking、seng-ren 接物、xiaoer 收钱问候 →`taishan_comments.md`；`.comments.txt` 已清空）| taishan_comments.md |
+| 19 | data/world/lingzhou.comments.txt | 284 | 已完成（12 块，全实现→`lingzhou_comments.md`；`.comments.txt` 已清空） | lingzhou_comments.md |
+| 20 | data/world/foshan.comments.txt | 291 | 已完成（9 块，全实现→`foshan_comments.md`；`.comments.txt` 已清空） | foshan_comments.md |
+| 21 | data/world/village.comments.txt | 305 | 已完成（15 块，全实现→`village_comments.md`；`.comments.txt` 已清空） | village_comments.md |
+| 22 | data/world/gaochang.comments.txt | 320 | 已完成（13 块，全实现→`gaochang_comments.md`；`.comments.txt` 已清空） | gaochang_comments.md |
+| 23 | data/world/lingjiu.comments.txt | 323 | 已完成（15 块，全实现→`lingjiu_comments.md`；`.comments.txt` 已清空） | lingjiu_comments.md |
+| 24 | data/world/shenlong.comments.txt | 360 | 已完成（19 块，3 缺口已补齐 → haitan do_enter、chuanfu chu_hai、zhang3 do_join；6 项已知差异记录 →`shenlong_comments.md`；`.comments.txt` 已清空） | shenlong_comments.md |
+| 25 | data/world/huanghe.comments.txt | 378 | 已完成（16 块，4 缺口已补齐 → kedian3 删 rent_paid、shamo/shamo1 步数出阵与口渴扣水、mazei 买路财、xiucai mark/朱 付费指点；3 项差异记录 →`huanghe_comments.md`；`.comments.txt` 已清空） | huanghe_comments.md |
+| 26 | data/world/quanzhou.comments.txt | 422 | 已完成（22 块，4 缺口已补齐 → chiqian/haigang/penghu 登船、xijie 男客守卫、chuanfu 昏迷即死、hongmao 开枪分支；4 项差异记录 →`quanzhou_comments.md`；`.comments.txt` 已清空） | quanzhou_comments.md |
+| 27 | data/world/gumu.comments.txt | 423 | 已完成（17 块，7 缺口已补齐 → hanshuitan do_qian、mishi2 do_think、mumen 孙婆婆守卫门、shandong 古墓派潜水门、taiyi2 do_swim、zhengting 寒玉床 do_sleep、ping do_qufeng；5 项差异记录 →`gumu_comments.md`；`.comments.txt` 已清空） | gumu_comments.md |
+| 28 | data/world/lanzhou.comments.txt | 430 | 已完成（25 块，2 缺口已补齐 → guangchang do_zuan、kedian3 删 rent_paid；4 项差异记录 →`lanzhou_comments.md`；`.comments.txt` 已清空） | lanzhou_comments.md |
+| 29 | data/world/room.comments.txt | 467 | 已完成（22 块，6 类缺口已补齐 → 后院/后花园藤椅 do_sit + has_sit 离房清除与起身文案、金临 accept_ask、免费卡 long/fee_free、宣纸 do_draw/do_clear、书房 do_sign、馒头/米饭 food_remaining；7 项差异记录 →`room_comments.md`；`.comments.txt` 已清空） | room_comments.md |
+| 30 | data/world/kunlun.comments.txt | 470 | 已完成（24 块，5 类缺口已补齐 → bainiushan 青石卧/吐纳/延迟清 marks/done、fufengshan 攀崖摔落、qianting/sanshengtang 守卫门、lyj_book 书名与派发键、xiangcha 香茶 do_drink；4 项差异记录 →`kunlun_comments.md`；`.comments.txt` 已清空） | kunlun_comments.md |
 | 31 | data/world/sky.comments.txt | 470 | 待处理 | sky_comments.md |
 | 32 | data/world/jueqing.comments.txt | 476 | 待处理 | jueqing_comments.md |
 | 33 | data/world/xueshan.comments.txt | 482 | 待处理 | xueshan_comments.md |
@@ -114,4 +114,17 @@
 - 已完成：`item.comments.txt`（第 11 个，147 行，8 块 zhang.c + 7 obj，do_show/do_summon 缺 NPC 专属 handler ⚠️，其余全 ✅→`item_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`xuedao.comments.txt`（第 12 个，155 行，7 块，全实现；sroad7 雪崩缺口已补齐→`xuedao_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`huanggong.comments.txt`（第 13 个，159 行，8 块；3 新补齐缺口 → inwell do_climb/do_jump、shiwei/shiwei2 init、yuchanda do_effect；shufang do_press 空目标、zoulang1 look_writing 未引用，合理跳过→`huanggong_comments.md`；`.comments.txt` 已清空）。
-- 下一：`tianlongsi.comments.txt`（第 14 个，177 行→`tianlongsi_comments.md`）。
+- 已完成：`tianlongsi.comments.txt`（第 14 个，177 行，7 块；3 新补齐缺口 → tading look/zhuozi_look、laoniansengren ask_me/tianlongsi_ask_me、box do_open+open verb、xiang do_dian+dian verb、xianglu do_pushin+pushin verb；banruotai long()、munitang do_quit/do_exit/long()、laoniansengren greeting() 均由既有机制覆盖→`tianlongsi_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`xiaoyao.comments.txt`（第 15 个，212 行，10 块；4 新补齐缺口 → qingcaop long() 动态四分支、shantang do_order+reset、xiaodao4 狗都守卫、wangyuyan accept_kill/fight/hit+long() 性别三分支；6 个 obj create/clonep/is_container 由 UCL items 覆盖→`xiaoyao_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`gaibang.comments.txt`（第 16 个，216 行，10 块；4 新补齐缺口 → inhole 黎生守卫 `guarded_exit`+`meta.guarder`、mishi `do_think` 参悟杖法、undertre `do_goto`/`arrival`/`look_map` 15 城密道、po-bu `long()` 动态破布；`1dai` 竹棒 1/3 `chance = 3` 补齐；midao 临时容器与 5 个 obj `clonep()` 由 UCL/引擎覆盖。新发现上游缺口：丐帮挑战获胜发放破布 `fight.h:lost()` 尚未实现，已建任务 #285 并登记 `docs/丐帮教学门控移植计划.zh-CN.md` §8）→`gaibang_comments.md`；`.comments.txt` 已清空。
+- 已完成：`register.comments.txt`（第 17 个，258 行，13 块；新补齐 `RoomLeaveHandlers` 五间房 `valid_leave` 副作用并接入 `MoveEvent.commit/2`、`yanluodian` `washto`/`born`（含世家改姓与剥落背包、`BornPlayer.grant/1`）、`shuisheng` `register`/`decide` 邮箱二连、6 名 register NPC `init()` 与 `npc/init/effects` 玩家侧执行器、`RegisterPrison` 抓回/收押/释放文案与 arch `free` 释放链；`yanluodian` 增 `chat_room` 标记与 `paizi` 编号出生地清单；差异：`VOID_OB` 送 `city:guangchang`、有 value 剥落物不落地面实例、`HELP_CMD` 弹窗无对应呈现层）→`register_comments.md`；`.comments.txt` 已清空；定向测试 `test/kantele/world/register_comments_test.exs` 14 tests, 0 failures。
+- 已完成：`taishan.comments.txt`（第 18 个，283 行，15 块，全实现；kedian 付房钱 valid_leave、kedian2 下楼删 rent_paid、longmen 掉山崖、nantian 北上守门、shijin do_study、dao-ke/jian-ke/wei-shi1/2/3 迎宾、jiang accept_fight/checking、seng-ren 接物、xiaoer 收钱问候 →`taishan_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`lingzhou.comments.txt`（第 19 个，284 行，12 块，全实现→`lingzhou_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`foshan.comments.txt`（第 20 个，291 行，9 块，全实现→`foshan_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`village.comments.txt`（第 21 个，305 行，15 块，全实现→`village_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`gaochang.comments.txt`（第 22 个，320 行，13 块，全实现→`gaochang_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`gumu.comments.txt`（第 27 个，423 行，17 块，7 缺口已补齐 → hanshuitan do_qian、mishi2 do_think、mumen 孙婆婆守卫门 + characters.sun.meta.guarder、shandong 古墓派潜水门、taiyi2 do_swim、zhengting 寒玉床 do_sleep、ping do_qufeng；5 项差异记录 →`gumu_comments.md`；`.comments.txt` 已清空；定向测试 25 tests, 0 failures）。
+- 已完成：`lanzhou.comments.txt`（第 28 个，430 行，25 块，2 缺口已补齐 → guangchang do_zuan 钻地道、kedian3 离房删 rent_paid；4 项差异记录 →`lanzhou_comments.md`；`.comments.txt` 已清空；定向测试 19 tests, 0 failures）。
+- 已完成：`room.comments.txt`（第 29 个，467 行，22 块，6 类缺口已补齐 → caihong/houyuan & panlong/huayuan do_sit + has_sit 离房清除与起身文案、jinlin accept_ask、obj/{advance,card,super,ultracard} long/fee_free、obj/paper do_draw/do_clear、panlong/shufang do_sign、roomobj/{mantou,rice} food_remaining；7 项差异记录 →`room_comments.md`；`.comments.txt` 已清空；定向测试 14 tests, 0 failures）。
+- 已完成：`kunlun.comments.txt`（第 30 个，470 行，24 块，5 类缺口已补齐 → bainiushan do_wo/do_breathe/delete_done/valid_leave 清 marks/wo、fufengshan do_climb 摔落与登顶、qianting/sanshengtang 西华子/班淑娴守卫门、lyj_book 书名与 ItemStudy 派发键、xiangcha do_drink 补水回精余量；4 项差异记录 →`kunlun_comments.md`；`.comments.txt` 已清空；定向测试 13 tests, 0 failures）。
+- 下一：`sky.comments.txt`（第 31 个，470 行→`sky_comments.md`）。

@@ -52,7 +52,9 @@ defmodule Kantele.World.NpcActionHandlers do
   - `decide` 二连：陆小凤（guiyun:taihu，发引荐书信）/ 黄真
     （xiangyang:qianzhuang，商业协会入退）复用
     `Kantele.World.NpcActions.Decide`，按 room_id 分派。海公公
-    （beijing:dongchang，昏迷红区）/ 水笙（register:entry，邮箱注册）暂未移植。
+    （beijing:dongchang，昏迷红区）由 `Decide` 落地；水笙
+    （register:entry，邮箱注册）的 `register` / `decide` 二连已由
+    `Kantele.World.NpcActions.RegisterEmail` 落地（#17）。
 
   - `serve` 二连：梅庄/郭府厨师（`meizhuang:chufang`、`wuguan:guofu_fanting`），
     `Kantele.World.NpcActions.Serve`，两份 LPC 实现逐字相同，复用一份
@@ -327,6 +329,15 @@ defmodule Kantele.World.NpcActionHandlers do
       "cuihuo" => {Kantele.World.NpcActions.Smith, :run},
       "repair" => {Kantele.World.NpcActions.Smith, :run},
       "xiuli" => {Kantele.World.NpcActions.Smith, :run}
+    },
+    # 村庄：王小二 do_bihua（bihua 动词），见 npc_actions/village_wang_bihua.ex
+    "village:temple2" => %{
+      "bihua" => {Kantele.World.NpcActions.VillageWangBihua, :run}
+    },
+    # #17 水笙邮箱注册二连（d/register/npc/shuisheng.c do_register/do_decide）
+    "register:entry" => %{
+      "register" => {Kantele.World.NpcActions.RegisterEmail, :run},
+      "decide" => {Kantele.World.NpcActions.RegisterEmail, :run}
     }
   }
 

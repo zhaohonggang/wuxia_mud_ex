@@ -45,6 +45,13 @@ defmodule Kantele.World.Trap do
   alias Kantele.World.Trap.ShaolinGate
   alias Kantele.World.Trap.TaohuaMaze
   alias Kantele.World.Trap.XuedaoAvalanche
+  alias Kantele.World.Trap.GaochangLongRoad
+  alias Kantele.World.Trap.LingjiuDamenGuard
+  alias Kantele.World.Trap.LingjiuMen2Guard
+  alias Kantele.World.Trap.LingzhouJiangjungateGuard
+  alias Kantele.World.Trap.HuangheShamo
+  alias Kantele.World.Trap.QuanzhouXijieGuard
+  alias Kantele.World.Trap.GumuShandongDive
 
   @doc """
   房间 + 移动者 + 方向 -> `{:allow, effects}` | `{:block, msg, effects}`
@@ -91,6 +98,13 @@ defmodule Kantele.World.Trap do
           String.contains?(c, "shaolin_gate(") -> :shaolin_gate
           String.contains?(c, "taohua_maze(") -> :taohua_maze
           String.contains?(c, "xuedao_avalanche(") -> :xuedao_avalanche
+          String.contains?(c, "gaochang_long_road(") -> :gaochang_long_road
+          String.contains?(c, "lingjiu_damen_guard(") -> :lingjiu_damen_guard
+          String.contains?(c, "lingjiu_men2_guard(") -> :lingjiu_men2_guard
+          String.contains?(c, "lingzhou_jiangjungate_guard(") -> :lingzhou_jiangjungate_guard
+          String.contains?(c, "huanghe_shamo(") -> :huanghe_shamo
+          String.contains?(c, "quanzhou_xijie_guard(") -> :quanzhou_xijie_guard
+          String.contains?(c, "gumu_shandong_dive(") -> :gumu_shandong_dive
           true -> nil
         end
 
@@ -133,6 +147,27 @@ defmodule Kantele.World.Trap do
   # 强制传送到 sroad8（逃命）或 sroad5（埋没）。
   defp run(:xuedao_avalanche, _room, mover, dir),
     do: XuedaoAvalanche.evaluate(mover, dir, nil)
+
+  defp run(:gaochang_long_road, _room, mover, dir),
+    do: GaochangLongRoad.evaluate(mover, dir)
+
+  defp run(:lingjiu_damen_guard, room, mover, dir),
+    do: LingjiuDamenGuard.evaluate(mover, dir, room)
+
+  defp run(:lingjiu_men2_guard, room, mover, dir),
+    do: LingjiuMen2Guard.evaluate(mover, dir, room)
+
+  defp run(:lingzhou_jiangjungate_guard, room, mover, dir),
+    do: LingzhouJiangjungateGuard.evaluate(mover, dir, room)
+
+  defp run(:huanghe_shamo, _room, mover, dir),
+    do: HuangheShamo.evaluate(mover, dir)
+
+  defp run(:quanzhou_xijie_guard, _room, mover, dir),
+    do: QuanzhouXijieGuard.evaluate(mover, dir)
+
+  defp run(:gumu_shandong_dive, _room, mover, dir),
+    do: GumuShandongDive.evaluate(mover, dir)
 
   defp temp_of(mover), do: Map.get(Map.get(mover, :meta) || %{}, :temp) || %{}
 

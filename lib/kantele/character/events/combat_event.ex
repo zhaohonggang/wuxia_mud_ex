@@ -1424,16 +1424,75 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   defp competition_lost(conn, character, attacker) do
-    case challenge_class(character) do
-      nil -> zhou_competition_lost(conn, character, attacker)
-      class -> challenger_competition_lost(conn, character, attacker, class)
+    cond do
+      gaibang_jian?(character) ->
+        gaibang_competition_lost(conn, character, attacker)
+
+      challenge_class(character) == nil ->
+        zhou_competition_lost(conn, character, attacker)
+
+      true ->
+        class = challenge_class(character)
+        challenger_competition_lost(conn, character, attacker, class)
     end
   end
+
+  @doc false
+  def gaibang_jian?(%{meta: %Kantele.Character.NonPlayerMeta{} = meta}) do
+    Map.get(meta, :title) == "丐帮九袋长老"
+  end
+
+  def gaibang_jian?(_), do: false
 
   defp challenge_class(%{meta: %{env: env}}) when is_map(env),
     do: Map.get(env, "challenge_class")
 
   defp challenge_class(_character), do: nil
+
+  # 丐帮简长老 fight.h:lost()：战胜简长老的挑战者获得破布 + have_cloth/newtitle 标记。
+  # 对应 LPC：
+  #   me = query_competitor();
+  #   me->set_temp("newtitle", query("title"));
+  #   me->set_temp("have_cloth", 1);
+  #   ob = new("/d/gaibang/npc/obj/po-bu");
+  #   ob->set("owner", me->name(1));
+  #   ob->set("from", this_object()->name(1));
+  #   ob->move(this_object());
+  #   command("say 厉害，厉害。既然你胜过了我，这块破布就拿去吧。");
+  #   command("give po bu to " + me->query("id"));
+  #   ::lost();
+  #
+  # ex 侧：NPC 进程广播 say 文案、复位竞争状态，并向挑战者进程发送
+  # `combat/enemy-died`（gaibang_lost: true），由挑战者进程落地 temp 标记
+  # + 发放 gaibang:po_bu（meta.owner/me->name(1), meta.from/this_object()->name(1)）。
+  defp gaibang_competition_lost(conn, character, attacker) do
+    # 1. 房间广播 say 文案（LPC command("say ...")）
+    Room.tell_room(
+      %Room{id: character.room_id},
+      "#{character.name}说道：厉害，厉害。既然你胜过了我，这块破布就拿去吧。\n"
+    )
+
+    # 2. 向挑战者（attacker = 玩家）进程发送事件，由其进程落地 temp + 发放破布
+    if is_pid(Map.get(attacker, :pid)) do
+      send(attacker.pid, %Event{
+        from_pid: self(),
+        topic: "combat/enemy-died",
+        data: %{
+          id: character.id,
+          name: character.name,
+          gaibang_lost: true,
+          newtitle: Map.get(character.meta, :title),
+          have_cloth: 1,
+          item_id: "gaibang:po_bu",
+          item_owner: attacker.name,
+          item_from: character.name
+        }
+      })
+    end
+
+    # 3. NPC 不死亡，仅重置 vitals/combat（对应 LPC ::lost() 后续处理）
+    reset_competition_character(conn, character)
+  end
 
   # 周伯通专属的左右互搏教学结算（保持原路径不变）。
   defp zhou_competition_lost(conn, character, attacker) do
@@ -2402,6 +2461,41 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   # ---- 敌人变化 ----
+
+  # 丐帮简长老 fight.h:lost()：挑战者胜仗后，在攻击方进程落地
+  # me->set_temp("newtitle"/"have_cloth") 并发放 gaibang:po_bu（meta.owner/from）。
+  def enemy_died(conn, %{data: %{gaibang_lost: true} = data}) do
+    character = conn.character
+
+    # LPC me->set_temp("newtitle", query("title")) / set_temp("have_cloth", 1)
+    temp =
+      Map.merge(Map.get(character.meta, :temp) || %{}, %{
+        "newtitle" => Map.get(data, :newtitle),
+        "have_cloth" => Map.get(data, :have_cloth)
+      })
+    meta = Map.put(character.meta, :temp, temp)
+    character = %{character | meta: meta}
+    conn = put_character(conn, character)
+
+    # LPC ob = new(po_bu); ob->set("owner", me->name(1));
+    #   ob->set("from", this_object()->name(1)); command("give po bu to ...")
+    item_id = Map.get(data, :item_id)
+    owner = Map.get(data, :item_owner)
+    from_npc = Map.get(data, :item_from)
+
+    conn =
+      case item_id && Kantele.World.Items.get(item_id) do
+        {:ok, _item} ->
+          Helpers.give_item(conn, item_id, meta: %{"owner" => owner, "from" => from_npc})
+
+        _ ->
+          conn
+      end
+
+    conn
+    |> render(CommandView, "text", %{text: "\n你获得了一块破布。\n"})
+    |> prompt(CommandView, "prompt", %{})
+  end
 
   def enemy_died(conn, %{data: %{id: id, exp: exp, potential: potential} = reward}) do
     character = conn.character

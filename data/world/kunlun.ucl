@@ -623,6 +623,13 @@ doors = {
   x = 0
   y = -2
   z = 0
+  behavior = "guarded_exit"
+  behavior_config = {
+    guard_npc = "xi huazi"
+    guard_directions = ["south"]
+    permit_module = "Kantele.Npc.Guarder"
+    permit_function = "permit_pass"
+  }
     }
 
   room_exits "qianting" {
@@ -675,6 +682,13 @@ doors = {
   flags = [
     "startroom"
   ]
+  behavior = "guarded_exit"
+  behavior_config = {
+    guard_npc = "ban shuxian"
+    guard_directions = ["north"]
+    permit_module = "Kantele.Npc.Guarder"
+    permit_function = "permit_pass"
+  }
     }
 
   room_exits "sanshengtang" {
@@ -1618,8 +1632,8 @@ doors = {
 # Zone: kunlun
 
     items "lyj_book" {
-      name = "Item"
-      aliases = ["shu", "book"]
+      name = "两仪剑心得"
+      aliases = ["shu", "book", "xinde"]
       description = "这是昆仑派前人所总结的正两仪剑法的秘籍。"
   verbs = [
     "get",
@@ -1632,7 +1646,7 @@ doors = {
         unit = "本"
         material = "paper"
         book = {
-          skill = "liangyi"
+          skill = "liangyi-jian"
           max_skill = 180
           exp_required = 100000
           jing_cost = 40
@@ -1904,6 +1918,10 @@ doors = {
         value = 10
         weight = 50
         unit = "杯"
+        remaining = 2
+        drink_supply = 25
+        only_do_effect = true
+        can_drink = true
       }
     }
 

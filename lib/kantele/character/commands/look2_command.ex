@@ -79,6 +79,30 @@ defmodule Kantele.Character.Look2Command do
   @weapon_slots [:weapon, :secondary_weapon]
   @armor_slots [:cloth, :head, :feet, :waist, :hands, :neck, :cloak, :finger]
 
+  # LPC sort_string/2 不折行的尾随标点（同 cook_command.ex）
+  @no_break_graphemes [
+    "’",
+    "”",
+    "、",
+    "。",
+    "！",
+    "）",
+    "，",
+    "：",
+    "；",
+    "？",
+    " ",
+    "!",
+    "\"",
+    "'",
+    ")",
+    ",",
+    ".",
+    ":",
+    ";",
+    "?"
+  ]
+
   def run_bare(conn, _params), do: run(conn, %{"rest" => ""})
 
   def run(conn, params), do: run(conn, params, :look2)
@@ -454,7 +478,7 @@ defmodule Kantele.Character.Look2Command do
       broadcast_watching(conn, me, obj)
     end
 
-    str = league_prefix(meta) <> long_of(obj)
+    str = league_prefix(meta) <> long_of(obj, me)
 
     str = str <> riding_line(obj, pro)
 
@@ -503,15 +527,36 @@ defmodule Kantele.Character.Look2Command do
   end
 
   # LPC `obj->long()`：玩家没有 long 属性 → 返回名字；NPC 用 loader 的 description。
-  defp long_of(obj) do
+  # 特例：王语嫣（d/xiaoyao/npc/wangyuyan.c）按查看者性别分叉返回三套文案。
+  defp long_of(obj, viewer) do
     if Look2.player?(obj) do
       to_string(Map.get(obj, :name) || "")
     else
-      description = Map.get(obj, :description)
+      wangyuyan_long(obj, viewer) ||
+        case Map.get(obj, :description) do
+          description when is_binary(description) and description != "" -> description
+          _ -> to_string(Map.get(obj, :name) || "")
+        end
+    end
+  end
 
-      if is_binary(description) and description != "",
-        do: description,
-        else: to_string(Map.get(obj, :name) || "")
+  defp wangyuyan_long(obj, viewer) do
+    id = to_string(Map.get(obj, :id) || "")
+    name = to_string(Map.get(obj, :name) || "")
+
+    if name == "王语嫣" or String.contains?(id, "wangyuyan") do
+      case Look2.gender_of(viewer || %{}) do
+        "男性" ->
+          "眼前是如此一位美貌女子，无法用言辞形容。便是天上仙女，只怕也不过如此。\n"
+
+        "女性" ->
+          "你心前如遭痛击，眼前女子如此美貌，大概自己再长一百年也比不上了。\n"
+
+        _ ->
+          "一位仙女般的女子里在面前，不带一丝人间烟火气，你真后悔当初一刀爽快了。\n"
+      end
+    else
+      nil
     end
   end
 
@@ -948,7 +993,8 @@ defmodule Kantele.Character.Look2Command do
     snapshot = room_snapshot(conn, character)
     data = Map.get(snapshot, :data) || %{}
     name = Map.get(snapshot, :name) || Map.get(data, :name) || ""
-    description = room_description(data)
+    characters = Map.get(Map.get(snapshot, :private, %{}), :characters, [])
+    description = room_description(data, characters)
 
     str = @hic <> to_string(name) <> @nor <> " - " <> "\n    " <> description <> @nor
     str = str <> exits_line(data)
@@ -957,14 +1003,81 @@ defmodule Kantele.Character.Look2Command do
     text(conn, str)
   end
 
-  defp room_description(data) do
-    case Kantele.World.Room.long_description(data) do
-      text when is_binary(text) and text != "" -> text
-      _ -> to_string(Map.get(data, :description) || "")
+  defp room_description(data, characters \\ []) do
+    base =
+      case Kantele.World.Room.long_description(data) do
+        text when is_binary(text) and text != "" -> text
+        _ -> to_string(Map.get(data, :description) || "")
+      end
+
+    # 逍遥·青草坪 long() 动态分支（look2 文字版）
+    if Map.get(data, :name) == "青草坪" or
+         String.contains?(to_string(Map.get(data, :id) || ""), "qingcaop") do
+      qingcaop_long(base, characters)
+    else
+      base
     end
   rescue
     _ -> to_string(Map.get(data, :description) || "")
   end
+
+  # LPC d/xiaoyao/qingcaop.c long() 精确文案（look2 文字版）
+  defp qingcaop_long(base, characters) do
+    # create() set("zhenlong", 1)，全库无清除
+    zhenlong? = true
+
+    msg =
+      if zhenlong? do
+        "    空地中间摆了一副棋盘，上面放了不少的子。一旁围着不少的人在观看，有的冥神思索，有的看似漫不经心。"
+      else
+        "    "
+      end
+
+    msg =
+      if character_present?(characters, "duan yanqing", "段延庆") do
+        msg <>
+          "旁边一怪客一袭青衫、容貌丑陋，冷酷异常，冷冷的看着" <>
+          if(zhenlong?, do: "棋盘。", else: "众人。")
+      else
+        msg
+      end
+
+    msg =
+      if character_present?(characters, "duan yu", "段誉") do
+        msg <>
+          if character_present?(characters, "wang yuyan", "王语嫣") do
+            "有一人最是奇特，长得风度翩翩，颇具富贵气相，却总是瞅着身旁一女子，色迷迷的样子真是让人心中窃笑。"
+          else
+            "有一人却是失魂落魄，六神无主，仿佛不见了什么重要东西似的。"
+          end
+      else
+        msg
+      end
+
+    base <> msg
+  end
+
+  defp character_present?(characters, alias_name, cn_name) when is_list(characters) do
+    keys =
+      [alias_name, cn_name, String.replace(alias_name, " ", "")]
+      |> Enum.map(&String.downcase/1)
+
+    Enum.any?(characters, fn c ->
+      meta = Map.get(c, :meta) || %{}
+      aliases = Map.get(meta, :aliases) || Map.get(c, :aliases) || []
+
+      haystacks =
+        [Map.get(c, :name), Map.get(c, :id) | List.wrap(aliases)]
+        |> Enum.reject(&is_nil/1)
+        |> Enum.map(&(to_string(&1) |> String.downcase()))
+
+      Enum.any?(keys, fn key ->
+        Enum.any?(haystacks, fn text -> text == key or String.contains?(text, key) end)
+      end)
+    end)
+  end
+
+  defp character_present?(_characters, _alias_name, _cn_name), do: false
 
   # LPC look2.c L205-220
   defp exits_line(data) do
@@ -1196,7 +1309,7 @@ defmodule Kantele.Character.Look2Command do
 
     %{
       name: to_string(Map.get(item, :name) || ""),
-      description: Map.get(item, :description),
+      description: dynamic_item_description(item, instance_meta, Map.get(instance, :item_id)),
       board: Kantele.World.Boards.board_of_item(item),
       item_def: item,
       prop: pick_prop(meta),
@@ -1212,6 +1325,67 @@ defmodule Kantele.Character.Look2Command do
     }
   rescue
     _ -> empty_item_view(instance)
+  end
+
+  # LPC `d/gaibang/npc/obj/po-bu.c long()`：
+  #   `if (query("owner") && query("from"))` 时按「从 X 处得来的破布…今日接受 Y 挑战…」
+  #   覆盖静态 long，并过 `sort_string(msg, 54)` 折行；否则取 UCL 静态 description。
+  #   owner/from 由 fight.h:lost() 写进物品实例 meta（与 gaibang_jian_accept.ex 同形状）。
+  defp dynamic_item_description(item, instance_meta, item_id) do
+    description = Map.get(item, :description)
+    owner = Map.get(instance_meta, :owner) || Map.get(instance_meta, "owner")
+    from = Map.get(instance_meta, :from) || Map.get(instance_meta, "from")
+
+    if owner && from && po_bu_item?(item_id, item) do
+      msg =
+        "这是一块从" <>
+          to_string(from) <>
+          "处得来的破布，散发着一阵油臭。凭此可直接向简长老要求升袋。" <>
+          "只见破布上写着「今日接受" <>
+          to_string(owner) <>
+          "挑战技胜一筹，同意升袋」几个歪歪斜斜的字。"
+
+      sort_string(msg, 54)
+    else
+      description
+    end
+  end
+
+  defp po_bu_item?(item_id, item) do
+    ids = ["gaibang:po_bu", "gaibang:items.po_bu"]
+    to_string(item_id || "") in ids or to_string(Map.get(item, :id) || "") in ids
+  end
+
+  # LPC simul_efun sort_string/2（宽度 54，中文按 2 列计）
+  defp sort_string(text, width) do
+    {lines, _len, current} =
+      String.graphemes(text)
+      |> Enum.reduce({[], 0, []}, fn grapheme, {lines, len, acc} ->
+        {lines, len, acc} =
+          if len >= width and grapheme != "\n" and grapheme not in @no_break_graphemes do
+            {[Enum.reverse(acc) |> Enum.join() | lines], 0, []}
+          else
+            {lines, len, acc}
+          end
+
+        if grapheme == "\n" do
+          {[Enum.reverse(acc) |> Enum.join() | lines], 0, []}
+        else
+          {lines, len + display_width(grapheme), [grapheme | acc]}
+        end
+      end)
+
+    tail = Enum.reverse(current) |> Enum.join()
+    lines = if tail == "", do: lines, else: [tail | lines]
+
+    Enum.join(Enum.reverse(lines), "\n") <> "\n"
+  end
+
+  defp display_width(grapheme) do
+    case String.to_charlist(grapheme) do
+      [cp] when cp > 127 -> 2
+      _ -> 1
+    end
   end
 
   defp empty_item_view(instance) do

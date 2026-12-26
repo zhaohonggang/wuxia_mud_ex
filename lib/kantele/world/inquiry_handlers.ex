@@ -64,6 +64,8 @@ defmodule Kantele.World.InquiryHandlers do
     "npc_reply" => Kantele.World.InquiryHandlers.NpcReply,
     # #949 小昭五问：LPC say()/command("say"/"sigh"/"nod") 房间广播
     "lpc_say" => Kantele.World.InquiryHandlers.LpcSay,
+    # #29 d/room/npc/jinlin.c::accept_ask：任意话题同一句房间广播
+    "jinlin_ask" => Kantele.World.InquiryHandlers.JinlinAsk,
     "xiaoyao_zhihuan" => Kantele.World.InquiryHandlers.XiaoyaoZhihuan,
     "xueshan_tonsure" => Kantele.World.InquiryHandlers.XueshanTonsure,
     "xueshan_midao" => Kantele.World.InquiryHandlers.XueshanMidao,
@@ -81,7 +83,11 @@ defmodule Kantele.World.InquiryHandlers do
     # #813 QUEST_D->accept_ask("历练"/"历炼"/"锻炼") 通用门派历练流程；
     # 与 #955 张无忌任务 spec 登记的 "quest" 是两套机制，不可合并。
     "quest_lilian" => Kantele.World.InquiryHandlers.QuestLilian,
-    "quest" => Kantele.World.InquiryHandlers.Quest
+    "quest" => Kantele.World.InquiryHandlers.Quest,
+    # 神龙教老船夫：出海（chu_hai）
+    "shenlong_chuanfu" => Kantele.World.InquiryHandlers.ShenlongChuanfu,
+    # 天龙寺老年僧人 ask_me：查 marks/ask_temp2，置 marks/ask_temp3，回黑影/胡说文案。
+    "tianlongsi_ask_me" => Kantele.World.InquiryHandlers.TianlongsiAskMe
   }
 
   @doc "按 `kind` 查处理模块；未知 kind 返回 nil（静默忽略）"

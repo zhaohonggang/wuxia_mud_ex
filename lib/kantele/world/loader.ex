@@ -2345,6 +2345,8 @@ defmodule Kantele.World.Loader do
       first_meet_say: Map.get(recognize, :first_meet_say),
       # #925 顾炎武 gu.c::recognize_apprentice：按 literate 分级收学费，
       # 先删 temp/mark/顾，付款成功再写回。未配置的师父零变化。
+      # #25 老秀才收费授艺：mark/朱 按每次求教消耗 1。
+      mark: class_value(Map.get(recognize, :mark)),
       tuition_skill: class_value(Map.get(recognize, :tuition_skill)),
       tuition_mark: class_value(Map.get(recognize, :tuition_mark)),
       tuition_tiers: parse_tuition_tiers(Map.get(recognize, :tuition_tiers)),
@@ -3478,6 +3480,7 @@ defmodule Kantele.World.Loader do
       owner_id: Map.get(meta, :owner_id),
       female_only: to_bool(Map.get(meta, :female_only)),
       max_liquid: Map.get(meta, :max_liquid),
+      fee_free: to_int(Map.get(meta, :fee_free)),
       can_draw: to_bool(Map.get(meta, :can_draw)),
       # LPC `apply.c` 全局通道（`can_be_applied` / `do_apply`）与
       # `clone/misc/{yanwu,shexiang}.c` 的私有 apply 标记。两个值都可写在

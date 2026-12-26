@@ -38,6 +38,7 @@ defmodule Kantele.World.ItemStudy do
     end
   end
 
+  defp handler("kunlun:lyj_book"), do: &__MODULE__.LiangyiXinde.study/3
   defp handler("kunlun:items.lyj_book"), do: &__MODULE__.LiangyiXinde.study/3
   defp handler("lingxiao:items.book_iron"), do: &__MODULE__.IronHand.study/3
   defp handler(_), do: nil

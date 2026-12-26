@@ -611,6 +611,15 @@ item_desc = {
   actions = {
     move = "do_move"
   }
+# LPC d/gumu/mumen.c::valid_leave：dir == "south" 且孙婆婆在场且玩家有门派时，
+# 交 guard->permit_pass(me, dir) 判定；无门派者直接放行。
+behavior = "guarded_exit"
+behavior_config = {
+  guard_directions = ["south"]
+  require_family = true
+  permit_module = "Kantele.Npc.Guarder"
+  permit_function = "permit_pass"
+}
       flags = [
         "outdoors"
       ]
@@ -757,18 +766,14 @@ item_desc = {
 item_desc = {
  dong = "一个深邃、幽暗、恐怖的小山洞。"
 }
+# LPC d/gumu/shandong.c::valid_leave：非古墓派入 westdown 被拦，
+# 古墓派入水播报暗流文案。原内联混引号条件无法被 Elias 解析，改由 trap 完整判定。
 valid_leave = [
 {
+  condition = "gumu_shandong_dive(me, dir)"
   direction = "westdown"
   message = "这么急的水，你想跳下去自杀呀？"
 }
-,
-{
-  condition = "dir == 'westdown' && me->query('family/family_name') != '古墓派'"
-  direction = "westdown"
-  message = "这么急的水，你想跳下去自杀呀？"
-}
-
 ]
       flags = [
         "outdoors"
@@ -1731,6 +1736,15 @@ item_desc = {
   coagents = [
     { id = "xiao longnv" startroom = "gumu:zhengting" }
   ]
+
+  # LPC d/gumu/npc/sun.c: inherit F_GUARDER; create_family("古墓派", 2, "弟子")；
+  # 未自定义 guarder/refuse_*，采用 feature/guarder.c 默认拒绝文案。
+  meta = {
+    guarder = {
+      family = "古墓派"
+      msgs = {}
+    }
+  }
     }
 # Generated from C:/files/git/mud/d/gumu/npc/obj/baipao.c by LPCConverter
 # Zone: gumu
@@ -1807,12 +1821,16 @@ item_desc = {
     "get",
     "drop"
   ]
+  actions = [
+    { verb = "qufeng" handler = "do_qufeng" }
+  ]
 
       meta = {
         value = 0
         weight = 4500
         unit = "个"
         material = "玉"
+        jian = 5
       }
     }
 

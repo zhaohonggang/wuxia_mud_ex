@@ -1,7 +1,7 @@
 defmodule Kantele.Character.Look2CommandTest do
   @moduledoc """
   `look2` 详细查看命令，逐条对齐 LPC `cmds/std/look2.c`。
-  
+
   覆盖三层：
   1. 路由（`look2` 不能被 `look` 吃掉，`look` 仍正常）；
   2. 纯函数层 `Kantele.Character.Look2`（武功档次 / 出手轻重 / 相貌分档）；
@@ -357,6 +357,25 @@ defmodule Kantele.Character.Look2CommandTest do
 
       text = output_text(Look2Command.run(conn, %{"rest" => "长剑"}))
       assert text =~ "这是一把锋利的长剑。"
+    end
+
+    test "丐帮破布实例带 owner/from 时按 po-bu.c long() 动态描述" do
+      c = player()
+
+      cloth =
+        item_instance(
+          item_id: "gaibang:po_bu",
+          name: "破布",
+          description: "这是一块破布，不知道有什么用。",
+          instance_meta: %{owner: "张三", from: "黎生"}
+        )
+
+      conn = conn_for(c, items: [cloth])
+      text = output_text(Look2Command.run(conn, %{"rest" => "破布"}))
+
+      assert text =~ "这是一块从黎生处得来的破布，散发着一阵油臭。"
+      assert text =~ "今日接受张三挑战技胜\n一筹，同意升袋"
+      refute text =~ "不知道有什么用"
     end
 
     test "有 weapon_prop 时输出附加属性块" do

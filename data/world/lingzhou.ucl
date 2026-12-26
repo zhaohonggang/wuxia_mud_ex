@@ -484,7 +484,8 @@ doors = {
   z = 0
 valid_leave = [
 {
-  direction = ~
+   condition = "lingzhou_jiangjungate_guard(me, dir)"
+  direction = "south"
   message = "校尉上前挡住你，朗声说道：这位请回吧。老爷不见客。"
 }
 
@@ -1269,6 +1270,7 @@ doors = {
   x = 0
   y = 2
   z = 0
+  actions = { join = "do_join" }
     }
 
   room_exits "yipinjieyin" {

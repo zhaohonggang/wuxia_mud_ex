@@ -202,6 +202,10 @@ defmodule Kantele.SectMaster do
       "xieyan" ->
         xieyan_recognize(recognize, teacher, student, skill)
 
+      # #25 老秀才 xiucai.c:28-34：须持 mark/朱，每次求教消耗 1 点。
+      "huanghe_xiucai" ->
+        huanghe_xiucai_recognize(recognize, student)
+
       _ ->
         case recognize_tuition(recognize, student) do
           nil -> check_recognize_gates(recognize, teacher, student, skill)
@@ -238,6 +242,24 @@ defmodule Kantele.SectMaster do
 
       true ->
         nil
+    end
+  end
+
+  # #25 老秀才 `recognize_apprentice`（d/huanghe/npc/xiucai.c:28-34）：
+  #   if (!(int)ob->query_temp("mark/朱")) return 0;
+  #   ob->add_temp("mark/朱", -1);
+  #   return 1;
+  # 首次收费由 HuangheXiucaiAccept 按 value/250 累加 mark/朱。
+  defp huanghe_xiucai_recognize(recognize, student) do
+    mark = Map.get(recognize, :mark) || "mark/朱"
+    temp = Map.get(meta_of(student), :temp) || %{}
+    value = Map.get(temp, mark) || 0
+
+    if is_integer(value) and value > 0 do
+      {:unlock, "", nil, [{:add_temp, mark, -1}]}
+    else
+      # LPC learn.c 的 reject_msg 随机三句之一，取首句作确定性拒绝文案。
+      {:error, deny_text(recognize, :mark_deny, "老秀才说道：您太客气了，这怎么敢当？")}
     end
   end
 

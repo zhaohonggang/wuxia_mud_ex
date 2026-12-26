@@ -366,6 +366,10 @@ defmodule Kantele.World.Item.Meta do
     # 由 scripts/backfill_item_female_only.py 从源 .c 回填。
     {:female_only, false},
 
+    # #29 `d/room/obj/{advance,card,super,ultracard}.c` 的 `set("fee free", N)`：
+    # 免费建房额度（住房购买消费端尚未移植，先留字段免信息丢失）。
+    :fee_free,
+
     # LPC `set("max_liquid", N)`：容器/酒水的最大容量（整数）。源 .c 有 77 处
     # 取值，皆为整数（如 bowl 6、jiudai 15、hdjiudai 20）。elias 可表达。
     # 暂无消费端（Q3 ❌），字段先加（默认 nil）、loader 只读取，不产生行为变化（P7）。

@@ -745,6 +745,15 @@ item_desc = {
   x = 0
   y = 3
   z = 0
+  # LPC d/huanghe/shamo.c valid_leave：north +1 / south -1 累计 shamo/steps，
+  # 满 +10 出 jingyuan、满 -10 出 qingcheng（见 Kantele.World.Trap.HuangheShamo）。
+valid_leave = [
+{
+  condition = "huanghe_shamo(me, dir)"
+direction = ~
+  message = "你走了半天，终于走出了西夏沙漠。"
+}
+]
       flags = [
         "outdoors"
       ]
@@ -767,6 +776,14 @@ item_desc = {
   x = 0
   y = 2
   z = 0
+  # LPC d/huanghe/shamo1.c valid_leave：与 shamo.c 同构。
+valid_leave = [
+{
+  condition = "huanghe_shamo(me, dir)"
+direction = ~
+  message = "你走了半天，终于走出了西夏沙漠。"
+}
+]
       flags = [
         "outdoors"
       ]
@@ -1649,9 +1666,10 @@ name = "马贼"
     { line = "马贼说道：识相点儿，宝贝儿留下来就让你小子走！" }
   ]
 
+  # LPC d/huanghe/npc/mazei.c accept_object：收 >=5000 钱并清 mazei temp，
+  # 不足则「马贼大怒：就这么点钱？」（见 Kantele.World.HuangheMazeiAccept）。
   accept = [
-    { kind = "money" min = 5000 accept = true msg = "马贼大喊一声：既然交了钱，就请马前过。" },
-    { kind = "any" accept = false msg = ["马贼大喊一声：既然交了钱，就请马前过。", "马贼大怒：就这么点钱？"] }
+    { kind = "huanghe_mazei" }
   ]
     }
 
@@ -1983,10 +2001,19 @@ name = "彭连虎"
   ]
 
 
+  # LPC d/huanghe/npc/xiucai.c accept_object：收 >=5000 钱按 value/250 累加
+  # mark/朱（见 Kantele.World.HuangheXiucaiAccept）。
   accept = [
-    { kind = "money" min = 5000 accept = true msg = "老秀才同意指点{npc}一些问题。" },
-    { kind = "any" accept = false msg = ["老秀才同意指点{npc}一些问题。"] }
+    { kind = "huanghe_xiucai" }
   ]
+
+  # LPC d/huanghe/npc/xiucai.c recognize_apprentice：须持 mark/朱 且每次消耗 1。
+  teach = {
+    recognize = {
+      profile = "huanghe_xiucai"
+      mark = "mark/朱"
+    }
+  }
     }
 
 # Generated from C:/files/git/mud/d/huanghe/npc/xixiabing.c by LPCConverter

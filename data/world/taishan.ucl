@@ -356,8 +356,8 @@ direction = "west"
   z = 0
 valid_leave = [
 {
-   condition = "present('jiang baisheng',environment(me)) && me->query('id') != mengzhu"
-direction = ~
+   condition = "dir == 'northup' && present('jiang baisheng',environment(me))"
+direction = "northup"
   message = "江百胜伸手拦住你说道：盟主很忙，现在不见外客，你下山去吧！"
 }
 
@@ -1033,10 +1033,7 @@ name = "剑客"
 
 
   engage = {
-    fight = { accept = true }
-  }
-      engage = {
-    fight = { accept = false }
+    fight = { accept = true handler = "Kantele.NPC.Taishan.Jiang" }
   }
 }
 

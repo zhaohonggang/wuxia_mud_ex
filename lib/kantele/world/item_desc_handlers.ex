@@ -122,6 +122,10 @@ defmodule Kantele.World.ItemDescHandlers do
     "city:guangchang" => %{
       "gaoshi_visitor" => {Kantele.World.ItemDescHandlers.GaoshiVisitor, :run}
     },
+    # 天龙寺塔顶供桌 look：始终渲染文本并置 marks/ask_temp0（P5-4z，tianlongsi）。
+    "tianlongsi:tading" => %{
+      "zhuozi_look" => {Kantele.World.ItemDescHandlers.TianlongsiZhuoziLook, :run}
+    },
 
     # city:eproom/nproom/sproom/wproom `look_table` / `look_scoreboard`：拱猪牌桌与
     # 成绩表（P5-4r 骨架 → P5-4ad 接上 PigGame 状态机）。

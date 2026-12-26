@@ -161,11 +161,12 @@ item_desc = {
     rooms "yanluodian" {
       name = "阎罗殿"
       description = "这里阴深恐怖，让人感觉到一阵阵的寒意，两旁列着牛头马面，冥 府狱卒，各个威严肃穆。十殿阎罗，尽皆在此，地藏王正坐在大堂之上， 不怒自威，你的腿脚不禁都有些软了。 大殿角落有一个石头砌成的池子，其中水清澈却不见底，不知道它 究竟有多深。"
+  flags = ["chat_room"]
   x = 0
   y = 0
   z = 2
 item_desc = {
- paizi = "投胎乃人生大事，切记不可草率！  选好先天属性(指令：washto)之后再投胎(指令：born <中文地名>)吧。"
+ paizi = "投胎乃人生大事，切记不可草率！\n\n选好先天属性(指令：washto)之后再投胎(指令：born <中文地名>)吧。\n 1. 扬州人氏\n 2. 欧阳世家\n 3. 关外胡家\n 4. 中原苗家\n 5. 段氏皇族\n 6. 慕容世家\n"
 }
   actions = {
     born = "do_born"
@@ -239,12 +240,6 @@ item_desc = {
   ]
 
   ask_handler = "Kantele.NPC.Dizangwang"
-
-
-  greetings = [
-    { line = "{npc}一脚把{name}踢得无影无踪。  {expr}" },
-    { line = "{npc}跌落地上，捂着屁股哇哇叫了几声。 {expr}" }
-  ]
     }
 
 # Generated from C:/files/git/mud/d/register/npc/hua.c by LPCConverter
@@ -332,13 +327,6 @@ item_desc = {
     greet_delay = 0
     add_actions = ["register", "decide"]
   }
-
-  greetings = [
-    { line = "{npc}被昏昏沉沉的扔了出去。 {expr}" },
-    { line = "啪的一声，{npc}被扔到了地上。 {expr}" },
-    { line = "{npc}被昏昏沉沉的扔了出去。 {expr}" },
-    { line = "啪的一声，{npc}被扔到了地上。 {expr}" }
-  ]
     }
 
 # Generated from C:/files/git/mud/d/register/npc/wei.c by LPCConverter

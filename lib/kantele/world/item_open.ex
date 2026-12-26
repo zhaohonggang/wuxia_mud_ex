@@ -31,6 +31,7 @@ defmodule Kantele.World.ItemOpen do
   end
 
   defp handler("mingjiao:items.bag"), do: &__MODULE__.OilclothBag.open/3
+  defp handler("tianlongsi:items.box"), do: &__MODULE__.TianlongsiBox.open/3
   defp handler(_), do: nil
 
   defp find_item(inventory, arg) when is_binary(arg) do
@@ -84,6 +85,38 @@ defmodule Kantele.World.ItemOpen do
       conn
       |> render(CommandView, "text", %{text: text})
       |> prompt(CommandView, "prompt", %{})
+    end
+  end
+
+  defmodule TianlongsiBox do
+    @moduledoc """
+    `d/tianlongsi/obj/box.c` `do_open`：打开锦盒，两支毒箭飞射而出，黑影抢走盒子并销毁。
+
+    LPC 原文：
+      if(!arg&&arg!="he") return notify_fail("你要打开什么东西？\n");
+      message_vision("$N打开盒子，只见两支毒箭飞射而出，擦身而过！\n",me);
+      message_vision("一个黑影突然出现，从$N手中一把抢过锦盒，飞身而去！\n",me);
+      destruct(this_object());
+      return 1;
+
+    ex 中 `open_command.ex` 已按 item id/别名匹配到 box 实例，handler 无需再校验 arg，
+    只负责播报两条 vision 文案并从背包移除 box（等效 `destruct`）。
+    """
+
+    def open(conn, instance, character) do
+      room_id = character.room_id
+
+      conn
+      |> Helpers.broadcast_vision(room_id, "$N打开盒子，只见两支毒箭飞射而过，擦身而过！\n")
+      |> Helpers.broadcast_vision(room_id, "一个黑影突然出现，从$N手中一把抢过锦盒，飞身而去！\n")
+      |> then(&destruct_box(&1, instance, character))
+      |> then(&{:done, prompt(&1, CommandView, "prompt", %{})})
+    end
+
+    defp destruct_box(conn, instance, character) do
+      character = %{character | inventory: List.delete(character.inventory, instance)}
+      Records.save(character)
+      put_character(conn, character)
     end
   end
 end

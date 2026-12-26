@@ -113,6 +113,13 @@ defmodule Kantele.World.NpcGreeting do
   # 入房即抓人的官差（`init()` 里 call_out kill_ob，见下）
   defp handler("city:shisong"), do: &__MODULE__.CityShisong.greet/2
 
+  # 黄河马贼（d/huanghe/npc/mazei.c init() + greeting()）：未交钱设 mazei 标记，
+  # 带标记再进房则大吼并 kill_ob。
+  defp handler("huanghe:mazei"), do: &__MODULE__.HuangheMazei.greet/2
+
+  # 赤嵌城 红毛鬼（d/quanzhou/npc/hongmao.c greeting）：startroom 命中则开枪致伤
+  defp handler("quanzhou:hongmao"), do: &__MODULE__.QuanzhouHongmao.greet/2
+
   # 按属性分支问候
   defp handler("city:yanruyu"), do: &__MODULE__.CityYanruyu.greet/2
 
@@ -720,6 +727,96 @@ defmodule Kantele.World.NpcGreeting do
     end
 
     defp combat_exp(_), do: 0
+  end
+
+  defmodule HuangheMazei do
+    @moduledoc """
+    黄河 马贼（`d/huanghe/npc/mazei.c` `init()` + `greeting()`）：
+
+    LPC 原文：
+
+        void init() {
+            ::init();
+            if (interactive(ob = this_player()) && (int)ob->query_temp("mazei")) {
+                say("马贼对着你大吼：你竟敢不交！老子宰了你！\\n");
+                remove_call_out("kill_ob");
+                call_out("kill_ob", 1, ob);
+            }
+            if (interactive(ob) && !is_fighting() && !(int)ob->query_temp("mazei")) {
+                remove_call_out("greeting");
+                call_out("greeting", 1, ob);
+            }
+        }
+        void greeting(object ob) {
+            if (!ob || environment(ob) != environment()) return;
+            say("马贼横刀当道，一声大喊：此山是我开，此树是我栽，若要从此过，留下买路财 !\\n");
+            say("马贼说道：识相点儿，宝贝儿留下来就让你小子走！\\n");
+            ob->set_temp("mazei", 1);
+        }
+
+    ex 侧把 `init()` 与 `greeting()` 合并到进屋问候派发：
+    未持 `mazei` 标记 → 依次广播两句并给玩家设 `mazei=1`；
+    已持标记 → 大吼并 kill_ob（交钱后由 `Kantele.World.HuangheMazeiAccept` 清标记）。
+    LPC 原文 `accept_object` 误写成 `ob->delete_temp("mazei")`（ob 是钱币对象），
+    本端口按意图在 `who`（玩家）身上清除，避免交钱后重进房仍被追杀。
+    """
+
+    alias Kantele.World.NpcActions.NpcAttack
+
+    @temp_key "mazei"
+    @kill_line "马贼对着你大吼：你竟敢不交！老子宰了你！"
+    @greet_lines [
+      "马贼横刀当道，一声大喊：此山是我开，此树是我栽，若要 从此过，留下买路财 !",
+      "马贼说道：识相点儿，宝贝儿留下来就让你小子走！"
+    ]
+
+    def greet(npc, player) do
+      if marked?(player) do
+        NpcAttack.kill_ob(npc, player)
+        {:say, [@kill_line]}
+      else
+        {:say, @greet_lines, {:trap_effects, [{:set_temp, @temp_key, 1}]}}
+      end
+    end
+
+    defp marked?(%{meta: %{temp: temp}}) when is_map(temp) do
+      Map.get(temp, @temp_key) not in [nil, 0, false]
+    end
+
+    defp marked?(_), do: false
+  end
+
+  defmodule QuanzhouHongmao do
+    @moduledoc """
+    赤嵌城 红毛鬼（`d/quanzhou/npc/hongmao.c` `greeting()`）：
+
+    ```c
+    if (stringp(startroom = query("startroom")) &&
+        find_object(startroom) == environment())
+    {
+        say("红毛鬼抬手就是一枪，“砰”的一团火焰从枪口窜出。\\n");
+        tell_object(ob, HIR "你躲避不及，只觉得伤口一痛。\\n" NOR);
+        ob->receive_wound("qi", 90);
+    } else
+        say("红毛鬼瞪着你，看了半天。\\n");
+    ```
+
+    LPC 原文件并未给红毛鬼 `set("startroom")`，故默认恒走「瞪着看」分支；
+    本 handler 保留条件分支，供 UCL 填入 `startroom` 后自动生效。
+    """
+
+    def greet(npc, _player) do
+      meta = npc.meta || %{}
+      startroom = Map.get(meta, :startroom) || Map.get(meta, "startroom")
+      room_id = Map.get(npc, :room_id)
+
+      if is_binary(startroom) and startroom != "" and startroom == room_id do
+        {:say, ["红毛鬼抬手就是一枪，“砰”的一团火焰从枪口窜出。"],
+         {:trap_effects, [{:text, "你躲避不及，只觉得伤口一痛。\n"}, {:wound, :qi, 90}]}}
+      else
+        {:say, ["红毛鬼瞪着你，看了半天。"]}
+      end
+    end
   end
 
   defmodule QingchengJia do
