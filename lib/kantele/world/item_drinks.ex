@@ -28,6 +28,8 @@ defmodule Kantele.World.ItemDrinks do
   defp handler("kunlun:items.xiangcha"), do: &__MODULE__.KunlunXiangcha.drink/4
   defp handler("sky:shenjiu"), do: &__MODULE__.SkyShenjiu.drink/4
   defp handler("sky:items.shenjiu"), do: &__MODULE__.SkyShenjiu.drink/4
+  defp handler("xueshan:cha"), do: &__MODULE__.XueshanCha.drink/4
+  defp handler("xueshan:items.cha"), do: &__MODULE__.XueshanCha.drink/4
   defp handler(_), do: nil
 
   defmodule KunlunXiangcha do
@@ -196,6 +198,73 @@ defmodule Kantele.World.ItemDrinks do
       character = %{character | inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))}
       Records.save(character)
       put_character(conn, character)
+    end
+
+    defp fail(conn, text) do
+      conn
+      |> render(CommandView, "text", %{text: text})
+      |> prompt(CommandView, "prompt", %{})
+    end
+  end
+
+  defmodule XueshanCha do
+    @moduledoc "`d/xueshan/obj/cha.c::do_effect`：奶茶（余量 5，补水 60，回气 50）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2, render: 4, prompt: 4]
+
+    alias Kantele.Feature.Damage, as: DamageFeature
+
+    @full "你已经喝太多了，再也灌不下一滴水了。\n"
+    @sip_vision "$N端起奶茶，“咕咚咕咚”喝了几口，觉得体力充沛多了。\n"
+    @last_vision "$N“咕咚咕咚”将剩下的奶茶一饮而尽，只觉得一股力量涌了上来。\n"
+
+    def drink(conn, instance, item, character) do
+      vitals = character.meta.vitals || %{}
+
+      if (vitals.water || 0) >= DamageFeature.max_water_capacity(character) do
+        {:done, fail(conn, @full)}
+      else
+        apply_drink(conn, character, instance, item, vitals)
+      end
+    end
+
+    defp apply_drink(conn, character, instance, item, vitals) do
+      meta = Map.get(item, :meta) || %{}
+      supply = Map.get(meta, :drink_supply) || 60
+      count = Consumable.count(item, instance, :remaining) || 5
+      remaining = count - 1
+
+      vitals = %{vitals | water: (vitals.water || 0) + supply}
+      character = %{character | meta: %{character.meta | vitals: vitals}}
+      {:ok, character} = DamageFeature.receive_heal(character, :qi, 50)
+
+      instance_meta = Map.put(Map.get(instance, :meta) || %{}, "value", 0)
+      instance = %{instance | meta: instance_meta}
+
+      inventory =
+        if remaining < 1 do
+          Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+        else
+          Enum.map(List.wrap(character.inventory), fn inst ->
+            if inst.id == instance.id,
+              do: Consumable.put_count(instance, :remaining, remaining),
+              else: inst
+          end)
+        end
+
+      character = %{character | inventory: inventory}
+      Records.save(character)
+
+      vision = if remaining < 1, do: @last_vision, else: @sip_vision
+
+      conn =
+        conn
+        |> put_character(character)
+        |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+        |> Helpers.render_to_player(String.replace(vision, "$N", "你"))
+        |> prompt(CommandView, "prompt", %{})
+
+      {:done, conn}
     end
 
     defp fail(conn, text) do

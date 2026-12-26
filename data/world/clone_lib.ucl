@@ -62328,6 +62328,18 @@ chats = [
     { id = items.gangchu.id }
   ]
 
+  # #33 LPC kungfu/class/xueshan/gelunbu.c：inherit F_GUARDER + create_family("大轮寺", 3, "喇嘛")
+  # 山门 north 出口由葛伦布把守；refuse_other/refuse_carry 为 LPC 逐字文案（$N/$n→{npc}/{name}）。
+  meta = {
+    guarder = {
+      family = "大轮寺"
+      msgs = {
+        refuse_other = "{npc}对{name}冷喝道：你给我站住！我们大轮寺岂是由得外人随便走动地方？"
+        refuse_carry = "{npc}对{name}喝道：你背上背的是什么人？还不快给我放下来！"
+      }
+    }
+  }
+
   prepared = {
     cuff = "yujiamu-quan"
     hand = "dashou-yin"

@@ -11,6 +11,14 @@ zones "xueshan" {
   x = 0
   y = 0
   z = 1
+# #33 LPC d/xueshan/bieyuan.c::valid_leave：seng bing 不得向东离房
+valid_leave = [
+{
+  condition = "xueshan_bieyuan(me, dir)"
+direction = "east"
+  message = ""
+}
+]
     }
 
   room_exits "bieyuan" {
@@ -72,6 +80,15 @@ zones "xueshan" {
       { id = characters.xueshan_daerba.id }    ]
   }
 
+# #33 LPC d/xueshan/cangjingge.c::create：books[random(sizeof(books))] 三本随机典籍
+room_items "cangjingge" {
+  room_id = rooms.cangjingge.id
+  items = [
+    { id = [clone_lib.items.mizong_book.id,clone_lib.items.book_bamboo.id,clone_lib.items.book_silk.id,clone_lib.items.book_stone.id,clone_lib.items.book_iron.id,clone_lib.items.skin_hammer.id] },
+    { id = [clone_lib.items.mizong_book.id,clone_lib.items.book_bamboo.id,clone_lib.items.book_silk.id,clone_lib.items.book_stone.id,clone_lib.items.book_iron.id,clone_lib.items.skin_hammer.id] },
+    { id = [clone_lib.items.mizong_book.id,clone_lib.items.book_bamboo.id,clone_lib.items.book_silk.id,clone_lib.items.book_stone.id,clone_lib.items.book_iron.id,clone_lib.items.skin_hammer.id] }    ]
+}
+
 
 # Generated from C:/files/git/mud/d/xueshan/caoyuan.c by LPCConverter
 # Zone: xueshan
@@ -114,9 +131,10 @@ zones "xueshan" {
   x = 1
   y = 1
   z = 0
+# #33 LPC d/xueshan/cedian1.c::valid_leave：非大轮寺 + northup + 嘉木活佛在场
 valid_leave = [
 {
-   # 阻挡条件（原样保留）：(! myfam || myfam["family_name"] != "大轮寺") && dir=="northup" && objectp(present ("jiamu huofo", environment(me)))
+  condition = "xueshan_family_guard(me, dir)"
 direction = "northup"
   message = "嘉木活佛说道：尔非大轮寺弟子，不能入内。"
 }
@@ -152,9 +170,10 @@ direction = "northup"
   x = -1
   y = 1
   z = 0
+# #33 LPC d/xueshan/cedian2.c::valid_leave：非大轮寺 + northup + 萨木活佛在场
 valid_leave = [
 {
-   # 阻挡条件（原样保留）：(! myfam || myfam["family_name"] != "大轮寺") && dir=="northup" && objectp(present ("samu huofo", environment(me)))
+  condition = "xueshan_family_guard(me, dir)"
 direction = "northup"
   message = "萨木活佛说道：你非大轮寺弟子，不得入内。"
 }
@@ -719,6 +738,14 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+# #33 LPC d/xueshan/shanmen.c::valid_leave：仅 north 且葛伦布在场时调用 permit_pass
+behavior = "guarded_exit"
+behavior_config = {
+  guard_npc = "ge lunbu"
+  guard_directions = ["north"]
+  permit_module = "Kantele.Npc.Guarder"
+  permit_function = "permit_pass"
+}
     }
 
   room_exits "shanmen" {
@@ -752,6 +779,14 @@ item_desc = {
     "water",
     "outdoors"
   ]
+# #33 LPC d/xueshan/shenghu.c::valid_leave：圣湖迷阵 east/south 计步与出阵
+valid_leave = [
+{
+  condition = "xueshan_shenghu(me, dir)"
+direction = ~
+  message = "雾气散开，你的眼前豁然开朗起来。"
+}
+]
     }
 
   room_exits "shenghu" {
@@ -1025,6 +1060,7 @@ name = "守寺僧兵"
         weight = 300
         unit = "块"
         food = 50
+        food_remaining = 4
       }
     }
 
@@ -1235,13 +1271,18 @@ name = "守寺僧兵"
       description = "一碗浓浓的奶茶，散发出诱人的香气。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "drink"
   ]
 
       meta = {
         value = 300
         weight = 50
         unit = "碗"
+        remaining = 5
+        drink_supply = 60
+        only_do_effect = true
+        can_drink = true
       }
     }
 
@@ -1573,10 +1614,12 @@ name = "守寺僧兵"
       meta = {
         value = 100
         unit = "支"
-      
+        only_do_effect = true
         medicine = { qi = 200 }
         effect = {
           kind = "pill"
+          full_vital = "qi"
+          full_text = "你现在不用吃这宝贝！"
           vision_text = "{npc}小心地吃下一株雪莲，顿时觉得神清气爽了不少！\n"
           stack = true
         }

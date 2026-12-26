@@ -66,6 +66,15 @@ import Kalevala.Character.Conn
                    "司徒焚说道：你还是速速离开此地吧，不然我可要对你不客气了！！\n"
   @fen_attack_text "司徒焚说道：你活得不耐烦了，竟敢到铁掌帮来撒野！\n"
 
+  # #33 雪山守寺僧兵（d/xueshan/npc/seng-bing1.c::init）：
+  # 非大轮寺玩家进入无 no_fight 的房间，按 temp/warned、temp/stay < 30 两级
+  # 警告，第三次越界后 call_out("kill_ob", 1, ob) 开战。
+  @seng_bing_names ["守寺僧兵", "seng bing", "seng", "bing"]
+  @seng_bing_warn_text "{npc}说道：你是谁？怎么闯入大轮寺来了！\n" <>
+                         "{npc}说道：快给我速速离开，下次再看到你决不轻饶。\n"
+  @seng_bing_stay_text "{npc}说道：喂，叫你离开，你怎么还呆在这里？\n"
+  @seng_bing_kill_text "{npc}说道：天堂有路你不走，地狱无门你闯进来，死吧！\n"
+
   @zhuangyu_names ["庄允城", "zhuangyu", "zhuang yuncheng", "zhuang", "yuncheng"]
   @zhuangyu_greeting "庄允城哈哈笑道：终于有人来救我了！\n" <>
                        "这位{respect}，鳌府的宝贝可不少啊，你要有什么不明白的，尽管问我吧。\n"
@@ -81,6 +90,9 @@ import Kalevala.Character.Conn
 
       tiezhang_fen_init?(npc, player) ->
         trigger_tiezhang_fen_init(npc, player)
+
+      seng_bing1_init?(npc, player) ->
+        trigger_seng_bing1_init(npc, player)
 
       ding_swmuding_kill?(npc, player) ->
         trigger_ding_kill(npc, player)
@@ -228,6 +240,57 @@ import Kalevala.Character.Conn
   end
 
   defp notify_temp(_, _), do: :ok
+
+  # ---- #33 雪山守寺僧兵 init() 警告 / 开战 ----
+
+  defp seng_bing1_init?(npc, player) do
+    is_map(npc) and is_map(player) and seng_bing1?(npc) and
+      not no_fight?(player, npc) and
+      family_name(player) != nil and family_name(player) != "大轮寺"
+  end
+
+  defp seng_bing1?(%{name: name}) when is_binary(name), do: name in @seng_bing_names
+
+  defp seng_bing1?(%{meta: %{aliases: aliases}}) when is_list(aliases) do
+    Enum.any?(aliases, &(&1 in @seng_bing_names))
+  end
+
+  defp seng_bing1?(_), do: false
+
+  defp trigger_seng_bing1_init(npc, player) do
+    warned = temp_int(player, "warned")
+    stay = temp_int(player, "stay")
+
+    cond do
+      warned == 0 ->
+        notify_temp(player, [{:set_temp, "warned", 1}])
+        {:vision, @seng_bing_warn_text}
+
+      stay < 30 ->
+        notify_temp(player, [{:add_temp, "stay", 1}])
+        {:vision, @seng_bing_stay_text}
+
+      true ->
+        schedule_seng_bing1_kill(npc, player)
+        {:vision, @seng_bing_kill_text}
+    end
+  end
+
+  defp schedule_seng_bing1_kill(npc, player) do
+    case {Map.get(npc, :pid), Map.get(player, :pid)} do
+      {npc_pid, player_pid} when is_pid(npc_pid) and is_pid(player_pid) ->
+        CallOut.schedule(npc, __MODULE__, :seng_bing1_kill_ob, 1, [NpcAttack.ref(player)])
+
+      _ ->
+        :ok
+    end
+  end
+
+  @doc "LPC `seng-bing1.c` 的 `call_out(\"kill_ob\", 1, ob)`：1 拍后双向开战。"
+  def seng_bing1_kill_ob(conn, player_ref) do
+    NpcAttack.kill_ob(conn.character, player_ref)
+    conn
+  end
 
   defp schedule_fen_hiting(npc, player) do
     case {Map.get(npc, :pid), Map.get(player, :pid)} do
