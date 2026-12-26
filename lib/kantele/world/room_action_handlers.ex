@@ -671,6 +671,10 @@ defmodule Kantele.World.RoomActionHandlers do
     #   - xiangfang1：do_turn（转花盆开/关暗道房间 state marks/转）/do_jump（跳洞
     #     须机关已开，延时落到 eyutan2，并跨房向 eyutan1 广播）
     #   - jianshi：do_pull（拉画置 marks/拉）/do_pick（取君子剑/淑女剑，单例物品实例化）
+    #   - chufang：do_serve（绝情谷弟子门控 + 馒头/清水 + ricewater 计数发物，#32）
+    "jueqing:chufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Jueqing.Chufang, :run}
+    },
     "jueqing:duanchang" => %{
       "do_jump" => {Kantele.World.RoomActions.Jueqing.Duanchang, :run}
     },

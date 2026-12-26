@@ -181,6 +181,7 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "jinshe:shanbi",
                  "jinshe:shandong",
                  "jinshe:yongdao2",
+                 "jueqing:chufang",
                  "jueqing:duanchang",
                  "jueqing:eyutan1",
                  "jueqing:eyutan2",
@@ -408,6 +409,7 @@ defmodule Kantele.World.RoomActionHandlersTest do
       assert RoomActionHandlers.registered?("jueqing:xiangfang1", "do_jump")
       assert RoomActionHandlers.registered?("jueqing:jianshi", "do_pull")
       assert RoomActionHandlers.registered?("jueqing:jianshi", "do_pick")
+      assert RoomActionHandlers.registered?("jueqing:chufang", "do_serve")
       # 拱猪四房（P5-4ad）
       assert RoomActionHandlers.registered?("city:eproom", "do_play")
       assert RoomActionHandlers.registered?("city:wproom", "do_claim")

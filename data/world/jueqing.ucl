@@ -781,6 +781,14 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+# #32 LPC d/jueqing/shanyao.c::valid_leave：仅 eastup 且绿衫少女在场时调用 permit_pass
+behavior = "guarded_exit"
+behavior_config = {
+  guard_npc = "lvshan shaonv"
+  guard_directions = ["eastup"]
+  permit_module = "Kantele.Npc.Guarder"
+  permit_function = "permit_pass"
+}
     }
 
   room_exits "shanyao" {
@@ -809,6 +817,14 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+# #32 LPC d/jueqing/shanzhuang.c::valid_leave：仅 in 且樊一翁在场时调用 permit_pass
+behavior = "guarded_exit"
+behavior_config = {
+  guard_npc = "fan yiweng"
+  guard_directions = ["in"]
+  permit_module = "Kantele.Npc.Guarder"
+  permit_function = "permit_pass"
+}
     }
 
   room_exits "shanzhuang" {
@@ -1354,6 +1370,15 @@ item_desc = {
     { id = clone_lib.items.changjian.id },
     { id = jueqing.items.lvshan.id }
   ]
+
+  # #32 LPC d/jueqing/npc/dizi2.c: inherit F_GUARDER + create_family("绝情谷", 5, "女弟子")
+  # 山腰 eastup 出口由绿衫少女把守，采用 feature/guarder.c 默认拒绝文案。
+  meta = {
+    guarder = {
+      family = "绝情谷"
+      msgs = {}
+    }
+  }
 
     }
 

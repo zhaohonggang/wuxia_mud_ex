@@ -28857,6 +28857,15 @@ chats = [
     { id = "gongsun zhi" startroom = "jueqing:zizhuxuan" }
   ]
 
+  # #32 LPC kungfu/class/jueqing/fan.c: inherit F_GUARDER + create_family("绝情谷", 5, "弟子")
+  # 绝情山庄 in 出口由樊一翁把守，采用 feature/guarder.c 默认拒绝文案。
+  meta = {
+    guarder = {
+      family = "绝情谷"
+      msgs = {}
+    }
+  }
+
   prepared = {
     strike = "jueqing-zhang"
   }
