@@ -91,6 +91,8 @@ defmodule Kantele.World.InquiryHandlers do
     "guiyun_ask_me" => Kantele.World.InquiryHandlers.GuiyunAskMe,
     # #38 桃花岛老船夫「出海」：门派免资费直航 / 其余索一两金子
     "taohua_chu_hai" => Kantele.World.InquiryHandlers.TaohuaChuHai
+    # #43 襄阳郭靖 ask_rong：query_int>=30 托付送信桃花岛
+    "ask_rong" => Kantele.World.InquiryHandlers.XiangyangAskRong
   }
 
   @doc "按 `kind` 查处理模块；未知 kind 返回 nil（静默忽略）"

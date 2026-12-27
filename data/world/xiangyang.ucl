@@ -3098,7 +3098,8 @@ item_desc = {
     { key = "韩小莹" value = "那是我七师父。" },
     { key = "马钰" value = "马道长于我有半师之谊。" },
     { key = "黄药师" value = "那是我泰山大人。他云游四海，神龙见首不见尾的。" },
-    { key = "黄蓉" value = "蓉儿是我的爱妻，你问她做甚？" }
+    { key = "黄蓉" value = "蓉儿是我的爱妻，你问她做甚？" },
+    { key = "容" value = { kind = "ask_rong" } }
   ]
 
   chat_chance = 1

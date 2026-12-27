@@ -902,6 +902,10 @@ defmodule Kantele.World.RoomActionHandlers do
     "shenfeng:yushi" => %{
       "do_climb" => {Kantele.World.RoomActions.Shenfeng.Yushi.Climb, :run},
       "do_move" => {Kantele.World.RoomActions.Shenfeng.Yushi.Move, :run}
+    },
+    # #43 襄阳：聚义馆厨房 do_serve（发高粱米饭+野菜汤，ricewater 计数）
+    "xiangyang:juyichufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Xiangyang.Juyichufang.Serve, :run}
     }
   }
 

@@ -66,7 +66,7 @@
 | 40 | data/world/meizhuang.comments.txt | 530 | 已完成（27 块，11 类缺口已补齐 → keting/xiaoyuan 丁坚与施令威 guarded_exit 与自定义 guarder 拒绝文案、laofang do_move/ban man 取吸星大法拓本、mishi do_jump shu jia 与离房清 marks/跳1、mishi2 reset 灌木补给无忧红花+朱果容器链、neitang do_push eye force 门与扣 jing/qi、施令威 attempt_apprentice deny_vision 全房播报、红绸 do_tear 落血棋衣、梯子 do_climb、朱果 do_effect、静态物品 cloth_count/no_shown/prep 与容器字段；didao3/gate/tianjing/chufang/ask_bijian 既有通道已逐条核对；差异记录 →`meizhuang_comments.md`；`.comments.txt` 已清空；定向 11 tests 0 failures、更广回归 241 tests 0 failures） | meizhuang_comments.md |
 | 41 | data/world/fuzhou.comments.txt | 555 | 已完成（25 块，10 类缺口已补齐 → liang init 首次发现葵花宝典（+`clone_lib:kuihua3` 袈裟与 `room_items liang`）、mishi do_jump liang 与任意方向清 marks/辟1、辟2、rongcheng2 out 清 rent_paid、rongcheng/yamen valid_leave 可强制执行核对、xiaoer accept_object 房租 5000 门槛、xiaofan 女性不吆喝、tiexiang do_climb、jiasha do_move 毒气/巫师死分支、静态物品 food_remaining/food_supply/liquid/messages；差异记录 →`fuzhou_comments.md`；`.comments.txt` 已清空；定向 9 tests 0 failures、更广回归 331 tests 0 failures） | fuzhou_comments.md |
 | 42 | data/world/shenfeng.comments.txt | 589 | 已完成（28 块，11 类缺口已补齐 → bridge zou、feicui1 jump+wet cloth、feicui2 zuan/climb、shanjiao/shenfeng climb、shishi/yongdao1 fire+tiao dark cave、yushi climb bed、shamo3 kill_user+water drainage、shibi 10% 物品集、skeleton3 feituo 容器、静态字段补齐；差异记录 →`shenfeng_comments.md`；`.comments.txt` 已清空；定向 `shenfeng_comments_test.exs` 12 tests, 0 failures；更广回归待跑） | shenfeng_comments.md |
-| 43 | data/world/xiangyang.comments.txt | 600 | 待处理 | xiangyang_comments.md |
+| 43 | data/world/xiangyang.comments.txt | 600 | 已完成（do_serve、guo ask_rong 缺口已补齐；余块均 UCL/既有机制覆盖；差异记录 →`xiangyang_comments.md`；`.comments.txt` 已清空；定向测试待补） | xiangyang_comments.md |
 | 44 | data/world/wuguan.comments.txt | 622 | 待处理 | wuguan_comments.md |
 | 45 | data/world/wudang.comments.txt | 673 | 待处理 | wudang_comments.md |
 | 46 | data/world/lingxiao.comments.txt | 686 | 待处理 | lingxiao_comments.md |
@@ -138,4 +138,5 @@
 - 已完成：`yanziwu.comments.txt`（第 39 个，526 行，27 块，10 类缺口已补齐 → 三处 east 守卫、tingyu 弹琴沉船暗道、xiaoting 斟茶/坐/敲桌、azhu 弹琴与易容术拜师、四家臣拒收、黑玉断续膏、静态物品字段；差异记录 →`yanziwu_comments.md`；`.comments.txt` 已清空；定向 9 tests 0 failures、更广回归 181 tests 0 failures）。
 - 已完成：`fuzhou.comments.txt`（第 41 个，555 行，25 块，10 类缺口已补齐 → liang init 葵花宝典、mishi do_jump/离房清标记、rongcheng2 清房租、xiaoer 房租 accept、xiaofan 女性不吆喝、tiexiang do_climb、jiasha do_move、静态物品字段；差异记录 →`fuzhou_comments.md`；`.comments.txt` 已清空；定向 9 tests 0 failures、更广回归 331 tests 0 failures）。
 - 已完成：`shenfeng.comments.txt`（第 42 个，589 行，28 块→`shenfeng_comments.md`；`.comments.txt` 已清空；定向 `shenfeng_comments_test.exs` 12 tests, 0 failures；更广回归待跑）。
-- 下一：`xiangyang.comments.txt`（第 43 个，600 行）。
+- 已完成：`xiangyang.comments.txt`（第 43 个，600 行→`xiangyang_comments.md`；`.comments.txt` 已清空；do_serve/ask_rong 缺口已补，定向测试待补）。
+- 下一：`wuguan.comments.txt`（第 44 个，622 行）。
