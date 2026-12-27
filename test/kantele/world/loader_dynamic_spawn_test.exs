@@ -19,7 +19,7 @@ defmodule Kantele.World.LoaderDynamicSpawnTest do
     refute item == nil, "baituo:lingshezhang 物品定义缺失"
 
     actions = item.meta.actions || []
-    assert Enum.any?(actions, &(&1.verb == "convert" and &1.handler == "convert_lingshe")),
+    assert Enum.any?(actions, &(&1.verb == "bian" and &1.handler == "convert_lingshe")),
       "lingshezhang 缺少 convert_lingshe 动作：#{inspect(actions)}"
   end
 
@@ -28,7 +28,7 @@ defmodule Kantele.World.LoaderDynamicSpawnTest do
     refute item == nil, "baituo:shezhang 物品定义缺失"
 
     actions = item.meta.actions || []
-    assert Enum.any?(actions, &(&1.verb == "convert" and &1.handler == "convert_snake")),
+    assert Enum.any?(actions, &(&1.verb == "bian" and &1.handler == "convert_snake")),
       "shezhang 缺少 convert_snake 动作：#{inspect(actions)}"
   end
 

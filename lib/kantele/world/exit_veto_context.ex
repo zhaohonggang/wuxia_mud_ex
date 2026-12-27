@@ -24,13 +24,25 @@ defmodule Kantele.World.ExitVetoContext do
   def build(opts) do
     room = Keyword.get(opts, :room)
 
+    context = Keyword.get(opts, :context)
+
     %{
       dir: Keyword.get(opts, :dir),
       me: Keyword.get(opts, :me),
       room: room,
-      vars: %{},
-      resolver: resolver(Keyword.get(opts, :context), room)
+      # #52 白驼山西门 `valid_leave`：`guarder = present("men wei", this_object())`
+      # 被转换器折叠进条件字符串，LpcCondition 求值器无此局部变量；
+      # 这里按同条件预置（仅当房内确有 men wei 时为真），使 west 低经验拦截生效。
+      vars: %{"guarder" => guarder_present?(context, room)},
+      resolver: resolver(context, room)
     }
+  end
+
+  defp guarder_present?(context, room) do
+    case find_in_room(context, room, "men wei") do
+      {:ok, _} -> true
+      :error -> false
+    end
   end
 
   defp resolver(context, room) do

@@ -247,9 +247,14 @@ defmodule Kantele.World.GuardedExitRuntimeTest do
     end
 
     @tag :world_data
-    test "往西（毒蛇出没方向，不设卡）放行", ctx do
+    test "往西（毒蛇出没方向）按 LPC ximen.c valid_leave 以 combat_exp<600 设卡", ctx do
       %{room: room, occupants: occupants} = ctx.rooms["baituo:ximen"]
-      assert {:proceed, _event, _exit} = move(room, occupants, mover(nil), "west")
+
+      low_exp = %{mover(nil) | meta: %{family: nil, stats: %{combat_exp: 500}}}
+      assert {:abort, _event, :exit_vetoed} = move(room, occupants, low_exp, "west")
+
+      high_exp = %{mover(nil) | meta: %{family: nil, stats: %{combat_exp: 600}}}
+      assert {:proceed, _event, _exit} = move(room, occupants, high_exp, "west")
     end
 
     @tag :world_data

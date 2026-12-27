@@ -77,6 +77,9 @@ defmodule Kantele.World.NpcGreeting do
   defp handler("xiyu:caihua"), do: &__MODULE__.XiyuCaihua.greet/2
   defp handler("suzhou:gongzi"), do: &__MODULE__.SuzhouGongzi.greet/2
   defp handler("kunming:wusangui"), do: &__MODULE__.KunmingWusangui.greet/2
+  # #52 白驼山门卫（d/baituo/npc/menwei.c::greeting）：按门派/正义值条件问候，
+  # 不再从静态池随机抽两句。
+  defp handler("baituo:menwei"), do: &__MODULE__.BaituoMenwei.greet/2
 
   # 妓院老鸨（三家同构：太监被踢出门，和尚/女性另有台词）
   defp handler("luoyang:laobao"),
@@ -999,5 +1002,62 @@ defmodule Kantele.World.NpcGreeting do
 
     defp wizard?(%{meta: %{wizard: true}}), do: true
     defp wizard?(_), do: false
+  end
+
+  defmodule BaituoMenwei do
+    @moduledoc """
+    白驼山门卫（`d/baituo/npc/menwei.c::greeting`）：
+
+        if (check_family(ob, "欧阳世家")) {
+                say(CYN "门卫笑吟吟地道：这位" + RANK_D->query_respect(ob) +
+                    CYN "您辛苦了，快请进吧。\\n" NOR);
+                return;
+        }
+        if ((int)ob->query("shen") > 200) {
+                say(CYN "门卫两眼一瞪道：这位" + RANK_D->query_respect(ob) +
+                    CYN "你是来找麻烦的吧？\\n");
+        }
+    """
+
+    @family_line "门卫笑吟吟地道：这位{respect}您辛苦了，快请进吧。"
+    @shen_line "门卫两眼一瞪道：这位{respect}你是来找麻烦的吧？"
+
+    def greet(_npc, player) do
+      cond do
+        check_family?(player, "欧阳世家") ->
+          {:say, [@family_line]}
+
+        shen(player) > 200 ->
+          {:say, [@shen_line]}
+
+        true ->
+          :skip
+      end
+    end
+
+    # LPC inherit/char/npc.c::check_family：family_name == fam 或
+    # （无 family_name 且 born_name == fam）。
+    defp check_family?(player, fam) do
+      family = player_meta(player, :family)
+      family_name = if is_map(family), do: Map.get(family, :family_name) || Map.get(family, :name)
+      born_name = player_meta(player, :born_name) || player_meta(player, :born_family)
+
+      cond do
+        family_name == fam -> true
+        is_nil(family_name) and born_name == fam -> true
+        true -> false
+      end
+    end
+
+    defp shen(player) do
+      stats = player_meta(player, :stats)
+      value = if is_map(stats), do: Map.get(stats, :shen) || Map.get(stats, "shen")
+      value || 0
+    end
+
+    defp player_meta(%{meta: meta}, key) when is_map(meta),
+      do: Map.get(meta, key) || Map.get(meta, Atom.to_string(key))
+
+    defp player_meta(_, _), do: nil
   end
 end

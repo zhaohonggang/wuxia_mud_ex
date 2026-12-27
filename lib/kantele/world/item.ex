@@ -536,7 +536,25 @@ defmodule Kantele.World.Item.Meta do
     # `prep`（无忧红花 `set("prep", "on")` 介词）。
     {:cloth_count, nil},
     {:no_shown, false},
-    {:prep, nil}
+    {:prep, nil},
+
+    # #52 白驼山竹篓（`d/baituo/obj/zhulou.c`）：
+    # - reject：LPC `int reject(object ob)` 容器侧拒收回调（放东西进容器时
+    #   按被放对象是否「蛇类」给不同 notify_fail）。UCL 写作
+    #   `reject = { snake_msg = "..." other_msg = "..." }`；消费端 item_command。
+    # - no_limit_amount：LPC `int no_limit_amount() { return 1; }`，
+    #   仅影响 inherit/item/container.c 的 long()「限 制 : 否」展示。
+    {:reject, nil},
+    {:no_limit_amount, false},
+
+    # #54 西域毒药（`d/xiyu/obj/sanxiaosan.c` 等）：
+    # - poison_type：LPC `set("poison_type", "sanxiao_poison")`，毒药类别。
+    # - can_pour / can_daub / can_drug：LPC `set("can_pour"/"can_daub"/"can_drug", 1)`，
+    #   倒/涂/下毒通道的允许标记。无独立消费端时只读取免信息丢失。
+    {:poison_type, nil},
+    {:can_pour, false},
+    {:can_daub, false},
+    {:can_drug, false}
   ]
 
   @doc """

@@ -780,9 +780,9 @@ item_desc = {
 }
 
   inquiries = [
-    { key = "help" value = "(: savemu :)" },
-    { key = "救人" value = "(: savemu :)" },
-    { key = "救木婉清" value = "(: savemu :)" }
+    { key = "help" value = { kind = "wanjiegu_savemu" } },
+    { key = "救人" value = { kind = "wanjiegu_savemu" } },
+    { key = "救木婉清" value = { kind = "wanjiegu_savemu" } }
   ]
 
   skills = [
@@ -865,7 +865,7 @@ item_desc = {
 
 
   accept = [
-    { kind = "any" accept = false msg = ["{npc}拿出一朵绝情花给木婉清。"] }
+    { kind = "wanjiegu_flower" }
   ]
     }
 
@@ -995,7 +995,7 @@ chats = [
 
 
   accept = [
-    { kind = "any" accept = false }
+    { kind = "wanjiegu_diao" }
   ]
     }
 
@@ -1398,6 +1398,7 @@ chats = [
         weight = 500
         unit = "堆"
         no_get = 1
+        no_shown = 1
       }
     }
 
@@ -1437,6 +1438,7 @@ chats = [
         weight = 500
         unit = "只"
         no_get = 1
+        no_shown = 1
       }
     }
 

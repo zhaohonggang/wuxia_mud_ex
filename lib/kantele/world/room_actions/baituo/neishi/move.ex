@@ -74,7 +74,7 @@ defmodule Kantele.World.RoomActions.Baituo.Neishi.Move do
 
   # 对应 LPC `me->query("born_family")`：角色 meta.family.born_family。
   defp born_family(conn) do
-    case Map.get(conn, :character) do
+    case Helpers.current(conn) do
       %{meta: meta} ->
         family = Map.get(meta, :family) || %{}
         Map.get(family, :born_family)

@@ -37,6 +37,14 @@ defmodule Kantele.World.ItemEats do
   defp handler("guanwai:items.renshen"), do: &__MODULE__.GuanwaiRenshen.eat/4
   defp handler("guanwai:shouwu"), do: &__MODULE__.GuanwaiShouwu.eat/4
   defp handler("guanwai:items.shouwu"), do: &__MODULE__.GuanwaiShouwu.eat/4
+  # #52 白驼山蛇胆粉（only_do_effect = 1）
+  defp handler("baituo:fen"), do: &__MODULE__.BaituoFen.eat/4
+  defp handler("baituo:items.fen"), do: &__MODULE__.BaituoFen.eat/4
+  # #54 西域：三笑逍遥散 / 清心散（only_do_effect = 1）
+  defp handler("xiyu:sanxiaosan"), do: &__MODULE__.XiyuSanxiaosan.eat/4
+  defp handler("xiyu:items.sanxiaosan"), do: &__MODULE__.XiyuSanxiaosan.eat/4
+  defp handler("xiyu:xxqingxin_san"), do: &__MODULE__.XiyuQingxinSan.eat/4
+  defp handler("xiyu:items.xxqingxin_san"), do: &__MODULE__.XiyuQingxinSan.eat/4
   defp handler(_), do: nil
 
   defmodule MeizhuangZhuguo do
@@ -356,6 +364,153 @@ defmodule Kantele.World.ItemEats do
            |> Helpers.broadcast_vision(character.room_id, @vision, exclude_actor: true)
            |> Helpers.render_to_player(String.replace(@vision, "$N", "你"))}
       end
+    end
+  end
+
+  defmodule BaituoFen do
+    @moduledoc """
+    `d/baituo/obj/fen.c::do_effect`：蛇胆粉（`only_do_effect = 1`）。
+
+    ```c
+    if (me->query("eff_qi") >= me->query("max_qi") - 20)
+        return notify_fail("你现在气血充盈，不需要用蛇胆粉。\\n");
+    if (random(2) == 0) {
+        message_vision("$N吃下一包蛇胆粉，觉得象是土豆粉，连呼上当。\\n", me);
+        destruct(this_object()); return 1;
+    }
+    me->add("qi", 30); me->add("eff_qi", 20);
+    message_vision("$N吃下一包蛇胆粉，顿觉真气上涌，精神好了些。\\n", me);
+    destruct(this_object()); return 1;
+    ```
+
+    EX 无 `eff_qi` 字段：LPC `eff_qi` = 伤后气血上限（EX `max_qi`），
+    LPC `max_qi` = 未受伤上限（EX `base_qi`，缺失时回落 `max_qi`）。
+    故满状态门为 `max_qi >= base_qi - 20`，成功时 qi +30（不超 max_qi）、
+    max_qi +20（不超 base_qi）。
+    """
+
+    @full "你现在气血充盈，不需要用蛇胆粉。\n"
+    @fake_vision "$N吃下一包蛇胆粉，觉得象是土豆粉，连呼上当。\n"
+    @heal_vision "$N吃下一包蛇胆粉，顿觉真气上涌，精神好了些。\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %{}
+      max_qi = Map.get(vitals, :max_qi, 0) || 0
+      base_qi = Map.get(vitals, :base_qi, max_qi) || max_qi
+
+      cond do
+        max_qi >= base_qi - 20 ->
+          {:done, Helpers.render_to_player(conn, @full)}
+
+        :rand.uniform(2) == 1 ->
+          {:done, finish(conn, character, instance, vitals, @fake_vision, false)}
+
+        true ->
+          {:done, finish(conn, character, instance, vitals, @heal_vision, true)}
+      end
+    end
+
+    defp finish(conn, character, instance, vitals, vision, heal?) do
+      vitals =
+        if heal? do
+          max_qi = Map.get(vitals, :max_qi, 0) || 0
+          base_qi = Map.get(vitals, :base_qi) || max_qi
+          new_max_qi = min(max_qi + 20, base_qi)
+          qi = min((Map.get(vitals, :qi, 0) || 0) + 30, new_max_qi)
+          %{vitals | max_qi: new_max_qi, qi: qi}
+        else
+          vitals
+        end
+
+      character = %{
+        character
+        | meta: %{character.meta | vitals: vitals},
+          inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+      }
+
+      Records.save(character)
+
+      conn
+      |> put_character(character)
+      |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+      |> Helpers.render_to_player(String.replace(vision, "$N", "你"))
+    end
+  end
+
+  defmodule XiyuSanxiaosan do
+    @moduledoc """
+    `d/xiyu/obj/sanxiaosan.c::do_effect`：三笑逍遥散（播报 + `die_reason` + `die` + 销毁）。
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.PlayerMeta
+    alias Kantele.Character.Records
+    alias Kantele.Feature.Damage
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "{npc}仰头咽下一包三笑逍遥散。\n"
+    @die_reason "服下三笑逍遥散，死的异常幸福"
+
+    def eat(conn, instance, item, character) do
+      vision = String.replace(@vision, "三笑逍遥散", Map.get(item, :name) || "三笑逍遥散")
+
+      character = %{
+        character
+        | meta: PlayerMeta.put_temp(character.meta, "die_reason", @die_reason),
+          inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+      }
+
+      character =
+        case Damage.die(character) do
+          {:ok, dead} -> dead
+          _ -> character
+        end
+
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> Helpers.broadcast_vision(character.room_id, vision)}
+    end
+  end
+
+  defmodule XiyuQingxinSan do
+    @moduledoc """
+    `d/xiyu/obj/xxqingxin-san.c::do_effect`：清心散（播报 + 清 `xx_poison` + 销毁）。
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2, put_session: 3, get_session: 2]
+
+    alias Kantele.Character.Records
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "{npc}吃下一包清心散。\n"
+
+    def eat(conn, instance, item, character) do
+      vision = String.replace(@vision, "清心散", Map.get(item, :name) || "清心散")
+      conds = get_session(conn, "conditions") || %{}
+
+      conds =
+        if is_map(conds) and (Map.get(conds, "xx_poison") || 0) > 0 do
+          Map.delete(conds, "xx_poison")
+        else
+          conds
+        end
+
+      character = %{
+        character
+        | inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+      }
+
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> put_session("conditions", conds)
+       |> Helpers.broadcast_vision(character.room_id, vision)}
     end
   end
 end

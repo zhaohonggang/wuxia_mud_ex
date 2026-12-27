@@ -24,6 +24,14 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
   @room_name "小院"
 
   setup do
+    # 加载真实 UCL 并缓存到 ZoneCache，使 find_npc_definition("baituo:lingshe") 可取到原型
+    Kantele.World.Loader.load()
+    |> Map.get(:zones)
+    |> Enum.each(fn
+      %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)
+      _ -> :ok
+    end)
+
     zone_id = "tbaituo-#{System.unique_integer([:positive])}"
     room_id = "#{zone_id}:xiaoyuan"
 
@@ -77,7 +85,7 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
       id: "baituo:lingshezhang",
       name: "灵蛇杖",
       meta: %{
-        actions: [%{verb: "convert", handler: "convert_lingshe"}],
+        actions: [%{verb: "bian", handler: "convert_lingshe"}],
         damage: 180,
         skill_type: "staff"
       }
@@ -106,8 +114,8 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
     }
 
     params = %{
-      verb: "convert",
-      trailing: "",
+      verb: "bian",
+      trailing: "shezhang",
       room_id: room_id,
       item: staff,
       instance: instance,
@@ -134,6 +142,8 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
     result = ConvertBian.run(conn, params)
 
     refute result == :not_handled, "守门应通过，返回 conn"
+    out_text = result.output |> Enum.map(& &1.data) |> Enum.join()
+    refute String.contains?(out_text, "施展失败"), "化蛇应成功，实际输出：#{inspect(out_text)}"
 
     # 等 SpawnController 异步完成入场（move to room + subscribe rooms:<id>）
     Process.sleep(400)
@@ -152,8 +162,11 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
     refute updated == nil
     assert not Enum.any?(updated.inventory, fn inst -> inst.item_id == "baituo:lingshezhang" end)
 
-    # 玩家应收到成功文案
-    out_text = result.output |> Enum.map(& &1.data) |> Enum.join()
-    assert String.contains?(out_text, "灵蛇")
+    # 玩家应收到成功文案（房间广播）
+    assert Enum.any?(result.private.channel_changes || [], fn
+      {:publish, _channel, %Kalevala.Event{data: %{text: t}}, _opts, _error} ->
+        String.contains?(t, "将蛇杖化为一条灵蛇")
+      _ -> false
+    end)
   end
 end

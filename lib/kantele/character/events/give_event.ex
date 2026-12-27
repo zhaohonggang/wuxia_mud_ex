@@ -181,6 +181,24 @@ defmodule Kantele.Character.GiveEvent do
       {:fuzhou_xiaoer} ->
         Kantele.World.FuzhouXiaoerAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:jinhua_shoe} ->
+        Kantele.World.JinhuaAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:wanjiegu_flower} ->
+        Kantele.World.WanjieguMuAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:wanjiegu_diao} ->
+        Kantele.World.WanjieguZhonglingAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:xiyu_maolv} ->
+        Kantele.World.XiyuAfantiAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:xiyu_caihua} ->
+        Kantele.World.XiyuCaihuaAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:xiyu_shaonv_rent} ->
+        Kantele.World.XiyuShaonvAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
           conn,
@@ -326,6 +344,24 @@ defmodule Kantele.Character.GiveEvent do
           {:fuzhou_xiaoer} ->
             acc
 
+          {:jinhua_shoe} ->
+            acc
+
+          {:wanjiegu_flower} ->
+            acc
+
+          {:wanjiegu_diao} ->
+            acc
+
+          {:xiyu_maolv} ->
+            acc
+
+          {:xiyu_caihua} ->
+            acc
+
+          {:xiyu_shaonv_rent} ->
+            acc
+
           {:shaolin_promotion, _rule} ->
             acc
 
@@ -358,6 +394,12 @@ defmodule Kantele.Character.GiveEvent do
               :guiyun_jiading -> {:guiyun_jiading}
               :taohua_chuanfu -> {:taohua_chuanfu}
               {:fuzhou_xiaoer} -> {:fuzhou_xiaoer}
+              {:jinhua_shoe} -> {:jinhua_shoe}
+              {:wanjiegu_flower} -> {:wanjiegu_flower}
+              {:wanjiegu_diao} -> {:wanjiegu_diao}
+              {:xiyu_maolv} -> {:xiyu_maolv}
+              {:xiyu_caihua} -> {:xiyu_caihua}
+              {:xiyu_shaonv_rent} -> {:xiyu_shaonv_rent}
               :miss -> acc
             end
         end
@@ -368,6 +410,27 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "fuzhou_xiaoer"} = rule, item) do
     if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
       do: {:fuzhou_xiaoer},
+      else: :miss
+  end
+
+  # #52 金花收绣花鞋（LPC d/baituo/npc/jinhua.c::accept_object）。
+  # 命中鞋即交给 JinhuaAccept 处理 gold_times 门与 20 两白银奖励；
+  # 其它物品走 LPC 的 notify_fail("金花说道：你给我这个东西干嘛？\n")。
+  defp rule_hit(%{kind: "jinhua_shoe"}, _item), do: {:jinhua_shoe}
+
+  # #53 木婉清收绝情花（d/wanjiegu/npc/mu.c::accept_object）。
+  defp rule_hit(%{kind: "wanjiegu_flower"}, _item), do: {:wanjiegu_flower}
+
+  # #53 钟灵收闪电貂（d/wanjiegu/npc/zhongling.c::accept_object）。
+  defp rule_hit(%{kind: "wanjiegu_diao"}, _item), do: {:wanjiegu_diao}
+
+  # #54 阿凡提收毛驴 / 采花子任意物品 / 维吾尔少女收 >= 5000 钱房租。
+  defp rule_hit(%{kind: "xiyu_maolv"}, _item), do: {:xiyu_maolv}
+  defp rule_hit(%{kind: "xiyu_caihua"}, _item), do: {:xiyu_caihua}
+
+  defp rule_hit(%{kind: "xiyu_shaonv_rent"} = rule, item) do
+    if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
+      do: {:xiyu_shaonv_rent},
       else: :miss
   end
 

@@ -97,7 +97,19 @@ defmodule Kantele.World.ItemActionHandlers do
     "do_jian_ycj" => {Kantele.World.ItemActions.TiezhangYcjJian, :run},
     "do_du_zhangpu" => {Kantele.World.ItemActions.TiezhangZhangpuDu, :run},
     "do_move_haigu" => {Kantele.World.ItemActions.TiezhangHaigu, :run},
-    "do_move_haigu_1" => {Kantele.World.ItemActions.TiezhangHaigu, :run}
+    "do_move_haigu_1" => {Kantele.World.ItemActions.TiezhangHaigu, :run},
+    # #52 白驼山：金丹/青丹/蛇胆膏私有 eat、引路神蛇 home、竹篓 catch/free
+    "do_eat_jindan" => {Kantele.World.ItemActions.BaituoEat, :run},
+    "do_eat_qingdan" => {Kantele.World.ItemActions.BaituoEat, :run},
+    "do_eat_shedangao" => {Kantele.World.ItemActions.BaituoEat, :run},
+    "do_home_shenshe" => {Kantele.World.ItemActions.BaituoHome, :run},
+    "do_catch_zhulou" => {Kantele.World.ItemActions.BaituoZhulou, :run},
+    "do_free_zhulou" => {Kantele.World.ItemActions.BaituoZhulou, :run},
+    # #54 西域：冬不拉演奏、伊犁马骑乘、火折点火、毒蛇胆拒食
+    "do_play_dongbula" => {Kantele.World.ItemActions.XiyuDongbula, :run},
+    "do_ride_horse" => {Kantele.World.ItemActions.XiyuHorse, :run},
+    "do_light_fire" => {Kantele.World.ItemActions.XiyuFire, :run},
+    "do_eat_shedan" => {Kantele.World.ItemActions.XiyuShedan, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

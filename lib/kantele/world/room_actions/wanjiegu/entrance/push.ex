@@ -12,7 +12,7 @@ defmodule Kantele.World.RoomActions.Wanjiegu.Entrance.Push do
   @room_id "wanjiegu:entrance"
   @args ["草丛", "grass"]
   @opened "$N拨开长草，树上出现一洞。\n"
-  @closed "长草又合拢了，把树洞遮没。\n"
+  @closed "一阵风吹来，长草将树洞盖住了。\n"
 
   @impl true
   def run(conn, %{trailing: arg, room_id: room_id}) do

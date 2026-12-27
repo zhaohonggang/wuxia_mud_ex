@@ -80,6 +80,15 @@ defmodule Kantele.Npc.EngageRule do
     Kantele.NPC.WangYuyan.engage_decide(npc, attacker, type)
   end
 
+  # #52 白驼山舞蛇人 / 教练 accept_fight 动态门。
+  defp dynamic_decide("Kantele.NPC.BaituoSnaker", npc, attacker, type) do
+    Kantele.NPC.BaituoSnaker.engage_decide(npc, attacker, type)
+  end
+
+  defp dynamic_decide("Kantele.NPC.BaituoTrainer", npc, attacker, type) do
+    Kantele.NPC.BaituoTrainer.engage_decide(npc, attacker, type)
+  end
+
   defp dynamic_decide(_, _npc, _attacker, _type), do: :allow
 
   @doc "是否为 competition 型接受规则（#968 周伯通 accept_fight）"

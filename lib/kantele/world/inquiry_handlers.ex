@@ -92,7 +92,11 @@ defmodule Kantele.World.InquiryHandlers do
     # #38 桃花岛老船夫「出海」：门派免资费直航 / 其余索一两金子
     "taohua_chu_hai" => Kantele.World.InquiryHandlers.TaohuaChuHai,
     # #43 襄阳郭靖 ask_rong：query_int>=30 托付送信桃花岛
-    "ask_rong" => Kantele.World.InquiryHandlers.XiangyangAskRong
+    "ask_rong" => Kantele.World.InquiryHandlers.XiangyangAskRong,
+    # #52 白驼山张妈「金花」：inquiry_state.shoe 门 + 发绣花鞋
+    "zhangma_hua" => Kantele.World.InquiryHandlers.BaituoZhangma,
+    # #53 万劫谷黄眉大师「救人/救木婉清/help」：段延庆在场则缠斗
+    "wanjiegu_savemu" => Kantele.World.InquiryHandlers.WanjieguMonkSavemu
   }
 
   @doc "按 `kind` 查处理模块；未知 kind 返回 nil（静默忽略）"

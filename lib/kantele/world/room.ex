@@ -2328,6 +2328,8 @@ defmodule Kantele.World.Room.GiveRequestEvent do
               item_name: data.item_name,
               from_id: data.from_id,
               from_name: data.from_name,
+              # #54 阿凡提 accept_object：score < 100 才加江湖阅历
+              from_score: Map.get(Map.get(requester.meta, :stats) || %{}, :score, 0),
               # #992 洪七公 accept_object：透传赠予者性氏/帮派/情侣/已学标记
               from_gender: Map.get(data, :from_gender),
               from_family_name: Map.get(data, :from_family_name),

@@ -62,6 +62,9 @@ defmodule Kantele.World.Trap do
   alias Kantele.World.Trap.KunmingQinbingGuard
   alias Kantele.World.Trap.TiezhangThorns
   alias Kantele.World.Trap.TiezhangGuards
+  alias Kantele.World.Trap.XiyuNanjiang
+  alias Kantele.World.Trap.XiyuShamo
+  alias Kantele.World.Trap.XiyuShanjiao
 
   @doc """
   房间 + 移动者 + 方向 -> `{:allow, effects}` | `{:block, msg, effects}`
@@ -145,6 +148,9 @@ defmodule Kantele.World.Trap do
           String.contains?(c, "tiezhang_thorns(") -> :tiezhang_thorns
           String.contains?(c, "tiezhang_guangchang_guard(") -> :tiezhang_guangchang_guard
           String.contains?(c, "tiezhang_shanmen_guard(") -> :tiezhang_shanmen_guard
+          String.contains?(c, "xiyu_nanjiang(") -> :xiyu_nanjiang
+          String.contains?(c, "xiyu_shamo(") -> :xiyu_shamo
+          String.contains?(c, "xiyu_shanjiao(") -> :xiyu_shanjiao
           true -> nil
         end
 
@@ -247,6 +253,15 @@ defmodule Kantele.World.Trap do
 
   defp run(:tiezhang_shanmen_guard, room, mover, dir),
     do: TiezhangGuards.shanmen(mover, dir, room)
+
+  defp run(:xiyu_nanjiang, _room, mover, dir),
+    do: XiyuNanjiang.evaluate(mover, dir)
+
+  defp run(:xiyu_shamo, room, mover, dir),
+    do: XiyuShamo.evaluate(mover, dir, room)
+
+  defp run(:xiyu_shanjiao, _room, mover, dir),
+    do: XiyuShanjiao.evaluate(mover, dir)
 
   defp temp_of(mover), do: Map.get(Map.get(mover, :meta) || %{}, :temp) || %{}
 

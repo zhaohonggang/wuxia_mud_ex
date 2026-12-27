@@ -116,6 +116,15 @@ import Kalevala.Character.Conn
         trigger_ding_kill(npc, player)
         :skip
 
+      baituo_init?(npc, player) ->
+        Kantele.World.NpcInit.Baituo.init(npc, player, conn)
+
+      wanjiegu_init?(npc, player) ->
+        Kantele.World.NpcInit.Wanjiegu.init(npc, player, conn)
+
+      xiyu_init?(npc, player) ->
+        Kantele.World.NpcInit.Xiyu.init(npc, player, conn)
+
       snake_init?(npc, player) ->
         trigger_snake_init(npc, player)
         :skip
@@ -142,6 +151,33 @@ import Kalevala.Character.Conn
 
   defp register_init?(%{name: name}) when is_binary(name), do: name in @register_names
   defp register_init?(_), do: false
+
+  # ---- #52 白驼山山贼/灵蛇/毒蛇 init()：各自专用开战条件 ----
+  defp baituo_init?(npc, player) do
+    is_map(npc) and
+      Map.get(npc, :id) in ["baituo:shanzei2", "baituo:lingshe", "baituo:snake"] and
+      is_map(player) and
+      is_binary(Map.get(player, :id)) and
+      String.starts_with?(Map.get(player, :id), "player:")
+  end
+
+  # ---- #53 万劫谷钟万仇 / 钟灵 init() ----
+  defp wanjiegu_init?(npc, player) do
+    is_map(npc) and
+      Map.get(npc, :id) in ["wanjiegu:zhong", "wanjiegu:zhongling"] and
+      is_map(player) and
+      is_binary(Map.get(player, :id)) and
+      String.starts_with?(Map.get(player, :id), "player:")
+  end
+
+  # #54 西域官兵（killer 条件开战）与采花子（进屋重置 marks/花）。
+  defp xiyu_init?(npc, player) do
+    is_map(npc) and
+      Map.get(npc, :id) in ["xiyu:bing", "xiyu:caihua"] and
+      is_map(player) and
+      is_binary(Map.get(player, :id)) and
+      String.starts_with?(Map.get(player, :id), "player:")
+  end
 
   # ---- inherit/char/snake.c init()：无雄黄且蛇毒奇巧 < 100 的玩家自动开战 ----
   #

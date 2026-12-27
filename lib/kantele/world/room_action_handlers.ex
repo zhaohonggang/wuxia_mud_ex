@@ -514,6 +514,10 @@ defmodule Kantele.World.RoomActionHandlers do
     "wanjiegu:entrance" => %{
       "do_push" => {Kantele.World.RoomActions.Wanjiegu.Entrance.Push, :run}
     },
+    # #53 万劫谷后院 `push rock`：2 秒延时计数，满 9 次（第 10 次 push 时 check_trigger）开 north
+    "wanjiegu:backyard" => %{
+      "do_push" => {Kantele.World.RoomActions.Wanjiegu.Backyard.Push, :run}
+    },
     "xiakedao:dating" => %{
       "do_push" => {Kantele.World.RoomActions.Xiakedao.Dating.Push, :run}
     },
@@ -985,6 +989,20 @@ defmodule Kantele.World.RoomActionHandlers do
     # #43 襄阳：聚义馆厨房 do_serve（发高粱米饭+野菜汤，ricewater 计数）
     "xiangyang:juyichufang" => %{
       "do_serve" => {Kantele.World.RoomActions.Xiangyang.Juyichufang.Serve, :run}
+    },
+    # #54 西域：日月后洞移石桌/取神木王鼎、丝绸之路爬沙山、天山山路跳深涧
+    "xiyu:houdong" => %{
+      "do_move" => {Kantele.World.RoomActions.Xiyu.Houdong, :run_move},
+      "do_pick" => {Kantele.World.RoomActions.Xiyu.Houdong, :run_pick}
+    },
+    "xiyu:silk3" => %{
+      "do_climb" => {Kantele.World.RoomActions.Xiyu.Silk3.Climb, :run}
+    },
+    "xiyu:tianroad3" => %{
+      "do_jump" => {Kantele.World.RoomActions.Xiyu.Tianroad.Jump, :run}
+    },
+    "xiyu:tianroad4" => %{
+      "do_jump" => {Kantele.World.RoomActions.Xiyu.Tianroad.Jump, :run}
     }
   }
 

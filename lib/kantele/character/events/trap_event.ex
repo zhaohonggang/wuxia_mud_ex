@@ -214,6 +214,10 @@ defmodule Kantele.Character.TrapEvent do
           s = meta.stats
           %{meta | stats: %{s | combat_exp: max(0, Map.get(s, :combat_exp, 0) + delta)}}
 
+        :potential ->
+          s = meta.stats
+          %{meta | stats: %{s | potential: max(0, Map.get(s, :potential, 0) + delta)}}
+
         attr when attr in [:str, :dex, :con, :int] ->
           # 剧情 `add("dex", 1)` 等：先天属性无「不为负」下限语义（LPC 也不钳制），
           # 但负数写进属性会污染战斗公式，故沿用 combat_exp 的 max(0, _) 兜底。

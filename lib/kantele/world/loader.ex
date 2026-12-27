@@ -1779,7 +1779,16 @@ defmodule Kantele.World.Loader do
            # 桃花岛老船夫收 >= 10000 钱/set_temp("出海", 1)（见 TaohuaChuanfu）。
            "taohua_chuanfu",
            # 福州荣城驿店小二收 >= 5000 钱/set_temp("rent_paid", 1)（见 FuzhouXiaoerAccept）。
-           "fuzhou_xiaoer"
+           "fuzhou_xiaoer",
+           # #52 金花收绣花鞋（d/baituo/npc/jinhua.c accept_object：20 两银 + gold_times 归零）。
+           "jinhua_shoe",
+           # #53 木婉清收绝情花 / 钟灵收闪电貂（d/wanjiegu/npc/mu.c、zhongling.c accept_object）。
+           "wanjiegu_flower",
+           "wanjiegu_diao",
+           # #54 西域：阿凡提收毛驴、采花子收礼、维吾尔少女收房钱。
+           "xiyu_maolv",
+           "xiyu_caihua",
+           "xiyu_shaonv_rent"
          ] do
         %{
           kind: kind,
@@ -3635,11 +3644,29 @@ defmodule Kantele.World.Loader do
       # #40 梅庄：红绸 cloth_count、灌木 no_shown、无忧红花 prep。
       cloth_count: to_int(Map.get(meta, :cloth_count)),
       no_shown: to_bool(Map.get(meta, :no_shown)),
-      prep: Map.get(meta, :prep)
+      prep: Map.get(meta, :prep),
+      # #52 白驼山竹篓 reject() / no_limit_amount()
+      reject: parse_reject(Map.get(meta, :reject)),
+      no_limit_amount: to_bool(Map.get(meta, :no_limit_amount)),
+      # #54 西域毒药（sanxiaosan.c）：poison_type / can_pour / can_daub / can_drug
+      poison_type: Map.get(meta, :poison_type),
+      can_pour: to_bool(Map.get(meta, :can_pour)),
+      can_daub: to_bool(Map.get(meta, :can_daub)),
+      can_drug: to_bool(Map.get(meta, :can_drug))
     }
 
     meta
   end
+
+  # #52 LPC `int reject(object ob)`：容器侧拒收文案表
+  defp parse_reject(reject) when is_map(reject) do
+    %{
+      snake_msg: Map.get(reject, :snake_msg) || Map.get(reject, "snake_msg"),
+      other_msg: Map.get(reject, :other_msg) || Map.get(reject, "other_msg")
+    }
+  end
+
+  defp parse_reject(_), do: nil
 
   # 药效原样透传（qi/jing/neili/stats 等键由消费端定义），非 map 一律丢弃
   defp parse_medicine(nil), do: nil

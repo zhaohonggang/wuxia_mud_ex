@@ -69,9 +69,11 @@ defmodule Kantele.World.ItemDescHandlers do
     "xiakedao:shidong10" => %{
       "player_skill" => {Kantele.World.ItemDescHandlers.PlayerSkill, :run}
     },
-    # houdong `look_pet`：星宿派且星宿奇术 >= 160 才见五圣剧毒（P5-4m）。
+    # houdong `look_pet`：星宿派且星宿奇术 >= 160 才见五圣剧毒（P5-4m）；
+    # `look_desk`：石桌移开后的木鼎/空洞提示 + poison 160 判断（#54）。
     "xiyu:houdong" => %{
-      "player_skill" => {Kantele.World.ItemDescHandlers.PlayerSkill, :run}
+      "player_skill" => {Kantele.World.ItemDescHandlers.PlayerSkill, :run},
+      "look_desk" => {Kantele.World.ItemDescHandlers.XiyuHoudongDesk, :run}
     },
     # city:leitai `look_tiaofu`：按擂台关闭状态（Arena.close_by）显示开放 / 被某人关闭（P5-4n）。
     "city:leitai" => %{

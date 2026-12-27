@@ -1570,8 +1570,14 @@ chats = [
     { line = "金花道：这位{respect}，我娘是白驼山庄的老佣人。你可有她消息？" }
   ]
 
+  # LPC d/baituo/npc/jinhua.c::create(): set("gold_times", 1)
+  # accept_object：只收绣花鞋（id "shoe"），首次给 20 两白银并置 gold_times=0。
+  env = [
+    { key = "gold_times" value = 1 }
+  ]
+
   accept = [
-    { kind = "any" accept = true msg = ["金花抹了把眼泪，不好意思道：这位见笑了。我实在没什么东西报答你，不过我知道山贼头有个钱箱藏在床下。我这就搬出来给你。", "{npc}帮金花从床下搬出来一只钱箱，迫不及待地打开一看，里面竟然搁着一大堆白银。{npc}毫不客气地把白银装进衣服里。", "金花双手捧着绣花鞋，泪如雨下道：娘，您还挂着女儿啊。"] fail_msg = ["你没有这件东西。", "金花说道：你给我这个东西干嘛？", "金花说道：我已经有绣花鞋了。"] }
+    { kind = "jinhua_shoe" }
   ]
     }
 
@@ -1646,6 +1652,14 @@ chats = [
     { id = "ouyang feng" startroom = "baituo:dating" }
   ]
 
+  # LPC d/baituo/npc/li.c::attempt_apprentice：非欧阳世家摇头痛斥，本门亦不收徒。
+  apprentice = {
+    deny_all = true
+    deny_msg_by_born = [
+      { born = "欧阳世家" msg = "呵呵，我不收徒，去找欧阳庄主吧。" },
+      { born = "*" msg = "你是哪里来的？居然敢来白驼山添乱？" }
+    ]
+  }
     }
 # Generated from C:/files/git/mud/d/baituo/npc/lingshe.c by LPCConverter
 # Zone: baituo
@@ -1655,6 +1669,11 @@ chats = [
       aliases = ["ling she", "she", "snake"]
       description = "一条银光闪闪的小蛇，产于西域，极为罕见。"
   age = 4
+
+  # LPC inherit SNAKE → inherit/char/snake.c::init()（毒蛇奇巧 < 100 且无雄黄则开战）
+  env = [
+    { key = "is_snake" value = 1 }
+  ]
 
   # LPC d/baituo/npc/lingshe.c die(): new obj/shedan → move(environment())
   loot = [
@@ -2007,6 +2026,11 @@ name = "山贼头"
       description = "一只有着三角形脑袋的蛇，尾巴沙沙做响。"
   age = 4
 
+  # LPC inherit SNAKE → inherit/char/snake.c::init()
+  env = [
+    { key = "is_snake" value = 1 }
+  ]
+
   # LPC d/baituo/npc/snake.c die(): new __DIR__"obj/shedan" → move(environment())
   loot = [
     { id = baituo.items.shedan.id }
@@ -2090,8 +2114,15 @@ chats = [
     { line = "舞蛇人道：这位{respect}，买我包蛇胆粉吧，包您满意。" }
   ]
 
+  # LPC d/baituo/npc/snaker.c::create(): set("snake_mount", 3)
+  env = [
+    { key = "snake_mount" value = 3 }
+  ]
+
+  # LPC accept_fight：无蟒蛇在场且 snake_mount>0 时放蟒蛇咬人（仍 return 0），
+  # snake_mount<=0 拒绝；有蟒蛇在场则放行并喊话。
   engage = {
-    fight = { accept = true spawn = ["mangshe"] }
+    fight = { accept = true handler = "Kantele.NPC.BaituoSnaker" msg = "舞蛇人大怒道：让你小子尝尝老子的厉害。" }
   }
     }
 
@@ -2133,8 +2164,17 @@ name = "教练"
   ]
 
 
+  # LPC d/baituo/npc/trainer.c attempt_apprentice / accept_fight：born_family 门。
+  apprentice = {
+    deny_all = true
+    deny_msg_by_born = [
+      { born = "欧阳世家" msg = "呵呵，我不收徒，去找欧阳庄主吧。\n" },
+      { born = "*" msg = "哪里来的家伙？居然敢来白驼山添乱？" }
+    ]
+  }
+
   engage = {
-    fight = { accept = true msg = "哪里来的家伙居然敢来白驼山添乱？" }
+    fight = { accept = true handler = "Kantele.NPC.BaituoTrainer" msg = "这个…你还是自己去练习吧。" }
   }
     }
 
@@ -2292,8 +2332,13 @@ name = "小青"
     str = 16
   }
 
+  # LPC d/baituo/npc/zhangma.c::create(): set_temp("shoe", 1)；inquiry_hua 发鞋后置 0。
+  inquiry_state = {
+    shoe = 1
+  }
+
   inquiries = [
-    { key = "金花" value = "(: inquiry_hua :)" }
+    { key = "金花" value = { kind = "zhangma_hua" count = "shoe" } }
   ]
 
   chat_chance = 2
@@ -2507,7 +2552,7 @@ chats = [
 # Zone: baituo
 
     items "fen" {
-      name = "Item"
+      name = "蛇胆粉"
       aliases = ["shedan fen", "shedan", "fen"]
       description = "这是一包治疗外伤的蛇胆粉。"
   verbs = [
@@ -2518,6 +2563,8 @@ chats = [
       meta = {
         value = 2000
         unit = "包"
+        # LPC d/baituo/obj/fen.c::create(): set("only_do_effect", 1)
+        only_do_effect = 1
       }
     }
 
@@ -2531,6 +2578,10 @@ chats = [
   verbs = [
     "get",
     "drop"
+  ]
+
+  actions = [
+    { verb = "eat" handler = "do_eat_jindan" }
   ]
 
       meta = {
@@ -2587,7 +2638,7 @@ chats = [
         material = "steel"
       }
     actions = [
-      { verb = "convert" handler = "convert_lingshe" }
+      { verb = "bian" handler = "convert_lingshe" }
     ]
     }
 
@@ -2607,6 +2658,8 @@ chats = [
         value = 20000
         unit = "枚"
         no_sell = 1
+        medicine = 1
+        no_cleanup = 1
       }
     }
 
@@ -2620,6 +2673,10 @@ chats = [
   verbs = [
     "get",
     "drop"
+  ]
+
+  actions = [
+    { verb = "eat" handler = "do_eat_qingdan" }
   ]
 
       meta = {
@@ -2698,6 +2755,7 @@ chats = [
         value = 200
         unit = "粒"
         no_sell = 1
+        medicine = 1
       }
     }
 
@@ -2711,6 +2769,10 @@ chats = [
   verbs = [
     "get",
     "drop"
+  ]
+
+  actions = [
+    { verb = "eat" handler = "do_eat_shedangao" }
   ]
 
       meta = {
@@ -2729,6 +2791,10 @@ chats = [
   verbs = [
     "get",
     "drop"
+  ]
+
+  actions = [
+    { verb = "home" handler = "do_home_shenshe" }
   ]
 
       meta = {
@@ -2811,7 +2877,7 @@ chats = [
         material = "steel"
       }
     actions = [
-      { verb = "convert" handler = "convert_snake" }
+      { verb = "bian" handler = "convert_snake" }
     ]
     }
 
@@ -2915,14 +2981,26 @@ chats = [
     "drop"
   ]
 
+  actions = [
+    { verb = "catch" handler = "do_catch_zhulou" },
+    { verb = "buzhuo" handler = "do_catch_zhulou" },
+    { verb = "free" handler = "do_free_zhulou" },
+    { verb = "fang" handler = "do_free_zhulou" }
+  ]
+
       meta = {
         value = 100
         weight = 1000
         unit = "个"
         material = "bamboo"
-
-      is_container = true
-      max_encumbrance = 100000      }
+        is_container = true
+        max_encumbrance = 100000
+        no_limit_amount = 1
+        reject = {
+          snake_msg = "请用捕捉(catch | buzhuo)指令。"
+          other_msg = "这竹篓是用来捉蛇的。"
+        }
+      }
     }
 
     characters "mangshe" {

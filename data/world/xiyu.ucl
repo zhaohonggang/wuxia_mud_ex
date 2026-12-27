@@ -147,6 +147,9 @@ zones "xiyu" {
     pick = "do_pick"
   }
   item_desc = {
+    desk = {
+      kind = "look_desk"
+    }
     pet = {
       kind = "player_skill"
       family = "星宿派"
@@ -420,6 +423,14 @@ direction = "west"
       flags = [
         "outdoors"
       ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuNanjiang）
+valid_leave = [
+{
+  condition = "xiyu_nanjiang(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "nanjiang" {
@@ -446,6 +457,14 @@ direction = "west"
       flags = [
         "outdoors"
       ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuNanjiang）
+valid_leave = [
+{
+  condition = "xiyu_nanjiang(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "nanjiang1" {
@@ -474,6 +493,14 @@ direction = "west"
       flags = [
         "outdoors"
       ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuNanjiang）
+valid_leave = [
+{
+  condition = "xiyu_nanjiang(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "nanjiang2" {
@@ -507,6 +534,14 @@ direction = "west"
       flags = [
         "outdoors"
       ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuNanjiang）
+valid_leave = [
+{
+  condition = "xiyu_nanjiang(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "nanjiang3" {
@@ -608,6 +643,14 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo" {
@@ -632,6 +675,14 @@ item_desc = {
     flags = [
       "outdoors"
     ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo1" {
@@ -651,6 +702,14 @@ item_desc = {
   x = 0
   y = 0
   z = 5
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo10" {
@@ -675,6 +734,14 @@ item_desc = {
     flags = [
       "outdoors"
     ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo2" {
@@ -699,6 +766,14 @@ item_desc = {
     flags = [
       "outdoors"
     ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo3" {
@@ -720,6 +795,14 @@ item_desc = {
   x = 1
   y = 0
   z = 1
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo4" {
@@ -739,6 +822,14 @@ item_desc = {
   x = 0
   y = 0
   z = 8
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo5" {
@@ -760,6 +851,14 @@ item_desc = {
   x = 0
   y = 0
   z = 9
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo6" {
@@ -781,6 +880,14 @@ item_desc = {
   x = 0
   y = 0
   z = 10
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo7" {
@@ -802,6 +909,14 @@ item_desc = {
   x = 0
   y = 0
   z = 11
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo8" {
@@ -823,6 +938,14 @@ item_desc = {
   x = 0
   y = 0
   z = 12
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShamo）
+valid_leave = [
+{
+  condition = "xiyu_shamo(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shamo9" {
@@ -847,6 +970,14 @@ item_desc = {
       flags = [
         "outdoors"
       ]
+  # #54 LPC valid_leave 沙漠迷阵（见 Kantele.World.Trap.XiyuShanjiao）
+valid_leave = [
+{
+  condition = "xiyu_shanjiao(me, dir)"
+direction = ~
+  message = ""
+}
+]
     }
 
   room_exits "shanjiao" {
@@ -1451,25 +1582,21 @@ item_desc = {
   z = 0
 valid_leave = [
 {
-   # 阻挡条件（原样保留）：!myfam || myfam["family_name"] != "星宿派"
-direction = ~
+   # LPC d/xiyu/xxh6.c::valid_leave：dir == "in" 且采花子在房内
+   condition = "dir == 'in' && present('caihua zi', environment(me)) && (! me->query('family/family_name') || me->query('family/family_name') != '星宿派')"
+direction = "in"
   message = "采花子挡住了你：我的小妞可不是给你们邪派弟子准备的！"
 }
 ,
 {
-   condition = "dir == 'in' && present('caihua zi',environment(me)) && me->query('gender') == '无性'"
-direction = ~
+   condition = "dir == 'in' && present('caihua zi', environment(me)) && me->query('gender') == '无性'"
+direction = "in"
   message = "采花子挡住了你，一脸讥笑：您这小身板还想玩妞？别开玩笑了。"
 }
 ,
 {
-   # 故意不加 dir 守卫：marks/花 只由 mud/d/xiyu/npc/caihua.c 的 action 设置，
-   # 采花子的 action 尚未移植，全库没有任何地方写这个标记。
-   # 一旦加上守卫，xiyu:xiaoyao 会对**所有人**彻底封死（不是只封非星宿海）。
-   # LPC 原文：if (dir == "in") { if (present("caihua zi", environment(me)))
-   #   { if (!(int)this_player()->query_temp("marks/花")) return notify_fail(...); } }
-   condition = "!(int)this_player()->query_temp('marks/花')"
-direction = ~
+   condition = "dir == 'in' && present('caihua zi', environment(me)) && !(int)this_player()->query_temp('marks/花')"
+direction = "in"
   message = "采花子挡住了你：喂，你总该意思意思吧？"
 }
 
@@ -1707,7 +1834,7 @@ behavior_config = {
 
 
   accept = [
-    { kind = "any" accept = true msg = ["阿凡提笑得嘴都合不上了，说：多谢这位的帮助。"] }
+    { kind = "xiyu_maolv" name = "mao lv" accept = true }
   ]
     }
 
@@ -1896,8 +2023,7 @@ name = "采花子"
   }
 
   accept = [
-    { kind = "money" accept = true msg = "少跟我套近乎。" },
-    { kind = "any" accept = true msg = ["少跟我套近乎。", "想不到师姐也有这个爱好。", "多谢师兄。", "唉，那小妞昨天晚上被不知道哪个混蛋救走了。", "不过洞内倒是很清净，你可以进去睡一觉。", "钱我有的是，你还是给我点别的什么吧。"] }
+    { kind = "xiyu_caihua" accept = true }
   ]
     }
 
@@ -2160,6 +2286,8 @@ chats = [
     attitude = "peaceful"
     combat_exp = 300
   }
+  # LPC d/xiyu/npc/shachong.c::die()
+  death_msg = "{npc}冒出一股绿水，死了。\n"
     }
 
 # Generated from C:/files/git/mud/d/xiyu/npc/shachongke.c by LPCConverter
@@ -2205,8 +2333,7 @@ chats = [
   ]
 
   accept = [
-    { kind = "money" min = 5000 accept = true msg = "维吾尔少女忙说道：多谢您啦！请上楼歇息吧。" },
-    { kind = "any" accept = false }
+    { kind = "xiyu_shaonv_rent" min = 5000 accept = true }
   ]
     }
 
@@ -2385,6 +2512,9 @@ name = "武将"
         value = 1000
         unit = "把"
       }
+  actions = [
+    { verb = "play" handler = "do_play_dongbula" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/xiyu/obj/fire.c by LPCConverter
@@ -2405,7 +2535,12 @@ name = "武将"
         unit = "支"
       fire_source = true
       fire_count = 10
+      no_light = "点火折？到了黑暗的地方使用(use)就可以了。"
       }
+  actions = [
+    { verb = "dian" handler = "do_light_fire" },
+    { verb = "light" handler = "do_light_fire" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/xiyu/obj/hamigua.c by LPCConverter
@@ -2446,6 +2581,9 @@ name = "武将"
         weight = 35000
         unit = "匹"
       }
+  actions = [
+    { verb = "ride" handler = "do_ride_horse" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/xiyu/obj/hu.c by LPCConverter
@@ -2600,7 +2738,7 @@ name = "武将"
 # Zone: xiyu
 
     items "sanxiaosan" {
-      name = "Item"
+      name = "三笑逍遥散"
       aliases = ["sanxiao san", "san"]
       description = "一包无色的粉末, 看样子不是寻常物品."
   verbs = [
@@ -2612,6 +2750,10 @@ name = "武将"
         value = 2000
         unit = "包"
         no_sell = 1
+        poison_type = "sanxiao_poison"
+        can_pour = 1
+        can_drug = 1
+        only_do_effect = 1
       }
     }
 
@@ -2631,6 +2773,9 @@ name = "武将"
         value = 800
         unit = "只"
       }
+  actions = [
+    { verb = "eat" handler = "do_eat_shedan" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/xiyu/obj/shoutao.c by LPCConverter
@@ -2757,6 +2902,7 @@ name = "武将"
         value = 1000
         weight = 120
         unit = "包"
+        only_do_effect = 1
       }
     }
 

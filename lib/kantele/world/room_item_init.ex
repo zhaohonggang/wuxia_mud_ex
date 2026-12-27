@@ -275,6 +275,7 @@ defmodule Kantele.World.RoomItemInit do
   end
 
   def on_enter(conn, room_id, _present_fun) do
+    ensure_wanjiegu_container_init(room_id)
     ensure_tiezhang_haigu_init(room_id)
     conn
   end
@@ -559,6 +560,72 @@ defmodule Kantele.World.RoomItemInit do
   defp ensure_tiezhang_haigu_init(_room_id), do: :ok
 
   defp haigu_initialized?(instance) do
+    meta = Map.get(instance, :meta) || %{}
+    Map.get(meta, "init") == 1 or Map.get(meta, :init) == 1
+  end
+
+  # ---- #53 万劫谷药房石臼 / 右厢成药草的 reset() 装填 ----
+  #
+  # LPC `d/wanjiegu/drug_room.c::reset()`：
+  #   container = present("mortar", this_object());
+  #   inv = all_inventory(container);
+  #   if (sizeof(inv) != 1) { for(...) destruct(inv[i]);
+  #                           item = new(__DIR__"obj/x-drug");
+  #                           if (random(2)==1) item->move(container); }
+  # `d/wanjiegu/right_room.c::reset()` 逐字同源，只是容器 cao、产物 flower。
+  #
+  # ex 无房间 reset 心跳，按 haigu1/haigu2 的先例在首次进房时装填一次并置
+  # `meta["init"] = 1`：已有 1 件则保留，否则清空后 50% 概率放入 1 件。
+  @wanjiegu_containers %{
+    "wanjiegu:drug_room" => {"wanjiegu:mortar", "wanjiegu:x_drug"},
+    "wanjiegu:right_room" => {"wanjiegu:cao", "wanjiegu:flower"}
+  }
+
+  defp ensure_wanjiegu_container_init(room_id) do
+    case Map.get(@wanjiegu_containers, room_id) do
+      {container_id, child_id} when is_binary(container_id) ->
+        room_id
+        |> Room.item_instances_by_id()
+        |> Enum.each(fn instance ->
+          if Map.get(instance, :item_id) == container_id and not container_initialized?(instance) do
+            seed_wanjiegu_container(room_id, instance, child_id)
+          end
+        end)
+
+      _ ->
+        :ok
+    end
+  end
+
+  defp seed_wanjiegu_container(room_id, instance, child_id) do
+    contents = Kantele.World.Container.contents(instance)
+
+    new_contents =
+      if length(contents) == 1 do
+        contents
+      else
+        if :rand.uniform(2) == 1 do
+          [%Kalevala.World.Item.Instance{
+             id: Kalevala.World.Item.Instance.generate_id(),
+             item_id: child_id,
+             created_at: DateTime.utc_now()
+           }]
+        else
+          []
+        end
+      end
+
+    case Room.update_item(room_id, instance.id, fn inst ->
+           seeded = Kantele.World.Container.place_contents(inst, new_contents)
+           meta = Map.get(seeded, :meta) || %{}
+           %{seeded | meta: Map.put(meta, "init", 1)}
+         end) do
+      :ok -> :ok
+      _ -> :ok
+    end
+  end
+
+  defp container_initialized?(instance) do
     meta = Map.get(instance, :meta) || %{}
     Map.get(meta, "init") == 1 or Map.get(meta, :init) == 1
   end

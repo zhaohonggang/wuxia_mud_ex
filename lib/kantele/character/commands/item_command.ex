@@ -887,6 +887,18 @@ defmodule Kantele.Character.ItemCommand do
       not Container.container?(dest) ->
         {:reject, "#{dest.name}不是容器，你不能把东西放进去。\n"}
 
+      # #52 容器侧 reject()（LPC d/baituo/obj/zhulou.c::reject）：
+      # 放东西进竹篓时按「被放对象是否蛇类」给不同 notify_fail。
+      is_map(reject = meta_get(dest, :reject)) ->
+        msg =
+          if meta_get(item, :race) == "蛇类" do
+            Map.get(reject, :snake_msg) || Map.get(reject, "snake_msg")
+          else
+            Map.get(reject, :other_msg) || Map.get(reject, "other_msg")
+          end
+
+        {:reject, msg || "这竹篓是用来捉蛇的。\n"}
+
       Container.count_full?(container_contents_now(location, character, dest_instance)) ->
         {:reject, "#{dest.name}里面的东西实在是太多了，你没法再放东西了。\n"}
 

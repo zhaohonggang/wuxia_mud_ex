@@ -2696,6 +2696,11 @@ defmodule Kantele.Character.CombatEvent do
 
     character = put_combat(character, combat)
 
+    # #53 d/wanjiegu/npc/zhongling.c::die()：
+    #   if (objectp(killer = query_last_damage_from()))
+    #       killer->set_temp("marks/murder_zhongling", 1);
+    character = maybe_add_zhongling_murder_mark(character, reward)
+
     Kantele.Character.Records.save(character)
     share_team_reward(character, exp, potential)
 
@@ -2728,6 +2733,21 @@ defmodule Kantele.Character.CombatEvent do
   end
 
   defp maybe_add_reward_mark(character, _reward), do: character
+
+  defp maybe_add_zhongling_murder_mark(
+         %{meta: %Kantele.Character.PlayerMeta{} = meta} = character,
+         reward
+       ) do
+    name = Map.get(reward, :name)
+
+    if is_binary(name) and String.contains?(name, "钟灵") do
+      %{character | meta: PlayerMeta.put_temp(meta, "marks/murder_zhongling", 1)}
+    else
+      character
+    end
+  end
+
+  defp maybe_add_zhongling_murder_mark(character, _reward), do: character
 
   @doc """
   狩猎战利品结算（`hunting/drops`，由死者进程发出、在**击杀者进程**执行）。
