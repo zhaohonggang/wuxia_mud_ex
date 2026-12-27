@@ -31,6 +31,8 @@ defmodule Kantele.World.ItemEats do
   defp handler("meizhuang:items.zhuguo"), do: &__MODULE__.MeizhuangZhuguo.eat/4
   defp handler("wudang:renshenguo"), do: &__MODULE__.WudangRenshenguo.eat/4
   defp handler("wudang:items.renshenguo"), do: &__MODULE__.WudangRenshenguo.eat/4
+  defp handler("emei:pantao"), do: &__MODULE__.EmeiPantao.eat/4
+  defp handler("emei:items.pantao"), do: &__MODULE__.EmeiPantao.eat/4
   defp handler(_), do: nil
 
   defmodule MeizhuangZhuguo do
@@ -195,8 +197,77 @@ defmodule Kantele.World.ItemEats do
 
       {:done,
        conn
-       |> put_character(character)
-       |> Helpers.broadcast_vision(character.room_id, @vision)}
+      |> put_character(character)
+      |> Helpers.broadcast_vision(character.room_id, @vision)}
+    end
+  end
+
+  defmodule EmeiPantao do
+    @moduledoc "`d/emei/obj/pantao.c::do_effect`：蟠桃（忙5-10秒，max_neili+30~60 封顶至 neili_limit，force+1，映射心法+1，销毁）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.{Combat, LearnGate, NeiliLimit, Records, Stats}
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "$N三两口将手中的蟠桃嚼烂吞下，一张脸顿时胀得通红。\n"
+
+    def eat(conn, instance, _item, character) do
+      if Combat.busy?(character.meta.combat) do
+        {:done, Helpers.render_to_player(conn, "你正忙着呢，等会儿再说。\n")}
+      else
+        stats = character.meta.stats || %{}
+        vitals = character.meta.vitals || %{}
+        combat = character.meta.combat || %Combat{}
+
+        max_neili = Map.get(vitals, :max_neili, 0) || 0
+        limit = NeiliLimit.current(stats, character)
+
+        new_max_neili =
+          if max_neili < limit do
+            min(max_neili + 30 + :rand.uniform(30), limit)
+          else
+            max_neili
+          end
+
+        vitals = %{
+          vitals
+          | max_neili: new_max_neili,
+            neili: new_max_neili
+        }
+
+        {stats, _} = LearnGate.improve_skill(stats, "force")
+
+        force = Map.get(stats.mapped || %{}, "force")
+        stats =
+          if is_binary(force) do
+            {stats2, _} = LearnGate.improve_skill(stats, force)
+            stats2
+          else
+            stats
+          end
+
+        combat = Combat.start_busy(combat, 5 + :rand.uniform(5))
+
+        character = %{
+          character
+          | meta: %{
+              character.meta
+              | vitals: vitals,
+                stats: stats,
+                combat: combat,
+              },
+            inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+        }
+
+        Records.save(character)
+
+        {:done,
+         conn
+         |> put_character(character)
+         |> Helpers.broadcast_vision(character.room_id, @vision, exclude_actor: true)
+         |> Helpers.render_to_player(String.replace(@vision, "$N", "你"))}
+      end
     end
   end
 end

@@ -940,6 +940,14 @@ item_desc = {
   x = 0
   y = 1
   z = 0
+valid_leave = [
+{
+   condition = "dir != 'out' && objectp(present('jingxin shitai', environment(me)))"
+direction = ~
+  message = "净心师太挡住你：此地清修之所，闲人不得随意进出。"
+}
+
+]
     }
 
   room_exits "hcazhengdian" {
@@ -955,7 +963,8 @@ item_desc = {
     room_id = rooms.hcazhengdian.id
     characters = [
       { id = characters.guest.id },
-      { id = characters.emei_xin.id }    ]
+      { id = characters.emei_xin.id },
+      { id = characters.jingxin_shitai.id }    ]
   }
 
 
@@ -2580,6 +2589,29 @@ name = "大青蛙"
   skills = [
     { skill = "unarmed" level = 20 },
     { skill = "dodge" level = 20 }
+  ]
+
+    }
+
+# Generated from C:/files/git/mud/d/emei/npc/jingxin_shitai.c by LPCConverter
+# Zone: emei
+
+    characters "jingxin_shitai" {
+      name = "净心师太"
+      aliases = ["jingxin shitai", "shitai", "nun"]
+      description = "峨嵋派师太，负责守护正殿，不让闲人随意进出。"
+  gender = "女性"
+  age = 35
+  shen_type = 1
+
+  combat = {
+    attitude = "peaceful"
+    combat_exp = 30000
+  }
+
+  skills = [
+    { skill = "unarmed" level = 60 },
+    { skill = "dodge" level = 60 }
   ]
 
     }

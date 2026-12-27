@@ -71,7 +71,7 @@
 | 45 | data/world/wudang.comments.txt | 673 | 已完成（6 房间 valid_leave 门禁：donglang1 张松溪/east、jiejianyan 张翠山/westup、nanyan0 太极神功<80/up、nanyanfeng 莫守义/southdown、nanyangong 经验+门派/southup×2、sanqingdian 宋远桥/west+south；5 房间动词：cangjingge do_jingxiu、guangchang/wdroad5 do_float、gyroad2 do_zhai、shizhu do_mianbi；NPC baibian/mengmian 问候；9 静态物品 create/clonep；nuerxiang/xiangcha drink meta、renshenguo do_effect→`item_eats.ex` `WudangRenshenguo`、xiangcha→`item_drinks.ex` `WudangXiangcha`，`table` is_container；`donglang1`/`sanqingdian` valid_leave 已修复孤立块并移入房间 | wudang_comments.md |
 | 46 | data/world/lingxiao.comments.txt | 686 | 已完成（6 块房间动词：jump/take/serve/pick/dive/break/open/close/pan；valid_leave jianyuting；guarded_exit dadian/gate；9 静态物品；NPC attempt_apprentice 等待 NPC 专项；`lingxiao_comments.md`；`.comments.txt` 已清空）| lingxiao_comments.md |
 | 47 | data/world/chengdu.comments.txt | 702 | 已完成（房间动词 do_break/do_back/do_drink+do_eat 已注册；新增 kedian2 valid_leave `dir == "out"`；4 城门 look_gaoshi finger_d_killer；4 房间 valid_leave；9 件物品；NPC recognize_apprentice 等待 NPC 专项；`chengdu_comments.md`；`.comments.txt` 已清空）| chengdu_comments.md |
-| 48 | data/world/emei.comments.txt | 748 | 待处理 | emei_comments.md |
+| 48 | data/world/emei.comments.txt | 748 | 已完成（房间动词 do_sheshen 已注册；新增 hcazhengdian valid_leave + jingxin_shitai NPC；pantao do_effect → EmeiPantao；`emei_comments.md`；`.comments.txt` 已清空）| emei_comments.md |
 | 49 | data/world/guanwai.comments.txt | 778 | 待处理 | guanwai_comments.md |
 | 50 | data/world/heimuya.comments.txt | 796 | 待处理 | heimuya_comments.md |
 | 51 | data/world/tiezhang.comments.txt | 813 | 待处理 | tiezhang_comments.md |
@@ -143,4 +143,5 @@
 - 已完成：`wudang.comments.txt`（第 45 个，673 行→`wudang_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`lingxiao.comments.txt`（第 46 个，686 行→`lingxiao_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`chengdu.comments.txt`（第 47 个，702 行→`chengdu_comments.md`；`.comments.txt` 已清空）。
-- 下一：`emei.comments.txt`（第 48 个，748 行）。
+- 已完成：`emei.comments.txt`（第 48 个，748 行→`emei_comments.md`；`.comments.txt` 已清空；do_sheshen 已注册，hcazhengdian valid_leave + jingxin_shitai 新增，pantao do_effect → EmeiPantao）。
+- 下一：`guanwai.comments.txt`（第 49 个，778 行）。

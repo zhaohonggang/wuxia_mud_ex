@@ -13,7 +13,7 @@
 - Windows 对齐工具链 `win_toolchain.cmd`；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 进度
-- `.comments.txt` 已完成 47 个；明细见 `docs/comments/comments_cleanup_plan.zh-CN.md`，逐区记录见 `docs/comments/*_comments.md`。下一：#48 `emei.comments.txt`（748 行）。
+- `.comments.txt` 已完成 48 个；明细见 `docs/comments/comments_cleanup_plan.zh-CN.md`，逐区记录见 `docs/comments/*_comments.md`。下一：#49 `guanwai.comments.txt`（778 行）。
 - 最近提交 `5e815fe6`（#44–#46：wuguan/wudang/lingxiao，已推送，含 `character_metadata_backup.sql`，排除 `test_simple.ucl`，scratch 文件未提交）；`#47 chengdu` 已落地（新增 `kedian2` valid_leave `dir == "out"`，`.comments.txt` 已清空，`mix compile` exit 0，`validate_ucl.py` 通过，待与本批次一并提交）；#43 `xiangyang` 定向测试待补。
 - Loader：77 UCL BAD=0；`Loader.load()` rooms=4410 zones=77 items=2190 chars=3438，0 unresolved（#41 增 `clone_lib:kuihua3`）。
 - 定向/更广回归：#38 8/0、172/0；#39 9/0、181/0；#40 11/0、241/0；#41 9/0、331/0；#42 12/0（定向，更广回归待跑）（分批防 OOM）。

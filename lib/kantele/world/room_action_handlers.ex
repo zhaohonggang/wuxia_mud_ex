@@ -102,6 +102,10 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_climb" => {Kantele.World.RoomActions.VisionMove, :run},
       "do_bai" => {Kantele.World.RoomActions.LonelyBook, :run}
     },
+    # 舍身崖：do_sheshen（轻功>=220 昏厥，否则死亡，均先移至 st0）
+    "emei:dgtsheshenya" => %{
+      "do_sheshen" => {Kantele.World.RoomActions.Emei.DgtSheShenYa.Sheshen, :run}
+    },
     # 石经峪：du / study 研读金刚经，损精 + 佛学心得（do_study 专用模块）
     "taishan:shijin" => %{
       "do_study" => {Kantele.World.RoomActions.Taishan.Shinjin, :run}
