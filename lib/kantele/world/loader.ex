@@ -140,7 +140,9 @@ defmodule Kantele.World.Loader do
   defp load_data_file(path, merge_fun) do
     path
     |> File.read!()
+    |> preprocess_ucl()
     |> Elias.parse()
+    |> restore_commas_in_strings()
     |> merge_fun.()
   rescue
     exception ->
@@ -174,7 +176,9 @@ defmodule Kantele.World.Loader do
   defp load_verbs(path) do
     path
     |> File.read!()
+    |> preprocess_ucl()
     |> Elias.parse()
+    |> restore_commas_in_strings()
     |> parse_verbs()
   rescue
     exception ->
@@ -260,6 +264,62 @@ defmodule Kantele.World.Loader do
     end
   end
 
+  # Elias's `words` grammar excludes digits from Word tokens
+  # ([^0-9{}\*\/#\n\[\]=\s'":\;\\-]+), so a digit immediately before a comma
+  # inside a double-quoted string causes the comma to lex as a standalone
+  # `comma` token, which `words` has no production for. Elias.parse/1 then
+  # fails with `syntax error before: ', ['","']`.
+  #
+  # Workaround: replace ASCII commas inside double-quoted strings with a
+  # Private-Use-Area placeholder before parsing, then restore them in the
+  # resulting AST. The placeholder is a single codepoint outside the exclusion
+  # set, so Elias lexes it as part of a word token.
+  @ucl_comma_placeholder "\u{E001}"
+
+  defp preprocess_ucl(text) when is_binary(text) do
+    {_, _, chars} =
+      text
+      |> String.to_charlist()
+      |> Enum.reduce({:outside, false, []}, fn
+        char, {:inside, false, acc} ->
+          cond do
+            char == 92 -> {:inside, true, [92 | acc]}       # backslash: escape next char
+            char == 44 -> {:inside, false, [57345 | acc]}   # comma inside string -> placeholder
+            char == 34 -> {:outside, false, [34 | acc]}     # closing quote
+            true -> {:inside, false, [char | acc]}          # other char inside string
+          end
+
+        char, {:inside, true, acc} ->
+          {:inside, false, [char | acc]}                    # escaped char (after backslash)
+
+        char, {:outside, _, acc} ->
+          cond do
+            char == 34 -> {:inside, false, [34 | acc]}      # opening quote
+            true -> {:outside, false, [char | acc]}         # other char outside string
+          end
+      end)
+
+    chars |> Enum.reverse() |> List.to_string()
+  end
+
+  # Walk the parsed AST and restore commas wherever the placeholder was used
+  # inside string values.
+  defp restore_commas_in_strings(term) do
+    case term do
+      _map when is_map(term) ->
+        Map.new(term, fn {k, v} -> {k, restore_commas_in_strings(v)} end)
+
+      _list when is_list(term) ->
+        Enum.map(term, &restore_commas_in_strings/1)
+
+      _binary when is_binary(term) ->
+        String.replace(term, "\u{E001}", ",")
+
+      _ ->
+        term
+    end
+  end
+
   defp zone_items_to_list(zone) do
     items = Map.values(zone.items)
     %{zone | items: items}
@@ -330,7 +390,9 @@ defmodule Kantele.World.Loader do
 
     help_topic =
       ucl
+      |> preprocess_ucl()
       |> Elias.parse()
+      |> restore_commas_in_strings()
       |> Map.put(:content, String.trim(content))
 
     struct(Kalevala.Help.HelpTopic, help_topic)

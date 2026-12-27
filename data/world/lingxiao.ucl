@@ -761,6 +761,17 @@ direction = ~
   x = 1
   y = -2
   z = 0
+
+# LPC: jianyuting.c valid_leave：燕万鹏在场时拦向 down（监狱入口）离开。
+valid_leave = [
+{
+   condition = "dir == 'down' && objectp(present('yan wanpeng',environment(me)))"
+direction = ~
+  message = "燕万鹏挡住你道：这里是监狱重地，犯人不得随意离开。"
+}
+
+]
+
     }
 
   room_exits "jianyuting" {

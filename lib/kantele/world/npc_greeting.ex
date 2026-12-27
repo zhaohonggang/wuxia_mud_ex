@@ -119,6 +119,7 @@ defmodule Kantele.World.NpcGreeting do
   defp handler("gaochang:waer"), do: &__MODULE__.GaochangWaer.greet/2
   defp handler("mingjiao:miaozuwushi"), do: &__MODULE__.MingjiaoMiaozuwushi.greet/2
   defp handler("wudang:mengmian"), do: &__MODULE__.WudangMengmian.greet/2
+  defp handler("wudang:baibian"), do: &__MODULE__.WudangBaibian.greet/2
 
   # 入房即抓人的官差（`init()` 里 call_out kill_ob，见下）
   defp handler("city:shisong"), do: &__MODULE__.CityShisong.greet/2
@@ -947,5 +948,56 @@ defmodule Kantele.World.NpcGreeting do
         {:say, ["吴三桂瞪着你，磨了磨牙。"]}
       end
     end
+  end
+
+  defmodule WudangBaibian do
+    @moduledoc """
+    武当 百变道人（`d/wudang/npc/baibian.c` `init()` / `pretending()`）：
+
+    见玩家则随机选择三种行为之一：
+      0: grin + pretend + exert recover
+      1: hi + exert heal + exert recover
+      2: stare + 互相 fight_ob
+
+    LPC 门控：目标必须是 userp 且在同房；NPC 不在战斗；目标非巫师；目标有
+    技能映射。本 handler 仅落为房间广播台词（命令执行层 `grin/pretend/exert`
+    暂不建模），随机池逐字保留。
+    """
+    def greet(_npc, player) do
+      cond do
+        not userp?(player) ->
+          :skip
+
+        wizard?(player) ->
+          :skip
+
+        true ->
+          case :rand.uniform(3) do
+            1 ->
+              {:say, [
+                "{npc}对着{name}咧嘴一笑，装模作样地模仿起{name}的样子来。",
+                "{npc}深深地吸了口气，运功调息，恢复了些许精力。"
+              ]}
+            2 ->
+              {:say, [
+                "{npc}冲{name}打了个招呼。",
+                "{npc}运功疗伤，又调息片刻，精神看起来好多了。"
+              ]}
+            _ ->
+              {:say, [
+                "{npc}瞪着{name}，目光如电。",
+                "{npc}大喝一声：今日便领教领教你的高招！"
+              ]}
+          end
+      end
+    end
+
+    defp userp?(%{meta: %{combat: combat}}) when is_map(combat) do
+      Map.get(combat, :player, false)
+    end
+    defp userp?(_), do: false
+
+    defp wizard?(%{meta: %{wizard: true}}), do: true
+    defp wizard?(_), do: false
   end
 end

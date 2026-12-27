@@ -392,6 +392,35 @@ defmodule Kantele.World.RoomActionHandlers do
     "lingxiao:wave" => %{
       "do_break" => {Kantele.World.RoomActions.Lingxiao.Wave.Break, :run}
     },
+    # #46 lingxiao.comments.txt：冰梯跳崖（do_jump，按轻功分三档）
+    "lingxiao:bingti" => %{
+      "do_jump" => {Kantele.World.RoomActions.Lingxiao.Bingti.Jump, :run}
+    },
+    # #46 lingxiao.comments.txt：冰车下山（do_take，门派门控 + 位移）
+    "lingxiao:car" => %{
+      "do_take" => {Kantele.World.RoomActions.Lingxiao.Car.Take, :run}
+    },
+    # #46 lingxiao.comments.txt：厨房送饭（do_serve，门派门控 + ricewater 计数）
+    "lingxiao:cook" => %{
+      "do_serve" => {Kantele.World.RoomActions.Lingxiao.Cook.Serve, :run}
+    },
+    # #46 lingxiao.comments.txt：梅道摘花（do_pick，四间房共用，按房间区分梅色）
+    "lingxiao:meiroad1" => %{
+      "do_pick" => {Kantele.World.RoomActions.Lingxiao.Meiroad.Pick, :run}
+    },
+    "lingxiao:meiroad2" => %{
+      "do_pick" => {Kantele.World.RoomActions.Lingxiao.Meiroad.Pick, :run}
+    },
+    "lingxiao:meiroad3" => %{
+      "do_pick" => {Kantele.World.RoomActions.Lingxiao.Meiroad.Pick, :run}
+    },
+    "lingxiao:qianyuan" => %{
+      "do_pick" => {Kantele.World.RoomActions.Lingxiao.Meiroad.Pick, :run}
+    },
+    # #46 lingxiao.comments.txt：温泉潜水（do_dive，内功门控）
+    "lingxiao:water" => %{
+      "do_dive" => {Kantele.World.RoomActions.Lingxiao.Water.Dive, :run}
+    },
     "mingjiao:shandong" => %{
       "do_break" => {Kantele.World.RoomActions.Mingjiao.Shandong.Break, :run}
     },
@@ -603,6 +632,26 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "wudang:nanyangong" => %{
       "do_move" => {Kantele.World.RoomActions.Wudang.Nanyangong.Move, :run}
+    },
+    # #45 wudang.comments.txt：藏经阁静修（do_jingxiu，太教技能）
+    "wudang:cangjingge" => %{
+      "do_jingxiu" => {Kantele.World.RoomActions.Wudang.Cangjingge.Jingxiu, :run}
+    },
+    # #45 wudang.comments.txt：广场纵身（do_float，梯云纵/轻功/内力门控）
+    "wudang:guangchang" => %{
+      "do_float" => {Kantele.World.RoomActions.Wudang.Guangchang.Float, :run}
+    },
+    # #45 wudang.comments.txt：果园摘果（do_zhai，人参果树 guocount 计数）
+    "wudang:gyroad2" => %{
+      "do_zhai" => {Kantele.World.RoomActions.Wudang.Gyroad2.Zhai, :run}
+    },
+    # #45 wudang.comments.txt：石柱静思（do_mianbi，literate/taoism 门控）
+    "wudang:shizhu" => %{
+      "do_mianbi" => {Kantele.World.RoomActions.Wudang.Shizhu.Mianbi, :run}
+    },
+    # #45 wudang.comments.txt：青石大道纵身（do_float，更高门控阈值）
+    "wudang:wdroad5" => %{
+      "do_float" => {Kantele.World.RoomActions.Wudang.Wdroad5.Float, :run}
     },
     "wudu:huating2" => %{
       "do_move" => {Kantele.World.RoomActions.Wudu.Huating2.Move, :run}

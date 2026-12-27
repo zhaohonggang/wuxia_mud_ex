@@ -30,6 +30,8 @@ defmodule Kantele.World.ItemDrinks do
   defp handler("sky:items.shenjiu"), do: &__MODULE__.SkyShenjiu.drink/4
   defp handler("xueshan:cha"), do: &__MODULE__.XueshanCha.drink/4
   defp handler("xueshan:items.cha"), do: &__MODULE__.XueshanCha.drink/4
+  defp handler("wudang:xiangcha"), do: &__MODULE__.WudangXiangcha.drink/4
+  defp handler("wudang:items.xiangcha"), do: &__MODULE__.WudangXiangcha.drink/4
   defp handler(_), do: nil
 
   defmodule KunlunXiangcha do
@@ -237,6 +239,90 @@ defmodule Kantele.World.ItemDrinks do
       vitals = %{vitals | water: (vitals.water || 0) + supply}
       character = %{character | meta: %{character.meta | vitals: vitals}}
       {:ok, character} = DamageFeature.receive_heal(character, :qi, 50)
+
+      instance_meta = Map.put(Map.get(instance, :meta) || %{}, "value", 0)
+      instance = %{instance | meta: instance_meta}
+
+      inventory =
+        if remaining < 1 do
+          Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+        else
+          Enum.map(List.wrap(character.inventory), fn inst ->
+            if inst.id == instance.id,
+              do: Consumable.put_count(instance, :remaining, remaining),
+              else: inst
+          end)
+        end
+
+      character = %{character | inventory: inventory}
+      Records.save(character)
+
+      vision = if remaining < 1, do: @last_vision, else: @sip_vision
+
+      conn =
+        conn
+        |> put_character(character)
+        |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+        |> Helpers.render_to_player(String.replace(vision, "$N", "你"))
+        |> prompt(CommandView, "prompt", %{})
+
+      {:done, conn}
+    end
+
+    defp fail(conn, text) do
+      conn
+      |> render(CommandView, "text", %{text: text})
+      |> prompt(CommandView, "prompt", %{})
+    end
+  end
+
+  defmodule WudangXiangcha do
+    @moduledoc "`d/wudang/obj/xiangcha.c::do_effect`：香茶（余量 2，补水 25，回精 5）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2, render: 4, prompt: 4]
+
+    alias Kantele.Character.{Combat, CommandView}
+    alias Kantele.World.Item.Consumable
+    alias Kantele.World.RoomActions.Helpers
+    alias Kantele.Feature.Damage, as: DamageFeature
+
+    @busy "你上一个动作还没有完成。\n"
+    @full "你已经喝太多了，再也灌不下一滴水了。\n"
+    @last_vision "$N端起雕花小杯，把剩下的香茶一饮而尽。\n一股香气直入心脾，$N觉得精神好多了。\n"
+    @sip_vision "$N端起杯香茶，有滋有味地品了几口。\n一股香气直入心脾，$N觉得精神好多了。\n"
+
+    def drink(conn, instance, item, character) do
+      meta = Map.get(item, :meta) || %{}
+      combat = character.meta.combat || %Combat{}
+      vitals = character.meta.vitals || %{}
+
+      cond do
+        Combat.busy?(combat) ->
+          {:done, fail(conn, @busy)}
+
+        (vitals.water || 0) >= DamageFeature.max_water_capacity(character) ->
+          {:done, fail(conn, @full)}
+
+        true ->
+          apply_drink(conn, character, instance, item, meta, combat, vitals)
+      end
+    end
+
+    defp apply_drink(conn, character, instance, item, meta, combat, vitals) do
+      supply = Map.get(meta, :drink_supply) || 25
+      count = Consumable.count(item, instance, :remaining) || 2
+      remaining = count - 1
+
+      vitals = %{vitals | water: (vitals.water || 0) + supply}
+
+      # 回精 5（上限 eff_jing；ex 无 eff_jing 字段，以 max_jing 作为回精上限）
+      eff_jing = vitals.max_jing || 0
+      jing = vitals.jing || 0
+      vitals = if jing < eff_jing, do: %{vitals | jing: min(jing + 5, eff_jing)}, else: vitals
+
+      combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 2), else: combat
+
+      character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
       instance_meta = Map.put(Map.get(instance, :meta) || %{}, "value", 0)
       instance = %{instance | meta: instance_meta}

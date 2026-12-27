@@ -29,6 +29,8 @@ defmodule Kantele.World.ItemEats do
   defp handler("yanziwu:items.heiyugao"), do: &__MODULE__.YanziwuHeiyugao.eat/4
   defp handler("meizhuang:zhuguo"), do: &__MODULE__.MeizhuangZhuguo.eat/4
   defp handler("meizhuang:items.zhuguo"), do: &__MODULE__.MeizhuangZhuguo.eat/4
+  defp handler("wudang:renshenguo"), do: &__MODULE__.WudangRenshenguo.eat/4
+  defp handler("wudang:items.renshenguo"), do: &__MODULE__.WudangRenshenguo.eat/4
   defp handler(_), do: nil
 
   defmodule MeizhuangZhuguo do
@@ -148,6 +150,53 @@ defmodule Kantele.World.ItemEats do
       conn
       |> render(CommandView, "text", %{text: text})
       |> prompt(CommandView, "prompt", %{})
+    end
+  end
+
+  defmodule WudangRenshenguo do
+    @moduledoc "`d/wudang/obj/renshenguo.c::do_effect`：人参果（max_neili +10 封顶，回满 neili/qi，销毁）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.NeiliLimit
+    alias Kantele.Character.Records
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "$N吃下一枚人参果，只觉得精神健旺，内力充沛，真气源源而生，甚至不再感到饥饿干渴。\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %{}
+      stats = character.meta.stats || %{}
+
+      max_neili = Map.get(vitals, :max_neili, 0) || 0
+      limit = NeiliLimit.current(stats, character)
+
+      new_max_neili =
+        if max_neili < limit do
+          min(max_neili + 10, limit)
+        else
+          max_neili
+        end
+
+      vitals = %{
+        vitals
+        | max_neili: new_max_neili,
+          neili: new_max_neili,
+          qi: vitals.max_qi || 0
+      }
+
+      character = %{
+        character
+        | meta: %{character.meta | vitals: vitals},
+          inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+      }
+
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> Helpers.broadcast_vision(character.room_id, @vision)}
     end
   end
 end
