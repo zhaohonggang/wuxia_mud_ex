@@ -73,7 +73,7 @@
 | 47 | data/world/chengdu.comments.txt | 702 | 已完成（房间动词 do_break/do_back/do_drink+do_eat 已注册；新增 kedian2 valid_leave `dir == "out"`；4 城门 look_gaoshi finger_d_killer；4 房间 valid_leave；9 件物品；NPC recognize_apprentice 等待 NPC 专项；`chengdu_comments.md`；`.comments.txt` 已清空）| chengdu_comments.md |
 | 48 | data/world/emei.comments.txt | 748 | 已完成（房间动词 do_sheshen 已注册；新增 hcazhengdian valid_leave + jingxin_shitai NPC；pantao do_effect → EmeiPantao；`emei_comments.md`；`.comments.txt` 已清空）| emei_comments.md |
 | 49 | data/world/guanwai.comments.txt | 778 | 待处理 | guanwai_comments.md |
-| 50 | data/world/heimuya.comments.txt | 796 | 待处理 | heimuya_comments.md |
+| 50 | data/world/heimuya.comments.txt | 796 | 已完成（5 缺口已补齐 → shanya1 valid_leave、shanya3 do_float/do_enter、up1 do_float、up4 do_insert；`heimuya_comments.md`；`.comments.txt` 已清空） | heimuya_comments.md |
 | 51 | data/world/tiezhang.comments.txt | 813 | 待处理 | tiezhang_comments.md |
 | 52 | data/world/baituo.comments.txt | 821 | 待处理 | baituo_comments.md |
 | 53 | data/world/wanjiegu.comments.txt | 822 | 待处理 | wanjiegu_comments.md |
@@ -144,4 +144,4 @@
 - 已完成：`lingxiao.comments.txt`（第 46 个，686 行→`lingxiao_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`chengdu.comments.txt`（第 47 个，702 行→`chengdu_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`emei.comments.txt`（第 48 个，748 行→`emei_comments.md`；`.comments.txt` 已清空；do_sheshen 已注册，hcazhengdian valid_leave + jingxin_shitai 新增，pantao do_effect → EmeiPantao）。
-- 下一：`guanwai.comments.txt`（第 49 个，778 行）。
+- 下一：`tiezhang.comments.txt`（第 51 个，813 行）。

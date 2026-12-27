@@ -1453,6 +1453,13 @@ direction = "south"
       flags = [
         "outdoors"
       ]
+  valid_leave = [
+  {
+     condition = "dir == 'north' && objectp(present('wang cheng', this_object()))"
+direction = "north"
+    message = "王诚拦住了你，说道：这里乃重地，闲人免入。"
+  }
+  ]
     }
 
   room_exits "shanya1" {

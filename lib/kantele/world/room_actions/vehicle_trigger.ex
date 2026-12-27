@@ -56,6 +56,24 @@ defmodule Kantele.World.RoomActions.Vehicle.Trigger do
       trigger_flag: "vehicle:heimuya_basket",
       timer_key: "vehicle:heimuya:up3"
     },
+    # 黑木崖吊篮：第三程 up4 → basket → chengdedian（上吊篮抵达成德殿）
+    "heimuya:up4" => %{
+      vehicle: "heimuya:basket",
+      enter_dir: "enter",
+      out_dir: "out",
+      dest: "heimuya:chengdedian",
+      timings: %{on_board: 5000, arrive: 10_000, close: 10_000},
+      trigger_vision: "只见一个吊篮(basket)从天而降，你不禁一怔！\n",
+      busy_vision: "看样子你得等下拨儿。\n",
+      already_vision: nil,
+      vehicle_vision: nil,
+      on_board_vision: "只见吊篮缓缓向上，四周无限美好，\n你似乎置身于一处人间仙境。\n",
+      on_board_vehicle_vision: nil,
+      arrive_vision: "噔的一声，你似乎一下从天上到了地上。\n",
+      close_vision: nil,
+      trigger_flag: "vehicle:heimuya_basket",
+      timer_key: "vehicle:heimuya:up4"
+    },
     # 归云庄渡船：去程 taihu → duchuan → matou
     "guiyun:taihu" => %{
       vehicle: "guiyun:duchuan",

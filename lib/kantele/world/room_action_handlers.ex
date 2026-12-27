@@ -760,6 +760,18 @@ defmodule Kantele.World.RoomActionHandlers do
     "heimuya:up3" => %{
       "do_insert" => {Kantele.World.RoomActions.Vehicle.Trigger, :run}
     },
+    # #50 黑木崖山崖/日月坪：do_float（纵身跃崖）+ do_enter（入吊篮）
+    "heimuya:shanya3" => %{
+      "do_float" => {Kantele.World.RoomActions.Heimuya.Shanya3.Float, :run},
+      "do_enter" => {Kantele.World.RoomActions.Heimuya.Shanya3.Enter, :run}
+    },
+    "heimuya:up1" => %{
+      "do_float" => {Kantele.World.RoomActions.Heimuya.Up1.Float, :run}
+    },
+    # 黑木崖吊篮第三程：do_insert（插入卡牌启动吊篮 → 成德殿）
+    "heimuya:up4" => %{
+      "do_insert" => {Kantele.World.RoomActions.Vehicle.Trigger, :run}
+    },
     # #37 归云庄：do_yell / do_cross / do_shang 保留完整 arg 校验与分支，
     # 船家触发的 check_trigger 四步链路委托 Vehicle.check_trigger/3。
     "guiyun:taihu" => %{
