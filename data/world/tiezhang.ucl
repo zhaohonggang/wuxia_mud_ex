@@ -157,9 +157,11 @@ direction = "in"
   z = 0
 valid_leave = [
 {
-   # 阻挡条件（原样保留）： (string)me->query("family/family_name") != "铁掌帮" & objectp(present("feng yong", environment(me))) & ! me->query("move_party/绝情谷--铁掌帮", 1) 
-direction = ~
-  message = "冯勇身形一晃，忽然挡住你，厉声说道：这位不是本帮弟子，休得在本帮乱闯。"
+   # 原 LPC 条件：family != 铁掌帮 & present("feng yong") & !query("move_party/绝情谷--铁掌帮")
+   # 条件表达式含 RANK_D 敬称与单 & 连接，改由 trap 模块判定（TiezhangGuards.guangchang/3）。
+   condition = "tiezhang_guangchang_guard(me, dir)"
+direction = "northup"
+  message = "冯勇身形一晃，忽然挡住你，厉声说道：这位不是本帮弟子，休得在本帮乱闯。\n"
 }
 
 ]
@@ -200,6 +202,18 @@ direction = ~
   x = -1
   y = 8
   z = 4
+valid_leave = [
+{
+   condition = "tiezhang_thorns(dir == 'northwest')"
+direction = "northwest"
+  message = "你的双腿被荆棘刺破，鲜血流了出来。\n"
+},
+{
+   condition = "tiezhang_thorns(dir == 'southdown')"
+direction = "southdown"
+  message = "你的双腿被荆棘刺破，鲜血流了出来。\n"
+}
+]
     }
 
   room_exits "hclu_2" {
@@ -217,6 +231,18 @@ direction = ~
   x = -2
   y = 9
   z = 4
+valid_leave = [
+{
+   condition = "tiezhang_thorns(dir == 'northup')"
+direction = "northup"
+  message = "你的双腿被荆棘刺破，鲜血流了出来。\n"
+},
+{
+   condition = "tiezhang_thorns(dir == 'southeast')"
+direction = "southeast"
+  message = "你的双腿被荆棘刺破，鲜血流了出来。\n"
+}
+]
     }
 
   room_exits "hclu_3" {
@@ -234,6 +260,18 @@ direction = ~
   x = -2
   y = 10
   z = 5
+valid_leave = [
+{
+   condition = "tiezhang_thorns(dir == 'northup')"
+direction = "northup"
+  message = "你的双腿被荆棘刺破，鲜血流了出来。\n"
+},
+{
+   condition = "tiezhang_thorns(dir == 'southdown')"
+direction = "southdown"
+  message = "你的双腿被荆棘刺破，鲜血流了出来。\n"
+}
+]
     }
 
   room_exits "hclu_4" {
@@ -254,6 +292,18 @@ direction = ~
       flags = [
         "outdoors"
       ]
+valid_leave = [
+{
+   condition = "tiezhang_thorns(dir == 'northup')"
+direction = "northup"
+  message = "你的双腿被荆棘刺破，鲜血流了出来。\n"
+},
+{
+   condition = "tiezhang_thorns(dir == 'southeast')"
+direction = "southeast"
+  message = "你的双腿被荆棘刺破，鲜血流了出来。\n"
+}
+]
     }
 
   room_exits "hclu" {
@@ -930,13 +980,15 @@ item_desc = {
   y = -3
   z = -1
 item_desc = {
- paizi = "(31m“擅入者--死” (0 37 0m"
+ paizi = "“擅入者--死”"
 }
 valid_leave = [
 {
-   # 阻挡条件（原样保留）：(!myfam || myfam["family_name"] != "铁掌帮") && dir == "northup" && (int)me->query("combat_exp", 1) >= 10000 && objectp(present("heiyi bangzhong", environment(me)))
+   # 原 LPC 条件：非铁掌帮 && dir == "northup" && combat_exp >= 10000 && present("heiyi bangzhong")
+   # 由 trap 模块判定（TiezhangGuards.shanmen/3）。
+   condition = "tiezhang_shanmen_guard(me, dir)"
 direction = "northup"
-  message = "黑衣帮众抽刀拦住你的去路，说道：“你不是铁掌帮弟子，不能上山！"
+  message = "黑衣帮众抽刀拦住你的去路，说道：“你不是铁掌帮弟子，不能上山！\n"
 }
 
 ]
@@ -2090,6 +2142,9 @@ name = "麻衣长老"
     "get",
     "drop"
   ]
+  actions = [
+    { verb = "move" handler = "do_move_haigu_1" }
+  ]
 
       meta = {
         value = 0
@@ -2110,6 +2165,9 @@ name = "麻衣长老"
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "move" handler = "do_move_haigu" }
   ]
 
       meta = {
@@ -2242,6 +2300,10 @@ name = "麻衣长老"
     "get",
     "drop"
   ]
+  actions = [
+    { verb = "jiao" handler = "do_jiao_shanshui" },
+    { verb = "water" handler = "do_jiao_shanshui" }
+  ]
 
       meta = {
         weight = 10
@@ -2259,6 +2321,9 @@ name = "麻衣长老"
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "du" handler = "do_du_wumu" }
   ]
 
       meta = {
@@ -2284,6 +2349,9 @@ name = "麻衣长老"
     "wield",
     "unwield"
   ]
+  actions = [
+    { verb = "jian" handler = "do_jian_ycj" }
+  ]
 
       meta = {
         damage = 1000
@@ -2306,6 +2374,10 @@ name = "麻衣长老"
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "du" handler = "do_du_zhangpu" },
+    { verb = "study" handler = "do_du_zhangpu" }
   ]
 
       meta = {

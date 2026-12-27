@@ -74,7 +74,7 @@
 | 48 | data/world/emei.comments.txt | 748 | 已完成（房间动词 do_sheshen 已注册；新增 hcazhengdian valid_leave + jingxin_shitai NPC；pantao do_effect → EmeiPantao；`emei_comments.md`；`.comments.txt` 已清空）| emei_comments.md |
 | 49 | data/world/guanwai.comments.txt | 778 | 待处理 | guanwai_comments.md |
 | 50 | data/world/heimuya.comments.txt | 796 | 已完成（5 缺口已补齐 → shanya1 valid_leave、shanya3 do_float/do_enter、up1 do_float、up4 do_insert；`heimuya_comments.md`；`.comments.txt` 已清空） | heimuya_comments.md |
-| 51 | data/world/tiezhang.comments.txt | 813 | 待处理 | tiezhang_comments.md |
+| 51 | data/world/tiezhang.comments.txt | 813 | 已完成（42 块：荒草路四房荆棘 trap、广场/山门守卫 trap、密室瀑布冲出、假山 do_cross（忠实恒失败）、练功房 do_cha、拇指峰 do_caiqi、石室 do_qian、坟场 do_move、骸骨 haigu/haigu_1 do_move、haigu1/haigu2 容器初始化、山水画/武穆遗书/鱼肠剑/铁掌掌谱 4 物品动作、dizi/dizi1 init；`tiezhang_comments.md`；`.comments.txt` 已清空；定向 `tiezhang_comments_test.exs` 11 tests 0 failures） | tiezhang_comments.md |
 | 52 | data/world/baituo.comments.txt | 821 | 待处理 | baituo_comments.md |
 | 53 | data/world/wanjiegu.comments.txt | 822 | 待处理 | wanjiegu_comments.md |
 | 54 | data/world/xiyu.comments.txt | 904 | 待处理 | xiyu_comments.md |
@@ -144,4 +144,5 @@
 - 已完成：`lingxiao.comments.txt`（第 46 个，686 行→`lingxiao_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`chengdu.comments.txt`（第 47 个，702 行→`chengdu_comments.md`；`.comments.txt` 已清空）。
 - 已完成：`emei.comments.txt`（第 48 个，748 行→`emei_comments.md`；`.comments.txt` 已清空；do_sheshen 已注册，hcazhengdian valid_leave + jingxin_shitai 新增，pantao do_effect → EmeiPantao）。
-- 下一：`tiezhang.comments.txt`（第 51 个，813 行）。
+- 已完成：`tiezhang.comments.txt`（第 51 个，813 行，42 块→`tiezhang_comments.md`；`.comments.txt` 已清空；定向 `tiezhang_comments_test.exs` 11 tests 0 failures）。
+- 下一：`baituo.comments.txt`（第 52 个，821 行）。

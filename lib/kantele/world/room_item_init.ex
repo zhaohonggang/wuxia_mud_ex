@@ -179,6 +179,26 @@ defmodule Kantele.World.RoomItemInit do
     end
   end
 
+  # LPC d/tiezhang/mishi.c init()：进入密室时 dodge <= 30 的玩家被瀑布冲出：
+  # 受 qi 50 伤害 + 50 伤，播报后摔回 hhyuan_3，并告知自身受伤 + 房间旁观文案。
+  def on_enter(conn, "tiezhang:mishi", _present_fun) do
+    case conn.character do
+      %{id: "player:" <> _} = character ->
+        meta = character.meta || %{}
+        stats = Map.get(meta, :stats)
+        vitals = Map.get(meta, :vitals)
+
+        if is_map(stats) and is_map(vitals) and Stats.skill(stats, "dodge") <= 30 do
+          mishi_dive(conn, character, vitals)
+        else
+          conn
+        end
+
+      _ ->
+        conn
+    end
+  end
+
   # LPC d/huanghe/shamo.c / shamo1.c init()：每进一次沙漠扣饮水 10（下限 0），
   # 并广播「满天黄沙，$N感到喉咙冒烟，干渴难熬！」。
   def on_enter(conn, room_id, _present_fun)
@@ -254,7 +274,10 @@ defmodule Kantele.World.RoomItemInit do
     conn
   end
 
-  def on_enter(conn, _room_id, _present_fun), do: conn
+  def on_enter(conn, room_id, _present_fun) do
+    ensure_tiezhang_haigu_init(room_id)
+    conn
+  end
 
   @doc "慈善箱/功德箱 init() 闪光分支（可单测注入 `conn.private[:charity_box_roll]`）。"
   def charity_box_sparkle(conn, room_id, box_instance, character \\ nil) do
@@ -458,4 +481,85 @@ defmodule Kantele.World.RoomItemInit do
 
   defp current(%{private: %{update_character: c}}) when not is_nil(c), do: c
   defp current(%{character: c}), do: c
+
+  # ---- d/tiezhang/mishi.c init() 瀑布冲出 ----
+
+  @mishi_vision "$N只觉得被瀑布冲得左摇右晃，难以站稳，身体不由自主的摔出瀑布之外！\n"
+  @mishi_tell "你从瀑布中摔了出来，只觉得浑身无处不疼，还受了几处伤。\n"
+  @mishi_arrival "只见%s从瀑布中摔了出来，躺在地上半天爬不起来！\n"
+
+  defp mishi_dive(conn, character, vitals) do
+    new_vitals =
+      vitals
+      |> Vitals.damage(:qi, 50)
+      |> Vitals.wound(:qi, 50)
+
+    character = %{character | meta: %{character.meta | vitals: new_vitals}}
+    Records.save(character)
+    name = to_string(character.name)
+
+    conn
+    |> put_character(character)
+    |> RoomHelpers.broadcast_vision("tiezhang:mishi", @mishi_vision)
+    |> RoomHelpers.move_to("tiezhang:hhyuan_3")
+    |> RoomHelpers.render_to_player(@mishi_tell)
+    |> then(fn conn ->
+      RoomHelpers.broadcast_vision(
+        conn,
+        "tiezhang:hhyuan_3",
+        String.replace(@mishi_arrival, "%s", name),
+        exclude_actor: true
+      )
+    end)
+  end
+
+  # ---- d/tiezhang/obj/haigu1.c / haigu2.c init()：骸骨容器内藏物 ----
+  #
+  # LPC:
+  #   haigu1.c: if (query("init") == 0) { ob = new(parry_book); ob->move(me); add("init", 1); }
+  #   haigu2.c: if (query("init") == 0) { ob = new(duanjian);   ob->move(me); add("init", 1); }
+  #
+  # 两具骸骨在原版未摆进任何房间（孤儿定义），这里对进入的任何房间做通用扫描：
+  # 房间里有 haigu1/haigu2 实例且 init 未置 1 时，把对应物品装入其容器并置 init=1。
+
+  @haigu_children %{
+    "tiezhang:haigu1" => "clone_lib:parry_book",
+    "tiezhang:haigu2" => "city:duanjian"
+  }
+
+  defp ensure_tiezhang_haigu_init(room_id) when is_binary(room_id) do
+    room_id
+    |> Room.item_instances_by_id()
+    |> Enum.each(fn instance ->
+      child_id = Map.get(@haigu_children, Map.get(instance, :item_id))
+
+      if is_binary(child_id) and not haigu_initialized?(instance) do
+        child = %Kalevala.World.Item.Instance{
+          id: Kalevala.World.Item.Instance.generate_id(),
+          item_id: child_id,
+          created_at: DateTime.utc_now()
+        }
+
+        case Room.put_into_room_item(room_id, instance.id, [child], fn _ -> {:ok, :always} end) do
+          :ok ->
+            Room.update_item(room_id, instance.id, fn inst ->
+              meta = Map.get(inst, :meta) || %{}
+              %{inst | meta: Map.put(meta, "init", 1)}
+            end)
+
+          _ ->
+            :ok
+        end
+      end
+    end)
+
+    :ok
+  end
+
+  defp ensure_tiezhang_haigu_init(_room_id), do: :ok
+
+  defp haigu_initialized?(instance) do
+    meta = Map.get(instance, :meta) || %{}
+    Map.get(meta, "init") == 1 or Map.get(meta, :init) == 1
+  end
 end

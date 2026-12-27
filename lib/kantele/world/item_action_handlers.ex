@@ -88,7 +88,16 @@ defmodule Kantele.World.ItemActionHandlers do
     "do_climb_tizi" => {Kantele.World.ItemActions.MeizhuangTizi, :run},
     # #41 福州铁箱爬升（置 marks/跳1）与袈裟挪动（毒气/巫师喷嚏）。
     "do_climb_tiexiang" => {Kantele.World.ItemActions.FuzhouTiexiang, :run},
-    "do_move_jiasha" => {Kantele.World.ItemActions.FuzhouJiasha, :run}
+    "do_move_jiasha" => {Kantele.World.ItemActions.FuzhouJiasha, :run},
+    # #51 铁掌帮：山水画倒水、武穆遗书研读、鱼肠剑捡起（中针晕倒送 shanlu_6）、
+    # 铁掌掌谱研读、两具骸骨挪动（毒气身亡 / 钢针晕倒 / 得武穆遗书）。
+    # handler 名带物品后缀，避免与其它区域同名 LPC do_* 冲突。
+    "do_jiao_shanshui" => {Kantele.World.ItemActions.TiezhangShanshuiJiao, :run},
+    "do_du_wumu" => {Kantele.World.ItemActions.TiezhangWumuYishuDu, :run},
+    "do_jian_ycj" => {Kantele.World.ItemActions.TiezhangYcjJian, :run},
+    "do_du_zhangpu" => {Kantele.World.ItemActions.TiezhangZhangpuDu, :run},
+    "do_move_haigu" => {Kantele.World.ItemActions.TiezhangHaigu, :run},
+    "do_move_haigu_1" => {Kantele.World.ItemActions.TiezhangHaigu, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

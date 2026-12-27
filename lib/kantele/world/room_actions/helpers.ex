@@ -130,10 +130,19 @@ defmodule Kantele.World.RoomActions.Helpers do
     Enum.reduce(1..count, conn, fn _i, conn -> give_item(conn, item_id, opts) end)
   end
 
-  defp current(%{private: %{update_character: character}}) when not is_nil(character),
+  @doc "取当前角色（`put_character` 后的未落盘版本优先）。"
+  def current(%{private: %{update_character: character}}) when not is_nil(character),
     do: character
 
-  defp current(%{character: character}), do: character
+  def current(%{character: character}), do: character
+
+  @doc """
+  房间广播但**行动者收不到**（LPC `message("vision", msg, env, ({me}))`）。
+
+  等价于 `broadcast_vision(conn, room_id, template, exclude_actor: true)`。
+  """
+  def broadcast_except(conn, room_id, template) when is_binary(room_id) and is_binary(template),
+    do: broadcast_vision(conn, room_id, template, exclude_actor: true)
 
   @doc """
   `present(<name>, me)`：背包内是否有 id/别名匹配 `name` 的物品。

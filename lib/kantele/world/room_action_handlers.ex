@@ -358,6 +358,20 @@ defmodule Kantele.World.RoomActionHandlers do
     "tiezhang:mishi" => %{
       "do_open" => {Kantele.World.RoomActions.Tiezhang.Mishi.Open, :run}
     },
+    # #51 tiezhang.comments.txt：假山跃瀑（do_cross）、练功房插铁沙（do_cha）、
+    # 拇指峰采气（do_caiqi）、石室嵌手印（do_qian），零 UCL 改动（actions 已挂）。
+    "tiezhang:hhyuan_3" => %{
+      "do_cross" => {Kantele.World.RoomActions.Tiezhang.Hhyuan3.Cross, :run}
+    },
+    "tiezhang:lgfang" => %{
+      "do_cha" => {Kantele.World.RoomActions.Tiezhang.Lgfang.Cha, :run}
+    },
+    "tiezhang:mzfeng" => %{
+      "do_caiqi" => {Kantele.World.RoomActions.Tiezhang.Mzfeng.Caiqi, :run}
+    },
+    "tiezhang:shishi" => %{
+      "do_qian" => {Kantele.World.RoomActions.Tiezhang.Shishi.Qian, :run}
+    },
     "wudu:mishi" => %{
       "do_open" => {Kantele.World.RoomActions.Wudu.Mishi.Open, :run}
     },

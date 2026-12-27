@@ -60,6 +60,8 @@ defmodule Kantele.World.Trap do
   alias Kantele.World.Trap.GuiyunGuards
   alias Kantele.World.Trap.KunmingKedian
   alias Kantele.World.Trap.KunmingQinbingGuard
+  alias Kantele.World.Trap.TiezhangThorns
+  alias Kantele.World.Trap.TiezhangGuards
 
   @doc """
   房间 + 移动者 + 方向 -> `{:allow, effects}` | `{:block, msg, effects}`
@@ -75,23 +77,40 @@ defmodule Kantele.World.Trap do
 
   defp dispatch(vetoes, room, mover, dir) when is_list(vetoes) do
     Enum.reduce_while(vetoes, {:allow, []}, fn veto, acc ->
-      case acc do
-        {:block, _, _} ->
-          {:halt, acc}
+      if direction_matches?(veto, dir) do
+        case acc do
+          {:block, _, _} ->
+            {:halt, acc}
 
-        {:allow, effects_so_far} ->
-          case trap_condition(veto) do
-            nil ->
-              {:cont, acc}
+          {:allow, effects_so_far} ->
+            case trap_condition(veto) do
+              nil ->
+                {:cont, acc}
 
-            kind ->
-              case run(kind, room, mover, dir) do
-                {:allow, effects} -> {:cont, {:allow, effects_so_far ++ effects}}
-                {:block, msg, effects} -> {:halt, {:block, msg, effects_so_far ++ effects}}
-              end
-          end
+              kind ->
+                case run(kind, room, mover, dir) do
+                  {:allow, effects} -> {:cont, {:allow, effects_so_far ++ effects}}
+                  {:block, msg, effects} -> {:halt, {:block, msg, effects_so_far ++ effects}}
+                end
+            end
+        end
+      else
+        {:cont, acc}
       end
     end)
+  end
+
+  # valid_leave 的 direction 字段只在对应方向生效（同 Room.apply_vetoes 口径）。
+  # 同一房间可有多条同条件陷阱（如荒草路 northup + southeast 各一条荆棘），
+  # 不按方向过滤会导致一次移动把每条都触发一遍（重复扣血/重复文案）。
+  defp direction_matches?(veto, dir) do
+    case Map.get(veto, :direction) do
+      nil -> true
+      "*" -> true
+      "~" -> true
+      ^dir -> true
+      _ -> false
+    end
   end
 
   # 识别「陷阱型」条件。**按条件原文识别**，所以不需要给房间加新字段，
@@ -123,6 +142,9 @@ defmodule Kantele.World.Trap do
           String.contains?(c, "guiyun_damen_guard(") -> :guiyun_damen_guard
           String.contains?(c, "guiyun_huating_guard(") -> :guiyun_huating_guard
           String.contains?(c, "guiyun_huayuan_guard(") -> :guiyun_huayuan_guard
+          String.contains?(c, "tiezhang_thorns(") -> :tiezhang_thorns
+          String.contains?(c, "tiezhang_guangchang_guard(") -> :tiezhang_guangchang_guard
+          String.contains?(c, "tiezhang_shanmen_guard(") -> :tiezhang_shanmen_guard
           true -> nil
         end
 
@@ -216,6 +238,15 @@ defmodule Kantele.World.Trap do
 
   defp run(:guiyun_huayuan_guard, _room, mover, dir),
     do: GuiyunGuards.huayuan(mover, dir)
+
+  defp run(:tiezhang_thorns, room, mover, dir),
+    do: TiezhangThorns.evaluate(mover, dir, room)
+
+  defp run(:tiezhang_guangchang_guard, room, mover, dir),
+    do: TiezhangGuards.guangchang(mover, dir, room)
+
+  defp run(:tiezhang_shanmen_guard, room, mover, dir),
+    do: TiezhangGuards.shanmen(mover, dir, room)
 
   defp temp_of(mover), do: Map.get(Map.get(mover, :meta) || %{}, :temp) || %{}
 

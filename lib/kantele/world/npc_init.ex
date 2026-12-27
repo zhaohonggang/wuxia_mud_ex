@@ -75,6 +75,21 @@ import Kalevala.Character.Conn
   @seng_bing_stay_text "{npc}说道：喂，叫你离开，你怎么还呆在这里？\n"
   @seng_bing_kill_text "{npc}说道：天堂有路你不走，地狱无门你闯进来，死吧！\n"
 
+  # #51 铁掌帮目录下的两具明教弟子（d/tiezhang/npc/dizi.c / dizi1.c）：
+  # 原版把明教光明顶守卫代码复制到了 tiezhang/npc 下，两 NPC 均未被任何房间
+  # 摆放（孤儿定义）。init() 对「非明教、无令、无 no_fight」的玩家两级警告，
+  # 越界后 call_out hiting_ob（set_leader + 双向开战）再 call_out moving_ob。
+  # 忠实保留：moving_ob 里 LPC 写了 `ob = this_player();`（call_out 上下文
+  # this_player() 为 0），所以 `!living(ob)` 恒真，只会随机说一句并结束；
+  # 不擅自改成「押去 jianyu」。
+  @dizi_warn_text "{npc}说道：你是谁？  怎么闯到光明顶里来了？！\n" <>
+                    "{npc}说道：快给我速速离开，下次看到决不轻饶！\n"
+  @dizi_kill_text "{npc}说道：大胆狂徒，竟敢闯到明教来撒野！！！\n"
+  @dizi_moving_lines [
+    "哼，看你以后还敢不敢乱闯光明顶！！！",
+    "交给冷大人处理吧，关他一年半月的。"
+  ]
+
   @zhuangyu_names ["庄允城", "zhuangyu", "zhuang yuncheng", "zhuang", "yuncheng"]
   @zhuangyu_greeting "庄允城哈哈笑道：终于有人来救我了！\n" <>
                        "这位{respect}，鳌府的宝贝可不少啊，你要有什么不明白的，尽管问我吧。\n"
@@ -93,6 +108,9 @@ import Kalevala.Character.Conn
 
       seng_bing1_init?(npc, player) ->
         trigger_seng_bing1_init(npc, player)
+
+      dizi_init?(npc, player) ->
+        trigger_dizi_init(npc, player)
 
       ding_swmuding_kill?(npc, player) ->
         trigger_ding_kill(npc, player)
@@ -240,6 +258,95 @@ import Kalevala.Character.Conn
   end
 
   defp notify_temp(_, _), do: :ok
+
+  @doc "LPC `dizi.c` / `dizi1.c` 的 `call_out(\"hiting_ob\", 1, ob)`：双向开战并接 moving_ob。"
+  def hiting_ob(conn, player_ref) do
+    npc = conn.character
+    NpcAttack.kill_ob(npc, player_ref)
+    CallOut.schedule(npc, __MODULE__, :moving_ob, 1, [player_ref])
+    conn
+  end
+
+  @doc """
+  LPC `dizi.c` / `dizi1.c` 的 `moving_ob`：原版 `ob = this_player()` 在 call_out
+  上下文取到 0，`!living(ob)` 恒真，只会随机 say/nod 一句，不移动玩家。
+  """
+  def moving_ob(conn, _player_ref) do
+    npc = conn.character
+    room_id = Map.get(npc, :room_id)
+
+    if is_binary(room_id) and room_id != "" do
+      case :rand.uniform(3) - 1 do
+        0 -> Room.tell_room(%Room{id: room_id}, "#{npc.name}说道：#{Enum.at(@dizi_moving_lines, 0)}\n")
+        1 -> Room.tell_room(%Room{id: room_id}, "#{npc.name}说道：#{Enum.at(@dizi_moving_lines, 1)}\n")
+        _ -> Room.tell_room(%Room{id: room_id}, "#{npc.name}点了点头。\n")
+      end
+    end
+
+    conn
+  end
+
+  # ---- #51 铁掌帮目录下明教弟子 dizi/dizi1 init() 警告 / 开战 ----
+
+  defp dizi_init?(npc, player) do
+    is_map(npc) and is_map(player) and dizi?(npc) and interactive_player?(player) and
+      not no_fight?(player, npc) and
+      not dizi_has_ling?(npc, player) and
+      dizi_outsider?(player)
+  end
+
+  defp dizi?(%{name: name}) when is_binary(name), do: dizi_role(name) != nil
+  defp dizi?(_), do: false
+
+  defp dizi_role("厚土旗弟子"), do: %{ling: "tieyan ling", stay_limit: 3}
+  defp dizi_role("巨木旗教众"), do: %{ling: "shenhuo ling", stay_limit: 10}
+  defp dizi_role(_), do: nil
+
+  defp interactive_player?(%{id: "player:" <> _}), do: true
+  defp interactive_player?(_), do: false
+
+  defp dizi_has_ling?(npc, player) do
+    case dizi_role(Map.get(npc, :name)) do
+      %{ling: ling} -> RoomHelpers.carries?(player, ling)
+      _ -> false
+    end
+  end
+
+  # LPC: `(fam = ob->query("family")) && fam["family_name"] != "明教"`
+  defp dizi_outsider?(player) do
+    fam = family_name(player)
+    is_binary(fam) and fam != "明教"
+  end
+
+  defp trigger_dizi_init(npc, player) do
+    role = dizi_role(Map.get(npc, :name)) || %{stay_limit: 3}
+    warned = temp_int(player, "warned")
+    stay = temp_int(player, "stay")
+
+    cond do
+      warned == 0 ->
+        notify_temp(player, [{:set_temp, "warned", 1}])
+        {:vision, @dizi_warn_text}
+
+      stay < role.stay_limit ->
+        notify_temp(player, [{:add_temp, "stay", 1}])
+        :skip
+
+      true ->
+        schedule_dizi_hiting(npc, player)
+        {:vision, @dizi_kill_text}
+    end
+  end
+
+  defp schedule_dizi_hiting(npc, player) do
+    case {Map.get(npc, :pid), Map.get(player, :pid)} do
+      {npc_pid, player_pid} when is_pid(npc_pid) and is_pid(player_pid) ->
+        CallOut.schedule(npc, __MODULE__, :hiting_ob, 1, [NpcAttack.ref(player)])
+
+      _ ->
+        :ok
+    end
+  end
 
   # ---- #33 雪山守寺僧兵 init() 警告 / 开战 ----
 
