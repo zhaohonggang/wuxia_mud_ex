@@ -3090,6 +3090,18 @@ item_desc = {
   gender = "女性"
   age = 18
   shen_type = 1
+  # #56 LPC d/hangzhou/honghua/huo.c::unconcious() { die(); }
+  unconcious = "die"
+
+  teach = {
+    recognize = {
+      profile = "hangzhou_huo"
+      allowed_skills = ["muslim"]
+      once_temp = "can_learn/huoqingtong"
+      wrong_skill_deny = "找你师父去，别来烦我。"
+      first_meet_say = "霍青桐叹了口气。{nl}霍青桐说道：我就教你一些回文，假如你哪时见到红…唉，还是算了吧。"
+    }
+  }
 
   combat = {
     attitude = "friendly"
@@ -4712,7 +4724,8 @@ name = "褚圆"
 
   inquiries = [
     { key = "job" value = { kind = "jobs_job" } },
-    { key = "mine" value = { kind = "jobs_job" } },
+    # #56 LPC d/hangzhou/npc/jiangong.c::ask_mine()：六道门 + 领活文案
+    { key = "mine" value = { kind = "hangzhou_mine_job" } },
     { key = "transit" value = {
         kind = "transit_job"
         profile = "hangzhou"
@@ -4724,7 +4737,8 @@ name = "褚圆"
         profile = "hangzhou"
       }
     },
-    { key = "采矿" value = { kind = "jobs_job" } }
+    # #56 LPC d/hangzhou/npc/jiangong.c::ask_mine()：六道门 + 领活文案
+    { key = "采矿" value = { kind = "hangzhou_mine_job" } }
   ]
 
   chat_chance = 9
@@ -4751,8 +4765,9 @@ chats = [
     add_actions = ["mine"]
   }
 
+  # #56 LPC d/hangzhou/npc/jiangong.c::accept_object：钱币赔款/收礼，非钱币拒绝
   accept = [
-    { kind = "money" accept = true msg = "{npc}看了看{name}递过来的钱，大喝道：“就这点？一边儿去！”" },
+    { kind = "hangzhou_jiangong" },
     { kind = "any" accept = false }
   ]
     }
@@ -5062,6 +5077,8 @@ chats = [
   title = "清高宗"
   gender = "男性"
   age = 43
+  # #56 LPC d/hangzhou/npc/qianlong.c::unconcious() { die(); }
+  unconcious = "die"
 
   combat = {
     attitude = "piece"
@@ -5346,8 +5363,9 @@ chats = [
     { line = "店小二用脖子上的毛巾抹了抹手，说道：这位{respect}，请进请进。" }
   ]
 
+  # #56 LPC d/hangzhou/npc/xiaoer.c::accept_object：>=500 钱置 rent_paid=1
   accept = [
-    { kind = "money" min = 500 accept = true msg = "小二一哈腰，说道：多谢您老，客官请上楼歇息。" },
+    { kind = "hangzhou_xiaoer" min = 500 },
     { kind = "any" accept = false }
   ]
     }
@@ -5465,6 +5483,8 @@ name = "游客"
       description = "她是一位年轻的牧羊女，脸上挂着一丝与年龄不相称的哀思。"
   gender = "女性"
   age = 18
+  # #56 LPC d/hangzhou/npc/yuenv.c::unconcious() { die(); }
+  unconcious = "die"
 
   combat = {
     attitude = "friendly"
@@ -5480,7 +5500,21 @@ name = "游客"
 }
 
   inquiries = [
-    { key = "越女剑术" value = "(: teach_me : )" }
+    # #56 LPC yuenv.c::teach_me()：女性/未会/身法 36/轻功 270 四门 + 授 yuenv-jian 10
+    { key = "越女剑术" value = { kind = "yuenv_teach_me" } },
+    # #56 LPC yuenv.c::accept_ask("西子捧心") → MASTER_D->teach_pfm
+    { key = "西子捧心" value = {
+      kind = "sect_master_grant"
+      perform_id = "yuenv-jian/xin"
+      skill = "yuenv-jian"
+      gate_order = "lpc_masterd"
+      no_family_check = true
+      level_order = [ "yuenv-jian", "max-neili" ]
+      min_levels = { yuenv_jian = 140 max_neili = 2800 }
+      learned = "你学会了「西子捧心」。"
+      no_default_msg = true
+      }
+    }
   ]
 
   skills = [

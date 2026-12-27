@@ -7142,7 +7142,9 @@ direction = ~
         unit = "件"
         material = "leather"
         armor = 100
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/city/npc/obj/jitui.c

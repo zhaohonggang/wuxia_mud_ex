@@ -254,7 +254,7 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
     end
 
     @tag :world_data
-    test "无法合并的只剩 6 条，且都是表达能力不足而非遗漏" do
+    test "无法合并的只剩 2 条，且都是表达能力不足而非遗漏" do
       world = Kantele.World.Loader.load()
 
       unscoped =
@@ -278,10 +278,11 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
       # 4 = kediandayuan / bingqifang / xxh6(marks/花) / nantian
       # 本轮给 changan:qunyulou 补回了 LPC 的 `dir == "south"` +
       # `present("da shou", ...)` 守卫（与原文逐字对应，房里 dashou x4）。
-      # #52 复核：`hengyang:nantian` 的 valid_leave 已在先前清理中移除，
-      # 故当前未限定方向清单为 3 条（kediandayuan / bingqifang / xxh6）。
-      assert length(unscoped) == 3,
-             "预期剩 3 条，实际 #{length(unscoped)}: #{inspect(unscoped)}"
+      # #52 复核：`hengyang:nantian` 的 valid_leave 已在先前清理中移除（→ 3 条）；
+      # #54 复核：`xiyu:xxh6` 的 `marks/花` 那条已补回 LPC 外层
+      # `dir == "in" && present("caihua zi", environment(me))` 守卫（→ 2 条）。
+      assert length(unscoped) == 2,
+             "预期剩 2 条，实际 #{length(unscoped)}: #{inspect(unscoped)}"
 
       joined = Enum.join(unscoped, " | ")
 
@@ -289,8 +290,7 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
       assert joined =~ "kediandayuan"
       # 需要按 id 统计背包数量（转换残留 j > 1）
       assert joined =~ "bingqifang"
-      # marks/花 那条：无人设置该标记，加守卫会封死 xiaoyao
-      assert joined =~ "xxh6"
+      refute joined =~ "xxh6", "已补外层守卫，不该再出现在未限定清单里"
       refute joined =~ "qunyulou", "已补守卫，不该再出现在未限定清单里"
     end
   end

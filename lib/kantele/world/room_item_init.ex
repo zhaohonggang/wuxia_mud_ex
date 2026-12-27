@@ -71,6 +71,30 @@ defmodule Kantele.World.RoomItemInit do
   """
   def on_enter(conn, room_id), do: on_enter(conn, room_id, &present?/2)
 
+  # #56 LPC d/hangzhou/loveroom.c::init()：
+  #   if (query("order_owner")) { me->set("food", me->query("food") / 2);
+  #                               me->set("water", me->query("water") / 2); }
+  def on_enter(conn, "hangzhou:loveroom", _present_fun) do
+    if Kantele.World.RoomActions.Hangzhou.Loveroom.Order.owner("hangzhou:loveroom") do
+      character = conn.character
+
+      case Map.get(character.meta || %{}, :vitals) do
+        %Vitals{} = vitals ->
+          updated = %{vitals | food: div(vitals.food || 0, 2), water: div(vitals.water || 0, 2)}
+          character = %{character | meta: %{character.meta | vitals: updated}}
+          Records.save(character)
+          put_character(conn, character)
+
+        _ ->
+          conn
+      end
+    else
+      conn
+    end
+  rescue
+    _ -> conn
+  end
+
   def on_enter(conn, room_id, present_fun) when room_id == "shenlong:caoping" do
     if present_fun.(room_id, @poison_keyword) do
       conn
@@ -89,9 +113,11 @@ defmodule Kantele.World.RoomItemInit do
         case {Map.get(family, :name), Map.get(family, :generation)} do
           {"少林派", gen} when is_integer(gen) and gen <= 36 ->
             set_valid_in_fumoquan(conn)
+
           _ ->
             conn
         end
+
       _ ->
         conn
     end
@@ -125,13 +151,19 @@ defmodule Kantele.World.RoomItemInit do
   # 进入迷宫甬道时，userp(me) 且 random(2) == 0，触发坠石机关，受 qi 伤害。
   # 五间迷宫房共用同一逻辑。
   def on_enter(conn, room_id, _present_fun)
-       when room_id in ["gaochang:shulin9", "gaochang:shulin10", "gaochang:shulin11",
-                        "gaochang:shulin12", "gaochang:shulin13"] do
+      when room_id in [
+             "gaochang:shulin9",
+             "gaochang:shulin10",
+             "gaochang:shulin11",
+             "gaochang:shulin12",
+             "gaochang:shulin13"
+           ] do
     case conn.character do
       %{id: "player:" <> _} = character ->
         if :rand.uniform(2) == 1 do
           # LPC random(2) == 0：ex :rand.uniform(2) 返回 1..2，命中率等价（1/2）
           vitals = Map.get(character.meta, :vitals) || %{}
+
           new_vitals =
             vitals
             |> Vitals.damage(:qi, 30)
@@ -202,7 +234,7 @@ defmodule Kantele.World.RoomItemInit do
   # LPC d/huanghe/shamo.c / shamo1.c init()：每进一次沙漠扣饮水 10（下限 0），
   # 并广播「满天黄沙，$N感到喉咙冒烟，干渴难熬！」。
   def on_enter(conn, room_id, _present_fun)
-       when room_id in ["huanghe:shamo", "huanghe:shamo1"] do
+      when room_id in ["huanghe:shamo", "huanghe:shamo1"] do
     case conn.character do
       %{id: "player:" <> _} = character ->
         meta = character.meta || %{}
@@ -225,7 +257,7 @@ defmodule Kantele.World.RoomItemInit do
   # 进入放有慈善箱/功德箱（amount >= 10）的房间时，50% 概率看到箱中银两闪光，
   # 箱子 amount +10，玩家 combat_exp +1。
   def on_enter(conn, room_id, _present_fun)
-       when room_id in ["city:wumiao", "suzhou:zijinan"] do
+      when room_id in ["city:wumiao", "suzhou:zijinan"] do
     case conn.character do
       %{id: "player:" <> _} = character ->
         if combat_exp_of(character) <= -500 do
@@ -349,6 +381,7 @@ defmodule Kantele.World.RoomItemInit do
   defp set_valid_in_fumoquan(conn) do
     character = conn.character
     temp = Map.get(character.meta || %{}, :temp) || %{}
+
     put_character(conn, %{
       character
       | meta: Map.put(character.meta, :temp, Map.put(temp, "valid_in_fumoquan", 1))
@@ -361,6 +394,7 @@ defmodule Kantele.World.RoomItemInit do
     |> Room.item_instances_by_id()
     |> Enum.any?(fn instance -> Item.matches?(definition(instance), keyword) end)
   end
+
   # 实例里的 `item` 是定义（可能是占位 `ItemNotLoaded`），缺定义即视为不匹配
   defp definition(%{item: %Kalevala.World.Item{} = item}), do: item
   defp definition(_), do: %Kalevala.World.Item{id: "", name: "", description: "", meta: %{}}
@@ -375,7 +409,11 @@ defmodule Kantele.World.RoomItemInit do
   defp set_temp_flag(conn, flag) do
     character = conn.character
     temp = Map.get(character.meta || %{}, :temp) || %{}
-    put_character(conn, %{character | meta: Map.put(character.meta, :temp, Map.put(temp, flag, 1))})
+
+    put_character(conn, %{
+      character
+      | meta: Map.put(character.meta, :temp, Map.put(temp, flag, 1))
+    })
   end
 
   defp render_hint(conn, text) do
@@ -429,8 +467,10 @@ defmodule Kantele.World.RoomItemInit do
   end
 
   defp render_falling_rock(conn) do
-    text = "你一不小心触动了机关，顿时只听得头上一阵巨响，一块巨石当头落下。\n" <>
-           "一声惨叫，痛得几乎失去了知觉……\n"
+    text =
+      "你一不小心触动了机关，顿时只听得头上一阵巨响，一块巨石当头落下。\n" <>
+        "一声惨叫，痛得几乎失去了知觉……\n"
+
     entry = %Conn.Text{data: text, newline: true}
     Map.put(conn, :output, conn.output ++ [entry])
   end
@@ -605,11 +645,13 @@ defmodule Kantele.World.RoomItemInit do
         contents
       else
         if :rand.uniform(2) == 1 do
-          [%Kalevala.World.Item.Instance{
-             id: Kalevala.World.Item.Instance.generate_id(),
-             item_id: child_id,
-             created_at: DateTime.utc_now()
-           }]
+          [
+            %Kalevala.World.Item.Instance{
+              id: Kalevala.World.Item.Instance.generate_id(),
+              item_id: child_id,
+              created_at: DateTime.utc_now()
+            }
+          ]
         else
           []
         end

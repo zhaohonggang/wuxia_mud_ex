@@ -181,6 +181,19 @@ defmodule Kantele.Character.GiveEvent do
       {:fuzhou_xiaoer} ->
         Kantele.World.FuzhouXiaoerAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:hangzhou_xiaoer} ->
+        Kantele.World.HangzhouXiaoerAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:hangzhou_jiangong} ->
+        Kantele.World.HangzhouJiangongAccept.handle(conn, npc, item_instance, data, from_name)
+
+      # #57 全真小贩收钱卖何首乌 / 掌药道长收龟甲茯苓炼龟苓膏
+      {:quanzhen_seller} ->
+        Kantele.World.QuanzhenSellerAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:quanzhen_zhangyao} ->
+        Kantele.World.QuanzhenZhangyaoAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:jinhua_shoe} ->
         Kantele.World.JinhuaAccept.handle(conn, npc, item_instance, data, from_name)
 
@@ -344,6 +357,18 @@ defmodule Kantele.Character.GiveEvent do
           {:fuzhou_xiaoer} ->
             acc
 
+          {:hangzhou_xiaoer} ->
+            acc
+
+          {:hangzhou_jiangong} ->
+            acc
+
+          {:quanzhen_seller} ->
+            acc
+
+          {:quanzhen_zhangyao} ->
+            acc
+
           {:jinhua_shoe} ->
             acc
 
@@ -394,6 +419,8 @@ defmodule Kantele.Character.GiveEvent do
               :guiyun_jiading -> {:guiyun_jiading}
               :taohua_chuanfu -> {:taohua_chuanfu}
               {:fuzhou_xiaoer} -> {:fuzhou_xiaoer}
+              {:hangzhou_xiaoer} -> {:hangzhou_xiaoer}
+              {:hangzhou_jiangong} -> {:hangzhou_jiangong}
               {:jinhua_shoe} -> {:jinhua_shoe}
               {:wanjiegu_flower} -> {:wanjiegu_flower}
               {:wanjiegu_diao} -> {:wanjiegu_diao}
@@ -411,6 +438,37 @@ defmodule Kantele.Character.GiveEvent do
     if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
       do: {:fuzhou_xiaoer},
       else: :miss
+  end
+
+  # #56 杭州天外天客店店小二收 >= 500 钱/set_temp("rent_paid", 1)。
+  defp rule_hit(%{kind: "hangzhou_xiaoer"} = rule, item) do
+    if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
+      do: {:hangzhou_xiaoer},
+      else: :miss
+  end
+
+  # #56 杭州监工收赔货款/任意钱币（d/hangzhou/npc/jiangong.c accept_object）。
+  defp rule_hit(%{kind: "hangzhou_jiangong"}, item) do
+    if KItem.is_currency?(item), do: {:hangzhou_jiangong}, else: :miss
+  end
+
+  # #57 全真小贩钱币（d/quanzhen/npc/seller.c::accept_object）。
+  defp rule_hit(%{kind: "quanzhen_seller"}, item) do
+    if KItem.is_currency?(item), do: {:quanzhen_seller}, else: :miss
+  end
+
+  # #57 全真掌药道长收龟甲/茯苓（d/quanzhen/npc/zhangyao.c::accept_object）。
+  defp rule_hit(%{kind: "quanzhen_zhangyao"}, item) do
+    if item.id in [
+         "clone_lib:guijia",
+         "clone_lib:items.guijia",
+         "guijia",
+         "quanzhen:fuling",
+         "quanzhen:items.fuling",
+         "fu ling"
+       ],
+       do: {:quanzhen_zhangyao},
+       else: :miss
   end
 
   # #52 金花收绣花鞋（LPC d/baituo/npc/jinhua.c::accept_object）。
@@ -942,6 +1000,8 @@ defmodule Kantele.Character.GiveEvent do
       |> delete_temp_keys(Map.get(data, :temp_delete) || [])
       |> add_temp_keys(Map.get(data, :temp_add) || %{})
       |> set_temp_keys(Map.get(data, :temp_set) || %{})
+      |> delete_marks(Map.get(data, :delete_marks) || [])
+      |> grant_items(Map.get(data, :grant_items) || [])
 
     # LPC 第 264-268 行：count > 10 → tell_object + set ke
     {character, ke_line} = maybe_unlock_lingshe(character)
@@ -1027,6 +1087,35 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   defp delete_temp_keys(character, _keys), do: character
+
+  # #56 赠与回执删除持久 marks（LPC who->delete("job/hz_cuprum_ore")）。
+  defp delete_marks(character, keys) when is_list(keys) and length(keys) > 0 do
+    marks = Map.get(character.meta, :marks) || %{}
+    %{character | meta: %{character.meta | marks: Map.drop(marks, keys)}}
+  end
+
+  defp delete_marks(character, _keys), do: character
+
+  # #57 赠与回执发放实物（LPC `command("give ... to " + who->query("id"))`）。
+  defp grant_items(character, item_ids) when is_list(item_ids) and item_ids != [] do
+    Enum.reduce(item_ids, character, fn item_id, acc ->
+      case Items.get(item_id) do
+        {:ok, _item} ->
+          instance = %Item.Instance{
+            id: Item.Instance.generate_id(),
+            item_id: item_id,
+            created_at: DateTime.utc_now()
+          }
+
+          %{acc | inventory: [instance | acc.inventory]}
+
+        _ ->
+          acc
+      end
+    end)
+  end
+
+  defp grant_items(character, _item_ids), do: character
 
   # 赠与回执的 temp 自增（LPC ob->add_temp("mark/朱", n)）。
   defp add_temp_keys(character, adds) when is_map(adds) and map_size(adds) > 0 do

@@ -39594,6 +39594,14 @@ chats = [
     strike = "haotian-zhang"
   }
 
+  # #57 kungfu/class/quanzhen/qiu.c inherit F_GUARDER（feature/guarder.c::permit_pass）：
+  # 老君殿 east 由丘处机按本门/出身门派/随行玩家门派盘查（默认拒绝文案）。
+  meta = {
+    guarder = {
+      family = "全真教"
+    }
+  }
+
     }
 
 # LPC: C:/files/git/mud/kungfu/class/quanzhen/shen.c

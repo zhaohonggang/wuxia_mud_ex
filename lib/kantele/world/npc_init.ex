@@ -29,28 +29,28 @@ defmodule Kantele.World.NpcInit do
   返回 `{:vision, text}` 交给 `MoveEvent` 广播，`:skip` 表示无额外反应。
   """
 
-alias Kalevala.Event
-alias Kantele.Character.BeastTaming
-alias Kantele.Character.PlayerMeta
-alias Kantele.World.DaoguoRepair
-alias Kantele.World.NpcActions.{CallOut, NpcAttack}
-alias Kantele.World.Room
-alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
+  alias Kalevala.Event
+  alias Kantele.Character.BeastTaming
+  alias Kantele.Character.PlayerMeta
+  alias Kantele.World.DaoguoRepair
+  alias Kantele.World.NpcActions.{CallOut, NpcAttack}
+  alias Kantele.World.Room
+  alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
 
-import Kalevala.Character.Conn
+  import Kalevala.Character.Conn
 
-@ding_names ["丁春秋", "xingxiu_ding", "ding chunqiu", "ding"]
+  @ding_names ["丁春秋", "xingxiu_ding", "ding chunqiu", "ding"]
 
-# #17 register 区 NPC init()（陆天抒/李自成/韦小宝/花铁干/水笙/地藏王）
-@register_names ["陆天抒", "李自成", "韦小宝", "花铁干", "水笙", "地藏王"]
+  # #17 register 区 NPC init()（陆天抒/李自成/韦小宝/花铁干/水笙/地藏王）
+  @register_names ["陆天抒", "李自成", "韦小宝", "花铁干", "水笙", "地藏王"]
 
-# #13 皇宫侍卫（d/huanggong/npc/shiwei.c, shiwei2.c）：
-# init() 两条独立 if 分支（非 if/else）：
-#   1. interactive(ob) && query_condition("killer") → remove_call_out("kill_ob"); call_out("kill_ob", 1, ob)
-#   2. interactive(ob) && !is_fighting() && random(10)==1 → shout + remove_call_out("kill_ob"); call_out("kill_ob", 1, ob)
-# ex 侧：条件读 session.conditions（get_session），杀手立即 CallOut 杀；非杀手 10% 概率大喝 + CallOut 杀。
-@shiwei_names ["侍卫", "shiwei", "shiwei2", "shi wei", "shi", "wei"]
-@shiwei_kill_msg "\n侍卫忽然对{name}大喝一声：何方刁民，竟敢在此撒野！看刀！\n"
+  # #13 皇宫侍卫（d/huanggong/npc/shiwei.c, shiwei2.c）：
+  # init() 两条独立 if 分支（非 if/else）：
+  #   1. interactive(ob) && query_condition("killer") → remove_call_out("kill_ob"); call_out("kill_ob", 1, ob)
+  #   2. interactive(ob) && !is_fighting() && random(10)==1 → shout + remove_call_out("kill_ob"); call_out("kill_ob", 1, ob)
+  # ex 侧：条件读 session.conditions（get_session），杀手立即 CallOut 杀；非杀手 10% 概率大喝 + CallOut 杀。
+  @shiwei_names ["侍卫", "shiwei", "shiwei2", "shi wei", "shi", "wei"]
+  @shiwei_kill_msg "\n侍卫忽然对{name}大喝一声：何方刁民，竟敢在此撒野！看刀！\n"
   @ding_kill_msg "丁春秋说道：好家伙，原来你偷了我的神木王鼎！受死吧！\n"
 
   # #924 司徒焚（kungfu/class/tiezhang/fen.c:133-174）：
@@ -141,6 +141,9 @@ import Kalevala.Character.Conn
       taishan_init?(npc, player) ->
         Kantele.World.NpcInit.Taishan.init(npc, player, conn)
 
+      quanzhen_init?(npc, player) ->
+        Kantele.World.NpcInit.Quanzhen.init(npc, player, conn)
+
       true ->
         case ultra_init(npc, player) do
           text when is_binary(text) and text != "" -> {:vision, text}
@@ -174,6 +177,15 @@ import Kalevala.Character.Conn
   defp xiyu_init?(npc, player) do
     is_map(npc) and
       Map.get(npc, :id) in ["xiyu:bing", "xiyu:caihua"] and
+      is_map(player) and
+      is_binary(Map.get(player, :id)) and
+      String.starts_with?(Map.get(player, :id), "player:")
+  end
+
+  # #57 全真官兵 / 武将（killer 条件开战）。
+  defp quanzhen_init?(npc, player) do
+    is_map(npc) and
+      Map.get(npc, :id) in ["quanzhen:bing", "quanzhen:wujiang"] and
       is_map(player) and
       is_binary(Map.get(player, :id)) and
       String.starts_with?(Map.get(player, :id), "player:")
@@ -313,9 +325,14 @@ import Kalevala.Character.Conn
 
     if is_binary(room_id) and room_id != "" do
       case :rand.uniform(3) - 1 do
-        0 -> Room.tell_room(%Room{id: room_id}, "#{npc.name}说道：#{Enum.at(@dizi_moving_lines, 0)}\n")
-        1 -> Room.tell_room(%Room{id: room_id}, "#{npc.name}说道：#{Enum.at(@dizi_moving_lines, 1)}\n")
-        _ -> Room.tell_room(%Room{id: room_id}, "#{npc.name}点了点头。\n")
+        0 ->
+          Room.tell_room(%Room{id: room_id}, "#{npc.name}说道：#{Enum.at(@dizi_moving_lines, 0)}\n")
+
+        1 ->
+          Room.tell_room(%Room{id: room_id}, "#{npc.name}说道：#{Enum.at(@dizi_moving_lines, 1)}\n")
+
+        _ ->
+          Room.tell_room(%Room{id: room_id}, "#{npc.name}点了点头。\n")
       end
     end
 
@@ -644,16 +661,19 @@ import Kalevala.Character.Conn
     name in ["刀客", "剑客", "白衣武士", "红衣武士", "青衣武士"]
   end
 
-  defp taishan_init?(%{meta: %{aliases: aliases}} = npc, player) when is_list(aliases) and is_map(player) do
+  defp taishan_init?(%{meta: %{aliases: aliases}} = npc, player)
+       when is_list(aliases) and is_map(player) do
     Enum.any?(aliases, &(&1 in ["刀客", "剑客", "白衣武士", "红衣武士", "青衣武士"]))
   end
 
   defp taishan_init?(_npc, _player), do: false
 
   defp shiwei?(%{name: name}) when is_binary(name), do: name in @shiwei_names
+
   defp shiwei?(%{meta: %{aliases: aliases}}) when is_list(aliases) do
     Enum.any?(aliases, &(&1 in @shiwei_names))
   end
+
   defp shiwei?(_), do: false
 
   defp trigger_shiwei_init(npc, player, conn) do
@@ -664,10 +684,11 @@ import Kalevala.Character.Conn
       CallOut.schedule(npc, __MODULE__, :shiwei_kill_ob, 1, [NpcAttack.ref(player)])
     end
 
-    shout = if not fighting?(npc) and :random.uniform(10) == 1 do
-      CallOut.schedule(npc, __MODULE__, :shiwei_kill_ob, 1, [NpcAttack.ref(player)])
-      String.replace(@shiwei_kill_msg, "{name}", player.name)
-    end
+    shout =
+      if not fighting?(npc) and :random.uniform(10) == 1 do
+        CallOut.schedule(npc, __MODULE__, :shiwei_kill_ob, 1, [NpcAttack.ref(player)])
+        String.replace(@shiwei_kill_msg, "{name}", player.name)
+      end
 
     case shout do
       nil -> :skip

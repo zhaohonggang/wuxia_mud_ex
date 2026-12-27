@@ -176,11 +176,16 @@ defmodule Kantele.World.NpcActionHandlersTest do
             {"city:shuyuan", "copy"},
             {"city:garments", "sew"},
             {"guanwai:shichang", "mine"},
-            {"guanwai:shichang", "move"},
-            {"hangzhou:kuangshan", "mine"}
+            {"guanwai:shichang", "move"}
           ] do
         assert {:ok, {Kantele.World.NpcActions.Jobs, :run}} = NpcActionHandlers.lookup(room, verb)
       end
+    end
+
+    # #56 杭州监工 do_mine()/working() 精确实现（16 步 + 铜矿石/工钱结算）。
+    test "hangzhou:kuangshan 的 mine → HangzhouMine handler" do
+      assert {:ok, {Kantele.World.NpcActions.HangzhouMine, :run}} =
+               NpcActionHandlers.lookup("hangzhou:kuangshan", "mine")
     end
 
     test "铁匠五连（gu/dapi/cuihuo/repair/xiuli）→ 三间打铁铺均注册 Smith handler" do

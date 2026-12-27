@@ -89,6 +89,11 @@ defmodule Kantele.Npc.EngageRule do
     Kantele.NPC.BaituoTrainer.engage_decide(npc, attacker, type)
   end
 
+  # #57 全真官兵 accept_fight：接受切磋时播报「大爷我正想找人杀呐…」再 kill_ob。
+  defp dynamic_decide("Kantele.NPC.QuanzhenBing", npc, attacker, type) do
+    Kantele.NPC.QuanzhenBing.engage_decide(npc, attacker, type)
+  end
+
   defp dynamic_decide(_, _npc, _attacker, _type), do: :allow
 
   @doc "是否为 competition 型接受规则（#968 周伯通 accept_fight）"

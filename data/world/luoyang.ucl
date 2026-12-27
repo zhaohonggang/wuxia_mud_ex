@@ -4195,6 +4195,10 @@ chats = [
     greet_delay = 0
     add_actions = ["list", "buy", "sell", "value"]
   }
+
+  # LPC d/luoyang/npc/qi.c: unconcious() { die(); } 与 die() 的专属死亡播报
+  unconcious = "die"
+  death_msg = "\n{npc}死了。\n"
     }
 
 # Generated from C:/files/git/mud/d/luoyang/npc/qin.c by LPCConverter
@@ -4711,6 +4715,9 @@ chats = [
         unit = "粒"
         food = 10
       }
+  actions = [
+    { verb = "zhonghua" handler = "do_zhonghua" }
+  ]
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/guo1.c
@@ -4988,7 +4995,9 @@ chats = [
         unit = "件"
         material = "leather"
         armor = 200
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/blade1.c
@@ -5012,7 +5021,9 @@ chats = [
         weight = 5000
         unit = "柄"
         material = "steel"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/club1.c
@@ -5036,7 +5047,9 @@ chats = [
         weight = 5000
         unit = "根"
         material = "steel"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/dagger1.c
@@ -5060,7 +5073,9 @@ chats = [
         weight = 3000
         unit = "柄"
         material = "steel"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/finger.c
@@ -5081,7 +5096,9 @@ chats = [
         unit = "副"
         material = "steel"
         armor = 10
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/hammer1.c
@@ -5105,7 +5122,9 @@ chats = [
         weight = 5000
         unit = "把"
         material = "steel"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/hand.c
@@ -5126,7 +5145,9 @@ chats = [
         unit = "块"
         material = "steel"
         armor = 10
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/head1.c
@@ -5147,7 +5168,9 @@ chats = [
         unit = "个"
         material = "leather"
         armor = 80
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/staff1.c
@@ -5171,7 +5194,9 @@ chats = [
         weight = 5000
         unit = "根"
         material = "steel"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/sword1.c
@@ -5195,7 +5220,9 @@ chats = [
         weight = 5000
         unit = "柄"
         material = "steel"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/wanlun1.c
@@ -5216,7 +5243,9 @@ chats = [
         unit = "对"
         material = "leather"
         armor = 60
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: C:/files/git/mud/d/luoyang/npc/obj/whip1.c
@@ -5240,7 +5269,9 @@ chats = [
         weight = 5000
         unit = "柄"
         material = "steel"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Source: /clone/shop/luoyang_shop

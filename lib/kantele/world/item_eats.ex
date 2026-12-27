@@ -45,6 +45,15 @@ defmodule Kantele.World.ItemEats do
   defp handler("xiyu:items.sanxiaosan"), do: &__MODULE__.XiyuSanxiaosan.eat/4
   defp handler("xiyu:xxqingxin_san"), do: &__MODULE__.XiyuQingxinSan.eat/4
   defp handler("xiyu:items.xxqingxin_san"), do: &__MODULE__.XiyuQingxinSan.eat/4
+  # #57 全真：龟苓膏 / 老山参 / 何首乌 / 茯苓（only_do_effect = 1）
+  defp handler("quanzhen:gao"), do: &__MODULE__.QuanzhenGao.eat/4
+  defp handler("quanzhen:items.gao"), do: &__MODULE__.QuanzhenGao.eat/4
+  defp handler("quanzhen:shanshen"), do: &__MODULE__.QuanzhenShanshen.eat/4
+  defp handler("quanzhen:items.shanshen"), do: &__MODULE__.QuanzhenShanshen.eat/4
+  defp handler("quanzhen:shouwu"), do: &__MODULE__.QuanzhenShouwu.eat/4
+  defp handler("quanzhen:items.shouwu"), do: &__MODULE__.QuanzhenShouwu.eat/4
+  defp handler("quanzhen:fuling"), do: &__MODULE__.QuanzhenFuling.eat/4
+  defp handler("quanzhen:items.fuling"), do: &__MODULE__.QuanzhenFuling.eat/4
   defp handler(_), do: nil
 
   defmodule MeizhuangZhuguo do
@@ -142,7 +151,12 @@ defmodule Kantele.World.ItemEats do
               | vitals: vitals,
                 stats: stats,
                 combat: combat,
-                temp: Map.put(character.meta.temp || %{}, "last_eat/dan(full)", System.system_time(:second))
+                temp:
+                  Map.put(
+                    character.meta.temp || %{},
+                    "last_eat/dan(full)",
+                    System.system_time(:second)
+                  )
             },
             inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
         }
@@ -209,8 +223,8 @@ defmodule Kantele.World.ItemEats do
 
       {:done,
        conn
-      |> put_character(character)
-      |> Helpers.broadcast_vision(character.room_id, @vision)}
+       |> put_character(character)
+       |> Helpers.broadcast_vision(character.room_id, @vision)}
     end
   end
 
@@ -251,6 +265,7 @@ defmodule Kantele.World.ItemEats do
         {stats, _} = LearnGate.improve_skill(stats, "force")
 
         force = Map.get(stats.mapped || %{}, "force")
+
         stats =
           if is_binary(force) do
             {stats2, _} = LearnGate.improve_skill(stats, force)
@@ -267,8 +282,8 @@ defmodule Kantele.World.ItemEats do
               character.meta
               | vitals: vitals,
                 stats: stats,
-                combat: combat,
-              },
+                combat: combat
+            },
             inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
         }
 
@@ -511,6 +526,191 @@ defmodule Kantele.World.ItemEats do
        |> put_character(character)
        |> put_session("conditions", conds)
        |> Helpers.broadcast_vision(character.room_id, vision)}
+    end
+  end
+
+  defmodule QuanzhenGao do
+    @moduledoc """
+    `d/quanzhen/npc/obj/gao.c::do_effect`：龟苓膏。
+
+    `pill_drug > 0` 拒服且不销毁；否则 `apply_condition("pill_drug", 2000)`、
+    `max_jingli < 1000` 时 `improve_jingli(5 + random(5))`、
+    若 `jingli < max_jingli` 则回满，`start_busy(5 + random(5))`，销毁。
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2, put_session: 3, get_session: 2]
+
+    alias Kantele.Character.{Combat, JingliLimit, Records}
+    alias Kantele.World.RoomActions.Helpers
+
+    @drug "pill_drug"
+    @blocked "你觉得现在内息未定，经脉隐隐还能感到真气冲荡，不敢贸然服食。\n"
+    @vision "{npc}服下一块龟苓膏，急忙开始运功吸收药力。\n"
+    @boost "你只觉得精神健旺之极，精力直欲奔腾而出。\n"
+    @refresh "你只觉精神饱满之极，全身的疲惫一扫而空。\n"
+
+    def eat(conn, instance, _item, character) do
+      conds = get_session(conn, "conditions") || %{}
+
+      if is_map(conds) and (Map.get(conds, @drug) || 0) > 0 do
+        {:done, Helpers.render_to_player(conn, @blocked)}
+      else
+        vitals = character.meta.vitals || %{}
+        stats = character.meta.stats || %{}
+        max_jingli = Map.get(vitals, :max_jingli, 0) || 0
+
+        {vitals, self_text} =
+          if max_jingli < 1000 do
+            gain =
+              min(
+                5 + :rand.uniform(5) - 1,
+                max(JingliLimit.current(stats, character) - max_jingli, 0)
+              )
+
+            {%{vitals | max_jingli: max_jingli + gain}, @boost}
+          else
+            {vitals, @refresh}
+          end
+
+        vitals =
+          if (vitals.jingli || 0) < (vitals.max_jingli || 0) do
+            %{vitals | jingli: vitals.max_jingli || 0}
+          else
+            vitals
+          end
+
+        combat = Combat.start_busy(character.meta.combat || %Combat{}, 5 + :rand.uniform(5) - 1)
+
+        character = %{
+          character
+          | meta: %{character.meta | vitals: vitals, combat: combat},
+            inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+        }
+
+        Records.save(character)
+
+        {:done,
+         conn
+         |> put_character(character)
+         |> put_session("conditions", Map.put(conds, @drug, 2000))
+         |> Helpers.broadcast_vision(character.room_id, @vision)
+         |> Helpers.render_to_player(self_text)}
+      end
+    end
+  end
+
+  defmodule QuanzhenShanshen do
+    @moduledoc """
+    `d/quanzhen/npc/obj/shanshen.c::do_effect`：老山参。
+
+    LPC `eff_qi > max_qi - 20` → 拒服；否则 `eff_qi + 200`、播报、销毁。
+    EX `max_qi` = 伤后气血上限（LPC `eff_qi`），`base_qi` = 未受伤上限（LPC `max_qi`）。
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.Records
+    alias Kantele.World.RoomActions.Helpers
+
+    @blocked "你现在没有必要服用这支老山参。\n"
+    @vision "{npc}吃下一株老山参，只觉得浑身一股热气兜底冒了上来 !\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %{}
+      max_qi = Map.get(vitals, :max_qi, 0) || 0
+      base_qi = Map.get(vitals, :base_qi, max_qi) || max_qi
+
+      if max_qi >= base_qi - 20 do
+        {:done, Helpers.render_to_player(conn, @blocked)}
+      else
+        vitals = %{vitals | max_qi: min(max_qi + 200, base_qi)}
+
+        character = %{
+          character
+          | meta: %{character.meta | vitals: vitals},
+            inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+        }
+
+        Records.save(character)
+
+        {:done,
+         conn
+         |> put_character(character)
+         |> Helpers.broadcast_vision(character.room_id, @vision)}
+      end
+    end
+  end
+
+  defmodule QuanzhenShouwu do
+    @moduledoc """
+    `d/quanzhen/npc/obj/shouwu.c::do_effect`：何首乌。
+
+    `max_jingli < 100` 时 `improve_jingli(2 + random(1))`（固定 +2），否则无效果；
+    销毁物品后 `me->unconcious()`（EX 走 `Damage.unconcious/1`）。
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.{JingliLimit, Records}
+    alias Kantele.Feature.Damage
+    alias Kantele.World.RoomActions.Helpers
+
+    @boost "你吃下了一支何首乌，只觉得精神健旺之极。\n"
+    @noop "你吃下了一支何首乌，但是好象没什么用。\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %{}
+      stats = character.meta.stats || %{}
+      max_jingli = Map.get(vitals, :max_jingli, 0) || 0
+
+      {vitals, text} =
+        if max_jingli < 100 do
+          gain = min(2, max(JingliLimit.current(stats, character) - max_jingli, 0))
+          {%{vitals | max_jingli: max_jingli + gain}, @boost}
+        else
+          {vitals, @noop}
+        end
+
+      character = %{
+        character
+        | meta: %{character.meta | vitals: vitals},
+          inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+      }
+
+      character =
+        case Damage.unconcious(character) do
+          {:ok, dead} -> dead
+          _ -> character
+        end
+
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> Helpers.render_to_player(text)}
+    end
+  end
+
+  defmodule QuanzhenFuling do
+    @moduledoc "`d/quanzhen/obj/fuling.c::do_effect`：茯苓（播报 + 销毁）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.Records
+    alias Kantele.World.RoomActions.Helpers
+
+    @text "你三口两口把茯苓吃了下去。\n"
+
+    def eat(conn, instance, _item, character) do
+      character = %{
+        character
+        | inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+      }
+
+      Records.save(character)
+
+      {:done, conn |> put_character(character) |> Helpers.render_to_player(@text)}
     end
   end
 end

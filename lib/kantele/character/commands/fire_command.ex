@@ -14,7 +14,6 @@ defmodule Kantele.Character.FireCommand do
   alias Kalevala.World.Item.Instance
   alias Kantele.Character.CommandView
   alias Kantele.Character.Records
-  alias Kantele.World.Items
   alias Kantele.World.Room
   alias Kantele.World.RoomActions.Helpers
 
@@ -54,7 +53,7 @@ defmodule Kantele.Character.FireCommand do
 
       not is_nil(fire_to) and
         (instance.id == item_name || item.name == item_name ||
-         item.callback_module.matches?(item, item_name))
+           item.callback_module.matches?(item, item_name))
     end)
   end
 
@@ -66,30 +65,63 @@ defmodule Kantele.Character.FireCommand do
   end
 
   defp start_fire(conn, character, instance, item, fire_to) do
-    fire = build_instance(fire_to)
+    # #56 LPC d/hangzhou/obj/shuzhi.c::fire()：
+    #   if (environment()->query_temp("warm") >= 40)
+    #       return notify_fail("这里已经够热的了，你还是换个地方点火吧。\n");
+    if room_warm(character.room_id) >= 40 do
+      conn
+      |> render(CommandView, "text", %{
+        text: "这里已经够热的了，你还是换个地方点火吧。\n"
+      })
+      |> prompt(CommandView, "prompt", %{})
+    else
+      fire = build_instance(fire_to)
 
-    # 房间进程不存在时（测试 / 世界未启动）安全降级为 :error，不影响木柴消耗。
-    _ = Room.add_item(character.room_id, fire)
+      # 房间进程不存在时（测试 / 世界未启动）安全降级为 :error，不影响木柴消耗。
+      _ = Room.add_item(character.room_id, fire)
 
-    character =
-      character
-      |> Map.put(
-        :inventory,
-        Enum.reject(character.inventory, &(&1.id == instance.id))
-      )
+      character =
+        character
+        |> Map.put(
+          :inventory,
+          Enum.reject(character.inventory, &(&1.id == instance.id))
+        )
 
-    conn
-    |> put_character(character)
-    |> Helpers.broadcast_vision(
-      character.room_id,
-      "$N用#{item.name}点起了一堆篝火。",
-      exclude_actor: true
-    )
-    |> render(CommandView, "text", %{
-      text: "你用#{item.name}点燃了一堆篝火，红红的火光映亮了四周。\n"
-    })
-    |> prompt(CommandView, "prompt", %{})
-    |> save()
+      {vision_text, self_text} = fire_texts(item)
+
+      conn
+      |> put_character(character)
+      |> Helpers.broadcast_vision(character.room_id, vision_text, exclude_actor: true)
+      |> render(CommandView, "text", %{text: self_text})
+      |> prompt(CommandView, "prompt", %{})
+      |> save()
+    end
+  end
+
+  # LPC d/hangzhou/obj/shuzhi.c::fire 的专属播报（ob 为火折，this_object 为大树枝）。
+  defp fire_texts(%{id: "hangzhou:shuzhi"}) do
+    {"{npc}用火折点燃了大树枝，一片红红的火光映红了四周。\n", "你用火折点燃了大树枝，一片红红的火光映红了四周。\n"}
+  end
+
+  defp fire_texts(item) do
+    {"$N用#{item.name}点起了一堆篝火。", "你用#{item.name}点燃了一堆篝火，红红的火光映亮了四周。\n"}
+  end
+
+  defp room_warm(room_id) do
+    state_warm = Room.get_state_by_id(room_id, "warm")
+
+    attrs_warm =
+      case Room.snapshot(room_id) do
+        %{attrs: attrs} when is_map(attrs) -> Map.get(attrs, "warm") || Map.get(attrs, :warm)
+        _ -> nil
+      end
+
+    case state_warm || attrs_warm do
+      value when is_integer(value) -> value
+      _ -> 0
+    end
+  rescue
+    _ -> 0
   end
 
   defp build_instance(item_id) do

@@ -175,12 +175,15 @@ defmodule Kantele.World.RoomActions.Hangzhou.Loveroom.Order do
 
   # ---- 小工具 ----------------------------------------------------------------
 
-  defp state_owner(room_id) do
+  @doc "相约轩当前包租者 id（`order_owner`）；未包租返回 nil。"
+  def owner(room_id) do
     case Room.get_state_by_id(room_id, @state_key) do
       %{owner: owner} -> owner
       _ -> nil
     end
   end
+
+  defp state_owner(room_id), do: owner(room_id)
 
   defp coins_of(character) do
     case character.meta do

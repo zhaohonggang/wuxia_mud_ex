@@ -208,15 +208,18 @@ defmodule Kantele.SectMaster do
       "azhu" ->
         azhu_recognize(recognize, student, skill)
 
+      # #56 霍青桐 huo.c:118-135 recognize_apprentice：仅教 muslim，
+      # 首次求教 sigh + say + 置 temp can_learn/huoqingtong，之后静默放行。
+      "hangzhou_huo" ->
+        hangzhou_huo_recognize(recognize, student, skill)
+
       # #25 老秀才 xiucai.c:28-34：须持 mark/朱，每次求教消耗 1 点。
       "huanghe_xiucai" ->
-        huanghe_xiucai_recognize(recognize, student, "mark/朱",
-          "老秀才说道：您太客气了，这怎么敢当？")
+        huanghe_xiucai_recognize(recognize, student, "mark/朱", "老秀才说道：您太客气了，这怎么敢当？")
 
       # #34 苏州老夫子 jiaoxi.c:31-35：须持 mark/朱2，每次求教消耗 1 点。
       "suzhou_jiaoxi" ->
-        huanghe_xiucai_recognize(recognize, student, "mark/朱2",
-          "老夫子说道：你还没交足学费，且先去筹些银子来。")
+        huanghe_xiucai_recognize(recognize, student, "mark/朱2", "老夫子说道：你还没交足学费，且先去筹些银子来。")
 
       _ ->
         case recognize_tuition(recognize, student) do
@@ -237,8 +240,7 @@ defmodule Kantele.SectMaster do
 
     cond do
       not has_mark?(student, mark) ->
-        {:error,
-         deny_text(recognize, :mark_deny, "你是什么东西？给我滚开！\n")}
+        {:error, deny_text(recognize, :mark_deny, "你是什么东西？给我滚开！\n")}
 
       sid != allowed_skill ->
         {:error,
@@ -249,8 +251,7 @@ defmodule Kantele.SectMaster do
          )}
 
       skill_level(student, sid) > max_level ->
-        {:error,
-         deny_text(recognize, :maxed_deny, "够了，剩下的自己去练。\n")}
+        {:error, deny_text(recognize, :maxed_deny, "够了，剩下的自己去练。\n")}
 
       true ->
         nil
@@ -467,6 +468,30 @@ defmodule Kantele.SectMaster do
 
       sid == "sword" and is_integer(sword_cap) and skill_level(student, "sword") > sword_cap ->
         {:error, deny_text(recognize, :maxed_deny, "够了，剩下的自己去练。")}
+
+      temp_value(student, once_temp) not in [nil, false, 0, ""] ->
+        nil
+
+      true ->
+        {:unlock, learn_text(recognize, :first_meet_say), nil, [{:set_temp, once_temp, 1}]}
+    end
+  end
+
+  # #56 霍青桐 `d/hangzhou/honghua/huo.c:118-135` recognize_apprentice：
+  #   if (skill != "muslim") { command("say 找你师父去，别来烦我。"); return -1; }
+  #   if (! me->query_temp("can_learn/huoqingtong")) {
+  #       command("sigh");
+  #       command("say 我就教你一些回文，假如你哪时见到红…唉，还是算了吧。");
+  #       me->set_temp("can_learn/huoqingtong", 1);
+  #   }
+  #   return 1;
+  defp hangzhou_huo_recognize(recognize, student, skill) do
+    allowed = Map.get(recognize, :allowed_skills) || ["muslim"]
+    once_temp = Map.get(recognize, :once_temp) || "can_learn/huoqingtong"
+
+    cond do
+      skill_id(skill) not in allowed ->
+        {:error, deny_text(recognize, :wrong_skill_deny, "找你师父去，别来烦我。")}
 
       temp_value(student, once_temp) not in [nil, false, 0, ""] ->
         nil
@@ -3041,6 +3066,7 @@ defmodule Kantele.SectMaster do
           # 此处在有序链中遇到 max-neili 时，须从 config 读取内力门槛（对应 LPC query("max_neili")）。
           key in ["max-neili", "max_neili"] ->
             Map.get(config, "min_max_neili")
+
           true ->
             Map.get(levels, key)
         end
@@ -3058,9 +3084,11 @@ defmodule Kantele.SectMaster do
         cond do
           key in ["max-neili", "max_neili"] ->
             Map.get(config, "min_max_neili")
+
           true ->
             min
         end
+
       is_integer(m) and named_level_value(player, key) < m
     end)
     |> case do
@@ -3114,9 +3142,11 @@ defmodule Kantele.SectMaster do
         cond do
           key in ["max-neili", "max_neili"] ->
             Map.get(config, "min_max_neili")
+
           true ->
             min
         end
+
       if is_integer(m) and named_level_value(player, key) < m, do: key, else: nil
     end)
   end

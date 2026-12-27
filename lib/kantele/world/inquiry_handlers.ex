@@ -96,7 +96,11 @@ defmodule Kantele.World.InquiryHandlers do
     # #52 白驼山张妈「金花」：inquiry_state.shoe 门 + 发绣花鞋
     "zhangma_hua" => Kantele.World.InquiryHandlers.BaituoZhangma,
     # #53 万劫谷黄眉大师「救人/救木婉清/help」：段延庆在场则缠斗
-    "wanjiegu_savemu" => Kantele.World.InquiryHandlers.WanjieguMonkSavemu
+    "wanjiegu_savemu" => Kantele.World.InquiryHandlers.WanjieguMonkSavemu,
+    # #56 杭州监工 ask_mine()：六道门 + 逐字领活文案（d/hangzhou/npc/jiangong.c）
+    "hangzhou_mine_job" => Kantele.World.InquiryHandlers.HangzhouMineJob,
+    # #56 越女 teach_me()：女性/已会/身法/轻功四门 + 授 yuenv-jian 10 级
+    "yuenv_teach_me" => Kantele.World.InquiryHandlers.YuenvTeachMe
   }
 
   @doc "按 `kind` 查处理模块；未知 kind 返回 nil（静默忽略）"

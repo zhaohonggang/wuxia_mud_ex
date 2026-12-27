@@ -78,7 +78,7 @@
 | 52 | data/world/baituo.comments.txt | 821 | 已完成（42 块：ximen west 低经验 valid_leave + guarder 变量、neishi born_family 现行快照、金花绣花鞋 accept（20 两白银/gold_times）、张妈金花问询发鞋、门卫条件问候、山贼/灵蛇/毒蛇 init 开战、舞蛇人放蟒蛇与教练 accept_fight、蛇胆粉 do_effect、金丹/青丹/蛇胆膏私有 eat、引路神蛇 home、竹篓 reject/no_limit_amount/catch/free、灵蛇杖/蛇杖 bian 精确重写；`baituo_comments.md`；`.comments.txt` 已清空；定向 `baituo_comments_test.exs` 18 tests 0 failures） | baituo_comments.md |
 | 53 | data/world/wanjiegu.comments.txt | 822 | 已完成（47 块：后院 push rock 9 次开 north 通道与 2 秒 pushstone、药房石臼/右厢房药草 reset 装填、entrance 关闭文案对齐、黄眉大师 savemu 问询、木婉清收绝情花与离场奖励、钟万仇/钟灵 init、钟灵收闪电貂与被杀标记、TrapEvent `:potential`；`wanjiegu_comments.md`；`.comments.txt` 已清空；定向 5 文件 91 tests 0 failures） | wanjiegu_comments.md |
 | 54 | data/world/xiyu.comments.txt | 904 | 已完成（57 块：南疆/沙漠/天山脚 valid_leave 迷阵、kedian3 出房清 rent_paid、日月后洞 do_move/do_pick/look_desk、silk3 do_climb、tianroad3/4 do_jump、xxh6 三条门禁、afanti/caihua/shaonv 收受、官兵 killer 开战与采花子 marks/花 清零、冬不拉/伊犁马/火折/毒蛇胆私有动词、三笑逍遥散/清心散 do_effect、Item.Meta 补毒药字段；`xiyu_comments.md`；`.comments.txt` 已清空；定向 32 tests 0 failures、更广定向 162 tests 0 failures） | xiyu_comments.md |
-| 55 | data/world/luoyang.comments.txt | 947 | 待处理 | luoyang_comments.md |
+| 55 | data/world/luoyang.comments.txt | 947 | 已完成 | luoyang_comments.md |
 | 56 | data/world/hangzhou.comments.txt | 964 | 待处理 | hangzhou_comments.md |
 | 57 | data/world/quanzhen.comments.txt | 1002 | 待处理 | quanzhen_comments.md |
 | 58 | data/world/kaifeng.comments.txt | 1153 | 待处理 | kaifeng_comments.md |
@@ -147,4 +147,7 @@
 - 已完成：`baituo.comments.txt`（第 52 个，821 行，42 块→`baituo_comments.md`；`.comments.txt` 已清空；定向 `baituo_comments_test.exs` 18 tests 0 failures）。
 - 已完成：`wanjiegu.comments.txt`（第 53 个，822 行，47 块→`wanjiegu_comments.md`；`.comments.txt` 已清空；定向 5 文件 91 tests 0 failures；`Loader.parse_accept_rules/1` 白名单补 `wanjiegu_flower`/`wanjiegu_diao`）。
 - 已完成：`xiyu.comments.txt`（第 54 个，904 行，57 块→`xiyu_comments.md`；`.comments.txt` 已清空；定向 32 tests 0 failures、更广定向 162 tests 0 failures；`Item.Meta` 补 `poison_type`/`can_pour`/`can_daub`/`can_drug`）。
-- 下一：`luoyang.comments.txt`（第 55 个，947 行）。
+- 已完成：`luoyang.comments.txt`（第 55 个，947 行，46 块→`luoyang_comments.md`；`.comments.txt` 已清空；补齐 `qi` die/unconcious、`miaoyuan` peiyu/jiaoshui、`huazhong` do_zhonghua、跨 4 区 27 件物品 `owner_is_killed()` 过滤；定向测试与 `mix compile` 通过）。
+- 已完成：`hangzhou.comments.txt`（第 56 个，964 行，55 块→`hangzhou_comments.md`；`.comments.txt` 已清空；补齐 `kedian3` 离房清 `rent_paid`、`loveroom` broadcast/valid_leave/init、`shuzhi` fire 暖房门槛、`jiangong` ask_mine/do_mine/working/halt_working/accept_object、`xiaoer` accept_object、`huo` recognize/unconcious、`qianlong`/`yuenv` unconcious、`yuenv` teach_me/西子捧心；定向 12 文件 172 tests 0 failures）。
+- 已完成：`quanzhen.comments.txt`（第 57 个，1002 行，46 块→`quanzhen_comments.md`；`.comments.txt` 已清空；补齐 `baishulin4` do_kan、`chanfang3` do_jingxiu/jingxiu/halt_jingxiu、`liangong` do_strike/do_finger、`shantang` do_serve、`jingxiushi` 门派守卫、`kedian2` 离房清 `rent_paid`、`laojundian` 丘处机守卫、`bing`/`wujiang` killer init 与 `bing.accept_fight`、`seller.accept_object`、`zhangyao.accept_object` 双材料炼龟苓膏、四味药 `only_do_effect`、`jitui finish_eat` 骨头、`tie_ling despawn_after` 定时销毁；定向 2 文件 33 tests 0 failures）。
+- 下一：`dali.comments.txt`（第 58 个）。

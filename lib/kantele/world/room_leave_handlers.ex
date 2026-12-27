@@ -38,6 +38,20 @@ defmodule Kantele.World.RoomLeaveHandlers do
       }
     },
 
+    # #56 LPC d/hangzhou/kedian3.c valid_leave：dir == "out" 时 me->delete_temp("rent_paid")。
+    "hangzhou:kedian3" => %{
+      delete_temp_on_exit: %{
+        "out" => ["rent_paid"]
+      }
+    },
+
+    # #57 LPC d/quanzhen/kedian2.c valid_leave：dir == "down" 时 me->delete_temp("rent_paid")。
+    "quanzhen:kedian2" => %{
+      delete_temp_on_exit: %{
+        "down" => ["rent_paid"]
+      }
+    },
+
     # LPC d/huanghe/kedian3.c valid_leave：dir == "out" 时 me->delete_temp("rent_paid")，
     # 离开客店二楼客房时清除已付房租标记。
     "huanghe:kedian3" => %{

@@ -48,6 +48,7 @@ defmodule Kantele.World.Corpse do
   alias Kalevala.World.Item.Instance
   alias Kantele.Scheduler
   alias Kantele.World.Hunting
+  alias Kantele.World.Item, as: ItemDef
   alias Kantele.World.Items
   alias Kantele.World.Room
 
@@ -495,7 +496,22 @@ defmodule Kantele.World.Corpse do
     |> Map.get(:inventory, [])
     |> List.wrap()
     |> Enum.filter(&match?(%Instance{}, &1))
+    # #55 LPC `inv->owner_is_killed(killer)`（chard.c / corpse.c）：
+    # 27 件 NPC 私有装备/丹药实现 `destruct(this_object())`，物主死亡即消失，
+    # 不随尸体容器或幽灵态散落落地。
+    |> Enum.reject(&destroyed_on_owner_death?/1)
   end
+
+  defp destroyed_on_owner_death?(%Instance{item_id: item_id}) when is_binary(item_id) do
+    case ItemDef.fetch(item_id) do
+      %{} = item -> Map.get(Map.get(item, :meta) || %{}, :destruct_on_owner_death) == true
+      _ -> false
+    end
+  rescue
+    _ -> false
+  end
+
+  defp destroyed_on_owner_death?(_), do: false
 
   # 幽灵态死亡（LPC chard.c 的 is_ghost() 分支）：不生成尸体，物品散落地面。
   defp drop_inventory_to_room(character, room_id) do

@@ -589,6 +589,10 @@ defmodule Kantele.World.Room do
           %{state | private: new_private}
         end)
 
+        # #57 LPC d/quanzhen/npc/obj/tie-ling.c::init() call_out("dest", 1800)：
+        # 物品模板 meta.despawn_after（秒）在落入房间后定时销毁实例。
+        schedule_item_despawn(room_id, item_instance)
+
         :ok
 
       _ ->
@@ -597,6 +601,31 @@ defmodule Kantele.World.Room do
   end
 
   def add_item(_room_id, _item_instance), do: :error
+
+  @doc """
+  按物品定义 `meta.despawn_after`（秒）安排实例定时销毁（对应 LPC `call_out("dest", N)`）。
+
+  `seconds_override` 供测试注入短延时；未配置或非法值时不安排定时器。
+  """
+  def schedule_item_despawn(room_id, item_instance, seconds_override \\ nil)
+      when is_binary(room_id) and is_map(item_instance) do
+    seconds =
+      seconds_override ||
+        case load_item(item_instance) do
+          %{meta: meta} when is_map(meta) ->
+            Map.get(meta, :despawn_after) || Map.get(meta, "despawn_after")
+
+          _ ->
+            nil
+        end
+
+    if is_integer(seconds) and seconds > 0 do
+      :timer.apply_after(seconds * 1000, __MODULE__, :remove_item, [room_id, item_instance.id])
+      :scheduled
+    else
+      :skip
+    end
+  end
 
   @doc """
   从房间移除指定 id 的物品实例（对应 LPC destruct_object）。
@@ -1536,15 +1565,77 @@ defmodule Kantele.World.Room do
     end
 
     def check_exit_vetoes(room, context, mover, dir) do
-      case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
-        true ->
-          vetoes = Map.get(room, :exit_vetoes, []) || []
-          apply_vetoes(vetoes, room, context, mover, dir)
+      # #56 LPC d/hangzhou/loveroom.c::valid_leave：
+      #   if (me->query("id") != query("order_owner")) return 1;
+      #   return notify_fail("先用 order end 结束后再走.\n");
+      # 依赖房间 state 的 order_owner（非 mover.meta.temp），数据驱动 LpcCondition
+      # 无法求值；按房间 id 特化，忠实保留拦阻方向与提示文案。
+      case quanzhen_jingxiushi_veto(room, context, mover, dir) do
+        {:deny, _} = deny ->
+          deny
 
-        _ ->
-          :allow
+        :allow ->
+          case loveroom_order_veto(room, mover) do
+            {:deny, _} = deny ->
+              deny
+
+            :allow ->
+              case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
+                true ->
+                  vetoes = Map.get(room, :exit_vetoes, []) || []
+                  apply_vetoes(vetoes, room, context, mover, dir)
+
+                _ ->
+                  :allow
+              end
+          end
       end
     end
+
+    # #57 LPC d/quanzhen/jingxiushi.c::valid_leave：
+    #   if (! (fam = me->query("family")) || fam["family_name"] != "全真教")
+    #       if ((ob = present("liu chuxuan", environment(me))) && living(ob) && dir == "east")
+    #           return notify_fail("刘处玄伸手拦住你道：后面是本教祖师清修之地，请止步。\n");
+    # 门派判定不在 LpcCondition 支持范围内，按房间 id + 方向特化落地。
+    defp quanzhen_jingxiushi_veto(%{id: "quanzhen:jingxiushi"}, context, mover, "east") do
+      fam_name =
+        case Map.get(mover.meta || %{}, :family) do
+          %{name: name} -> name
+          name when is_binary(name) -> name
+          _ -> nil
+        end
+
+      liu_present? =
+        Enum.any?(context.characters || [], fn c ->
+          Map.get(c, :name) == "刘处玄" or
+            "liu chuxuan" in (Map.get(c.meta || %{}, :aliases) || [])
+        end)
+
+      if fam_name != "全真教" and liu_present? do
+        {:deny, "刘处玄伸手拦住你道：后面是本教祖师清修之地，请止步。\n"}
+      else
+        :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp quanzhen_jingxiushi_veto(_room, _context, _mover, _dir), do: :allow
+
+    defp loveroom_order_veto(%{id: "hangzhou:loveroom"}, mover) do
+      owner = Kantele.World.RoomActions.Hangzhou.Loveroom.Order.owner("hangzhou:loveroom")
+      player_id = Map.get(mover, :id)
+
+      if is_binary(owner) and owner == player_id do
+        {:deny, "先用 order end 结束后再走.\n"}
+      else
+        :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp loveroom_order_veto(_room, _mover), do: :allow
 
     defp apply_vetoes([], _room, _context, _mover, _dir), do: :allow
 
@@ -2330,6 +2421,11 @@ defmodule Kantele.World.Room.GiveRequestEvent do
               from_name: data.from_name,
               # #54 阿凡提 accept_object：score < 100 才加江湖阅历
               from_score: Map.get(Map.get(requester.meta, :stats) || %{}, :score, 0),
+              # #56 杭州监工 accept_object：欠货赔款门（job/hz_cuprum_ore）
+              from_job_hz_cuprum_ore:
+                Map.get(Map.get(requester.meta, :marks) || %{}, "job/hz_cuprum_ore", 0),
+              # #57 全真小贩 accept_object：问药临时标记（tmark/药）
+              from_temp_tmark_yao: Map.get(Map.get(requester.meta, :temp) || %{}, "tmark/药"),
               # #992 洪七公 accept_object：透传赠予者性氏/帮派/情侣/已学标记
               from_gender: Map.get(data, :from_gender),
               from_family_name: Map.get(data, :from_family_name),

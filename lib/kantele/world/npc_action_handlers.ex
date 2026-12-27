@@ -94,9 +94,11 @@ defmodule Kantele.World.NpcActionHandlers do
     `Kantele.World.NpcActions.Join` 落地 `do_join`（赛事态拒绝 +
     `PK_D->join_competition` 自由进入随机 PK 房间）。
 
-  - `copy` 二连 / `sew` / `mine` 二连 / `move`（打工类守门族，书童
+  - `copy` 二连 / `sew` / `mine` / `move`（打工类守门族，书童
     `guiyun:shufang`、朱熹 `city:shuyuan`、曾柔 `city:garments`、监工
-    `guanwai:shichang` + `hangzhou:kuangshan`）：`Kantele.World.NpcActions.Jobs`，
+    `guanwai:shichang`）：`Kantele.World.NpcActions.Jobs`；
+    `hangzhou:kuangshan` 的 `mine` 由 #56 `Kantele.World.NpcActions.HangzhouMine`
+    按 LPC 16 段 switch 精确实现，
     LPC 五份同构 handler（`is_busy` → `job/*` temp → 拒绝/多轮干活）的
     共享守门落地——未领活时按各 NPC 文案拒绝（抄书系广播、监工系渲染），
     多轮 `start_busy` 干活流程 @todo（`ask_job` 未移植，该分支不可达）。
@@ -233,8 +235,9 @@ defmodule Kantele.World.NpcActionHandlers do
       "mine" => {Kantele.World.NpcActions.Jobs, :run},
       "move" => {Kantele.World.NpcActions.Jobs, :run}
     },
+    # #56 杭州监工 do_mine()/working()/halt_working()（16 段 switch + 铜矿石/工钱结算）
     "hangzhou:kuangshan" => %{
-      "mine" => {Kantele.World.NpcActions.Jobs, :run}
+      "mine" => {Kantele.World.NpcActions.HangzhouMine, :run}
     },
     "tulong:was_lou4" => %{
       "bi" => {Kantele.World.NpcActions.Yitian, :run}

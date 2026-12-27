@@ -3467,7 +3467,9 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 100
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/death/npc/obj/bi.c by LPCConverter
@@ -3510,7 +3512,9 @@ chats = [
         weight = 300
         unit = "把"
         material = "leather"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/death/npc/obj/book.c by LPCConverter
@@ -7288,5 +7292,7 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 100
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }

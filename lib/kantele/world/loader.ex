@@ -283,19 +283,26 @@ defmodule Kantele.World.Loader do
       |> Enum.reduce({:outside, false, []}, fn
         char, {:inside, false, acc} ->
           cond do
-            char == 92 -> {:inside, true, [92 | acc]}       # backslash: escape next char
-            char == 44 -> {:inside, false, [57345 | acc]}   # comma inside string -> placeholder
-            char == 34 -> {:outside, false, [34 | acc]}     # closing quote
-            true -> {:inside, false, [char | acc]}          # other char inside string
+            # backslash: escape next char
+            char == 92 -> {:inside, true, [92 | acc]}
+            # comma inside string -> placeholder
+            char == 44 -> {:inside, false, [57345 | acc]}
+            # closing quote
+            char == 34 -> {:outside, false, [34 | acc]}
+            # other char inside string
+            true -> {:inside, false, [char | acc]}
           end
 
         char, {:inside, true, acc} ->
-          {:inside, false, [char | acc]}                    # escaped char (after backslash)
+          # escaped char (after backslash)
+          {:inside, false, [char | acc]}
 
         char, {:outside, _, acc} ->
           cond do
-            char == 34 -> {:inside, false, [34 | acc]}      # opening quote
-            true -> {:outside, false, [char | acc]}         # other char outside string
+            # opening quote
+            char == 34 -> {:inside, false, [34 | acc]}
+            # other char outside string
+            true -> {:outside, false, [char | acc]}
           end
       end)
 
@@ -1788,7 +1795,14 @@ defmodule Kantele.World.Loader do
            # #54 西域：阿凡提收毛驴、采花子收礼、维吾尔少女收房钱。
            "xiyu_maolv",
            "xiyu_caihua",
-           "xiyu_shaonv_rent"
+           "xiyu_shaonv_rent",
+           # #56 杭州客店小二收 >= 500 钱/set_temp("rent_paid", 1)（见 HangzhouXiaoerAccept）。
+           "hangzhou_xiaoer",
+           # #56 杭州监工收赔货款（d/hangzhou/npc/jiangong.c accept_object）。
+           "hangzhou_jiangong",
+           # #57 全真小贩收钱卖何首乌 / 掌药道长收龟甲茯苓（d/quanzhen/npc/seller.c、zhangyao.c）。
+           "quanzhen_seller",
+           "quanzhen_zhangyao"
          ] do
         %{
           kind: kind,
@@ -3593,6 +3607,7 @@ defmodule Kantele.World.Loader do
       food_remaining: to_int(Map.get(meta, :food_remaining)),
       finish_eat_to: Map.get(meta, :finish_eat_to),
       rigidity: to_int(Map.get(meta, :rigidity)),
+      despawn_after: to_int(Map.get(meta, :despawn_after)),
       only_do_effect: to_bool(Map.get(meta, :only_do_effect)),
       can_drink: to_bool(Map.get(meta, :can_drink)),
       remaining: to_int(Map.get(meta, :remaining)),
@@ -3652,7 +3667,9 @@ defmodule Kantele.World.Loader do
       poison_type: Map.get(meta, :poison_type),
       can_pour: to_bool(Map.get(meta, :can_pour)),
       can_daub: to_bool(Map.get(meta, :can_daub)),
-      can_drug: to_bool(Map.get(meta, :can_drug))
+      can_drug: to_bool(Map.get(meta, :can_drug)),
+      # #55 LPC `owner_is_killed() { destruct(this_object()); }`
+      destruct_on_owner_death: to_bool(Map.get(meta, :destruct_on_owner_death))
     }
 
     meta

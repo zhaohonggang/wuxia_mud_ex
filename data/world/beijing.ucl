@@ -9943,7 +9943,9 @@ chats = [
         }
         base_unit = "粒"
         combined = 1
-}
+
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danB_1.c by LPCConverter
@@ -10128,7 +10130,9 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danC_1.c by LPCConverter
@@ -10228,7 +10232,9 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danD_1.c by LPCConverter
@@ -10348,7 +10354,9 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danM_1.c by LPCConverter
@@ -10460,7 +10468,9 @@ chats = [
         no_get = "这样东西不能离开那儿。\n"
         no_put = "这样东西不能放在那儿。\n"
         no_sell = "这样东西不能离开你。\n"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danM_6.c by LPCConverter
@@ -10548,7 +10558,9 @@ chats = [
         no_get = "这样东西不能离开那儿。\n"
         no_put = "这样东西不能放在那儿。\n"
         no_sell = "这样东西不能离开你。\n"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danS_1.c by LPCConverter
@@ -10568,7 +10580,9 @@ chats = [
         unit = "粒"
         base_unit = "粒"
         combined = 1
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danS_2.c by LPCConverter
@@ -10592,7 +10606,9 @@ chats = [
         no_get = "这样东西不能离开那儿。\n"
         no_put = "这样东西不能放在那儿。\n"
         no_sell = "这样东西不能离开你。\n"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danS_3.c by LPCConverter
@@ -10616,7 +10632,9 @@ chats = [
         no_get = "这样东西不能离开那儿。\n"
         no_put = "这样东西不能放在那儿。\n"
         no_sell = "这样东西不能离开你。\n"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danS_4.c by LPCConverter
@@ -10640,7 +10658,9 @@ chats = [
         no_get = "这样东西不能离开那儿。\n"
         no_put = "这样东西不能放在那儿。\n"
         no_sell = "这样东西不能离开你。\n"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/dan/danS_5.c by LPCConverter
@@ -10664,7 +10684,9 @@ chats = [
         no_get = "这样东西不能离开那儿。\n"
         no_put = "这样东西不能放在那儿。\n"
         no_sell = "这样东西不能离开你。\n"
-      }
+      
+        # #55 LPC owner_is_killed(): destruct(this_object())
+        destruct_on_owner_death = 1}
     }
 
 # Generated from C:/files/git/mud/d/beijing/npc/obj/axe.c by LPCConverter

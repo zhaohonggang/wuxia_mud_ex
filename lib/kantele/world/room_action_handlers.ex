@@ -344,7 +344,9 @@ defmodule Kantele.World.RoomActionHandlers do
     "hangzhou:loveroom" => %{
       "do_order" => {Kantele.World.RoomActions.Hangzhou.Loveroom.Order, :run},
       "do_open" => {Kantele.World.RoomActions.Hangzhou.Loveroom.Open, :run},
-      "do_close" => {Kantele.World.RoomActions.Hangzhou.Loveroom.Close, :run}
+      "do_close" => {Kantele.World.RoomActions.Hangzhou.Loveroom.Close, :run},
+      # #56 LPC d/hangzhou/loveroom.c::do_broadcast（包租者三色江湖通告）
+      "do_broadcast" => {Kantele.World.RoomActions.Hangzhou.Loveroom.Broadcast, :run}
     },
     "meizhuang:tianjing" => %{
       "do_open" => {Kantele.World.RoomActions.Meizhuang.Tianjing.Open, :run}
@@ -548,6 +550,20 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "quanzhen:fu_woshi" => %{
       "do_pull" => {Kantele.World.RoomActions.Quanzhen.FuWoshi.Pull, :run}
+    },
+    # #57 全真房间动作：砍灌木取茯苓 / 禅房静修 / 练功房打纸册与刺沙袋 / 膳堂领饭
+    "quanzhen:baishulin4" => %{
+      "do_kan" => {Kantele.World.RoomActions.Quanzhen.Baishulin4.Kan, :run}
+    },
+    "quanzhen:chanfang3" => %{
+      "do_jingxiu" => {Kantele.World.RoomActions.Quanzhen.Chanfang3.Jingxiu, :run}
+    },
+    "quanzhen:liangong" => %{
+      "do_strike" => {Kantele.World.RoomActions.Quanzhen.Liangong.Practice, :run},
+      "do_finger" => {Kantele.World.RoomActions.Quanzhen.Liangong.Practice, :run}
+    },
+    "quanzhen:shantang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Quanzhen.Shantang.Serve, :run}
     },
     "wanjiegu:tree_hole" => %{
       "do_pull" => {Kantele.World.RoomActions.Wanjiegu.TreeHole.Pull, :run}
@@ -869,6 +885,12 @@ defmodule Kantele.World.RoomActionHandlers do
     # 灵州：努儿海 do_join("join yipintang") — 一品堂接引，见 lingzhou/nuerhai_join.ex
     "lingzhou:yipinjieyin" => %{
       "do_join" => {Kantele.World.RoomActions.Lingzhou.Nuerhai.Join, :run}
+    },
+
+    # #55 洛阳苗园：peiyu / jiaoshui 种花三步流程（d/luoyang/miaoyuan.c）
+    "luoyang:miaoyuan" => %{
+      "do_peiyu" => {Kantele.World.RoomActions.Luoyang.Miaoyuan, :run},
+      "do_jiaoshui" => {Kantele.World.RoomActions.Luoyang.Miaoyuan, :run}
     },
 
     # 高昌大殿：do_think 参悟佛像基本拳脚（gaochang/dadian.c）

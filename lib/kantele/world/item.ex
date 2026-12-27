@@ -333,6 +333,9 @@ defmodule Kantele.World.Item.Meta do
     # 与武器 `set("rigidity", 100)`（kusang/lingpai/zhaohun）原样落地，免信息丢失。
     :finish_eat_to,
     :rigidity,
+    # #57 LPC `call_out("dest", 1800)`（如 d/quanzhen/npc/obj/tie-ling.c::init()）：
+    # 物品落入房间后按秒定时销毁实例，由 Room.add_item/2 调度。
+    :despawn_after,
     # LPC 飞刀/投掷物 `set("base_weight", N)`（单件基础重量，如 guiyun/npc/obj/shortblade.c）。
     :base_weight,
     :medicine,
@@ -554,7 +557,13 @@ defmodule Kantele.World.Item.Meta do
     {:poison_type, nil},
     {:can_pour, false},
     {:can_daub, false},
-    {:can_drug, false}
+    {:can_drug, false},
+
+    # #55 `owner_is_killed()`（LPC adm/daemons/chard.c::make_corpse 与
+    # clone/misc/corpse.c::make_corpse 在物主死亡时遍历 all_inventory 调用）：
+    # 27 件 npc/obj/* 装备与丹药实现 `destruct(this_object())`，物主一死即销毁，
+    # 不进尸体也不落地面。Kantele.World.Corpse.inventory_of/1 据此过滤。
+    {:destruct_on_owner_death, false}
   ]
 
   @doc """

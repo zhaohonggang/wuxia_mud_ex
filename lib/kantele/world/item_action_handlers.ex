@@ -109,7 +109,9 @@ defmodule Kantele.World.ItemActionHandlers do
     "do_play_dongbula" => {Kantele.World.ItemActions.XiyuDongbula, :run},
     "do_ride_horse" => {Kantele.World.ItemActions.XiyuHorse, :run},
     "do_light_fire" => {Kantele.World.ItemActions.XiyuFire, :run},
-    "do_eat_shedan" => {Kantele.World.ItemActions.XiyuShedan, :run}
+    "do_eat_shedan" => {Kantele.World.ItemActions.XiyuShedan, :run},
+    # #55 洛阳：花种播种（d/luoyang/npc/obj/huazhong.c）
+    "do_zhonghua" => {Kantele.World.ItemActions.LuoyangHuazhong, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"
