@@ -69,8 +69,8 @@
 | 43 | data/world/xiangyang.comments.txt | 600 | 已完成（do_serve、guo ask_rong 缺口已补齐；余块均 UCL/既有机制覆盖；差异记录 →`xiangyang_comments.md`；`.comments.txt` 已清空；定向测试待补） | xiangyang_comments.md |
 | 44 | data/world/wuguan.comments.txt | 622 | 已完成（全部已实现或等价覆盖，无需新增代码；`Wuguan.Work` 5 工作动词、`NpcActions.Task` 覆命、`YelvqiJob` 领活、`WuxiuwenAccept`/`WuxiuwenTools` 工具收发、`NpcActions.Serve` 饭厅、`NpcGreeting` 6 管事+朱子柳/武三通问候；`guojing`/`wudunru`/`wusantong`/`zhuziliu` recognize_apprentice/do_join/do_yun/heart_beat 由 UCL 静态数据+engage+技能模块门控等价覆盖或休眠遗留 | wuguan_comments.md |
 | 45 | data/world/wudang.comments.txt | 673 | 已完成（6 房间 valid_leave 门禁：donglang1 张松溪/east、jiejianyan 张翠山/westup、nanyan0 太极神功<80/up、nanyanfeng 莫守义/southdown、nanyangong 经验+门派/southup×2、sanqingdian 宋远桥/west+south；5 房间动词：cangjingge do_jingxiu、guangchang/wdroad5 do_float、gyroad2 do_zhai、shizhu do_mianbi；NPC baibian/mengmian 问候；9 静态物品 create/clonep；nuerxiang/xiangcha drink meta、renshenguo do_effect→`item_eats.ex` `WudangRenshenguo`、xiangcha→`item_drinks.ex` `WudangXiangcha`，`table` is_container；`donglang1`/`sanqingdian` valid_leave 已修复孤立块并移入房间 | wudang_comments.md |
-| 46 | data/world/lingxiao.comments.txt | 686 | 待处理 | lingxiao_comments.md |
-| 47 | data/world/chengdu.comments.txt | 702 | 待处理 | chengdu_comments.md |
+| 46 | data/world/lingxiao.comments.txt | 686 | 已完成（6 块房间动词：jump/take/serve/pick/dive/break/open/close/pan；valid_leave jianyuting；guarded_exit dadian/gate；9 静态物品；NPC attempt_apprentice 等待 NPC 专项；`lingxiao_comments.md`；`.comments.txt` 已清空）| lingxiao_comments.md |
+| 47 | data/world/chengdu.comments.txt | 702 | 已完成（房间动词 do_break/do_back/do_drink+do_eat 已注册；新增 kedian2 valid_leave `dir == "out"`；4 城门 look_gaoshi finger_d_killer；4 房间 valid_leave；9 件物品；NPC recognize_apprentice 等待 NPC 专项；`chengdu_comments.md`；`.comments.txt` 已清空）| chengdu_comments.md |
 | 48 | data/world/emei.comments.txt | 748 | 待处理 | emei_comments.md |
 | 49 | data/world/guanwai.comments.txt | 778 | 待处理 | guanwai_comments.md |
 | 50 | data/world/heimuya.comments.txt | 796 | 待处理 | heimuya_comments.md |
@@ -139,4 +139,8 @@
 - 已完成：`fuzhou.comments.txt`（第 41 个，555 行，25 块，10 类缺口已补齐 → liang init 葵花宝典、mishi do_jump/离房清标记、rongcheng2 清房租、xiaoer 房租 accept、xiaofan 女性不吆喝、tiexiang do_climb、jiasha do_move、静态物品字段；差异记录 →`fuzhou_comments.md`；`.comments.txt` 已清空；定向 9 tests 0 failures、更广回归 331 tests 0 failures）。
 - 已完成：`shenfeng.comments.txt`（第 42 个，589 行，28 块→`shenfeng_comments.md`；`.comments.txt` 已清空；定向 `shenfeng_comments_test.exs` 12 tests, 0 failures；更广回归待跑）。
 - 已完成：`xiangyang.comments.txt`（第 43 个，600 行→`xiangyang_comments.md`；`.comments.txt` 已清空；do_serve/ask_rong 缺口已补，定向测试待补）。
-- 下一：`wuguan.comments.txt`（第 44 个，622 行）。
+- 已完成：`wuguan.comments.txt`（第 44 个，622 行→`wuguan_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`wudang.comments.txt`（第 45 个，673 行→`wudang_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`lingxiao.comments.txt`（第 46 个，686 行→`lingxiao_comments.md`；`.comments.txt` 已清空）。
+- 已完成：`chengdu.comments.txt`（第 47 个，702 行→`chengdu_comments.md`；`.comments.txt` 已清空）。
+- 下一：`emei.comments.txt`（第 48 个，748 行）。
