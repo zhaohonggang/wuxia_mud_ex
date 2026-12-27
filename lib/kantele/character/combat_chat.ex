@@ -96,7 +96,11 @@ defmodule Kantele.Character.CombatChat do
         say(conn, character, payload)
 
       :check_body ->
-        Kantele.NPC.QiuChuji.check_body(conn, character)
+        if character.name == "大悲老人" do
+          Kantele.NPC.Dabei.check_body(conn, character)
+        else
+          Kantele.NPC.QiuChuji.check_body(conn, character)
+        end
 
       {:perform, action} ->
         run_command(conn, character, &PerformCommand.run(&1, %{"action" => action}))

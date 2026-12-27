@@ -57,6 +57,7 @@ defmodule Kantele.World.Trap do
   alias Kantele.World.Trap.XueshanBieyuan
   alias Kantele.World.Trap.SuzhouKedian
   alias Kantele.World.Trap.ZhongzhouMiaojiaHouting
+  alias Kantele.World.Trap.GuiyunGuards
   alias Kantele.World.Trap.KunmingKedian
   alias Kantele.World.Trap.KunmingQinbingGuard
 
@@ -119,6 +120,9 @@ defmodule Kantele.World.Trap do
           String.contains?(c, "zhongzhou_miaojia_houting(") -> :zhongzhou_miaojia_houting
           String.contains?(c, "kunming_kedian(") -> :kunming_kedian
           String.contains?(c, "kunming_qinbing_guard(") -> :kunming_qinbing_guard
+          String.contains?(c, "guiyun_damen_guard(") -> :guiyun_damen_guard
+          String.contains?(c, "guiyun_huating_guard(") -> :guiyun_huating_guard
+          String.contains?(c, "guiyun_huayuan_guard(") -> :guiyun_huayuan_guard
           true -> nil
         end
 
@@ -203,6 +207,15 @@ defmodule Kantele.World.Trap do
 
   defp run(:kunming_qinbing_guard, room, mover, dir),
     do: KunmingQinbingGuard.evaluate(mover, dir, room)
+
+  defp run(:guiyun_damen_guard, room, mover, dir),
+    do: GuiyunGuards.damen(mover, dir, room)
+
+  defp run(:guiyun_huating_guard, _room, mover, dir),
+    do: GuiyunGuards.huating(mover, dir)
+
+  defp run(:guiyun_huayuan_guard, _room, mover, dir),
+    do: GuiyunGuards.huayuan(mover, dir)
 
   defp temp_of(mover), do: Map.get(Map.get(mover, :meta) || %{}, :temp) || %{}
 

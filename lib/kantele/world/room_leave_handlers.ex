@@ -18,7 +18,10 @@ defmodule Kantele.World.RoomLeaveHandlers do
   import Kalevala.Character.Conn, only: [put_character: 2, render: 4]
 
   alias Kantele.Character.CommandView
+  alias Kantele.Character.Records
   alias Kantele.World.Room
+  alias Kantele.World.RoomActions.Break
+  alias Kantele.World.RoomActions.Helpers, as: RoomHelpers
 
   @city_startroom "city:guangchang"
 
@@ -64,6 +67,21 @@ defmodule Kantele.World.RoomLeaveHandlers do
       }
     },
 
+    # LPC d/fuzhou/rongcheng2.c valid_leave：dir == "out" 时 me->delete_temp("rent_paid")。
+    "fuzhou:rongcheng2" => %{
+      delete_temp_on_exit: %{
+        "out" => ["rent_paid"]
+      }
+    },
+
+    # LPC d/fuzhou/mishi.c valid_leave：任意方向离开都清 marks/辟1、marks/辟2。
+    # "*" 为通配方向键（见 apply_leave/4）。
+    "fuzhou:mishi" => %{
+      delete_temp_on_exit: %{
+        "*" => ["marks/辟1", "marks/辟2"]
+      }
+    },
+
     # LPC d/kunlun/bainiushan.c::valid_leave：任意方向离开都 me->delete_temp("marks/wo")。
     "kunlun:bainiushan" => %{
       delete_temp_on_exit: %{
@@ -91,6 +109,24 @@ defmodule Kantele.World.RoomLeaveHandlers do
       },
       delete_temp_vision: %{
         "has_sit" => "$N掸掸尘土，站了起来。\n"
+      }
+    },
+
+    # LPC d/yanziwu/xiaoting.c valid_leave：任意方向离开都清 marks/sit 与 tea_cup。
+    "yanziwu:xiaoting" => %{
+      delete_temp_on_exit: %{
+        "north" => ["marks/sit", "tea_cup"],
+        "south" => ["marks/sit", "tea_cup"],
+        "east" => ["marks/sit", "tea_cup"],
+        "west" => ["marks/sit", "tea_cup"]
+      }
+    },
+
+    # #40 LPC d/meizhuang/mishi.c valid_leave：任意方向离开密室都清 marks/跳1。
+    "meizhuang:mishi" => %{
+      delete_temp_on_exit: %{
+        "down" => ["marks/跳1"],
+        "out" => ["marks/跳1"]
       }
     },
 
@@ -159,6 +195,14 @@ defmodule Kantele.World.RoomLeaveHandlers do
       out_self: "花铁干对你奸笑道：上路吧。\n",
       other_dir: "east",
       other_msg: "花铁干对你嗤笑了一声。\n花铁干说道：哼，没眼光！\n"
+    },
+
+    # #42 LPC d/shenfeng/shamo3.c valid_leave：离房按 water 结算。
+    # water == 0 → 写「抬到龙门客栈」+ unconcious + move("shenfeng:longmen")；
+    # 0 < water < 20 → 写「渴得眼冒金星」+ set("water", 0)；
+    # water >= 20 → add("water", -20)。
+    "shenfeng:shamo3" => %{
+      shamo3_water: true
     }
   }
 
@@ -180,10 +224,13 @@ defmodule Kantele.World.RoomLeaveHandlers do
 
     # 删除特定退出方向要清的 temp 标记（如 kedian2 下山删 rent_paid）
     delete_on_exit = Map.get(spec, :delete_temp_on_exit, %{})
-    keys = Map.get(delete_on_exit, exit_name, [])
+    keys = Map.get(delete_on_exit, exit_name, []) ++ Map.get(delete_on_exit, "*", [])
     conn = apply_delete_temp(conn, keys, room_id, Map.get(spec, :delete_temp_vision, %{}))
 
     cond do
+      spec[:shamo3_water] ->
+        apply_shamo3_water(conn)
+
       is_binary(spec[:leave]) ->
         broadcast_and_self(conn, room_id, spec.leave, spec.leave_self)
 
@@ -209,6 +256,44 @@ defmodule Kantele.World.RoomLeaveHandlers do
     ])
 
     render(conn, CommandView, "text", %{text: self_text})
+  end
+
+  # LPC d/shenfeng/shamo3.c::valid_leave 的饮水结算（对应 me->query("water")）。
+  defp apply_shamo3_water(conn) do
+    character = current(conn)
+    meta = character.meta || %{}
+    vitals = Map.get(meta, :vitals) || %{}
+    water = Map.get(vitals, :water, 0) || 0
+
+    cond do
+      water == 0 ->
+        conn
+        |> render(CommandView, "text", %{
+          text: "你已经感到快不行了，冥冥中觉得有人把你抬到龙门客栈。\n"
+        })
+        |> Break.unconcious()
+        |> then(fn c ->
+          Records.save(current(c))
+          c
+        end)
+        |> RoomHelpers.move_to("shenfeng:longmen")
+
+      water > 0 and water < 20 ->
+        character = %{character | meta: %{meta | vitals: %{vitals | water: 0}}}
+        Records.save(character)
+
+        conn
+        |> put_character(character)
+        |> render(CommandView, "text", %{text: "你过度缺水，渴得眼冒金星。\n"})
+
+      water >= 20 ->
+        character = %{character | meta: %{meta | vitals: %{vitals | water: water - 20}}}
+        Records.save(character)
+        put_character(conn, character)
+
+      true ->
+        conn
+    end
   end
 
   defp apply_character(conn, spec) do

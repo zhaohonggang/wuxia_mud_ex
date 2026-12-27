@@ -953,12 +953,28 @@ item_desc = {
 
 
 
-  room_items "shibi" {
+  # LPC shibi.c::create()：if (random(10) > 8) 才摆 gold / bixue / skeleton。
+  # room_object_sets 用 Enum.random/1 抽一支；9 个空组 + 1 个宝藏组 = 精确 10% 命中。
+  room_object_sets "shibi" {
     room_id = rooms.shibi.id
-    items = [
-      { id = shenfeng.items.gold.id },
-      { id = shenfeng.items.bixue.id },
-      { id = shenfeng.items.skeleton.id }    ]
+    sets = [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+        refs = [
+          { id = shenfeng.items.gold.id },
+          { id = shenfeng.items.bixue.id },
+          { id = shenfeng.items.skeleton.id }
+        ]
+      }
+    ]
   }
 
 # Generated from C:/files/git/mud/d/shenfeng/shishi.c by LPCConverter
@@ -966,10 +982,21 @@ item_desc = {
 
     rooms "shishi" {
       name = "石室"
-      description = "借着微弱的火光，只见四面石壁(wall)都是晶莹白玉，地 下放着几张木制桌椅。你伸手在桌上一按，桌子居然仍是坚牢 完固，原来山洞密闭，不受风侵，是以洞中物事并不朽烂。"
+      description = "这个山洞里伸手不见五指，黑沉沉的甚么也瞧不见。\n"
   x = 0
   y = 0
   z = 6
+  # LPC shishi.c::do_use("fire") 动态 set("long") / set("item_desc"["wall"])：
+  # 房间 state["long"] 由 use fire 覆盖，wall 按 mark/light 切换（见 RoomTempTiers）。
+item_desc = {
+ wall = {
+  kind = "room_temp_tiers"
+  tiers = [
+   { key = "mark/light" text = "只见石壁上有一大裂缝，从黑黢黢的裂缝里飘出阵阵的阴风。" }
+  ]
+  default = "这里没有这个东西。"
+ }
+}
   actions = {
     jump = "do_tiao"
     tiao = "do_tiao"
@@ -1635,6 +1662,9 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 3
+        armor_prop = {
+          armor = 3
+        }
       }
     }
 
@@ -1656,6 +1686,9 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 3
+        armor_prop = {
+          armor = 3
+        }
       }
     }
 
@@ -1742,6 +1775,10 @@ chats = [
         weight = 500
         unit = "副"
         no_get = "这东西一碰就散，还是别拣吧！\n"
+        # LPC skeleton3.c::create()：set_max_encumbrance(800000)，clonep() 时
+        # 把单件 /clone/lonely/feituo（飞驼金甲）装进骸骨内。
+        is_container = true
+        max_encumbrance = 800000
       }
     }
 
@@ -1833,6 +1870,9 @@ chats = [
         weight = 300
         unit = "块"
         food = 50
+        food_remaining = 4
+        # Loader 把 food_supply 经 to_bool/1 归一为可食用标记，数值 50 由 food 承担。
+        food_supply = true
       }
     }
 
@@ -1852,6 +1892,14 @@ chats = [
         value = 100
         weight = 700
         unit = "个"
+        max_liquid = 15
+        liquid_type = "alcohol"
+        liquid = {
+          type = "alcohol"
+          name = "米酒"
+          remaining = 15
+          drunk_apply = 3
+        }
       }
     }
 

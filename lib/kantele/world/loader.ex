@@ -1711,7 +1711,13 @@ defmodule Kantele.World.Loader do
            "huanghe_xiucai",
            "suzhou_jiaoxi",
            # 昆明元财收 >= 5000 钱/set_temp("rent_paid", 1)（见 KunmingLaobanAccept）。
-           "kunming_laoban"
+           "kunming_laoban",
+           # 归云庄家丁收 guiyun shuxin/set_temp("marks/guiyun", 1)（见 GuiyunJiadingAccept）。
+           "guiyun_jiading",
+           # 桃花岛老船夫收 >= 10000 钱/set_temp("出海", 1)（见 TaohuaChuanfu）。
+           "taohua_chuanfu",
+           # 福州荣城驿店小二收 >= 5000 钱/set_temp("rent_paid", 1)（见 FuzhouXiaoerAccept）。
+           "fuzhou_xiaoer"
          ] do
         %{
           kind: kind,
@@ -2691,6 +2697,9 @@ defmodule Kantele.World.Loader do
       # 只有显式 deny_all = true 的 NPC 才走该分支，老配置零影响。
       deny_all: to_bool(Map.get(apprentice, :deny_all)),
       deny_msg: Map.get(apprentice, :deny_msg),
+      # #40 梅庄施令威 attempt_apprentice 为 message_vision（含 $N/$n 全房播报），
+      # 非纯 notify_fail；配置 deny_vision 时按 vision 广播，不重复回 family/result。
+      deny_vision: Map.get(apprentice, :deny_vision),
       # #1634 段氏家臣 permit 后追加的性别分支文案（刀白凤传鞭法）。
       female_deny_msg: Map.get(apprentice, :female_deny_msg),
       # #1044 同门/异门双分支拒绝文案。UCL 键不能含中文，故写成
@@ -3506,6 +3515,8 @@ defmodule Kantele.World.Loader do
       can_apply_for_wimpy:
         to_bool(Map.get(meta, :can_apply_for_wimpy) || Map.get(item_data, :can_apply_for_wimpy)),
       liquid: parse_liquid(Map.get(meta, :liquid)),
+      liquid_type: Map.get(meta, :liquid_type),
+      count: to_int(Map.get(meta, :count)),
       # P9 consume 字段：解析器此前静默丢弃，导致三个 LPC 物品在 UCL 里
       # 只能留「未落地」注释。运行时余量由 Item.Consumable 写实例 meta。
       food_remaining: to_int(Map.get(meta, :food_remaining)),
@@ -3541,6 +3552,7 @@ defmodule Kantele.World.Loader do
       # §60 backpack：LPC combined.c / money.c / user_storage.c 的字段。
       # 与 no_put/member 同类，转换器与回填脚本写在 meta 块内，loader 照单装盒。
       base_unit: Map.get(meta, :base_unit),
+      base_weight: to_int(Map.get(meta, :base_weight)),
       combined: to_bool(Map.get(meta, :combined)),
       no_clone: to_bool(Map.get(meta, :no_clone)),
       no_store: to_bool(Map.get(meta, :no_store)),
@@ -3557,7 +3569,11 @@ defmodule Kantele.World.Loader do
       max_encumbrance: to_int(Map.get(meta, :max_encumbrance)),
       no_get_from: Map.get(meta, :no_get_from),
       is_depot: to_bool(Map.get(meta, :is_depot)),
-      contents: []
+      contents: [],
+      # #40 梅庄：红绸 cloth_count、灌木 no_shown、无忧红花 prep。
+      cloth_count: to_int(Map.get(meta, :cloth_count)),
+      no_shown: to_bool(Map.get(meta, :no_shown)),
+      prep: Map.get(meta, :prep)
     }
 
     meta
@@ -3961,8 +3977,26 @@ defmodule Kantele.World.Loader do
         # 所以这里要传 clone 自己，否则会拼成本区的 id）
         clone = Enum.find(zones, fn z -> z.id == @clone_zone_id end)
 
-        if clone && clone.id != zone.id do
-          Enum.find(clone.characters, &match_character(&1, character_id))
+        in_clone =
+          if clone && clone.id != zone.id do
+            Enum.find(clone.characters, &match_character(&1, character_id))
+          end
+
+        # 最后兜底：显式跨区引用（如 quanzhou:rooms.jiaxinggang 的
+        # `taohua.characters.chuanfu.id`，对应 LPC
+        # `set("objects", (["/d/taohua/npc/chuanfu": 1]))`）。
+        case in_clone do
+          nil ->
+            Enum.find_value(zones, fn z ->
+              if z.id in [zone.id, @clone_zone_id] do
+                nil
+              else
+                Enum.find(z.characters, &match_character(&1, character_id))
+              end
+            end)
+
+          found ->
+            found
         end
 
       found ->

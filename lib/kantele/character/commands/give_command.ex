@@ -174,7 +174,9 @@ defmodule Kantele.Character.GiveCommand do
             from_temp_have_cloth:
               temp_of(conn.character, :have_cloth) || temp_of(conn.character, "have_cloth") || 0,
             from_temp_newtitle:
-              temp_of(conn.character, :newtitle) || temp_of(conn.character, "newtitle")
+              temp_of(conn.character, :newtitle) || temp_of(conn.character, "newtitle"),
+            # #38 桃花岛老船夫 accept_object：赠予者 query_temp("出海")
+            from_temp_chuhai: temp_of(conn.character, "出海") || 0
           })
           |> assign(:prompt, false)
         end

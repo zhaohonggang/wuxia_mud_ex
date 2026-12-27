@@ -172,6 +172,15 @@ defmodule Kantele.Character.GiveEvent do
       {:kunming_laoban} ->
         Kantele.World.KunmingLaobanAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:guiyun_jiading} ->
+        Kantele.World.GuiyunJiadingAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:taohua_chuanfu} ->
+        Kantele.World.TaohuaChuanfu.handle(conn, npc, item_instance, data, from_name)
+
+      {:fuzhou_xiaoer} ->
+        Kantele.World.FuzhouXiaoerAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
           conn,
@@ -308,6 +317,15 @@ defmodule Kantele.Character.GiveEvent do
           {:kunming_laoban} ->
             acc
 
+          {:guiyun_jiading} ->
+            acc
+
+          {:taohua_chuanfu} ->
+            acc
+
+          {:fuzhou_xiaoer} ->
+            acc
+
           {:shaolin_promotion, _rule} ->
             acc
 
@@ -337,11 +355,20 @@ defmodule Kantele.Character.GiveEvent do
               :huanghe_xiucai -> {:huanghe_xiucai}
               :suzhou_jiaoxi -> {:suzhou_jiaoxi}
               :kunming_laoban -> {:kunming_laoban}
+              :guiyun_jiading -> {:guiyun_jiading}
+              :taohua_chuanfu -> {:taohua_chuanfu}
+              {:fuzhou_xiaoer} -> {:fuzhou_xiaoer}
               :miss -> acc
             end
         end
       end)
     end
+  end
+
+  defp rule_hit(%{kind: "fuzhou_xiaoer"} = rule, item) do
+    if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
+      do: {:fuzhou_xiaoer},
+      else: :miss
   end
 
   defp rule_hit(%{kind: "money"} = rule, item) do
@@ -486,6 +513,8 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "huanghe_xiucai"}, _item), do: :huanghe_xiucai
   defp rule_hit(%{kind: "suzhou_jiaoxi"}, _item), do: :suzhou_jiaoxi
   defp rule_hit(%{kind: "kunming_laoban"}, _item), do: :kunming_laoban
+  defp rule_hit(%{kind: "guiyun_jiading"}, _item), do: :guiyun_jiading
+  defp rule_hit(%{kind: "taohua_chuanfu"}, _item), do: :taohua_chuanfu
 
   defp rule_hit(_rule, _item), do: :miss
   # 收下的物品进入 NPC 背包（钱币不进背包，避免污染商店货架）

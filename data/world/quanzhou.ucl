@@ -240,8 +240,10 @@ item_desc = {
 
   room_characters "jiaxinggang" {
     room_id = rooms.jiaxinggang.id
+    # LPC d/quanzhou/jiaxinggang.c 放置的是 /d/taohua/npc/chuanfu（老船夫），
+    # 不是本区 d/quanzhou/npc/chuanfu（船夫，LPC 中未被任何房间放置）。
     characters = [
-      { id = characters.chuanfu.id }    ]
+      { id = taohua.characters.chuanfu.id }    ]
   }
 
 # Generated from C:/files/git/mud/d/quanzhou/jilong.c by LPCConverter

@@ -222,6 +222,38 @@ defmodule Kantele.World.RoomItemInit do
     end
   end
 
+  # LPC d/fuzhou/liang.c init()：进入房梁时，若房内摆着 /clone/lonely/book/kuihua3
+  # 的袈裟（别名 "jia sha"），首次发现「葵花宝典」得 exp/pot/sc 并置
+  # skybook/xiaoao/baodian；再次进入只播「你刚跃上房梁，顿时发现一件袈裟摆放其中。」。
+  # 随机值与 LPC 一致：exp = 10000 + random(3000)、pot = 3000 + random(300)、
+  # sc = 10 + random(50)。
+  def on_enter(conn, "fuzhou:liang", present_fun) do
+    case current(conn) do
+      %{id: "player:" <> _} = character ->
+        if present_fun.("fuzhou:liang", "jia sha") do
+          fuzhou_liang_init(conn, character)
+        else
+          conn
+        end
+
+      _ ->
+        conn
+    end
+  end
+
+  # LPC d/shenfeng/shamo3.c init()：userp(me) 时 call_out("kill_user", 1, me)，
+  # 1 秒后若房内无「tu ying」则生成秃鹰并 kill_ob(me)。
+  def on_enter(conn, "shenfeng:shamo3", _present_fun) do
+    Kantele.World.RoomActions.Shenfeng.Shamo3.KillUser.schedule(conn)
+  end
+
+  # LPC d/shenfeng/obj/skeleton3.c::create()：clonep() 时把单件
+  # /clone/lonely/feituo（飞驼金甲）装进骸骨容器内。
+  def on_enter(conn, "shenfeng:feicui1", _present_fun) do
+    Kantele.World.RoomActions.Shenfeng.Feicui1.Skeleton3.ensure_feituo("shenfeng:feicui1")
+    conn
+  end
+
   def on_enter(conn, _room_id, _present_fun), do: conn
 
   @doc "慈善箱/功德箱 init() 闪光分支（可单测注入 `conn.private[:charity_box_roll]`）。"
@@ -378,4 +410,52 @@ defmodule Kantele.World.RoomItemInit do
     entry = %Conn.Text{data: text, newline: true}
     Map.put(conn, :output, conn.output ++ [entry])
   end
+
+  # ---- d/fuzhou/liang.c init() 葵花宝典首次发现 ----
+
+  @fuzhou_liang_flag ["skybook", "xiaoao", "baodian"]
+  @fuzhou_liang_see "\n你刚跃上房梁，顿时发现一件袈裟摆放其中。\n\n"
+
+  defp fuzhou_liang_init(conn, character) do
+    meta = character.meta || %{}
+    env = Map.get(meta, :env) || %{}
+
+    if Kantele.Util.TreeMap.query(env, @fuzhou_liang_flag) do
+      render_liang_text(conn, @fuzhou_liang_see)
+    else
+      exp = 10_000 + :rand.uniform(3000) - 1
+      pot = 3_000 + :rand.uniform(300) - 1
+      sc = 10 + :rand.uniform(50) - 1
+      stats = Map.get(meta, :stats) || %{}
+
+      stats =
+        stats
+        |> Map.update(:combat_exp, exp, &((&1 || 0) + exp))
+        |> Map.update(:potential, pot, &((&1 || 0) + pot))
+        |> Map.update(:score, sc, &((&1 || 0) + sc))
+
+      env = Kantele.Util.TreeMap.set(env, @fuzhou_liang_flag, 1)
+      character = %{character | meta: %{meta | stats: stats, env: env}}
+      Records.save(character)
+
+      conn
+      |> put_character(character)
+      |> render_liang_text(
+        @fuzhou_liang_see <>
+          "你成功的找到了葵花宝典！\n" <>
+          "通过这次的历练，你获得了#{Kantele.Util.ChineseNumber.to_chinese(exp)}点经验、" <>
+          "#{Kantele.Util.ChineseNumber.to_chinese(pot)}点潜\n能以及" <>
+          "#{Kantele.Util.ChineseNumber.to_chinese(sc)}点江湖阅历。\n\n"
+      )
+    end
+  end
+
+  # LPC tell_object 原文末尾已有 \n\n，不再由 Conn.Text 补换行。
+  defp render_liang_text(conn, text) do
+    entry = %Conn.Text{data: text, newline: false}
+    Map.put(conn, :output, conn.output ++ [entry])
+  end
+
+  defp current(%{private: %{update_character: c}}) when not is_nil(c), do: c
+  defp current(%{character: c}), do: c
 end

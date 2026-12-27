@@ -321,6 +321,14 @@ item_desc = {
   x = 1
   y = -5
   z = 1
+  # LPC d/meizhuang/keting.c::valid_leave：dir == "north" 且丁坚在场时由 ding->permit_pass。
+  behavior = "guarded_exit"
+  behavior_config = {
+    guard_npc = "ding jian"
+    guard_directions = ["north"]
+    permit_module = "Kantele.Npc.Guarder"
+    permit_function = "permit_pass"
+  }
     }
 
   room_exits "keting" {
@@ -758,6 +766,14 @@ item_desc = {
   x = 4
   y = -2
   z = 2
+  # LPC d/meizhuang/xiaoyuan.c::valid_leave：dir == "in" 且施令威在场时由 shi->permit_pass。
+  behavior = "guarded_exit"
+  behavior_config = {
+    guard_npc = "shi lingwei"
+    guard_directions = ["in"]
+    permit_module = "Kantele.Npc.Guarder"
+    permit_function = "permit_pass"
+  }
       flags = [
         "outdoors"
       ]
@@ -1090,6 +1106,21 @@ item_desc = {
   nickname = "五路神"
   gender = "男性"
   age = 30
+  # LPC d/meizhuang/npc/shi.c::attempt_apprentice（message_vision 拒收）。
+  apprentice = {
+    deny_all = true
+    deny_vision = "{npc}摇了摇头，对{name}道：我不收徒，你若要拜师，去找丁兄好了。\n"
+  }
+  # LPC d/meizhuang/npc/shi.c set("guarder", ...)；create_family("梅庄", 2, "仆从")。
+  meta = {
+    guarder = {
+      family = "梅庄"
+      msgs = {
+        refuse_other = "{npc}对{name}皱眉道：给我站住，前面是大庄主静修之地，任何人不得打扰！"
+        refuse_carry = "{npc}对{name}喝道：你背上背的是什么人？"
+      }
+    }
+  }
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -1244,6 +1275,9 @@ item_desc = {
         weight = 500
         unit = "丛"
         no_get = 1
+        no_shown = 1
+        is_container = true
+        max_encumbrance = 8000
       }
     }
 
@@ -1264,7 +1298,11 @@ item_desc = {
         unit = "件"
         material = "cloth"
         no_get = "这块红绸已经被牢牢的钉住了。\n"
+        cloth_count = 1
       }
+  actions = [
+    { verb = "tear" handler = "do_tear_hongchou" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/meizhuang/obj/honghua.c by LPCConverter
@@ -1283,6 +1321,9 @@ item_desc = {
         value = 1
         weight = 5
         unit = "朵"
+        prep = "on"
+        is_container = true
+        max_encumbrance = 80
       }
     }
 
@@ -1462,6 +1503,9 @@ item_desc = {
         unit = "架"
         material = "wood"
       }
+  actions = [
+    { verb = "climb" handler = "do_climb_tizi" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/meizhuang/obj/xiao.c by LPCConverter
@@ -1528,5 +1572,6 @@ item_desc = {
         weight = 20
         unit = "颗"
         no_sell = "这个小红豆也能拿来卖？\n"
+        only_do_effect = true
       }
     }

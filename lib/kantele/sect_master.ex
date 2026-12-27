@@ -202,6 +202,12 @@ defmodule Kantele.SectMaster do
       "xieyan" ->
         xieyan_recognize(recognize, teacher, student, skill)
 
+      # #39 阿朱 azhu.c:102-111 recognize_apprentice：
+      # 须持 can_learn/azhu/pretending（由 MeInquiries 的门派/年龄/性别四门落标），
+      # 且只教 pretending，无等级上限，拒绝时静默 return 0。
+      "azhu" ->
+        azhu_recognize(recognize, student, skill)
+
       # #25 老秀才 xiucai.c:28-34：须持 mark/朱，每次求教消耗 1 点。
       "huanghe_xiucai" ->
         huanghe_xiucai_recognize(recognize, student, "mark/朱",
@@ -245,6 +251,28 @@ defmodule Kantele.SectMaster do
       skill_level(student, sid) > max_level ->
         {:error,
          deny_text(recognize, :maxed_deny, "够了，剩下的自己去练。\n")}
+
+      true ->
+        nil
+    end
+  end
+
+  # #39 阿朱 `d/yanziwu/npc/azhu.c::recognize_apprentice`：
+  #   if (! me->query_temp("can_learn/azhu/pretending")) return 0;
+  #   if (skill != "pretending") return 0;
+  #   return 1;
+  defp azhu_recognize(recognize, student, skill) do
+    mark = Map.get(recognize, :mark) || "can_learn/azhu/pretending"
+    allowed = Map.get(recognize, :allowed_skills) || ["pretending"]
+    # LPC `me->query_temp("can_learn/azhu/pretending")`（MeInquiries 写 temp 而非 marks）。
+    temp = Map.get(meta_of(student), :temp) || %{}
+
+    cond do
+      Map.get(temp, mark) in [nil, 0, false] ->
+        {:error, deny_text(recognize, :mark_deny, "")}
+
+      skill_id(skill) not in allowed ->
+        {:error, deny_text(recognize, :wrong_skill_deny, "")}
 
       true ->
         nil
@@ -1467,6 +1495,7 @@ defmodule Kantele.SectMaster do
     end
   end
 
+  defp ensure_lf(""), do: ""
   defp ensure_lf(text), do: (String.ends_with?(text, "\n") && text) || text <> "\n"
 
   # ---- 少林辈分晋升（qing.h / dao.h / hui.h / cheng.h / xuan.h / du.h） ----

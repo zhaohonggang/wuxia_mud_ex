@@ -191,17 +191,54 @@ defmodule Kantele.Character.NpcFamilyEvent do
     # 侠客岛 shi.c 的 attempt_apprentice 只有 command("ah") + command("say ...")，
     # 完全没有胜负/门派分支：显式 deny_all=true 时直接回绝，不进入 teach 应允路径。
     if Map.get(apprentice, :deny_all) == true do
-      reason = deny_reason(conn, apprentice, data)
+      # #40 梅庄施令威 `attempt_apprentice` 用 message_vision("$N摇了摇头，对$n道：...",
+      # this_object(), ob) 向全房播报（含 $n 玩家名），而非纯 notify_fail。配置
+      # deny_vision 时按 vision 广播给房间所有人，不再重复发 family/result 文本。
+      case Map.get(apprentice, :deny_vision) do
+        vision when is_binary(vision) and vision != "" ->
+          broadcast_deny_vision(conn, vision, student_name)
 
-      send(reply_to, %Kalevala.Event{
-        from_pid: self(),
-        topic: "family/result",
-        data: %{ok: false, reason: reason}
-      })
+        _ ->
+          reason = deny_reason(conn, apprentice, data)
+
+          send(reply_to, %Kalevala.Event{
+            from_pid: self(),
+            topic: "family/result",
+            data: %{ok: false, reason: reason}
+          })
+      end
 
       conn
     else
       apprentice_reply(conn, reply_to, student_name, teach, apprentice)
+    end
+  end
+
+  # LPC message_vision(..., this_object(), ob)：{npc}→NPC 名、{name}→拜师者名，
+  # 经 Room.tell_room 向房间内所有角色播报同一条文本（$N/$n 均已定量）。
+  @doc false
+  def deny_vision_text(conn, vision, student_name) do
+    text =
+      vision
+      |> String.replace("{npc}", conn.character.name || "对方")
+      |> String.replace("{name}", student_name || conn.character.name || "你")
+      |> String.replace("{nl}", "\n")
+      # Elias 把 UCL 里的 `\n` 存为字面反斜杠+n，消费端展开为真实换行。
+      |> String.replace("\\n", "\n")
+      |> String.trim_trailing("\n")
+
+    text <> "\n"
+  end
+
+  defp broadcast_deny_vision(conn, vision, student_name) do
+    text = deny_vision_text(conn, vision, student_name)
+
+    case conn.character.room_id do
+      room_id when is_binary(room_id) ->
+        Kantele.World.Room.tell_room(%Kantele.World.Room{id: room_id}, text)
+
+      _ ->
+        :ok
     end
   end
 

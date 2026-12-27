@@ -35,7 +35,7 @@ zones "guiyun" {
   z = 0
 valid_leave = [
 {
-   # 阻挡条件（原样保留）：(!myfam || myfam["family_name"] != "桃花岛") && !me->query_temp("marks/guiyun") && dir == "in" && objectp(present("jia ding", environment(me)))
+   condition = "guiyun_damen_guard(me, dir)"
 direction = "in"
   message = "家丁做了个揖，说道：尊驾与敝庄素无往来，庄主不见外客，还是请回吧。"
 }
@@ -128,21 +128,10 @@ item_desc = {
 }
 valid_leave = [
 {
-   # 阻挡条件（原样保留）：(!myfam || myfam["family_name"] != "桃花岛") && (dir == "east" || dir == "west") 
+   # 三分支：非桃花岛禁 east/west；男住 east、女住 west（见 GuiyunGuards.huating/2）
+   condition = "guiyun_huating_guard(me, dir)"
 direction = "east"
   message = "归云庄不留外客，你不能住在这里！"
-}
-,
-{
-   condition = "me->query('gender') != '男性' && dir == 'east'"
-direction = "east"
-  message = "男女有别，请到对面住！"
-}
-,
-{
-   condition = "me->query('gender') != '女性' && dir == 'west'"
-direction = "west"
-  message = "男女有别，请到对面住！"
 }
 
 ]
@@ -177,7 +166,7 @@ direction = "west"
   z = 0
 valid_leave = [
 {
-   # 阻挡条件（原样保留）：(!myfam || myfam["family_name"] != "桃花岛") && (dir == "east") 
+   condition = "guiyun_huayuan_guard(me, dir)"
 direction = "east"
   message = "归云庄不留外客，你不能往那里走！"
 }
@@ -734,6 +723,7 @@ item_desc = {
   ]
 
   chat_chance_combat = 120
+  chat_msg_combat = ["check_body"]
     }
 
 # Generated from C:/files/git/mud/d/guiyun/npc/duantiande.c by LPCConverter
@@ -1091,7 +1081,7 @@ name = "段天德"
 
 
   accept = [
-    { kind = "item_id" id = "guiyun shuxin" accept = true msg = ["家丁说道：原来是少庄主的朋友，快快请进。"] },
+    { kind = "guiyun_jiading" accept = true msg = ["家丁说道：原来是少庄主的朋友，快快请进。"] },
     { kind = "any" accept = false msg = ["家丁说道：原来是少庄主的朋友，快快请进。"] }
   ]
     }
@@ -1665,7 +1655,7 @@ name = "完颜洪烈"
 }
 
   inquiries = [
-    { key = "归云庄" value = "归云庄中，黄帮主待客以礼。看这位大侠，可有兴趣一探归云？(decide)" }
+    { key = "归云庄" value = { kind = "guiyun_ask_me" } }
   ]
 
   skills = [
@@ -1853,6 +1843,7 @@ name = "完颜洪烈"
         skill_type = "axe"
         value = 1500
         weight = 5000
+        rigidity = 100
         unit = "柄"
         material = "steel"
       }
@@ -1882,6 +1873,7 @@ name = "完颜洪烈"
         skill_type = "staff"
         value = 1500
         weight = 50000
+        rigidity = 100
         unit = "根"
         material = "steel"
       }
@@ -1911,6 +1903,7 @@ name = "完颜洪烈"
         skill_type = "club"
         value = 1500
         weight = 5000
+        rigidity = 100
         unit = "杆"
         material = "steel"
       }
@@ -1960,6 +1953,7 @@ name = "完颜洪烈"
         skill_type = "blade"
         value = 1500
         weight = 5000
+        rigidity = 100
         unit = "柄"
         material = "steel"
       }
@@ -2029,11 +2023,13 @@ name = "完颜洪烈"
       meta = {
         damage = 25
         skill_type = "throwing"
-        value = 0
+        value = 1000
         weight = 7000
-        unit = "柄"
-        material = "iron"
+        unit = "把"
+        material = "steel"
         base_unit = "柄"
+        base_weight = 300
+        amount = 18
       }
     }
 
@@ -2084,6 +2080,7 @@ name = "完颜洪烈"
         weight = 80
         unit = "个"
         food = 20
+        food_remaining = 3
       }
     }
 

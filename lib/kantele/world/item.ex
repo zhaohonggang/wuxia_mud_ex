@@ -333,6 +333,8 @@ defmodule Kantele.World.Item.Meta do
     # 与武器 `set("rigidity", 100)`（kusang/lingpai/zhaohun）原样落地，免信息丢失。
     :finish_eat_to,
     :rigidity,
+    # LPC 飞刀/投掷物 `set("base_weight", N)`（单件基础重量，如 guiyun/npc/obj/shortblade.c）。
+    :base_weight,
     :medicine,
     :effect,
     :book,
@@ -397,6 +399,10 @@ defmodule Kantele.World.Item.Meta do
     # `%Kalevala.World.Item.Instance{}.meta["liquid_remaining"]`（每实例独立）。
     # 消费端：`drink_command.ex` 的容器路径（对应 LPC `cmds/std/drink.c`）。
     :liquid,
+    # LPC `set("liquid_type", "water")`（inherit F_LIQUID）：液体类别。
+    :liquid_type,
+    # LPC `set("count", N)`：布阵箱等可消耗道具的初始次数（每实例独立递减）。
+    :count,
 
     # LPC 打造系统字段（转换器未输出，全库丢失）：
     # - can_make / not_make：可/不可打造的装备类型，字符串列表（"all"/"甲" 或列表）
@@ -524,7 +530,13 @@ defmodule Kantele.World.Item.Meta do
     {:no_get_from, nil},
     {:is_depot, false},
     # 慈善箱/功德箱 `set("amount", 30)`（LPC d/city/obj/box.c / d/suzhou/obj/box.c）
-    {:amount, nil}
+    {:amount, nil},
+
+    # #40 梅庄：`cloth_count`（红绸可撕次数）、`no_shown`（灌木不列入 look 列表）、
+    # `prep`（无忧红花 `set("prep", "on")` 介词）。
+    {:cloth_count, nil},
+    {:no_shown, false},
+    {:prep, nil}
   ]
 
   @doc """

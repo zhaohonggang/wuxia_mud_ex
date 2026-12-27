@@ -24,7 +24,7 @@ defmodule Kantele.World.InquiryHandlers.LpcSay do
       }
 
   `{nl}` 在 handler 转真实换行（UCL 不接受双反斜杠）；`{npc_name}` /
-  `{name}` 分别替换为 NPC 名与提问者名。emote 的 `target` 文案私发给提问者、
+  `{name}` / `{respect}` 分别替换为 NPC 名、提问者名与 `RANK_D->query_respect`。emote 的 `target` 文案私发给提问者、
   `others` 以 `exclude_actor: true` 广播给房间其他玩家；`say` 则全房间广播
   （对应 LPC `say()` / `command("say")` 的接收列表含 `this_player()`）。
   """
@@ -115,6 +115,7 @@ defmodule Kantele.World.InquiryHandlers.LpcSay do
     text
     |> String.replace("{npc_name}", to_string(npc_name || ""))
     |> String.replace("{name}", to_string(asker_name || "你"))
+    |> String.replace("{respect}", Helpers.respect(nil))
     |> String.replace("{nl}", "\n")
   end
 

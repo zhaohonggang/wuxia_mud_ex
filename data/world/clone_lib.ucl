@@ -5946,6 +5946,37 @@ zones "clone_lib" {
   ]
     }
 
+# 来自 LPC clone/lonely/book/kuihua3.c（create() 末尾 move("/d/fuzhou/liang")）
+
+    items "kuihua3" {
+      name = "袈裟"
+      aliases = ["jia sha", "jia", "sha", "cloth"]
+      description = "一件大红色的粗布袈裟，上面密密麻麻写满了小字。"
+  verbs = [
+    "get",
+    "drop",
+    "wear",
+    "remove"
+  ]
+
+  messages = {
+    wear = "{npc}展开一件大红色的袈裟披在身上。"
+    remove = "{npc}将袈裟从身上脱了下来，折叠成小小的一团。"
+  }
+
+      meta = {
+        weight = 1500
+        unit = "件"
+        value = 1000
+        material = "cloth"
+        armor = 25
+        no_sell = 1
+        armor_prop = {
+          armor = 25
+        }
+      }
+    }
+
 # 来自 LPC clone/（scripts/convert_clone_lib.py 增量追加）
 
     items "lbook4" {
@@ -34256,6 +34287,16 @@ chats = [
   nickname = "一字电剑"
   gender = "男性"
   age = 30
+  # LPC kungfu/class/meizhuang/ding.c set("guarder", ...)；create_family("梅庄", 2, "仆从")。
+  meta = {
+    guarder = {
+      family = "梅庄"
+      msgs = {
+        refuse_other = "{npc}对{name}皱眉道：给我站住，孤山梅庄岂是随便走动的地方？"
+        refuse_carry = "{npc}对{name}喝道：你背上背的是什么人？"
+      }
+    }
+  }
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {

@@ -1,26 +1,26 @@
 defmodule Kantele.World.RoomActionHandlers do
   @moduledoc """
   房间 `add_action` handler 注册表（P5-1b）。
-  
+
   LPC 房间通过 `add_action("verb", "handler")` 注册自定义动词，handler 是 LPC
   函数名（如 `do_move`、`do_climb`）。回填（P5-1a2）已把 304 个房间的
   `verb → handler` 写入 UCL `Room.actions`。本模块负责把 **handler 名** 解析为
   可执行的 Elixir `{module, function}`，由 P5-1b-2 的对象级分发路由调用。
-  
+
   ## 移植策略（P5-1b-3 重大修正）
   LPC 同名 handler（`do_move`/`do_climb`/...）在**每个房间 `.c` 是各自独立的函数体**，
   绝非共享（例：`d/baituo/neishi.c` 的 `do_move` 开密道、`d/death/lunhuisi.c` 的
   `do_move` 推石桌，互不相干）。因此注册表必须是**房间级**：`lookup(room_id, handler_name)`
   按 `room_id` 区分同名 handler。每个房间移植其独有 `do_*` 为一个
   `use Kantele.World.RoomAction` 的模块，注册到下方 `@registry` 的对应房间桶。
-  
+
   ## 注册示例
       @registry %{
         "baituo:neishi" => %{
           "do_move" => {Kantele.World.RoomActions.Baituo.Neishi.Move, :run}
         }
       }
-  
+
   ## 安全性（P7）
   未注册的房间/handler 经 `lookup/2` 返回 `{:unimplemented, name}`，分发路由据此
   给出 `:not_handled` 放行全局命令，**对全局命令零行为影响**。仅当某房间某 verb 的
@@ -380,6 +380,9 @@ defmodule Kantele.World.RoomActionHandlers do
     "fuzhou:laozhai" => %{
       "do_break" => {Kantele.World.RoomActions.Fuzhou.Laozhai.Break, :run}
     },
+    "fuzhou:mishi" => %{
+      "do_jump" => {Kantele.World.RoomActions.Fuzhou.Mishi.Jump, :run}
+    },
     "huashan:sgyhole1" => %{
       "do_break" => {Kantele.World.RoomActions.Huashan.Sgyhole1.Break, :run}
     },
@@ -415,7 +418,14 @@ defmodule Kantele.World.RoomActionHandlers do
     #   - tulong:boat2：break boat/船（需背包持 stone）→ 3s 后桅杆尽倒 +
     #     房间 state "dao" + "long" 运行期房述覆盖（Room.LookEvent.long_description/1）
     "yanziwu:tingyu" => %{
-      "do_break" => {Kantele.World.RoomActions.Yanziwu.Tingyu.Break, :run}
+      "do_break" => {Kantele.World.RoomActions.Yanziwu.Tingyu.Break, :run},
+      # #39 听雨居九弦瑶琴：tan/play qin → 沉入 yanziwu:hu，10s mantuo 到 hupan。
+      "do_tan" => {Kantele.World.RoomActions.Yanziwu.Tingyu.Tan, :run}
+    },
+    # #39 晓寒厅：sit chair / tap|knock desk|table（素素上茶链）。
+    "yanziwu:xiaoting" => %{
+      "do_sit" => {Kantele.World.RoomActions.Yanziwu.Xiaoting, :run},
+      "do_tap" => {Kantele.World.RoomActions.Yanziwu.Xiaoting, :run}
     },
     "tulong:boat2" => %{
       "do_break" => {Kantele.World.RoomActions.Tulong.Boat2.Break, :run}
@@ -566,10 +576,6 @@ defmodule Kantele.World.RoomActionHandlers do
     #   - shenfeng:shenfeng：move sand 清沙 6 层（房间 mark/sand 计数 + busy 2）；
     #     push gate（force>=300 + sand>=5 + neili>=1500）开 enter↔yongdao1 双向并扣 1000 内力，
     #     失败则震落山脚（move + receive_wound("qi",200) + unconcious）
-    "shenfeng:shenfeng" => %{
-      "do_move" => {Kantele.World.RoomActions.Shenfeng.Shenfeng.Sand, :run},
-      "do_push" => {Kantele.World.RoomActions.Shenfeng.Shenfeng.Push, :run}
-    },
     "emei:hcadadian" => %{
       "do_move" => {Kantele.World.RoomActions.Emei.Hcadadian.Move, :run}
     },
@@ -594,9 +600,6 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "shaolin:beilin2" => %{
       "do_move" => {Kantele.World.RoomActions.Shaolin.Beilin2.Move, :run}
-    },
-    "shenfeng:yushi" => %{
-      "do_move" => {Kantele.World.RoomActions.Shenfeng.Yushi.Move, :run}
     },
     "wudang:nanyangong" => %{
       "do_move" => {Kantele.World.RoomActions.Wudang.Nanyangong.Move, :run}
@@ -704,14 +707,16 @@ defmodule Kantele.World.RoomActionHandlers do
     "heimuya:up3" => %{
       "do_insert" => {Kantele.World.RoomActions.Vehicle.Trigger, :run}
     },
+    # #37 归云庄：do_yell / do_cross / do_shang 保留完整 arg 校验与分支，
+    # 船家触发的 check_trigger 四步链路委托 Vehicle.check_trigger/3。
     "guiyun:taihu" => %{
-      "do_yell" => {Kantele.World.RoomActions.Vehicle.Trigger, :run},
-      "do_cross" => {Kantele.World.RoomActions.Vehicle.Trigger, :run}
+      "do_yell" => {Kantele.World.RoomActions.Guiyun.Boat, :run},
+      "do_cross" => {Kantele.World.RoomActions.Guiyun.Boat, :run}
     },
     "guiyun:matou" => %{
-      "do_yell" => {Kantele.World.RoomActions.Vehicle.Trigger, :run},
-      "do_cross" => {Kantele.World.RoomActions.Vehicle.Trigger, :run},
-      "do_shang" => {Kantele.World.RoomActions.Vehicle.Trigger, :run}
+      "do_yell" => {Kantele.World.RoomActions.Guiyun.Boat, :run},
+      "do_cross" => {Kantele.World.RoomActions.Guiyun.Boat, :run},
+      "do_shang" => {Kantele.World.RoomActions.Guiyun.Boat, :run}
     },
     # 逍遥派酒家 order（点菜，发放米饭+水碗，按房间 state :ricewater 计数）。
     # UCL shantang 已挂 actions = { order = "do_order" }。
@@ -830,12 +835,79 @@ defmodule Kantele.World.RoomActionHandlers do
     "zhongzhou:miaojia_shufang" => %{
       "do_think" => {Kantele.World.RoomActions.Zhongzhou.MiaojiaShufang, :run},
       "do_canwu" => {Kantele.World.RoomActions.Zhongzhou.MiaojiaShufang, :run}
+    },
+
+    # #37 归云庄：chufang do_serve（桃花岛门控 + 粽子/香茶 + ricewater）、
+    # qianyuan do_ride / taohua（白雕飞桃花岛）、matou/taihu 渡船与战船
+    "guiyun:chufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Guiyun.Chufang, :run}
+    },
+    "guiyun:qianyuan" => %{
+      "do_ride" => {Kantele.World.RoomActions.Guiyun.Qianyuan, :run}
+    },
+    # #38 桃花岛：chufang do_serve、damen do_ride/taohua、haitan do_enter/rtaohua、
+    # mudi do_push/check_trigger/close_passage/reset
+    "taohua:chufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Taohua.Chufang, :run}
+    },
+    "taohua:damen" => %{
+      "do_ride" => {Kantele.World.RoomActions.Taohua.Damen, :run}
+    },
+    "taohua:haitan" => %{
+      "do_enter" => {Kantele.World.RoomActions.Taohua.Haitan, :run}
+    },
+    "taohua:mudi" => %{
+      "do_push" => {Kantele.World.RoomActions.Taohua.Mudi, :run}
+    },
+    # #40 梅庄：牢房搬人取拓本、密室跳书架、偏房推鹦鹉眼睛入密室。
+    "meizhuang:laofang" => %{
+      "do_move" => {Kantele.World.RoomActions.Meizhuang.Laofang.Move, :run}
+    },
+    "meizhuang:mishi" => %{
+      "do_jump" => {Kantele.World.RoomActions.Meizhuang.Mishi.Jump, :run}
+    },
+    "meizhuang:neitang" => %{
+      "do_push" => {Kantele.World.RoomActions.Meizhuang.Neitang.Push, :run}
+    },
+    # ---- #42 shenfeng.comments.txt：独木桥/翡翠池/神峰攀爬/黑暗石室火折 ----
+    "shenfeng:bridge1" => %{
+      "do_zou" => {Kantele.World.RoomActions.Shenfeng.Bridge.Zou, :run}
+    },
+    "shenfeng:bridge2" => %{
+      "do_zou" => {Kantele.World.RoomActions.Shenfeng.Bridge.Zou, :run}
+    },
+    "shenfeng:feicui1" => %{
+      "do_jump" => {Kantele.World.RoomActions.Shenfeng.Feicui1.Jump, :run}
+    },
+    "shenfeng:feicui2" => %{
+      "do_climb" => {Kantele.World.RoomActions.Shenfeng.Feicui2.Climb, :run},
+      "do_zuan" => {Kantele.World.RoomActions.Shenfeng.Feicui2.Zuan, :run}
+    },
+    "shenfeng:shanjiao" => %{
+      "do_climb" => {Kantele.World.RoomActions.Shenfeng.Shanjiao.Climb, :run}
+    },
+    "shenfeng:shishi" => %{
+      "do_tiao" => {Kantele.World.RoomActions.Shenfeng.Shishi.Tiao, :run},
+      "do_use" => {Kantele.World.RoomActions.Shenfeng.Shishi.Use, :run}
+    },
+    "shenfeng:yongdao1" => %{
+      "do_tiao" => {Kantele.World.RoomActions.Shenfeng.Yongdao1.Tiao, :run},
+      "do_use" => {Kantele.World.RoomActions.Shenfeng.Yongdao1.Use, :run}
+    },
+    "shenfeng:shenfeng" => %{
+      "do_climb" => {Kantele.World.RoomActions.Shenfeng.Shenfeng.Climb, :run},
+      "do_move" => {Kantele.World.RoomActions.Shenfeng.Shenfeng.Sand, :run},
+      "do_push" => {Kantele.World.RoomActions.Shenfeng.Shenfeng.Push, :run}
+    },
+    "shenfeng:yushi" => %{
+      "do_climb" => {Kantele.World.RoomActions.Shenfeng.Yushi.Climb, :run},
+      "do_move" => {Kantele.World.RoomActions.Shenfeng.Yushi.Move, :run}
     }
   }
 
   @doc """
   解析 (room_id, handler_name) 到 Elixir `{module, function}`。
-  
+
   返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler_name}`。
   房间不存在 / handler 未在该房间移植 → 均视为未实现（安全降级）。
   """

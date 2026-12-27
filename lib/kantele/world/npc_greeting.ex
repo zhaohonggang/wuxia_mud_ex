@@ -37,6 +37,8 @@ defmodule Kantele.World.NpcGreeting do
       "gongzi ge" -> &__MODULE__.SuzhouGongzi.greet/2
       # 昆明吴三桂：区域块经 loader 生成 hash id，按别名派发（见 KunmingWusangui）
       "wu sangui" -> &__MODULE__.KunmingWusangui.greet/2
+      # 福州小贩：`d/fuzhou/npc/xiaofan.c` greeting() 女性不吆喝
+      "fuzhou xiaofan" -> &__MODULE__.FuzhouXiaofan.greet/2
       _ -> nil
     end)
   end
@@ -66,6 +68,9 @@ defmodule Kantele.World.NpcGreeting do
   defp handler("wuguan:wuxiuwen"), do: &__MODULE__.WuguanWuxiuwen.greet/2
 
   # 文本分支问候（按 gender / class / family 选台词）
+  # 福州小贩（`d/fuzhou/npc/xiaofan.c` `greeting()`）：仅对非女性吆喝大力丸。
+  defp handler("fuzhou:xiaofan"), do: &__MODULE__.FuzhouXiaofan.greet/2
+
   defp handler("changan:shuchi"), do: &__MODULE__.ChanganShuchi.greet/2
   defp handler("changan:lingfeixue"), do: &__MODULE__.ChanganLingfeixue.greet/2
   defp handler("gaochang:liwenxiu"), do: &__MODULE__.GaochangLiwenxiu.greet/2
@@ -346,6 +351,26 @@ defmodule Kantele.World.NpcGreeting do
     def family_name(player) do
       family = player.meta && player.meta.family
       if is_map(family), do: Map.get(family, :family_name) || Map.get(family, :name), else: nil
+    end
+  end
+
+  defmodule FuzhouXiaofan do
+    @moduledoc """
+    福州 小贩（`d/fuzhou/npc/xiaofan.c` `greeting()`）：
+
+        if (ob->query("gender") != "女性")
+                say("小贩吆喝道：大力丸，大力丸，一夜管睡百姑娘！\\n");
+
+    女性进屋不吆喝（`:skip`）。
+    """
+    alias Kantele.World.NpcGreeting.PlayerState
+
+    def greet(_npc, player) do
+      if PlayerState.gender(player) == "女性" do
+        :skip
+      else
+        {:say, ["小贩吆喝道：大力丸，大力丸，一夜管睡百姑娘！"]}
+      end
     end
   end
 

@@ -87,7 +87,10 @@ defmodule Kantele.World.InquiryHandlers do
     # 神龙教老船夫：出海（chu_hai）
     "shenlong_chuanfu" => Kantele.World.InquiryHandlers.ShenlongChuanfu,
     # 天龙寺老年僧人 ask_me：查 marks/ask_temp2，置 marks/ask_temp3，回黑影/胡说文案。
-    "tianlongsi_ask_me" => Kantele.World.InquiryHandlers.TianlongsiAskMe
+    "tianlongsi_ask_me" => Kantele.World.InquiryHandlers.TianlongsiAskMe,
+    "guiyun_ask_me" => Kantele.World.InquiryHandlers.GuiyunAskMe,
+    # #38 桃花岛老船夫「出海」：门派免资费直航 / 其余索一两金子
+    "taohua_chu_hai" => Kantele.World.InquiryHandlers.TaohuaChuHai
   }
 
   @doc "按 `kind` 查处理模块；未知 kind 返回 nil（静默忽略）"

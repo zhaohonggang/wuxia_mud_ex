@@ -695,6 +695,12 @@ item_desc = {
     down = rooms.mishi.id
     }
 
+  room_items "liang" {
+    room_id = rooms.liang.id
+    items = [
+      { id = clone_lib.items.kuihua3.id }    ]
+  }
+
 # Generated from C:/files/git/mud/d/fuzhou/majiu.c by LPCConverter
 # Zone: fuzhou
 
@@ -1887,7 +1893,7 @@ name = "陈七"
   ]
 
   accept = [
-    { kind = "money" min = 5000 accept = true msg = "小二一哈腰，说道：多谢您老，客官请上楼歇息。" },
+    { kind = "fuzhou_xiaoer" min = 5000 accept = true msg = "小二一哈腰，说道：多谢您老，客官请上楼歇息。" },
     { kind = "any" accept = false }
   ]
     }
@@ -1975,7 +1981,7 @@ name = "陈七"
 
     characters "xiaofan" {
       name = "小贩"
-      aliases = ["seller"]
+      aliases = ["seller", "fuzhou xiaofan"]
       description = "这是个小贩，别看他长的老老实实，可你别想从他那儿掏便宜。"
   gender = "男性"
   age = 32
@@ -2129,6 +2135,9 @@ name = "陈七"
     "get",
     "drop"
   ]
+  actions = [
+    { verb = "climb" handler = "do_climb_tiexiang" }
+  ]
 
       meta = {
         weight = 200000
@@ -2147,6 +2156,9 @@ name = "陈七"
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "move" handler = "do_move_jiasha" }
   ]
 
       meta = {
@@ -2200,6 +2212,8 @@ name = "陈七"
         weight = 1000
         unit = "碗"
         food = 100
+        food_remaining = 10
+        food_supply = 100
         female_only = 1
         armor_prop = {
           armor = 1
@@ -2224,6 +2238,14 @@ name = "陈七"
         value = 200
         weight = 700
         unit = "个"
+        max_liquid = 15
+        liquid_type = "alcohol"
+        liquid = {
+          type = "alcohol"
+          name = "福建老酒"
+          remaining = 15
+          drunk_apply = 3
+        }
         female_only = 1
         armor_prop = {
           armor = 1
@@ -2250,6 +2272,8 @@ name = "陈七"
         weight = 70
         unit = "颗"
         food = 80
+        food_remaining = 1
+        food_supply = 80
         female_only = 1
         armor_prop = {
           armor = 1
@@ -2276,6 +2300,8 @@ name = "陈七"
         weight = 100
         unit = "个"
         food = 50
+        food_remaining = 3
+        food_supply = 50
         female_only = 1
         armor_prop = {
           armor = 1
@@ -2323,6 +2349,11 @@ name = "陈七"
     "wield",
     "unwield"
   ]
+
+  messages = {
+    wield = "{npc}用拇指和食指从鬓间拈出一根{name}。"
+    unwield = "{npc}将手中的{name}插回鬓间。"
+  }
 
       meta = {
         damage = 10

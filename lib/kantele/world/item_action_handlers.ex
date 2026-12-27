@@ -77,7 +77,18 @@ defmodule Kantele.World.ItemActionHandlers do
     # #36 昆明水烟筒（d/kunming/npc/obj/yantong.c）：fire yan 消耗水烟、加精
     "do_fire_yantong" => {Kantele.World.ItemActions.KunmingYantong, :run},
     # #36 昆明四十二章经一（d/kunming/obj/book14_1.c）：tear 封皮取羊皮图
-    "do_tear_book14_1" => {Kantele.World.ItemActions.KunmingBook, :run}
+    "do_tear_book14_1" => {Kantele.World.ItemActions.KunmingBook, :run},
+    # #38 桃花岛奇门阵法：铁八卦破阵（d/taohua/obj/bagua.c）、布阵箱布阵（xiang.c）
+    "do_break" => {Kantele.World.ItemActions.TaohuaBagua, :run},
+    "pozhen" => {Kantele.World.ItemActions.TaohuaBagua, :run},
+    "do_array" => {Kantele.World.ItemActions.TaohuaXiang, :run},
+    "buzhen" => {Kantele.World.ItemActions.TaohuaXiang, :run},
+    # #40 梅庄红绸撕衣（dingduan 落血棋衣）与梯子爬升（置 marks/跳1）。
+    "do_tear_hongchou" => {Kantele.World.ItemActions.MeizhuangHongchou, :run},
+    "do_climb_tizi" => {Kantele.World.ItemActions.MeizhuangTizi, :run},
+    # #41 福州铁箱爬升（置 marks/跳1）与袈裟挪动（毒气/巫师喷嚏）。
+    "do_climb_tiexiang" => {Kantele.World.ItemActions.FuzhouTiexiang, :run},
+    "do_move_jiasha" => {Kantele.World.ItemActions.FuzhouJiasha, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

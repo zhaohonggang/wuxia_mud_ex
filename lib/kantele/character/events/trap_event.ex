@@ -254,8 +254,10 @@ defmodule Kantele.Character.TrapEvent do
     if Combat.busy?(combat) do
       {conn, texts}
     else
-      {stage(conn, %{character | meta: %{character.meta | combat: Combat.start_busy(combat, rounds)}}),
-       texts}
+      {stage(conn, %{
+         character
+         | meta: %{character.meta | combat: Combat.start_busy(combat, rounds)}
+       }), texts}
     end
   end
 
@@ -272,6 +274,17 @@ defmodule Kantele.Character.TrapEvent do
     # 于是玩家看到的是「提示说掉进僧监、人还在原地」。
     # Teleport.teleport/2 复用了 MoveEvent.commit 的两段 Movement 事件机制。
     {Teleport.teleport(conn, room_id), texts}
+  end
+
+  # LPC `call_out` 回调里常见的 `if (environment(ob) != find_object("...")) return;`
+  # 守卫：仅在行动者仍位于 expected_room_id 时才播文案并传送。
+  defp apply_effect(conn, {:force_move_if_in, expected, dest, text}, texts) do
+    if current(conn).room_id == expected do
+      texts = if is_binary(text) and text != "", do: texts ++ [text], else: texts
+      {Teleport.teleport(conn, dest), texts}
+    else
+      {conn, texts}
+    end
   end
 
   defp apply_effect(conn, {:text, text}, texts) do

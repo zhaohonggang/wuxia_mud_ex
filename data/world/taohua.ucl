@@ -39,6 +39,9 @@ zones "taohua" {
   actions = {
     serve = "do_serve"
   }
+  state = {
+    ricewater = 5
+  }
   flags = [
     "water"
   ]
@@ -92,6 +95,9 @@ item_desc = {
 }
   actions = {
     ride = "do_ride"
+  }
+  state = {
+    sb_ride = 0
   }
       flags = [
         "outdoors"
@@ -337,6 +343,10 @@ item_desc = {
 }
   actions = {
     push = "do_push"
+  }
+  state = {
+    left_trigger = 0
+    right_trigger = 0
   }
       flags = [
         "outdoors"
@@ -925,7 +935,7 @@ item_desc = {
 }
 
   inquiries = [
-    { key = "出海" value = "(: chu_hai :)" },
+    { key = "出海" value = { kind = "taohua_chu_hai" } },
     { key = "桃花岛" value = "桃花岛上是一群妖魔！不过有个小妖女很美丽，啧啧！" }
   ]
 
@@ -942,9 +952,12 @@ item_desc = {
   ]
 
 
+  unconcious = "die"
+
+  # LPC d/taohua/npc/chuanfu.c::accept_object：先查 query_temp("出海")，
+  # 再查 money_id && value() >= 10000；完整分支见 Kantele.World.TaohuaChuanfu。
   accept = [
-    { kind = "money" min = 10000 accept = true msg = "你在海上航行了很久很久......." },
-    { kind = "any" accept = false msg = ["老船夫笑着对{npc}说：无功不受禄，您还是自己留着吧！", "老船夫对{npc}说：好！既然这位如此看得起我， 那我也拼上这条破船，舍命陪君子便了！", "老船夫一招手，叫来几个年轻船夫。", "年轻船夫和{npc}上了船，一声「起锚」船就开走了，但老船夫却没上船......", "老船夫皱眉对{npc}说：您给的也太少了吧？"] }
+    { kind = "taohua_chuanfu" }
   ]
     }
 
@@ -1102,6 +1115,7 @@ item_desc = {
     "drop"
   ]
 
+  actions = [{ verb = "break" handler = "do_break" }, { verb = "pozhen" handler = "do_break" }]
       meta = {
         value = 300000
         weight = 2000
@@ -1224,6 +1238,7 @@ item_desc = {
         weight = 1000
         unit = "杯"
         max_liquid = 10
+        liquid_type = "water"
         liquid = {
             name = "醉仙茶"
             remaining = 8
@@ -1274,6 +1289,7 @@ item_desc = {
         weight = 1000
         unit = "块"
         food = 100
+        food_remaining = 6
       }
     }
 
@@ -1297,6 +1313,9 @@ item_desc = {
         unit = "把"
         material = "wood"
         base_unit = "片"
+        base_weight = 1
+        base_value = 0
+        amount = 50
       }
     }
 
@@ -1395,6 +1414,9 @@ item_desc = {
         unit = "些"
         material = "iron"
         base_unit = "颗"
+        base_weight = 100
+        base_value = 0
+        amount = 10
       }
     }
 
@@ -1469,12 +1491,14 @@ item_desc = {
     "drop"
   ]
 
+  actions = [{ verb = "array" handler = "do_array" }, { verb = "buzhen" handler = "do_array" }]
       meta = {
         value = 5000
         weight = 4000
         unit = "个"
         material = "wood"
         no_sell = "嘿，这破箱子也能卖钱？\n"
+        count = 5
       }
     }
 

@@ -5,7 +5,9 @@ defmodule Kantele.World.ItemEats do
   与 `Kantele.World.ItemDrinks` 同构，按**物品定义 id** 派发，返回
   `{:done, conn}` 或 `:fallback`（交回 `EatCommand` 通用流程）。
 
-  当前收录：`sky:tianxiadan`（`d/sky/obj/tianxiadan.c::do_effect`）。
+  当前收录：`sky:tianxiadan`（`d/sky/obj/tianxiadan.c::do_effect`）、
+  `yanziwu:heiyugao`（`d/yanziwu/obj/heiyugao.c::do_effect`）、
+  `meizhuang:zhuguo`（`d/meizhuang/obj/zhuguo.c::do_effect`）。
   """
 
   import Kalevala.Character.Conn, only: [put_character: 2]
@@ -23,7 +25,73 @@ defmodule Kantele.World.ItemEats do
 
   defp handler("sky:tianxiadan"), do: &__MODULE__.SkyTianxiadan.eat/4
   defp handler("sky:items.tianxiadan"), do: &__MODULE__.SkyTianxiadan.eat/4
+  defp handler("yanziwu:heiyugao"), do: &__MODULE__.YanziwuHeiyugao.eat/4
+  defp handler("yanziwu:items.heiyugao"), do: &__MODULE__.YanziwuHeiyugao.eat/4
+  defp handler("meizhuang:zhuguo"), do: &__MODULE__.MeizhuangZhuguo.eat/4
+  defp handler("meizhuang:items.zhuguo"), do: &__MODULE__.MeizhuangZhuguo.eat/4
   defp handler(_), do: nil
+
+  defmodule MeizhuangZhuguo do
+    @moduledoc "`d/meizhuang/obj/zhuguo.c::do_effect`：朱果（qi=eff_qi、neili=max_neili + 销毁）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.Records
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "$N吃下一颗朱果，只觉饥渴全消，一股暖流从丹田直冲上来。\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = Map.get(character.meta, :vitals) || %{}
+
+      vitals = %{
+        vitals
+        | qi: vitals.max_qi || 0,
+          neili: vitals.max_neili || 0
+      }
+
+      character = %{
+        character
+        | meta: %{character.meta | vitals: vitals},
+          inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+      }
+
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> Helpers.broadcast_vision(character.room_id, @vision)}
+    end
+  end
+
+  defmodule YanziwuHeiyugao do
+    @moduledoc "`d/yanziwu/obj/heiyugao.c::do_effect`：黑玉断续膏（curing jing 1000 / qi 2000 + 销毁）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.Records
+    alias Kantele.Feature.Damage
+
+    @self_text "你只觉一股热流在七经八脉中循环了一个周天，立刻神采奕奕了！\n"
+
+    def eat(conn, instance, _item, character) do
+      {:ok, character} = Damage.receive_curing(character, :jing, 1000)
+      {:ok, character} = Damage.receive_curing(character, :qi, 2000)
+
+      character = %{
+        character
+        | inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+      }
+
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> Helpers.render_to_player(@self_text)}
+    end
+  end
 
   defmodule SkyTianxiadan do
     @moduledoc "`d/sky/obj/tianxiadan.c::do_effect`：天霞神丹（忙门、全满、内力 +1、忙 6、销毁）。"

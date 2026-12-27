@@ -154,6 +154,14 @@ zones "yanziwu" {
   x = 1
   y = 4
   z = 0
+  # LPC d/yanziwu/cuixia.c::valid_leave：dir == "east" 时由邓百川 permit_pass。
+  behavior = "guarded_exit"
+  behavior_config = {
+    guard_npc = "deng baichuan"
+    guard_directions = ["east"]
+    permit_module = "Kantele.Npc.Guarder"
+    permit_function = "permit_pass"
+  }
   flags = [
     "startroom"
   ]
@@ -532,6 +540,14 @@ item_desc = {
   x = -1
   y = 2
   z = 0
+  # LPC d/yanziwu/pindi.c::valid_leave：dir == "east" 时由公冶乾 permit_pass。
+  behavior = "guarded_exit"
+  behavior_config = {
+    guard_npc = "gongye qian"
+    guard_directions = ["east"]
+    permit_module = "Kantele.Npc.Guarder"
+    permit_function = "permit_pass"
+  }
     }
 
   room_exits "pindi" {
@@ -611,6 +627,14 @@ item_desc = {
   x = -1
   y = 3
   z = 0
+  # LPC d/yanziwu/qinyun.c::valid_leave：dir == "east" 且包不同在场时 permit_pass。
+  behavior = "guarded_exit"
+  behavior_config = {
+    guard_npc = "bao butong"
+    guard_directions = ["east"]
+    permit_module = "Kantele.Npc.Guarder"
+    permit_function = "permit_pass"
+  }
     }
 
   room_exits "qinyun" {
@@ -856,6 +880,10 @@ item_desc = {
   x = 0
   y = 4
   z = 0
+  # LPC d/yanziwu/npc/susu.c::create/reset set("can_supply", 15)
+  state = {
+    can_supply = 15
+  }
 item_desc = {
  table = "一张典雅的桃木小桌，上面放着水果盘和饮茶器具。"
  chair = "一只青竹打制的靠椅，躺上去摇摇晃晃，好舒服耶！"
@@ -1114,8 +1142,24 @@ item_desc = {
     max_qi = 160
   }
 
+  # LPC d/yanziwu/npc/azhu.c::recognize_apprentice：须持 can_learn/azhu/pretending
+  # 且只教 pretending（ask_me 由 MeInquiries 落标）。
+  teach = {
+    recognize = {
+      profile = "azhu"
+      mark = "can_learn/azhu/pretending"
+      allowed_skills = ["pretending"]
+    }
+  }
+
   inquiries = [
-    { key = "弹琴" value = "(: inquiry_tanqin :)" },
+    { key = "弹琴" value = {
+      kind = "lpc_say"
+      say_mode = "raw"
+      say = [
+        "阿朱说道：这位{respect}这么有雅兴，那我就为你弹奏一曲！{nl}只听琴声繁复清亮，你不由的痴了。{nl}",
+        "阿朱一曲终了，道个万福，说道：现丑了。{nl}"
+      ] } },
     { key = "易容" value = " inquire about me (unimplemented)" },
     { key = "易容术" value = " inquire about me (unimplemented)" },
     { key = "曼陀山庄" value = "我才不敢去曼陀山庄，王夫人太霸道了!" },
@@ -1153,6 +1197,17 @@ item_desc = {
       description = "他是慕容家四大家臣之三，生性喜欢饶舌。"
   gender = "男性"
   age = 31
+  # LPC d/yanziwu/npc/bao.c：inherit F_GUARDER + attempt_apprentice 拒收。
+  meta = {
+    guarder = {
+      family = "慕容世家"
+      msgs = {}
+    }
+  }
+  apprentice = {
+    deny_all = true
+    deny_msg = "我们跟随慕容公子，不收徒。"
+  }
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -1205,6 +1260,17 @@ item_desc = {
       description = "他是慕容家四大家臣之首，功力最为深厚。"
   gender = "男性"
   age = 42
+  # LPC d/yanziwu/npc/deng.c：inherit F_GUARDER + attempt_apprentice 拒收。
+  meta = {
+    guarder = {
+      family = "慕容世家"
+      msgs = {}
+    }
+  }
+  apprentice = {
+    deny_all = true
+    deny_msg = "我们跟随慕容公子，不收徒。"
+  }
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -1257,6 +1323,17 @@ item_desc = {
       description = "他是慕容家四大家臣之四，最喜欢打架，轻易却不服输。"
   gender = "男性"
   age = 28
+  # LPC d/yanziwu/npc/feng.c：inherit F_GUARDER/F_COAGENT + attempt_apprentice 拒收。
+  meta = {
+    guarder = {
+      family = "慕容世家"
+      msgs = {}
+    }
+  }
+  apprentice = {
+    deny_all = true
+    deny_msg = "我们跟随慕容公子，不收徒。"
+  }
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -1318,6 +1395,17 @@ item_desc = {
       description = "他是慕容家四大家臣之二，为人稳重。"
   gender = "男性"
   age = 35
+  # LPC d/yanziwu/npc/gongye.c：inherit F_GUARDER + attempt_apprentice 拒收。
+  meta = {
+    guarder = {
+      family = "慕容世家"
+      msgs = {}
+    }
+  }
+  apprentice = {
+    deny_all = true
+    deny_msg = "我们跟随慕容公子，不收徒。"
+  }
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
   combat = {
@@ -1583,6 +1671,7 @@ chats = [
         unit = "双"
         material = "cloth"
         armor = 1
+        female_only = true
       }
     }
 
@@ -1625,6 +1714,8 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 1
+        armor_prop = { personality = 3 }
+        female_only = true
       }
     }
 
@@ -1667,6 +1758,8 @@ chats = [
         unit = "件"
         material = "cloth"
         armor = 1
+        armor_prop = { personality = 3 }
+        female_only = true
       }
     }
 
@@ -1692,6 +1785,7 @@ chats = [
             remaining = 8
             type = "water"
         }
+        liquid_type = "water"
       }
     }
 
@@ -1740,6 +1834,7 @@ chats = [
         weight = 1500
         unit = "块"
         food = 20
+        food_remaining = 4
       }
     }
 
@@ -1758,7 +1853,7 @@ chats = [
 
       meta = {
         unit = "粒"
-      
+        only_do_effect = true
         medicine = { jing = 1000 qi = 2000 }
         effect = {
           kind = "pill"

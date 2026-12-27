@@ -251,9 +251,14 @@ defmodule Kantele.Character.SkillsEvent do
   # ---- 学徒侧 ----
 
   def learn_result(conn, %{data: %{skill: nil, failure_message: message}}) do
-    conn
-    |> render(CommandView, "text", %{text: message})
-    |> prompt(CommandView, "prompt", %{})
+    conn =
+      if is_binary(message) and message != "" do
+        render(conn, CommandView, "text", %{text: message})
+      else
+        conn
+      end
+
+    prompt(conn, CommandView, "prompt", %{})
   end
 
   def learn_result(conn, %{data: %{skill: skill}} = event) do
