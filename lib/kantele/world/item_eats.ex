@@ -33,6 +33,10 @@ defmodule Kantele.World.ItemEats do
   defp handler("wudang:items.renshenguo"), do: &__MODULE__.WudangRenshenguo.eat/4
   defp handler("emei:pantao"), do: &__MODULE__.EmeiPantao.eat/4
   defp handler("emei:items.pantao"), do: &__MODULE__.EmeiPantao.eat/4
+  defp handler("guanwai:renshen"), do: &__MODULE__.GuanwaiRenshen.eat/4
+  defp handler("guanwai:items.renshen"), do: &__MODULE__.GuanwaiRenshen.eat/4
+  defp handler("guanwai:shouwu"), do: &__MODULE__.GuanwaiShouwu.eat/4
+  defp handler("guanwai:items.shouwu"), do: &__MODULE__.GuanwaiShouwu.eat/4
   defp handler(_), do: nil
 
   defmodule MeizhuangZhuguo do
@@ -267,6 +271,90 @@ defmodule Kantele.World.ItemEats do
          |> put_character(character)
          |> Helpers.broadcast_vision(character.room_id, @vision, exclude_actor: true)
          |> Helpers.render_to_player(String.replace(@vision, "$N", "你"))}
+      end
+    end
+  end
+
+  defmodule GuanwaiRenshen do
+    @moduledoc "`d/guanwai/obj/renshen.c::do_effect`：老山参（max_neili>limit 时不可服，否则 max_neili +5 封顶，销毁）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.{NeiliLimit, Records}
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "$N服下一棵老山参，只觉一股暖流从丹田升起，内力根基似乎更深厚了。\n"
+    @blocked "你的内力根基已达上限，再服也无裨益。\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %{}
+      stats = character.meta.stats || %{}
+      max_neili = Map.get(vitals, :max_neili, 0) || 0
+      limit = NeiliLimit.current(stats, character)
+
+      cond do
+        max_neili >= limit ->
+          {:done, Helpers.render_to_player(conn, @blocked)}
+
+        true ->
+          new_max_neili = min(max_neili + 5, limit)
+          vitals = %{vitals | max_neili: new_max_neili, neili: new_max_neili}
+
+          character = %{
+            character
+            | meta: %{character.meta | vitals: vitals},
+              inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+          }
+
+          Records.save(character)
+
+          {:done,
+           conn
+           |> put_character(character)
+           |> Helpers.broadcast_vision(character.room_id, @vision, exclude_actor: true)
+           |> Helpers.render_to_player(String.replace(@vision, "$N", "你"))}
+      end
+    end
+  end
+
+  defmodule GuanwaiShouwu do
+    @moduledoc "`d/guanwai/obj/shouwu.c::do_effect`：何首乌（max_neili>limit 时不可服，否则 max_neili +5 封顶，销毁）。"
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.{NeiliLimit, Records}
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "$N服下一棵何首乌，只觉全身气血舒畅，内力根基似乎更深厚了。\n"
+    @blocked "你的内力根基已达上限，再服也无裨益。\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %{}
+      stats = character.meta.stats || %{}
+      max_neili = Map.get(vitals, :max_neili, 0) || 0
+      limit = NeiliLimit.current(stats, character)
+
+      cond do
+        max_neili >= limit ->
+          {:done, Helpers.render_to_player(conn, @blocked)}
+
+        true ->
+          new_max_neili = min(max_neili + 5, limit)
+          vitals = %{vitals | max_neili: new_max_neili, neili: new_max_neili}
+
+          character = %{
+            character
+            | meta: %{character.meta | vitals: vitals},
+              inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+          }
+
+          Records.save(character)
+
+          {:done,
+           conn
+           |> put_character(character)
+           |> Helpers.broadcast_vision(character.room_id, @vision, exclude_actor: true)
+           |> Helpers.render_to_player(String.replace(@vision, "$N", "你"))}
       end
     end
   end

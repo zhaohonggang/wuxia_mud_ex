@@ -237,6 +237,14 @@ zones "guanwai" {
       flags = [
         "outdoors"
       ]
+valid_leave = [
+{
+   condition = "dir == 'east'"
+direction = "east"
+  message = "一股刺骨的寒风吹过，你只觉得浑身的血液都快被冻住了！"
+}
+
+]
     }
 
   room_exits "dongcheng" {
@@ -544,6 +552,14 @@ direction = "west"
   flags = [
     "sleep_room"
   ]
+valid_leave = [
+{
+   condition = "dir == 'out'"
+direction = ~
+  message = "二楼没有「out」方向的出口。"
+}
+
+]
     }
 
   room_exits "kedian2" {
