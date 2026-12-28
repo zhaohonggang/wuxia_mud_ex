@@ -1585,13 +1585,19 @@ defmodule Kantele.World.Room do
                   deny
 
                 :allow ->
-                  case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
-                    true ->
-                      vetoes = Map.get(room, :exit_vetoes, []) || []
-                      apply_vetoes(vetoes, room, context, mover, dir)
+                  case jingzhou_vetoes(room, context, mover, dir) do
+                    {:deny, _} = deny ->
+                      deny
 
-                    _ ->
-                      :allow
+                    :allow ->
+                      case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
+                        true ->
+                          vetoes = Map.get(room, :exit_vetoes, []) || []
+                          apply_vetoes(vetoes, room, context, mover, dir)
+
+                        _ ->
+                          :allow
+                      end
                   end
               end
           end
@@ -1620,6 +1626,254 @@ defmodule Kantele.World.Room do
     rescue
       _ -> :allow
     end
+
+    # #59 jingzhou valid_leave vetoes（守门/条件拦截，始终生效）
+    # 覆盖：jzyamen south（衙役）、kedian up（店小二 rent_paid）、lcmen east（官兵）、
+    # shikuang1/2 southdown/northeast/northup（炸山雷管）、wanghouse north（家丁）、
+    # ymzhengting east（凌翰林）、huayuan west/east（管家）、huayuan all dirs（头晕）。
+    defp jingzhou_vetoes(room, context, mover, dir) do
+      cond do
+        Map.get(room, :id) == "jingzhou:jzyamen" and dir == "south" ->
+          jingzhou_jzyamen_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "jingzhou:kedian" and dir == "up" ->
+          jingzhou_kedian_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "jingzhou:lcmen" and dir == "east" ->
+          jingzhou_lcmen_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "jingzhou:shikuang1" and dir in ["southdown", "northeast"] ->
+          jingzhou_shikuang1_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "jingzhou:shikuang2" and
+            dir in ["southdown", "northeast", "northup"] ->
+          jingzhou_shikuang2_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "jingzhou:wanghouse" and dir == "north" ->
+          jingzhou_wanghouse_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "jingzhou:ymzhengting" and dir == "east" ->
+          jingzhou_ymzhengting_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "jingzhou:huayuan" and dir in ["west", "east"] ->
+          jingzhou_huayuan_guarder_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "jingzhou:huayuan" ->
+          jingzhou_huayuan_dizzy_veto(room, context, mover, dir)
+
+        true ->
+          :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    # #59 jingzhou jzyamen south：衙役守门（flat deny，NPC 在场即拦截）
+    # LPC d/jingzhou/jzyamen.c::valid_leave：
+    #   if (dir == "south" && objectp(present("ya yi", environment(me))))
+    #       return notify_fail("衙役齐声喝道：威……武……\n");
+    defp jingzhou_jzyamen_veto(%{id: "jingzhou:jzyamen"} = _room, context, _mover, "south") do
+      blocker =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+          name == "衙役" or "ya yi" in aliases
+        end)
+
+      case blocker do
+        nil -> :allow
+        _ -> {:deny, "衙役齐声喝道：威……武……\n"}
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_jzyamen_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 jingzhou lcmen east：官兵守门（flat deny）
+    # LPC d/jingzhou/lcmen.c::valid_leave：
+    #   if (dir == "east" && objectp(present("guan bing", environment(me))))
+    #       return notify_fail("官兵一把拦住你，骂道：粮仓重地，岂是你们这些泥腿子随便来得的？\n");
+    defp jingzhou_lcmen_veto(%{id: "jingzhou:lcmen"} = _room, context, _mover, "east") do
+      blocker =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+          name == "官兵" or "guan bing" in aliases
+        end)
+
+      case blocker do
+        nil -> :allow
+        _ -> {:deny, "官兵一把拦住你，骂道：粮仓重地，岂是你们这些泥腿子随便来得的？\n"}
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_lcmen_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 jingzhou wanghouse north：家丁守门（flat deny）
+    # LPC d/jingzhou/wanghouse.c::valid_leave：
+    #   if (dir == "north" && objectp(present("jia ding", environment(me))))
+    #       return notify_fail("家丁拦住你骂道：什么东西，居然连万老爷的府邸都敢乱闯！\n");
+    defp jingzhou_wanghouse_veto(%{id: "jingzhou:wanghouse"} = _room, context, _mover, "north") do
+      blocker =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+          name == "家丁" or "jia ding" in aliases
+        end)
+
+      case blocker do
+        nil -> :allow
+        _ -> {:deny, "家丁拦住你骂道：什么东西，居然连万老爷的府邸都敢乱闯！\n"}
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_wanghouse_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 jingzhou ymzhengting east：凌翰林守门（flat deny，非巫师）
+    # LPC d/jingzhou/ymzhengting.c::valid_leave：
+    #   if (!wizardp(me) && objectp(present("ling tuisi", environment(me))) && dir == "east")
+    #       return notify_fail("凌翰林挡住了你：请勿入牢房。\n");
+    defp jingzhou_ymzhengting_veto(%{id: "jingzhou:ymzhengting"} = _room, context, _mover, "east") do
+      blocker =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+          name == "凌翰林" or "ling tuisi" in aliases
+        end)
+
+      case blocker do
+        nil -> :allow
+        _ -> {:deny, "凌翰林挡住了你：请勿入牢房。\n"}
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_ymzhengting_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 jingzhou huayuan west/east：管家守门（flat deny，非巫师）
+    # LPC d/jingzhou/huayuan.c 或 afang.c::valid_leave：
+    #   if (!wizardp(me) && objectp(present("guan jia", environment(me))) && (dir == "west" || dir == "east"))
+    #       return notify_fail("管家挡住了你：请勿入内宅。\n");
+    defp jingzhou_huayuan_guarder_veto(%{id: "jingzhou:huayuan"} = _room, context, _mover, dir)
+         when dir in ["west", "east"] do
+      blocker =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+          name == "管家" or "guan jia" in aliases
+        end)
+
+      case blocker do
+        nil ->
+          # 管家不在场，继续检查头晕（huayuan 所有方向均可能头晕）
+          jingzhou_huayuan_dizzy_veto(%{id: "jingzhou:huayuan"}, context, _mover, dir)
+
+        _ ->
+          {:deny, "管家挡住了你：请勿入内宅。\n"}
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_huayuan_guarder_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 jingzhou kedian up：店小二检查 rent_paid（条件拦截）
+    # LPC d/jingzhou/kedian.c::valid_leave：
+    #   if (! me->query_temp("rent_paid") && dir == "up")
+    #       return notify_fail("店小二一下挡在楼梯前，白眼一翻：怎麽着，想白住啊！\n");
+    defp jingzhou_kedian_veto(%{id: "jingzhou:kedian"} = _room, _context, mover, "up") do
+      temp = Map.get(Map.get(mover, :meta, %{}), :temp, %{})
+      rent_paid = Map.get(temp, "rent_paid")
+
+      cond do
+        rent_paid in [nil, false] ->
+          {:deny, "店小二一下挡在楼梯前，白眼一翻：怎麽着，想白住啊！\n"}
+
+        true ->
+          :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_kedian_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 jingzhou shikuang1 southdown/northeast：炸山雷管未拔（条件拦截）
+    # LPC d/jingzhou/shikuang1.c::valid_leave：
+    #   if ((dir == "southdown" || dir == "northeast") && me->query("zha/山") == 1)
+    #       return notify_fail("你的雷管还插在那里，想留下来害人吗？\n");
+    defp jingzhou_shikuang1_veto(%{id: "jingzhou:shikuang1"} = _room, _context, mover, dir)
+         when dir in ["southdown", "northeast"] do
+      temp = Map.get(Map.get(mover, :meta, %{}), :temp, %{})
+      zha = Map.get(temp, "zha/山")
+
+      cond do
+        zha in ["1", 1] -> {:deny, "你的雷管还插在那里，想留下来害人吗？\n"}
+        true -> :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_shikuang1_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 jingzhou shikuang2 southdown/northeast/northup：炸山雷管未拔（条件拦截）
+    # LPC d/jingzhou/shikuang2.c::valid_leave：
+    #   if ((dir == "southdown" || dir == "northeast") && me->query("zha/山") == 1)
+    #   if (dir == "northup" && me->query_temp("zha/山") == 1)
+    defp jingzhou_shikuang2_veto(%{id: "jingzhou:shikuang2"} = _room, _context, mover, dir)
+         when dir in ["southdown", "northeast"] do
+      temp = Map.get(Map.get(mover, :meta, %{}), :temp, %{})
+      zha = Map.get(temp, "zha/山")
+
+      cond do
+        zha in ["1", 1] -> {:deny, "你的雷管还插在那里，想留下来害人吗？\n"}
+        true -> :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_shikuang2_veto(%{id: "jingzhou:shikuang2"} = _room, _context, mover, "northup") do
+      temp = Map.get(Map.get(mover, :meta, %{}), :temp, %{})
+      zha = Map.get(temp, "zha/山")
+
+      cond do
+        zha in ["1", 1] -> {:deny, "你的雷管还插在那里，想留下来害人吗？\n"}
+        true -> :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_shikuang2_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 jingzhou huayuan all dirs：花园头晕（条件拦截，未喝金波旬花）
+    # LPC d/jingzhou/huayuan.c::valid_leave：
+    #   if (!(me->query_temp("jinboxunhua")) && !wizardp(me) && userp(me))
+    #       message_vision(...摔倒...);
+    defp jingzhou_huayuan_dizzy_veto(%{id: "jingzhou:huayuan"} = _room, _context, mover, _dir) do
+      temp = Map.get(Map.get(mover, :meta, %{}), :temp, %{})
+      jinboxunhua = Map.get(temp, "jinboxunhua")
+
+      cond do
+        jinboxunhua in [nil, false] ->
+          {:deny, "你突然头晕目旋摔倒在地。\n"}
+
+        true ->
+          :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp jingzhou_huayuan_dizzy_veto(_room, _context, _mover, _dir), do: :allow
 
     # #59 kaifeng hh_damen north：杨成协/蒋四根守门
     # LPC d/kaifeng/hh_damen.c::valid_leave：
