@@ -113,31 +113,55 @@ defmodule Kantele.SectMaster do
   # 「force」自己没有 unlock 段，但周伯通的 zuoyou-hubo 段管着它。
   # 已入门弟子不再走 recognize_apprentice，故只在非嫡传时判定。
   defp recognize_apprentice_reply(teacher, student, skill) do
-    my_family = family_of(teacher)
+    # #60 衡阳猎人 `d/hengyang/npc/hunter.c::recognize_apprentice`：
+    #   if (!me->query_temp("marks/hunter")) return 0;   // 由 skill valid_learn 给「素无往来」
+    #   if (skill != "training" && skill != "hunting") { say("我只能传授你..."); return -1; }
+    #   return 1;
+    if hunter_teacher?(teacher) do
+      cond do
+        not Kantele.NPC.Hunter.hunter_mark?(student) ->
+          nil
 
-    if Family.is_apprentice_of?(my_family, family_of(student)) do
-      nil
+        normalize_skill(skill) in ["training", "hunting"] ->
+          nil
+
+        true ->
+          {:error, "我只能传授你驭兽术(training)和狩猎技巧(hunting)。"}
+      end
     else
-      teach = Map.get(meta_of(teacher), :teach) || %{}
-      unlocks = Map.get(teach, :no_teach_unlock) || %{}
+      my_family = family_of(teacher)
 
-      Enum.find_value(unlocks, fn {_key, unlock} ->
-        cond do
-          not (is_map(unlock) and is_binary(Map.get(unlock, :restricted_skill))) ->
-            nil
+      if Family.is_apprentice_of?(my_family, family_of(student)) do
+        nil
+      else
+        teach = Map.get(meta_of(teacher), :teach) || %{}
+        unlocks = Map.get(teach, :no_teach_unlock) || %{}
 
-          not has_mark?(student, Map.get(unlock, :mark)) ->
-            nil
+        Enum.find_value(unlocks, fn {_key, unlock} ->
+          cond do
+            not (is_map(unlock) and is_binary(Map.get(unlock, :restricted_skill))) ->
+              nil
 
-          normalize_skill(skill) == normalize_skill(Map.get(unlock, :restricted_skill)) ->
-            nil
+            not has_mark?(student, Map.get(unlock, :mark)) ->
+              nil
 
-          true ->
-            {:error, Map.get(unlock, :wrong_skill_deny) || "你的武功比我还好，你教我还差不多。"}
-        end
-      end)
+            normalize_skill(skill) == normalize_skill(Map.get(unlock, :restricted_skill)) ->
+              nil
+
+            true ->
+              {:error, Map.get(unlock, :wrong_skill_deny) || "你的武功比我还好，你教我还差不多。"}
+          end
+        end)
+      end
     end
   end
+
+  defp hunter_teacher?(teacher) when is_map(teacher) do
+    id = teacher |> Map.get(:id) |> to_string()
+    String.contains?(id, "hunter") or Map.get(teacher, :name) == "猎人"
+  end
+
+  defp hunter_teacher?(_), do: false
 
   defp has_mark?(_student, mark) when not is_binary(mark), do: false
 

@@ -125,6 +125,9 @@ defmodule Kantele.World.NpcInit do
       xiyu_init?(npc, player) ->
         Kantele.World.NpcInit.Xiyu.init(npc, player, conn)
 
+      Kantele.World.NpcInit.Hengyang.xiaoer?(npc) ->
+        Kantele.World.NpcInit.Hengyang.init(npc, player, conn)
+
       snake_init?(npc, player) ->
         trigger_snake_init(npc, player)
         :skip

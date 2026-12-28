@@ -1565,44 +1565,80 @@ defmodule Kantele.World.Room do
     end
 
     def check_exit_vetoes(room, context, mover, dir) do
-      # #56 LPC d/hangzhou/loveroom.c::valid_leave：
-      #   if (me->query("id") != query("order_owner")) return 1;
-      #   return notify_fail("先用 order end 结束后再走.\n");
-      # 依赖房间 state 的 order_owner（非 mover.meta.temp），数据驱动 LpcCondition
-      # 无法求值；按房间 id 特化，忠实保留拦阻方向与提示文案。
-      case quanzhen_jingxiushi_veto(room, context, mover, dir) do
+      # #60 衡阳黑沙潭 `d/hengyang/heishatan.c::valid_leave`：
+      #   if ((random(dodge) <= 30) && dir=="up") return notify_fail(...);
+      #   if ((random(dodge) <= 35) && dir=="up") return notify_fail(...);
+      #   if ((random(dodge) <= 40) && dir=="up") return notify_fail(...);
+      # LPC 连掷三次 random(dodge)（random(0)==0）；UCL 的三条 valid_leave
+      # 只带 message 无 condition，会被 apply_vetoes 跳过，故在此按原序补齐。
+      case heishatan_veto(room, mover, dir) do
         {:deny, _} = deny ->
           deny
 
         :allow ->
-          case loveroom_order_veto(room, mover) do
+          # #56 LPC d/hangzhou/loveroom.c::valid_leave：
+          #   if (me->query("id") != query("order_owner")) return 1;
+          #   return notify_fail("先用 order end 结束后再走.\n");
+          # 依赖房间 state 的 order_owner（非 mover.meta.temp），数据驱动 LpcCondition
+          # 无法求值；按房间 id 特化，忠实保留拦阻方向与提示文案。
+          case quanzhen_jingxiushi_veto(room, context, mover, dir) do
             {:deny, _} = deny ->
               deny
 
             :allow ->
-              case kaifeng_vetoes(room, context, mover, dir) do
+              case loveroom_order_veto(room, mover) do
                 {:deny, _} = deny ->
                   deny
 
                 :allow ->
-                  case jingzhou_vetoes(room, context, mover, dir) do
+                  case kaifeng_vetoes(room, context, mover, dir) do
                     {:deny, _} = deny ->
                       deny
 
                     :allow ->
-                      case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
-                        true ->
-                          vetoes = Map.get(room, :exit_vetoes, []) || []
-                          apply_vetoes(vetoes, room, context, mover, dir)
+                      case jingzhou_vetoes(room, context, mover, dir) do
+                        {:deny, _} = deny ->
+                          deny
 
-                        _ ->
-                          :allow
+                        :allow ->
+                          case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
+                            true ->
+                              vetoes = Map.get(room, :exit_vetoes, []) || []
+                              apply_vetoes(vetoes, room, context, mover, dir)
+
+                            _ ->
+                              :allow
+                          end
                       end
                   end
               end
           end
       end
     end
+
+    # #60 黑沙潭向上跃瀑布的三次轻功掷骰（LPC random(dodge) <= 30/35/40）。
+    defp heishatan_veto(%{id: "hengyang:heishatan"}, mover, "up") do
+      stats = Map.get(Map.get(mover, :meta, %{}), :stats) || %{}
+      dodge = Kantele.Character.Stats.skill(stats, "dodge") || 0
+
+      roll = fn -> if dodge > 0, do: :rand.uniform(dodge) - 1, else: 0 end
+
+      cond do
+        roll.() <= 30 ->
+          {:deny, "你使劲儿一蹦，离瀑布顶还有数丈远就掉了下来，摔的鼻青脸肿。\n"}
+
+        roll.() <= 35 ->
+          {:deny, "你奋力一跃，却离瀑布顶还有一丈多远，看来是白费力气。\n"}
+
+        roll.() <= 40 ->
+          {:deny, "你纵身而起，离瀑布顶只差一点点了，再加把劲。\n"}
+
+        true ->
+          :allow
+      end
+    end
+
+    defp heishatan_veto(_room, _mover, _dir), do: :allow
 
     # #59 kaifeng valid_leave vetoes（四个房间的守卫拦截）
     # 分发到各房间的专用 veto 函数，始终生效（不受 enforce_exit_vetoes 开关控制）。

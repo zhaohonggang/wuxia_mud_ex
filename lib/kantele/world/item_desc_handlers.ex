@@ -36,7 +36,8 @@ defmodule Kantele.World.ItemDescHandlers do
       "room_temp" => {Kantele.World.ItemDescHandlers.RoomTempText, :run}
     },
     "hengyang:zigaihole" => %{
-      "room_temp" => {Kantele.World.ItemDescHandlers.RoomTempText, :run}
+      "room_temp" => {Kantele.World.ItemDescHandlers.RoomTempText, :run},
+      "room_temp_tiers" => {Kantele.World.ItemDescHandlers.RoomTempTiers, :run}
     },
     "guanwai:jingxiu" => %{
       "room_occupancy" => {Kantele.World.ItemDescHandlers.RoomOccupancyText, :run}

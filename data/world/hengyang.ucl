@@ -880,7 +880,9 @@ item_desc_dynamic = [
  }
 ]
   actions = {
+    canwu = "do_canwu"
     gua = "do_gua"
+    think = "do_canwu"
   }
     }
 
@@ -2099,6 +2101,7 @@ item_desc = {
  bed = "一张非常粗陋的石床，上面却沾满了灰尘。"
  quanshui = "一股清泉源源地从底下涌出，水质清澈，令人忍不住想喝(he)上两口。"
  bei = "上书：天 泉 之 水 字峰遒劲有力。"
+ bi = "你仔细一看，石壁上刻着五个手持长剑的小人，每人各使一招，细看下像是一套剑法。你越看越起劲，忍不住想跟着学(xue)起来。\n\n  ●>              ●           ●                ●               ●\n  --v|           --v|        //>---           //             --v|^\n  /<               /<         //>               <              /<\n\n 天柱云气    泉鸣芙蓉    鹤翔紫盖        雁回祝融       石磬钟声\n"
 }
   actions = {
     ba = "do_ba"
@@ -2252,6 +2255,8 @@ item_desc = {
 }
   actions = {
     climb = "do_climb"
+    jump = "do_tiao"
+    tiao = "do_tiao"
   }
     flags = [
       "outdoors"
@@ -2638,6 +2643,14 @@ behavior_config = {
       key = "marks/移"
       hidden = "一张石桌，上面已布满了灰尘。"
       shown = "石桌像是已被人推开，下面露出一个坑(keng)来。"
+    }
+    keng = {
+      kind = "room_temp_tiers"
+      tiers = [
+        { key = "marks/拿" text = "这个坑中像是藏东西的，但里面空空如也，显然里面的东西已被人拿走了。" },
+        { key = "marks/移" text = "只见里面放着一本(book)，你忍不住想拿(pick)来看看。" }
+      ]
+      default = "你要看什么？"
     }
   }
   actions = {
@@ -3341,7 +3354,7 @@ chats = [
   ]
 
   engage = {
-    fight = { accept = true }
+    fight = { accept = true handler = "Kantele.NPC.HengyangTian" }
   }
   chat_msg_combat = ["blade.kuang"]
       engage = {

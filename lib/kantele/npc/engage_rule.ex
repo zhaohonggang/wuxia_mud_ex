@@ -65,6 +65,11 @@ defmodule Kantele.Npc.EngageRule do
     Kantele.NPC.OuyangKe.engage_decide(npc, attacker, type)
   end
 
+  # #60 田伯光 accept_fight：女性挑战者直接拒绝，男性放行。
+  defp dynamic_decide("Kantele.NPC.HengyangTian", npc, attacker, type) do
+    Kantele.NPC.HengyangTian.engage_decide(npc, attacker, type)
+  end
+
   # #968 周伯通 accept_fight：四道门 + competition_with（房间侧转 duel）。
   defp dynamic_decide("Kantele.NPC.ZhouBotong", npc, attacker, type) do
     Kantele.NPC.ZhouBotong.engage_decide(npc, attacker, type)

@@ -81,14 +81,14 @@
 | 55 | data/world/luoyang.comments.txt | 947 | 已完成 | luoyang_comments.md |
 | 56 | data/world/hangzhou.comments.txt | 964 | 待处理 | hangzhou_comments.md |
 | 57 | data/world/quanzhen.comments.txt | 1002 | 待处理 | quanzhen_comments.md |
-| 58 | data/world/kaifeng.comments.txt | 1153 | 待处理 | kaifeng_comments.md |
+| 58 | data/world/kaifeng.comments.txt | 1153 | 已完成（#59 全实现→kaifeng_comments.md；.comments.txt 已清空） | kaifeng_comments.md |
 | 59 | data/world/huashan.comments.txt | 1178 | 待处理 | huashan_comments.md |
 | 60 | data/world/tulong.comments.txt | 1215 | 待处理 | tulong_comments.md |
 | 61 | data/world/xiakedao.comments.txt | 1235 | 待处理 | xiakedao_comments.md |
 | 62 | data/world/wudu.comments.txt | 1299 | 待处理 | wudu_comments.md |
-| 63 | data/world/jingzhou.comments.txt | 1332 | 待处理 | jingzhou_comments.md |
+| 63 | data/world/jingzhou.comments.txt | 1332 | 已完成（#59/#60 valid_leave + dingdian + room_actions；commit `2520d29b`） | jingzhou_comments.md |
 | 64 | data/world/dali.comments.txt | 1399 | 已完成（58 块，全实现→dali_comments.md；.comments.txt 已清空） | dali_comments.md |
-| 65 | data/world/hengyang.comments.txt | 1438 | 待处理 | hengyang_comments.md |
+| 65 | data/world/hengyang.comments.txt | 1438 | 已完成（69 块全核对→hengyang_comments.md；.comments.txt 已清空） | hengyang_comments.md |
 | 66 | data/world/mingjiao.comments.txt | 1568 | 待处理 | mingjiao_comments.md |
 | 67 | data/world/changan.comments.txt | 2244 | 待处理 | changan_comments.md |
 | 68 | data/world/shaolin.comments.txt | 2598 | 待处理 | shaolin_comments.md |

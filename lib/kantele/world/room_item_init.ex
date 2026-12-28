@@ -306,6 +306,12 @@ defmodule Kantele.World.RoomItemInit do
     conn
   end
 
+  # #60 衡阳水莲洞 `zigai1.c`/`zigai2.c`/`zigai4.c` 的 `init()`：带火折开暗道 / 免 use fire
+  def on_enter(conn, room_id, _present_fun)
+      when room_id in ["hengyang:zigai1", "hengyang:zigai2", "hengyang:zigai4"] do
+    Kantele.World.RoomActions.Hengyang.CaveFireInit.on_enter(conn, room_id)
+  end
+
   def on_enter(conn, room_id, _present_fun) do
     ensure_wanjiegu_container_init(room_id)
     ensure_tiezhang_haigu_init(room_id)

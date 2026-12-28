@@ -12,7 +12,7 @@ defmodule Kantele.World.RoomActions.Hengyang.Liufugate.Push do
 
   @opened "$N走到门前，把门随便一推，居然就推开了大门！\n"
   @locked "门关得牢牢的，急切打不开！\n"
-  @closed "大门又缓缓地关上了。\n"
+  @closed "\n一阵咿咿呀呀门响，里面有人把大门给关上了。\n"
 
   @impl true
   def run(conn, %{trailing: arg, room_id: room_id}) do
@@ -27,8 +27,15 @@ defmodule Kantele.World.RoomActions.Hengyang.Liufugate.Push do
         :not_handled
 
       true ->
-        Push.reveal(conn, room_id, "enter", "hengyang:liufudayuan", @opened,
-          [{room_id, "enter", @closed}], 5)
+        Push.reveal(
+          conn,
+          room_id,
+          "enter",
+          "hengyang:liufudayuan",
+          @opened,
+          [{room_id, "enter", @closed}],
+          5
+        )
     end
   end
 

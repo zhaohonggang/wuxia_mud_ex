@@ -151,14 +151,16 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "hengyang:furong1" => %{
       "do_climb" => {Kantele.World.RoomActions.Hengyang.Furong1.Climb, :run},
-      "do_pull" => {Kantele.World.RoomActions.Hengyang.Furong1.Pull, :run}
+      "do_pull" => {Kantele.World.RoomActions.Hengyang.Furong1.Pull, :run},
+      "do_think" => {Kantele.World.RoomActions.Hengyang.Furong1.Think, :run}
     },
     # 摩天崖崖底：爬铁链(lian)上崖顶，轻功>80 成功，否则摔下扣 qi
     "motianya:mtyadi" => %{
       "do_climb" => {Kantele.World.RoomActions.Motianya.MtyadiClimb, :run}
     },
     "hengyang:zigaihole" => %{
-      "do_move" => {Kantele.World.RoomActions.Hengyang.Zigaihole.Move, :run}
+      "do_move" => {Kantele.World.RoomActions.Hengyang.Zigaihole.Move, :run},
+      "do_pick" => {Kantele.World.RoomActions.Hengyang.Zigaihole.Pick, :run}
     },
     "changan:kzsleep" => %{
       "do_bed" => {Kantele.World.RoomActions.Changan.Kzsleep.Bed, :run}
@@ -231,7 +233,8 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     # 状态变更：刮去山壁尘土（set_temp("gua")）解锁 look bi/pic1..3
     "hengyang:inzhushendong" => %{
-      "do_gua" => {Kantele.World.RoomActions.Hengyang.Inzhushendong.Gua, :run}
+      "do_gua" => {Kantele.World.RoomActions.Hengyang.Inzhushendong.Gua, :run},
+      "do_canwu" => {Kantele.World.RoomActions.Hengyang.Inzhushendong.Canwu, :run}
     },
     # 首个**覆盖全局命令**的移植：do_get 只在 `book/jing from|in hole` 且洞已开时
     # 接管，其余输入一律 `:not_handled` 交回全局 GetCommand（LPC 的三处 `return 0`）。
@@ -622,6 +625,31 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "jingzhou:shikuang2" => %{
       "do_zha" => {Kantele.World.RoomActions.Jingzhou.ShiKuang2.Zha, :run}
+    },
+    # #60 hengyang：UCL 已有 actions 的房间补齐 handler
+    "hengyang:henshan_chufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Hengyang.HenshanChufang.Serve, :run}
+    },
+    "hengyang:inhole3" => %{
+      "do_use" => {Kantele.World.RoomActions.Hengyang.Inhole3.Use, :run},
+      "do_zou" => {Kantele.World.RoomActions.Hengyang.Inhole3.Zou, :run}
+    },
+    "hengyang:ontree2" => %{
+      "do_la" => {Kantele.World.RoomActions.Hengyang.Ontree2.La, :run},
+      "do_tiao" => {Kantele.World.RoomActions.Hengyang.Ontree2.Tiao, :run}
+    },
+    "hengyang:tianquan_hole" => %{
+      "do_ba" => {Kantele.World.RoomActions.Hengyang.TianquanHole.Ba, :run},
+      "do_he" => {Kantele.World.RoomActions.Hengyang.TianquanHole.He, :run},
+      "do_xue" => {Kantele.World.RoomActions.Hengyang.TianquanHole.Xue, :run}
+    },
+    "hengyang:xuanya" => %{
+      "do_climb" => {Kantele.World.RoomActions.Hengyang.Xuanya.Climb, :run},
+      "do_tiao" => {Kantele.World.RoomActions.Hengyang.Xuanya.Tiao, :run}
+    },
+    "hengyang:zigai4" => %{
+      "do_use" => {Kantele.World.RoomActions.Hengyang.Zigai4.Use, :run},
+      "do_zou" => {Kantele.World.RoomActions.Hengyang.Zigai4.Zou, :run}
     },
     "hengyang:inhole2" => %{
       "do_use" => {Kantele.World.RoomActions.Hengyang.Inhole2.Use, :run}
