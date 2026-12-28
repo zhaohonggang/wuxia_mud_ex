@@ -176,7 +176,12 @@ defmodule Kantele.Character.GiveCommand do
             from_temp_newtitle:
               temp_of(conn.character, :newtitle) || temp_of(conn.character, "newtitle"),
             # #38 桃花岛老船夫 accept_object：赠予者 query_temp("出海")
-            from_temp_chuhai: temp_of(conn.character, "出海") || 0
+            from_temp_chuhai: temp_of(conn.character, "出海") || 0,
+            # #64 华山李铁嘴 accept_object：marks/李[234] 伪造书信状态机
+            from_temp_marks_li: temp_of(conn.character, "marks/李") || 0,
+            from_temp_marks_li2: temp_of(conn.character, "marks/李2") || 0,
+            from_temp_marks_li3: temp_of(conn.character, "marks/李3") || 0,
+            from_temp_marks_li4: temp_of(conn.character, "marks/李4") || 0
           })
           |> assign(:prompt, false)
         end

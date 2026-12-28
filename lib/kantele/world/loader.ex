@@ -1805,7 +1805,9 @@ defmodule Kantele.World.Loader do
            "quanzhen_zhangyao",
            # 丁典收绿菊花赠《神照经》（d/jingzhou/npc/dingdian.c accept_object）。
            "dingdian",
-           "dali_xiaoer"
+           "dali_xiaoer",
+           # #64 华山李铁嘴伪造书信/条幅状态机（d/huashan/npc/teller.c accept_object）
+           "huashan_teller"
          ] do
         %{
           kind: kind,

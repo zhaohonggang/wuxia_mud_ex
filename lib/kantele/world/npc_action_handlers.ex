@@ -347,6 +347,10 @@ defmodule Kantele.World.NpcActionHandlers do
     # #61 白猿 heal（d/mingjiao/npc/bigmonkey.c::do_lifeheal）
     "mingjiao:gudi4" => %{
       "heal" => {Kantele.World.NpcActions.MingjiaoBigmonkeyHeal, :run}
+    },
+    # #64 华山妙手郎中 accept zigong（d/huashan/npc/doctor.c::do_accept）
+    "huashan:doctorroom" => %{
+      "accept" => {Kantele.World.NpcActions.HuashanDoctor, :run}
     }
   }
 

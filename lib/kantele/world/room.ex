@@ -1678,17 +1678,29 @@ defmodule Kantele.World.Room do
                                       allow
 
                                     :allow ->
-                                      case Application.get_env(
-                                             :ex_venture,
-                                             :enforce_exit_vetoes,
-                                             false
-                                           ) do
-                                        true ->
-                                          vetoes = Map.get(room, :exit_vetoes, []) || []
-                                          apply_vetoes(vetoes, room, context, mover, dir)
+                                      case huashan_vetoes(room, context, mover, dir) do
+                                        {:deny, _} = deny ->
+                                          deny
 
-                                        _ ->
-                                          :allow
+                                        {:allow, _} = allow ->
+                                          allow
+
+                                        :allow ->
+                                          case Application.get_env(
+                                                 :ex_venture,
+                                                 :enforce_exit_vetoes,
+                                                 false
+                                               ) do
+                                            true ->
+                                              vetoes = Map.get(room, :exit_vetoes, []) || []
+                                              apply_vetoes(vetoes, room, context, mover, dir)
+
+                                            _ ->
+                                              :allow
+                                          end
+
+                                        other ->
+                                          other
                                       end
 
                                     other ->
@@ -1736,6 +1748,17 @@ defmodule Kantele.World.Room do
     # #63 屠龙 valid_leave 特化：岛边砸船门、万安寺十八金刚/蒙古兵/神箭八雄拦路。
     defp tulong_vetoes(room, context, mover, dir) do
       case Kantele.World.RoomActions.Tulong.Vetoes.check(room, context, mover, dir) do
+        {:deny, _} = deny -> deny
+        {:allow, _} = allow -> allow
+        other -> other
+      end
+    rescue
+      _ -> :allow
+    end
+
+    # #64 华山 valid_leave 特化：兵器房竹剑、施戴子守朝阳峰、小筑竹门占位/强制开门、山洞过洞文案。
+    defp huashan_vetoes(room, context, mover, dir) do
+      case Kantele.World.RoomActions.Huashan.Vetoes.check(room, context, mover, dir) do
         {:deny, _} = deny -> deny
         {:allow, _} = allow -> allow
         other -> other
@@ -3087,6 +3110,11 @@ defmodule Kantele.World.Room.GiveRequestEvent do
               bag_extra: Map.get(data, :bag_extra) || 0,
               # 巫师打造折扣（LPC moye.c wizardp 分支）
               wizard: Map.get(data, :wizard) || false,
+              # #64 华山李铁嘴 accept_object：marks/李[234] 伪造书信状态机
+              from_temp_marks_li: Map.get(data, :from_temp_marks_li) || 0,
+              from_temp_marks_li2: Map.get(data, :from_temp_marks_li2) || 0,
+              from_temp_marks_li3: Map.get(data, :from_temp_marks_li3) || 0,
+              from_temp_marks_li4: Map.get(data, :from_temp_marks_li4) || 0,
               reply_to: requester.pid
             })
         end
@@ -5613,9 +5641,38 @@ defmodule Kantele.World.Room.LookEvent do
       room.id == "xiakedao:zhuwu2" ->
         zhuwu2_long(base, characters)
 
+      # #64 华山·山洞：独孤求败在场时按是否开战追加描述，并过 sort_string(msg, 64, 4)
+      room.id == "huashan:shandong" ->
+        shandong_long(base, characters)
+
       true ->
         base
     end
+  end
+
+  # LPC d/huashan/shandong.c::long()：
+  #   ob = present("dugu qiubai", this_object());
+  #   if (!objectp(ob)) return sort_string(msg, 64, 4);
+  #   if (!ob->is_fighting()) msg += "只见一人坐在地上，手中抱着一柄竹剑，翻了复去的看，也不知道在研究什么。\n";
+  #   else msg += "只见一人正在与" + (ob->is_fighting(this_player()) ? "你" : "人") +
+  #               "激战，竹剑施展开来竟然有诺大的威力，真是匪夷所思。\n";
+  #   return sort_string(msg, 64, 4);
+  defp shandong_long(base, characters) do
+    msg =
+      case Enum.find(List.wrap(characters), &character_present?([&1], "dugu qiubai", "独孤求败")) do
+        nil ->
+          base
+
+        dugu ->
+          if fighting?(dugu) do
+            target = if fighting?(dugu, :player), do: "你", else: "人"
+            base <> "只见一人正在与" <> target <> "激战，竹剑施展开来竟然有诺大的威力，真是匪夷所思。\n"
+          else
+            base <> "只见一人坐在地上，手中抱着一柄竹剑，翻了复去的看，也不知道在研究什么。\n"
+          end
+      end
+
+    sort_string(msg, 64, 4)
   end
 
   # LPC d/dali/lushui.c::long()：

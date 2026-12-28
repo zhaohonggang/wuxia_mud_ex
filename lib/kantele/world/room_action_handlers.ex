@@ -78,7 +78,8 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_enter" => {Kantele.World.RoomActions.Quanzhou.Enter, :run}
     },
     "huashan:lianhua" => %{
-      "do_tiao" => {Kantele.World.RoomActions.Huashan.Lianhua.Tiao, :run}
+      "do_tiao" => {Kantele.World.RoomActions.Huashan.Lianhua.Tiao, :run},
+      "do_jump" => {Kantele.World.RoomActions.Huashan.Lianhua.Jump, :run}
     },
     # 剑冢：`move big stone` / `pick fir|sec|thi sword` / `jump lianhua` 与
     # `look fen` 组成独孤求败埋剑谜题（P5-4i）。
@@ -511,7 +512,9 @@ defmodule Kantele.World.RoomActionHandlers do
     "huashan:xiaolu2" => %{
       "do_push" => {Kantele.World.RoomActions.Huashan.Xiaolu2.Push, :run},
       # P5-6 收尾：do_knock 与 huashan:xiaolu2 的 do_push 同房，共用 RestKnock 原语
-      "do_knock" => {Kantele.World.RoomActions.Huashan.Xiaolu2.Knock, :run}
+      "do_knock" => {Kantele.World.RoomActions.Huashan.Xiaolu2.Knock, :run},
+      # #64 do_kick door|men：内力 <40/100 两档反噬，>=100 踹开竹门并定时自关
+      "do_kick" => {Kantele.World.RoomActions.Huashan.Xiaolu2.Kick, :run}
     },
     "hengyang:liufugate" => %{
       "do_push" => {Kantele.World.RoomActions.Hengyang.Liufugate.Push, :run},
@@ -1159,6 +1162,80 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "xiakedao:shidong10" => %{
       "do_canwu" => {Kantele.World.RoomActions.Xiakedao.Shidong10.Canwu, :run}
+    },
+
+    # ---- #64 huashan.comments.txt 全量迁移 ----
+    "huashan:buwei2" => %{
+      "do_move" => {Kantele.World.RoomActions.Huashan.Buwei2.Move, :run}
+    },
+    "huashan:chufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Huashan.Chufang.Serve, :run}
+    },
+    "huashan:jinshedong" => %{
+      "do_climb" => {Kantele.World.RoomActions.Huashan.Jinshedong, :run},
+      "do_ba" => {Kantele.World.RoomActions.Huashan.Jinshedong, :run},
+      "do_wa" => {Kantele.World.RoomActions.Huashan.Jinshedong, :run}
+    },
+    "huashan:jushi" => %{
+      "do_move" => {Kantele.World.RoomActions.Huashan.Jushi, :run},
+      "do_pick" => {Kantele.World.RoomActions.Huashan.Jushi, :run}
+    },
+    "huashan:jzroad5" => %{
+      "do_use" => {Kantele.World.RoomActions.Huashan.Jzroad5, :run},
+      "do_zuan" => {Kantele.World.RoomActions.Huashan.Jzroad5, :run}
+    },
+    "huashan:kuihua_1" => %{
+      "do_look" => {Kantele.World.RoomActions.Huashan.Kuihua1, :run}
+    },
+    "huashan:kuihua_2" => %{
+      "do_climb" => {Kantele.World.RoomActions.Huashan.Kuihua2, :run}
+    },
+    "huashan:lockroom1" => %{
+      "do_move" => {Kantele.World.RoomActions.Huashan.LockPuzzle, :run}
+    },
+    "huashan:lockroom2" => %{
+      "do_move" => {Kantele.World.RoomActions.Huashan.LockPuzzle, :run}
+    },
+    "huashan:lockroom3" => %{
+      "do_move" => {Kantele.World.RoomActions.Huashan.LockPuzzle, :run}
+    },
+    "huashan:lockroom4" => %{
+      "do_move" => {Kantele.World.RoomActions.Huashan.LockPuzzle, :run}
+    },
+    "huashan:lockroom5" => %{
+      "do_move" => {Kantele.World.RoomActions.Huashan.LockPuzzle, :run}
+    },
+    "huashan:lockroom6" => %{
+      "do_move" => {Kantele.World.RoomActions.Huashan.LockPuzzle, :run}
+    },
+    "huashan:sgyhole" => %{
+      "do_mianbi" => {Kantele.World.RoomActions.Huashan.Sgyhole.Mianbi, :run}
+    },
+    "huashan:sgyhole2" => %{
+      "do_mianbi" => {Kantele.World.RoomActions.Huashan.Sgyhole.Mianbi, :run},
+      "do_think" => {Kantele.World.RoomActions.Huashan.Sgyhole.Mianbi, :run}
+    },
+    "huashan:sgyhole3" => %{
+      "do_mianbi" => {Kantele.World.RoomActions.Huashan.Sgyhole.Mianbi, :run}
+    },
+    "huashan:sgyhole4" => %{
+      "do_mianbi" => {Kantele.World.RoomActions.Huashan.Sgyhole.Mianbi, :run}
+    },
+    "huashan:shanhongpb" => %{
+      "do_cross" => {Kantele.World.RoomActions.Huashan.Shanhongpb, :run},
+      "do_jump" => {Kantele.World.RoomActions.Huashan.Shanhongpb, :run}
+    },
+    "huashan:shufang" => %{
+      "do_zhengli" => {Kantele.World.RoomActions.Huashan.Shufang, :run}
+    },
+    "huashan:stone" => %{
+      "do_jump" => {Kantele.World.RoomActions.Huashan.Stone, :run}
+    },
+    "huashan:yunuci" => %{
+      "do_jump" => {Kantele.World.RoomActions.Huashan.Yunuci, :run}
+    },
+    "huashan:ziqitai" => %{
+      "do_climb" => {Kantele.World.RoomActions.Huashan.Ziqitai, :run}
     }
   }
 

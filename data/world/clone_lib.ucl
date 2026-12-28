@@ -5946,6 +5946,17 @@ zones "clone_lib" {
   ]
     }
 
+# #64 华山后山偷听剧情发放的袈裟（LPC /clone/lonely/book/kuihua1.c）
+    items "kuihua1" {
+      name = "袈裟"
+      aliases = ["jia sha", "jia", "sha", "cloth"]
+      description = "一件大红色的粗布袈裟，上面密密麻麻写满了小字。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+    }
+
 # 来自 LPC clone/lonely/book/kuihua3.c（create() 末尾 move("/d/fuzhou/liang")）
 
     items "kuihua3" {

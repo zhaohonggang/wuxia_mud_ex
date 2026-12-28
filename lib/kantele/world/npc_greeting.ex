@@ -148,6 +148,8 @@ defmodule Kantele.World.NpcGreeting do
   defp handler("xiakedao:dizi2"), do: &__MODULE__.XiakedaoDizi2.greet/2
   defp handler("xiakedao:dizi3"), do: &__MODULE__.XiakedaoDizi3.greet/2
   defp handler("xiakedao:xiaoer2"), do: &__MODULE__.XiakedaoXiaoer2.greet/2
+  # #64 华山任盈盈 `init()` + `greeting()` + `goway()`（d/huashan/npc/ren-yingying.c）
+  defp handler("huashan:ren_yingying"), do: &__MODULE__.HuashanRenYingying.greet/2
   defp handler(_), do: nil
 
   defp guanjia(job, tool_id, action) do
@@ -1222,5 +1224,75 @@ defmodule Kantele.World.NpcGreeting do
          ])
        ]}
     end
+  end
+
+  defmodule HuashanRenYingying do
+    @moduledoc """
+    #64 华山任盈盈（`d/huashan/npc/ren-yingying.c:59-85` `init()`/`greeting()`/`goway()`）：
+
+    ```c
+    void init() {
+        ::init();
+        if (interactive(ob = this_player()) && !is_fighting()) {
+            remove_call_out("greeting");
+            call_out("greeting", 2, ob);
+        }
+    }
+    void greeting(object ob) {
+        say("任盈盈微微叹了口气：“不知道我的令狐大哥在何方?\\n");
+        if (((int)ob->query_dex()>=25) && ((int)ob->query_int()>=25))
+        {
+            tell_object(ob,"任盈盈说道：请你务必找到我令狐大哥.\\n");
+            ob->set("marks/feng-qingyang",1);
+        }
+        tell_object(ob,"任盈盈所完这句话，飘然隐去.\\n");
+        call_out("goway",10);
+    }
+    void goway(){ destruct(this_object()); }
+    ```
+
+    房间广播 + `dex >= 25 && int >= 25` 时私发托付并设置持久标记
+    `marks/feng-qingyang`；最后 10 秒后结束 NPC 进程对应 LPC `goway()`。
+    延迟 2 秒的 `call_out("greeting", 2, ob)` 在交互体验上等价立即问候。
+    """
+
+    alias Kantele.Character.Stats
+
+    @say "任盈盈微微叹了口气：“不知道我的令狐大哥在何方?\n"
+    @ask "任盈盈说道：请你务必找到我令狐大哥.\n"
+    @vanish "任盈盈所完这句话，飘然隐去.\n"
+    @mark "marks/feng-qingyang"
+
+    def greet(npc, player) do
+      stats = (player.meta && player.meta.stats) || %{}
+
+      dex =
+        Stats.query_dex(%Stats{
+          dex: Map.get(stats, :dex) || 0,
+          skills: Map.get(stats, :skills) || %{}
+        })
+
+      effects =
+        if dex >= 25 and Stats.int(stats) >= 25 do
+          [{:set_mark, @mark, 1}, {:text, @ask}]
+        else
+          []
+        end
+
+      schedule_goway(npc)
+
+      {:say, [@say], {:trap_effects, effects ++ [{:text, @vanish}]}}
+    end
+
+    # LPC `call_out("goway", 10)` → `destruct(this_object())`：
+    # 用一次性 Task 延时结束 NPC 进程，避免玩家进程收到无法处理的裸消息。
+    defp schedule_goway(%{pid: pid}) when is_pid(pid) do
+      Task.start(fn ->
+        Process.sleep(10_000)
+        if Process.alive?(pid), do: Process.exit(pid, :shutdown)
+      end)
+    end
+
+    defp schedule_goway(_), do: :ok
   end
 end

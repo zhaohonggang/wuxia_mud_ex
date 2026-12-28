@@ -294,7 +294,7 @@ defmodule Kantele.World.NpcActionHandlersTest do
         &assert(&1 in rooms)
       )
 
-      assert length(rooms) == 50
+      assert length(rooms) == 52
     end
   end
 end

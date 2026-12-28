@@ -254,7 +254,7 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
     end
 
     @tag :world_data
-    test "无法合并的只剩 2 条，且都是表达能力不足而非遗漏" do
+    test "无法合并的只剩 1 条，且是表达能力不足而非遗漏" do
       world = Kantele.World.Loader.load()
 
       unscoped =
@@ -281,15 +281,16 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
       # #52 复核：`hengyang:nantian` 的 valid_leave 已在先前清理中移除（→ 3 条）；
       # #54 复核：`xiyu:xxh6` 的 `marks/花` 那条已补回 LPC 外层
       # `dir == "in" && present("caihua zi", environment(me))` 守卫（→ 2 条）。
-      assert length(unscoped) == 2,
-             "预期剩 2 条，实际 #{length(unscoped)}: #{inspect(unscoped)}"
+      # #64 复核：`huashan:bingqifang` 的转换残留 `j > 1` 已移除，改由
+      # `Kantele.World.RoomActions.Huashan.Vetoes.check/4` 按背包竹剑数量精确拦阻（→ 1 条）。
+      assert length(unscoped) == 1,
+             "预期剩 1 条，实际 #{length(unscoped)}: #{inspect(unscoped)}"
 
       joined = Enum.join(unscoped, " | ")
 
       # 依赖**目的地房间**内容，条件语言表达不了
       assert joined =~ "kediandayuan"
-      # 需要按 id 统计背包数量（转换残留 j > 1）
-      assert joined =~ "bingqifang"
+      refute joined =~ "bingqifang", "已由 Huashan.Vetoes 精确实现，不该再出现在未限定清单里"
       refute joined =~ "xxh6", "已补外层守卫，不该再出现在未限定清单里"
       refute joined =~ "qunyulou", "已补守卫，不该再出现在未限定清单里"
     end

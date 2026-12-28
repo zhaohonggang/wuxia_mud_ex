@@ -102,7 +102,9 @@ defmodule Kantele.World.InquiryHandlers do
     # #56 越女 teach_me()：女性/已会/身法/轻功四门 + 授 yuenv-jian 10 级
     "yuenv_teach_me" => Kantele.World.InquiryHandlers.YuenvTeachMe,
     # #61 胡青牛「疗伤」：明教弟子受伤才服丸回满（2 秒延时）
-    "mingjiao_hu_heal" => Kantele.World.InquiryHandlers.MingjiaoHuHeal
+    "mingjiao_hu_heal" => Kantele.World.InquiryHandlers.MingjiaoHuHeal,
+    # #64 华山李铁嘴「伪造」：say + write + set_temp("marks/李", 1)
+    "huashan_teller_forge" => Kantele.World.InquiryHandlers.HuashanTellerForge
   }
 
   @doc "按 `kind` 查处理模块；未知 kind 返回 nil（静默忽略）"

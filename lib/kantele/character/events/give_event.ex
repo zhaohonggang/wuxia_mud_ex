@@ -198,6 +198,9 @@ defmodule Kantele.Character.GiveEvent do
       {:dali_xiaoer} ->
         Kantele.World.DaliXiaoerAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:huashan_teller} ->
+        Kantele.World.HuashanTellerAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:jinhua_shoe} ->
         Kantele.World.JinhuaAccept.handle(conn, npc, item_instance, data, from_name)
 
@@ -379,6 +382,9 @@ defmodule Kantele.Character.GiveEvent do
           {:dali_xiaoer} ->
             acc
 
+          {:huashan_teller} ->
+            acc
+
           {:jinhua_shoe} ->
             acc
 
@@ -435,11 +441,12 @@ defmodule Kantele.Character.GiveEvent do
               {:hangzhou_xiaoer} -> {:hangzhou_xiaoer}
               {:hangzhou_jiangong} -> {:hangzhou_jiangong}
               {:dali_xiaoer} -> {:dali_xiaoer}
+              {:huashan_teller} -> {:huashan_teller}
               {:jinhua_shoe} -> {:jinhua_shoe}
-          {:wanjiegu_flower} -> {:wanjiegu_flower}
-          {:wanjiegu_diao} -> {:wanjiegu_diao}
-          {:dingdian} -> {:dingdian}
-          {:xiyu_maolv} -> {:xiyu_maolv}
+              {:wanjiegu_flower} -> {:wanjiegu_flower}
+              {:wanjiegu_diao} -> {:wanjiegu_diao}
+              {:dingdian} -> {:dingdian}
+              {:xiyu_maolv} -> {:xiyu_maolv}
               {:xiyu_caihua} -> {:xiyu_caihua}
               {:xiyu_shaonv_rent} -> {:xiyu_shaonv_rent}
               :miss -> acc
@@ -509,6 +516,9 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "dingdian"}, item) do
     if item.id == "jingzhou:juhua1", do: {:dingdian}, else: :miss
   end
+
+  # #64 华山李铁嘴 `accept_object`：任意物品均交 HuashanTellerAccept 按状态机分流。
+  defp rule_hit(%{kind: "huashan_teller"}, _item), do: {:huashan_teller}
 
   # #54 阿凡提收毛驴 / 采花子任意物品 / 维吾尔少女收 >= 5000 钱房租。
   defp rule_hit(%{kind: "xiyu_maolv"}, _item), do: {:xiyu_maolv}

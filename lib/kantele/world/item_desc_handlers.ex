@@ -25,6 +25,18 @@ defmodule Kantele.World.ItemDescHandlers do
     "huashan:jianzhong" => %{
       "room_state_tiers" => {Kantele.World.ItemDescHandlers.RoomStateTiers, :run}
     },
+    # 金蛇洞 `sword`：按 had_sword / had_miji 房间 state 切换剑柄描述（#64）。
+    "huashan:jinshedong" => %{
+      "room_state_tiers" => {Kantele.World.ItemDescHandlers.RoomStateTiers, :run}
+    },
+    # 小山路 `look_men`：门牌随开关/占用三态变化（#64）。
+    "huashan:xiaolu2" => %{
+      "look_men" => {Kantele.World.ItemDescHandlers.HuashanXiaolu2Men, :run}
+    },
+    # 峭壁 `look_door`：六室机关火炬状态（#64）。
+    "huashan:s" => %{
+      "look_door" => {Kantele.World.ItemDescHandlers.HuashanSLookDoor, :run}
+    },
     "shaolin:putiyuan" => %{
       "score_tiers" => {Kantele.World.ItemDescHandlers.ScoreTiers, :run},
       "room_state_tiers" => {Kantele.World.ItemDescHandlers.RoomStateTiers, :run}
