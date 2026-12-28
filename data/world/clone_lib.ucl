@@ -12624,7 +12624,7 @@ chats = [
 # LPC 跨区借用：id 前缀是来源区，避免同名 NPC 互相覆盖
     characters "kaifeng_oldwomen" {
       name = "烧香老太"
-      aliases = ["lao taitai", "lao", "taitai"]
+      aliases = ["kaifeng_oldwomen", "lao taitai", "lao", "taitai"]
       description = "见佛烧香的老太太。"
   gender = "女性"
   age = 64
@@ -12744,7 +12744,7 @@ chats = [
 # LPC 跨区借用：id 前缀是来源区，避免同名 NPC 互相覆盖
     characters "kaifeng_zhike" {
       name = "知客僧"
-      aliases = ["zhike seng", "seng"]
+      aliases = ["kaifeng_zhike", "zhike seng", "seng"]
       description = "一个精壮僧人。"
   gender = "男性"
   age = 34

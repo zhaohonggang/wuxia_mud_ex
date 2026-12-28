@@ -662,8 +662,21 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_think" => {Kantele.World.RoomActions.Jinshe.Shandong, :run},
       "do_pull" => {Kantele.World.RoomActions.Jinshe.Shandong, :run}
     },
+    "kaifeng:hh_chufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Kaifeng.HhChufang.Serve, :run}
+    },
     "kaifeng:hh_xiaozhu" => %{
       "do_move" => {Kantele.World.RoomActions.Kaifeng.HhXiaozhu.Move, :run}
+    },
+    # #59 kaifeng #7：藏剑楼二层 zou 走八卦练连环迷踪腿；三层/密室 think 参悟墙上剑法/拳法
+    "kaifeng:hh_jianlou2" => %{
+      "do_zou" => {Kantele.World.RoomActions.Kaifeng.HhJianlou2.Zou, :run}
+    },
+    "kaifeng:hh_jianlou3" => %{
+      "do_think" => {Kantele.World.RoomActions.Kaifeng.HhJianlou3.Think, :run}
+    },
+    "kaifeng:hh_mishi" => %{
+      "do_think" => {Kantele.World.RoomActions.Kaifeng.HhMishi.Think, :run}
     },
     "shaolin:beilin2" => %{
       "do_move" => {Kantele.World.RoomActions.Shaolin.Beilin2.Move, :run}

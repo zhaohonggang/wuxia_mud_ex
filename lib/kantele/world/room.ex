@@ -1336,8 +1336,8 @@ defmodule Kantele.World.Room do
         |> Enum.uniq()
 
       msgs = guarder.meta.guarder.msgs || %{}
-      stats = Map.get(mover.meta, :stats) || %{}
-      family_meta = Map.get(mover.meta, :family) || %{}
+      stats = Map.get(Map.get(mover, :meta, %{}), :stats) || %{}
+      family_meta = Map.get(Map.get(mover, :meta, %{}), :family) || %{}
 
       %{
         # LPC: if (!living(this_object())) return 1;  守卫倒下就放行。
@@ -1580,16 +1580,243 @@ defmodule Kantele.World.Room do
               deny
 
             :allow ->
-              case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
-                true ->
-                  vetoes = Map.get(room, :exit_vetoes, []) || []
-                  apply_vetoes(vetoes, room, context, mover, dir)
+              case kaifeng_vetoes(room, context, mover, dir) do
+                {:deny, _} = deny ->
+                  deny
 
-                _ ->
-                  :allow
+                :allow ->
+                  case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
+                    true ->
+                      vetoes = Map.get(room, :exit_vetoes, []) || []
+                      apply_vetoes(vetoes, room, context, mover, dir)
+
+                    _ ->
+                      :allow
+                  end
               end
           end
       end
+    end
+
+    # #59 kaifeng valid_leave vetoes（四个房间的守卫拦截）
+    # 分发到各房间的专用 veto 函数，始终生效（不受 enforce_exit_vetoes 开关控制）。
+    defp kaifeng_vetoes(room, context, mover, dir) do
+      cond do
+        Map.get(room, :id) == "kaifeng:hh_damen" and dir == "north" ->
+          kaifeng_hh_damen_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "kaifeng:hh_xiaozhu" and dir == "down" ->
+          kaifeng_hh_xiaozhu_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "kaifeng:hh_zhengting" and dir in ["east", "west", "north"] ->
+          kaifeng_hh_zhengting_veto(room, context, mover, dir)
+
+        Map.get(room, :id) == "kaifeng:kaifeng" and dir == "west" ->
+          kaifeng_kaifeng_veto(room, context, mover, dir)
+
+        true ->
+          :allow
+      end
+    rescue
+      _ -> :allow
+    end
+
+    # #59 kaifeng hh_damen north：杨成协/蒋四根守门
+    # LPC d/kaifeng/hh_damen.c::valid_leave：
+    #   if (dir != "north" || !present("yang chengxie") && !present("jiang sigen"))
+    #       return ::valid_leave(me, dir);
+    #   return guard->permit_pass(me, dir);
+    defp kaifeng_hh_damen_veto(%{id: "kaifeng:hh_damen"} = room, context, mover, "north") do
+      guarder =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+
+          name == "杨成协" or "yang chengxie" in aliases or
+            name == "蒋四根" or "jiang sigen" in aliases
+        end)
+
+      case guarder do
+        nil ->
+          :allow
+
+        guarder ->
+          opts = build_kaifeng_guarder_opts(guarder, mover)
+
+          case Guarder.permit_pass(opts) do
+            {:allow} ->
+              :allow
+
+            {:allow, pass_lines} ->
+              announce_guarder_pass(room, guarder, mover, pass_lines)
+              :allow
+
+            {:deny, msg} ->
+              {:deny, msg}
+          end
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp kaifeng_hh_damen_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 kaifeng hh_xiaozhu down：余鱼同守门（动态 down 出口，由 do_move 创建）
+    # LPC d/kaifeng/hh_xiaozhu.c::valid_leave：
+    #   if (dir != "down" || !objectp(yu = present("yu yutong", this_object())))
+    #       return ::valid_leave(me, dir);
+    #   return yu->permit_pass(me, dir);
+    defp kaifeng_hh_xiaozhu_veto(%{id: "kaifeng:hh_xiaozhu"} = room, context, mover, "down") do
+      guarder =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+          name == "余鱼同" or "yu yutong" in aliases
+        end)
+
+      case guarder do
+        nil ->
+          :allow
+
+        guarder ->
+          opts = build_kaifeng_guarder_opts(guarder, mover)
+
+          case Guarder.permit_pass(opts) do
+            {:allow} ->
+              :allow
+
+            {:allow, pass_lines} ->
+              announce_guarder_pass(room, guarder, mover, pass_lines)
+              :allow
+
+            {:deny, msg} ->
+              {:deny, msg}
+          end
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp kaifeng_hh_xiaozhu_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 kaifeng hh_zhengting east/west/north：文泰来守门
+    # LPC d/kaifeng/hh_zhengting.c::valid_leave：
+    #   if (dir != "east" && dir != "west" && dir != "north" || !present("wen tailai"))
+    #       return ::valid_leave(me, dir);
+    #   return wen->permit_pass(me, dir);
+    defp kaifeng_hh_zhengting_veto(%{id: "kaifeng:hh_zhengting"} = room, context, mover, dir)
+         when dir in ["east", "west", "north"] do
+      guarder =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+          name == "文泰来" or "wen tailai" in aliases
+        end)
+
+      case guarder do
+        nil ->
+          :allow
+
+        guarder ->
+          opts = build_kaifeng_guarder_opts(guarder, mover)
+
+          case Guarder.permit_pass(opts) do
+            {:allow} ->
+              :allow
+
+            {:allow, pass_lines} ->
+              announce_guarder_pass(room, guarder, mover, pass_lines)
+              :allow
+
+            {:deny, msg} ->
+              {:deny, msg}
+          end
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp kaifeng_hh_zhengting_veto(_room, _context, _mover, _dir), do: :allow
+
+    # #59 kaifeng west：张龙/赵虎 flat deny，不调用 permit_pass
+    # LPC d/kaifeng/kaifeng.c::valid_leave：
+    #   if (dir == "west" && present("zhang long") && living(ob))
+    #       return notify_fail("张龙一把拦住你，喝道：衙门重地，怎由闲杂人等随便进出。\n");
+    #   if (dir == "west" && present("zhao hu") && living(ob))
+    #       return notify_fail("赵虎一把拦住你，喝道：衙门重地，怎由闲杂人等随便进出。\n");
+    defp kaifeng_kaifeng_veto(%{id: "kaifeng:kaifeng"}, context, _mover, "west") do
+      blocker =
+        Enum.find(context.characters || [], fn c ->
+          name = Map.get(c, :name)
+          aliases = Map.get(Map.get(c, :meta, %{}), :aliases) || []
+          living? = not Map.get(Map.get(Map.get(c, :meta, %{}), :combat, %{}), :dead, false)
+
+          living? and
+            (name == "张龙" or "zhang long" in aliases or
+               name == "赵虎" or "zhao hu" in aliases)
+        end)
+
+      case blocker do
+        nil ->
+          :allow
+
+        guarder ->
+          name = Map.get(guarder, :name) || "守门人"
+          {:deny, "#{name}一把拦住你，喝道：衙门重地，怎由闲杂人等随便进出。\n"}
+      end
+    rescue
+      _ -> :allow
+    end
+
+    defp kaifeng_kaifeng_veto(_room, _context, _mover, _dir), do: :allow
+
+    # 构造 kaifeng 守卫的 permit_pass 参数（hardcode my_family = "红花会"，
+    # 因 clone_lib.ucl 中四名 Honghua 守卫均无 meta.guarder.family 配置）。
+    defp build_kaifeng_guarder_opts(guarder, mover) do
+      guarder_meta = Map.get(guarder, :meta, %{})
+      guarder_cfg = Map.get(guarder_meta, :guarder, %{})
+      guarder_combat = Map.get(guarder_meta, :combat, %{})
+
+      guest_family =
+        case Map.get(Map.get(mover, :meta, %{}), :family) do
+          nil -> nil
+          fam -> Map.get(fam, :name)
+        end
+
+      guest_born_family =
+        case Map.get(Map.get(mover, :meta, %{}), :family) do
+          nil -> nil
+          fam -> Map.get(fam, :born_family)
+        end
+
+      carried_families =
+        Map.get(mover, :meta, %{})
+        |> Map.get(:carrying, [])
+        |> List.wrap()
+        |> Enum.filter(&is_map/1)
+        |> Enum.map(&Map.get(Map.get(&1, :family) || %{}, :name))
+        |> Enum.reject(&is_nil/1)
+        |> Enum.uniq()
+
+      msgs = Map.get(guarder_cfg, :msgs) || %{}
+      stats = Map.get(Map.get(mover, :meta, %{}), :stats) || %{}
+      family_meta = Map.get(Map.get(mover, :meta, %{}), :family) || %{}
+
+      %{
+        living?: not Map.get(guarder_combat, :dead, false),
+        my_family: "红花会",
+        guest_family: guest_family,
+        guest_born_family: guest_born_family,
+        carried_families: carried_families,
+        msgs: msgs,
+        born_family_bypass: Map.get(guarder_cfg, :born_family_bypass),
+        allow_master_ids: Map.get(guarder_cfg, :allow_master_ids),
+        min_exp: Map.get(guarder_cfg, :min_exp),
+        min_skills: Map.get(guarder_cfg, :min_skills),
+        guest_master_id: Map.get(family_meta, :master_id),
+        guest_exp: Map.get(stats, :combat_exp, 0),
+        guest_skill_levels: Map.get(stats, :skills) || %{}
+      }
     end
 
     # #57 LPC d/quanzhen/jingxiushi.c::valid_leave：

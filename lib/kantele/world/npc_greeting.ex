@@ -39,6 +39,9 @@ defmodule Kantele.World.NpcGreeting do
       "wu sangui" -> &__MODULE__.KunmingWusangui.greet/2
       # 福州小贩：`d/fuzhou/npc/xiaofan.c` greeting() 女性不吆喝
       "fuzhou xiaofan" -> &__MODULE__.FuzhouXiaofan.greet/2
+      # #59 kaifeng 烧香老太 / 知客僧 条件问候
+      "kaifeng_oldwomen" -> &__MODULE__.KaifengOldWomen.greet/2
+      "kaifeng_zhike" -> &__MODULE__.KaifengZhike.greet/2
       _ -> nil
     end)
   end
@@ -977,20 +980,25 @@ defmodule Kantele.World.NpcGreeting do
         true ->
           case :rand.uniform(3) do
             1 ->
-              {:say, [
-                "{npc}对着{name}咧嘴一笑，装模作样地模仿起{name}的样子来。",
-                "{npc}深深地吸了口气，运功调息，恢复了些许精力。"
-              ]}
+              {:say,
+               [
+                 "{npc}对着{name}咧嘴一笑，装模作样地模仿起{name}的样子来。",
+                 "{npc}深深地吸了口气，运功调息，恢复了些许精力。"
+               ]}
+
             2 ->
-              {:say, [
-                "{npc}冲{name}打了个招呼。",
-                "{npc}运功疗伤，又调息片刻，精神看起来好多了。"
-              ]}
+              {:say,
+               [
+                 "{npc}冲{name}打了个招呼。",
+                 "{npc}运功疗伤，又调息片刻，精神看起来好多了。"
+               ]}
+
             _ ->
-              {:say, [
-                "{npc}瞪着{name}，目光如电。",
-                "{npc}大喝一声：今日便领教领教你的高招！"
-              ]}
+              {:say,
+               [
+                 "{npc}瞪着{name}，目光如电。",
+                 "{npc}大喝一声：今日便领教领教你的高招！"
+               ]}
           end
       end
     end
@@ -998,6 +1006,7 @@ defmodule Kantele.World.NpcGreeting do
     defp userp?(%{meta: %{combat: combat}}) when is_map(combat) do
       Map.get(combat, :player, false)
     end
+
     defp userp?(_), do: false
 
     defp wizard?(%{meta: %{wizard: true}}), do: true
@@ -1059,5 +1068,76 @@ defmodule Kantele.World.NpcGreeting do
       do: Map.get(meta, key) || Map.get(meta, Atom.to_string(key))
 
     defp player_meta(_, _), do: nil
+  end
+
+  # #59 kaifeng 烧香老太（`d/kaifeng/npc/oldwomen.c::greeting`）：
+  # 房间内有「香」时跪拜念词；否则对玩家叮嘱恭敬菩萨。
+  defmodule KaifengOldWomen do
+    @moduledoc """
+    开封 烧香老太（`d/kaifeng/npc/oldwomen.c::greeting`）：
+
+    房间内有「香」物品时，恭敬地向香跪倒，嘴里念念有词；
+    否则对玩家道：对菩萨要恭敬，要敬重鬼神。
+    """
+    alias Kantele.World.Room
+
+    def greet(npc, _player) do
+      case npc.room_id do
+        nil ->
+          :skip
+
+        rid when is_binary(rid) ->
+          case has_incense?(rid) do
+            true ->
+              {:say, ["#{npc.name}恭敬地向香跪倒，嘴里念念有词。"]}
+
+            false ->
+              {:say, ["#{npc.name}对你道：对菩萨要恭敬，要敬重鬼神。"]}
+          end
+
+        _ ->
+          :skip
+      end
+    rescue
+      _ -> :skip
+    end
+
+    defp has_incense?(room_id) do
+      case Room.snapshot(room_id) do
+        %{items: items} when is_list(items) ->
+          Enum.any?(items, fn item ->
+            id = Map.get(item, :item_id) || Map.get(item, :id) || ""
+            name = Map.get(item, :name) || ""
+            String.contains?(id, "xiang") or String.contains?(name, "香")
+          end)
+
+        _ ->
+          false
+      end
+    rescue
+      _ -> false
+    end
+  end
+
+  # #59 kaifeng 知客僧（`d/kaifeng/npc/zhike.c::greeting`）：
+  # 玩家是乞丐时挥袖驱逐；否则请去大殿上香。
+  defmodule KaifengZhike do
+    @moduledoc """
+    开封 知客僧（`d/kaifeng/npc/zhike.c::greeting`）：
+
+    玩家 id 为「qi gai」（乞丐）时，对着挥袖喝其离开；
+    否则请施主到大殿上香。
+    """
+    def greet(npc, player) do
+      cond do
+        player.id in ["qi gai", "player:qi gai"] or player.name == "乞丐" ->
+          {:say, ["#{npc.name}对着你连连挥袖：去，去去，一边去！"]}
+
+        true ->
+          {:say, ["#{npc.name}说道：施主请到大殿上香。"]}
+      end
+    rescue
+      _ -> :skip
+    end
   end
 end

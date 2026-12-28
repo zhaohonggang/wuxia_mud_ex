@@ -825,6 +825,10 @@ zones "kaifeng" {
   actions = {
     serve = "do_serve"
   }
+  # #59 LPC d/kaifeng/hh_chufang.c::create() set("ricewater",5)
+  state = {
+    ricewater = 5
+  }
     }
 
   room_exits "hh_chufang" {
