@@ -336,6 +336,10 @@ defmodule Kantele.World.Item.Meta do
     # #57 LPC `call_out("dest", 1800)`（如 d/quanzhen/npc/obj/tie-ling.c::init()）：
     # 物品落入房间后按秒定时销毁实例，由 Room.add_item/2 调度。
     :despawn_after,
+    # #61 LPC `int is_arrow() { return 1; }`（弓箭/连珠箭判定，如 d/mingjiao/yuan/obj/arrow.c）。
+    :is_arrow,
+    # #61 LPC `set("book_count", 1)`（油布包内经书册数，如 d/mingjiao/obj/bag.c）。
+    :book_count,
     # LPC 飞刀/投掷物 `set("base_weight", N)`（单件基础重量，如 guiyun/npc/obj/shortblade.c）。
     :base_weight,
     :medicine,
@@ -532,6 +536,8 @@ defmodule Kantele.World.Item.Meta do
     {:max_encumbrance, nil},
     {:no_get_from, nil},
     {:is_depot, false},
+    {:is_arrow, false},
+    {:book_count, nil},
     # 慈善箱/功德箱 `set("amount", 30)`（LPC d/city/obj/box.c / d/suzhou/obj/box.c）
     {:amount, nil},
 

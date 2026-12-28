@@ -84,7 +84,7 @@
 | 58 | data/world/kaifeng.comments.txt | 1153 | 已完成（#59 全实现→kaifeng_comments.md；.comments.txt 已清空） | kaifeng_comments.md |
 | 59 | data/world/huashan.comments.txt | 1178 | 待处理 | huashan_comments.md |
 | 60 | data/world/tulong.comments.txt | 1215 | 待处理 | tulong_comments.md |
-| 61 | data/world/xiakedao.comments.txt | 1235 | 待处理 | xiakedao_comments.md |
+| 61 | data/world/xiakedao.comments.txt | 1235 | 已完成（#62 全实现→xiakedao_comments.md；.comments.txt 已清空） | xiakedao_comments.md |
 | 62 | data/world/wudu.comments.txt | 1299 | 待处理 | wudu_comments.md |
 | 63 | data/world/jingzhou.comments.txt | 1332 | 已完成（#59/#60 valid_leave + dingdian + room_actions；commit `2520d29b`） | jingzhou_comments.md |
 | 64 | data/world/dali.comments.txt | 1399 | 已完成（58 块，全实现→dali_comments.md；.comments.txt 已清空） | dali_comments.md |
@@ -151,4 +151,7 @@
 - 已完成：`hangzhou.comments.txt`（第 56 个，964 行，55 块→`hangzhou_comments.md`；`.comments.txt` 已清空；补齐 `kedian3` 离房清 `rent_paid`、`loveroom` broadcast/valid_leave/init、`shuzhi` fire 暖房门槛、`jiangong` ask_mine/do_mine/working/halt_working/accept_object、`xiaoer` accept_object、`huo` recognize/unconcious、`qianlong`/`yuenv` unconcious、`yuenv` teach_me/西子捧心；定向 12 文件 172 tests 0 failures）。
 - 已完成：`quanzhen.comments.txt`（第 57 个，1002 行，46 块→`quanzhen_comments.md`；`.comments.txt` 已清空；补齐 `baishulin4` do_kan、`chanfang3` do_jingxiu/jingxiu/halt_jingxiu、`liangong` do_strike/do_finger、`shantang` do_serve、`jingxiushi` 门派守卫、`kedian2` 离房清 `rent_paid`、`laojundian` 丘处机守卫、`bing`/`wujiang` killer init 与 `bing.accept_fight`、`seller.accept_object`、`zhangyao.accept_object` 双材料炼龟苓膏、四味药 `only_do_effect`、`jitui finish_eat` 骨头、`tie_ling despawn_after` 定时销毁；定向 2 文件 33 tests 0 failures）。
 - 已完成：`dali.comments.txt`（第 58 个，1399 行，58 块→`dali_comments.md`；`.comments.txt` 已清空；定向 `dali_comments_test.exs` 24 tests, 0 failures；`room_action_handlers_test.exs` 8 tests, 0 failures）。
-- 下一：`kaifeng.comments.txt`（第 59 个）。
+- 已完成：`kaifeng.comments.txt`（第 59 个）、`jingzhou.comments.txt`（第 60 个）、`hengyang.comments.txt`（第 65 个，69 块→`hengyang_comments.md`；`hengyang_comments_test.exs` 17 tests 0 failures）。
+- 已完成：`mingjiao.comments.txt`（第 61 个，1568 行，101 块→`mingjiao_comments.md`；`.comments.txt` 已清空；补齐 9 处 `valid_leave` 门禁、7 类房间 `init`、11 房 14 个房间动作、白猿 `heal`、胡青牛「疗伤」、油布包 `do_open`、大/小还丹与金创药 `ItemEats`、`Item.Meta` 补 `is_arrow`/`book_count`；定向 5 文件 106 tests 0 failures）。
+- 已完成：`xiakedao.comments.txt`（第 62 个，1235 行，57 块→`xiakedao_comments.md`；`.comments.txt` 已清空；补齐 4 处 `valid_leave` 门禁/私有提示、3 房 `init`、9 房 15 个房间动作、清茶/玄冰碧火酒/腐心草/州自定义吃饮、4 味肉食骨头、4 个动态问候、茶室蜜桃 4 份与随机书池、赏善罚恶令别名；修复 `MoveEvent.abort` 的 `data` 更新 KeyError；定向 3 文件 86 tests 0 failures）。
+- 下一：`tulong.comments.txt`（第 63 个，按体积升序继续）。

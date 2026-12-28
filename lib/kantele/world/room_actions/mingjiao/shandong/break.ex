@@ -29,9 +29,7 @@ defmodule Kantele.World.RoomActions.Mingjiao.Shandong.Break do
         else
           conn
           |> Break.broadcast(room_id, "石门在$N一击之下轧轧声响，缓缓移开。\n")
-          |> Break.reveal(room_id, "enter", "mingjiao:midao0", "",
-            {5, "石门又在轧轧声响，缓缓闭上。\n"}
-          )
+          |> Break.reveal(room_id, "enter", "mingjiao:midao0", "", {5, "石门又在轧轧声响，缓缓闭上。\n"})
           |> Break.deduct_neili(400)
         end
       end

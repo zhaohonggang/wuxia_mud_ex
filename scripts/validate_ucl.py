@@ -123,6 +123,18 @@ _PY_REPR_RE = re.compile(rb"[\[{]\s*'|'[^'\n]*'\s*:\s*'")
 _ELIAS_UNLEXABLE_RE = re.compile(rb'"[^"\n]*[0-9],[^"\n]*"')
 
 
+# Bare-word alternative lists such as `id = [a.items.b.id, a.items.c.id]` are
+# rejected by elias 0.2.8: its Word regex includes `,` and excludes whitespace,
+# so `a.items.b.id,` (with a space after the comma) becomes ONE word token and
+# the next identifier has no `comma` token before it -> `syntax error before:
+# ['"a.items.c.id,"']`.  The converter/loader expects NO space after each comma
+# (`[a.items.b.id,a.items.c.id]`), which elias lexes as a single word whose
+# comma-separated candidates are split by Loader.load_room_items/1.
+_ELIAS_COMMA_SPACE_ARRAY_RE = re.compile(
+    rb"\[[^\]\n]*?\b[A-Za-z_][A-Za-z_.]*,\s+[A-Za-z_][A-Za-z_.]*"
+)
+
+
 # A key elias cannot lex.  elias_parser.yrl only accepts
 # `assignment -> word equality ...` and leex splits a key on digits
 # (Word excludes 0-9; Digit = [0-9]+ is its own token), so `hole6 = rooms.b.id`
@@ -465,6 +477,13 @@ def check_chars(data):
         line, snippet = _find_elias_unlexable(data)
         issues.append("elias-unlexable value at line %s (digit immediately before a "
                       "comma inside a quoted value): %s" % (line, snippet))
+    # Space after comma inside a bare-word alternative list ([a.id, b.id]).
+    # Elias 0.2.8 swallows the trailing comma into the preceding word token.
+    m = _ELIAS_COMMA_SPACE_ARRAY_RE.search(code_only)
+    if m:
+        issues.append("elias-unlexable bare-word array at line %s (remove spaces "
+                      "after commas inside [...]): %s" %
+                      (_line_of_offset(data, m.start()), m.group(0).strip()))
     # Check for an assignment key elias cannot lex.  elias_parser.yrl only accepts
     # `assignment -> word equality ...` and leex splits keys on digits (Word
     # excludes 0-9, Digit = [0-9]+ is a separate token), so `hole6 = rooms.b.id`

@@ -20,20 +20,20 @@ defmodule Kantele.Character.MoveView do
     }
   end
 
-  # 门关拦截（§63/§64 二期）：正文「你必须先把<name>打开！」由房间进程
-  # 连同门名随 reason 带过来（门状态是运行态，房内直读最稳）；门名是
-  # 展示名（可带色码），渲染前剥色。必须排在通用
-  # `%{reason:, from:, exit_name:}` 子句之前。
-  def render("fail", %{reason: {:door_closed, door_name}}) when is_binary(door_name) do
-    render_door_msg(door_name)
-  end
-
   def render("notice", %{character: character, direction: :from, reason: reason}) do
     %EventText{
       topic: "Room.CharacterLeave",
       data: %{character: character},
       text: [reason, "\n"]
     }
+  end
+
+  # 门关拦截（§63/§64 二期）：正文「你必须先把<name>打开！」由房间进程
+  # 连同门名随 reason 带过来（门状态是运行态，房内直读最稳）；门名是
+  # 展示名（可带色码），渲染前剥色。必须排在通用
+  # `%{reason:, from:, exit_name:}` 子句之前。
+  def render("fail", %{reason: {:door_closed, door_name}}) when is_binary(door_name) do
+    render_door_msg(door_name)
   end
 
   def render("fail", %{reason: :no_exit, exit_name: exit_name}) do
@@ -50,6 +50,16 @@ defmodule Kantele.Character.MoveView do
   # （陷阱的判定结果本来就只在房间里算得出来）。
   # 同样必须排在 %{reason:, from:, exit_name:} 那条通用子句之前。
   def render("fail", %{reason: {:trapped, msg}}) when is_binary(msg) do
+    msg
+  end
+
+  # #61 明教迷宫 valid_leave 自行传送时的提示语（正文随 reason 带过来）
+  def render("fail", %{reason: {:veto_redirect, msg, _target, _effects}}) when is_binary(msg) do
+    msg
+  end
+
+  # #62 侠客岛茶室 valid_leave 拦下时的私有提示（正文随 reason 带过来，可能为空串）
+  def render("fail", %{reason: {:veto_text_only, msg}}) when is_binary(msg) do
     msg
   end
 

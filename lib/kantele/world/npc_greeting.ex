@@ -143,6 +143,11 @@ defmodule Kantele.World.NpcGreeting do
   # 青城 贾人达：按玩家性别分叉台词（女性→暧昧，男性→骂人）
   defp handler("qingcheng:jia"), do: &__MODULE__.QingchengJia.greet/2
 
+  # #62 侠客岛弟子/店小二的条件问候（startroom 门 + 固定房间门）
+  defp handler("xiakedao:dizi1"), do: &__MODULE__.XiakedaoDizi1.greet/2
+  defp handler("xiakedao:dizi2"), do: &__MODULE__.XiakedaoDizi2.greet/2
+  defp handler("xiakedao:dizi3"), do: &__MODULE__.XiakedaoDizi3.greet/2
+  defp handler("xiakedao:xiaoer2"), do: &__MODULE__.XiakedaoXiaoer2.greet/2
   defp handler(_), do: nil
 
   defp guanjia(job, tool_id, action) do
@@ -1138,6 +1143,84 @@ defmodule Kantele.World.NpcGreeting do
       end
     rescue
       _ -> :skip
+    end
+  end
+
+  # #62 侠客岛弟子一/二（`d/xiakedao/npc/dizi1.c`、`dizi2.c`）：
+  #     if (!stringp(query("startroom"))) return;
+  #     room = find_object(query("startroom"));
+  #     if (!ob || environment(ob) != environment() || environment() != room) return;
+  #     switch (random(2)) { ... }
+  #
+  # LPC 的 startroom 由 npcd.c 的 place() 写入；dongmen/shanmen 通过 room
+  # objects 克隆弟子时并未设置 startroom，故原版这两句在正常情况下不会触发。
+  # 本 handler 保留 startroom 条件分支，UCL 填入 startroom 后自动生效。
+  defmodule XiakedaoDizi do
+    def greet(npc, _player, [first, second]) do
+      meta = Map.get(npc, :meta) || %{}
+      startroom = Map.get(meta, :startroom) || Map.get(meta, "startroom")
+
+      if is_binary(startroom) and startroom != "" and startroom == npc.room_id do
+        {:say, [Enum.random([first, second])]}
+      else
+        :skip
+      end
+    end
+  end
+
+  defmodule XiakedaoDizi1 do
+    @moduledoc "`d/xiakedao/npc/dizi1.c::greeting`（迎宾馆弟子）。"
+    alias Kantele.World.NpcGreeting.XiakedaoDizi
+
+    def greet(npc, player) do
+      XiakedaoDizi.greet(npc, player, [
+        "侠客岛弟子说道：这位{respect}，快请到迎宾馆中歇歇脚吧。",
+        "侠客岛弟子恭手说道：这位{respect}，岛主正在等你呢。"
+      ])
+    end
+  end
+
+  defmodule XiakedaoDizi2 do
+    @moduledoc "`d/xiakedao/npc/dizi2.c::greeting`（山门弟子）。"
+    alias Kantele.World.NpcGreeting.XiakedaoDizi
+
+    def greet(npc, player) do
+      XiakedaoDizi.greet(npc, player, [
+        "侠客岛弟子说道：这位{respect}，欢迎欢迎。",
+        "侠客岛弟子恭手说道：这位{respect}，小弟这厢有礼了。"
+      ])
+    end
+  end
+
+  defmodule XiakedaoDizi3 do
+    @moduledoc """
+    `d/xiakedao/npc/dizi3.c::greeting`（石门弟子）：
+
+    `room = find_object("/d/xiakedao/shimen"); if (!ob || environment(ob) != environment()
+    || environment() != room) return; message_vision("侠客岛弟子说道：洞内有...", this_object());`
+    """
+    @text "侠客岛弟子说道：洞内有二十四座石室，各位可请随意来去取用，看得\n厌了，可到洞外散心，一应饮食，石室内均有置备，各位随意取用，不\n必客气。\n"
+
+    def greet(npc, _player) do
+      if npc.room_id == "xiakedao:shimen" do
+        {:say, [{:vision, @text}]}
+      else
+        :skip
+      end
+    end
+  end
+
+  defmodule XiakedaoXiaoer2 do
+    @moduledoc "`d/xiakedao/npc/xiaoer2.c::greeting`（小店店小二，随机两句）。"
+
+    def greet(_npc, _player) do
+      {:say,
+       [
+         Enum.random([
+           "店小二笑咪咪地说道：这位{respect}，进来喝杯茶，歇歇腿吧。",
+           "店小二用脖子上的毛巾抹了抹手，说道：这位{respect}，请进请进。"
+         ])
+       ]}
     end
   end
 end

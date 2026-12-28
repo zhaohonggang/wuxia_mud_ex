@@ -47,7 +47,11 @@ valid_leave = [
     room_id = rooms.chashi.id
     items = [
       { id = clone_lib.items.wudang_mitao.id },
-      { id = clone_lib.items.wudang_xiangcha.id }    ]
+      { id = clone_lib.items.wudang_mitao.id },
+      { id = clone_lib.items.wudang_mitao.id },
+      { id = clone_lib.items.wudang_mitao.id },
+      { id = clone_lib.items.wudang_xiangcha.id }
+    ]
   }
 
 # Generated from C:/files/git/mud/d/xiakedao/dahai.c by LPCConverter
@@ -583,6 +587,14 @@ item_desc = {
     down = rooms.midao5.id
     west = rooms.midao7.id
     }
+
+# #62 LPC d/xiakedao/midao6.c::create：books[random(5)] 一本随机典籍
+  room_items "midao6" {
+    room_id = rooms.midao6.id
+    items = [
+      { id = [clone_lib.items.book_bamboo.id,clone_lib.items.book_paper.id,clone_lib.items.book_silk.id,clone_lib.items.book_stone.id,clone_lib.items.book_iron.id] }
+    ]
+  }
 
 # Generated from C:/files/git/mud/d/xiakedao/midao7.c by LPCConverter
 # Zone: xiakedao
@@ -1804,6 +1816,14 @@ item_desc = {
     room_id = rooms.shufang.id
     west = rooms.dating.id
     }
+
+# #62 LPC d/xiakedao/shufang.c::create：books[random(4)] 一本随机典籍
+  room_items "shufang" {
+    room_id = rooms.shufang.id
+    items = [
+      { id = [clone_lib.items.book_bamboo.id,clone_lib.items.book_silk.id,clone_lib.items.book_stone.id,clone_lib.items.book_iron.id] }
+    ]
+  }
 
 # Generated from C:/files/git/mud/d/xiakedao/wangyun.c by LPCConverter
 # Zone: xiakedao
@@ -3170,6 +3190,8 @@ chats = [
         unit = "根"
         material = "bone"
         food = 15
+        food_remaining = 4
+        finish_eat_to = "xiakedao:backleg_bone"
       }
     }
 
@@ -3222,6 +3244,7 @@ chats = [
         value = 180
         weight = 40
         unit = "块"
+        food_remaining = 5
         food = 50
       }
     }
@@ -3235,11 +3258,13 @@ chats = [
       description = "这是一朵无根小草，长得很小，却给人一种欣欣向荣的感觉。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         unit = "根"
+        only_do_effect = 1
       }
     }
 
@@ -3268,6 +3293,8 @@ chats = [
         unit = "根"
         material = "bone"
         food = 15
+        food_remaining = 4
+        finish_eat_to = "xiakedao:forleg_bone"
       }
     }
 
@@ -3275,7 +3302,7 @@ chats = [
 # Zone: xiakedao
 
     items "jiu" {
-      name = "Item"
+      name = "玄冰碧火酒"
       aliases = ["xuanbing jiu", "xuanbing", "jiu"]
       description = "这是一壶珍贵之极的玄冰碧火酒。"
   verbs = [
@@ -3333,6 +3360,7 @@ chats = [
       meta = {
         weight = 10
         unit = "只"
+        despawn_after = 1800
       }
     }
 
@@ -3353,6 +3381,7 @@ chats = [
         value = 80
         weight = 40
         unit = "颗"
+        food_remaining = 4
         food = 30
       }
     }
@@ -3422,6 +3451,10 @@ chats = [
         value = 1000
         weight = 50
         unit = "杯"
+        remaining = 2
+        drink_supply = 25
+        can_drink = 1
+        only_do_effect = 1
       }
     }
 
@@ -3568,6 +3601,7 @@ chats = [
         value = 80
         weight = 40
         unit = "颗"
+        food_remaining = 4
         food = 30
       }
     }
@@ -3581,12 +3615,14 @@ chats = [
       description = "这是一碗珍贵的补品腊八粥。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 20000
         unit = "碗"
+        only_do_effect = 1
       }
     }
 
@@ -3614,6 +3650,8 @@ chats = [
         weight = 350
         material = "bone"
         food = 15
+        food_remaining = 4
+        finish_eat_to = "xiakedao:zhutou_bone"
       }
     }
 
@@ -3634,6 +3672,7 @@ chats = [
         value = 50
         weight = 80
         unit = "个"
+        food_remaining = 3
         food = 20
       }
     }
@@ -3648,6 +3687,7 @@ chats = [
   verbs = [
     "get",
     "drop",
+    "eat",
     "wield",
     "unwield"
   ]
@@ -3660,6 +3700,8 @@ chats = [
         unit = "根"
         material = "bone"
         food = 15
+        food_remaining = 4
+        finish_eat_to = "xiakedao:jitui_bone"
       }
     }
 
@@ -3819,4 +3861,69 @@ chats = [
     { id = clone_lib.items.cloth.id }
   ]
 
+    }
+
+# #62 LPC finish_eat：啃尽后的四种骨头（原地变换实例）
+    items "jitui_bone" {
+      name = "啃得精光的鸡腿骨头"
+      aliases = ["bone"]
+      description = "一根啃得精光的鸡腿骨头。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        weight = 150
+        unit = "根"
+        material = "bone"
+      }
+    }
+
+    items "backleg_bone" {
+      name = "啃得精光的猪腿骨头"
+      aliases = ["bone"]
+      description = "一根啃得精光的猪腿骨头。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        weight = 150
+        unit = "根"
+        material = "bone"
+      }
+    }
+
+    items "forleg_bone" {
+      name = "啃得精光的猪腿骨头"
+      aliases = ["bone"]
+      description = "一根啃得精光的猪腿骨头。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        weight = 150
+        unit = "根"
+        material = "bone"
+      }
+    }
+
+    items "zhutou_bone" {
+      name = "啃得精光的骨头"
+      aliases = ["bone"]
+      description = "啃得精光的骨头。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        weight = 150
+        unit = "根"
+        material = "bone"
+      }
     }

@@ -13,6 +13,7 @@ defmodule Kantele.Character.NpcInitEvent do
   use Kalevala.Character.Event
 
   alias Kantele.Character.CommandView
+  alias Kantele.Character.PlayerMeta
   alias Kantele.Character.Records
   alias Kantele.Character.Stats
   alias Kantele.Character.Teleport
@@ -57,6 +58,22 @@ defmodule Kantele.Character.NpcInitEvent do
 
   defp apply_effect(conn, {:give_item, item_id}) when is_binary(item_id) do
     RoomHelpers.give_item(conn, item_id)
+  end
+
+  defp apply_effect(conn, {:heal_full}) do
+    character = current(conn)
+    meta = character.meta || %{}
+    vitals = meta.vitals || %{}
+    vitals = %{vitals | qi: vitals.max_qi || 0, jing: vitals.max_jing || 0}
+    put_character(conn, %{character | meta: %{meta | vitals: vitals}})
+  end
+
+  defp apply_effect(conn, {:add_temp, key, delta}) do
+    character = current(conn)
+    meta = character.meta || %{}
+    temp = Map.get(meta, :temp, %{}) || %{}
+    value = (Map.get(temp, key) || Map.get(temp, to_string(key)) || 0) + delta
+    put_character(conn, %{character | meta: PlayerMeta.put_temp(meta, to_string(key), value)})
   end
 
   defp apply_effect(conn, {:set_env, key, value}) do

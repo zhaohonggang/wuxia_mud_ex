@@ -1338,19 +1338,43 @@ defmodule Kantele.Character.Look2Command do
     owner = Map.get(instance_meta, :owner) || Map.get(instance_meta, "owner")
     from = Map.get(instance_meta, :from) || Map.get(instance_meta, "from")
 
-    if owner && from && po_bu_item?(item_id, item) do
-      msg =
-        "这是一块从" <>
-          to_string(from) <>
-          "处得来的破布，散发着一阵油臭。凭此可直接向简长老要求升袋。" <>
-          "只见破布上写着「今日接受" <>
-          to_string(owner) <>
-          "挑战技胜一筹，同意升袋」几个歪歪斜斜的字。"
+    cond do
+      # #62 侠客岛死猪（d/xiakedao/obj/pigdie.c::long）：静态 long + F_CUTABLE 的 extra_desc()
+      pigdie_item?(item_id, item) ->
+        meta = Map.get(item, :meta) || %{}
+        parts = Map.get(meta, :parts) || Map.get(meta, "parts") || %{}
 
-      sort_string(msg, 54)
-    else
-      description
+        been_cut =
+          Map.get(meta, :been_cut) || Map.get(meta, "been_cut") ||
+            Map.get(instance_meta, :been_cut) || Map.get(instance_meta, "been_cut") || []
+
+        extra =
+          Kantele.Item.Cutable.extra_desc(
+            parts,
+            Enum.map(List.wrap(been_cut), &to_string/1)
+          )
+
+        to_string(description || "") <> extra
+
+      owner && from && po_bu_item?(item_id, item) ->
+        msg =
+          "这是一块从" <>
+            to_string(from) <>
+            "处得来的破布，散发着一阵油臭。凭此可直接向简长老要求升袋。" <>
+            "只见破布上写着「今日接受" <>
+            to_string(owner) <>
+            "挑战技胜一筹，同意升袋」几个歪歪斜斜的字。"
+
+        sort_string(msg, 54)
+
+      true ->
+        description
     end
+  end
+
+  defp pigdie_item?(item_id, item) do
+    ids = ["xiakedao:pigdie", "xiakedao:items.pigdie"]
+    to_string(item_id || "") in ids or to_string(Map.get(item, :id) || "") in ids
   end
 
   defp po_bu_item?(item_id, item) do

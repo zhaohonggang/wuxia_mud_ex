@@ -111,7 +111,9 @@ defmodule Kantele.World.ItemActionHandlers do
     "do_light_fire" => {Kantele.World.ItemActions.XiyuFire, :run},
     "do_eat_shedan" => {Kantele.World.ItemActions.XiyuShedan, :run},
     # #55 洛阳：花种播种（d/luoyang/npc/obj/huazhong.c）
-    "do_zhonghua" => {Kantele.World.ItemActions.LuoyangHuazhong, :run}
+    "do_zhonghua" => {Kantele.World.ItemActions.LuoyangHuazhong, :run},
+    # #61 明教：油布包开包取《楞伽经》（d/mingjiao/obj/bag.c::do_open）
+    "do_open_bag" => {Kantele.World.ItemActions.MingjiaoBag, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

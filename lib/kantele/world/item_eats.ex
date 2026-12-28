@@ -54,6 +54,18 @@ defmodule Kantele.World.ItemEats do
   defp handler("quanzhen:items.shouwu"), do: &__MODULE__.QuanzhenShouwu.eat/4
   defp handler("quanzhen:fuling"), do: &__MODULE__.QuanzhenFuling.eat/4
   defp handler("quanzhen:items.fuling"), do: &__MODULE__.QuanzhenFuling.eat/4
+  # #61 明教：大还丹 / 小还丹 / 金创药（均须混元一气功，bonze_drug 冷却）
+  defp handler("mingjiao:dahuan_dan"), do: &__MODULE__.MingjiaoDahuanDan.eat/4
+  defp handler("mingjiao:items.dahuan_dan"), do: &__MODULE__.MingjiaoDahuanDan.eat/4
+  defp handler("mingjiao:xiaohuan_dan"), do: &__MODULE__.MingjiaoXiaohuanDan.eat/4
+  defp handler("mingjiao:items.xiaohuan_dan"), do: &__MODULE__.MingjiaoXiaohuanDan.eat/4
+  defp handler("mingjiao:jinchuang_yao"), do: &__MODULE__.MingjiaoJinchuangYao.eat/4
+  defp handler("mingjiao:items.jinchuang_yao"), do: &__MODULE__.MingjiaoJinchuangYao.eat/4
+  # #62 侠客岛：腐心草 / 腊八粥（only_do_effect = 1）
+  defp handler("xiakedao:cao"), do: &__MODULE__.XiakedaoCao.eat/4
+  defp handler("xiakedao:items.cao"), do: &__MODULE__.XiakedaoCao.eat/4
+  defp handler("xiakedao:zhou"), do: &__MODULE__.XiakedaoZhou.eat/4
+  defp handler("xiakedao:items.zhou"), do: &__MODULE__.XiakedaoZhou.eat/4
   defp handler(_), do: nil
 
   defmodule MeizhuangZhuguo do
@@ -712,5 +724,236 @@ defmodule Kantele.World.ItemEats do
 
       {:done, conn |> put_character(character) |> Helpers.render_to_player(@text)}
     end
+  end
+
+  defmodule MingjiaoDahuanDan do
+    @moduledoc """
+    `d/mingjiao/obj/dahuan-dan.c::do_eat`：大还丹。
+
+    非混元一气功 → `max_neili - 10` + 昏厥；`bonze_drug > 0` → `max_neili - 1`；
+    否则 `max_neili + 1`；均置 `bonze_drug = 60` 并销毁。
+    """
+    import Kalevala.Character.Conn, only: [put_character: 2, put_session: 3, get_session: 2]
+
+    alias Kantele.Character.Records
+    alias Kantele.Character.Stats
+    alias Kantele.Feature.Damage
+    alias Kantele.World.RoomActions.Helpers
+
+    @wrong "吃下一颗大还丹，只觉得肝肠寸断，原来所练内功不符，反而大损真元！\n"
+    @over "吃下一颗大还丹，只觉得头重脚轻，摇摇欲倒，原来服食太急太多，药效适得其反！\n"
+    @good "吃下一颗大还丹，只觉得体内真力源源滋生，过紫宫，入泥丸 透十二重楼，遍布奇筋八脉，全身功力顿然提高 !\n"
+
+    def eat(conn, instance, _item, character) do
+      conds = get_session(conn, "conditions") || %{}
+      vitals = character.meta.vitals || %{}
+      stats = character.meta.stats || %{}
+
+      if Stats.mapped(stats, "force") != "hunyuan-yiqi" do
+        vitals = %{vitals | max_neili: (vitals.max_neili || 0) - 10}
+        character = Kantele.World.ItemEats.consume(character, instance, vitals)
+        {:ok, character} = Damage.unconcious(character)
+        Records.save(character)
+
+        {:done,
+         conn
+         |> put_character(character)
+         |> Helpers.broadcast_vision(character.room_id, @wrong)}
+      else
+        overdose? = (Map.get(conds, "bonze_drug") || 0) > 0
+        delta = if overdose?, do: -1, else: 1
+        vitals = %{vitals | max_neili: (vitals.max_neili || 0) + delta}
+        character = Kantele.World.ItemEats.consume(character, instance, vitals)
+        Records.save(character)
+
+        {:done,
+         conn
+         |> put_character(character)
+         |> put_session("conditions", Map.put(conds, "bonze_drug", 60))
+         |> Helpers.broadcast_vision(character.room_id, if(overdose?, do: @over, else: @good))}
+      end
+    end
+  end
+
+  defmodule MingjiaoXiaohuanDan do
+    @moduledoc """
+    `d/mingjiao/obj/xiaohuan-dan.c::do_effect`：小还丹。
+
+    内力已达 `max_neili * 2` 拒服；非混元一气功 → `neili = 0` + 昏厥；
+    `bonze_drug > 0` → `neili - 200`；否则 `neili + 200`；置 `bonze_drug = 30`。
+    """
+    import Kalevala.Character.Conn, only: [put_character: 2, put_session: 3, get_session: 2]
+
+    alias Kantele.Character.Records
+    alias Kantele.Character.Stats
+    alias Kantele.Feature.Damage
+    alias Kantele.World.RoomActions.Helpers
+
+    @no_need "你现在没必要吃小还丹。\n"
+    @wrong "吃下一颗小还丹，只觉得五脏欲裂，原来所练内功不符，反而大损修为！\n"
+    @over "吃下一颗小还丹，只觉得头重脚轻，摇摇欲倒，原来服食太急太多，药效适得其反！\n"
+    @good "吃下一颗小还丹，只觉得身轻如燕，四肢百骸真气充盈无比，几欲奔腾而出！\n"
+
+    def eat(conn, instance, _item, character) do
+      conds = get_session(conn, "conditions") || %{}
+      vitals = character.meta.vitals || %{}
+      stats = character.meta.stats || %{}
+      neili = vitals.neili || 0
+      max_neili = vitals.max_neili || 0
+
+      cond do
+        neili >= max_neili * 2 ->
+          {:done, Helpers.render_to_player(conn, @no_need)}
+
+        Stats.mapped(stats, "force") != "hunyuan-yiqi" ->
+          character = Kantele.World.ItemEats.consume(character, instance, %{vitals | neili: 0})
+          {:ok, character} = Damage.unconcious(character)
+          Records.save(character)
+
+          {:done,
+           conn
+           |> put_character(character)
+           |> Helpers.broadcast_vision(character.room_id, @wrong)}
+
+        true ->
+          overdose? = (Map.get(conds, "bonze_drug") || 0) > 0
+          delta = if overdose?, do: -200, else: 200
+
+          character =
+            Kantele.World.ItemEats.consume(character, instance, %{vitals | neili: neili + delta})
+
+          Records.save(character)
+
+          {:done,
+           conn
+           |> put_character(character)
+           |> put_session("conditions", Map.put(conds, "bonze_drug", 30))
+           |> Helpers.broadcast_vision(character.room_id, if(overdose?, do: @over, else: @good))}
+      end
+    end
+  end
+
+  defmodule MingjiaoJinchuangYao do
+    @moduledoc """
+    `d/mingjiao/obj/jinchuang-yao.c::do_eat`：金创药。
+
+    满血拒服；`bonze_drug > 0` → `qi - 50`；否则 `receive_curing("qi", 50)`；
+    置 `bonze_drug = 15` 并销毁。
+    """
+    import Kalevala.Character.Conn, only: [put_character: 2, put_session: 3, get_session: 2]
+
+    alias Kantele.Character.{Records, Vitals}
+    alias Kantele.World.RoomActions.Helpers
+
+    @no_need "你现在不需要用金创药。\n"
+    @over "吃下一包金创药，只觉胸口烦恶欲呕，四肢乏力，原来服食太急太多，药效适得其反！\n"
+    @good "吃下一包金创药，只觉精神振作，气色看起来好多了。\n"
+
+    def eat(conn, instance, _item, character) do
+      conds = get_session(conn, "conditions") || %{}
+      vitals = character.meta.vitals || %{}
+      qi = vitals.qi || 0
+      max_qi = vitals.max_qi || 0
+
+      if qi == max_qi do
+        {:done, Helpers.render_to_player(conn, @no_need)}
+      else
+        overdose? = (Map.get(conds, "bonze_drug") || 0) > 0
+        vitals = if overdose?, do: %{vitals | qi: qi - 50}, else: Vitals.curing(vitals, :qi, 50)
+        character = Kantele.World.ItemEats.consume(character, instance, vitals)
+        Records.save(character)
+
+        {:done,
+         conn
+         |> put_character(character)
+         |> put_session("conditions", Map.put(conds, "bonze_drug", 15))
+         |> Helpers.broadcast_vision(character.room_id, if(overdose?, do: @over, else: @good))}
+      end
+    end
+  end
+
+  defmodule XiakedaoCao do
+    @moduledoc """
+    `d/xiakedao/obj/cao.c::do_effect`：腐心草（吃下一株肚子疼，销毁）。
+
+        message_vision(HIG "$N" HIG "吃下一株腐心草，顿"
+                       "然间有点肚子疼...赶紧去厕所！\\n" NOR, this_player());
+        destruct(this_object());
+    """
+    alias Kantele.Character.Records
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "$N吃下一株腐心草，顿然间有点肚子疼...赶紧去厕所！\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %{}
+      character = Kantele.World.ItemEats.consume(character, instance, vitals)
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> Helpers.broadcast_vision(character.room_id, @vision)}
+    end
+  end
+
+  defmodule XiakedaoZhou do
+    @moduledoc """
+    `d/xiakedao/obj/zhou.c::do_effect`：腊八粥（补内力，销毁）。
+
+    LPC：
+
+        neili = me->query("max_neili");
+        neili_limit = me->query_neili_limit();
+        if (neili < neili_limit) {
+                neili += random(50) + 1;
+                if (neili >= neili_limit) neili = neili_limit;
+                me->add("neili", 25 - random(50));
+                message_vision("...顿然间只觉一股热气直沁心肺...\\n", me);
+        } else
+                message_vision("...不怎么甜，有点苦...\\n", me);
+        destruct(this_object());
+
+    `query_neili_limit()` → `Kantele.Character.NeiliLimit.current/2`；
+    `neili += random(50)+1` 的局部值只用于条件与封顶展示，实际落到角色的只有
+    `add("neili", 25 - random(50))`（-24..25，下限 0）。
+    """
+    alias Kantele.Character.{NeiliLimit, Records, Stats}
+    alias Kantele.World.RoomActions.Helpers
+
+    @good "$N吃下一碗腊八粥，顿然间只觉一股热气直沁心肺...\n"
+    @bitter "$N吃下一碗腊八粥，不怎么甜，有点苦...\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %{}
+      stats = character.meta.stats || %Stats{}
+      neili_limit = NeiliLimit.current(stats, character)
+      can_gain? = (vitals.max_neili || 0) < neili_limit
+
+      vitals =
+        if can_gain? do
+          delta = 25 - (:rand.uniform(50) - 1)
+          %{vitals | neili: max((vitals.neili || 0) + delta, 0)}
+        else
+          vitals
+        end
+
+      vision = if can_gain?, do: @good, else: @bitter
+      character = Kantele.World.ItemEats.consume(character, instance, vitals)
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> Helpers.broadcast_vision(character.room_id, vision)}
+    end
+  end
+
+  def consume(character, instance, vitals) do
+    %{
+      character
+      | meta: %{character.meta | vitals: vitals},
+        inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+    }
   end
 end

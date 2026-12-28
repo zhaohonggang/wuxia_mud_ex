@@ -196,6 +196,35 @@ defmodule Kantele.Character.MoveEvent do
     conn
   end
 
+  # #61 明教迷宫 `valid_leave` 里 `me->move(...); return -1`：先按 LPC 文案提示，
+  # 再经 trap/effect 的 force_move 落到目标房间（不按原出口走）。
+  def abort(conn, %{data: %{reason: {:veto_redirect, _msg, target, effects}} = data} = event) do
+    conn = abort(conn, %{event | data: %{data | reason: :exit_vetoed}})
+
+    send(self(), %Kalevala.Event{
+      from_pid: self(),
+      topic: "trap/effect",
+      data: %{effects: effects ++ [{:force_move, target}]}
+    })
+
+    conn
+  end
+
+  # #62 侠客岛茶室 valid_leave：拦下并下发副作用（如 message_vision），但不做位移。
+  def abort(conn, %{data: %{reason: {:veto_text, msg, effects}} = data} = event) do
+    conn = abort(conn, %{event | data: %{data | reason: {:veto_text_only, msg}}})
+
+    if effects != [] do
+      send(self(), %Kalevala.Event{
+        from_pid: self(),
+        topic: "trap/effect",
+        data: %{effects: effects}
+      })
+    end
+
+    conn
+  end
+
   def abort(conn, %{data: event}) do
     pending = Map.get(conn.character.meta.temp || %{}, "drive/pending")
 

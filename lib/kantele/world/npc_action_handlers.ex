@@ -341,6 +341,10 @@ defmodule Kantele.World.NpcActionHandlers do
     "register:entry" => %{
       "register" => {Kantele.World.NpcActions.RegisterEmail, :run},
       "decide" => {Kantele.World.NpcActions.RegisterEmail, :run}
+    },
+    # #61 白猿 heal（d/mingjiao/npc/bigmonkey.c::do_lifeheal）
+    "mingjiao:gudi4" => %{
+      "heal" => {Kantele.World.NpcActions.MingjiaoBigmonkeyHeal, :run}
     }
   }
 

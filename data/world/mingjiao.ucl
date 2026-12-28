@@ -3049,8 +3049,10 @@ direction = ~
     characters "bigmonkey" {
       name = "白猿"
       aliases = ["bai yuan", "bai", "yuan"]
-      description = ""
+      description = "这是一只大白猿，奇怪的是从它身上能够闻到阵阵腐臭之气，原来白猿肚上脓血模糊，生著一个大疮。模样甚是可怜，如果有能力，倒是可以将它医治(heal)一番。"
   age = 65
+
+  unconcious = "die"
 
   combat = {
     combat_exp = 300000
@@ -3301,7 +3303,7 @@ direction = ~
 }
 
   inquiries = [
-    { key = "疗伤" value = "明教弟子，我可为你疗伤。你若受伤，可来问我。" }
+    { key = "疗伤" value = { kind = "mingjiao_hu_heal" } }
   ]
 
   skills = [
@@ -3429,6 +3431,8 @@ direction = ~
       description = "明教的守门武士，是烈火旗属下。"
   gender = "男性"
   age = 35
+
+  unconcious = "die"
   shen_type = 1
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
 
@@ -3535,6 +3539,8 @@ name = "猴子"
   nickname = "彭和尚"
   gender = "男性"
   age = 50
+
+  unconcious = "die"
   shen_type = 1
   score = 5000
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
@@ -3609,6 +3615,8 @@ name = "野羊"
   nickname = "布袋和尚"
   gender = "男性"
   age = 50
+
+  unconcious = "die"
   shen_type = 1
   score = 5000
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
@@ -3714,6 +3722,8 @@ name = "野羊"
   title = "明教风字门门主"
   gender = "男性"
   age = 22
+
+  unconcious = "die"
   shen_type = 1
   score = 100
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
@@ -4117,6 +4127,8 @@ name = "野羊"
   nickname = "铁冠道人"
   gender = "男性"
   age = 52
+
+  unconcious = "die"
   shen_type = 1
   score = 5000
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
@@ -4174,6 +4186,8 @@ name = "野羊"
   nickname = "没事不颠有事颠"
   gender = "男性"
   age = 46
+
+  unconcious = "die"
   shen_type = 1
   score = 5000
   # brain = brains.guarder  <- 转换器 infer_brain 编造，data/brains 无此定义；注释掉前后都是 NullNode（见 docs/lpc-port-gaps.zh-CN.md §一之一）
@@ -4287,7 +4301,13 @@ name = "野羊"
         weight = 200
         unit = "个"
         material = "cloth"
+        book_count = 1
       }
+  actions = [
+    { verb = "open" handler = "do_open_bag" },
+    { verb = "unpack" handler = "do_open_bag" },
+    { verb = "dakai" handler = "do_open_bag" }
+  ]
     }
 
 # Generated from C:/files/git/mud/d/mingjiao/obj/baipao.c by LPCConverter
@@ -4433,7 +4453,8 @@ name = "野羊"
       description = "这是一颗紫红晶亮的大还丹。此丹乃少林珍药，提高功力，灵效无比。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
@@ -4462,6 +4483,25 @@ name = "野羊"
         unit = "尾"
         material = "bone"
         food = 40
+        food_remaining = 4
+        finish_eat_to = "mingjiao:fish_bone"
+      }
+    }
+
+    items "fish_bone" {
+      name = "鱼骨"
+      aliases = ["fish bone"]
+      description = "一根啃得精光的鱼骨头，看样子可以作针。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 0
+        weight = 150
+        unit = "根"
+        material = "bone"
       }
     }
 
@@ -4606,7 +4646,8 @@ name = "野羊"
       description = "这是一包别具灵效的金创药，专治内外伤等。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
@@ -4879,6 +4920,7 @@ name = "野羊"
         weight = 100
         unit = "块"
         material = "iron"
+        despawn_after = 1800
       }
     }
 
@@ -5058,7 +5100,8 @@ name = "野羊"
       description = "这是一颗莹白溜圆的小还丹。此丹乃少林奇药，助长内力，灵效无比。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
@@ -5138,7 +5181,7 @@ name = "野羊"
     items "yixin" {
       name = "阳教主遗信"
       aliases = ["yi xin", "xin", "letter"]
-      description = "夫人亲启：      夫人妆次：夫人自归阳门，日夕郁郁。余粗鄙寡德，无足为欢，甚可歉咎， 兹当永别，唯夫人谅之。三十二代衣教主遗命，令余练成乾坤大挪移神功后，率 众前赴波斯总教，设法迎回圣火令。本教虽发源于波斯，然在中华生根，开枝散 叶，已数百年于兹。今鞑子占我中土，本教誓与周旋到底，决不可遵波斯总教无 理命令，而奉蒙古元人为主。圣火令若重入我手，我中华明教即可与波斯总教分 庭抗礼也。      今余神功第四层初成，即悉成昆之事，血气翻涌不克自制，真力将散，行当 大归。天也命也，复何如耶？      今余命在旦夕，有负衣教主重托，实为本教罪人。盼夫人持余此亲笔遗书， 召聚左右光明使者、四大护教法王、五行旗使、五散人，颁余遗命曰：“不论何 人重获圣火令者，为本教第三十四代教主。不服者杀无赦。令谢逊暂摄副教主之 位，处分本教重务。”      乾坤大挪移心法暂由谢逊接掌，日后转奉新教主。光大我教，驱除胡虏，行 善去恶，持正除奸，令我明尊圣火普惠天下世人，新教主其勉之。      余将以身上残存功力，掩石门而和成昆共处。夫人可依秘道全图脱困。当世 无第二人有乾坤大挪移之功，即无第二人能推动此‘无妄’位石门，待后世豪杰 练成，余及成昆骸骨朽矣。                                                   顶天谨白。      余名顶天，然于世无功，于教无勋，伤夫人之心，赍恨而没，狂言顶天立地， 诚可笑也。"
+      description = "夫人亲启：      夫人妆次：夫人自归阳门，日夕郁郁。余粗鄙寡德，无足为欢，甚可歉咎， 兹当永别，唯夫人谅之。三十二代衣教主遗命，令余练成乾坤大挪移神功后，率 众前赴波斯总教，设法迎回圣火令。本教虽发源于波斯，然在中华生根，开枝散 叶，已数百年于兹。今鞑子占我中土，本教誓与周旋到底，决不可遵波斯总教无 理命令，而奉蒙古元人为主。圣火令若重入我手，我中华明教即可与波斯总教分 庭抗礼也。      今余神功第四层初成，即悉成昆之事，血气翻涌不克自制，真力将散，行当 大归。天也命也，复何如耶？      今余命在旦夕，有负衣教主重托，实为本教罪人。盼夫人持余此亲笔遗书， 召聚左右光明使者、四大护教法王、五行旗使、五散人，颁余遗命曰：“不论何 人重获圣火令者，为本教第三十四代教主。不服者杀无赦。令谢逊暂摄副教主之 位，处分本教重务。”      乾坤大挪移心法暂由谢逊接掌，日后转奉新教主。光大我教，驱除胡虏，行 善去恶，持正除奸，令我明尊圣火普惠天下世人，新教主其勉之。      余将以身上残存功力，掩石门而和成昆共处。夫人可依秘道全图脱困。当世 无第二人有乾坤大挪移之功，即无第二人能推动此‘无妄’位石门，待后世豪杰 练成，余及成昆骸骨朽矣。                                                   顶天谨白。      余名顶天，然于世无功，于教无勋，伤夫人之心，赍恨而没，狂言顶天立地， 诚可笑也。你看完心底暗自寻思，想不到阳教主这封信和乾坤大挪移心法却是没能送了出去。阳夫人自杀殉情，便使这遗信和心法几乎长眠于此了，若是千百年后才能有人来此，却不知道还能看到否？"
   verbs = [
     "get",
     "drop"
@@ -5586,6 +5629,7 @@ name = "野羊"
         unit = "束"
         material = "iron"
         base_unit = "支"
+        is_arrow = true
       }
     }
 

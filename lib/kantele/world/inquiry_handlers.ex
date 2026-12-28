@@ -100,7 +100,9 @@ defmodule Kantele.World.InquiryHandlers do
     # #56 杭州监工 ask_mine()：六道门 + 逐字领活文案（d/hangzhou/npc/jiangong.c）
     "hangzhou_mine_job" => Kantele.World.InquiryHandlers.HangzhouMineJob,
     # #56 越女 teach_me()：女性/已会/身法/轻功四门 + 授 yuenv-jian 10 级
-    "yuenv_teach_me" => Kantele.World.InquiryHandlers.YuenvTeachMe
+    "yuenv_teach_me" => Kantele.World.InquiryHandlers.YuenvTeachMe,
+    # #61 胡青牛「疗伤」：明教弟子受伤才服丸回满（2 秒延时）
+    "mingjiao_hu_heal" => Kantele.World.InquiryHandlers.MingjiaoHuHeal
   }
 
   @doc "按 `kind` 查处理模块；未知 kind 返回 nil（静默忽略）"

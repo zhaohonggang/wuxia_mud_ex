@@ -1800,12 +1800,12 @@ defmodule Kantele.World.Loader do
            "hangzhou_xiaoer",
            # #56 杭州监工收赔货款（d/hangzhou/npc/jiangong.c accept_object）。
            "hangzhou_jiangong",
-          # #57 全真小贩收钱卖何首乌 / 掌药道长收龟甲茯苓（d/quanzhen/npc/seller.c、zhangyao.c）。
-          "quanzhen_seller",
-          "quanzhen_zhangyao",
-          # 丁典收绿菊花赠《神照经》（d/jingzhou/npc/dingdian.c accept_object）。
-          "dingdian",
-          "dali_xiaoer"
+           # #57 全真小贩收钱卖何首乌 / 掌药道长收龟甲茯苓（d/quanzhen/npc/seller.c、zhangyao.c）。
+           "quanzhen_seller",
+           "quanzhen_zhangyao",
+           # 丁典收绿菊花赠《神照经》（d/jingzhou/npc/dingdian.c accept_object）。
+           "dingdian",
+           "dali_xiaoer"
          ] do
         %{
           kind: kind,
@@ -3658,9 +3658,11 @@ defmodule Kantele.World.Loader do
       max_encumbrance: to_int(Map.get(meta, :max_encumbrance)),
       no_get_from: Map.get(meta, :no_get_from),
       is_depot: to_bool(Map.get(meta, :is_depot)),
+      is_arrow: to_bool(Map.get(meta, :is_arrow)),
       contents: [],
       # #40 梅庄：红绸 cloth_count、灌木 no_shown、无忧红花 prep。
       cloth_count: to_int(Map.get(meta, :cloth_count)),
+      book_count: to_int(Map.get(meta, :book_count)),
       no_shown: to_bool(Map.get(meta, :no_shown)),
       prep: Map.get(meta, :prep),
       # #52 白驼山竹篓 reject() / no_limit_amount()

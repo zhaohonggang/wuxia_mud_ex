@@ -8084,6 +8084,7 @@ zones "clone_lib" {
 
     items "shangfaling" {
       name = "赏善罚恶令"
+      aliases = ["shangfa ling", "ling"]
       description = "这是一面用黄铜所铸的铜牌，正面刻着“赏善”，背面刻着“罚恶”。"
   verbs = [
     "get",

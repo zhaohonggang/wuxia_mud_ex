@@ -1079,6 +1079,76 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "xiyu:tianroad4" => %{
       "do_jump" => {Kantele.World.RoomActions.Xiyu.Tianroad.Jump, :run}
+    },
+    # #61 明教：地道试走、昆仑谷底攀爬/钻洞/捉鱼、神木攀爬、密室磕头、棋局机关、悬天石跃崖
+    "mingjiao:didao1" => %{
+      "do_zou" => {Kantele.World.RoomActions.Mingjiao.Didao1.Zou, :run}
+    },
+    "mingjiao:didao2" => %{
+      "do_zou" => {Kantele.World.RoomActions.Mingjiao.Didao2.Zou, :run}
+    },
+    "mingjiao:gudi1" => %{
+      "do_climb" => {Kantele.World.RoomActions.Mingjiao.Gudi1.Climb, :run}
+    },
+    "mingjiao:gudi2" => %{
+      "do_climb" => {Kantele.World.RoomActions.Mingjiao.Gudi2.Climb, :run},
+      "do_enter" => {Kantele.World.RoomActions.Mingjiao.Gudi2.Enter, :run}
+    },
+    "mingjiao:gudi5" => %{
+      "do_zhuo" => {Kantele.World.RoomActions.Mingjiao.Gudi5.Zhuo, :run}
+    },
+    "mingjiao:jmqshenmu" => %{
+      "do_climb" => {Kantele.World.RoomActions.Mingjiao.Jmqshenmu.Climb, :run}
+    },
+    "mingjiao:mishi" => %{
+      "do_ketou" => {Kantele.World.RoomActions.Mingjiao.Mishi.Ketou, :run}
+    },
+    "mingjiao:rjqmenlou3" => %{
+      "do_sit" => {Kantele.World.RoomActions.Mingjiao.Rjqmenlou3.Sit, :run},
+      "do_push" => {Kantele.World.RoomActions.Mingjiao.Rjqmenlou3.Push, :run}
+    },
+    "mingjiao:xuantianshi" => %{
+      "do_tiao" => {Kantele.World.RoomActions.Mingjiao.Xuantianshi.Tiao, :run}
+    },
+    # #62 侠客岛：茶室/谷底/瀑布/望云台/崖底/渔港/海滩/石室参悟
+    "xiakedao:chashi" => %{
+      "do_sit" => {Kantele.World.RoomActions.Xiakedao.Chashi.Sit, :run}
+    },
+    "xiakedao:gudi" => %{
+      "do_mai" => {Kantele.World.RoomActions.Xiakedao.Gudi.Mai, :run},
+      "do_climb" => {Kantele.World.RoomActions.Xiakedao.Gudi.Climb, :run},
+      "do_swim" => {Kantele.World.RoomActions.Xiakedao.Gudi.Swim, :run}
+    },
+    "xiakedao:pubu" => %{
+      "do_jump" => {Kantele.World.RoomActions.Xiakedao.Pubu.Jump, :run},
+      "do_plump" => {Kantele.World.RoomActions.Xiakedao.Pubu.Plump, :run}
+    },
+    "xiakedao:wangyun" => %{
+      "do_take" => {Kantele.World.RoomActions.Xiakedao.Wangyun.Take, :run}
+    },
+    "xiakedao:yadi" => %{
+      "do_push" => {Kantele.World.RoomActions.Xiakedao.Yadi.Push, :run},
+      "do_climb" => {Kantele.World.RoomActions.Xiakedao.Yadi.Climb, :run},
+      "do_swim" => {Kantele.World.RoomActions.Xiakedao.Yadi.Swim, :run}
+    },
+    "xiakedao:haigang" => %{
+      "do_enter" => {Kantele.World.RoomActions.Xiakedao.Haigang.Enter, :run}
+    },
+    "xiakedao:haitan" => %{
+      "do_enter" => {Kantele.World.RoomActions.Xiakedao.Haitan.Enter, :run}
+    },
+    "xiakedao:shidong2" => %{
+      "do_think" => {Kantele.World.RoomActions.Xiakedao.Shidong.Think, :run}
+    },
+    "xiakedao:shidong4" => %{
+      "do_think" => {Kantele.World.RoomActions.Xiakedao.Shidong.Think, :run}
+    },
+    "xiakedao:shidong7" => %{
+      "do_think" => {Kantele.World.RoomActions.Xiakedao.Shidong.Think, :run},
+      "do_canwu" => {Kantele.World.RoomActions.Xiakedao.Shidong7.Canwu, :run}
+    },
+    "xiakedao:shidong10" => %{
+      "do_canwu" => {Kantele.World.RoomActions.Xiakedao.Shidong10.Canwu, :run}
     }
   }
 

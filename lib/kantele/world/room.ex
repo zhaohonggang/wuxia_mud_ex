@@ -1503,9 +1503,24 @@ defmodule Kantele.World.Room do
     # valid_leave 那一段（抽成独立函数，好让陷阱能排在它前面）
     defp check_vetoes(room, context, mover, room_exit, event) do
       case check_exit_vetoes(room, context, mover, room_exit.exit_name) do
+        {:deny, msg, force_move: target, effects: effects} ->
+          # #61 明教迷宫 valid_leave 里自行 move 后 return -1：正文、强制目标与 temp 副作用随 reason 带回
+          {:abort, event, {:veto_redirect, msg, target, effects}}
+
+        {:deny, msg, force_move: target} ->
+          {:abort, event, {:veto_redirect, msg, target, []}}
+
+        {:deny, msg, effects: effects} ->
+          # #62 侠客岛茶室 valid_leave 的 message_vision + 拦阻（无强制位移）
+          {:abort, event, {:veto_text, msg, effects}}
+
         {:deny, _msg} ->
           # 正文由角色侧回查渲染，理由同 guarder 分支的注释
           {:abort, event, :exit_vetoed}
+
+        {:allow, effects: effects} ->
+          dispatch_trap_effects(mover, effects)
+          BasicRoom.movement_request(context, event, room_exit)
 
         :allow ->
           BasicRoom.movement_request(context, event, room_exit)
@@ -1601,19 +1616,65 @@ defmodule Kantele.World.Room do
                           deny
 
                         :allow ->
-                          case Application.get_env(:ex_venture, :enforce_exit_vetoes, false) do
-                            true ->
-                              vetoes = Map.get(room, :exit_vetoes, []) || []
-                              apply_vetoes(vetoes, room, context, mover, dir)
+                          case mingjiao_vetoes(room, context, mover, dir) do
+                            {:deny, _} = deny ->
+                              deny
 
-                            _ ->
-                              :allow
+                            :allow ->
+                              case xiakedao_vetoes(room, context, mover, dir) do
+                                {:deny, _} = deny ->
+                                  deny
+
+                                {:allow, _} = allow ->
+                                  allow
+
+                                :allow ->
+                                  case Application.get_env(
+                                         :ex_venture,
+                                         :enforce_exit_vetoes,
+                                         false
+                                       ) do
+                                    true ->
+                                      vetoes = Map.get(room, :exit_vetoes, []) || []
+                                      apply_vetoes(vetoes, room, context, mover, dir)
+
+                                    _ ->
+                                      :allow
+                                  end
+                              end
                           end
                       end
                   end
               end
           end
       end
+    end
+
+    # #61 明教 valid_leave 特化（含迷宫传送重定向）。
+    defp mingjiao_vetoes(room, context, mover, dir) do
+      case Kantele.World.RoomActions.Mingjiao.Vetoes.check(room, context, mover, dir) do
+        {:redirect, msg, target, effects: effects} ->
+          {:deny, msg, force_move: target, effects: effects}
+
+        {:redirect, msg, target} ->
+          {:deny, msg, force_move: target}
+
+        other ->
+          other
+      end
+    rescue
+      _ -> :allow
+    end
+
+    # #62 侠客岛 valid_leave 特化：茶室携食拦阻与密道 out 提示。
+    defp xiakedao_vetoes(room, context, mover, dir) do
+      case Kantele.World.RoomActions.Xiakedao.Vetoes.check(room, context, mover, dir) do
+        {:deny, _} = deny -> deny
+        {:allow, _} = allow -> allow
+        other -> other
+      end
+    rescue
+      _ -> :allow
     end
 
     # #60 黑沙潭向上跃瀑布的三次轻功掷骰（LPC random(dodge) <= 30/35/40）。
@@ -5481,6 +5542,10 @@ defmodule Kantele.World.Room.LookEvent do
       room.id == "dali:lushui" ->
         lushui_long(base, characters)
 
+      # #62 侠客岛·竹屋：南海神尼在场时按是否开战追加描述，并过 sort_string(msg, 64, 4)
+      room.id == "xiakedao:zhuwu2" ->
+        zhuwu2_long(base, characters)
+
       true ->
         base
     end
@@ -5524,6 +5589,77 @@ defmodule Kantele.World.Room.LookEvent do
       _ ->
         false
     end
+  end
+
+  # LPC d/xiakedao/zhuwu2.c::long()：
+  #   msg = query("long");
+  #   if (!objectp(ob = present("nanhai shenni", this_object()))) return sort_string(msg, 64, 4);
+  #   if (!ob->is_fighting()) msg += "一青衫老尼盘腿而坐，任由面前古灯闪烁，对你的来到视若无物。";
+  #   else msg += "只见一人正在与" + (ob->is_fighting(this_player()) ? "你" : "人") +
+  #               "激战，层层气浪震得竹屋摇摇欲坠。";
+  #   return sort_string(msg, 64, 4);
+  defp zhuwu2_long(base, characters) do
+    msg =
+      case Enum.find(List.wrap(characters), &character_present?([&1], "nanhai shenni", "南海神尼")) do
+        nil ->
+          base
+
+        shenni ->
+          if fighting?(shenni) do
+            target = if fighting?(shenni, :player), do: "你", else: "人"
+            base <> "只见一人正在与" <> target <> "激战，层层气浪震得竹屋摇摇欲坠。"
+          else
+            base <> "一青衫老尼盘腿而坐，任由面前古灯闪烁，对你的来到视若无物。"
+          end
+      end
+
+    sort_string(msg, 64, 4)
+  end
+
+  # LPC simul_efun sort_string(input, width, prefix)：按中文显示宽度（非 ASCII 占 2 列）
+  # 折行，行首 len 以 prefix 起步；标点/空格不换行（不重置 len）。
+  @zhuwu2_no_break [
+    "’",
+    "”",
+    "、",
+    "。",
+    "！",
+    "）",
+    "，",
+    "：",
+    "；",
+    "？",
+    "!",
+    "'",
+    ")",
+    ",",
+    ".",
+    ":",
+    ";",
+    "?"
+  ]
+  defp sort_string(text, width, prefix) do
+    {lines, _len, current} =
+      String.graphemes(text || "")
+      |> Enum.reduce({[], prefix, []}, fn grapheme, {lines, len, acc} ->
+        {lines, len, acc} =
+          if len >= width and grapheme != "\n" and grapheme not in @zhuwu2_no_break do
+            {[Enum.reverse(acc) |> Enum.join() | lines], 0, []}
+          else
+            {lines, len, acc}
+          end
+
+        if grapheme == "\n" do
+          {[Enum.reverse(acc) |> Enum.join() | lines], 0, []}
+        else
+          width_of = if String.to_charlist(grapheme) |> List.first() > 127, do: 2, else: 1
+          {lines, len + width_of, [grapheme | acc]}
+        end
+      end)
+
+    tail = Enum.reverse(current) |> Enum.join()
+    lines = if tail == "", do: lines, else: [tail | lines]
+    Enum.join(Enum.reverse(lines), "\n")
   end
 
   # LPC d/xiaoyao/qingcaop.c long()：

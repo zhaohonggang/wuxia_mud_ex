@@ -12,13 +12,12 @@
 - Windows 工具链 `win_toolchain.cmd`；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 进度
-- `.comments.txt` 清理：#3–#58、#59 kaifeng、#63 jingzhou、#65 hengyang 完成；#55–#57 本地 `89133f3f`，#58 dali 与 #47 chengdu 待一并提交。
+- `.comments.txt` 清理：#3–#58、#59 kaifeng、#60 jingzhou、#61 mingjiao、#62 xiakedao、#65 hengyang 完成；`a74d55d7` 含 #58–#65 的 dali/kaifeng/jingzhou/hengyang；#61 mingjiao 与 #62 xiakedao 已落地未提交；下一 `tulong.comments.txt`。
 - Loader：77 UCL BAD=0；rooms=4410 zones=77 items=2190 chars=3438，0 unresolved。
-- jingzhou 全完成并推送 `kalevala`：`99512831`（#1 valid_leave vetoes）+ `2520d29b`（#2 dingdian accept + #3 room_actions，455 insertions）。
-- hengyang（#60，69 块）全完成待授权提交：17 个新 room_action + heishatan veto + 3 房带火折 init + 猎人 recognize_apprentice + UCL 补齐；`docs/comments/hengyang_comments.md`、`.comments.txt` 已清空；`hengyang_comments_test.exs` 17/0、`validate_ucl.py` ✅、`mix compile` EXIT 0、`mix format` ✅。
+- jingzhou 推送 `kalevala`：`99512831` + `2520d29b`；hengyang 已提交 `a74d55d7`。
 
 ## 下一步（进行中）
-- mingjiao → xiakedao → tulong → huashan → wudu（按顺序继续）；hengyang 待授权 commit/push（带 `character_metadata_backup.sql`）。
+- tulong → huashan → wudu（按顺序继续）；mingjiao 与 xiakedao 待授权 commit/push（带 `character_metadata_backup.sql`，排除根目录 scratch）；全量回归按 §0.4 待授权，已登记 `docs/待全量回归清单.zh-CN.md`。
 
 ## 开发坑（最新）
 - Elixir 1.13.4 formatter 不接受 `test "name",` 换行 `do ... end`；用 `test "name" do`。
@@ -28,3 +27,6 @@
 - `Kantele.Npc.EngageRule`（小写 Npc）与 `Kantele.NPC.*`（大写 NPC）命名不一致。
 - `{:deny, ""}` 是「静默拒收」合法返回；NPC 侧 `CallOut` 不能直接改玩家内存，须用 `npc/init/effects` 等事件投递到玩家 pid。
 - `Kalevala.World.Item` 的别名在 `meta.aliases`，不是 struct 字段。
+- #61 坑：`Combat.busy?/1`/`fighting?/1` 只吃 `%Combat{}`；`ItemEats.eat/4` 第四参是角色 struct；`Room.snapshot/1` 要求房间进程 `private` 含 `characters`/`item_instances`；全局名是 `{Kalevala.World.Room, id}` 非 `Kantele`；`jmqjiguan` 步数存玩家 temp 而非房间 state；UCL 数组元素间须逗号。
+- #62 坑：容器内 `MIX_ENV=dev`，跑测试须 `-e MIX_ENV=test -e TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/ex_venture_test`；`MoveEvent.abort` 外参 `event` 是 `%Kalevala.Event{}`，更新 `:reason` 必须 `%{event | data: %{data | reason: ...}}`；`MoveView` 是 `Kantele.Character.MoveView`；`ConditionEvent.grant` 写 `conn.session["conditions"]`；`Item.matches?` 只读 `meta.aliases`（atom key）和 `name`。
+- UCL 词法坑：Elias `Word` 含逗号不含空白，随机书池 `[a.id, b.id]` 逗号后空格会吞掉逗号导致 Kickoff 崩溃；必须写成 `[a.id,b.id]`（Loader 按 `String.split(choice, ",")` 拆候选）。`scripts/validate_ucl.py` 已加检测。
