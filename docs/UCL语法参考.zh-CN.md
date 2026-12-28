@@ -64,6 +64,7 @@ CommentClose = */         Word = [^0-9{}\*\/#\n\[\]=\s'":;\\-]+
 | `;` | 独立 `semi_colon` | **字符串里出现 `;` 也会报错**（实测 `a = "x;y"` 报错） |
 | `\` | 独立 `back_slash` | 字符串里 `\` 只能接「普通字符」或 `"`（合法：`\n` `\"`；非法：`\\` `\ ` `\]` `\#` `\;`，见 §6） |
 | `空格` | 独立 `space` | 裸词不能含空格（这是分词依据） |
+| `,` | **未排除**（在 `Word` 里！） | 裸词会**吞掉紧随其后的逗号**；逗号后一旦有空格，相邻两个裸词之间就没有 `comma` token，Elias 直接报 `syntax error before: '"xxx.id,"'`（见 §5 备选列表） |
 
 > **推论：`Word` 允许的字符 = 除上面全部之外的可见 ASCII + 所有 ≥126 的字节（含中文）。**
 > 所以 **裸词里可以有中文**（`a = 玄冥谷` 合法），但 **键不行**（见 §3 的键规则——键实际走的是同一条 `Word` 规则，所以键也不能含中文/数字/连字符）。
@@ -172,8 +173,35 @@ verbs = [
 - **数组元素不能是负数**：`[-1]` 报错。
 - 空数组：`[]` 或 `[ ]`（实测都通过）。
 
-> `validate_ucl.py` 的 Chars 检查会把「`,` 紧跟 `}`」和「尾随逗号」抓出来，
-> 就是为了兜住这一类错误。
+### 5.1 裸词备选列表（`id = [a.id,b.id]`）：逗号后**不能有空格**
+
+转换器对 LPC 运行期随机取一个物件的写法会生成「备选列表」：
+
+```ucl
+room_items "midao6" {
+  room_id = rooms.midao6.id
+  items = [
+    { id = [clone_lib.items.book_bamboo.id,clone_lib.items.book_paper.id,clone_lib.items.book_silk.id] }
+  ]
+}
+```
+
+- **逗号后必须紧贴下一个裸词，不能留空格**。这是 Elias 0.2.8 词法的硬约束：
+  `Word` 排除 `\s` 但**不排除 `,`**，leex 最长匹配会把 `clone_lib.items.book_paper.id,`
+  当作**一个 word token**（连同尾逗号）；若逗号后有空格，下一个标识符前就没有独立的
+  `comma` token，解析器抛 `syntax error before: '"clone_lib.items.book_paper.id,"'`。
+- 无空格写法 `[a.id,b.id]` 被 Elias 解析成**单个字符串** `"a.id,b.id"`，
+  `Loader` 的 `load_room_items/1` / `parse_goods/1` 再按 `String.split(choice, ",")`
+  拆出候选并随机取一个；因此**不要**为了「可读性」在逗号后加空格。
+- **不要**试图改 `deps/elias/src/elias_lexer.xrl` 的 `Word` 排除集来「修」这个问题：
+  `deps/` 是 gitignored 的第三方依赖，改了既不会进版本库，又会把全库 `[a.id,b.id]`
+  的解析形态从单字符串改成双元素数组，影响面远大于收益。
+- 2026-12-28 真实事故：`data/world/xiakedao.ucl` 第 595 / 1824 行随机书池逗号后带空格，
+  导致 `Kantele.World.Kickoff` 反复崩溃重启、世界加载失败（提交 `421f2506` 修复）。
+  `scripts/validate_ucl.py` 已新增 `_ELIAS_COMMA_SPACE_ARRAY_RE` 规则拦截此类写法。
+
+> `validate_ucl.py` 的 Chars 检查会把「`,` 紧跟 `}`」、尾随逗号、
+> 裸词数组里「`,` 后空格」抓出来，就是为了兜住这一类错误。
 
 ---
 
@@ -315,6 +343,7 @@ rooms "guangchang" {
 9. **字符串里不要写 `;` `[` `]`**；反斜杠 `\` 只能接普通字符或引号（`\n` 是换行约定，合法）。
 10. **不要写浮点数**（不支持）。
 11. **不要加尾随逗号**（实测报错，别信旧 README）。
+12. **裸词备选列表 `[a.id,b.id]` 逗号后不加空格**（Elias `Word` 含逗号，空格会吞掉逗号导致 Kickoff 崩溃）。
 
 ---
 
@@ -329,7 +358,7 @@ python scripts/validate_ucl.py data/world/<zone>.ucl
 - 5 项检查：`Encoding`（UTF-8、无 BOM、无 CR）、`Syntax`（递归下降）、
   `Structure`（zones/rooms/room_exits）、`Integrity`（rooms 数 == room_exits 数且 >0）、
   `Chars`（双花括号、尾逗号、奇数引号、`$N`/`$n` 泄漏、`[]` 在串内、重复出口键、
-  Python repr、LPC 表达式泄漏、elias 无法分词的三类）。
+  Python repr、LPC 表达式泄漏、elias 无法分词的几类，含裸词数组逗号后空格）。
 - **object-only 区（无 rooms）豁免** Structure/Integrity 的「必须>0」与 Chars 的
   `double brace`/`$N`/`$n` 三条（它们描述的是转换器输出布局，对标准库会误报）。
   见 `test/fixtures/validate_ucl/47_ok_object_only_zone.ucl` 与 `48_ok_object_only_chars_exempt.ucl`。
@@ -348,6 +377,7 @@ python scripts/validate_ucl.py data/world/<zone>.ucl
 | `a = [-1]` / `[1, -2]` | 报错 | 负数不放数组 |
 | `a = [1, 2, 3,]` | 报错（尾逗号） | `a = [1, 2, 3]` |
 | `a = [1 2 3]` | 报错（缺逗号） | `a = [1, 2, 3]` |
+| `{ id = [a.id, b.id] }` | `syntax error before: '"b.id,"'`（Kickoff 崩溃） | **逗号后无空格**：`{ id = [a.id,b.id] }` |
 | `a = "x;y"` | 报错（串内 `;`） | 去掉 `;` 或改写 |
 | `a = "x[y]"` | 报错（串内 `[]`） | 去掉 `[]` 或改写成 `( )` |
 | `a = "x\\y"`（双反斜杠） | 报错（`\` 后不能接 `\`） | 单写 `\y` 或改写 |
