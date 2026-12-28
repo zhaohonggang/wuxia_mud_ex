@@ -194,6 +194,10 @@ defmodule Kantele.Character.GiveEvent do
       {:quanzhen_zhangyao} ->
         Kantele.World.QuanzhenZhangyaoAccept.handle(conn, npc, item_instance, data, from_name)
 
+      # #58 大理喜州客店店小二收 >= 500 钱置 rent_paid
+      {:dali_xiaoer} ->
+        Kantele.World.DaliXiaoerAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:jinhua_shoe} ->
         Kantele.World.JinhuaAccept.handle(conn, npc, item_instance, data, from_name)
 
@@ -369,6 +373,9 @@ defmodule Kantele.Character.GiveEvent do
           {:quanzhen_zhangyao} ->
             acc
 
+          {:dali_xiaoer} ->
+            acc
+
           {:jinhua_shoe} ->
             acc
 
@@ -421,6 +428,7 @@ defmodule Kantele.Character.GiveEvent do
               {:fuzhou_xiaoer} -> {:fuzhou_xiaoer}
               {:hangzhou_xiaoer} -> {:hangzhou_xiaoer}
               {:hangzhou_jiangong} -> {:hangzhou_jiangong}
+              {:dali_xiaoer} -> {:dali_xiaoer}
               {:jinhua_shoe} -> {:jinhua_shoe}
               {:wanjiegu_flower} -> {:wanjiegu_flower}
               {:wanjiegu_diao} -> {:wanjiegu_diao}
@@ -453,6 +461,13 @@ defmodule Kantele.Character.GiveEvent do
   end
 
   # #57 全真小贩钱币（d/quanzhen/npc/seller.c::accept_object）。
+  # #58 大理喜州客店店小二收 >= 500 钱/set_temp("rent_paid", 1)。
+  defp rule_hit(%{kind: "dali_xiaoer"} = rule, item) do
+    if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
+      do: {:dali_xiaoer},
+      else: :miss
+  end
+
   defp rule_hit(%{kind: "quanzhen_seller"}, item) do
     if KItem.is_currency?(item), do: {:quanzhen_seller}, else: :miss
   end

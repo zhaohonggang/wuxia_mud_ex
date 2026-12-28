@@ -94,6 +94,16 @@ defmodule Kantele.Npc.EngageRule do
     Kantele.NPC.QuanzhenBing.engage_decide(npc, attacker, type)
   end
 
+  # #58 大理士兵 accept_fight：与全真官兵同文案。
+  defp dynamic_decide("Kantele.NPC.DaliBing", npc, attacker, type) do
+    Kantele.NPC.DaliBing.engage_decide(npc, attacker, type)
+  end
+
+  # #58 大理镇南王府段无畏/管家/家丁 accept_fight + checking。
+  defp dynamic_decide("Kantele.NPC.DaliDuanFamily", npc, attacker, type) do
+    Kantele.NPC.DaliDuanFamily.engage_decide(npc, attacker, type)
+  end
+
   defp dynamic_decide(_, _npc, _attacker, _type), do: :allow
 
   @doc "是否为 competition 型接受规则（#968 周伯通 accept_fight）"

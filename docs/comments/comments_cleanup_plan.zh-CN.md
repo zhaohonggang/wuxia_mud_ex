@@ -87,7 +87,7 @@
 | 61 | data/world/xiakedao.comments.txt | 1235 | 待处理 | xiakedao_comments.md |
 | 62 | data/world/wudu.comments.txt | 1299 | 待处理 | wudu_comments.md |
 | 63 | data/world/jingzhou.comments.txt | 1332 | 待处理 | jingzhou_comments.md |
-| 64 | data/world/dali.comments.txt | 1399 | 待处理 | dali_comments.md |
+| 64 | data/world/dali.comments.txt | 1399 | 已完成（58 块，全实现→dali_comments.md；.comments.txt 已清空） | dali_comments.md |
 | 65 | data/world/hengyang.comments.txt | 1438 | 待处理 | hengyang_comments.md |
 | 66 | data/world/mingjiao.comments.txt | 1568 | 待处理 | mingjiao_comments.md |
 | 67 | data/world/changan.comments.txt | 2244 | 待处理 | changan_comments.md |
@@ -150,4 +150,5 @@
 - 已完成：`luoyang.comments.txt`（第 55 个，947 行，46 块→`luoyang_comments.md`；`.comments.txt` 已清空；补齐 `qi` die/unconcious、`miaoyuan` peiyu/jiaoshui、`huazhong` do_zhonghua、跨 4 区 27 件物品 `owner_is_killed()` 过滤；定向测试与 `mix compile` 通过）。
 - 已完成：`hangzhou.comments.txt`（第 56 个，964 行，55 块→`hangzhou_comments.md`；`.comments.txt` 已清空；补齐 `kedian3` 离房清 `rent_paid`、`loveroom` broadcast/valid_leave/init、`shuzhi` fire 暖房门槛、`jiangong` ask_mine/do_mine/working/halt_working/accept_object、`xiaoer` accept_object、`huo` recognize/unconcious、`qianlong`/`yuenv` unconcious、`yuenv` teach_me/西子捧心；定向 12 文件 172 tests 0 failures）。
 - 已完成：`quanzhen.comments.txt`（第 57 个，1002 行，46 块→`quanzhen_comments.md`；`.comments.txt` 已清空；补齐 `baishulin4` do_kan、`chanfang3` do_jingxiu/jingxiu/halt_jingxiu、`liangong` do_strike/do_finger、`shantang` do_serve、`jingxiushi` 门派守卫、`kedian2` 离房清 `rent_paid`、`laojundian` 丘处机守卫、`bing`/`wujiang` killer init 与 `bing.accept_fight`、`seller.accept_object`、`zhangyao.accept_object` 双材料炼龟苓膏、四味药 `only_do_effect`、`jitui finish_eat` 骨头、`tie_ling despawn_after` 定时销毁；定向 2 文件 33 tests 0 failures）。
-- 下一：`dali.comments.txt`（第 58 个）。
+- 已完成：`dali.comments.txt`（第 58 个，1399 行，58 块→`dali_comments.md`；`.comments.txt` 已清空；定向 `dali_comments_test.exs` 24 tests, 0 failures；`room_action_handlers_test.exs` 8 tests, 0 failures）。
+- 下一：`kaifeng.comments.txt`（第 59 个）。

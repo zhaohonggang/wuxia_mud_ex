@@ -1,8 +1,8 @@
 defmodule Kantele.World.NpcInit.Quanzhen do
   @moduledoc """
-  全真官兵 / 武将的 `init()`（`#57`：`d/quanzhen/npc/bing.c`、`wujiang.c`）。
+  全真官兵 / 武将（`#57`）与大理士兵 / 武将 / 乌夷老祭司（`#58`）的 `init()`。
 
-  两处 LPC 原文完全一致：
+  五处 LPC 原文完全一致：
 
       if (interactive(ob = this_player()) && (int)ob->query_condition("killer")) {
               remove_call_out("kill_ob");
@@ -19,6 +19,9 @@ defmodule Kantele.World.NpcInit.Quanzhen do
   @killer_ids [
     "quanzhen:bing",
     "quanzhen:wujiang",
+    "dali:bing",
+    "dali:jiang",
+    "dali:laojisi",
     "官兵",
     "guan bing",
     "guan",

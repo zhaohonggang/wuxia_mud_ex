@@ -5304,26 +5304,10 @@ behavior_config = {
   ]
 
 
+  # #58 LPC d/dali/npc/bing.c::accept_fight：播报「大爷我正想找人杀呐…」并 kill_ob；
+  # 合并转换器遗留的 6 条重复 engage，避免 Elias 解析为数组致 parse_engage 丢弃。
   engage = {
-    fight = { accept = true msg = "大爷我正想找人杀呐，今天算你倒霉。" retaliate = true }
-  }
-      engage = {
-    fight = { accept = true }
-  }
-  engage = {
-    fight = { accept = true }
-  }
-  engage = {
-    fight = { accept = true }
-  }
-  engage = {
-    fight = { accept = true }
-  }
-  engage = {
-    fight = { accept = true }
-  }
-  engage = {
-    fight = { accept = true }
+    fight = { accept = true handler = "Kantele.NPC.DaliBing" msg = "大爷我正想找人杀呐，今天算你倒霉。" retaliate = true }
   }
 }
 
@@ -5538,8 +5522,9 @@ behavior_config = {
   ]
 
 
+  # #58 LPC d/dali/npc/duanwuwei.c::accept_fight/checking（kurong-changong >= 30）
   engage = {
-    fight = { accept = true }
+    fight = { accept = true handler = "Kantele.NPC.DaliDuanFamily" }
   }
     }
 
@@ -5779,8 +5764,9 @@ name = "恶奴"
   ]
 
 
+  # #58 LPC d/dali/npc/guanjia.c::accept_fight/checking（kurong-changong >= 30）
   engage = {
-    fight = { accept = true }
+    fight = { accept = true handler = "Kantele.NPC.DaliDuanFamily" }
   }
     }
 
@@ -6050,8 +6036,9 @@ name = "贵公子"
   ]
 
 
+  # #58 LPC d/dali/npc/jiading.c::accept_fight/checking（fight_ok + 升家臣头衔）
   engage = {
-    fight = { accept = true }
+    fight = { accept = true handler = "Kantele.NPC.DaliDuanFamily" }
   }
     }
 
@@ -7251,8 +7238,9 @@ chats = [
     { line = "店小二用脖子上的毛巾抹了抹手，说道：这位{respect}，请进请进。" }
   ]
 
+  # #58 LPC d/dali/npc/xiaoer.c::accept_object：非钱币/不足 500 拒收，收后 set_temp("rent_paid", 1)
   accept = [
-    { kind = "money" min = 500 accept = true msg = "小二一哈腰，说道：多谢您老，客官请上楼歇息。" },
+    { kind = "dali_xiaoer" min = 500 },
     { kind = "any" accept = false }
   ]
     }

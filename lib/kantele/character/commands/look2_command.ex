@@ -1010,12 +1010,14 @@ defmodule Kantele.Character.Look2Command do
         _ -> to_string(Map.get(data, :description) || "")
       end
 
-    # 逍遥·青草坪 long() 动态分支（look2 文字版）
-    if Map.get(data, :name) == "青草坪" or
-         String.contains?(to_string(Map.get(data, :id) || ""), "qingcaop") do
-      qingcaop_long(base, characters)
-    else
-      base
+    # 逍遥·青草坪保留 look2 原有按名称判定；其余房间与 LookView 共用 dynamic_long/3
+    cond do
+      Map.get(data, :name) == "青草坪" or
+          String.contains?(to_string(Map.get(data, :id) || ""), "qingcaop") ->
+        qingcaop_long(base, characters)
+
+      true ->
+        Kantele.World.Room.dynamic_long(base, data, characters)
     end
   rescue
     _ -> to_string(Map.get(data, :description) || "")

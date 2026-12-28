@@ -21,6 +21,7 @@ defmodule Kantele.Character.Events do
   alias Kantele.Character.NewsAutoNoticeEvent
   alias Kantele.Character.SuicideStepEvent
   alias Kantele.Character.TempClearEvent
+  alias Kantele.Character.MetaPatchEvent
   alias Kantele.Character.SkyXiStepEvent
   alias Kantele.Character.LandscapeRewardEvent
   alias Kantele.Character.TrapEvent
@@ -56,6 +57,11 @@ defmodule Kantele.Character.Events do
     # #30 白牛山 do_breathe 的 call_out("delete_done", 5, me) 延迟清 temp
     module(TempClearEvent) do
       event("character/temp_clear", :call)
+    end
+
+    # #58 NPC 侧 checking 回调跨进程改玩家 meta.temp / meta.title
+    module(MetaPatchEvent) do
+      event("character/meta_patch", :call)
     end
 
     # #31 何氏壁 / 魔尊舍利 call_out("xiqu1".."xiqu7", me) 吸能 7 拍链

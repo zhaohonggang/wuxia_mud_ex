@@ -4953,15 +4953,59 @@ defmodule Kantele.World.Room.LookEvent do
   end
 
   # LPC room `long()` 动态分支：按 room id + 场内角色追加文字。
-  # 目前仅青草坪（xiaoyao.qingcaop）启用；其它房间原样返回 base。
-  defp dynamic_long(base, room, characters) do
+  # LookView 与 look2 文字版共用本入口（#58 起开放供 look2 调用）。
+  def dynamic_long(base, room, characters) do
     cond do
       # 逍遥·青草坪：long() 按 zhenlong 状态与在场 NPC 分叉
       String.contains?(room.id || "", "qingcaop") ->
         qingcaop_long(base, room, characters)
 
+      # #58 大理·泸水沿岸：黄裳（huang shang）在场时按是否开战追加描述
+      room.id == "dali:lushui" ->
+        lushui_long(base, characters)
+
       true ->
         base
+    end
+  end
+
+  # LPC d/dali/lushui.c::long()：
+  #   if (!objectp(ob = present("huang shang", this_object()))) return sort_string(msg, 64, 4);
+  #   if (!ob->is_fighting()) msg += "有一人沿江来回踱步，时而低头冥思，时而举头远望，似乎在想什么要紧的问题。";
+  #   else msg += "只见一人正在与" + (ob->is_fighting(this_player()) ? "你" : "人") + "激战，进退之间，干净利索，没有一点花巧。";
+  defp lushui_long(base, characters) do
+    case Enum.find(List.wrap(characters), &character_present?([&1], "huang shang", "黄裳")) do
+      nil ->
+        base
+
+      huang ->
+        if fighting?(huang) do
+          target = if fighting?(huang, :player), do: "你", else: "人"
+          base <> "只见一人正在与" <> target <> "激战，进退之间，干净利索，没有一点花巧。"
+        else
+          base <>
+            "有一人沿江来回踱步，时而低头冥思，时而举头远望，似乎在想什么要紧的问题。"
+        end
+    end
+  end
+
+  defp fighting?(character) do
+    case Map.get(Map.get(character, :meta) || %{}, :combat) do
+      %Kantele.Character.Combat{enemies: enemies} when is_list(enemies) -> enemies != []
+      _ -> false
+    end
+  end
+
+  defp fighting?(character, :player) do
+    case Map.get(Map.get(character, :meta) || %{}, :combat) do
+      %Kantele.Character.Combat{enemies: enemies} when is_list(enemies) ->
+        Enum.any?(enemies, fn enemy ->
+          is_map(enemy) and is_binary(Map.get(enemy, :id)) and
+            String.starts_with?(Map.get(enemy, :id), "player:")
+        end)
+
+      _ ->
+        false
     end
   end
 

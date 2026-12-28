@@ -1802,7 +1802,8 @@ defmodule Kantele.World.Loader do
            "hangzhou_jiangong",
            # #57 全真小贩收钱卖何首乌 / 掌药道长收龟甲茯苓（d/quanzhen/npc/seller.c、zhangyao.c）。
            "quanzhen_seller",
-           "quanzhen_zhangyao"
+           "quanzhen_zhangyao",
+           "dali_xiaoer"
          ] do
         %{
           kind: kind,

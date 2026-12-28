@@ -52,6 +52,19 @@ defmodule Kantele.World.RoomLeaveHandlers do
       }
     },
 
+    # #58 LPC d/dali/kedian2.c valid_leave：dir == "out" 时 me->delete_temp("rent_paid")。
+    "dali:kedian2" => %{
+      delete_temp_on_exit: %{
+        "out" => ["rent_paid"]
+      }
+    },
+
+    # #58 LPC d/dali/heshang.c valid_leave：dex < 25 时私发「你往藤桥下看了一眼，忽然怕了。」并
+    # me->unconcious()，之后仍放行（不拦阻移动）。
+    "dali:heshang" => %{
+      heshang_dex: true
+    },
+
     # LPC d/huanghe/kedian3.c valid_leave：dir == "out" 时 me->delete_temp("rent_paid")，
     # 离开客店二楼客房时清除已付房租标记。
     "huanghe:kedian3" => %{
@@ -249,6 +262,9 @@ defmodule Kantele.World.RoomLeaveHandlers do
     conn = apply_delete_temp(conn, keys, room_id, Map.get(spec, :delete_temp_vision, %{}))
 
     cond do
+      spec[:heshang_dex] ->
+        apply_heshang_dex(conn)
+
       spec[:shamo3_water] ->
         apply_shamo3_water(conn)
 
@@ -277,6 +293,26 @@ defmodule Kantele.World.RoomLeaveHandlers do
     ])
 
     render(conn, CommandView, "text", %{text: self_text})
+  end
+
+  # LPC d/dali/heshang.c::valid_leave：
+  #   if (me->query_dex()<25) { tell_object(me,"你往藤桥下看了一眼，忽然怕了。\n"); me->unconcious(); }
+  #   return ::valid_leave(me, dir);
+  defp apply_heshang_dex(conn) do
+    character = current(conn)
+    stats = Map.get(character.meta || %{}, :stats) || %Kantele.Character.Stats{}
+
+    if Kantele.Character.Stats.dex(stats) < 25 do
+      conn
+      |> render(CommandView, "text", %{text: "你往藤桥下看了一眼，忽然怕了。\n"})
+      |> Break.unconcious()
+      |> then(fn c ->
+        Records.save(current(c))
+        c
+      end)
+    else
+      conn
+    end
   end
 
   # LPC d/shenfeng/shamo3.c::valid_leave 的饮水结算（对应 me->query("water")）。
