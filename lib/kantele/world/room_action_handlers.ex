@@ -482,6 +482,16 @@ defmodule Kantele.World.RoomActionHandlers do
     "tulong:boat2" => %{
       "do_break" => {Kantele.World.RoomActions.Tulong.Boat2.Break, :run}
     },
+    # #63 屠龙：boat3 跳甲板、haigang 参加扬刀立威大会、road1 离开万安寺
+    "tulong:boat3" => %{
+      "do_jump" => {Kantele.World.RoomActions.Tulong.Boat3.Jump, :run}
+    },
+    "tulong:haigang" => %{
+      "do_accept" => {Kantele.World.RoomActions.Tulong.Haigang.Accept, :run}
+    },
+    "tulong:road1" => %{
+      "do_leave" => {Kantele.World.RoomActions.Tulong.Road1.Leave, :run}
+    },
     # ---- 动态出口消费端第四批（P5-4aj）----
     # `do_push` 推门/推石壁/推草丛/推大床一类：8 个房间共用 `RoomActions.Push`
     # 共享原语（内力/最大内力/臂力/技能门控、开出口、扣内力、定时关、邻居占用判定）。

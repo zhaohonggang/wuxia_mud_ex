@@ -60,8 +60,25 @@ defmodule Kantele.World.NpcActions.Bi do
 
   defp do_get(conn, room_id, trailing) do
     case parse_from(trailing) do
-      {_what, "ding"} -> attempt(room_id, :get, conn)
+      {_what, "ding"} -> attempt_get(room_id, conn, trailing)
       _ -> :not_handled
+    end
+  end
+
+  defp attempt_get(room_id, conn, trailing) do
+    case Enum.reduce_while(guarded_order(), :not_handled, fn alias_, _acc ->
+           case {find_alias(room_id, alias_), dispatch(:get, alias_, room_id, conn)} do
+             {nil, _} -> {:cont, :not_handled}
+             {_npc, :skip} -> {:cont, :not_handled}
+             {_npc, conn} -> {:halt, conn}
+           end
+         end) do
+      :not_handled ->
+        # #63 四关全破后由张翠山接手 `get <x> from ding` 夺刀剧情
+        Kantele.World.NpcActions.TulongZhang.get_from_ding(conn, room_id, trailing)
+
+      other ->
+        other
     end
   end
 
@@ -86,8 +103,7 @@ defmodule Kantele.World.NpcActions.Bi do
   defp bi_for("chang jinpeng", room_id, conn) do
     npc = find_alias(room_id, "chang jinpeng")
 
-    conn =
-      Helpers.broadcast(conn, room_id, "#{npc.name}对$N大喝一声：比什么比，去死吧！\n")
+    conn = Helpers.broadcast(conn, room_id, "#{npc.name}对$N大喝一声：比什么比，去死吧！\n")
 
     NpcAttack.kill_ob(npc, room_snapshot(room_id, conn.character.id))
     conn
@@ -232,7 +248,9 @@ defmodule Kantele.World.NpcActions.Bi do
   @doc "call_out 兑现：叫过三拳接着上（NPC 进程）"
   def guo(conn, player_id) do
     case find_alias(conn.character.room_id, "guo sanquan") do
-      nil -> conn
+      nil ->
+        conn
+
       guo ->
         send_begin(guo, %{id: player_id}, :guo)
         conn
@@ -253,8 +271,7 @@ defmodule Kantele.World.NpcActions.Bi do
 
     NpcAttack.strike(npc, player)
 
-    conn =
-      Helpers.broadcast(conn, room_id, "\n#{npc.name}喝道：好！看我第二拳“崩山裂石”！\n")
+    conn = Helpers.broadcast(conn, room_id, "\n#{npc.name}喝道：好！看我第二拳“崩山裂石”！\n")
 
     NpcAttack.strike(npc, player)
 
@@ -298,6 +315,7 @@ defmodule Kantele.World.NpcActions.Bi do
   def on_mai_down(conn, _opts) do
     npc = conn.character
     player_id = get_session(conn, "anti")
+
     notify(
       conn,
       player_id,
@@ -313,6 +331,7 @@ defmodule Kantele.World.NpcActions.Bi do
   def on_yuan_down(conn, _opts) do
     npc = conn.character
     player_id = get_session(conn, "anti")
+
     notify(
       conn,
       player_id,
@@ -399,7 +418,10 @@ defmodule Kantele.World.NpcActions.Bi do
 
   defp boost_attack(conn) do
     character = conn.character
-    combat = Combat.apply_temp(character.meta.combat, %{attack: 250, damage: 250, unarmed_damage: 250})
+
+    combat =
+      Combat.apply_temp(character.meta.combat, %{attack: 250, damage: 250, unarmed_damage: 250})
+
     put_character(conn, put_in(character, [:meta, :combat], combat))
   end
 

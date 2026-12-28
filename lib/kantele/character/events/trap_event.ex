@@ -23,6 +23,12 @@ defmodule Kantele.Character.TrapEvent do
   * `{:add_mark, key, delta}`  -> LPC `me->add("state/challenge", 1)`（累加计数标记）
     * `{:set_vitals, map}`       -> LPC 一次性写气/精/内力/食水（如天象剧情「满血满精」）
     * `{:vision, template, opts}` -> LPC `message("vision", ..., env, ({me}))`（可排除行动者）
+    * `{:text_if_in, room_id, text}` -> LPC `call_out` 回调里玩家仍在 room_id 时私发 text
+    * `{:delete_item, keyword}` -> LPC `present(keyword, me)` + `destruct(ob)`（删背包匹配物品）
+    * `{:give_item, item_id}`   -> LPC `new(item_id)->move(me)`（发一件实例进背包）
+    * `{:consume_container_item, room_id, container_id, child_id}` ->
+      LPC `ob = present(child_id, present(container_id, environment(me))); destruct(ob)`
+    * `{:grant_once, mark, effects}` -> LPC `if (!me->query(mark)) { ...; me->set(mark, 1); }`
     * `{:duel_lost}`             -> LPC `ob->lost()` 的玩家侧 competitor 清理
 
   `{:add, field, delta}` 除 `:neili`/`:combat_exp` 外，还接受 LPC `add()` 的四个先天属性
@@ -230,6 +236,10 @@ defmodule Kantele.Character.TrapEvent do
           s = meta.stats
           %{meta | stats: Map.put(s, :weiwang, Map.get(s, :weiwang, 0) + delta)}
 
+        :score ->
+          s = meta.stats
+          %{meta | stats: Map.put(s, :score, max(0, Map.get(s, :score, 0) + delta))}
+
         other ->
           Logger.warning("陷阱副作用未知的 add 字段：#{inspect(other)}")
           meta
@@ -293,6 +303,60 @@ defmodule Kantele.Character.TrapEvent do
 
   defp apply_effect(conn, {:text, text}, texts) do
     {conn, texts ++ [text]}
+  end
+
+  # LPC call_out 回调里 `if (!objectp(ob)) return;` 隐含的「玩家还在目标房间」守卫。
+  defp apply_effect(conn, {:text_if_in, expected_room, text}, texts) do
+    if current(conn).room_id == expected_room and is_binary(text) and text != "" do
+      {conn, texts ++ [text]}
+    else
+      {conn, texts}
+    end
+  end
+
+  # LPC `ob = present(keyword, me); destruct(ob)`。
+  defp apply_effect(conn, {:delete_item, keyword}, texts) do
+    {_removed?, conn} = Kantele.World.RoomActions.Helpers.take_item(conn, keyword)
+    {conn, texts}
+  end
+
+  # LPC `pai = new(item_id); pai->move(me)`。
+  defp apply_effect(conn, {:give_item, item_id}, texts) do
+    {Kantele.World.RoomActions.Helpers.give_item(conn, item_id), texts}
+  end
+
+  # LPC `present(child_id, present(container_id, environment(me)))` 后 destruct。
+  defp apply_effect(conn, {:consume_container_item, room_id, container_id, child_id}, texts) do
+    room_id
+    |> Kantele.World.Room.item_instances_by_id()
+    |> Enum.each(fn inst ->
+      if Map.get(inst, :item_id) == container_id do
+        contents = Kantele.World.Container.contents(inst)
+
+        if Enum.any?(contents, &(Map.get(&1, :item_id) == child_id)) do
+          remaining = Enum.reject(contents, &(Map.get(&1, :item_id) == child_id))
+
+          Kantele.World.Room.update_item(room_id, inst.id, fn updated ->
+            Kantele.World.Container.place_contents(updated, remaining)
+          end)
+        end
+      end
+    end)
+
+    {conn, texts}
+  end
+
+  # LPC `if (!me->query("guan/王盘扬刀威名扬"))` 的一次性奖励门。
+  defp apply_effect(conn, {:grant_once, mark, effects}, texts) when is_binary(mark) do
+    meta = current(conn).meta
+
+    if PlayerMeta.mark(meta, mark) do
+      {conn, texts}
+    else
+      staged = stage(conn, %{current(conn) | meta: PlayerMeta.put_mark(meta, mark, 1)})
+      {conn, inner_texts} = apply_effects(staged, effects)
+      {conn, texts ++ inner_texts}
+    end
   end
 
   # LPC `message_vision(...)` 的房间广播（桃花迷阵花瓣袭人）。

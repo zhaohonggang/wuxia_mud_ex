@@ -1505,6 +1505,7 @@ defmodule Kantele.World.Room do
       case check_exit_vetoes(room, context, mover, room_exit.exit_name) do
         {:deny, msg, force_move: target, effects: effects} ->
           # #61 明教迷宫 valid_leave 里自行 move 后 return -1：正文、强制目标与 temp 副作用随 reason 带回
+          effects = dispatch_veto_npc_kills(effects, context, mover)
           {:abort, event, {:veto_redirect, msg, target, effects}}
 
         {:deny, msg, force_move: target} ->
@@ -1512,6 +1513,8 @@ defmodule Kantele.World.Room do
 
         {:deny, msg, effects: effects} ->
           # #62 侠客岛茶室 valid_leave 的 message_vision + 拦阻（无强制位移）
+          # #63 屠龙万安寺/岛边守卫的 kill_ob + 拦阻
+          effects = dispatch_veto_npc_kills(effects, context, mover)
           {:abort, event, {:veto_text, msg, effects}}
 
         {:deny, _msg} ->
@@ -1519,12 +1522,50 @@ defmodule Kantele.World.Room do
           {:abort, event, :exit_vetoed}
 
         {:allow, effects: effects} ->
+          effects = dispatch_veto_npc_kills(effects, context, mover)
           dispatch_trap_effects(mover, effects)
           BasicRoom.movement_request(context, event, room_exit)
 
         :allow ->
           BasicRoom.movement_request(context, event, room_exit)
       end
+    end
+
+    # LPC `ob->kill_ob(me)`：由守卫 NPC 进程发起 `combat/attack`（房间进程处理），
+    # 与 `Room.CombatEvent` 的其它开战入口完全同构；不把该伪 effect 投给角色进程。
+    defp dispatch_veto_npc_kills(effects, context, mover) do
+      characters = Map.get(context, :characters) || []
+
+      Enum.each(effects, fn
+        {:npc_kill, alias_} ->
+          case find_veto_npc(characters, alias_) do
+            %{pid: pid} when is_pid(pid) ->
+              send(self(), %Kalevala.Event{
+                from_pid: pid,
+                topic: "combat/attack",
+                data: %{name: mover.name, type: "kill"}
+              })
+
+            _ ->
+              :ok
+          end
+
+        _ ->
+          :ok
+      end)
+
+      Enum.reject(effects, &match?({:npc_kill, _}, &1))
+    end
+
+    defp find_veto_npc(characters, alias_) do
+      Enum.find(characters, fn char ->
+        aliases =
+          get_in(char, [:meta, :aliases]) ||
+            get_in(char, [:meta, "aliases"]) || []
+
+        alias_ in Enum.map(List.wrap(aliases), &to_string/1) or
+          (is_binary(Map.get(char, :name)) and String.downcase(Map.get(char, :name)) == alias_)
+      end)
     end
 
     # ---- 阻挡条件（valid_leave） ----
@@ -1629,18 +1670,33 @@ defmodule Kantele.World.Room do
                                   allow
 
                                 :allow ->
-                                  case Application.get_env(
-                                         :ex_venture,
-                                         :enforce_exit_vetoes,
-                                         false
-                                       ) do
-                                    true ->
-                                      vetoes = Map.get(room, :exit_vetoes, []) || []
-                                      apply_vetoes(vetoes, room, context, mover, dir)
+                                  case tulong_vetoes(room, context, mover, dir) do
+                                    {:deny, _} = deny ->
+                                      deny
 
-                                    _ ->
-                                      :allow
+                                    {:allow, _} = allow ->
+                                      allow
+
+                                    :allow ->
+                                      case Application.get_env(
+                                             :ex_venture,
+                                             :enforce_exit_vetoes,
+                                             false
+                                           ) do
+                                        true ->
+                                          vetoes = Map.get(room, :exit_vetoes, []) || []
+                                          apply_vetoes(vetoes, room, context, mover, dir)
+
+                                        _ ->
+                                          :allow
+                                      end
+
+                                    other ->
+                                      other
                                   end
+
+                                other ->
+                                  other
                               end
                           end
                       end
@@ -1669,6 +1725,17 @@ defmodule Kantele.World.Room do
     # #62 侠客岛 valid_leave 特化：茶室携食拦阻与密道 out 提示。
     defp xiakedao_vetoes(room, context, mover, dir) do
       case Kantele.World.RoomActions.Xiakedao.Vetoes.check(room, context, mover, dir) do
+        {:deny, _} = deny -> deny
+        {:allow, _} = allow -> allow
+        other -> other
+      end
+    rescue
+      _ -> :allow
+    end
+
+    # #63 屠龙 valid_leave 特化：岛边砸船门、万安寺十八金刚/蒙古兵/神箭八雄拦路。
+    defp tulong_vetoes(room, context, mover, dir) do
+      case Kantele.World.RoomActions.Tulong.Vetoes.check(room, context, mover, dir) do
         {:deny, _} = deny -> deny
         {:allow, _} = allow -> allow
         other -> other

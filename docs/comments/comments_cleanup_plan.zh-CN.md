@@ -83,7 +83,7 @@
 | 57 | data/world/quanzhen.comments.txt | 1002 | 待处理 | quanzhen_comments.md |
 | 58 | data/world/kaifeng.comments.txt | 1153 | 已完成（#59 全实现→kaifeng_comments.md；.comments.txt 已清空） | kaifeng_comments.md |
 | 59 | data/world/huashan.comments.txt | 1178 | 待处理 | huashan_comments.md |
-| 60 | data/world/tulong.comments.txt | 1215 | 待处理 | tulong_comments.md |
+| 60 | data/world/tulong.comments.txt | 1215 | 已完成（#63 全实现→tulong_comments.md；.comments.txt 已清空） | tulong_comments.md |
 | 61 | data/world/xiakedao.comments.txt | 1235 | 已完成（#62 全实现→xiakedao_comments.md；.comments.txt 已清空） | xiakedao_comments.md |
 | 62 | data/world/wudu.comments.txt | 1299 | 待处理 | wudu_comments.md |
 | 63 | data/world/jingzhou.comments.txt | 1332 | 已完成（#59/#60 valid_leave + dingdian + room_actions；commit `2520d29b`） | jingzhou_comments.md |
@@ -154,4 +154,5 @@
 - 已完成：`kaifeng.comments.txt`（第 59 个）、`jingzhou.comments.txt`（第 60 个）、`hengyang.comments.txt`（第 65 个，69 块→`hengyang_comments.md`；`hengyang_comments_test.exs` 17 tests 0 failures）。
 - 已完成：`mingjiao.comments.txt`（第 61 个，1568 行，101 块→`mingjiao_comments.md`；`.comments.txt` 已清空；补齐 9 处 `valid_leave` 门禁、7 类房间 `init`、11 房 14 个房间动作、白猿 `heal`、胡青牛「疗伤」、油布包 `do_open`、大/小还丹与金创药 `ItemEats`、`Item.Meta` 补 `is_arrow`/`book_count`；定向 5 文件 106 tests 0 failures）。
 - 已完成：`xiakedao.comments.txt`（第 62 个，1235 行，57 块→`xiakedao_comments.md`；`.comments.txt` 已清空；补齐 4 处 `valid_leave` 门禁/私有提示、3 房 `init`、9 房 15 个房间动作、清茶/玄冰碧火酒/腐心草/州自定义吃饮、4 味肉食骨头、4 个动态问候、茶室蜜桃 4 份与随机书池、赏善罚恶令别名；修复 `MoveEvent.abort` 的 `data` 更新 KeyError；定向 3 文件 86 tests 0 failures）。
-- 下一：`tulong.comments.txt`（第 63 个，按体积升序继续）。
+- 已完成：`tulong.comments.txt`（第 63 个，1215 行，59 块→`tulong_comments.md`；`.comments.txt` 已清空；补齐四册秘笈 `do_du`、屠龙刀 `duikan`、3 房 4 个房间动作、4 房 `init`、7 房 `valid_leave` 门禁与 `{:npc_kill}`→`combat/attack`、赵敏 `get`、张翠山夺刀剧情链、`TrapEvent` 6 个通用副作用；修复 `Room.check_exit_vetoes/4` 对 3 元组 deny 的 `CaseClauseError`；定向 35 tests 0 failures、关联 97 tests 0 failures）。
+- 下一：`huashan.comments.txt`（第 64 个，按体积升序继续）。

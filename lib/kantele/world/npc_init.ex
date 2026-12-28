@@ -154,6 +154,10 @@ defmodule Kantele.World.NpcInit do
       dali_init?(npc, player) ->
         Kantele.World.NpcInit.Quanzhen.init(npc, player, conn)
 
+      # #63 屠龙万安寺蒙古官兵 / 千夫长（killer 条件开战）
+      tulong_bing_init?(npc, player) ->
+        Kantele.World.NpcInit.Quanzhen.init(npc, player, conn)
+
       true ->
         case ultra_init(npc, player) do
           text when is_binary(text) and text != "" -> {:vision, text}
@@ -196,6 +200,15 @@ defmodule Kantele.World.NpcInit do
   defp quanzhen_init?(npc, player) do
     is_map(npc) and
       Map.get(npc, :id) in ["quanzhen:bing", "quanzhen:wujiang"] and
+      is_map(player) and
+      is_binary(Map.get(player, :id)) and
+      String.starts_with?(Map.get(player, :id), "player:")
+  end
+
+  # #63 屠龙蒙古官兵 / 千夫长（d/tulong/yitian/npc/bing1.c、bing2.c::init）
+  defp tulong_bing_init?(npc, player) do
+    is_map(npc) and
+      Map.get(npc, :id) in ["tulong:bing1", "tulong:bing2"] and
       is_map(player) and
       is_binary(Map.get(player, :id)) and
       String.starts_with?(Map.get(player, :id), "player:")

@@ -56,10 +56,14 @@ zones "tulong" {
     items "miji" {
       name = "降龙十八掌秘笈"
       aliases = ["xianglong miji", "book", "miji"]
-      description = ""
+      description = "乃大侠郭靖所编写，记载了丐帮的绝学降龙十八掌。 为武林至高无上的武学。"
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "du" handler = "do_du" },
+    { verb = "study" handler = "do_du" }
   ]
 
       meta = {
@@ -82,6 +86,9 @@ zones "tulong" {
     "drop",
     "wield",
     "unwield"
+  ]
+  actions = [
+    { verb = "duikan" handler = "do_open_tulongdao" }
   ]
 
   messages = {
@@ -106,10 +113,14 @@ zones "tulong" {
     items "yishu" {
       name = "武穆遗书"
       aliases = ["wumu yishu", "book", "yishu"]
-      description = ""
+      description = "一本薄薄的绢帛，乃抗金大将岳飞灌注毕生心血所编撰而成。"
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "du" handler = "do_du" },
+    { verb = "study" handler = "do_du" }
   ]
 
       meta = {
@@ -154,12 +165,16 @@ zones "tulong" {
 # Zone: tulong
 
     items "zhenjing" {
-      name = "Item"
+      name = "《九阴真经》"
       aliases = ["jiuyin zhenjing", "zhenjing"]
       description = "这是一本用薄纸写成的书。书面上写着《九阴真经》。书皮泛黄，看来已经保存很久了。 真经里记载了催心掌、九阴白骨爪、易筋锻骨和蛇行狸翻，你可以试着研究研究。"
   verbs = [
     "get",
     "drop"
+  ]
+  actions = [
+    { verb = "yanjiu" handler = "do_du" },
+    { verb = "research" handler = "do_du" }
   ]
 
       meta = {
@@ -1204,6 +1219,10 @@ item_desc = {
     "drop",
     "wield",
     "unwield"
+  ]
+  actions = [
+    { verb = "yanjiu" handler = "do_du" },
+    { verb = "research" handler = "do_du" }
   ]
 
   messages = {

@@ -113,7 +113,11 @@ defmodule Kantele.World.ItemActionHandlers do
     # #55 洛阳：花种播种（d/luoyang/npc/obj/huazhong.c）
     "do_zhonghua" => {Kantele.World.ItemActions.LuoyangHuazhong, :run},
     # #61 明教：油布包开包取《楞伽经》（d/mingjiao/obj/bag.c::do_open）
-    "do_open_bag" => {Kantele.World.ItemActions.MingjiaoBag, :run}
+    "do_open_bag" => {Kantele.World.ItemActions.MingjiaoBag, :run},
+    # #63 屠龙：四册秘笈 do_du（降龙十八掌秘笈 / 武穆遗书 / 圣火令 / 九阴真经）
+    "do_du" => {Kantele.World.ItemActions.TulongBookDu, :run},
+    # #63 屠龙：屠龙刀 duikan 对砍倚天剑（d/tulong/obj/tulongdao.c::do_open）
+    "do_open_tulongdao" => {Kantele.World.ItemActions.TulongDuikan, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

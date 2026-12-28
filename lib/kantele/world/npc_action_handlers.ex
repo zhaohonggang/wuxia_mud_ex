@@ -240,7 +240,9 @@ defmodule Kantele.World.NpcActionHandlers do
       "mine" => {Kantele.World.NpcActions.HangzhouMine, :run}
     },
     "tulong:was_lou4" => %{
-      "bi" => {Kantele.World.NpcActions.Yitian, :run}
+      "bi" => {Kantele.World.NpcActions.Yitian, :run},
+      # #63 赵敏 do_get（get <x> from shelf）
+      "get" => {Kantele.World.NpcActions.TulongZhaoGet, :run}
     },
     "beijing:wenmiao" => %{
       "puzzle" => {Kantele.World.NpcActions.Puzzle, :run}

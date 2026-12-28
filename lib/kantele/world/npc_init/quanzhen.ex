@@ -29,7 +29,12 @@ defmodule Kantele.World.NpcInit.Quanzhen do
     "武将",
     "wu jiang",
     "wu",
-    "jiang"
+    "jiang",
+    # #63 屠龙万安寺蒙古官兵 / 千夫长（d/tulong/yitian/npc/bing{1,2}.c::init）
+    "tulong:bing1",
+    "tulong:bing2",
+    "蒙古官兵",
+    "千夫长"
   ]
 
   def init(npc, player, conn) do
