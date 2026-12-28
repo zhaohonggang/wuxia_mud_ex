@@ -216,6 +216,9 @@ defmodule Kantele.Character.GiveEvent do
       {:xiyu_shaonv_rent} ->
         Kantele.World.XiyuShaonvAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:dingdian} ->
+        Kantele.World.DingdianAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:shaolin_promotion, rule} ->
         Kantele.World.ShaolinPromotionAccept.handle(
           conn,
@@ -385,6 +388,9 @@ defmodule Kantele.Character.GiveEvent do
           {:wanjiegu_diao} ->
             acc
 
+          {:dingdian} ->
+            acc
+
           {:xiyu_maolv} ->
             acc
 
@@ -430,9 +436,10 @@ defmodule Kantele.Character.GiveEvent do
               {:hangzhou_jiangong} -> {:hangzhou_jiangong}
               {:dali_xiaoer} -> {:dali_xiaoer}
               {:jinhua_shoe} -> {:jinhua_shoe}
-              {:wanjiegu_flower} -> {:wanjiegu_flower}
-              {:wanjiegu_diao} -> {:wanjiegu_diao}
-              {:xiyu_maolv} -> {:xiyu_maolv}
+          {:wanjiegu_flower} -> {:wanjiegu_flower}
+          {:wanjiegu_diao} -> {:wanjiegu_diao}
+          {:dingdian} -> {:dingdian}
+          {:xiyu_maolv} -> {:xiyu_maolv}
               {:xiyu_caihua} -> {:xiyu_caihua}
               {:xiyu_shaonv_rent} -> {:xiyu_shaonv_rent}
               :miss -> acc
@@ -496,6 +503,12 @@ defmodule Kantele.Character.GiveEvent do
 
   # #53 钟灵收闪电貂（d/wanjiegu/npc/zhongling.c::accept_object）。
   defp rule_hit(%{kind: "wanjiegu_diao"}, _item), do: {:wanjiegu_diao}
+
+  # 丁典收绿菊花（d/jingzhou/npc/dingdian.c::accept_object）：
+  # 仅命中 lv juhua（jingzhou:juhua1），交由 DingdianAccept 授《神照经》。
+  defp rule_hit(%{kind: "dingdian"}, item) do
+    if item.id == "jingzhou:juhua1", do: {:dingdian}, else: :miss
+  end
 
   # #54 阿凡提收毛驴 / 采花子任意物品 / 维吾尔少女收 >= 5000 钱房租。
   defp rule_hit(%{kind: "xiyu_maolv"}, _item), do: {:xiyu_maolv}

@@ -1800,10 +1800,12 @@ defmodule Kantele.World.Loader do
            "hangzhou_xiaoer",
            # #56 杭州监工收赔货款（d/hangzhou/npc/jiangong.c accept_object）。
            "hangzhou_jiangong",
-           # #57 全真小贩收钱卖何首乌 / 掌药道长收龟甲茯苓（d/quanzhen/npc/seller.c、zhangyao.c）。
-           "quanzhen_seller",
-           "quanzhen_zhangyao",
-           "dali_xiaoer"
+          # #57 全真小贩收钱卖何首乌 / 掌药道长收龟甲茯苓（d/quanzhen/npc/seller.c、zhangyao.c）。
+          "quanzhen_seller",
+          "quanzhen_zhangyao",
+          # 丁典收绿菊花赠《神照经》（d/jingzhou/npc/dingdian.c accept_object）。
+          "dingdian",
+          "dali_xiaoer"
          ] do
         %{
           kind: kind,

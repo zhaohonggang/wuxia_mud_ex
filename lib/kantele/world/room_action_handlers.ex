@@ -612,6 +612,17 @@ defmodule Kantele.World.RoomActionHandlers do
     "jingzhou:houyuan" => %{
       "do_unlock" => {Kantele.World.RoomActions.Jingzhou.Houyuan.Unlock, :run}
     },
+    # #59 jingzhou：江中铁索跳江（do_jump）→ 10% 淹死 / 否则昏厥
+    "jingzhou:tiesuo" => %{
+      "do_jump" => {Kantele.World.RoomActions.Jingzhou.Tiesuo.Jump, :run}
+    },
+    # #59 jingzhou：石矿炸山（do_zha）→ 置 temp["zha/山"]，封锁出口
+    "jingzhou:shikuang1" => %{
+      "do_zha" => {Kantele.World.RoomActions.Jingzhou.ShiKuang1.Zha, :run}
+    },
+    "jingzhou:shikuang2" => %{
+      "do_zha" => {Kantele.World.RoomActions.Jingzhou.ShiKuang2.Zha, :run}
+    },
     "hengyang:inhole2" => %{
       "do_use" => {Kantele.World.RoomActions.Hengyang.Inhole2.Use, :run}
     },
@@ -650,7 +661,9 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_move" => {Kantele.World.RoomActions.Gumu.Mumen.Move, :run}
     },
     "jingzhou:luan2" => %{
-      "do_move" => {Kantele.World.RoomActions.Jingzhou.Luan2.Move, :run}
+      "do_move" => {Kantele.World.RoomActions.Jingzhou.Luan2.Move, :run},
+      # #59 jingzhou：乱葬岗看碑（look_bei）→ 显示凌霜华之墓 ASCII 碑文
+      "look_bei" => {Kantele.World.RoomActions.Jingzhou.Luan2.LookBei, :run}
     },
     "tiezhang:wmfeng" => %{
       "do_move" => {Kantele.World.RoomActions.Tiezhang.Wmfeng.Move, :run}
