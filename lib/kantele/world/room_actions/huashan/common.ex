@@ -159,7 +159,7 @@ defmodule Kantele.World.RoomActions.Huashan.Common do
 
   @doc "LPC `me->query(\"special_skill/clever\")`：`special_skills.clever` 或平铺旗标。"
   def clever?(character) do
-    case character.meta && character.meta.special_skills do
+    case Map.get(character.meta || %{}, :special_skills) do
       %{"clever" => level} when level in [true, 1] ->
         true
 
@@ -167,7 +167,7 @@ defmodule Kantele.World.RoomActions.Huashan.Common do
         true
 
       _ ->
-        attrs = (character.meta && character.meta.attributes) || %{}
+        attrs = Map.get(character.meta || %{}, :attributes) || %{}
         Map.get(attrs, "special_skill/clever") in [true, 1]
     end
   end

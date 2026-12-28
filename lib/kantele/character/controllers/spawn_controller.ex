@@ -245,6 +245,15 @@ defmodule Kantele.Character.SpawnController do
       item: item
     }
 
+    # #65 LPC d/wudu/obj/zhulou2.c::create() 的 clonep() 分支：竹篓克隆时按四档
+    # 嵌套随机装填草药，由 NPC 出生 carry_object 触发（与房间进程无关）。
+    instance =
+      if item_id == "wudu:zhulou2" do
+        Kantele.World.RoomActions.Wudu.Zhulou2Seed.seed(instance)
+      else
+        instance
+      end
+
     character = %{conn.character | inventory: conn.character.inventory ++ [instance]}
 
     conn = put_character(conn, character)

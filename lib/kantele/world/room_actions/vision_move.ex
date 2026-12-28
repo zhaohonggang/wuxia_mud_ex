@@ -138,6 +138,22 @@ defmodule Kantele.World.RoomActions.VisionMove do
       target: "wudu:dijiao",
       after: "\n盖在洞口的草席一掀，$N从上面走了下来。\n",
       otherwise: {:vision, "\n$N双手在空中比划了几下，但似乎什么也没抓住。\n"}
+    },
+    # #65 d/wudu/nanyuan.c: climb tree 攀榕树上树
+    {"wudu:nanyuan", "climb"} => %{
+      arg: "tree",
+      before: "$N撮了撮手，攀着榕树的枝杈三下两下就爬了上去。\n",
+      target: "wudu:tree",
+      after: "$N从下面爬了上来。\n",
+      otherwise: {:write, "你要爬什么？\n"}
+    },
+    # #65 d/wudu/wandu3.c: climb wall / 岩壁 攀上 dongxue
+    {"wudu:wandu3", "climb"} => %{
+      arg: ["wall", "岩壁"],
+      before: "$N攀着岩壁上突出的石笋艰难的爬了上去。\n\n",
+      target: "wudu:dongxue",
+      after: "$N从下面爬了上来。\n",
+      otherwise: {:write, "你要爬什么？\n"}
     }
   }
 
@@ -178,6 +194,7 @@ defmodule Kantele.World.RoomActions.VisionMove do
   defp arg_matches?(nil, _arg), do: true
   # LPC `if (! arg)` —— 参数必须为空
   defp arg_matches?(:none, arg), do: arg == ""
+  defp arg_matches?(wants, arg) when is_list(wants), do: arg in wants
   defp arg_matches?(want, arg), do: want == arg
 
   defp maybe_vision(conn, _room_id, nil, _opts), do: conn

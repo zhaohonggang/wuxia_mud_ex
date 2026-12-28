@@ -3910,7 +3910,10 @@ defmodule Kantele.World.Loader do
     refs
     |> Enum.with_index()
     |> Enum.flat_map(fn {character_data, index} ->
-      case find_character_for_room(zones, zone, character_data.id) do
+      # LPC `set("objects", ([ npcs[random(sizeof(npcs))] : 1, ... ]))`：
+      # 转换器把候选 NPC 写成 `{ id = [clone_lib.characters.a.id,clone_lib.characters.b.id] }`，
+      # 每个条目加载时独立掷骰（与 parse_items 的候选列表同构）。
+      case find_character_for_room(zones, zone, resolve_character_choice(character_data.id)) do
         {_key, character} ->
           meta = character.meta
           combat_config = Map.get(meta, :combat_config)
@@ -4081,6 +4084,27 @@ defmodule Kantele.World.Loader do
   # `dereference/3` 里已经会对 characters/rooms/items 统一回退到 clone_lib，
   # 这里补的是**拿到 id 之后按 id 找定义**的那一步 —— 之前只在 `zone.characters`
   # 里找，clone_lib 的 id 匹配不上，于是共享角色仍被当成悬空丢掉。
+  defp find_character_for_room(_zones, _zone, nil), do: nil
+
+  defp resolve_character_choice(%{id: id}), do: resolve_character_choice(id)
+
+  defp resolve_character_choice(choices) when is_list(choices) do
+    candidates =
+      choices
+      |> Enum.flat_map(fn
+        choice when is_binary(choice) -> String.split(choice, ",")
+        _other -> []
+      end)
+      |> Enum.reject(&(String.trim(&1) == ""))
+
+    case candidates do
+      [] -> nil
+      _ -> Enum.random(candidates)
+    end
+  end
+
+  defp resolve_character_choice(reference), do: reference
+
   defp find_character_for_room(zones, zone, reference) do
     character_id = dereference(zones, zone, reference)
 

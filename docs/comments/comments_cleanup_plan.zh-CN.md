@@ -85,7 +85,7 @@
 | 59 | data/world/huashan.comments.txt | 1178 | 已完成（#64 全实现→huashan_comments.md；.comments.txt 已清空） | huashan_comments.md |
 | 60 | data/world/tulong.comments.txt | 1215 | 已完成（#63 全实现→tulong_comments.md；.comments.txt 已清空） | tulong_comments.md |
 | 61 | data/world/xiakedao.comments.txt | 1235 | 已完成（#62 全实现→xiakedao_comments.md；.comments.txt 已清空） | xiakedao_comments.md |
-| 62 | data/world/wudu.comments.txt | 1299 | 待处理 | wudu_comments.md |
+| 62 | data/world/wudu.comments.txt | 1299 | 已完成（#65 全实现→wudu_comments.md；.comments.txt 已清空） | wudu_comments.md |
 | 63 | data/world/jingzhou.comments.txt | 1332 | 已完成（#59/#60 valid_leave + dingdian + room_actions；commit `2520d29b`） | jingzhou_comments.md |
 | 64 | data/world/dali.comments.txt | 1399 | 已完成（58 块，全实现→dali_comments.md；.comments.txt 已清空） | dali_comments.md |
 | 65 | data/world/hengyang.comments.txt | 1438 | 已完成（69 块全核对→hengyang_comments.md；.comments.txt 已清空） | hengyang_comments.md |
@@ -156,4 +156,5 @@
 - 已完成：`xiakedao.comments.txt`（第 62 个，1235 行，57 块→`xiakedao_comments.md`；`.comments.txt` 已清空；补齐 4 处 `valid_leave` 门禁/私有提示、3 房 `init`、9 房 15 个房间动作、清茶/玄冰碧火酒/腐心草/州自定义吃饮、4 味肉食骨头、4 个动态问候、茶室蜜桃 4 份与随机书池、赏善罚恶令别名；修复 `MoveEvent.abort` 的 `data` 更新 KeyError；定向 3 文件 86 tests 0 failures）。
 - 已完成：`tulong.comments.txt`（第 63 个，1215 行，59 块→`tulong_comments.md`；`.comments.txt` 已清空；补齐四册秘笈 `do_du`、屠龙刀 `duikan`、3 房 4 个房间动作、4 房 `init`、7 房 `valid_leave` 门禁与 `{:npc_kill}`→`combat/attack`、赵敏 `get`、张翠山夺刀剧情链、`TrapEvent` 6 个通用副作用；修复 `Room.check_exit_vetoes/4` 对 3 元组 deny 的 `CaseClauseError`；定向 35 tests 0 failures、关联 97 tests 0 failures）。
 - 已完成：`huashan.comments.txt`（第 64 个，1178 行，57 块→`huashan_comments.md`；`.comments.txt` 已清空；补齐 21 房 35 个房间动作 + 6 间石门机关、五处 `valid_leave` 特化、小筑竹门定时开关、后山偷听 20 步剧情链、李铁嘴伪造书信状态机、妙手郎中自宫、任盈盈问候、dynamic `item_desc`/`long` 与巡山/独孤秘籍初始化；同步 `room_action_handlers_test.exs`）。
-- 下一：`wudu.comments.txt`（第 65 个，按体积升序继续）。
+- 已完成：`wudu.comments.txt`（第 65 个，1299 行，69 块→`wudu_comments.md`；`.comments.txt` 已清空；补齐 7 房 11 个房间动作、五处 `valid_leave` 特化、洞穴火把/铜牌与炼毒六方、千蛛万毒手秘笈、六味剧毒与凝冰丹、竹篓随机装填、11 种 worm NPC 与毒囊；同步 `room_action_handlers_test.exs`）。
+- 下一：`jingzhou.comments.txt` / `dali.comments.txt` 后续剩余区（按体积升序继续）。

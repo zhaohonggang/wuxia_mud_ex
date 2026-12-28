@@ -36,6 +36,7 @@ defmodule Kantele.Character.EatCommand do
   alias Kantele.Item.Effect.Gift
   alias Kantele.Item.Effect.Naobaijin
   alias Kantele.Item.Effect.Pill
+  alias Kantele.Item.Effect.WuduPoison
   alias Kantele.Character.Precepts
   alias Kantele.World.Items
   alias Kantele.World.Container
@@ -206,6 +207,14 @@ defmodule Kantele.Character.EatCommand do
       yuchanda?(meta) ->
         eat_yuchanda(conn, character, instance, item, meta)
 
+      # #65 LPC d/wudu/obj/{chuanxin,duanchang,fugu,jinsheduye,wuxing}.c::do_effect
+      WuduPoison.lethal?(meta) ->
+        WuduPoison.eat(conn, character, instance, item, meta)
+
+      # #65 LPC d/wudu/obj/jiedudan.c::do_effect（解蟾毒/砂毒）
+      WuduPoison.antidote?(meta) ->
+        WuduPoison.eat(conn, character, instance, item, meta)
+
       # LPC only_do_effect：只执行 do_effect，不消耗食物（如丹药、礼物等）
       Map.get(meta, :only_do_effect) || Map.get(meta, "only_do_effect") ->
         eat_only_do_effect(conn, character, instance, item, meta)
@@ -321,10 +330,11 @@ defmodule Kantele.Character.EatCommand do
         vitals
       end
 
-    character =
-      %{character
+    character = %{
+      character
       | meta: %{character.meta | vitals: new_vitals},
-        inventory: drop_instance(character.inventory, instance)}
+        inventory: drop_instance(character.inventory, instance)
+    }
 
     vision = "$N吃下一颗雪参玉蟾丹，只觉全身气血一畅，内力增加了！\n"
 
@@ -540,6 +550,7 @@ defmodule Kantele.Character.EatCommand do
                     finish_to ->
                       # 保留实例 id，只换定义与实例 meta（LPC 是同一 object 改属性）。
                       transformed = %{instance | item_id: finish_to, meta: %{}}
+
                       %{
                         character
                         | inventory: replace_instance(character.inventory, transformed),

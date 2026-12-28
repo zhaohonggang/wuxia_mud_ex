@@ -11,14 +11,6 @@ zones "wudu" {
   x = -4
   y = -1
   z = -1
-valid_leave = [
-{
-   condition = "((string)me->query('family/family_name') != '五毒教' & objectp(present('jiao tu',environment(me)))) && dir == 'south'"
-direction = ~
-  message = "五毒教徒忽然挡住你，厉声喝道：这位鬼头鬼脑的想干什么？"
-}
-
-]
     flags = [
       "outdoors"
     ]
@@ -59,6 +51,16 @@ direction = ~
     north = rooms.baidu1.id
     }
 
+  # #65 LPC baidu2.c: set("objects", ([ npcs[random(sizeof(npcs))] : 1, ... x4 ]))
+  room_characters "baidu2" {
+    room_id = rooms.baidu2.id
+    characters = [
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] }    ]
+  }
+
 # Generated from C:/files/git/mud/d/wudu/baidu3.c by LPCConverter
 # Zone: wudu
 
@@ -74,6 +76,16 @@ direction = ~
     room_id = rooms.baidu3.id
     north = rooms.baidu2.id
     }
+
+  room_characters "baidu3" {
+    room_id = rooms.baidu3.id
+    characters = [
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] }    ]
+  }
 
 # Generated from C:/files/git/mud/d/wudu/baidu4.c by LPCConverter
 # Zone: wudu
@@ -91,6 +103,14 @@ direction = ~
     east = rooms.baidu2.id
     }
 
+  room_characters "baidu4" {
+    room_id = rooms.baidu4.id
+    characters = [
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] }    ]
+  }
+
 # Generated from C:/files/git/mud/d/wudu/baidu5.c by LPCConverter
 # Zone: wudu
 
@@ -106,6 +126,15 @@ direction = ~
     room_id = rooms.baidu5.id
     west = rooms.baidu2.id
     }
+
+  room_characters "baidu5" {
+    room_id = rooms.baidu5.id
+    characters = [
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_qianjiewugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] }    ]
+  }
 
 # Generated from C:/files/git/mud/d/wudu/beiyuan.c by LPCConverter
 # Zone: wudu
@@ -254,10 +283,26 @@ direction = ~
 
 
 
-  room_characters "caodi" {
+  # LPC d/wudu/caodi.c create(): if (random(3) > 1) set("objects", ([ "/clone/beast/jinshewang" : 1 ]));
+  # 2/3 出金蛇王，1/3 空手；用三条等权分支（两条带怪、一条空）还原权重。
+  room_object_sets "caodi" {
     room_id = rooms.caodi.id
-    characters = [
-      { id = characters.beast_jinshewang.id }    ]
+    sets = [
+      {
+        refs = [
+          { id = characters.beast_jinshewang.id }
+        ]
+      },
+      {
+        refs = [
+          { id = characters.beast_jinshewang.id }
+        ]
+      },
+      {
+        refs = [
+        ]
+      }
+    ]
   }
 
 
@@ -290,18 +335,6 @@ direction = ~
   x = 0
   y = 3
   z = 0
-valid_leave = [
-{
-  direction = ~
-  message = "吃完包子再走嘛！"
-}
-,
-{
-  direction = ~
-  message = "你不能把葫芦带走！"
-}
-
-]
     }
 
   room_exits "chufang" {
@@ -649,12 +682,53 @@ rooms "dongxue" {
   # overwrites it with /d/wudu/obj/tongpai 40% of the time.  The old data kept
   # only the second set, so duanchang -- present the other 60% of the time in the
   # MUD -- was missing entirely.  See docs/lpc-port-gaps.zh-CN.md 二十.
+  # 10 条等权分支：6 条断肠草（60%）+ 4 条铜牌（40%），对应 LPC random(10) > 5。
   room_object_sets "dongxue" {
     room_id = rooms.dongxue.id
     sets = [
       {
         refs = [
           { id = wudu.items.duanchang.id }
+        ]
+      },
+      {
+        refs = [
+          { id = wudu.items.duanchang.id }
+        ]
+      },
+      {
+        refs = [
+          { id = wudu.items.duanchang.id }
+        ]
+      },
+      {
+        refs = [
+          { id = wudu.items.duanchang.id }
+        ]
+      },
+      {
+        refs = [
+          { id = wudu.items.duanchang.id }
+        ]
+      },
+      {
+        refs = [
+          { id = wudu.items.duanchang.id }
+        ]
+      },
+      {
+        refs = [
+          { id = wudu.items.tongpai.id }
+        ]
+      },
+      {
+        refs = [
+          { id = wudu.items.tongpai.id }
+        ]
+      },
+      {
+        refs = [
+          { id = wudu.items.tongpai.id }
         ]
       },
       {
@@ -1666,14 +1740,6 @@ item_desc = {
   x = -4
   y = 1
   z = -1
-valid_leave = [
-{
-   condition = "((string)me->query('family/family_name') != '五毒教' & objectp(present('di zi',environment(me)))) && dir == 'north'"
-direction = ~
-  message = "五毒教弟子忽然挡住你，厉声喝道：这位鬼头鬼脑的想干什么？"
-}
-
-]
     flags = [
       "outdoors"
     ]
@@ -1714,6 +1780,15 @@ direction = ~
     south = rooms.qiandu1.id
     }
 
+  room_characters "qiandu2" {
+    room_id = rooms.qiandu2.id
+    characters = [
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_huibeixie.id] }    ]
+  }
+
 # Generated from C:/files/git/mud/d/wudu/qiandu3.c by LPCConverter
 # Zone: wudu
 
@@ -1729,6 +1804,14 @@ direction = ~
     room_id = rooms.qiandu3.id
     south = rooms.qiandu2.id
     }
+
+  room_characters "qiandu3" {
+    room_id = rooms.qiandu3.id
+    characters = [
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_changtuizhu.id,clone_lib.characters.worm_baizuwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_huibeixie.id] }    ]
+  }
 
 # Generated from C:/files/git/mud/d/wudu/qiandu4.c by LPCConverter
 # Zone: wudu
@@ -1746,6 +1829,16 @@ direction = ~
     east = rooms.qiandu2.id
     }
 
+  room_characters "qiandu4" {
+    room_id = rooms.qiandu4.id
+    characters = [
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_huabanzhu.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] }    ]
+  }
+
 # Generated from C:/files/git/mud/d/wudu/qiandu5.c by LPCConverter
 # Zone: wudu
 
@@ -1761,6 +1854,15 @@ direction = ~
     room_id = rooms.qiandu5.id
     west = rooms.qiandu2.id
     }
+
+  room_characters "qiandu5" {
+    room_id = rooms.qiandu5.id
+    characters = [
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] },
+      { id = [clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id,clone_lib.characters.worm_datouwugong.id,clone_lib.characters.worm_changaoxie.id,clone_lib.characters.worm_huibeixie.id] }    ]
+  }
 
 # Generated from C:/files/git/mud/d/wudu/road1.c by LPCConverter
 # Zone: wudu
@@ -1841,7 +1943,7 @@ direction = ~
   y = 0
   z = 1
 item_desc = {
- bei = "####################################           ####                            ####           ####        前方黑森林山高林    ####           ####    密，百里之内不见人烟    ####           ####    有虎狼出没其中，行人    ####           ####    请三思而后行！          ####           ####                            ####           ####################################"
+ bei = "\n          ####################################\n          ####                            ####\n          ####        前方黑森林山高林    ####\n          ####    密，百里之内不见人烟    ####\n          ####    有虎狼出没其中，行人    ####\n          ####    请三思而后行！          ####\n          ####                            ####\n          ####################################\n\n\n"
 }
     flags = [
       "outdoors"
@@ -2127,13 +2229,6 @@ item_desc = {
   x = -6
   y = 1
   z = -2
-valid_leave = [
-{
-  direction = ~
-  message = "你禁不住踉跄了几下，两腿突然一软。"
-}
-
-]
     flags = [
       "outdoors"
     ]
@@ -2182,14 +2277,6 @@ valid_leave = [
   x = -5
   y = -1
   z = -2
-valid_leave = [
-{
-   condition = "(me->query('family/master_name') != '何铁手' & objectp(present('he hongyao',environment(me)))) && dir == 'south'"
-direction = ~
-  message = "何红药身形一晃，挡住你喝道：没有教主准许，谁也不得进入本教圣地。"
-}
-
-]
     flags = [
       "outdoors"
     ]
@@ -2232,6 +2319,13 @@ direction = ~
     south = rooms.wandu3.id
     }
 
+  room_characters "wandu2" {
+    room_id = rooms.wandu2.id
+    characters = [
+      { id = [clone_lib.characters.worm_xixuezhu.id,clone_lib.characters.worm_renmianzhu.id,clone_lib.characters.worm_tianwu.id,clone_lib.characters.worm_jiuweixie.id,clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id] },
+      { id = [clone_lib.characters.worm_xixuezhu.id,clone_lib.characters.worm_renmianzhu.id,clone_lib.characters.worm_tianwu.id,clone_lib.characters.worm_jiuweixie.id,clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id] }    ]
+  }
+
 # Generated from C:/files/git/mud/d/wudu/wandu3.c by LPCConverter
 # Zone: wudu
 
@@ -2253,6 +2347,14 @@ item_desc = {
     room_id = rooms.wandu3.id
     north = rooms.wandu2.id
     }
+
+  room_characters "wandu3" {
+    room_id = rooms.wandu3.id
+    characters = [
+      { id = [clone_lib.characters.worm_xixuezhu.id,clone_lib.characters.worm_renmianzhu.id,clone_lib.characters.worm_tianwu.id,clone_lib.characters.worm_jiuweixie.id,clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id] },
+      { id = [clone_lib.characters.worm_xixuezhu.id,clone_lib.characters.worm_renmianzhu.id,clone_lib.characters.worm_tianwu.id,clone_lib.characters.worm_jiuweixie.id,clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id] },
+      { id = [clone_lib.characters.worm_xixuezhu.id,clone_lib.characters.worm_renmianzhu.id,clone_lib.characters.worm_tianwu.id,clone_lib.characters.worm_jiuweixie.id,clone_lib.characters.worm_shishixie.id,clone_lib.characters.worm_tieguxie.id,clone_lib.characters.worm_heiguafu.id,clone_lib.characters.worm_jinxianwugong.id] }    ]
+  }
 
 # Generated from C:/files/git/mud/d/wudu/wdsl1.c by LPCConverter
 # Zone: wudu
@@ -2493,7 +2595,7 @@ item_desc = {
   y = 2
   z = -2
 item_desc = {
- pai = "################################           ##                            ##           ##          通     告         ##           ##                            ##           ##        前方乃桃花峪....    ##           ##    内..瘴气..危险。本村    ##           ##    之人..严禁..闯入。      ##           ##                            ##           ##            村长  苗三斤    ##           ##                            ##           ################################"
+ pai = "\n          ################################\n          ##                            ##\n          ##          通     告         ##\n          ##                            ##\n          ##        前方乃桃花峪....    ##\n          ##    内..瘴气..危险。本村    ##\n          ##    之人..严禁..闯入。      ##\n          ##                            ##\n          ##            村长  苗三斤    ##\n          ##                            ##\n          ################################\n\n\n"
 }
     flags = [
       "outdoors"
@@ -2579,10 +2681,14 @@ item_desc = {
 
 
 
+  # #65 LPC yaoshi.c: objs[random(sizeof(objs))] x2 + zhulou x2
   room_items "yaoshi" {
     room_id = rooms.yaoshi.id
     items = [
-      { id = wudu.items.zhulou.id }    ]
+      { id = wudu.items.zhulou.id },
+      { id = wudu.items.zhulou.id },
+      { id = [wudu.items.fugu.id,wudu.items.chuanxin.id,wudu.items.shexinzi.id,wudu.items.fugu.id,wudu.items.chuanxin.id,wudu.items.shexinzi.id,wudu.items.qianrizui.id] },
+      { id = [wudu.items.fugu.id,wudu.items.chuanxin.id,wudu.items.shexinzi.id,wudu.items.fugu.id,wudu.items.chuanxin.id,wudu.items.shexinzi.id,wudu.items.qianrizui.id] }    ]
   }
 
 # Generated from C:/files/git/mud/d/wudu/zhushe.c by LPCConverter
@@ -3427,13 +3533,20 @@ chats = [
       description = "这是一朵碧蓝色的莲花，含剧毒。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 10
         weight = 100
         unit = "朵"
+        only_do_effect = 1
+        effect = {
+          kind = "wudu_lethal"
+          vision = "{npc}一仰脖，将穿心莲塞入了嘴中。\n"
+          die_reason = "吃了穿心莲去见黑白无常了"
+        }
       }
     }
 
@@ -3446,13 +3559,20 @@ chats = [
       description = "这是一株闪烁着磷光的小草。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 10
         weight = 100
         unit = "株"
+        only_do_effect = 1
+        effect = {
+          kind = "wudu_lethal"
+          vision = "{npc}一仰脖，将断肠草塞入了嘴中。\n"
+          die_reason = "吃了断肠草去见黑白无常了"
+        }
       }
     }
 
@@ -3460,13 +3580,19 @@ chats = [
 # Zone: wudu
 
     items "dujing1" {
-      name = "Item"
+      name = "「毒经上篇」"
       aliases = ["du jing1", "jing1", "book1"]
       description = "这是一本薄薄的小册，上面密密麻麻的写满了各种用毒 的基本方法和毒药的配方。你可以用读(read)一读。"
   verbs = [
     "get",
     "drop"
   ]
+
+  actions = [
+    { verb = "read" handler = "do_read" }
+  ]
+
+  read_text = "\n                               ┏┓\n┏------------------------------┫┣------------------------------┓\n┃                              ┃┃                              ┃\n┃                              ┃┃                              ┃\n┃         配       方          ┃┃       密   药   配   方      ┃\n┃                              ┃┃                              ┃\n┃                              ┃┃                              ┃\n┃ 赤蝎粉：断肠草、蛇信子、毒囊 ┃┃  五圣散：分取断肠散、腐肉膏  ┃\n┃                              ┃┃                              ┃\n┃                              ┃┃                              ┃\n┃ 孔雀胆：腐骨草、千日醉、毒囊 ┃┃  鹤顶红、孔雀胆、赤蝎粉各一  ┃\n┃                              ┃┃                              ┃\n┃                              ┃┃                              ┃\n┃ 鹤顶红：蛇信子、千日醉、毒囊 ┃┃  份，外加金蛇毒液调制，即可  ┃\n┃                              ┃┃                              ┃\n┃                              ┃┃                              ┃\n┃ 断肠散：断肠草、穿心莲、毒囊 ┃┃  炼成而成。如将密药配法外泄  ┃\n┃                              ┃┃                              ┃\n┃                              ┃┃                              ┃\n┃ 腐肉膏：腐骨草、穿心莲、毒囊 ┃┃  者当杀无赦。                ┃\n┃                              ┃┃                              ┃\n┃                              ┃┃                              ┃\n┃                              ┣┫                              ┃\n┗------------------------------┛┗------------------------------┛\n"
 
       meta = {
         value = 100
@@ -3555,13 +3681,20 @@ chats = [
       description = "这是一株普通的小草，叶面发出一股难闻的臭气。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 10
         weight = 100
         unit = "株"
+        only_do_effect = 1
+        effect = {
+          kind = "wudu_lethal"
+          vision = "{npc}一仰脖，将腐骨草塞入了嘴中。\n"
+          die_reason = "吃了腐骨草去见黑白无常了"
+        }
       }
     }
 
@@ -3671,12 +3804,19 @@ chats = [
       description = "五毒教的神丹，能解蟾毒及砂毒。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 3000
         unit = "粒"
+        only_do_effect = 1
+        effect = {
+          kind = "wudu_antidote"
+          vision = "{npc}仰脖吞下一粒凝冰丹。\n"
+          clears = ["tianchan_zhang", "sha_poison"]
+        }
       }
     }
 
@@ -3718,13 +3858,20 @@ chats = [
       description = "这是一瓶剧毒的金蛇毒液。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
         value = 100
         weight = 100
         unit = "瓶"
+        only_do_effect = 1
+        effect = {
+          kind = "wudu_lethal"
+          vision = "{npc}一仰脖，把金蛇毒液倒入了嘴中。\n"
+          die_reason = "喝了金蛇毒液去见黑白无常了"
+        }
       }
     }
 
@@ -3783,6 +3930,12 @@ chats = [
   verbs = [
     "get",
     "drop"
+  ]
+
+  actions = [
+    { verb = "du" handler = "do_du_qianzhumiji" },
+    { verb = "yanjiu" handler = "do_yanjiu_qianzhumiji" },
+    { verb = "research" handler = "do_yanjiu_qianzhumiji" }
   ]
 
       meta = {
@@ -3936,6 +4089,12 @@ chats = [
     "drop"
   ]
 
+  actions = [
+    { verb = "see" handler = "do_read" }
+  ]
+
+  read_text = "                      \n                                   ^                 \n                                @@^ ^     ^          \n                                 ^ ^ ^   ^ ^@@@      \n                              @@@@^ ^ ^ ^ ^ ^        \n                               ^ ^ ^ ^ ^ ^ ^ ^       \n                              ^ ^ ^ ^ ^ ^ ^ ^ ^      \n                             ^ ^ ^ ^O^ ^O^ ^O^ ^     \n                            ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^    \n                           ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^   \n                          ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^  \n"
+
       meta = {
         value = 50
         weight = 200
@@ -4002,7 +4161,8 @@ chats = [
       description = "这是一包五毒教的秘制的毒药，吃了它必死无疑。"
   verbs = [
     "get",
-    "drop"
+    "drop",
+    "eat"
   ]
 
       meta = {
@@ -4010,6 +4170,16 @@ chats = [
         weight = 50
         unit = "包"
         no_sell = 1
+        poison_type = "poison"
+        can_pour = 1
+        can_daub = 1
+        can_drug = 1
+        only_do_effect = 1
+        effect = {
+          kind = "wudu_lethal"
+          vision = "{npc}一仰脖，把毒药全部倒入了嘴中。\n"
+          die_reason = "吃了毒药去见黑白无常了"
+        }
       }
     }
 
@@ -4161,7 +4331,8 @@ chats = [
     "get",
     "drop",
     "wield",
-    "unwield"
+    "unwield",
+    "eat"
   ]
 
       meta = {
@@ -4172,14 +4343,30 @@ chats = [
         unit = "根"
         material = "bone"
         food = 15
-        armor_prop = {
-          armor = 3
-        }
+        food_remaining = 4
+        # LPC d/wudu/npc/obj/jitui.c::finish_eat() 啃完后原地变为「啃得精光的山鸡腿骨头」
+        finish_eat_to = "wudu:jitui_bone"
       }
   messages = {
-    remove = "{npc}将竹篓从背上放了下来。"
-    wear = "{npc}将竹篓背在背上。"
+    wield = "{npc}抓起一根{n}，握在手中当武器。"
   }
+    }
+
+    items "jitui_bone" {
+      name = "啃得精光的山鸡腿骨头"
+      aliases = ["bone"]
+      description = "一根啃得精光的山鸡腿骨头。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        value = 0
+        weight = 150
+        unit = "根"
+        material = "bone"
+      }
     }
 
     characters "hehongyao" {
@@ -4717,3 +4904,71 @@ characters "wudu_qiyunao" {
   }
 
 }
+
+# #65 LPC d/wudu/liandu.c::liandu() 炼成的六味五毒教独门毒药
+# （clone/poison/*.c 基础上按 liandu() 的 set("poison", ["name": "<名>剧毒"]) 命名）
+    items "poison_hedinghong" {
+      name = "鹤顶红剧毒"
+      aliases = ["heding hong", "heding", "hong"]
+      description = "这是一瓶火红色的剧毒粉末，可杀人于无形。"
+  verbs = ["get", "drop"]
+      meta = {
+        value = 50
+        unit = "瓶"
+      }
+    }
+
+    items "poison_furougao" {
+      name = "腐肉膏剧毒"
+      aliases = ["furou gao", "furou", "gao"]
+      description = "这是一盒五彩斑斓的剧毒药膏，可杀人于无形。"
+  verbs = ["get", "drop"]
+      meta = {
+        value = 50
+        unit = "盒"
+      }
+    }
+
+    items "poison_kongquedan" {
+      name = "孔雀胆剧毒"
+      aliases = ["kongque dan", "kongque", "dan"]
+      description = "这是一瓶碧绿色的剧毒粉末，可杀人于无形。"
+  verbs = ["get", "drop"]
+      meta = {
+        value = 50
+        unit = "瓶"
+      }
+    }
+
+    items "poison_chixiefen" {
+      name = "赤蝎粉剧毒"
+      aliases = ["chixie fen", "chixie", "fen"]
+      description = "这是一瓶血红色的剧毒粉末，可杀人于无形。"
+  verbs = ["get", "drop"]
+      meta = {
+        value = 50
+        unit = "瓶"
+      }
+    }
+
+    items "poison_duanchangsan" {
+      name = "断肠散剧毒"
+      aliases = ["duanchang san", "duanchang", "san"]
+      description = "这是一瓶墨绿色的剧毒粉末，可杀人于无形。"
+  verbs = ["get", "drop"]
+      meta = {
+        value = 50
+        unit = "瓶"
+      }
+    }
+
+    items "poison_wushengsan" {
+      name = "五圣散剧毒"
+      aliases = ["wusheng san", "wusheng", "san"]
+      description = "这便是五毒教的独门秘药五圣散，可置人于死地。"
+  verbs = ["get", "drop"]
+      meta = {
+        value = 50
+        unit = "盒"
+      }
+    }

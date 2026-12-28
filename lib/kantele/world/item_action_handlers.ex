@@ -117,7 +117,10 @@ defmodule Kantele.World.ItemActionHandlers do
     # #63 屠龙：四册秘笈 do_du（降龙十八掌秘笈 / 武穆遗书 / 圣火令 / 九阴真经）
     "do_du" => {Kantele.World.ItemActions.TulongBookDu, :run},
     # #63 屠龙：屠龙刀 duikan 对砍倚天剑（d/tulong/obj/tulongdao.c::do_open）
-    "do_open_tulongdao" => {Kantele.World.ItemActions.TulongDuikan, :run}
+    "do_open_tulongdao" => {Kantele.World.ItemActions.TulongDuikan, :run},
+    # #65 五毒：千蛛万毒手秘笈 du / research|yanjiu（d/wudu/obj/qianzhumiji.c）
+    "do_du_qianzhumiji" => {Kantele.World.ItemActions.WuduQianzhumiji, :run},
+    "do_yanjiu_qianzhumiji" => {Kantele.World.ItemActions.WuduQianzhumiji, :run}
   }
 
   @doc "按 LPC handler 名查注册表。返回 `{:ok, {module, function}}` 或 `{:unimplemented, handler}`"

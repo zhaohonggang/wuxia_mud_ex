@@ -94,6 +94,17 @@ defmodule Kantele.Character.TrapEvent do
     end)
   end
 
+  # #65 五毒教练毒室延时结算伪效果（等价 LPC start_call_out("liandu", me)）：
+  # 在角色进程内完成技能/背包/奖励落盘，故由 TrapEvent 直接调用结算函数。
+  defp apply_effect(conn, {:wudu_finish_liandu, key, lvl}, texts) do
+    {Kantele.World.RoomActions.Wudu.Liandu.Lianzhi.finish(conn, key, lvl), texts}
+  end
+
+  # #65 千蛛万毒手秘笈 1 秒延时研读判定
+  defp apply_effect(conn, {:wudu_perform, skill, perform}, texts) do
+    {Kantele.World.ItemActions.WuduQianzhumiji.finish_perform(conn, skill, perform), texts}
+  end
+
   defp apply_effect(conn, {:set_temp, key, value}, texts) do
     # LPC set_temp/3
     meta = PlayerMeta.put_temp(current(conn).meta, key, value)

@@ -54534,6 +54534,173 @@ chats = [
   }
     }
 
+# #65 wudu.comments.txt：补齐 d/wudu/{baidu,qiandu,wandu}1..5 随机毒虫池缺的 11 种
+# `clone/worm/*.c`（其余 4 种 worm_changaoxie/huabanzhu/qianjiewugong/xixuezhu 已存在）。
+    characters "worm_changtuizhu" {
+      name = "长腿蛛"
+      aliases = ["worm_changtuizhu", "changtui zhu", "changtui", "zhu"]
+      description = "这是只腿长寸许，全身毛茸茸的毒蜘蛛。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 100
+    max_qi = 200
+    str = 30
+    combat_exp = 750
+  }
+    }
+
+    characters "worm_baizuwugong" {
+      name = "百足蜈蚣"
+      aliases = ["worm_baizuwugong", "baizu wugong", "baizu", "wugong"]
+      description = "这是一条一尺多长的蜈蚣，长有百足。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 100
+    max_qi = 250
+    str = 30
+    combat_exp = 750
+  }
+    }
+
+    characters "worm_datouwugong" {
+      name = "大头蜈蚣"
+      aliases = ["worm_datouwugong", "datou wugong", "datou", "wugong"]
+      description = "这是一条全身细长，头部硕大的蜈蚣。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 100
+    max_qi = 250
+    str = 40
+    combat_exp = 2250
+  }
+    }
+
+    characters "worm_huibeixie" {
+      name = "灰背蝎"
+      aliases = ["worm_huibeixie", "huibei xie", "huibei", "xie"]
+      description = "这是一只背部长满了灰毛的毒蝎。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 100
+    max_qi = 200
+    str = 30
+    combat_exp = 1500
+  }
+    }
+
+    characters "worm_shishixie" {
+      name = "食尸蝎"
+      aliases = ["worm_shishixie", "shishi xie", "shishi", "xie"]
+      description = "这是一条三尺来长，全身铁甲的毒蝎子。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 300
+    max_qi = 500
+    str = 40
+    combat_exp = 37500
+  }
+    }
+
+    characters "worm_tieguxie" {
+      name = "铁骨蝎"
+      aliases = ["worm_tieguxie", "tiegu xie", "tiegu", "xie"]
+      description = "这是一条全身闪着磷光的毒蝎子。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 300
+    max_qi = 500
+    str = 40
+    combat_exp = 37500
+  }
+    }
+
+    characters "worm_heiguafu" {
+      name = "黑寡妇"
+      aliases = ["worm_heiguafu", "hei guafu", "hei", "guafu"]
+      description = "这是一只全身充满了剧毒的黑寡妇。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 150
+    max_qi = 300
+    str = 30
+    combat_exp = 37500
+  }
+    }
+
+    characters "worm_jinxianwugong" {
+      name = "金线蜈蚣"
+      aliases = ["worm_jinxianwugong", "jinxian wugong", "jinxian", "wugong"]
+      description = "这是一只金色的蜈蚣，背部有一条血线。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 300
+    max_qi = 500
+    str = 40
+    combat_exp = 37500
+  }
+    }
+
+    characters "worm_renmianzhu" {
+      name = "人面蛛"
+      aliases = ["worm_renmianzhu", "renmian zhu", "renmian", "zhu"]
+      description = "一只脸盆大小的毒蜘蛛，面部便如婴脸一般。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 1000
+    max_qi = 2000
+    str = 30
+    combat_exp = 375000
+  }
+    }
+
+    characters "worm_tianwu" {
+      name = "阴山天蜈"
+      aliases = ["worm_tianwu", "yinshan tianwu", "yinshan", "tianwu"]
+      description = "这是一条三寸多长，长有一双翅膀剧毒蜈蚣。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 2000
+    max_qi = 3000
+    str = 40
+    combat_exp = 450000
+  }
+    }
+
+    characters "worm_jiuweixie" {
+      name = "九尾蝎"
+      aliases = ["worm_jiuweixie", "jiuwei xie", "jiuwei", "xie"]
+      description = "这是一只丈来长，有九只尾蛰的大蝎子。"
+
+  combat = {
+    attitude = "peaceful"
+    con = 30
+    max_jing = 1000
+    max_qi = 2000
+    str = 30
+    combat_exp = 450000
+  }
+    }
+
 # LPC: C:/files/git/mud/kungfu/class/wudang/bagua.c
     characters "wudang_bagua" {
       name = "八卦弟子"
@@ -68296,3 +68463,22 @@ chats = [
       { id = city.items.tiejia.id }
     ]
   }
+
+# #65 LPC clone/worm/obj/dunang.c：毒囊，饮毒液即死
+    items "worm_dunang" {
+      name = "毒囊"
+      aliases = ["du nang", "dunang", "du", "nang"]
+      description = "这是一个毒虫的毒囊，囊中充满了毒液，发着磷光。\n"
+      verbs = ["get", "drop", "eat"]
+      meta = {
+        unit = "个"
+        value = 100
+        weight = 10
+        only_do_effect = 1
+        effect = {
+          kind = "wudu_lethal"
+          vision = "{npc}一仰脖，将毒囊的毒液尽数倒入嘴中。\n"
+          die_reason = "吃了毒囊去见黑白无常了"
+        }
+      }
+    }

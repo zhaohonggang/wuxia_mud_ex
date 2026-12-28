@@ -1236,6 +1236,33 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "huashan:ziqitai" => %{
       "do_climb" => {Kantele.World.RoomActions.Huashan.Ziqitai, :run}
+    },
+    # #65 wudu.comments.txt：洞穴火把/铜牌/攀壁、腾蛟亭参悟、虎穴翻骨、六方炼毒、
+    # 密室石壁参悟、南院爬榕树、万毒窟支洞攀壁
+    "wudu:dongxue" => %{
+      "do_climb" => {Kantele.World.RoomActions.Wudu.Dongxue, :run},
+      "do_fire" => {Kantele.World.RoomActions.Wudu.Dongxue, :run},
+      "do_insert" => {Kantele.World.RoomActions.Wudu.Dongxue, :run},
+      "do_use" => {Kantele.World.RoomActions.Wudu.Dongxue, :run}
+    },
+    "wudu:huating3" => %{
+      "do_think" => {Kantele.World.RoomActions.Wudu.Huating3.Think, :run}
+    },
+    "wudu:huxue2" => %{
+      "do_search" => {Kantele.World.RoomActions.Wudu.Huxue2.Search, :run}
+    },
+    "wudu:liandu" => %{
+      "do_lianzhi" => {Kantele.World.RoomActions.Wudu.Liandu.Lianzhi, :run}
+    },
+    "wudu:mishi" => %{
+      "do_open" => {Kantele.World.RoomActions.Wudu.Mishi.Open, :run},
+      "do_think" => {Kantele.World.RoomActions.Wudu.Mishi.Think, :run}
+    },
+    "wudu:nanyuan" => %{
+      "do_climb" => {Kantele.World.RoomActions.VisionMove, :run}
+    },
+    "wudu:wandu3" => %{
+      "do_climb" => {Kantele.World.RoomActions.VisionMove, :run}
     }
   }
 

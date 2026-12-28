@@ -1686,17 +1686,29 @@ defmodule Kantele.World.Room do
                                           allow
 
                                         :allow ->
-                                          case Application.get_env(
-                                                 :ex_venture,
-                                                 :enforce_exit_vetoes,
-                                                 false
-                                               ) do
-                                            true ->
-                                              vetoes = Map.get(room, :exit_vetoes, []) || []
-                                              apply_vetoes(vetoes, room, context, mover, dir)
+                                          case wudu_vetoes(room, context, mover, dir) do
+                                            {:deny, _} = deny ->
+                                              deny
 
-                                            _ ->
-                                              :allow
+                                            {:allow, _} = allow ->
+                                              allow
+
+                                            :allow ->
+                                              case Application.get_env(
+                                                     :ex_venture,
+                                                     :enforce_exit_vetoes,
+                                                     false
+                                                   ) do
+                                                true ->
+                                                  vetoes = Map.get(room, :exit_vetoes, []) || []
+                                                  apply_vetoes(vetoes, room, context, mover, dir)
+
+                                                _ ->
+                                                  :allow
+                                              end
+
+                                            other ->
+                                              other
                                           end
 
                                         other ->
@@ -1716,6 +1728,22 @@ defmodule Kantele.World.Room do
               end
           end
       end
+    end
+
+    # #65 五毒教 valid_leave 特化
+    defp wudu_vetoes(room, context, mover, dir) do
+      case Kantele.World.RoomActions.Wudu.Vetoes.check(room, context, mover, dir) do
+        {:deny, _} = deny ->
+          deny
+
+        {:allow, _} = allow ->
+          allow
+
+        other ->
+          other
+      end
+    rescue
+      _ -> :allow
     end
 
     # #61 明教 valid_leave 特化（含迷宫传送重定向）。
@@ -5644,6 +5672,14 @@ defmodule Kantele.World.Room.LookEvent do
       # #64 华山·山洞：独孤求败在场时按是否开战追加描述，并过 sort_string(msg, 64, 4)
       room.id == "huashan:shandong" ->
         shandong_long(base, characters)
+
+      # #65 五毒教·洞穴：火把点燃后 recreate() 切换为平整石壁描述
+      room.id == "wudu:dongxue" ->
+        if Kantele.World.Room.get_state_by_id("wudu:dongxue", "lit") == 1 do
+          Kantele.World.RoomActions.Wudu.Dongxue.lit_description()
+        else
+          base
+        end
 
       true ->
         base
