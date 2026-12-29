@@ -2180,27 +2180,8 @@ item_desc = {
   x = 1
   y = -1
   z = 0
-valid_leave = [
-{
-      # LPC (mud/d/changan/qunyulou.c):
-   #   if (dir == "south" && objectp(ob = present("da shou", this_object())) && living(ob))
-   #   {   if (wizardp(me)) return ::valid_leave(me, dir);
-   #       if ((string)me->query("gender")=="女性") return notify_fail(...); }
-   # 房里有 dashou x4，出口 south/north，守卫方向就是 south。
-   # 同函数里还有一条「不准带武器进入」，那是遍历 all_inventory 的 for 循环，
-   # 条件语言表达不了，仍留在注释里（原样保留）。
-   condition = "dir == 'south' && objectp(ob = present('da shou',this_object())) && living(ob) && (string)me->query('gender')=='女性'"
-direction = ~
-  message = "一把抓住了你，说道:“这里不是女人该来的地方，你别进去。”"
-}
-,
-{
-   # 阻挡条件（原样保留）：(int)inv[i]->query("weapon_prop")
-direction = ~
-  message = "一把抓住了你，说道：“咱们这里是有规矩的地方，不准带武器进入。”"
-}
-
-]
+# #66 LPC d/changan/qunyulou.c::valid_leave 的性别+携带兵刃双拦阻已由
+# Kantele.World.RoomActions.Changan.Vetoes 实现（转换器遗留的 direction = ~ 块已移除）。
 item_desc = {
  gaoshi = "规定: １．不可以带武器上楼。 ２．不许闹事，否则后果自负。"
 }
@@ -5006,12 +4987,17 @@ chats = [
     int = 40
   }
 
+  # #66 LPC d/changan/npc/xiangxiang.c::execute_ask（combat_exp>=30000 + 打手/黄衣不在场 + 只发一次）
   inquiries = [
-    { key = "letter" value = "(: execute_ask() :)" },
-    { key = "信" value = "(: execute_ask() :)" },
-    { key = "家" value = "(: execute_ask() :)" },
-    { key = "父亲" value = "(: execute_ask() :)" }
+    { key = "letter" value = { kind = "changan_xiangxiang_letter" count = "letter_count" } },
+    { key = "信" value = { kind = "changan_xiangxiang_letter" count = "letter_count" } },
+    { key = "家" value = { kind = "changan_xiangxiang_letter" count = "letter_count" } },
+    { key = "父亲" value = { kind = "changan_xiangxiang_letter" count = "letter_count" } }
   ]
+
+  inquiry_state = {
+    letter_count = 1
+  }
 
   chat_chance = 15
 chats = [
@@ -5069,8 +5055,9 @@ chats = [
     { line = "{expr}笑咪咪地说道：这位{respect}，进来歇歇脚，休息一下吧。" }
   ]
 
+  # #66 LPC d/changan/npc/xiaoer.c::accept_object：>=300 钱置 rent_paid=1
   accept = [
-    { kind = "money" min = 300 accept = true msg = "小二一哈腰，说道：多谢您老，客官请上楼歇息。" },
+    { kind = "changan_xiaoer" min = 300 },
     { kind = "any" accept = false }
   ]
     }
@@ -5184,9 +5171,10 @@ chats = [
   ]
 
 
+  # #66 LPC d/changan/npc/xueshi.c::accept_object：>=10000 钱加 temp mark/李
   accept = [
-    { kind = "money" min = 10000 accept = true msg = "李博渊同意指点{npc}一些读书写字的问题。" },
-    { kind = "any" accept = true msg = ["李博渊同意指点{npc}一些读书写字的问题。"] }
+    { kind = "changan_xueshi" min = 10000 },
+    { kind = "any" accept = false }
   ]
     }
 
@@ -5323,8 +5311,9 @@ chats = [
   ]
 
 
+  # #66 LPC d/changan/npc/yuanwai.c::accept_object：收家书发玉佩
   accept = [
-    { kind = "item_id" id = "xin" accept = true },
+    { kind = "changan_yuanwai" },
     { kind = "any" accept = false }
   ]
     }
@@ -6442,6 +6431,8 @@ chats = [
         value = 5000
         unit = "包"
         max_liquid = 10
+        # #66 LPC d/changan/npc/obj/jinchuang.c::do_effect
+        only_do_effect = 1
       }
     }
 
@@ -6490,6 +6481,26 @@ chats = [
         material = "bone"
         food = 15
         max_liquid = 10
+        # #66 LPC d/changan/npc/obj/jitui.c::create() food_remaining 4 + finish_eat()
+        food_remaining = 4
+        finish_eat_to = "changan:jitui_bone"
+      }
+    }
+
+# #66 LPC d/changan/npc/obj/jitui.c::finish_eat() 啃尽后原地变鸡腿骨头
+    items "jitui_bone" {
+      name = "啃得精光的鸡腿骨头"
+      aliases = ["bone"]
+      description = "一根啃得精光的鸡腿骨头。"
+  verbs = [
+    "get",
+    "drop"
+  ]
+
+      meta = {
+        weight = 150
+        unit = "根"
+        material = "bone"
       }
     }
 
@@ -6861,6 +6872,8 @@ chats = [
         value = 2000
         unit = "粒"
         max_liquid = 10
+        # #66 LPC d/changan/npc/obj/yangjing.c::do_effect
+        only_do_effect = 1
       }
     }
 

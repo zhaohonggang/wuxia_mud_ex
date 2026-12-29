@@ -166,6 +166,13 @@ defmodule Kantele.World.RoomActionHandlers do
     "changan:kzsleep" => %{
       "do_bed" => {Kantele.World.RoomActions.Changan.Kzsleep.Bed, :run}
     },
+    # #66 长安货栈打工 / 旧赌场停业提示
+    "changan:huozhan" => %{
+      "do_work" => {Kantele.World.RoomActions.Changan.Huozhan.Work, :run}
+    },
+    "changan:duchang2" => %{
+      "do_bet" => {Kantele.World.RoomActions.Changan.Duchang2.Bet, :run}
+    },
     "xiakedao:xiaowu" => %{
       "do_move" => {Kantele.World.RoomActions.Xiakedao.Xiaowu.Move, :run}
     },

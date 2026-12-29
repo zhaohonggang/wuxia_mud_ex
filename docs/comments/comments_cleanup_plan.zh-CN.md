@@ -72,15 +72,15 @@
 | 46 | data/world/lingxiao.comments.txt | 686 | 已完成（6 块房间动词：jump/take/serve/pick/dive/break/open/close/pan；valid_leave jianyuting；guarded_exit dadian/gate；9 静态物品；NPC attempt_apprentice 等待 NPC 专项；`lingxiao_comments.md`；`.comments.txt` 已清空）| lingxiao_comments.md |
 | 47 | data/world/chengdu.comments.txt | 702 | 已完成（房间动词 do_break/do_back/do_drink+do_eat 已注册；新增 kedian2 valid_leave `dir == "out"`；4 城门 look_gaoshi finger_d_killer；4 房间 valid_leave；9 件物品；NPC recognize_apprentice 等待 NPC 专项；`chengdu_comments.md`；`.comments.txt` 已清空）| chengdu_comments.md |
 | 48 | data/world/emei.comments.txt | 748 | 已完成（房间动词 do_sheshen 已注册；新增 hcazhengdian valid_leave + jingxin_shitai NPC；pantao do_effect → EmeiPantao；`emei_comments.md`；`.comments.txt` 已清空）| emei_comments.md |
-| 49 | data/world/guanwai.comments.txt | 778 | 待处理 | guanwai_comments.md |
+| 49 | data/world/guanwai.comments.txt | 778 | 已完成（32 块→`guanwai_comments.md`；.comments.txt 已清空） | guanwai_comments.md |
 | 50 | data/world/heimuya.comments.txt | 796 | 已完成（5 缺口已补齐 → shanya1 valid_leave、shanya3 do_float/do_enter、up1 do_float、up4 do_insert；`heimuya_comments.md`；`.comments.txt` 已清空） | heimuya_comments.md |
 | 51 | data/world/tiezhang.comments.txt | 813 | 已完成（42 块：荒草路四房荆棘 trap、广场/山门守卫 trap、密室瀑布冲出、假山 do_cross（忠实恒失败）、练功房 do_cha、拇指峰 do_caiqi、石室 do_qian、坟场 do_move、骸骨 haigu/haigu_1 do_move、haigu1/haigu2 容器初始化、山水画/武穆遗书/鱼肠剑/铁掌掌谱 4 物品动作、dizi/dizi1 init；`tiezhang_comments.md`；`.comments.txt` 已清空；定向 `tiezhang_comments_test.exs` 11 tests 0 failures） | tiezhang_comments.md |
 | 52 | data/world/baituo.comments.txt | 821 | 已完成（42 块：ximen west 低经验 valid_leave + guarder 变量、neishi born_family 现行快照、金花绣花鞋 accept（20 两白银/gold_times）、张妈金花问询发鞋、门卫条件问候、山贼/灵蛇/毒蛇 init 开战、舞蛇人放蟒蛇与教练 accept_fight、蛇胆粉 do_effect、金丹/青丹/蛇胆膏私有 eat、引路神蛇 home、竹篓 reject/no_limit_amount/catch/free、灵蛇杖/蛇杖 bian 精确重写；`baituo_comments.md`；`.comments.txt` 已清空；定向 `baituo_comments_test.exs` 18 tests 0 failures） | baituo_comments.md |
 | 53 | data/world/wanjiegu.comments.txt | 822 | 已完成（47 块：后院 push rock 9 次开 north 通道与 2 秒 pushstone、药房石臼/右厢房药草 reset 装填、entrance 关闭文案对齐、黄眉大师 savemu 问询、木婉清收绝情花与离场奖励、钟万仇/钟灵 init、钟灵收闪电貂与被杀标记、TrapEvent `:potential`；`wanjiegu_comments.md`；`.comments.txt` 已清空；定向 5 文件 91 tests 0 failures） | wanjiegu_comments.md |
 | 54 | data/world/xiyu.comments.txt | 904 | 已完成（57 块：南疆/沙漠/天山脚 valid_leave 迷阵、kedian3 出房清 rent_paid、日月后洞 do_move/do_pick/look_desk、silk3 do_climb、tianroad3/4 do_jump、xxh6 三条门禁、afanti/caihua/shaonv 收受、官兵 killer 开战与采花子 marks/花 清零、冬不拉/伊犁马/火折/毒蛇胆私有动词、三笑逍遥散/清心散 do_effect、Item.Meta 补毒药字段；`xiyu_comments.md`；`.comments.txt` 已清空；定向 32 tests 0 failures、更广定向 162 tests 0 failures） | xiyu_comments.md |
 | 55 | data/world/luoyang.comments.txt | 947 | 已完成 | luoyang_comments.md |
-| 56 | data/world/hangzhou.comments.txt | 964 | 待处理 | hangzhou_comments.md |
-| 57 | data/world/quanzhen.comments.txt | 1002 | 待处理 | quanzhen_comments.md |
+| 56 | data/world/hangzhou.comments.txt | 964 | 已完成（55 块→`hangzhou_comments.md`；.comments.txt 已清空） | hangzhou_comments.md |
+| 57 | data/world/quanzhen.comments.txt | 1002 | 已完成（46 块→`quanzhen_comments.md`；.comments.txt 已清空） | quanzhen_comments.md |
 | 58 | data/world/kaifeng.comments.txt | 1153 | 已完成（#59 全实现→kaifeng_comments.md；.comments.txt 已清空） | kaifeng_comments.md |
 | 59 | data/world/huashan.comments.txt | 1178 | 已完成（#64 全实现→huashan_comments.md；.comments.txt 已清空） | huashan_comments.md |
 | 60 | data/world/tulong.comments.txt | 1215 | 已完成（#63 全实现→tulong_comments.md；.comments.txt 已清空） | tulong_comments.md |
@@ -89,8 +89,8 @@
 | 63 | data/world/jingzhou.comments.txt | 1332 | 已完成（#59/#60 valid_leave + dingdian + room_actions；commit `2520d29b`） | jingzhou_comments.md |
 | 64 | data/world/dali.comments.txt | 1399 | 已完成（58 块，全实现→dali_comments.md；.comments.txt 已清空） | dali_comments.md |
 | 65 | data/world/hengyang.comments.txt | 1438 | 已完成（69 块全核对→hengyang_comments.md；.comments.txt 已清空） | hengyang_comments.md |
-| 66 | data/world/mingjiao.comments.txt | 1568 | 待处理 | mingjiao_comments.md |
-| 67 | data/world/changan.comments.txt | 2244 | 待处理 | changan_comments.md |
+| 66 | data/world/mingjiao.comments.txt | 1568 | 已完成（#61 全实现→`mingjiao_comments.md`；.comments.txt 已清空） | mingjiao_comments.md |
+| 67 | data/world/changan.comments.txt | 2244 | 已完成（#66 116 块全核对→`changan_comments.md`；.comments.txt 已清空；补齐 4 房 `valid_leave`/2 房间动作、店小二/李博渊/萧员外收受、湘湘取信与救援链、金创药/养精丹/鸡腿骨；定向 17 tests 0 failures） | changan_comments.md |
 | 68 | data/world/shaolin.comments.txt | 2598 | 待处理 | shaolin_comments.md |
 | 69 | data/world/test.comments.txt | 3073 | 待处理 | test_comments.md |
 | 70 | data/world/death.comments.txt | 3335 | 待处理 | death_comments.md |
@@ -157,4 +157,5 @@
 - 已完成：`tulong.comments.txt`（第 63 个，1215 行，59 块→`tulong_comments.md`；`.comments.txt` 已清空；补齐四册秘笈 `do_du`、屠龙刀 `duikan`、3 房 4 个房间动作、4 房 `init`、7 房 `valid_leave` 门禁与 `{:npc_kill}`→`combat/attack`、赵敏 `get`、张翠山夺刀剧情链、`TrapEvent` 6 个通用副作用；修复 `Room.check_exit_vetoes/4` 对 3 元组 deny 的 `CaseClauseError`；定向 35 tests 0 failures、关联 97 tests 0 failures）。
 - 已完成：`huashan.comments.txt`（第 64 个，1178 行，57 块→`huashan_comments.md`；`.comments.txt` 已清空；补齐 21 房 35 个房间动作 + 6 间石门机关、五处 `valid_leave` 特化、小筑竹门定时开关、后山偷听 20 步剧情链、李铁嘴伪造书信状态机、妙手郎中自宫、任盈盈问候、dynamic `item_desc`/`long` 与巡山/独孤秘籍初始化；同步 `room_action_handlers_test.exs`）。
 - 已完成：`wudu.comments.txt`（第 65 个，1299 行，69 块→`wudu_comments.md`；`.comments.txt` 已清空；补齐 7 房 11 个房间动作、五处 `valid_leave` 特化、洞穴火把/铜牌与炼毒六方、千蛛万毒手秘笈、六味剧毒与凝冰丹、竹篓随机装填、11 种 worm NPC 与毒囊；同步 `room_action_handlers_test.exs`）。
-- 下一：`jingzhou.comments.txt` / `dali.comments.txt` 后续剩余区（按体积升序继续）。
+- 已完成：`changan.comments.txt`（第 67 个，2244 行，116 块→`changan_comments.md`；`.comments.txt` 已清空；补齐 `Changan.Vetoes` 四处拦阻、`duchang2` 停业与 `huozhan` 打工、店小二/李博渊/萧员外 `accept_object`、湘湘取信问询与救援链、金创药/养精丹 `only_do_effect` 与鸡腿骨；同步 `room_action_handlers_test.exs`；定向 17 tests 0 failures、关联 10 文件 168 tests 0 failures）。
+- 下一：`shaolin.comments.txt` / `city.comments.txt` / `beijing.comments.txt` / `death.comments.txt` / `test.comments.txt`（按体积升序，其中 `kaifeng.comments.txt` 残余 151 行待最终归类）。

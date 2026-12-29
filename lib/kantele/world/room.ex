@@ -1559,9 +1559,10 @@ defmodule Kantele.World.Room do
 
     defp find_veto_npc(characters, alias_) do
       Enum.find(characters, fn char ->
+        meta = Map.get(char, :meta) || %{}
+
         aliases =
-          get_in(char, [:meta, :aliases]) ||
-            get_in(char, [:meta, "aliases"]) || []
+          Map.get(meta, :aliases) || Map.get(meta, "aliases") || Map.get(char, :aliases) || []
 
         alias_ in Enum.map(List.wrap(aliases), &to_string/1) or
           (is_binary(Map.get(char, :name)) and String.downcase(Map.get(char, :name)) == alias_)
@@ -1694,17 +1695,37 @@ defmodule Kantele.World.Room do
                                               allow
 
                                             :allow ->
-                                              case Application.get_env(
-                                                     :ex_venture,
-                                                     :enforce_exit_vetoes,
-                                                     false
-                                                   ) do
-                                                true ->
-                                                  vetoes = Map.get(room, :exit_vetoes, []) || []
-                                                  apply_vetoes(vetoes, room, context, mover, dir)
+                                              case changan_vetoes(room, context, mover, dir) do
+                                                {:deny, _} = deny ->
+                                                  deny
 
-                                                _ ->
-                                                  :allow
+                                                {:allow, _} = allow ->
+                                                  allow
+
+                                                :allow ->
+                                                  case Application.get_env(
+                                                         :ex_venture,
+                                                         :enforce_exit_vetoes,
+                                                         false
+                                                       ) do
+                                                    true ->
+                                                      vetoes =
+                                                        Map.get(room, :exit_vetoes, []) || []
+
+                                                      apply_vetoes(
+                                                        vetoes,
+                                                        room,
+                                                        context,
+                                                        mover,
+                                                        dir
+                                                      )
+
+                                                    _ ->
+                                                      :allow
+                                                  end
+
+                                                other ->
+                                                  other
                                               end
 
                                             other ->
@@ -1733,6 +1754,22 @@ defmodule Kantele.World.Room do
     # #65 五毒教 valid_leave 特化
     defp wudu_vetoes(room, context, mover, dir) do
       case Kantele.World.RoomActions.Wudu.Vetoes.check(room, context, mover, dir) do
+        {:deny, _} = deny ->
+          deny
+
+        {:allow, _} = allow ->
+          allow
+
+        other ->
+          other
+      end
+    rescue
+      _ -> :allow
+    end
+
+    # #66 长安 valid_leave 特化
+    defp changan_vetoes(room, context, mover, dir) do
+      case Kantele.World.RoomActions.Changan.Vetoes.check(room, context, mover, dir) do
         {:deny, _} = deny ->
           deny
 

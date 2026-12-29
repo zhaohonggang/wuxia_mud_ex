@@ -312,12 +312,13 @@ defmodule Kantele.World.RoomItemInit do
     Kantele.World.RoomActions.Hengyang.CaveFireInit.on_enter(conn, room_id)
   end
 
-  # #61 明教 / #62 侠客岛 / #63 屠龙 / #64 华山：房间 init() 分支
-  def on_enter(conn, room_id, _present_fun) do
+  # #61 明教 / #62 侠客岛 / #63 屠龙 / #64 华山 / #66 长安：房间 init() 分支
+  def on_enter(conn, room_id, present_fun) do
     conn = Kantele.World.RoomActions.Mingjiao.Init.on_enter(conn, room_id)
     conn = Kantele.World.RoomActions.Xiakedao.Init.on_enter(conn, room_id)
     conn = Kantele.World.RoomActions.Tulong.Init.on_enter(conn, room_id)
     conn = Kantele.World.RoomActions.Huashan.Init.on_enter(conn, room_id)
+    conn = Kantele.World.RoomActions.Changan.Rescue.on_enter(conn, room_id, present_fun)
     ensure_wanjiegu_container_init(room_id)
     ensure_tiezhang_haigu_init(room_id)
     conn

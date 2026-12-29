@@ -66,6 +66,11 @@ defmodule Kantele.World.ItemEats do
   defp handler("xiakedao:items.cao"), do: &__MODULE__.XiakedaoCao.eat/4
   defp handler("xiakedao:zhou"), do: &__MODULE__.XiakedaoZhou.eat/4
   defp handler("xiakedao:items.zhou"), do: &__MODULE__.XiakedaoZhou.eat/4
+  # #66 长安：金创药 / 养精丹（only_do_effect = 1）
+  defp handler("changan:jinchuang"), do: &__MODULE__.ChanganJinchuang.eat/4
+  defp handler("changan:items.jinchuang"), do: &__MODULE__.ChanganJinchuang.eat/4
+  defp handler("changan:yangjing"), do: &__MODULE__.ChanganYangjing.eat/4
+  defp handler("changan:items.yangjing"), do: &__MODULE__.ChanganYangjing.eat/4
   defp handler(_), do: nil
 
   defmodule MeizhuangZhuguo do
@@ -955,5 +960,62 @@ defmodule Kantele.World.ItemEats do
       | meta: %{character.meta | vitals: vitals},
         inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
     }
+  end
+
+  defmodule ChanganJinchuang do
+    @moduledoc """
+    `d/changan/npc/obj/jinchuang.c::do_effect`：金创药。
+
+    满气血拒服；否则 `receive_curing("qi", 50)` 并销毁。
+    """
+
+    alias Kantele.Character.{Records, Vitals}
+    alias Kantele.World.RoomActions.Helpers
+
+    @no_need "你现在不需要用金创药。\n"
+    @vision "$N吃下一包金创药，气色看起来好多了。\n"
+
+    def eat(conn, instance, _item, character) do
+      vitals = character.meta.vitals || %Vitals{}
+
+      if (vitals.qi || 0) >= (vitals.max_qi || 0) do
+        {:done, Helpers.render_to_player(conn, @no_need)}
+      else
+        vitals = Vitals.heal(vitals, :qi, 50)
+        character = Kantele.World.ItemEats.consume(character, instance, vitals)
+        Records.save(character)
+
+        {:done,
+         conn
+         |> put_character(character)
+         |> Helpers.broadcast_vision(character.room_id, @vision)}
+      end
+    end
+  end
+
+  defmodule ChanganYangjing do
+    @moduledoc """
+    `d/changan/npc/obj/yangjing.c::do_effect`：养精丹。
+
+    播报「$N吃下一粒养精丹。」，`receive_curing("jing", max_jing / 50)` 并销毁。
+    """
+
+    alias Kantele.Character.{Records, Vitals}
+    alias Kantele.World.RoomActions.Helpers
+
+    @vision "$N吃下一粒养精丹。\n"
+
+    def eat(conn, instance, item, character) do
+      vitals = character.meta.vitals || %Vitals{}
+      amount = div(vitals.max_jing || 0, 50)
+      vitals = Vitals.heal(vitals, :jing, amount)
+      character = Kantele.World.ItemEats.consume(character, instance, vitals)
+      Records.save(character)
+
+      {:done,
+       conn
+       |> put_character(character)
+       |> Helpers.broadcast_vision(character.room_id, @vision)}
+    end
   end
 end

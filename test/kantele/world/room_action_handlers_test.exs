@@ -103,6 +103,8 @@ defmodule Kantele.World.RoomActionHandlersTest do
                  "beijing:wenmiao",
                  "beijing:zhuang3",
                  "changan:duchang",
+                 "changan:duchang2",
+                 "changan:huozhan",
                  "changan:kzsleep",
                  "changan:qunyuys8",
                  "changan:xunbufang",

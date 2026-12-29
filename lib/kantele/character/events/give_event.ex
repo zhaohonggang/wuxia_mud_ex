@@ -198,6 +198,16 @@ defmodule Kantele.Character.GiveEvent do
       {:dali_xiaoer} ->
         Kantele.World.DaliXiaoerAccept.handle(conn, npc, item_instance, data, from_name)
 
+      # #66 长安店小二（>=300 钱置 rent_paid）、李博渊（>=10000 钱 mark/李）、萧员外（家书→玉佩）
+      {:changan_xiaoer} ->
+        Kantele.World.ChanganXiaoerAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:changan_xueshi} ->
+        Kantele.World.ChanganXueshiAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:changan_yuanwai} ->
+        Kantele.World.ChanganYuanwaiAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:huashan_teller} ->
         Kantele.World.HuashanTellerAccept.handle(conn, npc, item_instance, data, from_name)
 
@@ -479,6 +489,25 @@ defmodule Kantele.Character.GiveEvent do
   defp rule_hit(%{kind: "dali_xiaoer"} = rule, item) do
     if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
       do: {:dali_xiaoer},
+      else: :miss
+  end
+
+  # #66 长安悦宾客栈店小二 / 国子监李博渊 / 萧员外家书。
+  defp rule_hit(%{kind: "changan_xiaoer"} = rule, item) do
+    if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
+      do: {:changan_xiaoer},
+      else: :miss
+  end
+
+  defp rule_hit(%{kind: "changan_xueshi"} = rule, item) do
+    if KItem.is_currency?(item) and KItem.currency_amount(item) >= (rule.min || 0),
+      do: {:changan_xueshi},
+      else: :miss
+  end
+
+  defp rule_hit(%{kind: "changan_yuanwai"}, item) do
+    if item.id in ["changan:letter", "changan:items.letter", "xin", "letter"],
+      do: {:changan_yuanwai},
       else: :miss
   end
 
