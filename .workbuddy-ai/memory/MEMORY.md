@@ -18,7 +18,8 @@
 
 ## 下一步（进行中）
 
-- 下一待处理：按体积升序扫描剩余 `.comments.txt`（dali/jingzhou/hengyang/huashan/tulong/wudu/kaifeng 均已完成，city/shaolin/test/mingjiao/xiakedao 均已 commit 推送）；如无残余，进入全量回归 §0.4（待授权，已登记 `docs/待全量回归清单.zh-CN.md`）。
+- 全量回归 §0.4 已于 2026-12-29 完成（提交 `d8f36bc0`，0 failures），待全量回归清单已归档至 `docs/archived/待全量回归清单-2026-12-29-archived.zh-CN.md`，原位置新建空清单作为下一次待办入口。如后续有新增改动需全量回归，按 `docs/待全量回归清单.zh-CN.md` 登记并等待用户授权。
+- `.comments.txt` 清理：#3–#72 全完成，无残余。
 
 ## 开发坑（最新）
 - Elixir 1.13.4 formatter 不接受 `test "name",` 换行 `do ... end`；用 `test "name" do`。
