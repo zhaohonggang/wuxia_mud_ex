@@ -261,6 +261,24 @@ defmodule Kantele.World.RoomActionHandlers do
     "city:bet" => %{
       "do_bet" => {Kantele.World.RoomActions.City.Bet, :run}
     },
+    # 大小赌场（d/city/daxiao.c）：`gamble` 动词（UCL 映射 do_gamble）由 City.Daxiao 接管，
+    # 三粒色子大小，4-10 小 / 11-17 大，豹子通吃。状态在房间 state["daxiao"]。
+    "city:daxiao" => %{
+      "do_gamble" => {Kantele.World.RoomActions.City.Daxiao, :run}
+    },
+    # 擂台（d/city/leitai.c）：invite / kickout / lclose / lopen 四个巫师动词由 City.Leitai 接管，
+    # 擂台关闭/开放状态由 Kantele.World.Arena ETS 缓存管理。look_tiaofu 已由 ArenaState item_desc 覆盖。
+    "city:leitai" => %{
+      "do_invite" => {Kantele.World.RoomActions.City.Leitai, :run},
+      "do_kickout" => {Kantele.World.RoomActions.City.Leitai, :run},
+      "do_lclose" => {Kantele.World.RoomActions.City.Leitai, :run},
+      "do_lopen" => {Kantele.World.RoomActions.City.Leitai, :run}
+    },
+    # 擂台下层（d/city/underlt.c）：pass 动词由 City.Underlt 接管，传递玩家上擂台，
+    # 前置 refuse 门控由 Leitai.refuse/2 实现。
+    "city:underlt" => %{
+      "do_pass" => {Kantele.World.RoomActions.City.Underlt, :run}
+    },
     # 长安赌场大堂（`changan:duchang`，移植自 `d/changan/duchang.c`）是同一套骰局的
     # 第二个实例：UCL 同样挂 `actions = { bet = "do_bet" }` 并载入 `characters.zhuangjia`
     # 庄家，骰局状态各自按 room_id 隔离在 state["casino"]。复用 City.Bet，零 UCL 改动。
@@ -401,6 +419,10 @@ defmodule Kantele.World.RoomActionHandlers do
     # 出口存在在本批各房里 1:1 同步。
     "beijing:zhuang3" => %{
       "do_break" => {Kantele.World.RoomActions.Beijing.Zhuang3.Break, :run}
+    },
+    # #71 beijing:kediandayuan do_thrust（ci/stab/thrust 动词，戳墙剧情）
+    "beijing:kediandayuan" => %{
+      "do_thrust" => {Kantele.World.RoomActions.Beijing.Kediandayuan.Thrust, :run}
     },
     "chengdu:eastroad3" => %{
       "do_break" => {Kantele.World.RoomActions.Chengdu.Eastroad3.Break, :run}
@@ -911,6 +933,41 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_say" => {Kantele.World.RoomActions.Death.WujiandaoSay, :run},
       "do_enter" => {Kantele.World.RoomActions.Death.WujiandaoEnter, :run},
       "do_smash" => {Kantele.World.RoomActions.Death.WujiandaoSmash, :run}
+    },
+
+    # ---- 地府：地阴敲晶体（diyin qiao） ----
+    # LPC `d/death/diyin.c`：add_action("do_qiao", "qiao")，敲晶体可获地阴血脉。
+    "death:diyin" => %{
+      "do_qiao" => {Kantele.World.RoomActions.Death.Diyin.Qiao, :run}
+    },
+
+    # ---- 地府：背阴山后（emptyroom get） ----
+    # LPC `d/death/emptyroom.c`：init() 注册 eat/get/kill/fight/cast/bian/fly/look/l/perform/steal
+    # 全部走 do_get，return 1 阻断。Elixir 侧直接返回原 conn（不做任何变更）。
+    "death:emptyroom" => %{
+      "do_get" => {Kantele.World.RoomActions.Death.Emptyroom.Get, :run}
+    },
+
+    # ---- 地府：轮回司（lunhuisi move/say/turn） ----
+    # LPC `d/death/lunhuisi.c`：move/push/pull→do_move，say→do_say，turn→do_turn。
+    # do_move 仅拦截 "table"；do_say 诵"天地崩裂时"触发石盘；do_turn 转轮盘开下方出口。
+    "death:lunhuisi" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Lunhuisi.Move, :run},
+      "do_say" => {Kantele.World.RoomActions.Death.Lunhuisi.Say, :run},
+      "do_turn" => {Kantele.World.RoomActions.Death.Lunhuisi.Turn, :run}
+    },
+
+    # ---- 地府：奈河桥（qiao1 move/jump/tiao） ----
+    # LPC `d/death/qiao1.c`：jump/tiao→do_move，跳桥前需 hell_quest/锁阳丹 或 无孟婆在场。
+    "death:qiao1" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Qiao1.Move, :run}
+    },
+
+    # ---- 地府：青龙洞（qinglongtan move/xun） ----
+    # LPC `d/death/qinglongtan.c`：enter→do_move（跳寒流旋涡），xun→do_xun（搜寻青龙）。
+    "death:qinglongtan" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Qinglongtan.Move, :run},
+      "do_xun" => {Kantele.World.RoomActions.Death.Qinglongtan.Xun, :run}
     },
 
     # ---- 郭府打工闭环（P5 补全 yelvqi 打工闭环）：五工作房动词 ----

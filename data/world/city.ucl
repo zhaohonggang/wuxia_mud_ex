@@ -484,6 +484,9 @@ item_desc = {
  scoreboard = {
    kind = "pig_scoreboard"
  }
+ rules = {
+   kind = "pig_rules"
+ }
 }
   actions = {
     sit = "do_sit"
@@ -2041,6 +2044,9 @@ item_desc = {
  scoreboard = {
    kind = "pig_scoreboard"
  }
+ rules = {
+   kind = "pig_rules"
+ }
 }
   actions = {
     sit = "do_sit"
@@ -2245,6 +2251,9 @@ item_desc = {
  scoreboard = {
    kind = "pig_scoreboard"
  }
+ rules = {
+   kind = "pig_rules"
+ }
 }
   actions = {
     sit = "do_sit"
@@ -2353,6 +2362,9 @@ item_desc = {
  }
  scoreboard = {
    kind = "pig_scoreboard"
+ }
+ rules = {
+   kind = "pig_rules"
  }
 }
   actions = {

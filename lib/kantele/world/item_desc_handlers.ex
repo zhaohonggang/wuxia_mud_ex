@@ -142,26 +142,30 @@ defmodule Kantele.World.ItemDescHandlers do
       "zhuozi_look" => {Kantele.World.ItemDescHandlers.TianlongsiZhuoziLook, :run}
     },
 
-    # city:eproom/nproom/sproom/wproom `look_table` / `look_scoreboard`：拱猪牌桌与
-    # 成绩表（P5-4r 骨架 → P5-4ad 接上 PigGame 状态机）。
+    # city:eproom/nproom/sproom/wproom `look_table` / `look_scoreboard` / `look_rules`：
+    # 拱猪牌桌、成绩表与规则说明（P5-4r 骨架 → P5-4ad 接上 PigGame 状态机）。
     # 键是 UCL 里的 **kind**（`lookup/2` 用 `config["kind"]` 查表），不是 item_desc
     # 的关键词 —— P5-4r 曾把键写成 "table"，于是 `look table` 一直落到
     # 「这里没有这个东西。」（已修正为 kind 值 "pig_table"）。
     "city:eproom" => %{
       "pig_table" => {Kantele.World.ItemDescHandlers.PigTable, :run},
-      "pig_scoreboard" => {Kantele.World.ItemDescHandlers.PigTable, :run_scoreboard}
+      "pig_scoreboard" => {Kantele.World.ItemDescHandlers.PigTable, :run_scoreboard},
+      "pig_rules" => {Kantele.World.ItemDescHandlers.PigRules, :run}
     },
     "city:nproom" => %{
       "pig_table" => {Kantele.World.ItemDescHandlers.PigTable, :run},
-      "pig_scoreboard" => {Kantele.World.ItemDescHandlers.PigTable, :run_scoreboard}
+      "pig_scoreboard" => {Kantele.World.ItemDescHandlers.PigTable, :run_scoreboard},
+      "pig_rules" => {Kantele.World.ItemDescHandlers.PigRules, :run}
     },
     "city:sproom" => %{
       "pig_table" => {Kantele.World.ItemDescHandlers.PigTable, :run},
-      "pig_scoreboard" => {Kantele.World.ItemDescHandlers.PigTable, :run_scoreboard}
+      "pig_scoreboard" => {Kantele.World.ItemDescHandlers.PigTable, :run_scoreboard},
+      "pig_rules" => {Kantele.World.ItemDescHandlers.PigRules, :run}
     },
     "city:wproom" => %{
       "pig_table" => {Kantele.World.ItemDescHandlers.PigTable, :run},
-      "pig_scoreboard" => {Kantele.World.ItemDescHandlers.PigTable, :run_scoreboard}
+      "pig_scoreboard" => {Kantele.World.ItemDescHandlers.PigTable, :run_scoreboard},
+      "pig_rules" => {Kantele.World.ItemDescHandlers.PigRules, :run}
     }
   }
 
