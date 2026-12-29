@@ -12,13 +12,13 @@
 - Windows 工具链 `win_toolchain.cmd`；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 进度
-- `.comments.txt` 清理：#3–#69 全完成（#70 death.comments.txt 3335 行：6 物品 handler + 8 房间 handler，`death_comments.md` 已写入，`.comments.txt` 已清空）；#71 beijing.comments.txt 3634 行→`beijing_comments.md` 已完成（BeijingDan ItemEats + 3 RoomAction handler + kediandayuan do_thrust handler + 12 valid_leave 门禁 + 2 guarded_exit）；`a74d55d7` 含 #58–#65 的 dali/kaifeng/jingzhou/hengyang；#72 city.comments.txt 4187 行→`city_comments.md` 已全部实现并清空（130+ UNHANDLED 块，新增 City.Daxiao/City.Leitai/City.Underlt + DaxiaoGame 纯逻辑 + PigRules item_desc；UCL 补齐 pig_rules kind；`.comments.txt` 已清空）；#61 mingjiao 与 #62 xiakedao 已落地未提交。
+- `.comments.txt` 清理：#3–#72 全完成（#70 death→`death_comments.md` 已清空；#71 beijing→`beijing_comments.md` 已清空；#72 city 4187 行→`city_comments.md` 已全部实现并清空，新增 City.Daxiao/City.Leitai/City.Underlt + DaxiaoGame 纯逻辑 + PigRules item_desc；#61 mingjiao 与 #62 xiakedao 已在 `421f2506` 提交推送，`.comments.txt` 均已清空）；#58 kaifeng.comments.txt 残余 151 行 / 33 UNHANDLED 全实现→`kaifeng_comments.md`（新增 hh_xiaozhu do_move RoomAction；catcher 捕快处理器已覆盖 zhanglong/zhaohu；`.comments.txt` 已清空）。
 - Loader：77 UCL BAD=0；rooms=4410 zones=77 items=2190 chars=3438，0 unresolved。
 - jingzhou 推送 `kalevala`：`99512831` + `2520d29b`；hengyang 已提交 `a74d55d7`。
 
 ## 下一步（进行中）
 
-- city.comments.txt 已完成并清空 →`city_comments.md`；#67 shaolin 与 #68 test `.comments.txt` 已清空（0 行）、文档已写入（`shaolin_comments.md`、`test_comments.md`），待授权 commit/push（带 `character_metadata_backup.sql`，排除根目录 scratch）；mingjiao (#61) 与 xiakedao (#62) 亦待授权 commit/push；全量回归按 §0.4 待授权，已登记 `docs/待全量回归清单.zh-CN.md`。
+- 下一待处理：按体积升序扫描剩余 `.comments.txt`（dali/jingzhou/hengyang/huashan/tulong/wudu/kaifeng 均已完成，city/shaolin/test/mingjiao/xiakedao 均已 commit 推送）；如无残余，进入全量回归 §0.4（待授权，已登记 `docs/待全量回归清单.zh-CN.md`）。
 
 ## 开发坑（最新）
 - Elixir 1.13.4 formatter 不接受 `test "name",` 换行 `do ... end`；用 `test "name" do`。

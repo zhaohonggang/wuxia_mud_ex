@@ -81,7 +81,7 @@
 | 55 | data/world/luoyang.comments.txt | 947 | 已完成 | luoyang_comments.md |
 | 56 | data/world/hangzhou.comments.txt | 964 | 已完成（55 块→`hangzhou_comments.md`；.comments.txt 已清空） | hangzhou_comments.md |
 | 57 | data/world/quanzhen.comments.txt | 1002 | 已完成（46 块→`quanzhen_comments.md`；.comments.txt 已清空） | quanzhen_comments.md |
-| 58 | data/world/kaifeng.comments.txt | 1153 | 已完成（#59 全实现→kaifeng_comments.md；.comments.txt 已清空） | kaifeng_comments.md |
+| 58 | data/world/kaifeng.comments.txt | 151 | 已完成（残余 151 行 / 33 UNHANDLED 全实现→kaifeng_comments.md；新增 hh_xiaozhu do_move RoomAction + catcher 捕快处理器已覆盖；.comments.txt 已清空） | kaifeng_comments.md |
 | 59 | data/world/huashan.comments.txt | 1178 | 已完成（#64 全实现→huashan_comments.md；.comments.txt 已清空） | huashan_comments.md |
 | 60 | data/world/tulong.comments.txt | 1215 | 已完成（#63 全实现→tulong_comments.md；.comments.txt 已清空） | tulong_comments.md |
 | 61 | data/world/xiakedao.comments.txt | 1235 | 已完成（#62 全实现→xiakedao_comments.md；.comments.txt 已清空） | xiakedao_comments.md |
