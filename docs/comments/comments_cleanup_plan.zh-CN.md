@@ -86,7 +86,7 @@
 | 60 | data/world/tulong.comments.txt | 1215 | 已完成（#63 全实现→tulong_comments.md；.comments.txt 已清空） | tulong_comments.md |
 | 61 | data/world/xiakedao.comments.txt | 1235 | 已完成（#62 全实现→xiakedao_comments.md；.comments.txt 已清空） | xiakedao_comments.md |
 | 62 | data/world/wudu.comments.txt | 1299 | 已完成（#65 全实现→wudu_comments.md；.comments.txt 已清空） | wudu_comments.md |
-| 63 | data/world/jingzhou.comments.txt | 1332 | 已完成（#59/#60 valid_leave + dingdian + room_actions；commit `2520d29b`） | jingzhou_comments.md |
+| 63 | data/world/jingzhou.comments.txt | 1332 | 已完成（75 块/114 UNHANDLED 全实现→`jingzhou_comments.md`；RoomAction 6 个（houyuan unlock、tiesuo jump、shikuang1/2 zha、luan2 move+look_bei）+ DingdianAccept + valid_leave 11 处（UCL+room.ex jingzhou_vetoes）；物品由 UCL+引擎覆盖；`.comments.txt` 已清空） | jingzhou_comments.md |
 | 64 | data/world/dali.comments.txt | 1399 | 已完成（58 块，全实现→dali_comments.md；.comments.txt 已清空） | dali_comments.md |
 | 65 | data/world/hengyang.comments.txt | 1438 | 已完成（69 块全核对→hengyang_comments.md；.comments.txt 已清空） | hengyang_comments.md |
 | 66 | data/world/mingjiao.comments.txt | 1568 | 已完成（#61 全实现→`mingjiao_comments.md`；.comments.txt 已清空） | mingjiao_comments.md |

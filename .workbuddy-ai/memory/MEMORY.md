@@ -12,7 +12,7 @@
 - Windows 工具链 `win_toolchain.cmd`；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 进度
-- `.comments.txt` 清理：#3–#72 全完成（#70 death→`death_comments.md` 已清空；#71 beijing→`beijing_comments.md` 已清空；#72 city 4187 行→`city_comments.md` 已全部实现并清空，新增 City.Daxiao/City.Leitai/City.Underlt + DaxiaoGame 纯逻辑 + PigRules item_desc；#61 mingjiao 与 #62 xiakedao 已在 `421f2506` 提交推送，`.comments.txt` 均已清空）；#58 kaifeng.comments.txt 残余 151 行 / 33 UNHANDLED 全实现→`kaifeng_comments.md`（新增 hh_xiaozhu do_move RoomAction；catcher 捕快处理器已覆盖 zhanglong/zhaohu；`.comments.txt` 已清空）。
+- `.comments.txt` 清理：#3–#72 全完成（#70 death→`death_comments.md` 已清空；#71 beijing→`beijing_comments.md` 已清空；#72 city 4187 行→`city_comments.md` 已全部实现并清空，新增 City.Daxiao/City.Leitai/City.Underlt + DaxiaoGame 纯逻辑 + PigRules item_desc；#61 mingjiao 与 #62 xiakedao 已在 `421f2506` 提交推送，`.comments.txt` 均已清空）；#58 kaifeng.comments.txt 残余 151 行 / 33 UNHANDLED 全实现→`kaifeng_comments.md`（新增 hh_xiaozhu do_move RoomAction；catcher 捕快处理器已覆盖 zhanglong/zhaohu；`.comments.txt` 已清空）；#63 jingzhou.comments.txt 75 块/114 UNHANDLED 全实现→`jingzhou_comments.md`（新增 RoomAction 6 个：houyuan unlock、tiesuo jump、shikuang1/2 zha、luan2 move+look_bei；DingdianAccept 专属处理器；valid_leave 11 处 UCL+room.ex jingzhou_vetoes；`.comments.txt` 已清空）。
 - Loader：77 UCL BAD=0；rooms=4410 zones=77 items=2190 chars=3438，0 unresolved。
 - jingzhou 推送 `kalevala`：`99512831` + `2520d29b`；hengyang 已提交 `a74d55d7`。
 
