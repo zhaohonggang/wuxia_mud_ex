@@ -71,6 +71,14 @@ defmodule Kantele.World.ItemEats do
   defp handler("changan:items.jinchuang"), do: &__MODULE__.ChanganJinchuang.eat/4
   defp handler("changan:yangjing"), do: &__MODULE__.ChanganYangjing.eat/4
   defp handler("changan:items.yangjing"), do: &__MODULE__.ChanganYangjing.eat/4
+  # death zone items (d/death/obj/*.c)
+  defp handler("death:tang"), do: &__MODULE__.DeathTang.eat/4
+  defp handler("death:hugu"), do: &__MODULE__.DeathHugu.eat/4
+  defp handler("death:longdan"), do: &__MODULE__.DeathLongdan.eat/4
+  # death/sky zone items (d/death/sky/obj/*.c)
+  defp handler("sky:shenjiu"), do: &__MODULE__.SkyShenjiu.eat/4
+  defp handler("sky:heshibi"), do: &__MODULE__.SkyHeshibi.eat/4
+  defp handler("sky:sheli"), do: &__MODULE__.SkySheli.eat/4
   defp handler(_), do: nil
 
   defmodule MeizhuangZhuguo do
@@ -1016,6 +1024,303 @@ defmodule Kantele.World.ItemEats do
        conn
        |> put_character(character)
        |> Helpers.broadcast_vision(character.room_id, @vision)}
+    end
+  end
+
+  # ---- death zone items (d/death/obj/*.c) ----
+
+  defmodule DeathTang do
+    @moduledoc """
+    `d/death/obj/tang.c::do_eat`：孟婆汤（忙门检查 + 全满 + 清除状态 + 疲劳1秒 + 销毁）。
+
+    LPC：
+      if (me->is_busy()) return notify_fail("急什么，小心别噎着了。\n");
+      message_vision("$N一仰头，将孟婆汤全部喝了下去，精神为之一振。\n");
+      set qi/jing/jingli/neili/eff_qi/eff_jing 到 max;
+      food/water 到 max; clear_condition();
+      start_busy(1);
+      destruct(this_object());
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.{Combat, Records, Vitals}
+    alias Kantele.Character.ConditionEvent
+    alias Kantele.Feature.Damage
+    alias Kantele.World.RoomActions.Helpers
+
+    @busy "急什么，小心别噎着了。\n"
+    @vision "$N一仰头，将孟婆汤全部喝了下去，精神为之一振。\n"
+
+    def eat(conn, instance, _item, character) do
+      cond do
+        Combat.busy?(character.meta.combat) ->
+          {:done, Helpers.render_to_player(conn, @busy)}
+
+        true ->
+          vitals = %{
+            character.meta.vitals || %Vitals{}
+            | qi: (character.meta.vitals.max_qi || 0),
+              jing: (character.meta.vitals.max_jing || 0),
+              jingli: (character.meta.vitals.max_jingli || 0),
+              neili: (character.meta.vitals.max_neili || 0),
+              food: Damage.max_food_capacity(character),
+              water: Damage.max_water_capacity(character)
+          }
+
+          combat = Combat.start_busy(character.meta.combat || %Combat{}, 1)
+          character = %{
+            character
+            | meta: %{
+              character.meta
+              | vitals: vitals,
+                combat: combat
+            }
+          }
+
+          # LPC clear_condition()
+          conn = ConditionEvent.clear_all(conn)
+
+          character = Kantele.World.ItemEats.consume(character, instance, vitals)
+          Records.save(character)
+
+          {:done,
+           conn
+           |> put_character(character)
+           |> Helpers.broadcast_vision(character.room_id, @vision)}
+      end
+    end
+  end
+
+  defmodule DeathHugu do
+    @moduledoc """
+    `d/death/obj/hugu.c::do_effect`：虎骨（全满 + force +2亿 + 疲劳6秒 + 销毁）。
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.{Combat, LearnGate, Records, Stats, Vitals}
+    alias Kantele.World.RoomActions.Helpers
+
+    @busy "急什么，小心别噎着了。\n"
+    @vision "$N将虎骨嚼烂吞下，只感一股真气直冲顶门。\n"
+
+    def eat(conn, instance, _item, character) do
+      cond do
+        Combat.busy?(character.meta.combat) ->
+          {:done, Helpers.render_to_player(conn, @busy)}
+
+        true ->
+          vitals = %{
+            character.meta.vitals || %Vitals{}
+            | qi: (character.meta.vitals.max_qi || 0),
+              jing: (character.meta.vitals.max_jing || 0),
+              jingli: (character.meta.vitals.max_jingli || 0),
+              neili: (character.meta.vitals.max_neili || 0)
+          }
+
+          stats = character.meta.stats || %Stats{}
+          {stats, _} = LearnGate.improve_skill(stats, "force")
+          combat = Combat.start_busy(character.meta.combat || %Combat{}, 6)
+
+          character = %{
+            character
+            | meta: %{
+              character.meta
+              | vitals: vitals,
+                stats: stats,
+                combat: combat
+            }
+          }
+
+          character = Kantele.World.ItemEats.consume(character, instance, vitals)
+          Records.save(character)
+
+          {:done,
+           conn
+           |> put_character(character)
+           |> Helpers.broadcast_vision(character.room_id, @vision)}
+      end
+    end
+  end
+
+  defmodule DeathLongdan do
+    @moduledoc """
+    `d/death/obj/longdan.c::do_effect`：龙胆（全满 + force +2亿 + 疲劳6秒 + 销毁）。
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.{Combat, LearnGate, Records, Stats, Vitals}
+    alias Kantele.World.RoomActions.Helpers
+
+    @busy "急什么，小心别噎着了。\n"
+    @vision "$N生吞下一只血淋淋的龙胆，只感一股真气从体内澎湃而出。\n"
+
+    def eat(conn, instance, _item, character) do
+      cond do
+        Combat.busy?(character.meta.combat) ->
+          {:done, Helpers.render_to_player(conn, @busy)}
+
+        true ->
+          vitals = %{
+            character.meta.vitals || %Vitals{}
+            | qi: (character.meta.vitals.max_qi || 0),
+              jing: (character.meta.vitals.max_jing || 0),
+              jingli: (character.meta.vitals.max_jingli || 0),
+              neili: (character.meta.vitals.max_neili || 0)
+          }
+
+          stats = character.meta.stats || %Stats{}
+          {stats, _} = LearnGate.improve_skill(stats, "force")
+          combat = Combat.start_busy(character.meta.combat || %Combat{}, 6)
+
+          character = %{
+            character
+            | meta: %{
+              character.meta
+              | vitals: vitals,
+                stats: stats,
+                combat: combat
+            }
+          }
+
+          character = Kantele.World.ItemEats.consume(character, instance, vitals)
+          Records.save(character)
+
+          {:done,
+           conn
+           |> put_character(character)
+           |> Helpers.broadcast_vision(character.room_id, @vision)}
+      end
+    end
+  end
+
+  # ---- death/sky zone items (d/death/sky/obj/*.c) ----
+  # shenjiu：drink 命令由 ItemDrinks.SkyShenjiu 处理；heshibi/sheli：xi 命令由
+  # ItemActionHandlers.SkyXi 处理。下方 eat/4 仅作兜底，返回 :fallback 让通用
+  # eat 命令按原样处理（LPC 中两物均不响应 "eat" 动词）。
+
+  defmodule SkyShenjiu do
+    @moduledoc "`d/sky/obj/shenjiu.c::do_eat`：天乙神酒（由饮用命令 ItemDrinks.SkyShenjiu 处理）。"
+
+    def eat(_conn, _instance, _item, _character), do: :fallback
+  end
+
+  defmodule SkyHeshibi do
+    @moduledoc "`d/sky/obj/heshibi.c::do_eat`：何氏壁（由 ItemActionHandlers.SkyXi 处理 xi 动词）。"
+
+    def eat(_conn, _instance, _item, _character), do: :fallback
+  end
+
+  defmodule SkySheli do
+    @moduledoc "`d/sky/obj/sheli.c::do_eat`：魔尊舍利（由 ItemActionHandlers.SkyXi 处理 xi 动词）。"
+
+    def eat(_conn, _instance, _item, _character), do: :fallback
+  end
+
+  # #71 北京：养精丹系列 / 小还丹系列（only_do_effect = 1，数据在 beijing.ucl meta.medicine/effect）
+  defp handler("beijing:danA_1"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danA_1"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danA_2"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danA_2"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danA_3"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danA_3"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danA_4"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danA_4"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danA_5"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danA_5"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danB_1"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danB_1"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danB_2"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danB_2"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danB_3"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danB_3"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danB_4"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danB_4"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danB_5"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danB_5"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:danB_6"), do: &__MODULE__.BeijingDan.eat/4
+  defp handler("beijing:items.danB_6"), do: &__MODULE__.BeijingDan.eat/4
+
+  defmodule BeijingDan do
+    @moduledoc """
+    `d/beijing/npc/dan/danA_*.c` / `danB_*.c::do_effect`（北京养精丹/小还丹系列）。
+
+    数据全在 `data/world/beijing.ucl` 的 `meta.medicine` / `meta.effect`：
+      - `medicine = %{jing => 100}` 或 `%{qi => 300}` 等：回复对应当前值（封顶 max_*）
+      - `effect.cooldown`：秒数冷却，存入 `temp[cooldown_key]`
+      - `effect.full_vital`：判定该当前值是否已达 max_*，达则拒服
+      - `effect.full_text`：拒服私有文案
+      - `effect.vision_text`：房间广播（{npc} 占位）
+      - `effect.busy`：忙门秒数
+    """
+
+    import Kalevala.Character.Conn, only: [put_character: 2]
+
+    alias Kantele.Character.Combat
+    alias Kantele.Character.Records
+    alias Kantele.Character.Vitals
+    alias Kantele.World.RoomActions.Helpers
+
+    def eat(conn, instance, item, character) do
+      meta = Map.get(item, :meta, %{})
+      medicine = Map.get(meta, :medicine, %{})
+      effect = Map.get(meta, :effect, %{})
+
+      cooldown_key = Map.get(effect, :cooldown_key)
+      cooldown = Map.get(effect, :cooldown, 0)
+      full_vital = Map.get(effect, :full_vital)
+      full_text = Map.get(effect, :full_text)
+      vision_text = Map.get(effect, :vision_text, "")
+      busy = Map.get(effect, :busy, 0)
+
+      vitals = character.meta.vitals || %Vitals{}
+      temp = Map.get(character.meta, :temp) || %{}
+
+      cond do
+        # 冷却未到
+        is_binary(cooldown_key) and cooldown > 0 and
+          (Map.get(temp, cooldown_key) or 0) > 0 and
+          System.system_time(:second) - (Map.get(temp, cooldown_key) or 0) < cooldown ->
+          {:done, Helpers.render_to_player(conn, "你刚服用过药，需药性发挥完效用以后才能继续服用。\n")}
+
+        # 当前值已满，无需服用
+        is_binary(full_vital) and
+          Map.get(vitals, full_vital, 0) >= (Map.get(vitals, :"max_#{full_vital}", 0) or 0) ->
+          {:done,
+           Helpers.render_to_player(conn, "#{full_text}\n")}
+
+        true ->
+          vital_key = Keyword.keys(medicine) |> hd()
+          amount = Map.get(medicine, vital_key, 0)
+          new_vitals = Vitals.heal(vitals, vital_key, amount)
+
+          new_temp = Map.put(temp, cooldown_key or "last_eat/dan", System.system_time(:second))
+          combat = Combat.start_busy(character.meta.combat || %Combat{}, busy)
+
+          character = %{
+            character
+            | meta: %{
+                character.meta
+                | vitals: new_vitals,
+                  combat: combat,
+                  temp: new_temp
+              },
+              inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
+            }
+
+          Records.save(character)
+
+          vision = String.replace(vision_text, "{npc}", Map.get(item, :name) or "某人")
+          self_text = String.replace(vision, "{npc}", "你")
+
+          {:done,
+           conn
+           |> put_character(character)
+           |> Helpers.broadcast_vision(character.room_id, vision, exclude_actor: true)
+           |> Helpers.render_to_player(self_text)}
+      end
     end
   end
 end

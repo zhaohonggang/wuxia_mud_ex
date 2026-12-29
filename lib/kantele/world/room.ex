@@ -1703,7 +1703,15 @@ defmodule Kantele.World.Room do
                                                   allow
 
                                                 :allow ->
-                                                  case Application.get_env(
+                                                  case shaolin_vetoes(room, context, mover, dir) do
+                                                    {:deny, _} = deny ->
+                                                      deny
+
+                                                    {:allow, _} = allow ->
+                                                      allow
+
+                                                    :allow ->
+                                                      case Application.get_env(
                                                          :ex_venture,
                                                          :enforce_exit_vetoes,
                                                          false
@@ -1751,6 +1759,8 @@ defmodule Kantele.World.Room do
       end
     end
 
+    end
+
     # #65 五毒教 valid_leave 特化
     defp wudu_vetoes(room, context, mover, dir) do
       case Kantele.World.RoomActions.Wudu.Vetoes.check(room, context, mover, dir) do
@@ -1770,6 +1780,22 @@ defmodule Kantele.World.Room do
     # #66 长安 valid_leave 特化
     defp changan_vetoes(room, context, mover, dir) do
       case Kantele.World.RoomActions.Changan.Vetoes.check(room, context, mover, dir) do
+        {:deny, _} = deny ->
+          deny
+
+        {:allow, _} = allow ->
+          allow
+
+        other ->
+          other
+      end
+    rescue
+      _ -> :allow
+    end
+
+    # #67 少林寺 valid_leave 特化
+    defp shaolin_vetoes(room, context, mover, dir) do
+      case Kantele.World.RoomActions.Shaolin.Vetoes.check(room, context, mover, dir) do
         {:deny, _} = deny ->
           deny
 
