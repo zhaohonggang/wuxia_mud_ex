@@ -64,7 +64,12 @@ defmodule Kantele.World.RoomActions.Wudu.Zhulou2Seed do
   @doc "把随机内容装进一个 `%Instance{}`（双写容器两层）。"
   def seed(%Instance{} = instance, roll \\ &lpc_random/1) do
     children =
-      roll.(roll)
+      case roll.(10) do
+        n when n > 8 -> @branches.rich
+        n when n > 6 -> @branches.full
+        n when n > 4 -> @branches.medium
+        _ -> @branches.light
+      end
       |> Enum.map(fn item_id ->
         %Instance{
           id: Instance.generate_id(),

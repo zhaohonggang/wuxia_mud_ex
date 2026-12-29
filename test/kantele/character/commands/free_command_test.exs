@@ -89,16 +89,16 @@ defmodule Kantele.Character.FreeCommandTest do
       assert parsed.module == FreeCommand
     end
 
-    test "无参数返回占位提示" do
+    test "无参数返回提示" do
       conn = FreeCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
-      assert text =~ "EX 暂无 free 禁闭释放机制"
+      assert text =~ "你要把谁带出地狱？"
     end
 
     test "无参数（%{}）不报错" do
       conn = FreeCommand.run(build_conn(arch()), %{})
       text = output_text(conn)
-      assert text =~ "EX 暂无 free 禁闭释放机制"
+      assert text =~ "你要把谁带出地狱？"
     end
 
     test "非架构师无权限被拒绝" do
@@ -107,16 +107,16 @@ defmodule Kantele.Character.FreeCommandTest do
       assert text =~ "你没有架构师的权限"
     end
 
-    test "架构师无参数返回占位提示" do
+    test "架构师无参数返回提示" do
       conn = FreeCommand.run(build_conn(arch()), %{"arg" => ""})
       text = output_text(conn)
-      assert text =~ "EX 暂无 free 禁闭释放机制"
+      assert text =~ "你要把谁带出地狱？"
     end
 
-    test "架构师有参数返回占位提示" do
+    test "架构师有参数返回提示" do
       conn = FreeCommand.run(build_conn(arch()), %{"arg" => "wade"})
       text = output_text(conn)
-      assert text =~ "EX 暂无 free 禁闭释放机制"
+      assert text =~ "没有这个玩家。"
     end
   end
 end
