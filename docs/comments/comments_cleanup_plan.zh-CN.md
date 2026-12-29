@@ -91,11 +91,11 @@
 | 65 | data/world/hengyang.comments.txt | 1438 | 已完成（69 块全核对→hengyang_comments.md；.comments.txt 已清空） | hengyang_comments.md |
 | 66 | data/world/mingjiao.comments.txt | 1568 | 已完成（#61 全实现→`mingjiao_comments.md`；.comments.txt 已清空） | mingjiao_comments.md |
 | 67 | data/world/changan.comments.txt | 2244 | 已完成（#66 116 块全核对→`changan_comments.md`；.comments.txt 已清空；补齐 4 房 `valid_leave`/2 房间动作、店小二/李博渊/萧员外收受、湘湘取信与救援链、金创药/养精丹/鸡腿骨；定向 17 tests 0 failures） | changan_comments.md |
-| 68 | data/world/shaolin.comments.txt | 2598 | 待处理 | shaolin_comments.md |
-| 69 | data/world/test.comments.txt | 3073 | 待处理 | test_comments.md |
-| 70 | data/world/death.comments.txt | 3335 | 待处理 | death_comments.md |
-| 71 | data/world/beijing.comments.txt | 3634 | 待处理 | beijing_comments.md |
-| 72 | data/world/city.comments.txt | 4187 | 待处理 | city_comments.md |
+| 68 | data/world/shaolin.comments.txt | 2598 | 已完成（151 块，全实现→`shaolin_comments.md`；.comments.txt 已清空；定向 27 tests 0 failures） | shaolin_comments.md |
+| 69 | data/world/test.comments.txt | 3073 | 已完成（117 块，均为测试夹具区，无对应 ex 实体，无需实现；.comments.txt 已清空） | test_comments.md |
+| 70 | data/world/death.comments.txt | 3335 | 已完成（6 物品 handler + 8 房间 handler，全迁移→`death_comments.md`；`.comments.txt` 已清空） | death_comments.md |
+| 71 | data/world/beijing.comments.txt | 3634 | 已完成（→`beijing_comments.md`；BeijingDan ItemEats + 3 RoomAction handler + 12 valid_leave 门禁 + 2 guarded_exit；kediandayuan do_thrust handler 已补齐；`do_thrust` 注册至 room_action_handlers.ex） | beijing_comments.md |
+| 72 | data/world/city.comments.txt | 4187 | 已完成（→`city_comments.md`；新增 City.Daxiao/City.Leitai/City.Underlt 房间动作 + DaxiaoGame 纯逻辑 + PigRules item_desc；UCL 补齐 pig_rules kind；`.comments.txt` 已清空） | city_comments.md |
 
 > 注：特殊文件 `item.comments.txt`（Zone: item）和 `room.comments.txt`（Zone: room）为横跨多区的通用类，同等对待。
 
@@ -158,4 +158,5 @@
 - 已完成：`huashan.comments.txt`（第 64 个，1178 行，57 块→`huashan_comments.md`；`.comments.txt` 已清空；补齐 21 房 35 个房间动作 + 6 间石门机关、五处 `valid_leave` 特化、小筑竹门定时开关、后山偷听 20 步剧情链、李铁嘴伪造书信状态机、妙手郎中自宫、任盈盈问候、dynamic `item_desc`/`long` 与巡山/独孤秘籍初始化；同步 `room_action_handlers_test.exs`）。
 - 已完成：`wudu.comments.txt`（第 65 个，1299 行，69 块→`wudu_comments.md`；`.comments.txt` 已清空；补齐 7 房 11 个房间动作、五处 `valid_leave` 特化、洞穴火把/铜牌与炼毒六方、千蛛万毒手秘笈、六味剧毒与凝冰丹、竹篓随机装填、11 种 worm NPC 与毒囊；同步 `room_action_handlers_test.exs`）。
 - 已完成：`changan.comments.txt`（第 67 个，2244 行，116 块→`changan_comments.md`；`.comments.txt` 已清空；补齐 `Changan.Vetoes` 四处拦阻、`duchang2` 停业与 `huozhan` 打工、店小二/李博渊/萧员外 `accept_object`、湘湘取信问询与救援链、金创药/养精丹 `only_do_effect` 与鸡腿骨；同步 `room_action_handlers_test.exs`；定向 17 tests 0 failures、关联 10 文件 168 tests 0 failures）。
-- 下一：`shaolin.comments.txt` / `city.comments.txt` / `beijing.comments.txt` / `death.comments.txt` / `test.comments.txt`（按体积升序，其中 `kaifeng.comments.txt` 残余 151 行待最终归类）。
+- 已完成：`test.comments.txt`（3073 行 / 117 块，均为测试夹具区，无对应 ex 实体，无需实现→`test_comments.md`；`.comments.txt` 已清空；无定向测试）。
+- 下一：`city.comments.txt`（按体积升序，其中 `kaifeng.comments.txt` 残余 151 行待最终归类）。
