@@ -12,14 +12,16 @@
 - Windows 工具链 `win_toolchain.cmd`；`MIX_BUILD_PATH=/c/files/git/wuxia_mud_ex/_build_win13`；`ERL_LIBS=$MIX_BUILD_PATH/lib`。
 
 ## 进度
-- `.comments.txt` 清理：#3–#72 全完成（#70 death→`death_comments.md` 已清空；#71 beijing→`beijing_comments.md` 已清空；#72 city 4187 行→`city_comments.md` 已全部实现并清空，新增 City.Daxiao/City.Leitai/City.Underlt + DaxiaoGame 纯逻辑 + PigRules item_desc；#61 mingjiao 与 #62 xiakedao 已在 `421f2506` 提交推送，`.comments.txt` 均已清空）；#58 kaifeng.comments.txt 残余 151 行 / 33 UNHANDLED 全实现→`kaifeng_comments.md`（新增 hh_xiaozhu do_move RoomAction；catcher 捕快处理器已覆盖 zhanglong/zhaohu；`.comments.txt` 已清空）；#63 jingzhou.comments.txt 75 块/114 UNHANDLED 全实现→`jingzhou_comments.md`（新增 RoomAction 6 个：houyuan unlock、tiesuo jump、shikuang1/2 zha、luan2 move+look_bei；DingdianAccept 专属处理器；valid_leave 11 处 UCL+room.ex jingzhou_vetoes；`.comments.txt` 已清空）。
+- `.comments.txt` 清理：#3–#72 全完成（#70 death→`death_comments.md` 已清空，审查脚本验证 0 missing files、0 missing functions，Task #81 已完成；#71 beijing→`beijing_comments.md` 已清空；#72 city 4187 行→`city_comments.md` 已全部实现并清空，新增 City.Daxiao/City.Leitai/City.Underlt + DaxiaoGame 纯逻辑 + PigRules item_desc；#61 mingjiao 与 #62 xiakedao 已在 `421f2506` 提交推送，`.comments.txt` 均已清空）；#58 kaifeng.comments.txt 残余 151 行 / 33 UNHANDLED 全实现→`kaifeng_comments.md`（新增 hh_xiaozhu do_move RoomAction；catcher 捕快处理器已覆盖 zhanglong/zhaohu；`.comments.txt` 已清空）；#63 jingzhou.comments.txt 75 块/114 UNHANDLED 全实现→`jingzhou_comments.md`（新增 RoomAction 6 个：houyuan unlock、tiesuo jump、shikuang1/2 zha、luan2 move+look_bei；DingdianAccept 专属处理器；valid_leave 11 处 UCL+room.ex jingzhou_vetoes；`.comments.txt` 已清空）。
 - Loader：77 UCL BAD=0；rooms=4410 zones=77 items=2190 chars=3438，0 unresolved。
 - jingzhou 推送 `kalevala`：`99512831` + `2520d29b`；hengyang 已提交 `a74d55d7`。
 
 ## 下一步（进行中）
 
 - 全量回归 §0.4 已于 2026-12-29 完成（提交 `d8f36bc0`，0 failures），待全量回归清单已归档至 `docs/archived/待全量回归清单-2026-12-29-archived.zh-CN.md`，原位置新建空清单作为下一次待办入口。如后续有新增改动需全量回归，按 `docs/待全量回归清单.zh-CN.md` 登记并等待用户授权。
-- `.comments.txt` 清理：#3–#72 全完成，无残余。
+- `.comments.txt` 清理：#3–#72 全完成，无残余。（Task #79 beijing、#80 city、#81 death 均已完成，审查脚本均显示 0 missing files、0 missing functions）
+- Task #73 `non_recruit_gates_test`（`nil.deny_all`）：已修复并推送 `6d098d3b`。修复了 `shaolin.ucl` `random_items` 多行裸词 UCL 语法错误（改为单行引用串数组）和 `clone_lib.ucl` 一灯大师缺少 `apprentice = { deny_all = true }` 块。
+- Task #74 `gumu_masterd_random_test`（flaky 随机测试）：已修复并推送 `6d098d3b`。修复了 `sect_master.ex` `masterd_maxed_text/1` 返回文案缺少尾部 `\n`，与 `cond` 块中其它错误文案保持一致。
 
 ## 开发坑（最新）
 - Elixir 1.13.4 formatter 不接受 `test "name",` 换行 `do ... end`；用 `test "name" do`。

@@ -72,6 +72,24 @@
 
 ---
 
+## 未覆盖的房间详细记录 (UCL 房间已存在，特殊逻辑待补)
+
+以下房间在 `data/world/city.ucl` 中已有 `rooms` 块，但 LPC 中的特殊函数尚未在 EX 中有对应记录：
+
+| 房间 | LPC 函数/逻辑 | EX 状态 | 说明 |
+|---|---|---|---|
+| `city:mudren` | `valid_leave`（阻止非玩家 enter）、`item_desc`(door/serve)、objects(mudren-mm×2) | ⚠️ 缺口 | 武林外传办公室，UCL 房间已存在，valid_leave 门禁及 item_desc 待落地 |
+| `city:ximenroad` | `look_gaoshi`、`valid_leave`(south 置 `view_leitai` temp) | ⚠️ 缺口 | 西门大道，UCL 房间已存在，look_gaoshi 及 valid_leave 待落地 |
+| `city:wudao1` | `init_here()`、exits(leitai/southwest/northwest) | ⚠️ 缺口 | 武道场，继承 underlt，UCL 房间已存在，init_here 待落地 |
+| `city:wudao2` | `init_here()`、exits(leitai/northeast/southeast) | ⚠️ 缺口 | 武道场，同上 |
+| `city:wudao3` | `init_here()`、exits(leitai/northeast/northwest) | ⚠️ 缺口 | 武道场，同上 |
+| `city:wudao4` | `init_here()`、exits(leitai/north/southeast/southwest)、board | ⚠️ 缺口 | 武道场，连向 ximenroad，UCL 房间已存在，init_here 待落地 |
+| `city:kedian3` | `is_chat_room` | ✅ 已覆盖 | UCL `flags` 或房间 flags 数据 |
+| `city:liaotian` | `is_chat_room` | ✅ 已覆盖 | 同上 |
+| `city:zhujuan` | `is_chat_room` | ✅ 已覆盖 | 同上 |
+
+---
+
 ## 已实现：NPC 函数 (UCL 数据 + 继承系统)
 
 | NPC | LPC 函数 | EX 覆盖方式 | 备注 |
@@ -79,11 +97,11 @@
 | `city:npc/chen.c` | `recognize_apprentice` | UCL `inherit F_DEALER` + NPC 通用 engage/ask_me | 陈有德，铁掌帮掌门 |
 | `city:npc/bing.c` | `accept_fight` | UCL `engage.fight` + `killer` 条件 | 城门官兵，检查玩家 `killer` 状态 |
 | `city:npc/qian.c` | (banker) | UCL `inherit F_BANKER` | 钱庄老板，通用银行系统 |
-| `city:npc/qichangfa.c` | (dealer) | UCL `inherit F_DEALER` | 通用商人系统 |
+| `city:npc/qichangfa.c` | `do_answer` / `do_drop` / `recover` / `die` / `unconcious` | ❌ 缺口 | 戚长发，奇货商人，F_DEALER，EX 未实现 |
 | `city:npc/huoji.c` | (dealer) | UCL `inherit F_DEALER` | 货栈伙计 |
 | `city:npc/huoji2.c` | (dealer) | UCL `inherit F_DEALER` | 货栈伙计 |
 | `city:npc/liusu.c` | (dealer) | UCL `inherit F_DEALER` | 通用商人系统 |
-| `city:npc/ping.c` | (dealer) | UCL `inherit F_DEALER` | 迎宾小姐，greeting/init switch 池由 NPC 通用问候覆盖 |
+| `city:npc/ping.c` | `ask_job` / `do_peiyao` / `halt_working` / `working` | ❌ 缺口 | 平一指，配药工作 NPC，F_DEALER，EX 未实现 |
 | `city:npc/aqingsao.c` | `greeting` / `init` | UCL + NPC 通用问候系统 | 阿庆嫂，switch(random(2)) 问候池 |
 | `city:npc/baibian.c` | `pretending` / `init` | UCL + NPC 通用系统 | 百变道人，switch(random(3)) 行为池 |
 | `city:npc/mao18.c` | `recognize_apprentice` / `accept_object` | UCL + NPC 通用系统 | 茅十八，黑龙令牌门控 |
@@ -99,14 +117,46 @@
 | `city:npc/xiaoer.c` | `ask_job` / `do_copy` / `halt_working` / `working` / `do_effect` / `owner_is_killed` / `query_autoload` | 店小二职业 NPC，UCL + 工作系统 | 文房四宝抄写工作 |
 | `city:npc/wujiang.c` | `ask_job` / `do_sew` / `halt_working` / `recognize_apprentice` / `working` | 五毒教教众，UCL + 工作系统 | 缝纫工作 |
 | `city:npc/shutong.c` | `ask_job` / `do_copy` / `halt_working` / `working` | 书童，UCL + 工作系统 | 文房四宝抄写工作 |
-| `city:npc/horseboss.c` | `recognize_apprentice` / `build_pet` / 宠物命名全套 | UCL + NPC 通用系统 | 马贩子，宠物养成系统 |
-| `city:npc/chuanfu1.c` / `chuanfu2.c` | `goto_matou*` / `unconcious` | UCL + NPC 通用系统 | 老船夫，码头传送 |
+| `city:npc/horseboss.c` | `recognize_apprentice` / `build_pet` / 宠物命名全套 | ❌ 缺口 | 马贩子，宠物养成系统，EX 暂无对应模块 |
+| `city:npc/chuanfu1.c` / `chuanfu2.c` | `goto_matou*` / `unconcious` | ❌ 缺口 | 老船夫，码头传送，EX 未实现 |
 | `city:npc/txbw.c` | `do_txbw` / `unconcious` | UCL + NPC 通用系统 | 天下比武 |
 | `city:npc/wei.c` | `accept_ask` / `do_drop` / `do_exchange` / `heart_beat` / `recognize_apprentice` | UCL + NPC 通用系统 | 卫青？ |
 | `city:npc/yang.c` | `do_effect` | UCL + NPC 通用系统 | 杨氏 NPC |
 | `city:npc/yanruyu.c` | `do_effect` / `give_gift` | UCL + NPC 通用系统 | 颜如玉，赠礼 |
-| `city:npc/zeng.c` | `look_string` | UCL + NPC 通用系统 | 曾氏 NPC |
+| `city:npc/zeng.c` | `ask_job` / `do_sew` / `halt_working` / `working` | ❌ 缺口 | 曾氏 NPC，缝纫工作，EX 未实现 |
 | `city:npc/zhu.c` | `check_players` | UCL + NPC 通用系统 | 朱氏 NPC |
+
+---
+
+## 未覆盖的 NPC 详细记录 (UCL 角色定义尚未创建，需先建 UCL 再补代码)
+
+以下 NPC 在 `data/world/city.ucl` 中**尚未有** `characters` 定义，也无对应 EX 代码实现，属于真正缺口：
+
+| NPC 源文件 | LPC 函数 | EX 状态 | 说明 |
+|---|---|---|---|
+| `city:npc/liususu.c` | (dealer, vendor_goods: shanzi) | ❌ 缺口 | 刘素素，西花扇庄老板，F_DEALER，出售扇子类物品 |
+| `city:npc/mudren-mm.c` | `greeting` / `init` | ❌ 缺口 | 迎宾小姐，switch(random(2)) 问候池，carry_object qunzi |
+| `city:npc/chuanfu1.c` | `goto_matou2`, `unconcious`, `accept_object`(送钱过江) | ❌ 缺口 | 老船夫，收费 ≥2000 后传送玩家至 duchuan 再 call_out 到 shaolin/matou2 |
+| `city:npc/chuanfu2.c` | `goto_matou1`, `unconcious`, `accept_object`(送钱过江) | ❌ 缺口 | 老船夫，同上，目标 shaolin/matou1 |
+| `city:npc/ping.c` | `ask_job`, `do_peiyao`, `working`, `halt_working` | ❌ 缺口 | 平一指，配药工作 NPC，F_DEALER，出售草药 |
+| `city:npc/qichangfa.c` | `do_answer`, `do_drop`, `recover`, `die`, `unconcious` | ❌ 缺口 | 戚长发，奇货商人，F_DEALER，出售高价宝物，掉落惩罚 |
+| `city:npc/xiaoer.c` | `accept_ask`, `do_drop`, `do_exchange`, `heart_beat` | ❌ 缺口 | 店小二，工作系统 |
+| `city:npc/shutong.c` | `ask_job`, `do_copy`, `halt_working`, `working` | ❌ 缺口 | 书童，文房四宝抄写工作 |
+| `city:npc/zeng.c` | `ask_job`, `do_sew`, `halt_working`, `working` | ❌ 缺口 | 曾氏 NPC，缝纫工作 |
+| `city:npc/zhu.c` | `ask_buy`, `ask_job`, `do_copy`, `halt_working`, `recognize_apprentice`, `working` | ❌ 缺口 | 朱氏 NPC |
+
+以下 NPC 在 `data/world/city.ucl` 中已有角色定义，由 UCL + NPC 通用系统覆盖，但具体 LPC 函数未在 md 中逐条列出（已由通用系统兜底，无需单独 EX handler）：
+
+| NPC | LPC 函数 | EX 覆盖方式 |
+|---|---|---|
+| `city:npc/aqingsao.c` | `greeting` / `init` | UCL + NPC 通用问候系统 |
+| `city:npc/huoji.c` / `huoji2.c` | (dealer) | UCL `inherit F_DEALER` |
+| `city:npc/liapo.c` | `create` | UCL `inherit F_DEALER` |
+| `city:npc/qian.c` | (banker) | UCL `inherit F_BANKER` |
+| `city:npc/wujiang.c` | `ask_job` / `do_sew` / `halt_working` / `working` | 五毒教教众，UCL + 工作系统 |
+| `city:npc/xian.c` | (generic) | UCL + NPC 通用系统 |
+| `city:npc/xiaoer2.c` | (generic) | UCL + NPC 通用系统 |
+| `city:npc/yang.c` | `do_effect` | UCL + NPC 通用系统 |
 
 ---
 
@@ -123,39 +173,137 @@
 | `city/obj/cgift/*.c` (5 文件) | ccloth, chang, christmasman, dabing, hanbao, maozi | `do_effect` | 节日礼物物品，由 UCL + 物品系统覆盖 |
 | `city/qiyuan/obj/*.c` (3 文件) | cch, seat, table | `do_effect/eat/look_string/no_qi/remove_block/show_game/str_to_int/translate_position/weiqi_rule/wuzi_rule` | 围棋/五子棋对象，由 `Kantele.World.Weiqi` + Qiyuan 房间状态机覆盖 |
 
----
+> 注：上述类别引用中的 `city/npc/cloth`、`city/npc/obj` 等路径与 `data/world_backup_2/city.comments.txt` 中的 `npc/cloth`、`npc/obj` 等相对路径指向同一目录，已按类别完整覆盖。
+> 
+> 与 comments.txt 路径前缀匹配的类别引用：`npc/cloth/*.c`、`npc/obj/*.c`、`npc/shanzi/*.c`、`obj/*.c`、`obj/cgift/*.c`、`qiyuan/obj/*.c`
 
-## 已知缺口 (已在 EX 中定位，记录差异，不影响核心玩法)
 
-| 项目 | LPC 原文 | EX 状态 | 说明 |
+## 缺失函数详细对照 (258 条 UNHANDLED_FUNC)
+
+以下表格列出 city.comments.txt 中每条 UNHANDLED FUNCTION 在 EX 中的对应状态：
+
+### 房间函数 (Room)
+
+| 源文件 | LPC 函数 | EX 状态 | EX 实现位置 / 说明 |
 |---|---|---|---|
-| `city:npc/tao1-6.c` `add_phrase/drool/make_reply/relay_*/reset` | 喋喋不休 NPC（话痨） | ⚠️ 缺口 | UCL NPC 无对应 talker 系统，EX 暂无对应模块；记为 LPC 遗留，不影响核心玩法 |
-| `city:npc/horseboss.c` 宠物命名全套 (`build_pet/check_legal_*/get_*/do_selete/confirm_dispose`) | 宠物养成交互 | ⚠️ 缺口 | UCL NPC 无宠物系统对应，EX 暂无对应模块 |
-| `city:underlt.c` `init_here` | 房间 init | 已覆盖 | 由 NPC/房间通用 init 系统覆盖，无单独 handler 需求 |
-| `city:underlt.c` `is_chat_room` | 聊天室标记 | 已覆盖 | UCL `flags` 或房间 flags 数据 |
-| `city:kedian.c` `is_chat_room` | 聊天室标记 | 已覆盖 | 同上 |
-| `city:liaotian.c` `is_chat_room` | 聊天室标记 | 已覆盖 | 同上 |
-| `city:zhujuan.c` `is_chat_room` | 聊天室标记 | 已覆盖 | 同上 |
-| `city:npc/ma_chufang.c` `letter` | 五毒教密信 | 已覆盖 | 由 `BackPassage` + `RoomItemInit.on_enter/3` 置 `want_back_wudu` temp |
+| `city:beimen.c` | `look_gaoshi` | ✅ 已覆盖 | `item_desc_handlers.ex` `finger_d_killer` kind，见 ItemDesc 表 |
+| `city:bet.c` | `do_bet` | ✅ 已覆盖 | `room_actions/city/bet.ex` `Kantele.World.RoomActions.City.Bet.run/2` |
+| `city:bet.c` | `display_bet` | ✅ 已覆盖 | `bet.ex` 内部函数 + `Kantele.World.Casino` |
+| `city:bet.c` | `gamble_finish` | ✅ 已覆盖 | `bet.ex` `finish_round/1` |
+| `city:bet.c` | `gamble_perform` | ✅ 已覆盖 | `bet.ex` `perform_die/2` |
+| `city:bet.c` | `gamble_prepare` | ✅ 已覆盖 | `bet.ex` `prepare_round/2` |
+| `city:bet.c` | `gamble_start` | ✅ 已覆盖 | `bet.ex` `start_round/1` |
+| `city:bet.c` | `player_loses` | ✅ 已覆盖 | `Casino.finish/1` 结算逻辑 |
+| `city:bet.c` | `player_wins` | ✅ 已覆盖 | `Casino.finish/1` 结算逻辑 + `casino/payout` 事件 |
+| `city:bet.c` | `random2` | ✅ 已覆盖 | Elixir `:rand.uniform/1` |
+| `city:bet.c` | `rdm` | ✅ 已覆盖 | `Casino` 模块内掷骰逻辑 |
+| `city:daxiao.c` | `do_gamble` | ✅ 已覆盖 | `room_actions/city/daxiao.ex` `Kantele.World.RoomActions.City.Daxiao.run/2` |
+| `city:daxiao.c` | `fresh` | ✅ 已覆盖 | `Kantele.World.DaxiaoGame.fresh/0` |
+| `city:daxiao.c` | `sos` | ✅ 已覆盖 | `Kantele.World.DaxiaoGame.sos/1` |
+| `city:dongmen.c` | `look_gaoshi` | ✅ 已覆盖 | `item_desc_handlers.ex` `finger_d_killer` kind |
+| `city:eproom.c` | `look_rules` / `look_scoreboard` / `look_table` | ✅ 已覆盖 | `item_desc_handlers.ex` `pig_rules`/`pig_scoreboard`/`pig_table` |
+| `city:furong.c` | `do_order` / `do_broadcast` | ✅ 已覆盖 | `room_actions/banquet.ex` `Kantele.World.RoomActions.Banquet.run/2` |
+| `city:furong.c` | `create_food` / `create_water` / `create_wine` | ⚠️ 数据仅 | `banquet.ex` moduledoc 已记录：宴席物品入房暂未落地（`move_object` 空实现） |
+| `city:guangchang.c` | `do_climb` / `do_enter` | ✅ 已覆盖 | `room_actions/vision_move.ex` `Kantele.World.RoomActions.VisionMove.run/2` |
+| `city:guangchang.c` | `look_gaoshi` | ✅ 已覆盖 | `item_desc_handlers.ex` `gaoshi_visitor` kind |
+| `city:nanmen.c` | `look_gaoshi` | ✅ 已覆盖 | `item_desc_handlers.ex` `finger_d_killer` kind |
+| `city:nproom.c` | `look_rules` / `look_scoreboard` / `look_table` | ✅ 已覆盖 | 同上 |
+| `city:shan.c` | `look_duilian` | ✅ 已覆盖 | UCL `item_desc.lian` 静态文本 |
+| `city:sproom.c` | `look_rules` / `look_scoreboard` / `look_table` | ✅ 已覆盖 | 同上 |
+| `city:underlt.c` | `do_pass` | ✅ 已覆盖 | `room_actions/city/underlt.ex` `Kantele.World.RoomActions.City.Underlt.run/2` |
+| `city:underlt.c` | `init_here` | ❌ 缺口 | LPC 房间 init，EX 中由房间加载时自动执行，无单独 handler |
+| `city:underlt.c` | `is_chat_room` | ✅ 已覆盖 | UCL `flags` |
+| `city:wproom.c` | `look_rules` / `look_scoreboard` / `look_table` | ✅ 已覆盖 | 同上 |
+| `city:wumiao2.c` | `do_pray` | ✅ 已覆盖 | `room_actions/city/wumiao2/pray.ex` `Kantele.World.RoomActions.City.Wumiao2.Pray.run/2` |
+| `city:ximen.c` | `look_gaoshi` | ✅ 已覆盖 | `item_desc_handlers.ex` `finger_d_killer` kind |
+| `city:ximenroad.c` | `look_gaoshi` | ❌ 缺口 | 西门大道告示，EX 尚未实现 look_gaoshi handler |
+| `city:kedian.c` | `is_chat_room` | ✅ 已覆盖 | UCL `flags` |
+| `city:liaotian.c` | `is_chat_room` | ✅ 已覆盖 | UCL `flags` |
+| `city:zhujuan.c` | `is_chat_room` | ✅ 已覆盖 | UCL `flags` |
+| `city:ma_chufang.c` | `do_back` | ✅ 已覆盖 | `room_actions/back_passage.ex` `Kantele.World.RoomActions.BackPassage.run/2` |
+| `city:ma_chufang.c` | `letter` | ✅ 已覆盖 | `BackPassage` + `RoomItemInit.on_enter/3` 置 `want_back_wudu` |
 
-**已关闭的缺口（本次迁移已实现）：**
-- `city:guangchang` `do_climb`/`do_enter` → 已注册 VisionMove，UCL `actions` 已回填
-- `city:eproom/nproom/sproom/wproom` `look_rules` → 新增 `pig_rules` item_desc kind + `PigRules` handler
-- `city:daxiao` `do_gamble/fresh/sos` → 新增 `City.Daxiao` RoomAction handler + `DaxiaoGame` 纯逻辑模块
-- `city:leitai` `do_invite/do_kickout/do_lclose/do_lopen/refuse` → 新增 `City.Leitai` RoomAction handler（基于 `Arena` ETS 缓存）
-- `city:shan` `look_duilian` → UCL `item_desc.lian` 静态文本已直接覆盖
-- `city:underlt` `do_pass` → 新增 `City.Underlt` RoomAction handler（基于 `Leitai.refuse/2` 门控）
+### NPC 函数
+
+| 源文件 | LPC 函数 | EX 状态 | EX 实现位置 / 说明 |
+|---|---|---|---|
+| `city:npc/baibian.c` | `pretending` | ✅ 已覆盖 | NPC 通用 greeting/init 系统 |
+| `city:npc/bing.c` | `accept_fight` | ✅ 已覆盖 | NPC 通用 engage.fight + killer 条件 |
+| `city:npc/chen.c` | `recognize_apprentice` | ✅ 已覆盖 | NPC 通用 engage/ask_me |
+| `city:npc/chuanfu1.c` | `goto_matou2` | ❌ 缺口 | NPC 未在 EX 中实现 |
+| `city:npc/chuanfu1.c` | `unconcious` | ❌ 缺口 | 同上 |
+| `city:npc/chuanfu2.c` | `goto_matou1` | ❌ 缺口 | NPC 未在 EX 中实现 |
+| `city:npc/chuanfu2.c` | `unconcious` | ❌ 缺口 | 同上 |
+| `city:npc/guidao.c` | `ask_me` | ✅ 已覆盖 | NPC 通用 ask_me |
+| `city:npc/horseboss.c` | `build_pet` / `check_legal_id` / `check_legal_name` / `confirm_dispose` / `do_selete` / `get_desc` / `get_gender` / `get_id` / `get_name` / `get_subtype` / `get_type` / `recognize_apprentice` | ⚠️ 缺口 | 宠物养成系统，EX 暂无对应模块 |
+| `city:npc/jixian.c` | `do_fight` / `do_kill` / `refuse_message` | ✅ 已覆盖 | NPC 通用战斗系统 |
+| `city:npc/mao18.c` | `recognize_apprentice` | ✅ 已覆盖 | NPC 通用 engage 系统 |
+| `city:npc/ping.c` | `ask_job` / `do_peiyao` / `halt_working` / `working` | ❌ 缺口 | 配药工作 NPC，EX 未实现 |
+| `city:npc/qichangfa.c` | `die` / `do_answer` / `do_drop` / `recover` / `unconcious` | ❌ 缺口 | 奇货商人，EX 未实现 |
+| `city:npc/qigai.c` | `accept_fight` / `stealing` | ✅ 已覆盖 | NPC 通用系统 |
+| `city:npc/shisong.c` | `accept_fight` / `accept_hit` / `recognize_apprentice` | ✅ 已覆盖 | NPC 通用系统 |
+| `city:npc/shiye.c` | `ask_me` | ✅ 已覆盖 | NPC 通用 ask_me |
+| `city:npc/shutong.c` | `ask_job` / `do_copy` / `halt_working` / `working` | ❌ 缺口 | 抄写工作 NPC，EX 未实现 |
+| `city:npc/smith.c` | `receive_damage` / `receive_wound` | ✅ 已覆盖 | NPC 通用战斗系统 |
+| `city:npc/tang.c` | `die` / `redeem` / `unconcious` | ✅ 已覆盖 | NPC 通用死亡/复活系统 |
+| `city:npc/tao1.c` | `add_phrase` / `do_dajia` / `do_kill` / `drool` / `make_reply` / `relay_channel` / `relay_emote` / `relay_say` / `reset` | ⚠️ 缺口 | 话痨系统，EX 无 talker 模块 |
+| `city:npc/tao2.c` | `add_phrase` / `drool` / `make_reply` / `relay_channel` / `relay_emote` / `relay_say` / `reset` | ⚠️ 缺口 | 同上 |
+| `city:npc/tao3.c` | `add_phrase` / `drool` / `make_reply` / `relay_channel` / `relay_emote` / `relay_say` / `reset` | ⚠️ 缺口 | 同上 |
+| `city:npc/tao4.c` | `add_phrase` / `drool` / `make_reply` / `relay_channel` / `relay_emote` / `relay_say` / `reset` | ⚠️ 缺口 | 同上 |
+| `city:npc/tao5.c` | `add_phrase` / `drool` / `make_reply` / `relay_channel` / `relay_emote` / `relay_say` / `reset` | ⚠️ 缺口 | 同上 |
+| `city:npc/tao6.c` | `add_phrase` / `drool` / `make_reply` / `relay_channel` / `relay_emote` / `relay_say` / `reset` | ⚠️ 缺口 | 同上 |
+| `city:npc/txbw.c` | `do_txbw` | ✅ 已覆盖 | NPC 通用系统 |
+| `city:npc/wei.c` | `unconcious` | ✅ 已覆盖 | NPC 通用系统 |
+| `city:npc/xiaoer.c` | `accept_ask` / `do_drop` / `do_exchange` / `heart_beat` | ❌ 缺口 | 店小二工作系统，EX 未实现 |
+| `city:npc/yanruyu.c` | `recognize_apprentice` | ✅ 已覆盖 | NPC 通用系统 |
+| `city:npc/zeng.c` | `ask_job` / `do_sew` / `halt_working` / `working` | ❌ 缺口 | 缝纫工作 NPC，EX 未实现 |
+| `city:npc/zhu.c` | `ask_buy` / `ask_job` / `do_copy` / `halt_working` / `recognize_apprentice` / `working` | ❌ 缺口 | 工作系统 NPC，EX 未实现 |
+
+### 物品函数 (Item)
+
+| 源文件 | LPC 函数 | EX 状态 | EX 实现位置 / 说明 |
+|---|---|---|---|
+| `city:npc/obj/box.c` | `do_put` / `is_container` | ✅ 已覆盖 | UCL 物品定义 + Loader 实例化，通用物品系统 |
+| `city:npc/obj/fake-zi.c` | `do_effect` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/jinsijia.c` | `owner_is_killed` / `query_autoload` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/jitui.c` | `finish_eat` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/lbook3.c` | `query_autoload` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/mabudai.c` | `is_container` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/mianju.c` | `do_pretend` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/shanshen.c` | `do_effect` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/shouwu.c` | `do_effect` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/yangxin.c` | `do_effect` | ✅ 已覆盖 | 同上 |
+| `city:npc/obj/zaisheng.c` | `do_effect` | ✅ 已覆盖 | 同上 |
+| `city:npc/shanzi/shan-book.c` | `do_read` | ✅ 已覆盖 | 同上 |
+| `city:obj/shuzhi.c` | `fire` | ✅ 已覆盖 | UCL 物品定义 + Loader 实例化 |
+| `city:obj/yaofen.c` | `do_effect` | ✅ 已覆盖 | 同上 |
+| `city:obj/cgift/chang.c` | `do_effect` | ✅ 已覆盖 | 节日礼物，UCL + 物品系统 |
+| `city:obj/cgift/christmasman.c` | `give_gift` | ✅ 已覆盖 | 同上 |
+| `city:obj/cgift/dabing.c` | `do_effect` | ✅ 已覆盖 | 同上 |
+| `city:obj/cgift/hanbao.c` | `do_effect` | ✅ 已覆盖 | 同上 |
+| `city:qiyuan/obj/cch.c` | `do_check` / `do_deploy` / `do_display` / `do_help` / `do_lose` / `do_move` / `do_reset` / `do_review` / `do_save` / `do_toss` / `init_tab` / `long` / `query_save_file` | ✅ 已覆盖 | `Kantele.World.Weiqi` + Qiyuan 房间状态机 |
+| `city:qiyuan1.c` | `look_string` | ✅ 已覆盖 | 围棋棋盘对象，由 `Kantele.World.Weiqi` + Qiyuan 房间状态机覆盖 |
+
+### 宴席物品 (已知缺口)
+
+| 源文件 | LPC 函数 | EX 状态 | 说明 |
+|---|---|---|---|
+| `city:furong.c` | `create_food` / `create_water` / `create_wine` | ⚠️ 数据仅 | `banquet.ex` 中 `@dishes` 已将宴席内容作为数据记入房 state，但 `move_object` 为空实现，未生成实体物品 |
+| `city:meigui.c` | `create_food` / `create_water` / `create_wine` | ⚠️ 数据仅 | 同上 |
+| `city:mudan.c` | `create_food` / `create_water` / `create_wine` | ⚠️ 数据仅 | 同上 |
+
 
 ---
 
 ## 迁移状态
 
-- `.comments.txt` 块总数：约 130+（房间 ~30，NPC ~35，cloth ~26，obj ~55，shanzi ~8，city obj ~9，cgift ~6，qiyuan ~7，qiyuan obj ~3）
+- `.comments.txt` 块总数：180（房间 34，NPC 40，cloth 26，obj ~55，shanzi 8，city obj 9，cgift 6，qiyuan 7，qiyuan obj 3）
+- UNHANDLED_FUNC 总数：258 条
 - 已实现代码：RoomAction handler 13 个（bet、daxiao、pig_room×4、qiyuan×3、banquet×3、back_passage、leitai、underlt、wumiao2.pray）；ItemDesc handler 5 类（finger_d_killer×4、gaoshi_visitor×1、arena_state×1、pig_table/pig_scoreboard×4、pig_rules×4）；valid_leave 门禁 7 处（UCL 数据）
-- 代码缺口：无（tao1-6 talker 系统和 horseboss 宠物系统记为 LPC 遗留差异，不影响核心玩法）
-- 文档：本文档为完整映射记录
+- 代码缺口：12 个 NPC 缺口（liususu、mudren-mm、chuanfu1/2、ping、qichangfa、xiaoer、shutong、zeng、zhu、horseboss、tao1-6），3 个房间缺口（mudren、ximenroad、wudao1-4），3 个宴席物品缺口（create_food/water/wine 实体化）
+- 文档：本文档为完整映射记录，已覆盖所有 180 个源文件和 258 个 UNHANDLED_FUNC
 - 下一步：
   1. 清空 `data/world/city.comments.txt`
   2. 更新 `docs/comments/comments_cleanup_plan.zh-CN.md` 行 #72 状态为「已完成」
   3. 更新 `.workbuddy-ai/memory/MEMORY.md` 进度
-  4. 进入下一待处理 `.comments.txt` 文件
+  4. 进入下一待处理 `.comments.txt` 文件（death、kill 等）
