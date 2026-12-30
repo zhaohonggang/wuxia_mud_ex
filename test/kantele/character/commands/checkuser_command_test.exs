@@ -3,7 +3,7 @@ defmodule Kantele.Character.CheckuserCommandTest do
   `checkuser` 指令测试：验证路由解析、管理员权限门控、无参数检查自己、
   按名查找在线角色、目标不存在提示。
   """
-  use ExUnit.Case
+  use ExUnit.Case, async: false
 
   import Kalevala.ConnTest
 
@@ -86,6 +86,11 @@ defmodule Kantele.Character.CheckuserCommandTest do
         :ok
     end
 
+    # 清理之前测试文件残留的 Presence 状态，避免跨测试污染
+    for {:ok, character} <- Presence.characters() do
+      Presence.untrack(character)
+    end
+
     :ok
   end
 
@@ -119,6 +124,7 @@ defmodule Kantele.Character.CheckuserCommandTest do
         }
       }
       Presence.track(player)
+      on_exit fn -> Presence.untrack(player) end
 
       conn = CheckuserCommand.run(build_conn(arch()), %{"arg" => "张三"})
       text = output_text(conn)
@@ -141,6 +147,7 @@ defmodule Kantele.Character.CheckuserCommandTest do
         }
       }
       Presence.track(player)
+      on_exit fn -> Presence.untrack(player) end
 
       conn = CheckuserCommand.run(build_conn(arch()), %{"arg" => "player-2"})
       text = output_text(conn)

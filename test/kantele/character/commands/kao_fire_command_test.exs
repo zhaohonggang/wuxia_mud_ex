@@ -63,6 +63,16 @@ defmodule Kantele.Character.KaoFireCommandTest do
       meta: %{fire_to: @needfire, aliases: ["shu zhi"]}
     })
 
+    # 清理可能残留的房间 "village:sexit" 物品状态（跨测试文件状态污染防护）
+    case :global.whereis_name({Kalevala.World.Room, "village:sexit"}) do
+      pid when is_pid(pid) ->
+        :sys.replace_state(pid, fn state ->
+          private = Map.get(state, :private, %{}) || %{}
+          %{state | private: Map.put(private, :item_instances, [])}
+        end)
+      _ -> :ok
+    end
+
     :ok
   end
 

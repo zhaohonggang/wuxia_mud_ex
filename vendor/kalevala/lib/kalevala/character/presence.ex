@@ -29,6 +29,8 @@ defmodule Kalevala.Character.Presence do
 
       def track(character), do: unquote(__MODULE__).track(__MODULE__, character)
 
+      def untrack(character), do: unquote(__MODULE__).untrack(__MODULE__, character)
+
       def child_spec(_opts) do
         unquote(__MODULE__).child_spec(callback_module: __MODULE__, name: __MODULE__)
       end
@@ -92,11 +94,23 @@ defmodule Kalevala.Character.Presence do
     {:reply, :ok, state}
   end
 
+  @doc """
+      Stop tracking a character (用于测试清理 Presence 状态，避免跨测试污染)
+  """
+  def untrack(pid, character) do
+    GenServer.call(pid, {:untrack, character})
+  end
+
   # force_insert：不建立 Process.monitor，直接写入 ETS。
   # 供测试模拟“已追踪但 pid 已不存活”的 net_dead 状态（track 对死 pid 会立即收到 :DOWN 并移除条目）。
   def handle_call({:force_insert, character}, _from, state) do
     state.callback_module.online(character)
     :ets.insert(state.ets_key, {character.pid, character})
+    {:reply, :ok, state}
+  end
+
+  def handle_call({:untrack, character}, _from, state) do
+    :ets.delete(state.ets_key, character.pid)
     {:reply, :ok, state}
   end
 

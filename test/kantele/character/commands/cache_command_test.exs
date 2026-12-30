@@ -2,7 +2,7 @@ defmodule Kantele.Character.CacheCommandTest do
   @moduledoc """
   `cache` 指令测试：验证路由解析、管理员权限门控、-all 参数校验、缓存输出。
   """
-  use ExUnit.Case
+  use ExUnit.Case, async: false
 
   import Kalevala.ConnTest
 
@@ -85,6 +85,11 @@ defmodule Kantele.Character.CacheCommandTest do
         :ok
     end
 
+    # 清理之前测试文件残留的 Presence 状态，避免跨测试污染
+    for {:ok, character} <- Presence.characters() do
+      Presence.untrack(character)
+    end
+
     :ok
   end
 
@@ -130,6 +135,7 @@ defmodule Kantele.Character.CacheCommandTest do
         }
       }
       Presence.track(player)
+      on_exit fn -> Presence.untrack(player) end
 
       conn = CacheCommand.run(build_conn(arch()), %{"arg" => "-all"})
       text = output_text(conn)
