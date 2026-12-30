@@ -169,6 +169,10 @@ defmodule Kantele.World.NpcInit do
     end
   end
 
+  # 兼容旧调用（refactor 25c6870c 将 init 改为 init/3，部分测试仍沿用 init/2）。
+  # 仅供 conn-free 路径（daoguo 修复、ding 追杀、liu 招募等）使用；生产一律走 init/3。
+  def init(npc, player), do: init(npc, player, nil)
+
   defp register_init?(%{name: name}) when is_binary(name), do: name in @register_names
   defp register_init?(_), do: false
 
