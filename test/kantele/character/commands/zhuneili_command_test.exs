@@ -17,6 +17,7 @@ defmodule Kantele.Character.ZhuneiliCommandTest do
   setup do
     Forging.ensure_table()
     Forging.delete(@owner_id)
+    on_exit fn -> Forging.delete(@owner_id) end
     :ok
   end
 

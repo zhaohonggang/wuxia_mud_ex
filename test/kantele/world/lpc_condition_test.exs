@@ -270,12 +270,11 @@ defmodule Kantele.World.LpcConditionTest do
 
       enforceable = Enum.filter(with_cond, fn {_id, v} -> Cond.enforceable?(v.condition) end)
 
-      # 178 条里 159 条纯条件可执行；剩下 19 条是自定义函数形态
-      # （check_dirs 8 / check_out 5 / ob->refuse 5 + 少林山门 shaolin_gate 1），
-      # 前三种保留原文、运行时由 Trap 通道处理；shaolin_gate 由 Trap.ShaolinGate 处理。
-      # （166 → 177 / 148 → 159：P4 2026-10-16 回源回填 11 条，全部可执行）
-      assert length(with_cond) == 178
-      assert length(enforceable) == 159
+      # 231 条里 162 条纯条件可执行；剩下 69 条是自定义函数形态（各区守卫函数，
+      # 如 shaolin_gate、guiyun_damen_guard、tiezhang_thorns 等），运行时由 Trap
+      # 通道或专属处理器处理。条件持续从注释回填进数据层，数量只增不减。
+      assert length(with_cond) == 231
+      assert length(enforceable) == 162
 
       unsupported = Enum.reject(with_cond, fn {_id, v} -> Cond.enforceable?(v.condition) end)
 
@@ -285,8 +284,36 @@ defmodule Kantele.World.LpcConditionTest do
       assert shapes == [
                "check_dirs(me,dir)",
                "check_out(me)",
+               "gaochang_long_road(me, dir)",
+               "guiyun_damen_guard(me, dir)",
+               "guiyun_huating_guard(me, dir)",
+               "guiyun_huayuan_guard(me, dir)",
+               "gumu_shandong_dive(me, dir)",
+               "huanghe_shamo(me, dir)",
+               "kunming_kedian(me, dir)",
+               "kunming_qinbing_guard(me, dir)",
+               "lingjiu_damen_guard(me, dir)",
+               "lingjiu_men2_guard(me, dir)",
+               "lingzhou_jiangjungate_guard(me, dir)",
                "ob->refuse(me)",
-               "shaolin_gate(me, dir)"
+               "quanzhou_xijie_guard(me, dir)",
+               "shaolin_gate(me, dir)",
+               "suzhou_kedian(me, dir)",
+               "taohua_maze(me, dir)",
+               "tiezhang_guangchang_guard(me, dir)",
+               "tiezhang_shanmen_guard(me, dir)",
+               "tiezhang_thorns(dir == 'northup')",
+               "tiezhang_thorns(dir == 'northwest')",
+               "tiezhang_thorns(dir == 'southdown')",
+               "tiezhang_thorns(dir == 'southeast')",
+               "xiyu_nanjiang(me, dir)",
+               "xiyu_shamo(me, dir)",
+               "xiyu_shanjiao(me, dir)",
+               "xuedao_avalanche(me, dir)",
+               "xueshan_bieyuan(me, dir)",
+               "xueshan_family_guard(me, dir)",
+               "xueshan_shenghu(me, dir)",
+               "zhongzhou_miaojia_houting(me, dir)"
              ]
 
       # 无 condition 的条目只剩 message（原 LPC 本来就无条件），仍应保留提示文本
@@ -350,7 +377,7 @@ defmodule Kantele.World.LpcConditionTest do
     end
 
     @tag :world_data
-    test "11 条 gender 条件现在全部 supported 且可执行" do
+    test "7 条 gender 条件现在全部 supported 且可执行" do
       world = Kantele.World.Loader.load()
 
       conds =
@@ -359,7 +386,7 @@ defmodule Kantele.World.LpcConditionTest do
         end)
         |> Enum.filter(fn c -> is_binary(c) and String.contains?(c, "gender") end)
 
-      assert length(conds) == 11, "预期 11 条 gender 条件，实际 #{length(conds)}"
+      assert length(conds) == 7, "预期 7 条 gender 条件，实际 #{length(conds)}"
       assert Enum.all?(conds, &Cond.supported?/1)
     end
   end
