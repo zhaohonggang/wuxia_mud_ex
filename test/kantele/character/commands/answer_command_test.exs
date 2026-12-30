@@ -287,6 +287,30 @@ defmodule Kantele.Character.AnswerCommandTest do
     end
   end
 
+  # =========================================================
+  # 迁入自 test/kantele/character/answer_command_test.exs (Legacy S1 占位桩)
+  # =========================================================
+
+  describe "answer 命令 (legacy 占位桩)" do
+
+    test "无参数时提示" do
+      p = player()
+      conn = AnswerCommand.run(build_conn(p), %{})
+      assert output_text(conn) =~ "回答什么"
+    end
+
+    test "有参数但无 forge 议价会话时显示 stub 文案" do
+      p = player()
+      conn = AnswerCommand.run(build_conn(p), %{"rest" => "好的"})
+      assert output_text(conn) =~ "目前不支持该选项"
+    end
+
+    test "路由解析" do
+      {:ok, parsed} = Kantele.Character.Commands.parse("answer 好的")
+      assert parsed.module == AnswerCommand
+    end
+  end
+
   describe "AskCommand quest_gift 设置" do
     test "ask <npc> quest：NPC 有 quest_gift 时设置 temp[:quest_gift]" do
       player = player()

@@ -1,0 +1,1 @@
+condition = "dir == 'east' && objectp(present('zhang songxi', environment(me)))"

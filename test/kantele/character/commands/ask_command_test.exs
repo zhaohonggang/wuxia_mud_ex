@@ -160,4 +160,56 @@ defmodule Kantele.Character.AskCommandTest do
     text = output_text(result)
     assert String.contains?(text, "这里没有这样的人")
   end
+
+  # =========================================================
+  # 迁入自 test/kantele/character/ask_command_test.exs (Legacy S1 占位桩)
+  # =========================================================
+
+  defp shopkeeper_npc do
+    %{
+      name: "王老板",
+      meta: %{aliases: ["王老板"], ask_handler: nil}
+    }
+  end
+
+  defp ask_events(conn) do
+    Enum.filter(conn.events, fn event -> event.topic == "characters/ask" end)
+  end
+
+  describe "ask 命令 (legacy 占位桩)" do
+
+    test "问询发出 characters/ask 事件" do
+      p = player()
+      npc = shopkeeper_npc()
+      conn = conn_with_npc(p, npc)
+
+      result = AskCommand.run(conn, %{"name" => "王老板", "keyword" => "客栈"})
+      event = hd(ask_events(result))
+
+      assert event.data.name == "王老板"
+      assert event.data.keyword == "客栈"
+    end
+
+    test "剥离 about 前缀" do
+      p = player()
+      npc = shopkeeper_npc()
+      conn = conn_with_npc(p, npc)
+
+      result = AskCommand.run(conn, %{"name" => "王老板", "keyword" => "about 客栈"})
+      event = hd(ask_events(result))
+
+      assert event.data.keyword == "客栈"
+    end
+
+    test "ask 路由解析" do
+      {:ok, parsed} = Kantele.Character.Commands.parse("ask 王老板 about 客栈")
+      assert parsed.module == AskCommand
+      assert parsed.params["name"] == "王老板"
+    end
+
+    test "问 路由解析" do
+      {:ok, parsed} = Kantele.Character.Commands.parse("问 王老板 about 客栈")
+      assert parsed.module == AskCommand
+    end
+  end
 end

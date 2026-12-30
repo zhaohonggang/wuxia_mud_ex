@@ -1,0 +1,5 @@
+IO.puts("=== Test single_quote + comma ===")
+content = File.read!("test_sq_comma.ucl")
+IO.puts("Input: #{inspect(content)}")
+result = Elias.parse(content)
+IO.inspect(result, label: "Parsed")

@@ -1,0 +1,5 @@
+IO.puts("=== Test variations ===")
+content = File.read!("test_variations.ucl")
+IO.puts("Input: #{inspect(content)}")
+result = Elias.parse(content)
+IO.inspect(result, label: "Parsed")
