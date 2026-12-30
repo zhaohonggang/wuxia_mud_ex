@@ -69,7 +69,7 @@ defmodule Kantele.World.HellZhenTest do
         vitals: vitals,
         stats: stats,
         combat: Combat.new(),
-        env: Keyword.get(opts, :env, %{animaout: true}),
+        env: Keyword.get(opts, :env, %{"opinion/ultra" => 1, animaout: true}),
         temp: Keyword.get(opts, :temp, %{})
       }
     }
@@ -176,17 +176,17 @@ defmodule Kantele.World.HellZhenTest do
   describe "gate_error/1 九道门" do
     test "经验 / 元婴 / 家室 / 帮派 / 兄弟 / 同盟 / 已通关" do
       assert HellZhen.gate_error(character(combat_exp: 1000)) =~ "经验不够"
-      assert HellZhen.gate_error(character(env: %{})) =~ "元婴出世"
+      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1})) =~ "元婴出世"
 
-      assert HellZhen.gate_error(character(env: %{animaout: true, couple: "李四"})) =~ "家庭"
+      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, couple: "李四"})) =~ "家庭"
 
-      assert HellZhen.gate_error(character(env: %{animaout: true, bunch: "某帮"})) =~ "帮派"
+      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, bunch: "某帮"})) =~ "帮派"
 
-      assert HellZhen.gate_error(character(env: %{animaout: true, brothers: ["李四"]})) =~ "结义兄弟"
+      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, brothers: ["李四"]})) =~ "结义兄弟"
 
-      assert HellZhen.gate_error(character(env: %{animaout: true, league: "某盟"})) =~ "同盟"
+      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, league: "某盟"})) =~ "同盟"
 
-      assert HellZhen.gate_error(character(env: %{animaout: true, HellZhenPass: true})) =~ "免了吧"
+      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, HellZhenPass: true})) =~ "免了吧"
 
       # 锁阳丹硬门：默认角色未完成锁阳丹任务，因此被拒
       assert HellZhen.gate_error(character()) =~ "锁阳丹"
@@ -197,7 +197,7 @@ defmodule Kantele.World.HellZhenTest do
         |> Quest.set_solved(%{file: "hell_quest/锁阳丹"})
         |> elem(1)
 
-      c = character(env: %{animaout: true})
+      c = character(env: %{"opinion/ultra" => 1, animaout: true})
       c = %{c | meta: %{c.meta | quests: solved_quests}}
 
       assert HellZhen.gate_error(c) == nil
@@ -210,7 +210,7 @@ defmodule Kantele.World.HellZhenTest do
 
   describe "gate_error/1 锁阳丹硬门" do
     test "前八门均通过但锁阳丹未完成：拒绝" do
-      c = character(env: %{animaout: true})
+      c = character(env: %{"opinion/ultra" => 1, animaout: true})
       assert HellZhen.gate_error(c) =~ "锁阳丹"
     end
 
@@ -220,7 +220,7 @@ defmodule Kantele.World.HellZhenTest do
         |> Quest.set_solved(%{file: "hell_quest/锁阳丹"})
         |> elem(1)
 
-      c = character(env: %{animaout: true})
+      c = character(env: %{"opinion/ultra" => 1, animaout: true})
       c = %{c | meta: %{c.meta | quests: solved_quests}}
       assert HellZhen.gate_error(c) == nil
     end
@@ -229,7 +229,8 @@ defmodule Kantele.World.HellZhenTest do
       spec = %{file: "hell_quest/锁阳丹", item: ["longdan", "hugu", "yumao", "jiake"]}
       {:ok, quests} = Quest.set_todo(Quest.new(), spec)
 
-      c = character(meta: %PlayerMeta{quests: quests, env: %{animaout: true}})
+      c = character(env: %{"opinion/ultra" => 1, animaout: true})
+      c = %{c | meta: %{c.meta | quests: quests}}
       assert HellZhen.gate_error(c) =~ "锁阳丹"
     end
   end

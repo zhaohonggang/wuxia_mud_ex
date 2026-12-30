@@ -5504,18 +5504,7 @@ item_desc = {
     { key = "铁手掌"
       kind = "give_item"
       item = "shaolin:tieshou"
-      random_items = [
-        clone_lib.items.book_iron.id,
-        shaolin.items.tieshou.id,
-        shaolin.items.tieshou.id,
-        shaolin.items.tieshou.id,
-        shaolin.items.tieshou.id,
-        shaolin.items.tieshou.id,
-        shaolin.items.tieshou.id,
-        shaolin.items.tieshou.id,
-        shaolin.items.tieshou.id,
-        shaolin.items.tieshou.id
-      ]
+      random_items = ["clone_lib:book_iron","shaolin:tieshou","shaolin:tieshou","shaolin:tieshou","shaolin:tieshou","shaolin:tieshou","shaolin:tieshou","shaolin:tieshou","shaolin:tieshou"]
       match = "iron hand"
       unique = true
       count = "hand_count"

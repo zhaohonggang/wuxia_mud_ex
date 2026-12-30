@@ -25,19 +25,20 @@ defmodule Kantele.World.ItemEatsDeathTest do
   @sheli_instance %{id: :sheli_1, item_id: "sky:sheli"}
 
   defp base_character(vitals_overrides \\ %{}) do
-    vitals = %Vitals{
-      qi: 100,
-      max_qi: 5000,
-      jing: 100,
-      max_jing: 5000,
-      jingli: 100,
-      max_jingli: 2000,
-      neili: 100,
-      max_neili: 9000,
-      food: 100,
-      water: 100
-    }
-    |> Map.merge(vitals_overrides)
+    vitals =
+      %Vitals{
+        qi: 100,
+        max_qi: 5000,
+        jing: 100,
+        max_jing: 5000,
+        jingli: 100,
+        max_jingli: 2000,
+        neili: 100,
+        max_neili: 9000,
+        food: 100,
+        water: 100
+      }
+      |> Map.merge(vitals_overrides)
 
     stats = %Stats{
       str: 20,
@@ -92,7 +93,7 @@ defmodule Kantele.World.ItemEatsDeathTest do
 
       result = ItemEats.DeathTang.eat(conn, @tang_instance, %{id: "death:tang"}, character)
 
-      assert elem(result, 0) == {:done}
+      assert elem(result, 0) == :done
       assert Enum.any?(output_text(elem(result, 1)), &String.contains?(&1, "急什么，小心别噎着了"))
     end
 
@@ -103,7 +104,7 @@ defmodule Kantele.World.ItemEatsDeathTest do
       result = ItemEats.DeathTang.eat(conn, @tang_instance, %{id: "death:tang"}, character)
 
       {:done, conn2} = result
-      character2 = conn2.character
+      character2 = Conn.character(conn2)
       vitals2 = character2.meta.vitals
 
       assert vitals2.qi == vitals2.max_qi
@@ -135,7 +136,7 @@ defmodule Kantele.World.ItemEatsDeathTest do
       result = ItemEats.DeathHugu.eat(conn, @hugu_instance, %{id: "death:hugu"}, character)
 
       {:done, conn2} = result
-      character2 = conn2.character
+      character2 = Conn.character(conn2)
       vitals2 = character2.meta.vitals
 
       assert vitals2.qi == vitals2.max_qi
@@ -151,10 +152,11 @@ defmodule Kantele.World.ItemEatsDeathTest do
       character = base_character()
       conn = base_conn(character)
 
-      result = ItemEats.DeathLongdan.eat(conn, @longdan_instance, %{id: "death:longdan"}, character)
+      result =
+        ItemEats.DeathLongdan.eat(conn, @longdan_instance, %{id: "death:longdan"}, character)
 
       {:done, conn2} = result
-      character2 = conn2.character
+      character2 = Conn.character(conn2)
       vitals2 = character2.meta.vitals
 
       assert vitals2.qi == vitals2.max_qi

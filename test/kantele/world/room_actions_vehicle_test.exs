@@ -68,6 +68,7 @@ defmodule Kantele.World.RoomActions.VehicleTest do
   alias Kantele.Character.PlayerMeta
   alias Kantele.World.Room
   alias Kantele.World.RoomActionHandlers
+  alias Kantele.World.RoomActions.Guiyun.Boat
   alias Kantele.World.RoomActions.Vehicle
   alias Kantele.World.RoomActions.Vehicle.Trigger
   alias Kantele.World.RoomActions.VehicleTest.FakeRoom
@@ -118,19 +119,19 @@ defmodule Kantele.World.RoomActions.VehicleTest do
                {:ok, {Trigger, :run}}
 
       assert RoomActionHandlers.lookup("guiyun:taihu", "do_yell") ==
-               {:ok, {Trigger, :run}}
+               {:ok, {Boat, :run}}
 
       assert RoomActionHandlers.lookup("guiyun:taihu", "do_cross") ==
-               {:ok, {Trigger, :run}}
+               {:ok, {Boat, :run}}
 
       assert RoomActionHandlers.lookup("guiyun:matou", "do_yell") ==
-               {:ok, {Trigger, :run}}
+               {:ok, {Boat, :run}}
 
       assert RoomActionHandlers.lookup("guiyun:matou", "do_cross") ==
-               {:ok, {Trigger, :run}}
+               {:ok, {Boat, :run}}
 
       assert RoomActionHandlers.lookup("guiyun:matou", "do_shang") ==
-               {:ok, {Trigger, :run}}
+               {:ok, {Boat, :run}}
     end
   end
 
@@ -179,7 +180,9 @@ defmodule Kantele.World.RoomActions.VehicleTest do
 
       assert Room.has_exit_by_id?("heimuya:basket", "out")
       assert exit_target("heimuya:basket", "out") == "heimuya:up3"
-      assert {:once, _} = Room.get_state_by_id("heimuya:basket", "vehicle:heimuya:up2:close_passage")
+
+      assert {:once, _} =
+               Room.get_state_by_id("heimuya:basket", "vehicle:heimuya:up2:close_passage")
     end
 
     test "close_passage：删中转out + 清 trigger_flag" do

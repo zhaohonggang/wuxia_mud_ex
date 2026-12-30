@@ -3530,8 +3530,10 @@ defmodule Kantele.SectMaster do
 
   defp masterd_maxed_text(config) do
     case Map.get(config, "maxed") do
-      text when is_binary(text) and byte_size(text) > 0 -> text
-      _ -> Enum.random(@masterd_maxed_variants)
+      text when is_binary(text) and byte_size(text) > 0 ->
+        if String.ends_with?(text, "\n"), do: text, else: text <> "\n"
+      _ ->
+        Enum.random(@masterd_maxed_variants) <> "\n"
     end
   end
 

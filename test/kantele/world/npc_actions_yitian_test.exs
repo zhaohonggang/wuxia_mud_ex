@@ -15,6 +15,7 @@ defmodule Kantele.World.NpcActions.YitianTest do
   alias Kalevala.Character.Conn
   alias Kantele.Character.Combat
   alias Kantele.Character.PlayerMeta
+  alias Kantele.Character.Stats
   alias Kantele.Character.YitianEvent
   alias Kantele.World.NpcActionHandlers
   alias Kantele.World.NpcActions.Yitian
@@ -82,7 +83,7 @@ defmodule Kantele.World.NpcActions.YitianTest do
       meta: %Kantele.Character.NonPlayerMeta{
         aliases: aliases,
         vitals: %{neili: 0},
-        stats: %{str: 1, dex: 1, con: 1, int: 1, combat_exp: 0, skills: %{}, mapped: %{}},
+        stats: %Stats{str: 1, dex: 1, con: 1, int: 1, combat_exp: 0, skills: %{}, mapped: %{}},
         combat: %Combat{
           dead: Keyword.get(opts, :dead, false),
           enemies: Keyword.get(opts, :enemies, [])

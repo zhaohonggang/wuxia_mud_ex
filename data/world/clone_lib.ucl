@@ -15965,6 +15965,11 @@ chats = [
     { key = "黄蓉" value = "是郭靖那憨小子的伴侣吧，人倒很是机灵。" }
   ]
 
+  # #1634 B2：一灯大师无条件拒收（apprentice 无门，deny_all = true）。
+  apprentice = {
+    deny_all = true
+  }
+
   skills = [
     { skill = "force" level = 340 },
     { skill = "xiantian-gong" level = 240 },
