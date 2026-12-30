@@ -22,7 +22,7 @@
    - `ask_skill1` 三分之剑法门控由既有 `SectMasterUnlockPerform` 覆盖。
 7. **`npc/jiangong.c`**：
    - **`ask_mine()`**：新增 `Kantele.World.InquiryHandlers.HangzhouMineJob`，UCL `mine` / `采矿` 由 `jobs_job` 切为 `kind = "hangzhou_mine_job"`；按 LPC 六道门顺序逐字落地（`job/mine`、`exp < 10000`、`exp > 300000 && mark/job_mine2 > 1000`、`qi < 120`、`str < 28`、`interactive`）与领活文案。
-   - **`do_mine()` / `working()` / `halt_working()`**：新增 `Kantele.World.NpcActions.HangzhouMine`，`NpcActionHandlers` 将 `"hangzhou:kuangshan"` 的 `mine` 切至该模块（原通用 `Jobs` 配置保留但不再被该房间使用）。`do_mine` 三道门（忙、未领活、同房持 `job/step` 者 >= 15）+ 置 `job/step = 1` / `start_busy(1)` / 「你开始工作。」；`working/1` 完整实现 LPC 16 段 `switch` 的逐段气力伤害与播报，第 16 段结算监工评语（`str >= 35` 分两支）、`product/cuprum_ore` 增 `10 + (str - 28)`、清两枚 temp、`mark/job_mine2 + 1`、`combat_exp < 300000` 时 `b = 40 + random(15)` 并加经验/潜能/徒手熟练度、发 `100 + (str - 28) * 3` 铜钱与两句私有文案；`halt_working/1` 广播摔工具文案并清两枚 temp。
+   - **`do_mine()` / `do_move()` / `working()` / `halt_working()`**：新增 `Kantele.World.NpcActions.HangzhouMine`，`NpcActionHandlers` 将 `"hangzhou:kuangshan"` 的 `mine` 切至该模块（原通用 `Jobs` 配置保留但不再被该房间使用）。`do_mine` 三道门（忙、未领活、同房持 `job/step` 者 >= 15）+ 置 `job/step = 1` / `start_busy(1)` / 「你开始工作。」；`do_move()` 由 `working/1` 的篮子上下井流程内联处理，无独立 EX 模块，随 `working/1` 一并覆盖；`working/1` 完整实现 LPC 16 段 `switch` 的逐段气力伤害与播报，第 16 段结算监工评语（`str >= 35` 分两支）、`product/cuprum_ore` 增 `10 + (str - 28)`、清两枚 temp、`mark/job_mine2 + 1`、`combat_exp < 300000` 时 `b = 40 + random(15)` 并加经验/潜能/徒手熟练度、发 `100 + (str - 28) * 3` 铜钱与两句私有文案；`halt_working/1` 广播摔工具文案并清两枚 temp。
    - **`accept_object()`**：UCL `accept` 改为 `{ kind = "hangzhou_jiangong" }` + `{ kind = "any" accept = false }`；loader 白名单加 `"hangzhou_jiangong"`；新增 `Kantele.World.HangzhouJiangongAccept`，按 `job/hz_cuprum_ore` 欠货量计 `ceil(debt / 100) * 10000` 文：不足播「就这点？一边儿去！」并拒收，足额播「算了，就不追究你了。」并回 `delete_marks: ["job/hz_cuprum_ore"]`，无欠货播「眉开眼笑…却不理会$n」照收；`GiveEvent.result_character_object/2` 新增 `delete_marks/2` 落盘，`Room.GiveRequestEvent` 新增 `from_job_hz_cuprum_ore` 字段供处理器读取。
    - **`ask_transit()`**：既有 `InquiryHandlers.TransitJob` 的 `"hangzhou"` profile 已完整覆盖（门禁、欠货赔货、矿石库存扣减、推车与 `job/hz_cuprum_ore` / `job/hz_cart` 记录），无需改动。
 8. **`npc/xiaoer.c` / `npc/xiaoer2.c`**：
@@ -34,12 +34,12 @@
     - `teach_me()`：UCL `越女剑术` 由 `"(: teach_me : )"` 改为 `kind = "yuenv_teach_me"`；新增 `Kantele.World.InquiryHandlers.YuenvTeachMe`，按 LPC 四门（非女性、已会 `yuenv-jian`、`dex < 36`、`dodge < 270`）逐字拒绝，通过后 `say` + 授 `yuenv-jian` 10 级 + 绿色「你学会了越女剑术！」+ `say` 收尾。
     - `accept_ask("西子捧心")`：UCL inquiries 新增 `kind = "sect_master_grant"`，`perform_id = "yuenv-jian/xin"`、`level_order = ["yuenv-jian", "max-neili"]`、`min_levels = { yuenv_jian = 140 max_neili = 2800 }`，走 `SectMasterGrant`。
 11. **`npc/dao-ke.c` / `npc/jian-ke.c` `init()`**：与 `d/taishan/npc/{dao-ke,jian-ke}.c` 的盟主迎宾逻辑相同，由 `Kantele.World.NpcInit.Taishan` 按名称跨区覆盖；`player.id == "mengzhu"` 的近似与 `clone/npc/meng-zhu.c::winner` 未建模问题见「已知差异」。
-12. **其余 `honghua/*` 13 块与 `npc/dabei.c` / `npc/smith.c`**：仅继承 / `clonep()` 模板或由既有 NPC 机制覆盖，无行为缺口。
+12. **其余 `honghua/*.c` 19 块（`an`、`chang1`、`chang2`、`chen`、`jiang`、`lu`、`luo`、`meng`、`shi`、`wei`、`wen`、`xinyan`、`xu`、`yang`、`yu`、`zhang`、`zhou`、`zhouyi` 等）与 `honghua/obj/*.c`、`npc/dabei.c` / `npc/smith.c`**：仅继承 / `clonep()` 模板或由既有 NPC 机制覆盖，无行为缺口。
 
 ## 三、物品、食物与兵器（26 块）
 
 13. **`obj/shuzhi.c` `fire()`**：`FireCommand.start_fire/5` 增加 `room_warm(character.room_id) >= 40` 门槛（优先读 `Room.get_state_by_id(room_id, "warm")`，兼容 `attrs["warm"]`），命中即「这里已经够热的了，你还是换个地方点火吧。」；并新增 `fire_texts(%{id: "hangzhou:shuzhi"})` 的专属逐字播报「{npc}用火折点燃了大树枝，一片红红的火光映红了四周。\n」/「你用火折点燃了大树枝，一片红红的火光映红了四周。\n」。
-14. **`honghua/obj/{cuiyu,huangshan,shortsword,tiebian,tiedan,tiejiang}.c`、`npc/obj/{baozi,chicken,cloth,fish,geng,goupi,jiuping,pork,shrimp}.c`、`obj/{eluanshi,shitou}.c`**：全部为 `create()` 的 `clonep()` 蓝图/副本属性分支（`set_weight` / `set_amount` / `set("food", ...)` / 材质与 wield_msg 等），静态属性已由 `data/world/hangzhou.ucl` items 覆盖，无行为缺口。
+14. **`honghua/obj/*.c`**（`cuiyu`、`huangshan`、`shortsword`、`tiebian`、`tiedan`、`tiejiang`）、**`npc/obj/*.c`**（`baozi`、`chicken`、`cloth`、`fish`、`geng`、`goupi`、`jiuping`、`pork`、`shrimp`）、**`obj/*.c`**（`eluanshi`、`shitou`）：全部为 `create()` 的 `clonep()` 蓝图/副本属性分支（`set_weight` / `set_amount` / `set("food", ...)` / 材质与 wield_msg 等），静态属性已由 `data/world/hangzhou.ucl` items 覆盖，无行为缺口。
 
 ## 已知差异（非缺口）
 

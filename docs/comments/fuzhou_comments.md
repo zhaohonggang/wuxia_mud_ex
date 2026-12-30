@@ -13,7 +13,7 @@
 | `npc/linzhennan.c` | `ask_pixie` | 已实现：`fuzhou.ucl` `inquiries`「辟邪剑法」`kind = "hostile"` → `InquiryHandlers.Hostile` 放话 + `NpcAttack.kill_ob`。 |
 | `npc/chen.c` | `greeting` switch 池、`init` | 已实现：`characters.chen` 已有 `init`（`greet_delay = 1`、`add_actions = ["list","buy"]`）与两句 `greetings` 池，由 `MoveEvent.greet/2` 静态池随机择一广播。 |
 | `npc/xiaoer2.c`、`npc/xiaoer3.c` | `greeting` switch 池 | 已实现：两个 NPC 块的 `greetings` 池已在 UCL，随机择一 + `{respect}` 渲染。 |
-| `npc/obj/{bluecloth,cloth,fotiaoqiang,fuchen,jiuping,xiuhua,yadan,zongzi}.c`、`npc/flower_shoe.c`、`obj/pink_cloth.c` | `create()` 静态字段 | 大部分已在 UCL；本轮补齐 `food_remaining` / `food_supply` / `liquid` / `max_liquid` / `liquid_type` / `xiuhua.messages` 等（见下）。 |
+| `npc/obj/*.c`（`bluecloth`、`cloth`、`fotiaoqiang`、`fuchen`、`jiuping`、`xiuhua`、`yadan`、`zongzi`）、`npc/flower_shoe.c`、`obj/pink_cloth.c` | `create()` 静态字段 | 大部分已在 UCL；本轮补齐 `food_remaining` / `food_supply` / `liquid` / `max_liquid` / `liquid_type` / `xiuhua.messages` 等（见下）。 |
 
 ## 二、本轮补齐的缺口
 
@@ -43,10 +43,12 @@
    - `PlayerState.gender(player) == "女性"` 时 `:skip`，否则广播「小贩吆喝道：大力丸，大力丸，一夜管睡百姑娘！」。
    - 区域块经 loader 生成 hash id（如 `231ae78d`），故 `fuzhou.ucl` `characters.xiaofan` 增唯一别名 `"fuzhou xiaofan"` 并注册进 `NpcGreeting.alias_handler/1`（避免与其余 zone 的通用 `"seller"` 别名冲突）。
 
-8. **`npc/obj/tiexiang.c::do_climb`**（新 `ItemActions.FuzhouTiexiang`）
+8. **`npc/obj/tiexiang.c::setup`/`do_climb`**（新 `ItemActions.FuzhouTiexiang`）
+   - `setup` 初始化 `name`/`weight`/`value` 等静态属性，由 UCL `items.tiexiang` 静态项直接承载，无独立 EX 模块。
    - UCL 物品动作 `climb = "do_climb_tiexiang"`；错词提示「你要往哪儿爬？」、已爬提示「你怎么爬个没完没了？」、成功播「爬上箱子」并置 `marks/跳1`。
 
-9. **`obj/jiasha.c::do_move`**（新 `ItemActions.FuzhouJiasha`）
+9. **`obj/jiasha.c::setup`/`do_move`**（新 `ItemActions.FuzhouJiasha`）
+   - `setup` 初始化 `name`/`weight`/`value` 等静态属性，由 UCL `items.jiasha` 静态项直接承载，无独立 EX 模块。
    - UCL 物品动作 `move = "do_move_jiasha"`；非巫师（`meta.password` 为空）播毒气并 `Damage.die/1`；巫师播「呛得$N直打喷嚏」。
    - **LPC 原版死分支**：`jiasha.c` 先 `set("book_got", 1)` 再判 `! query("book_got")`，故「滚出一本书到怀中 / new("/clone/book/kuihua")」恒不可达；忠实保留该顺序，不擅自修复。
 

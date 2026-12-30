@@ -20,17 +20,17 @@
 | 3 | `d/heimuya/fenggate.c` | heimuya | CONDITIONAL BRANCHES (valid_leave) | —（同上 baigate，属后续 valid_leave 专项） | ⏳ 待 valid_leave 专项 |
 | 4 | `d/heimuya/house1.c` | heimuya | CONDITIONAL BRANCHES (create) | —（随机事件 create，属后续 NPC/房间专项） | ⏳ 待 NPC 专项 |
 | 5 | `d/heimuya/huoting.c` | heimuya | CONDITIONAL BRANCHES (do_circle) + UNHANDLED FUNCTION: do_circle | `lib/kantele/world/room_actions/heimuya/huoting/circle.ex` + `room_action_handlers.ex` `"heimuya:huoting"` | ✅ 已注册 |
-| 6 | `d/heimuya/insert.c` | heimuya | Generic LPC file，Requires manual conversion | —（`insert.c` 为通用 LPC 文件，需人工转换，属后续专项） | ⏳ 待手工转换 |
+| 6 | `d/heimuya/insert.c` | heimuya | Generic LPC file，Requires manual conversion | —（`insert.c` 为通用 LPC 文件，`help`/`main` 需人工转换，属后续专项） | ⏳ 待手工转换 |
 | 7 | `d/heimuya/qinggate.c` | heimuya | CONDITIONAL BRANCHES (valid_leave) | —（属后续 valid_leave 专项） | ⏳ 待 valid_leave 专项 |
 | 8 | `d/heimuya/shanya1.c` | heimuya | CONDITIONAL BRANCHES (valid_leave) | `data/world/heimuya.ucl` `rooms.shanya1.valid_leave`（新增：`dir == "north" && objectp(present("wang cheng", this_object()))`） | ✅ 新增 UCL |
 | 9 | `d/heimuya/shanya3.c` | heimuya | CONDITIONAL BRANCHES (do_float/do_enter) + UNHANDLED FUNCTION: do_float/do_enter/down1/down2 | `lib/kantele/world/room_actions/heimuya/shanya3/float.ex` + `lib/kantele/world/room_actions/heimuya/shanya3/enter.ex` + `room_action_handlers.ex` `"heimuya:shanya3"` | ✅ 已注册 |
 | 10 | `d/heimuya/tian1.c` | heimuya | CONDITIONAL BRANCHES (valid_leave) | —（`sang sanniang` 存在检查 + 家族/性别门控，属后续 valid_leave 专项） | ⏳ 待 valid_leave 专项 |
 | 11 | `d/heimuya/tiangate.c` | heimuya | CONDITIONAL BRANCHES (valid_leave) | —（属后续 valid_leave 专项） | ⏳ 待 valid_leave 专项 |
 | 12 | `d/heimuya/up1.c` | heimuya | CONDITIONAL BRANCHES (do_float) + UNHANDLED FUNCTION: do_float | `lib/kantele/world/room_actions/heimuya/up1/float.ex` + `room_action_handlers.ex` `"heimuya:up1"` | ✅ 已注册 |
-| 13 | `d/heimuya/up2.c` | heimuya | do_insert/close_passage/arrive/on_board/check_trigger 等 | `lib/kantele/world/room_actions/vehicle_trigger.ex` `"heimuya:up2"` + `room_action_handlers.ex` | ✅ 已注册 |
-| 14 | `d/heimuya/up3.c` | heimuya | do_insert/close_passage/arrive/on_board/check_trigger 等 | `lib/kantele/world/room_actions/vehicle_trigger.ex` `"heimuya:up3"` + `room_action_handlers.ex` | ✅ 已注册 |
-| 15 | `d/heimuya/up4.c` | heimuya | do_insert/close_passage/arrive/on_board/check_trigger 等 | `lib/kantele/world/room_actions/vehicle_trigger.ex` `"heimuya:up4"` + `room_action_handlers.ex` | ✅ 新增 UCL/config |
-| 16–20 | `d/heimuya/npc/*.c`、`d/heimuya/obj/*.c` | heimuya | greeting/init/create 等 | —（NPC/物品静态定义，由 UCL 静态数据等价覆盖；greeting/init 按 NpcGreeting 系统） | ✅ UCL 静态覆盖 |
+| 13 | `d/heimuya/up2.c` | heimuya | do_insert/close_passage/arrive/on_board/check_trigger/`reset` 等 | `lib/kantele/world/room_actions/vehicle_trigger.ex` `"heimuya:up2"` + `room_action_handlers.ex` | ✅ 已注册 |
+| 14 | `d/heimuya/up3.c` | heimuya | do_insert/close_passage/arrive/on_board/check_trigger/`reset` 等 | `lib/kantele/world/room_actions/vehicle_trigger.ex` `"heimuya:up3"` + `room_action_handlers.ex` | ✅ 已注册 |
+| 15 | `d/heimuya/up4.c` | heimuya | do_insert/close_passage/arrive/on_board/check_trigger/`reset` 等 | `lib/kantele/world/room_actions/vehicle_trigger.ex` `"heimuya:up4"` + `room_action_handlers.ex` | ✅ 新增 UCL/config |
+| 16–20 | `d/heimuya/npc/*.c`、`d/heimuya/obj/*.c`、`npc/obj/*.c` | heimuya | greeting/init/`attempt_apprentice`/create 等 | —（NPC/物品静态定义，由 UCL 静态数据等价覆盖；`npc/huang.c` 的 `attempt_apprentice` 由 UCL `apprentice.deny_all` 承载；greeting/init 按 NpcGreeting 系统） | ✅ UCL 静态覆盖 |
 
 ## 已实现的 engine 代码
 

@@ -24,9 +24,13 @@ Zone：`huanggong`
 ## 块 2：d/huanggong/shufang.c（do_press — 御书房暗门）
 
 - **LPC 源文件**：`C:/files/git/mud/d/huanggong/shufang.c`
-- **原注释内容**：`do_press(arg)`：arg=="desk" 时 message_vision「墙上书架列开一道暗门」，否则无动作。
-- **ex 实现位置**：**跳过**。LPC `do_press` 触发的暗门目标 `huanggong:mishi` 在 LPC 源中不存在（`mishi.c` 缺失，空目标死内容）。ex 中不复现无法到达的暗门，不构成信息丢失。已在 `data/world/huanggong.ucl` 中保留 `actions = { press = "do_press" }` 声明，但无 handler 注册（未拦截，走全局命令路径，零行为影响）⚠️（已记录，合理跳过）
-- **判定**：LPC 原文目标不存在，ex 中按「空目标不落实」处理，等价保真。
+- **原注释内容**：
+  - `do_press(arg)`：arg=="desk" 时 message_vision「墙上书架列开一道暗门」，否则无动作。
+  - `close`：LPC 标准 efun，关闭出口/门。shufang.c 中未显式绑定动词，由 ex 通用命令系统覆盖。
+- **ex 实现位置**：
+  - `do_press`：**跳过**。LPC `do_press` 触发的暗门目标 `huanggong:mishi` 在 LPC 源中不存在（`mishi.c` 缺失，空目标死内容）。ex 中不复现无法到达的暗门，不构成信息丢失。已在 `data/world/huanggong.ucl` 中保留 `actions = { press = "do_press" }` 声明，但无 handler 注册（未拦截，走全局命令路径，零行为影响）⚠️（已记录，合理跳过）
+  - `close`：`lib/kantele/character/commands/close_command.ex` `Kantele.Character.CloseCommand`（对应 LPC `cmds/std/close.c`），门状态由 `Kantele.World.DoorState` 统一管理，成功广播 `broadcast_vision`。与 LPC `close_door/2` 行为等价 ✅
+- **判定**：`do_press` 空目标合理跳过；`close` 由 CloseCommand 通用实现覆盖。等价保真。
 
 ---
 

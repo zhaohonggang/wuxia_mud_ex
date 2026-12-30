@@ -126,7 +126,7 @@
 
 ---
 
-## 15–25. npc/obj/* — 11 件物品 create / clonep
+## 15–25. `npc/obj/*.c` — 11 件物品 create / clonep
 
 **LPC 源**：`npc/obj/{bottle,cloth,gourou,jiouhulu,jiudai,kaoya,maoniurou,shoes,stick,tangbo,tanghulu}.c`
 

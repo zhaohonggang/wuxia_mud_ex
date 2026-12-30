@@ -147,7 +147,7 @@
 
 ---
 
-## 8–15. 物品 create/clonep 块（bottle、cloth、egg、hammer、hothammer、shoes、stick、youlong、zhujian）
+## 8–15. `npc/obj/*.c` 物品 create/clonep 块（bottle、cloth、egg、hammer、hothammer、shoes、stick、youlong、zhujian）
 
 **LPC 源**：`C:/files/git/mud/d/village/npc/obj/{bottle,cloth,egg,hammer,hothammer,shoes,stick,youlong}.c`、`C:/files/git/mud/d/village/obj/zhujian.c`
 

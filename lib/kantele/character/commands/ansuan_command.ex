@@ -16,7 +16,8 @@ defmodule Kantele.Character.AnsuanCommand do
   7. `query("can_speak")` / `living(target)` / `query("jing", 1) >= 100`；
   8. `valid_leave(me, where)`（本端口走 `Kantele.World.exit_veto_message/2` 回查
      房间 `exit_vetoes` 的 `notify_fail` 原文）；
-  9. `accept_ansuan(me)`（玩家/守卫接受，fighter 类 NPC 拒绝）；
+  9. `accept_ansuan(me)`（玩家/守卫接受，fighter 类 NPC 拒绝；NPC 自写覆写文案
+     由 UCL 顶层 `ansuan_msg` 提供，如 tulong 会场/万安寺与 yitian 众高手）；
   10. `default_dirs` / `default_undirs` 方向中文、`gender == "女性"` → 倩影/人影；
   11. 突袭判定 `random(me.exp) > target.exp/2 && !is_guarder()`：成功让目标
       `start_busy(random(4)+2)`，失败则目标立刻反击一记；
@@ -210,8 +211,8 @@ defmodule Kantele.Character.AnsuanCommand do
       veto = veto_message(conn, me.room_id, where) ->
         reject(conn, to_string(veto))
 
-      not accepts_ansuan?(target) ->
-        reject(conn, "一个#{target.name}有什么好暗算的？\n")
+      deny = ansuan_deny(target) ->
+        reject(conn, deny)
 
       true ->
         execute(conn, me, target, where, target_room_id)
@@ -443,6 +444,30 @@ defmodule Kantele.Character.AnsuanCommand do
 
   # LPC accept_ansuan：clone/user/user.c（玩家）与 npc.c（守卫分支）接受；
   # inherit/char/fighter.c 覆盖为「一个X有什么好暗算的？」拒绝。
+  #
+  # 个别 NPC 自行覆写 `accept_ansuan` 返回 notify_fail 专属文案（全库 13 个：
+  # tulong 会场/万安寺 7 个、yitian 5 个、item/zhang），UCL 顶层 `ansuan_msg`
+  # 落位后在此优先采用。
+  defp ansuan_accept(%{meta: %{ansuan_msg: msg}}) when is_binary(msg) and msg != "" do
+    {:deny, msg <> "\n"}
+  end
+
+  defp ansuan_accept(target) do
+    if accepts_ansuan?(target) do
+      :ok
+    else
+      {:deny, "一个#{target.name}有什么好暗算的？\n"}
+    end
+  end
+
+  # 拒绝则返回文案，允许返回 nil（供 cond 直接用）。
+  defp ansuan_deny(target) do
+    case ansuan_accept(target) do
+      {:deny, msg} -> msg
+      :ok -> nil
+    end
+  end
+
   defp accepts_ansuan?(%{meta: %PlayerMeta{}}), do: true
 
   defp accepts_ansuan?(%{meta: meta}) when is_map(meta) do

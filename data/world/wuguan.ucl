@@ -1201,6 +1201,8 @@ chats = [
       name = "武敦儒"
       aliases = ["wu dunru", "wu", "dunru"]
       description = "他是郭靖大弟子，相貌和蔼，一天到晚笑呵呵的。"
+  # LPC wudunru.c::receive_damage/receive_wound 空覆写（return;）：免疫伤害
+  damage_immune = true
   title = "郭靖大弟子"
   nickname = "消息灵通"
   gender = "男性"

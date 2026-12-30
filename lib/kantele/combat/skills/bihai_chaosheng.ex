@@ -150,13 +150,20 @@ defmodule Kantele.Combat.Skills.BihaiChaosheng do
 
                     # LPC: obs[i]->receive_damage("jing", damage, me);
                     #      obs[i]->receive_wound("jing", damage / 3, me);
-                    target_vitals =
-                      target.meta.vitals
-                      |> Vitals.damage(:jing, damage)
-                      |> Vitals.wound(:jing, div(damage, 3))
-
+                    # LPC `receive_damage`/`receive_wound` 空覆写 NPC（damage_immune）免疫
                     target =
-                      %{target | meta: %{target.meta | vitals: target_vitals}}
+                      case target.meta do
+                        %{damage_immune: true} ->
+                          target
+
+                        meta ->
+                          target_vitals =
+                            meta.vitals
+                            |> Vitals.damage(:jing, damage)
+                            |> Vitals.wound(:jing, div(damage, 3))
+
+                          %{target | meta: %{meta | vitals: target_vitals}}
+                      end
 
                     acc = put_character(acc, target)
 

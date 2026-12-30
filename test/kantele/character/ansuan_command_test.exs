@@ -183,6 +183,28 @@ defmodule Kantele.Character.AnsuanCommandTest do
       assert output_text(AnsuanCommand.run(conn, %{"rest" => "李四 at north"})) =~
                "都已经这样了"
     end
+
+    test "NPC 自写 accept_ansuan 文案优先（UCL ansuan_msg，如 tulong 常金鹏）" do
+      npc = %Kalevala.Character{
+        id: "npc-1",
+        name: "常金鹏",
+        pid: other_pid(),
+        room_id: @target_room,
+        attributes: %{},
+        inventory: [],
+        meta: %Kantele.Character.NonPlayerMeta{
+          vitals: %Vitals{jing: 2000, neili: 9000, qi: 5000, max_qi: 5000},
+          stats: %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, combat_exp: 0},
+          combat: Kantele.Character.Combat.new(),
+          ansuan_msg: "你刚想暗算，可是只见会场里黑压压的挤满了人，根本看不清楚。"
+        }
+      }
+
+      conn = build(player(), target_room: target_room([npc]))
+
+      assert output_text(AnsuanCommand.run(conn, %{"rest" => "常金鹏 at north"})) =~
+               "只见会场里黑压压的挤满了人"
+    end
   end
 
   describe "ansuan 执行（LPC main 后半段）" do

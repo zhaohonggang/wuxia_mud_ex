@@ -85,7 +85,7 @@ Zone：`motianya`
     - `die/2`（第 1609 行起）：NPC 死亡标准流程（奖励、尸体、复活调度等）。
     - `maybe_npc_custom_death/2`（第 1939 行起）：新增 `msgs` 房间广播支持，在 `chat`/`rumor`/`open_exit` 逻辑之前，以 `Room.tell_room/2` 逐条把 `death.msgs` 广播到死亡房间（对应 LPC `say()`/`message_vision()`）。现有 NPC（如 kurong）仅用 `chat`/`rumor`，不受影响。
 
-- **判定**：`die()` 两句遗言在 NPC 死亡前广播，随后走标准死亡流程，与 LPC 等价（缺口已补齐）。
+- **判定**：`die` 两句遗言在 NPC 死亡前广播，随后走标准死亡流程，与 LPC 等价（缺口已补齐）。
 
 ---
 

@@ -145,6 +145,12 @@ defmodule Kantele.Character.GiveEvent do
       {:shaolin_du} ->
         Kantele.World.ShaolinDuAccept.handle(conn, npc, item_instance, data, from_name)
 
+      {:shaolin_chuanfu} ->
+        Kantele.World.ShaolinGiveAccept.handle(conn, npc, item_instance, data, from_name)
+
+      {:shaolin_yuzu} ->
+        Kantele.World.ShaolinGiveAccept.handle(conn, npc, item_instance, data, from_name)
+
       {:jiumozhi_book, rule} ->
         Kantele.World.JiumozhiBookAccept.handle(conn, npc, item_instance, data, from_name, rule)
 
@@ -341,8 +347,14 @@ defmodule Kantele.Character.GiveEvent do
           {:zhenyuan_wangweiyang, _rule} ->
             acc
 
-          {:shaolin_du} ->
-            acc
+      {:shaolin_du} ->
+        acc
+
+      {:shaolin_chuanfu} ->
+        acc
+
+      {:shaolin_yuzu} ->
+        acc
 
           {:jiumozhi_book, _rule} ->
             acc
@@ -641,6 +653,16 @@ defmodule Kantele.Character.GiveEvent do
   # #834 王维扬 accept_object：引荐信 / 厚背紫金刀命中即交给专用处理器。
   defp rule_hit(%{kind: "zhenyuan_wangweiyang"} = rule, item) do
     if rule.id == item.id, do: {:zhenyuan_wangweiyang, rule}, else: :miss
+  end
+
+  # #67 少林汉水船夫 / 狱卒收钱：命中即交给 Kantele.World.ShaolinGiveAccept 处理
+  # （含 10 秒后 goto_peer / close_door 延时回调）。
+  defp rule_hit(%{kind: "shaolin_chuanfu"}, item) do
+    if KItem.is_currency?(item), do: :shaolin_chuanfu, else: :miss
+  end
+
+  defp rule_hit(%{kind: "shaolin_yuzu"}, item) do
+    if KItem.is_currency?(item), do: :shaolin_yuzu, else: :miss
   end
 
   # 少林三老收黑索/赐物：命中即交给 Kantele.World.ShaolinDuAccept 处理。

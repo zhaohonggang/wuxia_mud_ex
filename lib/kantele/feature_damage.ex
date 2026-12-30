@@ -77,6 +77,10 @@ defmodule Kantele.Feature.Damage do
       type not in [:qi, :jing] ->
         {:error, "Damage type must be :qi or :jing"}
 
+      damage_immune?(character) ->
+        # LPC `void receive_damage(...) { return; }` 空覆写（plot 保护 NPC 免疫伤害）
+        {:ok, character}
+
       true ->
         character = update_last_damage(character, who)
 
@@ -106,6 +110,10 @@ defmodule Kantele.Feature.Damage do
 
       type not in [:qi, :jing] ->
         {:error, "Damage type must be :qi or :jing"}
+
+      damage_immune?(character) ->
+        # LPC `void receive_wound(...) { return; }` 空覆写（plot 保护 NPC 免疫创伤）
+        {:ok, character}
 
       true ->
         character = update_last_damage(character, who)
@@ -611,6 +619,10 @@ defmodule Kantele.Feature.Damage do
   end
 
   # ---- 内部辅助 ----
+
+  # LPC `receive_damage`/`receive_wound` 空覆写（plot 保护 NPC）：免疫伤害。
+  defp damage_immune?(%{meta: %{damage_immune: true}}), do: true
+  defp damage_immune?(_character), do: false
 
   defp update_last_damage(character, who) do
     if who && who != Map.get(damage_state(character), :last_damage_from) do

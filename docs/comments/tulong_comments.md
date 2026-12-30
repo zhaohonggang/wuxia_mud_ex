@@ -94,3 +94,74 @@ UCL 为四件物品回填 `actions`（`verb` / `handler`），并修正 `zhenjin
 | 引擎 | `lib/kantele/world/item_action_handlers.ex`、`room_action_handlers.ex`、`npc_action_handlers.ex`、`room_item_init.ex`、`npc_init.ex`、`npc_init/quanzhen.ex`、`npc_actions/bi.ex` | 注册表与接线 |
 | 测试（新增） | `test/kantele/world/tulong_comments_test.exs` | 回归测试 |
 | 测试 | `test/kantele/world/room_action_handlers_test.exs` | 同步已注册房间清单 |
+| 引擎 | `lib/kantele/character.ex` | `NonPlayerMeta` 新增 `damage_immune` / `ansuan_msg`（均进 `Meta.Trim`） |
+| 引擎 | `lib/kantele/world/loader.ex` | `damage_immune` / `ansuan_msg` 落位；`parse_engage/1` 列表子句合并重复 `engage` 块（先出现优先） |
+| 引擎 | `lib/kantele/character/events/combat_event.ex`、`lib/kantele/feature_damage.ex`、`lib/kantele/character/combat.ex`、`lib/kantele/combat/skills/{bihai_chaosheng,chinese_anthem}.ex` | `damage_immune` 消费（直接伤害/创伤免疫，等价 LPC 空覆写 `receive_damage`/`receive_wound`） |
+| 引擎 | `lib/kantele/character/commands/ansuan_command.ex` | 暗算拒绝优先采用 NPC `ansuan_msg`（LPC `accept_ansuan` 的 notify_fail 文案） |
+| UCL | `data/world/tulong.ucl` | 7 个会场 NPC + 5 个万安寺 NPC 补 `ansuan_msg`；ada/aer/asan/he/zhao 补 `kill` 拒绝规则；yin/zhang/zhao 补 `damage_immune` |
+| UCL | `data/world/{beijing,death,item,wuguan}.ucl` | `matong` / `ghost` / `item:zhang` / `wudunru` 补 `damage_immune`；`item:zhang` 补 `ansuan_msg` |
+| 测试 | `test/kantele/world/loader_meta_test.exs`、`test/kantele/feature_damage_test.exs`、`test/kantele/character/ansuan_command_test.exs` | 随机配装 / 重复 engage 合并 / damage_immune / ansuan_msg 断言 |
+
+## 七、UNHANDLED FUNCTION 与未提及源文件全量对照（v2 审查补齐）
+
+`scripts/review_comments_migration.py tulong` 复查：59 块 / 123 条 UNHANDLED FUNCTION 记录，其中 32 个源文件未在本文档提及、75 条函数未登记归属。逐条对照 LPC 源码与 EX 实现后补齐如下。
+
+### 7.1 未提及源文件（32 个）对照表
+
+| LPC 源 | 实体 | EX 落位 |
+|---|---|---|
+| `tulong/npc/chang.c` | 常金鹏（`tulong:chang`） | UCL `characters "chang"`；`NpcActions.Bi`（`do_bi` / `do_get` / `put` / `begin` / `die` / `unconcious`）；`engage` + `ansuan_msg` |
+| `tulong/npc/guo.c` | 过三拳 | UCL `characters "guo"`；`NpcActions.Bi`（`do_bi` / `do_get` / `begin` / `die`）；`engage` + `ansuan_msg` |
+| `tulong/npc/mai.c` | 麦鲸 | UCL `characters "mai"`；`NpcActions.Bi`（`do_get` / `begin` / `die` / `guo` / `unconcious`）；`engage` + `ansuan_msg` |
+| `tulong/npc/yin.c` | 殷素素 | UCL `characters "yin"`；`NpcActions.Yun`（`do_yun`）；`damage_immune` + `ansuan_msg`；`engage` |
+| `tulong/npc/yuan.c` | 元广波 | UCL `characters "yuan"`；`NpcActions.Bi`（`do_get` / `begin` / `die` / `unconcious`）；`engage` + `ansuan_msg` |
+| `tulong/npc/huiyue.c` | 辉月使（`F_MASTER`/`F_COAGENT`，仅 `create` 的 `clonep()` 分支） | UCL `characters "huiyue"` |
+| `tulong/npc/liuyun.c` | 流云使（`F_MASTER`/`F_GUARDER`，仅 `create`） | UCL `characters "liuyun"` |
+| `tulong/npc/miaofeng.c` | 妙风使（仅 `create`） | UCL `characters "miaofeng"` |
+| `tulong/npc/obj/bosi.c` | 波斯教服（`CLOTH`） | UCL `items "bosi"` |
+| `tulong/npc/obj/flag.c` | 大旗（`CLUB`） | UCL `items "flag"` |
+| `tulong/npc/obj/hammer.c` | 西瓜锤（`HAMMER`） | UCL `items "hammer"` |
+| `tulong/npc/obj/jiaofu.c` | 天鹰教服（`CLOTH`） | UCL `items "jiaofu"` |
+| `tulong/npc/obj/ling.c` | 寒铁令（`SWORD`） | UCL `items "ling"` |
+| `tulong/obj/stone.c` | 大石头（仅 `create`） | UCL `items "stone"` |
+| `tulong/obj/xuantie-ling.c` | 玄铁令（仅 `create`） | UCL `items "xuantie_ling"` |
+| `yitian/npc/ada.c` | 阿大 | UCL `characters "ada"`；`NpcActions.Yitian`（`begin` / `unconcious`）；`engage`（`kill` 拒绝）+ `ansuan_msg` |
+| `yitian/npc/aer.c` | 阿二 | UCL `characters "aer"`；`NpcActions.Yitian`（`begin` / `die`）；`engage`（`kill` 拒绝）+ `ansuan_msg` |
+| `yitian/npc/asan.c` | 阿三 | UCL `characters "asan"`；`NpcActions.Yitian`（`begin` / `die`）；`engage`（`kill` 拒绝）+ `ansuan_msg` |
+| `yitian/npc/he.c` | 何太冲 | UCL `characters "he"`；`NpcActions.Yitian`（`begin` / `die`）；`engage`（`kill` 拒绝）+ `ansuan_msg` |
+| `yitian/npc/li4.c` | 李四摧（`F_UNIQUE`，仅 `create`） | UCL `characters "li4"` |
+| `yitian/npc/qian2.c` | 钱二败（`F_UNIQUE`） | UCL `characters "qian2"` |
+| `yitian/npc/sun3.c` | 孙三毁（`F_UNIQUE`） | UCL `characters "sun3"` |
+| `yitian/npc/wang8.c` | 王八衰（`F_UNIQUE`） | UCL `characters "wang8"` |
+| `yitian/npc/wu6.c` | 吴六破（`F_UNIQUE`） | UCL `characters "wu6"` |
+| `yitian/npc/zhao1.c` | 赵一伤（`F_UNIQUE`） | UCL `characters "zhao1"` |
+| `yitian/npc/zheng7.c` | 郑七灭（`F_UNIQUE`） | UCL `characters "zheng7"` |
+| `yitian/npc/zhou5.c` | 周五输（`F_UNIQUE`） | UCL `characters "zhou5"` |
+| `yitian/npc/obj/gong.c` | 点金盘龙弓（`HANDS`） | UCL `items "gong"` |
+| `yitian/npc/obj/jian.c` | 倚天剑（`SWORD`） | UCL `items "jian"` |
+| `yitian/npc/obj/spear.c` | 镔铁长枪（`CLUB`） | UCL `items "spear"` |
+| `yitian/npc/obj/tiezhang.c` | 精铁杖（`STAFF`） | UCL `items "tiezhang"` |
+| `yitian/npc/obj/tongbo.c` | 铜钹（`HAMMER`） | UCL `items "tongbo"` |
+
+> `huiyue` / `liuyun` / `miaofeng` / `li4` 等 8 个 `F_UNIQUE` 文件在 LPC 里只有 `create()` 的属性设定，EX 的 UCL 角色块已完整承载（属性 / 技能 / 携带物 / 问询）。
+
+### 7.2 UNHANDLED FUNCTION（75 条）归属
+
+| 函数 | 出现 NPC | EX 落位 |
+|---|---|---|
+| `accept_ansuan` | chang / guo / mai / yin / yuan / ada / aer / asan / he（另 qqq、zhang 同源） | `AnsuanCommand` 通用拒绝 + UCL `ansuan_msg`（本批新增：LPC `notify_fail` 专属文案） |
+| `accept_fight` / `accept_hit` / `accept_kill` | 同上 + yin / zhang / guo / mai / yuan | UCL `engage = { fight/hit/kill }` → `Loader.parse_engage/1` → `Kantele.Npc.EngageRule.decide/5`；ada/aer/asan/he/zhao 的 `kill` 拒绝规则本批补齐（LPC `notify_fail` 文案保留为 `msg`） |
+| `receive_damage` / `receive_wound` | yin（另 zhang、zhao、beijing/matong、death/ghost、item/zhang、wuguan/wudunru 同源） | UCL `damage_immune = true` → `Feature.Damage.receive_damage/4` / `receive_wound/4`、`CombatEvent.apply_hit/4`、`Combat.apply_damage/2`（本批新增） |
+| `do_bi` / `do_get` / `put` / `begin` / `die` / `unconcious` / `guo` | chang / guo / mai / yuan | `Kantele.World.NpcActions.Bi`（玩家侧 `run/2` + NPC 侧 `on_begin/2` + `DownHandlers`） |
+| `begin` / `die` / `unconcious` | ada / aer / asan / he | `Kantele.World.NpcActions.Yitian`（`run/2` + `on_begin/2` + `resolve/2` + 胜负标记 `win_he`/`win_asan`/`win_aer`） |
+| `do_yun` | yin（另 yitian/zhao） | `Kantele.World.NpcActions.Yun`（`roar` 台词 + 战斗触发） |
+| `storm2` / `storm3` / `storm4` / `storm5` / `storm6` | zhang | `Kantele.World.NpcActions.TulongZhang`（`@storm_visions` 依次投递的延时雷暴文案链） |
+| `arrive1` / `arrive2` / `moveto` | `tulong/haigang.c` | `Kantele.World.RoomActions.Tulong.HaigangAccept`（`do_accept` 后 `Process.send_after` 三段 `call_out` 驱动开船/漂流/靠岸） |
+| `do_dao` | `tulong/boat2.c` | `Kantele.World.RoomActions.Tulong.Boat2Break`（`break boat` 砸桅杆、`dao` temp 与 `daobian` 放行） |
+| `setup` | `obj/miji.c` / `obj/yishu.c` / `obj/zhenjing.c` | LPC 中为空函数体 `{}`，无运行逻辑；三册秘笈的 `do_du` / `yanjiu` 由 `Kantele.World.ItemActions.TulongBookDu` 承载，物品 `actions` 落在 UCL |
+
+### 7.3 本批顺带修复的引擎缺口
+
+1. **`damage_immune`（LPC `receive_damage`/`receive_wound` 空覆写）**：`NonPlayerMeta.damage_immune` + UCL 顶层 `damage_immune = true`，在 `CombatEvent.apply_hit/4`、`Feature.Damage.receive_damage/4`、`receive_wound/4`、`Combat.apply_damage/2` 以及两个跨房间绝招技能（`bihai_chaosheng` / `chinese_anthem`）中短路，血量不因攻击变化。落位：tulong `yin`/`zhang`/`zhao`、beijing `matong`、death `ghost`、item `zhang`、wuguan `wudunru`（LPC 全库 7 个此类覆写文件全覆盖）。
+2. **`ansuan_msg`（LPC `accept_ansuan` 覆写文案）**：`NonPlayerMeta.ansuan_msg` + UCL 顶层 `ansuan_msg`，`AnsuanCommand` 在拒绝分支优先输出该文案。落位：tulong 7 个会场 NPC + 5 个万安寺 NPC、item `zhang`（LPC 全库 13 个此类覆写文件全覆盖）。
+3. **重复 `engage` 块合并**：14 个 UCL 区存在同一角色多个 `engage = {...}` 块，Elias 解析为值列表，`parse_engage/1` 此前只匹配 map 导致整块丢失。新增列表子句按「先出现优先」逐键合并（转换器块带 `msg`/`retaliate` 优先，简化块补缺），tulong 的 chang/guo/mai/yin/yuan/zhang/he/zhao 均恢复完整开战规则。

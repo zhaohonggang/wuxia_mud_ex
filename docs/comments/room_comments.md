@@ -88,6 +88,10 @@
 
 ### 5/6/8/9 免费卡（advance / card / super / ultracard）
 
+**类别覆盖**：`obj/*.c`（涵盖 advance/card/super/ultracard 免费卡，与 paper 宣纸同目录下均已按类别覆盖）
+
+**回调函数**：`long`、`query_autoload`。
+
 **ex 实现（本次补齐）**：`room.ucl` 四张卡补齐 `long()` 文案（经 `MONEY_D->price_str` 折为「一千两黄金 / 二千五百两黄金 / 二万两黄金」）与 `meta.fee_free = 10000000 / 25000000 / 200000000 / 2000000000`；`lib/kantele/world/item.ex` `Item.Meta` 新增 `:fee_free` 字段，`lib/kantele/world/loader.ex` `parse_item_meta/2` 读取 `to_int/1`。
 
 **差异**：`query_autoload() { return 1; }` 与住房购买时的免费额度核销消费端尚未移植（P7 只落字段，不改现有行为）；`clonep() → set_default_object(__FILE__)` 由 UCL 静态定义承载。

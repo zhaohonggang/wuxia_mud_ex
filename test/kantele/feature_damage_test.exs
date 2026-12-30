@@ -235,4 +235,48 @@ defmodule Kantele.Feature.DamageTest do
     assert result.meta.vitals.food == 0
     assert result.meta.vitals.water == 4
   end
+
+  # ---- damage_immune（LPC `void receive_damage(...) { return; }` 空覆写） ----
+
+  defp immune_character do
+    %Character{
+      id: "npc:test-immune",
+      name: "殷素素",
+      pid: self(),
+      room_id: "tulong:haigang",
+      inventory: [],
+      meta: %Kantele.Character.NonPlayerMeta{
+        vitals: %Kantele.Character.Vitals{
+          base_qi: 150,
+          qi: 150,
+          max_qi: 150,
+          base_jing: 120,
+          jing: 120,
+          max_jing: 120,
+          neili: 100,
+          max_neili: 100
+        },
+        damage_immune: true
+      }
+    }
+  end
+
+  test "damage_immune NPC 的 receive_damage 不扣血（LPC 空覆写 return）" do
+    assert {:ok, result} = Damage.receive_damage(immune_character(), :qi, 50)
+    assert result.meta.vitals.qi == 150
+    assert result.meta.vitals.jing == 120
+  end
+
+  test "damage_immune NPC 的 receive_wound 不受伤" do
+    assert {:ok, result} = Damage.receive_wound(immune_character(), :qi, 50)
+    assert result.meta.vitals.qi == 150
+  end
+
+  test "非 damage_immune 的普通 NPC 仍正常扣血" do
+    base = immune_character()
+    c = %{base | meta: %{base.meta | damage_immune: false}}
+
+    assert {:ok, result} = Damage.receive_damage(c, :qi, 50)
+    assert result.meta.vitals.qi == 100
+  end
 end

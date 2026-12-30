@@ -13,7 +13,7 @@
 | `yushi.c` | `do_move table` | 已实现：`RoomActions.Shenfeng.Yushi.Move`（须 `marks/爬1`、读完即删、双向开 `enter`↔`yongdao5`）。 |
 | `obj/skeleton1.c`、`obj/skeleton2.c` | `do_move` | 已实现：`shenfeng.ucl` 物品动作 `do_move_shenfeng_skeleton` → `ItemActions.LonelyBook`（单件 `clone_lib:zhujian2` / `zhujian3` 放房间地面，已领播「可是什么也没发现」）。 |
 | `npc/jinxiangyu.c` | `init` / `greeting` switch 池 | 已实现：`characters.jinxiangyu` 静态 `greetings` 两句池 + `init.add_actions = ["buy","list"]`，由 `MoveEvent.greet/2` 随机择一。 |
-| `npc/seller.c`、`obj/{skeleton,yudao,yufu,yujian}.c`、`npc/obj/{duandao,duanjian}.c` | `create()` 静态字段 | 已在 UCL；本轮补齐 `qcloth`/`ycloth` 的 `armor_prop`、`skeleton3` 的 `is_container`/`max_encumbrance`（见下）。 |
+| `npc/seller.c`、`obj/{skeleton,yudao,yufu,yujian}.c`、`npc/obj/{duandao,duanjian}.c` | `create()` 静态字段 | 已在 UCL；本轮补齐 `qcloth`/`ycloth` 的 `armor_prop`、`skeleton3` 的 `is_container`/`max_encumbrance`（见下）。`npc/obj/*.c` 与 `obj/*.c` 均按类别覆盖。 |
 
 ## 二、本轮补齐的缺口
 

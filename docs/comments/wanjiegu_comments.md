@@ -28,7 +28,7 @@
 
 ### 三、装备与物品（36 块）
 
-12. 33 个 `npc/obj/*` 与 `obj/*` 块（`belt`、`blake_cloth`、`boots`、`bu_shoes`、`cloth`、`color_dress`、`dress`、`feature`、`fu_cloth`、`gui_dress`、`hat`、`jade_belt`、`liu_dress`、`marry_dress`、`mini_dress`、`moon_dress`、`muyu`、`pink_cloth`、`pink_dress`、`qi_dress`、`qing_cloth`、`red_dress`、`scarf`、`sha_dress`、`shoes`、`shoes2`、`tie_gan`、`xian_cloth`、`xiu_cloth`、`xiu_scarf`、`yan_dress`、`zi_dress`、`cao`、`flower`、`mortar`、`x_drug`）中的 `# if (clonep()) → else` 均为 LPC 蓝图/副本属性模板（`set_default_object(__FILE__)`），静态属性已由 UCL `characters`/`items` 等价覆盖，无行为缺口。
+12. 33 个 `npc/obj/*.c` 与 `obj/*.c` 块（`belt`、`blake_cloth`、`boots`、`bu_shoes`、`cloth`、`color_dress`、`dress`、`feature`、`fu_cloth`、`gui_dress`、`hat`、`jade_belt`、`liu_dress`、`marry_dress`、`mini_dress`、`moon_dress`、`muyu`、`pink_cloth`、`pink_dress`、`qi_dress`、`qing_cloth`、`red_dress`、`scarf`、`sha_dress`、`shoes`、`shoes2`、`tie_gan`、`xian_cloth`、`xiu_cloth`、`xiu_scarf`、`yan_dress`、`zi_dress`、`cao`、`flower`、`mortar`、`x_drug`）中的 `# if (clonep()) → else` 均为 LPC 蓝图/副本属性模板（`set_default_object(__FILE__)`），静态属性已由 UCL `characters`/`items` 等价覆盖，无行为缺口。
 13. `feature.c::query_autoload()` 返回 1：LPC 由 `feature/autoload.c::save_autoload` 在玩家存盘时按 `query_autoload` 决定哪些物品写进 `autoload` 列表；ex 的 `Records.save/1` 直接持久化全部 `inventory` 物品实例，语义上更宽（不会漏存），无需单独字段。
 14. `cao.c` / `mortar.c` 的 `no_shown = 1` 已补入 UCL；`no_get = 1`、`value`、`weight` 原本已在 UCL 中。
 

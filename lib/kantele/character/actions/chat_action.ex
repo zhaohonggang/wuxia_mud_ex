@@ -29,13 +29,19 @@ defmodule Kantele.Character.ChatAction do
             System.monotonic_time(:millisecond)
           )
 
-        publish_message(
-          conn,
-          "rooms:#{conn.character.room_id}",
-          line,
-          [],
-          &publish_error/2
-        )
+        case line do
+          text when is_binary(text) ->
+            publish_message(
+              conn,
+              "rooms:#{conn.character.room_id}",
+              text,
+              [],
+              &publish_error/2
+            )
+
+          action when is_map(action) ->
+            Kantele.World.ChatActions.run(conn, action)
+        end
     end
   end
 

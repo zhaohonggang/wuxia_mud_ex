@@ -5,14 +5,14 @@
 
 ---
 
-## 1、3、6、7. {beimen,dongmen,nanmen,ximen}.c — `look_gaoshi`
+## 1、3、6、7. `beimen.c` / `dongmen.c` / `nanmen.c` / `ximen.c` — `look_gaoshi`
 
-**LPC 源**：`d/suzhou/{beimen,dongmen,nanmen,ximen}.c::look_gaoshi`
+**LPC 源**：`d/suzhou/beimen.c::look_gaoshi`、`d/suzhou/dongmen.c::look_gaoshi`、`d/suzhou/nanmen.c::look_gaoshi`、`d/suzhou/ximen.c::look_gaoshi`
 ```c
 return FINGER_D->get_killer() + "\n苏州知府\n冯正东\n";
 ```
 
-**ex 现状**：`lib/kantele/world/item_desc_handlers.ex` 已注册四门 `"suzhou:" <> id` 的 `finger_d_killer` 处理器（`ItemDescHandlers.FingerDKiller`），四门 UCL `item_desc.gaoshi` 由动态 handler 展开；`lib/kantele/world/room_actions/message_only.ex` 亦无覆盖。
+**ex 现状**：`lib/kantele/world/item_desc_handlers.ex` 已注册四门 `"suzhou:" <> id` 的 `finger_d_killer` 处理器（`ItemDescHandlers.FingerDKiller`），四门 UCL `item_desc.gaoshi` 由动态 handler 展开；`lib/kantele/world/room_actions/message_only.ex` 亦无覆盖。`look_gaoshi` 由 `FingerDKiller` 统一承载，无独立 EX 模块。
 
 **差异**：`FINGER_D->get_killer()` 的随机杀人犯名由 `FingerDKiller` 生成，文案尾部固定「苏州知府 / 冯正东」。
 

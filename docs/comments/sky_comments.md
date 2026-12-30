@@ -97,7 +97,7 @@
 **ex 实现（本次补齐）**：
 - `sky.ucl` `items.heshibi` 增 `actions = [ { verb = "xi" handler = "do_xi_heshibi" } ]`；`ItemActionHandlers` 注册 `"do_xi_heshibi" => {Kantele.World.ItemActions.SkyXi, :run}`
 - `lib/kantele/world/item_actions/sky_xi.ex` 复刻门序：`id(arg)`（经 `Item.matches?`）→ `Combat.busy?` → `Helpers.flag?("power/何氏壁")` → 贴壁起手文案 + `start_busy(60)` → 起链
-- `lib/kantele/character/events/sky_xi_step_event.ex` + `events.ex("character/sky_xi_step")` 以玩家进程自投递实现 `call_out("xiqu1", 5)` → `xiqu2..5(4)` → `xiqu6(2)` → `xiqu7(2)`，每拍逐字广播原文，按 `meta.temp["sky_xi/issued_at"]` 比对防过期定时器
+- `lib/kantele/character/events/sky_xi_step_event.ex` + `events.ex("character/sky_xi_step")` 以玩家进程自投递实现 `call_out("xiqu1", 5)` → `xiqu2` → `xiqu3` → `xiqu4` → `xiqu5` → `xiqu6(2)` → `xiqu7(2)`，每拍逐字广播原文，按 `meta.temp["sky_xi/issued_at"]` 比对防过期定时器
 - `xiqu7`：随机 `exp=30000+random(10000)`、`pot=5000+random(3000)`、`li1/li2=300+random(100)`；四门全过则加经验/潜能（封顶 `Stats.potential_limit`）、加最大内力/精力、全满气血/精/内力/精力/饱食/饮水、`LearnGate.improve_skill("force")`、清全部 condition、置 `meta.env["power/何氏壁"] = 1`、中文数字奖励文案（`chinese_number`）；否则广播惨叫、置 `die_reason` 并 `Damage.die`
 - 末尾广播「何氏壁上的光华渐渐消逝，变成了一堆粉末。」并从背包/房间销毁实例
 
@@ -129,7 +129,7 @@
 
 **原注释**：与 `heshibi.c` 同构，成功门额外要求 `me->query("power/何氏壁")`，成功置 `power/魔尊舍利 = 1`（不提升 `force` 技能）。
 
-**ex 实现（本次补齐）**：`sky.ucl` `items.sheli` 增 `actions = [ { verb = "xi" handler = "do_xi_sheli" } ]`，与 `heshibi` 共用 `SkyXi` + `SkyXiStepEvent`（`kind = "sheli"`）：逐字广播魔尊舍利七拍文案，成功门 `kind != "sheli" or Helpers.flag?(character, "power/何氏壁")`，成功后置 `meta.env["power/魔尊舍利"] = 1`，失败死因「妄图吸取魔尊舍利，结果全身筋脉尽断而亡。」。
+**ex 实现（本次补齐）**：`sky.ucl` `items.sheli` 增 `actions = [ { verb = "xi" handler = "do_xi_sheli" } ]`，与 `heshibi` 共用 `SkyXi` + `SkyXiStepEvent`（`kind = "sheli"`）：`call_out("xiqu1", 5)` → `xiqu2` → `xiqu3` → `xiqu4` → `xiqu5` → `xiqu6(2)` → `xiqu7(2)`，逐字广播魔尊舍利七拍文案，成功门 `kind != "sheli" or Helpers.flag?(character, "power/何氏壁")`，成功后置 `meta.env["power/魔尊舍利"] = 1`，失败死因「妄图吸取魔尊舍利，结果全身筋脉尽断而亡。」。
 
 **差异**：同 `heshibi.c`。
 

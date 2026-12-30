@@ -117,7 +117,7 @@ return guard->permit_pass(me, dir);
 
 **LPC 源**：`d/jueqing/undertan.c`、`underya.c`、`underya2.c`
 
-**ex 现状**：`terrain_move.ex` `@undertan_climb`（`climb tree` → `ontree1`）、`@underya2_jump`（`jump tan` → `underya`）；`room_actions/jueqing/underya.ex` 实现抱石 `marks/抱`、潜水 `tiao` + `call_out(out_water, 6)` 延时出水、攀藤 `climb teng` → `jueqing:jueqing`；`room_action_handlers.ex` 已注册。
+**ex 现状**：`terrain_move.ex` `@undertan_climb`（`climb tree` → `ontree1`）、`@underya2_jump`（`jump tan` → `underya`）；`room_actions/jueqing/underya.ex` 实现抱石 `marks/抱`、潜水 `tiao` + `call_out(out_water, 6)` 延时出水、攀藤 `climb teng` → `jueqing:jueqing`；`room_action_handlers.ex` 已注册。`look_kong` 为 `undertan.c::do_climb` 的内部辅助函数（检查树上空位），由 `@undertan_climb` 一并覆盖，无独立 EX 模块。
 
 **差异**：`call_out` 改引擎 `:timer.apply_after` + `trap/effect`，语义等价。
 

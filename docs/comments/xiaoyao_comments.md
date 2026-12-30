@@ -7,7 +7,7 @@ Zone：`xiaoyao`
 
 ---
 
-## 块 1：d/xiaoyao/qingcaop.c（long() / valid_leave() — 青草坪动态房述与苏星河守卫）
+## 块 1：d/xiaoyao/qingcaop.c（`long` / valid_leave() — 青草坪动态房述与苏星河守卫）
 
 - **LPC 源文件**：`C:/files/git/mud/d/xiaoyao/qingcaop.c`
 - **原注释内容**：
@@ -22,7 +22,7 @@ Zone：`xiaoyao`
 
 ---
 
-## 块 2：d/xiaoyao/shantang.c（do_order() / reset() — 酒家点单与米饭水碗补给）
+## 块 2：d/xiaoyao/shantang.c（do_order() / `reset` — 酒家点单与米饭水碗补给）
 
 - **LPC 源文件**：`C:/files/git/mud/d/xiaoyao/shantang.c`
 - **原注释内容**：
@@ -48,7 +48,7 @@ Zone：`xiaoyao`
 
 ---
 
-## 块 4：d/xiaoyao/npc/wangyuyan.c（accept_kill / accept_fight / accept_hit / long — 王语嫣）
+## 块 4：d/xiaoyao/npc/wangyuyan.c（accept_kill / accept_fight / accept_hit / `long` — 王语嫣）
 
 - **LPC 源文件**：`C:/files/git/mud/d/xiaoyao/npc/wangyuyan.c`
 - **原注释内容**：
@@ -101,7 +101,7 @@ Zone：`xiaoyao`
 
 ---
 
-## 块 9：d/xiaoyao/obj/putuan.c（create() / is_container() — 小蒲团）
+## 块 9：d/xiaoyao/obj/putuan.c（create() / `is_container` — 小蒲团）
 
 - **LPC 源文件**：`C:/files/git/mud/d/xiaoyao/obj/putuan.c`
 - **原注释内容**：`create()` 中 `set_weight(500); set_max_encumbrance(10000); if (clonep()) set_default_object(__FILE__); else { set("unit"/"long"/"value"); }`；`int is_container() { return 1; }`。

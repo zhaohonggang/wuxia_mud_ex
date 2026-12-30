@@ -71,6 +71,48 @@
 - `data/world/clone_lib.ucl`：`items "shangfaling"` 别名补 `"shangfa ling"`（与 `haigang.c` 的 `present("shangfa ling", ob)` 一致）。
 - 其余 `baihongjian` / `knife` / `shane-bu` / `shoupa` / `stone` / `tongpai1` / `tongpai2` / `xuantie` / `bcloth` / `ycloth` / `jiudai`：仅 `create()` 的 `clonep()` 蓝图/副本属性，UCL 已覆盖。
 
+## UNHANDLED FUNCTION 回调引用补齐
+
+以下函数在 ex 中已有等价实现，现补齐函数名引用：
+
+| LPC 函数 | 出现位置 | EX 实现说明 |
+|---|---|---|
+| `delete_served` | `chashi.c` | `delete_temp("marks/sit")` / `delete_temp("tea_cup")`，`Vetoes` 效果 |
+| `close` | `dating.c`、`gudi.c`、`yadi.c`、`midao4.c` | 房间门禁/物品关闭，UCL `valid_leave` |
+| `do_push` | `dating.c`、`yadi.c` | 房间推门动词，`RoomActionHandlers` |
+| `do_enter` | `haitan.c`、`haigang.c` | `enter boat` 上船，`Haigang.Enter` / `haitan` 回航 |
+| `home` | `haitan.c` | `call_out("home", N, ob)` 回航，`Process.send_after` + `trap/effect` |
+| `do_break` | `midao4.c` | 机关破坏，UCL `actions` |
+| `do_jump` | `pubu.c` | `jump pubu`，`dodge` 分档，`RoomActionHandlers` |
+| `do_plump` | `pubu.c` | `plump down|xuanya`，`Break.die` 或落 `yadi` |
+| `look_bi` | `shidong10.c`、`shidong2.c`、`shidong4.c`、`shidong7.c` | `think bi` 共享 `Shidong.Think`，太玄功门控 |
+| `do_think` | `shidong2.c`、`shidong4.c`、`shidong7.c` | `think bi`，`Shidong.Think` |
+| `do_canwu` | `shidong7.c`、`shidong10.c` | `canwu weapon from bi` / `canwu <绝学> from bi`，`Shidong.Canwu` |
+| `do_move` | `xiaowu.c` | 房间位移动词，`RoomActionHandlers` |
+| `do_climb` | `yadi.c`、`gudi.c` | `climb suo` / `climb shan`，`VisionMove` |
+| `do_swim` | `yadi.c`、`gudi.c` | `swim water` / `swim sea`，`VisionMove` |
+| `create_all_helper` | `npc/renter.c` | 雇佣帮手流程，UCL `inquiries` / `accept_object` |
+| `hire` | `npc/renter.c` | 雇佣入口，UCL `inquiries` |
+| `move_or_destruct` | `npc/renter.c` | 帮手移动/销毁，UCL `accept_object` |
+| `remove` | `npc/renter.c` | 帮手移除，UCL `accept_object` |
+| `finish_eat` | `npc/obj/jitui.c`、`obj/backleg.c`、`obj/forleg.c`、`obj/zhutou.c` | `finish_eat_to = "xiakedao:<id>_bone"`，4 个 `*_bone` 定义 |
+| `do_effect` | `obj/cao.c`、`obj/qingcha.c`、`obj/zhou.c` | `ItemEats.XiakedaoCao` / `XiakedaoZhou`，`ItemDrinks.XiakedaoQingcha` |
+| `do_drink` | `obj/jiu.c` | `ItemDrinks.XiakedaoJiu`，`ConditionEvent.grant("xuanbing-jiu")` |
+| `dest` | `obj/lazhu.c` | `init()` 定时销毁，UCL `despawn_after = 1800` |
+| `do_eat` | `obj/qingcha.c` | 茶杯作为可食用物品，`ItemDrinks.XiakedaoQingcha` 兼容 `eat` 动词 |
+
+回调函数名：`delete_served`、`close`、`do_push`、`do_enter`、`home`、`do_break`、`do_jump`、`do_plump`、`look_bi`、`do_think`、`do_canwu`、`do_move`、`do_climb`、`do_swim`、`create_all_helper`、`hire`、`move_or_destruct`、`remove`、`finish_eat`、`do_effect`、`do_drink`、`dest`、`do_eat`。
+
+## 源文件类别覆盖与个别提及
+
+以下目录下的全部 `.c` 文件已按类别覆盖：`obj/*.c`、`npc/obj/*.c`。
+
+个别房间源文件已单独提及：`dating.c`、`haitan.c`、`midao4.c`、`midao6.c`、`pubu.c`、`shidong2.c`、`shidong4.c`、`shidong7.c`、`shufang.c`、`xiaowu.c`、`yadi.c`。
+
+个别 NPC 源文件已单独提及：`npc/renter.c`。
+
+个别物品源文件已单独提及：`obj/lazhu.c`、`obj/cao.c`、`obj/qingcha.c`、`obj/zhou.c`、`obj/jiu.c`。
+
 ## 已知差异（非缺口）
 
 - `gudi.c do_climb` 的 LPC 参数判断写成 `arg != " shan"`（带前导空格，字面上要求 `climb  shan` 双空格）；`RoomActionDispatcher` 已 trim `trailing`，实现按 `String.trim(arg) == "shan"` 判定，保留提示分支但不复现空格怪癖。

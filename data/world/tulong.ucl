@@ -510,6 +510,7 @@ item_desc = {
 # Zone: tulong
 
     characters "chang" {
+  ansuan_msg = "你刚想暗算，可是只见会场里黑压压的挤满了人，根本看不清楚。"
       name = "常金鹏"
       aliases = ["chang jinpeng", "chang"]
       description = "这便是天鹰教朱雀坛的坛主常金鹏。 五十来岁年纪，脸上手上的肌肉凹凹凸凸、盘根错节。"
@@ -567,6 +568,7 @@ item_desc = {
 # Zone: tulong
 
     characters "guo" {
+  ansuan_msg = "你刚想暗算，可是只见会场里黑压压的挤满了人，根本看不清楚。"
       name = "过三拳"
       aliases = ["guo sanquan", "guo", "sanquan"]
       description = "这是神拳门掌门人过三拳。身材高大，双 臂肌肉结实，一看就知道是外家好手。"
@@ -772,6 +774,7 @@ item_desc = {
 # Zone: tulong
 
     characters "mai" {
+  ansuan_msg = "你刚想暗算，可是只见会场里黑压压的挤满了人，根本看不清楚。"
       name = "麦鲸"
       aliases = ["mai jing", "mai", "jing"]
       description = "这是巨鲸帮帮主麦鲸，身高七尺，满面 扎须，相貌很是威猛。"
@@ -873,6 +876,7 @@ item_desc = {
 # Zone: tulong
 
     characters "qqq" {
+  ansuan_msg = "你刚想暗算，可是只见会场里黑压压的挤满了人，根本看不清楚。"
       name = "常金鹏"
       aliases = ["chang jinpeng", "chang"]
       description = "这便是天鹰教朱雀坛的坛主常金鹏。 五十来岁年纪，脸上手上的肌肉凹凹凸凸、盘根错节。"
@@ -920,6 +924,7 @@ item_desc = {
 # Zone: tulong
 
     characters "yin" {
+  ansuan_msg = "你刚想暗算，可是只见会场里黑压压的挤满了人，根本看不清楚。"
       name = "殷素素"
       aliases = ["yin susu", "yin", "susu"]
       description = "只见她身穿淡绿衫子，清丽不可方物。"
@@ -927,6 +932,8 @@ item_desc = {
   nickname = "紫微堂堂主"
   gender = "女性"
   age = 18
+  # LPC yin.c::receive_damage/receive_wound 空覆写（return;）：免疫伤害
+  damage_immune = true
 
   combat = {
     attitude = "peaceful"
@@ -964,6 +971,7 @@ item_desc = {
 # Zone: tulong
 
     characters "yuan" {
+  ansuan_msg = "你刚想暗算，可是只见会场里黑压压的挤满了人，根本看不清楚。"
       name = "元广波"
       aliases = ["yuan guangbo", "yuan", "guangbo"]
       description = "这是海沙派总舵主元广波，目光如电，身材彪捍。"
@@ -1006,6 +1014,7 @@ item_desc = {
 # Zone: tulong
 
     characters "zhang" {
+  ansuan_msg = "你刚想暗算，可是只见会场里黑压压的挤满了人，根本看不清楚。"
       name = "张翠山"
       aliases = ["zhang cuishan", "zhang"]
       description = "一个二十一二岁的少年，面目俊秀，虽然略觉清 癯，但神朗气爽，身形的瘦弱竟掩不住一股剽悍 之意。"
@@ -1014,6 +1023,8 @@ item_desc = {
   age = 21
   shen_type = 1
   score = 60000
+  # LPC zhang.c::receive_damage/receive_wound 空覆写（return;）：免疫伤害
+  damage_immune = true
 
   combat = {
     attitude = "heroism"
@@ -2079,6 +2090,7 @@ direction = "down"
 # Zone: tulong
 
     characters "ada" {
+  ansuan_msg = "你刚想暗算，可是只见楼上人影晃动，根本看不清楚。"
       name = "阿大"
   shen_type = -1
       aliases = ["a da", "a", "da"]
@@ -2136,6 +2148,7 @@ direction = "down"
   engage = {
     fight = { accept = false msg = "没郡主的吩咐我不会出手。" }
     hit = { accept = false msg = "没郡主的吩咐我不会出手。" }
+    kill = { accept = false msg = "没郡主的吩咐我不会出手，杀了我也一样。{nl}刹那间你只觉得下不了手。" }
   }
   chat_chance_combat = 120
   chat_msg_combat = ["sword.kuang", "powerup", "recover"]
@@ -2219,6 +2232,7 @@ direction = "down"
 # Zone: tulong
 
     characters "aer" {
+  ansuan_msg = "你刚想暗算，可是只见楼上人影晃动，根本看不清楚。"
       name = "阿二"
       aliases = ["a er", "a", "er"]
       description = "阿二乃阿三的同门师兄，也是西域少林派一 等一的高手，被汝阳王一重金安置于麾下， 非常得汝阳王的赏识。"
@@ -2272,6 +2286,7 @@ direction = "down"
   engage = {
     fight = { accept = false msg = "没郡主的吩咐我不会出手。" }
     hit = { accept = false msg = "没郡主的吩咐我不会出手。" }
+    kill = { accept = false msg = "没郡主的吩咐我不会出手，杀了我也一样。{nl}刹那间你只觉得下不了手。" }
   }
   chat_chance_combat = 20
   chat_msg_combat = ["strike.feng", "recover", "powerup"]
@@ -2281,6 +2296,7 @@ direction = "down"
 # Zone: tulong
 
     characters "asan" {
+  ansuan_msg = "你刚想暗算，可是只见楼上人影晃动，根本看不清楚。"
       name = "阿三"
       aliases = ["a san", "a", "san"]
       description = "一个五十来岁的男子，上身裸露，右嘴角处 生有一个大痣，双臂肌肉结实无比，一看便 知是外家好手。"
@@ -2334,6 +2350,7 @@ direction = "down"
   engage = {
     fight = { accept = false msg = "没郡主的吩咐我不会出手。" }
     hit = { accept = false msg = "没郡主的吩咐我不会出手。" }
+    kill = { accept = false msg = "他奶奶的，郡主娘娘面前居然敢动手杀人。{nl}刹那间你只觉得不敢贸然下手。" }
   }
   chat_chance_combat = 200
   chat_msg_combat = ["finger.fumo", "recover", "powerup"]
@@ -2425,6 +2442,7 @@ direction = "down"
 # Zone: tulong
 
     characters "he" {
+  ansuan_msg = "你刚想暗算，可是只见楼上人影晃动，根本看不清楚。"
       name = "何太冲"
   shen_type = -1
       aliases = ["he taichong", "he", "taichong"]
@@ -2484,6 +2502,7 @@ direction = "down"
   engage = {
     fight = { accept = false msg = "哼，如我何太冲内力尚在，也由不得你猖狂。" }
     hit = { accept = false msg = "哼，如我何太冲内力尚在，也由不得你猖狂。" }
+    kill = { accept = false msg = "我何太冲被你们用诡计擒住，早就没想过要继续存活，要杀就动手吧。{nl}刹那间你只觉下不了手。" }
   }
   chat_chance_combat = 120
   chat_msg_combat = ["sword.fanyin", "recover"]
@@ -2866,6 +2885,7 @@ direction = "down"
 # Zone: tulong
 
     characters "zhao" {
+  ansuan_msg = "你刚想暗算，可是只见楼上人影晃动，根本看不清楚。"
       name = "赵敏"
       aliases = ["zhao min", "min", "zhao"]
       description = "她脸泛红霞，容色丽都。十分美丽之中，更带着三分英气，三分豪态，同 时雍容华贵，自有一副端严之姿，令人肃然起敬，不敢逼视。"
@@ -2874,6 +2894,8 @@ direction = "down"
   age = 15
   shen_type = 1
   score = 20000
+  # LPC zhao.c::receive_damage/receive_wound 空覆写（return;）：免疫伤害
+  damage_immune = true
 
   combat = {
     attitude = "peaceful"
@@ -2927,6 +2949,7 @@ direction = "down"
   engage = {
     fight = { accept = false msg = "欺负一个弱小女子算什么，要比和我的手下比(bi)。" }
     hit = { accept = false msg = "欺负一个弱小女子算什么，要比和我的手下比(bi)。" }
+    kill = { accept = false msg = "欺负一个弱小女子算什么，要比和我的手下比(bi)。{nl}刹那间你觉得无从下手。" }
   }
   chat_chance_combat = 60
   chat_msg_combat = ["sword.ren"]

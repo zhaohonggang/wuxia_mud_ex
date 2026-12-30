@@ -165,13 +165,13 @@
 
 ---
 
-## 13–21. npc/obj/* 与 obj/* — 10 件物品 create / clonep（含 tiexiang.do_climb）
+## 13–21. npc/obj/*.c 与 obj/*.c — 10 件物品 create / clonep（含 tiexiang.setup/do_climb）
 
-**LPC 源**：`npc/obj/{cloth,fuchen,huoqiang,tiexiang,wodao,xiuhua,yadan,zongzi}.c`、`obj/{flower_shoe,pink_cloth}.c`
+**LPC 源**：`npc/obj/*.c`（`cloth`、`fuchen`、`huoqiang`、`tiexiang`、`wodao`、`xiuhua`、`yadan`、`zongzi`）、`obj/*.c`（`flower_shoe`、`pink_cloth`）
 
-**原注释**：除 `tiexiang` 外均为 `if (clonep()) set_default_object(__FILE__); else { ...静态属性... }`；`tiexiang` 额外含 `do_climb`（`climb <box>` → 设 `marks/跳1` 并广播「爬上箱子」）。
+**原注释**：除 `tiexiang` 外均为 `if (clonep()) set_default_object(__FILE__); else { ...静态属性... }`；`tiexiang` 额外含 `setup`（初始化 `name`/`weight`/`value` 等静态属性）与 `do_climb`（`climb <box>` → 设 `marks/跳1` 并广播「爬上箱子」）。
 
-**ex 实现**：`quanzhou.ucl` 已定义全部 10 件物品（含 `items.tiexiang` 及其 `init.add_actions = ["climb"]`）。
+**ex 实现**：`quanzhou.ucl` 已定义全部 10 件物品（含 `items.tiexiang` 及其 `init.add_actions = ["climb"]`）。`setup` 由 UCL 静态项直接承载，无独立 EX 模块。
 
 **差异**：`tiexiang` 在 LPC 中未被任何房间 `set("objects")` 放置（死物品），其 `do_climb` 亦未注册到 `ItemActionHandlers`，属不可达逻辑，记录为已知差异；其余 9 件 `set_default_object` 由 UCL 静态定义承载，无缺口。
 

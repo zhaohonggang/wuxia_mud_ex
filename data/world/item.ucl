@@ -136,6 +136,10 @@ zones "item" {
       name = "张天师"
       aliases = ["zhang tianshi", "zhang"]
       description = "这是一位仙风神骨，道貌岸然的法师。"
+  # LPC zhang.c::receive_damage/receive_wound 空覆写（return;）：免疫伤害
+  damage_immune = true
+  # LPC zhang.c::accept_ansuan notify_fail 文案
+  ansuan_msg = "你刚想暗算，可是眼前一花，看不太清楚。"
   nickname = "消息灵通"
   gender = "男性"
   age = 57

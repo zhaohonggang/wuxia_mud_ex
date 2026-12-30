@@ -177,6 +177,14 @@ defmodule Kantele.Character.GiveCommand do
               temp_of(conn.character, :newtitle) || temp_of(conn.character, "newtitle"),
             # #38 桃花岛老船夫 accept_object：赠予者 query_temp("出海")
             from_temp_chuhai: temp_of(conn.character, "出海") || 0,
+            # #67 少林汉水船夫 accept_object：玩家随身携带的货物数（非钱币物件）
+            from_cargo_count:
+              Enum.count(conn.character.inventory || [], fn inst ->
+                case Kantele.World.Items.get(inst.item_id) do
+                  {:ok, item} -> not Kantele.Item.is_currency?(item)
+                  _ -> false
+                end
+              end),
             # #64 华山李铁嘴 accept_object：marks/李[234] 伪造书信状态机
             from_temp_marks_li: temp_of(conn.character, "marks/李") || 0,
             from_temp_marks_li2: temp_of(conn.character, "marks/李2") || 0,

@@ -995,6 +995,10 @@ defmodule Kantele.World.Loader do
         # UCL 顶层 `random_attrs = {...}`，由 build_room_characters/3 逐实例
         # 掷骰后回填进 meta（见 apply_random_attrs/1）。
         random_attrs: Map.get(character_data, :random_attrs),
+        # LPC `determine_data()` 类「随机兵器 + 对应技能」配装（changan/fujiang.c）：
+        # 规格写在 UCL 顶层 `random_loadout = { options = [...] }`，由
+        # build_room_characters/3 逐实例掷一次（见 apply_random_loadout/3）。
+        random_loadout: parse_random_loadout(Map.get(character_data, :random_loadout)),
         # #974：LPC `set("title"/"nickname", ...)`（顶层 UCL 键，582/443 条）。
         # Kalevala.Character struct 无这些字段，挂 meta 数据层（P7）。
         title: string_or_nil(Map.get(character_data, :title)),
@@ -1051,6 +1055,8 @@ defmodule Kantele.World.Loader do
         carry: parse_carry(Map.get(character_data, :carry)),
         chat_msg_combat: parse_chat_msg_combat(Map.get(character_data, :chat_msg_combat)),
         chat_chance_combat: Map.get(character_data, :chat_chance_combat) || 0,
+        chat_actions: parse_chat_actions(Map.get(character_data, :chat_actions)),
+        ghost: to_bool(Map.get(character_data, :ghost)),
         # LPC `set("ask_handler", "...")`（转换器降级为顶层 `ask_handler = "..."`）：
         # NPC 收到 `ask <npc> <关键词>` 时由 AskCommand 优先分发到该 AskHandler 模块。
         # 不解析则 meta.ask_handler 恒为 nil，ask 命令会穿透到 characters/ask 事件流而失效
@@ -1084,7 +1090,12 @@ defmodule Kantele.World.Loader do
         # #913：LPC 自定义 `die(object killer)`（kurong.c）——掉落/文案/开门。
         death: parse_death(Map.get(character_data, :death)),
         unconcious: string_or_nil(Map.get(character_data, :unconcious)),
-        death_msg: string_or_nil(Map.get(character_data, :death_msg))
+        death_msg: string_or_nil(Map.get(character_data, :death_msg)),
+        # LPC `receive_damage`/`receive_wound` 空覆写（plot 保护 NPC 免疫伤害）：
+        # UCL 顶层 `damage_immune = true`。
+        damage_immune: Map.get(character_data, :damage_immune) in [true, "true"],
+        # LPC `accept_ansuan` 覆写（notify_fail 文案）：UCL 顶层 `ansuan_msg = "..."`。
+        ansuan_msg: string_or_nil(Map.get(character_data, :ansuan_msg))
       }
     }
 
@@ -1195,7 +1206,11 @@ defmodule Kantele.World.Loader do
   defp build_brain(character_data, brains) do
     brain = Kantele.Brain.process(Map.get(character_data, :brain), brains)
 
-    case chat_node(Map.get(character_data, :chat_chance), Map.get(character_data, :chats)) do
+    case chat_node(
+           Map.get(character_data, :chat_chance),
+           Map.get(character_data, :chats),
+           Map.get(character_data, :chat_actions)
+         ) do
       nil ->
         brain
 
@@ -1215,27 +1230,44 @@ defmodule Kantele.World.Loader do
   # 会自激。房间里有 N 个同配置 NPC 时繁殖率 = N × chance/100，mingjiao 的
   # miaorenbuluo（4 个 miaozuwushi × chat_chance 30）达到 1.2 > 1，指数刷屏。
   # ChatChance 的时间冷却把过程变成有界速率。详见该模块的 @moduledoc。
-  defp chat_node(chance, chats)
-       when is_integer(chance) and chance > 0 and is_list(chats) and chats != [] do
-    %Kalevala.Brain.ConditionalSelector{
-      nodes: [
-        %Kalevala.Brain.Condition{
-          type: Kantele.Brain.Conditions.ChatChance,
-          data: %{
-            chance: chance,
-            cooldown_ms: Kantele.Brain.Conditions.ChatChance.default_cooldown_ms()
-          }
-        },
-        %Kalevala.Brain.Action{
-          type: Kantele.Character.ChatAction,
-          data: %{lines: Enum.map(chats, &to_string/1)},
-          delay: 0
+  defp chat_node(chance, chats, chat_actions)
+       when is_integer(chance) and chance > 0 do
+    lines = Enum.map(chats || [], &to_string/1) ++ parse_chat_actions(chat_actions)
+
+    case lines do
+      [] ->
+        nil
+
+      lines ->
+        %Kalevala.Brain.ConditionalSelector{
+          nodes: [
+            %Kalevala.Brain.Condition{
+              type: Kantele.Brain.Conditions.ChatChance,
+              data: %{
+                chance: chance,
+                cooldown_ms: Kantele.Brain.Conditions.ChatChance.default_cooldown_ms()
+              }
+            },
+            %Kalevala.Brain.Action{
+              type: Kantele.Character.ChatAction,
+              data: %{lines: lines},
+              delay: 0
+            }
+          ]
         }
-      ]
-    }
+    end
   end
 
-  defp chat_node(_, _), do: nil
+  defp chat_node(_chance, _chats, _chat_actions), do: nil
+
+  # LPC `chat_msg` 中的闭包动作元素，统一归一为字符串键 map 列表。
+  defp parse_chat_actions(nil), do: []
+
+  defp parse_chat_actions(actions) when is_list(actions) do
+    Enum.map(actions, fn action when is_map(action) -> stringify_map(action) end)
+  end
+
+  defp parse_chat_actions(_), do: []
 
   # 商品表：UCL 写法与 room_items 一致（{ id = items.xxx.id } 对象数组），
   # 先存原始引用串，待 parse_characters 阶段有 zones 上下文时再解引用
@@ -1979,6 +2011,22 @@ defmodule Kantele.World.Loader do
   #   kill  = { accept = false spawn = ["baobiao"] }
   # }
   defp parse_engage(nil), do: nil
+
+  # Elias 对同一 map 里的重复键会解析成「值列表」：部分 UCL（tulong/changan/city 等
+  # 14 个区的若干 NPC）同时保留了转换器产出的 `engage = {...}` 与
+  # backfill_npc_engage.py 追加的简化 `engage = { ... }`，于是 `:engage` 是
+  # `[map, map, ...]`。此前只匹配 `is_map`，整块 engage 被当成 nil 丢弃（这些 NPC 的
+  # accept_fight/hit/kill 配置全部失效）。这里按出现顺序逐键合并：**先出现的键优先**
+  # （转换器块带 msg/retaliate，更贴近 LPC），后出现的块只补前者缺失的键。
+  defp parse_engage(engages) when is_list(engages) do
+    merged =
+      Enum.reduce(engages, %{}, fn
+        %{} = engage, acc -> Map.merge(engage, acc)
+        _, acc -> acc
+      end)
+
+    parse_engage(merged)
+  end
 
   defp parse_engage(engage) when is_map(engage) do
     parsed =
@@ -3948,6 +3996,10 @@ defmodule Kantele.World.Loader do
           # LPC `create()` 交叉随机属性（age → combat_exp / money）：逐实例掷骰。
           meta = apply_random_attrs(meta)
 
+          # LPC `determine_data()` 类随机配装（如 changan/fujiang.c 随机
+          # 兵器 + 对应技能）：逐实例掷一次，兵器引用此时才有 zones 上下文可解。
+          meta = apply_random_loadout(meta, zone, zones)
+
           [
             %Character{
               character
@@ -4043,6 +4095,71 @@ defmodule Kantele.World.Loader do
           end
 
         %{meta | age: age, stats: stats, money: money, coins: coins}
+    end
+  end
+
+  # LPC `determine_data()` 类「随机兵器 + 对应技能」配装（changan/npc/fujiang.c）：
+  #   switch(random(5)) { case 0: weapon_file="changjian"; skill="sword"; ... }
+  #   set_skill(skill, 120); carry_object(__DIR__"obj/" + weapon_file)->wield();
+  # UCL 顶层写 `random_loadout = { options = [ { skill = "sword" level = 120
+  # weapon = changan.items.changjian.id }, ... ] }`，由 build_room_characters/3
+  # 逐实例掷一次（与 LPC 每个 clone 独立执行 create() 一致）。
+  defp parse_random_loadout(nil), do: nil
+
+  defp parse_random_loadout(%{options: options}) when is_list(options) do
+    parsed =
+      Enum.flat_map(options, fn
+        %{} = option ->
+          skill = string_or_nil(Map.get(option, :skill))
+          level = numeric_or_nil(Map.get(option, :level))
+          weapon = Map.get(option, :weapon)
+
+          if is_binary(skill) and not is_nil(level) and is_binary(weapon) do
+            [%{skill: npc_skill_key(skill), level: level, weapon: weapon}]
+          else
+            []
+          end
+
+        _ ->
+          []
+      end)
+
+    case parsed do
+      [] -> nil
+      options -> %{options: options}
+    end
+  end
+
+  defp parse_random_loadout(_), do: nil
+
+  # 逐实例掷一次 `random_loadout`：选中的兵器解引用后追加进 carry（真正装备由
+  # SpawnController 出生时做），技能写入 stats.skills（等级与 LPC set_skill 同值）。
+  defp apply_random_loadout(%Kantele.Character.NonPlayerMeta{} = meta, zone, zones) do
+    case Map.get(meta, :random_loadout) do
+      %{options: options} when is_list(options) and options != [] ->
+        option = Enum.random(options)
+        weapon_id = deref_item_ref(option.weapon, zone, zones)
+
+        carry =
+          case weapon_id do
+            id when is_binary(id) -> (Map.get(meta, :carry) || []) ++ [id]
+            _ -> Map.get(meta, :carry) || []
+          end
+
+        stats =
+          case Map.get(meta, :stats) do
+            %{} = stats ->
+              skills = Map.get(stats, :skills) || %{}
+              Map.put(stats, :skills, Map.put(skills, option.skill, option.level))
+
+            _ ->
+              Map.get(meta, :stats)
+          end
+
+        %{meta | carry: carry, stats: stats}
+
+      _ ->
+        meta
     end
   end
 

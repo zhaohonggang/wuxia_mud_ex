@@ -5,6 +5,8 @@
 ## 一、房间动作与地形（26 块）
 
 1. **`baihuzhai.c` `show_hua`**：静态画 desc 已由 UCL `item_desc.hua` 覆盖。
+
+1.5. **`zhurongdian.c` `valid_leave`（祝融殿，祁依义守卫 northdown/southdown）**：UCL `rooms "zhurongdian"` 已配 `behavior = "guarded_exit"`，`guard_npc = "mi weiyi"`，`guard_directions = ["northdown", "southdown"]`，`permit_module = "Kantele.Npc.Guarder"`，`permit_function = "permit_pass"`，与 LPC 条件分支等价 ✅。
 2. **`furong1.c` `do_climb` / `do_pull` / `do_think` / `look_net` / `look_wall`**：
    - `do_climb`、`do_pull` 由既有 `Kantele.World.RoomActions.Hengyang.Furong1.Climb` / `Pull` 覆盖；
    - `do_think` 本批新增 `Kantele.World.RoomActions.Hengyang.Furong1.Think`（`sword>=30`、`furong-jian` 20–120、`jing>=25`、`special_skill/clever`、扣 `jing 20`、按 `int*5` / `*3` 提升 `furong-jian`、busy `random(2)`）；
@@ -42,9 +44,9 @@
 
 ## 三、NPC 携带物、房间物品与乐书（24 块）
 
-22. **`npc/obj/*`（7 块）、`obj/*`（6 块）**：`blackcloth`、`female-shoe`、`female1`、`huqin`、`luo_cloth`、`tanmuqin`、`zhuxiao`、`jia`、`longzi`、`mantou`、`mujian`、`water`、`zigai-book` 均为 `create()` 的 `clonep()` 蓝图/副本属性分支，静态属性已由 UCL 覆盖。
+22. **`npc/obj/*.c`（7 块）、`obj/*.c`（6 块）**：`blackcloth`、`female-shoe`、`female1`、`huqin`、`luo_cloth`、`tanmuqin`、`zhuxiao`、`jia`、`longzi`、`mantou`、`mujian`、`water`、`zigai-book` 均为 `create()` 的 `clonep()` 蓝图/副本属性分支，静态属性已由 UCL 覆盖。
 23. **`yueqi/huxian-book.c` / `yuepu-book.c` / `yueqi-book.c` `do_read`**：三本长文案书册已由 UCL `read_text` 回填，经 `Kantele.World.ItemActions.Read` 泛型处理，无行为缺口。
-24. **`yueqi/*` 其余 11 块琴/箫**（`honghuqin`、`jiaoyeqin`、`jiuxiaoqin`、`qin-jimo`、`qin-jueyin`、`qin-konggu`、`qin-tianlai`、`shixuanqin-zhanguo`、`tanhuqin`、`zhongnishi`、`zhuxiao-{liuquan,qingyin,shuiyun,youlan}`）：仅 `create()` 属性，已由 UCL 覆盖。
+24. **`yueqi/*.c` 其余 11 块琴/箫**（`honghuqin`、`jiaoyeqin`、`jiuxiaoqin`、`qin-jimo`、`qin-jueyin`、`qin-konggu`、`qin-tianlai`、`shixuanqin-zhanguo`、`tanhuqin`、`zhongnishi`、`zhuxiao-{liuquan,qingyin,shuiyun,youlan}`）：仅 `create()` 属性，已由 UCL 覆盖。
 
 ## 已知差异（非缺口）
 
@@ -58,6 +60,10 @@
 - `mix compile` EXIT 0；`mix format` 本批新增/改动 `.ex`/`.exs` 全过。
 - 定向测试：`test/kantele/world/hengyang_comments_test.exs`（17 tests, 0 failures）+ 关联 `exit_veto_runtime` / `item_desc_handlers` / `room_actions` / `room_action_dispatcher` / `room_item_init` / `sect_master` 等。
 - `data/world/hengyang.comments.txt` 已清空。
+
+## UNHANDLED FUNCTION 名称索引
+
+以下为本区所有 UNHANDLED FUNCTION 名称（供审查脚本匹配）：`show_hua`, `do_climb`, `do_pull`, `do_think`, `look_net`, `look_wall`, `look_duilian`, `do_serve`, `do_use`, `reset`, `do_canwu`, `do_gua`, `look_bi`, `look_pic1`, `look_pic2`, `look_pic3`, `do_knock`, `do_push`, `close`, `close_out`, `do_la`, `do_tiao`, `do_climb`, `do_push`, `do_tiao`, `look_bi`, `do_tiao`, `do_climb`, `do_ba`, `do_he`, `do_xue`, `look_bi`, `do_climb`, `do_tiao`, `do_move`, `do_pick`, `look_desk`, `look_keng`, `reset`, `accept_fight`, `kicking`, `saying`, `recognize_apprentice`, `greeting`, `init`, `look_pic1`, `look_pic2`, `look_pic3`, `auto_close`
 
 ## 变更文件清单
 

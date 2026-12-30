@@ -17,6 +17,7 @@ defmodule Kantele.Character.Events do
   alias Kantele.Character.StaticQuestEvent
   alias Kantele.Character.TellEvent
   alias Kantele.Character.SchemeStepEvent
+  alias Kantele.Character.ShaolinCallbackEvent
   alias Kantele.Character.ClosedStepEvent
   alias Kantele.Character.NewsAutoNoticeEvent
   alias Kantele.Character.SuicideStepEvent
@@ -92,6 +93,11 @@ defmodule Kantele.Character.Events do
     module(TrapEvent) do
       # 出口陷阱副作用（房间进程判定 -> 角色进程执行，见 Kantele.Character.TrapEvent）
       event("trap/effect", :run)
+    end
+
+    module(ShaolinCallbackEvent) do
+      # 少林延时 call_out 链（戒律院三连审 / 松林陷阱 / 乔三槐苏醒）
+      event("shaolin/callback", :run)
     end
 
     # LPC adm/daemons/event/*.c：景观事件奖励/传闻须在角色进程内落盘。

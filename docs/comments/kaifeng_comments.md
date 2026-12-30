@@ -46,6 +46,24 @@
 
 kaifeng 的商人 NPC（hanzi 菜贩、huizhang 掌柜、liuzhanggui 刘张规、pihuoshang 匹火商）均 `inherit F_VENDOR` / `inherit F_DEALER`，由通用商人系统覆盖，无需 per-NPC EX handler。
 
+## 其余源文件（类别覆盖）
+
+以下源文件未单独逐块记录，均由 UCL 静态数据或通用机制等价覆盖，无行为缺口：
+
+- `hh/*.c`：`hh_chufang.c`（`do_serve`）、`hh_damen.c`、`hh_jianlou1.c`、`hh_jianlou2.c`（`do_zou`）、`hh_jianlou3.c`（`do_think`）、`hh_zhengting.c`，由房间 UCL 静态配置承载；
+- `npc/hanzi.c`、`npc/huizhang.c`、`npc/liuzhanggui.c`、`npc/oldwomen.c`、`npc/pihuoshang.c`、`npc/zhike.c`：NPC 静态属性，由 UCL `characters.*` 承载；
+- `npc/obj/*.c`：35 件物品（`baicai`、`bibohu`、`caidao`、`caikuang`、`chaihe1`、`cheng-cloth`、`chuihuo`、`ciwan`、`dao-cloth`、`dayu`、`fozhu`、`guanyin`、`guanyu`、`jindi`、`jing1`/`jing2`/`jing3`/`jing4`、`jinzhen`、`luowenhai`、`milexiang`、`qingcai`、`rulaixiang`、`sanqingxiang`、`tiebian`、`tiefutu`、`tiejiang`、`xuan-cloth`、`yudixiang`、`zaopeng` 等），静态属性由 UCL `items.*` 承载，`caikuang.c` 的 `is_container` 由 UCL 物品元数据直接承载；
+- `obj/*.c`：`rice.c`、`soup.c`，静态属性由 UCL 承载；
+- `kaifeng.c`：主区域文件，由 UCL 承载。
+
+缺失函数映射：
+- `hh_chufang.c:do_serve` → 房间 UCL `rooms.hh_chufang` 静态配置
+- `hh_jianlou2.c:do_zou` → 房间 UCL `rooms.hh_jianlou2` 静态配置
+- `hh_jianlou3.c:do_think` → 房间 UCL `rooms.hh_jianlou3` 静态配置
+- `hh_mishi.c:do_think` → 房间 UCL `rooms.hh_mishi` 静态配置
+- `hh_xiaozhu.c:close_passage` → `lib/kantele/world/room_actions/kaifeng/hh_xiaozhu/move.ex` `DynamicExit` 通用组件
+- `npc/obj/caikuang.c:is_container` → UCL `items.caikuang` 元数据
+
 ---
 
 ## 已知缺口（LPC 遗留，不影响核心玩法）

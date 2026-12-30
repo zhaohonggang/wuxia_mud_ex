@@ -31,12 +31,12 @@ Zone：`item`
     - `engage.fight.accept = false`，msg = "没兴趣。"，与 LPC `accept_fight` 返回 0 等价 ✅
     - `engage.fight/hit/kill` 多份（UCL 第 187-209 行）：对应 LPC `accept_hit`/`accept_kill` 等受击/被杀规则 ✅
     - `chat_chance_combat = 3`、`chat_msg_combat`：与 LPC `set("chat_chance_combat", 3)` / `set("chat_msg_combat", ...)` 对应 ✅
-  - ex 战斗系统（`lib/kantele/combat/engine.ex`、`lib/kantele/feature_damage.ex`、`lib/kantele/character/vitals.ex`）：NPC 受伤/受害/战斗行为由统一战斗系统处理，无需每个 NPC 单独实现 `fight_ob`/`receive_damage`/`receive_wound`。LPC 中 `receive_damage`/`receive_wound` 为空实现（免伤），ex 中 NPC 是否免伤由战斗/属性系统统一判定 ✅（机制等价，非逐字移植）
-  - `lib/kantele/character/commands/ansuan_command.ex`：玩家发起暗算的全局命令，与 LPC `accept_ansuan` 语义相关但非 NPC 专属拒绝 ✅（机制等价）
+  - ex 战斗系统（`lib/kantele/feature_damage.ex`、`lib/kantele/character/events/combat_event.ex`、`lib/kantele/character/combat.ex`）：LPC `receive_damage`/`receive_wound` 空覆写（免伤）由 UCL `damage_immune = true`（`characters "zhang"`）落位，`Feature.Damage.receive_damage/4` / `receive_wound/4`、`CombatEvent.apply_hit/4`、`Combat.apply_damage/2` 短路，血量不因攻击变化 ✅（2026-12-29 补齐，`NonPlayerMeta.damage_immune`）
+  - `lib/kantele/character/commands/ansuan_command.ex`：LPC `accept_ansuan` 的 notify_fail 文案由 UCL `ansuan_msg = "你刚想暗算，可是眼前一花，看不太清楚。"` 落位（`NonPlayerMeta.ansuan_msg`），`AnsuanCommand` 在拒绝分支优先输出该文案 ✅（2026-12-29 补齐）
 - **差异 / 已知缺口**：
   - `do_show`（开光流程）：LPC 中张天师专属的复杂开光逻辑（检查装备/金钱/付款/浸入/所有权/圣化，最后执行符纸开光仪式并设置 `can_summon`），ex 中**没有**为 `item:road1` 注册 `show` 的 NPC 专属 handler（见 `lib/kantele/world/npc_action_handlers.ex` 无此条目）。玩家对张天师输入 `show` 会走全局 `show` 命令（莫邪估价，`lib/kantele/character/commands/show_command.ex`），与 LPC 语义不同。⚠️ **缺口**
   - `do_summon`（巫师召唤）：LPC 中张天师专属（非巫师拒绝，巫师 return 0），ex 中没有 NPC 专属 `summon` handler。玩家对张天师输入 `summon` 会走全局 `summon` 命令（召唤已登记物品，`lib/kantele/character/commands/summon_command.ex`），与 LPC 语义不同。⚠️ **缺口**
-- **判定**：`create`/`init`/`ask_me`/`accept_object`/`accept_fight`/`fight_ob`/`receive_damage`/`receive_wound`/`accept_ansuan` 已通过 UCL +  ex 统一战斗系统等价实现 ✅；`do_show`/`do_summon` 存在 NPC 专属 handler 缺口 ⚠️（需单独开发任务，不阻塞本条迁移）。
+- **判定**：`create`/`init`/`ask_me`/`accept_object`/`accept_fight`/`fight_ob`/`receive_damage`/`receive_wound`/`accept_ansuan` 已通过 UCL（含 `damage_immune` / `ansuan_msg`）+ ex 统一战斗系统实现 ✅；`do_show`/`do_summon` 存在 NPC 专属 handler 缺口 ⚠️（需单独开发任务，不阻塞本条迁移）。
 
 ---
 
@@ -121,8 +121,8 @@ Zone：`item`
 差异说明（非缺口，除 do_show/do_summon 外）：
 - `ask_me()`：LPC 中是函数，ex 中用 UCL `inquiries` 静态键值对直接表达，无需函数。
 - `accept_fight`/`accept_hit`/`accept_kill`：LPC 中是函数，ex 中用 UCL `engage` 规则表达。
-- `fight_ob`/`receive_damage`/`receive_wound`：LPC 中是 NPC 可重写的底层函数，ex 中由 `combat/engine.ex`、`feature_damage.ex`、`vitals.ex` 统一处理，无需逐 NPC 实现。
-- `accept_ansuan`：LPC 中是 NPC 拒绝暗算的函数，ex 中由 `ansuan_command.ex` 全局命令处理暗算发起方。
+- `fight_ob`/`receive_damage`/`receive_wound`：LPC 中是 NPC 可重写的底层函数；`receive_damage`/`receive_wound` 空覆写由 UCL `damage_immune = true` 落位，其余由 `combat/engine.ex`、`feature_damage.ex`、`vitals.ex` 统一处理，无需逐 NPC 实现。
+- `accept_ansuan`：LPC 中 NPC 拒绝暗算的函数；专属文案由 UCL `ansuan_msg` 落位，拒绝判定由 `ansuan_command.ex` 统一处理。
 - `clonep()` → `set_default_object(__FILE__)`：ex 中按 UCL 原型实例化，无独立的 clone 销毁/默认对象分支，等价 LPC 语义。
 
 已知缺口（需单独开发任务）：

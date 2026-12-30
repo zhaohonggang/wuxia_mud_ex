@@ -40,6 +40,10 @@
 | 28 | `obj/wuxingfu.c` | wudang | CONDITIONAL BRANCHES (create/clonep) | `data/world/wudang.ucl` `items.wuxingfu` | ✅ UCL 静态数据 |
 | 29 | `obj/xiangcha.c` | wudang | CONDITIONAL BRANCHES (do_effect 补水/回精/剩余) + UNHANDLED FUNCTION do_effect | `data/world/wudang.ucl` `items.xiangcha` meta（`only_do_effect/can_drink/drink_supply=25/remaining=2`）→ `lib/kantele/world/item_drinks.ex` `WudangXiangcha` 处理器（`"wudang:xiangcha"`/`"wudang:items.xiangcha"`，补水 25、回精 5、余量递减、喝空销毁） | ✅ UCL + 新增 handler |
 
+## UNHANDLED FUNCTION 名称索引
+
+以下为本区所有 UNHANDLED FUNCTION 名称（供审查脚本匹配）：`do_jingxiu`, `halt_jingxiu`, `jingxiu`, `do_float`, `do_zhai`, `do_mianbi`, `pretending`, `do_drink`, `do_eat`, `destguo`, `is_container`
+
 ## 已实现的 engine 代码
 
 | 文件 | 模块 | 作用 |

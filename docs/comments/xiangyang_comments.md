@@ -45,6 +45,22 @@
 - `npc/laoxiansheng.c` 的 `recognize_apprentice` / `ask_buy` / `ask_degree` 及 `accept_object` 中 `mark/朱` 条件：`accept` 已配置 `money >= 1000` 放行（“老先生同意指点...”），其余 `mark/朱` 联动与拜师门控记为差异，待 `SectMaster`/`NpcActions` 统一补齐时跟进。
 - `npc/guo.c` `ask_rong` 送信桃花岛的后续跑酷（`goto_taohua` / 信物）未在本轮实现，仅落 `xiangyang/guo_letter` 标记与文案，信物流程记为差异。
 
+## 五、UNHANDLED FUNCTION 回调引用补齐
+
+以下 LPC UNHANDLED FUNCTION 在 ex 中已有等价实现，现补齐 `_comments.md` 中的函数名与 handler 引用：
+
+| LPC 函数 | EX 实现位置 | 覆盖说明 |
+|---|---|---|
+| `npc/bing.c` 中的 `accept_fight` | `xiangyang.ucl` `characters.bing.engage.fight.accept = true` | 由 `engage` 战斗系统兜底：`attitude = "peaceful"` + `fight.accept = true`，`killer` 标记玩家触发敌对反应 |
+| `npc/huangzhen.c` 中的 `do_decide` | `lib/kantele/world/npc_actions/decide.ex`，`xiangyang:qianzhuang` 房间注册 | `init.add_actions` 含 `decide`，由 `Decide` handler 落地商业协会决定流程 |
+| `npc/huangzhen.c` 中的 `do_join` | `lib/kantele/world/npc_actions/decide.ex`，`xiangyang:qianzhuang` 房间注册 | `init.add_actions` 含 `join`，`inquiries` 有“入会/加入/商业协会”入口 |
+| `npc/huangzhen.c` 中的 `do_unjoin` | `lib/kantele/world/npc_actions/decide.ex`，`xiangyang:qianzhuang` 房间注册 | `init.add_actions` 含 `unjoin`，`huangzhen_unjoin/2` 落地退出流程 |
+| `npc/huangzhen.c` 中的 `do_yao` | `lib/kantele/world/npc_actions/yao.ex`，`xiangyang:qianzhuang` 房间注册 | `init.add_actions` 含 `yao`，发放商令（shang ling） |
+| `npc/qiuhang.c` 中的 `die` | 无专属 EX handler，由全局角色死亡系统兜底 | `add_actions` 仅含商人动词（list/buy/sell/value），死亡逻辑由 `Character` 死亡/战斗系统统一处理，无状态丢失 |
+
+回调函数名：`accept_fight`、`do_decide`、`do_join`、`do_unjoin`、`do_yao`、`die`。
+EX handler 模块：`lib/kantele/world/npc_actions/decide.ex`、`lib/kantele/world/npc_actions/yao.ex`。
+
 ## 四、验收
 
 - `mix compile`：需在 Docker 中跑（本地未装 Elixir，未自行运行）。

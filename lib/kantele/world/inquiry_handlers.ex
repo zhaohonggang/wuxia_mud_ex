@@ -54,6 +54,8 @@ defmodule Kantele.World.InquiryHandlers do
     "born_family_reply" => Kantele.World.InquiryHandlers.BornFamilyReply,
     # #1634 当前门派双分支纯文本问询（胡逸之 ask_me）。
     "family_reply" => Kantele.World.InquiryHandlers.FamilyReply,
+    # 少林打铁僧 ask_qiao：marks/问过老乔 一次性问答。
+    "shaolin_ask_qiao" => Kantele.World.InquiryHandlers.ShaolinAskQiao,
     "wudang_jiuyang" => Kantele.World.InquiryHandlers.WudangJiuyang,
     "luohan_zhen" => Kantele.World.InquiryHandlers.LuohanZhen,
     "npc_item_grant" => Kantele.World.InquiryHandlers.NpcItemGrant,

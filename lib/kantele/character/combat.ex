@@ -307,7 +307,7 @@ defmodule Kantele.Character.Combat do
   def apply_damage(%__MODULE__{} = combat, damage) when damage >= 0 do
     character = Process.get(:character)
 
-    if character do
+    if character && not damage_immune?(character) do
       vitals = character.meta.vitals
       vitals = Vitals.damage(vitals, :qi, damage)
       character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
@@ -316,6 +316,10 @@ defmodule Kantele.Character.Combat do
 
     combat
   end
+
+  # LPC `receive_damage` 空覆写（plot 保护 NPC）：免疫直接伤害。
+  defp damage_immune?(%{meta: %{damage_immune: true}}), do: true
+  defp damage_immune?(_character), do: false
 
   @doc """
   标记忙乱状态（对应 LPC start_busy/2）：设定忙乱轮数，取已有值与新值较大者

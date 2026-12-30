@@ -189,12 +189,20 @@ defmodule Kantele.Combat.Skills.ChineseAnthem do
       end)
 
     # 伤害结算到受击方（同 sanjue 等多段 do_attack 的既有做法：qi 伤/创）
-    vitals =
-      victim.meta.vitals
-      |> Vitals.damage(:qi, total_damage)
-      |> Vitals.wound(:qi, total_wounded)
+    # LPC `receive_damage`/`receive_wound` 空覆写 NPC（damage_immune）免疫
+    victim =
+      case victim.meta do
+        %{damage_immune: true} ->
+          victim
 
-    victim = %{victim | meta: %{victim.meta | vitals: vitals}}
+        meta ->
+          vitals =
+            meta.vitals
+            |> Vitals.damage(:qi, total_damage)
+            |> Vitals.wound(:qi, total_wounded)
+
+          %{victim | meta: %{meta | vitals: vitals}}
+      end
 
     text =
       segments

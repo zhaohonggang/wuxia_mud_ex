@@ -218,7 +218,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
   end
 
   defp give(conn, config, data) do
-    item_id = config["item"]
+    item_id = resolve_item_id(config)
 
     # LPC huang.c ask_book4：set_temp("taohua/countbook", 1) 仅写会话级临时标记，不发物品。
     conn = maybe_set_temp(conn, config)
@@ -590,6 +590,13 @@ defmodule Kantele.World.InquiryHandlers.GiveItem do
 
   # #814 LPC ding.c ask_xiangliao：发放 random(50)+100 份香料，即
   # amount_base + random(amount_random) ∈ [amount_base, amount_base + amount_random - 1]。
+  # LPC `new(armors[random(sizeof(armors))])`：按权重复刻随机物品池。
+  # 列表中重复出现的 item_id 自然形成权重（如打铁僧 1/10 铁拳套谱 + 9/10 铁手掌）。
+  defp resolve_item_id(%{"random_items" => pool}) when is_list(pool) and pool != [],
+    do: Enum.random(pool)
+
+  defp resolve_item_id(config), do: config["item"]
+
   defp give_amount(config) do
     base = Map.get(config, "amount_base") || 1
     random = Map.get(config, "amount_random")

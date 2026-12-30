@@ -16,7 +16,7 @@
 11. **山水画 / 武穆遗书 / 鱼肠剑 / 铁掌掌谱**：重写 `TiezhangShanshuiJiao`（液体实例递减 + `wumu_shanshui` temp + 空容器/无容器文案）、`TiezhangWumuYishuDu`（`mark/+int` 幂等 + int+1）、`TiezhangYcjJian`（晕倒 + 移至 `shanlu_6`，剑留原地）、`TiezhangZhangpuDu`（pigging/busy/fighting/literate/jing/等级区间/neili 档位/combat_exp/随机旁观/jing-25/neili 扣减/int+10 次 improve）。
 12. **骸骨容器初始化**（`haigu1` / `haigu2` `init`）：`RoomItemInit.ensure_tiezhang_haigu_init/1` 通用扫描房间内 `tiezhang:haigu1` / `tiezhang:haigu2` 实例，首次进入时分别装入 `clone_lib:parry_book` / `city:duanjian` 并置 `init=1`。
 13. **明教弟子 init/moving**（`dizi` / `dizi1`）：`NpcInit` 增加两级警告（`warned` / `stay`，上限 3 / 10）、越界后 `call_out hiting_ob` 双向开战，再接 `moving_ob` 随机台词（原版 `moving_ob` 的 `ob = this_player()` 在 call_out 上下文恒为 0，故忠实保留为只说一句、不传送）。
-14. **顾炎武 / 店小二**：`gu` 的 inquiries（含「上官剑南」发字帖）、`teach.recognize` 学费档位（50/100/500/1000/5000 文）与 `xiaoer` 的 `greetings` / `goods` 均已由 UCL 静态配置 + 既有 NPC 系统覆盖。
+14. **顾炎武 / 店小二**：`gu` 的 inquiries（含「上官剑南」`ask_jiannan` 发字帖、`ask_wumu` 武穆遗书、`ask_yishu` 遗书内容）、`teach.recognize` 学费档位（50/100/500/1000/5000 文）与 `xiaoer` 的 `greetings` / `goods` 均已由 UCL 静态配置 + 既有 NPC 系统覆盖。
 
 其余块为物品 `create()` 的 `clonep()` 分支（属性静态数据由 UCL 等价覆盖）与 `look_*` 静态 `item_desc`，无缺口。`.comments.txt` 已清空（0 字节）。
 
@@ -43,7 +43,7 @@
 | 17 | `d/tiezhang/wztang.c` | tiezhang | look_bian | UCL `rooms.wztang.item_desc.bian` | ✅ UCL 静态覆盖 |
 | 18 | `d/tiezhang/npc/dizi.c` | tiezhang | init / hiting_ob / moving_ob | `lib/kantele/world/npc_init.ex`（`dizi_init?` / `hiting_ob/2` / `moving_ob/2`） | ✅ 已注册（孤儿 NPC，未摆房） |
 | 19 | `d/tiezhang/npc/dizi1.c` | tiezhang | init / hiting_ob / moving_ob | 同上（stay 上限 10，令 `shenhuo ling`） | ✅ 已注册（孤儿 NPC，未摆房） |
-| 20 | `d/tiezhang/npc/gu.c` | tiezhang | recognize_apprentice / ask_* | UCL `characters.gu`（`inquiries` + `teach.recognize.tuition_tiers`） | ✅ UCL 静态覆盖 |
+| 20 | `d/tiezhang/npc/gu.c` | tiezhang | recognize_apprentice / `ask_jiannan` / `ask_wumu` / `ask_yishu` | UCL `characters.gu`（`inquiries` + `teach.recognize.tuition_tiers`） | ✅ UCL 静态覆盖 |
 | 21 | `d/tiezhang/npc/xiaoer.c` | tiezhang | greeting / init | UCL `characters.xiaoer`（`greetings` / `goods` / `init.add_actions`） | ✅ UCL 静态覆盖 |
 | 22 | `d/tiezhang/npc/obj/black-cloth.c` | tiezhang | create 分支 | UCL `items.black_cloth` | ✅ UCL 静态覆盖 |
 | 23 | `d/tiezhang/npc/obj/green-cloth.c` | tiezhang | create 分支 | UCL `items.green_cloth` | ✅ UCL 静态覆盖 |

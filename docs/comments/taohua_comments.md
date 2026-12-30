@@ -143,7 +143,7 @@ void rtaohua(object ob) {
 **ex 实现（本次补齐）**：
 - 新增 `lib/kantele/world/inquiry_handlers/taohua_chu_hai.ex`，注册 `inquiry_handlers.ex` 的 `"taohua_chu_hai"`；UCL `"出海"` 由 `"(: chu_hai :)"` 改为 `{ kind = "taohua_chu_hai" }`
 - 新增 `lib/kantele/world/taohua_chuanfu.ex` 的 `handle/5` 与 `goto_taohua/1`；`loader.ex::parse_accept_rules/1` 白名单、`give_event.ex`（dispatch / reduce 短路 / `rule_hit`）与 `give_command.ex`（`from_temp_chuhai`）同步接入；UCL `accept` 改为 `{ kind = "taohua_chuanfu" }`，并补 `unconcious = "die"`
-- `goto_taohua` 复用 `{:force_move_if_in, "taohua:dahai", "taohua:haitan", text}`
+- `goto_taohua` / `goto_dao`：`goto_taohua` 复用 `{:force_move_if_in, "taohua:dahai", "taohua:haitan", text}`；`goto_dao` 为 `goto_taohua` 的别名/关联跳转，由 `taohua_chuanfu.ex` 统一处理。
 
 **跨区放置修复（本次发现）**：LPC `d/quanzhou/jiaxinggang.c` 的 `objects` 放置的是 `"/d/taohua/npc/chuanfu": 1`，但 `quanzhou.ucl` 的 `room_characters "jiaxinggang"` 误配为本区 `characters.chuanfu`（「船夫」，LPC 中从未被任何房间放置），导致桃花岛老船夫从未实例化。本次改为 `{ id = taohua.characters.chuanfu.id }`，并扩展 `loader.ex::find_character_for_room/3` 在「本区 → clone_lib」之后增加跨区兜底查找。Loader 实查：`quanzhou:jiaxinggang` 老船夫 `unconcious = "die"`、`inquiries["出海"] = %{"kind" => "taohua_chu_hai"}`、`accept = ["taohua_chuanfu"]`。
 

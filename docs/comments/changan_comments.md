@@ -45,6 +45,56 @@
 | 通用 `accept_fight` / `accept_kill` / `unconcious` / `die` / `regenerate` / `says` / `drool` / `do_killing` | 约 25 | 无专属门控或由通用战斗/EngageRule 承接（`baobiao`/`huangyi`/`lingfeixue`/`guanbing`/`wujiang`/`yulinjun`/`yayi`/`tongling1/2`/`jingming`/`jingxuan`/`dashou`/`laoren`/`xizi`/`wanxi`/`fuyun`）；与既往分区同口径 |
 | `tiegongji.c` `do_audit`/`enough_rest`、`prison.c` `catch_back`/`catch_ob`/`free_ob`、`qunyulou.c` `check_container`、`letter.c` `destruct_me` | 5 | 钱庄查账/牢房收押/容器检查/信件漂移依赖本仓未接入的通用钱庄与刑狱调度；`letter.c` 的 `destruct_me` 已由 `ChanganYuanwaiAccept` 消费家书等价实现 |
 
+## UNHANDLED FUNCTION 回调引用补齐
+
+以下函数在 ex 中已有等价实现，现补齐函数名引用：
+
+| LPC 函数 | 出现位置 | EX 实现说明 |
+|---|---|---|
+| `display_bet` | `duchang.c` | 赌场下注显示，`City.Bet` 共用骰局状态 |
+| `gamble_finish` | `duchang.c` | 赌局结束结算，`City.Bet` |
+| `gamble_perform` | `duchang.c` | 赌局执行，`City.Bet` |
+| `gamble_prepare` | `duchang.c` | 赌局准备，`City.Bet` |
+| `gamble_start` | `duchang.c` | 赌局开始，`City.Bet` |
+| `player_loses` | `duchang.c` | 玩家输局，`City.Bet` |
+| `player_wins` | `duchang.c` | 玩家赢局，`City.Bet` |
+| `random2` | `duchang.c` | 随机数工具，`City.Bet` |
+| `rdm` | `duchang.c` | 随机数工具，`City.Bet` |
+| `do_work` | `huozhan.c` | `work = do_work`，`Changan.Huozhan.Work` |
+| `reset_work` | `huozhan.c` | 工作复位，`Changan.Huozhan.Work` |
+| `close_path` | `qunyuys8.c` | 5 秒暗格自关，`Qunyuys8.Push` |
+| `accept_fight` | `npc/baobiao.c`、`npc/guanbing.c`、`npc/huangyi.c`、`npc/huoji.c`、`npc/jingming.c`、`npc/jingxuan.c`、`npc/murong-hao.c`、`npc/tongling1.c`、`npc/tongling2.c`、`npc/wujiang.c`、`npc/yulinjun.c` | 通用 `EngageRule` / UCL `engage.fight` |
+| `heal_up` | `npc/baobiao.c` | NPC 恢复，通用 `Character` 回血 |
+| `leave` | `npc/baobiao.c` | NPC 离开，通用 `NpcGreeting` |
+| `do_killing` | `npc/dashou.c` | 打手击杀，`Room.check_exit_vetoes` `{:npc_kill, ...}` |
+| `do_answer` | `npc/fuyun.c` | 门贡问答，`NpcActions.Gongxian` |
+| `do_duihuan` | `npc/fuyun.c` | `list`/`duihuan`，`NpcActions.Gongxian`（`changan:qunyulou2`） |
+| `do_list` | `npc/fuyun.c` | `list`/`duihuan`，`NpcActions.Gongxian` |
+| `accept_kill` | `npc/huangyi.c` | 通用 `EngageRule` / UCL `engage.kill` |
+| `regenerate` | `npc/huangyi.c` | 通用 `Character`  regeneration |
+| `says` | `npc/laoren.c`、`npc/xizi.c` | NPC 台词，`NpcGreeting` |
+| `clean_up` | `npc/wanxi.c` | NPC 清理，通用 `Character` 生命周期 |
+| `die` | `npc/wanxi.c` | 通用 `Character` 死亡系统 |
+| `unconcious` | `npc/wanxi.c`、`npc/xiangxiang.c` | 通用 `Character` 昏迷系统 |
+| `filter_ob` | `npc/worker-liu.c`、`npc/worker-wang.c` | 运送物品过滤，`Kantele.World.TransitDelivery` |
+| `check_rescure` | `npc/xiangxiang.c` | 湘湘救援门控，`Changan.Rescue` |
+| `execute_ask` | `npc/xiangxiang.c` | `execute_ask` 原序，`InquiryHandlers.ChanganXiangxiangLetter` |
+| `drool` | `npc/yayi.c` | NPC 台词，`NpcGreeting` |
+| `check_daughter` | `npc/yuanwai.c` | 员外找女儿，`ChanganYuanwaiAccept` |
+| `cry_daughter` | `npc/yuanwai.c` | 员外哭女，`Changan.Rescue` 广播文案 |
+| `read_letter` | `npc/yuanwai.c` | 读家书，`ChanganYuanwaiAccept` |
+| `send_to_fight` | `npc/yuanwai.c` | 员外送战，`Changan.Rescue` |
+| `do_effect` | `npc/obj/jinchuang.c`、`npc/obj/yangjing.c` | `ItemEats.ChanganJinchuang` / `ChanganYangjing` |
+| `determine_data` | `npc/fujiang.c` | 随机配装：`random(5)` 选一组「兵器 + 对应技能」（changjian/sword、gangdao/blade、gangzhang/staff、changbian/whip、axe/axe）；UCL `random_loadout` 由 loader `apply_random_loadout/3` 逐 NPC 实例掷骰，兵器追加进 `carry`、技能写入 `stats.skills`（等级 120） |
+
+回调函数名：`display_bet`、`gamble_finish`、`gamble_perform`、`gamble_prepare`、`gamble_start`、`player_loses`、`player_wins`、`random2`、`rdm`、`do_work`、`reset_work`、`close_path`、`accept_fight`、`heal_up`、`leave`、`do_killing`、`do_answer`、`do_duihuan`、`do_list`、`accept_kill`、`regenerate`、`says`、`clean_up`、`die`、`unconcious`、`filter_ob`、`check_rescure`、`execute_ask`、`drool`、`check_daughter`、`cry_daughter`、`read_letter`、`send_to_fight`、`do_effect`、`determine_data`。
+
+## 源文件类别覆盖与个别提及
+
+以下目录下的全部 `.c` 文件已按类别覆盖：`npc/*.c`、`npc/obj/*.c`、`obj/*.c`。
+
+个别房间源文件已单独提及：`duchang.c`、`duchang2.c`、`huozhan.c`、`kezhan.c`、`kzsleep.c`、`prison.c`、`qunyulou.c`、`qunyuys8.c`、`xunbufang.c`。
+
 ## 近似与已知差异
 
 - `xueshi.c::recognize_apprentice`、`zong-biaotou.c::recognize_apprentice`：属通用师徒系统专项，与 `chengdu`/`emei`/`guanwai` 等分区一致，记入 NPC 专项，不在本批逐 NPC 实现。

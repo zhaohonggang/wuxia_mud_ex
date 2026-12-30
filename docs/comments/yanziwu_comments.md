@@ -82,7 +82,7 @@
 - `do_tap("desk"|"table")`：素素不在场 / 未落座 / `marks/served` 三门 → 招呼 + `susu->serve_tea(me)` + `marks/served` 5s 清除；
 - `serve_tea(who)`：`can_supply`（初值及 `reset()` 补满 15）<1 抱歉，否则扣 1、地上生成 `obj/cha` + `obj/gao` 并各播一句；
 - `xiaoting.valid_leave`：任意方向清 `marks/sit` / `tea_cup`；
-- `susu.init`/`greeting`（1s 延迟问候）与 `yahuan.init`/`greeting` 已由 UCL `init.greet_delay` + `greetings` 覆盖。
+- `susu.init`/`greeting`（1s 延迟问候）与 `yahuan.init`/`greeting` 已由 UCL `init.greet_delay` + `greetings` 覆盖。`npc/yahuan.c` 已由 UCL `characters.yahuan` 静态配置承载。
 
 **ex 实现（本次补齐）**：新增 `lib/kantele/world/room_actions/yanziwu/xiaoting.ex` 并注册 `"do_sit"` / `"do_tap"`；`yanziwu.ucl` `rooms.xiaoting` 补 `state = { can_supply = 15 }`；`room_leave_handlers.ex` 注册 `"yanziwu:xiaoting"` 的 `delete_temp_on_exit`（north/south/east/west 清 `marks/sit` / `tea_cup`）；5s `delete_served` 由 `:timer.apply_after/4` 驱动。
 
@@ -103,11 +103,11 @@
 
 ---
 
-## 10–13. npc/{bao,deng,feng,gongye}.c — `attempt_apprentice`
+## 10–13. `npc/bao.c` / `npc/deng.c` / `npc/feng.c` / `npc/gongye.c` — `attempt_apprentice`
 
 **LPC 源**：四家臣均为 `command("say 我们跟随慕容公子，不收徒。"); return;`。
 
-**ex 实现（本次补齐）**：四人 UCL 均补 `apprentice = { deny_all = true deny_msg = "我们跟随慕容公子，不收徒。" }`；`Loader.parse_apprentice/1` + `NpcShopEvent` 的 `deny_all` 分支直接回绝，不误收徒。四人同时补 `meta.guarder`（见 §1/§4/§5）。
+**ex 实现（本次补齐）**：`npc/bao.c`、`npc/deng.c`、`npc/feng.c`、`npc/gongye.c` 四人 UCL 均补 `apprentice = { deny_all = true deny_msg = "我们跟随慕容公子，不收徒。" }`；`Loader.parse_apprentice/1` + `NpcShopEvent` 的 `deny_all` 分支直接回绝，不误收徒。四人同时补 `meta.guarder`（见 §1/§4/§5）。`attempt_apprentice` 由 UCL `apprentice.deny_all` 直接承载，无独立 EX 模块。
 
 **差异**：无。
 

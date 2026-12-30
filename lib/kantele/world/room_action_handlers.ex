@@ -251,6 +251,40 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_get" => {Kantele.World.RoomActions.Shaolin.Putiyuan.Get, :run},
       "do_xian" => {Kantele.World.RoomActions.Shaolin.Putiyuan.Xian, :run}
     },
+    # #67 少林 `.comments.txt` v2 审查补齐：房间独有 `add_action` handler
+    # （与已移植的 putiyuan / smdian / zhonglou7:knock / guangchang1 / beilin2 并列）。
+    "shaolin:bagua" => %{
+      "do_enter" => {Kantele.World.RoomActions.Shaolin.Bagua.Enter, :run}
+    },
+    "shaolin:beilin3" => %{
+      "do_study" => {Kantele.World.RoomActions.Shaolin.Beilin3.Study, :run}
+    },
+    "shaolin:damodong" => %{
+      "do_mianbi" => {Kantele.World.RoomActions.Shaolin.Damodong.Mianbi, :run}
+    },
+    "shaolin:dxbdian" => %{
+      "do_ketou" => {Kantele.World.RoomActions.Shaolin.Dxbdian.Ketou, :run}
+    },
+    "shaolin:gulou7" => %{
+      "do_hit" => {Kantele.World.RoomActions.Shaolin.Gulou7.Hit, :run},
+      "do_out" => {Kantele.World.RoomActions.Shaolin.Gulou7.Out, :run}
+    },
+    "shaolin:shang_chufang" => %{
+      "do_serve" => {Kantele.World.RoomActions.Shaolin.ShangChufang.Serve, :run}
+    },
+    "shaolin:shang_lianwue" => %{
+      "do_jida" => {Kantele.World.RoomActions.Shaolin.ShangLianwue.Practice, :run},
+      "do_tiao" => {Kantele.World.RoomActions.Shaolin.ShangLianwue.Practice, :run}
+    },
+    "shaolin:shang_lianwuw" => %{
+      "do_jida" => {Kantele.World.RoomActions.Shaolin.ShangLianwuw.Jida, :run}
+    },
+    "shaolin:zhonglou1" => %{
+      "do_open" => {Kantele.World.RoomActions.Shaolin.Zhonglou1.Open, :run}
+    },
+    "shaolin:zhushe" => %{
+      "do_move" => {Kantele.World.RoomActions.Shaolin.Zhushe.Move, :run}
+    },
     # 拱猪四房：十个动词全部由 PigRoom 接管（牌局状态在房间 state["pig_game"]）。
     "city:eproom" => @pig_actions,
     "city:nproom" => @pig_actions,
@@ -409,7 +443,8 @@ defmodule Kantele.World.RoomActionHandlers do
     # `shaolin:zhonglou7`：`knock bell` 敲钟（扣 qi 20 + 广播 + random(2) 加减
     # combat_exp；LPC 文案含繁体「麽」，逐字保留）。
     "shaolin:zhonglou7" => %{
-      "do_knock" => {Kantele.World.RoomActions.Shaolin.Zhonglou7.Knock, :run}
+      "do_knock" => {Kantele.World.RoomActions.Shaolin.Zhonglou7.Knock, :run},
+      "do_out" => {Kantele.World.RoomActions.Shaolin.Zhonglou7.Out, :run}
     },
     # ---- 动态出口消费端第三批（P5-4ah）----
     # `do_break` 砸墙/砸门/砸冰壁/劈石门一类：10 个房间共用 `RoomActions.Break`

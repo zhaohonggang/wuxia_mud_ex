@@ -95,6 +95,11 @@ defmodule Kantele.Character.NpcInitEvent do
     Teleport.teleport(conn, room_id)
   end
 
+  # LPC `ob->unconcious()`（如 d/shaolin/npc/da-shou.c::beat_faint）。
+  defp apply_effect(conn, :unconcious) do
+    Kantele.World.RoomActions.Break.unconcious(conn)
+  end
+
   defp apply_effect(conn, :save) do
     _ = Records.save(current(conn))
     conn

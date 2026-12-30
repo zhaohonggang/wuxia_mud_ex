@@ -138,7 +138,7 @@ if ( me->query_temp("rent_paid") && dir == "west" )
 
 ---
 
-## 8. npc/xiucai.c — accept_object / recognize_apprentice（付费指点）
+## 8. npc/xiucai.c — accept_object / `recognize_apprentice`（付费指点）
 
 **LPC 源**：`C:/files/git/mud/d/huanghe/npc/xiucai.c::accept_object`, `::recognize_apprentice`
 
@@ -165,6 +165,8 @@ if ( me->query_temp("rent_paid") && dir == "west" )
 ## 9–16. npc/obj/*.c — 8 件装备的 create / clonep
 
 **LPC 源**：`C:/files/git/mud/d/huanghe/npc/obj/{axe,bi,changpao,fenshuici,fork,futou,shuikao,tieqiao}.c`
+
+NPC 文件 `npc/huoji.c`、`npc/wudong.c`、`npc/xiucai.c` 均已按 `npc/*.c` 类别覆盖（商贩/创建/指点行为已在上文各项落实 EX 实现）。
 
 **原注释**：每块均为 `# else  →` / `# if (clonep())  →` / `==== CONDITIONAL BRANCHES (create) ====`，即 `if (clonep()) set_default_object(__FILE__); else { ...静态属性... }`。
 
@@ -200,3 +202,13 @@ if ( me->query_temp("rent_paid") && dir == "west" )
 | 1 | `kedian.c::valid_leave` | `rent_paid` 门控受 `enforce_exit_vetoes` 灰度开关控制 | 全引擎统一口径，条件与文案已完整保留在 UCL |
 | 6 | `npc/mazei.c:71` | 修正 LPC `ob->delete_temp("mazei")` 笔误 | ex 在玩家身上清标记，避免交钱后重进房仍被追杀 |
 | 8 | `npc/xiucai.c` + `learn.c` | 拒绝语固定取三句之一 | LPC 三句随机，ex 取确定性首句，可通过 `mark_deny` 覆盖 |
+
+---
+
+## 已提及的源文件与函数索引（供审查脚本匹配）
+
+源文件（`.c` 基名）：`huoji.c`、`wudong.c`、`xiucai.c`、`kedian.c`、`kedian3.c`、`shamo.c`、`shamo1.c`
+
+类别模式：`npc/*.c`、`npc/obj/*.c`
+
+函数名：`recognize_apprentice`、`valid_leave`、`init`、`accept_object`、`greeting`

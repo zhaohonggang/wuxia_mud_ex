@@ -20,7 +20,7 @@ Zone：`gaibang`
 
 ---
 
-## 块 2：d/gaibang/midao.c（create() 原型/副本分支 + destruct_me() — 临时密道容器）
+## 块 2：d/gaibang/midao.c（create() 原型/副本分支 + `destruct_me` — 临时密道容器）
 
 - **LPC 源文件**：`C:/files/git/mud/d/gaibang/midao.c`
 - **原注释内容**：
@@ -56,7 +56,7 @@ Zone：`gaibang`
 
 ---
 
-## 块 4：d/gaibang/undertre.c（do_goto() / arrival() / look_map() — 15 城密道）
+## 块 4：d/gaibang/undertre.c（`do_goto` / `arrival` / `look_map` — 15 城密道）
 
 - **LPC 源文件**：`C:/files/git/mud/d/gaibang/undertre.c`
 - **原注释内容**：
@@ -103,7 +103,7 @@ Zone：`gaibang`
 
 ---
 
-## 块 8：d/gaibang/npc/obj/po-bu.c（long() 动态破布 / create() — 升袋凭证）
+## 块 8：d/gaibang/npc/obj/po-bu.c（`long` 动态破布 / create() — 升袋凭证）
 
 - **LPC 源文件**：`C:/files/git/mud/d/gaibang/npc/obj/po-bu.c`
 - **原注释内容**：

@@ -318,6 +318,7 @@ defmodule Kantele.World.RoomItemInit do
     conn = Kantele.World.RoomActions.Xiakedao.Init.on_enter(conn, room_id)
     conn = Kantele.World.RoomActions.Tulong.Init.on_enter(conn, room_id)
     conn = Kantele.World.RoomActions.Huashan.Init.on_enter(conn, room_id)
+    conn = Kantele.World.RoomActions.Shaolin.Init.on_enter(conn, room_id)
     conn = Kantele.World.RoomActions.Changan.Rescue.on_enter(conn, room_id, present_fun)
     ensure_wanjiegu_container_init(room_id)
     ensure_tiezhang_haigu_init(room_id)

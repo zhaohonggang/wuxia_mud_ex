@@ -487,6 +487,9 @@ item_desc = {
       {
         match = { moved = 1 xuantie_taken = 1 }
         text = "你要看什么？"
+      },
+      {
+        text = "一把黑黝黝的铁剑，下面有一个石片（sec piece）。"
       }
     ]
   }
@@ -500,6 +503,9 @@ item_desc = {
       {
         match = { moved = 1 noname_taken = 1 }
         text = "你要看什么？"
+      },
+      {
+        text = "只见此剑长约四尺，青光闪闪，似是利器。下面有一个石片（thi piece）。"
       }
     ]
   }

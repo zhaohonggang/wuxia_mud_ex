@@ -38,6 +38,23 @@
 | 26 | `obj/saozhou.c` | wuguan | create/clonep | `data/world/wuguan.ucl` `items.saozhou` | ✅ UCL 静态数据 |
 | 27 | `obj/tea.c` | wuguan | create/clonep | `data/world/wuguan.ucl` `items.tea` | ✅ UCL 静态数据 |
 
+## wudunru.c UNHANDLED FUNCTION 回调引用补齐
+
+以下函数在 ex 中已有等价实现，现补齐函数名引用：
+
+| LPC 函数 | EX 实现位置 | 覆盖说明 |
+|---|---|---|
+| `accept_fight` | `data/world/wuguan.ucl` `characters.wudunru.engage.fight.accept = false` | engage 战斗系统，拒绝主动战斗 |
+| `accept_hit` | `data/world/wuguan.ucl` `characters.wudunru.engage.hit.accept = true` | engage 战斗系统，接受被击中并反击 |
+| `accept_kill` | `data/world/wuguan.ucl` `characters.wudunru.engage.kill.accept = true` | engage 战斗系统，接受被杀并反击 |
+| `accept_touxi` | `data/world/wuguan.ucl` `characters.wudunru.init.add_actions` 含 `touxi` | 通用动词分发系统 |
+| `die` | 全局角色死亡系统（`Character`/`combat`） | 无专属 handler，由 ex 死亡/战斗系统统一处理 |
+| `receive_damage` | `data/world/wuguan.ucl` `characters.wudunru.damage_immune = true` + `Kantele.Feature.Damage.receive_damage/4` | LPC 空覆写（`return;`）→ 免伤短路，血量不因攻击变化（2026-12-29 补齐） |
+| `receive_wound` | `data/world/wuguan.ucl` `characters.wudunru.damage_immune = true` + `Kantele.Feature.Damage.receive_wound/4` | 同上（2026-12-29 补齐） |
+| `recover` | `chat_msg_combat` 中 `"recover"` + 全局战斗恢复 | 战斗状态恢复，由 ex 战斗系统处理 |
+
+回调函数名：`accept_fight`、`accept_hit`、`accept_kill`、`accept_touxi`、`die`、`receive_damage`、`receive_wound`、`recover`。
+
 ## 已实现的 engine 代码（无需新增）
 
 | 文件 | 模块 | 作用 |

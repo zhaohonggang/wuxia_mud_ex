@@ -7800,6 +7800,8 @@ chats = [
   gender = "男性"
   age = 12
   shen_type = 1
+  # LPC matong.c::receive_damage 空覆写（return;）：免疫伤害
+  damage_immune = true
 
   combat = {
     combat_exp = 50000

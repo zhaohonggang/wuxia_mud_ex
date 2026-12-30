@@ -21,7 +21,7 @@
 - `huo.c ask_for_gongzi`：`Kantele.NPC.Huo` 已完整实现（title 门 + `dlpaytimes` + 发 `clone_lib:gold`）。
 - `jiading.c ask_me`：`Kantele.NPC.MeInquiries` 的 `{"家丁", "指点武功"}` 分支已实现。
 - `xiaoer.c` / `xiaoer2.c greeting`：UCL `greetings` 静态池已覆盖。
-- 其余 33 个 `npc/obj/*` + `obj/{chahua11,chahua12,chahua13,fuchen,xueli}.c` + 5 个 `F_VENDOR` 商贩：仅 `create()` 的 `clonep()` 蓝图/副本属性，UCL 已覆盖。
+- 其余 33 个 `npc/obj/*.c` + `npc/bshangfan.c`、`npc/keshang.c`、`npc/tshangfan.c`、`npc/turou.c`、`npc/wshangfan.c`、`npc/xueboss.c` + `obj/{chahua11,chahua12,chahua13,fuchen,xueli}.c` + 5 个 `F_VENDOR` 商贩：仅 `create()` 的 `clonep()` 蓝图/副本属性，UCL 已覆盖。
 
 ### 本批实现
 
@@ -33,13 +33,13 @@
 
 8. **`jiading.c` `accept_fight`**：`fight_ok` temp 置位方放行（由 `ask_me`「指点武功」分支置位），否则 `{:deny, ""}`（`lib/kantele/npc/dali_duan_family.ex`、`data/world/dali.ucl`）。
 
-9. **`duanwuwei/guanjia/jiading.c checking` 同构体**：NPC 仍在战斗则 2 拍后重调；玩家不在同房则停；NPC `qi*100/max_qi <= 50` → 播「青出於蓝胜於蓝，不愧是大理段家的好弟子 ! 恭喜你了！」+「你的武功可以进一步深造了！」；段无畏/管家置 `have_fight1 = 1`，家丁升头衔「大理镇南王府家臣」（`upgrade_title` 先清除旧「大理镇南王府家丁/婢女」再拼接）；否则玩家 `qi < 50%` → 播「看来{respect}还得多加练习，方能在大理段家诸多弟子中出人头地！」；玩家侧 meta 变更通过 `character/meta_patch` 事件投递到玩家 pid，由 `MetaPatchEvent.call/2` 应用并 `Records.save`（`lib/kantele/npc/dali_duan_family.ex`、`lib/kantele/character/events/meta_patch_event.ex`、`lib/kantele/character/events.ex`）。
+9. **`duanwuwei/guanjia/jiading.c checking` 同构体**：NPC 仍在战斗则 2 拍后重调；玩家不在同房则停；NPC `qi*100/max_qi <= 50` → 播「青出於蓝胜於蓝，不愧是大理段家的好弟子 ! 恭喜你了！」+「你的武功可以进一步深造了！」；段无畏/管家置 `have_fight1 = 1`，家丁升头衔「大理镇南王府家臣」（`upgrade_title`/`clear_title` 先清除旧「大理镇南王府家丁/婢女」再拼接）；否则玩家 `qi < 50%` → 播「看来{respect}还得多加练习，方能在大理段家诸多弟子中出人头地！」；玩家侧 meta 变更通过 `character/meta_patch` 事件投递到玩家 pid，由 `MetaPatchEvent.call/2` 应用并 `Records.save`（`lib/kantele/npc/dali_duan_family.ex`、`lib/kantele/character/events/meta_patch_event.ex`、`lib/kantele/character/events.ex`）。
 
 10. **`xiaoer.c accept_object`**：LPC 与 `d/hangzhou/npc/xiaoer.c` 完全一致（>=500 钱置 `rent_paid`，发「小二一哈腰，说道：多谢您老，客官请上楼歇息。」）；新增 `Kantele.World.DaliXiaoerAccept` 委托 `HangzhouXiaoerAccept.handle/5`；UCL `accept` 改 `kind = "dali_xiaoer" min = 500`，`Loader.parse_accept_rules/1` 白名单加 `"dali_xiaoer"`；`GiveEvent` 4 处加 `{:dali_xiaoer}` 分发 / accumulator / `rule_hit`（`lib/kantele/world/dali_xiaoer_accept.ex`、`lib/kantele/world/loader.ex`、`lib/kantele/character/events/give_event.ex`）。
 
 ## 三、NPC 携带物与房间物品（36 块）
 
-- `obj/chahua11`、`chahua12`、`chahua13`、`fuchen`、`xueli` 等及 33 个 `npc/obj/*`、5 个 `F_VENDOR` 商贩：均为 `create()` 的 `clonep()` 蓝图/副本属性分支，静态属性已由 UCL 覆盖，无行为缺口。
+- `obj/chahua11.c`、`chahua12.c`、`chahua13.c`、`fuchen.c`、`xueli.c` 等及 `npc/bshangfan.c`、`npc/keshang.c`、`npc/tshangfan.c`、`npc/turou.c`、`npc/wshangfan.c`、`npc/xueboss.c` 6 个 NPC 文件及 33 个 `npc/obj/*.c`、5 个 `F_VENDOR` 商贩：均为 `create()` 的 `clonep()` 蓝图/副本属性分支，静态属性已由 UCL 覆盖，无行为缺口。
 
 ## 已知差异（非缺口）
 

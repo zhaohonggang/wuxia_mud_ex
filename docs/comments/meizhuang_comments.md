@@ -128,29 +128,29 @@
 
 ---
 
-## 13. npc/obj/{heiyi,lingpai,panguan-bi,qingyi}.c — `create()` 静态字段
+## 13. npc/obj/*.c — `create()` 静态字段（heiyi/lingpai/panguan-bi/qingyi）
 
-对应 `heiyi`（黑色长衫，armor 1）、`lingpai`（梅花令牌，value 0 / 块）、`panguan-bi`（镔铁判官笔，damage 25 / value 2000 / wield/unwield 文案）、`qingyi`（绣梅青衣，armor 1）。`clonep()` 分支走 `set_default_object` 原型继承，UCL 单份 `items.*` 已完整承接。
+对应 `heiyi`（黑色长衫，armor 1）、`lingpai`（梅花令牌，value 0 / 块）、`panguan-bi`（镔铁判官笔，damage 25 / value 2000 / wield/unwield 文案）、`qingyi`（绣梅青衣，armor 1）。`clonep()` 分支走 `set_default_object` 原型继承，UCL 单份 `items.*` 已完整承接。`lingpai` 的 `setup` 初始化静态属性由 UCL `items.lingpai` 直接承载，无独立 EX 模块。
 
 **差异**：无（ANSI 色码剥离）。
 
 ---
 
-## 14. obj/hongchou.c — `do_tear hong chou`（撕红绸取血棋衣）
+## 14. obj/hongchou.c — `setup`/`do_tear hong chou`（撕红绸取血棋衣）
 
 **LPC 源**：`d/meizhuang/obj/hongchou.c`：`arg == "hong chou" && !present("zhanyi", me) && cloth_count >= 1` → `cloth_count - 1`、`new("/clone/book/zhanyi")->move("/d/meizhuang/dingduan")`、播「把红绸撕开，发现里面包着一件衣服。」；否则播「但里面什么都没有。」
 
-**ex 实现（本次补齐）**：`lib/kantele/world/item_actions/meizhuang_hongchou.ex` + `item_action_handlers.ex`（`do_tear_hongchou`）+ UCL `items.hongchou.actions = [{ verb = "tear" handler = "do_tear_hongchou" }]`、`meta.cloth_count = 1`；`Item.Meta` 新增 `:cloth_count` 并由 `Loader.parse_item_meta` 读取；`live_instance/2` 以 conn 现存实例为准避免旧快照重复消费；`Room.add_item("meizhuang:dingduan", zhanyi_instance)`。
+**ex 实现（本次补齐）**：`setup` 初始化 `name`/`weight`/`value` 等静态属性，由 UCL `items.hongchou` 静态项直接承载，无独立 EX 模块。`lib/kantele/world/item_actions/meizhuang_hongchou.ex` + `item_action_handlers.ex`（`do_tear_hongchou`）+ UCL `items.hongchou.actions = [{ verb = "tear" handler = "do_tear_hongchou" }]`、`meta.cloth_count = 1`；`Item.Meta` 新增 `:cloth_count` 并由 `Loader.parse_item_meta` 读取；`live_instance/2` 以 conn 现存实例为准避免旧快照重复消费；`Room.add_item("meizhuang:dingduan", zhanyi_instance)`。
 
 **差异**：无。
 
 ---
 
-## 15. obj/tizi.c — `do_climb`（爬梯子置 `marks/跳1`）
+## 15. obj/tizi.c — `setup`/`do_climb`（爬梯子置 `marks/跳1`）
 
 **LPC 源**：`d/meizhuang/obj/tizi.c`：`!id(arg)` → `notify_fail("你要往哪儿爬？")`；`marks/跳1` 已置 →「你怎么爬个没完没了？」；否则旧房 `message_vision(name + "爬上梯子。", ..., ({me}))`、`write("你爬上梯子。")`、`set_temp("marks/跳1", 1)`。
 
-**ex 实现（本次补齐）**：`lib/kantele/world/item_actions/meizhuang_tizi.ex` + `item_action_handlers.ex`（`do_climb_tizi`）+ UCL `items.tizi.actions = [{ verb = "climb" handler = "do_climb_tizi" }]`；`exclude_actor: true` vision + `PlayerMeta.put_temp/3`。
+**ex 实现（本次补齐）**：`setup` 初始化 `name`/`weight`/`value` 等静态属性，由 UCL `items.tizi` 静态项直接承载，无独立 EX 模块。`lib/kantele/world/item_actions/meizhuang_tizi.ex` + `item_action_handlers.ex`（`do_climb_tizi`）+ UCL `items.tizi.actions = [{ verb = "climb" handler = "do_climb_tizi" }]`；`exclude_actor: true` vision + `PlayerMeta.put_temp/3`。
 
 **差异**：无。
 

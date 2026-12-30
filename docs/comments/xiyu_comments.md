@@ -7,7 +7,7 @@
 ### 1. 沙漠迷阵与天山脚下（16 块）
 
 1. **`nanjiang.c` / `nanjiang1.c` / `nanjiang2.c` / `nanjiang3.c` `valid_leave`**：四份文件代码完全相同。新增 `Kantele.World.Trap.XiyuNanjiang`（`Trap.dispatch/3` 按 `xiyu_nanjiang(me, dir)` 分派），UCL 四房加 `valid_leave = [{ condition = "xiyu_nanjiang(me, dir)" direction = ~ message = "" }]`。逐条对齐 LPC：`!interactive(me)` 放行；`water == 0` → 「你已经感到不行了，冥冥中你觉得有人把你抬到天山脚下。\n」+ 强制送 `xiyu:shanjiao` + 昏迷 + 取消移动；`0 < water <= 20` → 「你过于缺水，眼冒金星。\n」+ `water = 0`；否则 `water -= 20`；随后 `random(2)` 为真时强制送到 `xiyu:nanjiang1..3` 之一并取消移动（迷路），否则正常移动并保留扣水副作用。
-2. **`shamo.c` 及继承它的 `shamo1.c`–`shamo10.c` `valid_leave`**（11 块）：新增 `Kantele.World.Trap.XiyuShamo`（按 `xiyu_shamo(me, dir)` 分派），UCL 11 房全部挂 `valid_leave` 标记。基类 LPC：`water -= (random(2)+1)*water/20 + 5`、`food -= (random(2)+1)*food/20 + 5`（下限 0）；`qi_cost = max_qi*5/100 + random(10)`、`jing_cost = max_jing*5/100 + random(10)`；若 `qi < qi_cost || jing < jing_cost` → 不行了文案 + 送 `xiyu:shanjiao` + 昏迷 + 取消移动；否则扣 qi/jing、强制送到随机 `xiyu:shamo1..10`、播三句随机文案之一（`你顶着风沙走啊走...` / `你望着漫天遍野的黄沙...` / `你一步步的往前挪着...`）并取消移动。子房覆写：`shamo1` 走 `east` 时 `out_shamo + 1 >= 3` → `xiyu:silk4`；`shamo10` 走 `west` 时 `out_shamo - 1 <= -3` → `baituo:gebi`；达标播「你累得半死，终於走出了沙漠。\n」并强制出站，未达标计数仍保留且继续执行基类迷阵。
+2. **`shamo.c` 及继承它的 `shamo1.c`、`shamo2.c`、`shamo3.c`、`shamo4.c`、`shamo5.c`、`shamo6.c`、`shamo7.c`、`shamo8.c`、`shamo9.c`、`shamo10.c` `valid_leave`**（11 块）：新增 `Kantele.World.Trap.XiyuShamo`（按 `xiyu_shamo(me, dir)` 分派），UCL 11 房全部挂 `valid_leave` 标记。基类 LPC：`water -= (random(2)+1)*water/20 + 5`、`food -= (random(2)+1)*food/20 + 5`（下限 0）；`qi_cost = max_qi*5/100 + random(10)`、`jing_cost = max_jing*5/100 + random(10)`；若 `qi < qi_cost || jing < jing_cost` → 不行了文案 + 送 `xiyu:shanjiao` + 昏迷 + 取消移动；否则扣 qi/jing、强制送到随机 `xiyu:shamo1..10`、播三句随机文案之一（`你顶着风沙走啊走...` / `你望着漫天遍野的黄沙...` / `你一步步的往前挪着...`）并取消移动。子房覆写：`shamo1` 走 `east` 时 `out_shamo + 1 >= 3` → `xiyu:silk4`；`shamo10` 走 `west` 时 `out_shamo - 1 <= -3` → `baituo:gebi`；达标播「你累得半死，终於走出了沙漠。\n」并强制出站，未达标计数仍保留且继续执行基类迷阵。
 3. **`shanjiao.c` `valid_leave`**：新增 `Kantele.World.Trap.XiyuShanjiao`（按 `xiyu_shanjiao(me, dir)` 分派），UCL 挂标记。仅禁止**非玩家**往 `southwest` 走南疆沙漠，玩家不受限制。
 
 ### 2. 日月后洞与客店（3 块）
@@ -47,7 +47,7 @@
 21. **`shedan.c` `do_eat`**：UCL `items.shedan.actions = [{ verb = "eat" handler = "do_eat_shedan" }]`；注册 → 新增 `Kantele.World.ItemActions.XiyuShedan`。id 匹配即播「你找死啊。」并拒绝，不匹配 `:not_handled`。
 22. **`sanxiaosan.c` `do_effect`**：UCL `items.sanxiaosan.name` 从占位 `"Item"` 改为 `"三笑逍遥散"`，meta 补 `poison_type = "sanxiao_poison"`、`can_pour = 1`、`can_drug = 1`、`only_do_effect = 1`；`ItemEats.handler/1` 增加 `"xiyu:sanxiaosan"` 与 `"xiyu:items.sanxiaosan"` → 嵌套模块 `XiyuSanxiaosan`。播 `{npc}仰头咽下一包{name}。\n`、置 `die_reason = "服下三笑逍遥散，死的异常幸福"`、移出物品并 `Damage.die/1`。
 23. **`xxqingxin-san.c` `do_effect`**：UCL `items.xxqingxin_san.meta` 补 `only_do_effect = 1`；`ItemEats.handler/1` 增加 `"xiyu:xxqingxin_san"` 与 `"xiyu:items.xxqingxin_san"` → 嵌套模块 `XiyuQingxinSan`。播 `{npc}吃下一包{name}。\n`，若 session `conditions["xx_poison"] > 0` 则清除，移出物品。
-24. 其余 17 个 `obj/*` 块（`bilinzhen`、`changpao`、`hamigua`、`hu`、`hulu`、`junfu`、`lianxindan`、`menghan_yao`、`nang`、`shoutao`、`tongbo`、`tonggu`、`tonghao`、`xxjiudai`、`yangrou`、`yaochu` 等）的 `# if (clonep()) → else` 全为蓝图/副本属性模板（`set_default_object(__FILE__)`），静态属性已由 UCL `items` 覆盖，无行为缺口。
+24. 其余 17 个 `obj/*.c` 块（`bilinzhen`、`changpao`、`hamigua`、`hu`、`hulu`、`junfu`、`lianxindan`、`menghan_yao`、`nang`、`shoutao`、`tongbo`、`tonggu`、`tonghao`、`xxjiudai`、`yangrou`、`yaochu` 等）的 `# if (clonep()) → else` 全为蓝图/副本属性模板（`set_default_object(__FILE__)`），静态属性已由 UCL `items` 覆盖，无行为缺口。
 
 ## 已知差异（非缺口）
 

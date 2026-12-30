@@ -3601,10 +3601,21 @@ name = "副将"
 
 
   carry = [
-    { id = changan.items.changjian.id },
-    # LPC fujiang.c weapon_file=random(5)（changjian/gangdao/gangzhang/changbian/axe 随机），随机武器未建模，暂取 changjian
     { id = changan.items.zhanjia.id }
   ]
+
+  # LPC fujiang.c::determine_data()：random(5) 随机选一组「兵器 + 对应技能」：
+  # 0 changjian/sword、1 gangdao/blade、2 gangzhang/staff、3 changbian/whip、4 axe/axe。
+  # 由 loader 逐 NPC 实例掷一次，选中兵器追加进 carry、技能写入 stats.skills。
+  random_loadout = {
+    options = [
+      { skill = "sword" level = 120 weapon = changan.items.changjian.id },
+      { skill = "blade" level = 120 weapon = changan.items.gangdao.id },
+      { skill = "staff" level = 120 weapon = changan.items.gangzhang.id },
+      { skill = "whip" level = 120 weapon = changan.items.changbian.id },
+      { skill = "axe" level = 120 weapon = changan.items.axe.id }
+    ]
+  }
 
     }
 

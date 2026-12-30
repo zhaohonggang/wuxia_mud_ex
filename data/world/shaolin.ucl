@@ -1276,6 +1276,9 @@ direction = ~
   actions = {
     ketou = "do_ketou"
   }
+  state = {
+    book_count = 1
+  }
     }
 
   room_exits "dxbdian" {
@@ -3071,6 +3074,9 @@ direction = ~
   z = 16
   actions = {
     serve = "do_serve"
+  }
+  state = {
+    ricewater = 5
   }
     }
 
@@ -5181,6 +5187,9 @@ doors = {
   actions = {
     move = "do_move"
   }
+  state = {
+    available = 1
+  }
 item_desc = {
  stone = "这是一大堆石块，堆在墙脚边，不知是派什麽用场。"
 }
@@ -5388,8 +5397,11 @@ item_desc = {
     { key = "过河" value = "不论货多货少，一船十两纹银，不二价。" }
   ]
 
+  # #67 LPC d/shaolin/npc/chuanfu1.c::unconcious() { ::die(); }
+  unconcious = "die"
+
   accept = [
-    { kind = "money" min = 1000 accept = true msg = "你悠闲的站在船头，晃晃悠悠的过了汉水......" },
+    { kind = "shaolin_chuanfu" },
     { kind = "any" accept = false }
   ]
     }
@@ -5413,8 +5425,11 @@ item_desc = {
     { key = "过河" value = "不论货多货少，一船十两纹银，不二价。" }
   ]
 
+  # #67 LPC d/shaolin/npc/chuanfu2.c::unconcious() { ::die(); }
+  unconcious = "die"
+
   accept = [
-    { kind = "money" min = 1000 accept = true msg = "你悠闲的站在船头，晃晃悠悠的过了汉水......" },
+    { kind = "shaolin_chuanfu" },
     { kind = "any" accept = false }
   ]
     }
@@ -5430,6 +5445,8 @@ item_desc = {
   age = 20
   shen_type = 1
   score = 1
+  # #67 LPC d/shaolin/npc/da-shou.c::is_ghost() { return 1; }
+  ghost = true
 
   combat = {
     attitude = "peaceful"
@@ -5483,15 +5500,39 @@ item_desc = {
   }
 
   inquiries = [
-    { key = "老乔" value = "老乔就住在少室山山脚下，好象在东头…还是西头？看我这记性！" },
+    { key = "老乔" value = { kind = "shaolin_ask_qiao" } },
     { key = "铁手掌"
       kind = "give_item"
       item = "shaolin:tieshou"
+      random_items = [
+        clone_lib.items.book_iron.id,
+        shaolin.items.tieshou.id,
+        shaolin.items.tieshou.id,
+        shaolin.items.tieshou.id,
+        shaolin.items.tieshou.id,
+        shaolin.items.tieshou.id,
+        shaolin.items.tieshou.id,
+        shaolin.items.tieshou.id,
+        shaolin.items.tieshou.id,
+        shaolin.items.tieshou.id
+      ]
       match = "iron hand"
       unique = true
+      count = "hand_count"
+      exhausted = "哦，老乔送了一大堆给我，可是我都送人了。"
+      cooldown_temp = "last_ask/for_hand"
+      cooldown_seconds = 240
+      cooldown_deny = "嗯？我不是刚给你一块儿嘛，你还要干啥？"
+      npc_say = "铁手掌？ 这玩意儿有啥用？老乔送了一大堆给我，你要的话，就拿一个去罢。"
+      give_vision = "{npc}交给{name}一个铁手掌。"
       success = "铁手掌？ 这玩意儿有啥用？老乔送了一大堆给我，你要的话，就拿一个去罢。"
       already = "你不已经有一块了吗？ 这玩意儿有啥用？" }
   ]
+
+  # #67 LPC d/shaolin/npc/datie-seng.c::reset() { set("hand_count", 20); }
+  inquiry_state = { hand_count = 20 }
+  reset_inquiry_state = { hand_count = 20 }
+  reset_interval = 900
 
   chat_chance = 3
 chats = [
@@ -5556,8 +5597,24 @@ chats = [
 
   inquiries = [
     { key = "打遍天下无敌手" value = "这话说说而已，岂能当真？" },
-    { key = "胡一刀" value = "当年不幸中了奸人毒计伤了他，令人遗憾终生！你既然也是胡家的后人，可对我苗家剑法感兴趣？" }
+    { key = "胡一刀"
+      value = { kind = "family_reply" family = "关外胡家" msg_match = "当年不幸中了奸人毒计伤了他，令人遗憾终生！你既然是胡家的后人，可对我苗家剑法感兴趣？" msg_other = "这人真是一条汉子！可惜啊可惜！" } }
   ]
+
+  # #67 LPC d/shaolin/npc/miao.c::recognize_apprentice：
+  # 仅关外胡家后人可学，且只传 miaojia-jian / sword；
+  # 首次置 temp can_learn/huyizhi（LPC 原文检查 can_learn/miao 而写 huyizhi，
+  # 此处按实际写入键落位）。
+  teach = {
+    recognize = {
+      require_family = "关外胡家"
+      allowed_skills = ["miaojia-jian", "sword"]
+      family_deny = "你这算是什么意思？要是比划就放马过来！"
+      wrong_skill_deny = "我只传你剑法，你如果不感兴趣就不要浪费时间了。"
+      first_meet_mark = "can_learn/huyizhi"
+      first_meet_say = "好！你既然感兴趣，那就要看仔细了！"
+    }
+  }
 
   skills = [
     { skill = "force" level = 220 },
@@ -5617,6 +5674,10 @@ chats = [
 chats = [
     "扫地僧喃喃自语：这几天也真怪，干干净净的，不知道打哪冒出许多老鼠来！"
 ]
+  # #67 LPC d/shaolin/npc/saodi-seng.c::my_move() 闭包闲聊动作
+  chat_actions = [
+    { kind = "saodi_my_move" }
+  ]
 
 
   skills = [
@@ -6251,6 +6312,12 @@ name = "小孩"
   shen_type = 1
   score = 100
 
+  # #67 LPC d/shaolin/npc/xingzhe.c::random_move() 闭包闲聊动作
+  chat_chance = 10
+  chat_actions = [
+    { kind = "xingzhe_random_move" }
+  ]
+
   combat = {
     attitude = "heroism"
     combat_exp = 20000
@@ -6317,8 +6384,8 @@ chats = [
 
 
   accept = [
-    { kind = "money" min = 1000 accept = true msg = "狱卒说道：下水道里老鼠真多，替我去打几只，可别乘机溜了呵！" },
-    { kind = "any" accept = false msg = ["狱卒左右张望了一下，偷偷替{npc}打开通往南边的小门。"] }
+    { kind = "shaolin_yuzu" },
+    { kind = "any" accept = false }
   ]
     }
 
@@ -7000,7 +7067,9 @@ chats = [
         medicine = { qi = 50 }
         effect = {
           kind = "pill"
-          vision_text = "{npc}吃下一包金创药，只觉精神振"
+          full_vital = "qi"
+          full_text = "你现在不需要用金创药。"
+          vision_text = "{npc}吃下一包金创药，只觉精神振作，气色看起来好多了。"
           busy = 1
           stack = true
         }
@@ -7433,6 +7502,8 @@ chats = [
         weight = 100
         unit = "块"
         material = "iron"
+        # #67 LPC d/shaolin/obj/tie-ling.c::init() call_out("dest", 1800)
+        despawn_after = 1800
       }
     }
 

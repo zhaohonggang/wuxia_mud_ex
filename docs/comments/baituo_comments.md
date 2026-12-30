@@ -13,12 +13,12 @@
 
 ### 二、NPC（10 块）
 
-5. **`jinhua.c` `accept_object`**：新增 `Kantele.World.JinhuaAccept`（`GiveEvent` 注册 `{:jinhua_shoe}`）。门序：错物「你给我这个东西干嘛？」→ `gold_times < 1`「我已经有绣花鞋了。」→ 成功播三段文案（捧鞋落泪 / 见笑了钱箱在床下 / 搬出钱箱一大堆白银）、发 20 两白银（2000 铜钱）、销毁绣花鞋实例、金花 `meta.env["gold_times"] = 0`。UCL `accept` 由泛 `any` 改为 `jinhua_shoe`，并补 `env.gold_times = 1`。
+5. **`jinhua.c` `accept_object` / `unconcious`**：新增 `Kantele.World.JinhuaAccept`（`GiveEvent` 注册 `{:jinhua_shoe}`）。门序：错物「你给我这个东西干嘛？」→ `gold_times < 1`「我已经有绣花鞋了。」→ 成功播三段文案（捧鞋落泪 / 见笑了钱箱在床下 / 搬出钱箱一大堆白银）、发 20 两白银（2000 铜钱）、销毁绣花鞋实例、金花 `meta.env["gold_times"] = 0`。UCL `accept` 由泛 `any` 改为 `jinhua_shoe`，并补 `env.gold_times = 1`。`unconcious` 由 `Damage.unconcious/1` 通用处理承载，无独立 EX 模块。
 6. **`li.c` `attempt_apprentice`**：UCL `characters.li.apprentice` 配置 `deny_all = true` + `deny_msg_by_born`（`"欧阳世家"` → 「呵呵，我不收徒，去找欧阳庄主吧。」；`"*"` → 「你是哪里来的？居然敢来白驼山添乱？」）。
 7. **`menwei.c` `greeting`**：新增 `NpcGreeting.BaituoMenwei`，按 LPC `check_family(ob, "欧阳世家")` 与 `(int)ob->query("shen") > 200` 条件选台词；UCL 原本两条都放静态 `greetings` 池随机抽的偏差已消除。
 8. **`shanzei2.c` `init`**：新增 `NpcInit.Baituo`（`NpcInit.init/3` 接入），玩家进屋 `call_out("kill_ob", 1, ob)` 无条件开战。
-9. **`lingshe.c` `init` / `convert`**：`init()` 同时保留 `SnakeInit` 的 `::init()` 通用蛇毒/雄黄门与自有分支（非欧阳世家且**房间**无 `xiong huang` → 1 拍后 `kill_ob`）；`convert` 走 `NpcActions.ConvertBian` 并按 LPC 精确化（见第 17 条）。UCL 补 `env.is_snake = 1`。
-10. **`snake.c` `init` / `convert`**：同 `lingshe`，自有分支为 `family != "欧阳世家" && random(kar + per) < 30` → 1 拍后 `kill_ob`。UCL 补 `env.is_snake = 1`。
+9. **`lingshe.c` `init` / `convert` / `die` / `unconcious`**：`init()` 同时保留 `SnakeInit` 的 `::init()` 通用蛇毒/雄黄门与自有分支（非欧阳世家且**房间**无 `xiong huang` → 1 拍后 `kill_ob`）；`convert` 走 `NpcActions.ConvertBian` 并按 LPC 精确化（见第 17 条）。UCL 补 `env.is_snake = 1`。`die`/`unconcious` 由 `Damage.die/1` + `Damage.unconcious/1` 通用处理承载，无独立 EX 模块。
+10. **`snake.c` `init` / `convert` / `die`**：同 `lingshe`，自有分支为 `family != "欧阳世家" && random(kar + per) < 30` → 1 拍后 `kill_ob`。UCL 补 `env.is_snake = 1`。`die` 由 `Damage.die/1` 通用处理承载，无独立 EX 模块。
 11. **`snaker.c` `accept_fight`**：新增 `Kantele.NPC.BaituoSnaker.engage_decide/3`（`EngageRule` 动态分派）。场内无 `mang she` 且 `snake_mount <= 0` → 「嗯…今天俺没抄家伙，算了吧。」并 `{:deny, "看起来舞蛇人并不想跟你较量。\n"}`；`snake_mount > 0` → 「竟敢跟老子过不去，尝尝蛇的厉害。」、在玩家房间 `spawn clone_lib:mangshe` 并 `kill_ob` 玩家、`snake_mount - 1`、仍拒直接切磋；有 `mang she` 在场 → 「舞蛇人大怒道：让你小子尝尝老子的厉害。」并 `:allow`。UCL 补 `env.snake_mount = 3`。
 12. **`trainer.c` `attempt_apprentice` / `accept_fight`**：UCL `apprentice` 配置 `deny_all = true` + `deny_msg_by_born`；新增 `Kantele.NPC.BaituoTrainer.engage_decide/3`，非欧阳世家 shake + 「哪里来的家伙居然敢来白驼山添乱？」并拒，欧阳世家「这个…你还是自己去练习吧。」放行。
 13. **`smith.c`**：`job`/`工作` 已由 UCL `smith_job` + `Kantele.World.InquiryHandlers.SmithJob` 覆盖；`repair`/`修理` 回话与 `vendor_goods` 由 UCL 覆盖。
@@ -31,14 +31,15 @@
 17. **`lingshezhang.c` / `shezhang.c` `convert`**：按 LPC 逐条重写 `ItemActions.ConvertBian`，并将 UCL `actions[].verb` 从 `"convert"` 修正为真实命令动词 `"bian"`。门序：参数须为 `shezhang`/`staff`/`zhang` → 门派非欧阳世家「你不能化杖为蛇。」→ `jing < 100`「你的精力不够。」→ 未携带对应杖「你身上没有灵蛇杖/蛇杖。」→ 技能失败（灵蛇杖 `training < 70+random(70)`；蛇杖 `random(training) < 20`）播「手舞足蹈，好像发疯一般。」并 `receive_damage(:jing, 95)` 且保杖 → 成功播「猛地往地上一摔，将蛇杖化为一条灵蛇/毒蛇。」、移除杖实例并从 UCL 原型 spawn `baituo:lingshe` / `baituo:snake`。同步更新 3 个旧测试（`item_actions_convert_bian_test.exs` / `integration_convert_spawn_test.exs` / `loader_dynamic_spawn_test.exs`）。
 18. **`shedangao.c` `do_eat`**：`BaituoEat` handler `do_eat_shedangao`。`max_jing >= 200 || max_qi >= 200` → 「你吃『蛇胆膏』已无效用！」；否则 `max_jing < 180` 时 `max_jing/jing/max_qi/qi` 各 +10、否则各 +2，播 vision「顿觉一股浩荡真气直涌上来，精，气大增...」并销毁。
 19. **`shenshe.c` `do_home`**：新增 `ItemActions.BaituoHome`。`env->short != "大沙漠"` → 「使用引路神蛇必须在西域沙漠。」；`family != "欧阳世家"` → 「你挠挠脑袋，不知道怎么使用「引路神蛇」。」；成功播 `$N从怀中掏出「引路神蛇」…` 并 `Helpers.move_to("baituo:damen")`。
-20. **`zhulou.c` `reject` / `no_limit_amount` / `do_catch` / `do_free`**：
+20. **`zhulou.c` `reject` / `no_limit_amount` / `do_catch` / `do_free` / `is_container`**：
     - `Item.Meta` 与 `Loader.parse_item_meta/2` 新增 `reject`、`no_limit_amount`；UCL 补 `reject = { snake_msg = "请用捕捉(catch | buzhuo)指令。" other_msg = "这竹篓是用来捉蛇的。" }`、`no_limit_amount = 1`。
     - `ItemCommand.put_rejection/7` 增加 `reject` 分支：按被放对象 `race == "蛇类"` 选错物文案。
     - 新增 `ItemActions.BaituoZhulou`（`do_catch_zhulou` / `do_free_zhulou`），完整实现可达门序（busy/exercising → fighting → 缺参 → 目标不在 → 非蛇类 → keeper 拒）。
+    - `is_container()` 返回 `1`，由 UCL 物品元数据直接承载，无独立 EX 模块。
     - **原版不可达分支说明**：全 LPC 树仅 `zhulou.c` 读取 `query("keeper")`，无任何 `set("keeper", ...)`，故 `keeper != me->query("id")` 恒真；`who_breed`/`bt_snake`/`snake->move(obj)`/`all_inventory(obj)` 放蛇成功链在原版永远不可达。ex 忠实保留所有可达门与 keeper 拒收文案，并在 keeper 门后显式提示活蛇进容器不建模。
-21. **`mangshe_dan.c` / `shedan.c`**：UCL 补 `medicine = 1`（`mangshe_dan` 另保 `no_cleanup = 1`），保留原版 aliases（`mangshe_dan` 与 `shedan` 共用 `"shedan"` / `"dan"`）。`cure_ob` 全 LPC 树无任何调用点；`shedan.c::effect_in_liquid` 仅由 `inherit/medicine/powder.c::do_pour` 写入 `liquid/drink_func`，而全 LPC 树 `cmds/` 与 `inherit/` 均无 `drink_func` 调用点。两者在原版即为不可达回调，登记为已知差异；`mangshe_dan.c::decay()` 的 120 秒定时破裂依赖通用物品计时器，EX 尚无该机制（同属已知差异）。
+21. **`mangshe_dan.c` / `shedan.c`**：UCL 补 `medicine = 1`（`mangshe_dan` 另保 `no_cleanup = 1`），保留原版 aliases（`mangshe_dan` 与 `shedan` 共用 `"shedan"` / `"dan"`）。`delete_benefit`（`mangshe_dan`）由 UCL 元数据直接承载，无独立 EX 模块。`cure_ob` 全 LPC 树无任何调用点；`shedan.c::effect_in_liquid` 仅由 `inherit/medicine/powder.c::do_pour` 写入 `liquid/drink_func`，而全 LPC 树 `cmds/` 与 `inherit/` 均无 `drink_func` 调用点。两者在原版即为不可达回调，登记为已知差异；`mangshe_dan.c::decay()` 的 120 秒定时破裂依赖通用物品计时器，EX 尚无该机制（同属已知差异）。
 
-其余 20 余个物品块（`baipao`/`bowl`/`cake`/`caomei`/`chai`/`chaidao`/`dadao`/`doujiang`/`key`/`qingpao`/`shebian`/`shepi`/`sherou`/`shoe`/`tiezheng`/`turou`/`zheng` 等）均为 `create()` 的 `clonep()` 分支与静态属性，UCL 已等价覆盖，无行为缺口。
+其余 20 余个物品块 `obj/*.c`（`baipao`/`bowl`/`cake`/`caomei`/`chai`/`chaidao`/`dadao`/`doujiang`/`key`/`qingpao`/`shebian`/`shepi`/`sherou`/`shoe`/`tiezheng`/`turou`/`zheng` 等）均为 `create()` 的 `clonep()` 分支与静态属性，UCL 已等价覆盖，无行为缺口。
 
 ## 变更文件清单
 

@@ -428,6 +428,11 @@ defmodule Kantele.Character.NonPlayerMeta do
     # 顶层 `random_attrs = {...}` 提供 base/span/per_age 规格，loader
     # 逐实例掷骰后回填（见 Loader.apply_random_attrs/1）。缺省 nil = 不随机。
     :random_attrs,
+    # LPC `determine_data()` 类「随机兵器 + 对应技能」配装（如 changan/fujiang.c）：
+    # UCL 顶层 `random_loadout = { options = [ { skill, level, weapon } ] }`，
+    # loader 逐实例掷一次，把选中兵器解引用后追加进 carry、技能写进 stats.skills。
+    # 缺省 nil = 不随机。
+    :random_loadout,
     # LPC `set("nation", ...)`（摆擂挑战者的日本/天竺/西洋分支所需）。
     # 只放在 NPC meta：玩家国籍不在本移植范围，避免无谓 payload。
     :nation,
@@ -503,6 +508,13 @@ defmodule Kantele.Character.NonPlayerMeta do
     # *_combat 变体 → 全库 456 处战斗聊天被静默丢弃，本批回填。
     {:chat_msg_combat, []},
     {:chat_chance_combat, 0},
+    # LPC `chat_msg` 中的闭包动作（`(: this_object(), "my_move" :)` 等）：
+    # UCL 顶层 `chat_actions = [ { kind = "..." } ]`，与 `chats` 文本同池随机，
+    # 由 `Kantele.World.ChatActions` 在 NPC 进程执行（发言 + 移动/动作命令）。
+    {:chat_actions, []},
+    # LPC `int is_ghost() { return 1; }`（如 d/shaolin/npc/da-shou.c）：
+    # UCL 顶层 `ghost = true`，落位供 `CombatEvent.ghost?/1` 等消费。
+    {:ghost, false},
     {:ask_handler, nil},
     # quest_gift：NPC 向玩家提供的物品交换（%{obj: item_id, gongxian: cost}）。
     # 由 ask <npc> quest 触发，设置玩家 temp[:quest_gift] 以便后续 answer Y|N。
@@ -538,7 +550,16 @@ defmodule Kantele.Character.NonPlayerMeta do
     {:unconcious, nil},
     # LPC 自定义 `die()` 的死亡广播文案覆写（如 d/suzhou/npc/wang.c
     # `message_vision("\n$N死了。\n", this_object())`）；nil = 用 Messages.death_msg/0。
-    {:death_msg, nil}
+    {:death_msg, nil},
+    # LPC `void receive_damage(...) { return; }` / `receive_wound(...) { return; }`
+    # 覆写（d/tulong/tulong/npc/yin.c、zhang.c、yitian/npc/zhao.c、beijing/npc/matong.c、
+    # death/npc/ghost.c）：这类 NPC 对直接伤害/创伤免疫，血量不因攻击变化。
+    # UCL 顶层 `damage_immune = true`，loader 落位，combat_event/Feature.Damage 消费。
+    {:damage_immune, false},
+    # LPC `int accept_ansuan(object who) { return notify_fail("..."); }` 覆写
+    # （全库 13 个 NPC：tulong 7、yitian 5、item/zhang）：暗算该 NPC 时的拒绝文案。
+    # UCL 顶层 `ansuan_msg = "..."`，loader 落位，`AnsuanCommand` 在拒绝分支优先采用。
+    {:ansuan_msg, nil}
   ]
 
   defimpl Kalevala.Meta.Trim do
@@ -603,7 +624,9 @@ defmodule Kantele.Character.NonPlayerMeta do
         :family,
         :env,
         :handing,
-        :ultra
+        :ultra,
+        :damage_immune,
+        :ansuan_msg
       ])
     end
   end

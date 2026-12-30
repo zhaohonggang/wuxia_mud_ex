@@ -145,6 +145,9 @@ defmodule Kantele.World.NpcInit do
       shiwei_init?(npc, player) ->
         trigger_shiwei_init(npc, player, conn)
 
+      Map.get(npc, :id) == "shaolin:da_shou" ->
+        Kantele.World.NpcInit.Shaolin.init(npc, player, conn)
+
       taishan_init?(npc, player) ->
         Kantele.World.NpcInit.Taishan.init(npc, player, conn)
 

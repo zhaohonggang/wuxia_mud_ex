@@ -890,4 +890,117 @@ defmodule Kantele.World.LoaderMetaTest do
              "进香客 coins 应等于 silver * 100，实际 #{guest.meta.coins}"
     end
   end
+
+  # ---- changan/fujiang 随机兵器 + 对应技能（LPC fujiang.c::determine_data） ----
+  #
+  # LPC:
+  #   switch(random(5)) { case 0: weapon_file="changjian"; skill="sword"; ...
+  #                       case 4: weapon_file="axe"; skill="axe"; }
+  #   set_skill(skill, 120);
+  #   carry_object(__DIR__"obj/" + weapon_file)->wield();
+  #
+  # EX 对应：UCL 顶层 `random_loadout = { options = [...] }`，loader 逐 NPC
+  # 实例掷一次，选中兵器解引用后追加进 carry、技能写入 stats.skills。
+  test "changan/fujiang 按 LPC determine_data() 随机配兵器与对应技能" do
+    world = load_world()
+
+    fujiangs =
+      Enum.filter(world.characters, fn ch ->
+        ch.meta.zone_id == "changan" and ch.name == "副将"
+      end)
+
+    assert length(fujiangs) > 0, "应能在世界里找到 changan 副将实例"
+
+    pairs = [
+      {"sword", "changan:changjian"},
+      {"blade", "changan:gangdao"},
+      {"staff", "changan:gangzhang"},
+      {"whip", "changan:changbian"},
+      {"axe", "changan:axe"}
+    ]
+
+    for fj <- fujiangs do
+      skills = fj.meta.stats.skills
+      carry = fj.meta.carry
+
+      # 随身必带战甲
+      assert "changan:zhanjia" in carry, "副将应携带 zhanjia，实际 carry=#{inspect(carry)}"
+
+      # 恰好随机到五组「技能 + 兵器」之一，且二者对应
+      matched =
+        Enum.filter(pairs, fn {skill, weapon} ->
+          Map.get(skills, skill) == 120 and weapon in carry
+        end)
+
+      assert length(matched) == 1,
+             "副将应恰好命中一组 skill=120 + 对应兵器，实际 skills=#{inspect(skills)} carry=#{inspect(carry)}"
+
+      [{skill, weapon}] = matched
+
+      # 其余四个随机技能不应存在
+      for {other_skill, _} <- pairs, other_skill != skill do
+        assert Map.get(skills, other_skill) == nil,
+               "副将不应同时拥有 #{other_skill}（命中 #{skill}）"
+      end
+
+      # 五个候选兵器中只带选中的那一把
+      weapon_ids = Enum.map(pairs, fn {_, w} -> w end)
+      carried_weapons = Enum.filter(carry, &(&1 in weapon_ids))
+      assert carried_weapons == [weapon], "副将应只带一把随机兵器，实际 #{inspect(carried_weapons)}"
+    end
+  end
+
+  # ---- 重复 engage 块（Elias 解析为值列表）合并 ----
+  #
+  # 部分 UCL 同时保留转换器产出的 `engage = {...}` 与 backfill 追加的简化块，
+  # Elias 把同一 map 的重复键解析成值列表；parse_engage/1 列表子句按
+  # 「先出现优先」逐键合并，不再整块丢弃。
+  test "重复 engage 块合并为完整 engage 配置（tulong/chang 常金鹏）" do
+    world = load_world()
+
+    changs =
+      Enum.filter(world.characters, fn ch ->
+        ch.meta.zone_id == "tulong" and ch.name == "常金鹏"
+      end)
+
+    assert length(changs) > 0, "应能在世界里找到 tulong 常金鹏实例"
+
+    for ch <- changs do
+      engage = ch.meta.engage
+      assert is_map(engage), "常金鹏 engage 不应为 nil"
+      assert engage.fight.accept == true
+      assert engage.hit.accept == true
+      assert engage.kill.accept == true
+      # 先出现的转换器块（带 msg/retaliate）优先
+      assert engage.kill.msg =~ "他奶奶的"
+      assert engage.kill.retaliate == true
+    end
+  end
+
+  # ---- tulong NPC 的 ansuan_msg / damage_immune / kill 拒绝规则 ----
+  #
+  # LPC 覆写：chang.c::accept_ansuan（notify_fail 专属文案）、yin.c 空覆写
+  # receive_damage/receive_wound、ada.c::accept_kill（notify_fail 拒绝杀人）。
+  test "tulong NPC 的 ansuan_msg / damage_immune / kill 拒绝规则落位" do
+    world = load_world()
+
+    chang =
+      Enum.find(world.characters, fn ch ->
+        ch.meta.zone_id == "tulong" and ch.name == "常金鹏" and ch.meta.ansuan_msg
+      end)
+
+    assert chang.meta.ansuan_msg =~ "只见会场里黑压压的挤满了人"
+
+    yin = Enum.find(world.characters, fn ch -> ch.meta.zone_id == "tulong" and ch.name == "殷素素" end)
+    assert yin.meta.damage_immune == true
+
+    ada =
+      Enum.find(world.characters, fn ch ->
+        ch.meta.zone_id == "tulong" and ch.name == "阿大" and ch.meta.ansuan_msg
+      end)
+
+    assert ada.meta.ansuan_msg =~ "只见楼上人影晃动"
+    assert ada.meta.engage.kill.accept == false
+    assert ada.meta.engage.kill.msg =~ "刹那间你只觉得下不了手"
+  end
 end

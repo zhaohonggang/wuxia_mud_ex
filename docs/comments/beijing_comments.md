@@ -66,7 +66,7 @@
 | `caifan` | (无自定义) | UCL `inherit F_VENDOR` | 商人系统覆盖 |
 | `chenglaoban` / `chenlaotou` | `ask_me1`, `ask_me2`, `greeting`, `init` | UCL `inherit F_DEALER` | 店主系统覆盖 |
 | `dangpuzhang` | `ask_weiwang` | UCL 当铺老板 | 由通用 NPC 系统覆盖 |
-| 其余 ~40 名 NPC | `accept_fight`, `greeting`, `ask_weiwang`, `die`, `recognize_apprentice`, `ask_me`, `do_skills`, `unconcious`, `receive_damage`, `receive_wound`, `give_mashao`, `do_ride`, `do_answer`, `ask_reward`, `get_yueyin`, `ask_go`, `ask_kiss`, `do_yao` | UCL `inherit F_*` + NPC 通用 engage/greeting/die 系统 | 各 NPC UCL 定义中 `engage`、`combat.attitude`、`skills` 等字段已覆盖绝大多数行为 |
+| 其余 ~40 名 NPC | `accept_fight`, `greeting`, `ask_weiwang`, `die`, `recognize_apprentice`, `ask_me`, `do_skills`, `unconcious`, `receive_damage`, `receive_wound`, `give_mashao`, `do_ride`, `do_answer`, `ask_reward`, `get_yueyin`, `ask_go`, `ask_kiss`, `do_yao` | UCL `inherit F_*` + NPC 通用 engage/greeting/die 系统 | 各 NPC UCL 定义中 `engage`、`combat.attitude`、`skills` 等字段已覆盖绝大多数行为；`matong` 的 `receive_damage`/`receive_wound` 空覆写（`beijing/npc/matong.c`）由 UCL `damage_immune = true` 落位（2026-12-29 补齐） |
 
 ## 已实现：物品块 (UCL 数据 + 引擎系统)
 

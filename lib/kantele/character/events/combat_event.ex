@@ -1087,16 +1087,25 @@ defmodule Kantele.Character.CombatEvent do
 
   def perform_feedback(conn, _event), do: conn
 
+  defp damage_immune?(%{meta: %{damage_immune: true}}), do: true
+  defp damage_immune?(_character), do: false
+
   defp apply_hit(conn, character, attacker, data) do
     damage = Map.get(data, :damage, 0)
     wounded = Map.get(data, :wounded, 0)
     jing_wound = Map.get(data, :jing_wound, 0)
 
     vitals =
-      character.meta.vitals
-      |> Vitals.damage(:qi, damage)
-      |> Vitals.wound(:qi, wounded)
-      |> Vitals.wound(:jing, jing_wound)
+      if damage_immune?(character) do
+        # LPC `receive_damage`/`receive_wound` 空覆写（yin/zhang/zhao/matong/ghost）：
+        # 直接伤害与创伤均不生效，气血保持不变。
+        character.meta.vitals
+      else
+        character.meta.vitals
+        |> Vitals.damage(:qi, damage)
+        |> Vitals.wound(:qi, wounded)
+        |> Vitals.wound(:jing, jing_wound)
+      end
 
     character = put_vitals(character, vitals)
 
@@ -2460,7 +2469,8 @@ defmodule Kantele.Character.CombatEvent do
 
   defp ghost?(character) do
     Map.get(character.meta.damage || %{}, :ghost) == true or
-      Map.get(character.meta.env || %{}, :ghost) == true
+      Map.get(character.meta.env || %{}, :ghost) == true or
+      Map.get(character.meta || %{}, :ghost) == true
   end
 
   defp put_death_stage_ref(character, ref) do

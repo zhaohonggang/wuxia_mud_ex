@@ -7,7 +7,7 @@ Zone：`tianlongsi`
 
 ---
 
-## 块 1：d/tianlongsi/banruotai.c（long() — 南出口缺失分支）
+## 块 1：d/tianlongsi/banruotai.c（`long` — 南出口缺失分支）
 
 - **LPC 源文件**：`C:/files/git/mud/d/tianlongsi/banruotai.c`
 - **原注释内容**：`long()`：若 `query("exits/south")` 不为字符串，在长描述后附加「奇怪的是大门紧闭，不知道里面怎么回事。」；否则返回原 long。
@@ -16,7 +16,7 @@ Zone：`tianlongsi`
 
 ---
 
-## 块 2：d/tianlongsi/munitang.c（do_quit / do_exit / long() — 牟尼堂出口控制）
+## 块 2：d/tianlongsi/munitang.c（`do_quit` / `do_exit` / `long` — 牟尼堂出口控制）
 
 - **LPC 源文件**：`C:/files/git/mud/d/tianlongsi/munitang.c`
 - **原注释内容**：
@@ -28,7 +28,7 @@ Zone：`tianlongsi`
 
 ---
 
-## 块 3：d/tianlongsi/tading.c（look() — 供桌 zhuozi 查看，置 marks/ask_temp0）
+## 块 3：d/tianlongsi/tading.c（`look` — 供桌 zhuozi 查看，置 marks/ask_temp0）
 
 - **LPC 源文件**：`C:/files/git/mud/d/tianlongsi/tading.c`
 - **原注释内容**：`look()`：设置 `me->set_temp("marks/ask_temp0", 1)`，返回「那是原来供奉舍利子的地方，如今空空如也，看来江湖中传言不虚。」
@@ -40,7 +40,7 @@ Zone：`tianlongsi`
 
 ---
 
-## 块 4：d/tianlongsi/npc/laoniansengren.c（greeting() / ask_me() — 老年僧人问候与舍利子问询）
+## 块 4：d/tianlongsi/npc/laoniansengren.c（`greeting` / `ask_me` — 老年僧人问候与舍利子问询）
 
 - **LPC 源文件**：`C:/files/git/mud/d/tianlongsi/npc/laoniansengren.c`
 - **原注释内容**：

@@ -51,9 +51,9 @@ Zone：`pk`
   - ask_dao：`lib/kantele/npc/me_inquiries.ex` 第 355-383 行 `run(asker, npc, :wu_dao)` + 第 495-576 行 `grant_dao`/`dao_owner`/`grant_item`，与 LPC `ask_dao` 一一对应（family，`master_id` xuzhu zi/wu laoda，`byan-dao>=100`，xiangludao 单例所有者检查，给刀，`yuping` count 门控 via `SingletonItems.claim(@yu_ping_gate, :used)`）。
   - do_sign：`lib/kantele/world/npc_actions/sign.ex`（全 124 行），LPC `do_sign` 全链（签到广播 → `combat_exp<10000` → `Pkd.reject_join` → `is_riding` → 携人检查 → 飞踢 + qi-50 → 移入 `pk:ready` → 准备室广播入场）。
   - do_join：`lib/kantele/world/npc_actions/join.ex`（全 62 行），LPC `do_join` 全链（`is_pking`/`is_ready` 门控 → `Pkd.join_competition` → 送入随机 PK 房间 `pk:turen1..12`）。
-  - unconcious：`lib/kantele/feature_damage.ex` `unconcious/1` 通用机制（→死亡），等价 LPC `unconcious() { die(); }`。
-  - attempt_apprentice：ex 通用 `Kantele.Character.Family.attempt_apprentice/3`（家族门槛判定：no_family / already / other_family → willing?），**无 wu 专属文案**（haha/不错/就收下你吧）与 `recruit` 动作。
-  - recognize_apprentice：`lib/kantele/sect_master.ex` `check_recognize_gate/3` 的 profiles 含 huashan_feng/huashan_linghu/hu_cheng/gaibang_ada/xieyan，**不含 wu/pk**；wu UCL 角色块（`pk.ucl` 第 278-338 行）无 `teach.recognize` 配置。LPC 专属门控（family/灵鹫宫、master/xuzhu zi、skill byan-dao/blade、blade > 179、temp can_learn/wulaoda）在 ex 中未等价体现。
+  - `unconcious`：`lib/kantele/feature_damage.ex` `unconcious/1` 通用机制（→死亡），等价 LPC `unconcious() { die(); }`。
+  - `attempt_apprentice`：ex 通用 `Kantele.Character.Family.attempt_apprentice/3`（家族门槛判定：no_family / already / other_family → willing?），**无 wu 专属文案**（haha/不错/就收下你吧）与 `recruit` 动作。
+  - `recognize_apprentice`：`lib/kantele/sect_master.ex` `check_recognize_gate/3` 的 profiles 含 huashan_feng/huashan_linghu/hu_cheng/gaibang_ada/xieyan，**不含 wu/pk**；wu UCL 角色块（`pk.ucl` 第 278-338 行）无 `teach.recognize` 配置。LPC 专属门控（family/灵鹫宫、master/xuzhu zi、skill byan-dao/blade、blade > 179、temp can_learn/wulaoda）在 ex 中未等价体现。
 - **判定**：
   - ask_me / ask_skill / ask_dao / do_sign / do_join / unconcious 已全部实现 ✅
   - attempt_apprentice：ex 通用机制覆盖拜师门槛，LPC 专属文案与 recruit 动作未等价 ⚠️

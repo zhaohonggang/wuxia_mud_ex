@@ -2689,6 +2689,8 @@ chats = [
       aliases = ["ghost"]
       description = "一个死者的魂魄。"
   title = "(鬼气)"
+  # LPC ghost.c::receive_damage 空覆写（return;）：免疫伤害
+  damage_immune = true
 
   combat = {
     attitude = "peaceful"

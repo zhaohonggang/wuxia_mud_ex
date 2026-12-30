@@ -33,13 +33,13 @@
 ## 三、NPC 携带物与房间物品（25 块）
 
 19. **`npc/obj/gao.c` / `shanshen.c` / `shouwu.c`、`obj/fuling.c`**：UCL 四者补 `only_do_effect = true`，`ItemEats` 新增四个专用处理器：
-    - `QuanzhenGao`：`pill_drug` 未清拒服、气血上限/精力上限条件（2000）、`JingliLimit`、`Combat.start_busy(5 + random(5))` 与销毁；
-    - `QuanzhenShanshen`：`eff_qi > max_qi - 20` 拒服，否则 `max_qi + 200`（对应 `eff_qi`/`max_qi` 语义）并销毁；
-    - `QuanzhenShouwu`：`max_jingli < 100` 提升 `2 + random(1)`（固定 +2），否则「但是好象没什么用」，两者均触发 `Damage.unconcious/1` 并销毁；
-    - `QuanzhenFuling`：逐字「你三口两口把茯苓吃了下去。\n」并销毁。
+    - `QuanzhenGao`：`do_effect` 处理 `pill_drug` 未清拒服、气血上限/精力上限条件（2000）、`JingliLimit`、`Combat.start_busy(5 + random(5))` 与销毁；
+    - `QuanzhenShanshen`：`do_effect` 处理 `eff_qi > max_qi - 20` 拒服，否则 `max_qi + 200`（对应 `eff_qi`/`max_qi` 语义）并销毁；
+    - `QuanzhenShouwu`：`do_effect` 处理 `max_jingli < 100` 提升 `2 + random(1)`（固定 +2），否则「但是好象没什么用」，两者均触发 `Damage.unconcious/1` 并销毁；
+    - `QuanzhenFuling`：`do_effect` 处理逐字「你三口两口把茯苓吃了下去。\n」并销毁。
 20. **`npc/obj/jitui.c` `finish_eat`**：UCL 补 `food_remaining = 4`、`finish_eat_to = "quanzhen:jitui_bone"`，并新增 `items "jitui_bone"`（啃得精光的鸡腿骨头）。
 21. **`npc/obj/tie-ling.c` `init` / `dest`**：UCL 补 `despawn_after = 1800`；`Item.Meta` 与 `Loader.parse_item_meta/2` 新增 `despawn_after` 字段；`Room.add_item/2` 调用 `Room.schedule_item_despawn/3`，按秒经 `:timer.apply_after/4` 销毁房间实例（对应 `call_out("dest", 1800)`）。
-22. **其余 19 块**（`baozi`、`bottle`、`cloth`、`daodejing-i/ii`、`egg`、`gangdao`、`gangjian`、`goupi`、`grayrobe`、`greenrobe`、`greyrobe`、`jinduan`、`jiudai`、`junfu`、`kaoya`、`stick`、`tiejia`、`obj/bowl`、`obj/rice`）：均为 `create()` 的 `clonep()` 蓝图/副本属性分支，静态属性已由 UCL 覆盖，无行为缺口。
+22. **其余 19 块 `npc/obj/*.c`**（`baozi`、`bottle`、`cloth`、`daodejing-i/ii`、`egg`、`gangdao`、`gangjian`、`goupi`、`grayrobe`、`greenrobe`、`greyrobe`、`jinduan`、`jiudai`、`junfu`、`kaoya`、`stick`、`tiejia`）+`obj/*.c`（`bowl`、`rice`）：均为 `create()` 的 `clonep()` 蓝图/副本属性分支，静态属性已由 UCL 覆盖，无行为缺口。
 
 ## 已知差异（非缺口）
 

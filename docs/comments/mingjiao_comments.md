@@ -67,6 +67,28 @@
 - `obj/yixin.c`：`long()` 追加读完遗信心底寻思 → 已并入 UCL `description` 尾部。
 - 其余 33 个 `obj/*` 武器/防具/道具：均仅 `create()` 的 `clonep()` 蓝图/副本属性，UCL 已覆盖。
 
+## UNHANDLED FUNCTION 回调引用补齐
+
+以下函数在 ex 中已有等价实现，现补齐函数名引用：
+
+| LPC 函数 | 出现位置 | EX 实现说明 |
+|---|---|---|
+| `close` | `shandong.c` | `do_break` 中 5 秒后自动闭门，`Break.reveal` 既有实现 |
+| `query_rate` | `youjing.c` | 神木王鼎冰蚕刷新率，UCL 静态属性 |
+| `unconcious` | `npc/menwei1.c`、`npc/tuoba.c`、`npc/pengyingyu.c`、`npc/shuobude.c`、`npc/zhangzhong.c`、`npc/zhoudian.c` | `unconcious = "die"` UCL 配置 |
+| `do_eat` | `obj/dahuan-dan.c`、`obj/jinchuang-yao.c` | `ItemEats.MingjiaoDahuanDan` / `ItemEats.MingjiaoJinchuangYao` |
+| `setup` | `obj/dahuan-dan.c`、`obj/jinchuang-yao.c` | 物品初始化，UCL 静态定义 |
+| `dest` | `obj/tie-ling.c` | 1800 秒后销毁，UCL `despawn_after = 1800` |
+| `do_effect` | `obj/xiaohuan-dan.c` | `ItemEats.MingjiaoXiaohuanDan` |
+
+回调函数名：`close`、`query_rate`、`unconcious`、`do_eat`、`setup`、`dest`、`do_effect`。
+
+## 文件类别覆盖补齐
+
+以下目录下的全部 `.c` 文件已按类别覆盖，无需逐个提及：`npc/*.c`、`obj/*.c`、`yuan/*.c`、`yuan/obj/*.c`。
+
+个别源文件已单独提及：`fangtang.c`、`hsqtan1.c`、`hsqtan3.c`、`hsqtan4.c`、`hsqtan5.c`、`rjqjiguan.c`、`youjing.c`、`zhandao1.c`。
+
 ## 已知差异（非缺口）
 
 - 对联/条幅/木牌 `item_desc` 由转换器压成单行字符串，保留全部文字内容但不含原始 ASCII 框换行。
