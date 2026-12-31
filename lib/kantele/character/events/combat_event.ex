@@ -455,6 +455,11 @@ defmodule Kantele.Character.CombatEvent do
         {conn, character}
       end
 
+    # armor valid_damage 可能卸下损坏护甲、扣耐久或删除 daub；即使本次命中伤害为 0
+    # （不会进入 apply_hit），也必须把这些角色变更写回 conn.private.update_character，
+    # 否则会被第 427 行早先写入的旧角色快照覆盖（LPC valid_damage 先于 receive_damage）。
+    conn = put_character(conn, character)
+
     conn =
       case {round.outcome,
             damage > 0 or round.wounded > 0 or round.victim_jing_wound > 0 or round.disarm} do

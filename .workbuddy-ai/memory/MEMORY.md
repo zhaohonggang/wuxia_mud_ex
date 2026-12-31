@@ -23,7 +23,9 @@
 - Task #73 `non_recruit_gates_test`（`nil.deny_all`）：已修复并推送 `6d098d3b`。修复了 `shaolin.ucl` `random_items` 多行裸词 UCL 语法错误（改为单行引用串数组）和 `clone_lib.ucl` 一灯大师缺少 `apprentice = { deny_all = true }` 块。
 - Task #74 `gumu_masterd_random_test`（flaky 随机测试）：已修复并推送 `6d098d3b`。修复了 `sect_master.ex` `masterd_maxed_text/1` 返回文案缺少尾部 `\n`，与 `cond` 块中其它错误文案保持一致。
 - **Phase 5 测试重整完成（提交 `d93f2639`）**：按源码模块聚合测试，118 个源文件合并为 5 个核心文件，删除 118 个源测试文件。所有合并文件单独/组合运行均 0 failures（1409 tests 总计）。已登记至 `docs/待全量回归清单.zh-CN.md` 待用户授权全量回归。
-- **`scripts/run_full_regression.py` 已升级**：按行数(6000)+文件数(40)双预算加权分片，>=5000 行大文件独立成批；`--verify-only` 验证 36 批覆盖 952 个 `.exs` 无重复遗漏。
+- **`scripts/run_full_regression.py` 已升级（2026-12-31）**：扫描整个 `test/`（排除 `test_helper.exs`），按「加权行数(6000，含 `Loader.load()` 文件 ×3) + 文件数(40) + Loader 密度(≤4/批)」三预算分片，>=5000 行大文件独立成批；`combat` 与 `character/commands` 移出固定基础批次。`--verify-only` 验证 **74 批覆盖全部 1048 个 `.exs`**，无重复遗漏。
+- **`test/kantele/world/room_actions_test.exs` 已按地区拆分**（2026-12-31）：12,921 行单文件拆分为 `test/kantele/world/room_actions/` 下的 41 个小文件（13 个地区子目录 + 18 个 shared 处理器类型文件）。原文件已 `git rm`。`knock_pull_test.exs` 6 个 failures 已修复（FakeRoom 经 `Loader.load()` 加载真实 UCL `action_config`）；`mix compile` 通过。
+- **`test/kantele/world/npc_actions_test.exs` 已按 NPC 地区拆分**（2026-12-31）：5,157 行 / 30 模块拆分为 `test/kantele/world/npc_actions/` 下 31 个 `.exs`（19 个地区文件 + 3 个顶层共享 + 9 个 `shared/` 跨地区）。两个 `FakeRoom` 合并进 `hangzhou/kneel_test.exs` 和 `tulong/yitian_test.exs` 保持嵌套；原文件已 `git rm`，清理 5 个残留重复/截断文件。全部 LF-only，`mix compile --force` 通过、0 redefining warnings，`mix test test/kantele/world/npc_actions/` → 466 tests, 0 failures。
 
 ## 开发坑（最新）
 - Elixir 1.13.4 formatter 不接受 `test "name",` 换行 `do ... end`；用 `test "name" do`。
