@@ -5,10 +5,10 @@
 -- 用法（psql，参数二选一或都不传；都不传则输出全部迁移）：
 --   psql "$DSN" -f scripts/sql/compare_migration_file_counts.sql
 --   psql "$DSN" -v migrated_at="2026-12-31 02:38:51.250384-05" -f scripts/sql/compare_migration_file_counts.sql
---   psql "$DSN" -v description="重构 close 后文案调整" -f scripts/sql/compare_migration_file_counts.sql
+--   psql "$DSN" -v name="重构 close 后文案调整" -f scripts/sql/compare_migration_file_counts.sql
 --
 --   - migrated_at：精确匹配某次迁移的事务时间（同一次迁移的所有日志行共享 migrated_at）
---   - description：模糊匹配（LIKE '%值%'），可传自定义描述前缀或自动描述片段
+--   - name：精确匹配迁移名称（log_string_migrations.py 的 --name；同一次运行共享同一个 name）
 --   同时传两个参数时取交集（AND）。
 --
 -- 说明：
@@ -24,9 +24,9 @@
 \else
 \set migrated_at ''
 \endif
-\if :{?description}
+\if :{?name}
 \else
-\set description ''
+\set name ''
 \endif
 
 \pset pager off
@@ -37,7 +37,7 @@
 -- -----------------------------------------------------------------------------
 WITH params AS (
   SELECT NULLIF(:'migrated_at', '')::timestamptz AS migrated_at,
-         NULLIF(:'description', '')               AS description
+         NULLIF(:'name', '')               AS name
 ),
 log_rows AS (
   SELECT m.*,
@@ -62,7 +62,7 @@ filtered AS (
   FROM with_before wb
   CROSS JOIN params p
   WHERE (p.migrated_at IS NULL OR wb.migrated_at = p.migrated_at)
-    AND (p.description IS NULL OR wb.description LIKE '%' || p.description || '%')
+    AND (p.name IS NULL OR wb.name = p.name)
     AND COALESCE(wb.before_file_counts, '{}'::jsonb) IS DISTINCT FROM wb.file_counts
 )
 SELECT
@@ -85,7 +85,7 @@ ORDER BY f.migrated_at, f.id, f.content;
 -- -----------------------------------------------------------------------------
 WITH params AS (
   SELECT NULLIF(:'migrated_at', '')::timestamptz AS migrated_at,
-         NULLIF(:'description', '')               AS description
+         NULLIF(:'name', '')               AS name
 ),
 log_rows AS (
   SELECT m.*,
@@ -105,7 +105,7 @@ filtered AS (
   FROM with_before wb
   CROSS JOIN params p
   WHERE (p.migrated_at IS NULL OR wb.migrated_at = p.migrated_at)
-    AND (p.description IS NULL OR wb.description LIKE '%' || p.description || '%')
+    AND (p.name IS NULL OR wb.name = p.name)
     AND COALESCE(wb.before_file_counts, '{}'::jsonb) IS DISTINCT FROM wb.file_counts
 ),
 before_files AS (
