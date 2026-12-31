@@ -521,6 +521,23 @@ direction = ~
       flags = [
         "outdoors"
       ]
+  action_config = {
+    close = {
+      args = ["bridge", "south"]
+      check = "open_first"
+      dir = "south"
+      already_closed = "吊桥已经是关着的了。\n"
+      wrong_arg = "你要关什么？\n"
+      mode = "after"
+      delay_ms = 2000
+      timer_key = "exit_timer:close_bridge"
+      called = "{npc}朝凌霄弟子招了一下手，几位弟子点了点头，上前将吊桥吊了上去。\n"
+      callbacks = [
+        { room = "lingxiao:gate" dir = "south" notice = "几位凌霄弟子上前把吊桥关了起来。\n" },
+        { room = "lingxiao:shanya" dir = "north" notice = "只听“嘎嘎嘎嘎”几声，吊桥又被关了起来。\n" }
+      ]
+    }
+  }
     }
 
   room_exits "gate" {

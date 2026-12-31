@@ -1566,6 +1566,20 @@ behavior_config = {
     close = "do_close"
     open = "do_open"
   }
+  action_config = {
+    close = {
+      args = ["men", "door"]
+      check = "arg_first"
+      dir = "north"
+      already_closed = "门已经是关着的了。\n"
+      wrong_arg = "你要关什么？\n"
+      mode = "now"
+      vision = "{npc}轻手轻脚的把门关上了。\n"
+      neighbor_room = "guanwai:jingxiu"
+      neighbor_dir = "south"
+      neighbor_notice = "门被人从里面关上了了。\n"
+    }
+  }
     }
   room_exits "xiuxishi" {
     room_id = rooms.xiuxishi.id

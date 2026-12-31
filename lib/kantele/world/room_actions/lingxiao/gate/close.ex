@@ -2,6 +2,10 @@ defmodule Kantele.World.RoomActions.Lingxiao.Gate.Close do
   @moduledoc """
   `d/lingxiao/gate.c` 的 `do_close`（`add_action("do_close", "close")`）。
 
+  **数据驱动化（试点）**：行为逻辑与全部文案都在世界数据 `data/world/*.ucl` 的
+  `action_config.close`（房间 `lingxiao:gate`），由 `Kantele.World.RoomActions.CloseAction`
+  读取执行；本模块只保留为注册表入口 / 兼容既有调用点，待调用方统一后清理。
+
   LPC 原文：
 
       int do_close(string arg)
@@ -21,56 +25,12 @@ defmodule Kantele.World.RoomActions.Lingxiao.Gate.Close do
               return 1;
       }
 
-  ## 移植要点
-
-  - 关桥是**延迟 2 秒**由 `close_bridge` 完成的，不是立刻：`do_close` 只播
-    「招呼弟子」并重置定时器。真正的 `delete("exits/...")` 与「吊桥又被关了起来」
-    两句都在 `close_bridge` 里（与 `open` 用的是同一个回调、同一个 `call_out` 槽位，
-    所以 `timer_key` 必须与 `Open` 一致：`exit_timer:close_bridge`）。
-  - 因此 `open` 后立刻 `close`，`open` 的 10 秒定时器会被这里的 2 秒定时器**顶掉**
-    —— 这正是 LPC `remove_call_out` 的语义。
-  - 两处守卫顺序与文案照抄；参数接受 `bridge` / `south`。
-  - `close` 是全局命令（`CloseCommand` 操作 `room.doors`）；本房 UCL 没有 `doors`
-    配置，遮蔽不损失既有功能。
+  关桥是延迟 2 秒由 `close_bridge` 完成的；`timer_key` 与 `Open` 共用
+  `exit_timer:close_bridge`，所以 `close` 会顶掉 `open` 的 10 秒定时器。
   """
 
   use Kantele.World.RoomAction
 
-  alias Kantele.World.RoomActions.DynamicExit
-  alias Kantele.World.RoomActions.Helpers
-
-  @neighbor_room "lingxiao:shanya"
-  @timer_key "exit_timer:close_bridge"
-  @delay_ms 2_000
-
-  @args ["bridge", "south"]
-  @called "$N朝凌霄弟子招了一下手，几位弟子点了点头，上前将吊桥吊了上去。\n"
-
   @impl true
-  def run(conn, %{trailing: arg, room_id: room_id}) do
-    arg = String.trim(arg)
-
-    cond do
-      not DynamicExit.open?(room_id, "south") ->
-        Helpers.render_to_player(conn, "吊桥已经是关着的了。\n")
-
-      arg not in @args ->
-        Helpers.render_to_player(conn, "你要关什么？\n")
-
-      true ->
-        conn
-        |> Helpers.broadcast_vision(room_id, @called)
-        |> schedule_close(room_id)
-    end
-  end
-
-  # 与 `Open` 的 `close_bridge` 完全一致（LPC 是同一个函数）。
-  defp schedule_close(conn, room_id) do
-    DynamicExit.close_after(@delay_ms, room_id, @timer_key, [
-      {room_id, "south", "几位凌霄弟子上前把吊桥关了起来。\n"},
-      {@neighbor_room, "north", "只听“嘎嘎嘎嘎”几声，吊桥又被关了起来。\n"}
-    ])
-
-    conn
-  end
+  def run(conn, params), do: Kantele.World.RoomActions.CloseAction.run(conn, params)
 end

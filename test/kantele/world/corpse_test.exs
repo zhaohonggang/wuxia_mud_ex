@@ -15,6 +15,7 @@ defmodule Kantele.World.CorpseTest do
   use ExUnit.Case, async: false
 
   alias Kantele.World.Corpse
+  alias Kantele.World.Loader
   alias Kantele.World.Room
   alias Kalevala.World.Item
   alias Kantele.World.CorpseTest.FakeRoom
@@ -65,7 +66,13 @@ defmodule Kantele.World.CorpseTest do
     )
   end
 
-  defp parsed(path), do: path |> File.read!() |> Elias.parse()
+  defp parsed(path) do
+    path
+    |> File.read!()
+    |> Loader.preprocess_ucl()
+    |> Elias.parse()
+    |> Loader.restore_commas_in_strings()
+  end
 
   defp drop_ref(value) do
     case value do

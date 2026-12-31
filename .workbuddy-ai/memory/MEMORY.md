@@ -22,6 +22,8 @@
 - `.comments.txt` 清理：#3–#72 全完成，无残余。（Task #79 beijing、#80 city、#81 death 均已完成，审查脚本均显示 0 missing files、0 missing functions）
 - Task #73 `non_recruit_gates_test`（`nil.deny_all`）：已修复并推送 `6d098d3b`。修复了 `shaolin.ucl` `random_items` 多行裸词 UCL 语法错误（改为单行引用串数组）和 `clone_lib.ucl` 一灯大师缺少 `apprentice = { deny_all = true }` 块。
 - Task #74 `gumu_masterd_random_test`（flaky 随机测试）：已修复并推送 `6d098d3b`。修复了 `sect_master.ex` `masterd_maxed_text/1` 返回文案缺少尾部 `\n`，与 `cond` 块中其它错误文案保持一致。
+- **Phase 5 测试重整完成（提交 `d93f2639`）**：按源码模块聚合测试，118 个源文件合并为 5 个核心文件，删除 118 个源测试文件。所有合并文件单独/组合运行均 0 failures（1409 tests 总计）。已登记至 `docs/待全量回归清单.zh-CN.md` 待用户授权全量回归。
+- **`scripts/run_full_regression.py` 已升级**：按行数(6000)+文件数(40)双预算加权分片，>=5000 行大文件独立成批；`--verify-only` 验证 36 批覆盖 952 个 `.exs` 无重复遗漏。
 
 ## 开发坑（最新）
 - Elixir 1.13.4 formatter 不接受 `test "name",` 换行 `do ... end`；用 `test "name" do`。

@@ -167,6 +167,16 @@ direction = "south"
     look = "do_look"
     open = "do_open"
   }
+  action_config = {
+    close = {
+      check = "open_first"
+      dir = "south"
+      wiz_level = 3
+      already_closed = "门已经是关着的了。\n"
+      mode = "now"
+      vision = "{npc}顺手一带，将通向拍卖后厅的小门关上了。\n"
+    }
+  }
     }
 
   room_exits "pm_restroom" {

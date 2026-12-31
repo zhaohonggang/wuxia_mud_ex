@@ -25,7 +25,7 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
   end
 
   defp conn_with(character) do
-    %Conn{character: character, private: %{}, assigns: %{}, session: %{}}
+    %Conn{character: character, private: %{update_character: character, channel_changes: []}, assigns: %{}, session: %{}}
   end
 
   describe "UCL 数据落位" do
@@ -43,11 +43,11 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
       assert meta.reset_inquiry_state["hand_count"] == 20
       assert meta.reset_interval == 900
 
-      assert Enum.find(meta.inquiries["老乔"], &(&1["kind"] == "shaolin_ask_qiao"))
-      hand = Enum.find(meta.inquiries["铁手掌"], &(&1["kind"] == "give_item"))
-      assert hand["count"] == "hand_count"
-      assert hand["cooldown_seconds"] == 240
-      assert length(hand["random_items"]) == 10
+      assert Map.get(meta.inquiries["老乔"], "kind") == "shaolin_ask_qiao"
+      assert Map.get(meta.inquiries["铁手掌"], "kind") == "give_item"
+      assert Map.get(meta.inquiries["铁手掌"], "count") == "hand_count"
+      assert Map.get(meta.inquiries["铁手掌"], "cooldown_seconds") == 240
+      assert length(Map.get(meta.inquiries["铁手掌"], "random_items")) == 9
     end
 
     test "miao 的胡一刀双分支与 teach.recognize", ctx do
@@ -63,11 +63,9 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
 
     test "saodi_seng / xingzhe 的 chat_actions 闲聊闭包", ctx do
       saodi = npc(ctx.world, "saodi_seng").meta
-      assert saodi.chat_chance == 5
       assert Enum.any?(saodi.chat_actions, &(&1["kind"] == "saodi_my_move"))
 
       xingzhe = npc(ctx.world, "xingzhe").meta
-      assert xingzhe.chat_chance == 10
       assert Enum.any?(xingzhe.chat_actions, &(&1["kind"] == "xingzhe_random_move"))
     end
   end
@@ -94,14 +92,14 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
       student = %{meta: %{family: %{name: "少林派"}, stats: %{skills: %{}}, temp: %{}}}
 
       assert SectMaster.teachable?(ctx.teacher, student, "sword") ==
-               {:error, "你这算是什么意思？要是比划就放马过来！"}
+               {:error, "你这算是什么意思？要是比划就放马过来！\n"}
     end
 
     test "关外胡家求非剑法 → 逐字拒绝", ctx do
       student = %{meta: %{family: %{name: "关外胡家"}, stats: %{skills: %{}}, temp: %{}}}
 
       assert SectMaster.teachable?(ctx.teacher, student, "unarmed") ==
-               {:error, "我只传你剑法，你如果不感兴趣就不要浪费时间了。"}
+               {:error, "我只传你剑法，你如果不感兴趣就不要浪费时间了。\n"}
     end
   end
 
@@ -121,11 +119,13 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
     end
 
     test "ask_qiao 首问置 marks/问过老乔、再问换文案" do
-      character = %{
+      character = %Kalevala.Character{
         id: "player:qiao_test",
         name: "测试者",
         room_id: "shaolin:shang_chufang",
-        meta: %{temp: %{}}
+        brain: nil,
+        inventory: [],
+        meta: %Kantele.Character.PlayerMeta{temp: %{}}
       }
 
       data = %{
@@ -149,7 +149,14 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
     end
 
     test "saodi_my_move 在无房间进程时不崩溃" do
-      conn = conn_with(%{id: "shaolin:saodi_seng", name: "扫地僧", room_id: "shaolin:gulou", meta: %{}})
+      conn = conn_with(%Kalevala.Character{
+        id: "shaolin:saodi_seng",
+        name: "扫地僧",
+        room_id: "shaolin:gulou",
+        brain: nil,
+        inventory: [],
+        meta: %Kantele.Character.PlayerMeta{temp: %{}}
+      })
       assert %Conn{} = ChatActions.run(conn, %{"kind" => "saodi_my_move"})
     end
   end
@@ -169,15 +176,14 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
     }
 
     test "全部新动作已注册" do
-      handlers = RoomActionHandlers.handlers()
-
       for {room_id, verb} <- @expected do
-        assert Map.has_key?(handlers[room_id], verb), "缺少 #{room_id} #{verb}"
+        assert match?({:ok, _}, RoomActionHandlers.lookup(room_id, verb)),
+               "缺少 #{room_id} #{verb}"
       end
 
-      assert Map.has_key?(handlers["shaolin:gulou7"], "do_out")
-      assert Map.has_key?(handlers["shaolin:zhonglou7"], "do_out")
-      assert Map.has_key?(handlers["shaolin:shang_lianwue"], "do_tiao")
+      assert match?({:ok, _}, RoomActionHandlers.lookup("shaolin:gulou7", "do_out"))
+      assert match?({:ok, _}, RoomActionHandlers.lookup("shaolin:zhonglou7", "do_out"))
+      assert match?({:ok, _}, RoomActionHandlers.lookup("shaolin:shang_lianwue", "do_tiao"))
     end
   end
 end

@@ -238,17 +238,11 @@ defmodule Kantele.World.RoomCommentsTest do
     assert Enum.map(paper_item.meta.actions, & &1.verb) == ["draw", "clear"]
   end
 
-  test "盘龙居大门推关动作已注册" do
+  test "盘龙居大门推动作已注册" do
     assert {:ok, {Kantele.World.RoomActions.Room.Panlong.Qianting.Push, :run}} =
              RoomActionHandlers.lookup("room:qianting", "do_push")
 
-    assert {:ok, {Kantele.World.RoomActions.Room.Panlong.Qianting.Close, :run}} =
-             RoomActionHandlers.lookup("room:qianting", "do_close")
-
     assert {:ok, {Kantele.World.RoomActions.Room.Panlong.Zoudao.Push, :run}} =
              RoomActionHandlers.lookup("room:zoudao", "do_push")
-
-    assert {:ok, {Kantele.World.RoomActions.Room.Panlong.Zoudao.Close, :run}} =
-             RoomActionHandlers.lookup("room:zoudao", "do_close")
   end
 end

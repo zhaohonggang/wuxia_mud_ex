@@ -3,12 +3,15 @@
 全量回归辅助脚本（按 AGENTS.md §0.4 分批执行）
 
 用法（在 Windows Git Bash / PowerShell 中）：
-    python scripts/run_full_regression.py --batches admin communication condition
+    python scripts/run_full_regression.py --verify-only
+    python scripts/run_full_regression.py --batches test/kantele/admin test/kantele/communication
     python scripts/run_full_regression.py --all-suggested
 
 注意：
 - 本脚本由用户手动触发，AI 不会自行运行全量回归（AGENTS.md §0.4 第 1 条）。
-- 每批独立运行 `mix test <目录>`，禁止一次性塞入全部测试目录（§0.4 第 5 条）。
+- 每批独立运行 `mix test <目录或文件>`，禁止一次性塞入全部测试目录（§0.4 第 5 条）。
+- Phase 5 聚合测试后，未覆盖的 .exs 按「行数 + 文件数」双预算动态加权分片，
+  超大文件（>= LARGE_FILE_LINE_THRESHOLD 行）独立成批，规避单文件编译 OOM。
 - 执行前请确保已获用户明确授权，并已准备好 character_metadata_backup.sql。
 - 所有批次完成后，脚本会自动将 `docs/待全量回归清单.zh-CN.md` 归档到
   `docs/archived/` 并加日期后缀，同时在原位置建立新的待办入口文件。
@@ -32,7 +35,7 @@ CHECKLIST_PATH = DOCS_DIR / "待全量回归清单.zh-CN.md"
 DOCKER_COMPOSE_FILE = "docker-compose.dev.yml"
 TEST_DB_URL = "postgresql://postgres:postgres@db:5432/ex_venture_test"
 
-# 已知基线红（不计入新增失败），按 AGENTS.md「已知既有红」
+# 已知基线红（仅作人工核对参考，不参与脚本的自动失败判定）
 BASELINE_RED = {
     "equipment": 6,
     "carry_character": 5,
@@ -45,18 +48,18 @@ BASELINE_RED = {
     "ouyang": 1,
     "veto": 2,
     "wudu": 1,
-    "combat": 25,          # test/kantele/combat/ 基线 25 failures / 2845 tests
+    "combat": 25,          # test/kantele/combat/ 基线 25 failures
     "in_game_commands": "timeout",  # in_game_commands_test.exs:568 reload 60s 超时
 }
 
 # 按 AGENTS.md §0.4 第 6 条建议的批次拆分（已验证安全的基础目录）
 # 注意：
 # - test/kantele/web 目录不存在，已移除。
-# - test/kantele/world 顶层有 315 个 .exs，整批一次跑在 16GB Docker 下会
-#   OOM（exit 137）；test/kantele/character 顶层 277 个 + test/kantele 顶层 26 个
-#   同样从未被旧批次覆盖。故 build_suggested_batches() 动态扫描 test/kantele 下
-#   所有未被 BASE_BATCHES 覆盖的 .exs，按 FILES_PER_BATCH 分片，保证 100% 覆盖且
-#   每片独立一次 mix test，绝不一次性全量、不 OOM。
+# - 除 BASE_BATCHES 外的 .exs 由 build_suggested_batch_specs() 动态扫描并按
+#   「行数 + 文件数」双预算加权分片，保证 100% 覆盖、无重复无遗漏。
+#   Phase 5 按源码模块聚合测试后（118 个源测试文件合并为 8 个），测试形态从
+#   「多小文件」变成「少大文件」，单纯按文件数分片已不足以规避 OOM；
+#   故对单文件超阈值者独立成批，其余按行数预算打包，每片独立一次 mix test。
 BASE_BATCHES: List[str] = [
     "test/kantele/admin",
     "test/kantele/communication",
@@ -72,7 +75,9 @@ BASE_BATCHES: List[str] = [
 ]
 
 KANTELE_TEST_DIR = REPO_ROOT / "test" / "kantele"
-FILES_PER_BATCH = 40  # 每片最多 40 个 .exs，避免单次加载全部世界数据 OOM
+MAX_LINES_PER_BATCH = 6000        # 普通分片总行数上限（16GB Docker 实测保守值）
+MAX_FILES_PER_BATCH = 40          # 普通分片文件数上限
+LARGE_FILE_LINE_THRESHOLD = 5000  # 单文件超此行数即独立成批，避免并发编译 OOM
 
 
 def safe_print(text: str, file=sys.stdout) -> None:
@@ -85,11 +90,35 @@ def safe_print(text: str, file=sys.stdout) -> None:
         print(text.encode(enc, errors="replace").decode(enc, errors="replace"), file=file)
 
 
-def build_suggested_batches() -> List[str]:
-    """构造建议批次：基础目录 + 未覆盖 .exs 的分片（100% 覆盖，无重复无遗漏）。"""
-    batches = list(BASE_BATCHES)
+def file_line_count(path: Path) -> int:
+    """统计文件行数（容错读取，避免个别非 UTF-8 字节中断分批）。"""
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            return sum(1 for _ in handle)
+    except OSError:
+        return 0
+
+
+def build_suggested_batch_specs() -> List[dict]:
+    """构造建议批次规格：基础目录 + 未覆盖 .exs 的行数加权分片。
+
+    适配 Phase 5 聚合测试后的「少文件、大文件」形态：
+    1. BASE_BATCHES 保持原有已验证安全的目录批次。
+    2. 单文件 >= LARGE_FILE_LINE_THRESHOLD 独立成批（如 room_actions_test.exs
+       13,110 行、inquiry_sect_masters_test.exs 6,439 行、npc_actions_test.exs
+       5,157 行），避免与其它大文件并发编译触发 OOM。
+    3. 其余文件按路径顺序贪心打包，累计行数 <= MAX_LINES_PER_BATCH 且
+       文件数 <= MAX_FILES_PER_BATCH 即开新批。
+
+    返回每项含 batch（传给 mix test 的参数串）、roots（路径对象列表）、
+    lines（已知行数，目录批次为 None）、files（已知文件数，目录批次为 None）。
+    """
+    specs: List[dict] = [
+        {"batch": b, "roots": [REPO_ROOT / b], "lines": None, "files": None}
+        for b in BASE_BATCHES
+    ]
     if not KANTELE_TEST_DIR.exists():
-        return batches
+        return specs
 
     # mix test <dir> 会递归子目录，故某 .exs 若位于任一基础目录之下即视为已覆盖
     covered_dirs = [Path(b) for b in BASE_BATCHES]
@@ -98,27 +127,114 @@ def build_suggested_batches() -> List[str]:
         return any(d in rel_path.parents for d in covered_dirs)
 
     remaining = sorted(
-        p.relative_to(REPO_ROOT).as_posix()
-        for p in KANTELE_TEST_DIR.rglob("*.exs")
-        if not is_covered(p.relative_to(REPO_ROOT))
+        (p for p in KANTELE_TEST_DIR.rglob("*.exs") if not is_covered(p.relative_to(REPO_ROOT))),
+        key=lambda p: p.relative_to(REPO_ROOT).as_posix(),
     )
-    for i in range(0, len(remaining), FILES_PER_BATCH):
-        batches.append(" ".join(remaining[i : i + FILES_PER_BATCH]))
 
-    return batches
+    large_files: List[Path] = []
+    normal_files: List[Path] = []
+    for path in remaining:
+        (large_files if file_line_count(path) >= LARGE_FILE_LINE_THRESHOLD else normal_files).append(path)
+
+    # 超大文件各自独立成批
+    for path in large_files:
+        specs.append({
+            "batch": path.relative_to(REPO_ROOT).as_posix(),
+            "roots": [path],
+            "lines": file_line_count(path),
+            "files": 1,
+        })
+
+    # 普通文件按行数 + 文件数双预算顺序打包
+    bucket: List[Path] = []
+    bucket_lines = 0
+
+    def flush_bucket() -> None:
+        nonlocal bucket, bucket_lines
+        if bucket:
+            specs.append({
+                "batch": " ".join(p.relative_to(REPO_ROOT).as_posix() for p in bucket),
+                "roots": list(bucket),
+                "lines": bucket_lines,
+                "files": len(bucket),
+            })
+            bucket, bucket_lines = [], 0
+
+    for path in normal_files:
+        lines = file_line_count(path)
+        if bucket and (bucket_lines + lines > MAX_LINES_PER_BATCH or len(bucket) >= MAX_FILES_PER_BATCH):
+            flush_bucket()
+        bucket.append(path)
+        bucket_lines += lines
+    flush_bucket()
+
+    return specs
 
 
-SUGGESTED_BATCHES: List[str] = build_suggested_batches()
+def build_suggested_batches() -> List[str]:
+    """构造建议批次命令串（100% 覆盖，无重复无遗漏）。"""
+    return [spec["batch"] for spec in build_suggested_batch_specs()]
+
+
+def verify_batch_coverage(specs: List[dict]) -> bool:
+    """校验分批计划：100% 覆盖、无重复、行数/文件数预算不超限。"""
+    all_files = sorted(p.resolve() for p in KANTELE_TEST_DIR.rglob("*.exs"))
+    covered: dict = {}
+
+    for spec in specs:
+        for root in spec["roots"]:
+            matched = sorted(root.rglob("*.exs")) if root.is_dir() else [root]
+            for path in matched:
+                key = path.resolve()
+                if key in covered:
+                    safe_print(f"错误：重复覆盖 {key.relative_to(REPO_ROOT).as_posix()}"
+                               f"（批次 {covered[key]} 与 {spec['batch'][:80]}）", file=sys.stderr)
+                    return False
+                covered[key] = spec["batch"][:80]
+
+    missing = [p for p in all_files if p not in covered]
+    if missing:
+        safe_print(f"错误：遗漏 {len(missing)} 个文件，例如 {missing[0].relative_to(REPO_ROOT).as_posix()}",
+                   file=sys.stderr)
+        return False
+
+    for spec in specs:
+        if spec["files"] is not None and spec["files"] > MAX_FILES_PER_BATCH:
+            safe_print(f"错误：批次文件数超限 {spec['files']}: {spec['batch'][:80]}", file=sys.stderr)
+            return False
+        if spec["lines"] is not None and spec["files"] > 1 and spec["lines"] > MAX_LINES_PER_BATCH:
+            safe_print(f"错误：批次行数超限 {spec['lines']}: {spec['batch'][:80]}", file=sys.stderr)
+            return False
+
+    safe_print(f"✅ 分批校验通过：{len(specs)} 批覆盖全部 {len(all_files)} 个 .exs，无重复无遗漏。")
+    return True
+
+
+def print_batch_plan(specs: List[dict]) -> None:
+    """打印分批计划及规模统计。"""
+    safe_print(f"\n分批计划（共 {len(specs)} 批，"
+               f"行数预算 {MAX_LINES_PER_BATCH}/批，大文件阈值 {LARGE_FILE_LINE_THRESHOLD} 行）：")
+    for idx, spec in enumerate(specs, 1):
+        detail = ""
+        if spec["lines"] is not None:
+            detail = f"  [{spec['files']} 文件 / {spec['lines']} 行]"
+        safe_print(f"  {idx:2d}. {short_batch_label(spec['batch'])}{detail}")
+
+
+SUGGESTED_BATCH_SPECS: List[dict] = build_suggested_batch_specs()
+SUGGESTED_BATCHES: List[str] = [spec["batch"] for spec in SUGGESTED_BATCH_SPECS]
 
 NEW_CHECKLIST_TEMPLATE = """# 待全量回归清单
 
-> 按 AGENTS.md §0.4：AI 不自行跑全量回归（`mix test` 全部 663+ 文件），
+> 按 AGENTS.md §0.4：AI 不自行跑全量回归（`mix test` 全部测试文件），
 > 每批本该跑全量回归的改动登记于此，用户审阅并明确指示后再执行。
 > 定向测试不受此限。
 
 > **执行方式（2026-12-22 用户确立 · §0.4 第 6 条）**：获授权后**一律分批执行，
-> 禁止一次性全量** —— 按测试目录拆批，每批独立跑 `mix test <目录>`，保证整轮顺利跑完、
-> 不 OOM、不生成 dump 文件。推荐使用 `scripts/run_full_regression.py` 辅助执行。
+> 禁止一次性全量** —— 按测试目录/文件拆批，每批独立跑 `mix test <目录或文件>`，
+> 保证整轮顺利跑完、不 OOM、不生成 dump 文件。推荐使用
+> `scripts/run_full_regression.py --all-suggested` 辅助执行（Phase 5 后已改为
+> 按行数加权分片，超大文件独立成批；可先用 `--verify-only` 校验分批计划）。
 > 每批统一带 `unset DATABASE_URL; TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/ex_venture_test; ERL_CRASH_DUMP_BYTES=0`。
 
 > **归档规则（2026-12-23 用户确立 · §0.4 第 7 条）**：每次分批全量回归完成后，
@@ -197,6 +313,8 @@ def main():
     parser.add_argument("--batches", nargs="+", help="指定测试目录批次（空格分隔）")
     parser.add_argument("--all-suggested", action="store_true",
                         help="运行 §0.4 建议的全部批次（仍按批次独立执行）")
+    parser.add_argument("--verify-only", action="store_true",
+                        help="仅打印并校验分批计划（覆盖/重复/预算），不运行任何测试")
     parser.add_argument("--no-archive", action="store_true",
                         help="所有批次完成后不自动归档清单（仅用于调试）")
     args = parser.parse_args()
@@ -204,6 +322,10 @@ def main():
     if args.batches and args.all_suggested:
         print("错误：--batches 与 --all-suggested 不可同时使用", file=sys.stderr)
         sys.exit(2)
+
+    if args.verify_only:
+        print_batch_plan(SUGGESTED_BATCH_SPECS)
+        sys.exit(0 if verify_batch_coverage(SUGGESTED_BATCH_SPECS) else 1)
 
     batches = args.batches if args.batches else (SUGGESTED_BATCHES if args.all_suggested else None)
     if not batches:

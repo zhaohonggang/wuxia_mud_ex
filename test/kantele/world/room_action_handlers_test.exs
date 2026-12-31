@@ -434,12 +434,9 @@ defmodule Kantele.World.RoomActionHandlersTest do
       # P5-4ae：动态出口消费端首批
       assert RoomActionHandlers.registered?("changan:xunbufang", "do_open")
       assert RoomActionHandlers.registered?("guanwai:xiuxishi", "do_open")
-      assert RoomActionHandlers.registered?("guanwai:xiuxishi", "do_close")
       assert RoomActionHandlers.registered?("huashan:xiuxishi", "do_open")
-      assert RoomActionHandlers.registered?("huashan:xiuxishi", "do_close")
       assert RoomActionHandlers.registered?("lingxiao:shanya", "do_open")
       assert RoomActionHandlers.registered?("foshan:pm_restroom", "do_open")
-      assert RoomActionHandlers.registered?("foshan:pm_restroom", "do_close")
       assert RoomActionHandlers.registered?("foshan:pm_restroom", "do_look")
       assert RoomActionHandlers.registered?("foshan:pmc", "do_look")
       assert RoomActionHandlers.registered?("meizhuang:didao3", "do_open")
@@ -475,9 +472,8 @@ defmodule Kantele.World.RoomActionHandlersTest do
       assert RoomActionHandlers.registered?("xiakedao:dating", "do_push")
       assert RoomActionHandlers.registered?("xiakedao:yadi", "do_push")
       assert RoomActionHandlers.registered?("changan:qunyuys8", "do_push")
-      # do_open/do_close 收尾（P5-4ak）
+      # do_open 收尾（P5-4ak）
       assert RoomActionHandlers.registered?("hangzhou:loveroom", "do_open")
-      assert RoomActionHandlers.registered?("hangzhou:loveroom", "do_close")
       assert RoomActionHandlers.registered?("hangzhou:loveroom", "do_order")
       assert RoomActionHandlers.registered?("meizhuang:tianjing", "do_open")
       # 揽月居暗语谜题（P5-6 收尾）
@@ -518,9 +514,7 @@ defmodule Kantele.World.RoomActionHandlersTest do
       assert RoomActionHandlers.registered?("shenfeng:shenfeng", "do_push")
       # 盘龙居前庭<->走道双向木门（P5-4ap）
       assert RoomActionHandlers.registered?("room:qianting", "do_push")
-      assert RoomActionHandlers.registered?("room:qianting", "do_close")
       assert RoomActionHandlers.registered?("room:zoudao", "do_push")
-      assert RoomActionHandlers.registered?("room:zoudao", "do_close")
       # 地形穿越类一批（P5-4aq-A）：11 间房共用 TerrainMove
       assert RoomActionHandlers.registered?("hengyang:outzhushendong", "do_climb")
       assert RoomActionHandlers.registered?("hengyang:outzigai", "do_climb")

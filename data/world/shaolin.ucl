@@ -4204,6 +4204,23 @@ direction = ~
 item_desc = {
  gate = "一道三丈来高的朱红杉木包铜大门。"
 }
+  action_config = {
+    close = {
+      args = ["gate", "south"]
+      check = "open_first"
+      dir = "south"
+      already_closed = "大门已经是关着的了。\n"
+      wrong_arg = "你要关什么？\n"
+      mode = "after"
+      delay_ms = 2000
+      timer_key = "exit_timer:close_gate"
+      called = "{npc}朝着僧兵点了点头。\n"
+      callbacks = [
+        { room = "shaolin:smdian" dir = "south" notice = "僧兵上前把大门关了起来。\n" },
+        { room = "shaolin:guangchang1" dir = "north" notice = "只听乒地一声，里面有人把大门关上了。\n" }
+      ]
+    }
+  }
     }
 
   room_exits "smdian" {

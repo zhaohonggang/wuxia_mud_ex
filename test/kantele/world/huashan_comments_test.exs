@@ -141,7 +141,6 @@ defmodule Kantele.World.HuashanCommentsTest do
         {"huashan:xiaolu2", "do_kick"},
         {"huashan:xiaolu2", "do_knock"},
         {"huashan:xiaolu2", "do_push"},
-        {"huashan:xiuxishi", "do_close"},
         {"huashan:xiuxishi", "do_open"},
         {"huashan:yunuci", "do_jump"},
         {"huashan:ziqitai", "do_climb"}

@@ -276,7 +276,12 @@ defmodule Kantele.World.Loader do
   # set, so Elias lexes it as part of a word token.
   @ucl_comma_placeholder "\u{E001}"
 
-  defp preprocess_ucl(text) when is_binary(text) do
+  @doc """
+  替换双引号字符串内的逗号为占位符，防止 Elias 解析器将其误判为数组/表分隔符。
+
+  使用 `restore_commas_in_strings/1` 在解析后还原。
+  """
+  def preprocess_ucl(text) when is_binary(text) do
     {_, _, chars} =
       text
       |> String.to_charlist()
@@ -309,9 +314,10 @@ defmodule Kantele.World.Loader do
     chars |> Enum.reverse() |> List.to_string()
   end
 
-  # Walk the parsed AST and restore commas wherever the placeholder was used
-  # inside string values.
-  defp restore_commas_in_strings(term) do
+  @doc """
+  将 `preprocess_ucl/1` 中占位符 `\u{E001}` 还原为字符串值内的逗号。
+  """
+  def restore_commas_in_strings(term) do
     case term do
       _map when is_map(term) ->
         Map.new(term, fn {k, v} -> {k, restore_commas_in_strings(v)} end)
@@ -612,6 +618,7 @@ defmodule Kantele.World.Loader do
       room_position: Map.get(room_data, :room_position),
       room_owner_id: Map.get(room_data, :room_owner_id),
       actions: parse_room_actions(Map.get(room_data, :actions)),
+      action_config: parse_action_config(Map.get(room_data, :action_config)),
       state: parse_room_state(Map.get(room_data, :state)),
       valid_startroom:
         if(Map.get(room_data, :invalid_startroom, false),
@@ -661,6 +668,29 @@ defmodule Kantele.World.Loader do
     do: Map.new(actions, fn {k, v} -> {to_string(k), to_string(v)} end)
 
   defp parse_room_actions(_), do: %{}
+
+  # 数据驱动的房间动词配置（UCL `action_config = { close = { dir = "north" ... } }`）。
+  # 键统一转字符串、嵌套 map/list 递归归一（elias 的 map 键可能是 atom 也可能是
+  # binary，见 `parse_room_doors/1` 的 `keyword_to_string/1` 处理），值原样保留
+  # （字符串 / 整数 / 字符串数组 / 对象数组）。
+  # elias 不处理转义，UCL 字符串里的 `\n` 是字面两字符；这里统一还原成换行，
+  # 消费方（`CloseAction` 等）拿到的就是可直接渲染的文本。
+  # 缺省 `%{}` —— 未配置的房间行为不变。
+  defp parse_action_config(nil), do: %{}
+
+  defp parse_action_config(cfg) when is_map(cfg) do
+    Map.new(cfg, fn {k, v} -> {keyword_to_string(k), normalize_action_value(v)} end)
+  end
+
+  defp parse_action_config(_), do: %{}
+
+  defp normalize_action_value(v) when is_map(v) do
+    Map.new(v, fn {k, val} -> {keyword_to_string(k), normalize_action_value(val)} end)
+  end
+
+  defp normalize_action_value(v) when is_list(v), do: Enum.map(v, &normalize_action_value/1)
+  defp normalize_action_value(v) when is_binary(v), do: String.replace(v, "\\n", "\n")
+  defp normalize_action_value(v), do: v
 
   # ---- 门表（LPC inherit/room.c `create_door/4`，§63/§64 二期回填）----
   #
@@ -1528,6 +1558,13 @@ defmodule Kantele.World.Loader do
       case item do
         %{key: key, value: value} ->
           Map.put(acc, to_string(key), parse_inquiry_value(value))
+
+        # #1416: 部分 UCL 使用 { key = "xxx" kind = "yyy" ... } 而非
+        # { key = "xxx" value = {...} } 语法，key 只是块内一个字段，
+        # 剩余字段作为查询配置。
+        %{key: key} when is_binary(key) ->
+          config = Map.delete(item, :key)
+          Map.put(acc, to_string(key), parse_inquiry_value(config))
 
         _ ->
           acc

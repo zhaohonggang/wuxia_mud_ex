@@ -2917,13 +2917,15 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
 
   共同形状：`open` 开两边 + 10 秒后关；`close` 立刻播一句、2 秒后真正关（LPC 用
   同一个 `call_out` 槽位，所以 `close` 会顶掉 `open` 的 10 秒定时器）。
+
+  `do_close` 的用例已抽到 `test/kantele/world/room_actions_close_test.exs`
+  （`CloseActionTest`），本模块只保留 `open`。
   """
 
   use ExUnit.Case, async: false
 
   alias Kalevala.Character.Conn
   alias Kantele.Character.PlayerMeta
-  alias Kantele.World.Room
   alias Kantele.World.RoomActionHandlers
   alias Kantele.World.RoomActions.DoubleGateTest.FakeRoom
   alias Kantele.World.RoomActions.Lingxiao.Gate
@@ -2961,14 +2963,9 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
   # ---- 注册表 ---------------------------------------------------------------
 
   describe "注册表" do
-    test "两房都挂了 do_open / do_close" do
+    test "两房都挂了 do_open" do
       assert RoomActionHandlers.lookup("lingxiao:gate", "do_open") == {:ok, {Gate.Open, :run}}
-      assert RoomActionHandlers.lookup("lingxiao:gate", "do_close") == {:ok, {Gate.Close, :run}}
-
       assert RoomActionHandlers.lookup("shaolin:smdian", "do_open") == {:ok, {Smdian.Open, :run}}
-
-      assert RoomActionHandlers.lookup("shaolin:smdian", "do_close") ==
-               {:ok, {Smdian.Close, :run}}
     end
   end
 
@@ -3011,58 +3008,6 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
       assert output(conn) == ["你要开什么？\n"]
     end
 
-    test "close bridge → 立刻播「招呼弟子」，2 秒后才真正关" do
-      Gate.Open.run(conn("lingxiao:gate"), params("lingxiao:gate", "bridge"))
-
-      conn = Gate.Close.run(conn("lingxiao:gate"), params("lingxiao:gate", "bridge"))
-
-      assert published(conn) == [
-               "{npc}朝凌霄弟子招了一下手，几位弟子点了点头，上前将吊桥吊了上去。\n"
-             ]
-
-      # 2 秒定时器还没到点，出口仍在
-      assert exit_target("lingxiao:gate", "south") == "lingxiao:shanya"
-    end
-
-    test "close 会顶掉 open 的 10 秒定时器（同一个 call_out 槽位）" do
-      Gate.Open.run(conn("lingxiao:gate"), params("lingxiao:gate", "bridge"))
-      open_timer = Room.get_state_by_id("lingxiao:gate", "exit_timer:close_bridge")
-
-      Gate.Close.run(conn("lingxiao:gate"), params("lingxiao:gate", "bridge"))
-      close_timer = Room.get_state_by_id("lingxiao:gate", "exit_timer:close_bridge")
-
-      assert open_timer != close_timer
-    end
-
-    test "关着的桥不能 close → 吊桥已经是关着的了" do
-      conn = Gate.Close.run(conn("lingxiao:gate"), params("lingxiao:gate", "bridge"))
-
-      assert output(conn) == ["吊桥已经是关着的了。\n"]
-    end
-
-    test "close 的参数不是 bridge/south → 你要关什么" do
-      Gate.Open.run(conn("lingxiao:gate"), params("lingxiao:gate", "bridge"))
-
-      conn = Gate.Close.run(conn("lingxiao:gate"), params("lingxiao:gate", "door"))
-
-      assert output(conn) == ["你要关什么？\n"]
-    end
-
-    test "close_bridge 回调两边各播一句、两个方向都清掉" do
-      Gate.Open.run(conn("lingxiao:gate"), params("lingxiao:gate", "bridge"))
-
-      :ok =
-        Kantele.World.RoomActions.DynamicExit.do_close_after(
-          [
-            {"lingxiao:gate", "south", "几位凌霄弟子上前把吊桥关了起来。\n"},
-            {"lingxiao:shanya", "north", "只听“嘎嘎嘎嘎”几声，吊桥又被关了起来。\n"}
-          ],
-          false
-        )
-
-      assert exit_target("lingxiao:gate", "south") == nil
-      assert exit_target("lingxiao:shanya", "north") == nil
-    end
   end
 
   # ---- 少林山门殿 -----------------------------------------------------------
@@ -3097,44 +3042,6 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
       assert output(conn) == ["你要开什么？\n"]
     end
 
-    test "close gate → 立刻播「朝僧兵点头」，2 秒后才真正关" do
-      Smdian.Open.run(conn("shaolin:smdian"), params("shaolin:smdian", "gate"))
-
-      conn = Smdian.Close.run(conn("shaolin:smdian"), params("shaolin:smdian", "gate"))
-
-      assert published(conn) == ["{npc}朝着僧兵点了点头。\n"]
-      assert exit_target("shaolin:smdian", "south") == "shaolin:guangchang1"
-    end
-
-    test "关着的大门不能 close → 大门已经是关着的了" do
-      conn = Smdian.Close.run(conn("shaolin:smdian"), params("shaolin:smdian", "gate"))
-
-      assert output(conn) == ["大门已经是关着的了。\n"]
-    end
-
-    test "close 的参数不是 gate/south → 你要关什么" do
-      Smdian.Open.run(conn("shaolin:smdian"), params("shaolin:smdian", "gate"))
-
-      conn = Smdian.Close.run(conn("shaolin:smdian"), params("shaolin:smdian", "men"))
-
-      assert output(conn) == ["你要关什么？\n"]
-    end
-
-    test "close_gate 回调两边各播一句、两个方向都清掉" do
-      Smdian.Open.run(conn("shaolin:smdian"), params("shaolin:smdian", "gate"))
-
-      :ok =
-        Kantele.World.RoomActions.DynamicExit.do_close_after(
-          [
-            {"shaolin:smdian", "south", "僧兵上前把大门关了起来。\n"},
-            {"shaolin:guangchang1", "north", "只听乒地一声，里面有人把大门关上了。\n"}
-          ],
-          false
-        )
-
-      assert exit_target("shaolin:smdian", "south") == nil
-      assert exit_target("shaolin:guangchang1", "north") == nil
-    end
   end
 
   # ---- helpers --------------------------------------------------------------
@@ -3245,6 +3152,9 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
   - 六间房的 handler：`changan:xunbufang`、`guanwai:xiuxishi`、
     `huashan:xiuxishi`、`lingxiao:shanya`、`foshan:pm_restroom`、
     `meizhuang:didao3`。
+
+  `do_close` 的用例已抽到 `test/kantele/world/room_actions_close_test.exs`
+  （`CloseActionTest`），本模块只保留 `open` 与 `DynamicExit` 原语。
 
   handler 里的房间 id 是写死的真实 id（`changan:laofang` 等），所以这里也只能用真实
   id 注册 `FakeRoom`。`@room_ids` 里的每个房号在 `setup_all` 起一次、每个测试前
@@ -3413,23 +3323,14 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
       assert RoomActionHandlers.lookup("guanwai:xiuxishi", "do_open") ==
                {:ok, {Xiuxishi.Open, :run}}
 
-      assert RoomActionHandlers.lookup("guanwai:xiuxishi", "do_close") ==
-               {:ok, {Xiuxishi.Close, :run}}
-
       assert RoomActionHandlers.lookup("huashan:xiuxishi", "do_open") ==
                {:ok, {HuashanXiuxishi.Open, :run}}
-
-      assert RoomActionHandlers.lookup("huashan:xiuxishi", "do_close") ==
-               {:ok, {HuashanXiuxishi.Close, :run}}
 
       assert RoomActionHandlers.lookup("lingxiao:shanya", "do_open") ==
                {:ok, {Shanya.Open, :run}}
 
       assert RoomActionHandlers.lookup("foshan:pm_restroom", "do_open") ==
                {:ok, {PmRestroom.Open, :run}}
-
-      assert RoomActionHandlers.lookup("foshan:pm_restroom", "do_close") ==
-               {:ok, {PmRestroom.Close, :run}}
 
       # UCL 里 `pull = "do_open"`：动词是 pull，handler 名是 do_open
       assert RoomActionHandlers.lookup("meizhuang:didao3", "do_open") ==
@@ -3508,33 +3409,6 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
                "大门已经是开着了。\n"
     end
 
-    test "关门：两边都关、邻居房看到「门被人从里面关上了了」" do
-      room = guanwai_rooms()
-      DynamicExit.open(conn(room), room, "north", "guanwai:jingxiu", "")
-      Room.set_exit("guanwai:jingxiu", "south", room)
-      subscribe_room("guanwai:jingxiu")
-
-      result = Xiuxishi.Close.run(conn(room), params("door", room))
-
-      refute Room.has_exit_by_id?(room, "north")
-      refute Room.has_exit_by_id?("guanwai:jingxiu", "south")
-      assert published(result) == ["{npc}轻手轻脚的把门关上了。\n"]
-      assert_receive {:room_message, "门被人从里面关上了了。\n"}, 500
-    end
-
-    test "关着时关门 → 门已经是关着的了" do
-      room = guanwai_rooms()
-
-      assert output(Xiuxishi.Close.run(conn(room), params("door", room))) ==
-               "门已经是关着的了。\n"
-    end
-
-    test "关门的参数不认 north（LPC 只认 men/door）" do
-      room = guanwai_rooms()
-
-      assert output(Xiuxishi.Close.run(conn(room), params("north", room))) ==
-               "你要关什么？\n"
-    end
   end
 
   # ---- huashan:xiuxishi ------------------------------------------------------
@@ -3564,17 +3438,6 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
                "大门已经是开着了。\n"
     end
 
-    test "关门：west/east 都关" do
-      room = huashan_rooms()
-      DynamicExit.open(conn(room), room, "west", "huashan:xiaolu2", "")
-      Room.set_exit("huashan:xiaolu2", "east", room)
-
-      result = HuashanXiuxishi.Close.run(conn(room), params("men", room))
-
-      refute Room.has_exit_by_id?(room, "west")
-      refute Room.has_exit_by_id?("huashan:xiaolu2", "east")
-      assert published(result) == ["{npc}一伸手，把门关上了。\n"]
-    end
   end
 
   # ---- lingxiao:shanya -------------------------------------------------------
@@ -3612,11 +3475,10 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
   # ---- foshan:pm_restroom ----------------------------------------------------
 
   describe "foshan:pm_restroom（管理员开关拍卖会大门）" do
-    test "普通玩家 → :not_handled（交回全局 open/close）" do
+    test "普通玩家 → :not_handled（交回全局 open）" do
       room = start_room("foshan:pm_restroom")
 
       assert PmRestroom.Open.run(conn(room), params("door", room)) == :not_handled
-      assert PmRestroom.Close.run(conn(room), params("door", room)) == :not_handled
     end
 
     test "管理员开门 → 开 south 出口 + 本人提示" do
@@ -3637,15 +3499,6 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
                "门已经是开着的了。\n"
     end
 
-    test "管理员关门 → 关 south 出口" do
-      room = start_room("foshan:pm_restroom")
-      DynamicExit.open(conn(room), room, "south", "foshan:pmc", "")
-
-      result = PmRestroom.Close.run(conn(room, wiz_level: 3), params("door", room))
-
-      refute Room.has_exit_by_id?(room, "south")
-      assert published(result) == ["{npc}顺手一带，将通向拍卖后厅的小门关上了。\n"]
-    end
   end
 
   # ---- meizhuang:didao3 ------------------------------------------------------
@@ -8724,10 +8577,13 @@ defmodule Kantele.World.RoomActions.OpenCloseTest do
   @moduledoc """
   P5-4ak：`do_open`/`do_close` 收尾一批（2 个房间）的移植测试。
 
-  - `hangzhou:loveroom`：`open`/`close` 动词，开/关 `down`→`hangzhou:jiulou`
+  - `hangzhou:loveroom`：`open` 动词，开 `down`→`hangzhou:jiulou`
     （单向、无定时关；附带 `temp["plugin"]` 置位 + 江湖通告广播）。
   - `meizhuang:tianjing`：`open` 动词，开 `south`→`meizhuang:gate` 双向门 + 10s
     定时自关（close 走 `close_gate` 定时器）。
+
+  `do_close` 的用例已抽到 `test/kantele/world/room_actions_close_test.exs`
+  （`CloseActionTest`），本模块只保留 `open`。
   """
   use ExUnit.Case, async: false
 
@@ -8737,7 +8593,6 @@ defmodule Kantele.World.RoomActions.OpenCloseTest do
   alias Kantele.World.RoomActionHandlers
   alias Kantele.World.RoomActions.DynamicExit
   alias Kantele.World.RoomActions.Hangzhou.Loveroom.Open, as: LoveroomOpen
-  alias Kantele.World.RoomActions.Hangzhou.Loveroom.Close, as: LoveroomClose
   alias Kantele.World.RoomActions.Meizhuang.Tianjing.Open, as: TianjingOpen
   alias Kantele.World.RoomActions.OpenCloseTest.FakeRoom
 
@@ -8768,12 +8623,9 @@ defmodule Kantele.World.RoomActions.OpenCloseTest do
   # ---- 注册表 ---------------------------------------------------------------
 
   describe "注册表" do
-    test "两房都挂了 do_open / do_close" do
+    test "两房都挂了 do_open" do
       assert RoomActionHandlers.lookup("hangzhou:loveroom", "do_open") ==
                {:ok, {LoveroomOpen, :run}}
-
-      assert RoomActionHandlers.lookup("hangzhou:loveroom", "do_close") ==
-               {:ok, {LoveroomClose, :run}}
 
       assert RoomActionHandlers.lookup("meizhuang:tianjing", "do_open") ==
                {:ok, {TianjingOpen, :run}}
@@ -8805,19 +8657,6 @@ defmodule Kantele.World.RoomActions.OpenCloseTest do
       assert output(conn) == []
     end
 
-    test "close 错词 → 你要干什么" do
-      conn = LoveroomClose.run(conn("hangzhou:loveroom"), params("hangzhou:loveroom", "wall"))
-      assert output(conn) == ["你要干什么？\n"]
-    end
-
-    test "close door → 删 down 出口、置 plugin 标记、播江湖通告" do
-      LoveroomOpen.run(conn("hangzhou:loveroom"), params("hangzhou:loveroom", "door"))
-      conn = LoveroomClose.run(conn("hangzhou:loveroom"), params("hangzhou:loveroom", "door"))
-
-      refute DynamicExit.open?("hangzhou:loveroom", "down")
-      assert Map.get(temp_of(conn), "plugin") == 1
-      assert published(conn) |> Enum.any?(&(&1 =~ "连门都关上啦"))
-    end
   end
 
   # ---- meizhuang:tianjing（双向门 + 10s 自动关） ----
@@ -8986,11 +8825,13 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest do
   P5-4ap 续：盘龙居前庭/走道双向木门（`room:qianting` <-> `room:zoudao`）。
 
   覆盖点：
-  - 注册：两房都挂 `do_push` / `do_close`。
+  - 注册：两房都挂 `do_push`。
   - 推门开门：前庭/走道任一侧推门，两边出口同步打通，播报文案，登记 10s 自动关门。
-  - 已开再推 / 已关再关：提示，不动出口。
-  - 关门：关闭两边出口，播报文案，取消自动关门定时器。
+  - 已开再推：提示，不动出口。
   - 自动关门：`do_close_after` 超时后两边出口都消失。
+
+  `do_close` 的用例已抽到 `test/kantele/world/room_actions_close_test.exs`
+  （`CloseActionTest`），本模块只保留 `push`。
   """
 
   use ExUnit.Case, async: false
@@ -9004,9 +8845,7 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest do
   alias Kantele.World.RoomActionHandlers
   alias Kantele.World.RoomActions.DynamicExit
 
-  alias Kantele.World.RoomActions.Room.Panlong.Qianting.Close, as: QiantingClose
   alias Kantele.World.RoomActions.Room.Panlong.Qianting.Push, as: QiantingPush
-  alias Kantele.World.RoomActions.Room.Panlong.Zoudao.Close, as: ZoudaoClose
   alias Kantele.World.RoomActions.Room.Panlong.Zoudao.Push, as: ZoudaoPush
   alias Kantele.World.RoomActions.PanlongDoorTest.FakeRoom
 
@@ -9040,11 +8879,9 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest do
 
   # ---- 注册表 -----------------------------------------------------------
 
-  test "注册表：两房都挂了 do_push / do_close" do
+  test "注册表：两房都挂了 do_push" do
     assert RoomActionHandlers.registered?(@self_room, "do_push")
-    assert RoomActionHandlers.registered?(@self_room, "do_close")
     assert RoomActionHandlers.registered?(@neighbor_room, "do_push")
-    assert RoomActionHandlers.registered?(@neighbor_room, "do_close")
   end
 
   # ---- 前庭 push / close -------------------------------------------------
@@ -9070,23 +8907,6 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest do
       assert DynamicExit.open?(@self_room, @self_dir)
     end
 
-    test "close 关闭双向出口并取消自动关门定时器" do
-      QiantingPush.run(conn(), params("push"))
-      assert DynamicExit.open?(@self_room, @self_dir)
-
-      conn = QiantingClose.run(conn(), params("close"))
-
-      refute DynamicExit.open?(@self_room, @self_dir)
-      refute DynamicExit.open?(@neighbor_room, @neighbor_dir)
-      refute Room.get_state_by_id(@self_room, "exit_timer:panlong:gate")
-
-      assert published(conn) |> Enum.any?(&(&1 =~ "合上大门"))
-    end
-
-    test "已关再 close 提示" do
-      conn = QiantingClose.run(conn(), params("close"))
-      assert output_text(conn) =~ "大门关着呢"
-    end
   end
 
   # ---- 走道 push / close -------------------------------------------------
@@ -9101,15 +8921,6 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest do
       assert exit_target(@self_room, @self_dir) == @neighbor_room
     end
 
-    test "close 关闭双向出口（从走道侧发起）" do
-      ZoudaoPush.run(conn(@neighbor_room), params("push"))
-      assert DynamicExit.open?(@self_room, @self_dir)
-
-      ZoudaoClose.run(conn(@neighbor_room), params("close"))
-
-      refute DynamicExit.open?(@self_room, @self_dir)
-      refute DynamicExit.open?(@neighbor_room, @neighbor_dir)
-    end
   end
 
   # ---- 自动关门 ----------------------------------------------------------

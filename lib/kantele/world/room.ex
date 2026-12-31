@@ -72,6 +72,13 @@ defmodule Kantele.World.Room do
     # 本字段只读取、不产生任何行为变化（P7）；消费端（对象级 verb 分发路由）见 P5-1b。
     actions: %{},
 
+    # 数据驱动的房间动词配置（UCL 房间块 `action_config = { <verb> = { ... } }`）。
+    # 与 `actions`（verb → handler 名）配套：`actions` 决定「哪个动词交给哪个
+    # handler」，`action_config` 存该 handler 的数据（文案 / 方向 / 门槛 / 定时器）。
+    # 首个消费端：`RoomActions.CloseAction`（`action_config["close"]`）。
+    # 缺省 `%{}` —— 未配置的房间行为不变。
+    action_config: %{},
+
     # P-E 光线：房间自身光照（LPC `room light` 等价）。
     # 默认 1（明亮）；设为 <= 0 或 :dark 表示该房漆黑（室内房 look 注入可见性文案）。
     # 户外房的光照由 Weather 决定，不读此字段。
@@ -499,6 +506,27 @@ defmodule Kantele.World.Room do
   end
 
   def actions_by_id(_), do: %{}
+
+  @doc """
+  按 room_id 取房间的 `action_config`（数据驱动的动词配置，UCL `action_config`）。
+
+  与 `actions_by_id/1` 同源：直接查房间进程 `state.data`（加载后的 `Room` 结构体），
+  取其 `action_config` 字段。房间进程不存在 / 未配置时返回 `%{}`（消费方按
+  「未配置 → `:not_handled`」降级）。
+  """
+  def action_config_by_id(room_id) when is_binary(room_id) do
+    case :global.whereis_name({Kalevala.World.Room, room_id}) do
+      pid when is_pid(pid) ->
+        state = :sys.get_state(pid)
+        data = state.data || %{}
+        Map.get(data, :action_config) || %{}
+
+      _ ->
+        %{}
+    end
+  end
+
+  def action_config_by_id(_), do: %{}
 
   @doc """
   按 room_id 取房间内角色（含 NPC 与玩家）的裁剪快照列表（P5-1c-2 运行时取数）。
