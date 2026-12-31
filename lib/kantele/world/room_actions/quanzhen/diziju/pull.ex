@@ -12,31 +12,20 @@ defmodule Kantele.World.RoomActions.Quanzhen.Diziju.Pull do
       remove_call_out("close");
       call_out("close", 8, this_object());
       // close(room) → message("vision", "柜子又吱吱地回到原地...", room); room->delete("exits/down");
+
+  ## 移植要点
+
+  - 已改为委托 `Kantele.World.RoomActions.PullAction.run/2`，配置下沉到
+    `data/world/quanzhen.ucl` 房间 `quanzhen:diziju` 的 `action_config.pull`。
+  - LPC 无「已开」守卫，故 UCL 里不设 `already_open`。
+  - `remove_call_out("close")` 语义由 `DynamicExit.close_after/4` 的
+    `timer_key` 互相顶掉实现（重复拉同一柜子走「已开」分支，
+    不会重复登记定时器）。
   """
   use Kantele.World.RoomAction
 
-  alias Kantele.World.RoomActions.Helpers
-  alias Kantele.World.RoomActions.KnockPull
-
-  @self_room "quanzhen:diziju"
-  @target_room "quanzhen:mishi"
-  @dir "down"
-  @delay_s 8
-
-  @what "你要拉开什么？\n"
-  @open_vision "\n$N使劲把柜子拉开，现出一个洞口。原来这里是密室的入口。\n\n"
-  @close_msg "柜子又吱吱地回到原地，把入口挡住了。\n"
+  alias Kantele.World.RoomActions.PullAction
 
   @impl true
-  def run(conn, %{trailing: arg}) do
-    arg = String.trim(arg)
-
-    cond do
-      arg != "cabinet" ->
-        Helpers.render_to_player(conn, @what)
-
-      true ->
-        KnockPull.reveal_one(conn, @self_room, @dir, @target_room, @open_vision, {@delay_s, @close_msg})
-    end
-  end
+  def run(conn, params), do: PullAction.run(conn, params)
 end

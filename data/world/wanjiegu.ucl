@@ -496,10 +496,22 @@ item_desc = {
 item_desc = {
  grass = "一堆枯草，里面有一个大铁环(ring)。"
 }
-  actions = {
-    pull = "do_pull"
-  }
+    actions = {
+      pull = "do_pull"
     }
+    action_config = {
+      pull = {
+        args = ["大铁环", "ring"]
+        what = "你要拉什么？\n"
+        dir = "enter"
+        target = "wanjiegu:tunnel1"
+        vision = "{npc}用劲拉起大铁环，拎起一块木板，下面露出一洞。\n"
+        delay_s = 10
+        close_msg = "木板晃了晃，将下面的洞口盖住了。\n"
+        timer_key = "exit_timer:knockpull:wanjiegu:tree_hole"
+      }
+    }
+      }
 
   room_exits "tree_hole" {
     room_id = rooms.tree_hole.id

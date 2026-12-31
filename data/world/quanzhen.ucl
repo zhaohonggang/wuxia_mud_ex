@@ -583,10 +583,22 @@ item_desc = {
   flags = [
     "sleep_room"
   ]
-  actions = {
-    pull = "do_pull"
-  }
+    actions = {
+      pull = "do_pull"
     }
+    action_config = {
+      pull = {
+        args = ["cabinet"]
+        what = "你要拉开什么？\n"
+        dir = "down"
+        target = "quanc:mishi"
+        vision = "\n{npc}使劲把柜子拉开，现出一个洞口。原来这里是密室的入口。\n\n"
+        delay_s = 8
+        close_msg = "柜子又吱吱地回到原地，把入口挡住了。\n"
+        timer_key = "exit_timer:knockpull:quanc:diziju"
+      }
+    }
+      }
 
   room_exits "diziju" {
     room_id = rooms.diziju.id
@@ -858,10 +870,22 @@ item_desc = {
   flags = [
     "sleep_room"
   ]
-  actions = {
-    pull = "do_pull"
-  }
+    actions = {
+      pull = "do_pull"
     }
+    action_config = {
+      pull = {
+        args = ["drawer"]
+        what = "你要拉开什么？\n"
+        dir = "down"
+        target = "quanc:fu-midao"
+        vision = "\n{npc}把抽屉拉开，还没来得及看里面有什么东西，只听得床板吱吱连声，自动向两边分开，现出一个黑黝黝的洞口。\n"
+        delay_s = 5
+        close_msg = "床板又合了起来，把洞口封住了。\n"
+        timer_key = "exit_timer:knockpull:quanc:fu_woshi"
+      }
+    }
+      }
 
   room_exits "fu_woshi" {
     room_id = rooms.fu_woshi.id
