@@ -537,6 +537,23 @@ direction = ~
         { room = "lingxiao:shanya" dir = "north" notice = "只听“嘎嘎嘎嘎”几声，吊桥又被关了起来。\n" }
       ]
     }
+    open = {
+      args = ["bridge", "south"]
+      check = "open_first"
+      dir = "south"
+      already_open = "吊桥已经放下来了。\n"
+      wrong_arg = "你要开什么？\n"
+      vision = "{npc}让凌霄弟子把吊桥放了下来。\n"
+      neighbor_room = "lingxiao:shanya"
+      neighbor_dir = "north"
+      neighbor_notice = "只听“嘎嘎嘎嘎”几声，吊桥被放了下来。\n"
+      delay_ms = 10000
+      timer_key = "exit_timer:close_bridge"
+      callbacks = [
+        { room = "lingxiao:gate" dir = "south" notice = "几位凌霄弟子上前把吊桥关了起来。\n" },
+        { room = "lingxiao:shanya" dir = "north" notice = "只听“嘎嘎嘎嘎”几声，吊桥又被关了起来。\n" }
+      ]
+    }
   }
     }
 

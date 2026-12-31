@@ -4220,6 +4220,23 @@ item_desc = {
         { room = "shaolin:guangchang1" dir = "north" notice = "只听乒地一声，里面有人把大门关上了。\n" }
       ]
     }
+    open = {
+      args = ["gate", "south"]
+      check = "open_first"
+      dir = "south"
+      already_open = "大门已经是开着了。\n"
+      wrong_arg = "你要开什么？\n"
+      vision = "{npc}使劲把大门打了开来。\n"
+      neighbor_room = "shaolin:guangchang1"
+      neighbor_dir = "north"
+      neighbor_notice = "只听吱地一声，里面有人把大门打开了。\n"
+      delay_ms = 10000
+      timer_key = "exit_timer:close_gate"
+      callbacks = [
+        { room = "shaolin:smdian" dir = "south" notice = "僧兵上前把大门关了起来。\n" },
+        { room = "shaolin:guangchang1" dir = "north" notice = "只听乒地一声，里面有人把大门关上了。\n" }
+      ]
+    }
   }
     }
 

@@ -51,66 +51,13 @@ defmodule Kantele.World.RoomActions.Meizhuang.Tianjing.Open do
   - `remove_call_out("close_gate")` + `call_out("close_gate", 10)` →
     `DynamicExit.close_after/4`（同一 `timer_key` 只保留一个定时器）。
   - `close` 没有玩家手动动词（LPC 里只有定时器回调关），故本房无需 `Close` 模块。
+  - 本模块已改为委托 `Kantele.World.RoomActions.OpenAction.run/2`，配置下沉至
+    `meizhuang.ucl` 房间块的 `action_config.open`。
   """
   use Kantele.World.RoomAction
 
-  alias Kantele.World.Room
-  alias Kantele.World.RoomActions.DynamicExit
-  alias Kantele.World.RoomActions.Helpers
-
-  @neighbor_room "meizhuang:gate"
-  @self_room "meizhuang:tianjing"
-  @timer_key "exit_timer:close_gate"
-  @delay_ms 10_000
-
-  @args ["gate", "south"]
-  @opened_self "$N使劲把大门打了开来。\n"
-  @neighbor_opened "吱地一声，里面有人把大门打开了。\n"
-  @self_closed "护院上前把大门关了起来。\n"
-  @neighbor_closed "乒地一声，里面有人把大门关上了。\n"
+  alias Kantele.World.RoomActions.OpenAction
 
   @impl true
-  def run(conn, %{trailing: arg, room_id: room_id}) do
-    arg = String.trim(arg)
-
-    cond do
-      DynamicExit.open?(room_id, "south") ->
-        Helpers.render_to_player(conn, "大门已经是开着了。\n")
-
-      not (arg in @args) ->
-        Helpers.render_to_player(conn, "你要开什么？\n")
-
-      true ->
-        open_gate(conn, room_id)
-    end
-  end
-
-  defp open_gate(conn, room_id) do
-    conn
-    |> DynamicExit.open(room_id, "south", @neighbor_room, @opened_self)
-    |> set_neighbor_exit()
-    |> tell_neighbor()
-    |> schedule_close(room_id)
-  end
-
-  # 邻居房的 `north` 出口：`room->set("exits/north", __FILE__)`
-  defp set_neighbor_exit(conn) do
-    Room.set_exit(@neighbor_room, "north", @self_room)
-    conn
-  end
-
-  # 隔壁播报拼了 `me->name()`，不是 `$N`：直接 `Room.tell_room` 发纯文本。
-  defp tell_neighbor(conn) do
-    Room.tell_room(%Room{id: @neighbor_room}, @neighbor_opened)
-    conn
-  end
-
-  defp schedule_close(conn, room_id) do
-    DynamicExit.close_after(@delay_ms, room_id, @timer_key, [
-      {room_id, "south", @self_closed},
-      {@neighbor_room, "north", @neighbor_closed}
-    ])
-
-    conn
-  end
+  def run(conn, params), do: OpenAction.run(conn, params)
 end

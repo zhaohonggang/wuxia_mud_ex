@@ -49,60 +49,14 @@ defmodule Kantele.World.RoomActions.Lingxiao.Gate.Open do
     再播一次「吊桥又被关了起来」。
   - `open` 是全局命令（`OpenCommand` 操作 `room.doors`）；本房 UCL 没有 `doors`
     配置，遮蔽不损失既有功能，且与 LPC `add_action` 优先级一致。
+  - 本模块已改为委托 `Kantele.World.RoomActions.OpenAction.run/2`，配置下沉至
+    `lingxiao.ucl` 房间块的 `action_config.open`。
   """
 
   use Kantele.World.RoomAction
 
-  alias Kantele.World.Room
-  alias Kantele.World.RoomActions.DynamicExit
-  alias Kantele.World.RoomActions.Helpers
-
-  @neighbor_room "lingxiao:shanya"
-  @self_room "lingxiao:gate"
-  @timer_key "exit_timer:close_bridge"
-  @delay_ms 10_000
-
-  @args ["bridge", "south"]
-  @opened "$N让凌霄弟子把吊桥放了下来。\n"
-  @neighbor_opened "只听“嘎嘎嘎嘎”几声，吊桥被放了下来。\n"
+  alias Kantele.World.RoomActions.OpenAction
 
   @impl true
-  def run(conn, %{trailing: arg, room_id: room_id}) do
-    arg = String.trim(arg)
-
-    cond do
-      DynamicExit.open?(room_id, "south") ->
-        Helpers.render_to_player(conn, "吊桥已经放下来了。\n")
-
-      arg not in @args ->
-        Helpers.render_to_player(conn, "你要开什么？\n")
-
-      true ->
-        open_bridge(conn, room_id)
-    end
-  end
-
-  defp open_bridge(conn, room_id) do
-    conn
-    |> DynamicExit.open(room_id, "south", @neighbor_room, @opened)
-    |> put_neighbor_exit()
-    |> schedule_close(room_id)
-  end
-
-  # `room->set("exits/north", __FILE__)` + `message("vision", ..., room)`
-  defp put_neighbor_exit(conn) do
-    Room.set_exit(@neighbor_room, "north", @self_room)
-    Room.tell_room(%Room{id: @neighbor_room}, @neighbor_opened)
-    conn
-  end
-
-  # `close_bridge`：两边各一句不同文案，且没有「出口还在吗」守卫。
-  defp schedule_close(conn, room_id) do
-    DynamicExit.close_after(@delay_ms, room_id, @timer_key, [
-      {room_id, "south", "几位凌霄弟子上前把吊桥关了起来。\n"},
-      {@neighbor_room, "north", "只听“嘎嘎嘎嘎”几声，吊桥又被关了起来。\n"}
-    ])
-
-    conn
-  end
+  def run(conn, params), do: OpenAction.run(conn, params)
 end

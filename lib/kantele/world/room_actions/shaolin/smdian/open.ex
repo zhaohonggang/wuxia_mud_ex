@@ -40,58 +40,14 @@ defmodule Kantele.World.RoomActions.Shaolin.Smdian.Open do
     默认 `false`。
   - 本房还有 `look_gate`（`item_desc.gate` 的闭包），属 look 子系统，不在本批。
   - `open` 是全局命令；本房 UCL 没有 `doors` 配置，遮蔽不损失既有功能。
+  - 本模块已改为委托 `Kantele.World.RoomActions.OpenAction.run/2`，配置下沉至
+    `shaolin.ucl` 房间块的 `action_config.open`。
   """
 
   use Kantele.World.RoomAction
 
-  alias Kantele.World.Room
-  alias Kantele.World.RoomActions.DynamicExit
-  alias Kantele.World.RoomActions.Helpers
-
-  @neighbor_room "shaolin:guangchang1"
-  @self_room "shaolin:smdian"
-  @timer_key "exit_timer:close_gate"
-  @delay_ms 10_000
-
-  @args ["gate", "south"]
-  @opened "$N使劲把大门打了开来。\n"
-  @neighbor_opened "只听吱地一声，里面有人把大门打开了。\n"
+  alias Kantele.World.RoomActions.OpenAction
 
   @impl true
-  def run(conn, %{trailing: arg, room_id: room_id}) do
-    arg = String.trim(arg)
-
-    cond do
-      DynamicExit.open?(room_id, "south") ->
-        Helpers.render_to_player(conn, "大门已经是开着了。\n")
-
-      arg not in @args ->
-        Helpers.render_to_player(conn, "你要开什么？\n")
-
-      true ->
-        open_gate(conn, room_id)
-    end
-  end
-
-  defp open_gate(conn, room_id) do
-    conn
-    |> DynamicExit.open(room_id, "south", @neighbor_room, @opened)
-    |> put_neighbor_exit()
-    |> schedule_close(room_id)
-  end
-
-  defp put_neighbor_exit(conn) do
-    Room.set_exit(@neighbor_room, "north", @self_room)
-    Room.tell_room(%Room{id: @neighbor_room}, @neighbor_opened)
-    conn
-  end
-
-  defp schedule_close(conn, room_id) do
-    DynamicExit.close_after(@delay_ms, room_id, @timer_key, [
-      {room_id, "south", "僧兵上前把大门关了起来。\n"},
-      {@neighbor_room, "north", "只听乒地一声，里面有人把大门关上了。\n"}
-    ])
-
-    conn
-  end
+  def run(conn, params), do: OpenAction.run(conn, params)
 end

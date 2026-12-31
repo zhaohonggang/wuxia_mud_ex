@@ -203,6 +203,21 @@ def scan_ex(text):
             continue
         if ch == '"':
             if text.startswith('"""', i):
+                # 跳过 @moduledoc """...""" 和 @doc """..."""，不把文档字符串里的大段混合文本当作文案提取
+                k = i - 1
+                while k >= 0 and text[k] in ' \t\r\n':
+                    k -= 1
+                if k >= 0:
+                    start = k
+                    while start >= 0 and text[start] not in ' \t\r\n':
+                        start -= 1
+                    word = text[start + 1:k + 1]
+                    if word in ('@moduledoc', '@doc'):
+                        j = text.find('"""', i + 3)
+                        if j == -1:
+                            j = n
+                        i = j + 3
+                        continue
                 j = text.find('"""', i + 3)
                 if j == -1:
                     j = n

@@ -31,7 +31,8 @@
     occurrence_count integer NOT NULL,    -- 总出现次数
     file_counts      jsonb NOT NULL,      -- {"file_path": 次数, ...}
     migrated_at      timestamptz NOT NULL DEFAULT now(),  -- 迁移时间
-    description      text NOT NULL        -- 迁移描述
+    description      text NOT NULL,       -- 迁移描述
+    name             text NOT NULL DEFAULT '',  -- 迁移名称，同一次运行共享同一个 name
   )
   索引：(content_md5, migrated_at DESC, id DESC) 用于取最新行，migrated_at DESC 用于按时间查。
 
@@ -52,6 +53,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 import extract_chinese_strings as ex
 import extract_string_counts as esc
@@ -65,12 +67,15 @@ CREATE TABLE IF NOT EXISTS game_string_migrations (
   occurrence_count integer NOT NULL DEFAULT 0,
   file_counts jsonb NOT NULL DEFAULT '{}'::jsonb,
   migrated_at timestamptz NOT NULL DEFAULT now(),
-  description text NOT NULL
+  description text NOT NULL,
+  name text NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS game_string_migrations_md5_time_idx
   ON game_string_migrations (content_md5, migrated_at DESC, id DESC);
 CREATE INDEX IF NOT EXISTS game_string_migrations_migrated_at_idx
   ON game_string_migrations (migrated_at DESC);
+CREATE INDEX IF NOT EXISTS game_string_migrations_name_idx
+  ON game_string_migrations (name);
 """
 
 
@@ -216,13 +221,47 @@ def diff(current, baseline):
     return changes
 
 
-def load_changes(dsn, changes, psql_bin, custom_description=None):
+def _resolve_unique_name(psql_bin, dsn, name):
+    """如果 name 在 game_string_migrations 中已存在，生成一个不重复的名字（name_1, name_2, ...）。"""
+    if not name:
+        return name
+    env = os.environ.copy()
+    env["PGCLIENTENCODING"] = "UTF8"
+
+    def name_count(candidate):
+        # 将 name 写入临时 SQL 文件，避免中文直接嵌入命令行导致编码错误
+        sql = "SELECT count(*) FROM game_string_migrations WHERE name = E'%s';" % candidate.replace("'", "''").replace("\\", "\\\\")
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".sql", delete=False, encoding="utf-8") as f:
+            f.write(sql)
+            tmp_path = f.name
+        try:
+            proc = subprocess.run(
+                [psql_bin, dsn, "-w", "-t", "-A", "-f", tmp_path],
+                capture_output=True, env=env,
+            )
+            return int(proc.stdout.decode("utf-8", "replace").strip() or "0")
+        finally:
+            os.unlink(tmp_path)
+
+    cnt = name_count(name)
+    if cnt == 0:
+        return name
+    suffix = 1
+    while True:
+        candidate = "%s_%d" % (name, suffix)
+        if name_count(candidate) == 0:
+            return candidate
+        suffix += 1
+
+
+def load_changes(dsn, changes, psql_bin, name=None):
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n", quoting=csv.QUOTE_ALL)
     for c in changes:
+        # description 只保留脚本自动生成的严格差异描述，
+        # 不再拼接人工传入的 --description 前缀。人工标注应改用
+        # game_string_migrations_log 归档表或其它方式记录。
         desc = c["description"]
-        if custom_description:
-            desc = "%s；%s" % (custom_description, desc)
         per_file_json = json.dumps(
             c["file_counts"], ensure_ascii=False, sort_keys=True, separators=(",", ":")
         )
@@ -234,13 +273,14 @@ def load_changes(dsn, changes, psql_bin, custom_description=None):
                 c["occurrence_count"],
                 per_file_json,
                 desc,
+                name or "",
             ]
         )
 
     # migrated_at 不写，走 DEFAULT now()（同一事务内所有行时间一致）
     sql = (
         "COPY game_string_migrations"
-        " (content, content_md5, file_count, occurrence_count, file_counts, description)"
+        " (content, content_md5, file_count, occurrence_count, file_counts, description, name)"
         " FROM STDIN WITH (FORMAT csv);\n"
         + buf.getvalue()
         + "\\.\n"
@@ -278,6 +318,11 @@ def main():
         "--description",
         default=None,
         help="迁移描述前缀（可选）；不传则使用自动生成的差异描述",
+    )
+    parser.add_argument(
+        "--name",
+        default=None,
+        help="迁移名称（可选）；同一次运行的所有行将共享此 name，便于按 name 过滤/归档。不传则写入空字符串",
     )
     parser.add_argument("--top", type=int, default=10, help="打印前 N 条差异，默认 10")
     parser.add_argument("--dry-run", action="store_true", help="只对比，不写日志")
@@ -341,10 +386,11 @@ def main():
         print("无差异，未写入迁移日志。")
         return
 
-    load_changes(args.dsn, changes, psql_bin, custom_description=args.description)
+    resolved_name = _resolve_unique_name(psql_bin, args.dsn, args.name)
+    load_changes(args.dsn, changes, psql_bin, name=resolved_name)
     print(
-        "已写入 %s 的 game_string_migrations：%d 行（追加日志，单事务）"
-        % (args.dsn, len(changes))
+        "已写入 %s 的 game_string_migrations：%d 行（追加日志，单事务；description 仅含脚本自动生成的严格差异描述；name=%s）"
+        % (args.dsn, len(changes), resolved_name or "")
     )
 
 
