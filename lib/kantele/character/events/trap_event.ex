@@ -100,9 +100,32 @@ defmodule Kantele.Character.TrapEvent do
     {Kantele.World.RoomActions.Wudu.Liandu.Lianzhi.finish(conn, key, lvl), texts}
   end
 
+  # 北京炼丹房延时结算伪效果（等价 LPC start_call_out("liandan", me)）：
+  # 在角色进程内完成扣血/发物/技能提升落盘。
+  defp apply_effect(conn, {:liandan_finish}, texts) do
+    {Kantele.World.RoomActions.Beijing.LiandanFang.Liandan.finish(conn), texts}
+  end
+
+  # 北京后林采药延时结算伪效果（等价 LPC start_call_out("cai", me)）：
+  # 在角色进程内完成扣血/发物/技能提升落盘。
+  defp apply_effect(conn, {:cai_finish}, texts) do
+    {Kantele.World.RoomActions.Beijing.LiandanLin.Cai.finish(conn), texts}
+  end
+
+  # 关外伐木场延时结算伪效果（等价 LPC start_call_out("working", me)）：
+  # 在角色进程内完成 qi 扣除、压晕判定、物品发放、经验奖励落盘。
+  defp apply_effect(conn, {:famu_finish}, texts) do
+    {Kantele.World.RoomActions.Guanwai.Famu.finish(conn), texts}
+  end
+
   # #65 千蛛万毒手秘笈 1 秒延时研读判定
   defp apply_effect(conn, {:wudu_perform, skill, perform}, texts) do
     {Kantele.World.ItemActions.WuduQianzhumiji.finish_perform(conn, skill, perform), texts}
+  end
+
+  # 关外华盖峰/梯云峰「刀剑归真」16 段延时对白（等价 LPC call_out("learn_blade"/"learn_sword", 3, me)）
+  defp apply_effect(conn, {:yanlian_step, room_id}, texts) do
+    {Kantele.World.RoomActions.Guanwai.YanlianStory.step(conn, room_id), texts}
   end
 
   defp apply_effect(conn, {:set_temp, key, value}, texts) do

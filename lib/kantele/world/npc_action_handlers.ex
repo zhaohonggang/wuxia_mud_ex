@@ -192,6 +192,31 @@ defmodule Kantele.World.NpcActionHandlers do
     "beijing:dongchang" => %{
       "decide" => {Kantele.World.NpcActions.Decide, :run}
     },
+    # 天地会入会（d/kungfu/class/yunlong/tiandihui.h::do_join，入会已禁用，
+    # 玩家输入 join 得到「天地会正在清理叛徒，不对外招人。」）
+    "beijing:qingmu_dating" => %{
+      "join" => {Kantele.World.NpcActions.TiandihuiJoin, :run}
+    },
+    "beijing:qingmu_dayuan" => %{
+      "join" => {Kantele.World.NpcActions.TiandihuiJoin, :run}
+    },
+    "beijing:qingmu_fang1" => %{
+      "join" => {Kantele.World.NpcActions.TiandihuiJoin, :run}
+    },
+    "beijing:qingmu_fang2" => %{
+      "join" => {Kantele.World.NpcActions.TiandihuiJoin, :run}
+    },
+    "beijing:qingmu_fang3" => %{
+      "join" => {Kantele.World.NpcActions.TiandihuiJoin, :run}
+    },
+    # N10 城门 马超兴 join
+    "city:beimen" => %{
+      "join" => {Kantele.World.NpcActions.TiandihuiJoin, :run}
+    },
+    # N11 赌场 胖头陀 join
+    "city:duchang" => %{
+      "join" => {Kantele.World.NpcActions.TiandihuiJoin, :run}
+    },
     "meizhuang:chufang" => %{
       "serve" => {Kantele.World.NpcActions.Serve, :run}
     },
@@ -199,7 +224,9 @@ defmodule Kantele.World.NpcActionHandlers do
       "serve" => {Kantele.World.NpcActions.Serve, :run}
     },
     "wuguan:guofu_gate" => %{
-      "yun" => {Kantele.World.NpcActions.Yun, :run}
+      "yun" => {Kantele.World.NpcActions.Yun, :run},
+      # N19 郭府 武敦儒 join
+      "join" => {Kantele.World.NpcActions.TiandihuiJoin, :run}
     },
     "songshan:songshan_chufang" => %{
       "serve" => {Kantele.World.NpcActions.Serve, :run}
@@ -257,11 +284,6 @@ defmodule Kantele.World.NpcActionHandlers do
     "shaolin:guangchang1" => %{
       "kneel" => {Kantele.World.NpcActions.ShaolinKneel, :run}
     },
-    # 章老三 join shenlongjiao：d/shenlong/npc/zhang3.c do_join，NPC 位于 shenlong:zoulang
-    # 原误绑到房间注册表 "shenlong:zhang3"（该房间不存在），已迁移到 NPC 侧
-    "shenlong:zoulang" => %{
-      "join" => {Kantele.World.RoomActions.Shenlong.Zhang3.Join, :run}
-    },
     "xuedao:wangyougu" => %{
       "kneel" => {Kantele.World.NpcActions.XuedaoKneel, :run}
     },
@@ -273,6 +295,18 @@ defmodule Kantele.World.NpcActionHandlers do
     # #812 丁春秋 flatter 两步拜师：只在日月洞激活，不抢其它 NPC 的同名动词。
     "xiyu:riyuedong" => %{
       "flatter" => {Kantele.World.NpcActions.XingxiuFlatter, :run}
+    },
+    # 神龙教洪安通 flatter：shenlong:dating，检查 pending/flatter + 四句口号（"万年不老"+"永享仙福"+"寿与天齐"+"文武仁圣"），
+    # 成功则 recruit，失败则 kill_ob。attempt_apprentice 已禁用，pending/flatter 现实中不会被设置，
+    # handler 仍忠实复现 LPC kungfu/class/shenlong/hong.c::do_flatter。
+    "shenlong:dating" => %{
+      "flatter" => {Kantele.World.NpcActions.ShenlongFlatter, :run},
+      # 神龙教洪安通 join：shenlong:dating，attempt_apprentice 直接拒绝「对不起，我神龙教不对外收徒。」
+      "join" => {Kantele.World.NpcActions.ShenlongJoin, :run}
+    },
+    # 神龙教苏荃 join：shenlong:jushi，attempt_apprentice 直接拒绝「对不起，我神龙教不对外收徒。」
+    "shenlong:jushi" => %{
+      "join" => {Kantele.World.NpcActions.ShenlongJoin, :run}
     },
     "kaifeng:yaopu" => %{
       "peiyao" => {Kantele.World.NpcActions.Peiyao, :run}
@@ -321,6 +355,26 @@ defmodule Kantele.World.NpcActionHandlers do
     # #64 华山妙手郎中 accept zigong（d/huashan/npc/doctor.c::do_accept）
     "huashan:doctorroom" => %{
       "accept" => {Kantele.World.NpcActions.HuashanDoctor, :run}
+    },
+    # #65-#68 city:leitai 公平子擂台裁判（adm/npc/referee.c）：
+    # bihua/bi/hit/fight/qiecuo（do_bihua，双方比武两步挑战）、
+    # halt/h（do_halt，静默消费）、
+    # beg/steal/quanjia/persuade/touxi/ansuan/kill（do_no，NPC 训斥拒绝）
+    "city:leitai" => %{
+      "bihua" => {Kantele.World.NpcActions.Referee, :run},
+      "bi" => {Kantele.World.NpcActions.Referee, :run},
+      "hit" => {Kantele.World.NpcActions.Referee, :run},
+      "fight" => {Kantele.World.NpcActions.Referee, :run},
+      "qiecuo" => {Kantele.World.NpcActions.Referee, :run},
+      "halt" => {Kantele.World.NpcActions.Referee, :run},
+      "h" => {Kantele.World.NpcActions.Referee, :run},
+      "beg" => {Kantele.World.NpcActions.Referee, :run},
+      "steal" => {Kantele.World.NpcActions.Referee, :run},
+      "quanjia" => {Kantele.World.NpcActions.Referee, :run},
+      "persuade" => {Kantele.World.NpcActions.Referee, :run},
+      "touxi" => {Kantele.World.NpcActions.Referee, :run},
+      "ansuan" => {Kantele.World.NpcActions.Referee, :run},
+      "kill" => {Kantele.World.NpcActions.Referee, :run}
     }
   }
 

@@ -132,7 +132,9 @@ defmodule Kantele.World.RoomActionHandlers do
     # 房间动作覆盖全局命令的样板（完整移植，非残缺）：禁止吃喝/给/扔/自杀
     "chengdu:guangchang" => %{
       "do_drink" => {Kantele.World.RoomActions.MessageOnly, :run},
-      "do_eat" => {Kantele.World.RoomActions.MessageOnly, :run}
+      "do_eat" => {Kantele.World.RoomActions.MessageOnly, :run},
+      # P2-B F1：成都广场 get（禁 get all、busy/fighting 拒绝、pick_gift 2 秒冷却）
+      "do_get" => {Kantele.World.RoomActions.Chengdu.Guangchang.Get, :run}
     },
     "register:prison" => %{
       "do_eat" => {Kantele.World.RoomActions.MessageOnly, :run},
@@ -686,12 +688,13 @@ defmodule Kantele.World.RoomActionHandlers do
     "shenlong:haitan" => %{
       "do_enter" => {Kantele.World.RoomActions.Shenlong.Haitan.Enter, :run}
     },
-
     "xiakedao:gudi" => %{
       "do_mai" => {Kantele.World.RoomActions.Xiakedao.Gudi.Mai, :run}
     },
     "beijing:aofu_shufang" => %{
-      "do_turn" => {Kantele.World.RoomActions.Beijing.AofuShufang.Turn, :run}
+      "do_turn" => {Kantele.World.RoomActions.Beijing.AofuShufang.Turn, :run},
+      # R6 do_xian：掀开画卷取把手，置位 marks/画2（do_turn 的前置）
+      "do_xian" => {Kantele.World.RoomActions.Beijing.AofuShufang.Turn, :run}
     },
     "xueshan:chanshi" => %{
       "do_turn" => {Kantele.World.RoomActions.Xueshan.Chanshi.Turn, :run}
@@ -1347,7 +1350,9 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_think" => {Kantele.World.RoomActions.Wudu.Huating3.Think, :run}
     },
     "wudu:huxue2" => %{
-      "do_search" => {Kantele.World.RoomActions.Wudu.Huxue2.Search, :run}
+      "do_search" => {Kantele.World.RoomActions.Wudu.Huxue2.Search, :run},
+      # #R15 虎穴深处 rain（do_train，LPC 原版仅 add_action 注册动词，函数未定义；ex 侧落地 handler）
+      "do_train" => {Kantele.World.RoomActions.Wudu.Huxue2.Train, :run}
     },
     "wudu:liandu" => %{
       "do_lianzhi" => {Kantele.World.RoomActions.Wudu.Liandu.Lianzhi, :run}
@@ -1361,6 +1366,83 @@ defmodule Kantele.World.RoomActionHandlers do
     },
     "wudu:wandu3" => %{
       "do_climb" => {Kantele.World.RoomActions.VisionMove, :run}
+    },
+    # P2 R7：皇宫偏殿 body（回满 qi/jing/neili/jingli/food/water + clear_condition）
+    "beijing:hg_w" => %{
+      "do_body" => {Kantele.World.RoomActions.Beijing.HgW.Body, :run}
+    },
+    # P2 R10：踏雪院 amble（冬月踏雪无痕，按 sixiang-bufa 等级分支 + dodge/sixiang-bufa 提升）
+    "guanwai:taxue" => %{
+      "do_amble" => {Kantele.World.RoomActions.Guanwai.Taxue.Amble, :run}
+    },
+    # P1 R1：炼丹房 liandan（两步投炉+延时结算，珍品/失败/正常分支 + 炼丹术提升）
+    "beijing:liandan_fang" => %{
+      "do_liandan" => {Kantele.World.RoomActions.Beijing.LiandanFang.Liandan, :run}
+    },
+    # P1 R2：采药房 cai（守门+延时结算，毒蛇/毒郎中袭击 + 本草常识提升）
+    "beijing:liandan_lin" => %{
+      "do_cai" => {Kantele.World.RoomActions.Beijing.LiandanLin.Cai, :run}
+    },
+    # P1 R8：伐木场 famu（双人协作伐木，守门+延时结算，树倒压晕/奖励）
+    "guanwai:famu" => %{
+      "do_famu" => {Kantele.World.RoomActions.Guanwai.Famu, :run}
+    },
+    # P2-B F2：地府客栈 ask <自身 id> about 回家 → 还阳落 city:wumiao
+    "death:inn1" => %{
+      "redirect_ask" => {Kantele.World.RoomActions.Death.Inn1.RedirectAsk, :run}
+    },
+    # P2-B F17：牟尼堂 quit（枯荣封门时禁止借退出离开）
+    "tianlongsi:munitang" => %{
+      "do_quit" => {Kantele.World.RoomActions.Tianlongsi.Munitang.Quit, :run}
+    },
+    # P2-B F3–F14：地府一重天至十二重天 do_move（仅 yunti 生效，天神拦阻/逐层上升）
+    "death:sky1" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky2" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky3" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky4" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky5" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky6" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky7" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky8" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky9" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky10" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky11" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    "death:sky12" => %{
+      "do_move" => {Kantele.World.RoomActions.Death.Sky.Move, :run}
+    },
+    # P2-B F15：阴阳塔顶 fang/put（放七色璎珞招引神兽朱雀）
+    "death:yinyangta18" => %{
+      "do_fang" => {Kantele.World.RoomActions.Death.Yinyangta18.Fang, :run}
+    },
+    # P2-B F16：华盖峰 yanlian daojian-guizhen（16 段对白后授胡家刀法）
+    "guanwai:huagai" => %{
+      "do_yanlian" => {Kantele.World.RoomActions.Guanwai.Huagai.Yanlian, :run}
+    },
+    # P2-B F17：梯云峰 yanlian daojian-guizhen（16 段对白后授苗家剑法）
+    "guanwai:tiyun" => %{
+      "do_yanlian" => {Kantele.World.RoomActions.Guanwai.Tiyun.Yanlian, :run}
     }
   }
 

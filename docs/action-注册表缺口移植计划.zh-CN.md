@@ -66,7 +66,10 @@ CommandController.recv
 | `suzhou:suzhou_shop` | `do_put` | put | put |
 | `tianlongsi:munitang` | `do_quit` | quit | quit |
 
-> 全局兜底意味着不会落到 "What?"，但会执行通用命令而非 LPC 私有逻辑（如 `death:sky*` 的 `do_move` 在 UCL 中可能有多个 verb，其中 `enter`/`jump`/`move`/`tiao` 无全局兜底需另行核对）。后续专项逐项确认是否需补私有 handler。
+> 全局兜底意味着不会落到 "What?"，但会执行通用命令而非 LPC 私有逻辑。
+> **2027-01-01 复核结论**：逐条对照 LPC 源码后，19 项中 **17 项存在全局命令无法覆盖的私有语义**，
+> 属于真实信息丢失缺口，已升级为 **P2-B 专项**（见 §七）；仅 `suzhou:suzhou_shop do_put`
+> 经核实为 UCL 转换错挂（`clone/shop/suzhou_shop.c` 无 `add_action("do_put", "put")`）。
 
 ### 房间注册表失效条目（3 项）
 
@@ -159,8 +162,51 @@ CommandController.recv
 
 ## 六、验收标准
 
-1. 运行 `python scripts/audit_action_registries.py`：
-   - P0 后：房间真缺口 15 → 13，NPC 真缺口 19 → 15，注册表失效 3 + 16 显著收敛；
-   - P1 全部完成后：房间真缺口（除已判定合理跳过 R12/R14 与错挂 R11）→ 0，NPC 真缺口 → 0。
+1. 运行 `python scripts/audit_action_registries.py`（2027-01-01 终审）：
+   - 房间 actions：UCL 491 `(room,handler)` / 332 房，注册表 486 `(room,handler)` / 328 房，
+     **未注册 5 项 = R11(`play_xiao` 错挂) + R12(`do_press` 空目标) + R13(`serve` 由 NPC 侧覆盖) + R14(`do_exit` 空函数) + F18(`suzhou_shop do_put` 错挂)**，
+     有效真缺口 **0**；注册表多余/失效 **0**。
+   - NPC add_actions：UCL 592 `(room,verb)`，注册表 100 pairs + 2 `@global_verbs`，
+     **TRUE GAP 0**，注册表多余/漂移 **0**。
+   - 物品 actions：UCL 52 handler / 注册表 55，**未注册 0**，多余 3（`buzhen`/`do_apply`/`pozhen` 历史项）。
 2. 每个新增/修改 handler 按项目惯例配套定向测试，通过 `mix compile` 与对应 `mix test <文件>`。
 3. 新增改动按 §0.4 登记 `docs/待全量回归清单.zh-CN.md`，由用户决定何时分批全量回归。
+
+---
+
+## 七、P2-B：「全局命令兜底」复核升级出的私有 handler 缺口（2027-01-01）
+
+> 复核方法：逐条读 LPC `d/<zone>/<room>.c` 的 `init()` / `do_*()`，与 ex `lib/kantele/character/commands/`
+> 同名全局命令比对语义。结论：**全局命令存在 ≠ 语义等价**；以下 17 项若只靠全局兜底，
+> LPC 私有判定、文案、奖励与传送全部丢失，按 §0.1 必须补注册私有 handler。
+
+| # | 房间 | handler | verb | LPC 私有语义（全局兜底缺失部分） | ex 建议模块 |
+|---|---|---|---|---|---|
+| F1 | `chengdu:guangchang` | `do_get` | get | `get all` 拒绝「不要贪心，还是一样一样地拣吧！」；busy/fighting 拒绝；`temp.pick_gift` 2 秒冷却（set → clear_flag）；之后 `return 0` 放行全局 get | `RoomActions.Chengdu.Guangchang.Get` |
+| F2 | `death:inn1` | `redirect_ask` | ask | `ask <自身 id> about 回家` → `do_stuff`：三步文案 + `reincarnate()` + 传送到 `city:wumiao` + vision 文案；其余 `return 0` | `RoomActions.Death.Inn1.RedirectAsk` |
+| F3–F14 | `death:sky1`–`death:sky12` | `do_move` | enter/jump/move/tiao/up | 仅 `arg == "yunti"` 生效：`present("tian shen")` 各层不同拦阻文案（sky1/2/3 各异，sky4–12 统一），否则播「顺着云梯轻轻一纵…」并 `move` 到下一重天（sky12 → `skylocal`）；其余 `return 0` | `RoomActions.Death.Sky.Move`（按 room_id 分派） |
+| F15 | `death:yinyangta18` | `do_fang` | fang/put | busy/朱雀已现/朱雀已宰/`arg != "qise yingluo"`/无七色璎珞 五道 `notify_fail`；销毁璎珞 + vision + spawn `/d/death/npc/zhuque` | `RoomActions.Death.Yinyangta18.Fang` |
+| F16 | `guanwai:huagai` | `do_yanlian` | yanlian | 仅 `arg == "daojian-guizhen"` 且 `miaojia-jian>=250` + character 光明磊落 + 无 `hujia-daofa` + 手持 blade/sword + `random(10)==1` + `shen>50000`；`temp.learn_now` 防重；3 秒一跳共 16 段对白，末段 `set_skill("hujia-daofa", 1)` | `RoomActions.Guanwai.Huagai.Yanlian` |
+| F17 | `guanwai:tiyun` | `do_yanlian` | yanlian | 同上镜像条件（`hujia-daofa>=250`、`光明磊落`/`国士无双`、无 `miaojia-jian`），16 段对白后 `set_skill("miaojia-jian", 1)` | `RoomActions.Guanwai.Tiyun.Yanlian` |
+
+### P2-B 实施结果（2027-01-01 全部完成）
+
+| # | 落地模块 | 定向测试 |
+|---|---|---|
+| F1 | `RoomActions.Chengdu.Guangchang.Get`（`trap/effect` `{:set_temp,"pick_gift",1}` + 2s `{:delete_temp}`） | `test/kantele/world/room_actions/chengdu/guangchang/get_test.exs` |
+| F2 | `RoomActions.Death.Inn1.RedirectAsk`（三步私聊/两条 room 广播/还阳落 `city:wumiao`/新人影 vision） | `test/kantele/world/room_actions/death/inn1/redirect_ask_test.exs` |
+| F3–F14 | `RoomActions.Death.Sky.Move`（12 房共用，天神三档拦阻文案 + `{respect}` + 逐层瞬移，终点 `death:skylocal`） | `test/kantele/world/room_actions/death/sky/move_test.exs` |
+| F15 | `RoomActions.Death.Yinyangta18.Fang`（五道 `notify_fail` + 销毁七色璎珞 + 两段 vision + spawn `death:zhuque`） | `test/kantele/world/room_actions/death/yinyangta18/fang_test.exs` |
+| F16–F17 | `RoomActions.Guanwai.YanlianStory` + `Huagai.Yanlian` / `Tiyun.Yanlian`（16 段逐字对白、3s 一跳、`{:yanlian_step, room_id}` 伪效果、末段授技能 1 级） | `test/kantele/world/room_actions/guanwai/yanlian_story_test.exs` |
+
+### P2-B 结案项（无需新增 handler）
+
+- `suzhou:suzhou_shop` / `do_put` / `put`（F18）：**UCL 转换错挂**（与 R11 同类）。LPC `clone/shop/suzhou_shop.c` 继承 `SHOP`，无
+  `add_action("do_put", "put")`；`do_put` 实为 `d/suzhou/obj/box.c`（钱箱物品）私有动词。全局 `put` 兜底即可。
+
+### P2-B 验收
+
+1. 上述 17 项均注册到 `RoomActionHandlers.@registry[room_id][handler]`，并配套定向测试。
+2. 复跑 `scripts/audit_action_registries.py`：房间真缺口仅余 R11/R12/R13/R14（分别为转换错挂、空目标死内容、NPC 侧覆盖、空函数体），
+   NPC 真缺口 0，注册表失效 0。
+3. 新增改动登记 `docs/待全量回归清单.zh-CN.md`，由用户决定分批全量回归时机。

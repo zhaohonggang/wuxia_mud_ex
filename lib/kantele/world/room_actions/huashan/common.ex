@@ -142,6 +142,11 @@ defmodule Kantele.World.RoomActions.Huashan.Common do
     put_stats(conn, stats)
   end
 
+  @doc "`ob = new(<item_id>); ob->move(me)`：把 `item_id` 的一件实例放进玩家背包。"
+  def give_item(conn, item_id, opts \\ []) do
+    Kantele.World.RoomActions.Helpers.give_item(conn, item_id, opts)
+  end
+
   @doc "LPC `(int)me->query(\"jing\")`：精力下限兜底 0。"
   def jing(character), do: Map.get(vitals(character), :jing) || 0
   def qi(character), do: Map.get(vitals(character), :qi) || 0

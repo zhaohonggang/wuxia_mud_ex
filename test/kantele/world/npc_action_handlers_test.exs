@@ -34,14 +34,9 @@ defmodule Kantele.World.NpcActionHandlersTest do
                NpcActionHandlers.lookup("tulong:huichang", "get")
     end
 
-    test "tulong:jiulou 的 yun → 已注册的 Yun handler" do
-      assert {:ok, {Kantele.World.NpcActions.Yun, :run}} =
-               NpcActionHandlers.lookup("tulong:jiulou", "yun")
-    end
-
-    test "tulong:was_dayuan 的 yun → 已注册的 Yun handler" do
-      assert {:ok, {Kantele.World.NpcActions.Yun, :run}} =
-               NpcActionHandlers.lookup("tulong:was_dayuan", "yun")
+    test "tulong:jiulou / was_dayuan 无 yun 声明 → 不注册（殷素素在 huichang/huichang_back）" do
+      assert {:unimplemented, "yun"} = NpcActionHandlers.lookup("tulong:jiulou", "yun")
+      assert {:unimplemented, "yun"} = NpcActionHandlers.lookup("tulong:was_dayuan", "yun")
     end
 
     test "beijing:majuan 的 rideyz → 已注册的 Ride handler" do
@@ -250,7 +245,6 @@ defmodule Kantele.World.NpcActionHandlersTest do
       assert "tulong:huichang_back" in rooms
       assert "tulong:huichang" in rooms
       assert "tulong:jiulou" in rooms
-      assert "tulong:was_dayuan" in rooms
       assert "beijing:majuan" in rooms
       assert "xiangyang:qianzhuang" in rooms
       assert "wudu:chufang" in rooms
@@ -278,23 +272,14 @@ defmodule Kantele.World.NpcActionHandlersTest do
       assert "changan:qunyulou2" in rooms
       assert "xiyu:riyuedong" in rooms
       assert "gumu:liangong3" in rooms
+      assert "city:leitai" in rooms
+      assert "shenlong:dating" in rooms
+      assert "shenlong:jushi" in rooms
+      assert "beijing:qingmu_dating" in rooms
+      assert "city:beimen" in rooms
+      assert "city:duchang" in rooms
 
-      Enum.each(
-        [
-          "emei:fushouan",
-          "emei:hcaguangchang",
-          "emei:hcazhengdian",
-          "emei:lingwenge",
-          "emei:qfadadian",
-          "emei:qingyinge",
-          "emei:wanxingan",
-          "emei:wnadian",
-          "emei:woyunan"
-        ],
-        &assert(&1 in rooms)
-      )
-
-      assert length(rooms) == 52
+      assert length(rooms) == 50
     end
   end
 end
