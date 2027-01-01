@@ -452,6 +452,15 @@ defmodule Kantele.World.RoomActionHandlers do
     # 卸武器），各房只留「参数校验 + 条件门控 + 文案」。守卫统一用
     # `Break.open?/2`（出口是否已开）等价 LPC `query("break")`，因为 break 标志与
     # 出口存在在本批各房里 1:1 同步。
+    "beijing:front_yard" => %{
+      # d/beijing/front_yard.c::do_jida：击打沙袋，练 cuff/strike（与 shaolin:shang_lianwuw 同构）
+      "do_jida" => {Kantele.World.RoomActions.Beijing.FrontYard.Jida, :run}
+    },
+    "beijing:front_yard2" => %{
+      # d/beijing/front_yard2.c::do_jida/do_tiao：击打木桩/跳沙坑，练八卦拳掌/轻功
+      "do_jida" => {Kantele.World.RoomActions.Beijing.FrontYard2.Practice, :run},
+      "do_tiao" => {Kantele.World.RoomActions.Beijing.FrontYard2.Practice, :run}
+    },
     "beijing:zhuang3" => %{
       "do_break" => {Kantele.World.RoomActions.Beijing.Zhuang3.Break, :run}
     },
@@ -571,7 +580,9 @@ defmodule Kantele.World.RoomActionHandlers do
     "guanwai:jingxiu" => %{
       "do_push" => {Kantele.World.RoomActions.Guanwai.Jingxiu.Push, :run},
       # P5-6 收尾：do_knock 与 guanwai:jingxiu 的 do_push 同房，共用 RestKnock 原语
-      "do_knock" => {Kantele.World.RoomActions.Guanwai.Jingxiu.Knock, :run}
+      "do_knock" => {Kantele.World.RoomActions.Guanwai.Jingxiu.Knock, :run},
+      # #64 踢门：do_kick 同房，qi<40 昏厥 / qi<100 受创 / 否则踹开南门并 10s 自关
+      "do_kick" => {Kantele.World.RoomActions.Guanwai.Jingxiu.Kick, :run}
     },
     "huashan:xiaolu2" => %{
       "do_push" => {Kantele.World.RoomActions.Huashan.Xiaolu2.Push, :run},
@@ -676,10 +687,6 @@ defmodule Kantele.World.RoomActionHandlers do
       "do_enter" => {Kantele.World.RoomActions.Shenlong.Haitan.Enter, :run}
     },
 
-    # 章老三：join shenlongjiao 加入神龙教（zhang3.c do_join）
-    "shenlong:zhang3" => %{
-      "do_join" => {Kantele.World.RoomActions.Shenlong.Zhang3.Join, :run}
-    },
     "xiakedao:gudi" => %{
       "do_mai" => {Kantele.World.RoomActions.Xiakedao.Gudi.Mai, :run}
     },

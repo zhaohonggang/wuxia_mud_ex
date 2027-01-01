@@ -192,13 +192,20 @@ defmodule Kantele.World.NpcActionHandlers do
     "beijing:bingqi" => %{
       "yao" => {Kantele.World.NpcActions.Yao, :run}
     },
+    # 海公公：d/beijing/npc/haigonggong.c::do_decide（beijing:dongchang）
+    "beijing:dongchang" => %{
+      "decide" => {Kantele.World.NpcActions.Decide, :run}
+    },
     "meizhuang:chufang" => %{
       "serve" => {Kantele.World.NpcActions.Serve, :run}
     },
     "wuguan:guofu_fanting" => %{
       "serve" => {Kantele.World.NpcActions.Serve, :run}
     },
-    "songshan:chufang" => %{
+    "wuguan:guofu_gate" => %{
+      "yun" => {Kantele.World.NpcActions.Yun, :run}
+    },
+    "songshan:songshan_chufang" => %{
       "serve" => {Kantele.World.NpcActions.Serve, :run}
     },
     "wuguan:guofu_dayuan2" => %{
@@ -242,7 +249,8 @@ defmodule Kantele.World.NpcActionHandlers do
     "tulong:was_lou4" => %{
       "bi" => {Kantele.World.NpcActions.Yitian, :run},
       # #63 赵敏 do_get（get <x> from shelf）
-      "get" => {Kantele.World.NpcActions.TulongZhaoGet, :run}
+      "get" => {Kantele.World.NpcActions.TulongZhaoGet, :run},
+      "yun" => {Kantele.World.NpcActions.Yun, :run}
     },
     "beijing:wenmiao" => %{
       "puzzle" => {Kantele.World.NpcActions.Puzzle, :run}

@@ -11,7 +11,7 @@ defmodule Kantele.World.NpcActions.Serve do
 
   - `meizhuang:chufang`（梅庄厨房）—— 饭 + 茶
   - `wuguan:guofu_fanting`（郭府饭厅）—— 饭 + 茶
-  - `songshan:chufang`（嵩山派厨房）—— 馒头 + 清水，仅嵩山派弟子
+  - `songshan:songshan_chufang`（嵩山派厨房）—— 馒头 + 清水，仅嵩山派弟子
 
   ## 语义（meizhuang / wuguan）
 
@@ -55,7 +55,7 @@ defmodule Kantele.World.NpcActions.Serve do
   defp do_serve(conn, room_id) do
     cond do
       # --- 嵩山派厨房：门控 + 馒头/清水 + ricewater 计数 ---
-      room_id == "songshan:chufang" ->
+      room_id == "songshan:songshan_chufang" ->
         do_songshan_serve(conn, room_id, conn.character)
 
       # --- 梅庄/郭府厨房：饭 + 茶（原有逻辑） ---
