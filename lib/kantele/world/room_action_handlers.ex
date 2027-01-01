@@ -960,14 +960,6 @@ defmodule Kantele.World.RoomActionHandlers do
     "xiaoyao:shantang" => %{
       "do_order" => {Kantele.World.RoomActions.Xiaoyao.Shanthang.Order, :run}
     },
-    # 天龙寺：三无宫 dian（点燃香，置 marks/dian_temp）、兜率大士院 pushin（插香，
-    # random 命中则发锦盒）。UCL 已在 xiang/xianglu 加对应动词，此处注册 room 级 handler。
-    "tianlongsi:sanwugong" => %{
-      "do_dian" => {Kantele.World.RoomActions.Tianlongsi.Dian, :run}
-    },
-    "tianlongsi:doushuai" => %{
-      "do_pushin" => {Kantele.World.RoomActions.Tianlongsi.Pushin, :run}
-    },
     # ---- 无间道（P4-F）：say/enter/smash 三动词 ----
     # LPC `d/death/liudaolunhui/wujiandao.c` 的 init() 注册了 say/enter/smash 三动词。
     # do_say：诵诗授予无间闪电；do_enter：转世进入动画；do_smash：无间闪电神力攻击。

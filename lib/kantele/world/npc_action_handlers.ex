@@ -159,11 +159,7 @@ defmodule Kantele.World.NpcActionHandlers do
       "get" => {Kantele.World.NpcActions.Bi, :run}
     },
     "tulong:jiulou" => %{
-      "yun" => {Kantele.World.NpcActions.Yun, :run},
       "bi" => {Kantele.World.NpcActions.Yitian, :run}
-    },
-    "tulong:was_dayuan" => %{
-      "yun" => {Kantele.World.NpcActions.Yun, :run}
     },
     "beijing:majuan" => %{
       "rideyz" => {Kantele.World.NpcActions.Ride, :run},
@@ -261,49 +257,15 @@ defmodule Kantele.World.NpcActionHandlers do
     "shaolin:guangchang1" => %{
       "kneel" => {Kantele.World.NpcActions.ShaolinKneel, :run}
     },
-    "xueshan:shanmen" => %{
-      "kneel" => {Kantele.World.NpcActions.XueshanKneel, :run}
-    },
-    "xueshan:cedian1" => %{
-      "kneel" => {Kantele.World.NpcActions.XueshanKneel, :run}
-    },
-    "xueshan:dadian" => %{
-      "kneel" => {Kantele.World.NpcActions.XueshanKneel, :run}
-    },
-    "xueshan:cedian2" => %{
-      "kneel" => {Kantele.World.NpcActions.XueshanKneel, :run}
+    # 章老三 join shenlongjiao：d/shenlong/npc/zhang3.c do_join，NPC 位于 shenlong:zoulang
+    # 原误绑到房间注册表 "shenlong:zhang3"（该房间不存在），已迁移到 NPC 侧
+    "shenlong:zoulang" => %{
+      "join" => {Kantele.World.RoomActions.Shenlong.Zhang3.Join, :run}
     },
     "xuedao:wangyougu" => %{
       "kneel" => {Kantele.World.NpcActions.XuedaoKneel, :run}
     },
     # #853 峨嵋九名师太共用 tobebonze.h do_kneel：每房间按 NPC 身份过滤。
-    "emei:fushouan" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
-    "emei:hcaguangchang" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
-    "emei:hcazhengdian" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
-    "emei:lingwenge" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
-    "emei:qfadadian" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
-    "emei:qingyinge" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
-    "emei:wanxingan" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
-    "emei:wnadian" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
-    "emei:woyunan" => %{
-      "kneel" => {Kantele.World.NpcActions.EmeiKneel, :run}
-    },
     # #1002 李莫愁 do_look：只看古墓练功房，非 id 命中放行全局 look。
     "gumu:liangong3" => %{
       "look" => {Kantele.World.NpcActions.HostileLook, :run}
