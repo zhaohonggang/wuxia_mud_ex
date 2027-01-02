@@ -131,13 +131,19 @@ defmodule Kantele.World.RegisterCommentsTest do
     assert {:ok, {RegisterEmail, :run}} = NpcActionHandlers.lookup(@entry, "register")
     assert {:ok, {RegisterEmail, :run}} = NpcActionHandlers.lookup(@entry, "decide")
 
-    assert Enum.sort(RoomLeaveHandlers.rooms()) == [
-             "register:entry",
-             "register:roome",
-             "register:roomn",
-             "register:rooms",
-             "register:roomw"
-           ]
+    # #17 的 5 个 register 房间必须都在；注册表后来还承接了客店 rent_paid 清理等
+    # 其它房间（见 RoomLeaveHandlers 注释），故此处按「包含」断言而非全等。
+    rooms = RoomLeaveHandlers.rooms()
+
+    for room_id <- [
+          "register:entry",
+          "register:roome",
+          "register:roomn",
+          "register:rooms",
+          "register:roomw"
+        ] do
+      assert room_id in rooms
+    end
   end
 
   # ---- Yanluodian.Wash ----

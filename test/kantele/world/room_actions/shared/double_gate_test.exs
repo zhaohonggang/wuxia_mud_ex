@@ -8,8 +8,8 @@ defmodule Kantele.World.RoomActions.DoubleGateTest.FakeRoom do
 
   use GenServer
 
-  def start_link({room_id, opts}) do
-    GenServer.start_link(__MODULE__, {room_id, opts},
+  def start_link({room_id, template}) do
+    GenServer.start_link(__MODULE__, {room_id, template},
       name: {:global, {Kalevala.World.Room, room_id}}
     )
   end
@@ -22,10 +22,20 @@ defmodule Kantele.World.RoomActions.DoubleGateTest.FakeRoom do
   end
 
   @impl true
-  def init({room_id, opts}) do
+  def init({room_id, template}) do
+    action_config =
+      case template do
+        %Kantele.World.Room{action_config: cfg} when is_map(cfg) -> cfg
+        _ -> %{}
+      end
+
     {:ok,
      %{
-       data: %Kantele.World.Room{id: room_id, state: Keyword.get(opts, :state, %{})},
+       data: %Kantele.World.Room{
+         id: room_id,
+         action_config: action_config,
+         state: (template && template.state) || %{}
+       },
        private: %{characters: [], item_instances: []}
      }}
   end
@@ -37,10 +47,17 @@ defmodule Kantele.World.RoomActions.DoubleGateTest.FakeRoom do
       _other -> :ok
     end)
 
-    {:reply, :ok, %{state | data: %Kantele.World.Room{id: state.data.id, state: %{}}}}
+    {:reply, :ok,
+     %{
+       state
+       | data: %Kantele.World.Room{
+           id: state.data.id,
+           action_config: state.data.action_config,
+           state: %{}
+         }
+     }}
   end
 end
-
 
 defmodule Kantele.World.RoomActions.DoubleGateTest do
   @moduledoc """
@@ -71,10 +88,15 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
   ]
 
   setup_all do
+    templates =
+      Kantele.World.Loader.load().rooms
+      |> Map.new(&{&1.id, &1})
+      |> Map.take(@room_ids)
+
     pids =
       for room_id <- @room_ids do
         :global.unregister_name({Kalevala.World.Room, room_id})
-        {:ok, pid} = FakeRoom.start_link({room_id, []})
+        {:ok, pid} = FakeRoom.start_link({room_id, Map.get(templates, room_id)})
         pid
       end
 
@@ -139,7 +161,6 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
 
       assert output(conn) == ["你要开什么？\n"]
     end
-
   end
 
   # ---- 少林山门殿 -----------------------------------------------------------
@@ -173,7 +194,6 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
 
       assert output(conn) == ["你要开什么？\n"]
     end
-
   end
 
   # ---- helpers --------------------------------------------------------------
@@ -227,4 +247,3 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
 
   defp output(conn), do: Enum.map(conn.output, & &1.data)
 end
-

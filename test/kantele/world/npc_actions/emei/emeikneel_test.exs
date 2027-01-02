@@ -69,18 +69,19 @@ defmodule Kantele.World.NpcActions.EmeiKneelTest do
     do: Enum.any?(vision_texts(conn), &String.contains?(&1, needle))
 
   describe "registration" do
-    test "九名师太房间的 kneel 均注册到 EmeiKneel" do
+    # UCL 中峨嵋九名师太房间未声明 add_actions kneel（历史误删残留），
+    # 注册表清理漂移后 lookup 返回 {:unimplemented, "kneel"}；handler 本体仍保留并经 run/2 测试覆盖。
+    test "九名师太房间不再保留无 UCL 声明的 kneel 漂移注册" do
       Enum.each(@npc_rooms, fn {room_id, _key, _name} ->
-        assert {:ok, {EmeiKneel, :run}} = NpcActionHandlers.lookup(room_id, "kneel")
+        assert {:unimplemented, "kneel"} = NpcActionHandlers.lookup(room_id, "kneel")
       end)
     end
 
-    test "少林/大轮寺/血刀 kneel 注册未被覆盖" do
+    test "少林/雪山大轮寺/血刀 kneel 注册未被覆盖" do
       assert {:ok, {Kantele.World.NpcActions.ShaolinKneel, :run}} =
                NpcActionHandlers.lookup("shaolin:guangchang1", "kneel")
 
-      assert {:ok, {Kantele.World.NpcActions.XueshanKneel, :run}} =
-               NpcActionHandlers.lookup("xueshan:shanmen", "kneel")
+      assert {:unimplemented, "kneel"} = NpcActionHandlers.lookup("xueshan:shanmen", "kneel")
 
       assert {:ok, {Kantele.World.NpcActions.XuedaoKneel, :run}} =
                NpcActionHandlers.lookup("xuedao:wangyougu", "kneel")

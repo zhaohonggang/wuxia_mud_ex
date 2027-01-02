@@ -12,7 +12,9 @@ defmodule Kantele.World.NpcActions.XueshanKneelTest do
       id: "npc-xueshan_gelunbu",
       name: "葛伦布",
       room_id: "xueshan:shanmen",
-      meta: %Kantele.Character.NonPlayerMeta{aliases: ["xueshan_gelunbu", "ge lunbu", "ge", "lunbu"]},
+      meta: %Kantele.Character.NonPlayerMeta{
+        aliases: ["xueshan_gelunbu", "ge lunbu", "ge", "lunbu"]
+      },
       pid: self()
     }
   end
@@ -22,7 +24,9 @@ defmodule Kantele.World.NpcActions.XueshanKneelTest do
       id: "npc-xueshan_jiamu",
       name: "嘉木活佛",
       room_id: "xueshan:cedian1",
-      meta: %Kantele.Character.NonPlayerMeta{aliases: ["xueshan_jiamu", "jiamu huofo", "huofo", "jiamu"]},
+      meta: %Kantele.Character.NonPlayerMeta{
+        aliases: ["xueshan_jiamu", "jiamu huofo", "huofo", "jiamu"]
+      },
       pid: self()
     }
   end
@@ -32,7 +36,9 @@ defmodule Kantele.World.NpcActions.XueshanKneelTest do
       id: "npc-xueshan_lazhang",
       name: "拉章活佛",
       room_id: "xueshan:dadian",
-      meta: %Kantele.Character.NonPlayerMeta{aliases: ["xueshan_lazhang", "lazhang huofo", "lazhang", "huofo"]},
+      meta: %Kantele.Character.NonPlayerMeta{
+        aliases: ["xueshan_lazhang", "lazhang huofo", "lazhang", "huofo"]
+      },
       pid: self()
     }
   end
@@ -42,7 +48,9 @@ defmodule Kantele.World.NpcActions.XueshanKneelTest do
       id: "npc-xueshan_samu",
       name: "萨木活佛",
       room_id: "xueshan:cedian2",
-      meta: %Kantele.Character.NonPlayerMeta{aliases: ["xueshan_samu", "samu huofo", "huofo", "samu"]},
+      meta: %Kantele.Character.NonPlayerMeta{
+        aliases: ["xueshan_samu", "samu huofo", "huofo", "samu"]
+      },
       pid: self()
     }
   end
@@ -105,20 +113,15 @@ defmodule Kantele.World.NpcActions.XueshanKneelTest do
     do: Enum.any?(vision_texts(conn), &String.contains?(&1, needle))
 
   describe "registration" do
-    test "xueshan:shanmen 的 kneel 已注册到 XueshanKneel" do
-      assert {:ok, {XueshanKneel, :run}} = NpcActionHandlers.lookup("xueshan:shanmen", "kneel")
-    end
-
-    test "xueshan:cedian1 的 kneel 已注册到 XueshanKneel" do
-      assert {:ok, {XueshanKneel, :run}} = NpcActionHandlers.lookup("xueshan:cedian1", "kneel")
-    end
-
-    test "xueshan:dadian 的 kneel 已注册到 XueshanKneel" do
-      assert {:ok, {XueshanKneel, :run}} = NpcActionHandlers.lookup("xueshan:dadian", "kneel")
-    end
-
-    test "xueshan:cedian2 的 kneel 已注册到 XueshanKneel" do
-      assert {:ok, {XueshanKneel, :run}} = NpcActionHandlers.lookup("xueshan:cedian2", "kneel")
+    # UCL 中雪山大轮寺四房未声明 add_actions kneel（历史误删残留），
+    # 注册表清理漂移后不再有失效条目；handler 本体仍保留并经 run/2 测试覆盖。
+    test "雪山大轮寺四房不再保留无 UCL 声明的 kneel 漂移注册" do
+      Enum.each(
+        ["xueshan:shanmen", "xueshan:cedian1", "xueshan:dadian", "xueshan:cedian2"],
+        fn room_id ->
+          assert {:unimplemented, "kneel"} = NpcActionHandlers.lookup(room_id, "kneel")
+        end
+      )
     end
 
     test "shaolin:guangchang1 仍注册到 ShaolinKneel（两处不互相覆盖）" do
@@ -129,22 +132,40 @@ defmodule Kantele.World.NpcActions.XueshanKneelTest do
 
   describe "run/2 守门（LPC return 0）" do
     test "其他房间 → :not_handled" do
-      assert :not_handled = XueshanKneel.run(conn("city:kedian", npc: gelunbu()), params("city:kedian", npc: gelunbu()))
+      assert :not_handled =
+               XueshanKneel.run(
+                 conn("city:kedian", npc: gelunbu()),
+                 params("city:kedian", npc: gelunbu())
+               )
     end
 
     test "同房间但触发 NPC 不是对应大轮寺 NPC → :not_handled" do
-      assert :not_handled = XueshanKneel.run(conn("xueshan:shanmen"), params("xueshan:shanmen", npc: other_npc()))
+      assert :not_handled =
+               XueshanKneel.run(
+                 conn("xueshan:shanmen"),
+                 params("xueshan:shanmen", npc: other_npc())
+               )
     end
 
     test "未 ask 剃度（无 pending）→ :not_handled 且不播文案" do
-      conn2 = XueshanKneel.run(conn("xueshan:shanmen", temp: %{}, npc: gelunbu()), params("xueshan:shanmen", npc: gelunbu()))
+      conn2 =
+        XueshanKneel.run(
+          conn("xueshan:shanmen", temp: %{}, npc: gelunbu()),
+          params("xueshan:shanmen", npc: gelunbu())
+        )
+
       assert :not_handled = conn2
     end
   end
 
   describe "剃度仪式（LPC tobebonze.h do_kneel）" do
     setup do
-      {:ok, conn: XueshanKneel.run(conn("xueshan:shanmen", npc: gelunbu()), params("xueshan:shanmen", npc: gelunbu()))}
+      {:ok,
+       conn:
+         XueshanKneel.run(
+           conn("xueshan:shanmen", npc: gelunbu()),
+           params("xueshan:shanmen", npc: gelunbu())
+         )}
     end
 
     test "pending/join_bonze 已删除", %{conn: conn2} do
@@ -181,7 +202,12 @@ defmodule Kantele.World.NpcActions.XueshanKneelTest do
 
   test "已有门派时保留门派字段，只覆写 class" do
     family = %{name: "大理段氏", master_id: "npc-duan", master_name: "段正淳"}
-    conn2 = XueshanKneel.run(conn("xueshan:cedian1", family: family, npc: jiamu()), params("xueshan:cedian1", npc: jiamu()))
+
+    conn2 =
+      XueshanKneel.run(
+        conn("xueshan:cedian1", family: family, npc: jiamu()),
+        params("xueshan:cedian1", npc: jiamu())
+      )
 
     assert character(conn2).meta.family == %{
              name: "大理段氏",
@@ -189,11 +215,17 @@ defmodule Kantele.World.NpcActions.XueshanKneelTest do
              master_name: "段正淳",
              class: "bonze"
            }
+
     assert character(conn2).meta.title == "大轮寺喇嘛"
   end
 
   test "LPC 字符串 pending key 同样生效" do
-    conn2 = XueshanKneel.run(conn("xueshan:dadian", temp: %{"pending/join_bonze" => 1}, npc: lazhang()), params("xueshan:dadian", npc: lazhang()))
+    conn2 =
+      XueshanKneel.run(
+        conn("xueshan:dadian", temp: %{"pending/join_bonze" => 1}, npc: lazhang()),
+        params("xueshan:dadian", npc: lazhang())
+      )
+
     assert character(conn2).meta.title == "大轮寺喇嘛"
     assert character(conn2).meta.family == %{class: "bonze"}
   end

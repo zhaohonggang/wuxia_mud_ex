@@ -33,6 +33,7 @@ defmodule Kantele.World.GumuMasterdRandomTest do
       end)
 
     %{
+      world: world,
       grants:
         npcs
         |> Enum.flat_map(fn npc ->
@@ -128,7 +129,7 @@ defmodule Kantele.World.GumuMasterdRandomTest do
       performs: MapSet.new(["yunzhou-fufa/feng"])
     }
 
-    variants = Enum.map(SectMaster.masterd_maxed_variants(), &(&1 <> "\n"))
+    variants = SectMaster.masterd_maxed_variants()
 
     msgs =
       for _ <- 1..40 do
@@ -141,8 +142,7 @@ defmodule Kantele.World.GumuMasterdRandomTest do
     assert length(Enum.uniq(msgs)) > 1
   end
 
-  test "非同门拒绝把 {respect} 替换为 RANK_D 等价敬称" do
-    world = Loader.load()
+  test "非同门拒绝把 {respect} 替换为 RANK_D 等价敬称", %{world: world} do
     li = Enum.find(world.characters, &(&1.name == "李莫愁"))
     cfg = li.meta.inquiries["风魔舞"]
     outsider = conn(family: "全真派")
@@ -154,8 +154,7 @@ defmodule Kantele.World.GumuMasterdRandomTest do
              "#{respect}与我古墓派素无渊源，不知此话从何说起。"
   end
 
-  test "成功文案按 masterd.c random(5) 五句随机" do
-    world = Loader.load()
+  test "成功文案按 masterd.c random(5) 五句随机", %{world: world} do
     li = Enum.find(world.characters, &(&1.name == "李莫愁"))
     cfg = li.meta.inquiries["风魔舞"]
     variants = SectMaster.masterd_success_variants()

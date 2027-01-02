@@ -61,7 +61,6 @@ defmodule Kantele.World.NpcInit do
   # LPC 不存在的驱逐语义。
   @fen_names ["司徒焚", "tiezhang_fen", "situ fen", "situ"]
   @fen_mark "绝情谷--铁掌帮"
-  @fen_pending_temp "tiezhang_fen/hiting_pending"
   @fen_warn_text "司徒焚说道：站住！你不是铁掌帮弟子，不能在此久留！\n" <>
                    "司徒焚说道：你还是速速离开此地吧，不然我可要对你不客气了！！\n"
   @fen_attack_text "司徒焚说道：你活得不耐烦了，竟敢到铁掌帮来撒野！\n"
@@ -501,14 +500,13 @@ defmodule Kantele.World.NpcInit do
     end
   end
 
-  @doc "LPC `fen.c::hiting_ob`：`kill_ob` + `fight_ob` 双向开战，并接原 call_out 尾拍。"
-  def hiting_ob(conn, player_ref) do
-    npc = conn.character
-    NpcAttack.kill_ob(npc, player_ref)
-    notify_temp(player_ref, [{:delete_temp, @fen_pending_temp}])
-    CallOut.schedule(npc, __MODULE__, :moving_ob, 1, [player_ref])
-    conn
-  end
+  @doc """
+  LPC `fen.c::hiting_ob` 与 `dizi.c::hiting_ob` 同名同形（`kill_ob` + `fight_ob`
+  双向开战 + `call_out("moving_ob", 1, ob)`），由上方唯一的 `hiting_ob/2` 承接。
+  注意：`fen.c` 原文没有任何 `hiting_pending` temp 的写入/清除，此前这里多余的
+  同名子句（带 `notify_temp(:delete_temp)`）永远不会被匹配到，已删除以免发明 LPC
+  不存在的语义。
+  """
 
   @doc """
   LPC `fen.c:173` 调了 `call_out("moving_ob", 1, ob)`，但全文没有 `moving_ob`

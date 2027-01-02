@@ -86,7 +86,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Vetoes do
   end
 
   def check(%{id: "shaolin:shang_dating"}, context, mover, dir)
-       when dir in ["east", "north", "west"] do
+      when dir in ["east", "north", "west"] do
     if family_of(mover) != "商家堡" and
          npc_present?(context, ["shang jianming", "商剑鸣"]) do
       {:deny, @shang_dating_deny}
@@ -95,11 +95,21 @@ defmodule Kantele.World.RoomActions.Shaolin.Vetoes do
     end
   end
 
-  def check(%{id: "shaolin:dmyuan2"}, _context, mover, _dir) do
-    if carrying_item?(mover, "xisui jing") do
-      :allow
-    else
-      {:deny, @dmyuan2_deny}
+  # LPC `d/shaolin/dmyuan2.c::valid_leave`：
+  #   if (! present("xisui jing", this_object())) return notify_fail(...);
+  # `this_object()` 是**房间**，所以查的是房里有没有那本心法书（不是玩家背包）。
+  def check(%{id: "shaolin:dmyuan2"} = room, context, mover, dir) do
+    ctx =
+      Kantele.World.ExitVetoContext.build(
+        dir: dir,
+        me: mover,
+        room: room,
+        context: context
+      )
+
+    case ctx.resolver.present.("xisui jing", room) do
+      {:ok, _} -> :allow
+      :error -> {:deny, @dmyuan2_deny}
     end
   end
 
@@ -150,6 +160,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Vetoes do
     Enum.any?(Map.get(context, :characters) || [], fn char ->
       name = to_string(Map.get(char, :name) || "")
       aliases = aliases_of(char)
+
       Enum.any?(keywords, fn kw ->
         kw_down = String.downcase(kw)
         kw_down == String.downcase(name) or kw_down in Enum.map(aliases, &String.downcase/1)
@@ -159,6 +170,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Vetoes do
 
   defp aliases_of(character) do
     meta = meta_of_character(character)
+
     raw =
       Map.get(meta, :aliases) || Map.get(meta, "aliases") || Map.get(character, :aliases) || []
 
@@ -176,6 +188,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Vetoes do
       case Map.get(meta, :combat) do
         %{equipped: %{weapon: weapon}} when not is_nil(weapon) ->
           true
+
         _ ->
           false
       end
@@ -197,6 +210,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Vetoes do
   defp carrying_weapon_artifact?(mover) do
     Enum.any?(Map.get(mover, :inventory) || [], fn instance ->
       item_id = Map.get(instance, :item_id)
+
       item_id in ["shaolin:fumo dao", "shaolin:jingang zhao", "fumo dao", "jingang zhao"] or
         carrying_item_by_alias(instance, ["fumo dao", "jingang zhao", "伏魔杵", "金刚杵"])
     end)
@@ -207,6 +221,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Vetoes do
       case Map.get(mover_or_character, :inventory) do
         nil ->
           []
+
         inv when is_list(inv) ->
           inv
       end
@@ -221,6 +236,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Vetoes do
     inst_meta = Map.get(instance, :meta) || %{}
     item = Map.get(instance, :item)
     item_meta = Map.get(item, :meta) || %{}
+
     aliases =
       Map.get(inst_meta, :aliases) ||
         Map.get(inst_meta, "aliases") ||

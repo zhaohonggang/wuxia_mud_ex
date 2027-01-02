@@ -22,7 +22,6 @@ defmodule Kantele.World.TiezhangFenInitTest do
 
   @warned_key "warned"
   @stay_key "stay"
-  @pending_key "tiezhang_fen/hiting_pending"
   @fen_mark "绝情谷--铁掌帮"
 
   setup_all do
@@ -73,9 +72,9 @@ defmodule Kantele.World.TiezhangFenInitTest do
     assert text =~ "你还是速速离开此地吧，不然我可要对你不客气了！！"
 
     assert_receive %Event{
-                     topic: "trap/effect",
-                     data: %{effects: effects}
-                   }
+      topic: "trap/effect",
+      data: %{effects: effects}
+    }
 
     assert effects == [{:set_temp, @warned_key, 1}]
   end
@@ -87,9 +86,9 @@ defmodule Kantele.World.TiezhangFenInitTest do
            ) == :skip
 
     assert_receive %Event{
-                     topic: "trap/effect",
-                     data: %{effects: [{:set_temp, @stay_key, 3}]}
-                   }
+      topic: "trap/effect",
+      data: %{effects: [{:set_temp, @stay_key, 3}]}
+    }
   end
 
   test "两档都满：喝骂 + call_out(hiting_ob, 1)", ctx do
@@ -100,9 +99,9 @@ defmodule Kantele.World.TiezhangFenInitTest do
     assert text =~ "你活得不耐烦了，竟敢到铁掌帮来撒野！"
 
     assert_receive %Event{
-                     topic: "trap/effect",
-                     data: %{effects: [{:set_temp, @pending_key, true}]}
-                   }
+      topic: "trap/effect",
+      data: %{effects: [{:set_temp, @pending_key, true}]}
+    }
 
     # CallOut.schedule 用 Process.send_after，按 LPC 1 拍 = 1 秒投递。
     assert_receive %Event{
@@ -116,9 +115,9 @@ defmodule Kantele.World.TiezhangFenInitTest do
                    1_500
   end
 
-  test "hiting_ob：双向开战、清 pending、接 moving_ob 尾拍", ctx do
+  test "hiting_ob：双向开战、接 moving_ob 尾拍（LPC fen.c 无 pending temp）", ctx do
     npc = fen(ctx.world)
-    p = player(temp: %{@pending_key => true})
+    p = player()
     player_ref = NpcAttack.ref(p)
     npc_id = npc.id
     conn = npc_conn(npc)
@@ -126,19 +125,18 @@ defmodule Kantele.World.TiezhangFenInitTest do
     assert NpcInit.hiting_ob(conn, player_ref) == conn
 
     assert_receive %Event{
-                     topic: "combat/start",
-                     data: %{enemy: %{id: ^npc_id}, initiator_id: ^npc_id, type: "kill"}
-                   }
+      topic: "combat/start",
+      data: %{enemy: %{id: ^npc_id}, initiator_id: ^npc_id, type: "kill"}
+    }
 
     assert_receive %Event{
-                     topic: "combat/start",
-                     data: %{enemy: ^player_ref, initiator_id: ^npc_id, type: "kill"}
-                   }
+      topic: "combat/start",
+      data: %{enemy: ^player_ref, initiator_id: ^npc_id, type: "kill"}
+    }
 
-    assert_receive %Event{
-                     topic: "trap/effect",
-                     data: %{effects: [{:delete_temp, @pending_key}]}
-                   }
+    # LPC fen.c::hiting_ob 只做 kill_ob/fight_ob + call_out("moving_ob", 1, ob)，
+    # 没有任何 temp 清理；不应凭空发出 trap/effect。
+    refute_receive %Event{topic: "trap/effect"}, 100
 
     assert_receive %Event{
                      topic: "npc/call-out",
@@ -155,6 +153,7 @@ defmodule Kantele.World.TiezhangFenInitTest do
              fen(ctx.world),
              player(marks: %{@fen_mark => 1})
            ) == :skip
+
     refute_receive %Event{topic: "trap/effect"}
 
     other = %{name: "别的NPC", meta: %{aliases: ["fen"]}}

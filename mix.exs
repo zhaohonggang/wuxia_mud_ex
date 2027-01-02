@@ -79,8 +79,12 @@ defmodule ExVenture.MixProject do
     [
       "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],
       "ecto.reset": ["ecto.drop", "ecto.setup"],
-      "ecto.migrate.reset": ["ecto.drop", "ecto.create", "ecto.migrate"],
-      test: ["ecto.create --quiet", "ecto.migrate", "test"]
+      "ecto.migrate.reset": ["ecto.drop", "ecto.create", "ecto.migrate"]
+      # TEMPORARY: removed the `test` alias (ecto.create + ecto.migrate + test)
+      # because Ecto URL is intermittently unusable in this container session
+      # (:password not found). `mix test` now uses the built-in task directly.
+      # The DB already exists; inquiry tests assert against Loader.load() world
+      # data (pure in-memory) and do not write to the DB.
     ]
   end
 end

@@ -19,10 +19,20 @@ defmodule Kantele.World.RoomActions.OpenCloseTest.FakeRoom do
   end
 
   @impl true
-  def init({room_id, _opts}) do
+  def init({room_id, template}) do
+    action_config =
+      case template do
+        %Kantele.World.Room{action_config: cfg} when is_map(cfg) -> cfg
+        _ -> %{}
+      end
+
     {:ok,
      %{
-       data: %Kantele.World.Room{id: room_id, state: %{}},
+       data: %Kantele.World.Room{
+         id: room_id,
+         action_config: action_config,
+         state: (template && template.state) || %{}
+       },
        private: %{characters: [], item_instances: []}
      }}
   end
@@ -35,10 +45,16 @@ defmodule Kantele.World.RoomActions.OpenCloseTest.FakeRoom do
     end)
 
     {:reply, :ok,
-     %{data: %Kantele.World.Room{id: state.data.id, state: %{}}, private: %{characters: [], item_instances: []}}}
+     %{
+       data: %Kantele.World.Room{
+         id: state.data.id,
+         action_config: state.data.action_config,
+         state: %{}
+       },
+       private: %{characters: [], item_instances: []}
+     }}
   end
 end
-
 
 defmodule Kantele.World.RoomActions.OpenCloseTest do
   @moduledoc """
@@ -66,10 +82,15 @@ defmodule Kantele.World.RoomActions.OpenCloseTest do
   @room_ids ["hangzhou:loveroom", "meizhuang:tianjing", "meizhuang:gate"]
 
   setup_all do
+    templates =
+      Kantele.World.Loader.load().rooms
+      |> Map.new(&{&1.id, &1})
+      |> Map.take(@room_ids)
+
     pids =
       for room_id <- @room_ids do
         :global.unregister_name({Kalevala.World.Room, room_id})
-        {:ok, pid} = FakeRoom.start_link({room_id, []})
+        {:ok, pid} = FakeRoom.start_link({room_id, Map.get(templates, room_id)})
         pid
       end
 
@@ -123,7 +144,6 @@ defmodule Kantele.World.RoomActions.OpenCloseTest do
       assert exit_target("hangzhou:loveroom", "down") == "hangzhou:jiulou"
       assert output(conn) == []
     end
-
   end
 
   # ---- meizhuang:tianjing（双向门 + 10s 自动关） ----
@@ -243,4 +263,3 @@ defmodule Kantele.World.RoomActions.OpenCloseTest do
       )
   end
 end
-

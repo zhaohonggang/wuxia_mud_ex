@@ -17,7 +17,11 @@ defmodule Kantele.World.DongfangBubaiTest do
   setup_all do
     world = Loader.load()
 
-    dongfang = Enum.find(world.characters, &(&1.name == "东方不败"))
+    # LPC `d/heimuya/house1.c` 用 `random(6)==1` 决定刷东方不败还是侍女；
+    # UCL 对应 `room_object_sets "house1"`（1/6 东方不败）。所以 `world.characters`
+    # 里不一定有东方不败 —— 定义本身始终在 `heimuya` zone 的 characters 表里。
+    heimuya = Enum.find(world.zones, &(&1.id == "heimuya"))
+    dongfang = heimuya.characters[:dongfang]
 
     %{world: world, npc: dongfang}
   end

@@ -3528,12 +3528,13 @@ defmodule Kantele.SectMaster do
     "这招你不是已经会了么，还缠着我做甚？"
   ]
 
+  # LPC `masterd.c` 直接 `return msg;`（无尾换行），换行由调用方
+  # `message_vision(CYN "$N说道：" + msg + "\n" NOR, ob)` 补齐；
+  # 故此处返回原文，不在文案里硬塞 `\n`（否则渲染层再补一个会变成双换行）。
   defp masterd_maxed_text(config) do
     case Map.get(config, "maxed") do
-      text when is_binary(text) and byte_size(text) > 0 ->
-        if String.ends_with?(text, "\n"), do: text, else: text <> "\n"
-      _ ->
-        Enum.random(@masterd_maxed_variants) <> "\n"
+      text when is_binary(text) and byte_size(text) > 0 -> text
+      _ -> Enum.random(@masterd_maxed_variants)
     end
   end
 

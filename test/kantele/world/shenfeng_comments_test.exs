@@ -46,8 +46,20 @@ defmodule Kantele.World.ShenfengCommentsTest do
   alias Kalevala.Event
   alias Kalevala.World.Item.Instance, as: ItemInstance
   alias Kantele.Character.{Combat, PlayerMeta, Stats, Vitals}
-  alias Kantele.World.{ExitVetoContext, ItemActionHandlers, Items, Loader, LpcCondition, Room,
-                       RoomActionHandlers, RoomItemInit, RoomLeaveHandlers, SingletonItems}
+
+  alias Kantele.World.{
+    ExitVetoContext,
+    ItemActionHandlers,
+    Items,
+    Loader,
+    LpcCondition,
+    Room,
+    RoomActionHandlers,
+    RoomItemInit,
+    RoomLeaveHandlers,
+    SingletonItems
+  }
+
   alias Kantele.World.Container
   alias Kantele.World.ShenfengCommentsTest.FakeRoom
   alias Kantele.World.RoomActions.Shenfeng.Bridge.Zou
@@ -121,6 +133,7 @@ defmodule Kantele.World.ShenfengCommentsTest do
 
   defp item(world, key), do: Enum.find(world.items, &(&1.id == "shenfeng:#{key}"))
   defp room(world, key), do: Enum.find(world.rooms, &(&1.id == "shenfeng:#{key}"))
+
   defp veto_check(veto, dir, me),
     do: LpcCondition.check(veto, ExitVetoContext.build(dir: dir, me: me, room: nil, context: %{}))
 
@@ -168,9 +181,12 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert Enum.count(sets, &(&1 == %{})) == 9
     assert [treasure] = Enum.reject(sets, &(&1 == %{}))
     assert length(treasure.refs) == 3
-    refute Enum.any?(Map.get(room(world, "shibi"), :item_instances, []),
-             &(&1.item_id == "shenfeng:gold")
-           )
+
+    # Loader 按 10% 概率随机抽一组（9 空 + 1 宝藏），因此房里可能为空、也可能
+    # 恰好刷出宝藏组三件；不变式是「只能出现宝藏组那三件，绝不能是别的物品」。
+    assert Enum.all?(Map.get(room(world, "shibi"), :item_instances, []), fn inst ->
+             inst.item_id in ["shenfeng:gold", "shenfeng:bixue", "shenfeng:skeleton"]
+           end)
 
     shishi = room(world, "shishi")
     assert shishi.description =~ "伸手不见五指"
@@ -185,7 +201,7 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert item(world, "hulu").meta.liquid.remaining == 15
     assert item(world, "qcloth").meta.armor_prop.armor == 3
     assert item(world, "ycloth").meta.armor_prop.armor == 3
-    assert item(world, "skeleton3").meta.max_encumbrance == 800000
+    assert item(world, "skeleton3").meta.max_encumbrance == 800_000
     assert item(world, "skeleton3").meta.is_container == true
 
     assert RoomActionHandlers.lookup("shenfeng:bridge1", "do_zou") == {:ok, {Zou, :run}}
@@ -194,11 +210,15 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert RoomActionHandlers.lookup("shenfeng:feicui2", "do_zuan") == {:ok, {Zuan, :run}}
     assert RoomActionHandlers.lookup("shenfeng:feicui2", "do_climb") == {:ok, {Climb, :run}}
     assert RoomActionHandlers.lookup("shenfeng:shishi", "do_use") == {:ok, {Shishi.Use, :run}}
+
     assert RoomActionHandlers.lookup("shenfeng:yongdao1", "do_tiao") ==
              {:ok, {Yongdao1.Tiao, :run}}
+
     assert RoomActionHandlers.lookup("shenfeng:yushi", "do_climb") == {:ok, {Yushi.Climb, :run}}
+
     assert RoomActionHandlers.lookup("shenfeng:shenfeng", "do_climb") ==
              {:ok, {Kantele.World.RoomActions.Shenfeng.Shenfeng.Climb, :run}}
+
     assert RoomActionHandlers.lookup("shenfeng:shanjiao", "do_climb") ==
              {:ok, {Kantele.World.RoomActions.Shenfeng.Shanjiao.Climb, :run}}
 
@@ -213,8 +233,8 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert text(low_conn) =~ "吓得你赶忙收回了脚步"
     assert current(low_conn).room_id == "shenfeng:bridge1"
 
-    assert Zou.run(conn(low), %{verb: "zou", trailing: "other", room_id: "shenfeng:bridge1"}) |>
-             text() =~ "你要走什么？"
+    assert Zou.run(conn(low), %{verb: "zou", trailing: "other", room_id: "shenfeng:bridge1"})
+           |> text() =~ "你要走什么？"
 
     high = player(%{stats: Stats.set_skill(Stats.new(), "dodge", 100)})
     conn1 = Zou.run(conn(high), %{verb: "zou", trailing: "bridge", room_id: "shenfeng:bridge1"})
@@ -223,7 +243,13 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert channel_text(conn1) =~ "只见{npc}轻轻跃上独木桥，飘然而去。"
     assert channel_text(conn1) =~ "{npc}从独木桥上飘然而下，来到了山峰的对面。"
 
-    conn2 = Zou.run(conn(current(conn1)), %{verb: "zou", trailing: "bridge", room_id: "shenfeng:bridge2"})
+    conn2 =
+      Zou.run(conn(current(conn1)), %{
+        verb: "zou",
+        trailing: "bridge",
+        room_id: "shenfeng:bridge2"
+      })
+
     assert current(conn2).room_id == "shenfeng:bridge1"
   end
 
@@ -233,11 +259,13 @@ defmodule Kantele.World.ShenfengCommentsTest do
 
     combat = %Combat{equipped: %{cloth: %{name: "粗布衣", material: "cloth"}}}
     p = player(%{combat: combat, room_id: "shenfeng:feicui1", temp: %{"daub" => "old"}})
-    c = Jump.run(conn(p, %{feicui1_wet_roll: 0}), %{
-          verb: "jump",
-          trailing: "pool",
-          room_id: "shenfeng:feicui1"
-        })
+
+    c =
+      Jump.run(conn(p, %{feicui1_wet_roll: 0}), %{
+        verb: "jump",
+        trailing: "pool",
+        room_id: "shenfeng:feicui1"
+      })
 
     assert current(c).room_id == "shenfeng:feicui2"
     assert channel_text(c) =~ "{npc}望着翡翠池，再也禁不住诱惑，扑通一声跳进了水中。"
@@ -247,12 +275,15 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert Map.has_key?(current(c).meta.temp, "daub") == false
 
     # 同一场景无穿衣时不发湿衣文案
-    bare = Jump.run(conn(player(%{room_id: "shenfeng:feicui1"})), %{
-             verb: "tiao",
-             trailing: "pool",
-             room_id: "shenfeng:feicui1"
-           })
+    bare =
+      Jump.run(conn(player(%{room_id: "shenfeng:feicui1"})), %{
+        verb: "tiao",
+        trailing: "pool",
+        room_id: "shenfeng:feicui1"
+      })
+
     refute text(bare) =~ "全湿透了"
+
     assert elem(ClothWet.wash(conn(player(%{combat: combat})), 0), 1) ==
              "你身上的粗布衣全湿透了。\n"
   end
@@ -287,8 +318,8 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert text(c1) =~ "你朝池底的洞钻去，哪知突然一道暗流冲来"
     assert channel_text(c1) =~ "{npc}被暗流从瀑布里抛了出来。"
 
-    assert Zuan.run(conn(p), %{verb: "zuan", trailing: "bad", room_id: "shenfeng:feicui2"}) |>
-             text() =~ "你要钻什么？"
+    assert Zuan.run(conn(p), %{verb: "zuan", trailing: "bad", room_id: "shenfeng:feicui2"})
+           |> text() =~ "你要钻什么？"
 
     c2 = Climb.run(conn(p), %{verb: "climb", trailing: "rattan", room_id: "shenfeng:feicui2"})
     assert current(c2).room_id == "shenfeng:feicui1"
@@ -296,6 +327,7 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert channel_text(c2) =~ "{npc}顺着青藤水淋淋地爬了上来。"
 
     shanjiao = player(%{room_id: "shenfeng:shanjiao"})
+
     c3 =
       Kantele.World.RoomActions.Shenfeng.Shanjiao.Climb.run(conn(shanjiao), %{
         verb: "climb",
@@ -308,6 +340,7 @@ defmodule Kantele.World.ShenfengCommentsTest do
     assert channel_text(c3) =~ "只见测试玩家气喘嘘嘘地爬了上来。"
 
     shenfeng = player(%{room_id: "shenfeng:shenfeng"})
+
     c4 =
       Kantele.World.RoomActions.Shenfeng.Shenfeng.Climb.run(conn(shenfeng), %{
         verb: "climb",
@@ -349,12 +382,15 @@ defmodule Kantele.World.ShenfengCommentsTest do
     c2 = Shishi.Use.run(conn(p), %{verb: "use", trailing: "fire", room_id: "shenfeng:shishi"})
     assert text(c2) =~ "你已经点着火折了。\n"
 
-    fall_p = player(%{
-      room_id: "shenfeng:shishi",
-      stats: Stats.set_skill(Stats.new(), "dodge", 149),
-      vitals: %Vitals{Vitals.new() | qi: 500}
-    })
-    c3 = Shishi.Tiao.run(conn(fall_p), %{verb: "tiao", trailing: "down", room_id: "shenfeng:shishi"})
+    fall_p =
+      player(%{
+        room_id: "shenfeng:shishi",
+        stats: Stats.set_skill(Stats.new(), "dodge", 149),
+        vitals: %Vitals{Vitals.new() | qi: 500}
+      })
+
+    c3 =
+      Shishi.Tiao.run(conn(fall_p), %{verb: "tiao", trailing: "down", room_id: "shenfeng:shishi"})
 
     assert current(c3).room_id == "shenfeng:yongdao2"
     assert current(c3).meta.vitals.qi == 0
@@ -369,14 +405,16 @@ defmodule Kantele.World.ShenfengCommentsTest do
     Room.put_state_by_id("shenfeng:yongdao1", "mark/light", "player:shenfeng")
     Room.put_state_by_id("shenfeng:yongdao1", "long", "凭借火折的微光")
 
-    p = player(%{
-      id: "player:shenfeng",
-      room_id: "shenfeng:yongdao1",
-      stats: Stats.set_skill(Stats.new(), "dodge", 150),
-      inventory: [fire_instance()]
-    })
+    p =
+      player(%{
+        id: "player:shenfeng",
+        room_id: "shenfeng:yongdao1",
+        stats: Stats.set_skill(Stats.new(), "dodge", 150),
+        inventory: [fire_instance()]
+      })
 
-    c = Yongdao1.Tiao.run(conn(p), %{verb: "jump", trailing: "down", room_id: "shenfeng:yongdao1"})
+    c =
+      Yongdao1.Tiao.run(conn(p), %{verb: "jump", trailing: "down", room_id: "shenfeng:yongdao1"})
 
     assert current(c).room_id == "shenfeng:shishi"
     assert current(c).inventory == []
@@ -389,18 +427,20 @@ defmodule Kantele.World.ShenfengCommentsTest do
   test "yushi climb bed：置 marks/爬1 并拦重复攀爬" do
     p = player(%{room_id: "shenfeng:yushi"})
 
-    assert Yushi.Climb.run(conn(p), %{verb: "climb", trailing: "bad", room_id: "shenfeng:yushi"}) |>
-             text() =~ "你要爬上那里？"
+    assert Yushi.Climb.run(conn(p), %{verb: "climb", trailing: "bad", room_id: "shenfeng:yushi"})
+           |> text() =~ "你要爬上那里？"
 
     c1 = Yushi.Climb.run(conn(p), %{verb: "climb", trailing: "bed", room_id: "shenfeng:yushi"})
     assert current(c1).meta.temp["marks/爬1"] == 1
     assert channel_text(c1) =~ "{npc}一溜身，爬上了玉床。"
 
-    c2 = Yushi.Climb.run(conn(current(c1)), %{
-           verb: "climb",
-           trailing: "bed",
-           room_id: "shenfeng:yushi"
-         })
+    c2 =
+      Yushi.Climb.run(conn(current(c1)), %{
+        verb: "climb",
+        trailing: "bed",
+        room_id: "shenfeng:yushi"
+      })
+
     assert text(c2) =~ "你已经在玉床上了。\n"
   end
 
@@ -439,6 +479,7 @@ defmodule Kantele.World.ShenfengCommentsTest do
     end)
 
     p2 = player(%{room_id: "shenfeng:shamo3"})
+
     :sys.replace_state(:global.whereis_name({Kalevala.World.Room, "shenfeng:shamo3"}), fn state ->
       put_in(state.private.characters, [p2 | state.private.characters])
     end)
@@ -460,6 +501,7 @@ defmodule Kantele.World.ShenfengCommentsTest do
            ) =~ "洞里一片漆黑，你根本探不清方向。\n"
 
     Room.put_state_by_id("shenfeng:yongdao1", "mark/light", "player:other")
+
     assert text(
              Yongdao1.Tiao.run(conn(p), %{
                verb: "tiao",

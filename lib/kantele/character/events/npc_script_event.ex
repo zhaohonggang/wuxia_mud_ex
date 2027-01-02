@@ -206,7 +206,7 @@ defmodule Kantele.Character.NpcScriptEvent do
         case SectMaster.inquiry_grant(stats_with_family(character), npc_stats, config) do
           {:error, msg} ->
             conn
-            |> render(CommandView, "text", %{text: "#{msg}"})
+            |> render(CommandView, "text", %{text: ensure_newline(msg)})
             |> prompt(CommandView, "prompt", %{})
 
           {:ok, perform_id, cost} ->
@@ -295,4 +295,12 @@ defmodule Kantele.Character.NpcScriptEvent do
   end
 
   defp bump_gongxian(character, _), do: character.meta.stats
+
+  # LPC `message_vision(CYN "$N说道：" + msg + "\n" NOR, ob)`：返回文案本身不带尾换行，
+  # 渲染层统一补一个；已带 `\n` 的（部分门序分支的 deny_lf）不重复补。
+  defp ensure_newline(msg) when is_binary(msg) do
+    if String.ends_with?(msg, "\n"), do: msg, else: msg <> "\n"
+  end
+
+  defp ensure_newline(msg), do: msg
 end

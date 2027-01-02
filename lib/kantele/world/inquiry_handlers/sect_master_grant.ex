@@ -503,10 +503,11 @@ defmodule Kantele.World.InquiryHandlers.SectMasterGrant do
   # 不动既有 deny 文案中的字面 `\n`/`%respect%` 等老约定（零回归）。
   defp reply(conn, text, data) when is_binary(text) do
     respect_title = Map.get(data, :respect_title) || Helpers.respect(nil)
+    rendered = String.replace(text, "{respect}", respect_title)
 
     conn
     |> render(CommandView, "text", %{
-      text: String.replace(text, "{respect}", respect_title) <> "\n"
+      text: if(String.ends_with?(rendered, "\n"), do: rendered, else: rendered <> "\n")
     })
     |> prompt(CommandView, "prompt", %{})
   end
