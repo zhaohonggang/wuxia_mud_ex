@@ -158,7 +158,8 @@ defmodule Kantele.Character.GanjiangEvent do
 
     cond do
       not in_room?(conn, Forging.moye_id()) ->
-        say(npc,
+        say(
+          npc,
           "#{npc.name}看了看四周，说道：咦，莫邪呢？算了算了，不做了，去吧！\n" <>
             "#{npc.name}把炼好的道具抛进火炉，就此不见。\n"
         )
@@ -166,7 +167,8 @@ defmodule Kantele.Character.GanjiangEvent do
         abort(conn, session, npc)
 
       not in_room?(conn, session.owner_id) ->
-        say(npc,
+        say(
+          npc,
           "#{npc.name}叹了口气，说道：客人为何这就去了！？罢了罢了，不做了，去吧！\n" <>
             "#{npc.name}把炼好的道具抛进火炉，就此不见。\n"
         )

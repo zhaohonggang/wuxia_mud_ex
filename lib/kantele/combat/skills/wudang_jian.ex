@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.WudangJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N身体左转，左手剑指，两腿屈膝，右前臂内旋，剑尖前端一寸处短促抖腕发\n力，一招「飞燕入林」，手中$w轻轻颤动，一剑自上而下扎向$n的$l",
@@ -130,7 +129,8 @@ defmodule Kantele.Combat.Skills.WudangJian do
       character.meta.vitals.neili < 10 ->
         {:error, "你的内力不够练武当剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -146,9 +146,9 @@ defmodule Kantele.Combat.Skills.WudangJian do
   def perform_list() do
     %{"sheng" => Kantele.Combat.Skills.Performs.WudangJian.Sheng}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

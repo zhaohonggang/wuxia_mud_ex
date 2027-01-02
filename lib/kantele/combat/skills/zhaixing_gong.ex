@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ZhaixingGong do
   @moduledoc """
   武学实装「zhaixing-gong」（源 zhaixing-gong.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.ZhaixingGong do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练摘星功。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -38,7 +39,7 @@ defmodule Kantele.Combat.Skills.ZhaixingGong do
     "$n一个「天外摘星」，跃起数尺，躲过了$N这一招。\n",
     "$n身形向后一纵，使出一招「飘然出尘」，避过了$N的攻击。\n",
     "$n使出「天狼涉水」，恰好躲过了$N的攻势。\n",
-    "$n一招「织女穿梭」，姿态美妙地躲了开去。\n",
+    "$n一招「织女穿梭」，姿态美妙地躲了开去。\n"
   ]
 
   @impl true

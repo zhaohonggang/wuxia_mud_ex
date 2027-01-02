@@ -55,8 +55,7 @@ defmodule Kantele.Character.StayCommand do
         Taming.reject(conn, "它正在大打出手，没空理你呢？\n")
 
       true ->
-        text =
-          "只见#{me.name}冲着#{npc.name}手中摆了个手式，它冲着你点了点头。\n\n"
+        text = "只见#{me.name}冲着#{npc.name}手中摆了个手式，它冲着你点了点头。\n\n"
 
         conn = Taming.clear_comedby(conn)
         Taming.unfollow(npc)

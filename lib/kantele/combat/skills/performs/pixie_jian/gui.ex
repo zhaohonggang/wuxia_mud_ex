@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.PixieJian.Gui do
   @moduledoc """
   perform「鬼魅身法」（对照 `kungfu/skill/pixie-jian/gui.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → **目标不忙乱** →
   辟邪剑法>=100 → 真气>=100 → 激发 dodge 为辟邪剑法 → 目标存活。
   起手广播后由目标侧判定 `ap/2 + random(ap) > 目标招架`
   （`ap = 辟邪剑法*2`）：命中则目标忙乱 `ap/45 + 2`、攻击方忙乱 1；
   未命中则攻击方忙乱 2。两种情况攻击方均扣 50 真气。
-
+  
   核对说明：
   - **目标忙乱门槛**（`target->is_busy()`，文案 `target->name() + "目前正自顾不暇，
     放胆攻击吧。\\n"`——注意此处**无**全角叹号）在攻击方不可得，故移到目标侧
@@ -203,6 +203,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Gui do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

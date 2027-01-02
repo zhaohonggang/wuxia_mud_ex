@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.MantianhuayuZhen.Zheng do
   @moduledoc """
   花雨金针「zheng」（对照 `kungfu/skill/mantianhuayu-zhen/zheng.c`）
-
+  
   满天花雨掷金针绝技：手中须持 throwing 类暗器（≥20 枚）、
   满天花雨掷金针>=100、内功>=150、真气>=150、目标存活。扣 100 内力、
   掷出 10 枚暗器后，命中判定 `random(my_exp) > 目标combat_exp`
   （`my_exp = combat_exp + 满天花雨掷金针³/10`）：命中则连中
   `n = 1+random(2)` 并可能再叠加三次数，造成 `skill/4 + random(skill/4)`
   外伤；未命中则被躲过。攻击方忙乱 2。
-
+  
   核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo` 与逐枚 `hit_ob` 的附加信息未建模，
     折算为单次 wound 结算；`weapon->query("base_unit")` 未建模，省略；

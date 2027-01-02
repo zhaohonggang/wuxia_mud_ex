@@ -61,9 +61,9 @@ defmodule Kantele.Character.DuelCommandTest do
     result = DuelCommand.run(conn, %{"name" => "李四"})
 
     assert Enum.any?(result.events, fn
-      %Event{topic: "combat/attack", data: %{type: "duel", name: "李四"}} -> true
-      _ -> false
-    end)
+             %Event{topic: "combat/attack", data: %{type: "duel", name: "李四"}} -> true
+             _ -> false
+           end)
 
     assert result.assigns[:prompt] == false
   end
@@ -76,9 +76,9 @@ defmodule Kantele.Character.DuelCommandTest do
     result = DuelCommand.run(conn, %{"name" => "王五"})
 
     assert Enum.any?(result.events, fn
-      %Event{topic: "combat/attack", data: %{type: "duel", name: "王五"}} -> true
-      _ -> false
-    end)
+             %Event{topic: "combat/attack", data: %{type: "duel", name: "王五"}} -> true
+             _ -> false
+           end)
   end
 
   test "duel 目标在房间中：目标角色被标记为 competitor" do
@@ -89,8 +89,8 @@ defmodule Kantele.Character.DuelCommandTest do
     result = DuelCommand.run(conn, %{"name" => "赵六"})
 
     assert Enum.any?(result.events, fn
-      %Event{topic: "combat/attack", data: %{type: "duel", name: "赵六"}} -> true
-      _ -> false
-    end)
+             %Event{topic: "combat/attack", data: %{type: "duel", name: "赵六"}} -> true
+             _ -> false
+           end)
   end
 end

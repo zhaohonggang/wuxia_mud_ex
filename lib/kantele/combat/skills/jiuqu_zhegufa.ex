@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.JiuquZhegufa do
   @moduledoc """
   武学实装「jiuqu-zhegufa」（源 jiuqu-zhegufa.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -108,8 +108,7 @@ defmodule Kantele.Combat.Skills.JiuquZhegufa do
   @impl true
   def hit_ob(_attacker, victim, damage_bonus, _factor, _rng) do
     if damage_bonus >= 200 and div(damage_bonus, 5) > Map.get(victim, :dex, 0) do
-      {div(damage_bonus - 200, 2),
-       "$n稍一迟疑，只见$N手正搭在自己$l上，只听「咔嚓」一声脆响，此处骨骼顿时应声而碎！\n"}
+      {div(damage_bonus - 200, 2), "$n稍一迟疑，只见$N手正搭在自己$l上，只听「咔嚓」一声脆响，此处骨骼顿时应声而碎！\n"}
     else
       {0, nil}
     end
@@ -124,7 +123,7 @@ defmodule Kantele.Combat.Skills.JiuquZhegufa do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "九曲折骨法必须空手练习。\n"}
 
       character.meta.vitals.qi < 120 ->
@@ -133,7 +132,8 @@ defmodule Kantele.Combat.Skills.JiuquZhegufa do
       character.meta.vitals.neili < 120 ->
         {:error, "你的内力不够练九曲折骨法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -144,7 +144,7 @@ defmodule Kantele.Combat.Skills.JiuquZhegufa do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练九曲折骨法必须空手。\n"}
 
       Stats.skill(stats, "force") < 200 ->

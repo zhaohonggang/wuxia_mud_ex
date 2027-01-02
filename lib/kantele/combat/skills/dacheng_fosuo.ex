@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.DachengFosuo do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N将$w抖动成圆，一式「圆转如意」，$w已将$n$l缠住",
@@ -113,9 +112,9 @@ defmodule Kantele.Combat.Skills.DachengFosuo do
   def perform_list() do
     %{"chanrao" => Kantele.Combat.Skills.Performs.DachengFosuo.Chanrao}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

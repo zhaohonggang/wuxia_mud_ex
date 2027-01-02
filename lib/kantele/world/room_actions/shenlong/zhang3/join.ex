@@ -44,7 +44,10 @@ defmodule Kantele.World.RoomActions.Shenlong.Zhang3.Join do
     name = current_char(conn) |> Map.get(:name, "这位")
 
     conn
-    |> Helpers.broadcast_vision("shenlong:zoulang", String.replace(@success_vision, "{NPC}", name))
+    |> Helpers.broadcast_vision(
+      "shenlong:zoulang",
+      String.replace(@success_vision, "{NPC}", name)
+    )
     |> then(&set_joined_flag/1)
   end
 

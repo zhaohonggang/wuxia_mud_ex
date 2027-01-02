@@ -1,20 +1,20 @@
 defmodule Kantele.Combat.Skills.LingboWeibu do
   @moduledoc """
-  凌波微步（对照 `kungfu/skill/lingbo-weibu.c`）
-
-  轻功载体：`valid_enable("dodge")`。
-
-  绝招实现见 `lib/kantele/combat/skills/performs/lingbo_weibu/`。
-
-  **已迁移**：`valid_learn/2` 门槛（LPC 要求 dex>=30、max_neili>=3000+lvl*15，lvl 上限 300）——
-  已实现 `valid_learn(stats, character)`：dex>=30 / max_neili>=3000+lvl*15
-  （取 character.meta.vitals.max_neili）。`practice_cost()` = `%{qi: 65, neili: 65}`
-  （LPC 扣 qi65/neili65）。
-
-  差异（核对说明）：
-  - LPC `valid_damage`/`query_effect_dodge` 被动（身法幻影抵消伤害）与
-    `dodge_msg` 未建模。
-"""
+    凌波微步（对照 `kungfu/skill/lingbo-weibu.c`）
+  
+    轻功载体：`valid_enable("dodge")`。
+  
+    绝招实现见 `lib/kantele/combat/skills/performs/lingbo_weibu/`。
+  
+    **已迁移**：`valid_learn/2` 门槛（LPC 要求 dex>=30、max_neili>=3000+lvl*15，lvl 上限 300）——
+    已实现 `valid_learn(stats, character)`：dex>=30 / max_neili>=3000+lvl*15
+    （取 character.meta.vitals.max_neili）。`practice_cost()` = `%{qi: 65, neili: 65}`
+    （LPC 扣 qi65/neili65）。
+  
+    差异（核对说明）：
+    - LPC `valid_damage`/`query_effect_dodge` 被动（身法幻影抵消伤害）与
+      `dodge_msg` 未建模。
+  """
 
   use Kantele.Combat.Skill
 
@@ -70,6 +70,7 @@ defmodule Kantele.Combat.Skills.LingboWeibu do
   # LPC 无空手要求（轻功可持械），故不加持械门。
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @impl true
@@ -102,7 +103,8 @@ defmodule Kantele.Combat.Skills.LingboWeibu do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够了，无法练习凌波微步。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -132,7 +134,7 @@ defmodule Kantele.Combat.Skills.LingboWeibu do
     "$n跨出几步，落点怪异莫测，让$N这一招没有发挥任何作用。\n",
     "$n自顾自的走出几步，浑然不理$N出招攻向何处。\n",
     "$N这一招眼看就要击中，可是$n往旁边一让，去点之妙，实在是匪夷所思。\n",
-    "$n往前一迈，忽然后退，恰恰避开$N这一招，有惊无险。\n",
+    "$n往前一迈，忽然后退，恰恰避开$N这一招，有惊无险。\n"
   ]
 
   @impl true

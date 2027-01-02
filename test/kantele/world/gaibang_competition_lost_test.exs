@@ -41,14 +41,15 @@ defmodule Kantele.World.GaibangCompetitionLostTest do
       meta: %NonPlayerMeta{
         title: "丐帮九袋长老",
         combat: Keyword.get(opts, :combat, Combat.new()),
-        vitals: Keyword.get(opts, :vitals, %Vitals{
-          qi: 100,
-          max_qi: 4200,
-          jing: 100,
-          max_jing: 3500,
-          neili: 100,
-          max_neili: 4500
-        })
+        vitals:
+          Keyword.get(opts, :vitals, %Vitals{
+            qi: 100,
+            max_qi: 4200,
+            jing: 100,
+            max_jing: 3500,
+            neili: 100,
+            max_neili: 4500
+          })
       }
     }
   end

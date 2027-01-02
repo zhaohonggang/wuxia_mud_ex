@@ -64,7 +64,7 @@ defmodule Kantele.NPC.ShuangerTest do
   end
 
   test "UCL 接线：双儿挂 Shuanger" do
-    shuang = Loader.load().characters |> Enum.filter(&(&1.name == "双儿"))
+    shuang = Kantele.World.TestWorld.load().characters |> Enum.filter(&(&1.name == "双儿"))
     assert shuang != []
     assert Enum.any?(shuang, &(&1.meta.ask_handler == "Kantele.NPC.Shuanger"))
   end

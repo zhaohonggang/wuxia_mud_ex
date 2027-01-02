@@ -225,29 +225,28 @@ defmodule Kantele.Character.ForgeCustomizeCommand do
     wield_msg = Map.get(session, :wield_msg) || "你装备上了#{session.name}。"
     unwield_msg = Map.get(session, :unwield_msg) || "你收起了#{session.name}。"
 
-    template =
-      %ItemDef{
-        id: item_id,
-        name: session.name,
-        description: Map.get(session, :long) || default_desc,
-        callback_module: Item,
-        meta: %Meta{
-          skill_type: entry.stype,
-          unit: entry.unit,
-          weight: weight,
-          material: material.meta.material_attrib,
-          material_name: material_name,
-          damage: damage_of(entry, session),
-          armor: armor_of(entry, session),
-          armor_prop: Forging.armor_prop(session.ctype, session.point),
-          value: session.value,
-          item_make: true,
-          owner: session.owner_name,
-          owner_id: owner_id,
-          messages: %{wield: wield_msg, unwield: unwield_msg}
-        },
-        verbs: []
-      }
+    template = %ItemDef{
+      id: item_id,
+      name: session.name,
+      description: Map.get(session, :long) || default_desc,
+      callback_module: Item,
+      meta: %Meta{
+        skill_type: entry.stype,
+        unit: entry.unit,
+        weight: weight,
+        material: material.meta.material_attrib,
+        material_name: material_name,
+        damage: damage_of(entry, session),
+        armor: armor_of(entry, session),
+        armor_prop: Forging.armor_prop(session.ctype, session.point),
+        value: session.value,
+        item_make: true,
+        owner: session.owner_name,
+        owner_id: owner_id,
+        messages: %{wield: wield_msg, unwield: unwield_msg}
+      },
+      verbs: []
+    }
 
     # 1. 注册到 ETS（动态模板，重启前有效）
     Items.put(item_id, template)
@@ -259,12 +258,11 @@ defmodule Kantele.Character.ForgeCustomizeCommand do
     ForgeTemplates.save(template)
 
     # 3. 实例化入玩家背包
-    instance =
-      %Instance{
-        id: Instance.generate_id(),
-        item_id: item_id,
-        created_at: DateTime.utc_now()
-      }
+    instance = %Instance{
+      id: Instance.generate_id(),
+      item_id: item_id,
+      created_at: DateTime.utc_now()
+    }
 
     new_character = %{character | inventory: [instance | character.inventory]}
     Records.save(new_character)
@@ -277,7 +275,7 @@ defmodule Kantele.Character.ForgeCustomizeCommand do
     |> render(CommandView, "text", %{
       text:
         "干将将#{session.name}交给了你。\n" <>
-        "锻造完成，自定义武器已入包。\n"
+          "锻造完成，自定义武器已入包。\n"
     })
     |> prompt(CommandView, "prompt", %{})
   end

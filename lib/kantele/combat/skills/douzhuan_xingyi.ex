@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.DouzhuanXingyi do
   @moduledoc """
   武学实装「douzhuan-xingyi」（源 douzhuan-xingyi.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -110,13 +110,13 @@ defmodule Kantele.Combat.Skills.DouzhuanXingyi do
   @parry_msgs [
     "只听见「锵」一声，$n用兵刃轻轻一托，化解了$N这一击。\n",
     "但是被$n用手中兵刃卸开。\n",
-    "但是$n身子一侧，随手转动手中的兵刃，让$N感觉到有力难施。\n",
+    "但是$n身子一侧，随手转动手中的兵刃，让$N感觉到有力难施。\n"
   ]
 
   @unarmed_parry_msgs [
     "但是被$p双掌一推，$N的攻势顿时变了方向。\n",
     "$n身形一转，$N只觉得的所有的力道全部都落到了空处。\n",
-    "但是$N感觉像打到棉花上一样，说不出的怪异。\n",
+    "但是$N感觉像打到棉花上一样，说不出的怪异。\n"
   ]
 
   @impl true

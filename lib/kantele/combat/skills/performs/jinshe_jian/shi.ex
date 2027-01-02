@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JinsheJian.Shi do
   @moduledoc """
   perform「金蛇噬天」（source jinshe-jian/shi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 手持 sword →
   金蛇剑法>=200 → 激发 sword 为金蛇剑法 → 基本内功>=240 → 基本轻功>=240 →
   内力上限>=4500 → 真气>=400 → 目标存活。
@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Shi do
   播报「奋力招架…喷出一口鲜血」（qi 伤 + 50% 外伤）、攻击方扣 200 真气 / 忙乱 `3+random(2)`；
   否则播报「剑气透体而过」（qi 伤 + 85% 外伤）、攻击方扣 300 真气 / 忙乱 `2+random(3)`。
   未命中播报「以快对快…躲过」、攻击方扣 150 真气 / 忙乱 2。
-
+  
   核对说明：
   - 命中判定与伤害均需目标 `dodge`/`martial-cognize`，故全部在目标侧结算；
   - 攻击方消耗/忙乱分属三个分支，经 `Performs.feedback/3` 由目标侧回传；
@@ -260,12 +260,11 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Shi do
       Performs.feedback(attacker, 150, 2)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("\n然而$n以快对快，飞身一跳已然躲过$N这一招。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("\n然而$n以快对快，飞身一跳已然躲过$N这一招。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

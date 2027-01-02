@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.WoshiZhang.Po do
   @moduledoc """
   perform「po」（source woshi-zhang/po.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -37,7 +37,9 @@ defmodule Kantele.Combat.Skills.Performs.WoshiZhang.Po do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           damage: damage,
@@ -118,7 +120,11 @@ defmodule Kantele.Combat.Skills.Performs.WoshiZhang.Po do
     combat = character.meta.combat
     combat = Combat.start_busy(combat, 2)
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
-    conn = Broadcast.publish(conn, "只见$N聚力于掌，猛然间怒喝一声，一掌破空而至，正是握石掌的一招「开碑碎石」，破空劈向$n而去！", n1: character.name)
+
+    conn =
+      Broadcast.publish(conn, "只见$N聚力于掌，猛然间怒喝一声，一掌破空而至，正是握石掌的一招「开碑碎石」，破空劈向$n而去！",
+        n1: character.name
+      )
 
     conn
     |> put_character(character)
@@ -154,14 +160,16 @@ defmodule Kantele.Combat.Skills.Performs.WoshiZhang.Po do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 250, 2)
     msg = if hit, do: "结果只听$n一声惨嚎，胸口已被$N掌劲结结实实的轰中，“哇”的喷出一大口鲜血。", else: "可是$p看破了$N的企图，躲开了这招杀着。"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

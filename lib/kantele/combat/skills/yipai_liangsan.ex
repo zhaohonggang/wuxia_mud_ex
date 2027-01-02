@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YipaiLiangsan do
   @moduledoc """
   武学实装「yipai-liangsan」（源 yipai-liangsan.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -51,7 +51,7 @@ defmodule Kantele.Combat.Skills.YipaiLiangsan do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "你必须空手练习！\n"}
 
       character.meta.vitals.qi < 300 ->
@@ -60,7 +60,8 @@ defmodule Kantele.Combat.Skills.YipaiLiangsan do
       character.meta.vitals.neili < 300 ->
         {:error, "你的内力不够练一拍两散。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -71,13 +72,13 @@ defmodule Kantele.Combat.Skills.YipaiLiangsan do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练一拍两散必须空手。\n"}
 
       Stats.skill(stats, "force") < 200 ->
         {:error, "你的内功火候不够，不能强行修习一拍两散。\n"}
 
-      (Stats.int(stats) < 28) or (Stats.con(stats) < 28) ->
+      Stats.int(stats) < 28 or Stats.con(stats) < 28 ->
         {:error, "你的先天条件不够，无法练习一拍两散。\n"}
 
       not is_nil(max_neili) and max_neili < 2500 ->
@@ -98,12 +99,12 @@ defmodule Kantele.Combat.Skills.YipaiLiangsan do
 
   @doc """
   命中回调（LPC `hit_ob`）
-
+  
   门槛：`damage >= 100` / `jiali >= 50` / 自身 neili >= 300。
   效果：无创伤气血伤害 `damage_bonus`（`plain_damage`，对应
   `victim->receive_damage("qi", damage_bonus)`）+ 削减对方内力
   （对方 neili < 200 则清零，否则 -100）。
-
+  
   LPC 另有 `me->start_busy(2)`（**攻击方自身**忙碌），`hit_ob` 契约只能给
   防守方上 busy，故未建模。
   """
@@ -126,8 +127,7 @@ defmodule Kantele.Combat.Skills.YipaiLiangsan do
       true ->
         drain = if victim_neili < 200, do: victim_neili, else: 100
 
-        {0, "$n接下$N这一掌，一时间只觉得浑身乏力。\n", [],
-         %{plain_damage: damage_bonus, victim_neili: drain}}
+        {0, "$n接下$N这一掌，一时间只觉得浑身乏力。\n", [], %{plain_damage: damage_bonus, victim_neili: drain}}
     end
   end
 

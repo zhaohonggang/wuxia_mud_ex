@@ -114,16 +114,20 @@ defmodule Kantele.World.RoomActions.Jueqing.Xiangfang1 do
       "{npc}纵身一跃，跳进床头的洞口…\n",
       exclude_actor: true
     )
-    |> Helpers.render_to_player(
-      "\n你纵身一跃，进入洞中，耳边寒风飕飕，此洞深不见底，但觉\n足底空虚，竟似直堕了数十丈尚未著地…\n"
-    )
+    |> Helpers.render_to_player("\n你纵身一跃，进入洞中，耳边寒风飕飕，此洞深不见底，但觉\n足底空虚，竟似直堕了数十丈尚未著地…\n")
     |> schedule_fall(name)
   end
 
   defp schedule_fall(conn, name) do
     pid = current(conn).pid
 
-    :timer.apply_after(random_delay(3000, 4000), __MODULE__, :fire_effect, [pid, name, @from_room, @to_room])
+    :timer.apply_after(random_delay(3000, 4000), __MODULE__, :fire_effect, [
+      pid,
+      name,
+      @from_room,
+      @to_room
+    ])
+
     conn
   end
 

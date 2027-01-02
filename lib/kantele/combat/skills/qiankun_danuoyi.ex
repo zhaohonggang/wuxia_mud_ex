@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.QiankunDanuoyi do
   @moduledoc """
   武学实装「qiankun-danuoyi」（源 qiankun-danuoyi.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -32,15 +32,17 @@ defmodule Kantele.Combat.Skills.QiankunDanuoyi do
       dp = Map.get(victim.skills, "parry", 0)
       skill_ok = div(ap, 2) + rng.(max(ap, 1)) - 1 < dp
 
-      big = skill_ok and
-            victim.busy == 0 and
-            qiankun > 350 and
-            victim.max_neili * 2 / 3 > attacker.max_neili and
-            rng.(30) - 1 == 1 and
-            mp < 100
+      big =
+        skill_ok and
+          victim.busy == 0 and
+          qiankun > 350 and
+          victim.max_neili * 2 / 3 > attacker.max_neili and
+          rng.(30) - 1 == 1 and
+          mp < 100
 
       if big do
         na = Map.get(attacker.mapped, attacker.attack_skill, attacker.attack_skill)
+
         {0,
          "$N一招攻出，却见$n迎身而上，冷笑道：「区区#{na}，能奈我何？」\n" <>
            "$n当即运起乾坤大挪移第七层心法，企图挪移$N的攻势。\n\n"}
@@ -157,7 +159,7 @@ defmodule Kantele.Combat.Skills.QiankunDanuoyi do
     "$n身形不动，$N一招击下，有如石沉大海，不觉呆住了。\n",
     "$n左牵右引，$N如身处漩流，连续转了好几个圈子。\n",
     "$n双手回圈，$N只觉得前面好象有一堵墙，再也攻不进去。\n",
-    "$n轻轻一转，$N一招击在地上，只打得尘土飞扬。\n",
+    "$n轻轻一转，$N一招击在地上，只打得尘土飞扬。\n"
   ]
 
   @impl true
@@ -221,10 +223,11 @@ defmodule Kantele.Combat.Skills.QiankunDanuoyi do
         # 轻度走火：返回，不施 qiankun-except
         lvl > force_threshold and lvl < force_threshold + 10 ->
           {
-            notices ++ [
-              "\e[1;32m你觉得内息一阵紊乱，丹田时冷时热，不由得大吃一惊。\n" <>
-                "心想莫非是走火入魔？丹田越来越是寒冷，极为难受。\n\e[0m\n"
-            ],
+            notices ++
+              [
+                "\e[1;32m你觉得内息一阵紊乱，丹田时冷时热，不由得大吃一惊。\n" <>
+                  "心想莫非是走火入魔？丹田越来越是寒冷，极为难受。\n\e[0m\n"
+              ],
             character,
             false
           }
@@ -232,33 +235,36 @@ defmodule Kantele.Combat.Skills.QiankunDanuoyi do
         # 重度走火：继续施 qiankun-except
         lvl > force_threshold ->
           {
-            notices ++ [
-              "\e[1;34m你忽然觉得丹田腾起一阵寒意，霎时间四肢百赅一起变得寒冷无比，" <>
-                "忍不住大声呻吟。\n\e[0m\n"
-            ],
+            notices ++
+              [
+                "\e[1;34m你忽然觉得丹田腾起一阵寒意，霎时间四肢百赅一起变得寒冷无比，" <>
+                  "忍不住大声呻吟。\n\e[0m\n"
+              ],
             character,
             true
           }
 
         # 内力不足（轻度）：返回，不施 qiankun-except
-        lvl < 350 and (lvl * 15 + 4000) > max_neili and
-            (lvl * 15 + 4000) < max_neili + 200 ->
+        lvl < 350 and lvl * 15 + 4000 > max_neili and
+            lvl * 15 + 4000 < max_neili + 200 ->
           {
-            notices ++ [
-              "\e[1;31m你试着运转了一下内息，一时觉得内力不济，看来还是不要贸然" <>
-                "修炼大挪移神功。\n\e[0m\n"
-            ],
+            notices ++
+              [
+                "\e[1;31m你试着运转了一下内息，一时觉得内力不济，看来还是不要贸然" <>
+                  "修炼大挪移神功。\n\e[0m\n"
+              ],
             character,
             false
           }
 
         # 内力不足（重度）：继续施 qiankun-except
-        lvl < 350 and (lvl * 15 + 4000) > max_neili ->
+        lvl < 350 and lvl * 15 + 4000 > max_neili ->
           {
-            notices ++ [
-              "\e[1;31m你试着运转了一下内息，忽然觉得一口气竟然转不过来，顿时心中绞痛，" <>
-                "接连吐了几口鲜血。\n\e[0m\n"
-            ],
+            notices ++
+              [
+                "\e[1;31m你试着运转了一下内息，忽然觉得一口气竟然转不过来，顿时心中绞痛，" <>
+                  "接连吐了几口鲜血。\n\e[0m\n"
+              ],
             character,
             true
           }
@@ -290,6 +296,7 @@ defmodule Kantele.Combat.Skills.QiankunDanuoyi do
   # `0 != "少林派"` 为真 → 拦；nil 行为一致，无需额外守卫。
   defp family_name_of(%{meta: %{family: family}}) when is_map(family),
     do: Map.get(family, :name) || Map.get(family, "name")
+
   defp family_name_of(_character), do: nil
 
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）

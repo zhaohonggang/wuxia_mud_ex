@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Longxiang do
   @moduledoc """
   武学实装「longxiang」（源 longxiang.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -31,7 +31,7 @@ defmodule Kantele.Combat.Skills.Longxiang do
       Stats.skill(stats, "force") < 70 ->
         {:error, "你的基本内功火候还不够。\n"}
 
-      (gender == "无性") and (lvl > 49) ->
+      gender == "无性" and lvl > 49 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的龙象般若功。\n"}
 
       Stats.str(stats) < 30 ->

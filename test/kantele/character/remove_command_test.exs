@@ -164,7 +164,9 @@ defmodule Kantele.Character.RemoveCommandTest do
 
   describe "main()：remove all" do
     test "一件护具都没有 → 你什么都没有脱下来" do
-      conn = RemoveCommand.run(build(player(combat: weapon_only_combat())), %{"item_name" => "all"})
+      conn =
+        RemoveCommand.run(build(player(combat: weapon_only_combat())), %{"item_name" => "all"})
+
       assert output_text(conn) =~ "你什么都没有脱下来"
       refute output_text(conn) =~ "你脱完了"
     end

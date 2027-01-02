@@ -69,7 +69,7 @@ defmodule Kantele.World.KunmingCommentsTest do
   defp current(%{character: c}), do: c
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for id <- ~w(kunming:yan kunming:yantong kunming:jitui kunming:jitui_bone kunming:book14_1) do
       case Enum.find(world.items, &(&1.id == id)) do

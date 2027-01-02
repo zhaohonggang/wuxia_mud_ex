@@ -60,7 +60,8 @@ defmodule Kantele.Combat.Skills.JinsheZhui do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够，没有办法练习金蛇锥法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

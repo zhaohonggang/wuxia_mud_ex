@@ -113,6 +113,7 @@ defmodule Kantele.World.NpcActions.ShaolinKneelTest do
     test "法名 = 四字姓之一 + 原名首字", %{conn: conn2} do
       new_name = character(conn2).name
       assert String.ends_with?(new_name, "张")
+
       assert String.starts_with?(new_name, "虚") or String.starts_with?(new_name, "空") or
                String.starts_with?(new_name, "明") or String.starts_with?(new_name, "净")
 

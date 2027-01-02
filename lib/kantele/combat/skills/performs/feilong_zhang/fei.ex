@@ -156,11 +156,15 @@ defmodule Kantele.Combat.Skills.Performs.FeilongZhang.Fei do
 
     # LPC: weapon->move(environment(me)); 武器脱手，飞向攻击者所在房间。
     {combat_after_disarm, snapshot} = Combat.disarm(combat)
+
     case snapshot && Map.get(snapshot, :instance) do
       %{} = instance ->
         Room.add_item(character.room_id, instance)
-      _ -> :ok
+
+      _ ->
+        :ok
     end
+
     character = %{character | meta: %{character.meta | combat: combat_after_disarm}}
 
     conn

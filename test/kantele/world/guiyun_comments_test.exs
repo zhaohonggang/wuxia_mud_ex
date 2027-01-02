@@ -68,7 +68,7 @@ defmodule Kantele.World.GuiyunCommentsTest do
   defp current(%{character: c}), do: c
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for id <- ~w(guiyun:zongzi guiyun:xin wudang:xiangcha) do
       case Enum.find(world.items, &(&1.id == id)) do

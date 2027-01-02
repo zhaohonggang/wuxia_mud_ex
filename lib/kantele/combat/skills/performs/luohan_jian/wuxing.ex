@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.LuohanJian.Wuxing do
   @moduledoc """
   perform「来去若无形」（对照 `kungfu/skill/luohan-jian/wuxing.c`）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 持剑 → 罗汉剑法>=100 → 真气>=300 → 目标存活。
   起手广播后攻击方扣 200 真气、忙乱 3；随即连出 5 击（来/去/若/无/形 五字决，
   `COMBAT_D->do_attack`），再补一记 `do_damage(WEAPON_ATTACK, 罗汉剑法, 80)` 收招。
-
+  
   核对说明：
   - `.c` 无 `can_perform` 门槛；本引擎的 `Stats.perform_known?/2` 属框架级守卫
     （全库 79% 的绝招模块均有），此处保留，故验收多 1 条信息性 EXTRA；
@@ -216,6 +216,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanJian.Wuxing do
     |> Broadcast.publish("            来去若无形    幻化无真境 \n")
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # //来去若无形 wuxing.c 
   #          

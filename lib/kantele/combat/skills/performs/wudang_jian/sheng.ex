@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.WudangJian.Sheng do
   @moduledoc """
   太极初升「sheng」（对照 `kungfu/skill/wudang-jian/sheng.c`）
-
+  
   武当剑法绝技：需持剑、内功>=80、武当剑法>=60、激发 sword 为武当剑法、
   真气>=50、目标存活。命中判定 `ap/2 + random(ap) > 目标parry`
   （ap = sword + taoism）：命中造成 `ap/3 + random(ap/2)`（外伤 10%）并扣
   30 真气、忙乱 2；未命中扣 20 真气、忙乱 3。
-
+  
   核对说明：
   - 引子在攻击方广播，命中/落空在目标侧结算；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的

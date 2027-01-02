@@ -2,7 +2,7 @@ defmodule Kantele.World.InquiryHandlers.WuxiuwenToolsTest do
   @moduledoc """
   P5 打工闭环：武修文发工具问询（kind = "wuxiuwen_tools"），镜像 LPC
   `/d/wuguan/npc/wuxiuwen.c` `give_tools()`。
-
+  
   覆盖：asker 守门 / 已发过 / 已还过 / 没领工 / 按活计发工具（落 mark/工具 +
   进背包 + 回话）；另含 InquiryHandlers 注册断言。工具定义落在 wuguan.ucl 的
   items 命名空间（全 id `wuguan:items.<key>`），测试用 Items.put 兜底确保可解析。
@@ -34,8 +34,17 @@ defmodule Kantele.World.InquiryHandlers.WuxiuwenToolsTest do
     added =
       Enum.filter(Map.values(@job_tool), fn id ->
         case Items.get(id) do
-          {:ok, _} -> false
-          _ -> Items.put(id, %Item{id: id, name: id, verbs: [], callback_module: Kantele.World.Item, meta: %{}})
+          {:ok, _} ->
+            false
+
+          _ ->
+            Items.put(id, %Item{
+              id: id,
+              name: id,
+              verbs: [],
+              callback_module: Kantele.World.Item,
+              meta: %{}
+            })
         end
       end)
 
@@ -139,6 +148,7 @@ defmodule Kantele.World.InquiryHandlers.WuxiuwenToolsTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.XuedaoMidaoTest do
   @moduledoc """
   血刀派 #792：血刀老祖 ask_midao（密道/秘道）定向测试。
@@ -152,7 +162,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoMidaoTest do
   alias Kantele.World.{InquiryHandlers, Loader}
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp conn(overrides \\ []) do
@@ -206,8 +216,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoMidaoTest do
 
   describe "run/3 门控与文案" do
     test "非血刀门弟子 → 你他奶奶的，嘀嘀咕咕到底要说什么？，不吐露密道" do
-      conn2 =
-        Kantele.World.InquiryHandlers.XuedaoMidao.run(conn(family: %{}), %{}, %{})
+      conn2 = Kantele.World.InquiryHandlers.XuedaoMidao.run(conn(family: %{}), %{}, %{})
 
       assert out_text(conn2) =~ "你他奶奶的，嘀嘀咕咕到底要说什么？"
       refute out_text(conn2) =~ "enter mash"
@@ -242,6 +251,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoMidaoTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.XuedaoTonsureTest do
   use ExUnit.Case, async: true
 
@@ -282,8 +292,10 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTonsureTest do
     |> Enum.map(fn
       %Conn.Text{data: data} when is_binary(data) ->
         data
+
       %Conn.EventText{text: %Conn.Text{data: iodata}} ->
         IO.iodata_to_binary(iodata)
+
       _ ->
         ""
     end)
@@ -343,6 +355,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTonsureTest do
     assert conn() == XuedaoTonsure.run(conn(), %{}, "not a map")
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.XuedaoTreasureTest do
   @moduledoc """
   血刀派 #793：血刀老祖 ask_dao/ask_book（血刀/血刀经）定向测试。
@@ -359,7 +372,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasureTest do
   alias Kantele.World.InquiryHandlers.XuedaoTreasure
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do
@@ -381,14 +394,15 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasureTest do
   defp conn(overrides \\ []) do
     family = Keyword.get(overrides, :family, %{name: "血刀门", master_id: "npc:laozu"})
 
-    stats = Keyword.get(overrides, :stats, %Stats{shen: -60000, combat_exp: 400000})
+    stats = Keyword.get(overrides, :stats, %Stats{shen: -60000, combat_exp: 400_000})
 
     # 允许通过 :skills 单独覆盖技能表（如 xuedao-dafa 等级门控测试）
-    stats = if skills = Keyword.get(overrides, :skills) do
-      %{stats | skills: skills}
-    else
-      stats
-    end
+    stats =
+      if skills = Keyword.get(overrides, :skills) do
+        %{stats | skills: skills}
+      else
+        stats
+      end
 
     meta = %PlayerMeta{
       stats: stats,
@@ -499,7 +513,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasureTest do
 
   describe "ask_dao：is_good 前门（shen > 500，message_vision 房间广播）" do
     test "血刀门弟子 is_good → 同门大怒，无私有文字，不发血刀" do
-      conn2 = run_dao(conn(stats: %Stats{shen: 600, combat_exp: 400000}))
+      conn2 = run_dao(conn(stats: %Stats{shen: 600, combat_exp: 400_000}))
 
       assert out_text(conn2) == ""
       assert vision_text(conn2) =~ "血刀老祖大怒，对测试玩家道"
@@ -529,12 +543,12 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasureTest do
     end
 
     test "嫡传但 shen > -50000 → 你邪气不重，使用不了血刀。" do
-      conn2 = run_dao(conn(stats: %Stats{shen: -49999, combat_exp: 400000}))
+      conn2 = run_dao(conn(stats: %Stats{shen: -49999, combat_exp: 400_000}))
       assert out_text(conn2) =~ "你邪气不重，使用不了血刀。"
     end
 
     test "shen 恰为 -50000 不拦（LPC 是 > 不是 >=）" do
-      conn2 = run_dao(conn(stats: %Stats{shen: -50000, combat_exp: 400000}))
+      conn2 = run_dao(conn(stats: %Stats{shen: -50000, combat_exp: 400_000}))
       refute out_text(conn2) =~ "你邪气不重"
       assert out_text(conn2) == ""
     end
@@ -552,17 +566,17 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasureTest do
     end
 
     test "嫡传但 shen > -50000 → 你倒是学起假仁假义来了…" do
-      conn2 = run_book(conn(stats: %Stats{shen: -49999, combat_exp: 400000}))
+      conn2 = run_book(conn(stats: %Stats{shen: -49999, combat_exp: 400_000}))
       assert out_text(conn2) =~ "你倒是学起假仁假义来了，让老夫如何能相信你？"
     end
 
     test "combat_exp < 300000 → 你现在经验太浅，这本血刀经你还看不懂。" do
-      conn2 = run_book(conn(stats: %Stats{shen: -60000, combat_exp: 200000}))
+      conn2 = run_book(conn(stats: %Stats{shen: -60000, combat_exp: 200_000}))
       assert out_text(conn2) =~ "你现在经验太浅，这本血刀经你还看不懂。"
     end
 
     test "combat_exp 恰为 300000 不拦" do
-      conn2 = run_book(conn(stats: %Stats{shen: -60000, combat_exp: 300000}))
+      conn2 = run_book(conn(stats: %Stats{shen: -60000, combat_exp: 300_000}))
       refute out_text(conn2) =~ "经验太浅"
       assert out_text(conn2) == ""
     end
@@ -571,7 +585,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasureTest do
       conn2 =
         run_book(
           conn(
-            stats: %Stats{shen: -60000, combat_exp: 400000},
+            stats: %Stats{shen: -60000, combat_exp: 400_000},
             skills: %{"xuedao-dafa" => 180}
           )
         )
@@ -583,7 +597,7 @@ defmodule Kantele.World.InquiryHandlers.XuedaoTreasureTest do
       conn2 =
         run_book(
           conn(
-            stats: %Stats{shen: -60000, combat_exp: 400000},
+            stats: %Stats{shen: -60000, combat_exp: 400_000},
             skills: %{"xuedao-dafa" => 179}
           )
         )

@@ -79,10 +79,12 @@ defmodule Kantele.World.DeathChainTest do
     # （见 reborn.ex:113、hell_zhen.ex:229、ask_command_test.exs 同处修复）。
     c = character(Map.merge(%{ultrap: true, animaout: true}, env))
     stats = Map.put(c.meta.stats, :combat_exp, 900_000_000)
+
     solved_quests =
       Quest.new()
       |> Quest.set_solved(%{file: "hell_quest/锁阳丹"})
       |> elem(1)
+
     %{c | meta: %{c.meta | stats: stats, quests: solved_quests}}
   end
 
@@ -92,11 +94,14 @@ defmodule Kantele.World.DeathChainTest do
   defp output(conn) do
     conn.output
     |> Enum.map(fn
-      %Kalevala.Character.Conn.Text{data: data} -> IO.iodata_to_binary(data)
+      %Kalevala.Character.Conn.Text{data: data} ->
+        IO.iodata_to_binary(data)
+
       %Kalevala.Character.Conn.EventText{text: %Kalevala.Character.Conn.Text{data: data}} ->
         IO.iodata_to_binary(data)
 
-      _ -> ""
+      _ ->
+        ""
     end)
     |> Enum.join()
   end
@@ -114,7 +119,8 @@ defmodule Kantele.World.DeathChainTest do
     end
 
     test "大宗师但未过十八层地狱 → 拒绝" do
-      asker = qualified_character()  # combat_exp 900M，无 HellZhenPass
+      # combat_exp 900M，无 HellZhenPass
+      asker = qualified_character()
       assert {:error, msg} = Dizangwang.check(asker, npc("地藏王"), "转世")
       assert msg =~ "十八层地狱"
     end
@@ -168,14 +174,16 @@ defmodule Kantele.World.DeathChainTest do
 
       # t=2s message_ob / t=3s round_1
       assert_receive %Event{
-        topic: "character/hell_zhen_step",
-        data: %{phase: "opening", token: token}
-      }, 4_000
+                       topic: "character/hell_zhen_step",
+                       data: %{phase: "opening", token: token}
+                     },
+                     4_000
 
       assert_receive %Event{
-        topic: "character/hell_zhen_step",
-        data: %{phase: "round", round: 1, token: ^token}
-      }, 4_000
+                       topic: "character/hell_zhen_step",
+                       data: %{phase: "round", round: 1, token: ^token}
+                     },
+                     4_000
 
       assert token == updated.meta.temp[HellZhen.temp_token()]
     end
@@ -189,8 +197,7 @@ defmodule Kantele.World.DeathChainTest do
 
   describe "真 LPC 高处不胜寒 accept_kill 经验门" do
     test "combat_exp < 20_000_000 → 拒绝并把玩家击晕" do
-      assert {:error, msg, knocked} =
-               Lonely.check(character(), npc("高处不胜寒"), "精元丹")
+      assert {:error, msg, knocked} = Lonely.check(character(), npc("高处不胜寒"), "精元丹")
 
       assert msg =~ "无名小辈"
       assert Lonely.combat_exp_min() == 20_000_000

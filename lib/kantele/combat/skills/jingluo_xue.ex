@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.JingluoXue do
   @moduledoc """
   武学实装「jingluo-xue」（源 jingluo-xue.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：valid_enable(_usage) 返回 false（LPC 无 valid_enable 覆盖，基类默认）。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，

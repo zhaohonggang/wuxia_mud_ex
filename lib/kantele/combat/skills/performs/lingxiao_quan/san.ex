@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LingxiaoQuan.San do
   @moduledoc """
   perform「神倒鬼跌三连环」（source lingxiao-quan/san.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 内功>=250 →
   凌霄拳法>=180 → 真气>=300 → 激发 cuff 为凌霄拳法 → 准备凌霄拳法 → 目标存活。
   三环依次「揪后颈 / 抓前胸 / 扫下盘」，各环独立命中判定
   `cuff/2 + random(cuff)` > 目标 `parry` / `dodge` / `force`；
   伤害 `凌霄拳法/2 + random(同值)`（三环共用，攻击方摇定），do_damage 外伤
   比例依次 20/25/30；收招扣 200 真气、忙乱 `2+random(3)`。
-
+  
   核对说明：
   - LPC 把三环文案串进单个 msg 后一次 message_combatd；E 侧三环在目标侧
     依次结算，每环先发自己的起手式再发命中/化解文案（三环顺序保持）；
@@ -184,28 +184,40 @@ defmodule Kantele.Combat.Skills.Performs.LingxiaoQuan.San do
     stats = character.meta.stats
 
     # 第一环揪后颈：ap/2 + random(ap) vs parry，do_damage 外伤比例 20
-    {conn, character} = resolve_ring(conn, character, attacker, rng, %{
-      lead: "$N微微一笑，施出「神倒鬼跌三连环」，右手探出，直揪$n后颈。\n",
-      hit_msg: "$P出手既快，方位又奇，$p如何避得，当即被$N揪住，重重的摔在地上！\n",
-      miss_msg: "$p见势不妙，急忙凝力稳住，右臂挥出，格开$P手臂。\n",
-      ap: ap, dp: Stats.skill(stats, "parry"), damage: damage, percent: 20
-    })
+    {conn, character} =
+      resolve_ring(conn, character, attacker, rng, %{
+        lead: "$N微微一笑，施出「神倒鬼跌三连环」，右手探出，直揪$n后颈。\n",
+        hit_msg: "$P出手既快，方位又奇，$p如何避得，当即被$N揪住，重重的摔在地上！\n",
+        miss_msg: "$p见势不妙，急忙凝力稳住，右臂挥出，格开$P手臂。\n",
+        ap: ap,
+        dp: Stats.skill(stats, "parry"),
+        damage: damage,
+        percent: 20
+      })
 
     # 第二环抓前胸：ap/2 + random(ap) vs dodge，do_damage 外伤比例 25
-    {conn, character} = resolve_ring(conn, character, attacker, rng, %{
-      lead: "\n紧接着$N“噫”的一声，左手猛然探出，如闪电般抓向$n的前胸。\n",
-      hit_msg: "$p只觉胸口一麻，已被$P抓住胸口，用力顺势一甩，顿时平平飞了出去！\n",
-      miss_msg: "可是$p丝毫不为$P所动，奋力格挡，稳稳将这一招架开。\n",
-      ap: ap, dp: Stats.skill(stats, "dodge"), damage: damage, percent: 25
-    })
+    {conn, character} =
+      resolve_ring(conn, character, attacker, rng, %{
+        lead: "\n紧接着$N“噫”的一声，左手猛然探出，如闪电般抓向$n的前胸。\n",
+        hit_msg: "$p只觉胸口一麻，已被$P抓住胸口，用力顺势一甩，顿时平平飞了出去！\n",
+        miss_msg: "可是$p丝毫不为$P所动，奋力格挡，稳稳将这一招架开。\n",
+        ap: ap,
+        dp: Stats.skill(stats, "dodge"),
+        damage: damage,
+        percent: 25
+      })
 
     # 第三环扫下盘：ap/2 + random(ap) vs force，do_damage 外伤比例 30
-    {conn, _character} = resolve_ring(conn, character, attacker, rng, %{
-      lead: "\n又见$N身子一矮，将力道聚于腿部，右脚猛扫$n下盘，左脚随着绊去。\n",
-      hit_msg: "结果$p稍不留神，顿时给$P绊倒在地，呕出一大口鲜血！\n",
-      miss_msg: "然而$p沉身聚气，稳住下盘，身子一幌，没给$P绊倒。\n",
-      ap: ap, dp: Stats.skill(stats, "force"), damage: damage, percent: 30
-    })
+    {conn, _character} =
+      resolve_ring(conn, character, attacker, rng, %{
+        lead: "\n又见$N身子一矮，将力道聚于腿部，右脚猛扫$n下盘，左脚随着绊去。\n",
+        hit_msg: "结果$p稍不留神，顿时给$P绊倒在地，呕出一大口鲜血！\n",
+        miss_msg: "然而$p沉身聚气，稳住下盘，身子一幌，没给$P绊倒。\n",
+        ap: ap,
+        dp: Stats.skill(stats, "force"),
+        damage: damage,
+        percent: 30
+      })
 
     # LPC: me->start_busy(2 + random(3)); me->add("neili", -200);
     Performs.feedback(attacker, 200, 2 + Engine.rand(rng, 3))
@@ -224,9 +236,12 @@ defmodule Kantele.Combat.Skills.Performs.LingxiaoQuan.San do
       if hit? do
         damage = Map.get(opts, :damage, 0)
         percent = Map.get(opts, :percent, 0)
-        v = character.meta.vitals
-            |> Vitals.damage(:qi, damage)
-            |> Vitals.wound(:qi, div(damage * percent, 100))
+
+        v =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * percent, 100))
+
         {v, Map.get(opts, :hit_msg)}
       else
         {character.meta.vitals, Map.get(opts, :miss_msg)}
@@ -241,6 +256,7 @@ defmodule Kantele.Combat.Skills.Performs.LingxiaoQuan.San do
 
     {conn, character}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

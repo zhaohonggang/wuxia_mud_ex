@@ -377,6 +377,7 @@ defmodule Kantele.Character.DaubCommand do
 
   defp render_poisoned_vision(conn, character) do
     name = Map.get(character, :name) || "某人"
+
     conn
     |> publish_message(
       "rooms:#{character.room_id}",
@@ -393,6 +394,7 @@ defmodule Kantele.Character.DaubCommand do
 
   defp render_resisted_vision(conn, character) do
     name = Map.get(character, :name) || "某人"
+
     conn
     |> publish_message(
       "rooms:#{character.room_id}",

@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.JimieZhua do
   @moduledoc """
   寂灭爪（对照 `kungfu/skill/jimie-zhua.c`）
-
+  
   爪法载体：`valid_enable("claw")` / `valid_enable("parry")`（须空手）。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/jimie_zhua/`。
-
+  
   核对说明：
   - LPC `valid_learn` 还要求空手与 max_neili>=600，本版以 force>=60 代理；
   - `practice_check/1` 已实现 LPC `practice_skill` 门控：须空手（无 weapon/secondary_weapon）、
@@ -17,7 +17,6 @@ defmodule Kantele.Combat.Skills.JimieZhua do
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -86,7 +85,7 @@ defmodule Kantele.Combat.Skills.JimieZhua do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练寂灭爪必须空手。\n"}
 
       character.meta.vitals.qi < 50 ->
@@ -106,7 +105,7 @@ defmodule Kantele.Combat.Skills.JimieZhua do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练寂灭爪必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 600 ->
@@ -135,5 +134,4 @@ defmodule Kantele.Combat.Skills.JimieZhua do
   defp max_neili_of(_character), do: nil
 
   def actions(), do: @actions
-
 end

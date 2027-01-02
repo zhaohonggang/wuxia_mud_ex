@@ -1,17 +1,17 @@
 defmodule Kantele.World.WuduOwnerStateTest do
   @moduledoc """
   GAP #977：五毒教武器/毒经的「谁持有该唯一物 → 各自文案」状态机。
-
+  
   LPC 五处 `environment(ob)` 持有者遍历（逐条对照）：
-
+  
   - `hetieshou.c:250-274` `ask_gou`   金蜈钩
   - `hetieshou.c:323-347` `ask_suo`   软红蛛索
   - `hetieshou.c:393-417` `ask_she`   含沙射影
   - `hetieshou.c:684-708` `ask_jing`  毒经下篇
   - `qiyunao.c:320-350`   `ask_me`    毒经中篇
-
+  
   外加两条 LPC 副作用：
-
+  
   - `ask_gou` / `ask_suo` 发完兵器后 `new("clone/weapon/changbian")` 自补长鞭
     （`replenish_item`）；
   - `ask_she` 发完 `command("whisper <id> ...")`（`whisper`）。
@@ -38,7 +38,7 @@ defmodule Kantele.World.WuduOwnerStateTest do
   ]
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     case Items.start_link(name: Items) do
       {:ok, _pid} -> :ok

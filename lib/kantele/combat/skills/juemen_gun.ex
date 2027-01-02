@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.JuemenGun do
   @moduledoc """
   武学实装「juemen-gun」（源 juemen-gun.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -85,7 +85,8 @@ defmodule Kantele.Combat.Skills.JuemenGun do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够练绝门棍。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -113,7 +114,7 @@ defmodule Kantele.Combat.Skills.JuemenGun do
     "$n向旁边扑出，顺势一滚，闪到一边。\n",
     "$n斜里冲前一步，身法诡异，$N这一招落到空处。\n",
     "$n忽然直身飞入半空，很久也不见人影，半响后竟闪到了$N的背后。\n",
-    "$n突然一个急转身，$N的这一招滑到了一边。\n",
+    "$n突然一个急转身，$N的这一招滑到了一边。\n"
   ]
 
   @impl true

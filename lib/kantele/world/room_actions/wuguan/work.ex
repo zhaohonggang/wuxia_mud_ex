@@ -65,8 +65,7 @@ defmodule Kantele.World.RoomActions.Wuguan.Work do
       no_arg: "你要打扫什么？\n",
       low_vision: "\n$N脚一滑，结果不小心滑倒在粪堆里，吃了一大口马粪。\n",
       progress_vision: "$N开始打扫马房，臭味使你不由闭紧了呼吸。\n",
-      done_vision:
-        "\n马房管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
+      done_vision: "\n马房管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
     },
     "wuguan:guofu_caidi1" => %{
       job: "锄草",
@@ -80,8 +79,7 @@ defmodule Kantele.World.RoomActions.Wuguan.Work do
       no_arg: "你要锄什么？\n",
       low_vision: "\n$N锄着锄着，结果不小心手一滑，锄在了自己的脚上。\n",
       progress_vision: "$N挥起锄头，对着地上的杂草锄了起来。\n",
-      done_vision:
-        "\n菜园管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
+      done_vision: "\n菜园管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
     },
     "wuguan:guofu_caidi2" => %{
       job: "浇菜地",
@@ -95,8 +93,7 @@ defmodule Kantele.World.RoomActions.Wuguan.Work do
       no_arg: "你要浇什么？\n",
       low_vision: "\n$N弯腰到大缸里舀水，结果一失足栽进了缸里。\n",
       progress_vision: "$N用瓢从缸里舀起水，在菜地里浇起水来。\n",
-      done_vision:
-        "\n菜园管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
+      done_vision: "\n菜园管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
     },
     "wuguan:guofu_chaifang" => %{
       job: "劈柴",
@@ -110,8 +107,7 @@ defmodule Kantele.World.RoomActions.Wuguan.Work do
       no_arg: "你要劈什么？\n",
       low_vision: "\n$N手一歪，一不小心柴刀竟然劈在自己的腿上。\n",
       progress_vision: "$N摆正一块木头，一刀劈去，将木头劈为两片。\n",
-      done_vision:
-        "\n柴房管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
+      done_vision: "\n柴房管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
     },
     "wuguan:guofu_mufang" => %{
       job: "锯木头",
@@ -125,8 +121,7 @@ defmodule Kantele.World.RoomActions.Wuguan.Work do
       no_arg: "你要锯什么？\n",
       low_vision: "\n突然间木头竟然断了，弹起的半截木头正砸在$N头上。\n",
       progress_vision: "$N摆正一根木头，慢慢锯了起来。\n",
-      done_vision:
-        "\n木房管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
+      done_vision: "\n木房管事对$N说：干的不错，好了，你可以去向耶律大爷覆命(task ok)了。\n"
     }
   }
 
@@ -260,8 +255,9 @@ defmodule Kantele.World.RoomActions.Wuguan.Work do
     else
       Enum.any?(chars, fn c ->
         id = to_string(Map.get(c, :id) || "")
+
         String.ends_with?(id, short_id) or
-          (Map.get(c, :aliases) |> List.wrap() |> Enum.any?(&(&1 == "guanshi")))
+          Map.get(c, :aliases) |> List.wrap() |> Enum.any?(&(&1 == "guanshi"))
       end)
     end
   end

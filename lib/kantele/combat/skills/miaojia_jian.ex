@@ -21,9 +21,7 @@ defmodule Kantele.Combat.Skills.MiaojiaJian do
   @impl true
   def main_skill, do: "daojian-guizhen"
 
-
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -178,8 +176,6 @@ defmodule Kantele.Combat.Skills.MiaojiaJian do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 苗家剑法之极意",
     "lvl" => 300,
@@ -238,7 +234,8 @@ defmodule Kantele.Combat.Skills.MiaojiaJian do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够，无法练习苗家剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -268,6 +265,7 @@ defmodule Kantele.Combat.Skills.MiaojiaJian do
       "zhu" => Kantele.Combat.Skills.Performs.MiaojiaJian.Zhu
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
@@ -280,6 +278,7 @@ defmodule Kantele.Combat.Skills.MiaojiaJian do
     parry = Skill.skill_of(attacker, "parry")
     sword = Skill.skill_of(attacker, "sword")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(sword, 4) + r.(div(sword, 2)),
@@ -288,5 +287,4 @@ defmodule Kantele.Combat.Skills.MiaojiaJian do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

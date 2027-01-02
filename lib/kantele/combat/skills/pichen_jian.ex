@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.PichenJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N剑尖剑芒暴长，一招「碧漾剑」，手中$w大开大阖，剑芒直刺$n的$l",
@@ -121,7 +120,8 @@ defmodule Kantele.Combat.Skills.PichenJian do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练辟尘剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -137,9 +137,9 @@ defmodule Kantele.Combat.Skills.PichenJian do
   def perform_list() do
     %{"ao" => Kantele.Combat.Skills.Performs.PichenJian.Ao}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

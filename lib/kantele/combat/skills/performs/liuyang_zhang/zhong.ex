@@ -42,7 +42,10 @@ defmodule Kantele.Combat.Skills.Performs.LiuyangZhang.Zhong do
       # LPC: ap = me->query_skill("force") + me->query_skill("throwing")
       #              + me->query_skill("medical");
       #      flvl = me->query("jiali");
-      ap = Stats.skill(stats, "force") + Stats.skill(stats, "throwing") + Stats.skill(stats, "medical")
+      ap =
+        Stats.skill(stats, "force") + Stats.skill(stats, "throwing") +
+          Stats.skill(stats, "medical")
+
       flvl = combat.jiali
 
       send(target.pid, %Event{
@@ -230,6 +233,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuyangZhang.Zhong do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -114,6 +114,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
 
   defp invite_or_accept(conn, character, partner_name) do
     characters = Room.characters_for_conn(conn)
+
     partner =
       Enum.find(characters, fn c ->
         c.id != character.id and (c.name == partner_name or c.id == partner_name)
@@ -167,6 +168,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
 
       true ->
         old = Common.temp(character)[@flag_pending]
+
         conn =
           if not is_nil(old) and old != partner.id do
             conn
@@ -254,6 +256,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
     if is_pid(pid) do
       :timer.apply_after(delay_seconds * 1000, __MODULE__, :fire, [pid, @room_id])
     end
+
     conn
   end
 
@@ -263,6 +266,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
       topic: "trap/effect",
       data: %{effects: [{:famu_finish}]}
     })
+
     :ok
   end
 
@@ -309,14 +313,14 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
         # 广播 8 步文案（压缩为连续广播）
         conn =
           conn
-        |> Common.vision(@room_id, @vision_step1)
-        |> Common.vision(@room_id, @vision_step2)
-        |> Common.vision(@room_id, @vision_step3)
-        |> Common.vision(@room_id, @vision_step4)
-        |> Common.vision(@room_id, @vision_step5)
-        |> Common.vision(@room_id, @vision_step6)
-        |> Common.vision(@room_id, @vision_step7)
-        |> Common.vision(@room_id, @vision_finish)
+          |> Common.vision(@room_id, @vision_step1)
+          |> Common.vision(@room_id, @vision_step2)
+          |> Common.vision(@room_id, @vision_step3)
+          |> Common.vision(@room_id, @vision_step4)
+          |> Common.vision(@room_id, @vision_step5)
+          |> Common.vision(@room_id, @vision_step6)
+          |> Common.vision(@room_id, @vision_step7)
+          |> Common.vision(@room_id, @vision_finish)
 
         # 树倒后：dex 判定压晕（dex/2 + random(dex/3) < 12）
         finish_tree(conn, character, coagent)
@@ -373,14 +377,17 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
     cond do
       exp >= @exp_min and exp < @exp_max ->
         b = 75 + :rand.uniform(10)
+
         conn =
           conn
           |> add_combat_exp(b)
           |> add_potential(div(b + 10, 3))
           |> Common.gain_skill("force", div(b + 3, 4))
 
-        Common.render(conn,
-          "\n通过这次锻炼，你对武学的理解又进一步，获得了#{b}点经验和#{div(b + 10, 3)}点潜能。\n\n")
+        Common.render(
+          conn,
+          "\n通过这次锻炼，你对武学的理解又进一步，获得了#{b}点经验和#{div(b + 10, 3)}点潜能。\n\n"
+        )
 
       true ->
         conn
@@ -390,14 +397,14 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
   defp add_combat_exp(conn, amount) do
     character = Common.current(conn)
     stats = character.meta.stats
-    new_stats = %{stats | combat_exp: (Map.get(stats, :combat_exp, 0) + amount)}
+    new_stats = %{stats | combat_exp: Map.get(stats, :combat_exp, 0) + amount}
     Common.put_stats(conn, new_stats)
   end
 
   defp add_potential(conn, amount) do
     character = Common.current(conn)
     stats = character.meta.stats
-    new_stats = %{stats | potential: (Map.get(stats, :potential, 0) + amount)}
+    new_stats = %{stats | potential: Map.get(stats, :potential, 0) + amount}
     Common.put_stats(conn, new_stats)
   end
 
@@ -415,7 +422,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
   # ---- 辅助：判定 ----
 
   defp alive?(character) do
-    combat = character.meta && character.meta.combat || %Combat{}
+    combat = (character.meta && character.meta.combat) || %Combat{}
     not combat.dead
   end
 
@@ -424,7 +431,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
   defp has_saw?(character), do: Helpers.carries?(character, @item_saw)
 
   defp has_axe?(character) do
-    combat = character.meta && character.meta.combat || %Combat{}
+    combat = (character.meta && character.meta.combat) || %Combat{}
     weapon = Map.get(combat.equipped, :weapon)
     weapon && Map.get(weapon, :skill_type) in ["axe", :axe]
   end
@@ -438,5 +445,4 @@ defmodule Kantele.World.RoomActions.Guanwai.Famu do
       {:error, _reason} -> conn
     end
   end
-
 end

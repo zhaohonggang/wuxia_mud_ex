@@ -28,7 +28,12 @@ defmodule Kantele.World.ForgingAcceptTest do
       name: "玄铁 Xuantie",
       verbs: [],
       callback_module: Kantele.World.Item,
-      meta: %Meta{material_attrib: "steel", material_name: "玄铁", power_point: 100, can_make: "all"}
+      meta: %Meta{
+        material_attrib: "steel",
+        material_name: "玄铁",
+        power_point: 100,
+        can_make: "all"
+      }
     })
 
     # 钱币（足够）：220 两黄金 = 2_200_000 文（meta.amount 单位是文）
@@ -218,6 +223,7 @@ defmodule Kantele.World.ForgingAcceptTest do
         })
 
       refute Enum.any?(updated_char(conn2).inventory, fn i -> i.id == "instance-forge:xuantie" end)
+
       assert conn_output(conn2) =~ "莫邪对你说道：测试回复。"
     end
 
@@ -230,6 +236,7 @@ defmodule Kantele.World.ForgingAcceptTest do
         })
 
       assert Enum.any?(updated_char(conn2).inventory, fn i -> i.id == "instance-forge:xuantie" end)
+
       assert conn_output(conn2) =~ "莫邪把东西推了回来。"
     end
   end

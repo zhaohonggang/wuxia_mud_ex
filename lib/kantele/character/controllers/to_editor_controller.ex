@@ -49,7 +49,8 @@ defmodule Kantele.Character.Controllers.ToEditorController do
     lines = editor_state.lines ++ [data]
 
     new_editor = %{
-      editor_state | lines: lines
+      editor_state
+      | lines: lines
     }
 
     conn
@@ -79,6 +80,7 @@ defmodule Kantele.Character.Controllers.ToEditorController do
 
     # 长度检查（对应 LPC m > 4096 或 m > 256 && LIMIT_LONG）
     msg_len = String.length(msg)
+
     cond do
       msg_len > @max_length or (msg_len > @long_limit and flags[:limit_long]) ->
         return_cancel(conn, "你弄得这么长干什么啊？\n")
@@ -152,6 +154,7 @@ defmodule Kantele.Character.Controllers.ToEditorController do
 
   defp route_std_command(conn, "say", _target, msg) do
     channel_name = "rooms:#{conn.character.room_id}"
+
     conn
     |> event("say/send", %{text: msg})
     |> publish_to_room(channel_name, msg)
@@ -159,6 +162,7 @@ defmodule Kantele.Character.Controllers.ToEditorController do
 
   defp route_std_command(conn, "reply", _target, msg) do
     reply_to = conn.character.meta.reply_to
+
     conn
     |> event("tell/send", %{name: reply_to, text: msg})
   end
@@ -175,6 +179,7 @@ defmodule Kantele.Character.Controllers.ToEditorController do
 
   defp route_channel(conn, verb, msg) do
     channel_name = channel_for_verb(verb)
+
     conn
     |> publish_to_channel(channel_name, msg)
   end

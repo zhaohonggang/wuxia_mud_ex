@@ -70,7 +70,9 @@ defmodule Kantele.Character.SmashCommand do
 
   defp reply(conn, text) do
     conn
-    |> render(CommandView, "text", %{text: if(String.ends_with?(text, "\n"), do: text, else: text <> "\n")})
+    |> render(CommandView, "text", %{
+      text: if(String.ends_with?(text, "\n"), do: text, else: text <> "\n")
+    })
     |> prompt(CommandView, "prompt", %{})
   end
 end

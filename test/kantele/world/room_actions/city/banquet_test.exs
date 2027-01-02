@@ -23,7 +23,6 @@ defmodule Kantele.World.RoomActions.BanquetTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.BanquetTest do
   @moduledoc """
   P5-9 #9 一次性场景：醉仙楼宴厅「承办酒席」（移植自
@@ -273,4 +272,3 @@ defmodule Kantele.World.RoomActions.BanquetTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

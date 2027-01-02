@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.DuanshiXinfa do
   @moduledoc """
   段氏心法（对照 `kungfu/skill/duanshi-xinfa.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 先天功/全真心法/玄门内功/枯荣禅功 共存。
-
+  
   核对说明：
   - LPC `valid_learn` 的「无性 & 等级 > 49」性别限制按 `meta.env[:gender]` 实装；
     引擎无 LPC `::valid_learn` 的父类附加检查（如 `can_learn` 系列），此层未迁移。
@@ -52,7 +52,7 @@ end
 defmodule Kantele.Combat.Skills.DuanshiXinfa.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/duanshi-xinfa/powerup.c`）
-
+  
   取**基本 force** 等级：需 150 内力，耗 50；临时提升
   attack=defense=基本内功/5，持续 基本内功 秒；战斗中 busy 3 轮。
   """

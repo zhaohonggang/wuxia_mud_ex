@@ -26,12 +26,11 @@ defmodule Kantele.World.JiumozhiBookAcceptTest do
   end
 
   defp player_conn(opts \\ []) do
-    stats =
-      %Stats{
-        skills: Keyword.get(opts, :skills, %{}),
-        performs: MapSet.new(),
-        gongxian: 0
-      }
+    stats = %Stats{
+      skills: Keyword.get(opts, :skills, %{}),
+      performs: MapSet.new(),
+      gongxian: 0
+    }
 
     %Conn{
       character: %Character{
@@ -74,7 +73,7 @@ defmodule Kantele.World.JiumozhiBookAcceptTest do
 
   describe "UCL 配置" do
     test "鸠摩智 accept 规则含 jiumozhi_book" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       zone = Enum.find(world.zones, &(&1.id == "clone_lib"))
 
       zhi =

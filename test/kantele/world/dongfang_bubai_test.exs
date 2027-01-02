@@ -1,7 +1,7 @@
 defmodule Kantele.World.DongfangBubaiTest do
   @moduledoc """
   Task #1634/B2：东方不败六条 ask_* 问询保真回归。
-
+  
   - UCL 占位全部替换为可执行配置（5 条 sect_master_grant + 1 条 dongfang_kuihua）。
   - `special_skill/guimai` 免除「无性」门；其余性别翻脸开打。
   - `ask_kuihua` 演示链最终替换 pixie-jian 为 kuihua-mogong。
@@ -15,7 +15,7 @@ defmodule Kantele.World.DongfangBubaiTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     # LPC `d/heimuya/house1.c` 用 `random(6)==1` 决定刷东方不败还是侍女；
     # UCL 对应 `room_object_sets "house1"`（1/6 东方不败）。所以 `world.characters`

@@ -12,11 +12,11 @@ defmodule Kantele.World.LuohanZhenTest do
   - do_back/1 终结重置
   """
 
-use ExUnit.Case, async: true
+  use ExUnit.Case, async: true
 
-alias Kantele.World.LuohanZhen
+  alias Kantele.World.LuohanZhen
 
-import Enum
+  import Enum
 
   @xuanku "shaolin_xuan_ku"
   @xuannan "shaolin_xuan_nan"
@@ -28,9 +28,11 @@ import Enum
       id: @xuanku,
       name: "玄苦",
       room_id: "shaolin:wuchang",
-      meta: %{
-        family: %{name: "少林派", generation: 35}
-      } |> Map.merge(Map.new(overrides))
+      meta:
+        %{
+          family: %{name: "少林派", generation: 35}
+        }
+        |> Map.merge(Map.new(overrides))
     }
   end
 
@@ -39,9 +41,11 @@ import Enum
       id: @xuannan,
       name: "玄难",
       room_id: "shaolin:wuchang",
-      meta: %{
-        family: %{name: "少林派", generation: 35}
-      } |> Map.merge(Map.new(overrides))
+      meta:
+        %{
+          family: %{name: "少林派", generation: 35}
+        }
+        |> Map.merge(Map.new(overrides))
     }
   end
 
@@ -50,9 +54,11 @@ import Enum
       id: "wudang_zhang",
       name: "张三丰",
       room_id: "wudang:tiyun",
-      meta: %{
-        family: %{name: "武当派", generation: 30}
-      } |> Map.merge(Map.new(overrides))
+      meta:
+        %{
+          family: %{name: "武当派", generation: 30}
+        }
+        |> Map.merge(Map.new(overrides))
     }
   end
 
@@ -69,7 +75,8 @@ import Enum
         env: %{},
         temp: %{}
       }
-    } |> Map.merge(Map.new(overrides))
+    }
+    |> Map.merge(Map.new(overrides))
   end
 
   defp shaolin_fighter(gen \\ 35, overrides \\ %{}) do
@@ -83,7 +90,8 @@ import Enum
         env: %{},
         temp: %{}
       }
-    } |> Map.merge(Map.new(overrides))
+    }
+    |> Map.merge(Map.new(overrides))
   end
 
   defp non_shaolin_fighter(overrides \\ %{}) do
@@ -97,7 +105,8 @@ import Enum
         env: %{},
         temp: %{}
       }
-    } |> Map.merge(Map.new(overrides))
+    }
+    |> Map.merge(Map.new(overrides))
   end
 
   describe "initiate/2 门控" do
@@ -109,102 +118,147 @@ import Enum
     end
 
     test "技能不足（只有一技且<80）→ :skills_insufficient" do
-      f = shaolin_fighter(35, meta: %{
-        family: %{name: "少林派", generation: 35},
-        stats: %{skills: %{"force" => 50}},
-        env: %{}, temp: %{}
-      })
+      f =
+        shaolin_fighter(35,
+          meta: %{
+            family: %{name: "少林派", generation: 35},
+            stats: %{skills: %{"force" => 50}},
+            env: %{},
+            temp: %{}
+          }
+        )
+
       m = xuan_ku()
 
       assert LuohanZhen.initiate(f, m) == {:error, :skills_insufficient}
     end
 
     test "技能不足（多技但均<80）→ :skills_insufficient" do
-      f = shaolin_fighter(35, meta: %{
-        family: %{name: "少林派", generation: 35},
-        stats: %{skills: %{"strike" => 70, "unarmed" => 75}},
-        env: %{}, temp: %{}
-      })
+      f =
+        shaolin_fighter(35,
+          meta: %{
+            family: %{name: "少林派", generation: 35},
+            stats: %{skills: %{"strike" => 70, "unarmed" => 75}},
+            env: %{},
+            temp: %{}
+          }
+        )
+
       m = xuan_ku()
 
       assert LuohanZhen.initiate(f, m) == {:error, :skills_insufficient}
     end
 
     test "任一检查技能>=80 → 技能门控通过" do
-      f = shaolin_fighter(35, meta: %{
-        family: %{name: "少林派", generation: 35},
-        stats: %{skills: %{"strike" => 80, "unarmed" => 70}},
-        env: %{}, temp: %{}
-      })
+      f =
+        shaolin_fighter(35,
+          meta: %{
+            family: %{name: "少林派", generation: 35},
+            stats: %{skills: %{"strike" => 80, "unarmed" => 70}},
+            env: %{},
+            temp: %{}
+          }
+        )
+
       m = xuan_ku()
 
       assert match?({:ok, %LuohanZhen{}, _}, LuohanZhen.initiate(f, m))
     end
 
     test "已闯过阵（luohan_winner=1）→ :already_winner" do
-      f = shaolin_fighter(35, meta: %{
-        family: %{name: "少林派", generation: 35},
-        stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
-        env: %{"luohan_winner" => 1},
-        temp: %{}
-      })
+      f =
+        shaolin_fighter(35,
+          meta: %{
+            family: %{name: "少林派", generation: 35},
+            stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
+            env: %{"luohan_winner" => 1},
+            temp: %{}
+          }
+        )
+
       m = xuan_ku()
 
       assert LuohanZhen.initiate(f, m) == {:error, :already_winner}
     end
 
     test "已闯过阵（luohan_winner=true）→ :already_winner" do
-      f = shaolin_fighter(35, meta: %{
-        family: %{name: "少林派", generation: 35},
-        stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
-        env: %{"luohan_winner" => true},
-        temp: %{}
-      })
+      f =
+        shaolin_fighter(35,
+          meta: %{
+            family: %{name: "少林派", generation: 35},
+            stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
+            env: %{"luohan_winner" => true},
+            temp: %{}
+          }
+        )
+
       m = xuan_ku()
 
       assert LuohanZhen.initiate(f, m) == {:error, :already_winner}
     end
 
     test "辈份高于长老+2 → :generation_mismatch" do
-      f = shaolin_fighter(38, meta: %{
-        family: %{name: "少林派", generation: 38},
-        stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
-        env: %{}, temp: %{}
-      })
-      m = xuan_ku() # generation 35, 38 > 35+2
+      f =
+        shaolin_fighter(38,
+          meta: %{
+            family: %{name: "少林派", generation: 38},
+            stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
+            env: %{},
+            temp: %{}
+          }
+        )
+
+      # generation 35, 38 > 35+2
+      m = xuan_ku()
 
       assert LuohanZhen.initiate(f, m) == {:error, :generation_mismatch}
     end
 
     test "辈份等于长老+2 → 通过" do
-      f = shaolin_fighter(37, meta: %{
-        family: %{name: "少林派", generation: 37},
-        stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
-        env: %{}, temp: %{}
-      })
-      m = xuan_ku() # generation 35, 37 <= 35+2
+      f =
+        shaolin_fighter(37,
+          meta: %{
+            family: %{name: "少林派", generation: 37},
+            stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
+            env: %{},
+            temp: %{}
+          }
+        )
+
+      # generation 35, 37 <= 35+2
+      m = xuan_ku()
 
       assert match?({:ok, %LuohanZhen{}, _}, LuohanZhen.initiate(f, m))
     end
 
     test "非少林派玩家不受辈份限制" do
-      f = non_shaolin_fighter(meta: %{
-        family: %{name: "武当派", generation: 50},
-        stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
-        env: %{}, temp: %{}
-      })
-      m = xuan_ku() # generation 35, 50 > 35+2 but non-shaolin
+      f =
+        non_shaolin_fighter(
+          meta: %{
+            family: %{name: "武当派", generation: 50},
+            stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
+            env: %{},
+            temp: %{}
+          }
+        )
+
+      # generation 35, 50 > 35+2 but non-shaolin
+      m = xuan_ku()
 
       assert match?({:ok, %LuohanZhen{}, _}, LuohanZhen.initiate(f, m))
     end
 
     test "guilty>0 → :guilty" do
-      f = shaolin_fighter(35, meta: %{
-        family: %{name: "少林派", generation: 35},
-        stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
-        env: %{"guilty" => 2},
-        temp: %{}
-      })
+      f =
+        shaolin_fighter(35,
+          meta: %{
+            family: %{name: "少林派", generation: 35},
+            stats: %{skills: %{"strike" => 100, "unarmed" => 90}},
+            env: %{"guilty" => 2},
+            temp: %{}
+          }
+        )
+
       m = xuan_ku()
 
       assert LuohanZhen.initiate(f, m) == {:error, :guilty}
@@ -221,8 +275,14 @@ import Enum
       assert challenge.fighter_name == "测试玩家"
       assert challenge.master_asked == %{"xuanku" => true, "xuannan" => false}
       assert challenge.assigned_by == "xuanku"
-      assert challenge.temp_flags == %{}  # temp_flags set via effects
-      assert any?(effects, fn {:put_temp, "player:test", "xuanku-asked", 1} -> true; _ -> false end)
+      # temp_flags set via effects
+      assert challenge.temp_flags == %{}
+
+      assert any?(effects, fn
+               {:put_temp, "player:test", "xuanku-asked", 1} -> true
+               _ -> false
+             end)
+
       assert is_list(effects)
     end
 
@@ -234,8 +294,13 @@ import Enum
 
       assert challenge.master_asked == %{"xuanku" => false, "xuannan" => true}
       assert challenge.assigned_by == "xuannan"
-      assert challenge.temp_flags == %{}  # temp_flags is set via effects, not in struct
-      assert any?(effects, fn {:put_temp, "player:test", "xuannan-asked", 1} -> true; _ -> false end)
+      # temp_flags is set via effects, not in struct
+      assert challenge.temp_flags == %{}
+
+      assert any?(effects, fn
+               {:put_temp, "player:test", "xuannan-asked", 1} -> true
+               _ -> false
+             end)
     end
 
     test "无效参数 → {:error, :invalid_args}" do
@@ -246,21 +311,20 @@ import Enum
 
   describe "merge/2 双长老合并" do
     test "先问玄苦再问玄难，合并 master_asked 和 temp_flags" do
-      challenge =
-        %LuohanZhen{
-          fighter_id: "player:test",
-          fighter_name: "测试玩家",
-          fighter_room_id: "shaolin:wuchang",
-          state: :summoning,
-          master_asked: %{"xuanku" => true, "xuannan" => false},
-          temp_flags: %{"xuanku-asked" => 1},
-          wait_time: 0,
-          beat_count: 0,
-          round: 0,
-          timer_refs: %{},
-          result: nil,
-          assigned_by: "xuanku"
-        }
+      challenge = %LuohanZhen{
+        fighter_id: "player:test",
+        fighter_name: "测试玩家",
+        fighter_room_id: "shaolin:wuchang",
+        state: :summoning,
+        master_asked: %{"xuanku" => true, "xuannan" => false},
+        temp_flags: %{"xuanku-asked" => 1},
+        wait_time: 0,
+        beat_count: 0,
+        round: 0,
+        timer_refs: %{},
+        result: nil,
+        assigned_by: "xuanku"
+      }
 
       merged = LuohanZhen.merge(challenge, "xuannan")
 
@@ -269,21 +333,20 @@ import Enum
     end
 
     test "先问玄难再问玄苦，合并 master_asked 和 temp_flags" do
-      challenge =
-        %LuohanZhen{
-          fighter_id: "player:test",
-          fighter_name: "测试玩家",
-          fighter_room_id: "shaolin:wuchang",
-          state: :summoning,
-          master_asked: %{"xuanku" => false, "xuannan" => true},
-          temp_flags: %{"xuannan-asked" => 1},
-          wait_time: 0,
-          beat_count: 0,
-          round: 0,
-          timer_refs: %{},
-          result: nil,
-          assigned_by: "xuannan"
-        }
+      challenge = %LuohanZhen{
+        fighter_id: "player:test",
+        fighter_name: "测试玩家",
+        fighter_room_id: "shaolin:wuchang",
+        state: :summoning,
+        master_asked: %{"xuanku" => false, "xuannan" => true},
+        temp_flags: %{"xuannan-asked" => 1},
+        wait_time: 0,
+        beat_count: 0,
+        round: 0,
+        timer_refs: %{},
+        result: nil,
+        assigned_by: "xuannan"
+      }
 
       merged = LuohanZhen.merge(challenge, "xuanku")
 
@@ -292,18 +355,17 @@ import Enum
     end
 
     test "未知 master_side 不修改 temp_flags" do
-      challenge =
-        %LuohanZhen{
-          fighter_id: "player:test",
-          master_asked: %{"xuanku" => true, "xuannan" => false},
-          temp_flags: %{"xuanku-asked" => 1},
-          wait_time: 0,
-          beat_count: 0,
-          round: 0,
-          timer_refs: %{},
-          result: nil,
-          assigned_by: "xuanku"
-        }
+      challenge = %LuohanZhen{
+        fighter_id: "player:test",
+        master_asked: %{"xuanku" => true, "xuannan" => false},
+        temp_flags: %{"xuanku-asked" => 1},
+        wait_time: 0,
+        beat_count: 0,
+        round: 0,
+        timer_refs: %{},
+        result: nil,
+        assigned_by: "xuanku"
+      }
 
       merged = LuohanZhen.merge(challenge, "unknown")
 
@@ -327,7 +389,8 @@ import Enum
         timer_refs: %{},
         result: nil,
         assigned_by: "xuanku"
-      } |> Map.merge(Map.new(overrides))
+      }
+      |> Map.merge(Map.new(overrides))
     end
 
     test "wait_time>=300 → 超时，result=:timeout" do
@@ -339,8 +402,15 @@ import Enum
       assert c2.result == :timeout
       assert c2.temp_flags == %{}
       # do_back_effects contains broadcast, move_npc, etc. (not {:do_back, :timeout})
-      assert any?(effects, fn {:broadcast, "shaolin:wuchang", _} -> true; _ -> false end)
-      refute any?(effects, fn {:schedule_timer, _, _} -> true; _ -> false end)
+      assert any?(effects, fn
+               {:broadcast, "shaolin:wuchang", _} -> true
+               _ -> false
+             end)
+
+      refute any?(effects, fn
+               {:schedule_timer, _, _} -> true
+               _ -> false
+             end)
     end
 
     test "另一长老未被问 → 继续等待，wait_time+1，schedule :waiting" do
@@ -350,7 +420,11 @@ import Enum
 
       assert c2.state == :waiting
       assert c2.wait_time == 1
-      assert any?(effects, fn {:schedule_timer, :waiting, 1000} -> true; _ -> false end)
+
+      assert any?(effects, fn
+               {:schedule_timer, :waiting, 1000} -> true
+               _ -> false
+             end)
     end
 
     test "另一长老临时标志未设置 → 继续等待" do
@@ -360,20 +434,29 @@ import Enum
 
       assert c2.state == :waiting
       assert c2.wait_time == 1
-      assert any?(effects, fn {:schedule_timer, :waiting, 1000} -> true; _ -> false end)
+
+      assert any?(effects, fn
+               {:schedule_timer, :waiting, 1000} -> true
+               _ -> false
+             end)
     end
 
     test "双方长老均被问 → 进入 preparing，wait_time=0" do
-      c = waiting_challenge(
-        master_asked: %{"xuanku" => true, "xuannan" => true},
-        temp_flags: %{"xuanku-asked" => 1, "xuannan-asked" => 1}
-      )
+      c =
+        waiting_challenge(
+          master_asked: %{"xuanku" => true, "xuannan" => true},
+          temp_flags: %{"xuanku-asked" => 1, "xuannan-asked" => 1}
+        )
 
       {:ok, c2, effects} = LuohanZhen.waiting(c)
 
       assert c2.state == :preparing
       assert c2.wait_time == 0
-      assert any?(effects, fn {:schedule_timer, :fighting, 10_000} -> true; _ -> false end)
+
+      assert any?(effects, fn
+               {:schedule_timer, :fighting, 10_000} -> true
+               _ -> false
+             end)
     end
   end
 
@@ -410,12 +493,35 @@ import Enum
 
       {:ok, _c2, effects} = LuohanZhen.preparing(c)
 
-      assert any?(effects, fn {:move_npc, "shaolin_dao_jue", "shaolin:wuchang", "shaolin:houdian"} -> true; _ -> false end)
-      assert any?(effects, fn {:delete_exit, "shaolin:wuchang", "north"} -> true; _ -> false end)
-      assert any?(effects, fn {:delete_exit, "shaolin:wuchang", "south"} -> true; _ -> false end)
-      assert any?(effects, fn {:delete_exit, "shaolin:wuchang", "east"} -> true; _ -> false end)
-      assert any?(effects, fn {:delete_exit, "shaolin:wuchang", "west"} -> true; _ -> false end)
-      assert any?(effects, fn {:schedule_timer, :fighting, 10_000} -> true; _ -> false end)
+      assert any?(effects, fn
+               {:move_npc, "shaolin_dao_jue", "shaolin:wuchang", "shaolin:houdian"} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:delete_exit, "shaolin:wuchang", "north"} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:delete_exit, "shaolin:wuchang", "south"} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:delete_exit, "shaolin:wuchang", "east"} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:delete_exit, "shaolin:wuchang", "west"} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:schedule_timer, :fighting, 10_000} -> true
+               _ -> false
+             end)
     end
   end
 
@@ -434,7 +540,8 @@ import Enum
         timer_refs: %{},
         result: nil,
         assigned_by: "xuanku"
-      } |> Map.merge(Map.new(overrides))
+      }
+      |> Map.merge(Map.new(overrides))
     end
 
     test "round=0 → 移入第1位罗汉，round=1，schedule :fighting 2s" do
@@ -443,8 +550,16 @@ import Enum
       {:ok, c2, effects} = LuohanZhen.fighting(c, 0)
 
       assert c2.round == 1
-      assert any?(effects, fn {:move_npc, "shaolin_cheng_guan", _, "shaolin:wuchang"} -> true; _ -> false end)
-      assert any?(effects, fn {:schedule_timer, :fighting, 2_000} -> true; _ -> false end)
+
+      assert any?(effects, fn
+               {:move_npc, "shaolin_cheng_guan", _, "shaolin:wuchang"} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:schedule_timer, :fighting, 2_000} -> true
+               _ -> false
+             end)
     end
 
     test "round=1 → 移出第0位、移入第1位，round=2" do
@@ -453,8 +568,16 @@ import Enum
       {:ok, c2, effects} = LuohanZhen.fighting(c, 1)
 
       assert c2.round == 2
-      assert any?(effects, fn {:move_npc, "shaolin_cheng_guan", "shaolin:wuchang", "shaolin:luohan1"} -> true; _ -> false end)
-      assert any?(effects, fn {:move_npc, "shaolin_cheng_zhi", _, "shaolin:wuchang"} -> true; _ -> false end)
+
+      assert any?(effects, fn
+               {:move_npc, "shaolin_cheng_guan", "shaolin:wuchang", "shaolin:luohan1"} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:move_npc, "shaolin_cheng_zhi", _, "shaolin:wuchang"} -> true
+               _ -> false
+             end)
     end
 
     test "round=9, beat_count>=18 → result=:won, recruit_effects" do
@@ -464,7 +587,11 @@ import Enum
 
       assert c2.state == :finished
       assert c2.result == :won
-      assert any?(effects, fn {:schedule_timer, :do_back, 30_000} -> true; _ -> false end)
+
+      assert any?(effects, fn
+               {:schedule_timer, :do_back, 30_000} -> true
+               _ -> false
+             end)
     end
 
     test "round=9, beat_count<18 → result=:lost, do_back_effects" do
@@ -475,9 +602,20 @@ import Enum
       assert c2.state == :finished
       assert c2.result == :lost
       # do_back_effects contains broadcast, move_npc, delete_env, delete_temp, etc.
-      assert any?(effects, fn {:broadcast, "shaolin:wuchang", _} -> true; _ -> false end)
-      assert any?(effects, fn {:delete_env, "player:test", "assigned_fighter"} -> true; _ -> false end)
-      refute any?(effects, fn {:schedule_timer, _, _} -> true; _ -> false end)
+      assert any?(effects, fn
+               {:broadcast, "shaolin:wuchang", _} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:delete_env, "player:test", "assigned_fighter"} -> true
+               _ -> false
+             end)
+
+      refute any?(effects, fn
+               {:schedule_timer, _, _} -> true
+               _ -> false
+             end)
     end
 
     test "round<0 → {:error, :invalid_round}" do
@@ -504,7 +642,8 @@ import Enum
         timer_refs: %{},
         result: nil,
         assigned_by: "xuanku"
-      } |> Map.merge(Map.new(overrides))
+      }
+      |> Map.merge(Map.new(overrides))
     end
 
     test "同门少林玩家 → 恭喜文案 + 30s do_back" do
@@ -512,13 +651,31 @@ import Enum
 
       {:ok, _c2, effects} = LuohanZhen.do_recruit(c)
 
-      assert any?(effects, fn {:add_combat_exp, "player:test", 7500} -> true; _ -> false end)
-      assert any?(effects, fn {:set_env, "player:test", "luohan_winner", 1} -> true; _ -> false end)
+      assert any?(effects, fn
+               {:add_combat_exp, "player:test", 7500} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:set_env, "player:test", "luohan_winner", 1} -> true
+               _ -> false
+             end)
+
       assert any?(
-        effects,
-        fn {:broadcast, "shaolin:wuchang", msg} -> is_binary(msg) and String.contains?(msg, "恭喜你闯过了十八罗汉大阵"); _ -> false end
-      )
-      assert any?(effects, fn {:schedule_timer, :do_back, 30_000} -> true; _ -> false end)
+               effects,
+               fn
+                 {:broadcast, "shaolin:wuchang", msg} ->
+                   is_binary(msg) and String.contains?(msg, "恭喜你闯过了十八罗汉大阵")
+
+                 _ ->
+                   false
+               end
+             )
+
+      assert any?(effects, fn
+               {:schedule_timer, :do_back, 30_000} -> true
+               _ -> false
+             end)
     end
 
     test "非少林玩家 → 当前状态机层均返回少林文案（Coordinator 层再区分）" do
@@ -529,10 +686,20 @@ import Enum
       # shaolin_fighter?/1 在状态机层恒返回 true（fighter.meta 未纳入 Challenge 结构），
       # 实际的同门/异门区分在 Coordinator 执行时完成
       assert any?(
-        effects,
-        fn {:broadcast, "shaolin:wuchang", msg} -> is_binary(msg) and String.contains?(msg, "恭喜你闯过了十八罗汉大阵"); _ -> false end
-      )
-      assert any?(effects, fn {:schedule_timer, :do_back, 30_000} -> true; _ -> false end)
+               effects,
+               fn
+                 {:broadcast, "shaolin:wuchang", msg} ->
+                   is_binary(msg) and String.contains?(msg, "恭喜你闯过了十八罗汉大阵")
+
+                 _ ->
+                   false
+               end
+             )
+
+      assert any?(effects, fn
+               {:schedule_timer, :do_back, 30_000} -> true
+               _ -> false
+             end)
     end
   end
 
@@ -555,8 +722,16 @@ import Enum
 
       assert c2.state == :finished
       assert c2.result == :won
-      assert any?(effects, fn {:move_npc, "shaolin_dao_jue", "shaolin:houdian", "shaolin:wuchang"} -> true; _ -> false end)
-      assert any?(effects, fn {:delete_env, "player:test", "assigned_fighter"} -> true; _ -> false end)
+
+      assert any?(effects, fn
+               {:move_npc, "shaolin_dao_jue", "shaolin:houdian", "shaolin:wuchang"} -> true
+               _ -> false
+             end)
+
+      assert any?(effects, fn
+               {:delete_env, "player:test", "assigned_fighter"} -> true
+               _ -> false
+             end)
     end
   end
 end

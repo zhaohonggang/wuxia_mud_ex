@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.DuanjiaSword do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N向前跨上一步，一招「云横秦岭」，手中$w自左向右向$n的$l缓缓划去",
@@ -154,6 +153,6 @@ defmodule Kantele.Combat.Skills.DuanjiaSword do
       "jue" => Kantele.Combat.Skills.Performs.DuanjiaSword.Jue
     }
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

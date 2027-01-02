@@ -59,6 +59,7 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard.JidaTest do
       assert published(result) == [
                "你操起手中兵器向沙袋砍去，「哧”的一声沙袋应声而破，里面的沙流了一地。\n"
              ]
+
       # 持兵器时不扣气、不提升、不 busy
       assert character_of(result).meta.vitals.qi == 100
       assert character_of(result).meta.combat.busy == 0
@@ -96,6 +97,7 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard.JidaTest do
       assert c.meta.combat.busy <= 1
 
       assert published(result) == ["\n{npc}站稳马步，一掌一拳对着沙袋打了起来。\n"]
+
       assert output(result) ==
                "你在击打过程中领悟了不少「基本拳法」及「基本掌法」的窍门。\n"
     end
@@ -105,7 +107,8 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard.JidaTest do
 
       c = character_of(result)
       assert Stats.skill(c.meta.stats, "cuff") == 120
-      assert Stats.skill(c.meta.stats, "strike") == 80  # 50 + 30
+      # 50 + 30
+      assert Stats.skill(c.meta.stats, "strike") == 80
     end
 
     test "前导/尾随空白被 trim（`jida  shadai ` 同样成立）" do

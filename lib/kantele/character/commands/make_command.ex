@@ -207,11 +207,7 @@ defmodule Kantele.Character.MakeCommand do
       if skill_level < req_level do
         {:halt,
          {:error,
-          "你的#{get_skill_name(skill)}水平不够，还无法调剂#{
-            @recipes[
-              Map.keys(@recipes) |> Enum.find(fn k -> @recipes[k].skills == recipe.skills end)
-            ].name
-          }。"}}
+          "你的#{get_skill_name(skill)}水平不够，还无法调剂#{@recipes[Map.keys(@recipes) |> Enum.find(fn k -> @recipes[k].skills == recipe.skills end)].name}。"}}
       else
         {:cont, :ok}
       end

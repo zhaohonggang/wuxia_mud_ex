@@ -182,7 +182,7 @@ defmodule Kantele.Combat.Skills.BanruoZhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练般若掌必须空手。\n"}
 
       Stats.skill(stats, "force") < 30 ->

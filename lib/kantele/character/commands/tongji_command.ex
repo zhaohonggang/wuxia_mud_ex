@@ -75,26 +75,26 @@ defmodule Kantele.Character.TongjiCommand do
       [
         "\n以下为本MUD中掌握 #{skill_id} 的在线玩家。\n",
         @sep
-      ]
-      ++ Enum.map(skilled, fn char ->
-        age = Age.age(char)
+      ] ++
+        Enum.map(skilled, fn char ->
+          age = Age.age(char)
 
-        family_name =
-          char.meta.family
-          |> Map.get(:name)
-          |> case do
-            nil -> "无门派"
-            name -> name
-          end
+          family_name =
+            char.meta.family
+            |> Map.get(:name)
+            |> case do
+              nil -> "无门派"
+              name -> name
+            end
 
-        level = Stats.skill(char.meta.stats, skill_id)
+          level = Stats.skill(char.meta.stats, skill_id)
 
-        "#{char.name}(#{char.id}) \t\t年龄：#{age}\t所属门派：#{family_name}\t等级：#{level}\n"
-      end)
-      ++ [
-        "\n总共 #{count} 位玩家掌握#{skill_id}\n",
-        @sep
-      ]
+          "#{char.name}(#{char.id}) \t\t年龄：#{age}\t所属门派：#{family_name}\t等级：#{level}\n"
+        end) ++
+        [
+          "\n总共 #{count} 位玩家掌握#{skill_id}\n",
+          @sep
+        ]
 
     Enum.join(lines, "")
   end

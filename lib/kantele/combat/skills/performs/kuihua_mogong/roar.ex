@@ -64,12 +64,13 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Roar do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N气凝丹田，猛然一声尖啸，犹如鬼哭神嚎般，声音激荡刺耳，闻者心驰神摇，肝胆俱裂！\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // roar.c 鬼哭神嚎
   # 

@@ -38,6 +38,7 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch2Test do
       env: %{gender: Keyword.get(opts, :gender, "男性")},
       combat: %{equipped: Keyword.get(opts, :equipped, %{})}
     }
+
     %{meta: meta}
   end
 
@@ -51,7 +52,12 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch2Test do
   # ---- baicao-jue：medical / yaowang-miaoshu 门 ----
 
   test "baicao-jue：medical < 150 → 拦" do
-    assert_error("baicao-jue", stats(%{"yaowang-miaoshu" => 200, "baicao-jue" => 10}), char(), "基本医术造诣太浅")
+    assert_error(
+      "baicao-jue",
+      stats(%{"yaowang-miaoshu" => 200, "baicao-jue" => 10}),
+      char(),
+      "基本医术造诣太浅"
+    )
   end
 
   test "baicao-jue：yaowang-miaoshu < 150 → 拦" do
@@ -59,33 +65,68 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch2Test do
   end
 
   test "baicao-jue：medical < 本门 → 拦" do
-    assert_error("baicao-jue", stats(%{"medical" => 150, "yaowang-miaoshu" => 200, "baicao-jue" => 200}), char(), "基本医术水平有限")
+    assert_error(
+      "baicao-jue",
+      stats(%{"medical" => 150, "yaowang-miaoshu" => 200, "baicao-jue" => 200}),
+      char(),
+      "基本医术水平有限"
+    )
   end
 
   test "baicao-jue：yaowang-miaoshu < 本门 → 拦" do
-    assert_error("baicao-jue", stats(%{"medical" => 200, "yaowang-miaoshu" => 150, "baicao-jue" => 200}), char(), "药王妙术水平有限")
+    assert_error(
+      "baicao-jue",
+      stats(%{"medical" => 200, "yaowang-miaoshu" => 150, "baicao-jue" => 200}),
+      char(),
+      "药王妙术水平有限"
+    )
   end
 
   test "baicao-jue：全部达标 → :ok" do
-    assert :ok = learn("baicao-jue", stats(%{"medical" => 200, "yaowang-miaoshu" => 200, "baicao-jue" => 100}), char())
+    assert :ok =
+             learn(
+               "baicao-jue",
+               stats(%{"medical" => 200, "yaowang-miaoshu" => 200, "baicao-jue" => 100}),
+               char()
+             )
   end
 
   # ---- baji-quan：baihua-cuoquan / unarmed / cuff 门 ----
 
   test "baji-quan：baihua-cuoquan > 0 → 拦" do
-    assert_error("baji-quan", stats(%{"baihua-cuoquan" => 1, "unarmed" => 200, "cuff" => 200, "baji-quan" => 100}), char(), "已经练成了百花错拳")
+    assert_error(
+      "baji-quan",
+      stats(%{"baihua-cuoquan" => 1, "unarmed" => 200, "cuff" => 200, "baji-quan" => 100}),
+      char(),
+      "已经练成了百花错拳"
+    )
   end
 
   test "baji-quan：unarmed < 本门 → 拦" do
-    assert_error("baji-quan", stats(%{"unarmed" => 50, "cuff" => 200, "baji-quan" => 100}), char(), "基本拳脚火候不足")
+    assert_error(
+      "baji-quan",
+      stats(%{"unarmed" => 50, "cuff" => 200, "baji-quan" => 100}),
+      char(),
+      "基本拳脚火候不足"
+    )
   end
 
   test "baji-quan：cuff < 本门 → 拦" do
-    assert_error("baji-quan", stats(%{"unarmed" => 200, "cuff" => 50, "baji-quan" => 100}), char(), "拳法根基火候不足")
+    assert_error(
+      "baji-quan",
+      stats(%{"unarmed" => 200, "cuff" => 50, "baji-quan" => 100}),
+      char(),
+      "拳法根基火候不足"
+    )
   end
 
   test "baji-quan：全部达标 → :ok" do
-    assert :ok = learn("baji-quan", stats(%{"unarmed" => 200, "cuff" => 200, "baji-quan" => 100}), char())
+    assert :ok =
+             learn(
+               "baji-quan",
+               stats(%{"unarmed" => 200, "cuff" => 200, "baji-quan" => 100}),
+               char()
+             )
   end
 
   # ---- culture-cognize：恒拒绝 ----
@@ -103,7 +144,12 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch2Test do
   # ---- huzhao-shou：baihua-cuoquan / claw 门 ----
 
   test "huzhao-shou：baihua-cuoquan > 0 → 拦" do
-    assert_error("huzhao-shou", stats(%{"baihua-cuoquan" => 1, "claw" => 200, "huzhao-shou" => 100}), char(), "已经练成了百花错拳")
+    assert_error(
+      "huzhao-shou",
+      stats(%{"baihua-cuoquan" => 1, "claw" => 200, "huzhao-shou" => 100}),
+      char(),
+      "已经练成了百花错拳"
+    )
   end
 
   test "huzhao-shou：claw < 本门 → 拦" do
@@ -155,7 +201,12 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch2Test do
   # ---- necromancy：longxiang 门 ----
 
   test "necromancy：longxiang < 本门 → 拦" do
-    assert_error("necromancy", stats(%{"longxiang" => 50, "necromancy" => 100}), char(), "龙相般若功太低了")
+    assert_error(
+      "necromancy",
+      stats(%{"longxiang" => 50, "necromancy" => 100}),
+      char(),
+      "龙相般若功太低了"
+    )
   end
 
   test "necromancy：全部达标 → :ok" do
@@ -171,35 +222,62 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch2Test do
   # ---- wuxing-jueming：throwing 门 ----
 
   test "wuxing-jueming：throwing < 100 → 拦" do
-    assert_error("wuxing-jueming", stats(%{"throwing" => 50, "wuxing-jueming" => 10}), char(), "暗器技能不够娴熟")
+    assert_error(
+      "wuxing-jueming",
+      stats(%{"throwing" => 50, "wuxing-jueming" => 10}),
+      char(),
+      "暗器技能不够娴熟"
+    )
   end
 
   test "wuxing-jueming：throwing < 本门 → 拦" do
-    assert_error("wuxing-jueming", stats(%{"throwing" => 100, "wuxing-jueming" => 200}), char(), "基本暗器水平有限")
+    assert_error(
+      "wuxing-jueming",
+      stats(%{"throwing" => 100, "wuxing-jueming" => 200}),
+      char(),
+      "基本暗器水平有限"
+    )
   end
 
   test "wuxing-jueming：全部达标 → :ok" do
-    assert :ok = learn("wuxing-jueming", stats(%{"throwing" => 200, "wuxing-jueming" => 100}), char())
+    assert :ok =
+             learn("wuxing-jueming", stats(%{"throwing" => 200, "wuxing-jueming" => 100}), char())
   end
 
   # ---- xuwen-qixingding：throwing 门 ----
 
   test "xuwen-qixingding：throwing < 20 → 拦" do
-    assert_error("xuwen-qixingding", stats(%{"throwing" => 10, "xuwen-qixingding" => 10}), char(), "暗器技能不够娴熟")
+    assert_error(
+      "xuwen-qixingding",
+      stats(%{"throwing" => 10, "xuwen-qixingding" => 10}),
+      char(),
+      "暗器技能不够娴熟"
+    )
   end
 
   test "xuwen-qixingding：throwing < 本门 → 拦" do
-    assert_error("xuwen-qixingding", stats(%{"throwing" => 20, "xuwen-qixingding" => 100}), char(), "基本暗器水平有限")
+    assert_error(
+      "xuwen-qixingding",
+      stats(%{"throwing" => 20, "xuwen-qixingding" => 100}),
+      char(),
+      "基本暗器水平有限"
+    )
   end
 
   test "xuwen-qixingding：全部达标 → :ok" do
-    assert :ok = learn("xuwen-qixingding", stats(%{"throwing" => 200, "xuwen-qixingding" => 100}), char())
+    assert :ok =
+             learn(
+               "xuwen-qixingding",
+               stats(%{"throwing" => 200, "xuwen-qixingding" => 100}),
+               char()
+             )
   end
 
   # ---- 覆盖性：12 个技能均已注册并导出 valid_learn/2 ----
 
   test "12 个 arity-1 技能均已注册并可调用 valid_learn/2" do
-    for id <- ~w(baicao-jue baji-quan culture-cognize huntian-baojian huzhao-shou japanese necromancy russian tadpole technic-cognize wuxing-jueming xuwen-qixingding) do
+    for id <-
+          ~w(baicao-jue baji-quan culture-cognize huntian-baojian huzhao-shou japanese necromancy russian tadpole technic-cognize wuxing-jueming xuwen-qixingding) do
       assert Skills.get(id) != nil, "#{id} 未注册"
       assert function_exported?(Skills.get(id), :valid_learn, 2), "#{id} 缺 valid_learn/2"
     end
@@ -214,7 +292,9 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch2Test do
       %{meta: %{vitals: %{max_neili: 1000, neili: 1000}, env: %{gender: "无性"}}}
     ]
 
-    for id <- ~w(baicao-jue baji-quan culture-cognize huntian-baojian huzhao-shou japanese necromancy russian tadpole technic-cognize wuxing-jueming xuwen-qixingding), shape <- shapes do
+    for id <-
+          ~w(baicao-jue baji-quan culture-cognize huntian-baojian huzhao-shou japanese necromancy russian tadpole technic-cognize wuxing-jueming xuwen-qixingding),
+        shape <- shapes do
       case learn(id, stats(), shape) do
         :ok -> :ok
         {:error, message} -> assert is_binary(message) and message != ""

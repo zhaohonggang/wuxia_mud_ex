@@ -56,7 +56,7 @@ defmodule Kantele.World.XueshanCommentsTest do
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     Items.put("xueshan:cha", item(world, "cha"))
     %{world: world}
   end
@@ -88,6 +88,7 @@ defmodule Kantele.World.XueshanCommentsTest do
     assert {:ok, {Turn, :run}} = RoomActionHandlers.lookup("xueshan:chanshi", "do_turn")
 
     c = conn(player(room_id: "xueshan:chanshi"))
+
     assert Turn.run(c, %{verb: "turn", trailing: "other", room_id: "xueshan:chanshi"}) |> text() =~
              "你要转动什么？"
 
@@ -97,6 +98,7 @@ defmodule Kantele.World.XueshanCommentsTest do
 
   test "shenghu 圣湖迷阵：本门派 1 步、外门派 5 步与扣精/创副作用" do
     insider = player(family: %{name: "大轮寺"})
+
     assert {:block, "\n雾气散开，你的眼前豁然开朗起来。\n\n",
             [{:delete_temp, "taohua/steps"}, {:force_move, "xueshan:hubian1"}]} =
              XueshanShenghu.evaluate(insider, "east")
@@ -105,14 +107,20 @@ defmodule Kantele.World.XueshanCommentsTest do
              XueshanShenghu.evaluate(player(family: %{name: "血刀门"}), "south")
 
     outsider = player(family: %{name: "少林"})
+
     assert {:allow,
-            [{:damage, "jing", 5}, {:wound, "jing", 5}, {:vision, _},
-             {:set_temp, "taohua/steps", 1}]} = XueshanShenghu.evaluate(outsider, "east")
+            [
+              {:damage, "jing", 5},
+              {:wound, "jing", 5},
+              {:vision, _},
+              {:set_temp, "taohua/steps", 1}
+            ]} = XueshanShenghu.evaluate(outsider, "east")
 
     assert {:allow, [{:damage, "jing", 5}, {:wound, "jing", 5}, {:vision, _}]} =
              XueshanShenghu.evaluate(outsider, "north")
 
     near_exit = player(family: %{name: "少林"}, temp: %{"taohua/steps" => 4})
+
     assert {:block, "\n雾气散开，你的眼前豁然开朗起来。\n\n", effects} =
              XueshanShenghu.evaluate(near_exit, "east")
 
@@ -134,7 +142,9 @@ defmodule Kantele.World.XueshanCommentsTest do
 
     assert {:allow, []} = XueshanFamilyGuard.evaluate(insider, "northup", room1)
     assert {:allow, []} = XueshanFamilyGuard.evaluate(outsider, "west", room1)
-    assert {:allow, []} = XueshanFamilyGuard.evaluate(outsider, "northup", %{room1 | characters: %{}})
+
+    assert {:allow, []} =
+             XueshanFamilyGuard.evaluate(outsider, "northup", %{room1 | characters: %{}})
 
     room2 = %{
       id: "xueshan:cedian2",
@@ -145,7 +155,11 @@ defmodule Kantele.World.XueshanCommentsTest do
              XueshanFamilyGuard.evaluate(outsider, "northup", room2)
 
     assert {:block, "", []} =
-             XueshanBieyuan.evaluate(%{name: "守寺僧兵", meta: %{aliases: ["seng bing"]}}, "east", %{})
+             XueshanBieyuan.evaluate(
+               %{name: "守寺僧兵", meta: %{aliases: ["seng bing"]}},
+               "east",
+               %{}
+             )
 
     assert {:allow, []} = XueshanBieyuan.evaluate(outsider, "east", %{})
   end
@@ -242,6 +256,7 @@ defmodule Kantele.World.XueshanCommentsTest do
   } do
     cangjingge = room(world, "cangjingge")
     assert length(cangjingge.item_instances) == 3
+
     assert Enum.all?(cangjingge.item_instances, fn inst ->
              String.starts_with?(inst.item_id, "clone_lib:")
            end)

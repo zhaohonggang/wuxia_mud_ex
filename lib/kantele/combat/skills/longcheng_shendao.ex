@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.LongchengShendao do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w轻挥，一招「冬去春来」，身形一转，一刀向$n的$l撩去",
@@ -120,7 +119,9 @@ defmodule Kantele.Combat.Skills.LongchengShendao do
     end
   end
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 65 / neili 68（须持刀，由 practice 流程把关）"
@@ -162,9 +163,9 @@ defmodule Kantele.Combat.Skills.LongchengShendao do
       "fengyu" => Kantele.Combat.Skills.Performs.LongchengShendao.Fengyu
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

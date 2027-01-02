@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.YunheJian.Chong do
   @moduledoc """
   鹤冲九霄「chong」（对照 `kungfu/skill/yunhe-jian/chong.c`）
-
+  
   云鹤七剑绝技：需持剑、内功>=150、云鹤七剑>=100、真气>=100、激发 sword 为
   云鹤七剑、目标存活。命中判定 `ap/2 + random(ap) > 目标parry`（ap = sword）：
   命中造成 `50 + ap/2 + random(ap/2)`（外伤 25%）并扣 80 真气、忙乱 2；
   未命中扣 60 真气、忙乱 3。
-
+  
   核对说明：
   - 引子在攻击方广播，命中/落空在目标侧结算；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的

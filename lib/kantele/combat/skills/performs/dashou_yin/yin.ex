@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.DashouYin.Yin do
   @moduledoc """
   perform「金刚印」（source dashou-yin/yin.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 大手印>=100 → 真气>=150 →
   激发 hand 为大手印 → 准备大手印 → 目标存活。
   命中判定 `ap/2 + random(ap)`（`ap = hand + lamaism`）对目标 `parry`（`<1` 取 1）：
   命中则 `damage = ap/2 + random(ap)`、按 40% 计 qi 伤，攻击方扣 100 真气并忙乱 2；
   未命中扣 40 真气并忙乱 3。
-
+  
   核对说明：
   - `do_damage(..., UNARMED_ATTACK, damage, 40, ...)` 折算为
     `Vitals.damage(:qi, damage)` / `Vitals.wound(:qi, div(damage * 40, 100))`；
@@ -208,9 +208,7 @@ defmodule Kantele.Combat.Skills.Performs.DashouYin.Yin do
 
       # LPC: msg += HIR "结果$p" HIR "招架不及，被$P" HIR "这一下打得七窍生烟，吐血连连。\n" NOR;
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("结果$p招架不及，被$P这一下打得七窍生烟，吐血连连。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("结果$p招架不及，被$P这一下打得七窍生烟，吐血连连。\n", bindings))
       |> put_character(character)
     else
       # LPC: me->add("neili", -40); me->start_busy(3);
@@ -218,9 +216,7 @@ defmodule Kantele.Combat.Skills.Performs.DashouYin.Yin do
 
       # LPC: msg += CYN "可是$p" CYN "不慌不忙，巧妙的架开了$P" CYN "的金刚印。\n" NOR;
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p不慌不忙，巧妙的架开了$P的金刚印。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p不慌不忙，巧妙的架开了$P的金刚印。\n", bindings))
       |> put_character(character)
     end
   end

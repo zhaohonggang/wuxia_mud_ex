@@ -23,7 +23,6 @@ defmodule Kantele.World.RoomActions.MishiTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.MishiTest do
   @moduledoc """
   P5-6 门/容器第二批：两间石室「开盒取秘笈」移植测试。
@@ -152,8 +151,7 @@ defmodule Kantele.World.RoomActions.MishiTest do
     end
 
     test "错词 → 你想打开什么？" do
-      result =
-        TiezhangOpen.run(conn(@tiezhang_room), %{trailing: "box", room_id: @tiezhang_room})
+      result = TiezhangOpen.run(conn(@tiezhang_room), %{trailing: "box", room_id: @tiezhang_room})
 
       assert output(result) == "你想打开什么？\n"
       assert character_of(result).inventory == []
@@ -262,4 +260,3 @@ defmodule Kantele.World.RoomActions.MishiTest do
     end
   end
 end
-

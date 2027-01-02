@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Shield do
   @moduledoc """
   exert「shield / 龙象护体」（source longxiang-gong/exert/shield.c，inherit F_CLEAN_UP）
-
+  
   自身护体：`layer = min(龙象般若功/30, 13)`；门槛（按 .c 顺序）：仅自身 →
   `layer>=3` → 真气>=500 → 未在运功中。广播后按 skill 给 armor 临时加成
   `skill/2`，扣真气 100，置 `shield` 标记；战斗中忙乱 2。定时移除
   （remove_effect）未做 call_out 自动回收，仅保留其文案。
-
+  
   核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `.c` 的 `me->query_temp("shield")` 以 `combat.temp[:shield]` 代理。

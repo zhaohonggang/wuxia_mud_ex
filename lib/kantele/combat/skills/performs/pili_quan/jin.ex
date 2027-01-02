@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.PiliQuan.Jin do
   @moduledoc """
   perform「紫雷劲」（对照 `kungfu/skill/pili-quan/jin.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 霹雳神拳>=40 → 真气>=200 →
   准备 cuff 为霹雳神拳 → 目标存活。
   起手广播后由目标侧判定 `ap*2/3 + random(ap) > 目标招架`（`ap = 拳法`）：
   命中则 `damage = ap + random(ap/2)`、攻击方扣 120 真气并忙乱 2，目标受
   `do_damage(UNARMED_ATTACK, damage, 55)`；否则攻击方扣 80 真气并忙乱 3，
   广播「硬生生的挡开了」文案。
-
+  
   核对说明：
   - 两条分支的 neili 消耗/忙乱为命中相关，故经
     `Performs.feedback(attacker, neili, busy)` 回授攻击方；
@@ -183,7 +183,12 @@ defmodule Kantele.Combat.Skills.Performs.PiliQuan.Jin do
     if div(ap * 2, 3) + Engine.rand(rng, ap) > dp do
       Performs.feedback(attacker, 120, 2)
       damage = ap + Engine.rand(rng, div(ap, 2))
-      vitals = character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage * 55, 100))
+
+      vitals =
+        character.meta.vitals
+        |> Vitals.damage(:qi, damage)
+        |> Vitals.wound(:qi, div(damage * 55, 100))
+
       character = %{character | meta: %{character.meta | vitals: vitals}}
 
       conn
@@ -202,6 +207,7 @@ defmodule Kantele.Combat.Skills.Performs.PiliQuan.Jin do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // 紫雷劲
   # 

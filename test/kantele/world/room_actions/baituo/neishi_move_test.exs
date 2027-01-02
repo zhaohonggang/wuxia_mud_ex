@@ -55,4 +55,3 @@ defmodule Kantele.World.RoomActions.Baituo.Neishi.MoveTest do
     end
   end
 end
-

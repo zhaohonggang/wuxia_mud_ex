@@ -33,7 +33,11 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Quan do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "jiuyin-shengong")
-    ap = max(Stats.skill(stats, "unarmed"), Stats.skill(stats, "cuff")) + Stats.skill(stats, "martial-cognize")
+
+    ap =
+      max(Stats.skill(stats, "unarmed"), Stats.skill(stats, "cuff")) +
+        Stats.skill(stats, "martial-cognize")
+
     damage = div(ap, 2) + Engine.rand(rng, div(ap, 2))
 
     with {:ok, target} <- target(combat),
@@ -112,7 +116,10 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Quan do
     stats = character.meta.stats
     prepared_unarmed = Stats.prepared_perform(stats, "unarmed")
     prepared_cuff = Stats.prepared_perform(stats, "cuff")
-    ok_unarmed = prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
+
+    ok_unarmed =
+      prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
+
     ok_cuff = prepared_cuff != nil and hd(String.split(prepared_cuff, "/")) == "jiuyin-shengong"
 
     if not ok_unarmed and not ok_cuff do
@@ -145,7 +152,8 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Quan do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N一声冷哼，握拳击出，招式雄浑，难擢其威！\n",
-        [n1: character.name, n2: target.name]
+        n1: character.name,
+        n2: target.name
       )
     )
     |> put_character(character)
@@ -174,7 +182,9 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Quan do
 
     # LPC: dp = target->query_skill("dodge") + target->query("dex") * 20 +
     #          target->query_skill("martial-cognize", 1);
-    dp = Stats.skill(stats, "dodge") + Stats.query_dex(stats) * 20 + Stats.skill(stats, "martial-cognize")
+    dp =
+      Stats.skill(stats, "dodge") + Stats.query_dex(stats) * 20 +
+        Stats.skill(stats, "martial-cognize")
 
     if div(ap, 2) + Engine.rand(rng, ap) < dp do
       # LPC: 未命中
@@ -213,6 +223,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Quan do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // quan 九阴神拳
   # 

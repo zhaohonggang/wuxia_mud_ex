@@ -201,8 +201,10 @@ defmodule Kantele.Character.SleepConditionGateTest do
         )
 
       refute slept?(conn)
+
       # LPC: "你想合上眼睛好好睡上一觉，可是" + to_chinese(kc[i]) + "不断折磨着你…"
       assert output_text(conn) =~ "伤寒不断折磨着你，让你辗转难眠"
+
       # LPC: message("vision", me->name() + "看样子是想睡觉，可是辗转反侧，就是睡不着。")
       assert published_text(conn) =~ "看样子是想睡觉，可是辗转反侧，就是睡不着"
       # 没排唤醒
@@ -239,6 +241,7 @@ defmodule Kantele.Character.SleepConditionGateTest do
       conn = build_conn(player(%{"qi" => 1, "jing" => 1}))
       conn = Map.put(conn, :private, %{conn.private | room: @sleep_room})
       character = conn.character
+
       conn =
         Kalevala.Character.Conn.put_character(
           conn,

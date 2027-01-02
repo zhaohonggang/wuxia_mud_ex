@@ -1,13 +1,13 @@
 defmodule Kantele.World.GumuMasterdRandomTest do
   @moduledoc """
   #1004 古墓派 21 条 `teach_pfm` 的 `masterd.c random(4)/random(5)` 文案与动态敬称。
-
+  
   LPC `adm/daemons/masterd.c:77-105,214-261,300-334`：
   - 非同门 → `RANK_D->query_respect(who) + "与我" + family + "素无渊源，不知此话从何说起。"`；
   - 已学会 → `random(4)` 四句；
   - 未配 `msg1` → 演示文案 `random(4)`；
   - 成功私聊 → `random(5)` 五句。
-
+  
   UCL 曾把 `maxed`/`learned` 钉成固定一句，本批去掉这两键让既有引擎缺省分支按 LPC 随机；
   `family_deny` 用 `{respect}` 占位，在拒绝路径经 `SectMasterGrant` 替换。
   """
@@ -23,7 +23,7 @@ defmodule Kantele.World.GumuMasterdRandomTest do
   alias Kantele.World.NpcActions.Helpers
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     npcs =
       ["李莫愁", "林朝英", "小龙女", "杨过"]

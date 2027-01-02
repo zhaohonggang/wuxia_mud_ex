@@ -3,20 +3,20 @@ defmodule Kantele.Character.Stats do
 
   @moduledoc """
   角色的成长属性（对应 LPC dbase 中的 str/dex/con/int/combat_exp/potential/skills）
-
+  
   - `skills` 基础技能等级表，如 `%{"sword" => 12, "dodge" => 3}`
   - `mapped` 技能映射，如 `%{"sword" => "liuxin-jian"}`（对应 map_skill）
   - `performs` 已学会的绝招，如 `MapSet.new(["liuxin-jian/liu"])`
   - `tattoo` 纹身加成 `%{str: n, int: n, con: n, dex: n, per: n}`
   - `reborn` 转世属性加成 `%{str: n, int: n, con: n, dex: n}`
-
+  
   江湖数值（A11/链E 地基，对应 LPC score/weiwang/gongxian/shen）：
-
+  
   - `score` 江湖阅历
   - `weiwang` 威望
   - `gongxian` 门派贡献（拜师后击杀/任务累积）
   - `shen` 正邪（正数为正道；本期只存不用）
-
+  
   `stats` 会随 `Kalevala.Meta.Trim` 一起进房间侧角色副本（valid_leave 的
   `me->query_skill("force") < 500` 这类条件要读技能等级），而房间副本会被送到
   web 客户端做 JSON 编码（`Kalevala.Websocket.Handler`），所以这里必须有
@@ -113,7 +113,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   侧载 `skill_improved` 产生的私有文案（对应 LPC `tell_object/write`）。
-
+  
   `skill_notices` 不入库、不进 JSON；命令/事件层在渲染前用 `take_notices/1` 取走并清空。
   """
   def take_notices(%__MODULE__{} = stats) do
@@ -171,15 +171,15 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   查询某用法的有效等级（对应 LPC `feature/skill.c query_skill(skill)` 不带 raw）
-
+  
   LPC 原式：
-
+  
       s = query_temp("apply/" + skill);        // 装备/buff 的临时加成
       s += skills[skill] / 2;                  // 基本技能 —— 只算一半
       s += skills[skill_map[skill]];           // 已 map 的特技 —— 全值
-
+  
   三点都不可省：
-
+  
   1. **基本技能折半**。LPC 刻意让「基本功夫」只贡献一半，主力是特技。本仓早期
      实现返回 `skills[skill]` 全值，等于把所有有效等级抬高近一倍（`dodge`/`parry`
      的 ap/dp、`force` 的练功收益、`注内力` 的加成全被放大）。
@@ -187,7 +187,7 @@ defmodule Kantele.Character.Stats do
   3. **`apply/<usage>` 加成**。来自已装备物品的 `armor_prop`（护腕加各兵器技能）
      与 buff。`applies` 通常传 `Kantele.Character.Combat.effective_applies/1`
      的结果；不传则按 0 处理（等价于 LPC 的 `query_temp` 为空）。
-
+  
   例：基本内功 30 级 map 了 30 级特技，且身上有 `apply/force` +5 →
   `div(30,2) + 30 + 5 = 50`。
   """
@@ -220,7 +220,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   可用潜能 = 总潜能 - 已消耗（对应 LPC `potential - learned_points`，learn.c:124）
-
+  
   learned_points 是累计已用点数；potential 是累计总获得。
   """
   def available_potential(%__MODULE__{} = stats),
@@ -232,26 +232,26 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   可用潜能（对应 LPC `query("potential")`，即花费型潜能池）
-
+  
   等于 `available_potential/1`：总潜力减去已学点数。
   """
   def potential(%__MODULE__{} = stats), do: available_potential(stats)
 
   @doc """
   潜能上限（对应 LPC `clone/user/user.c:499-531` `query_potential_limit()`）。
-
+  
       i = 玄黄紫箐丹 2500 + 子午龙甲丹 2500 + 镇狱惊天丸 5000
       if (reborn)                       p = 150000
       else if (ultrap)                  p = 90000  + i
       else if (special_skill/potential) p = query_int()*200 + 50000 + i
       else                              p = query_int()*100 + 20000 + i
       return learned_points + p
-
+  
   `context` 可传角色 struct（自动从 `meta.env` / `attributes` 读取转世、大宗师、
   乾坤无量特技、三种丹药标记），也可传显式 flags map（`:reborn?` / `:ultrap?` /
   `:special_potential?` / `:xuanhuang?` / `:longjia?` / `:zhenyu?`）。无上下文按
   「四项皆无」计算。
-
+  
   旧实现 `learned_points + 100` 是 P0 期临时简化（源码注释原话「到期原型可替换
   为存储字段」），会把一切 `improve_potential` 奖励截断到 100 点。
   """
@@ -318,9 +318,9 @@ defmodule Kantele.Character.Stats do
 
   defp dan_bonus(opts),
     do:
-      (if(potential_flag?(opts, :xuanhuang?), do: 2500, else: 0)) +
-        (if(potential_flag?(opts, :longjia?), do: 2500, else: 0)) +
-        (if(potential_flag?(opts, :zhenyu?), do: 5000, else: 0))
+      if(potential_flag?(opts, :xuanhuang?), do: 2500, else: 0) +
+        if(potential_flag?(opts, :longjia?), do: 2500, else: 0) +
+        if(potential_flag?(opts, :zhenyu?), do: 5000, else: 0)
 
   defp potential_flag?(opts, key),
     do: potential_env?(opts, key) or potential_env?(opts, Atom.to_string(key))
@@ -338,7 +338,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   增减可用潜能（对应 LPC `add("potential", delta)`）
-
+  
   - `delta >= 0`：发放潜能，累计总潜力增加
   - `delta < 0`：消耗可用潜能，记入已学点数
   """
@@ -358,13 +358,13 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   提升潜能（对应 LPC `user.c:573-582` `improve_potential/2`）：发放可用潜能。
-
+  
       max = query_potential_limit() - query("potential");
       if (max <= 0) return 0;
       if (n > max) n = max;
       add("potential", n);
       return n;
-
+  
   注意 LPC 这里减的是**累计总潜能字段** `stats.potential`（不是可用潜能），
   故 `room = potential_limit(stats, context) - stats.potential`。
   `context` 语义同 `potential_limit/2`；LPC 返回实际发放点数，EX 返回新 stats，
@@ -389,11 +389,11 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   D4: 预备某用法的绝招（对应 LPC `prepare <skill>`）
-
+  
   - `usage` 是用法字符串。如 "sword"、"unarmed"、"force" 等。
   - `perform_id` 是要预备的绝招 ID。如 "huashan-jian/jie" 等。
   - 返回新的 stats，或 `{:error, reason}` 元组
-
+  
   规则：
   - 必须已学会对应的绝招（通过 perform_known?/2）
   - 必须未激活对应用法的特技（mapped/2 返回特技 ID）
@@ -409,11 +409,12 @@ defmodule Kantele.Character.Stats do
 
       true ->
         skill_id = String.split(perform_id, "/", parts: 2) |> List.first()
+
         case Skills.get(skill_id) do
           mod when is_atom(mod) ->
             if Code.ensure_loaded?(mod) and
-               function_exported?(mod, :valid_enable, 1) and
-               not mod.valid_enable(usage) do
+                 function_exported?(mod, :valid_enable, 1) and
+                 not mod.valid_enable(usage) do
               {:error, "#{perform_id} 不能预备到 #{usage}。\n"}
             else
               {:ok, %{stats | prepared: Map.put(prepared(stats), usage, perform_id)}}
@@ -472,7 +473,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   提升技能等级（对应 LPC improve_skill）：技能 +1，返回 {新stats, 是否升级成功}
-
+  
   技能等级上限由调用方在适当地方校验（如 level_gate）；此处只负责 +1。
   """
   def improve_skill(%__MODULE__{} = stats, skill_name) do
@@ -482,7 +483,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   设置技能绝对等级（对应 LPC `set_skill` / `setsk` 巫师命令）。
-
+  
   等级须为非负整数；写入 `stats.skills[skill_name]`。等级上限由调用方
   （如 level_gate）另行校验，此处只负责赋值。
   """
@@ -493,7 +494,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   删除技能键（对应 LPC `me->delete_skill(skill_name)`）。
-
+  
   仅从 `stats.skills` 移除该键；不改写 `mapped`（LPC 的 `delete_skill` 也只删技能表）。
   """
   def delete_skill(%__MODULE__{} = stats, skill_name) do
@@ -513,7 +514,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   查询派生臂力（query_str）：base + tattoo + reborn + max(拳脚类技能)/10 + temp_apply
-
+  
   拳脚类技能取 unarmed/cuff/finger/strike/hand/claw 中的最大值。
   """
   def query_str(%__MODULE__{} = stats, temp_applies) do
@@ -532,7 +533,8 @@ defmodule Kantele.Character.Stats do
   def query_str(%__MODULE__{} = stats), do: query_str(stats, %{})
 
   # 裸 map 切片（如 %{"force" => 200, "str" => 40}），供测试使用
-  def query_str(%{str: str, skills: skills} = stats) when is_map(skills), do: query_str(stats, %{})
+  def query_str(%{str: str, skills: skills} = stats) when is_map(skills),
+    do: query_str(stats, %{})
 
   def query_str(%{str: str, skills: skills} = stats, temp_applies) when is_map(skills) do
     base = str || 0
@@ -540,8 +542,10 @@ defmodule Kantele.Character.Stats do
     reborn = get_in(Map.get(stats, :reborn, %{}), [:str]) || 0
     temp = Map.get(temp_applies, :str) || 0
 
-    melee = ~w(unarmed cuff finger strike hand claw)a
-    |> Enum.map(fn skill_name -> {skill_name, Map.get(skills, skill_name, 0)} end)
+    melee =
+      ~w(unarmed cuff finger strike hand claw)a
+      |> Enum.map(fn skill_name -> {skill_name, Map.get(skills, skill_name, 0)} end)
+
     max_skill = Enum.max_by(melee, fn {_k, v} -> v end, fn -> {nil, 0} end) |> elem(1)
     skill_bonus = div(max_skill, 10)
 
@@ -617,7 +621,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   查询派生容貌（query_per）：base + tattoo + temp_apply - age_penalty
-
+  
   年龄惩罚：>30 起每 10 年减 1，上限 6。
   """
   def query_per(%__MODULE__{} = stats, temp_applies \\ %{}, age \\ 30) do
@@ -642,7 +646,7 @@ defmodule Kantele.Character.Stats do
 
   @doc """
   查询派生福缘（query_kar）：base + temp_apply
-
+  
   福缘无纹身/转世/技能加成（LPC 仅 `me->query("kar")` 取基础值），故只叠加
   临时加成（来自 combat.temp 的临时 buff）。
   """

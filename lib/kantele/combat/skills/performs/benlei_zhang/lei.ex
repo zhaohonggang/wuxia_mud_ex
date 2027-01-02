@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.BenleiZhang.Lei do
   @moduledoc """
   perform「雷霆万钧」（source benlei-zhang/lei.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：未持兵器 → 霹雳奔雷掌>=120 → 激发 strike 为霹雳奔雷掌 →
   准备 strike 招式 → 真气>=400 → 目标存活。
   命中判定 `random(strike) > parry/2`；命中时伤害
   `benlei_zhang*3 + random(benlei_zhang*5)`；
   命中扣 300 真气并忙乱 3，失手扣 200 真气并忙乱 2。
-
+  
   核对说明：
   - `do_damage` 的第 5 参 `percent` 为护甲穿透比例，已用 `Vitals.damage_pierce/5`
     实现（percent=25，目标 `effective_applies[:armor]` 参与伤害衰减）；
@@ -52,7 +52,9 @@ defmodule Kantele.Combat.Skills.Performs.BenleiZhang.Lei do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: skill,
           damage: damage,
@@ -93,7 +95,8 @@ defmodule Kantele.Combat.Skills.Performs.BenleiZhang.Lei do
       Stats.skill(stats, "benlei-zhang") < 120 ->
         {:error, "你的霹雳奔雷掌还不够娴熟，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -104,7 +107,8 @@ defmodule Kantele.Combat.Skills.Performs.BenleiZhang.Lei do
       Stats.mapped(stats, "strike") != "benlei-zhang" ->
         {:error, "你没有激发霹雳奔雷掌，难以施展#{@move_name}。\n"}
 
-      Stats.prepared_perform(stats, "strike") == nil or String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "benlei-zhang" ->
+      Stats.prepared_perform(stats, "strike") == nil or
+          String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "benlei-zhang" ->
         {:error, "你没有准备霹雳奔雷掌，难以施展#{@move_name}。\n"}
 
       true ->

@@ -20,13 +20,16 @@ defmodule Kantele.Character.BankCommandTransferTest do
           case Process.whereis(Presence) do
             pid when is_pid(pid) ->
               if Process.alive?(pid), do: GenServer.stop(Presence, :normal, :infinity)
-            _ -> :ok
+
+            _ ->
+              :ok
           end
         end)
 
       {:error, {:already_started, _pid}} ->
         :ok
     end
+
     :ok
   end
 
@@ -72,8 +75,7 @@ defmodule Kantele.Character.BankCommandTransferTest do
       # 发起方扣款
       assert updated_meta(conn).bank_coins == 10_000
       # 目标方贷记（Presence 里的角色 struct 已被更新）
-      online_target =
-        Enum.find(Presence.characters(), fn c -> c.name == "李四" end)
+      online_target = Enum.find(Presence.characters(), fn c -> c.name == "李四" end)
       assert online_target.meta.bank_coins == 10_000
     end
 
@@ -87,8 +89,7 @@ defmodule Kantele.Character.BankCommandTransferTest do
       conn = BankCommand.run(build_conn(sender), %{"rest" => "transfer 1 gold to 李四"})
 
       assert updated_meta(conn).bank_coins == 10_000
-      online_target =
-        Enum.find(Presence.characters(), fn c -> c.name == "李四" end)
+      online_target = Enum.find(Presence.characters(), fn c -> c.name == "李四" end)
       assert online_target.meta.bank_coins == 15_000
     end
 
@@ -217,6 +218,7 @@ defmodule Kantele.Character.BankCommandTransferTest do
           bank_coins: 20_000,
           combat: %Combat{enemies: [%{name: "敌人", pid: self()}]}
         )
+
       conn = BankCommand.run(build_conn(sender), %{"rest" => "transfer 1 gold to 李四"})
       assert output_text(conn) =~ "我这儿正忙着呢"
       assert updated_meta(conn).bank_coins == 20_000

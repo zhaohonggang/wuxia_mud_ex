@@ -40,13 +40,19 @@ defmodule Kantele.World.RoomActions.Xiakedao.Yadi.Push do
 
     if Push.neili(char) > 150 do
       conn
-      |> Push.reveal(room_id, "west", "xiakedao:shidong9", @opened,
-        [{room_id, "west", @closed}], 5)
+      |> Push.reveal(
+        room_id,
+        "west",
+        "xiakedao:shidong9",
+        @opened,
+        [{room_id, "west", @closed}],
+        5
+      )
       |> Push.deduct_neili(150)
-      else
-        conn = Push.set_neili(conn, 0)
-        Push.broadcast(conn, room_id, @weak)
-      end
+    else
+      conn = Push.set_neili(conn, 0)
+      Push.broadcast(conn, room_id, @weak)
+    end
   end
 
   defp has_swim?(%{meta: %{temp: temp}}) when is_map(temp),

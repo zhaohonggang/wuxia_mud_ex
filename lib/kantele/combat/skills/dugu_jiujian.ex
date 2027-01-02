@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.DuguJiujian do
   @moduledoc """
   独孤九剑（对应 ExKantele.Combat.Skills.DuguJiujian）
-
+  
   双表切换：普通招式表 @actions / 无招境界 @actions2
   """
   use Kantele.Combat.Skill
@@ -297,7 +297,7 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
         {:error, "你的天资不足，无法理解独孤九剑的剑意。\n"}
 
       Skill.mark?(character, "can_learn/dugu-jiujian/nothing") and
-          Stats.con(stats) < 36 and Stats.dex(stats) < 36 ->
+        Stats.con(stats) < 36 and Stats.dex(stats) < 36 ->
         {:error, "你先天根骨或身法不足，无法体会独孤九剑的剑意。\n"}
 
       personality == "心狠手辣" ->
@@ -429,7 +429,7 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
 
   defp dugu_improve(stats, character, marks, _key, _style, lvl, threshold, _i)
        when lvl <= threshold,
-  do: {marks, [], stats, character}
+       do: {marks, [], stats, character}
 
   defp dugu_improve(stats, character, marks, key, style, _lvl, _threshold, i) do
     cond do
@@ -476,5 +476,4 @@ defmodule Kantele.Combat.Skills.DuguJiujian do
   # 与 LPC 未设定时 `query()` 返回 0 等价（`nil == "X"` 假、`nil != "X"` 真）。
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
-
 end

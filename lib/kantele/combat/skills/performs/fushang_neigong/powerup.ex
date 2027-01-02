@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.FushangNeigong.Powerup do
   @moduledoc """
   exert「powerup」（source fushang-neigong/powerup.c）
-
+  
   门槛（按 `.c` 顺序）：目标为自身 → 内力>=100 → 未在运功。
   扣 90 内力；`attack`=`defense`=`force/3`；持续 `force` 秒；
   战斗中忙乱 3；到期回收加成。
-
+  
   核对说明：
   - `apply/attack`、`apply/defense` 临时加成与 `set_temp("powerup")` 由引擎 buff
     机制承担（真实运行为 `Kantele.Combat.Skills.FushangNeigong.Powerup` 的

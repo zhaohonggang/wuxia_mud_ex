@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.QiankunJian.Riyue do
   @moduledoc """
   日月乾坤「riyue」（对照 `kungfu/skill/qiankun-jian/riyue.c`）
-
+  
   乾坤剑法绝技：需持剑、内功>=220、乾坤神剑>=150、真气>=400、
   激发 sword 为乾坤神剑、目标存活。命中判定
   `ap/2 + random(ap*2) > 目标parry`（ap = 自身 sword）：命中后
   `attack_time = 4 + random(ap/45)`（上限 6）、临时 `apply/attack += ap/10`；
   未命中则 `attack_time = 4`。连出 `attack_time` 击后扣
   `attack_time*20` 真气，忙乱 `1 + random(attack_time)`。
-
+  
   核对说明：
   - LPC 的 `attack_time` 次 `COMBAT_D->do_attack`（完整管线）折算为逐击命中
     判定 + 伤害（同 `biyan_dao/luo.ex`）；

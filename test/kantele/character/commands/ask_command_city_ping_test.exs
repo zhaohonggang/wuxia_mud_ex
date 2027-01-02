@@ -81,7 +81,10 @@ defmodule Kantele.Character.AskCommandCityPingTest do
 
   test "ask 平一指 about job：strip_about 后英文关键字同样命中" do
     result =
-      AskCommand.run(conn_with_ping(player()), %{"name" => "ping yi zhi", "keyword" => "about job"})
+      AskCommand.run(conn_with_ping(player()), %{
+        "name" => "ping yi zhi",
+        "keyword" => "about job"
+      })
 
     assert updated_char(result).meta.temp["job/peiyao"] == 1
     assert output_text(result) =~ "帮我配药(peiyao)吧"

@@ -29,9 +29,11 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
     {"baituo-xinfa", ["hamagong"]},
     {"emei-xinfa", ["wudang-xinfa", "linji-zhuang", "taiji-shengong"]},
     {"guixi-gong", ["huagong-dafa", "freezing-force"]},
-    {"henshan-xinfa", ["huashan-xinfa", "zixia-shengong", "songshan-xinfa", "hanbing-zhenqi", "zhenyue-jue"]},
+    {"henshan-xinfa",
+     ["huashan-xinfa", "zixia-shengong", "songshan-xinfa", "hanbing-zhenqi", "zhenyue-jue"]},
     {"honghua-xinfa", ["yijinjing", "taiji-shengong", "tianchi-neigong", "zhanshen-xinjing"]},
-    {"huashan-xinfa", ["henshan-xinfa", "zixia-shengong", "songshan-xinfa", "hanbing-zhenqi", "zhenyue-jue"]},
+    {"huashan-xinfa",
+     ["henshan-xinfa", "zixia-shengong", "songshan-xinfa", "hanbing-zhenqi", "zhenyue-jue"]},
     {"jiaohua-neigong", ["huntian-qigong"]},
     {"jueqing-xinfa", ["tianlei-shengong", "tiezhang-xinfa", "fenxin-jue"]},
     {"kunlun-xinfa", ["kunlun-xinfa", "liangyi-shengong"]},
@@ -41,24 +43,65 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
     {"mizong-neigong", ["longxiang-gong", "xiaowuxiang", "xuedao-dafa"]},
     {"murong-xinfa", ["zihui-xinfa"]},
     {"qingcheng-neigong", ["qingcheng-neigong", "changqing-shengong"]},
-    {"quanzhen-xinfa", ["xiantian-gong", "suxin-jue", "yunv-xinjing", "duanshi-xinfa", "kurong-changong", "xuanmen-neigong"]},
+    {"quanzhen-xinfa",
+     [
+       "xiantian-gong",
+       "suxin-jue",
+       "yunv-xinjing",
+       "duanshi-xinfa",
+       "kurong-changong",
+       "xuanmen-neigong"
+     ]},
     {"riyue-xinfa", ["tianhuan-shenjue", "xuantian-wujigong", "wuzheng-xinfa"]},
     {"shangjia-neigong", ["shangjia-neigong", "bagua-xinfa", "nei-bagua"]},
     {"shaolin-xinfa", ["yijinjing", "taiji-shengong", "wudang-xinfa", "hunyuan-yiqi"]},
-    {"songshan-xinfa", ["huashan-xinfa", "henshan-xinfa", "zixia-shengong", "hanbing-zhenqi", "zhenyue-jue"]},
+    {"songshan-xinfa",
+     ["huashan-xinfa", "henshan-xinfa", "zixia-shengong", "hanbing-zhenqi", "zhenyue-jue"]},
     {"suxin-jue", ["yunv-xinjing", "xuanmen-neigong", "xiantian-gong", "quanzhen-xinfa"]},
     {"tiezhang-xinfa", ["tianlei-shengong", "jueqing-xinfa", "fenxin-jue"]},
-    {"wudang-xinfa", ["yijinjing", "taiji-shengong", "linji-zhuang", "emei-xinfa", "shaolin-xinfa", "hunyuan-yiqi"]},
+    {"wudang-xinfa",
+     [
+       "yijinjing",
+       "taiji-shengong",
+       "linji-zhuang",
+       "emei-xinfa",
+       "shaolin-xinfa",
+       "hunyuan-yiqi"
+     ]},
     {"wudu-xinfa", ["hamagong", "xiuluo-yinshagong", "shunxi-qianli"]},
     {"wuliang-xinfa", ["dahai-wuliang", "lingjiu-xinfa", "bahuang-gong", "wudoumi-shengong"]},
     {"wuzheng-xinfa", ["tianhuan-shenjue", "xuantian-wujigong", "riyue-xinfa"]},
     {"xiaoyao-xinfa", ["beiming-shengong", "lingjiu-xinfa", "bahuang-gong", "xiaowuxiang"]},
     {"xueshan-neigong", ["xueshan-neigong", "wuwang-shengong"]},
-    {"yaogu-xinfa", ["shennong-xinjing", "yaogu-xinfa", "lengyue-shengong", "hujia-neigong", "danyang-tunafa", "miaojia-neigong"]},
+    {"yaogu-xinfa",
+     [
+       "shennong-xinjing",
+       "yaogu-xinfa",
+       "lengyue-shengong",
+       "hujia-neigong",
+       "danyang-tunafa",
+       "miaojia-neigong"
+     ]},
     {"hamagong", ["baituo-xinfa"]},
-    {"xiantian-gong", ["quanzhen-xinfa", "duanshi-xinfa", "suxin-jue", "yunv-xinjing", "kurong-changong", "xuanmen-neigong"]},
+    {"xiantian-gong",
+     [
+       "quanzhen-xinfa",
+       "duanshi-xinfa",
+       "suxin-jue",
+       "yunv-xinjing",
+       "kurong-changong",
+       "xuanmen-neigong"
+     ]},
     {"xuedao-dafa", ["longxiang-gong", "xiaowuxiang", "mizong-neigong"]},
-    {"shennong-xinjing", ["shennong-xinjing", "yaogu-xinfa", "lengyue-shengong", "hujia-neigong", "danyang-tunafa", "miaojia-neigong"]},
+    {"shennong-xinjing",
+     [
+       "shennong-xinjing",
+       "yaogu-xinfa",
+       "lengyue-shengong",
+       "hujia-neigong",
+       "danyang-tunafa",
+       "miaojia-neigong"
+     ]},
     {"tianchi-neigong", ["zhanshen-xinjing", "honghua-xinfa"]},
     {"yunv-xinfa", ["suxin-jue", "quanzhen-xinfa"]}
   ]
@@ -129,7 +172,11 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
 
     test "四项基础属性与技能门槛全满足则放行" do
       assert mod("hamagong").valid_learn(
-               stats(%{str: 50, con: 50, skills: %{"force" => 300, "strike" => 300, "poison" => 300}}),
+               stats(%{
+                 str: 50,
+                 con: 50,
+                 skills: %{"force" => 300, "strike" => 300, "poison" => 300}
+               }),
                male_char()
              ) == :ok
     end
@@ -146,7 +193,9 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
 
     test "无性且自身等级 > 49 被拒" do
       assert mod("hamagong").valid_learn(
-               stats(%{skills: %{"hamagong" => 50, "force" => 300, "strike" => 300, "poison" => 300}}),
+               stats(%{
+                 skills: %{"hamagong" => 50, "force" => 300, "strike" => 300, "poison" => 300}
+               }),
                none_char()
              ) == {:error, "你无根无性，阴阳不调，难以领会高深的蛤蟆功。\n"}
     end
@@ -192,7 +241,11 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
 
     test "全满足则放行" do
       assert mod("xiantian-gong").valid_learn(
-               stats(%{int: 50, con: 50, skills: %{"force" => 300, "unarmed" => 300, "taoism" => 400}}),
+               stats(%{
+                 int: 50,
+                 con: 50,
+                 skills: %{"force" => 300, "unarmed" => 300, "taoism" => 400}
+               }),
                male_char()
              ) == :ok
     end
@@ -213,7 +266,11 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
 
     test "非男性被拒" do
       assert mod("xiantian-gong").valid_learn(
-               stats(%{int: 50, con: 50, skills: %{"force" => 300, "unarmed" => 300, "taoism" => 400}}),
+               stats(%{
+                 int: 50,
+                 con: 50,
+                 skills: %{"force" => 300, "unarmed" => 300, "taoism" => 400}
+               }),
                none_char()
              ) == {:error, "先天功乃是纯阳玄功，只有男子方可修习。\n"}
     end
@@ -302,7 +359,8 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
 
   describe "shennong-xinjing valid_learn/2 门槛（LPC 保真）" do
     test "全满足则放行" do
-      assert mod("shennong-xinjing").valid_learn(stats(%{skills: %{"force" => 100}}), male_char()) == :ok
+      assert mod("shennong-xinjing").valid_learn(stats(%{skills: %{"force" => 100}}), male_char()) ==
+               :ok
     end
 
     test "无性且自身等级 > 99 被拒" do
@@ -320,7 +378,8 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
 
   describe "tianchi-neigong valid_learn/2 门槛（LPC 保真）" do
     test "全满足则放行" do
-      assert mod("tianchi-neigong").valid_learn(stats(%{skills: %{"force" => 100}}), male_char()) == :ok
+      assert mod("tianchi-neigong").valid_learn(stats(%{skills: %{"force" => 100}}), male_char()) ==
+               :ok
     end
 
     test "force < 60 被拒" do
@@ -338,26 +397,41 @@ defmodule Kantele.Combat.SkillsPhantomForceTest do
 
   describe "yunv-xinfa valid_learn/2 门槛（LPC 保真）" do
     test "全满足则放行" do
-      assert mod("yunv-xinfa").valid_learn(stats(%{int: 50, skills: %{"force" => 300}}), male_char()) == :ok
+      assert mod("yunv-xinfa").valid_learn(
+               stats(%{int: 50, skills: %{"force" => 300}}),
+               male_char()
+             ) == :ok
     end
 
     test "无性被拒" do
-      assert mod("yunv-xinfa").valid_learn(stats(%{int: 50, skills: %{"force" => 300}}), none_char()) ==
+      assert mod("yunv-xinfa").valid_learn(
+               stats(%{int: 50, skills: %{"force" => 300}}),
+               none_char()
+             ) ==
                {:error, "你无根无性，阴阳难调，不能修习玉女心经。\n"}
     end
 
     test "force < 150 被拒" do
-      assert mod("yunv-xinfa").valid_learn(stats(%{int: 50, skills: %{"force" => 10}}), male_char()) ==
+      assert mod("yunv-xinfa").valid_learn(
+               stats(%{int: 50, skills: %{"force" => 10}}),
+               male_char()
+             ) ==
                {:error, "你的基本内功火候还不够，不能修习玉女心经。\n"}
     end
 
     test "int < 32 被拒" do
-      assert mod("yunv-xinfa").valid_learn(stats(%{int: 10, skills: %{"force" => 300}}), male_char()) ==
+      assert mod("yunv-xinfa").valid_learn(
+               stats(%{int: 10, skills: %{"force" => 300}}),
+               male_char()
+             ) ==
                {:error, "你的先天悟性不足，无法领悟玉女心经。\n"}
     end
 
     test "max_neili < 2000 被拒" do
-      assert mod("yunv-xinfa").valid_learn(stats(%{int: 50, skills: %{"force" => 300}}), male_char(1000)) ==
+      assert mod("yunv-xinfa").valid_learn(
+               stats(%{int: 50, skills: %{"force" => 300}}),
+               male_char(1000)
+             ) ==
                {:error, "你的内力修为不足，难以领会玉女心经。\n"}
     end
   end

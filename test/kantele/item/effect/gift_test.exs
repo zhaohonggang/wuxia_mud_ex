@@ -1,7 +1,7 @@
 defmodule Kantele.Item.Effect.GiftTest do
   @moduledoc """
   天赋仙丹（LPC `clone/fam/gift/gift.c::do_effect` + perwan/kardan/youthdan）测试。
-
+  
   盯四件事：
   1. `gift.c` 逐行：`no_gift` 拒绝、四档特技加成、计数（all/gift_all/fail/succeed）、
      `all > 10` 无效、`random(100) >= point` 判失败、成功属性 +1 与文案；
@@ -303,7 +303,7 @@ defmodule Kantele.Item.Effect.GiftTest do
 
   describe "真实世界数据（clone_lib.ucl）" do
     test "12 颗天赋仙丹带 effect.kind = gift，point 按 50/70/85 分档；perwan/kardan/youthdan 已补入" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       for {key, point} <- [
             {"str1", 50},

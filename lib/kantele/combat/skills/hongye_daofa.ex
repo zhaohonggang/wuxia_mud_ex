@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.HongyeDaofa do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w轻挥，一招「冬去春来」，身形一转，一刀向$n的$l撩去",
@@ -170,5 +169,4 @@ defmodule Kantele.Combat.Skills.HongyeDaofa do
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

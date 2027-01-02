@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.QiulinShiye do
   @moduledoc """
   秋林师业（对照 `kungfu/skill/qiulin-shiye.c`）
-
+  
   空手/轻功载体：`valid_enable("unarmed")` / `valid_enable("dodge")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/qiulin_shiye/`。
-
+  
   核对说明：
   - LPC `valid_learn` 为 `return 1`（无门槛），本版同样放行；
   - LPC `practice_skill` 已迁移：qi<40 时拒（由 practice 流程的体力检查把关），扣 qi 30、不耗 neili；
@@ -33,7 +33,8 @@ defmodule Kantele.Combat.Skills.QiulinShiye do
       character.meta.vitals.qi < 40 ->
         {:error, "你的体力太差了，不能练秋林拾叶。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -43,7 +44,7 @@ defmodule Kantele.Combat.Skills.QiulinShiye do
     "只见$n略一低头，形似弯腰拾叶，轻而易举的躲过$N这一招。\n",
     "但是$n目光流转，双肩微动，脚步轻移已避开了$N的攻击。\n",
     "然而$n微微移步向前，仿佛直走中宫却又飘忽不定，$N的攻势全部落空。\n但是$n身形如竹叶飞舞，随风绕着$N的出招飘动，好象要击中，却若无物。\n",
-    "可是$n身随意转，仿佛闲庭散步，人却已在数丈以外，闪过了这一招。\n",
+    "可是$n身随意转，仿佛闲庭散步，人却已在数丈以外，闪过了这一招。\n"
   ]
 
   @impl true

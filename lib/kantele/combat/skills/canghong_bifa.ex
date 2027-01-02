@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.CanghongBifa do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N吐气开声一招「泣」字诀，$w如灵蛇吞吐，向$n白海穴戳去",
@@ -160,9 +159,9 @@ defmodule Kantele.Combat.Skills.CanghongBifa do
   def perform_list() do
     %{"jing" => Kantele.Combat.Skills.Performs.CanghongBifa.Jing}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

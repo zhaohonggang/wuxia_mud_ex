@@ -50,7 +50,8 @@ defmodule Kantele.Combat.Skills.KunlunQifa do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够，没有办法练习昆仑器法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

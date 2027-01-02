@@ -89,7 +89,14 @@ defmodule Kantele.World.GumuCommentsTest do
     no_mark = %{c | character: %{c.character | meta: %{meta | marks: %{}}}}
     assert text(Mishi2.Think.run(no_mark, params)) == "你研究了半天，却发现墙壁上的心法甚难领悟。\n"
 
-    low_force = %{c | character: %{c.character | meta: %{meta | stats: %{meta.stats | skills: %{"force" => 29, "yunv-xinjing" => 200}}}}}
+    low_force = %{
+      c
+      | character: %{
+          c.character
+          | meta: %{meta | stats: %{meta.stats | skills: %{"force" => 29, "yunv-xinjing" => 200}}}
+        }
+    }
+
     assert text(Mishi2.Think.run(low_force, params)) == "你的内功修为不够，无法领悟墙上的心法。\n"
   end
 
@@ -121,10 +128,18 @@ defmodule Kantele.World.GumuCommentsTest do
     c = conn(char(meta: meta))
     params = %{room_id: "gumu:zhengting"}
 
-    busy = %{c | character: %{c.character | meta: %{meta | combat: Combat.start_busy(Combat.new(), 2)}}}
+    busy = %{
+      c
+      | character: %{c.character | meta: %{meta | combat: Combat.start_busy(Combat.new(), 2)}}
+    }
+
     assert text(Zhengting.Sleep.run(busy, params)) =~ "内息未定"
 
-    low = %{c | character: %{c.character | meta: %{meta | vitals: %{meta.vitals | max_neili: 100}}}}
+    low = %{
+      c
+      | character: %{c.character | meta: %{meta | vitals: %{meta.vitals | max_neili: 100}}}
+    }
+
     assert text(Zhengting.Sleep.run(low, params)) == "你现在的内力修为太低无法抵御寒玉床的寒气，去练练再来吧。\n"
 
     high_outsider = %{
@@ -151,7 +166,9 @@ defmodule Kantele.World.GumuCommentsTest do
   test "山洞 valid_leave：非古墓派 westdown 被拦，古墓派放行并播报入水文案" do
     room = %{
       id: "gumu:shandong",
-      exit_vetoes: [%{condition: "gumu_shandong_dive(me, dir)", direction: "westdown", message: @block_msg}]
+      exit_vetoes: [
+        %{condition: "gumu_shandong_dive(me, dir)", direction: "westdown", message: @block_msg}
+      ]
     }
 
     outsider = char(meta: %PlayerMeta{family: %{name: "丐帮"}})
@@ -169,7 +186,7 @@ defmodule Kantele.World.GumuCommentsTest do
     assert {:ok, {Kantele.World.RoomActions.Gumu.Mumen.Move, :run}} =
              RoomActionHandlers.lookup("gumu:mumen", "do_move")
 
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     mumen = Enum.find(world.rooms, &(&1.id == "gumu:mumen"))
     assert mumen.behavior == "guarded_exit"
     assert "south" in mumen.behavior_config.guard_directions
@@ -206,7 +223,8 @@ defmodule Kantele.World.GumuCommentsTest do
     ping = InteractionFixtures.item(id: "gumu:ping", name: "蜂浆瓶", meta: %{jian: 5})
     inst = InteractionFixtures.instance(id: "ping-1", item: ping)
 
-    base = InteractionFixtures.player(id: "player:gumu", room_id: "gumu:zhengting", inventory: [inst])
+    base =
+      InteractionFixtures.player(id: "player:gumu", room_id: "gumu:zhengting", inventory: [inst])
 
     player = %{
       base

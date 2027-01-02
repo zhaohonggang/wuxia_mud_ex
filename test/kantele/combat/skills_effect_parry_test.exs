@@ -23,13 +23,33 @@ defmodule Kantele.Combat.SkillsEffectParryTest do
     {BoyunSuowu, "boyun-suowu", [{80, 0}, {200, 50}, {280, 80}, {350, 100}], 120},
     {DafumoQuan, "dafumo-quan", [{80, 0}, {200, 50}, {280, 80}, {350, 100}], 120},
     {DuguJiujian, "dugu-jiujian",
-     [{90, 0}, {100, 50}, {125, 55}, {150, 60}, {175, 65}, {200, 70}, {225, 75},
-      {250, 80}, {275, 90}, {325, 100}, {350, 110}], 120},
+     [
+       {90, 0},
+       {100, 50},
+       {125, 55},
+       {150, 60},
+       {175, 65},
+       {200, 70},
+       {225, 75},
+       {250, 80},
+       {275, 90},
+       {325, 100},
+       {350, 110}
+     ], 120},
     {JingangBuhuaiti, "jingang-buhuaiti",
      [{100, 0}, {150, 50}, {200, 60}, {250, 70}, {300, 80}, {350, 90}, {400, 100}], 120},
     {JinzhongZhao, "jinzhong-zhao",
-     [{100, 0}, {150, 20}, {200, 30}, {250, 40}, {300, 50}, {350, 60}, {400, 80},
-      {480, 90}, {500, 100}], 120},
+     [
+       {100, 0},
+       {150, 20},
+       {200, 30},
+       {250, 40},
+       {300, 50},
+       {350, 60},
+       {400, 80},
+       {480, 90},
+       {500, 100}
+     ], 120},
     {JiuyangShengong, "jiuyang-shengong",
      [{150, 0}, {200, 50}, {250, 60}, {300, 70}, {350, 80}, {400, 90}], 100},
     {KongmingQuan, "kongming-quan", [{80, 0}, {200, 50}, {280, 80}, {350, 100}], 120},
@@ -82,7 +102,11 @@ defmodule Kantele.Combat.SkillsEffectParryTest do
   test "sword 专属技能非剑武器或无武器时返回 0" do
     for {module, skill_id, _ladder, _final} <- @ladders,
         skill_id in ["dugu-jiujian", "taiji-jian"] do
-      assert module.query_effect_parry(context(skill_id, 400) |> Map.put(:weapon_skill_type, "blade")) == 0
+      assert module.query_effect_parry(
+               context(skill_id, 400)
+               |> Map.put(:weapon_skill_type, "blade")
+             ) == 0
+
       assert module.query_effect_parry(%{skills: %{skill_id => 400}}) == 0
     end
   end

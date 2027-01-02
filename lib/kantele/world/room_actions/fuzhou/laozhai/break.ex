@@ -22,13 +22,18 @@ defmodule Kantele.World.RoomActions.Fuzhou.Laozhai.Break do
         if Break.neili(Break.current(conn)) >= 200 do
           conn
           |> Break.broadcast(room_id, "只听轰然一声巨响，$N把门给震开了。\n")
-          |> Break.reveal(room_id, "north", "fuzhou:houyuan", "",
+          |> Break.reveal(
+            room_id,
+            "north",
+            "fuzhou:houyuan",
+            "",
             {5, "门上的砖头瓦块稀里花拉坍塌下来，又挡住了小门。\n"}
           )
           |> Break.deduct_neili(200)
         else
           conn
-          |> Break.broadcast(room_id,
+          |> Break.broadcast(
+            room_id,
             "$N大吼一声“开！”，双掌同时向门拍去。\n结果大门被震得砰的一声，灰尘四处飞扬。\n"
           )
           |> Break.set_neili(0)

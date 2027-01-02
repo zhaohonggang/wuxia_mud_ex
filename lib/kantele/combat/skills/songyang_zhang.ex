@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.SongyangZhang do
   @moduledoc """
   武学实装「songyang-zhang」（源 songyang-zhang.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -135,7 +135,8 @@ defmodule Kantele.Combat.Skills.SongyangZhang do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练嵩阳掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -157,7 +158,7 @@ defmodule Kantele.Combat.Skills.SongyangZhang do
     end
   end
 
-    @doc """
+  @doc """
   学习门槛（对照 `songyang-zhang.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
   @impl true
@@ -167,14 +168,19 @@ defmodule Kantele.Combat.Skills.SongyangZhang do
     cond do
       Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练嵩阳掌必须空手。\n"}
+
       Stats.effective(stats, "force") < 80 ->
         {:error, "你的内功火候不够，无法学嵩阳掌。\n"}
+
       not is_integer(max_neili) or max_neili < 400 ->
         {:error, "你的内力太弱，无法嵩阳掌。\n"}
+
       Stats.skill(stats, "strike") < 80 ->
         {:error, "你的基本掌法火候太浅。\n"}
+
       Stats.skill(stats, "strike") < Stats.skill(stats, id()) ->
         {:error, "你的基本掌法水平有限，无法领会更高深的嵩阳掌。\n"}
+
       true ->
         :ok
     end
@@ -182,9 +188,10 @@ defmodule Kantele.Combat.Skills.SongyangZhang do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
-@impl true
+  @impl true
   def perform_list() do
     %{
       "ying" => Kantele.Combat.Skills.Performs.SongyangZhang.Ying

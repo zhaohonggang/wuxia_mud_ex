@@ -138,8 +138,11 @@ defmodule Kantele.Character.MoveCommand do
   # 特殊方向
   def enter(conn, params) do
     room_id = conn.character.room_id
+
     case try_room_action(conn, params, room_id, "enter") do
-      {:ok, conn} -> assign(conn, :prompt, false)
+      {:ok, conn} ->
+        assign(conn, :prompt, false)
+
       :not_handled ->
         conn
         |> request_movement("enter")
@@ -161,8 +164,11 @@ defmodule Kantele.Character.MoveCommand do
 
   def climb(conn, params) do
     room_id = conn.character.room_id
+
     case try_room_action(conn, params, room_id, "climb") do
-      {:ok, conn} -> assign(conn, :prompt, false)
+      {:ok, conn} ->
+        assign(conn, :prompt, false)
+
       :not_handled ->
         conn
         |> request_movement("climb")
@@ -175,6 +181,7 @@ defmodule Kantele.Character.MoveCommand do
   # 否则返回 :not_handled，由上层回退为普通移动方向。
   defp try_room_action(conn, params, room_id, verb) do
     actions = Room.actions_by_id(room_id)
+
     case Map.get(actions, verb) do
       nil ->
         :not_handled

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.DagouBang.Tian do
   @moduledoc """
   天下无狗「tian」（对照 `kungfu/skill/dagou-bang/tian.c`）
-
+  
   门槛：杖、打狗棒法>=220、激发 staff=打狗棒法、force>=300、neili>=500。
   攻击方算 `ap = 打狗棒法 + begging + martial-cognize`，目标侧以
   `ap/2 + random(ap)` 对抗 `dodge + count + martial-cognize`：命中
   `attack_time = 5 + random(ap/45)`、`count = ap/6`；失手 `attack_time = 5`、
   `count = ap/12`（`attack_time` 上限 9）。攻击方按 `attack_time*30` 扣内力、
   busy `1+random(attack_time)`。
-
+  
   核对说明：LPC 逐次 `do_attack`，本实现折算为一次合计伤害；
   `family/beggarlvl` 加成未建模。
   """

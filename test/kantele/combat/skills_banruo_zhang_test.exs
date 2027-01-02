@@ -22,16 +22,33 @@ defmodule Kantele.Combat.SkillsBanruoZhangTest do
   alias Kantele.Combat.Skills.BanruoZhang
   alias Kantele.Combat.Engine
 
-  defp rng, do: fn _ -> 1 end  # NewRandom 取最靠前可用招式（索引 0）
+  # NewRandom 取最靠前可用招式（索引 0）
+  defp rng, do: fn _ -> 1 end
 
   @expected_lvls [0, 10, 20, 40, 70, 90, 110, 130, 140, 150]
   @expected_names [
-    "横空出世", "长虹贯日", "云断秦岭", "铁索拦江", "狂风卷地",
-    "怀中抱月", "高山流水", "摘星换斗", "翻江搅海", "金刚伏魔"
+    "横空出世",
+    "长虹贯日",
+    "云断秦岭",
+    "铁索拦江",
+    "狂风卷地",
+    "怀中抱月",
+    "高山流水",
+    "摘星换斗",
+    "翻江搅海",
+    "金刚伏魔"
   ]
   @expected_damage_types [
-    "瘀伤", "瘀伤", "劈伤", "瘀伤", "瘀伤",
-    "瘀伤", "瘀伤", "劈伤", "瘀伤", "瘀伤"
+    "瘀伤",
+    "瘀伤",
+    "劈伤",
+    "瘀伤",
+    "瘀伤",
+    "瘀伤",
+    "瘀伤",
+    "劈伤",
+    "瘀伤",
+    "瘀伤"
   ]
 
   describe "招式表长度与 LPC 对照（10 式）" do
@@ -98,7 +115,7 @@ defmodule Kantele.Combat.SkillsBanruoZhangTest do
 
       for _ <- 1..20 do
         assert BanruoZhang.query_action(300, rng(), attacker) ==
-               BanruoZhang.query_action(300, rng())
+                 BanruoZhang.query_action(300, rng())
       end
     end
 
@@ -167,18 +184,21 @@ defmodule Kantele.Combat.SkillsBanruoZhangTest do
 
     test "force < 30 被拒（内功火候不够）" do
       stats = stats(20, 100, 100)
+
       assert BanruoZhang.valid_learn(stats, char_with_max_neili(200)) ==
                {:error, "你的内功火候不够，无法练般若掌。\n"}
     end
 
     test "max_neili < 100 被拒（内力太弱）" do
       stats = stats(30, 100, 100)
+
       assert BanruoZhang.valid_learn(stats, char_with_max_neili(50)) ==
                {:error, "你的内力太弱，无法练般若掌。\n"}
     end
 
     test "strike < banruo-zhang 被拒（基本掌法火候水平有限）" do
       stats = stats(30, 50, 100)
+
       assert BanruoZhang.valid_learn(stats, char_with_max_neili(200)) ==
                {:error, "你的基本掌法火候水平有限，无法领会更高深的般若功。\n"}
     end

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.QuanzhenJian.Ding do
   @moduledoc """
   定阳针「ding」（对照 `kungfu/skill/quanzhen-jian/ding.c`）
-
+  
   全真剑法单体攻击：需持剑、全真剑法>=100、内功>=150、真气>=150、激发 sword 为
   全真剑法、目标存活。攻击方恒忙乱 2；命中判定
   `random(自身force) > 目标force/2`：命中造成
   `全真剑法 + force + xiantian-gong + random(该值/3)`（外伤 50%）并扣 80 真气；
   未命中扣 30 真气。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `.c` 引子被 `+` 断为两段字面量（`…一式「定阳针` / `」斜斜刺出。`），

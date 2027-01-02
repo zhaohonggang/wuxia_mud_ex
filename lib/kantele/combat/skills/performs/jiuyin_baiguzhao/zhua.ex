@@ -153,7 +153,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -195,7 +195,10 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
         #          me->query_skill("force") < target->query_skill("force"))
         attacker_max_neili < div(target_max_neili * 4, 5) and attacker_force < target_force ->
           # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
-          character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+          character = %{
+            character
+            | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+          }
 
           conn
           |> Broadcast.publish(
@@ -261,7 +264,10 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
             |> Enum.join("")
 
           # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
-          character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+          character = %{
+            character
+            | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+          }
 
           conn
           |> Broadcast.publish(Messages.interpolate(msg, bindings))
@@ -272,7 +278,10 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
       Performs.feedback(attacker, 0, 2)
 
       # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
-      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      character = %{
+        character
+        | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+      }
 
       conn
       |> Broadcast.publish(
@@ -284,6 +293,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinBaiguzhao.Zhua do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // zhua.c 九阴白骨爪 - 九阴神抓
   # 

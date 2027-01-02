@@ -90,8 +90,7 @@ defmodule Kantele.Item.Effect.Pill do
         case Map.get(store, key) do
           last when is_integer(last) ->
             if System.system_time(:second) - last < secs do
-              {:reject,
-               Map.get(effect, :cooldown_text, "你刚服用过药，药力尚未化开。\n")}
+              {:reject, Map.get(effect, :cooldown_text, "你刚服用过药，药力尚未化开。\n")}
             else
               :ok
             end

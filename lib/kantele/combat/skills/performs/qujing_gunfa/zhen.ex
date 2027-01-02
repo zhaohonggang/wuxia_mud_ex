@@ -1,16 +1,16 @@
 defmodule Kantele.Combat.Skills.Performs.QujingGunfa.Zhen do
   @moduledoc """
   perform「震雷乾坤」（对照 `kungfu/skill/qujing-gunfa/zhen.c`）
-
+  
   门槛：棍类武器、neili>=300、max_neili>=4000、qujing-gunfa>=200、force>=350、
   激发 club 为 qujing-gunfa 且 force ∈ {hunyuan-yiqi,yijinjing,luohan-fumogong}、
   目标存活且战斗中。
-
+  
   攻击方发 `perform-incoming`；先以 `ap/2 + random(ap*2)`（ap=club）对目标
   `dp=parry` 判定「气势压制」：命中则临时加成 attack/damage 各 `ap/5`，随后
   连出 10 击 `do_attack`；未命中则无加成。
   攻击方扣 200 内力并忙乱 `1+random(9)`（由目标侧 `combat/perform-feedback` 回执）。
-
+  
   核对说明：
   - LPC 的 10 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/10` 基础伤害 + 与「气势压制」同构的命中判定
@@ -101,7 +101,7 @@ defmodule Kantele.Combat.Skills.Performs.QujingGunfa.Zhen do
     stats = character.meta.stats
 
     cond do
-      not (Stats.mapped(stats, "force") in ["hunyuan-yiqi", "yijinjing", "luohan-fumogong"]) ->
+      Stats.mapped(stats, "force") not in ["hunyuan-yiqi", "yijinjing", "luohan-fumogong"] ->
         {:error, "你现在没有激发少林内功为内功，难以施展#{@move_name}。\n"}
 
       Stats.mapped(stats, "club") != "qujing-gunfa" ->

@@ -2,10 +2,10 @@ defmodule Kantele.World.RoomActions.CloseActionTest.FakeRoom do
   @moduledoc """
   `{:global, {Kalevala.World.Room, room_id}}` 的最小替身（同
   `DynamicExitTest.FakeRoom`），额外携带从 UCL 加载的 `action_config`。
-
+  
   **全模块只注册一次**（`setup_all` 起、`setup` 复位）—— `:global` 的名字注销是
   异步的，按测试反复 stop/start 在高并发全量跑里必然撞 `already started`。
-
+  
   `action_config` 由 `start_link/1` 的 `template`（`Loader.load/0` 里的真实
   `%Room{}`）带入，`reset/1` 保留它、只清空 `exits` / `state`。
   """
@@ -65,20 +65,20 @@ end
 defmodule Kantele.World.RoomActions.CloseActionTest do
   @moduledoc """
   `do_close` 房间动词 handler 的独立测试（数据驱动重构试点：`close`）。
-
+  
   覆盖 8 个 `do_close` handler：
-
+  
   - `lingxiao:gate` / `shaolin:smdian`：双向门 + 2 秒后真正关（`close` 立刻播报）
   - `guanwai:xiuxishi` / `huashan:xiuxishi`：双向门，立刻关
   - `foshan:pm_restroom`：wiz_level 门槛（普通玩家 `:not_handled`）
   - `hangzhou:loveroom`：单向 `down` 出口 + `temp["plugin"]` 置位
   - `room:qianting` / `room:zoudao`：盘龙居双向木门 + 取消自动关门定时器
-
+  
   这些用例原分散在 `room_actions_test.exs` 的 `DoubleGateTest` / `DynamicExitTest`
   / `OpenCloseTest` / `PanlongDoorTest` 四个模块里，按「数据驱动重构 SOP 步骤 1」
   原样搬到本文件（只做搬迁与调用点整理，未新增断言）；`open` 等其它动词的用例
   仍留在原模块。
-
+  
   `DynamicExit` 原语（`close/4`、`close_after/5`、`cancel_close/2` 等）属于多动词
   共用的底层能力，其单测仍在 `DynamicExitTest`。
   """
@@ -127,7 +127,7 @@ defmodule Kantele.World.RoomActions.CloseActionTest do
   setup_all do
     # `action_config` 从真实 UCL 加载（`Loader.load/0`），测试直接验证世界数据；
     # FakeRoom 只保留其中的 `action_config`，exits / state 仍从空房间起。
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     templates = Map.new(world.rooms, &{&1.id, &1})
 
     pids =

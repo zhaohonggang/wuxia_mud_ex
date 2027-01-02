@@ -37,7 +37,10 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhi do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "jiuyin-shengong")
-    ap = max(Stats.skill(stats, "unarmed"), Stats.skill(stats, "finger")) + Stats.skill(stats, "martial-cognize")
+
+    ap =
+      max(Stats.skill(stats, "unarmed"), Stats.skill(stats, "finger")) +
+        Stats.skill(stats, "martial-cognize")
 
     with :ok <- check_perform_known(character),
          {:ok, target} <- target(combat),
@@ -116,8 +119,12 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhi do
     stats = character.meta.stats
     prepared_finger = Stats.prepared_perform(stats, "finger")
     prepared_unarmed = Stats.prepared_perform(stats, "unarmed")
-    ok_finger = prepared_finger != nil and hd(String.split(prepared_finger, "/")) == "jiuyin-shengong"
-    ok_unarmed = prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
+
+    ok_finger =
+      prepared_finger != nil and hd(String.split(prepared_finger, "/")) == "jiuyin-shengong"
+
+    ok_unarmed =
+      prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
 
     if not ok_finger and not ok_unarmed do
       {:error, "你没有准备使用九阴神功，无法施展#{@move_name}。\n"}
@@ -147,7 +154,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhi do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(lead, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(lead, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -187,13 +194,16 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhi do
         # LPC: msg += "$n不及多想，连忙抵挡，全然无法反击。\n";
         #          if (!target->is_busy()) target->start_busy(4 + random(skill / 30));
         combat = character.meta.combat
-        combat = if not Combat.busy?(combat), do: Combat.start_busy(combat, 4 + Engine.rand(rng, div(skill, 30))), else: combat
+
+        combat =
+          if not Combat.busy?(combat),
+            do: Combat.start_busy(combat, 4 + Engine.rand(rng, div(skill, 30))),
+            else: combat
+
         character = %{character | meta: %{character.meta | combat: combat}}
 
         conn
-        |> Broadcast.publish(
-          Messages.interpolate("$n不及多想，连忙抵挡，全然无法反击。\n", bindings)
-        )
+        |> Broadcast.publish(Messages.interpolate("$n不及多想，连忙抵挡，全然无法反击。\n", bindings))
         |> put_character(character)
       end
     else
@@ -201,9 +211,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhi do
       Performs.feedback(attacker, 0, 3 + Engine.rand(rng, 2))
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("不过$n紧守门户，不露半点破绽。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("不过$n紧守门户，不露半点破绽。\n", bindings))
       |> put_character(character)
     end
   end
@@ -255,7 +263,8 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhi do
     #      else msg = "$n勉力抵挡，一时间再也无力反击。\n";
     weapon = Combat.weapon(combat)
 
-    if weapon != nil and div(Engine.rand(rng, ap), 2) > dp and Map.get(weapon, :skill_type) != "pin" do
+    if weapon != nil and div(Engine.rand(rng, ap), 2) > dp and
+         Map.get(weapon, :skill_type) != "pin" do
       weapon_name = Map.get(weapon, :name)
       combat = Combat.unequip(combat, :weapon)
       character = %{character | meta: %{character.meta | combat: combat}}
@@ -268,9 +277,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhi do
       |> put_character(character)
     else
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$n勉力抵挡，一时间再也无力反击。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$n勉力抵挡，一时间再也无力反击。\n", bindings))
       |> put_character(character)
     end
   end

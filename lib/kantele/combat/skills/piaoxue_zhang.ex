@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.PiaoxueZhang do
   @moduledoc """
   武学实装「piaoxue-zhang」（源 piaoxue-zhang.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（末式「极意」已按 LPC 公式实装，见 @ultimate + ultimate_values/2）
@@ -125,7 +125,8 @@ defmodule Kantele.Combat.Skills.PiaoxueZhang do
       character.meta.vitals.neili < 120 ->
         {:error, "你的内力不够练习飘雪穿云掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -135,7 +136,7 @@ defmodule Kantele.Combat.Skills.PiaoxueZhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练飘雪穿云掌必须空手。\n"}
 
       Stats.con(stats) < 28 ->

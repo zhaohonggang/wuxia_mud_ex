@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HuoyanDao.Yan do
   @moduledoc """
   perform「天寰神炎」（source huoyan-dao/yan.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手 →
   基本内功>=200 → 火焰刀>=150 → 真气>=600 且 内力上限>=2000 →
   激发 strike 为火焰刀 → 准备 strike 为火焰刀 →
   副手（hand）未背密宗大手印 → 目标存活。
   起手广播后连出 5 击（`COMBAT_D->do_attack`）。
   攻击方扣 500 真气并忙乱 `3+random(2)`（均为无条件）。
-
+  
   核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level` 基础判定 + 伤害（与 `honglian_dao/huo.ex` 同构）；
@@ -240,6 +240,7 @@ defmodule Kantele.Combat.Skills.Performs.HuoyanDao.Yan do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

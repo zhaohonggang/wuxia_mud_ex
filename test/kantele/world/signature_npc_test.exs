@@ -5,7 +5,7 @@ defmodule Kantele.World.SignatureNpcTest do
 
   describe "隐世之境 signature 区（Q6 特色 NPC 数据驱动）" do
     setup do
-      %{world: Loader.load()}
+      %{world: Kantele.World.TestWorld.load()}
     end
 
     test "新区加载：房间 + 物品 + 角色齐备", %{world: world} do

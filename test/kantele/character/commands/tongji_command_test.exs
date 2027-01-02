@@ -15,7 +15,19 @@ defmodule Kantele.Character.TongjiCommandTest do
 
   defp arch() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{"force" => 100}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{"force" => 100},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
+
     combat = Kantele.Character.Combat.new()
 
     %Kalevala.Character{
@@ -25,13 +37,30 @@ defmodule Kantele.Character.TongjiCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{"wiz_level" => 4},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: combat, env: %{mud_age: 0, age_modify: 0}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: combat,
+        env: %{mud_age: 0, age_modify: 0}
+      }
     }
   end
 
   defp wizard() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
+
     combat = Kantele.Character.Combat.new()
 
     %Kalevala.Character{
@@ -41,13 +70,30 @@ defmodule Kantele.Character.TongjiCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{"wiz_level" => 1},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: combat, env: %{mud_age: 0, age_modify: 0}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: combat,
+        env: %{mud_age: 0, age_modify: 0}
+      }
     }
   end
 
   defp mortal() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
+
     combat = Kantele.Character.Combat.new()
 
     %Kalevala.Character{
@@ -57,7 +103,12 @@ defmodule Kantele.Character.TongjiCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: combat, env: %{mud_age: 0, age_modify: 0}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: combat,
+        env: %{mud_age: 0, age_modify: 0}
+      }
     }
   end
 
@@ -80,7 +131,9 @@ defmodule Kantele.Character.TongjiCommandTest do
           case Process.whereis(Presence) do
             pid when is_pid(pid) ->
               if Process.alive?(pid), do: GenServer.stop(Presence, :normal, :infinity)
-            _ -> :ok
+
+            _ ->
+              :ok
           end
         end)
 
@@ -138,12 +191,20 @@ defmodule Kantele.Character.TongjiCommandTest do
         attributes: %{"wiz_level" => 0},
         meta: %PlayerMeta{
           vitals: %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000},
-          stats: %Stats{skills: %{"force" => 80}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0},
+          stats: %Stats{
+            skills: %{"force" => 80},
+            mapped: %{},
+            combat_exp: 0,
+            score: 0,
+            weiwang: 0
+          },
           combat: Kantele.Character.Combat.new(),
           family: %{name: "少林派"},
-          env: %{mud_age: 11 * 2_628_000, age_modify: 0} # 年龄 25
+          # 年龄 25
+          env: %{mud_age: 11 * 2_628_000, age_modify: 0}
         }
       }
+
       Presence.track(player)
 
       conn = TongjiCommand.run(build_conn(arch()), %{"arg" => "force"})

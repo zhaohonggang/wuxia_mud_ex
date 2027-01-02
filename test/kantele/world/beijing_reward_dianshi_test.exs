@@ -185,7 +185,17 @@ defmodule Kantele.World.BeijingRewardDianshiTest do
 
   test "殿试门2：无 record → 如今并无异族联军入侵呀！" do
     set_invasion!(born_time: nil, all_killed: false)
-    p = player(waidi: %{born_time: 1_700_000_001, number: 1, word: "国富", npc_name: "康熙大帝", npc_room_id: "beijing:hg"})
+
+    p =
+      player(
+        waidi: %{
+          born_time: 1_700_000_001,
+          number: 1,
+          word: "国富",
+          npc_name: "康熙大帝",
+          npc_room_id: "beijing:hg"
+        }
+      )
 
     conn = AnswerCommand.run(build_conn(p), %{"rest" => "国富"})
 
@@ -196,7 +206,17 @@ defmodule Kantele.World.BeijingRewardDianshiTest do
 
   test "殿试门4：born_time 过期 → 尔之赏赐已过期了！" do
     set_invasion!(born_time: 1_700_000_002, all_killed: true)
-    p = player(waidi: %{born_time: 1_700_000_001, number: 1, word: "国富", npc_name: "康熙大帝", npc_room_id: "beijing:hg"})
+
+    p =
+      player(
+        waidi: %{
+          born_time: 1_700_000_001,
+          number: 1,
+          word: "国富",
+          npc_name: "康熙大帝",
+          npc_room_id: "beijing:hg"
+        }
+      )
 
     conn = AnswerCommand.run(build_conn(p), %{"rest" => "国富"})
 
@@ -206,7 +226,17 @@ defmodule Kantele.World.BeijingRewardDianshiTest do
 
   test "殿试：空 arg → 你要回答什么?（半角问号，原文如此）" do
     set_invasion!(born_time: 1_700_000_001, all_killed: true)
-    p = player(waidi: %{born_time: 1_700_000_001, number: 1, word: "国富", npc_name: "康熙大帝", npc_room_id: "beijing:hg"})
+
+    p =
+      player(
+        waidi: %{
+          born_time: 1_700_000_001,
+          number: 1,
+          word: "国富",
+          npc_name: "康熙大帝",
+          npc_room_id: "beijing:hg"
+        }
+      )
 
     conn = AnswerCommand.run(build_conn(p), %{"rest" => "  "})
 
@@ -216,7 +246,17 @@ defmodule Kantele.World.BeijingRewardDianshiTest do
 
   test "殿试：答错 → 两段 say + delete(waidi)" do
     set_invasion!(born_time: 1_700_000_001, all_killed: true)
-    p = player(waidi: %{born_time: 1_700_000_001, number: 1, word: "国富", npc_name: "康熙大帝", npc_room_id: "beijing:hg"})
+
+    p =
+      player(
+        waidi: %{
+          born_time: 1_700_000_001,
+          number: 1,
+          word: "国富",
+          npc_name: "康熙大帝",
+          npc_room_id: "beijing:hg"
+        }
+      )
 
     conn = AnswerCommand.run(build_conn(p), %{"rest" => "民强"})
     text = output_text(conn)

@@ -31,7 +31,8 @@ defmodule Kantele.World.NpcActions.PeiyaoTest do
     }
   end
 
-  defp params, do: %{verb: "peiyao", trailing: "", room_id: @room_id, npc: %Kalevala.Character{name: "平一指"}}
+  defp params,
+    do: %{verb: "peiyao", trailing: "", room_id: @room_id, npc: %Kalevala.Character{name: "平一指"}}
 
   defp character(conn), do: conn.private.update_character || conn.character
 

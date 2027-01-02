@@ -46,13 +46,31 @@ defmodule Kantele.Combat.SkillsHitObBatch59Test do
 
   describe "leiming-bian" do
     test "技能<=60 / neili<=100 / 对手空手 → 只落 return 1" do
-      assert LeimingBian.hit_ob(atk(%{"leiming-bian" => 60}, neili: 101), vic(%{}, weapon_name: "刀"), 200, 0, max_rng()) ==
+      assert LeimingBian.hit_ob(
+               atk(%{"leiming-bian" => 60}, neili: 101),
+               vic(%{}, weapon_name: "刀"),
+               200,
+               0,
+               max_rng()
+             ) ==
                {0, nil, [], %{plain_damage: 1}}
 
-      assert LeimingBian.hit_ob(atk(%{"leiming-bian" => 61}, neili: 100), vic(%{}, weapon_name: "刀"), 200, 0, max_rng()) ==
+      assert LeimingBian.hit_ob(
+               atk(%{"leiming-bian" => 61}, neili: 100),
+               vic(%{}, weapon_name: "刀"),
+               200,
+               0,
+               max_rng()
+             ) ==
                {0, nil, [], %{plain_damage: 1}}
 
-      assert LeimingBian.hit_ob(atk(%{"leiming-bian" => 61}, neili: 101), vic(), 200, 0, max_rng()) ==
+      assert LeimingBian.hit_ob(
+               atk(%{"leiming-bian" => 61}, neili: 101),
+               vic(),
+               200,
+               0,
+               max_rng()
+             ) ==
                {0, nil, [], %{plain_damage: 1}}
     end
 
@@ -99,7 +117,13 @@ defmodule Kantele.Combat.SkillsHitObBatch59Test do
     end
 
     test "neili<=100 → 不触发" do
-      assert ShenfengBian.hit_ob(atk(%{"shenfeng-bian" => 62}, neili: 100), vic(), 200, 0, max_rng()) ==
+      assert ShenfengBian.hit_ob(
+               atk(%{"shenfeng-bian" => 62}, neili: 100),
+               vic(),
+               200,
+               0,
+               max_rng()
+             ) ==
                {0, nil}
     end
 
@@ -170,7 +194,14 @@ defmodule Kantele.Combat.SkillsHitObBatch59Test do
       assert ShenmenJian.hit_ob(%{a | max_neili: 100}, v, 200, 0, pass_two_rng()) == {0, nil}
       assert ShenmenJian.hit_ob(a, v, 99, 0, pass_two_rng()) == {0, nil}
       assert ShenmenJian.hit_ob(%{a | neili: 499}, v, 200, 0, pass_two_rng()) == {0, nil}
-      assert ShenmenJian.hit_ob(atk(%{"shenmen-jian" => 79}, neili: 500, max_neili: 1000), v, 200, 0, pass_two_rng()) ==
+
+      assert ShenmenJian.hit_ob(
+               atk(%{"shenmen-jian" => 79}, neili: 500, max_neili: 1000),
+               v,
+               200,
+               0,
+               pass_two_rng()
+             ) ==
                {0, nil}
 
       assert ShenmenJian.hit_ob(a, Map.put(v, :busy, 1), 200, 0, pass_two_rng()) == {0, nil}

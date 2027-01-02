@@ -18,10 +18,15 @@ defmodule Kantele.World.KunlunCommentsTest do
       Stats.new()
       | con: Keyword.get(opts, :con, 20),
         combat_exp: 1_000_000,
-        skills: Map.merge(
-          %{"force" => 100, "liangyi-shengong" => 150, "dodge" => Keyword.get(opts, :dodge, 100)},
-          Keyword.get(opts, :skills, %{})
-        )
+        skills:
+          Map.merge(
+            %{
+              "force" => 100,
+              "liangyi-shengong" => 150,
+              "dodge" => Keyword.get(opts, :dodge, 100)
+            },
+            Keyword.get(opts, :skills, %{})
+          )
     }
 
     %Character{
@@ -106,14 +111,19 @@ defmodule Kantele.World.KunlunCommentsTest do
 
     # 延迟清标记：issued_at 匹配时清除，不匹配则保留（防止旧定时器误清）
     done = %{char | meta: PlayerMeta.put_temp(char.meta, "marks/done", 42)}
-    cleared = TempClearEvent.call(conn(done), %{
-      data: %{key: "marks/done", issued_at: 42, character_id: char.id}
-    })
+
+    cleared =
+      TempClearEvent.call(conn(done), %{
+        data: %{key: "marks/done", issued_at: 42, character_id: char.id}
+      })
+
     refute Map.has_key?(current(cleared).meta.temp, "marks/done")
 
-    stale = TempClearEvent.call(conn(done), %{
-      data: %{key: "marks/done", issued_at: 1, character_id: char.id}
-    })
+    stale =
+      TempClearEvent.call(conn(done), %{
+        data: %{key: "marks/done", issued_at: 1, character_id: char.id}
+      })
+
     assert current(stale).meta.temp["marks/done"] == 42
   end
 
@@ -135,7 +145,7 @@ defmodule Kantele.World.KunlunCommentsTest do
   end
 
   test "前厅/三圣堂守卫门与香茶/两仪剑心得数据落地" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for {room_id, npc, dir} <- [
           {"kunlun:qianting", "xi huazi", "south"},
@@ -159,7 +169,8 @@ defmodule Kantele.World.KunlunCommentsTest do
   end
 
   test "香茶 do_drink 补水回精与余量归零销毁" do
-    item = Enum.find(Loader.load().items, &(&1.id == "kunlun:xiangcha"))
+    item = Enum.find(Kantele.World.TestWorld.load().items, &(&1.id == "kunlun:xiangcha"))
+
     inst = %Kalevala.World.Item.Instance{
       id: "tea-1",
       item_id: "kunlun:xiangcha",

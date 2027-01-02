@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Zhen do
   @moduledoc """
   perform「真·般若极」（source longxiang-gong/perform/zhen.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手 →
   龙象般若功>=390 → 内力上限>=7000 → 激发 unarmed 为龙象般若功 →
   激发 force 为龙象般若功 → 准备 unarmed 为龙象般若功 → 真气>=1000 → 目标存活。
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Zhen do
     取 `count = ap/10`；攻击方扣 600 真气、忙乱 `1 + random(6)`；
   - 未命中：取 `count = 0`，追加「小心抵挡」文案，攻击方扣 600 真气、忙乱 `1 + random(6)`；
   - 后两路随后连出 8 击（`COMBAT_D->do_attack`），其间 `random(5)<2` 且目标不忙则目标忙乱 1。
-
+  
   核对说明：
   - 起手文案（含一段字符画）与命中结算依赖目标属性，故全部结算（含起手广播）在目标侧
     `resolve_incoming/4` 完成；攻击方的内力/忙乱经 `combat/perform-feedback` 回执；

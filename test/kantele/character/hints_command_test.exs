@@ -87,7 +87,9 @@ defmodule Kantele.Character.HintsCommandTest do
     result = HintsEvent.call(context, event)
 
     assert Enum.any?(result.output, fn
-             {_pid, %{data: data}} when is_binary(data) -> String.contains?(data, "没有可列出")
+             {_pid, %{data: data}} when is_binary(data) ->
+               String.contains?(data, "没有可列出")
+
              {_pid, %{text: %{data: data}}} ->
                String.contains?(IO.iodata_to_binary(data), "没有可列出")
 

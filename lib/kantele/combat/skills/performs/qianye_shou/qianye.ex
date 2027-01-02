@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.QianyeShou.Qianye do
   @moduledoc """
   千叶佛手「qianye」（对照 `kungfu/skill/qianye-shou/qianye.c`）
-
+  
   千叶手绝技：需千叶手>=120、真气>=100、激发 hand 为千叶手、目标存活。
   命中判定 `ap/2 + random(ap) > 目标(parry+dodge)`
   （`ap = 内功 + 手法`）：命中扣 100 真气、忙乱 1，造成
   `40 + ap/10 + random(ap/10)`（外伤 35%）；若 `ap/3 + random(ap) > 目标防御`
   且目标未忙，则令目标忙乱 `ap/50 + 2`。未命中扣 30 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 无 `can_perform` 门槛，本引擎保留 `perform_known?` 守卫（多 1 条信息性 EXTRA）；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；

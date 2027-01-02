@@ -17,7 +17,6 @@ defmodule Kantele.World.RoomActions.LonelyBookTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.LonelyBookTest do
   @moduledoc """
   Task #1415 第三批：`/clone/lonely/*` 秘籍的房间侧放置动作。
@@ -471,4 +470,3 @@ defmodule Kantele.World.RoomActions.LonelyBookTest do
     %{conn | character: %{char | inventory: inventory}}
   end
 end
-

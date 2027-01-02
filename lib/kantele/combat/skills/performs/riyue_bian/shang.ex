@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.RiyueBian.Shang do
   @moduledoc """
   伤字诀「shang」（对照 `kungfu/skill/riyue-bian/shang.c`）
-
+  
   日月鞭法单体攻击：需持鞭、内功>=300、日月鞭法>=180、真气>=400、激发 whip 为
   日月鞭法、目标存活。命中判定
   `ap/2 + random(ap) > 目标(force+parry)`（ap = whip + force）：命中造成
   `ap + random(ap/2)`（外伤 100%）并扣 300 真气、忙乱 1；
   未命中扣 100 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子与命中文案被 `+` 断成多段字面量，本版以 `Enum.join/2` 保持分段

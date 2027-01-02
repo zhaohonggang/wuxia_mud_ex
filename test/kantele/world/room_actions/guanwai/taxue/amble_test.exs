@@ -97,7 +97,12 @@ defmodule Kantele.World.RoomActions.Guanwai.Taxue.AmbleTest do
       result = Amble.amble(conn(level: 120), params(@room_id), 2)
 
       assert output_text(result) == @start
-      assert Enum.member?(Enum.map(@vision_high, &String.replace(&1, "$N", "{npc}")), vision_text(result))
+
+      assert Enum.member?(
+               Enum.map(@vision_high, &String.replace(&1, "$N", "{npc}")),
+               vision_text(result)
+             )
+
       assert applied(result).meta.vitals.neili in 101..150
       assert Stats.skill(applied(result).meta.stats, "dodge") > 0
       assert Stats.skill(applied(result).meta.stats, "sixiang-bufa") > 120
@@ -121,7 +126,14 @@ defmodule Kantele.World.RoomActions.Guanwai.Taxue.AmbleTest do
           combat_exp: 100_000_000,
           skills: %{"sixiang-bufa" => level}
         },
-        vitals: %Vitals{qi: 150, max_qi: 150, jing: 120, max_jing: 120, neili: neili, max_neili: 500},
+        vitals: %Vitals{
+          qi: 150,
+          max_qi: 150,
+          jing: 120,
+          max_jing: 120,
+          neili: neili,
+          max_neili: 500
+        },
         combat: combat
       },
       inventory: []

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JinwuGoufa.Duo do
   @moduledoc """
   perform「金钩夺魄」（source jinwu-goufa/duo.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 手持 sword 类武器 →
   激发 sword 为金蜈钩法 → 金蜈钩法>=160 → 真气>=300 → 目标存活。
   （`.c` 有 `can_perform`，故设「已知此招」检查。）
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.JinwuGoufa.Duo do
   缴械（目标持武器且攻击方 sword > 目标 parry → 击落其兵器，落地未建模）、
   普通（damage = (ap+攻击方force)/2 + random(...)，40% 外伤）。
   命中攻击方扣 200 真气 / 忙乱 2+random(2)；未命中忙乱 4。
-
+  
   核对说明：
   - 命中判定与伤害需目标 `parry`、缴械/修为碾压需攻击方属性，全部在目标侧结算；
     攻击方 `max_neili`/`sword`/`force`/`weapon_name` 经事件 data 传入；
@@ -178,7 +178,7 @@ defmodule Kantele.Combat.Skills.Performs.JinwuGoufa.Duo do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -273,8 +273,7 @@ defmodule Kantele.Combat.Skills.Performs.JinwuGoufa.Duo do
           # LPC: pmsg = "$n飞身躲闪…" + weapon->name() + "正钩在$n" + limb + "上，顿时鲜血狂溅而出。\n";
           #      do_damage(me, target, WEAPON_ATTACK, damage, 40, pmsg);
           msg =
-            ["$n飞身躲闪，然而只听“嗤啦”一声，$N的", attacker_weapon_name,
-             "正钩在$n", limb, "上，顿时鲜血狂溅而出。\n"]
+            ["$n飞身躲闪，然而只听“嗤啦”一声，$N的", attacker_weapon_name, "正钩在$n", limb, "上，顿时鲜血狂溅而出。\n"]
             |> Enum.join("")
 
           conn
@@ -287,12 +286,11 @@ defmodule Kantele.Combat.Skills.Performs.JinwuGoufa.Duo do
       Performs.feedback(attacker, 0, 4)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p看破了$P的企图，避开了这一招。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p看破了$P的企图，避开了这一招。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

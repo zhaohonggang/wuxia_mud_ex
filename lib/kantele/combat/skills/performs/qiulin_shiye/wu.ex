@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.QiulinShiye.Wu do
   @moduledoc """
   随风而舞「wu」（对照 `kungfu/skill/qiulin-shiye/wu.c`）
-
+  
   秋林师业脱身绝技：需 qiulin-shiye>=90、真气>=500、自身未忙乱。
   命中判定 `random(自身combat_exp/100) > 目标combat_exp/400`：命中后目标若未忙
   则忙乱 `4 + random(4)` 轮；攻击方恒扣 200 真气、忙乱 1，并自伤
   qi 200 / jing 80（LPC 为 `receive_damage`）。
-
+  
   核对说明：
   - LPC 命中分支末段 `me->move(exits[random])`（随机逃向相邻房间）本引擎无处可建模，
     已略去；该分支的 `receive_damage("qi",200)/("jing",80)` 只能在攻击方侧落账，

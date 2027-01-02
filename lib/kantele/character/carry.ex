@@ -166,11 +166,12 @@ defmodule Kantele.Character.Carry do
         nil
 
       _ ->
-        rows = try do
-          :ets.lookup(@table, carried_id)
-        rescue
-          ArgumentError -> []
-        end
+        rows =
+          try do
+            :ets.lookup(@table, carried_id)
+          rescue
+            ArgumentError -> []
+          end
 
         case rows do
           [{^carried_id, carrier}] -> carrier

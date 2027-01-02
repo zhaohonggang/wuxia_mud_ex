@@ -75,7 +75,9 @@ defmodule Kantele.World.GameTime.TimeDescription do
   @doc """
   LPC `time.c::lunar(string arg)`：黄帝历年月日 + 日干支 + 当日农历节日。
   """
-  def lunar_description(arg) when is_binary(arg), do: lunar_description(LunarCalendar.to_lunar(arg))
+  def lunar_description(arg) when is_binary(arg),
+    do: lunar_description(LunarCalendar.to_lunar(arg))
+
   def lunar_description({y, m, d}), do: lunar_description(LunarCalendar.to_lunar(y, m, d))
 
   def lunar_description({:ok, lunar}) do
@@ -127,9 +129,9 @@ defmodule Kantele.World.GameTime.TimeDescription do
     minutes = rem(div(seconds, 60), 60)
     secs = rem(seconds, 60)
 
-    (if days > 0, do: "#{days}天", else: "") <>
-      (if hours > 0, do: "#{hours}小时", else: "") <>
-      (if minutes > 0, do: "#{minutes}分", else: "") <> "#{secs}秒"
+    if(days > 0, do: "#{days}天", else: "") <>
+      if(hours > 0, do: "#{hours}小时", else: "") <>
+      if(minutes > 0, do: "#{minutes}分", else: "") <> "#{secs}秒"
   end
 
   defp start_unix do

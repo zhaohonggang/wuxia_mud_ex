@@ -1,7 +1,7 @@
 defmodule Kantele.World.GaibangHongYuzhuTest do
   @moduledoc """
   GAP #991 洪七公 `ask_me` 玉竹杖持有者状态机定向测试。
-
+  
   LPC 依据：`kungfu/class/gaibang/hong.c:889-938`。
   四道前置门：门派 → 师父 → 打狗棒法 150 → 侠义 80000；
   随后五分支：本人持有 / 非角色持有 / 丐帮同门 / 外人 / 发放。
@@ -18,7 +18,7 @@ defmodule Kantele.World.GaibangHongYuzhuTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     hong = Enum.find(world.characters, &(&1.name == "洪七公")) || raise "洪七公 not found"
 
     case Items.start_link(name: Items) do

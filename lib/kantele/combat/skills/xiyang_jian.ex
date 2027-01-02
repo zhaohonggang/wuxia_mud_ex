@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.XiyangJian do
   @moduledoc """
   夕阳剑法（对照 `kungfu/skill/xiyang-jian.c`）
-
+  
   剑法载体：`valid_enable("sword")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/xiyang_jian/`。
-
+  
   学习门槛 `valid_learn/2`（max_neili>=100 / force>=30 / sword>=xiyang-jian）与
   练招消耗 `practice_cost`（LPC 扣 qi 70 / neili 40，须持剑）已按 LPC 迁移（2026-10-30）。
   LPC 的「须持剑（weapon skill_type=="sword"）」检查未在 `valid_learn` 建模
@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.XiyangJian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -141,7 +140,8 @@ defmodule Kantele.Combat.Skills.XiyangJian do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够练西洋剑术。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -160,6 +160,6 @@ defmodule Kantele.Combat.Skills.XiyangJian do
       "lian" => Kantele.Combat.Skills.Performs.XiyangJian.Lian
     }
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

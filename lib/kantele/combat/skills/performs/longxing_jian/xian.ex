@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.LongxingJian.Xian do
   @moduledoc """
   神龙再现「xian」（对照 `kungfu/skill/longxing-jian/xian.c`）
-
+  
   战斗中自我增益：`attack+2`、`dodge+1`、`parry+1`，并在 `apply/xian`
   计数 +1（<50 可叠放，无到期回收）；忙乱 1；扣 100 内力。
-
+  
   核对说明：
   - LPC 通过 `add_temp("xian", 1)` 计数、上限 50 拒绝连用，本版以
     buff 无到期 + custom 门槛（temp.xian < 50）表达；

@@ -92,9 +92,7 @@ defmodule Kantele.World.RoomActions.Shenfeng.DarkCave do
         else
           conn
           |> Helpers.move_to(dest)
-          |> Helpers.broadcast_vision(dest, "#{character.name}从上面跳了下来。\n",
-            exclude_actor: true
-          )
+          |> Helpers.broadcast_vision(dest, "#{character.name}从上面跳了下来。\n", exclude_actor: true)
           |> maybe_destroy_fire(destroy_fire?, true)
         end
     end

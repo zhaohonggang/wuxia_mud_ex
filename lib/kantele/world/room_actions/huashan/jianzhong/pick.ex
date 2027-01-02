@@ -103,6 +103,7 @@ defmodule Kantele.World.RoomActions.Huashan.Jianzhong.Pick do
     case Items.get(item_id) do
       {:ok, _item} ->
         Room.put_state_by_id(room_id, key, 1)
+
         conn
         |> Helpers.give_item(item_id)
         |> Helpers.broadcast_vision(room_id, vision)
@@ -133,5 +134,6 @@ defmodule Kantele.World.RoomActions.Huashan.Jianzhong.Pick do
 
   defp current(%{private: %{update_character: character}}) when not is_nil(character),
     do: character
+
   defp current(%{character: character}), do: character
 end

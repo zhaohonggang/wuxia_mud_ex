@@ -31,6 +31,7 @@ defmodule Kantele.World.RoomActions.Shenlong.Haitan.Enter do
 
       true ->
         character = Teleport.teleport(conn.character, "shenlong:dahai")
+
         conn
         |> put_character(character)
         |> Helpers.render_to_player(@board_msg)

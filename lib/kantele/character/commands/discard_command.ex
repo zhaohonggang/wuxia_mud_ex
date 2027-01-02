@@ -65,10 +65,10 @@ defmodule Kantele.Character.DiscardCommand do
             refund_gold = div(div(value * 8, 10) + 9999, 10_000)
             refund_coins = refund_gold * 10_000
 
-            inventory =
-              Enum.reject(character.inventory, fn inst -> inst.id == instance.id end)
+            inventory = Enum.reject(character.inventory, fn inst -> inst.id == instance.id end)
 
             coins = (character.meta.coins || 0) + refund_coins
+
             new_character =
               %{character | inventory: inventory}
               |> Map.put(:meta, Map.put(character.meta, :coins, coins))

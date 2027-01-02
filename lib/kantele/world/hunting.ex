@@ -47,7 +47,7 @@ defmodule Kantele.World.Hunting do
   返回 `[]` / `[a]` / `[a, c]` / `[a, b]`。
   """
   def roll(drops, skill, rng \\ nil) do
-    rng = rng || &lpc_rand/1
+    rng = rng || (&lpc_rand/1)
 
     a = get(drops, :a)
     b = get(drops, :b)

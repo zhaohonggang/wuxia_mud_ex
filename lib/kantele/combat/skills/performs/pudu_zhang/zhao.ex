@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PuduZhang.Zhao do
   @moduledoc """
   perform「佛光普照」（对照 `kungfu/skill/pudu-zhang/zhao.c`）
-
+  
   门槛（按 .c 顺序）：战斗中的对手 → 武器为 staff（文案**不带绝招名**）→
   内功>=200 → 普渡杖法>=135 → 真气>=1000 → 激发 staff 为普渡杖法 →
   目标存活。（`.c` 无 `can_perform` 门槛，故无「已学此招」检查。）
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.PuduZhang.Zhao do
   外伤比例 50、攻击方扣 250 真气并忙乱 2；未命中则扣 60 真气并忙乱 3。
   两种消耗都依赖命中结果，故经 `Performs.feedback(attacker, neili, busy)`
   在目标侧回授。
-
+  
   核对说明：
   - `.c` 起手文案 `"…挥动手中的" + wn + "，如泰山一般压向$n" + HIY "，令人叹为观止！\n"`
     是**三段**字面量（剥色后中间两段只被 `+` 分隔，`join_adjacent` 不合并），
@@ -182,7 +182,8 @@ defmodule Kantele.Combat.Skills.Performs.PuduZhang.Zhao do
         "$N纵声长笑，挥动手中的" <> weapon_name(character.meta.combat),
         "，如泰山一般压向$n",
         "，令人叹为观止！\n"
-      ] |> Enum.join(""),
+      ]
+      |> Enum.join(""),
       n1: character.name,
       n2: target.name
     )
@@ -263,6 +264,7 @@ defmodule Kantele.Combat.Skills.Performs.PuduZhang.Zhao do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // zhao.c 佛光普照
   # 

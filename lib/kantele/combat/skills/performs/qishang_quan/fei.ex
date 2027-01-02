@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QishangQuan.Fei do
   @moduledoc """
   perform「魂魄飞扬」（对照 `kungfu/skill/qishang-quan/fei.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 七伤拳>=160 → 内功>=160 →
   内力上限>=2200 → 真气>=350 → 准备 cuff 为七伤拳 → 目标存活。
   起手广播后由目标侧判定 `ap/2 + random(ap)` 对 `目标内功 + 目标招架`
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.QishangQuan.Fei do
   `damage = ap + random(ap/2)`、外伤 80、攻击方扣 320 真气并忙乱 2；
   未命中则攻击方扣 180 真气并忙乱 3。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
-
+  
   核对说明：
   - `PO` 宏展开后的 `「魂魄飞扬」` 已并入门槛字面量，E 侧直接写全串；
     `.c` 的内功/内力上限两条门槛文案结尾**没有句号**（`…无法施展" PO "\n"`），
@@ -214,6 +214,7 @@ defmodule Kantele.Combat.Skills.Performs.QishangQuan.Fei do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // 伤字诀
   # 

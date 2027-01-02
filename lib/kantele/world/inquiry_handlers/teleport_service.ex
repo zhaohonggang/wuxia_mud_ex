@@ -105,7 +105,9 @@ defmodule Kantele.World.InquiryHandlers.TeleportService do
         text =
           template
           |> String.replace("{name}", character.name || "你")
-          |> then(fn t -> if prefix_npc, do: "#{npc_name || Map.get(data, :npc_name) || "对方"}#{t}", else: t end)
+          |> then(fn t ->
+            if prefix_npc, do: "#{npc_name || Map.get(data, :npc_name) || "对方"}#{t}", else: t
+          end)
 
         Helpers.broadcast(conn, room_id, ensure_newline(text))
 
@@ -148,6 +150,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportService do
     case Map.get(config, "family") do
       family when is_binary(family) and family != "" ->
         family_name(character) != family
+
       _ ->
         false
     end
@@ -160,6 +163,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportService do
     case Map.get(config, "startroom") do
       start when is_binary(start) and start != "" ->
         room_id != start
+
       _ ->
         false
     end

@@ -1,7 +1,7 @@
 defmodule Kantele.World.XingxiuSwmudingTest do
   @moduledoc """
   #816 神王木鼎状态机（阿紫 accept_kill 六分支 + 丁春秋 init 持鼎追杀）。
-
+  
   数据侧读真实 `data/world/clone_lib.ucl`（Loader.load），逻辑侧直接调
   `Kantele.NPC.XingXiuAzi.engage_decide/3` 与 `Kantele.World.NpcInit.init/2`
   的纯函数，避免起房间/进程。给鼎分支的 NPC 侧事件单独测
@@ -19,7 +19,7 @@ defmodule Kantele.World.XingxiuSwmudingTest do
   alias Kantele.World.PrototypeObject
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     # 丁春秋 init 的 ding_swmuding_kill?/2 会走 `Item.fetch` → `Kantele.World.Items`
     # （Kalevala.Cache，ETS 由监督树创建）。无 DB 的纯函数套件里监督树没起，
@@ -184,6 +184,7 @@ defmodule Kantele.World.XingxiuSwmudingTest do
     PrototypeObject.reset_all()
 
     assert {:deny, msg} = XingXiuAzi.engage_decide(az, p, "kill")
+
     # 返回给攻击者的是「自己视角」give_self 文案（shout 走房间广播，不在返回里）
     assert msg =~ "拿出神木王鼎给你"
     assert msg =~ "你接过了"

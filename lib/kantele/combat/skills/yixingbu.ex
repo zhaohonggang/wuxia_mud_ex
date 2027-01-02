@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Yixingbu do
   @moduledoc """
   武学实装「yixingbu」（源 yixingbu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.Yixingbu do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，练不了意形步法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -42,7 +43,7 @@ defmodule Kantele.Combat.Skills.Yixingbu do
     "可是$n侧身一让，$N这一招扑了个空。\n",
     "却见$n足不点地，往旁窜开数尺，躲了开去。\n",
     "$n身形微晃，有惊无险地避开了$N这一招。\n",
-    "$n看似无心地信手一拂，肩头微侧,堪堪避过了$N这一招。\n",
+    "$n看似无心地信手一拂，肩头微侧,堪堪避过了$N这一招。\n"
   ]
 
   @impl true

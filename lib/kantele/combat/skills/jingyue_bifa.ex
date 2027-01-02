@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.JingyueBifa do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一招「惊空式」，手中$w疾点向$n的期门穴",
@@ -88,7 +87,9 @@ defmodule Kantele.Combat.Skills.JingyueBifa do
   @impl true
   def valid_enable(usage), do: usage in ["dagger", "parry"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 45 / neili 42（须持短兵，由 practice 流程把关）"
@@ -148,9 +149,9 @@ defmodule Kantele.Combat.Skills.JingyueBifa do
   def perform_list() do
     %{"ci" => Kantele.Combat.Skills.Performs.JingyueBifa.Ci}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

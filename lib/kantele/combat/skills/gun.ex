@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Gun do
   @moduledoc """
   武学实装「gun」（源 gun.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -11,6 +11,7 @@ defmodule Kantele.Combat.Skills.Gun do
   """
 
   use Kantele.Combat.Skill
+
   @actions [
     %{
       "action" => "",
@@ -39,7 +40,8 @@ defmodule Kantele.Combat.Skills.Gun do
       character.meta.vitals.qi < 10 ->
         {:error, "你的体力太低了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -47,7 +49,7 @@ defmodule Kantele.Combat.Skills.Gun do
   @impl true
   def valid_learn(_stats, character) do
     cond do
-      not (wizard?(character)) ->
+      not wizard?(character) ->
         {:error, "你无法学习枪械技术。\n"}
 
       true ->
@@ -62,7 +64,7 @@ defmodule Kantele.Combat.Skills.Gun do
 
   @doc """
   命中回调（LPC `hit_ob`）
-
+  
   LPC 无任何门槛，直接 `victim->receive_wound("qi", damage_bonus * 3, me)`
   后返回固定文案。`gun` 是巫师专用枪械技能（`valid_learn` 要求 `wizardp`），
   999 属性属设定原样，不做平衡调整。

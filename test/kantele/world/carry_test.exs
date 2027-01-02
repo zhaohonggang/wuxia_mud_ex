@@ -18,7 +18,7 @@ defmodule Kantele.World.CarryTest do
   # 才 cache_item），在 loader 里查会 argument error 直接崩掉整个区解析。
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp eq(c), do: Map.get(c.meta.combat, :equipped) || %{}

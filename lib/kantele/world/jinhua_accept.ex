@@ -103,11 +103,13 @@ defmodule Kantele.World.JinhuaAccept do
   defp gold_times(%{meta: %{env: env}}) when is_map(env) do
     Map.get(env, "gold_times", Map.get(env, :gold_times, 0)) || 0
   end
+
   defp gold_times(_), do: 0
 
   defp set_gold_times(%{meta: %{env: env}} = npc, value) when is_map(env) do
     env = Map.put(env, "gold_times", value)
     %{npc | meta: %{npc.meta | env: env}}
   end
+
   defp set_gold_times(npc, _value), do: npc
 end

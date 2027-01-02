@@ -87,7 +87,8 @@ defmodule Kantele.Character.DeathCommandTest do
 
     test "门槛顺序：潜能检查先于气/精" do
       conn =
-        run(env: %{animaout: true},
+        run(
+          env: %{animaout: true},
           potential: 0,
           learned_points: 0,
           qi: 1,

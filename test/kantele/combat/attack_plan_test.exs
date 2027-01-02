@@ -34,7 +34,9 @@ defmodule Kantele.Combat.AttackPlanTest do
     test "空手双组合：action_flag 决定两只手" do
       prepared = %{"cuff" => "taiji-quan", "strike" => "wudang-zhang"}
       assert AttackPlan.attack_types(fighter(prepared: prepared)) == {"cuff", "strike"}
-      assert AttackPlan.attack_types(fighter(prepared: prepared, action_flag: 1)) == {"strike", "cuff"}
+
+      assert AttackPlan.attack_types(fighter(prepared: prepared, action_flag: 1)) ==
+               {"strike", "cuff"}
     end
 
     test "D4 预备绝招键不参与组合判定" do

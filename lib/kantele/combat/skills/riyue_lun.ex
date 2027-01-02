@@ -17,7 +17,6 @@ defmodule Kantele.Combat.Skills.RiyueLun do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N使一招「破竹势」，抡起手中的$w向$n的$l砸去",
@@ -109,8 +108,6 @@ defmodule Kantele.Combat.Skills.RiyueLun do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 日月轮法之极意",
     "lvl" => 200,
@@ -139,7 +136,8 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够，练不了日月轮法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -212,6 +210,7 @@ defmodule Kantele.Combat.Skills.RiyueLun do
     hammer = Skill.skill_of(attacker, "hammer")
     parry = Skill.skill_of(attacker, "parry")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(hammer, 4) + r.(div(hammer, 2)),
@@ -220,5 +219,4 @@ defmodule Kantele.Combat.Skills.RiyueLun do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

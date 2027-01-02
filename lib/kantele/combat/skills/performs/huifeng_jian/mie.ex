@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.HuifengJian.Mie do
   @moduledoc """
   灭剑「mie」（对照 `kungfu/skill/huifeng-jian/mie.c`）
-
+  
   回风拂柳剑法绝技：需持剑、激发 sword 为回风拂柳剑法、回风拂柳剑法>=120、
   内功>=180、真气>=500、目标存活。漫天剑影化为一剑直刺，命中判定为
   `random(force) > 目标 force/2 || random(combat_exp) > 目标 combat_exp/2`；
   命中造成 `huifeng-jian + random(huifeng-jian)`（外伤 80%）并扣 150 内力、
   忙乱 2；未命中扣 60 内力、忙乱 3。
-
+  
   核对说明：
   - 引子在攻击方广播，命中/落空在目标侧结算；
   - 攻守双方 force/combat_exp 通过事件数据传递。

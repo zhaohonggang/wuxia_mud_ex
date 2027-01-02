@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.TiangangZhi.Ling do
   @moduledoc """
   凌空指穴「ling」（对照 `kungfu/skill/tiangang-zhi/ling.c`）
-
+  
   天罡指穴法绝技：需内功>=150、天罡指穴法>=100、真气>=100、激发 finger 为
   天罡指穴法、目标未忙乱且存活。命中判定 `ap/2 + random(ap) > 目标dodge`
   （ap = finger）：命中令目标忙乱 `tiangang-zhi/22 + 2` 轮并扣 100 真气；
   未命中攻击方忙乱 3 并扣 30 真气。
-
+  
   核对说明：
   - 引子在攻击方广播，命中/落空在目标侧结算；
   - `.c` 的 `target->is_busy()`（句末为全角句号「放胆攻击吧。」）与

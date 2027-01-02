@@ -1,11 +1,11 @@
 defmodule Kantele.World.ShaolinTeachingTest do
   @moduledoc """
   #1046 少林派（shaolin）教学门控定向测试。
-
+  
   数据来源：LPC `kungfu/class/shaolin/{du-e.c,du-jie.c,du-nan.c,du-yuan.c,jue-yuan.c,
   kong-jian.c,wuming.c,xuan-ji.c,xuan-ci.c,dao-chen.c,dao-xiang2.c,qing-le.c,
   hui-he.c,xu-ming.c,xu-tong.c,da-mo.c}`。重点锁定：
-
+  
     1. 渡厄/渡劫/渡难：`no_teach`（shaolin-jiuyang 逐字拒）＋ `combat.apply`
        （attack/defense/damage/unarmed_damage 200、armor 300）＋ 战斗闲聊（whip 六条）；
     2. 渡元禅师：`combat.apply`（attack/defense/dodge 150、damage/unarmed_damage 200）＋
@@ -29,7 +29,7 @@ defmodule Kantele.World.ShaolinTeachingTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   # loader 给 NPC 分配的运行时 id 是短 uuid，不能按静态 id 找；按别名查。

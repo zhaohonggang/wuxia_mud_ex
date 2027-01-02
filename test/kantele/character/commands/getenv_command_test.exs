@@ -14,7 +14,18 @@ defmodule Kantele.Character.GetenvCommandTest do
 
   defp with_env() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "env-1",
@@ -34,7 +45,18 @@ defmodule Kantele.Character.GetenvCommandTest do
 
   defp without_env() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "noenv-1",
@@ -43,7 +65,12 @@ defmodule Kantele.Character.GetenvCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 

@@ -2,7 +2,7 @@ defmodule Kantele.World.LoaderTest do
   @moduledoc """
   `Kantele.World.Loader` 纯逻辑测试：UCL 世界数据加载、NPC/物品/房间解析、技能映射、
   潜能容器、engage 规则等。
-
+  
   合并自：
   - test/kantele/world/loader_combat_test.exs
   - test/kantele/world/loader_object_sets_test.exs
@@ -128,8 +128,10 @@ defmodule Kantele.World.LoaderTest do
 
     assert dongxue != nil
     item_ids = Enum.map(dongxue.item_instances, & &1.item_id)
+
     assert Enum.any?(item_ids, &String.contains?(&1, "duanchang")) ||
              Enum.any?(item_ids, &String.contains?(&1, "tongpai"))
+
     assert length(item_ids) == 1
 
     house1_zone = Enum.find(world.zones, &(&1.id == "heimuya"))
@@ -328,8 +330,9 @@ defmodule Kantele.World.LoaderTest do
     refute item == nil, "baituo:lingshezhang 物品定义缺失"
 
     actions = item.meta.actions || []
+
     assert Enum.any?(actions, &(&1.verb == "bian" and &1.handler == "convert_lingshe")),
-      "lingshezhang 缺少 convert_lingshe 动作：#{inspect(actions)}"
+           "lingshezhang 缺少 convert_lingshe 动作：#{inspect(actions)}"
   end
 
   test "shezhang UCL 配置 convert_snake 处理器", %{world: world} do
@@ -337,8 +340,9 @@ defmodule Kantele.World.LoaderTest do
     refute item == nil, "baituo:shezhang 物品定义缺失"
 
     actions = item.meta.actions || []
+
     assert Enum.any?(actions, &(&1.verb == "bian" and &1.handler == "convert_snake")),
-      "shezhang 缺少 convert_snake 动作：#{inspect(actions)}"
+           "shezhang 缺少 convert_snake 动作：#{inspect(actions)}"
   end
 
   test "lingshe 角色 UCL 配置 bian 动作", %{world: world} do
@@ -349,8 +353,9 @@ defmodule Kantele.World.LoaderTest do
     refute char == nil, "baituo:lingshe 角色定义缺失（zone.characters）"
 
     add_actions = char.meta.init.add_actions || []
+
     assert "bian" in add_actions,
-      "lingshe 角色 init.add_actions 缺少 bian：#{inspect(add_actions)}"
+           "lingshe 角色 init.add_actions 缺少 bian：#{inspect(add_actions)}"
   end
 
   test "snake 角色 UCL 配置 bian 动作", %{world: world} do
@@ -361,7 +366,8 @@ defmodule Kantele.World.LoaderTest do
     refute char == nil, "baituo:snake 角色定义缺失（zone.characters）"
 
     add_actions = char.meta.init.add_actions || []
+
     assert "bian" in add_actions,
-      "snake 角色 init.add_actions 缺少 bian：#{inspect(add_actions)}"
+           "snake 角色 init.add_actions 缺少 bian：#{inspect(add_actions)}"
   end
 end

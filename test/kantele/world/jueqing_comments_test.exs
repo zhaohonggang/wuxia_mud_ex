@@ -63,7 +63,7 @@ defmodule Kantele.World.JueqingCommentsTest do
   defp current(%{character: c}), do: c
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for key <- ~w(mantou water) do
       Items.put("jueqing:#{key}", item(world, key))
@@ -80,10 +80,12 @@ defmodule Kantele.World.JueqingCommentsTest do
     assert {:ok, {Chufang, :run}} = RoomActionHandlers.lookup("jueqing:chufang", "do_serve")
 
     c = conn(player())
+
     assert Chufang.run(c, %{verb: "serve", trailing: "", room_id: "jueqing:chufang"}) |> text() =~
              "你又不是绝情谷的，吃白食啊？"
 
     c2 = conn(player(family: %{name: "绝情谷"}, inventory: [inst("jueqing:mantou")]))
+
     assert Chufang.run(c2, %{verb: "serve", trailing: "", room_id: "jueqing:chufang"}) |> text() =~
              "吃完了再拿，别浪费食物。"
 
@@ -91,6 +93,7 @@ defmodule Kantele.World.JueqingCommentsTest do
 
     # 房间地上已有 water 时拒绝（LPC present("water", this_object())）
     c4 = conn(player(family: %{name: "绝情谷"}), chufang_room_water: true)
+
     assert Chufang.run(c4, %{verb: "serve", trailing: "", room_id: "jueqing:chufang"}) |> text() =~
              "吃完了再拿，别浪费食物。"
   end
@@ -106,8 +109,11 @@ defmodule Kantele.World.JueqingCommentsTest do
     assert "jueqing:water" in inv
 
     # ricewater 归零后走「没了」分支
-    c2 = conn(player(family: %{name: "绝情谷"}, inventory: [inst("jueqing:water")]),
-              chufang_ricewater: 0)
+    c2 =
+      conn(player(family: %{name: "绝情谷"}, inventory: [inst("jueqing:water")]),
+        chufang_ricewater: 0
+      )
+
     sold_out = Chufang.run(c2, %{verb: "serve", trailing: "", room_id: "jueqing:chufang"})
     assert vision(sold_out) =~ "厨师对{npc}歉声道：嗨，吃的喝的都没了。"
   end
@@ -144,8 +150,7 @@ defmodule Kantele.World.JueqingCommentsTest do
 
     assert {:deny, "对不起，不是我们绝情谷的人不得入内！"} = Guarder.permit_pass(opts)
 
-    assert {:allow} =
-             Guarder.permit_pass(%{opts | guest_family: "绝情谷", guest_born_family: "绝情谷"})
+    assert {:allow} = Guarder.permit_pass(%{opts | guest_family: "绝情谷", guest_born_family: "绝情谷"})
   end
 
   test "house / zizhuxuan / npc/obj 静态块由 UCL 数据承载", %{world: world} do

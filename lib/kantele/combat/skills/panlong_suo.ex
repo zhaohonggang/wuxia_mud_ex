@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.PanlongSuo do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N端坐不动，一招「破元势」，手中$w抖得笔直，对准$n的胸腹要害连刺数鞭",
@@ -106,7 +105,9 @@ defmodule Kantele.Combat.Skills.PanlongSuo do
   @impl true
   def valid_enable(usage), do: usage in ["whip", "parry"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 75 / neili 85（须持鞭，由 practice 流程把关）"
@@ -126,7 +127,8 @@ defmodule Kantele.Combat.Skills.PanlongSuo do
       character.meta.vitals.neili < 90 ->
         {:error, "你的内力不够练霹雳盘龙索。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -172,9 +174,9 @@ defmodule Kantele.Combat.Skills.PanlongSuo do
       "sha" => Kantele.Combat.Skills.Performs.PanlongSuo.Sha
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

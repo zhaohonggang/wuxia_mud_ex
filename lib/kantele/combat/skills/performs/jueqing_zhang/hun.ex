@@ -155,11 +155,10 @@ defmodule Kantele.Combat.Skills.Performs.JueqingZhang.Hun do
   # LPC: msg = HIC "\n$N" HIC "运转真气，……正是绝情谷绝学「魂飞魄散」。\n" NOR;
   # （C 侧各段字面量仅由颜色宏/空白分隔，合并为同一条文案）
   defp apply_effect(conn, character, target) do
-    msg =
-      "\n$N运转真气，将内力注于掌风之中，双掌猛然拍向$n，掌风凌厉无比，气势凌人，直可惊天地，泣鬼神，正是绝情谷绝学「魂飞魄散」。\n"
+    msg = "\n$N运转真气，将内力注于掌风之中，双掌猛然拍向$n，掌风凌厉无比，气势凌人，直可惊天地，泣鬼神，正是绝情谷绝学「魂飞魄散」。\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -229,6 +228,7 @@ defmodule Kantele.Combat.Skills.Performs.JueqingZhang.Hun do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

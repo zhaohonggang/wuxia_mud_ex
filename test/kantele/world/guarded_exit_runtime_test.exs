@@ -1,17 +1,17 @@
 defmodule Kantele.World.GuardedExitRuntimeTest do
   @moduledoc """
   `behavior = "guarded_exit"` 的运行时行为（todo 文档 三、B 节）
-
+  
   背景：这套机制**早就接好了** —— `room.ex` 的 `check_guarders/4` 一直在调用
   `Kantele.Npc.Guarder.permit_pass/1`，`movement_request` 也确实调了它。
   16 个房间全部失效的真正原因是数据侧三处缺失：
-
+  
     1. `loader` 根本不读 `behavior` / `behavior_config`（Room 结构里没这两个字段）
     2. 守卫 NPC 没有 `meta.guarder.family` -> `check_guarders` 的过滤条件
        `Map.get(c.meta, :guarder) && ...` 直接把它们全滤掉
     3. `behavior_config.direction` 不可信：转换器统一记成单个 direction，
        但原 LPC 的 valid_leave 有「只守某几个方向」和「除某方向外全守」两种
-
+  
   本次先做 3 个数据齐备的房间（小步验证机制真的能拦住人）：
     baituo:damen   守 north              （LPC: present && dir == "north"）
     huashan:buwei1 除 south 外全守       （LPC: dir == "south" || !present -> return）
@@ -27,7 +27,7 @@ defmodule Kantele.World.GuardedExitRuntimeTest do
   @handler Kalevala.World.Room.Callbacks.Kantele.World.Room
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     Enum.each(world.zones, fn
       %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)

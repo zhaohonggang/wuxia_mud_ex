@@ -68,7 +68,9 @@ defmodule Kantele.World.RoomActions.Shaolin.Gulou7.Hit do
     if Support.random(2) == 0 do
       if available < 100, do: %{stats | potential: (stats.potential || 0) + 1}, else: stats
     else
-      if available > 0, do: %{stats | learned_points: (stats.learned_points || 0) + 1}, else: stats
+      if available > 0,
+        do: %{stats | learned_points: (stats.learned_points || 0) + 1},
+        else: stats
     end
   end
 end

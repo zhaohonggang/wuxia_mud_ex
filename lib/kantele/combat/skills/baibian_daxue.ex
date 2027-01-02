@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一招「指点江山」，手中$w疾点向$n的期门穴!",
@@ -159,9 +158,9 @@ defmodule Kantele.Combat.Skills.BaibianDaxue do
   def perform_list() do
     %{"dian" => Kantele.Combat.Skills.Performs.BaibianDaxue.Dian}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

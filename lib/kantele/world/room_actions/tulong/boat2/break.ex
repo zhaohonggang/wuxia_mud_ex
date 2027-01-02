@@ -3,9 +3,9 @@ defmodule Kantele.World.RoomActions.Tulong.Boat2.Break do
   `d/tulong/tulong/boat2.c` 的 `do_break`（`add_action("do_break", "break")`，
   目标词 `boat`/`船`）—— 砸断巨鲸帮座船桅杆（P5-6 门/容器收尾批：最后 2 处
   `do_break` 之二）。
-
+  
   LPC 原文：
-
+  
       int do_break(string arg)
       {
               object me=this_player(),inv;
@@ -21,7 +21,7 @@ defmodule Kantele.World.RoomActions.Tulong.Boat2.Break do
               return 1;
               }
       }
-
+  
       int do_dao(object me)
       {
               message_vision( WHT "\\n只听得喀喇、喀喇之声不绝，耸立的船桅一根根倒将下来。\\n砰嘭之声不绝，顷刻之间，众桅杆或倒或斜，无一得免。\\n" NOR,me);
@@ -30,9 +30,9 @@ defmodule Kantele.World.RoomActions.Tulong.Boat2.Break do
               me->set_temp("dao",1);
               return 1;
       }
-
+  
   ## 移植要点
-
+  
   - 目标词 `boat`/`船`（中文也认），否则 `notify_fail("你要打碎什么？\\n")`。
   - 判定顺序照抄 LPC：**先 `query("dao")`（已砸过 → 「早就倒了」）再查石头**。
     `present("stone", me)` 查的是**背包**：石头（`tulong:stone`）在
@@ -121,5 +121,4 @@ defmodule Kantele.World.RoomActions.Tulong.Boat2.Break do
     character = conn.private.update_character || conn.character
     if is_map(character), do: character.pid
   end
-
 end

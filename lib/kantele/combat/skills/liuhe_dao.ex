@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.LiuheDao do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w斜指，一招「展刀诀」，反身一顿，一刀向$n的$l撩去",
@@ -162,9 +161,9 @@ defmodule Kantele.Combat.Skills.LiuheDao do
   def perform_list() do
     %{"shan" => Kantele.Combat.Skills.Performs.LiuheDao.Shan}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

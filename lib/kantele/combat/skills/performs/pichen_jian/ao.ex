@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.PichenJian.Ao do
   @moduledoc """
   傲尘剑「ao」（对照 `kungfu/skill/pichen-jian/ao.c`）
-
+  
   辟尘剑法绝技：需持剑、辟尘剑法>=100、激发 sword 为辟尘剑法、真气>=200、
   目标存活。命中判定 `ap/2 + random(ap) > 目标parry`（ap = 自身 sword）：
   命中造成 `ap/2 + random(ap/2)`（外伤 35%）并扣 150 真气、忙乱 2；
   未命中扣 50 真气、忙乱 3。
-
+  
   核对说明：
   - LPC 首句并入 `message_combatd`，本引擎引子在攻击方广播、命中/落空在目标侧结算；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；

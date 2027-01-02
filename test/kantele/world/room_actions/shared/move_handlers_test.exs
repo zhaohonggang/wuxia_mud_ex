@@ -22,7 +22,6 @@ defmodule Kantele.World.RoomActions.MoveHandlersTest do
     def run(_conn, _params), do: :not_handled
   end
 
-
   defmodule EchoHandler do
     use Kantele.World.RoomAction
     def run(conn, _params), do: conn
@@ -218,4 +217,3 @@ defmodule Kantele.World.RoomActions.MoveHandlersTest do
     end
   end
 end
-

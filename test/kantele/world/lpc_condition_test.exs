@@ -117,7 +117,7 @@ defmodule Kantele.World.LpcConditionTest do
 
     @tag :world_data
     test "孟婆桥：真实结构体 meta + 真实在场角色 -> 拦下" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       room = Enum.find(world.rooms, &(&1.id == "death:qiao1"))
       veto = Enum.find(room.exit_vetoes, &(&1.condition =~ "mengpo_tang"))
 
@@ -259,7 +259,7 @@ defmodule Kantele.World.LpcConditionTest do
   describe "数据侧" do
     @tag :world_data
     test "valid_leave 条件已从注释搬进 condition，绝大多数可执行" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       {with_cond, without_cond} =
         Enum.flat_map(world.rooms, fn r -> Enum.map(r.exit_vetoes || [], &{r.id, &1}) end)
@@ -360,7 +360,7 @@ defmodule Kantele.World.LpcConditionTest do
 
     @tag :world_data
     test "数据里已没有「依赖缺失字段而被守卫排除」的条件" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       conds =
         Enum.flat_map(world.rooms, fn r -> Enum.map(r.exit_vetoes || [], &{r.id, &1}) end)
@@ -378,7 +378,7 @@ defmodule Kantele.World.LpcConditionTest do
 
     @tag :world_data
     test "7 条 gender 条件现在全部 supported 且可执行" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       conds =
         Enum.flat_map(world.rooms, fn r ->
@@ -393,7 +393,7 @@ defmodule Kantele.World.LpcConditionTest do
 
   @tag :world_data
   test "数据里方向未限定的条件不会被执行（防锁死）" do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     conds =
       Enum.flat_map(world.rooms, fn r -> Enum.map(r.exit_vetoes || [], &{r.id, &1}) end)
@@ -534,7 +534,7 @@ defmodule Kantele.World.LpcConditionTest do
   end
 
   defp kangfu_men do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     room = Enum.find(world.rooms, &(&1.id == "beijing:kangfu_men"))
     occupants = Enum.filter(world.characters, &(&1.room_id == "beijing:kangfu_men"))

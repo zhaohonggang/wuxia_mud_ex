@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.MeihuaZhuang do
   @moduledoc """
   武学实装「meihua-zhuang」（源 meihua-zhuang.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -31,7 +31,8 @@ defmodule Kantele.Combat.Skills.MeihuaZhuang do
       character.meta.vitals.neili < 40 ->
         {:error, "你的内力不够练天罡梅花桩。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -42,7 +43,7 @@ defmodule Kantele.Combat.Skills.MeihuaZhuang do
     "$n身形向后一纵，使出一招「玉兔落尘」，避过了$N的攻击。\n",
     "可是$n身形向后一纵，使出一招「梅花三弄」，避过了$N的攻击。\n",
     "$n使出「锦鲤穿沙」，恰好躲过了$N的攻势。\n",
-    "$n一招「灵狐幻遁」，姿态美妙地躲了开去。\n可是$n一招「踏雪寻梅」，姿态美妙地躲了开去。\n",
+    "$n一招「灵狐幻遁」，姿态美妙地躲了开去。\n可是$n一招「踏雪寻梅」，姿态美妙地躲了开去。\n"
   ]
 
   @impl true

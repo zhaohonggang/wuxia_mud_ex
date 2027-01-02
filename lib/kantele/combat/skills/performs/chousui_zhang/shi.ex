@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Shi do
   @moduledoc """
   perform「腐尸毒」（source chousui-zhang/shi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 未持兵器 → 抽髓掌>=140 →
   毒技>=200 → 暗器手法>=180 → 激发 strike 为抽髓掌 → 准备抽髓掌 →
   内力上限>=1200 → 真气>=500 → 附近有可用尸体（抽髓掌<200 时） → 目标存活。
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Shi do
   `ap + random(ap/2)`，按 75% 计 qi 伤并追加 `final` 回调（qi 伤、jing 伤
   damage/4、jing 创 damage/8、附加 corpse_poison），攻击方扣 300 真气并忙乱 3；
   未命中扣 200 真气并忙乱 4。
-
+  
   核对说明：
   - `.c` 的 `filter_array(all_inventory(environment(me)), …)` 尸体选取在本引擎
     未建模（无 CORPSE_OB / defeated_by，尸体仅由 feature_damage 留钩子），
@@ -286,18 +286,14 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Shi do
       Performs.feedback(attacker, 300, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$n只闻一股恶臭传来，大惊之下难以招架，顿被尸体击个正中。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$n只闻一股恶臭传来，大惊之下难以招架，顿被尸体击个正中。\n", bindings))
       |> put_character(character)
     else
       # LPC: me->start_busy(4); me->add("neili", -200);
       Performs.feedback(attacker, 200, 4)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$n见势不妙，急忙腾挪身形，终于避开了$N掷来的尸体。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$n见势不妙，急忙腾挪身形，终于避开了$N掷来的尸体。\n", bindings))
       |> put_character(character)
     end
   end

@@ -182,8 +182,11 @@ defmodule Kantele.Combat.Skills.Performs.LongxingJian.Kong do
 
     # LPC: me->add_temp("apply/attack", count);
     base_attack = Map.get(attacker_fighter.applies, :attack, 0)
-    round_attacker =
-      %Fighter{attacker_fighter | applies: Map.put(attacker_fighter.applies, :attack, base_attack + count)}
+
+    round_attacker = %Fighter{
+      attacker_fighter
+      | applies: Map.put(attacker_fighter.applies, :attack, base_attack + count)
+    }
 
     # LPC: for (i = 0; i < attack_time; i++) { if (! me->is_fighting(target)) break;
     #      COMBAT_D->do_attack(me, target, weapon, 0); }
@@ -194,7 +197,9 @@ defmodule Kantele.Combat.Skills.Performs.LongxingJian.Kong do
             {dmg_acc, wound_acc, seg_acc}
 
           true ->
-            round = Engine.attack_round(round_attacker, Fighter.from_character(character), rng: rng)
+            round =
+              Engine.attack_round(round_attacker, Fighter.from_character(character), rng: rng)
+
             {dmg_acc + round.damage, wound_acc + round.wounded, seg_acc ++ round.segments}
         end
       end)

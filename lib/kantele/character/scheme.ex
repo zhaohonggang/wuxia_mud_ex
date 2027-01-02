@@ -282,10 +282,10 @@ defmodule Kantele.Character.Scheme do
       "chat_room" in flags ->
         {:error, "你不能在聊天室里面执行计划。\n"}
 
-      not ("sleep_room" in flags) ->
+      "sleep_room" not in flags ->
         {:error, "你必须在能够休息的地方才能执行计划。\n"}
 
-      not ("no_fight" in flags) ->
+      "no_fight" not in flags ->
         {:error, "你必须在安全的地方才能执行计划。\n"}
 
       true ->

@@ -13,7 +13,7 @@ defmodule Kantele.World.SharedNpcRestTest do
   #   d/zhongzhou/chenglou.c "/clone/npc/xunbu"     : 1,
 
   setup_all do
-    %{world: Kantele.World.Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   @zones %{

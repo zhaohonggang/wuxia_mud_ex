@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.DongyangDao do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N大喝一声，手中$w直劈下来，带起一阵风",
@@ -166,6 +165,6 @@ defmodule Kantele.Combat.Skills.DongyangDao do
       "zhan" => Kantele.Combat.Skills.Performs.DongyangDao.Zhan
     }
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.DragonStrike.Qin do
   @moduledoc """
   perform「擒龙手」（source dragon-strike/qin.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 目标持有兵器 →
   内功>=260 → 内力上限>=3000 → 降龙十八掌>=180 → 激发 strike 为降龙十八掌 →
   准备降龙十八掌 → 真气>=400 → 目标存活。
   以 `ap = strike + str*10`、目标 `dp = parry + int*10` 判定
   `ap/3 + random(ap) > dp`：命中则夺械（目标武器脱手），攻击方扣 300 真气、忙乱 2；
   未命中则攻击方扣 200 真气、忙乱 3。
-
+  
   核对说明：
   - 起手文案含目标兵器名、命中判定依赖目标 `parry/int`，故起手广播与结算整体
     在目标侧 `resolve_incoming/4` 完成；
@@ -210,7 +210,8 @@ defmodule Kantele.Combat.Skills.Performs.DragonStrike.Qin do
           # LPC: msg += HIR "$n" HIR "只觉周围气流涌动，手中" + weapon->name()
           #            + HIR "竟然拿捏不住，向$N" HIR "掌心脱手飞去。\n" NOR;
           branch =
-            "$n只觉周围气流涌动，手中" <> weapon_name <>
+            "$n只觉周围气流涌动，手中" <>
+              weapon_name <>
               "竟然拿捏不住，向$N掌心脱手飞去。\n"
 
           # weapon->move(me, 1)：缴械（不做跨进程物品转移，仅解除目标武器）。
@@ -227,7 +228,8 @@ defmodule Kantele.Combat.Skills.Performs.DragonStrike.Qin do
           # LPC: msg += CYN "$n" CYN "只觉周围气流涌动，慌忙中连将手中"
           #            + weapon->name() + CYN "挥舞得密不透风，使得$N" CYN "无从下手。\n" NOR;
           branch =
-            "$n只觉周围气流涌动，慌忙中连将手中" <> weapon_name <>
+            "$n只觉周围气流涌动，慌忙中连将手中" <>
+              weapon_name <>
               "挥舞得密不透风，使得$N无从下手。\n"
 
           conn

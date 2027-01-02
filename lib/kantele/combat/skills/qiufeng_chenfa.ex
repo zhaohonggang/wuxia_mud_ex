@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.QiufengChenfa do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N端坐不动，一招「秋风拂叶」，手中$w带着一股劲风，击向$n的脸颊",
@@ -74,7 +73,9 @@ defmodule Kantele.Combat.Skills.QiufengChenfa do
   @impl true
   def valid_enable(usage), do: usage in ["whip", "parry"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 35 / neili 10（须持拂尘，由 practice 流程把关）"
@@ -94,7 +95,8 @@ defmodule Kantele.Combat.Skills.QiufengChenfa do
       character.meta.vitals.neili < 30 ->
         {:error, "你的体力不够练秋风尘法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -133,9 +135,9 @@ defmodule Kantele.Combat.Skills.QiufengChenfa do
   def perform_list() do
     %{"chan" => Kantele.Combat.Skills.Performs.QiufengChenfa.Chan}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

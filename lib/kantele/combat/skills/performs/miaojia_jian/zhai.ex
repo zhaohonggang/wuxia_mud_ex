@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Zhai do
   @moduledoc """
   perform「云边摘月」（对照 `kungfu/skill/miaojia-jian/zhai.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 手持 sword 类武器 →
   **目标不忙乱** → 苗家剑法>=100 → 内功>=120 → 内力上限>=800 → 真气>=100 →
   激发 `sword` 为苗家剑法 → 目标存活。
   起手文案在攻击方广播；命中判定 `random(苗家剑法) > 目标 parry/2` 在目标侧结算：
   命中则目标忙乱 `苗家剑法/18 + 2`；未命中则攻击方忙乱 2；两种情况攻击方均扣 30 真气。
-
+  
   核对说明：
   - **目标忙乱门槛**（`target->is_busy()`）在攻击方不可得（`combat.enemies` 仅存
     `%{id,pid,name,room_id}` 快照），故移到目标侧 `resolve_incoming` 判定
@@ -218,6 +218,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Zhai do
       Broadcast.publish(conn, "可是$p看破了$P剑势的来路，径自出招，丝毫不为所动。\n", bindings)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

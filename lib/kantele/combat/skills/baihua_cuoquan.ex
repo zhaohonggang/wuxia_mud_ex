@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.BaihuaCuoquan do
   @impl true
   def main_skill, do: "baihua-cuoquan"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -164,7 +163,7 @@ defmodule Kantele.Combat.Skills.BaihuaCuoquan do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练百花错拳必须空手。\n"}
 
       character.meta.vitals.qi < 100 ->
@@ -173,7 +172,8 @@ defmodule Kantele.Combat.Skills.BaihuaCuoquan do
       character.meta.vitals.neili < 150 ->
         {:error, "你的内力不够了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -184,7 +184,7 @@ defmodule Kantele.Combat.Skills.BaihuaCuoquan do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练百花错拳必须空手。\n"}
 
       Stats.int(stats) < 28 ->
@@ -223,8 +223,7 @@ defmodule Kantele.Combat.Skills.BaihuaCuoquan do
   @impl true
   def skill_improved(stats) do
     if Stats.skill(stats, id()) == 1 do
-      sub_skills =
-        ~w(cha-quan baji-quan changquan liuhe-quan yanqing-quan shaolin-quan
+      sub_skills = ~w(cha-quan baji-quan changquan liuhe-quan yanqing-quan shaolin-quan
            bagua-zhang bazhen-zhang wudang-zhang huzhao-shou yingzhao-shou
            xiao-qinna da-qinna)a
 

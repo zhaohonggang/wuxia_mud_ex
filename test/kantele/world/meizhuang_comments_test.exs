@@ -11,8 +11,18 @@ defmodule Kantele.World.MeizhuangCommentsTest do
   alias Kalevala.World.Item.Instance
   alias Kantele.Character.{Combat, NpcFamilyEvent, PlayerMeta, Stats, Vitals}
   alias Kantele.Npc.Guarder
-  alias Kantele.World.{Container, ItemActionHandlers, ItemEats, Items, Loader, Room,
-                       RoomActionHandlers, RoomLeaveHandlers}
+
+  alias Kantele.World.{
+    Container,
+    ItemActionHandlers,
+    ItemEats,
+    Items,
+    Loader,
+    Room,
+    RoomActionHandlers,
+    RoomLeaveHandlers
+  }
+
   alias Kantele.World.ItemActions.{MeizhuangHongchou, MeizhuangTizi}
   alias Kantele.World.RoomActions.Meizhuang.{Laofang, Mishi, Mishi2, Neitang}
 
@@ -81,7 +91,7 @@ defmodule Kantele.World.MeizhuangCommentsTest do
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for item <- world.items do
       Items.put(item.id, item)
@@ -121,8 +131,10 @@ defmodule Kantele.World.MeizhuangCommentsTest do
     assert RoomActionHandlers.registered?("meizhuang:laofang", "do_move")
     assert RoomActionHandlers.registered?("meizhuang:mishi", "do_jump")
     assert RoomActionHandlers.registered?("meizhuang:neitang", "do_push")
+
     assert ItemActionHandlers.lookup("do_tear_hongchou") ==
              {:ok, {MeizhuangHongchou, :run}}
+
     assert ItemActionHandlers.lookup("do_climb_tizi") == {:ok, {MeizhuangTizi, :run}}
   end
 
@@ -188,8 +200,10 @@ defmodule Kantele.World.MeizhuangCommentsTest do
 
     # 房间 get_book 已置（新玩家）
     g3 = conn(player(room_id: "meizhuang:laofang"), %{meizhuang_laofang_get_book: 1})
+
     assert text(Laofang.Move.run(g3, %{trailing: "man", room_id: "meizhuang:laofang"})) =~
              "锁人的铁镣上面有一个细细的缺口"
+
     assert current(g3).inventory == []
   end
 
@@ -200,8 +214,7 @@ defmodule Kantele.World.MeizhuangCommentsTest do
     assert text(Mishi.Jump.run(g_low, %{trailing: "shu jia", room_id: "meizhuang:mishi"})) =~
              "老是跳不上去"
 
-    assert :not_handled =
-             Mishi.Jump.run(g_low, %{trailing: "", room_id: "meizhuang:mishi"})
+    assert :not_handled = Mishi.Jump.run(g_low, %{trailing: "", room_id: "meizhuang:mishi"})
 
     stats = Stats.set_skill(Stats.new(), "dodge", 100)
     c_ok = player(room_id: "meizhuang:mishi", stats: stats, temp: %{"marks/跳1" => 1})
@@ -223,6 +236,7 @@ defmodule Kantele.World.MeizhuangCommentsTest do
 
     assert text(Neitang.Push.run(g, %{trailing: "", room_id: "meizhuang:neitang"})) ==
              "你想推什么？\n"
+
     assert :not_handled = Neitang.Push.run(g, %{trailing: "other", room_id: "meizhuang:neitang"})
 
     g2 = Neitang.Push.run(g, %{trailing: "eye", room_id: "meizhuang:neitang"})
@@ -244,13 +258,15 @@ defmodule Kantele.World.MeizhuangCommentsTest do
     c = player(room_id: "meizhuang:mishi", inventory: [inst])
     g = conn(c, %{room: %{characters: []}})
 
-    assert text(MeizhuangTizi.run(g, %{
-             verb: "climb",
-             trailing: "other",
-             room_id: "meizhuang:mishi",
-             item: tizi,
-             instance: inst
-           })) == "你要往哪儿爬？\n"
+    assert text(
+             MeizhuangTizi.run(g, %{
+               verb: "climb",
+               trailing: "other",
+               room_id: "meizhuang:mishi",
+               item: tizi,
+               instance: inst
+             })
+           ) == "你要往哪儿爬？\n"
 
     params = %{
       verb: "climb",
@@ -276,13 +292,14 @@ defmodule Kantele.World.MeizhuangCommentsTest do
 
     fake_room = start_fake_room("meizhuang:dingduan", [])
 
-    g2 = MeizhuangHongchou.run(g, %{
-           verb: "tear",
-           trailing: "hong chou",
-           room_id: "meizhuang:dingduan",
-           item: hongchou,
-           instance: inst
-         })
+    g2 =
+      MeizhuangHongchou.run(g, %{
+        verb: "tear",
+        trailing: "hong chou",
+        room_id: "meizhuang:dingduan",
+        item: hongchou,
+        instance: inst
+      })
 
     assert channel_text(g2) =~ "把红绸撕开，发现里面包着一件衣服"
     assert current(g2).inventory |> hd() |> Map.get(:meta) |> Map.get("cloth_count") == 0
@@ -290,13 +307,14 @@ defmodule Kantele.World.MeizhuangCommentsTest do
     assert dropped.item_id == "clone_lib:zhanyi"
 
     # 无布可撕 / 已持血棋衣 → 空文案
-    g3 = MeizhuangHongchou.run(g2, %{
-           verb: "tear",
-           trailing: "hong chou",
-           room_id: "meizhuang:dingduan",
-           item: hongchou,
-           instance: inst
-         })
+    g3 =
+      MeizhuangHongchou.run(g2, %{
+        verb: "tear",
+        trailing: "hong chou",
+        room_id: "meizhuang:dingduan",
+        item: hongchou,
+        instance: inst
+      })
 
     assert channel_text(g3) =~ "把红绸撕开，但里面什么都没有"
   end

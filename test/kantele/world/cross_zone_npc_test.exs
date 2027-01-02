@@ -25,7 +25,7 @@ defmodule Kantele.World.CrossZoneNpcTest do
   # 不是「引用字符串长得对」。
 
   setup_all do
-    %{world: Kantele.World.Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   # `zone.rooms` 是**列表**（[%Room{}]），`zone.characters` 是**映射**（%{key => ch}）。
@@ -98,8 +98,17 @@ defmodule Kantele.World.CrossZoneNpcTest do
     #      运行时按房间 `quarrys` 表的裸 key 查 `find_npc_definition("clone_lib:" <> key)`
     #      取原型（含 is_snake 标记 / snake_poison 毒液表），是硬依赖，不能加前缀改名。
     snake_templates = [
-      :caihuashe, :dushe, :fushe, :jinshe, :jinshewang, :mangshe,
-      :qingshe, :wangshe, :wubushe, :xuanmang, :yanjingshe
+      :caihuashe,
+      :dushe,
+      :fushe,
+      :jinshe,
+      :jinshewang,
+      :mangshe,
+      :qingshe,
+      :wangshe,
+      :wubushe,
+      :xuanmang,
+      :yanjingshe
     ]
 
     bare =

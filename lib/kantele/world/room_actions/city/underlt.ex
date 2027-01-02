@@ -103,8 +103,7 @@ defmodule Kantele.World.RoomActions.City.Underlt do
     })
 
     # 广播房间消息
-    Helpers.broadcast_vision(conn, room_id,
-      "#{player.name}一声大喝：#{target.name}，上擂台！\n")
+    Helpers.broadcast_vision(conn, room_id, "#{player.name}一声大喝：#{target.name}，上擂台！\n")
 
     {:handled, target_conn}
   end
@@ -142,7 +141,9 @@ defmodule Kantele.World.RoomActions.City.Underlt do
   # 在本房间角色中按名字/别名查找目标。
   defp find_target(room_id, name) when is_binary(room_id) and is_binary(name) do
     case Room.npc_characters_by_id(room_id) do
-      [] -> :error
+      [] ->
+        :error
+
       chars ->
         case Enum.find_value(chars, fn c ->
                if c.name == name or String.contains?(to_string(c.id), name), do: c, else: nil

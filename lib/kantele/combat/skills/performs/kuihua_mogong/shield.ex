@@ -87,12 +87,13 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Shield do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N身子如陀螺般急转不停，一股气流护住了全身！\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // shield.c 护体神功
   # //

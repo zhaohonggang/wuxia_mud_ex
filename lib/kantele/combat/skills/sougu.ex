@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.Sougu do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "\n$N双臂一拢，左爪直攻$n下盘，右爪却挟风雷之势推向$n腰间，一虚一实，正是一招「推爪式」",
@@ -89,7 +88,9 @@ defmodule Kantele.Combat.Skills.Sougu do
   @impl true
   def valid_enable(usage), do: usage in ["claw", "parry"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 55 / neili 57（须空手，由 practice 流程把关）"
@@ -100,7 +101,7 @@ defmodule Kantele.Combat.Skills.Sougu do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练搜骨鹰爪功必须空手。\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -109,7 +110,8 @@ defmodule Kantele.Combat.Skills.Sougu do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练鹰爪功。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -119,7 +121,7 @@ defmodule Kantele.Combat.Skills.Sougu do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练搜骨鹰爪功必须空手。\n"}
 
       Stats.skill(stats, "force") < 100 ->
@@ -148,9 +150,9 @@ defmodule Kantele.Combat.Skills.Sougu do
   def perform_list() do
     %{"muyeyingyang" => Kantele.Combat.Skills.Performs.Sougu.Muyeyingyang}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

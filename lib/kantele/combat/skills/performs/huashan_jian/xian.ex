@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HuashanJian.Xian do
   @moduledoc """
   夺命连环三仙剑「xian」（对照 `kungfu/skill/huashan-jian/xian.c`）
-
+  
   华山剑宗绝技：需持剑、华山剑法>=160、dodge>=160、真气>=300、
   激发 sword 为华山剑法。攻击方扣 280 内力并下发 `combat/perform-incoming`，
   由目标侧 `resolve_incoming` 连出三剑（分别对 dodge/force/parry 判定）。
-
+  
   各剑伤害 `ap + random(ap/3)`（第三剑 `ap + random(ap/2)`），
   外伤比例 `40+random(10)` / `50+random(10)` / `60+random(10)`；忙乱 3。
-
+  
   核对说明：
   - LPC 首句用 `message_sort`，本引擎统一走 `Broadcast.publish`（同
     `chilian_shenzhang/lian.ex` 惯例）。

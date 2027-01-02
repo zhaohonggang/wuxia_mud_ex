@@ -62,34 +62,37 @@ defmodule Kantele.World.RoomActions.Gaochang.Dadian.Think do
 
   defp unarmed_level(%{meta: %{stats: %{skills: skills}}}) when is_map(skills),
     do: Map.get(skills, "unarmed", 0)
+
   defp unarmed_level(_), do: 0
 
   defp can_improve_unarmed?(%{meta: %{stats: stats}}) when is_map(stats),
     do: (stats.combat_exp || 0) >= 1000
+
   defp can_improve_unarmed?(_), do: false
 
   defp jing(%{meta: %{vitals: vitals}}) when is_map(vitals),
     do: Map.get(vitals, :jing, 0)
+
   defp jing(_), do: 0
 
   defp c_skill(%{meta: %{stats: %{skills: skills}}}) when is_map(skills),
     do: Map.get(skills, "unarmed", 0)
+
   defp c_skill(_), do: 0
 
   defp clever?(%{meta: %{temp: temp}}) when is_map(temp),
     do: Map.get(temp, "special_skill/clever", false)
+
   defp clever?(_), do: false
 
   defp improve_unarmed(conn, character) do
     stats = Map.get(character.meta, :stats) || %{}
     skills = Map.get(stats, :skills, %{})
 
-    new_skills = Map.put(skills, "unarmed", (Map.get(skills, "unarmed", 0) + 1))
+    new_skills = Map.put(skills, "unarmed", Map.get(skills, "unarmed", 0) + 1)
     new_stats = %{stats | skills: new_skills}
 
-    character =
-      %{character
-        | meta: %{character.meta | stats: new_stats}}
+    character = %{character | meta: %{character.meta | stats: new_stats}}
 
     Kantele.Character.Records.save(character)
 

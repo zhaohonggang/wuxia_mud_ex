@@ -196,5 +196,4 @@ defmodule Kantele.Combat.Skills.ChousuiZhang do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
-
 end

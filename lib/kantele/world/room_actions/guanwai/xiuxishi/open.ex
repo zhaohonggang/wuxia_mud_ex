@@ -106,8 +106,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Xiuxishi.Open do
   # LPC 用 `me->query_temp("sleeped")` 二选一：睡过的人「精神焕发」，否则「一脸
   # 的不耐烦」。
   defp tell_neighbor(conn, character) do
-    template =
-      if sleeped?(character), do: @awake_neighbor, else: @sleepy_neighbor
+    template = if sleeped?(character), do: @awake_neighbor, else: @sleepy_neighbor
 
     text = String.replace(template, "%{name}", name_of(character))
     Room.tell_room(%Room{id: @neighbor_room}, text)

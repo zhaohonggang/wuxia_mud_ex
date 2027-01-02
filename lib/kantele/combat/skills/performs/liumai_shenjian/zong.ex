@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Zong do
   @moduledoc """
   perform「万剑纵横」（source liumai-shenjian/zong.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 准备 finger 为六脉神剑 →
   六脉神剑>=260 → 内功>=480 → 最大内力>=8500 → 真气>=1000 → 空手 → 目标存活。
   起手广播为单段合并文案；随后连出六招「少商/商阳/中冲/关冲/少泽/少冲」剑气，
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Zong do
   dp 依次为 目标 parry/parry/dodge/dodge/force/force + 经络学），命中伤害
   `finger/2 + 六脉神剑`（30/30/40/40/60/60% 外伤比例）。攻击方无条件扣 800 真气、
   忙乱 3+random(4)。
-
+  
   核对说明：
   - `.c` 里被注释掉的第一版判定（`/* ... */`）不参与文案比对，其文案只保留在
     文末 LPC 源码块里；
@@ -214,10 +214,11 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Zong do
         # LPC: HIM "$N" HIM "双手拇指同时捺出，嗤嗤两声急响，「" + HIY "少商剑"
         #      + HIM "」有如石破天惊、风雨大至。\n"
         # （中间被 `+` 隔成三段，无变量，用 list + Enum.join 保持拆分）
-        lead: Enum.join(
-                ["$N双手拇指同时捺出，嗤嗤两声急响，「", "少商剑", "」有如石破天惊、风雨大至。\n"],
-                ""
-              ),
+        lead:
+          Enum.join(
+            ["$N双手拇指同时捺出，嗤嗤两声急响，「", "少商剑", "」有如石破天惊、风雨大至。\n"],
+            ""
+          ),
         hit: "$n奋力抵挡，却哪里招架得住，被$N这一指戳得鲜血迸流！\n",
         miss: "$n使出浑身解数，终于将$N这一指架开，丝毫无损。\n"
       },
@@ -275,8 +276,7 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Zong do
     # LPC: if (ap * 3 / 4 + random(ap) > dp)
     hit? = div(ap * 3, 4) + Engine.rand(rng, ap) > dp
 
-    conn =
-      Broadcast.publish(conn, move.lead, n1: attacker.name, n2: character.name)
+    conn = Broadcast.publish(conn, move.lead, n1: attacker.name, n2: character.name)
 
     {conn, character} =
       if hit? do
@@ -292,11 +292,11 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Zong do
 
     msg = if hit?, do: move.hit, else: move.miss
 
-    conn =
-      Broadcast.publish(conn, msg, n1: attacker.name, n2: character.name)
+    conn = Broadcast.publish(conn, msg, n1: attacker.name, n2: character.name)
 
     {conn, character}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

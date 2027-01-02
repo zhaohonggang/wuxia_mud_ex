@@ -34,8 +34,7 @@ defmodule Kantele.Character.Status1Command do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 status1 系统状态查询机制（LPC cmds/arch/status1.c）。\n" <> "底层状态查询逻辑留待后续补齐。\n"
+          text: "EX 暂无 status1 系统状态查询机制（LPC cmds/arch/status1.c）。\n" <> "底层状态查询逻辑留待后续补齐。\n"
         })
     end
   end

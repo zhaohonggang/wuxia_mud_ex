@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.CanheZhi.Jin do
   @moduledoc """
   perform「金刚剑气」（source canhe-zhi/jin.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 已知此招 → 未持兵器 →
   参合指>=160 → 准备 finger 招式 → 内力上限>=2500 → 真气>=500 → 目标存活。
   前置广播；ap = `参合指 + 基本内功`，dp = 目标 `佛学 + 基本内功`（目标侧计算）；
@@ -105,7 +105,8 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Jin do
       Stats.skill(stats, "canhe-zhi") < 160 ->
         {:error, "你的参合指修为有限，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -136,7 +137,8 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Jin do
       vitals.neili < 500 ->
         {:error, "你的真气不够，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

@@ -192,16 +192,17 @@ defmodule Kantele.Combat.Skills.Performs.DagouBang.Ban do
         kill_msg = "$n全身一颤，立足不稳，被$N这招击得飞起，重重的跌落在地上。\n"
         conn = Broadcast.publish(conn, kill_msg, n1: attacker.name, n2: character.name)
 
-    # LPC: target->set("eff_qi", 1); target->set("eff_jing", 1); target->unconcious(me)
-    vitals = %{character.meta.vitals | qi: 1, jing: 1}
-    character = %{character | meta: %{character.meta | vitals: vitals}}
-    character =
-      case Damage.unconcious(character) do
-        {:ok, c} -> c
-        _ -> character
-      end
+        # LPC: target->set("eff_qi", 1); target->set("eff_jing", 1); target->unconcious(me)
+        vitals = %{character.meta.vitals | qi: 1, jing: 1}
+        character = %{character | meta: %{character.meta | vitals: vitals}}
 
-    Performs.feedback(attacker, 50, 1)
+        character =
+          case Damage.unconcious(character) do
+            {:ok, c} -> c
+            _ -> character
+          end
+
+        Performs.feedback(attacker, 50, 1)
 
         conn
         |> put_character(character)

@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.BoyunSuowu.Meng do
   @moduledoc """
   回梦「meng」（对照 `kungfu/skill/boyun-suowu/meng.c`）
-
+  
   门槛：空手、拨云锁雾>=140、碧云心法>=130、neili>=300、目标存活且战斗中。
   攻击方发 `perform-incoming`；目标侧掷 `ap/2 + random(ap)`（ap = hand）
   对抗其 force：命中则扣目标 qi `ap*3/5`、创伤减半、攻击方忙乱 2 并扣 300 内力；
   失手攻击方忙乱 3（回执）。
-
+  
   核对说明：目标忙乱时整事忽略（与 dagou_bang/chan 同构）；
   `living(target)` 检查省略（由目标侧 `combat/perform-incoming` 死亡检查兜底）。
   """

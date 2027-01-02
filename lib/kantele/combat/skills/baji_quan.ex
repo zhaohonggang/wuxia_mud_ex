@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.BajiQuan do
   @impl true
   def main_skill, do: "baihua-cuoquan"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -98,7 +97,7 @@ defmodule Kantele.Combat.Skills.BajiQuan do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练八极拳必须空手。\n"}
 
       character.meta.vitals.qi < 100 ->
@@ -107,7 +106,8 @@ defmodule Kantele.Combat.Skills.BajiQuan do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

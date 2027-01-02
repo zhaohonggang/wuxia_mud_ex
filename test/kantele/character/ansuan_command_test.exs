@@ -138,18 +138,21 @@ defmodule Kantele.Character.AnsuanCommandTest do
 
     test "没有这个方向" do
       conn = build(player(), room: source_room(%{}))
+
       assert output_text(AnsuanCommand.run(conn, %{"rest" => "李四 at north"})) =~
                "没有这个方向。"
     end
 
     test "短别名 n 能解析到 north 出口" do
       conn = build(player(), target_room: target_room([]))
+
       assert output_text(AnsuanCommand.run(conn, %{"rest" => "李四 at n"})) =~
                "这个方向没有此人。"
     end
 
     test "目标房间 no_fight 时禁止暗算" do
       conn = build(player(), room_flags: ["no_fight"], target_room: target_room([target()]))
+
       assert output_text(AnsuanCommand.run(conn, %{"rest" => "李四 at north"})) =~
                "那里禁止战斗。"
     end
@@ -167,12 +170,14 @@ defmodule Kantele.Character.AnsuanCommandTest do
 
     test "jing 不足 100 无法集中精力" do
       conn = build(player(jing: 50), target_room: target_room([target()]))
+
       assert output_text(AnsuanCommand.run(conn, %{"rest" => "李四 at north"})) =~
                "无法集中精力"
     end
 
     test "目标房间没有这个人" do
       conn = build(player(), target_room: target_room([]))
+
       assert output_text(AnsuanCommand.run(conn, %{"rest" => "李四 at north"})) =~
                "这个方向没有此人。"
     end
@@ -180,6 +185,7 @@ defmodule Kantele.Character.AnsuanCommandTest do
     test "目标是尸体时拒绝" do
       corpse = target(attributes: %{"not_living" => true})
       conn = build(player(), target_room: target_room([corpse]))
+
       assert output_text(AnsuanCommand.run(conn, %{"rest" => "李四 at north"})) =~
                "都已经这样了"
     end

@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.FeifengBian.Xi do
   @moduledoc """
   perform「凤栖于梧」（source feifeng-bian/xi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持鞭 → 飞凤鞭法>=120 →
   激发 `whip` 为飞凤鞭法 → 内功>=150 → 真气>=300 → 目标存活。
   起手广播后连出 6 击，每击 20% 概率令未忙乱的目标忙乱 1 回合；
   攻击方扣 100 真气并忙乱 `1 + random(6)`（由目标侧 `combat/perform-feedback` 回执）。
-
+  
   核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack(me, target, weapon, 0)`（完整 AP/DP/招架/伤害管线）
     折算为每击 `level/15` 基础伤害 + 命中判定 `level/2 + random(level)` vs 目标 dodge
@@ -153,7 +153,8 @@ defmodule Kantele.Combat.Skills.Performs.FeifengBian.Xi do
     # 按 LPC 字符串拼接结构拆分：`"…手中的" + weapon->name() + "急舞，…缠向$n！"`。
     conn
     |> Broadcast.publish(
-      "$N力贯鞭梢，手中" <> Map.get(weapon, :name) <>
+      "$N力贯鞭梢，手中" <>
+        Map.get(weapon, :name) <>
         "急舞，画出一个又一个的圈子缠向$n！\n",
       n1: character.name,
       n2: target.name

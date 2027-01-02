@@ -38,8 +38,7 @@ defmodule Kantele.World.WuxiuwenAccept do
     item = Kantele.World.Item.fetch(item_instance.item_id)
 
     if not valid_tool?(item) do
-      reject(conn, item_instance, reply_to, from_id,
-        "你还错东西了吧，我从没有发过这样工具。\n")
+      reject(conn, item_instance, reply_to, from_id, "你还错东西了吧，我从没有发过这样工具。\n")
     else
       accept(conn, npc, item_instance, item, data, reply_to, from_id)
     end
@@ -65,8 +64,10 @@ defmodule Kantele.World.WuxiuwenAccept do
 
     # 房间可见反馈（LPC command("nod") + command("say ...")）
     conn
-    |> Helpers.broadcast_vision(npc.room_id,
-      "$N点头道：干得不错，你现在去耶律师兄那儿领取酬劳吧。\n")
+    |> Helpers.broadcast_vision(
+      npc.room_id,
+      "$N点头道：干得不错，你现在去耶律师兄那儿领取酬劳吧。\n"
+    )
     |> Conn.put_character(npc)
   end
 

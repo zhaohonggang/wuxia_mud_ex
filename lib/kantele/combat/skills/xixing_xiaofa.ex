@@ -55,7 +55,7 @@ defmodule Kantele.Combat.Skills.XixingXiaofa do
       Stats.skill(stats, "force") < 80 ->
         {:error, "你的基本内功火候不足，不能学吸功入地小法。\n"}
 
-      (gender == "无性") and (lvl > 99) ->
+      gender == "无性" and lvl > 99 ->
         {:error, "你无根无性阴阳不调，难以领会高深的吸功入地小法。\n"}
 
       Stats.skill(stats, "force") < lvl ->

@@ -75,8 +75,8 @@ defmodule Kantele.World.RoomActions.Lingzhou.Nuerhai.Join do
       character
       |> Map.get(:attributes, %{})
       |> Map.get("combat_exp") ||
-      Map.get(character.meta || %{}, :env, %{}) |> Map.get("combat_exp") ||
-      0
+        Map.get(character.meta || %{}, :env, %{}) |> Map.get("combat_exp") ||
+        0
 
     is_integer(exp) and exp < threshold
   end

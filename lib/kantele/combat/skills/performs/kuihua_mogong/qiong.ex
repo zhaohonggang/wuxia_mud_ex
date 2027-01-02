@@ -179,7 +179,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Qiong do
     character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -232,9 +232,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Qiong do
           |> put_character(character)
         else
           conn
-          |> Broadcast.publish(
-            Messages.interpolate("$n知道来招不善，急忙闪避，没出一点差错。\n", bindings)
-          )
+          |> Broadcast.publish(Messages.interpolate("$n知道来招不善，急忙闪避，没出一点差错。\n", bindings))
           |> put_character(character)
         end
 
@@ -257,9 +255,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Qiong do
 
       true ->
         conn
-        |> Broadcast.publish(
-          Messages.interpolate("$n大吃一惊，连忙退后，居然侥幸躲开着这一招！\n", bindings)
-        )
+        |> Broadcast.publish(Messages.interpolate("$n大吃一惊，连忙退后，居然侥幸躲开着这一招！\n", bindings))
         |> put_character(character)
     end
   end
@@ -274,6 +270,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Qiong do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // qiong 无穷无尽
   # 

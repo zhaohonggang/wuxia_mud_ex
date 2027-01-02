@@ -192,7 +192,9 @@ defmodule Kantele.World.SnowRegion do
 
   仅当 `damage > 10`（且调用方另判 qi < 50）才落冻伤；`existing` 为当前已有冻伤时长。
   """
-  def dongshang_duration(damage, existing \\ 0) when damage > 10, do: existing + 5 + div(damage, 3)
+  def dongshang_duration(damage, existing \\ 0) when damage > 10,
+    do: existing + 5 + div(damage, 3)
+
   def dongshang_duration(_damage, _existing), do: 0
 
   # ---- 角色解析 helpers ----

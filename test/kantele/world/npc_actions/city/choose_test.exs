@@ -23,7 +23,8 @@ defmodule Kantele.World.NpcActions.ChooseTest do
     }
   end
 
-  defp params, do: %{verb: "choose", trailing: "", room_id: @room_id, npc: %Kalevala.Character{name: "老板"}}
+  defp params,
+    do: %{verb: "choose", trailing: "", room_id: @room_id, npc: %Kalevala.Character{name: "老板"}}
 
   defp out_text(conn), do: conn.output |> Enum.map(& &1.data) |> Enum.join()
 

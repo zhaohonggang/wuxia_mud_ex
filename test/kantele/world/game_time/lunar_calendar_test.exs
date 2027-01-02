@@ -89,7 +89,10 @@ defmodule Kantele.World.GameTime.LunarCalendarTest do
 
       for {year, month, day} = solar <- dates do
         {:ok, lunar} = L.to_lunar(year, month, day)
-        assert {:ok, %{year: ^year, month: ^month, day: ^day}} = L.to_solar(lunar.year, lunar.month, lunar.day), "round-trip failed for #{inspect(solar)} / #{inspect(lunar)}"
+
+        assert {:ok, %{year: ^year, month: ^month, day: ^day}} =
+                 L.to_solar(lunar.year, lunar.month, lunar.day),
+               "round-trip failed for #{inspect(solar)} / #{inspect(lunar)}"
       end
     end
 

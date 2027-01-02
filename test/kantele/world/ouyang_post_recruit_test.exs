@@ -16,7 +16,7 @@ defmodule Kantele.World.OuyangPostRecruitTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     ke = Enum.find(world.characters, &(&1.name == "欧阳克")) || raise "欧阳克 not found"
     %{ke: ke, apprentice: ke.meta.apprentice}
   end

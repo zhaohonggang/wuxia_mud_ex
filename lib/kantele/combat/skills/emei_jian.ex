@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.EmeiJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一招「飞燕入林」，手中$w轻轻颤动，一剑自上而下扎向$n的$l",
@@ -151,9 +150,9 @@ defmodule Kantele.Combat.Skills.EmeiJian do
   def perform_list() do
     %{"xian" => Kantele.Combat.Skills.Performs.EmeiJian.Xian}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

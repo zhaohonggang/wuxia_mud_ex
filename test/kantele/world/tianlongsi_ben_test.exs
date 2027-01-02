@@ -12,7 +12,7 @@ defmodule Kantele.World.TianlongsiBenTest do
   @ben ["tianlongsi_bencan", "tianlongsi_benguan", "tianlongsi_benxiang", "tianlongsi_benyin"]
 
   setup_all do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     zone = Enum.find(world.zones, &(&1.id == "clone_lib"))
 
     kurong =

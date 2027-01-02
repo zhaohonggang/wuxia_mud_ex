@@ -33,7 +33,7 @@ defmodule Kantele.Combat.Skills.BingxinJue do
     gender = gender_of(character)
 
     cond do
-      (gender == "无性") and (Stats.skill(stats, "bingxin-jue") > 99) ->
+      gender == "无性" and Stats.skill(stats, "bingxin-jue") > 99 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的冰心决。\n"}
 
       Stats.int(stats) < 20 ->
@@ -81,7 +81,6 @@ defmodule Kantele.Combat.Skills.BingxinJue do
   # LPC `me->query("gender")`
   defp gender_of(%{meta: %{env: %{gender: gender}}}), do: gender
   defp gender_of(_character), do: "男性"
-
 end
 
 defmodule Kantele.Combat.Skills.BingxinJue.Powerup do
@@ -216,15 +215,15 @@ defmodule Kantele.Combat.Skills.BingxinJue.Freeze do
     send(target.pid, %Event{
       from_pid: self(),
       topic: "combat/perform-incoming",
-        data: %{
-          attacker: ref(character),
-          perform_id: @perform_id,
-          level: Stats.skill(character.meta.stats, "bingxin-jue"),
-          ap: Stats.skill(character.meta.stats, "force"),
-          # .c: dp = me->query_skill("force")（攻击方自身，非目标侧数值）
-          dp: Stats.skill(character.meta.stats, "force"),
-          rng: &:rand.uniform/1
-        }
+      data: %{
+        attacker: ref(character),
+        perform_id: @perform_id,
+        level: Stats.skill(character.meta.stats, "bingxin-jue"),
+        ap: Stats.skill(character.meta.stats, "force"),
+        # .c: dp = me->query_skill("force")（攻击方自身，非目标侧数值）
+        dp: Stats.skill(character.meta.stats, "force"),
+        rng: &:rand.uniform/1
+      }
     })
 
     conn
@@ -287,7 +286,7 @@ defmodule Kantele.Combat.Skills.BingxinJue.Freeze do
       conn
     else
       message =
-          "$N默运冰心决，一股寒气迎面扑向$n，四周登时雪花飘飘。\n" <>
+        "$N默运冰心决，一股寒气迎面扑向$n，四周登时雪花飘飘。\n" <>
           "$n感到一阵寒意自心底泛起，连忙运动抵抗，堪勘无事。\n"
 
       conn =

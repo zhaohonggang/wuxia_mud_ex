@@ -46,8 +46,7 @@ defmodule Kantele.Character.TelnetCommand do
           CommandView,
           "text",
           %{
-            text:
-              "尝试连接 #{arg}（EX 占位，底层 telnet 连接逻辑留待后续补齐）。\n"
+            text: "尝试连接 #{arg}（EX 占位，底层 telnet 连接逻辑留待后续补齐）。\n"
           }
         )
     end

@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.HanbingZhenqi do
   @moduledoc """
   寒冰真气（对照 `kungfu/skill/hanbing-zhenqi.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 华山心法/衡山心法/嵩山心法/紫霞神功/镇岳诀 共存。
-
+  
   核对说明：
   - LPC `valid_learn` 的性格/性别/`max_neili` 检查未实现（注：性别/性格本模型已建模，
     见 MEMORY；此处 LPC 源码里性格门被注释掉，性别门亦注释，仅保留 force/max_neili 门，
@@ -119,8 +119,7 @@ defmodule Kantele.Combat.Skills.HanbingZhenqi do
         {0, nil}
 
       flvl * 2 + Engine.rand(rng, lvl) > Map.get(victim.skills, "force", 0) ->
-        {0,
-         freezing_msg(attacker, rng),
+        {0, freezing_msg(attacker, rng),
          [
            {"freezing",
             %{
@@ -160,13 +159,12 @@ defmodule Kantele.Combat.Skills.HanbingZhenqi do
   # 与 LPC 未设定时 `query()` 返回 0 等价（`nil == "X"` 假、`nil != "X"` 真）。
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
-
 end
 
 defmodule Kantele.Combat.Skills.HanbingZhenqi.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/hanbing-zhenqi/powerup.c`）
-
+  
   需 150 内力，耗 100；临时提升 attack=defense=寒冰/3，持续 寒冰 秒；
   战斗中 busy 1..3 轮。
   """
@@ -196,7 +194,7 @@ end
 defmodule Kantele.Combat.Skills.HanbingZhenqi.Freezing do
   @moduledoc """
   寒冰真气「freezing」（对照 `kungfu/skill/hanbing-zhenqi/freezing.c`）
-
+  
   门槛：寒冰>=140、con>=34、max_neili>=2200、neili>=1000、
   需先 powerup 状态、非 freezing 状态。
   扣 neili 300，设 temp freezing，busy 3。

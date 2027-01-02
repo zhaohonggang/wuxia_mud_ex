@@ -3,7 +3,7 @@ defmodule Kantele.World.SingletonBookInquiryTest do
   #1415 LPC `/clone/lonely/book/*` 的问询发放：
   - `kungfu/class/wudang/song.c::ask_book1` → 「武当药理」
   - `kungfu/class/hu/hufei.c::ask_quanjing` → 「胡家拳经」
-
+  
   两者都是「门派/师父/侠义/经验/技能门 → 持有者遍历 → 单件发放」。
   ex 侧用 give_item + singleton owner 登记表达 LPC 的 `environment(ob)`。
   """
@@ -38,7 +38,7 @@ defmodule Kantele.World.SingletonBookInquiryTest do
       description: "一本薄薄的书册。"
     })
 
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do

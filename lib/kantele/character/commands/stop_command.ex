@@ -41,8 +41,7 @@ defmodule Kantele.Character.StopCommand do
         Taming.reject(conn, "#{name}正在忙乎，没空理你！\n")
 
       true ->
-        text =
-          "只见#{me.name}冲着#{name}口中一声呼哨，#{name}向后一窜，不咬了！\n"
+        text = "只见#{me.name}冲着#{name}口中一声呼哨，#{name}向后一窜，不咬了！\n"
 
         Taming.halt(npc)
         Taming.emit(conn, text)

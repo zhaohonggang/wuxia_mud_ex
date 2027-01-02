@@ -63,12 +63,13 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Roar do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N猛然深吸一口气，仰天长吟，声音洪亮无比，气势恢弘，以地动山摇之势向周围扩散开去。\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // roar.c 天地长吟
   # 

@@ -20,7 +20,6 @@ defmodule Kantele.World.RoomActions.Shaolin.PutiyuanTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.Shaolin.PutiyuanTest do
   @moduledoc """
   P5-4h：少林菩提院「掀一梦如是 → 取易筋经」全链（`d/shaolin/putiyuan.c`）。
@@ -350,4 +349,3 @@ defmodule Kantele.World.RoomActions.Shaolin.PutiyuanTest do
     Enum.map_join(output, fn {_pid, %{data: data}} -> data end)
   end
 end
-

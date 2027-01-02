@@ -788,8 +788,11 @@ defmodule Kantele.Character.ItemCommand do
 
             # 从背包移除 silver 实例
             silver_ids = Enum.map(silver_instances, & &1.id)
-            character =
-              %{character | inventory: Enum.reject(character.inventory, &(&1.id in silver_ids))}
+
+            character = %{
+              character
+              | inventory: Enum.reject(character.inventory, &(&1.id in silver_ids))
+            }
 
             # 减 beggarlvl（amount/5，不低于 0）
             reduce = div(amount, 5)
@@ -815,6 +818,7 @@ defmodule Kantele.Character.ItemCommand do
           lvl when is_integer(lvl) -> lvl
           _ -> env_beggarlvl(character)
         end
+
       _ ->
         env_beggarlvl(character)
     end
@@ -839,6 +843,7 @@ defmodule Kantele.Character.ItemCommand do
     else
       env = Map.get(character.meta, :env) || %{}
       current_env = Map.get(env, :beggarlvl) || Map.get(env, "beggarlvl") || 0
+
       if is_integer(current_env) and current_env > 0 do
         new_lvl = max(current_env + delta, 0)
         new_env = Map.put(env, :beggarlvl, new_lvl)
@@ -861,18 +866,28 @@ defmodule Kantele.Character.ItemCommand do
           Enum.map(character.inventory, fn instance ->
             if instance.id == dest_instance.id do
               meta = Map.get(instance, :meta) || %{}
-              %{instance | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + base + amount)}
+
+              %{
+                instance
+                | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + base + amount)
+              }
             else
               instance
             end
           end)
+
         %{character | inventory: new_inventory}
 
       :room ->
         Room.update_item(room_id, dest_instance.id, fn box_instance ->
           meta = Map.get(box_instance, :meta) || %{}
-          %{box_instance | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + base + amount)}
+
+          %{
+            box_instance
+            | meta: Map.put(meta, :amount, (Map.get(meta, :amount) || 0) + base + amount)
+          }
         end)
+
         character
     end
   end

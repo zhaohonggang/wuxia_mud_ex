@@ -841,22 +841,28 @@ defmodule Kantele.World.PigGame do
     # / add("pig_head", 1)。collect_all 为 nil 时，tscore <= -1000（即入 pigs）才加
     # pig_head；否则除全收者外所有人加 pig_head。
     pig_stat_events =
-      Enum.filter_map(@seats, fn seat ->
-        Map.has_key?(game.pl, seat)
-      end, fn seat ->
-        %{id: player_id} = Map.get(game.pl, seat)
-        pig_head_delta =
-          cond do
-            is_nil(collect_all) -> if seat in pigs, do: 1, else: 0
-            true -> if seat != collect_all, do: 1, else: 0
-          end
+      Enum.filter_map(
+        @seats,
+        fn seat ->
+          Map.has_key?(game.pl, seat)
+        end,
+        fn seat ->
+          %{id: player_id} = Map.get(game.pl, seat)
 
-        {:pig_stat, player_id, %{
-          pig_played: 1,
-          pig_score: Map.get(game.hscore, seat, 0),
-          pig_head: pig_head_delta
-        }}
-      end)
+          pig_head_delta =
+            cond do
+              is_nil(collect_all) -> if seat in pigs, do: 1, else: 0
+              true -> if seat != collect_all, do: 1, else: 0
+            end
+
+          {:pig_stat, player_id,
+           %{
+             pig_played: 1,
+             pig_score: Map.get(game.hscore, seat, 0),
+             pig_head: pig_head_delta
+           }}
+        end
+      )
 
     events = events ++ pig_stat_events
 
@@ -866,12 +872,16 @@ defmodule Kantele.World.PigGame do
     # 仅限可提升者（skill < 500，由 Stats.improve_skill/2 内部门控）。
     feed_power_events =
       if pig_count > 0 do
-        Enum.filter_map(@seats, fn seat ->
-          Map.has_key?(game.pl, seat) and not seat in pigs
-        end, fn seat ->
-          %{id: player_id} = Map.get(game.pl, seat)
-          {:improve_feed_power, player_id, 10000 * pig_count}
-        end)
+        Enum.filter_map(
+          @seats,
+          fn seat ->
+            Map.has_key?(game.pl, seat) and seat not in pigs
+          end,
+          fn seat ->
+            %{id: player_id} = Map.get(game.pl, seat)
+            {:improve_feed_power, player_id, 10000 * pig_count}
+          end
+        )
       else
         []
       end
@@ -905,8 +915,7 @@ defmodule Kantele.World.PigGame do
         {:error, "你手上没有牌！\n"}
 
       true ->
-        {:ok, game,
-         [{:tell, player.id, "你手上有这些牌：\n" <> refresh(Map.get(game.cards, seat, []))}]}
+        {:ok, game, [{:tell, player.id, "你手上有这些牌：\n" <> refresh(Map.get(game.cards, seat, []))}]}
     end
   end
 
@@ -961,11 +970,13 @@ defmodule Kantele.World.PigGame do
             Enum.flat_map(@seats, fn s ->
               case Map.get(game.pl, s) do
                 %{id: id} when s != seat ->
-                  [{:tell, id,
-                    player.name <>
-                      "认为他手中的牌都是大的了！\n" <>
-                      refresh(Map.get(game.cards, seat, [])) <>
-                      "请用 claim yes 通过，或者 claim no 否决。\n"}]
+                  [
+                    {:tell, id,
+                     player.name <>
+                       "认为他手中的牌都是大的了！\n" <>
+                       refresh(Map.get(game.cards, seat, [])) <>
+                       "请用 claim yes 通过，或者 claim no 否决。\n"}
+                  ]
 
                 _ ->
                   []
@@ -1006,8 +1017,7 @@ defmodule Kantele.World.PigGame do
           claimer_name = name_of(game, game.claimer)
           game = %{game | claimer: "", agreed: seats_map(0)}
 
-          {:ok, game,
-           [{:room, name_of(game, seat) <> "否决了" <> claimer_name <> "的要求！！继续出牌！\n"}]}
+          {:ok, game, [{:room, name_of(game, seat) <> "否决了" <> claimer_name <> "的要求！！继续出牌！\n"}]}
         end
 
       true ->
@@ -1087,7 +1097,8 @@ defmodule Kantele.World.PigGame do
     sold = if game.bidcard_str == "", do: "没有人卖牌。\n", else: "卖了的牌：#{game.bidcard_str}\n"
 
     cards =
-      String.duplicate(" ", 24) <> "（#{name_of(game, s2)}）\n" <>
+      String.duplicate(" ", 24) <>
+        "（#{name_of(game, s2)}）\n" <>
         (String.duplicate(" ", 26) <> round_card_str(game, s2) <> "\n") <>
         (String.duplicate(" ", 4) <>
            "（#{name_of(game, s3)}）" <>
@@ -1096,7 +1107,7 @@ defmodule Kantele.World.PigGame do
            String.duplicate(" ", 6) <>
            round_card_str(game, s1) <> "（#{name_of(game, s1)}）\n") <>
         (String.duplicate(" ", 26) <> round_card_str(game, s0) <> "\n") <>
-        (String.duplicate(" ", 24) <> "（#{name_of(game, s0)}）\n")
+        String.duplicate(" ", 24) <> "（#{name_of(game, s0)}）\n"
 
     hand =
       if seat in @seats and Map.get(game.card_count, seat, 0) > 0 do
@@ -1133,8 +1144,7 @@ defmodule Kantele.World.PigGame do
 
   @doc "`look_scoreboard`：成绩表。"
   def scoreboard_str(game) do
-    header =
-      "拱猪成绩表(Scoreboard)\n－－－－－－－－－－－－－－－－－\n姓名　　　　　　　　盘分　　　总分\n－－－－－－－－－－－－－－－－－\n"
+    header = "拱猪成绩表(Scoreboard)\n－－－－－－－－－－－－－－－－－\n姓名　　　　　　　　盘分　　　总分\n－－－－－－－－－－－－－－－－－\n"
 
     rows =
       Enum.map_join(@seats, "", fn seat ->

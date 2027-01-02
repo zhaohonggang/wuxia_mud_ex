@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.QilianZhi do
   @impl true
   def main_skill, do: "canhe-zhi"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -111,7 +110,8 @@ defmodule Kantele.Combat.Skills.QilianZhi do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够，无法练祁连五绝指。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -125,7 +125,7 @@ defmodule Kantele.Combat.Skills.QilianZhi do
       Stats.skill(stats, "canhe-zhi") > 0 ->
         {:error, "你已将这种指法融入参合指，不必再分开练习了。\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练祁连五绝指必须空手。\n"}
 
       Stats.skill(stats, "force") < 100 ->

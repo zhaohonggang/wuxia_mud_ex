@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.JingangBuhuaiti.Jingang do
   @moduledoc """
   金刚不坏「jingang」（对照 `kungfu/skill/jingang-buhuaiti/jingang.c`）
-
+  
   自我增益：以 `skill = force + jingang-buhuaiti/2` 为当量，`armor+skill/2`、
   `force+skill/3`，持续 `skill` 秒，到期由 `combat/buff-expire` 回收；
   战斗中忙乱 2；扣 200 内力。与金钟罩/神魔金身互斥。
-
+  
   核对说明：
   - LPC 源文件 `query_skill("jingang-buhuai", 1)` 笔误（无关技能）、实际只取
     force 当量；本版按意图实现 `force + jingang-buhuaiti/2`；

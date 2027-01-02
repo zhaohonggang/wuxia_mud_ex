@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.JueqingJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w忽地斜刺，嗡嗡作响，直指$n$l",
@@ -131,6 +130,6 @@ defmodule Kantele.Combat.Skills.JueqingJian do
   def perform_list() do
     %{"liu" => Kantele.Combat.Skills.Performs.JueqingJian.Liu}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

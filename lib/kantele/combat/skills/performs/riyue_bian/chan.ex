@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.RiyueBian.Chan do
   @moduledoc """
   缠绕「chan」（对照 `kungfu/skill/riyue-bian/chan.c`）
-
+  
   攻击型绝招：鞭、neili>=80、激发 whip=日月鞭法、目标存活且战斗中、目标非busy。
   攻击方发 `perform-incoming`；目标侧掷 `whip/2 + random(whip)` 对抗其 parry：
   命中则目标 busy `riyue-bian/20+2`、攻击方 busy 1；失手攻击方 busy 2。
-
+  
   核对说明：LPC 在攻击方师兄读 `target->is_busy()` 直接拒绝，
   本版目标 busy 时由目标侧静默忽略；`living(target)` 检查省略。
   """
@@ -122,7 +122,7 @@ defmodule Kantele.Combat.Skills.Performs.RiyueBian.Chan do
     bindings = [n1: attacker.name, n2: character.name]
 
     if div(ap, 2) + Engine.rand(rng, ap) >
-           Stats.effective(character.meta.stats, "parry", Combat.skill_applies(character)) do
+         Stats.effective(character.meta.stats, "parry", Combat.skill_applies(character)) do
       combat = Combat.start_busy(character.meta.combat, div(level, 20) + 2)
       character = %{character | meta: %{character.meta | combat: combat}}
       Performs.feedback(attacker, 0, 1)

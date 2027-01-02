@@ -25,8 +25,15 @@ defmodule Kantele.World.RoomActions.Lingxiao.Didi.Push do
     if Push.max_neili(char) < 500 do
       Push.broadcast(conn, room_id, @failed)
     else
-      Push.reveal(conn, room_id, "enter", "lingxiao:dilao", @opened,
-        [{room_id, "enter", @closed}], 5)
+      Push.reveal(
+        conn,
+        room_id,
+        "enter",
+        "lingxiao:dilao",
+        @opened,
+        [{room_id, "enter", @closed}],
+        5
+      )
     end
   end
 end

@@ -37,6 +37,7 @@ defmodule Kantele.World.NpcInit.Baituo do
         if not ouyang_family?(player) and not xiong_huang_in_room?(player) do
           schedule(npc, :lingshe, player)
         end
+
         :skip
 
       npc_id(npc) == @snake_id ->
@@ -45,6 +46,7 @@ defmodule Kantele.World.NpcInit.Baituo do
         if not ouyang_family?(player) and :rand.uniform(max(kar_plus_per(player), 1)) - 1 < 30 do
           schedule(npc, :snake, player)
         end
+
         :skip
 
       true ->

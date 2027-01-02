@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ZijinbaguaDao do
   @moduledoc """
   武学实装「zijinbagua-dao」（源 zijinbagua-dao.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -119,7 +119,8 @@ defmodule Kantele.Combat.Skills.ZijinbaguaDao do
       character.meta.vitals.neili < 150 ->
         {:error, "你的内力不够，练不了紫金八卦刀。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -131,7 +132,7 @@ defmodule Kantele.Combat.Skills.ZijinbaguaDao do
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
 
-    @doc """
+  @doc """
   学习门槛（对照 `zijinbagua-dao.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
   @impl true
@@ -141,12 +142,16 @@ defmodule Kantele.Combat.Skills.ZijinbaguaDao do
     cond do
       not is_integer(max_neili) or max_neili < 1200 ->
         {:error, "你的内力修为尚浅，无法练习紫金八卦刀。\n"}
+
       Stats.effective(stats, "force") < 150 ->
         {:error, "你的内功火候太浅。\n"}
+
       Stats.skill(stats, "blade") < 120 ->
         {:error, "你的基本刀法水平有限，无法练习紫金八卦刀。\n"}
+
       Stats.skill(stats, "blade") < Stats.skill(stats, id()) ->
         {:error, "你的基本刀法水平有限，无法领会更高深的紫金八卦刀。\n"}
+
       true ->
         :ok
     end
@@ -154,9 +159,10 @@ defmodule Kantele.Combat.Skills.ZijinbaguaDao do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
-@impl true
+  @impl true
   def perform_list() do
     %{
       "bagua" => Kantele.Combat.Skills.Performs.ZijinbaguaDao.Bagua

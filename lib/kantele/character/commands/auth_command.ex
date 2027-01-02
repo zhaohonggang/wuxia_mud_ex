@@ -75,6 +75,7 @@ defmodule Kantele.Character.AuthCommand do
 
           length(parts) == 1 ->
             user = hd(parts)
+
             conn
             |> render(
               CommandView,
@@ -96,6 +97,7 @@ defmodule Kantele.Character.AuthCommand do
 
           length(parts) == 2 and hd(tl(parts)) == "-clear" ->
             user = hd(parts)
+
             conn
             |> render(
               CommandView,
@@ -110,6 +112,7 @@ defmodule Kantele.Character.AuthCommand do
           length(parts) == 2 ->
             user = hd(parts)
             dir = hd(tl(parts))
+
             conn
             |> render(
               CommandView,
@@ -128,7 +131,16 @@ defmodule Kantele.Character.AuthCommand do
             para = hd(tl(tl(parts)))
 
             cond do
-              para in ["can_read", "not_read", "can_write", "not_write", "unknow", "none", "inherit", "default"] ->
+              para in [
+                "can_read",
+                "not_read",
+                "can_write",
+                "not_write",
+                "unknow",
+                "none",
+                "inherit",
+                "default"
+              ] ->
                 conn
                 |> render(
                   CommandView,
@@ -146,8 +158,7 @@ defmodule Kantele.Character.AuthCommand do
                   CommandView,
                   "text",
                   %{
-                    text:
-                      "权限参数必须为 can_read、not_read、can_write、not_write、unknow 中的一种。\n"
+                    text: "权限参数必须为 can_read、not_read、can_write、not_write、unknow 中的一种。\n"
                   }
                 )
             end
@@ -158,7 +169,8 @@ defmodule Kantele.Character.AuthCommand do
               CommandView,
               "text",
               %{
-                text: "指令格式：auth <user> | <wizhood> [ <directory> [ can_read | not_read | can_write | not_write | unknow ] ]\n"
+                text:
+                  "指令格式：auth <user> | <wizhood> [ <directory> [ can_read | not_read | can_write | not_write | unknow ] ]\n"
               }
             )
         end

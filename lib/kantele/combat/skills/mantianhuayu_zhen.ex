@@ -53,7 +53,8 @@ defmodule Kantele.Combat.Skills.MantianhuayuZhen do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练满天花雨掷金针。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

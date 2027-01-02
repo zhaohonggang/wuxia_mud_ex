@@ -191,6 +191,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Qi do
       # LPC random(n)=0..n-1，ex :rand.uniform(n)=1..n；用 9 + :rand.uniform(max(div(ap,30),1))
       # 使延时范围与 LPC 一致（10..10+ap/30-1 秒）。
       delay_ms = (9 + :rand.uniform(max(div(ap, 30), 1))) * 1000
+
       Process.send_after(
         character.pid,
         %Kalevala.Event{

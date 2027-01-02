@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.BaguaQuan.Gua do
   @moduledoc """
   perform「劈卦八卦拳」（source bagua-quan/gua.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -31,7 +31,7 @@ defmodule Kantele.Combat.Skills.Performs.BaguaQuan.Gua do
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "bagua-quan")
     ap = Stats.skill(stats, "cuff")
-    damage = ((50 + div(ap, 2)) + Engine.rand(rng, div(ap, 2)))
+    damage = 50 + div(ap, 2) + Engine.rand(rng, div(ap, 2))
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -39,7 +39,9 @@ defmodule Kantele.Combat.Skills.Performs.BaguaQuan.Gua do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -91,7 +93,8 @@ defmodule Kantele.Combat.Skills.Performs.BaguaQuan.Gua do
       Stats.mapped(stats, "cuff") != "bagua-quan" ->
         {:error, "你没有激发八卦拳法，难以施展#{@move_name}。\n"}
 
-      Stats.prepared_perform(stats, "cuff") == nil or String.split(Stats.prepared_perform(stats, "cuff"), "/") |> hd() != "bagua-quan" ->
+      Stats.prepared_perform(stats, "cuff") == nil or
+          String.split(Stats.prepared_perform(stats, "cuff"), "/") |> hd() != "bagua-quan" ->
         {:error, "你没有准备八卦拳法，难以施展#{@move_name}。\n"}
 
       true ->

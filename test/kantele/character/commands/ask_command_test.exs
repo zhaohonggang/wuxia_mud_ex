@@ -33,21 +33,22 @@ defmodule Kantele.Character.AskCommandTest do
         combat: Combat.new(),
         coins: 100,
         setup_done: true,
-        env: Map.merge(
-          %{
-            # 大宗师判据以 opinion/ultra（Reborn.ultrap?/1）为准，不再以
-            # combat_exp 阈值代理（见 reborn.ex:113、reborn_test.exs:310）；
-            # 不置 ultrap 会先被 Dizangwang.check 的大宗师门拦截，走不到后续分支。
-            ultrap: true,
-            HellZhenPass: true,
-            DiZangPass: true,
-            SkyPass: true,
-            gender: "男性",
-            startroom: "city:kedian",
-            registered: true
-          },
-          Keyword.get(attrs, :env, %{})
-        )
+        env:
+          Map.merge(
+            %{
+              # 大宗师判据以 opinion/ultra（Reborn.ultrap?/1）为准，不再以
+              # combat_exp 阈值代理（见 reborn.ex:113、reborn_test.exs:310）；
+              # 不置 ultrap 会先被 Dizangwang.check 的大宗师门拦截，走不到后续分支。
+              ultrap: true,
+              HellZhenPass: true,
+              DiZangPass: true,
+              SkyPass: true,
+              gender: "男性",
+              startroom: "city:kedian",
+              registered: true
+            },
+            Keyword.get(attrs, :env, %{})
+          )
       }
     }
   end
@@ -177,7 +178,6 @@ defmodule Kantele.Character.AskCommandTest do
   end
 
   describe "ask 命令 (legacy 占位桩)" do
-
     test "问询发出 characters/ask 事件" do
       p = player()
       npc = shopkeeper_npc()

@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.RiyueBian do
 
   use Kantele.Combat.Skill
 
-
   @actions [
     %{
       "action" => "$N端坐不动，一招「裂石式」，手中$w抖得笔直，对准$n的胸腹要害连刺数鞭",
@@ -114,7 +113,9 @@ defmodule Kantele.Combat.Skills.RiyueBian do
   @impl true
   def valid_force(force), do: force in @allowed_forces
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 75 / neili 85（须持鞭，由 practice 流程把关）"
@@ -134,7 +135,8 @@ defmodule Kantele.Combat.Skills.RiyueBian do
       character.meta.vitals.neili < 90 ->
         {:error, "你的内力不够练日月鞭法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -187,9 +189,9 @@ defmodule Kantele.Combat.Skills.RiyueBian do
       "shang" => Kantele.Combat.Skills.Performs.RiyueBian.Shang
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

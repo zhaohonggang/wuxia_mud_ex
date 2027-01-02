@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Tun do
   @moduledoc """
   perform「龙吞势」（source longxiang-gong/perform/tun.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手 → 未在「龙吞势」冷却中 →
   龙象般若功>=180 → 内力上限>=3000 → 激发 unarmed 为龙象般若功 →
   激发 force 为龙象般若功 → 准备 unarmed 为龙象般若功 → 真气>=500 → 目标存活。
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Tun do
   - `ap/2 + random(ap) > dp`：伤害 `ap/2 + random(ap) + random(目标内功)`（外伤 80%），
     攻击方扣 300 真气、忙乱 3；
   - 否则：攻击方扣 200 真气、忙乱 4。
-
+  
   核对说明：
   - 起手文案与命中结算依赖目标属性，故结算（含起手广播）在目标侧
     `resolve_incoming/4` 完成；攻击方的内力/忙乱经 `combat/perform-feedback` 回执；
@@ -240,8 +240,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Tun do
     # LPC: msg = HIY "$N" HIY "双臂左右分张，形若龙嘴，所施正是龙象般若功绝学「"
     #            HIR "龙吞势" HIY "」。霎时呼\n啸声大作，但见一股澎湃无比的罡劲"
     #            "至$N" HIY "双掌间涌出，云贯向$n" HIY "而去。\n" NOR;
-    opening =
-      "$N双臂左右分张，形若龙嘴，所施正是龙象般若功绝学「龙吞势」。霎时呼\n啸声大作，但见一股澎湃无比的罡劲至$N双掌间涌出，云贯向$n而去。\n"
+    opening = "$N双臂左右分张，形若龙嘴，所施正是龙象般若功绝学「龙吞势」。霎时呼\n啸声大作，但见一股澎湃无比的罡劲至$N双掌间涌出，云贯向$n而去。\n"
 
     # LPC: dp = target->query_skill("parry") + target->query_skill("force");
     dp = Stats.skill(stats, "parry") + Stats.skill(stats, "force")

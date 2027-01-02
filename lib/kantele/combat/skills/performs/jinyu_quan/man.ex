@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.JinyuQuan.Man do
   @moduledoc """
   perform「金玉满堂」（source jinyu-quan/man.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 必须空手（主/副手均无武器）→
   金玉拳法>=80 → 激发 cuff 为金玉拳法 → 准备 cuff 为金玉拳法 → 真气>=200 → 目标存活。
   （`.c` 有 `can_perform`，故设「已知此招」检查。）
   起手广播后按 `random(cuff) > 目标 dodge/2` 判定命中（cuff = 金玉拳法等级）：
   命中 `damage = cuff/2 + random(cuff/2)`、qi 伤 + 45% 外伤，攻击方扣 150 真气 / 忙乱 2；
   未命中攻击方扣 50 真气 / 忙乱 3。
-
+  
   核对说明：
   - 命中判定与伤害需目标 `dodge`，在目标侧结算；攻击方 `cuff` 等级经事件 data 传入
     （perform_list 指向本模块，真实实现）；
@@ -126,7 +126,7 @@ defmodule Kantele.Combat.Skills.Performs.JinyuQuan.Man do
   defp check_prepared(character) do
     prepared = Stats.prepared_perform(character.meta.stats, "cuff")
 
-    if prepared != nil and (prepared |> String.split("/") |> hd()) == "jinyu-quan" do
+    if prepared != nil and prepared |> String.split("/") |> hd() == "jinyu-quan" do
       :ok
     else
       {:error, "你没有准备金玉拳法，难以施展#{@move_name}。\n"}
@@ -162,7 +162,7 @@ defmodule Kantele.Combat.Skills.Performs.JinyuQuan.Man do
     msg = "$N双拳纷飞，气势如虹，顿时幻出一片拳影，似乎$n的全身都被拳影所笼罩。\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -223,6 +223,7 @@ defmodule Kantele.Combat.Skills.Performs.JinyuQuan.Man do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

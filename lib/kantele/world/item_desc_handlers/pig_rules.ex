@@ -23,22 +23,22 @@ defmodule Kantele.World.ItemDescHandlers.PigRules do
   @default_text "这里没有这个东西。\n"
 
   @rules ~s"""
-拱猪规则：
-  本游戏由四人参与，使用一副牌（不含大小王），每人 13 张。
+  拱猪规则：
+    本游戏由四人参与，使用一副牌（不含大小王），每人 13 张。
 
-  动词说明：
-    sit    坐下入座（需要空位）
-    leave  离开座位（牌局结束后方可离开）
-    deal   发牌（由庄家发起，所有人就座后可发）
-    bid    出价/叫分（决定本局底分）
-    pass   放弃出牌或过牌
-    play   出牌（出一张牌）
-    refresh 刷新手牌视图
-    skip   跳过本轮出牌
-    claim  宣称本局得分（结算时调用）
+    动词说明：
+      sit    坐下入座（需要空位）
+      leave  离开座位（牌局结束后方可离开）
+      deal   发牌（由庄家发起，所有人就座后可发）
+      bid    出价/叫分（决定本局底分）
+      pass   放弃出牌或过牌
+      play   出牌（出一张牌）
+      refresh 刷新手牌视图
+      skip   跳过本轮出牌
+      claim  宣称本局得分（结算时调用）
 
-  详见 help pig_cmds 与 help pig_rules。
-"""
+    详见 help pig_cmds 与 help pig_rules。
+  """
 
   def run(context, requester, _params) do
     text = render_text(context)

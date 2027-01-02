@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.SankuShengong.Dispel do
   @moduledoc """
   exert「dispel」（source sanku-shengong/dispel.c）
-
+  
   门槛（按 .c）：neili>=300。
   自修炼：扣 neili 100，清除自身 conditions，busy 1~2。
   对他人（LPC 支持，neili>=250、扣 250、目标亦 busy）：当前 exert 命令
   仅解析自身目标，其他-分支文案无条件保留以对齐 .c（零信息丢失）。
-
+  
   核对说明：
   - `me == target` 自/他分支：引擎 exert 恒以自身为目标，其他-分支文案保留在
     `apply_effect` 内（仅对齐；真实运行由
@@ -62,8 +62,12 @@ defmodule Kantele.Combat.Skills.Performs.SankuShengong.Dispel do
     conn = Broadcast.publish(conn, "你默运" <> force_name <> "，开始排除身体中的异常症状。\n")
 
     # 他人分支文案（LPC else）：仅对齐 .c，引擎未解析目标故无条件保留
-    conn = Broadcast.publish(conn, "$N深吸一口气，将手掌粘到$n的背后。\n", n1: character.name, n2: character.name)
-    conn = Broadcast.publish(conn, "你默运" <> force_name <> "，开始帮助" <> character.name <> "排除身体中的异常症状。\n")
+    conn =
+      Broadcast.publish(conn, "$N深吸一口气，将手掌粘到$n的背后。\n", n1: character.name, n2: character.name)
+
+    conn =
+      Broadcast.publish(conn, "你默运" <> force_name <> "，开始帮助" <> character.name <> "排除身体中的异常症状。\n")
+
     conn = Broadcast.publish(conn, "正在运功帮助你排除身体中的异常症状。\n", n1: character.name, n2: character.name)
 
     # conditions 清除文案（LPC if (conditions) clear_condition，自/他共用）
@@ -90,7 +94,11 @@ defmodule Kantele.Combat.Skills.Performs.SankuShengong.Dispel do
     vitals = character.meta.vitals
     vitals = %{vitals | neili: max(vitals.neili - 100, 0)}
     combat = Combat.start_busy(character.meta.combat, 1 + :rand.uniform(2) - 1)
-    character = %{character | meta: Map.put(character.meta, :vitals, vitals) |> Map.put(:combat, combat)}
+
+    character = %{
+      character
+      | meta: Map.put(character.meta, :vitals, vitals) |> Map.put(:combat, combat)
+    }
 
     conn
     |> put_character(character)

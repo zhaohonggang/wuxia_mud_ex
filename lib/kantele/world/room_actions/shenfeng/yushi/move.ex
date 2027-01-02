@@ -56,7 +56,17 @@ defmodule Kantele.World.RoomActions.Shenfeng.Yushi.Move do
     if DynamicExit.open?(@self_room, @dir) do
       MoveStone.render(conn, @what)
     else
-      MoveStone.reveal_both(conn, @self_room, @dir, @target_room, @target_room, @neighbor_dir, @opened, "", [])
+      MoveStone.reveal_both(
+        conn,
+        @self_room,
+        @dir,
+        @target_room,
+        @target_room,
+        @neighbor_dir,
+        @opened,
+        "",
+        []
+      )
     end
   end
 end

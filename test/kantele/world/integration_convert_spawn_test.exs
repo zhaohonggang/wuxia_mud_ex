@@ -1,11 +1,11 @@
 defmodule Kantele.World.IntegrationConvertSpawnTest do
   @moduledoc """
   灵蛇杖 `convert` → spawn 灵蛇 NPC 的 Docker 集成测试。
-
+  
   端到端验证：守门通过后，`ConvertBian.run/2` 调用
   `Kalevala.World.start_character/2` 启动真实 NPC 进程，NPC 经
   `SpawnController` 入场并订阅房间频道，法杖从玩家背包移除。
-
+  
   需真实房间 GenServer + CharacterSupervisor，故不能放进纯单测。
   """
 
@@ -25,7 +25,7 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
 
   setup do
     # 加载真实 UCL 并缓存到 ZoneCache，使 find_npc_definition("baituo:lingshe") 可取到原型
-    Kantele.World.Loader.load()
+    Kantele.World.TestWorld.load()
     |> Map.get(:zones)
     |> Enum.each(fn
       %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)
@@ -51,9 +51,7 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
       mini_map: %MiniMap{id: zone_id, cells: %{{0, 0} => cell}}
     })
 
-    start_supervised!(
-      {CharacterSupervisor, [name: CharacterSupervisor.global_name(zone_id)]}
-    )
+    start_supervised!({CharacterSupervisor, [name: CharacterSupervisor.global_name(zone_id)]})
 
     room = %Room{
       id: room_id,
@@ -124,8 +122,12 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
 
     on_exit(fn ->
       case :global.whereis_name({CharacterSupervisor, zone_id}) do
-        nil -> :ok
-        :undefined -> :ok
+        nil ->
+          :ok
+
+        :undefined ->
+          :ok
+
         sup ->
           sup
           |> DynamicSupervisor.which_children()
@@ -137,8 +139,7 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
   end
 
   test "convert_lingshe 守门通过 → spawn 灵蛇 NPC 入住房间 + 移除法杖 + 送达文案",
-    %{conn: conn, params: params, room_id: room_id} do
-
+       %{conn: conn, params: params, room_id: room_id} do
     result = ConvertBian.run(conn, params)
 
     refute result == :not_handled, "守门应通过，返回 conn"
@@ -164,9 +165,11 @@ defmodule Kantele.World.IntegrationConvertSpawnTest do
 
     # 玩家应收到成功文案（房间广播）
     assert Enum.any?(result.private.channel_changes || [], fn
-      {:publish, _channel, %Kalevala.Event{data: %{text: t}}, _opts, _error} ->
-        String.contains?(t, "将蛇杖化为一条灵蛇")
-      _ -> false
-    end)
+             {:publish, _channel, %Kalevala.Event{data: %{text: t}}, _opts, _error} ->
+               String.contains?(t, "将蛇杖化为一条灵蛇")
+
+             _ ->
+               false
+           end)
   end
 end

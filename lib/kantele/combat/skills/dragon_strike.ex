@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.DragonStrike do
   @impl true
   def main_skill, do: "dragon-strike"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -230,7 +229,7 @@ defmodule Kantele.Combat.Skills.DragonStrike do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练龙打击必须空手。\n"}
 
       character.meta.vitals.qi < 150 ->
@@ -239,7 +238,8 @@ defmodule Kantele.Combat.Skills.DragonStrike do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够练龙打击。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

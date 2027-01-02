@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ShilinJian.Luo do
   @moduledoc """
   perform「落英纷飞」（source shilin-jian/luo.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -40,7 +40,9 @@ defmodule Kantele.Combat.Skills.Performs.ShilinJian.Luo do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -90,7 +92,9 @@ defmodule Kantele.Combat.Skills.Performs.ShilinJian.Luo do
     cond do
       Stats.mapped(stats, "sword") != "shilin-jian" ->
         {:error, "你没有激发石廪剑法，难以施展「落英纷飞」。\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -165,12 +169,14 @@ defmodule Kantele.Combat.Skills.Performs.ShilinJian.Luo do
     hit = div(ap, 2) + Engine.rand(rng, ap * 2) > dp
     vitals = character.meta.vitals
     character = %{character | meta: %{character.meta | vitals: vitals}}
+
     msg =
       if hit,
         do: "结果$n被$N攻了个措手不及，$n慌忙招架，心中叫苦。",
         else: "$n见$N这几剑招式凌厉，凶猛异常，只得苦苦招架。"
 
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

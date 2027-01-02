@@ -76,11 +76,11 @@ defmodule Kantele.World.RoomActions.PullAction do
     conn =
       conn
       |> DynamicExit.open(
-           room_id,
-           Map.fetch!(cfg, "dir"),
-           Map.fetch!(cfg, "target"),
-           Map.fetch!(cfg, "vision")
-         )
+        room_id,
+        Map.fetch!(cfg, "dir"),
+        Map.fetch!(cfg, "target"),
+        Map.fetch!(cfg, "vision")
+      )
 
     DynamicExit.close_after(
       Map.fetch!(cfg, "delay_s") * 1000,

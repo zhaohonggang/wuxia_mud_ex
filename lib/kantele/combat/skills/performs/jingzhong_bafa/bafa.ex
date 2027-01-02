@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JingzhongBafa.Bafa do
   @moduledoc """
   perform「井中八法」（source jingzhong-bafa/bafa.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 手持 blade → 真气>=500 →
   基本内功>=300 → 井中八法>=200 → 激发 blade 为井中八法。
   （`.c` 无 `can_perform`，也无 `living(target)` 检查。）
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.JingzhongBafa.Bafa do
   命中播报「出了破绽」并把攻击加成置为 `井中八法/3`，未命中播报「小心接招」且加成为 0；
   随后连出 8 击（`COMBAT_D->do_attack`）。
   攻击方无条件扣 150 真气并忙乱 `1+random(6)`。
-
+  
   核对说明：
   - `.c` 无 `can_perform` 门槛，故不设「已知此招」检查（调用点由
     `perform_command.ex` 的 `perform_list` 放行）；
@@ -240,6 +240,7 @@ defmodule Kantele.Combat.Skills.Performs.JingzhongBafa.Bafa do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

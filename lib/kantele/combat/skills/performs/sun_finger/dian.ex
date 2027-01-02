@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.SunFinger.Dian do
   @moduledoc """
   神指点穴「dian」（对照 `kungfu/skill/sun-finger/dian.c`）
-
+  
   一阳指（孙指）牵制攻击：需一阳指法>=80、激发 finger 为一阳指法、目标未忙乱
   且存活。命中判定 `ap/2 + random(ap) > 目标parry`（ap = finger）：命中令目标
   忙乱 `finger/20 + 2` 轮；未命中攻击方忙乱 1。
   `.c` 无内力消耗、无兵器门槛（空手出指）。
-
+  
   核对说明：
   - `.c` 无 `can_perform` 门槛，本引擎保留 `perform_known?` 守卫（多 1 条信息性 EXTRA）；
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧

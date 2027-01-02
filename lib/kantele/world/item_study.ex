@@ -145,12 +145,30 @@ defmodule Kantele.World.ItemStudy do
           fail(conn, "你现在过于疲倦，无法专心下来研读新知。\n")
 
         skill == "无形剑气" ->
-          read_perform(conn, instance, character, "qi", "liumai-shenjian", 185, 10,
-            "无形剑气", "你六脉神剑不够熟练，无法研读此绝招！\n")
+          read_perform(
+            conn,
+            instance,
+            character,
+            "qi",
+            "liumai-shenjian",
+            185,
+            10,
+            "无形剑气",
+            "你六脉神剑不够熟练，无法研读此绝招！\n"
+          )
 
         skill == "六脉剑气" ->
-          read_perform(conn, instance, character, "six", "liumai-shenjian", 220, 18,
-            "六脉剑气", "你六脉神剑不够熟练，无法研读此绝招！\n")
+          read_perform(
+            conn,
+            instance,
+            character,
+            "six",
+            "liumai-shenjian",
+            220,
+            18,
+            "六脉剑气",
+            "你六脉神剑不够熟练，无法研读此绝招！\n"
+          )
 
         skill == "万剑纵横" ->
           read_zong(conn, instance, character)
@@ -288,8 +306,7 @@ defmodule Kantele.World.ItemStudy do
     end
 
     defp remove_book(character, instance) do
-      inventory =
-        Enum.reject(character.inventory || [], fn inst -> inst.id == instance.id end)
+      inventory = Enum.reject(character.inventory || [], fn inst -> inst.id == instance.id end)
 
       %{character | inventory: inventory}
     end
@@ -322,7 +339,11 @@ defmodule Kantele.World.ItemStudy do
 
     # LPC 掉线/忙时的「研究了半天」分支：start_busy(15) + set("jing", 1)
     defp save_and_put(conn, character, text) do
-      character = %{character | meta: %{character.meta | vitals: %{character.meta.vitals | jing: 1}}}
+      character = %{
+        character
+        | meta: %{character.meta | vitals: %{character.meta.vitals | jing: 1}}
+      }
+
       Records.save(character)
 
       conn
@@ -533,8 +554,7 @@ defmodule Kantele.World.ItemStudy do
       do: %{character | meta: %{character.meta | combat: combat}}
 
     defp remove_book(character, instance) do
-      inventory =
-        Enum.reject(character.inventory || [], fn inst -> inst.id == instance.id end)
+      inventory = Enum.reject(character.inventory || [], fn inst -> inst.id == instance.id end)
 
       %{character | inventory: inventory}
     end

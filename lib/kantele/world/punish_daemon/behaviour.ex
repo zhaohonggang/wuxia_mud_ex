@@ -19,8 +19,8 @@ defmodule Kantele.World.PunishDaemon.Behaviour do
   @callback status(state :: map()) :: map()
 
   @type scan_result() :: %{
-    punish_targets: list(),
-    catch_targets: list(),
-    scanned_at: integer()
-  }
+          punish_targets: list(),
+          catch_targets: list(),
+          scanned_at: integer()
+        }
 end

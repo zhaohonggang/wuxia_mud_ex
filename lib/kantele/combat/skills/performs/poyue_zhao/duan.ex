@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.PoyueZhao.Duan do
   @moduledoc """
   perform「断脉破岳」（对照 `kungfu/skill/poyue-zhao/duan.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 空手
   （`query_temp("weapon")`）→ 破岳神爪>=80 → 激发 claw 为破岳神爪 →
   准备 claw 为破岳神爪 → **未把 cuff 准备为镇狱拳法**（互背，仅玩家）→
   真气>=100 → 目标存活。
   起手广播后无条件扣 50 真气，随后连出 4 次普通攻击
   （`.c` 的 `COMBAT_D->do_attack`），收招忙乱 `1 + random(4)`。
-
+  
   核对说明：
   - `.c` 的 4 次 `do_attack`（完整 AP/DP/招架/伤害管线）折算为每击
     `level/15 + count` 基础伤害 + 命中判定（`ap/2 + count + random(ap)` vs
@@ -250,6 +250,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyueZhao.Duan do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

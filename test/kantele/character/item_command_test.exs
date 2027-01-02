@@ -924,7 +924,13 @@ defmodule Kantele.Character.ItemContainerCommandTest do
         name: "白银",
         verbs: [],
         callback_module: Kantele.World.Item,
-        meta: %{"is_money" => true, "money_id" => "silver", "unit" => "两", "base_unit" => "两", "combined" => true}
+        meta: %{
+          "is_money" => true,
+          "money_id" => "silver",
+          "unit" => "两",
+          "base_unit" => "两",
+          "combined" => true
+        }
       })
 
       Items.put(@box_id, %Kalevala.World.Item{
@@ -976,7 +982,8 @@ defmodule Kantele.Character.ItemContainerCommandTest do
 
       assert output_text(conn) =~ "不少于5两"
       # 拒绝路径不走 put_character，角色快照不变
-      assert length(p.inventory) == 4  # 3 白银 + 1 功德箱，全部留在背包
+      # 3 白银 + 1 功德箱，全部留在背包
+      assert length(p.inventory) == 4
     end
 
     test "非乞丐捐款被拒：5 两白银，乞丐等级 0，背包不动" do
@@ -994,7 +1001,8 @@ defmodule Kantele.Character.ItemContainerCommandTest do
 
       assert output_text(conn) =~ "你不是乞丐"
       # 拒绝路径不走 put_character，角色快照不变
-      assert length(p.inventory) == 6  # 5 白银 + 1 功德箱，全部留在背包
+      # 5 白银 + 1 功德箱，全部留在背包
+      assert length(p.inventory) == 6
     end
   end
 end

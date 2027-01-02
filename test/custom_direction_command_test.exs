@@ -49,7 +49,7 @@ defmodule CustomDirectionCommandTest do
   describe "no exit name in data/world is unroutable" do
     @tag :world_data
     test "every custom direction in the world has a command" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       custom = MapSet.new(Map.keys(@custom))
 
       missing =

@@ -239,7 +239,8 @@ defmodule Kantele.Combat.T1ExertsTest do
     assert {:error, _} =
              taiji.valid_learn(
                skills.(%{"force" => 100, "taoism" => 100, "taiji-shengong" => 200}),
-               %{})
+               %{}
+             )
 
     xiaowuxiang = Skills.get("xiaowuxiang")
     assert xiaowuxiang.valid_learn(skills.(%{"force" => 80}), %{}) == :ok
@@ -319,12 +320,15 @@ defmodule Kantele.Combat.T1ExertsTest do
     hanbing = Skills.get("hanbing-zhenqi")
     assert hanbing.valid_learn(skills.(%{"force" => 100}), %{}) == :ok
 
-    assert {:error, _} = hanbing.valid_learn(skills.(%{"force" => 100, "hanbing-zhenqi" => 150}), %{})
+    assert {:error, _} =
+             hanbing.valid_learn(skills.(%{"force" => 100, "hanbing-zhenqi" => 150}), %{})
 
     freezing = Skills.get("freezing-force")
     assert freezing.valid_learn(skills.(%{"force" => 50}), %{}) == :ok
     assert {:error, _} = freezing.valid_learn(skills.(%{"force" => 49}), %{})
-    assert {:error, _} = freezing.valid_learn(skills.(%{"force" => 100, "freezing-force" => 120}), %{})
+
+    assert {:error, _} =
+             freezing.valid_learn(skills.(%{"force" => 100, "freezing-force" => 120}), %{})
 
     assert Skills.get("kurong-changong").valid_learn(skills.(%{}), %{}) == :ok
 
@@ -343,7 +347,8 @@ defmodule Kantele.Combat.T1ExertsTest do
     assert {:error, _} =
              luohan.valid_learn(build.(%{skills: %{"force" => 100}, int: 30, con: 29}), %{})
 
-    assert {:error, _} = luohan.valid_learn(build.(%{skills: %{"force" => 99}, int: 30, con: 30}), %{})
+    assert {:error, _} =
+             luohan.valid_learn(build.(%{skills: %{"force" => 99}, int: 30, con: 30}), %{})
 
     assert Skills.get("miaojia-neigong").valid_learn(skills.(%{}), %{}) == :ok
 
@@ -389,13 +394,19 @@ defmodule Kantele.Combat.T1ExertsTest do
     skills = fn map -> build.(%{skills: map, con: 20, int: 20}) end
 
     assert Skills.get("tianhuan-shenjue").valid_learn(skills.(%{"force" => 50}), %{}) == :ok
-    assert {:error, _} = Skills.get("tianhuan-shenjue").valid_learn(skills.(%{"force" => 49}), %{})
+
+    assert {:error, _} =
+             Skills.get("tianhuan-shenjue").valid_learn(skills.(%{"force" => 49}), %{})
 
     assert Skills.get("xiuluo-yinshagong").valid_learn(skills.(%{"force" => 60}), %{}) == :ok
-    assert {:error, _} = Skills.get("xiuluo-yinshagong").valid_learn(skills.(%{"force" => 59}), %{})
+
+    assert {:error, _} =
+             Skills.get("xiuluo-yinshagong").valid_learn(skills.(%{"force" => 59}), %{})
 
     assert Skills.get("tianlei-shengong").valid_learn(skills.(%{"force" => 70}), %{}) == :ok
-    assert {:error, _} = Skills.get("tianlei-shengong").valid_learn(skills.(%{"force" => 69}), %{})
+
+    assert {:error, _} =
+             Skills.get("tianlei-shengong").valid_learn(skills.(%{"force" => 69}), %{})
 
     xixing = Skills.get("xixing-dafa")
     assert xixing.valid_learn(build.(%{skills: %{"force" => 100}, con: 30}), %{}) == :ok
@@ -413,17 +424,29 @@ defmodule Kantele.Combat.T1ExertsTest do
 
     huagong = Skills.get("huagong-dafa")
 
-    assert huagong.valid_learn(build.(%{skills: %{"force" => 120, "poison" => 120}, con: 30}), %{}) ==
+    assert huagong.valid_learn(
+             build.(%{skills: %{"force" => 120, "poison" => 120}, con: 30}),
+             %{}
+           ) ==
              :ok
 
     assert {:error, _} =
-             huagong.valid_learn(build.(%{skills: %{"force" => 119, "poison" => 120}, con: 30}), %{})
+             huagong.valid_learn(
+               build.(%{skills: %{"force" => 119, "poison" => 120}, con: 30}),
+               %{}
+             )
 
     assert {:error, _} =
-             huagong.valid_learn(build.(%{skills: %{"force" => 120, "poison" => 119}, con: 30}), %{})
+             huagong.valid_learn(
+               build.(%{skills: %{"force" => 120, "poison" => 119}, con: 30}),
+               %{}
+             )
 
     assert {:error, _} =
-             huagong.valid_learn(build.(%{skills: %{"force" => 120, "poison" => 120}, con: 29}), %{})
+             huagong.valid_learn(
+               build.(%{skills: %{"force" => 120, "poison" => 120}, con: 29}),
+               %{}
+             )
 
     assert {:error, _} =
              huagong.valid_learn(
@@ -431,7 +454,8 @@ defmodule Kantele.Combat.T1ExertsTest do
                  skills: %{"force" => 140, "poison" => 100, "huagong-dafa" => 150},
                  con: 30
                }),
-               %{})
+               %{}
+             )
 
     assert {:error, _} =
              huagong.valid_learn(
@@ -439,7 +463,8 @@ defmodule Kantele.Combat.T1ExertsTest do
                  skills: %{"force" => 100, "poison" => 140, "huagong-dafa" => 150},
                  con: 30
                }),
-               %{})
+               %{}
+             )
   end
 
   test "第 7 批 valid_learn 门槛" do
@@ -459,13 +484,17 @@ defmodule Kantele.Combat.T1ExertsTest do
     yijinjing = Skills.get("yijinjing")
     assert yijinjing.valid_learn(skills.(%{"force" => 100}), %{}) == :ok
     assert {:error, _} = yijinjing.valid_learn(skills.(%{"force" => 99}), %{})
-    assert {:error, _} = yijinjing.valid_learn(skills.(%{"force" => 100, "yijinjing" => 150}), %{})
+
+    assert {:error, _} =
+             yijinjing.valid_learn(skills.(%{"force" => 100, "yijinjing" => 150}), %{})
 
     assert Skills.get("yujiashu").valid_learn(skills.(%{"force" => 100}), %{}) == :ok
     assert {:error, _} = Skills.get("yujiashu").valid_learn(skills.(%{"force" => 99}), %{})
 
     assert Skills.get("yunlong-shengong").valid_learn(skills.(%{"force" => 30}), %{}) == :ok
-    assert {:error, _} = Skills.get("yunlong-shengong").valid_learn(skills.(%{"force" => 29}), %{})
+
+    assert {:error, _} =
+             Skills.get("yunlong-shengong").valid_learn(skills.(%{"force" => 29}), %{})
 
     yunv = Skills.get("yunv-xinjing")
     assert yunv.valid_learn(build.(%{skills: %{"force" => 150}, int: 32}), %{}) == :ok
@@ -489,30 +518,39 @@ defmodule Kantele.Combat.T1ExertsTest do
 
     assert longxiang.valid_learn(
              strong.(%{"force" => 100, "lamaism" => 100, "longxiang-gong" => 100}),
-             %{}) == :ok
+             %{}
+           ) == :ok
 
     assert {:error, _} =
              longxiang.valid_learn(
                strong.(%{"force" => 99, "lamaism" => 100, "longxiang-gong" => 100}),
-               %{})
+               %{}
+             )
 
     assert {:error, _} =
              longxiang.valid_learn(
                strong.(%{"force" => 100, "lamaism" => 99, "longxiang-gong" => 100}),
-               %{})
+               %{}
+             )
 
     # 临济十二庄 LPC 要求 `query("gender") == "女性"`（linji-zhuang.c:33）。
     # 传 %{} 会先被「你非女子」拦掉，测不到 force / mahayana 门。
     female = %{meta: %{env: %{gender: "女性"}}}
     linji = Skills.get("linji-zhuang")
 
-    assert linji.valid_learn(skills.(%{"force" => 40, "linji-zhuang" => 50, "mahayana" => 100}), female) ==
+    assert linji.valid_learn(
+             skills.(%{"force" => 40, "linji-zhuang" => 50, "mahayana" => 100}),
+             female
+           ) ==
              :ok
 
     assert {:error, _} = linji.valid_learn(skills.(%{"force" => 39, "mahayana" => 100}), female)
 
     assert {:error, _} =
-             linji.valid_learn(skills.(%{"force" => 40, "linji-zhuang" => 60, "mahayana" => 50}), female)
+             linji.valid_learn(
+               skills.(%{"force" => 40, "linji-zhuang" => 60, "mahayana" => 50}),
+               female
+             )
 
     assert Skills.get("zihui-xinfa").valid_learn(skills.(%{"force" => 20}), %{}) == :ok
     assert {:error, _} = Skills.get("zihui-xinfa").valid_learn(skills.(%{"force" => 19}), %{})
@@ -526,7 +564,8 @@ defmodule Kantele.Combat.T1ExertsTest do
     assert {:error, _} =
              luohan.valid_learn(build.(%{skills: %{"force" => 100}, int: 30, con: 29}), %{})
 
-    assert {:error, _} = luohan.valid_learn(build.(%{skills: %{"force" => 99}, int: 40, con: 40}), %{})
+    assert {:error, _} =
+             luohan.valid_learn(build.(%{skills: %{"force" => 99}, int: 40, con: 40}), %{})
 
     assert Skills.get("sanku-shengong").valid_learn(skills.(%{"force" => 100}), %{}) == :ok
   end
@@ -539,12 +578,14 @@ defmodule Kantele.Combat.T1ExertsTest do
 
     assert luohan.valid_learn(
              build.(%{skills: %{"force" => 180, "luohan-fumogong" => 180}, int: 30, con: 30}),
-             %{}) == :ok
+             %{}
+           ) == :ok
 
     assert {:error, _} =
              luohan.valid_learn(
                build.(%{skills: %{"force" => 100, "luohan-fumogong" => 150}, int: 30, con: 30}),
-               %{})
+               %{}
+             )
 
     spec = luohan.exert_list()["fireice"].spec()
 

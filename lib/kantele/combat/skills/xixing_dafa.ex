@@ -75,8 +75,7 @@ defmodule Kantele.Combat.Skills.XixingDafa do
 
       not Kantele.Combat.Skill.mark?(character, "can_learn/xixing-dafa/ren") and
         not is_nil(max_neili) and max_neili > 0 and lvl >= 10 and lvl < 200 ->
-        {:error,
-         "你没有按照吸星大法的诀窍将内力散去，现在还不" <> "敢妄自继续修行大法。\n"}
+        {:error, "你没有按照吸星大法的诀窍将内力散去，现在还不" <> "敢妄自继续修行大法。\n"}
 
       true ->
         :ok
@@ -137,8 +136,8 @@ defmodule Kantele.Combat.Skills.XixingDafa do
 
     should_delete =
       not Skill.mark?(character, "can_learn/xixing-dafa/ren") and
-      Map.get(character.meta.vitals, :max_neili, 0) >= 3000 and
-      count > 1000
+        Map.get(character.meta.vitals, :max_neili, 0) >= 3000 and
+        count > 1000
 
     conditions =
       if should_delete do
@@ -339,9 +338,7 @@ defmodule Kantele.Combat.Skills.XixingDafa.Suck do
 
     message =
       if Map.get(character.meta.combat.equipped || %{}, :weapon) do
-        "$N把手中的#{Map.get(character.meta.combat.equipped, :weapon).name}一扬，慢慢的逼向#{target.name}，#{
-          target.name
-        }连忙架住。\n"
+        "$N把手中的#{Map.get(character.meta.combat.equipped, :weapon).name}一扬，慢慢的逼向#{target.name}，#{target.name}连忙架住。\n"
       else
         "$N探出右手，平平的拍在#{target.name}的胸前，似乎没有半点力道。\n"
       end

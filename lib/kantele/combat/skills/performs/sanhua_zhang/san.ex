@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.SanhuaZhang.San do
   @moduledoc """
   天女散花「san」（对照 `kungfu/skill/sanhua-zhang/san.c`）
-
+  
   散花掌法单体攻击：需散花掌法>=135、内功>=180、真气>=200、激发 strike 为
   散花掌法、目标存活。命中判定
   `random(自身strike) > 目标dodge/2`：命中造成
   `strike/2 + random(strike/2)`（外伤 40%）并扣 150 真气、忙乱 2；
   未命中扣 50 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 无 `can_perform` 门槛，本引擎保留 `perform_known?` 守卫（多 1 条信息性 EXTRA）；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；

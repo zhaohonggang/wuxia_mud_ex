@@ -22,7 +22,7 @@ defmodule Kantele.World.RoomFlagsTest do
   end
 
   defp find_room(room_id) do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     Enum.find(world.rooms, &(&1.id == room_id))
   end

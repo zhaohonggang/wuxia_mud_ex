@@ -120,7 +120,7 @@ defmodule Kantele.Quest.MilestoneGiftsTest do
   end
 
   test "every pool item id has a UCL definition" do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     ids = MapSet.new(Enum.map(world.items, & &1.id))
 
     missing =

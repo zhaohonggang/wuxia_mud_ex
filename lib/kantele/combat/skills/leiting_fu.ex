@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.LeitingFu do
   @moduledoc """
   武学实装「leiting-fu」（源 leiting-fu.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -149,7 +149,8 @@ defmodule Kantele.Combat.Skills.LeitingFu do
       character.meta.vitals.neili < 200 ->
         {:error, "你的内力不够，练不了雷霆斧法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -171,7 +172,7 @@ defmodule Kantele.Combat.Skills.LeitingFu do
     end
   end
 
-    @doc """
+  @doc """
   学习门槛（对照 `leiting-fu.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
   @impl true
@@ -181,14 +182,19 @@ defmodule Kantele.Combat.Skills.LeitingFu do
     cond do
       Stats.query_str(stats) < 35 ->
         {:error, "你的先天膂力孱弱，无法修炼雷霆斧法。\n"}
+
       not is_integer(max_neili) or max_neili < 3000 ->
         {:error, "你的内力修为太浅，无法修炼雷霆斧法。\n"}
+
       Stats.effective(stats, "force") < 300 ->
         {:error, "你的内功火候太浅，无法修炼雷霆斧法。\n"}
+
       Stats.skill(stats, "hammer") < 180 ->
         {:error, "你的基本锤法火候太浅，无法修炼雷霆斧法。\n"}
+
       Stats.skill(stats, "hammer") < Stats.skill(stats, id()) ->
         {:error, "你的基本锤法水平有限，无法领会更高深的雷霆斧法。\n"}
+
       true ->
         :ok
     end
@@ -196,9 +202,10 @@ defmodule Kantele.Combat.Skills.LeitingFu do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
-@impl true
+  @impl true
   def perform_list() do
     %{
       "sanda" => Kantele.Combat.Skills.Performs.LeitingFu.Sanda

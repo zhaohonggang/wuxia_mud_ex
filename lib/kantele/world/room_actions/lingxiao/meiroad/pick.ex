@@ -47,5 +47,4 @@ defmodule Kantele.World.RoomActions.Lingxiao.Meiroad.Pick do
         conn
     end
   end
-
 end

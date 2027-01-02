@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PoyangJian.Long do
   @moduledoc """
   perform「天外玉龙」（对照 `kungfu/skill/poyang-jian/long.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 武器为 sword →
   内功>=200 → 破阳冷光剑>=180 → 轻功>=200 → 内力上限>=2700 →
   真气>=350 → 激发 sword 为破阳冷光剑 → 目标存活。
@@ -14,7 +14,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyangJian.Long do
   攻击方按档扣真气并忙乱；未命中则扣 150 真气并忙乱
   `1 + random(2)`。命中/未命中的消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
-
+  
   核对说明：
   - `me->query("real_perform/poyang-jian/long")` 为角色自定义标志（真·绝招），
     框架未建模；以 `character.meta` 的 `:"real_perform/poyang-jian/long"` 键代理，
@@ -91,13 +91,12 @@ defmodule Kantele.Combat.Skills.Performs.PoyangJian.Long do
       if real_perform do
         {"\n但见$N手中" <>
            weapon_name(combat) <>
-           "自半空中横过，剑身似曲似直，便如一件活物一般，正是破阳冷光剑的精髓「天外玉龙」，一柄死剑被$N使得如灵蛇，如神龙，猛然剑刺向$n\n。",
-         300, 80, 3 + Engine.rand(rng, 4)}
+           "自半空中横过，剑身似曲似直，便如一件活物一般，正是破阳冷光剑的精髓「天外玉龙」，一柄死剑被$N使得如灵蛇，如神龙，猛然剑刺向$n\n。", 300, 80,
+         3 + Engine.rand(rng, 4)}
       else
         {"\n只见$N手中" <>
            weapon_name(combat) <>
-           "横扫而出，施出绝招「天外玉龙」，剑势纵横，犹如一条长龙蜿蜒而出，刺向$n\n。",
-         220, 55, 2 + Engine.rand(rng, 2)}
+           "横扫而出，施出绝招「天外玉龙」，剑势纵横，犹如一条长龙蜿蜒而出，刺向$n\n。", 220, 55, 2 + Engine.rand(rng, 2)}
       end
 
     with :ok <- check_perform_known(character),
@@ -260,6 +259,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyangJian.Long do
     neili = Map.get(data, :neili, 0)
     hit_point = Map.get(data, :hit_point, 0)
     time = Map.get(data, :time, 1)
+
     # 武器名经 event data 由攻击方传入（门槛已保证持械，此处仅防御性缺省）
     weapon_name = Map.get(data, :weapon_name, "")
     bindings = [n1: attacker.name, n2: character.name]
@@ -312,6 +312,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyangJian.Long do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # 
   # #include <ansi.h>

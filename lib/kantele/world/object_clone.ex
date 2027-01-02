@@ -68,6 +68,7 @@ defmodule Kantele.World.ObjectClone do
             obj = instantiate(definition, amount)
             message = build_message(obj, amount)
             write_log(actor, file, amount)
+
             {:ok,
              %__MODULE__{
                object: obj,
@@ -165,11 +166,15 @@ defmodule Kantele.World.ObjectClone do
         case ZoneCache.get(zone_id) do
           {:ok, zone} ->
             items = Map.get(zone, :items, %{})
+
             case Map.get(items, item_id) do
-              item when is_map(item) -> {:ok, {:item, item}}
+              item when is_map(item) ->
+                {:ok, {:item, item}}
+
               nil ->
                 # 也在 zone.characters 里找（NPC 定义）
                 chars = Map.get(zone, :characters, %{})
+
                 case Map.get(chars, item_id) do
                   npc when is_map(npc) -> {:ok, {:npc, npc}}
                   nil -> {:error, :not_found}
@@ -183,6 +188,7 @@ defmodule Kantele.World.ObjectClone do
       _ ->
         # LPC 风格路径或短名 → 先找 NPC，再找物品（去掉 .c 后缀再查）
         lookup_name = String.replace_suffix(file, ".c", "")
+
         case World.find_npc_definition(lookup_name) do
           nil ->
             case Items.get(lookup_name) do
@@ -269,11 +275,12 @@ defmodule Kantele.World.ObjectClone do
   # --- 消息 ---
 
   defp build_message(obj, amount) do
-    name = case obj do
-      %Kalevala.World.Item.Instance{} = inst -> inst.item.name
-      %Kalevala.Character{} = char -> char.name
-      _ -> "未知对象"
-    end
+    name =
+      case obj do
+        %Kalevala.World.Item.Instance{} = inst -> inst.item.name
+        %Kalevala.Character{} = char -> char.name
+        _ -> "未知对象"
+      end
 
     if amount > 1 do
       "成功克隆 #{amount} 个 #{name}"

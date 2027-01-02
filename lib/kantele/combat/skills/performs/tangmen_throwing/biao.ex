@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.TangmenThrowing.Biao do
   @moduledoc """
   七子刚镖「biao」（对照 `kungfu/skill/tangmen-throwing/biao.c`）
-
+  
   唐门暗器绝技：手中须持暗器（`handing` 槽 throwing 类，或「七子刚镖」本体），
   唐门暗器>=120、拨云锁雾>=120、内功>=200、max_neili>=1200、真气>=150、
   目标存活。命中判定 `ap/2 + random(ap) > 目标parry + 目标dugu-jiujian`
   （ap = throwing）。命中且非「七子刚镖」本体时掷出 7 枚、造成
   `throwing*3/4` 伤害；命中且为「七子刚镖」本体时令目标重伤；未命中则
   扣目标 1000 内力。攻击方无条件扣 100 内力，命中忙乱 2、未命中忙乱 3。
-
+  
   核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo`/`eff_status_msg` 与逐枚 `hit_ob`
     的附加信息未建模，折算为单次 damage/wound 结算；

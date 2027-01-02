@@ -3,10 +3,10 @@ defmodule Kantele.World.RoomActions.OpenActionTest.FakeRoom do
   `{:global, {Kalevala.World.Room, room_id}}` 的最小替身（同
   `DynamicExitTest.FakeRoom` / `CloseActionTest.FakeRoom`），额外携带从 UCL
   加载的 `action_config`。
-
+  
   **全模块只注册一次**（`setup_all` 起、`setup` 复位）—— `:global` 的名字注销是
   异步的，按测试反复 stop/start 在高并发全量跑里必然撞 `already started`。
-
+  
   `action_config` 由 `start_link/1` 的 `template`（`Loader.load/0` 里的真实
   `%Room{}`）带入，`reset/1` 保留它、只清空 `exits` / `state`。
   """
@@ -37,7 +37,11 @@ defmodule Kantele.World.RoomActions.OpenActionTest.FakeRoom do
 
     {:ok,
      %{
-       data: %Kantele.World.Room{id: room_id, action_config: action_config, state: template.state || %{}},
+       data: %Kantele.World.Room{
+         id: room_id,
+         action_config: action_config,
+         state: template.state || %{}
+       },
        private: %{characters: [], item_instances: []}
      }}
   end
@@ -64,9 +68,9 @@ end
 defmodule Kantele.World.RoomActions.OpenActionTest do
   @moduledoc """
   `do_open` 房间动词 handler 的独立测试（数据驱动重构：`open`）。
-
+  
   覆盖 12 个 `do_open` handler：
-
+  
   - `lingxiao:gate` / `shaolin:smdian` / `meizhuang:tianjing`：双向门 + 10s
     定时自关（标准形状，进入 OpenAction 表）。
   - `guanwai:xiuxishi` / `huashan:xiuxishi`：双向门 + `sleeped` 邻居房文案分支。
@@ -77,12 +81,12 @@ defmodule Kantele.World.RoomActions.OpenActionTest do
   - `tiezhang:mishi`：物品判重 + `give_item`，开石盒取掌谱。
   - `wudu:mishi`：房间状态 + 玩家 flag 双门控 + `give_item`，开石匣取秘笈。
   - `shaolin:zhonglou1`：`blade` 检查 + 邻居房文案，开暗道。
-
+  
   这些用例原分散在 `room_actions_test.exs` 的 `DoubleGateTest` /
   `DynamicExitTest` / `MishiTest` / `OpenCloseTest` 四个模块里，按「数据驱动
   重构 SOP 步骤 1」原样搬到本文件（只做搬迁与调用点整理，未新增断言）；
   `close` 等其它动词的用例仍留在原模块。
-
+  
   `DynamicExit` 原语（`open/5`、`close_after/5` 等）属于多动词共用的底层能力，
   其单测仍在 `DynamicExitTest`。
   """
@@ -145,7 +149,7 @@ defmodule Kantele.World.RoomActions.OpenActionTest do
       meta: %{aliases: ["qianzhu miji", "miji"]}
     })
 
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     templates = Map.new(world.rooms, &{&1.id, &1})
 
     pids =
@@ -175,24 +179,34 @@ defmodule Kantele.World.RoomActions.OpenActionTest do
     test "12 间房的 do_open 都指向对应 handler" do
       assert RoomActionHandlers.lookup("lingxiao:gate", "do_open") ==
                {:ok, {GateOpen, :run}}
+
       assert RoomActionHandlers.lookup("shaolin:smdian", "do_open") ==
                {:ok, {SmdianOpen, :run}}
+
       assert RoomActionHandlers.lookup("meizhuang:tianjing", "do_open") ==
                {:ok, {TianjingOpen, :run}}
+
       assert RoomActionHandlers.lookup("guanwai:xiuxishi", "do_open") ==
                {:ok, {GuanwaiXiuxishiOpen, :run}}
+
       assert RoomActionHandlers.lookup("huashan:xiuxishi", "do_open") ==
                {:ok, {HuashanXiuxishiOpen, :run}}
+
       assert RoomActionHandlers.lookup("lingxiao:shanya", "do_open") ==
                {:ok, {ShanyaOpen, :run}}
+
       assert RoomActionHandlers.lookup("foshan:pm_restroom", "do_open") ==
                {:ok, {PmRestroomOpen, :run}}
+
       assert RoomActionHandlers.lookup("changan:xunbufang", "do_open") ==
                {:ok, {XunbufangOpen, :run}}
+
       assert RoomActionHandlers.lookup("hangzhou:loveroom", "do_open") ==
                {:ok, {LoveroomOpen, :run}}
+
       assert RoomActionHandlers.lookup("tiezhang:mishi", "do_open") ==
                {:ok, {TiezhangOpen, :run}}
+
       assert RoomActionHandlers.lookup("wudu:mishi", "do_open") ==
                {:ok, {WuduOpen, :run}}
     end
@@ -327,8 +341,8 @@ defmodule Kantele.World.RoomActions.OpenActionTest do
     test "参数不认识 → 你要开什么" do
       room = guanwai_rooms()
 
-    assert output(GuanwaiXiuxishiOpen.run(conn(room), params(room, "window"))) ==
-             ["你要开什么？\n"]
+      assert output(GuanwaiXiuxishiOpen.run(conn(room), params(room, "window"))) ==
+               ["你要开什么？\n"]
     end
 
     test "开门：两边出口都开、邻居房看到「梆地一声」" do
@@ -348,9 +362,12 @@ defmodule Kantele.World.RoomActions.OpenActionTest do
       subscribe_room("guanwai:jingxiu")
 
       meta = PlayerMeta.put_temp(%PlayerMeta{temp: %{}}, "sleeped", true)
-      _result = GuanwaiXiuxishiOpen.run(
-        conn(room, name: "张三", meta: meta), params(room, "door")
-      )
+
+      _result =
+        GuanwaiXiuxishiOpen.run(
+          conn(room, name: "张三", meta: meta),
+          params(room, "door")
+        )
 
       assert_receive {:room_message, "吱地一声，张三精神焕发地从里面把门打开了。\n"}, 500
     end
@@ -525,8 +542,7 @@ defmodule Kantele.World.RoomActions.OpenActionTest do
     end
 
     test "别名 shi he 同样可取" do
-      result =
-        TiezhangOpen.run(conn(@tiezhang_room), params(@tiezhang_room, "shi he"))
+      result = TiezhangOpen.run(conn(@tiezhang_room), params(@tiezhang_room, "shi he"))
 
       assert [%{item_id: "tiezhang:zhangpu"}] = character_of(result).inventory
     end
@@ -543,8 +559,7 @@ defmodule Kantele.World.RoomActions.OpenActionTest do
     end
 
     test "错词 → 你想打开什么？" do
-      result =
-        TiezhangOpen.run(conn(@tiezhang_room), params(@tiezhang_room, "box"))
+      result = TiezhangOpen.run(conn(@tiezhang_room), params(@tiezhang_room, "box"))
 
       assert output(result) == ["你想打开什么？\n"]
       assert character_of(result).inventory == []
@@ -711,7 +726,11 @@ defmodule Kantele.World.RoomActions.OpenActionTest do
       id: Keyword.get(opts, :id, "test-player"),
       name: Keyword.get(opts, :name, "玩家"),
       room_id: room_id,
-      attributes: Map.merge(%{"wiz_level" => Keyword.get(opts, :wiz_level, 0)}, Keyword.get(opts, :attributes, %{})),
+      attributes:
+        Map.merge(
+          %{"wiz_level" => Keyword.get(opts, :wiz_level, 0)},
+          Keyword.get(opts, :attributes, %{})
+        ),
       meta: Keyword.get(opts, :meta, %PlayerMeta{temp: Keyword.get(opts, :temp, %{})}),
       inventory: Keyword.get(opts, :inventory, [])
     }

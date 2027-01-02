@@ -54,7 +54,7 @@ defmodule Kantele.World.RoomActions.Tiezhang.Shishi.Qian do
   @low_tiezhang "$N将双手嵌在石桌的手印上，结果什么都没有发生。\n"
   @empty_msg "\n你将双手嵌在石桌的手印上，只听「轰隆隆」一阵闷响，石桌移开，可是下面什么也没有。\n"
   @success_vision "$N将双手嵌在石桌的手印上，只听「轰隆隆」一阵闷响，石桌下豁然有一本书籍。\n" <>
-                   "$N见状大喜，立忙将其拣了起来。\n"
+                    "$N见状大喜，立忙将其拣了起来。\n"
 
   @impl true
   def run(conn, %{trailing: arg}) do

@@ -67,9 +67,7 @@ defmodule Kantele.Character.FemoteCommand do
       |> Enum.join()
 
     footer =
-      "------------------------------------------------------------\n在武林外传中，包含\"#{keyword}\"的 emote 共有 #{
-        count
-      } 个。\n"
+      "------------------------------------------------------------\n在武林外传中，包含\"#{keyword}\"的 emote 共有 #{count} 个。\n"
 
     header <> items <> footer
   end

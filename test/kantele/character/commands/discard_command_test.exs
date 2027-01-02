@@ -33,9 +33,9 @@ defmodule Kantele.Character.DiscardCommandTest do
       }
     })
 
-    on_exit fn ->
+    on_exit(fn ->
       Items.delete("forge:#{@owner_id}-xuantiejian")
-    end
+    end)
 
     :ok
   end
@@ -114,11 +114,13 @@ defmodule Kantele.Character.DiscardCommandTest do
 
       character =
         player(0)
-        |> Map.put(:inventory, [%Instance{
-          id: "inst-common",
-          item_id: "forge:common-sword",
-          created_at: DateTime.utc_now()
-        }])
+        |> Map.put(:inventory, [
+          %Instance{
+            id: "inst-common",
+            item_id: "forge:common-sword",
+            created_at: DateTime.utc_now()
+          }
+        ])
 
       conn = DiscardCommand.run(build_conn(character), %{"item_name" => "普通长剑"})
 
@@ -141,11 +143,13 @@ defmodule Kantele.Character.DiscardCommandTest do
 
       character =
         player(0)
-        |> Map.put(:inventory, [%Instance{
-          id: "inst-other",
-          item_id: "forge:#{@owner_id}-otherjian",
-          created_at: DateTime.utc_now()
-        }])
+        |> Map.put(:inventory, [
+          %Instance{
+            id: "inst-other",
+            item_id: "forge:#{@owner_id}-otherjian",
+            created_at: DateTime.utc_now()
+          }
+        ])
 
       conn = DiscardCommand.run(build_conn(character), %{"item_name" => "他人玄铁剑"})
 

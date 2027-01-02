@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ZhuifengSteps do
   @moduledoc """
   武学实装「zhuifeng-steps」（源 zhuifeng-steps.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.ZhuifengSteps do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练追风步。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -38,7 +39,7 @@ defmodule Kantele.Combat.Skills.ZhuifengSteps do
     "$n一个「随风而舞」，身形飘忽不定，躲过了$N这一招。\n",
     "$n身形飘飘，使出一招「身随意转」，避过了$N的攻击。\n",
     "$n使出「移步换形」，在千钧一发间躲过了$N的攻势。\n",
-    "$n衣袂飘飘，一招「事了拂衣去」，潇洒地避了开去。\n",
+    "$n衣袂飘飘，一招「事了拂衣去」，潇洒地避了开去。\n"
   ]
 
   @impl true

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.TaishanSword do
   @moduledoc """
   武学实装「taishan-sword」（源 taishan-sword.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -92,7 +92,8 @@ defmodule Kantele.Combat.Skills.TaishanSword do
       character.meta.vitals.neili < 35 ->
         {:error, "你的内力或气不够，没有办法练习泰山剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

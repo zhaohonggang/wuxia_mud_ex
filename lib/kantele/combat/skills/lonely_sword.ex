@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.LonelySword do
   @moduledoc """
   武学实装「lonely-sword」（源 lonely-sword.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
   - 源码钩子/条件：difficult_level, perform_action_file, practice_skill（valid_learn 已迁移）
   - perform/exert 路由骨架见 tmp/perf_out/lonely_sword/
-
+  
   **valid_learn 的持剑门**：源首条是 `query_temp("weapon")` 且 `skill_type == "sword"`
   否则「你必须先找一把剑才能练剑法。」—— 按本仓约定，兵器**存在性**门由 practice
   流程把关，不写入 `valid_learn`（同 qingyun-bian / bagua-dao / tiangang-zhi），

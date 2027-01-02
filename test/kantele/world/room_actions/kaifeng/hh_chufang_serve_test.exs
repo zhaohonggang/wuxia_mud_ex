@@ -137,4 +137,3 @@ defmodule Kantele.World.RoomActions.Kaifeng.HhChufang.ServeTest do
     end
   end
 end
-

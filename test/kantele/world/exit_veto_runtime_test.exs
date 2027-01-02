@@ -1,13 +1,13 @@
 defmodule Kantele.World.ExitVetoRuntimeTest do
   @moduledoc """
   valid_leave 拦截的**运行时**行为（走 handler 的真实调用形态）
-
+  
   这里刻意不测 `LpcCondition` 的纯函数（那是 lpc_condition_test.exs 的事），
   而是复现一个之前被漏掉的事实：
-
+  
       Kalevala.World.Room.Context.new/1 的 `characters` 只来自房间生成的 NPC，
       **玩家本人不在其中**。
-
+  
   所以 `movement_request` 若用 `context.characters` 找 mover，玩家移动时恒为 nil，
   整段拦截（连同原有的 guarder）都不会执行 —— 这正是线上「侍卫在场却走进去了」
   的原因。本模块用真实世界数据 + 真实 handler 断言它确实会拦。
@@ -26,7 +26,7 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
   @room_id "beijing:kangfu_men"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     room = Enum.find(world.rooms, &(&1.id == @room_id))
 
     # ZoneCache 真实运行时由 Kickoff 填充；ExitVetoContext 的 present(id, room)
@@ -152,7 +152,7 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
   describe "all_dirs（本来就拦所有方向）" do
     @tag :world_data
     test "标了 all_dirs 的条件会执行，不再被方向守卫误挡" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       room = Enum.find(world.rooms, &(&1.id == "city:eproom"))
 
       veto = Enum.find(room.exit_vetoes, &(&1.condition =~ "pigging_seat"))
@@ -175,7 +175,7 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
 
     @tag :world_data
     test "房间作用域的 present 也能找到房里的物品（LPC present(id, room) 语义）" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       room = Enum.find(world.rooms, &(&1.id == "shaolin:dmyuan2"))
 
       veto = Enum.find(room.exit_vetoes, &(&1.condition =~ "xisui jing"))
@@ -207,7 +207,7 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
   describe "外层方向守卫已合并" do
     @tag :world_data
     test "death:qiao1 条件里带上了 dir（转换器原本丢了外层守卫）" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       room = Enum.find(world.rooms, &(&1.id == "death:qiao1"))
 
       veto = Enum.find(room.exit_vetoes, &(&1.condition =~ "mengpo_tang"))
@@ -255,7 +255,7 @@ defmodule Kantele.World.ExitVetoRuntimeTest do
 
     @tag :world_data
     test "无法合并的只剩 1 条，且是表达能力不足而非遗漏" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       unscoped =
         Enum.flat_map(world.rooms, fn r -> Enum.map(r.exit_vetoes || [], &{r.id, &1}) end)

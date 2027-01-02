@@ -90,7 +90,7 @@ defmodule Kantele.Character.WieldCommand do
       {slot, snap} ->
         {conn, _updated} = do_remove(conn, character, slot, snap)
         conn
-      end
+    end
   end
 
   @doc """
@@ -249,7 +249,7 @@ defmodule Kantele.Character.WieldCommand do
             render_error(conn, "你已经穿戴了同类型的护具了。\n")
           else
             # 护甲快照保留 item_id/instance，供战斗结算时读取 stable/material/daub
-            #（对应 LPC equip.c valid_damage 在 this_object() 上直接查 dbase）。
+            # （对应 LPC equip.c valid_damage 在 this_object() 上直接查 dbase）。
             consistence =
               Map.get(item_instance.meta, "consistence") ||
                 Map.get(item.meta, :consistence) ||
@@ -276,6 +276,7 @@ defmodule Kantele.Character.WieldCommand do
 
             # LPC wear.c：穿戴成功后，若护具带 daub 且 armor_type != "hands"，检查中毒
             armor_type = Kalevala.Meta.get(item.meta, "armor_type")
+
             conn =
               if armor_type != "hands" and Map.get(item_instance.meta, "daub") do
                 updated_character = conn.private.update_character || character
@@ -286,10 +287,12 @@ defmodule Kantele.Character.WieldCommand do
                     # 从装备实例中删除 daub（LPC delete_temp("daub")）
                     new_instance_meta = Map.delete(item_instance.meta, "daub")
                     new_item_instance = %{item_instance | meta: new_instance_meta}
+
                     new_inventory =
                       Enum.map(updated_character.inventory, fn inst ->
                         if inst.id == item_instance.id, do: new_item_instance, else: inst
                       end)
+
                     new_character = %{updated_character | inventory: new_inventory}
                     put_character(checked_conn, new_character)
 
@@ -313,6 +316,7 @@ defmodule Kantele.Character.WieldCommand do
   # Meta 可能是字符串键（UCL loader 产出）或原子键，双形态兼容。
   defp armor_slot(meta) do
     armor_type = Kalevala.Meta.get(meta, "armor_type") || Kalevala.Meta.get(meta, :armor_type)
+
     case Meta.normalize_armor_type(armor_type) do
       nil -> nil
       type -> String.to_atom(type)

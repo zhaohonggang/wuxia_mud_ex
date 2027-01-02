@@ -1,7 +1,7 @@
 defmodule Kantele.World.DuanBornFamilyGateTest do
   @moduledoc """
   #843 大理段氏 `duan.h permit_recruit` 出生家族硬门定向测试。
-
+  
   覆盖：11 位可收徒 NPC 数据回填、permit_recruit 四门原序
   （叛门 → 叛师 → born_family → 他派）、段正明三道额外门的后置顺序、旧配置零回归。
   """
@@ -32,7 +32,7 @@ defmodule Kantele.World.DuanBornFamilyGateTest do
   ]
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, name), do: Enum.find(world.characters, &(&1.name == name))
@@ -119,8 +119,7 @@ defmodule Kantele.World.DuanBornFamilyGateTest do
     test "非段氏出身、未入门派：仍被出生门拒绝", %{world: world} do
       gate = apprentice(world, "巴天石")
 
-      assert {:error, @deny <> "\n"} =
-               SectMaster.recruit_gate?(nil, student(born: "武当派"), gate)
+      assert {:error, @deny <> "\n"} = SectMaster.recruit_gate?(nil, student(born: "武当派"), gate)
     end
 
     test "非段氏出身且已投他派：出生门先于他派门", %{world: world} do

@@ -28,9 +28,7 @@ defmodule Kantele.World.RoomActions.Huashan.Sgyhole1.Break do
       else
         conn
         |> Break.broadcast(room_id, "$N只听一声轰响，石壁竟然被捅穿了，原来里面有一个大洞！\n")
-        |> Break.reveal(room_id, "enter", "huashan:sgyhole", "",
-          {5, "崖上忽然掉下来一块巨石，将洞口封了个严严实实。\n"}
-        )
+        |> Break.reveal(room_id, "enter", "huashan:sgyhole", "", {5, "崖上忽然掉下来一块巨石，将洞口封了个严严实实。\n"})
         |> Break.deduct_neili(200)
       end
     end

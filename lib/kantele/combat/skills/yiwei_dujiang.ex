@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YiweiDujiang do
   @moduledoc """
   武学实装「yiwei-dujiang」（源 yiwei-dujiang.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -30,7 +30,8 @@ defmodule Kantele.Combat.Skills.YiweiDujiang do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练一苇渡江。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -57,7 +58,7 @@ defmodule Kantele.Combat.Skills.YiweiDujiang do
     "$n一式「苍龙出水」，双脚点地，全身化为一道白影，急速绕着$N打了几转。\n",
     "$n身形飘飘，使出一招「身随意转」，避过了$N的攻击。\n",
     "$n使出「洛河清波」，犹如在水面滑行一般，身形晃了开去。\n",
-    "$n一个「银鹭渡海」，跃起数尺，躲过了$N这一招。\n",
+    "$n一个「银鹭渡海」，跃起数尺，躲过了$N这一招。\n"
   ]
 
   @impl true

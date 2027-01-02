@@ -211,7 +211,10 @@ defmodule Kantele.World.RoomActions.City.Qiyuan do
             if winning do
               conn
               |> Helpers.broadcast_vision(room_id, Weiqi.render(game2))
-              |> Helpers.broadcast_vision(room_id, "#{color_cn(mover)}方#{seat_name(st, mover)}胜。\n")
+              |> Helpers.broadcast_vision(
+                room_id,
+                "#{color_cn(mover)}方#{seat_name(st, mover)}胜。\n"
+              )
             else
               conn
               |> Helpers.broadcast_vision(room_id, Weiqi.render(game2))

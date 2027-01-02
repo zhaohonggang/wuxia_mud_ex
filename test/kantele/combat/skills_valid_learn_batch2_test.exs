@@ -108,7 +108,9 @@ defmodule Kantele.Combat.SkillsValidLearnBatch2Test do
       refute Skill.wielding?(%{meta: %{combat: %{equipped: %{}}}})
       assert Skill.wielding?(char(weapon: "sword"))
       # 字符串键也认（老数据/序列化后的 map）
-      assert Skill.wielding?(%{meta: %{combat: %{equipped: %{"weapon" => %{skill_type: "sword"}}}}})
+      assert Skill.wielding?(%{
+               meta: %{combat: %{equipped: %{"weapon" => %{skill_type: "sword"}}}}
+             })
     end
 
     test "secondary_wielding?/1 只看副手槽（主手武器不算）" do
@@ -131,7 +133,13 @@ defmodule Kantele.Combat.SkillsValidLearnBatch2Test do
     end
 
     test "teach 事件切片形状（只有 meta.combat.equipped）同样可用" do
-      slice = %{meta: %{vitals: %{max_neili: 1000}, combat: %{equipped: %{weapon: %{skill_type: "sword"}}}}}
+      slice = %{
+        meta: %{
+          vitals: %{max_neili: 1000},
+          combat: %{equipped: %{weapon: %{skill_type: "sword"}}}
+        }
+      }
+
       assert Skill.wielding?(slice)
       assert Skill.wielded_skill_type(slice) == "sword"
       refute Skill.secondary_wielding?(slice)
@@ -144,17 +152,49 @@ defmodule Kantele.Combat.SkillsValidLearnBatch2Test do
     # 源 `int lv = me->query_skill("changquan", 1);` → lv 即本门等级
     assert_error("changquan", stats(%{"baihua-cuoquan" => 1}), char(), "你已经练成了百花错拳")
     assert_error("changquan", stats(), char(weapon: "sword"), "练太祖长拳必须空手")
-    assert_error("changquan", stats(%{"unarmed" => 30, "cuff" => 30, "changquan" => 40}), char(), "你拳脚与拳法均火候不足")
+
+    assert_error(
+      "changquan",
+      stats(%{"unarmed" => 30, "cuff" => 30, "changquan" => 40}),
+      char(),
+      "你拳脚与拳法均火候不足"
+    )
+
     # 源是 `unarmed < lv && cuff < lv`：只要一门够即放行（保真的反直觉之处）
-    assert :ok = learn("changquan", stats(%{"unarmed" => 40, "cuff" => 30, "changquan" => 40}), char())
-    assert :ok = learn("changquan", stats(%{"unarmed" => 30, "cuff" => 40, "changquan" => 40}), char())
-    assert :ok = learn("changquan", stats(%{"unarmed" => 40, "cuff" => 40, "changquan" => 40}), char())
+    assert :ok =
+             learn(
+               "changquan",
+               stats(%{"unarmed" => 40, "cuff" => 30, "changquan" => 40}),
+               char()
+             )
+
+    assert :ok =
+             learn(
+               "changquan",
+               stats(%{"unarmed" => 30, "cuff" => 40, "changquan" => 40}),
+               char()
+             )
+
+    assert :ok =
+             learn(
+               "changquan",
+               stats(%{"unarmed" => 40, "cuff" => 40, "changquan" => 40}),
+               char()
+             )
   end
 
   test "baihua-quan：空手门 + 除法的等级门 div(unarmed,3) >= div(本门,2)" do
     assert_error("baihua-quan", stats(), char(weapon: "sword"), "练百花错拳必须空手")
 
-    base = %{"force" => 150, "unarmed" => 200, "cuff" => 150, "hand" => 150, "claw" => 150, "strike" => 150}
+    base = %{
+      "force" => 150,
+      "unarmed" => 200,
+      "cuff" => 150,
+      "hand" => 150,
+      "claw" => 150,
+      "strike" => 150
+    }
+
     c = char(max_neili: 1500)
 
     # div(200,3)=66 < div(300,2)=150 → 拦

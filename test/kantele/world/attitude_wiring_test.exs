@@ -38,7 +38,7 @@ defmodule Kantele.World.AttitudeWiringTest do
 
   describe "真实数据里的 attitude 分布" do
     test "world 里的 NPC 确实带 attitude（不是空字段）" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       with_att =
         Enum.filter(world.characters, fn c ->
@@ -63,7 +63,7 @@ defmodule Kantele.World.AttitudeWiringTest do
       #
       # 验证这一点：找出所有带 guarder 的 NPC，确认它们同时也有 attitude
       # （说明数据上两者并存、靠代码优先级区分），而不是只有其中之一。
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       guards_with_attitude =
         Enum.filter(world.zones, fn z ->

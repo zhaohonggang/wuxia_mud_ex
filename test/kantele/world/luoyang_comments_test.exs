@@ -27,7 +27,7 @@ end
 defmodule Kantele.World.LuoyangCommentsTest do
   @moduledoc """
   #55 `data/world/luoyang.comments.txt`（947 行 / 46 块）清理回归测试。
-
+  
   覆盖：
   - `qi` `unconcious = "die"` / `death_msg`；`redeem` 前向声明无实现；
   - 27 件 NPC 装备/丹药的 `destruct_on_owner_death` 与尸体背包装填过滤；
@@ -94,7 +94,7 @@ defmodule Kantele.World.LuoyangCommentsTest do
   }
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do
@@ -300,7 +300,7 @@ defmodule Kantele.World.LuoyangCommentsTest do
     end
 
     test "lang / tianlong 单件 carrying 配置保留" do
-      lang = Loader.load()
+      lang = Kantele.World.TestWorld.load()
       assert lang != nil
 
       lang_char = loaded_char(lang, :lang)

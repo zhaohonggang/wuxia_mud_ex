@@ -11,8 +11,11 @@ defmodule Kantele.Quest.OpenQuestTest do
 
   setup_all do
     case Process.whereis(OpenQuestRegistry) do
-      nil -> {:ok, _} = Registry.start_link(keys: :unique, partition: :none, name: OpenQuestRegistry)
-      _pid -> :ok
+      nil ->
+        {:ok, _} = Registry.start_link(keys: :unique, partition: :none, name: OpenQuestRegistry)
+
+      _pid ->
+        :ok
     end
 
     :ok
@@ -51,7 +54,11 @@ defmodule Kantele.Quest.OpenQuestTest do
         OpenQuest.build_npc_specs(
           :capture,
           %{place1: "成都城", place2: "兰州城", place3: "西域"},
-          "player1", 1, 100_000, &:rand.uniform/1, 1_700_000_000
+          "player1",
+          1,
+          100_000,
+          &:rand.uniform/1,
+          1_700_000_000
         )
 
       assert map_size(specs) == 3
@@ -70,7 +77,11 @@ defmodule Kantele.Quest.OpenQuestTest do
         OpenQuest.build_npc_specs(
           :judge,
           %{place1: "成都城", place2: "兰州城"},
-          "player1", 1, 100_000, &:rand.uniform/1, 1_700_000_000
+          "player1",
+          1,
+          100_000,
+          &:rand.uniform/1,
+          1_700_000_000
         )
 
       assert map_size(specs) == 2
@@ -83,7 +94,11 @@ defmodule Kantele.Quest.OpenQuestTest do
         OpenQuest.build_npc_specs(
           :shen,
           %{place1: "成都城"},
-          "player1", 1, 100_000, &:rand.uniform/1, 1_700_000_000
+          "player1",
+          1,
+          100_000,
+          &:rand.uniform/1,
+          1_700_000_000
         )
 
       assert map_size(specs) == 1
@@ -95,7 +110,11 @@ defmodule Kantele.Quest.OpenQuestTest do
         OpenQuest.build_npc_specs(
           :trace,
           %{place1: "成都城", place2: "兰州城"},
-          "player1", 1, 100_000, &:rand.uniform/1, 1_700_000_000
+          "player1",
+          1,
+          100_000,
+          &:rand.uniform/1,
+          1_700_000_000
         )
 
       assert map_size(specs) == 2
@@ -125,14 +144,15 @@ defmodule Kantele.Quest.OpenQuestTest do
 
   describe "GenServer 階段推進（直接啟動 GenServer 繞過 spawn 需要監督進程的限制）" do
     test "capture：NPC1 死亡 → stage_2 → NPC2 死亡 → stage_3 → NPC3 死亡 → completed" do
-      task = base_task(
-        :capture,
-        %{
-          npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1},
-          npc2: %{id: "npc2", name: "NPC2", room_id: "r2", alive: true, stage: :npc2},
-          npc3: %{id: "npc3", name: "NPC3", room_id: "r3", alive: true, stage: :npc3}
-        }
-      )
+      task =
+        base_task(
+          :capture,
+          %{
+            npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1},
+            npc2: %{id: "npc2", name: "NPC2", room_id: "r2", alive: true, stage: :npc2},
+            npc3: %{id: "npc3", name: "NPC3", room_id: "r3", alive: true, stage: :npc3}
+          }
+        )
 
       {:ok, _pid} =
         GenServer.start_link(
@@ -147,10 +167,11 @@ defmodule Kantele.Quest.OpenQuestTest do
     end
 
     test "capture：未知 NPC 返回 {:error, :unknown_npc}" do
-      task = base_task(
-        :capture,
-        %{npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1}}
-      )
+      task =
+        base_task(
+          :capture,
+          %{npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1}}
+        )
 
       {:ok, _pid} =
         GenServer.start_link(
@@ -163,13 +184,14 @@ defmodule Kantele.Quest.OpenQuestTest do
     end
 
     test "judge：NPC1 死亡 → stage_2，NPC2 死亡 → cancelled" do
-      task = base_task(
-        :judge,
-        %{
-          npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1},
-          npc2: %{id: "npc2", name: "NPC2", room_id: "r2", alive: true, stage: :npc2}
-        }
-      )
+      task =
+        base_task(
+          :judge,
+          %{
+            npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1},
+            npc2: %{id: "npc2", name: "NPC2", room_id: "r2", alive: true, stage: :npc2}
+          }
+        )
 
       {:ok, _pid} =
         GenServer.start_link(
@@ -183,10 +205,11 @@ defmodule Kantele.Quest.OpenQuestTest do
     end
 
     test "shen：單階段 NPC 死亡 → completed" do
-      task = base_task(
-        :shen,
-        %{npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1}}
-      )
+      task =
+        base_task(
+          :shen,
+          %{npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1}}
+        )
 
       {:ok, _pid} =
         GenServer.start_link(
@@ -199,13 +222,14 @@ defmodule Kantele.Quest.OpenQuestTest do
     end
 
     test "trace：NPC 死亡 → completed" do
-      task = base_task(
-        :trace,
-        %{
-          npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1},
-          npc2: %{id: "npc2", name: "NPC2", room_id: "r2", alive: true, stage: :npc2}
-        }
-      )
+      task =
+        base_task(
+          :trace,
+          %{
+            npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1},
+            npc2: %{id: "npc2", name: "NPC2", room_id: "r2", alive: true, stage: :npc2}
+          }
+        )
 
       {:ok, _pid} =
         GenServer.start_link(
@@ -218,10 +242,11 @@ defmodule Kantele.Quest.OpenQuestTest do
     end
 
     test "已死亡的 NPC 再次擊殺返回 {:error, :already_dead}" do
-      task = base_task(
-        :shen,
-        %{npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: false, stage: :npc1}}
-      )
+      task =
+        base_task(
+          :shen,
+          %{npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: false, stage: :npc1}}
+        )
 
       {:ok, _pid} =
         GenServer.start_link(
@@ -236,10 +261,11 @@ defmodule Kantele.Quest.OpenQuestTest do
 
   describe "取消" do
     test "cancel/1 將 stage 設為 cancelled" do
-      task = base_task(
-        :capture,
-        %{npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1}}
-      )
+      task =
+        base_task(
+          :capture,
+          %{npc1: %{id: "npc1", name: "NPC1", room_id: "r1", alive: true, stage: :npc1}}
+        )
 
       {:ok, _pid} =
         GenServer.start_link(
@@ -251,8 +277,10 @@ defmodule Kantele.Quest.OpenQuestTest do
       OpenQuest.cancel("oq-test-cancel")
       Process.sleep(50)
 
-      assert match?({:ok, %{cancelled?: true, stage: :cancelled}},
-                    OpenQuest.get("oq-test-cancel"))
+      assert match?(
+               {:ok, %{cancelled?: true, stage: :cancelled}},
+               OpenQuest.get("oq-test-cancel")
+             )
     end
   end
 end

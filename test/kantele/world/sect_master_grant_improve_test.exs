@@ -47,7 +47,8 @@ defmodule Kantele.World.SectMasterGrantImproveTest do
     end
 
     test "潜能不足时不可扣（available_potential 不可为负）" do
-      stats = stats_with_potential(1, 99)  # available = 1 - 99 = 0（被 max 截断为 0）
+      # available = 1 - 99 = 0（被 max 截断为 0）
+      stats = stats_with_potential(1, 99)
 
       assert Stats.available_potential(stats) == 0
 
@@ -94,7 +95,8 @@ defmodule Kantele.World.SectMasterGrantImproveTest do
 
   describe "潜能不足时的跳过语义" do
     test "available_potential < learn_cost 时不应提升也不应扣潜能" do
-      stats = stats_with_potential(1)  # available = 1
+      # available = 1
+      stats = stats_with_potential(1)
 
       assert Stats.available_potential(stats) < LearnGate.learn_cost()
 
@@ -107,7 +109,8 @@ defmodule Kantele.World.SectMasterGrantImproveTest do
           stats
         end
 
-      assert result == stats  # 没有任何变化
+      # 没有任何变化
+      assert result == stats
       assert Stats.available_potential(result) == 1
     end
   end

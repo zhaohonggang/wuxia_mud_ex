@@ -22,7 +22,11 @@ defmodule Kantele.World.ItemActions.ReadTest do
     %Item{
       id: "z:shan_book",
       name: "扇上书",
-      meta: %{actions: [%{verb: "read", handler: "do_read"}], aliases: aliases, read_text: read_text}
+      meta: %{
+        actions: [%{verb: "read", handler: "do_read"}],
+        aliases: aliases,
+        read_text: read_text
+      }
     }
   end
 
@@ -39,7 +43,14 @@ defmodule Kantele.World.ItemActions.ReadTest do
   end
 
   defp params(trailing, item, room_id \\ "z:room") do
-    %{verb: "read", trailing: trailing, room_id: room_id, item: item, instance: %Instance{item_id: item.id, item: item}, handler: "do_read"}
+    %{
+      verb: "read",
+      trailing: trailing,
+      room_id: room_id,
+      item: item,
+      instance: %Instance{item_id: item.id, item: item},
+      handler: "do_read"
+    }
   end
 
   defp out_text(conn), do: conn.output |> Enum.map(& &1.data) |> Enum.join()

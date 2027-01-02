@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Regenerate do
   @moduledoc """
   exert「regenerate」（source force/regenerate.c）
-
+  
   自我回精：`target != me` 恒不成立（本引擎 exert 恒以自身为目标）→ 保留文案；
   `eff_jing - jing >= 10`，否则「精气旺盛」。
   扣真气 `neili_cost = heal*60/force`（`breakup` ×7/10，下限 20；真气不足时
   取当前真气并按 `neili_cost*force/60` 缩减回精量，再夹到下限 20）；
   回精 `heal`（上限 `eff_jing`）；战斗中忙乱 1。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Regenerate`（`skills/force_regenerate.ex`）
     的 `Performs.Simple` spec，本文件为并存的对齐副本（仅供文案对齐）；
@@ -25,7 +25,6 @@ defmodule Kantele.Combat.Skills.Performs.Force.Regenerate do
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Broadcast
-
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -124,8 +123,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Regenerate do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     # LPC: message_vision("$N深深吸了几口气，精神看起来好多了。\n", me);
-    conn =
-      Broadcast.publish(conn, "$N深深吸了几口气，精神看起来好多了。\n", n1: character.name)
+    conn = Broadcast.publish(conn, "$N深深吸了几口气，精神看起来好多了。\n", n1: character.name)
 
     # LPC: if (me->is_fighting()) me->start_busy(1);
     combat = character.meta.combat
@@ -136,6 +134,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Regenerate do
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // regenerate.c
   # 

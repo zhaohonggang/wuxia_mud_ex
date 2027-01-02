@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YinyangRen do
   @moduledoc """
   武学实装「yinyang-ren」（源 yinyang-ren.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（末式「极意」已按 LPC 公式实装，见 @ultimate + ultimate_values/2）
@@ -158,7 +158,8 @@ defmodule Kantele.Combat.Skills.YinyangRen do
       character.meta.vitals.neili < 130 ->
         {:error, "你的内力不够练阴阳刃法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -169,7 +170,9 @@ defmodule Kantele.Combat.Skills.YinyangRen do
     max_neili = max_neili_of(character)
 
     cond do
-      (not (Skill.wielding?(character))) or ((Skill.wielded_skill_type(character) != "sword") and (Skill.wielded_skill_type(character) != "blade")) ->
+      not Skill.wielding?(character) or
+          (Skill.wielded_skill_type(character) != "sword" and
+             Skill.wielded_skill_type(character) != "blade") ->
         {:error, "你使用的武器不对。\n"}
 
       Stats.skill(stats, "force") < 150 ->
@@ -184,13 +187,13 @@ defmodule Kantele.Combat.Skills.YinyangRen do
       Stats.skill(stats, "blade") < 100 ->
         {:error, "你的基本刀法火候不够，不能学习阴阳刃法。\n"}
 
-      (lvl <= 180) and (Stats.skill(stats, "sword") < lvl) ->
+      lvl <= 180 and Stats.skill(stats, "sword") < lvl ->
         {:error, "你的基本剑法水平有限，无法领会更高深的阴阳刃法。\n"}
 
-      (lvl <= 180) and (Stats.skill(stats, "blade") < lvl) ->
+      lvl <= 180 and Stats.skill(stats, "blade") < lvl ->
         {:error, "你的基本刀法水平有限，无法领会更高深的阴阳刃法。\n"}
 
-      (Stats.skill(stats, "sword") < lvl) and (Stats.skill(stats, "blade") < lvl) ->
+      Stats.skill(stats, "sword") < lvl and Stats.skill(stats, "blade") < lvl ->
         {:error, "你的基本刀剑水平有限，无法领会更高深的阴阳刃法。\n"}
 
       true ->

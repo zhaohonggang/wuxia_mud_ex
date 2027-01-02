@@ -1,9 +1,9 @@
 defmodule Kantele.Combat.Skills.Performs.LuohanGun.Xiangmo do
   @moduledoc """
   降魔「xiangmo」（对照 `kungfu/skill/luohan-gun/xiangmo.c`）
-
+  
   罗汉棍法单体攻击：消耗 150 内力，对战斗中对手出招。
-
+  
   核对说明：
   - LPC 仅 `level:luohan-gun>=80`；本版加 `mapped` 与 `neili` 门槛；
   - 命中判定：`ap/2 + rand(ap) > dp`（dp=parry），忙乱 2/3 轮。

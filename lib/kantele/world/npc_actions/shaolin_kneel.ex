@@ -90,7 +90,9 @@ defmodule Kantele.World.NpcActions.ShaolinKneel do
   end
 
   defp pending?(meta),
-    do: truthy?(PlayerMeta.get_temp(meta, @pending_key)) or truthy?(PlayerMeta.get_temp(meta, @pending_key_lpc))
+    do:
+      truthy?(PlayerMeta.get_temp(meta, @pending_key)) or
+        truthy?(PlayerMeta.get_temp(meta, @pending_key_lpc))
 
   defp truthy?(nil), do: false
   defp truthy?(false), do: false
@@ -189,6 +191,7 @@ defmodule Kantele.World.NpcActions.ShaolinKneel do
       case NameD.change_name(old_name, character.id, new_name, false) do
         {:ok, _new_name} ->
           NameD.map_name(new_name, character.id)
+
           case Characters.rename_by_name(old_name, new_name) do
             {:ok, _} -> :ok
             {:error, :not_found} -> Logger.warn("name_d: 旧名 #{old_name} 未在 DB 中找到")

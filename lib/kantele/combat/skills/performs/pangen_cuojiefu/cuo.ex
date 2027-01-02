@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.PangenCuojiefu.Cuo do
   @moduledoc """
   错字诀「cuo」（对照 `kungfu/skill/pangen-cuojiefu/cuo.c`）
-
+  
   盘根错节斧绝技：需持锤、盘根错节斧>=100、内功>=120、max_neili>=800、
   真气>=100、激发 hammer 为盘根错节斧、目标未忙乱且存活。
   无条件扣 30 真气；命中判定 `random(盘根错节斧) > 目标parry/2`：
   命中令目标忙乱 `盘根错节斧/18 + 1` 轮；未命中令攻击方忙乱 2 轮。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` 取引用快照（`%{id,pid,name,room_id}`）的 meta，缺 meta 时按「非忙」处理；

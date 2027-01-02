@@ -60,8 +60,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "忽听嗤嗤轻响，一股柔和的气流自$N手指涌出，正是一招「阳春暖融」，缓缓点向$n$l",
+      "action" => "忽听嗤嗤轻响，一股柔和的气流自$N手指涌出，正是一招「阳春暖融」，缓缓点向$n$l",
       "force" => 410,
       "attack" => 85,
       "dodge" => 55,
@@ -73,8 +72,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N一步跨到$n身后，又如闪电般跃回，一式「鲁阳返日」，右手食指疾出，指向$n的$l",
+      "action" => "$N一步跨到$n身后，又如闪电般跃回，一式「鲁阳返日」，右手食指疾出，指向$n的$l",
       "force" => 430,
       "attack" => 79,
       "dodge" => 65,
@@ -86,8 +84,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N左手轻扬，右手食指挟着雄浑内力疾点$n的$l，招式光明坦荡，正是一式「阳春白雪」",
+      "action" => "$N左手轻扬，右手食指挟着雄浑内力疾点$n的$l，招式光明坦荡，正是一式「阳春白雪」",
       "force" => 460,
       "attack" => 75,
       "dodge" => 91,
@@ -111,8 +108,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N踏前一步，伸指凌空轻轻一点，$n只觉气息一紧，已被「赤日焦阳」的刚阳气劲触到$l",
+      "action" => "$N踏前一步，伸指凌空轻轻一点，$n只觉气息一紧，已被「赤日焦阳」的刚阳气劲触到$l",
       "force" => 480,
       "attack" => 95,
       "dodge" => 75,
@@ -124,8 +120,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N衣袖轻摆，罡阳柔气从袖底挥出，涌向$n的$l，正是玄功若神的一招「晓阳云暖」",
+      "action" => "$N衣袖轻摆，罡阳柔气从袖底挥出，涌向$n的$l，正是玄功若神的一招「晓阳云暖」",
       "force" => 512,
       "attack" => 105,
       "dodge" => 85,
@@ -137,8 +132,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N面带微笑，伸出食指点向$n胸口，这招「暮云映日」劲气弥漫，却无丝毫破空之声",
+      "action" => "$N面带微笑，伸出食指点向$n胸口，这招「暮云映日」劲气弥漫，却无丝毫破空之声",
       "force" => 540,
       "attack" => 113,
       "dodge" => 38,
@@ -150,8 +144,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N左掌斜削，突然间变掌为指，嗤的一式「丹凤朝阳」，使出一阳指力，疾点$n的$l",
+      "action" => "$N左掌斜削，突然间变掌为指，嗤的一式「丹凤朝阳」，使出一阳指力，疾点$n的$l",
       "force" => 528,
       "attack" => 119,
       "dodge" => 24,
@@ -163,8 +156,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N食指微屈，一指「九天乾阳」点出，气象森严，雍容肃穆，威猛之中不脱王者风度",
+      "action" => "$N食指微屈，一指「九天乾阳」点出，气象森严，雍容肃穆，威猛之中不脱王者风度",
       "force" => 569,
       "attack" => 97,
       "dodge" => 42,
@@ -176,8 +168,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N头顶白气氤氲，渐聚渐浓，便似蒸笼一般，食指伸出，一式「三阳开泰」按向$n$l",
+      "action" => "$N头顶白气氤氲，渐聚渐浓，便似蒸笼一般，食指伸出，一式「三阳开泰」按向$n$l",
       "force" => 540,
       "attack" => 135,
       "dodge" => 75,
@@ -226,8 +217,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "割伤"
     },
     %{
-      "action" =>
-        "$N脚下步法微变，身随杖走，端凝自重的一杖向$n击出，轻灵中却也不失王者气象",
+      "action" => "$N脚下步法微变，身随杖走，端凝自重的一杖向$n击出，轻灵中却也不失王者气象",
       "force" => 250,
       "dodge" => 10,
       "damage" => 120,
@@ -235,8 +225,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N平推一杖，手中的$w看似渐渐沉重，使动时略比先前滞涩，但实是举轻若重，威猛之极",
+      "action" => "$N平推一杖，手中的$w看似渐渐沉重，使动时略比先前滞涩，但实是举轻若重，威猛之极",
       "force" => 300,
       "dodge" => -15,
       "damage" => 140,
@@ -259,7 +248,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练一阳指必须空手。\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -268,7 +257,8 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       character.meta.vitals.neili < 120 ->
         {:error, "你的内力不够练一阳指!\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -315,8 +305,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
   defp armed_hit(false, damage_bonus, rng) do
     name = Enum.at(@xue_names, Skill.lpc_random(rng, length(@xue_names)))
 
-    {div(damage_bonus - 100, 4),
-     "只听“嗤”的一声，$n被$N杖端发出的气劲刺中#{name}，真气不由得一滞。\n", [],
+    {div(damage_bonus - 100, 4), "只听“嗤”的一声，$n被$N杖端发出的气劲刺中#{name}，真气不由得一滞。\n", [],
      %{attacker_neili: 30}}
   end
 
@@ -325,8 +314,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
     name = Enum.at(@xue_names, Skill.lpc_random(rng, length(@xue_names)))
     affects = if victim_busy?, do: [], else: [{"busy", %{"rounds" => 2}}]
 
-    {div(damage_bonus - 100, 3),
-     "只听“嗤”的一声，$n被$N凌空一指点中#{name}，真气不由得一滞。\n", affects,
+    {div(damage_bonus - 100, 3), "只听“嗤”的一声，$n被$N凌空一指点中#{name}，真气不由得一滞。\n", affects,
      %{attacker_neili: 50, victim_neili: neili_drain(victim, damage_bonus)}}
   end
 
@@ -384,7 +372,7 @@ defmodule Kantele.Combat.Skills.YiyangZhi do
       Stats.int(stats) < 32 ->
         {:error, "你的先天悟性不足，无法领会一阳指。\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练一阳指必须空手。\n"}
 
       Stats.skill(stats, "force") < 240 ->

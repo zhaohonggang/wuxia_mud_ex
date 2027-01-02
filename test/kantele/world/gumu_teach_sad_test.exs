@@ -1,7 +1,7 @@
 defmodule Kantele.World.GumuTeachSadTest do
   @moduledoc """
   GAP #1001 杨过 `teach_sad` 定向测试。
-
+  
   LPC 依据：`kungfu/class/gumu/yang.c:138-217`。十道门全部是
   `command("say ...")` 房间广播、`return 1` 无私发；成功依次
   `message_vision` → `set_skill("sad-strike", 10)` → `tell_object` →
@@ -16,7 +16,7 @@ defmodule Kantele.World.GumuTeachSadTest do
   alias Kantele.World.{InquiryHandlers.GumuTeachSad, Loader}
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     yang = Enum.find(world.characters, &(&1.name == "杨过")) || raise "杨过 not found"
 
     %{

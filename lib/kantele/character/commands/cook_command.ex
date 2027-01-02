@@ -18,8 +18,26 @@ defmodule Kantele.Character.CookCommand do
 
   # LPC sort_string() 不折行的尾随标点（含中英文半角符号）。
   @no_break_graphemes [
-    "’", "”", "、", "。", "！", "）", "，", "：", "；", "？",
-    " ", "!", "\"", "'", ")", ",", ".", ":", ";", "?"
+    "’",
+    "”",
+    "、",
+    "。",
+    "！",
+    "）",
+    "，",
+    "：",
+    "；",
+    "？",
+    " ",
+    "!",
+    "\"",
+    "'",
+    ")",
+    ",",
+    ".",
+    ":",
+    ";",
+    "?"
   ]
 
   def run(conn, %{"dish_name" => dish_name}) do
@@ -91,7 +109,9 @@ defmodule Kantele.Character.CookCommand do
 
                 if skill_level < 50 do
                   conn
-                  |> render(CommandView, "text", %{text: "你这点#{to_chinese(cooking_skill)}还是不要浪费菜料了。\n"})
+                  |> render(CommandView, "text", %{
+                    text: "你这点#{to_chinese(cooking_skill)}还是不要浪费菜料了。\n"
+                  })
                   |> prompt(CommandView, "prompt", %{})
                 else
                   new_inventory = consume_cailiao(character.inventory, cailiao_instance)

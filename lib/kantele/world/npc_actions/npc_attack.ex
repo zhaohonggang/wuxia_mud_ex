@@ -28,7 +28,11 @@ defmodule Kantele.World.NpcActions.NpcAttack do
         %Event{
           from_pid: npc_pid(npc),
           topic: "combat/incoming",
-          data: %{attacker: ref(npc), fighter: Fighter.from_character(npc), jiali_paid: jiali_paid}
+          data: %{
+            attacker: ref(npc),
+            fighter: Fighter.from_character(npc),
+            jiali_paid: jiali_paid
+          }
         }
       )
 
@@ -41,8 +45,12 @@ defmodule Kantele.World.NpcActions.NpcAttack do
   @doc "互相开战（`obj->kill_ob(me); me->kill_ob(obj)`）：双方各收 `combat/start`"
   def kill_ob(npc, target) do
     cond do
-      not alive?(npc) -> {:error, :no_process}
-      not alive?(target) -> {:error, :no_process}
+      not alive?(npc) ->
+        {:error, :no_process}
+
+      not alive?(target) ->
+        {:error, :no_process}
+
       true ->
         send(target.pid, %Event{
           from_pid: npc.pid,

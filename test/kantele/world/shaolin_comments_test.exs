@@ -69,7 +69,6 @@ defmodule Kantele.World.ShaolinCommentsTest do
   # ---- valid_leave 特化 ----------------------------------------------------
 
   describe "Shaolin.Vetoes" do
-
     # kedian1 up：未付房钱不得上楼；付了可上楼
     test "kedian1 up 未付房钱被店小二拦住" do
       assert {:deny, msg} = Vetoes.check(%{id: "shaolin:kedian1"}, %{}, mover(), "up")
@@ -89,6 +88,7 @@ defmodule Kantele.World.ShaolinCommentsTest do
     # shanmen eastup：虚通/虚明在场时，女性或携带兵刃者不得入山
     test "shanmen eastup 女性被虚通拦下" do
       FakeRoom.set_characters("shaolin:shanmen", [npc("xu_tong", ["xu tong"])])
+
       assert {:deny, msg} =
                Vetoes.check(
                  %{id: "shaolin:shanmen"},
@@ -96,11 +96,13 @@ defmodule Kantele.World.ShaolinCommentsTest do
                  mover(gender: "女性"),
                  "eastup"
                )
+
       assert msg =~ "女流擅入"
     end
 
     test "shanmen eastup 携带兵刃被虚通拦下" do
       FakeRoom.set_characters("shaolin:shanmen", [npc("xu_ming", ["xu ming"])])
+
       assert {:deny, msg} =
                Vetoes.check(
                  %{id: "shaolin:shanmen"},
@@ -108,11 +110,13 @@ defmodule Kantele.World.ShaolinCommentsTest do
                  mover(inventory: [inst("shaolin:fumo dao")]),
                  "eastup"
                )
+
       assert msg =~ "放下兵刃"
     end
 
     test "shanmen eastup 男性且无兵刃放行" do
       FakeRoom.set_characters("shaolin:shanmen", [npc("xu tong", ["xu tong"])])
+
       assert :allow =
                Vetoes.check(
                  %{id: "shaolin:shanmen"},
@@ -166,6 +170,7 @@ defmodule Kantele.World.ShaolinCommentsTest do
                  mover(family: "丐帮"),
                  "northup"
                )
+
       assert msg =~ "未经许可"
     end
 
@@ -192,6 +197,7 @@ defmodule Kantele.World.ShaolinCommentsTest do
                  mover(inventory: [inst("shaolin:fumo dao")]),
                  "in"
                )
+
       assert msg =~ "身携重宝"
     end
 
@@ -218,6 +224,7 @@ defmodule Kantele.World.ShaolinCommentsTest do
                  mover(family: "华山派"),
                  "east"
                )
+
       assert msg =~ "放肆"
     end
 
@@ -256,10 +263,11 @@ defmodule Kantele.World.ShaolinCommentsTest do
       assert {:deny, msg} =
                Vetoes.check(
                  %{id: "shaolin:cjlou"},
-                 %{characters: [npc("daoyi chanshi", ["道一禅师"]) ]},
+                 %{characters: [npc("daoyi chanshi", ["道一禅师"])]},
                  mover(),
                  "up"
                )
+
       assert msg =~ "未经许可"
     end
 
@@ -267,7 +275,7 @@ defmodule Kantele.World.ShaolinCommentsTest do
       assert :allow =
                Vetoes.check(
                  %{id: "shaolin:cjlou"},
-                 %{characters: [npc("daoyi chanshi", ["道一禅师"]) ]},
+                 %{characters: [npc("daoyi chanshi", ["道一禅师"])]},
                  mover(inventory: [inst("shaolin:shou yu")]),
                  "up"
                )
@@ -296,8 +304,7 @@ defmodule Kantele.World.ShaolinCommentsTest do
     test "能透传 shaolin kedian1 的 deny 拦阻" do
       room = %Room{id: "shaolin:kedian1"}
 
-      assert {:deny, _} =
-               @room_callbacks.check_exit_vetoes(room, %{}, mover(), "up")
+      assert {:deny, _} = @room_callbacks.check_exit_vetoes(room, %{}, mover(), "up")
     end
   end
 
@@ -340,6 +347,7 @@ defmodule Kantele.World.ShaolinCommentsTest do
 
   defp mover(opts \\ []) do
     gender = Keyword.get(opts, :gender, "男性")
+
     meta = %PlayerMeta{
       temp: Keyword.get(opts, :temp, %{}),
       family: %{

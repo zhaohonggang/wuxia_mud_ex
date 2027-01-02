@@ -55,7 +55,7 @@ defmodule Kantele.NPC.WulaodaInquiriesTest do
 
   setup_all do
     for id <- [@dao, @yu_ping] do
-      case Enum.find(Loader.load().items, &(&1.id == id)) do
+      case Enum.find(Kantele.World.TestWorld.load().items, &(&1.id == id)) do
         nil -> :ok
         item -> Items.put(item.id, item)
       end

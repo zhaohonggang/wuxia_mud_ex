@@ -2031,6 +2031,7 @@ defmodule Kantele.Character.CombatEvent do
     # LPC say()/message_vision() 台词：死亡前在房间内广播（如 shizhongyu 的两条遗言）
     # 与 kurong 的全频道 chat/rumor 并发，彼此不干扰；msgs 缺失时保持原行为。
     msgs = Map.get(cfg, :msgs, [])
+
     if is_list(msgs) and msgs != [] do
       Enum.each(msgs, fn msg ->
         Room.tell_room(%Room{id: room_id}, msg)
@@ -2503,6 +2504,7 @@ defmodule Kantele.Character.CombatEvent do
         "newtitle" => Map.get(data, :newtitle),
         "have_cloth" => Map.get(data, :have_cloth)
       })
+
     meta = Map.put(character.meta, :temp, temp)
     character = %{character | meta: meta}
     conn = put_character(conn, character)

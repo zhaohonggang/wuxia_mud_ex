@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.TaohuaZhangfa do
   @moduledoc """
   武学实装「taohua-zhangfa」（源 taohua-zhangfa.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -146,7 +146,8 @@ defmodule Kantele.Combat.Skills.TaohuaZhangfa do
       character.meta.vitals.neili < 20 ->
         {:error, "你的内力不够练桃花掌法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -167,6 +168,7 @@ defmodule Kantele.Combat.Skills.TaohuaZhangfa do
       action -> Map.get(action, "skill_name")
     end
   end
+
   @doc """
   学习门槛（对照 `taohua-zhangfa.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
@@ -177,10 +179,13 @@ defmodule Kantele.Combat.Skills.TaohuaZhangfa do
     cond do
       Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练桃花掌法必须空手。\n"}
+
       not is_integer(max_neili) or max_neili < 100 ->
         {:error, "你的内力太弱，无法练桃花掌法。\n"}
+
       Stats.skill(stats, "unarmed") < Stats.skill(stats, id()) ->
         {:error, "你的基本掌法水平有限，无法领会更高深的桃花掌法。\n"}
+
       true ->
         :ok
     end
@@ -188,6 +193,6 @@ defmodule Kantele.Combat.Skills.TaohuaZhangfa do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
-  defp max_neili_of(_), do: nil
 
+  defp max_neili_of(_), do: nil
 end

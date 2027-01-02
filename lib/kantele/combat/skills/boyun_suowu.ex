@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.BoyunSuowu do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N双手飘浮不定,突然从不可以思意的角度，拍向$n的胸口",
@@ -100,7 +99,7 @@ defmodule Kantele.Combat.Skills.BoyunSuowu do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练拨云锁雾必需空手。\n"}
 
       Stats.skill(stats, "biyun-xinfa") < 10 ->
@@ -135,7 +134,7 @@ defmodule Kantele.Combat.Skills.BoyunSuowu do
     "$N一招击在$n身上，却被$n随手破去。\n",
     "$n轻轻一带，$N发现自己招数尽数落空。\n",
     "$n左牵右引，$N如身处漩流，连续转了好几个圈。\n",
-    "$n轻轻一转，$N一招击在地上，只打得尘土飞扬。\n",
+    "$n轻轻一转，$N一招击在地上，只打得尘土飞扬。\n"
   ]
 
   @impl true
@@ -159,9 +158,9 @@ defmodule Kantele.Combat.Skills.BoyunSuowu do
       "meng" => Kantele.Combat.Skills.Performs.BoyunSuowu.Meng
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.FeihuaZhang.Fei do
   @moduledoc """
   perform「掌打飞花」（source feihua-zhang/fei.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 飞花掌法>=40 →
   激发 `strike` 为飞花掌法 → 准备飞花掌法 → 真气>=150 → 目标存活。
   起手广播后判定 `random(ap) > dp/2`（`ap = 基本掌法`、`dp = 目标招架`）：
   命中则挂 `apply/attack` +10 并广播"阵脚大乱"，否则广播"也只得小心抵挡"。
   随后连出 `attack_time = min(3 + random(ap/40), 6)` 击，每击 1/3 概率令未忙乱的
   目标忙乱 1 回合；攻击方扣 `attack_time*20` 真气并忙乱 `1 + random(attack_time)`。
-
+  
   核对说明：
   - LPC 的 `COMBAT_D->do_attack(me, target, 0, 0)` 连击（完整 AP/DP/招架/伤害管线）
     折算为每击 `level/10` 基础伤害 + 命中判定（命中文档的 `apply/attack` +10 并入
@@ -214,8 +214,7 @@ defmodule Kantele.Combat.Skills.Performs.FeihuaZhang.Fei do
     hit_ap = div(ap, 2) + apply_attack
 
     {combat, damage} =
-      Enum.reduce(1..attack_time, {character.meta.combat, 0}, fn _,
-                                                                {combat_acc, damage_acc} ->
+      Enum.reduce(1..attack_time, {character.meta.combat, 0}, fn _, {combat_acc, damage_acc} ->
         combat_acc =
           if not Combat.busy?(combat_acc) and Engine.rand(rng, 3) == 1 do
             Combat.start_busy(combat_acc, 1)

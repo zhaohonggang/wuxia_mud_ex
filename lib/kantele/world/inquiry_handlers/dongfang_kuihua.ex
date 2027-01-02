@@ -127,7 +127,12 @@ defmodule Kantele.World.InquiryHandlers.DongfangKuihua do
     conn =
       case Map.get(config, "npc_say") do
         say when is_binary(say) and byte_size(say) > 0 ->
-          Helpers.say(conn, Map.get(data, :npc_room_id), Map.get(data, :npc_name), render_private(say, data))
+          Helpers.say(
+            conn,
+            Map.get(data, :npc_room_id),
+            Map.get(data, :npc_name),
+            render_private(say, data)
+          )
 
         _ ->
           conn
@@ -135,8 +140,11 @@ defmodule Kantele.World.InquiryHandlers.DongfangKuihua do
 
     conn =
       case Map.get(config, "private_msg_intro") do
-        text when is_binary(text) and byte_size(text) > 0 -> reply(conn, render_private(text, data))
-        _ -> conn
+        text when is_binary(text) and byte_size(text) > 0 ->
+          reply(conn, render_private(text, data))
+
+        _ ->
+          conn
       end
 
     vitals = Map.get(character.meta, :vitals) || Vitals.new()
@@ -150,7 +158,12 @@ defmodule Kantele.World.InquiryHandlers.DongfangKuihua do
         |> Vitals.wound(:qi, div(qi, 4))
         |> Map.put(:neili, max(0, (Map.get(vitals, :neili, 0) || 0) - (2000 - lv)))
 
-      combat = Combat.start_busy(Map.get(character.meta, :combat) || Combat.new(), 2 + :rand.uniform(2) - 1)
+      combat =
+        Combat.start_busy(
+          Map.get(character.meta, :combat) || Combat.new(),
+          2 + :rand.uniform(2) - 1
+        )
+
       character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
       conn = put_character(conn, character)
       Records.save(character)
@@ -358,6 +371,7 @@ defmodule Kantele.World.InquiryHandlers.DongfangKuihua do
 
   defp gender_of(character) do
     env = Map.get(character.meta || %{}, :env) || %{}
+
     Map.get(env, :gender) || Map.get(env, "gender") ||
       Map.get(character.meta || %{}, :gender) || "男性"
   end
@@ -433,6 +447,8 @@ defmodule Kantele.World.InquiryHandlers.DongfangKuihua do
 
   defp delay_ms(seconds, scale), do: max(0, trunc(seconds * 1000 * scale))
 
-  defp current(%{private: %{update_character: character}}) when not is_nil(character), do: character
+  defp current(%{private: %{update_character: character}}) when not is_nil(character),
+    do: character
+
   defp current(%{character: character}), do: character
 end

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LianhuanMizongtui.Lian do
   @moduledoc """
   perform「夺命连环」（source lianhuan-mizongtui/lian.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 连环迷踪腿>=120 →
   双手均未持武器 → 内力上限>=1800 → 内功>=150 → 轻功>=150 →
   准备 unarmed 为连环迷踪腿 → 真气>=200 → 目标存活。
   前置广播后攻击方扣 150 真气；命中判定 `random(轻功+拳脚)` > 目标 `parry`，
   命中则 apply/attack 的 lvl/5 加成折入每击伤害；连续 `do_attack` 5 击，
   收招忙乱 `random(5)`。
-
+  
   核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack` 折算为每击 `level/15`（+命中分支 lvl/5）
     基础伤害 + 命中判定 `level/2 + random(level)` vs 目标 `dodge`
@@ -251,6 +251,7 @@ defmodule Kantele.Combat.Skills.Performs.LianhuanMizongtui.Lian do
     |> Broadcast.publish(msg, n1: attacker.name, n2: character.name)
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

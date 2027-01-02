@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.RaozhiRoujian.Chuan do
   @moduledoc """
   柔月穿空「chuan」（对照 `kungfu/skill/raozhi-roujian/chuan.c`）
-
+  
   绕指柔剑单体攻击：需持剑、内功>=150、绕指柔剑>=100、激发 sword 为绕指柔剑、
   真气>=250、目标存活。命中判定
   `ap/2 + random(ap) > 目标parry`（ap = sword）：命中造成
   `ap/2 + random(ap)`（外伤 30%）并扣 150 真气、忙乱 2；
   未命中扣 60 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子走 `message_sort`，本引擎统一 `Broadcast.publish`；结果段走目标侧结算。

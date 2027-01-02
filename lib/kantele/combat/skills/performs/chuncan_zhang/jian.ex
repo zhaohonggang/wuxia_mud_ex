@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.ChuncanZhang.Jian do
   @moduledoc """
   perform「作茧自缚」（source chuncan-zhang/jian.c，inherit F_CLEAN_UP + F_SSERVER）
-
+  
   自我增益：门槛（按 .c 顺序）已学此招 → 未在运行本招 → 春蚕掌法>=80 →
   内功>=120 → 内力上限>=800 → 激发 strike 为春蚕掌法 → 准备春蚕掌法 →
   真气>=200。扣 150 真气；`attack -skill/4`、`dodge +skill/3`，持续
   `skill/2` 秒，到期由 `combat/buff-expire` 回收；战斗中忙乱 2。
-
+  
   核对说明：
   - `.c` 的 `set_temp("ccz_jian")` 临时标记由引擎 buff（key `"ccz_jian"`）承担；
   - `.c` 的 `remove_effect(me, skill/4, skill/3)` 与施加值互为镜像
@@ -14,7 +14,7 @@ defmodule Kantele.Combat.Skills.Performs.ChuncanZhang.Jian do
     引擎 `Buff.applies` 精确抵消，行为一致；
   - `.c` 的 `query_skill_prepared("strike") == "chuncan-zhang"` 由
     `perform` 命令的 D4 预备校验按 `spec.id` 精确把关（本 spec 只校验「已预备」）。
-
+  
   实现方式：声明式 `Performs.Simple` spec（同 `jingang_buhuaiti/jingang.ex`）。
   """
 

@@ -85,7 +85,7 @@ defmodule Kantele.Combat.Skills.BlueseaForce do
       "damage" => 165,
       "lvl" => 0,
       "damage_type" => "震伤"
-    },
+    }
   ]
 
   @actions_weapon [
@@ -147,7 +147,7 @@ defmodule Kantele.Combat.Skills.BlueseaForce do
       "damage" => 220,
       "lvl" => 0,
       "damage_type" => "内伤"
-    },
+    }
   ]
 
   @impl true
@@ -232,7 +232,7 @@ defmodule Kantele.Combat.Skills.BlueseaForce do
     "$n暗运内力，$N的进攻就如击到气墙上，没有半点效果。\n",
     "$n大喝一声，一股气流直冲而出，硬生生震退了$N。\n",
     "$n身子一转，一股旋风将$N的招数全部化解。\n",
-    "$n哼然冷笑，微微移动，内力回旋使$N的进攻差之毫厘。\n",
+    "$n哼然冷笑，微微移动，内力回旋使$N的进攻差之毫厘。\n"
   ]
 
   @impl true

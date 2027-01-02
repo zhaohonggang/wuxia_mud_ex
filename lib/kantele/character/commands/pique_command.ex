@@ -125,6 +125,7 @@ defmodule Kantele.Character.PiqueCommand do
       r -> digits(div(n, 10)) <> "十" <> digits(r)
     end
   end
+
   defp chinese_number(n), do: to_string(n)
 
   defp digits(0), do: "零"

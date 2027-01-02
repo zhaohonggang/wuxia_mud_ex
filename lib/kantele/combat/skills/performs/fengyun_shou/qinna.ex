@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.FengyunShou.Qinna do
   @moduledoc """
   擒拿「qinna」（对照 `kungfu/skill/fengyun-shou/qinna.c`）
-
+  
   风云手攻击绝招：消耗 100 内力，发起 `combat/perform-incoming` 事件，
   由目标侧 `resolve_incoming` 判定命中并施加伤害。
-
+  
   核对说明：
   - LPC 仅 `level:fengyun-shou>=120`；本版加 `mapped` 与 `neili` 门槛；
   - 命中判定：`rand(level) > parry/2`，忙乱 `level/22+2` 轮；

@@ -1,7 +1,7 @@
 defmodule Kantele.World.UltraAndSpecialNpcTest do
   @moduledoc """
   #1049/#1050/#1051 定向测试：四位大宗师、上官银票、李白字段补齐。
-
+  
   数据侧全部读真实 `data/world/*.ucl`（Loader.load），逻辑侧直接调
   `Kantele.NPC.Ultra` 的纯函数，避免起房间/进程。
   """
@@ -16,7 +16,7 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
   alias Kantele.Npc.EngageRule
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, name) do
@@ -33,7 +33,7 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
   end
 
   defp ultra_npc(name) do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     case name do
       "独孤求败" -> zone_npc(world, "huashan", "ultra_dugu")
@@ -116,10 +116,10 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
 
   test "大宗师 quest 物品与 accept 规则齐备" do
     for item_id <- ["clone_lib:dugubook", "clone_lib:zhenjing1", "clone_lib:zhenjing2"] do
-      assert Enum.any?(Loader.load().items, &(&1.id == item_id)), "#{item_id} 缺失"
+      assert Enum.any?(Kantele.World.TestWorld.load().items, &(&1.id == item_id)), "#{item_id} 缺失"
     end
 
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     dugu = zone_npc(world, "huashan", "ultra_dugu")
     huang = zone_npc(world, "dali", "ultra_huang")
 
@@ -130,7 +130,7 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
   # ---- 数据：#1050 / #1051 ----
 
   test "李白块补齐 6 字段（门派/残本标志/容貌/内力/加力/神酒）" do
-    libai = npc(Loader.load(), "李白")
+    libai = npc(Kantele.World.TestWorld.load(), "李白")
     assert libai.meta.family == "侠客盟"
     assert Map.get(libai.meta.env, "dugu-jiujian/nothing") == 1
     assert libai.meta.stats.per == 50
@@ -140,7 +140,7 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
   end
 
   test "上官银票块补齐（金钱帮/score/idle-force/加力）" do
-    cash = npc(Loader.load(), "上官银票")
+    cash = npc(Kantele.World.TestWorld.load(), "上官银票")
     assert cash != nil
     assert cash.meta.family == "金钱帮"
     assert cash.meta.stats.score == 70_000
@@ -152,7 +152,7 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
   # ---- 数据：#1032 遗留的 combat.jiali / combat.neili 回填 ----
 
   test "商剑鸣 jiali=180 / neili=6000 已回填且被 loader 读取" do
-    shang = zone_npc(Loader.load(), "clone_lib", "shang_ming")
+    shang = zone_npc(Kantele.World.TestWorld.load(), "clone_lib", "shang_ming")
     assert shang != nil
     assert shang.name == "商剑鸣"
     assert shang.meta.combat.jiali == 180
@@ -170,7 +170,7 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
           {"mingjiao", "ultra_huoshan", "{npc}眉头一皱，哼了一声。"},
           {"beijing", "ultra_kuihua", "{npc}扫了{name}一眼，冷笑一声。"}
         ] do
-      ob = zone_npc(Loader.load(), zone, key)
+      ob = zone_npc(Kantele.World.TestWorld.load(), zone, key)
       assert ob.meta.ultra.msgs["init"] == text, "#{zone}:#{key} init 文案不符"
     end
   end
@@ -186,15 +186,17 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
           {"mingjiao", "ultra_huoshan", "{npc}眉头一皱，哼了一声。"},
           {"beijing", "ultra_kuihua", "{npc}扫了{name}一眼，冷笑一声。"}
         ] do
-      assert {:vision, ^text} = NpcInit.init(zone_npc(Loader.load(), zone, key), master)
+      assert {:vision, ^text} = NpcInit.init(zone_npc(Kantele.World.TestWorld.load(), zone, key), master)
+
       assert_receive %Kalevala.Event{topic: "ultra/init", data: %{clear_want_opinion: true}}
     end
 
-    dugu = zone_npc(Loader.load(), "huashan", "ultra_dugu")
+    dugu = zone_npc(Kantele.World.TestWorld.load(), "huashan", "ultra_dugu")
     assert :skip = NpcInit.init(dugu, plain)
     assert_receive %Kalevala.Event{topic: "ultra/init", data: %{clear_want_opinion: true}}
 
-    assert :skip = NpcInit.init(zone_npc(Loader.load(), "clone_lib", "shang_ming"), master)
+    assert :skip = NpcInit.init(zone_npc(Kantele.World.TestWorld.load(), "clone_lib", "shang_ming"), master)
+
     refute_receive %Kalevala.Event{}
   end
 
@@ -226,7 +228,7 @@ defmodule Kantele.World.UltraAndSpecialNpcTest do
   # ---- 逻辑：ask 门控 ----
 
   test "评价 exp 门槛与已宗师拒绝" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     dugu = zone_npc(world, "huashan", "ultra_dugu")
     low = player(%{stats: %{combat_exp: 199_999}})
 

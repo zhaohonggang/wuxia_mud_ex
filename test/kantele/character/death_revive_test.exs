@@ -74,7 +74,9 @@ defmodule Kantele.Character.DeathReviveTest do
   describe "CombatEvent.revive 还阳处理" do
     test "解除幽灵态、满状态、传送武庙、落点记 startroom" do
       conn = build_conn(player())
-      conn = CombatEvent.revive(conn, %Event{from_pid: self(), topic: "character/revive", data: %{}})
+
+      conn =
+        CombatEvent.revive(conn, %Event{from_pid: self(), topic: "character/revive", data: %{}})
 
       char = conn.private.update_character || conn.character
 
@@ -136,6 +138,7 @@ defmodule Kantele.Character.DeathReviveTest do
           vitals: %Vitals{qi: 100, max_qi: 100, jing: 100, max_jing: 100}
         }
       }
+
       conn = build_conn(living)
       output_before = length(conn.output)
 
@@ -161,6 +164,7 @@ defmodule Kantele.Character.DeathReviveTest do
           vitals: %Vitals{qi: 1, max_qi: 100, jing: 1, max_jing: 100}
         }
       }
+
       conn = build_conn(ghost_outside)
       output_before = length(conn.output)
 

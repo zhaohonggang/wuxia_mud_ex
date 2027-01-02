@@ -34,8 +34,7 @@ defmodule Kantele.Character.WhichCommand do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 which 命令查找机制（LPC cmds/arch/which.c）。\n" <> "底层命令查找逻辑留待后续补齐。\n"
+          text: "EX 暂无 which 命令查找机制（LPC cmds/arch/which.c）。\n" <> "底层命令查找逻辑留待后续补齐。\n"
         })
     end
   end

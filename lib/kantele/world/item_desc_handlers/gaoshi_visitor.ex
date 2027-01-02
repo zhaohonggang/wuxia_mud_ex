@@ -70,6 +70,7 @@ defmodule Kantele.World.ItemDescHandlers.GaoshiVisitor do
 
   defp visitor_count(context) do
     state = Map.get(context.data, :state, %{}) || %{}
+
     case Map.get(state, "visitor") do
       n when is_integer(n) and n > 0 -> n
       _ -> 0
@@ -83,16 +84,19 @@ defmodule Kantele.World.ItemDescHandlers.GaoshiVisitor do
   defp chinese_number(n) when not is_integer(n), do: "零"
   defp chinese_number(0), do: "零"
   defp chinese_number(n) when n < 0, do: "负" <> chinese_number(-n)
+
   defp chinese_number(n) when n >= 100_000_000 do
     yi = div(n, 100_000_000)
     rest = rem(n, 100_000_000)
     chinese_number(yi) <> "亿" <> join_high(rest)
   end
+
   defp chinese_number(n) when n >= 10000 do
     wan = div(n, 10000)
     rest = rem(n, 10000)
     chinese_number(wan) <> "万" <> join_low(rest)
   end
+
   defp chinese_number(n), do: convert_below_10000(n)
 
   # 万级余数：为 0 则空；< 1000 补一个“零”桥接（如 十万零三）。
@@ -103,6 +107,7 @@ defmodule Kantele.World.ItemDescHandlers.GaoshiVisitor do
   # 亿级余数（可能是 0..99999999）：拆成 万 段，缺段补零桥。
   defp join_high(0), do: ""
   defp join_high(rest) when rest < 1000, do: "零" <> chinese_number(rest)
+
   defp join_high(rest) do
     wan = div(rest, 10000)
     low = rem(rest, 10000)
@@ -126,6 +131,7 @@ defmodule Kantele.World.ItemDescHandlers.GaoshiVisitor do
 
   # 0..9999 的中文数字（处理 0 桥接、十X 不写前导“一”）。
   defp convert_below_10000(0), do: ""
+
   defp convert_below_10000(n) when n > 0 and n < 10000 do
     digits = Integer.digits(n)
     total = length(digits)
@@ -152,6 +158,7 @@ defmodule Kantele.World.ItemDescHandlers.GaoshiVisitor do
       other -> other
     end
   end
+
   defp convert_below_10000(_), do: ""
 
   # ---- 显示宽度（CJK 计 2 列，其余 1 列），对应 LPC strwidth ----

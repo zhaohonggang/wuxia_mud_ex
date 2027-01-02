@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.DuanjiaJian do
   @moduledoc """
   段家剑法（对照 `kungfu/skill/duanjia-jian.c`）
-
+  
   剑/杖法载体：`valid_enable("sword")`、`valid_enable("staff")`；
   `valid_force` 接受 基本剑法/基本杖法/段家剑法 共存。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/duanjia_jian/`。
-
+  
   核对说明：
   - LPC `valid_learn` 的 max_neili>=300 / 基本剑法>=30 门槛本版以 force 等级代理；
   - LPC `practice_skill` 训练（qi 45 / neili 36）已按 LPC 迁移（`practice_cost` 返回 nil，因本技能学不能练）；
@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.DuanjiaJian do
 
   alias Kantele.Character.Stats
   alias Kantele.Combat.Skill
-
 
   @actions [
     %{
@@ -135,7 +134,7 @@ defmodule Kantele.Combat.Skills.DuanjiaJian do
       Stats.skill(stats, "sword") < 30 ->
         {:error, "你的基本剑法火候太浅。\n"}
 
-      (Stats.skill(stats, "sword") < lvl) and (Stats.skill(stats, "staff") < lvl) ->
+      Stats.skill(stats, "sword") < lvl and Stats.skill(stats, "staff") < lvl ->
         {:error, "你的基本剑法或杖法火候不够，无法领会更高深的段家剑法。\n"}
 
       true ->
@@ -164,5 +163,4 @@ defmodule Kantele.Combat.Skills.DuanjiaJian do
   defp max_neili_of(_character), do: nil
 
   def actions(), do: @actions
-
 end

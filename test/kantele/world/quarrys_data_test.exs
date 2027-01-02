@@ -151,8 +151,7 @@ defmodule Kantele.World.QuarrysDataTest do
         data = parsed(file)
         room_data = Map.fetch!(data.rooms, key)
 
-        {_key, room} =
-          Loader.parse_room(zone(Path.rootname(file)), key, room_data, data)
+        {_key, room} = Loader.parse_room(zone(Path.rootname(file)), key, room_data, data)
 
         assert room.state["quarrys"] == expected,
                "#{file} #{key} 的 quarrys 与 LPC 不一致：#{inspect(room.state["quarrys"])}"
@@ -181,7 +180,8 @@ defmodule Kantele.World.QuarrysDataTest do
     test "模板区不写 room_characters —— 不会被世界启动流程实例化" do
       data = parsed("clone_lib.ucl")
 
-      refute Map.get(data, :room_characters, []) |> Enum.any?(fn {_k, rc} ->
+      refute Map.get(data, :room_characters, [])
+             |> Enum.any?(fn {_k, rc} ->
                Enum.any?(rc.characters, fn ref -> ref.id =~ "characters.dushe" end)
              end)
     end

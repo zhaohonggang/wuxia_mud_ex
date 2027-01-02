@@ -17,7 +17,6 @@ defmodule Kantele.Combat.Skills.DamoJian do
   alias Kantele.Combat.Skill
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N使一式「万事随缘往」，手中$w嗡嗡微振，幻成一条疾光刺向$n的$l",
@@ -178,9 +177,9 @@ defmodule Kantele.Combat.Skills.DamoJian do
       "zhe" => Kantele.Combat.Skills.Performs.DamoJian.Zhe
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

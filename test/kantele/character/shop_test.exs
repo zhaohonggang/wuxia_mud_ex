@@ -210,7 +210,10 @@ defmodule Kantele.Character.ShopTest do
       })
 
     assert %Kalevala.Character.Conn.EventText{topic: "Shop.List", data: data} =
-             Enum.find(conn.output, &match?(%Kalevala.Character.Conn.EventText{topic: "Shop.List"}, &1))
+             Enum.find(
+               conn.output,
+               &match?(%Kalevala.Character.Conn.EventText{topic: "Shop.List"}, &1)
+             )
 
     assert data.vendor == "店小二"
     assert [%{short: "包子 Baozi(liuxi:baozi)", price: 15}] = data.items

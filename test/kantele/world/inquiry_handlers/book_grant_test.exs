@@ -1,16 +1,16 @@
 defmodule Kantele.World.InquiryHandlers.BookGrantTest do
   @moduledoc """
   门派秘籍发放问询处理器测试（kind = "shenlong_secret_book"）。
-
+  
   对应 LPC `kungfu/class/shenlong/lu.c:101-119` 陆高轩 `ask_me()`。
-
+  
   覆盖：
   - kind 注册
   - UCL 数据落地（陆高轩 inquiries + inquiry_state book_count）
   - 门派门（family_deny）
   - 库存门（book_count 剩余 0 → exhausted）
   - 发放副作用（随机手法/步法入背包 + npc/inquiry_consume 回执）
-
+  
   谷虚道长「道德经」复用 `kind = "give_item"`，其 UCL 数据落地同步在此验证。
   """
 
@@ -174,7 +174,7 @@ defmodule Kantele.World.InquiryHandlers.BookGrantTest do
 
   describe "UCL 数据落地" do
     test "陆高轩 秘籍 配置为 shenlong_secret_book，book_count=1" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       npc = Enum.find(world.characters, &(&1.name == "陆高轩"))
       assert not is_nil(npc), "陆高轩 NPC 未找到"
 
@@ -188,7 +188,7 @@ defmodule Kantele.World.InquiryHandlers.BookGrantTest do
     end
 
     test "谷虚道长 道德经 配置为 give_item，book_count=1" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       npc = Enum.find(world.characters, &(&1.name == "谷虚道长"))
       assert not is_nil(npc), "谷虚道长 NPC 未找到"
 
@@ -227,7 +227,7 @@ defmodule Kantele.World.InquiryHandlers.BookGrantTest do
       c2 = BookGrant.run(c, shenlong_config(), d)
 
       final_char = c2.private.update_character || c2.character
-      book_ids = Enum.map(final_char.inventory, &(&1.item_id))
+      book_ids = Enum.map(final_char.inventory, & &1.item_id)
       assert book_ids == ["clone_lib:shoufa"] or book_ids == ["clone_lib:bufa"]
 
       assert String.contains?(output_text(c2), "好好钻研")

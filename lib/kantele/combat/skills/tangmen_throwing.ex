@@ -61,7 +61,8 @@ defmodule Kantele.Combat.Skills.TangmenThrowing do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练唐门暗器。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.DamoJian.Shang do
   @moduledoc """
   perform「达摩伤神剑」（source damo-jian/shang.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持剑（`skill_type == "sword"`）→
   达摩剑法>=200 → 激发 sword 为达摩剑法 → 内力上限>=2000 → 真气>=300 → 目标存活。
   命中判定 `ap/2 + random(ap)`（`ap = sword + force`）对目标 `force * 2`：命中则
   `damage = ap/3 + random(ap/3)`、按 30% 计 qi 伤，额外 `damage/2` 精伤（1/4 创伤），
   并给目标挂 `damo_shangshen` 毒；攻击方扣 200 真气并忙乱 2。未命中扣 100 真气并忙乱 4。
-
+  
   核对说明：
   - `do_damage(..., WEAPON_ATTACK, damage, 30, (: final, me, target, damage :))`
     折算为命中分支内的 `Vitals.damage(:qi, …)` / `Vitals.wound(:qi, div(damage * 30, 100))`，
@@ -228,9 +228,7 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.Shang do
       Performs.feedback(attacker, 100, 4)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$n内力深厚，使得$P这一招没有起到任何作用。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$n内力深厚，使得$P这一招没有起到任何作用。\n", bindings))
       |> put_character(character)
     end
   end

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.MurongSword.Qixing do
   @moduledoc """
   perform「北斗七星剑」（对照 `kungfu/skill/murong-sword/qixing.c`，源注释 beidou.c）
-
+  
   门槛（按 .c 顺序）：战斗中的对手 → 手持 sword 类武器 → 真气>=220 →
   内功>=150 → 剑法>=150 → 激发 `sword` 为慕容剑法 → 目标存活。
   起手文案（含武器名 `weapon->name()`）在攻击方广播；攻击方无条件扣 140 真气、
   忙乱 `1 + random(7)`。目标侧连续 7 击（每击按 `剑法/2 + random(剑法)` 对目标
   `dodge` 判定命中，命中累加 qi 伤害，qi 上限伤为累计值/3）。
-
+  
   核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
@@ -236,6 +236,7 @@ defmodule Kantele.Combat.Skills.Performs.MurongSword.Qixing do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // beidou.c  北斗七星剑
   # 

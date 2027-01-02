@@ -77,20 +77,25 @@ defmodule Kantele.World.NpcActions.XuedaoKneelTest do
 
   describe "registration" do
     test "xuedao:wangyougu 的 kneel 已注册到 XuedaoKneel" do
-      assert {:ok, {XuedaoKneel, :run}} =
-               NpcActionHandlers.lookup("xuedao:wangyougu", "kneel")
+      assert {:ok, {XuedaoKneel, :run}} = NpcActionHandlers.lookup("xuedao:wangyougu", "kneel")
     end
   end
 
   describe "run/2 守门（LPC return 0）" do
     test "其他房间 → :not_handled" do
       assert :not_handled =
-               XuedaoKneel.run(conn(room_id: "city:kedian", npc: shanyong()), params(room_id: "city:kedian", npc: shanyong()))
+               XuedaoKneel.run(
+                 conn(room_id: "city:kedian", npc: shanyong()),
+                 params(room_id: "city:kedian", npc: shanyong())
+               )
     end
 
     test "同房间但触发 NPC 不是善勇 → :not_handled" do
       assert :not_handled =
-               XuedaoKneel.run(conn(room_id: "xuedao:wangyougu", npc: other_npc()), params(room_id: "xuedao:wangyougu", npc: other_npc()))
+               XuedaoKneel.run(
+                 conn(room_id: "xuedao:wangyougu", npc: other_npc()),
+                 params(room_id: "xuedao:wangyougu", npc: other_npc())
+               )
     end
 
     test "未 ask 剃度（无 pending）→ :not_handled 且不播文案" do
@@ -132,8 +137,7 @@ defmodule Kantele.World.NpcActions.XuedaoKneelTest do
 
   test "已有门派时保留门派字段，只覆写 class" do
     family = %{name: "丐帮", master_id: "npc-hong", master_name: "洪七公"}
-    conn2 =
-      XuedaoKneel.run(conn(family: family, npc: shanyong()), params(npc: shanyong()))
+    conn2 = XuedaoKneel.run(conn(family: family, npc: shanyong()), params(npc: shanyong()))
 
     assert character(conn2).meta.family == %{
              name: "丐帮",

@@ -178,15 +178,25 @@ defmodule Kantele.World.HellZhenTest do
       assert HellZhen.gate_error(character(combat_exp: 1000)) =~ "经验不够"
       assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1})) =~ "元婴出世"
 
-      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, couple: "李四"})) =~ "家庭"
+      assert HellZhen.gate_error(
+               character(env: %{"opinion/ultra" => 1, animaout: true, couple: "李四"})
+             ) =~ "家庭"
 
-      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, bunch: "某帮"})) =~ "帮派"
+      assert HellZhen.gate_error(
+               character(env: %{"opinion/ultra" => 1, animaout: true, bunch: "某帮"})
+             ) =~ "帮派"
 
-      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, brothers: ["李四"]})) =~ "结义兄弟"
+      assert HellZhen.gate_error(
+               character(env: %{"opinion/ultra" => 1, animaout: true, brothers: ["李四"]})
+             ) =~ "结义兄弟"
 
-      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, league: "某盟"})) =~ "同盟"
+      assert HellZhen.gate_error(
+               character(env: %{"opinion/ultra" => 1, animaout: true, league: "某盟"})
+             ) =~ "同盟"
 
-      assert HellZhen.gate_error(character(env: %{"opinion/ultra" => 1, animaout: true, HellZhenPass: true})) =~ "免了吧"
+      assert HellZhen.gate_error(
+               character(env: %{"opinion/ultra" => 1, animaout: true, HellZhenPass: true})
+             ) =~ "免了吧"
 
       # 锁阳丹硬门：默认角色未完成锁阳丹任务，因此被拒
       assert HellZhen.gate_error(character()) =~ "锁阳丹"

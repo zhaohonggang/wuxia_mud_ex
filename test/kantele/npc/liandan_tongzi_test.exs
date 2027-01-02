@@ -21,7 +21,7 @@ defmodule Kantele.NPC.LiandanTongziTest do
 
   setup_all do
     item =
-      Loader.load().items
+      Kantele.World.TestWorld.load().items
       |> Enum.find(&(&1.id == "beijing:caoyao"))
 
     if item, do: Items.put(item.id, item)

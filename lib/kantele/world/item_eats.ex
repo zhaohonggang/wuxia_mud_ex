@@ -1059,23 +1059,24 @@ defmodule Kantele.World.ItemEats do
 
         true ->
           vitals = %{
-            character.meta.vitals || %Vitals{}
-            | qi: (character.meta.vitals.max_qi || 0),
-              jing: (character.meta.vitals.max_jing || 0),
-              jingli: (character.meta.vitals.max_jingli || 0),
-              neili: (character.meta.vitals.max_neili || 0),
+            (character.meta.vitals || %Vitals{})
+            | qi: character.meta.vitals.max_qi || 0,
+              jing: character.meta.vitals.max_jing || 0,
+              jingli: character.meta.vitals.max_jingli || 0,
+              neili: character.meta.vitals.max_neili || 0,
               food: Damage.max_food_capacity(character),
               water: Damage.max_water_capacity(character)
           }
 
           combat = Combat.start_busy(character.meta.combat || %Combat{}, 1)
+
           character = %{
             character
             | meta: %{
-              character.meta
-              | vitals: vitals,
-                combat: combat
-            }
+                character.meta
+                | vitals: vitals,
+                  combat: combat
+              }
           }
 
           # LPC clear_condition()
@@ -1112,11 +1113,11 @@ defmodule Kantele.World.ItemEats do
 
         true ->
           vitals = %{
-            character.meta.vitals || %Vitals{}
-            | qi: (character.meta.vitals.max_qi || 0),
-              jing: (character.meta.vitals.max_jing || 0),
-              jingli: (character.meta.vitals.max_jingli || 0),
-              neili: (character.meta.vitals.max_neili || 0)
+            (character.meta.vitals || %Vitals{})
+            | qi: character.meta.vitals.max_qi || 0,
+              jing: character.meta.vitals.max_jing || 0,
+              jingli: character.meta.vitals.max_jingli || 0,
+              neili: character.meta.vitals.max_neili || 0
           }
 
           stats = character.meta.stats || %Stats{}
@@ -1126,11 +1127,11 @@ defmodule Kantele.World.ItemEats do
           character = %{
             character
             | meta: %{
-              character.meta
-              | vitals: vitals,
-                stats: stats,
-                combat: combat
-            }
+                character.meta
+                | vitals: vitals,
+                  stats: stats,
+                  combat: combat
+              }
           }
 
           character = Kantele.World.ItemEats.consume(character, instance, vitals)
@@ -1164,11 +1165,11 @@ defmodule Kantele.World.ItemEats do
 
         true ->
           vitals = %{
-            character.meta.vitals || %Vitals{}
-            | qi: (character.meta.vitals.max_qi || 0),
-              jing: (character.meta.vitals.max_jing || 0),
-              jingli: (character.meta.vitals.max_jingli || 0),
-              neili: (character.meta.vitals.max_neili || 0)
+            (character.meta.vitals || %Vitals{})
+            | qi: character.meta.vitals.max_qi || 0,
+              jing: character.meta.vitals.max_jing || 0,
+              jingli: character.meta.vitals.max_jingli || 0,
+              neili: character.meta.vitals.max_neili || 0
           }
 
           stats = character.meta.stats || %Stats{}
@@ -1178,11 +1179,11 @@ defmodule Kantele.World.ItemEats do
           character = %{
             character
             | meta: %{
-              character.meta
-              | vitals: vitals,
-                stats: stats,
-                combat: combat
-            }
+                character.meta
+                | vitals: vitals,
+                  stats: stats,
+                  combat: combat
+              }
           }
 
           character = Kantele.World.ItemEats.consume(character, instance, vitals)
@@ -1282,14 +1283,13 @@ defmodule Kantele.World.ItemEats do
         # 冷却未到
         is_binary(cooldown_key) and cooldown > 0 and
           (Map.get(temp, cooldown_key) or 0) > 0 and
-          System.system_time(:second) - (Map.get(temp, cooldown_key) or 0) < cooldown ->
+            System.system_time(:second) - (Map.get(temp, cooldown_key) or 0) < cooldown ->
           {:done, Helpers.render_to_player(conn, "你刚服用过药，需药性发挥完效用以后才能继续服用。\n")}
 
         # 当前值已满，无需服用
         is_binary(full_vital) and
-          Map.get(vitals, full_vital, 0) >= (Map.get(vitals, :"max_#{full_vital}", 0) or 0) ->
-          {:done,
-           Helpers.render_to_player(conn, "#{full_text}\n")}
+            Map.get(vitals, full_vital, 0) >= (Map.get(vitals, :"max_#{full_vital}", 0) or 0) ->
+          {:done, Helpers.render_to_player(conn, "#{full_text}\n")}
 
         true ->
           vital_key = Keyword.keys(medicine) |> hd()
@@ -1308,7 +1308,7 @@ defmodule Kantele.World.ItemEats do
                   temp: new_temp
               },
               inventory: Enum.reject(List.wrap(character.inventory), &(&1.id == instance.id))
-            }
+          }
 
           Records.save(character)
 

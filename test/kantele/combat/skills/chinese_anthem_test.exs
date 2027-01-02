@@ -244,6 +244,7 @@ defmodule Kantele.Combat.Skills.ChineseAnthemTest do
     test "lvl 越高连击段文案越长（上限 10 次）" do
       # lvl=210 → 1 次；lvl=400 → 上限 10 次
       character_low = build(stats: stats(%{skills: %{@skill_id => 210}}))
+
       conn_low =
         conn_with_targets(character_low, [
           fighting_character(competitor: "jp-1"),
@@ -253,6 +254,7 @@ defmodule Kantele.Combat.Skills.ChineseAnthemTest do
       low = ChineseAnthem.do_effect(conn_low, character_low)
 
       character_high = build(stats: stats(%{skills: %{@skill_id => 400}}))
+
       conn_high =
         conn_with_targets(character_high, [
           fighting_character(competitor: "jp-1"),

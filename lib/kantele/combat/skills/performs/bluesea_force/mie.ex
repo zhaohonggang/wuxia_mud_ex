@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Mie do
   @moduledoc """
   perform「五阴焚灭」（source bluesea-force/perform/mie.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 南海玄功>=150 → 真气>=300 → 目标存活。
   起手广播；attacker 侧无条件扣 60 真气并忙乱 `1+random(2)`。
   ap = 南海玄功，dp = 目标 `实战经验/10000`（目标侧计算）。
@@ -57,7 +57,11 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Mie do
       vitals = character.meta.vitals
       vitals = %{vitals | neili: max(vitals.neili - 60, 0)}
       combat = Combat.start_busy(character.meta.combat, 1 + :rand.uniform(2))
-      character = %{character | meta: character.meta |> Map.put(:vitals, vitals) |> Map.put(:combat, combat)}
+
+      character = %{
+        character
+        | meta: character.meta |> Map.put(:vitals, vitals) |> Map.put(:combat, combat)
+      }
 
       apply_effect(conn, character, target)
     else
@@ -83,7 +87,8 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Mie do
       Stats.skill(stats, "bluesea-force") < 150 ->
         {:error, "你的南海玄功还不够娴熟，不能使用五阴焚灭！\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

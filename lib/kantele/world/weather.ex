@@ -113,9 +113,7 @@ defmodule Kantele.World.Weather do
       cond do
         new_season != ctx.season ->
           [
-            "【天象】#{@season_names[new_season]}季已至，天色转为#{@weather_names[new_weather]}天：#{
-              phase.time_msg
-            }。"
+            "【天象】#{@season_names[new_season]}季已至，天色转为#{@weather_names[new_weather]}天：#{phase.time_msg}。"
           ]
 
         phase.hour != ctx.phase.hour ->

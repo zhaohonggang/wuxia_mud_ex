@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.DacidabeiShou do
   @moduledoc """
   武学实装「dacidabei-shou」（源 dacidabei-shou.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -119,7 +119,7 @@ defmodule Kantele.Combat.Skills.DacidabeiShou do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练大慈大悲手必须空手。\n"}
 
       character.meta.vitals.qi < 100 ->
@@ -128,7 +128,8 @@ defmodule Kantele.Combat.Skills.DacidabeiShou do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够，练不了大慈大悲手。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -139,7 +140,7 @@ defmodule Kantele.Combat.Skills.DacidabeiShou do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练大慈大悲手必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 3500 ->
@@ -148,13 +149,13 @@ defmodule Kantele.Combat.Skills.DacidabeiShou do
       Stats.skill(stats, "force") < 250 ->
         {:error, "你的内功火候太浅。\n"}
 
-      (Stats.dex(stats) < 26) or (Stats.con(stats) < 26) ->
+      Stats.dex(stats) < 26 or Stats.con(stats) < 26 ->
         {:error, "你的先天不足，无法理解大慈大悲手。\n"}
 
       Stats.skill(stats, "buddhism") < 200 ->
         {:error, "你对禅宗心法的知识了解太少，无法理解大慈大悲手。\n"}
 
-      (Stats.skill(stats, "buddhism") < lvl) and (Stats.skill(stats, "buddhism") < 300) ->
+      Stats.skill(stats, "buddhism") < lvl and Stats.skill(stats, "buddhism") < 300 ->
         {:error, "你受禅宗心法知识的知识所限，难以进一步领悟大慈大悲手。\n"}
 
       Stats.skill(stats, "hand") < lvl ->

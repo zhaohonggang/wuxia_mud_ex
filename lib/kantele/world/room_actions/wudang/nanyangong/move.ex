@@ -42,7 +42,15 @@ defmodule Kantele.World.RoomActions.Wudang.Nanyangong.Move do
     if String.trim(arg) != "xiang" do
       MoveStone.render(conn, @what)
     else
-      MoveStone.reveal_both(conn, @self_room, @dir, @target_room, @target_room, @neighbor_dir, @opened, @neighbor_opened,
+      MoveStone.reveal_both(
+        conn,
+        @self_room,
+        @dir,
+        @target_room,
+        @target_room,
+        @neighbor_dir,
+        @opened,
+        @neighbor_opened,
         seconds: @close_seconds,
         self_msg: @close_self,
         neighbor_msg: @close_neighbor,

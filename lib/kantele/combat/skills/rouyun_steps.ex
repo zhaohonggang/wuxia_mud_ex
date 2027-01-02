@@ -1,9 +1,9 @@
 defmodule Kantele.Combat.Skills.RouyunSteps do
   @moduledoc """
   柔云步（对照 `kungfu/skill/rouyun-steps.c`）
-
+  
   轻功载体：`valid_enable("dodge")`、`valid_enable("move")`。
-
+  
   核对说明：
   - LPC `query_action` 返回移动动作，本模型未实现。
   - `zong`（柔云纵）为随机传送技能，目标为随机房间。
@@ -41,7 +41,8 @@ defmodule Kantele.Combat.Skills.RouyunSteps do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力太差了，不能练柔云步法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -54,7 +55,7 @@ defmodule Kantele.Combat.Skills.RouyunSteps do
     "$n施展出一式『云雨不定』，身影急幌，在千钧一发间躲过了$N的攻势。\n",
     "$n衣袂飘飘，一式『云蒸霞蔚』，轻灵地避了开去。\n",
     "$n立即使出一式『云海浮沉』，沉肩滑步，微晃身影，避开了$N的攻击。\n",
-    "$n立刻使一式『云影万千』，身形忽进忽退，忽左忽右，$N的攻击已然无效。\n",
+    "$n立刻使一式『云影万千』，身形忽进忽退，忽左忽右，$N的攻击已然无效。\n"
   ]
 
   @impl true

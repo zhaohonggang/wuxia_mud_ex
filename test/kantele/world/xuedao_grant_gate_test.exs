@@ -1,7 +1,7 @@
 defmodule Kantele.World.XuedaoGrantGateTest do
   @moduledoc """
   #795 血刀门宝象/胜谛 ask_skill1 定向测试。
-
+  
   覆盖：UCL `kind = "sect_master_grant"` + `gate_order = "lpc_xuedao"` 路由、
   LPC 原序（已会 → 同门 → 技能存在 → 贡献 → 杀气负上界 → force → max_neili
   → 本招刀法等级）、force/本招等级的 level_deny map 逐字文案，以及
@@ -25,7 +25,7 @@ defmodule Kantele.World.XuedaoGrantGateTest do
   @maxed "我不是都已经教过你了吗？"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     baoxiang =
       Enum.find(world.characters, &(&1.name == "宝象")) ||
@@ -114,8 +114,7 @@ defmodule Kantele.World.XuedaoGrantGateTest do
     end
 
     test "非本门拒绝", %{huo: config, npc: npc} do
-      assert {:error, @family_deny} =
-               SectMaster.inquiry_grant(player(family: "武当派"), npc, config)
+      assert {:error, @family_deny} = SectMaster.inquiry_grant(player(family: "武当派"), npc, config)
     end
 
     test "本招技能未学拒绝（早于贡献门）", %{huo: config, npc: npc} do
@@ -144,8 +143,7 @@ defmodule Kantele.World.XuedaoGrantGateTest do
     end
 
     test "max_neili 不足拒绝", %{huo: config, npc: npc} do
-      assert {:error, @neili_deny} =
-               SectMaster.inquiry_grant(player(max_neili: 799), npc, config)
+      assert {:error, @neili_deny} = SectMaster.inquiry_grant(player(max_neili: 799), npc, config)
     end
 
     test "本招刀法等级不足报逐字文案", %{huo: config, npc: npc} do

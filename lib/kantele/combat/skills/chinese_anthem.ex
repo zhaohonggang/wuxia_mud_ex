@@ -43,7 +43,8 @@ defmodule Kantele.Combat.Skills.ChineseAnthem do
       character.meta.vitals.qi < 70 ->
         {:error, "你现在实在是太累了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

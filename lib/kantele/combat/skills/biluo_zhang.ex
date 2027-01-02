@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.BiluoZhang do
   @moduledoc """
   武学实装「biluo-zhang」（源 biluo-zhang.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：静态招式 10 式、valid_enable（strike/parry）、practice_cost（qi 40 / neili 25）、
   valid_learn（空手/force 30/max_neili 100/strike 20/strike 等级）、query_skill_name、
   perform_list（lian）。
-
+  
   核对说明：
   - query_action/3 已实现 LPC NewRandom(i, 5, level/5)（biluo-zhang.c 使用 d=5）。
   - practice_check/1 已实现 LPC practice_skill 的 qi<50 / neili<50 门控及空手检查。
@@ -156,7 +156,7 @@ defmodule Kantele.Combat.Skills.BiluoZhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练碧罗掌法必须空手。\n"}
 
       Stats.skill(stats, "force") < 30 ->

@@ -54,8 +54,7 @@ defmodule Kantele.World.ForgingAccept do
 
     cond do
       extra >= 100 ->
-        reject(conn, npc, item_instance, reply_to, from_id,
-          "莫邪对你道：你的背包已经强化到极限了！\n")
+        reject(conn, npc, item_instance, reply_to, from_id, "莫邪对你道：你的背包已经强化到极限了！\n")
 
       extra > 0 ->
         npc = %{npc | inventory: [item_instance | npc.inventory]}
@@ -91,7 +90,11 @@ defmodule Kantele.World.ForgingAccept do
 
         Forging.put(from_id, session)
         # LPC L367-368：报价后 30 秒没交款就退料
-        ForgingTimeout.schedule(from_id, "forge/quote_timeout", ForgingTimeout.quote_timeout_seconds())
+        ForgingTimeout.schedule(
+          from_id,
+          "forge/quote_timeout",
+          ForgingTimeout.quote_timeout_seconds()
+        )
 
         npc = %{npc | inventory: [item_instance | npc.inventory]}
         Records.save(npc)
@@ -142,7 +145,11 @@ defmodule Kantele.World.ForgingAccept do
 
     Forging.put(from_id, session)
     # LPC L396-398：报价后 30 秒没交款就退料
-    ForgingTimeout.schedule(from_id, "forge/quote_timeout", ForgingTimeout.quote_timeout_seconds())
+    ForgingTimeout.schedule(
+      from_id,
+      "forge/quote_timeout",
+      ForgingTimeout.quote_timeout_seconds()
+    )
 
     npc = %{npc | inventory: [item_instance | npc.inventory]}
     Records.save(npc)
@@ -169,29 +176,48 @@ defmodule Kantele.World.ForgingAccept do
   defp handle_money(conn, npc, item_instance, item, data, from_id, reply_to) do
     case Forging.get(from_id) do
       nil ->
-        reject(conn, npc, item_instance, reply_to, from_id,
-          "莫邪把递过去的#{item.name}推了回来，摇头道：无功不受禄。\n")
+        reject(
+          conn,
+          npc,
+          item_instance,
+          reply_to,
+          from_id,
+          "莫邪把递过去的#{item.name}推了回来，摇头道：无功不受禄。\n"
+        )
 
       %{status: "answer_type"} ->
-        reject(conn, npc, item_instance, reply_to, from_id,
-          "莫邪摇摇头，对你说：快说你要做什么东西呀。\n")
+        reject(conn, npc, item_instance, reply_to, from_id, "莫邪摇摇头，对你说：快说你要做什么东西呀。\n")
 
       %{status: "item_gived"} = session ->
         if KItem.currency_amount(item) < session.value do
-          reject(conn, npc, item_instance, reply_to, from_id,
-            "莫邪冷笑一声，对你说：本店开张千多年来，还没有打过折扣。\n")
+          reject(conn, npc, item_instance, reply_to, from_id, "莫邪冷笑一声，对你说：本店开张千多年来，还没有打过折扣。\n")
         else
           accept_money(conn, npc, item_instance, item, data, from_id, reply_to, session)
         end
 
       _ ->
-        reject(conn, npc, item_instance, reply_to, from_id,
-          "莫邪把递过去的#{item.name}推了回来，摇头道：无功不受禄。\n")
+        reject(
+          conn,
+          npc,
+          item_instance,
+          reply_to,
+          from_id,
+          "莫邪把递过去的#{item.name}推了回来，摇头道：无功不受禄。\n"
+        )
     end
   end
 
   # 乾坤石付款：给如意乾坤袋（LPC L433），不走类型选择，石头销毁
-  defp accept_money(conn, npc, item_instance, _item, _data, from_id, reply_to, %{qiankun: true} = session) do
+  defp accept_money(
+         conn,
+         npc,
+         item_instance,
+         _item,
+         _data,
+         from_id,
+         reply_to,
+         %{qiankun: true} = session
+       ) do
     material = Kantele.World.Item.fetch(session.material_item_id)
 
     npc = drop_material(npc, session)

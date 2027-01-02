@@ -19,11 +19,9 @@ defmodule Kantele.Combat.Skills.DuoluoyeZhi do
   @impl true
   def main_skill, do: "canhe-zhi"
 
-
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -140,7 +138,7 @@ defmodule Kantele.Combat.Skills.DuoluoyeZhi do
       Stats.skill(stats, "canhe-zhi") > 0 ->
         {:error, "你已将这种指法融入参合指，不必再分开练习了。\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练多罗叶指必须空手。\n"}
 
       Stats.skill(stats, "force") < 150 ->
@@ -175,5 +173,4 @@ defmodule Kantele.Combat.Skills.DuoluoyeZhi do
   defp max_neili_of(_character), do: nil
 
   def actions(), do: @actions
-
 end

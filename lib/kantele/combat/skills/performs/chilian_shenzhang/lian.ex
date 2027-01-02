@@ -118,7 +118,9 @@ defmodule Kantele.Combat.Skills.Performs.ChilianShenzhang.Lian do
     stats = character.meta.stats
 
     case Stats.prepared_perform(stats, "strike") do
-      nil -> {:error, "你没有准备赤练神掌，难以施展#{@move_name}。\n"}
+      nil ->
+        {:error, "你没有准备赤练神掌，难以施展#{@move_name}。\n"}
+
       value ->
         if String.split(value, "/") |> hd() == "chilian-shenzhang" do
           :ok

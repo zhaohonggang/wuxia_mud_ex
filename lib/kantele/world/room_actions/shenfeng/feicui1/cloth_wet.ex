@@ -117,7 +117,9 @@ defmodule Kantele.World.RoomActions.Shenfeng.Feicui1.ClothWet do
 
   defp cloth_name(cloth, character) do
     case Map.get(cloth, :name) || Map.get(cloth, "name") do
-      name when is_binary(name) and name != "" -> name
+      name when is_binary(name) and name != "" ->
+        name
+
       _ ->
         case Map.get(cloth, :item_id) || Map.get(cloth, "item_id") do
           item_id when is_binary(item_id) ->
@@ -137,13 +139,18 @@ defmodule Kantele.World.RoomActions.Shenfeng.Feicui1.ClothWet do
 
   defp cloth_material(cloth) do
     case Map.get(cloth, :material) || Map.get(cloth, "material") do
-      material when is_binary(material) -> material
+      material when is_binary(material) ->
+        material
+
       _ ->
         case Map.get(cloth, :item_id) || Map.get(cloth, "item_id") do
           item_id when is_binary(item_id) ->
             case Kantele.World.Items.get(item_id) do
-              {:ok, item} -> Map.get(item.meta || %{}, :material) || Map.get(item.meta || %{}, "material")
-              _ -> nil
+              {:ok, item} ->
+                Map.get(item.meta || %{}, :material) || Map.get(item.meta || %{}, "material")
+
+              _ ->
+                nil
             end
 
           _ ->

@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.BaxianJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N面露微笑，一招「拨云见日」，手中$w一抖，剑光暴长，洒向$n的$l",
@@ -181,9 +180,9 @@ defmodule Kantele.Combat.Skills.BaxianJian do
   def perform_list() do
     %{"dian" => Kantele.Combat.Skills.Performs.BaxianJian.Dian}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

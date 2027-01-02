@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ShouYin.Jie do
   @moduledoc """
   perform「jie」（source shou-yin/jie.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.ShouYin.Jie do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -86,7 +88,8 @@ defmodule Kantele.Combat.Skills.Performs.ShouYin.Jie do
     stats = character.meta.stats
 
     cond do
-      Stats.prepared_perform(stats, "hand") == nil or String.split(Stats.prepared_perform(stats, "hand"), "/") |> hd() != "shou-yin" ->
+      Stats.prepared_perform(stats, "hand") == nil or
+          String.split(Stats.prepared_perform(stats, "hand"), "/") |> hd() != "shou-yin" ->
         {:error, "你现在没有准备使用手印，无法使用天劫！\n"}
 
       true ->
@@ -120,7 +123,9 @@ defmodule Kantele.Combat.Skills.Performs.ShouYin.Jie do
     vitals = %{vitals | neili: vitals.neili - 300}
     vitals = %{vitals | qi: vitals.qi - 100}
     character = %{character | meta: Map.put(character.meta, :vitals, vitals)}
-    conn = Broadcast.publish(conn, "$N一声暴喝，双手猛然翻滚，刹那间只见无数的手印铺天盖地蜂拥而出，气势恢弘，无与伦比。", n1: character.name)
+
+    conn =
+      Broadcast.publish(conn, "$N一声暴喝，双手猛然翻滚，刹那间只见无数的手印铺天盖地蜂拥而出，气势恢弘，无与伦比。", n1: character.name)
 
     conn
     |> put_character(character)
@@ -155,6 +160,7 @@ defmodule Kantele.Combat.Skills.Performs.ShouYin.Jie do
         else: "$n凝神应战，竭尽所能化解$P这几掌。"
 
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

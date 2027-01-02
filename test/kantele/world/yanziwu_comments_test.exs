@@ -73,12 +73,12 @@ defmodule Kantele.World.YanziwuCommentsTest do
   end
 
   setup_all do
-    Loader.load()
+    Kantele.World.TestWorld.load()
     :ok
   end
 
   test "静态配置：三处 east 守卫、四家臣拒收、阿朱弹琴/易容门与物品字段" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for key <- ["cuixia", "pindi", "qinyun"] do
       cfg = room(world, key).behavior_config
@@ -114,7 +114,7 @@ defmodule Kantele.World.YanziwuCommentsTest do
   end
 
   test "permit_pass：慕容世家放行，外人按 feature/guarder.c 默认文案拦阻" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     guarder = %{meta: %{guarder: npc(world, "邓百川").meta.guarder}}
 
     assert Guarder.permit_pass(%{
@@ -150,6 +150,7 @@ defmodule Kantele.World.YanziwuCommentsTest do
     Tingyu.Tan.fire_mantuo(self())
 
     assert_receive %Event{topic: "trap/effect", data: %{effects: effects}}, 1_000
+
     assert effects == [
              {:text, "船来到了一个不知名的地方，你下得船来，茫然的看看四周，不知所处。\n"},
              {:force_move_if_in, "yanziwu:hu", "yanziwu:hupan", ""}
@@ -172,12 +173,21 @@ defmodule Kantele.World.YanziwuCommentsTest do
     assert PlayerMeta.get_temp(current(g2).meta, "marks/sit")
 
     # 重复落座
-    assert text(Xiaoting.run(g2, %{verb: "do_sit", trailing: "chair", room_id: "yanziwu:xiaoting"})) =~
+    assert text(
+             Xiaoting.run(g2, %{verb: "do_sit", trailing: "chair", room_id: "yanziwu:xiaoting"})
+           ) =~
              "你已经有了个座位了"
 
     # 素素不在场
     g_no_susu = conn(current(g2), %{room: %{characters: []}})
-    assert text(Xiaoting.run(g_no_susu, %{verb: "do_tap", trailing: "desk", room_id: "yanziwu:xiaoting"})) =~
+
+    assert text(
+             Xiaoting.run(g_no_susu, %{
+               verb: "do_tap",
+               trailing: "desk",
+               room_id: "yanziwu:xiaoting"
+             })
+           ) =~
              "却还是没人理你"
 
     # 敲桌唤茶（首杯）
@@ -238,7 +248,7 @@ defmodule Kantele.World.YanziwuCommentsTest do
   end
 
   test "azhu recognize_apprentice：须持 can_learn/azhu/pretending 且只教 pretending" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     azhu = npc(world, "阿朱")
 
     student = %{

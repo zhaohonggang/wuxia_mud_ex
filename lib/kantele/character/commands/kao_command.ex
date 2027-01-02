@@ -65,7 +65,7 @@ defmodule Kantele.Character.KaoCommand do
 
       not is_nil(raw?) and raw? and not is_nil(broil?) and
         (instance.id == item_name || item.name == item_name ||
-         item.callback_module.matches?(item, item_name))
+           item.callback_module.matches?(item, item_name))
     end)
   end
 
@@ -94,8 +94,7 @@ defmodule Kantele.Character.KaoCommand do
       exclude_actor: true
     )
     |> render(CommandView, "text", %{
-      text:
-        "你用篝火把#{item.name}烤成了一块香喷喷的#{cooked.item.name}。\n"
+      text: "你用篝火把#{item.name}烤成了一块香喷喷的#{cooked.item.name}。\n"
     })
     |> prompt(CommandView, "prompt", %{})
     |> save()
@@ -114,7 +113,9 @@ defmodule Kantele.Character.KaoCommand do
       |> Map.get(:private, %{})
       |> Map.get(:room, nil)
       |> case do
-        nil -> []
+        nil ->
+          []
+
         room ->
           Map.get(room, :private, %{})
           |> Map.get(:item_instances, [])

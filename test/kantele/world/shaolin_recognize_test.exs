@@ -1,11 +1,11 @@
 defmodule Kantele.World.ShaolinRecognizeTest do
   @moduledoc """
   #1044：空见/无名 `recognize_apprentice` 的条件分文案门。
-
+  
   - 空见：同门 + 只教 jingang-buhuaiti + buddhism>=250（否则逐字拒）
   - 无名：同门 + shen>=50000 + 四技能白名单 + strike/unarmed 各自 >179 独立拒文
   - 无名 attempt_apprentice：同门/异门两支不同拒绝文案
-
+  
   数据读真实 UCL；逻辑直接调 SectMaster/NpcFamilyEvent 的纯函数与事件入口。
   """
 
@@ -19,7 +19,7 @@ defmodule Kantele.World.ShaolinRecognizeTest do
   @moduletag :shaolin_recognize
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, key), do: zone_npc(world, "clone_lib", key)
@@ -88,8 +88,7 @@ defmodule Kantele.World.ShaolinRecognizeTest do
       assert SectMaster.teachable?(kong, low, "jingang-buhuaiti") ==
                {:error, "唉！你还是好好修习佛法吧，不要耽于武学。\n"}
 
-      assert {:unlock, learned, mark} =
-               SectMaster.teachable?(kong, student(), "jingang-buhuaiti")
+      assert {:unlock, learned, mark} = SectMaster.teachable?(kong, student(), "jingang-buhuaiti")
 
       assert learned == "好吧，我就传你我少林派的护体神功，日后普渡众生，却少不了它。"
       assert mark == "can_learn/kongjian/jingang-buhuaiti"
@@ -178,7 +177,13 @@ defmodule Kantele.World.ShaolinRecognizeTest do
         output: []
       }
 
-      no_born = %{reply_to: self(), student_name: "玩家", student_family: nil, student_born_family: nil}
+      no_born = %{
+        reply_to: self(),
+        student_name: "玩家",
+        student_family: nil,
+        student_born_family: nil
+      }
+
       NpcFamilyEvent.apprentice(conn, %{data: no_born})
 
       assert_receive %Kalevala.Event{

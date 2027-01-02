@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.LongxiangGong do
   @moduledoc """
   龙象般若功（对照 `kungfu/skill/longxiang-gong.c`）
-
+  
   内功载体：`valid_enable("force")`，高层解锁 `parry`/`unarmed`；仅可学不可练。
   `valid_force` 接受 密宗内功/小无相/血刀大法 共存。
-
+  
   核对说明：
   - `hit_ob` 被动（十龙十象/分层伤害）未接入。
   - powerup 中 `add_temp("str", layer*6)` 非 apply 键，本引擎未建模（保留状态与到期回收）。
@@ -36,11 +36,9 @@ defmodule Kantele.Combat.Skills.LongxiangGong do
     else
       {extra, msg} =
         if layer >= 10 and Kantele.Combat.Engine.rand(rng, 2) == 1 do
-          {max(div(db - 50, 3), 0),
-           "$N拳锋之上竟蕴藏着『十龙十象』之力，罡劲破体，摧毁了$n的真元！\n"}
+          {max(div(db - 50, 3), 0), "$N拳锋之上竟蕴藏着『十龙十象』之力，罡劲破体，摧毁了$n的真元！\n"}
         else
-          {max(div(db - 100, 3), 0),
-           "$N双拳暗含龙象般若功第#{layer}层功力，$n心脉受震，喷出一口鲜血！\n"}
+          {max(div(db - 100, 3), 0), "$N双拳暗含龙象般若功第#{layer}层功力，$n心脉受震，喷出一口鲜血！\n"}
         end
 
       {extra, msg, []}
@@ -129,9 +127,7 @@ defmodule Kantele.Combat.Skills.LongxiangGong do
       if lvl > 400 and not Skill.mark?(character, "can_perform/longxiang-gong/zhen") do
         new_marks = Map.put(marks, "can_perform/longxiang-gong/zhen", 1)
         character = %{character | meta: %{character.meta | marks: new_marks}}
-        {new_marks,
-         ["\e[1;31m你突然灵犀一动，领悟出数百年无人练成的真·般若极秘诀！\e[0m\n"],
-         character}
+        {new_marks, ["\e[1;31m你突然灵犀一动，领悟出数百年无人练成的真·般若极秘诀！\e[0m\n"], character}
       else
         {marks, [], character}
       end
@@ -166,7 +162,7 @@ end
 defmodule Kantele.Combat.Skills.LongxiangGong.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/longxiang-gong/exert/powerup.c`）
-
+  
   需 3 层（skill>=90）、500 内力，耗 100；
   attack=skill/3+layer*15, parry=skill/3, dodge=skill/3（LPC 另加 str=layer*6 未建模）；
   持续 skill 秒；战斗中 busy 1..3 轮。
@@ -208,7 +204,7 @@ end
 defmodule Kantele.Combat.Skills.LongxiangGong.Shield do
   @moduledoc """
   护体「shield」（对照 `kungfu/skill/longxiang-gong/exert/shield.c`）
-
+  
   需 3 层（skill>=90）、500 内力，耗 100；armor=skill/2，持续 skill 秒；
   战斗中 busy 2 轮。
   """

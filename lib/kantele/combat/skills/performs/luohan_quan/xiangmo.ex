@@ -1,9 +1,9 @@
 defmodule Kantele.Combat.Skills.Performs.LuohanQuan.Xiangmo do
   @moduledoc """
   降魔「xiangmo」（对照 `kungfu/skill/luohan-quan/xiangmo.c`）
-
+  
   罗汉拳单体攻击：消耗 30~50 内力，对战斗中对手出招（空手/拳脚）。
-
+  
   核对说明：
   - LPC 仅 `level:luohan-quan>=20`；本版加 `mapped` 与 `neili` 门槛；
   - 命中判定：`ap/2 + rand(ap) > dp`（dp=parry），忙乱 2/3 轮；

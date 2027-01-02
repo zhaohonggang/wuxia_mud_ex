@@ -122,6 +122,7 @@ defmodule Kantele.World.LandscapeEventTest do
 
       assert {:add_combat_exp, 5000} in payload.effects
       assert {:add_potential, 3000} in payload.effects
+
       assert channel_texts(result.actions) == [
                "听说黄果树激流澎湃，奇景非凡，无数游人叹羡不已。"
              ]
@@ -173,6 +174,7 @@ defmodule Kantele.World.LandscapeEventTest do
       [payload] = player_payloads(result.actions)
 
       refute {:lpc_improve_skill, "sword"} in payload.effects
+
       assert Enum.any?(payload.effects, fn
                {:text, text} -> String.contains?(text, "你心中暗自掂量")
                _ -> false

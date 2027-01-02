@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.NianhuaZhi do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N侧身抬臂，右指划了个半圈，一式「瓶花落砚」击向$n的$l",
@@ -123,7 +122,9 @@ defmodule Kantele.Combat.Skills.NianhuaZhi do
   @impl true
   def valid_enable(usage), do: usage in ["finger", "parry"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 50 / neili 64（须空手，由 practice 流程把关）"
@@ -134,7 +135,7 @@ defmodule Kantele.Combat.Skills.NianhuaZhi do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "你必须空手练习！\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -143,7 +144,8 @@ defmodule Kantele.Combat.Skills.NianhuaZhi do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练拈花指。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -154,7 +156,7 @@ defmodule Kantele.Combat.Skills.NianhuaZhi do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练拈花指必须空手。\n"}
 
       Stats.skill(stats, "force") < 60 ->
@@ -183,9 +185,9 @@ defmodule Kantele.Combat.Skills.NianhuaZhi do
   def perform_list() do
     %{"fuxue" => Kantele.Combat.Skills.Performs.NianhuaZhi.Fuxue}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

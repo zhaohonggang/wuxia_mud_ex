@@ -37,10 +37,10 @@ defmodule Kantele.World.RoomActions.Shaolin.Beilin3.Study do
   def run(conn, %{trailing: arg}) do
     cond do
       String.trim(arg) != "table" ->
-          Helpers.render_to_player(conn, "你要读什么？\n")
+        Helpers.render_to_player(conn, "你要读什么？\n")
 
       Support.skill(Support.current(conn), "literate") < 1 ->
-          Helpers.render_to_player(conn, "你是个文盲，先学点文化(literate)吧。\n")
+        Helpers.render_to_player(conn, "你是个文盲，先学点文化(literate)吧。\n")
 
       true ->
         study(conn)
@@ -54,11 +54,13 @@ defmodule Kantele.World.RoomActions.Shaolin.Beilin3.Study do
 
     if cost > before_jing do
       conn
-      |> Support.save(%{character | meta: %{character.meta | vitals: %{character.meta.vitals | jing: 0}}})
+      |> Support.save(%{
+        character
+        | meta: %{character.meta | vitals: %{character.meta.vitals | jing: 0}}
+      })
       |> Support.unconcious()
     else
-      clever? =
-        TreeMap.query(Map.get(character.meta, :env) || %{}, ["special_skill", "clever"])
+      clever? = TreeMap.query(Map.get(character.meta, :env) || %{}, ["special_skill", "clever"])
 
       add = Support.attr(character, :int) * if(clever?, do: 2, else: 1)
       {skill, label} = Enum.at(@skills, Support.random(5))

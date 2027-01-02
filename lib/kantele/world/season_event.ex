@@ -169,8 +169,9 @@ defmodule Kantele.World.SeasonEvent do
     else
       {cnd, ic, msg} = illness_for_month(month)
 
+      # 1/4 概率覆盖为发烧（不改 ic，与 LPC 一致）
       {cnd, msg} =
-        if rng.(4) == 0 do   # 1/4 概率覆盖为发烧（不改 ic，与 LPC 一致）
+        if rng.(4) == 0 do
           {"ill_fashao", @fashao_msg}
         else
           {cnd, msg}

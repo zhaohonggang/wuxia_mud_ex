@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.SongshanJian.Meng do
   @moduledoc """
   如梦如幻「meng」（对照 `kungfu/skill/songshan-jian/meng.c`）
-
+  
   嵩山剑法牵制攻击：需持剑、目标未忙乱且存活、嵩山剑法>=40、激发 sword 为
   嵩山剑法、真气>=120。攻击方恒扣 80 真气；命中判定
   `level + random(level) > 目标dodge`（level = 嵩山剑法）：命中令目标忙乱
   `2 + random(level/26)` 轮，攻击方忙乱 `random(2)`；未命中攻击方忙乱 2。
-
+  
   核对说明：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；

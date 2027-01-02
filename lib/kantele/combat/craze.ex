@@ -59,8 +59,10 @@ defmodule Kantele.Combat.Craze do
   def put_current(%{meta: meta} = character, value) when is_map(meta) and is_integer(value) do
     damage = Map.get(meta, :damage) || %{}
 
-    %{character
-    | meta: %{meta | damage: Map.put(damage, :craze, if(value > 0, do: value, else: 0))}}
+    %{
+      character
+      | meta: %{meta | damage: Map.put(damage, :craze, if(value > 0, do: value, else: 0))}
+    }
   end
 
   def put_current(character, _value), do: character

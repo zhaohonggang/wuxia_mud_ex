@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ZileiJian.Luo do
   @moduledoc """
   perform「落雷式」（source zilei-jian/luo.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -31,7 +31,7 @@ defmodule Kantele.Combat.Skills.Performs.ZileiJian.Luo do
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "zilei-jian")
     ap = Stats.skill(stats, "sword")
-    damage = (ap + Engine.rand(rng, div(ap, 2)))
+    damage = ap + Engine.rand(rng, div(ap, 2))
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -39,7 +39,9 @@ defmodule Kantele.Combat.Skills.Performs.ZileiJian.Luo do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,

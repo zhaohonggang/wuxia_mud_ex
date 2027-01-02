@@ -57,7 +57,9 @@ defmodule Kantele.World.RoomActions.Jingzhou.Luan2.Move do
 
   defp push(conn, char) do
     conn = MoveStone.render(conn, @self_msg)
-    conn = MoveStone.broadcast_except(conn, @self_room, "#{char.name}双膀用力，将墓碑向旁缓缓推开，下面露出一个黑洞洞的入口。\n")
+
+    conn =
+      MoveStone.broadcast_except(conn, @self_room, "#{char.name}双膀用力，将墓碑向旁缓缓推开，下面露出一个黑洞洞的入口。\n")
 
     MoveStone.reveal(conn, @self_room, @dir, @target_room, "",
       seconds: @close_seconds,

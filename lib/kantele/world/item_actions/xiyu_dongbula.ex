@@ -58,7 +58,11 @@ defmodule Kantele.World.ItemActions.XiyuDongbula do
           Helpers.render_to_player(conn, @busy_msg)
 
         true ->
-          character = %{character | meta: %{character.meta | combat: Combat.start_busy(combat, 1)}}
+          character = %{
+            character
+            | meta: %{character.meta | combat: Combat.start_busy(combat, 1)}
+          }
+
           Records.save(character)
 
           conn

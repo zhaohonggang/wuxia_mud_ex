@@ -52,6 +52,7 @@ defmodule Kantele.World.InquiryHandlers.XiangyangAskRong do
 
   defp effective_int(%{meta: %{stats: stats}}) when not is_nil(stats),
     do: Stats.query_int(stats)
+
   defp effective_int(_), do: 0
 
   defp current(%{private: %{update_character: c}}) when not is_nil(c), do: c

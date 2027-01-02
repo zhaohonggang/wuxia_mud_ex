@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.XiaoliFeidao do
   @moduledoc """
   武学实装「xiaoli-feidao」（源 xiaoli-feidao.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -58,7 +58,8 @@ defmodule Kantele.Combat.Skills.XiaoliFeidao do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够，没有办法练习小李飞刀。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

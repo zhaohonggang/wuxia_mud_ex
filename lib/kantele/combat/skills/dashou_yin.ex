@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.DashouYin do
   @moduledoc """
   武学实装「dashou-yin」（源 dashou-yin.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -119,7 +119,7 @@ defmodule Kantele.Combat.Skills.DashouYin do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练「密宗大手印」必须空手。\n"}
 
       character.meta.vitals.qi < 60 ->
@@ -128,7 +128,8 @@ defmodule Kantele.Combat.Skills.DashouYin do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够，练不了密宗大手印。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -139,7 +140,7 @@ defmodule Kantele.Combat.Skills.DashouYin do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练密宗大手印必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 350 ->
@@ -151,7 +152,7 @@ defmodule Kantele.Combat.Skills.DashouYin do
       Stats.skill(stats, "lamaism") < 20 ->
         {:error, "你对密宗心法的知识了解太少，无法理解密宗大手印。\n"}
 
-      (Stats.skill(stats, "lamaism") < lvl) and (Stats.skill(stats, "lamaism") < 200) ->
+      Stats.skill(stats, "lamaism") < lvl and Stats.skill(stats, "lamaism") < 200 ->
         {:error, "你受密宗心法知识的知识所限，难以进一步领悟大手印。\n"}
 
       Stats.skill(stats, "hand") < lvl ->

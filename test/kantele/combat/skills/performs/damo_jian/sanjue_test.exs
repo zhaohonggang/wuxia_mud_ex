@@ -66,24 +66,36 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.SanjueTest do
   defp character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(default_stats(), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(default_vitals(), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(default_combat(), partial))
       end
@@ -121,7 +133,6 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.SanjueTest do
   # ---------------------------------------------------------------------------
 
   describe "run/1：门栓检查" do
-
     test "不在战斗中（enemies 为空） → 拒绝" do
       combat = %Combat{default_combat() | enemies: []}
       character = character(combat: combat)
@@ -200,7 +211,8 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.SanjueTest do
       assert event.data.attacker.name == "张三"
 
       updated = updated(result)
-      assert updated.meta.vitals.neili == 1425   # 1500 - 75
+      # 1500 - 75
+      assert updated.meta.vitals.neili == 1425
     end
 
     test "perform-incoming 携带 attacker Fighter 快照" do
@@ -222,28 +234,39 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.SanjueTest do
   # ---------------------------------------------------------------------------
 
   describe "resolve_incoming/4：目标侧结算" do
-
     defp target_character(overrides \\ []) do
       stats =
         case Keyword.get(overrides, :stats, nil) do
-          nil -> default_stats()
-          %Stats{} = full -> full
+          nil ->
+            default_stats()
+
+          %Stats{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Stats, Map.merge(default_stats(), partial))
         end
 
       vitals =
         case Keyword.get(overrides, :vitals, nil) do
-          nil -> default_vitals()
-          %Vitals{} = full -> full
+          nil ->
+            default_vitals()
+
+          %Vitals{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Vitals, Map.merge(default_vitals(), partial))
         end
 
       combat =
         case Keyword.get(overrides, :combat, nil) do
-          nil -> default_combat()
-          %Combat{} = full -> full
+          nil ->
+            default_combat()
+
+          %Combat{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Combat, Map.merge(default_combat(), partial))
         end
@@ -276,21 +299,26 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.SanjueTest do
 
     test "目标已死 → 不结算，返回原 conn" do
       target = %Character{
-        target_character() | meta: %PlayerMeta{
-          target_character().meta | combat: %Combat{target_character().meta.combat | dead: true}
-        }
+        target_character()
+        | meta: %PlayerMeta{
+            target_character().meta
+            | combat: %Combat{target_character().meta.combat | dead: true}
+          }
       }
+
       conn = build_conn(target)
       data = %{fighter: attacker_fighter(), attacker: attacker_ref(), rng: fn _n -> 500 end}
 
       result = Sanjue.resolve_incoming(conn, target, attacker_ref(), data)
 
-      assert result == conn   # 未做任何修改
+      # 未做任何修改
+      assert result == conn
     end
 
     test "三次命中：目标 qi 受损，广播三段攻击文案" do
       target = target_character()
       conn = build_conn(target)
+
       # rng 返回足够大的值，确保命中（rand = rng.(n) - 1，ap+dp 很大时 rand 也大，不触发闪避/招架）
       rng = fn _n -> 10_000_000 end
 
@@ -341,7 +369,8 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.SanjueTest do
       run_result = Sanjue.run(conn(character))
 
       updated_after_run = updated(run_result)
-      assert updated_after_run.meta.vitals.neili == 1425   # 1500 - 75
+      # 1500 - 75
+      assert updated_after_run.meta.vitals.neili == 1425
 
       target = target_character()
       conn = build_conn(target)
@@ -352,7 +381,8 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.SanjueTest do
       result = Sanjue.resolve_incoming(conn, target, event.data.attacker, data)
 
       updated = updated(result)
-      assert updated.meta.vitals.qi < 1500   # 受到伤害
+      # 受到伤害
+      assert updated.meta.vitals.qi < 1500
     end
   end
 end

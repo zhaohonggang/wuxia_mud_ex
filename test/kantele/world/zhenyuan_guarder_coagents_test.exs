@@ -1,7 +1,7 @@
 defmodule Kantele.World.ZhenyuanGuarderCoagentsTest do
   @moduledoc """
   镇远镖局 #836 守卫与助战回填定向测试。
-
+  
   LPC 依据：
     - `kungfu/class/zhenyuan/tongzhaohe.c:56-67` → 王维扬 @ beijing:shufang
       助战 + 童兆和两句 F_GUARDER 拒绝文案；
@@ -27,7 +27,7 @@ defmodule Kantele.World.ZhenyuanGuarderCoagentsTest do
   @wang_refuse_carry "{npc}对着{name}剑眉一竖，喝道：你背上背的是什么？给我放下来！"
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, alias_key) do

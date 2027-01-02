@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.PiaoxuZhang.Piao do
   @moduledoc """
   perform「飞絮飘零」（对照 `kungfu/skill/piaoxu-zhang/piao.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 空手 → 飘絮掌法>=80 →
   激发 strike 为飘絮掌法 → 准备 strike 为飘絮掌法 → 真气>=100 → 目标存活。
   起手广播后攻击方扣 50 真气，由目标侧判定
   `random(内功 + 掌法) > 目标内功`：命中则广播「眼花缭乱…」并取
   `count = 飘絮掌法/5`，否则广播「丝毫不受掌影的干扰，。」且 `count = 0`；
   随后连出 3 击（空手），攻击方忙乱 `random(3)`。
-
+  
   核对说明：
   - `me->add_temp("apply/attack", ±count)` 的临时加成折入目标侧逐击命中判定
     （攻击方本地 temp 对远程结算无意义），收招的 `-count` 不再重复落账
@@ -262,6 +262,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaoxuZhang.Piao do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

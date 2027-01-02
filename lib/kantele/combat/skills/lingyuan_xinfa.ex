@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.LingyuanXinfa do
   @moduledoc """
   灵元心法（对照 `kungfu/skill/lingyuan-xinfa.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_learn` 沿用 LPC `inherit FORCE` 的基础门槛（基本内功 >=10）。
-
+  
   核对说明：
   - `valid_force` 未在 LPC 中声明，按基础内功通配（接受任意共存内功）。
   """
@@ -47,12 +47,12 @@ end
 defmodule Kantele.Combat.Skills.LingyuanXinfa.Break do
   @moduledoc """
   以柔破钢「break」（对照 `kungfu/skill/lingyuan-xinfa/break.c`）
-
+  
   战斗中运功：灵元心法 >=150、目标非忙乱存活且有兵刃。
   以柔劲包裹对手兵刃，按 `random(攻击方 combat_exp) > 目标 combat_exp/3`
   判定：成功则兵刃震落（卸下 `:weapon` 装备槽）且目标忙乱 `lingyuan/20`
   轮；失败则对手急急拆招闪开。攻击方 busy 2。
-
+  
   核对说明：
   - LPC 目标无兵器时以 `notify_fail` 打回攻击方；本引擎目标进程无法回写
     失败文案，改由攻击方预读目标快照（`enemies` 含 meta 时）在前置门槛

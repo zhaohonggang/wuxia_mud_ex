@@ -2,7 +2,7 @@ defmodule Kantele.Character.Mao18DuanjueTest do
   @moduledoc """
   A-5-g 定向测试：茅十八 `ask_skill1()`「断字诀」五道门 + 演出链
   （对应 LPC `d/city/npc/mao18.c:129-166`）。
-
+  
   同时验证 `clone_lib:wudu_qiyunao` 旧转换器副本已同步正本 inquiries
   （3 个 skill + 2 个 me 占位清除）。
   """
@@ -59,7 +59,7 @@ defmodule Kantele.Character.Mao18DuanjueTest do
 
   defp config do
     character =
-      Loader.load().characters
+      Kantele.World.TestWorld.load().characters
       |> Enum.find(&(&1.name == @npc_name))
 
     assert character
@@ -77,7 +77,7 @@ defmodule Kantele.Character.Mao18DuanjueTest do
     end
 
     test "clone_lib 跨区齐云敖副本 inquiries 已同步正本，无 skill/me 占位" do
-      characters = Loader.load().characters
+      characters = Kantele.World.TestWorld.load().characters
       qiyunaos = Enum.filter(characters, &(&1.name == "齐云敖"))
       assert qiyunaos != []
 

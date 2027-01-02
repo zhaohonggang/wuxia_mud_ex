@@ -27,7 +27,7 @@ defmodule Kantele.Item.Effect.NaobaijinTest do
       name: "脑白金",
       verbs: [%Verb{key: :eat, conditions: %Verb.Conditions{location: ["inventory/self"]}}],
       callback_module: Kantele.World.Item,
-      meta: %{value: 500000, weight: 300, unit: "盒", effect: %{kind: "naobaijin"}}
+      meta: %{value: 500_000, weight: 300, unit: "盒", effect: %{kind: "naobaijin"}}
     })
 
     :ok

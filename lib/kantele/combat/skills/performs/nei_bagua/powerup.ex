@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.NeiBagua.Powerup do
   @moduledoc """
   exert「powerup / 内八卦加力」（对照 `kungfu/skill/nei-bagua/powerup.c`）
-
+  
   门槛（按 .c 顺序）：仅自身 → 真气>=150 → 未在运功中。
   广播后扣 100 真气，按内八卦神功等级给 attack/defense 各 +`等级/3`、
   parry +`等级/6` 临时加成，置 `powerup` 标记；战斗中忙乱 `1 + random(3)`；
   `内八卦神功` 秒后到期移除加成并提示。
-
+  
   核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `me->query_temp("powerup")` + `set_temp("powerup", 1)` +
@@ -143,6 +143,7 @@ defmodule Kantele.Combat.Skills.Performs.NeiBagua.Powerup do
       max(buff.duration, 1) * 1000
     )
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // powerup.c 内八卦神功加力
   # 

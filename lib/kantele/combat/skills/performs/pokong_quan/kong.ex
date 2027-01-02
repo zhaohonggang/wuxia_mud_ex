@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PokongQuan.Kong do
   @moduledoc """
   perform「破碎虚空」（对照 `kungfu/skill/pokong-quan/kong.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 双手皆空
   （weapon / secondary_weapon 均为空）→ 破空拳法>=60 →
   激发 cuff 为破空拳法 → 准备 cuff 为破空拳法 → 内功>=80 →
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.PokongQuan.Kong do
   攻击方扣真气 100 并 `start_busy(2 + random(2))`；未命中则扣真气 30 并
   `start_busy(2 + random(3))`。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
-
+  
   核对说明：
   - `damage` 基数（henshan-quan 等级）在攻击方 `run` 中算出并经 event
     data 传给目标侧，随机部分与命中判定同在目标侧消耗同一 `rng`
@@ -240,6 +240,7 @@ defmodule Kantele.Combat.Skills.Performs.PokongQuan.Kong do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

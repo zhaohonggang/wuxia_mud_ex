@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.JindingZhang.Bashi do
   @moduledoc """
   perform「八式合一」（source jinding-zhang/bashi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手 →
   真气>=200 → 基本内功>=100 → 金顶绵掌>=100 →
   激发 strike 为金顶绵掌 → 准备 strike 为金顶绵掌 → 目标存活。
   起手广播后按 `random(基本掌法) vs 目标 force/2` 判定命中：
   命中则伤害 `(临济庄 + 金顶绵掌)/3 + random(...)`（qi 伤 + 30% 外伤）、
   扣 100 真气、忙乱 2；未命中则忙乱 3（不扣真气）。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传；
@@ -44,8 +44,7 @@ defmodule Kantele.Combat.Skills.Performs.JindingZhang.Bashi do
     # LPC: random(me->query_skill("strike"))
     ap = Stats.skill(stats, "strike")
     # LPC: damage = (query_skill("linji-zhuang",1) + query_skill("jinding-zhang",1)) / 3;
-    damage_base =
-      div(Stats.skill(stats, "linji-zhuang") + Stats.skill(stats, "jinding-zhang"), 3)
+    damage_base = div(Stats.skill(stats, "linji-zhuang") + Stats.skill(stats, "jinding-zhang"), 3)
 
     with :ok <- check_perform_known(character),
          {:ok, target} <- target(combat),
@@ -230,12 +229,11 @@ defmodule Kantele.Combat.Skills.Performs.JindingZhang.Bashi do
       Performs.feedback(attacker, 0, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p猛地向后一跃，跳出了$P的攻击范围。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p猛地向后一跃，跳出了$P的攻击范围。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

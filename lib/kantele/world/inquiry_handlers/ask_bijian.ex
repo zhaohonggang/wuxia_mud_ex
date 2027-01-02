@@ -106,6 +106,7 @@ defmodule Kantele.World.InquiryHandlers.AskBijian do
   # 兼容 struct（atom 键）与裸 map（string 键），测试/加载两种形态都能读。
   defp equipped_weapon_skill_type(character) do
     combat = Map.get(character.meta, :combat) || %{}
+
     equipped =
       case combat do
         %Kantele.Character.Combat{} = c -> Map.get(c, :equipped, %{})
@@ -166,8 +167,20 @@ defmodule Kantele.World.InquiryHandlers.AskBijian do
 
     # 结尾：长啸、木剑劈出、问者昏倒
     conn = say(conn, room_id, npc_name, "他奶奶的，阁下果然武艺超群，再来接我这路剑法！")
-    conn = broadcast(conn, room_id, "#{npc_name}一声长啸，木剑倏地劈出。#{player_name}当即斜剑刺出，逼得他收剑回挡。#{npc_name}连连呼喝，竟似发疯一般。呼喝越急，出剑也是越快。#{player_name}觉得每一声断喝都令他双耳嗡嗡作响，心烦意乱。")
-    conn = broadcast(conn, room_id, "突然之间，#{npc_name}石破天惊般一声狂啸。#{player_name}耳中嗡的一声，耳鼓都似震破，脑中一阵晕眩，登时人事不知，昏倒在地……")
+
+    conn =
+      broadcast(
+        conn,
+        room_id,
+        "#{npc_name}一声长啸，木剑倏地劈出。#{player_name}当即斜剑刺出，逼得他收剑回挡。#{npc_name}连连呼喝，竟似发疯一般。呼喝越急，出剑也是越快。#{player_name}觉得每一声断喝都令他双耳嗡嗡作响，心烦意乱。"
+      )
+
+    conn =
+      broadcast(
+        conn,
+        room_id,
+        "突然之间，#{npc_name}石破天惊般一声狂啸。#{player_name}耳中嗡的一声，耳鼓都似震破，脑中一阵晕眩，登时人事不知，昏倒在地……"
+      )
 
     conn
   end

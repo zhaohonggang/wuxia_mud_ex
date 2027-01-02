@@ -120,8 +120,7 @@ defmodule Kantele.World.NpcActions.DecideTest do
     test "want_tuoli → 清 is_vendor、设 bad_vendor 并注销标记" do
       npc = npc("黄真")
 
-      conn =
-        conn("xiangyang:qianzhuang", %{env: %{"is_vendor" => 1}, temp: %{"want_tuoli" => 1}})
+      conn = conn("xiangyang:qianzhuang", %{env: %{"is_vendor" => 1}, temp: %{"want_tuoli" => 1}})
 
       conn2 = run(conn, params("xiangyang:qianzhuang", npc))
 
@@ -135,7 +134,9 @@ defmodule Kantele.World.NpcActions.DecideTest do
   describe "黄真（xiangyang:qianzhuang）join/unjoin" do
     test "join 商业协会 → 落 want_join 标记（decide 消费）" do
       npc = npc("黄真")
-      conn2 = run(conn("xiangyang:qianzhuang"), params("xiangyang:qianzhuang", npc, "商业协会", "join"))
+
+      conn2 =
+        run(conn("xiangyang:qianzhuang"), params("xiangyang:qianzhuang", npc, "商业协会", "join"))
 
       assert conn2 != :not_handled
       assert conn2.character.meta.temp["want_join"] == 1
@@ -144,7 +145,9 @@ defmodule Kantele.World.NpcActions.DecideTest do
 
     test "join 参数不对 → 提示加入什么" do
       npc = npc("黄真")
-      conn2 = run(conn("xiangyang:qianzhuang"), params("xiangyang:qianzhuang", npc, "天地会", "join"))
+
+      conn2 =
+        run(conn("xiangyang:qianzhuang"), params("xiangyang:qianzhuang", npc, "天地会", "join"))
 
       assert String.contains?(out_text(conn2), "你要加入什么")
     end
@@ -192,7 +195,9 @@ defmodule Kantele.World.NpcActions.DecideTest do
 
     test "unjoin 非成员 → 没理你" do
       npc = npc("黄真")
-      conn2 = run(conn("xiangyang:qianzhuang"), params("xiangyang:qianzhuang", npc, "商业协会", "unjoin"))
+
+      conn2 =
+        run(conn("xiangyang:qianzhuang"), params("xiangyang:qianzhuang", npc, "商业协会", "unjoin"))
 
       assert String.contains?(out_text(conn2), "冷笑一声，没理你")
     end

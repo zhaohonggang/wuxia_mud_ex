@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.JiandunZhusuo do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N端坐不动，一招「缚虎诀」，手中$w抖得笔直，对准$n$l直刺而去",
@@ -98,7 +97,9 @@ defmodule Kantele.Combat.Skills.JiandunZhusuo do
   @impl true
   def valid_enable(usage), do: usage in ["whip", "parry"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 45 / neili 55（须持鞭，由 practice 流程把关）"
@@ -167,9 +168,9 @@ defmodule Kantele.Combat.Skills.JiandunZhusuo do
       "qian" => Kantele.Combat.Skills.Performs.JiandunZhusuo.Qian
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

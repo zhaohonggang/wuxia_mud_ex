@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.FeiyanHuixiang do
   @moduledoc """
   武学实装「feiyan-huixiang」（源 feiyan-huixiang.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.FeiyanHuixiang do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练飞燕回翔。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -39,7 +40,7 @@ defmodule Kantele.Combat.Skills.FeiyanHuixiang do
     "$n身随意转，一式「雪花飞舞」，倏地往一旁飘开数尺，避过了这一招。\n",
     "可是$n侧身一让，使出「柳絮轻飘」，$N这一招扑了个空。\n",
     "却见$n足不点地，一招「腾云驾雾」，身形滴溜溜一转，往旁闪开数尺，躲了开去。\n",
-    "$n左脚一点右脚背，身形往上一拔，一招「一鹤冲天」，轻轻巧巧地避开了这一招。\n",
+    "$n左脚一点右脚背，身形往上一拔，一招「一鹤冲天」，轻轻巧巧地避开了这一招。\n"
   ]
 
   @impl true

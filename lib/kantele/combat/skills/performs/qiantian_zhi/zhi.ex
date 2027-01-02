@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QiantianZhi.Zhi do
   @moduledoc """
   perform「乾阳神指」（对照 `kungfu/skill/qiantian-zhi/zhi.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手（**`.c` 把这一步写了两遍，
   第 22~23 行与第 19~20 行完全相同，文案也相同**，故 E 侧分列两个同文案
   门槛）→ 乾天指法>=80 → 激发 finger 为乾天指法 → 准备 finger 为乾天指法 →
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.QiantianZhi.Zhi do
   `damage = 40 + 指法/3 + random(指法/3)`、外伤比例 30、扣 80 真气；
   未命中则攻击方忙乱 3、扣 50 真气。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
-
+  
   核对说明：
   - `.c` 的重复「只能对战斗中的对手使用」检查按**逐条字面一致**的判据在 E 侧
     保留两份（同 `pixie_jian/duo.ex` 对重复 mapped/prepared 门槛的处理）；
@@ -240,6 +240,7 @@ defmodule Kantele.Combat.Skills.Performs.QiantianZhi.Zhi do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

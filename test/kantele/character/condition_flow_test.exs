@@ -191,7 +191,9 @@ defmodule Kantele.Character.ConditionFlowTest do
 
     test "daemon 解析不到的条件不擅自删" do
       daemon = fn _ -> :error end
-      assert {%{"x" => %{}}, [{"x", :skip}]} = Conditions.dispel(%{"x" => %{}}, %{force: 1}, daemon)
+
+      assert {%{"x" => %{}}, [{"x", :skip}]} =
+               Conditions.dispel(%{"x" => %{}}, %{force: 1}, daemon)
     end
 
     test "部分成功：剩余只留失败的（结果按 key 序，与 map 迭代一致）" do

@@ -29,8 +29,11 @@ defmodule Kantele.World.RoomActions.Jueqing.UnderyaTest do
         Map.get(overrides, :vitals, %{})
       )
 
-    combat =
-      %{Combat.new() | busy: Map.get(overrides, :busy, 0), enemies: Map.get(overrides, :enemies, [])}
+    combat = %{
+      Combat.new()
+      | busy: Map.get(overrides, :busy, 0),
+        enemies: Map.get(overrides, :enemies, [])
+    }
 
     %PlayerMeta{vitals: vitals, stats: Stats.new(), combat: combat, temp: %{}}
   end
@@ -160,4 +163,3 @@ defmodule Kantele.World.RoomActions.Jueqing.UnderyaTest do
     end
   end
 end
-

@@ -104,7 +104,14 @@ defmodule Kantele.World.WeiqiTest do
 
     test "提子：四面包围后最后一手提掉白子" do
       # 白(1,1) 三面黑(0,1)(1,0)(2,1)，黑再下 (1,2) 提掉白
-      board = set_cells(19, [{1, 1, Weiqi.white()}, {0, 1, Weiqi.black()}, {1, 0, Weiqi.black()}, {2, 1, Weiqi.black()}])
+      board =
+        set_cells(19, [
+          {1, 1, Weiqi.white()},
+          {0, 1, Weiqi.black()},
+          {1, 0, Weiqi.black()},
+          {2, 1, Weiqi.black()}
+        ])
+
       s = state_with(board, 19, "black", Weiqi.status_playing())
 
       # b3 → x=1,y=2
@@ -132,7 +139,14 @@ defmodule Kantele.World.WeiqiTest do
 
   describe "play/2（五子棋）" do
     test "五连 → winning，状态置 not_playing" do
-      board = set_cells(19, [{0, 0, Weiqi.black()}, {0, 1, Weiqi.black()}, {0, 2, Weiqi.black()}, {0, 3, Weiqi.black()}])
+      board =
+        set_cells(19, [
+          {0, 0, Weiqi.black()},
+          {0, 1, Weiqi.black()},
+          {0, 2, Weiqi.black()},
+          {0, 3, Weiqi.black()}
+        ])
+
       s = state_with(board, 19, "black", Weiqi.status_wuzi())
 
       # a5 → x=0,y=4 → 连成 5

@@ -34,8 +34,7 @@ defmodule Kantele.Character.EfunCommand do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 efun 测试机制（LPC cmds/test/efun.c）。\n" <> "底层 efun 测试逻辑留待后续补齐。\n"
+          text: "EX 暂无 efun 测试机制（LPC cmds/test/efun.c）。\n" <> "底层 efun 测试逻辑留待后续补齐。\n"
         })
     end
   end

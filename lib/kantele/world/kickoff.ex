@@ -148,6 +148,7 @@ defmodule Kantele.World.Kickoff do
         Enum.each(world.items, &cache_item/1)
 
         new_room_ids = MapSet.new(Enum.map(world.rooms, & &1.id))
+
         old_room_ids_for_zones =
           safe_zone_keys()
           |> MapSet.new()
@@ -532,8 +533,7 @@ defmodule Kantele.World.Kickoff do
     new_character_ids = MapSet.new(Enum.map(world.characters, & &1.id))
 
     # 1. 在仍保留的 zone 中：终止不再存在的角色（豁免 zixu 代码模板 NPC）
-    surviving_zones =
-      MapSet.intersection(safe_zone_keys() |> MapSet.new(), new_zone_ids)
+    surviving_zones = MapSet.intersection(safe_zone_keys() |> MapSet.new(), new_zone_ids)
 
     Enum.each(surviving_zones, fn zone_id ->
       case :global.whereis_name({Kalevala.World.CharacterSupervisor, zone_id}) do
@@ -551,17 +551,19 @@ defmodule Kantele.World.Kickoff do
             Enum.each(children, fn {_, child_pid, _, _} ->
               case safe_get_state(child_pid) do
                 {:ok, %{character: %{id: char_id}}} when is_binary(char_id) ->
-                  if not(MapSet.member?(new_character_ids, char_id)) and
+                  if not MapSet.member?(new_character_ids, char_id) and
                        char_id != "zixu_daoren" do
                     # Foreman 的 handle_info(:terminate) 会以 :normal 退出，
                     # 作为 :permanent 子进程不会被 CharacterSupervisor 重启
                     send(child_pid, :terminate)
                   end
+
                 _ ->
                   :ok
               end
             end)
           end
+
         _ ->
           :ok
       end
@@ -587,6 +589,7 @@ defmodule Kantele.World.Kickoff do
     #    策略在子进程死亡时把子进程重启。显式注销所有注册名，防止后续
     #    同名 zone 重建时出现 already_started / noproc。
     old_zone_ids = MapSet.difference(safe_zone_keys() |> MapSet.new(), new_zone_ids)
+
     Enum.each(old_zone_ids, fn zone_id ->
       case safe_zone_get(zone_id) do
         {:ok, zone} -> Enum.each(zone_room_ids(zone), &stop_room/1)
@@ -710,8 +713,12 @@ defmodule Kantele.World.Kickoff do
 
   defp start_kalevala_world do
     case Kalevala.World.start_link(name: Kantele.World) do
-      {:ok, _pid} -> :ok
-      {:error, {:already_started, _pid}} -> :ok
+      {:ok, _pid} ->
+        :ok
+
+      {:error, {:already_started, _pid}} ->
+        :ok
+
       {:error, reason} ->
         raise "无法启动 Kalevala.World (Kantele.World): #{inspect(reason)}"
     end
@@ -719,8 +726,12 @@ defmodule Kantele.World.Kickoff do
 
   defp start_zone_cache do
     case ZoneCache.start_link(id: ZoneCache, name: ZoneCache) do
-      {:ok, _pid} -> :ok
-      {:error, {:already_started, _pid}} -> :ok
+      {:ok, _pid} ->
+        :ok
+
+      {:error, {:already_started, _pid}} ->
+        :ok
+
       {:error, reason} ->
         raise "无法启动 ZoneCache: #{inspect(reason)}"
     end

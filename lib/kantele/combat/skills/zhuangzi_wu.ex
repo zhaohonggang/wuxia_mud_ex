@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ZhuangziWu do
   @moduledoc """
   武学实装「zhuangzi-wu」（源 zhuangzi-wu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -75,7 +75,8 @@ defmodule Kantele.Combat.Skills.ZhuangziWu do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够了，无法练习庄子舞。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -127,7 +128,7 @@ defmodule Kantele.Combat.Skills.ZhuangziWu do
     "$n跨出几步，落点怪异莫测，让$N这一招没有发挥任何作用。\n",
     "$n自顾自的走出几步，浑然不理$N出招攻向何处。\n",
     "$N这一招眼看就要击中，可是$n往旁边一让，去点之妙，实在是匪夷所思。\n",
-    "$n往前一迈，忽然后退，恰恰避开$N这一招，有惊无险。\n",
+    "$n往前一迈，忽然后退，恰恰避开$N这一招，有惊无险。\n"
   ]
 
   @impl true
@@ -155,6 +156,7 @@ defmodule Kantele.Combat.Skills.ZhuangziWu do
   # `0 != "少林派"` 为真 → 拦；nil 行为一致，无需额外守卫。
   defp family_name_of(%{meta: %{family: family}}) when is_map(family),
     do: Map.get(family, :name) || Map.get(family, "name")
+
   defp family_name_of(_character), do: nil
 
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）

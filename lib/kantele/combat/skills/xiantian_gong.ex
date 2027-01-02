@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.XiantianGong do
   @moduledoc """
   武学实装「xiantian-gong」（源 xiantian-gong.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -65,7 +65,15 @@ defmodule Kantele.Combat.Skills.XiantianGong do
 
   @impl true
   def valid_force(force),
-    do: force in ["quanzhen-xinfa", "duanshi-xinfa", "suxin-jue", "yunv-xinjing", "kurong-changong", "xuanmen-neigong"]
+    do:
+      force in [
+        "quanzhen-xinfa",
+        "duanshi-xinfa",
+        "suxin-jue",
+        "yunv-xinjing",
+        "kurong-changong",
+        "xuanmen-neigong"
+      ]
 
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true
@@ -102,10 +110,12 @@ defmodule Kantele.Combat.Skills.XiantianGong do
       _ -> false
     end
   end
+
   defp sex_recorded?(_), do: false
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
   # LPC `valid_learn(object me)`（源 xiantian-gong.c）
@@ -147,7 +157,7 @@ defmodule Kantele.Combat.Skills.XiantianGong do
       not is_nil(max_neili) and max_neili < 3500 ->
         {:error, "你的内力修为不足，难以领会先天功。\n"}
 
-      (Stats.skill(stats, "taoism") < 320) and (Stats.skill(stats, "taoism") < lvl) ->
+      Stats.skill(stats, "taoism") < 320 and Stats.skill(stats, "taoism") < lvl ->
         {:error, "你对道学心法的理解不够，难以锻炼更深厚的先天功。\n"}
 
       Stats.skill(stats, "force") < lvl ->
@@ -216,5 +226,4 @@ defmodule Kantele.Combat.Skills.XiantianGong do
   end
 
   defp character_gate_blocked?(_character), do: false
-
 end

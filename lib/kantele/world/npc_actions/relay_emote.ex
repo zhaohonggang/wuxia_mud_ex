@@ -206,7 +206,9 @@ defmodule Kantele.World.NpcActions.RelayEmote do
   defp broadcast(conn, room_id, text), do: Helpers.broadcast(conn, room_id, text)
   defp say(conn, npc_name, room_id, text), do: Helpers.say(conn, room_id, npc_name, text)
 
-  defp current(%{private: %{update_character: character}}) when not is_nil(character), do: character
+  defp current(%{private: %{update_character: character}}) when not is_nil(character),
+    do: character
+
   defp current(%{character: character}), do: character
 
   defp actor_gender(%{meta: meta}) when is_map(meta) do

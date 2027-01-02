@@ -59,6 +59,7 @@ defmodule Kantele.World.RoomActions.Tianlongsi.Dian do
 
   defp maybe_set_dian_temp(conn, character) do
     temp = Map.get(character.meta, :temp) || %{}
+
     if Map.get(temp, "marks/ask_temp3") do
       temp = Map.put(temp, "marks/dian_temp", 1)
       character = %{character | meta: %{character.meta | temp: temp}}

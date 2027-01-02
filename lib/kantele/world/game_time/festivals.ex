@@ -2,7 +2,7 @@ defmodule Kantele.World.GameTime.Festivals do
   @moduledoc """
   LPC `cmds/usr/time.c` 的 `lunarfete`（农历节日 9 条）与 `solarfete`
   （公历节日 59 条）。ANSI 颜色按项目约定去除，名称逐字保留。
-
+  
   武庙二楼 `d/city/wumiao2.c` 另有更短的 4 条公历/9 条农历表，已在
   `Kantele.World.RoomActions.City.Wumiao2.Pray` 中独立原样保留，不混用。
   """
@@ -16,7 +16,7 @@ defmodule Kantele.World.GameTime.Festivals do
     {9, 9, "重阳节"},
     {12, 8, "腊八节"},
     {12, 23, "小年"},
-    {12, 30, "除夕"},
+    {12, 30, "除夕"}
   ]
 
   @solar [
@@ -78,7 +78,7 @@ defmodule Kantele.World.GameTime.Festivals do
     {12, 10, "世界人权日"},
     {12, 20, "澳门回归日"},
     {12, 24, "圣诞夜"},
-    {12, 25, "圣诞节"},
+    {12, 25, "圣诞节"}
   ]
 
   def lunar(), do: @lunar

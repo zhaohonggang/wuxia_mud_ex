@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.DaojianGuizhen.Daojian do
   @moduledoc """
   刀剑七重天「daojian」（对照 `kungfu/skill/daojian-guizhen/daojian.c`）
-
+  
   刀剑归真双持绝招：需同时装备一刀一剑，起手爆发后连出两式（右手武器一劈、
   左手武器一递）。攻击方算 `ap` 并下发 `combat/perform-incoming`，由目标侧
   `resolve_incoming` 计算 `dp` 并逐式判定命中/伤害，最后回执消耗 300 内力与忙乱。
-
+  
   核对说明：
   - LPC 的 `me->query_temp("weapon")`/`query_temp("handing")` 双持对应
     `combat.equipped[:weapon]`/`combat.equipped[:secondary_weapon]`。

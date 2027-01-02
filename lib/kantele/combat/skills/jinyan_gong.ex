@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.JinyanGong do
   @moduledoc """
   武学实装「jinyan-gong」（源 jinyan-gong.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -33,7 +33,8 @@ defmodule Kantele.Combat.Skills.JinyanGong do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力太差了，不能练金雁功。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -77,7 +78,7 @@ defmodule Kantele.Combat.Skills.JinyanGong do
     "$n随着$N攻来的招式飘了起来，就如一片微风中的柳絮一般。\n",
     "$n身形左一晃、右一闪，不知怎么的，从攻击的间隙中钻了出来。\n",
     "$n足不点地地围绕$N连绕三个大圈，把$N这一招避了开去。\n",
-    "$n连旋数个大圈，跟着又是一个大圈，身形高高地拔了起来。\n",
+    "$n连旋数个大圈，跟着又是一个大圈，身形高高地拔了起来。\n"
   ]
 
   @impl true

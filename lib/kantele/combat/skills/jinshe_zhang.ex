@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.JinsheZhang do
   @moduledoc """
   武学实装「jinshe-zhang」（源 jinshe-zhang.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -168,17 +168,18 @@ defmodule Kantele.Combat.Skills.JinsheZhang do
       character.meta.vitals.neili < 55 ->
         {:error, "你的内力不够了，休息一下再练吧。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
   # LPC `string query_parry_msg(...)` 文案表（剥离纯色码，保留占位符/换行）。
   @parry_msgs [
-    "$n使出「粘」字诀，双掌一划，引偏了$N的$w。\n",
+    "$n使出「粘」字诀，双掌一划，引偏了$N的$w。\n"
   ]
 
   @unarmed_parry_msgs [
-    "$n施展出金蛇游身掌，轻描淡写的化解了$N的攻势。\n",
+    "$n施展出金蛇游身掌，轻描淡写的化解了$N的攻势。\n"
   ]
 
   @impl true
@@ -210,7 +211,7 @@ defmodule Kantele.Combat.Skills.JinsheZhang do
     end
   end
 
-    @doc """
+  @doc """
   学习门槛（对照 `jinshe-zhang.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
   @impl true
@@ -220,10 +221,13 @@ defmodule Kantele.Combat.Skills.JinsheZhang do
     cond do
       not is_integer(max_neili) or max_neili < 500 ->
         {:error, "你的内力不足，无法练金蛇游身掌。\n"}
+
       Stats.effective(stats, "force") < 80 ->
         {:error, "你的内功火候不够，无法练金蛇游身掌。\n"}
+
       Stats.skill(stats, "strike") < Stats.skill(stats, id()) ->
         {:error, "你的基本掌法水平有限，无法领会更高深的金蛇游身掌。\n"}
+
       true ->
         :ok
     end
@@ -231,9 +235,10 @@ defmodule Kantele.Combat.Skills.JinsheZhang do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
-@impl true
+  @impl true
   def perform_list() do
     %{
       "fugu" => Kantele.Combat.Skills.Performs.JinsheZhang.Fugu

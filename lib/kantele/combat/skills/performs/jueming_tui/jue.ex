@@ -154,7 +154,7 @@ defmodule Kantele.Combat.Skills.Performs.JuemingTui.Jue do
     msg = Enum.at(leads, Engine.rand(rng, 3))
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -192,9 +192,7 @@ defmodule Kantele.Combat.Skills.Performs.JuemingTui.Jue do
         Performs.feedback(attacker, 30, 3)
 
         conn
-        |> Broadcast.publish(
-          Messages.interpolate("可是$n身子一晃，硬生生架住了$N这一腿。\n", bindings)
-        )
+        |> Broadcast.publish(Messages.interpolate("可是$n身子一晃，硬生生架住了$N这一腿。\n", bindings))
         |> put_character(character)
 
       roll_dp < dp ->
@@ -202,9 +200,7 @@ defmodule Kantele.Combat.Skills.Performs.JuemingTui.Jue do
         Performs.feedback(attacker, 30, 3)
 
         conn
-        |> Broadcast.publish(
-          Messages.interpolate("却见$n镇定的向后一纵，闪开了$N这一腿。\n", bindings)
-        )
+        |> Broadcast.publish(Messages.interpolate("却见$n镇定的向后一纵，闪开了$N这一腿。\n", bindings))
         |> put_character(character)
 
       true ->
@@ -236,6 +232,7 @@ defmodule Kantele.Combat.Skills.Performs.JuemingTui.Jue do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

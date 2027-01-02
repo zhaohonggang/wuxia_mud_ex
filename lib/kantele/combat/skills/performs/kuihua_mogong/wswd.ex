@@ -1,18 +1,18 @@
 defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Wswd do
   @moduledoc """
   perform「无双无对」（source kuihua-mogong/wswd.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中且存活 → 持剑且激发 sword 为
   葵花魔功 → 葵花魔功>=400 → 内力上限>=7000 → 内力>=1000 → 目标存活。
   ap = 葵花魔功 + dex*20 + 武学修养；dp = 目标招架 + 目标 dex*20 + 目标武学修养。
-
+  
   第一式「无双」：ap*3/5 + random(ap) < dp 则未命中（扣 300 内力、忙乱 2）；
   否则伤害 = ap + random(ap/4) - random(100)、80% 外伤（扣 500 内力、忙乱 1）。
-
+  
   第二式「无对」（已学会 `kuihua-mogong/wd` 且内力足够时紧接施展）：
   ap/2 + random(ap) < dp 则未命中（再扣 300 内力、忙乱+2）；否则伤害 =
   ap + random(ap/2) - random(100)、100% 外伤（再扣 600 内力、忙乱+1）。
-
+  
   核对说明：
   - LPC 的两式分处 `perform()` 与 `call_out("perform2", 0, …)`，本版合并为同一次
     `combat/perform-incoming`：是否已学「无对」与攻击方当前内力随事件数据传入
@@ -50,7 +50,9 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Wswd do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "kuihua-mogong")
-    ap = Stats.skill(stats, "kuihua-mogong") + stats.dex * 20 + Stats.skill(stats, "martial-cognize")
+
+    ap =
+      Stats.skill(stats, "kuihua-mogong") + stats.dex * 20 + Stats.skill(stats, "martial-cognize")
 
     with :ok <- check_perform_known(character),
          {:ok, target} <- target(combat),
@@ -160,11 +162,10 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Wswd do
         weapon_name <> "化做无双剑影攻向$n。\n"
 
     # LPC: check_wd()（未学会「无对」时 3 秒后有几率领悟，call_out 未建模，保留文案）
-    _learn_msg =
-      "\n你突然若有所悟，对刚才使用过的葵花魔功之「无双」式反复琢磨，\n对了，这样也可以耶！你学会了「无双无对」之「无对」式！\n"
+    _learn_msg = "\n你突然若有所悟，对刚才使用过的葵花魔功之「无双」式反复琢磨，\n对了，这样也可以耶！你学会了「无双无对」之「无对」式！\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -196,14 +197,12 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Wswd do
     dp = Stats.skill(stats, "parry") + stats.dex * 20 + Stats.skill(stats, "martial-cognize")
 
     # 第一式「无双」
+    # LPC: if (ap * 3 / 5 + random(ap) < dp)
     {neili1, busy1, conn, character} =
-      # LPC: if (ap * 3 / 5 + random(ap) < dp)
       if div(ap * 3, 5) + Engine.rand(rng, ap) < dp do
         conn =
           conn
-          |> Broadcast.publish(
-            Messages.interpolate("然而$n抵挡得法，将$N的攻势化解。\n", bindings)
-          )
+          |> Broadcast.publish(Messages.interpolate("然而$n抵挡得法，将$N的攻势化解。\n", bindings))
 
         {300, 2, conn, character}
       else
@@ -217,7 +216,8 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Wswd do
           conn
           |> Broadcast.publish(
             Messages.interpolate(
-              "$n只觉得已经跌入了万劫魔域之中，$N手中" <> weapon_name <>
+              "$n只觉得已经跌入了万劫魔域之中，$N手中" <>
+                weapon_name <>
                 "如同地狱中的鬼火般，从各个方位刺了过来，避无可避！\n",
               bindings
             )
@@ -295,6 +295,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Wswd do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

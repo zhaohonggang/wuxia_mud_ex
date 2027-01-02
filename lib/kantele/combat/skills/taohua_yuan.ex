@@ -42,7 +42,8 @@ defmodule Kantele.Combat.Skills.TaohuaYuan do
       character.meta.vitals.qi < 30 ->
         {:error, "你现在口干舌燥，实在是太累了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -104,8 +105,7 @@ defmodule Kantele.Combat.Skills.TaohuaYuan do
               target.meta.vitals
               |> Vitals.heal(:jing, heal_amount)
 
-            target =
-              %{target | meta: %{target.meta | vitals: target_vitals}}
+            target = %{target | meta: %{target.meta | vitals: target_vitals}}
 
             {put_character(acc, target), count + 1}
           end

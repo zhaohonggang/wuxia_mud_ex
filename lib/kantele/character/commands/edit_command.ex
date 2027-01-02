@@ -45,8 +45,7 @@ defmodule Kantele.Character.EditCommand do
           CommandView,
           "text",
           %{
-            text:
-              "开始编辑 #{arg}（EX 占位，底层编辑器逻辑留待后续补齐）。\n"
+            text: "开始编辑 #{arg}（EX 占位，底层编辑器逻辑留待后续补齐）。\n"
           }
         )
     end

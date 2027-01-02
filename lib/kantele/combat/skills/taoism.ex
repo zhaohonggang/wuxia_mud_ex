@@ -29,7 +29,7 @@ defmodule Kantele.Combat.Skills.Taoism do
     gender = gender_of(character)
 
     cond do
-      (gender == "无性") and (lvl > 19) ->
+      gender == "无性" and lvl > 19 ->
         {:error, "你刚听一会儿，便觉心智迷糊，原来你没有阳刚之\n气，无法领会里面的阴阳变化之道。\n"}
 
       true ->

@@ -17,7 +17,6 @@ defmodule Kantele.World.RoomActions.Jueqing.JianshiTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.Jueqing.JianshiTest do
   @moduledoc """
   P5-4aq-B：`d/jueqing/jianshi.c` 的 `do_pull` / `do_pick`。
@@ -55,8 +54,11 @@ defmodule Kantele.World.RoomActions.Jueqing.JianshiTest do
         Map.get(overrides, :vitals, %{})
       )
 
-    combat =
-      %{Combat.new() | busy: Map.get(overrides, :busy, 0), enemies: Map.get(overrides, :enemies, [])}
+    combat = %{
+      Combat.new()
+      | busy: Map.get(overrides, :busy, 0),
+        enemies: Map.get(overrides, :enemies, [])
+    }
 
     %PlayerMeta{vitals: vitals, stats: Stats.new(), combat: combat, temp: %{}}
   end
@@ -79,7 +81,8 @@ defmodule Kantele.World.RoomActions.Jueqing.JianshiTest do
     }
   end
 
-  defp run(conn, verb, arg), do: Jianshi.run(conn, %{verb: verb, trailing: arg, room_id: conn.character.room_id})
+  defp run(conn, verb, arg),
+    do: Jianshi.run(conn, %{verb: verb, trailing: arg, room_id: conn.character.room_id})
 
   defp texts(conn) do
     Enum.flat_map(conn.output, fn
@@ -199,4 +202,3 @@ defmodule Kantele.World.RoomActions.Jueqing.JianshiTest do
     end
   end
 end
-

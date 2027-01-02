@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PanlongSuo.Sha do
   @moduledoc """
   perform「绝命七杀」（对照 `kungfu/skill/panlong-suo/sha.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 持鞭
   （`skill_type == "whip"`）→ 内功>=220 → 霹雳盘龙索>=180 → 激发 whip 为
   霹雳盘龙索 → 真气>=300 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PanlongSuo.Sha do
   并取 `count = 鞭法/20`，否则广播「全神应对…」且 `count = 0`；攻击方扣 180
   真气，随后连出 6 击（每击 1/3 概率令未忙乱的目标忙乱 1 回合），
   收招忙乱 `1 + random(6)`。
-
+  
   核对说明：
   - `me->add_temp("apply/attack", ±count)` 的临时加成折入目标侧逐击命中判定
     （攻击方本地 temp 对远程结算无意义），收招的 `-count` 不再重复落账
@@ -273,6 +273,7 @@ defmodule Kantele.Combat.Skills.Performs.PanlongSuo.Sha do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

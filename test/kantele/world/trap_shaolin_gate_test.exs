@@ -40,8 +40,8 @@ defmodule Kantele.World.Trap.ShaolinGateTest do
   end
 
   test "破戒（shen_record>shen）→ guilty=1 + 记录重置 + 强制传送戒律院" do
-    assert {:block, "壮年僧人沉下脸来，说道：戒律院主持玄痛大师请师兄去戒律院陈述此行过犯。\n",
-            effects} = result(mover(%{env: %{gender: "男性", K_record: 9, shen_record: 100}}))
+    assert {:block, "壮年僧人沉下脸来，说道：戒律院主持玄痛大师请师兄去戒律院陈述此行过犯。\n", effects} =
+             result(mover(%{env: %{gender: "男性", K_record: 9, shen_record: 100}}))
 
     assert {:set_guilty, 1} in effects
     assert {:set_env, :K_record, 2} in effects
@@ -50,7 +50,9 @@ defmodule Kantele.World.Trap.ShaolinGateTest do
   end
 
   test "破戒（shen_record<=shen）→ guilty=2" do
-    assert {:block, _, effects} = result(mover(%{env: %{gender: "男性", K_record: 9, shen_record: 10}}))
+    assert {:block, _, effects} =
+             result(mover(%{env: %{gender: "男性", K_record: 9, shen_record: 10}}))
+
     assert {:set_guilty, 2} in effects
   end
 
@@ -72,8 +74,7 @@ defmodule Kantele.World.Trap.ShaolinGateTest do
     inst = %Kalevala.World.Item.Instance{item_id: "shaolin:tie_ling", item: item}
     mover = %{mover(%{family: nil}) | inventory: [inst]}
 
-    assert {:allow, [{:text, "壮年僧人合十为礼，侧身让开，说道：原来是贵客驾到，请进请进。\n"}]} =
-             result(mover)
+    assert {:allow, [{:text, "壮年僧人合十为礼，侧身让开，说道：原来是贵客驾到，请进请进。\n"}]} = result(mover)
   end
 
   test "非少林 + shen>=0 + 女性 → 女客拒绝" do

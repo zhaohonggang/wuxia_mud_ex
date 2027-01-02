@@ -28,7 +28,10 @@ defmodule Kantele.Character.MapCommandFullTest do
       weiwang: 0
     }
 
-    combat = if Keyword.get(opts, :busy, false), do: Combat.start_busy(Combat.new(), 2), else: Combat.new()
+    combat =
+      if Keyword.get(opts, :busy, false),
+        do: Combat.start_busy(Combat.new(), 2),
+        else: Combat.new()
 
     %Kalevala.Character{
       id: Keyword.get(opts, :id, "player-1"),
@@ -122,7 +125,14 @@ defmodule Kantele.Character.MapCommandFullTest do
       indoor = conn(player(env: base_env(%{out_family: nil})), city_opts())
       assert output_text(MapCommand.run(indoor, %{"arg" => "here"})) =~ "你现在还没有从师傅那里领到地图册。"
 
-      c = conn(player(env: base_env()), city_opts() |> Keyword.put(:map_room, %{id: "city:hall"}) |> Keyword.put(:map_outdoors, %{}))
+      c =
+        conn(
+          player(env: base_env()),
+          city_opts()
+          |> Keyword.put(:map_room, %{id: "city:hall"})
+          |> Keyword.put(:map_outdoors, %{})
+        )
+
       assert output_text(MapCommand.run(c, %{"arg" => "here"})) =~ "只有在户外才有必要绘制地图。"
 
       c = conn(player(env: base_env(%{map: %{"city" => ["北门"]}})), city_opts())
@@ -134,7 +144,9 @@ defmodule Kantele.Character.MapCommandFullTest do
 
     test "no_map 房间原样输出拒绝文案" do
       msg = "这里的地形令人困惑，你无从下手绘制地图。\n"
-      opts = city_opts()
+
+      opts =
+        city_opts()
         |> Keyword.put(:map_room, city_room(%{id: "xiyu:shamo"}))
         |> Keyword.put(:map_outdoors, %{"xiyu:shamo" => "xiyu"})
         |> Keyword.put(:map_no_map, %{"xiyu:shamo" => msg})

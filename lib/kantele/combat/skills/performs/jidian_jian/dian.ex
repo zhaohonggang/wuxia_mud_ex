@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.JidianJian.Dian do
   @moduledoc """
   电光四射「dian」（对照 `kungfu/skill/jidian-jian/dian.c`，inherit F_SSERVER）
-
+  
   疾电剑法单体攻击：要求持剑（sword）、force >= 150、jidian-jian >= 100、
   真气 >= 250；消耗 180 内力（落空 60），剑光如电，发起
   `combat/perform-incoming` 事件，由目标侧 `resolve_incoming` 判定命中并施加伤害。
-
+  
   核对说明：
   - 清单与 LPC 均未检查 mapped，本版保持一致；
   - 命中判定：LPC 以 sword 对 parry，本版以 `rand(level) > parry/2` 代理；

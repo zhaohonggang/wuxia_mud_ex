@@ -340,6 +340,7 @@ defmodule Kantele.Character.HorseCommand do
 
   defp find_npc(conn, name) do
     room_chars = conn.private.room.private.characters || []
+
     Enum.find(room_chars, fn c ->
       c.id != conn.character.id &&
         (c.id == name || String.downcase(c.name) == String.downcase(name))

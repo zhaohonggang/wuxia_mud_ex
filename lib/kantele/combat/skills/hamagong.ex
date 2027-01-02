@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Hamagong do
   @moduledoc """
   武学实装「hamagong」（源 hamagong.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -96,6 +96,7 @@ defmodule Kantele.Combat.Skills.Hamagong do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
   # LPC `valid_learn(object me)`（源 hamagong.c）
@@ -107,7 +108,7 @@ defmodule Kantele.Combat.Skills.Hamagong do
     personality = personality_of(character)
 
     cond do
-      (personality == "光明磊落") or (personality == "狡黠多变") ->
+      personality == "光明磊落" or personality == "狡黠多变" ->
         {:error, "你心中暗道：这蛤蟆功阴毒异常，估计会伤及自身，还是别练为妙。\n"}
 
       Stats.str(stats) < 32 ->
@@ -116,10 +117,10 @@ defmodule Kantele.Combat.Skills.Hamagong do
       Stats.con(stats) < 32 ->
         {:error, "你先天根骨太差，无法修炼蛤蟆功。\n"}
 
-      (gender == "无性") and (Stats.skill(stats, "hamagong") > 49) ->
+      gender == "无性" and Stats.skill(stats, "hamagong") > 49 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的蛤蟆功。\n"}
 
-      (Stats.skill(stats, "force") < 50) or (Stats.skill(stats, "force") < lvl) ->
+      Stats.skill(stats, "force") < 50 or Stats.skill(stats, "force") < lvl ->
         {:error, "你的基本内功火候不足，不能学蛤蟆功。\n"}
 
       Stats.skill(stats, "strike") < 150 ->
@@ -184,5 +185,4 @@ defmodule Kantele.Combat.Skills.Hamagong do
   # 与 LPC 未设定时 `query()` 返回 0 等价（`nil == "X"` 假、`nil != "X"` 真）。
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
-
 end

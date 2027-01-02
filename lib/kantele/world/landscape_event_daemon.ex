@@ -159,9 +159,7 @@ defmodule Kantele.World.LandscapeEventDaemon do
     result
   rescue
     error ->
-      Logger.error(
-        "景观事件 #{name} 触发失败：#{Exception.message(error)} now=#{inspect(now_ex)}"
-      )
+      Logger.error("景观事件 #{name} 触发失败：#{Exception.message(error)} now=#{inspect(now_ex)}")
 
       %{actions: [], next: LandscapeEvent.next_schedule(name, schedule.para, now)}
   catch

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.QuemenJian.Can do
   @moduledoc """
   perform「天残剑诀」（对照 `kungfu/skill/quemen-jian/can.c`）
-
+  
   门槛：剑类武器、force>=120、quemen-jian>=80、max_neili>=800、neili>=100、
   激发 sword 为 quemen-jian、目标存活且战斗中。
-
+  
   攻击方发 `perform-incoming`；连出 4 剑（LPC 4× `COMBAT_D->do_attack`），
   攻击方扣 80 内力并忙乱 `1+random(4)`（由目标侧 `combat/perform-feedback` 回执）。
-
+  
   核对说明：
   - LPC 的 4 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/10` 基础伤害 + 与「缠字诀」同构的命中判定

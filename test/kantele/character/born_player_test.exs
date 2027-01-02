@@ -35,12 +35,35 @@ defmodule Kantele.Character.BornPlayerTest do
     test "硬性剔除集 + wrath 始终不在候选池（新玩家 character 恒 nil）" do
       pool = character() |> BornPlayer.candidate_pool()
 
-      for id <- ["guibian", "guimai", "jinshen", "piyi", "lighting", "qinzong", "wuxing", "shenyan", "tiandao", "herb", "wrach", "trick", "wrath"] do
+      for id <- [
+            "guibian",
+            "guimai",
+            "jinshen",
+            "piyi",
+            "lighting",
+            "qinzong",
+            "wuxing",
+            "shenyan",
+            "tiandao",
+            "herb",
+            "wrach",
+            "trick",
+            "wrath"
+          ] do
         refute id in pool, "候选池不应含被剔除技能 #{id}"
       end
 
       # 这些是新玩家应当可获得的
-      for id <- ["strength", "intellect", "constitution", "dexterity", "youth", "clever", "accuracy", "agile"] do
+      for id <- [
+            "strength",
+            "intellect",
+            "constitution",
+            "dexterity",
+            "youth",
+            "clever",
+            "accuracy",
+            "agile"
+          ] do
         assert id in pool, "候选池应含可获技能 #{id}"
       end
     end
@@ -97,10 +120,10 @@ defmodule Kantele.Character.BornPlayerTest do
         ch = BornPlayer.grant(c)
         granted = Map.keys(ch.attributes["special_skills"] || %{})
 
-        if "strength" in granted, do: assert ch.meta.stats.str == 22
-        if "intellect" in granted, do: assert ch.meta.stats.int == 22
-        if "constitution" in granted, do: assert ch.meta.stats.con == 22
-        if "dexterity" in granted, do: assert ch.meta.stats.dex == 22
+        if "strength" in granted, do: assert(ch.meta.stats.str == 22)
+        if "intellect" in granted, do: assert(ch.meta.stats.int == 22)
+        if "constitution" in granted, do: assert(ch.meta.stats.con == 22)
+        if "dexterity" in granted, do: assert(ch.meta.stats.dex == 22)
         # youth/clever 命中不触发 +2
         assert ch.meta.stats.per == 20
       end)

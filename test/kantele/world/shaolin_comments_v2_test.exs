@@ -16,7 +16,7 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
   @moduletag :shaolin_comments_v2
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, key) do
@@ -25,7 +25,12 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
   end
 
   defp conn_with(character) do
-    %Conn{character: character, private: %{update_character: character, channel_changes: []}, assigns: %{}, session: %{}}
+    %Conn{
+      character: character,
+      private: %{update_character: character, channel_changes: []},
+      assigns: %{},
+      session: %{}
+    }
   end
 
   describe "UCL 数据落位" do
@@ -144,19 +149,23 @@ defmodule Kantele.World.ShaolinCommentsV2Test do
 
   describe "chat_msg 闭包动作派发" do
     test "未知 kind 静默返回 conn" do
-      conn = conn_with(%{id: "shaolin:saodi_seng", name: "扫地僧", room_id: "shaolin:gulou", meta: %{}})
+      conn =
+        conn_with(%{id: "shaolin:saodi_seng", name: "扫地僧", room_id: "shaolin:gulou", meta: %{}})
+
       assert ChatActions.run(conn, %{"kind" => "unknown"}) == conn
     end
 
     test "saodi_my_move 在无房间进程时不崩溃" do
-      conn = conn_with(%Kalevala.Character{
-        id: "shaolin:saodi_seng",
-        name: "扫地僧",
-        room_id: "shaolin:gulou",
-        brain: nil,
-        inventory: [],
-        meta: %Kantele.Character.PlayerMeta{temp: %{}}
-      })
+      conn =
+        conn_with(%Kalevala.Character{
+          id: "shaolin:saodi_seng",
+          name: "扫地僧",
+          room_id: "shaolin:gulou",
+          brain: nil,
+          inventory: [],
+          meta: %Kantele.Character.PlayerMeta{temp: %{}}
+        })
+
       assert %Conn{} = ChatActions.run(conn, %{"kind" => "saodi_my_move"})
     end
   end

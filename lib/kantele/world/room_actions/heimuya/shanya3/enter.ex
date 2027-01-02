@@ -39,9 +39,12 @@ defmodule Kantele.World.RoomActions.Heimuya.Shanya3.Enter do
 
       true ->
         character = conn.character
+
         family_name =
           case Map.get(character.meta, :family) do
-            nil -> nil
+            nil ->
+              nil
+
             family when is_map(family) ->
               Map.get(family, :name) || Map.get(family, "name")
           end

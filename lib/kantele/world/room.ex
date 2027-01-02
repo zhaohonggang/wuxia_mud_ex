@@ -1740,24 +1740,28 @@ defmodule Kantele.World.Room do
 
                                                     :allow ->
                                                       case Application.get_env(
-                                                         :ex_venture,
-                                                         :enforce_exit_vetoes,
-                                                         false
-                                                       ) do
-                                                    true ->
-                                                      vetoes =
-                                                        Map.get(room, :exit_vetoes, []) || []
+                                                             :ex_venture,
+                                                             :enforce_exit_vetoes,
+                                                             false
+                                                           ) do
+                                                        true ->
+                                                          vetoes =
+                                                            Map.get(room, :exit_vetoes, []) || []
 
-                                                      apply_vetoes(
-                                                        vetoes,
-                                                        room,
-                                                        context,
-                                                        mover,
-                                                        dir
-                                                      )
+                                                          apply_vetoes(
+                                                            vetoes,
+                                                            room,
+                                                            context,
+                                                            mover,
+                                                            dir
+                                                          )
 
-                                                    _ ->
-                                                      :allow
+                                                        _ ->
+                                                          :allow
+                                                      end
+
+                                                    other ->
+                                                      other
                                                   end
 
                                                 other ->
@@ -1775,9 +1779,6 @@ defmodule Kantele.World.Room do
                                     other ->
                                       other
                                   end
-
-                                other ->
-                                  other
                               end
                           end
                       end
@@ -1785,8 +1786,6 @@ defmodule Kantele.World.Room do
               end
           end
       end
-    end
-
     end
 
     # #65 五毒教 valid_leave 特化

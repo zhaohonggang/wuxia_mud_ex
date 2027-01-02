@@ -26,7 +26,6 @@ defmodule Kantele.World.NpcActions.YitianTest do
 
   # ---- 假房间 ----
 
-
   defmodule FakeRoom do
     use GenServer
 

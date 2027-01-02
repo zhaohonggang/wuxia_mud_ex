@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.FurongJinzhen do
   @moduledoc """
   芙蓉金针（对照 `kungfu/skill/furong-jinzhen.c`）
-
+  
   暗器载体：`valid_enable("throwing")`；
   `valid_force` 接受 基本暗器/芙蓉金针 共存。
-
+  
   核对说明：
   - `xian`（金针现影）需暗器、芙蓉金针>=80、force>=120、neili>=150、目标存活且战斗中。
     内力对抗，成功造成 ap/5+random 伤害。
@@ -50,7 +50,8 @@ defmodule Kantele.Combat.Skills.FurongJinzhen do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够，没有办法练习芙蓉金针。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

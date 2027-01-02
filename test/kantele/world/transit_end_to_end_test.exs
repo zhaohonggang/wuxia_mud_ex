@@ -61,7 +61,7 @@ defmodule Kantele.World.TransitEndToEndTest do
   end
 
   setup_all do
-    item = Enum.find(Loader.load().items, &(&1.id == "clone_lib:cart"))
+    item = Enum.find(Kantele.World.TestWorld.load().items, &(&1.id == "clone_lib:cart"))
     if item, do: Items.put(item.id, item)
     :ok
   end

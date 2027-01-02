@@ -2,7 +2,7 @@ defmodule Kantele.World.TiezhangGuZitieTest do
   @moduledoc """
   UG-05 GAP #926 定向测试：顾炎武 `ask_jiannan`（`d/tiezhang/npc/gu.c:73-87`）
   的逐字广播顺序与 message_vision 文案。
-
+  
   LPC 原序：say(intro，含两个内嵌换行) → `command("look <id>")` →
   say(看来 + RANK_D 敬称 + 赠帖) → 发字帖 →
   `message_vision("$N交给$n一幅字帖。\\n", me, ob)`；两段都 `command("say")`，
@@ -18,7 +18,7 @@ defmodule Kantele.World.TiezhangGuZitieTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     zone = Enum.find(world.zones, &(&1.id == "tiezhang"))
     gu = Map.get(zone.characters || %{}, :gu) || raise "顾炎武 not found"
 

@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.Gun.She do
   @moduledoc """
   perform「拔枪狼牙射击」（source gun/she.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持枪械（`hammer`）→
   枪械技术>=80 → 激发 `hammer` 为枪械技术 → 目标存活。
   起手广播后连出 18 击，攻击方忙乱 1。
-
+  
   核对说明：
   - `.c` 的 18 次 `COMBAT_D->do_attack(me, target, weapon, 0)`（完整 AP/DP/招架/
     伤害管线）折算为每击 `gun/10` 基础伤害 + 命中判定 `gun/2 + random(gun)` vs
@@ -212,6 +212,7 @@ defmodule Kantele.Combat.Skills.Performs.Gun.She do
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -60,7 +60,8 @@ defmodule Kantele.World.RoomActions.Zhongzhou.MiaojiaChufang do
     end)
   end
 
-  defp serve(conn, room_id, _remaining), do: Helpers.broadcast_vision(conn, room_id, @text_sold_out)
+  defp serve(conn, room_id, _remaining),
+    do: Helpers.broadcast_vision(conn, room_id, @text_sold_out)
 
   # `present("soup", this_object())`：房间地上是否有汤（测试可注入）。
   defp room_soup?(conn, room_id) do
@@ -72,7 +73,9 @@ defmodule Kantele.World.RoomActions.Zhongzhou.MiaojiaChufang do
 
   defp ricewater(conn, room_id) do
     case Map.get(conn.private || %{}, :miaojia_chufang_ricewater) do
-      n when is_integer(n) -> n
+      n when is_integer(n) ->
+        n
+
       _ ->
         case Room.get_state_by_id(room_id, @ricewater_key) do
           n when is_integer(n) -> n

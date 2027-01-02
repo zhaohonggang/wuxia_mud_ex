@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.PoyangJian do
   @moduledoc """
   武学实装「poyang-jian」（源 poyang-jian.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（末式「极意」已按 LPC 公式实装，见 @ultimate + ultimate_values/2）
@@ -157,7 +157,8 @@ defmodule Kantele.Combat.Skills.PoyangJian do
       character.meta.vitals.neili < 130 ->
         {:error, "你的内力不够练破阳冷光剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -217,7 +218,7 @@ defmodule Kantele.Combat.Skills.PoyangJian do
     end
   end
 
-    @doc """
+  @doc """
   学习门槛（对照 `poyang-jian.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
   @impl true
@@ -227,14 +228,19 @@ defmodule Kantele.Combat.Skills.PoyangJian do
     cond do
       Skill.wielded_skill_type(character) != "sword" ->
         {:error, "你使用的武器不对。\n"}
+
       Stats.effective(stats, "force") < 150 ->
         {:error, "你的内功火候不够，不能学习破阳冷光剑。\n"}
+
       not is_integer(max_neili) or max_neili < 1800 ->
         {:error, "你的内力修为不够，不能学习破阳冷光剑。\n"}
+
       Stats.skill(stats, "sword") < 100 ->
         {:error, "你的基本剑法火候不够，不能学习破阳冷光剑。\n"}
+
       Stats.skill(stats, "sword") < Stats.skill(stats, id()) ->
         {:error, "你的基本剑法水平有限，无法领会更高深的破阳冷光剑。\n"}
+
       true ->
         :ok
     end
@@ -242,9 +248,10 @@ defmodule Kantele.Combat.Skills.PoyangJian do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
-@impl true
+  @impl true
   def perform_list() do
     %{
       "long" => Kantele.Combat.Skills.Performs.PoyangJian.Long,

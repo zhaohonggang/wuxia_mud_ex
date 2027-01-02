@@ -29,7 +29,7 @@ end
 defmodule Kantele.World.HangzhouCommentsTest do
   @moduledoc """
   #56 `data/world/hangzhou.comments.txt`（964 行 / 55 块）清理回归测试。
-
+  
   覆盖：
   - `kedian` / `kedian3` / `tiejiangpu` `valid_leave`；`liuzhuang do_knock`；
   - `loveroom` `do_broadcast` / `valid_leave` / `init`（食物/饮水减半）；
@@ -63,7 +63,7 @@ defmodule Kantele.World.HangzhouCommentsTest do
   @shuzhi "hangzhou:shuzhi"
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do

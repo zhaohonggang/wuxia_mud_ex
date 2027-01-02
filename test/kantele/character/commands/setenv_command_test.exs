@@ -14,7 +14,18 @@ defmodule Kantele.Character.SetenvCommandTest do
 
   defp admin() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "admin-1",
@@ -23,13 +34,29 @@ defmodule Kantele.Character.SetenvCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{"wiz_level" => 5},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
   defp wizard() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "wiz-1",
@@ -38,13 +65,29 @@ defmodule Kantele.Character.SetenvCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{"wiz_level" => 1},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
   defp mortal() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "mortal-1",
@@ -53,7 +96,12 @@ defmodule Kantele.Character.SetenvCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
@@ -112,10 +160,11 @@ defmodule Kantele.Character.SetenvCommandTest do
       char = %{
         admin()
         | meta: %{
-          admin().meta
-          | env: %{ "brief" => "1", "autogold" => "1" }
-        }
+            admin().meta
+            | env: %{"brief" => "1", "autogold" => "1"}
+          }
       }
+
       conn = build_conn(char)
       conn = SetenvCommand.run(conn, %{"arg" => "brief"})
       text = output_text(conn)
@@ -129,10 +178,11 @@ defmodule Kantele.Character.SetenvCommandTest do
       char = %{
         admin()
         | meta: %{
-          admin().meta
-          | env: %{ "oldkey" => "oldval" }
-        }
+            admin().meta
+            | env: %{"oldkey" => "oldval"}
+          }
       }
+
       conn = build_conn(char)
       conn = SetenvCommand.run(conn, %{"arg" => "newkey newval\noldkey"})
       text = output_text(conn)

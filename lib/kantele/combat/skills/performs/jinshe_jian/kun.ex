@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JinsheJian.Kun do
   @moduledoc """
   perform「蛇困愁城」（source jinshe-jian/kun.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 手持 sword →
   目标不在忙乱中 → 金蛇剑法>=140 → 激发 sword 为金蛇剑法 →
   真气>=200 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Kun do
   命中播报「手忙脚乱」、目标忙乱 `1+random(level/13)`、攻击方忙乱 1；
   未命中播报「镇定解招」、攻击方忙乱 2。
   攻击方无条件扣 140 真气。
-
+  
   核对说明：
   - 命中判定需目标 `dodge`，故两支文案与双方忙乱均在目标侧结算
     （攻击方忙乱经 `Performs.feedback/3` 回传）；
@@ -220,12 +220,11 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Kun do
       Performs.feedback(attacker, 0, 2)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$n看破了$N的企图，镇定解招，一丝不乱。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$n看破了$N的企图，镇定解招，一丝不乱。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

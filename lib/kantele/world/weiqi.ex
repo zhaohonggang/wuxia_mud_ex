@@ -99,9 +99,14 @@ defmodule Kantele.World.Weiqi do
     board =
       if rem(handicap, 2) == 1 do
         board = put(board, 9 * 19 + 9, @black)
-        Enum.reduce(0..(handicap - 2)//1, board, fn i, b -> put(b, Enum.at(@h_list, i), @black) end)
+
+        Enum.reduce(0..(handicap - 2)//1, board, fn i, b ->
+          put(b, Enum.at(@h_list, i), @black)
+        end)
       else
-        Enum.reduce(0..(handicap - 1)//1, board, fn i, b -> put(b, Enum.at(@h_list, i), @black) end)
+        Enum.reduce(0..(handicap - 1)//1, board, fn i, b ->
+          put(b, Enum.at(@h_list, i), @black)
+        end)
       end
 
     {board, "white"}
@@ -200,7 +205,8 @@ defmodule Kantele.World.Weiqi do
       cond do
         # n>1：提子多于一个，解劫
         n > 1 ->
-          {:ok, %{state | board: board1, jie_flag: @no_jie, jie_x_ban: nil, jie_y_ban: nil}, false}
+          {:ok, %{state | board: board1, jie_flag: @no_jie, jie_x_ban: nil, jie_y_ban: nil},
+           false}
 
         # n==1：打劫判定
         n == 1 ->
@@ -208,6 +214,7 @@ defmodule Kantele.World.Weiqi do
             {:error, :jie_banned}
           else
             {ex, ey} = eat_pos
+
             {:ok, %{state | board: board1, jie_flag: @jie_possible, jie_x_ban: ex, jie_y_ban: ey},
              false}
           end
@@ -217,7 +224,8 @@ defmodule Kantele.World.Weiqi do
           if no_qi(board1, bsize, x, y) do
             {:error, :no_qi_banned}
           else
-            {:ok, %{state | board: board1, jie_flag: @no_jie, jie_x_ban: nil, jie_y_ban: nil}, false}
+            {:ok, %{state | board: board1, jie_flag: @no_jie, jie_x_ban: nil, jie_y_ban: nil},
+             false}
           end
       end
     end
@@ -307,7 +315,9 @@ defmodule Kantele.World.Weiqi do
     else
       seen = MapSet.put(seen, {x, y})
       # 先取同色邻（用未改动前的盘判定），再落空
-      nbrs = Enum.filter(neighbors(x, y, bsize), fn {nx, ny} -> at(board, nx * bsize + ny) == color end)
+      nbrs =
+        Enum.filter(neighbors(x, y, bsize), fn {nx, ny} -> at(board, nx * bsize + ny) == color end)
+
       board = put(board, x * bsize + y, @blank)
       remove_flood(board, bsize, nbrs ++ rest, seen, color, count + 1)
     end
@@ -342,10 +352,18 @@ defmodule Kantele.World.Weiqi do
   """
   def undo(state) do
     cond do
-      state.status == @status_not_playing -> {:error, :not_playing}
-      state.status != @status_wuzi -> {:error, :not_wuzi}
-      state.started == 0 -> {:error, :not_started}
-      state.undoed == 1 -> {:error, :undoed}
+      state.status == @status_not_playing ->
+        {:error, :not_playing}
+
+      state.status != @status_wuzi ->
+        {:error, :not_wuzi}
+
+      state.started == 0 ->
+        {:error, :not_started}
+
+      state.undoed == 1 ->
+        {:error, :undoed}
+
       true ->
         case translate(state.lastmove, state.bsize) do
           {:ok, x, y} ->

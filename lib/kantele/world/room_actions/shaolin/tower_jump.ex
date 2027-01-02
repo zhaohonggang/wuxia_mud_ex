@@ -61,14 +61,14 @@ defmodule Kantele.World.RoomActions.Shaolin.TowerJump do
 
     cond do
       i < 50 ->
-          character = Support.put_temp(Support.current(conn), "die_reason", @die_reason)
-          conn |> Support.save(character) |> Break.die()
+        character = Support.put_temp(Support.current(conn), "die_reason", @die_reason)
+        conn |> Support.save(character) |> Break.die()
 
       i < 125 ->
-          Support.unconcious(conn)
+        Support.unconcious(conn)
 
       true ->
-          land_safely(conn, dest, i, ging_cost, qi_cost)
+        land_safely(conn, dest, i, ging_cost, qi_cost)
     end
   end
 
@@ -79,7 +79,11 @@ defmodule Kantele.World.RoomActions.Shaolin.TowerJump do
 
     stats =
       if i > 175 and dodge < 200 do
-        Support.improve(character.meta.stats, "dodge", 1 + Support.random(Support.attr(character, :dex)))
+        Support.improve(
+          character.meta.stats,
+          "dodge",
+          1 + Support.random(Support.attr(character, :dex))
+        )
       else
         character.meta.stats
       end

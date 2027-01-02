@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.FeifengWhip do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N向上跃起，一招「凤凰展翅」，手中$w自下而上，击向$n的脸颊",
@@ -142,5 +141,4 @@ defmodule Kantele.Combat.Skills.FeifengWhip do
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

@@ -85,13 +85,15 @@ defmodule Kantele.World.RoomActions.Death.Qinglongtan.Xun do
 
   defp start_busy(conn, character) do
     combat = Combat.start_busy(character.meta.combat || %Combat{}, 5)
+
     character = %{
       character
       | meta: %{
-        character.meta
-        | combat: combat
-      }
+          character.meta
+          | combat: combat
+        }
     }
+
     put_character(conn, character)
   end
 
@@ -105,6 +107,7 @@ defmodule Kantele.World.RoomActions.Death.Qinglongtan.Xun do
       },
       @xun_delay_ms
     )
+
     conn
   end
 

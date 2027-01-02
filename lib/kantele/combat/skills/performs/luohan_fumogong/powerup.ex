@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LuohanFumogong.Powerup do
   @moduledoc """
   exert「powerup / 罗汉伏魔神功加力」（source luohan-fumogong/powerup.c，inherit F_CLEAN_UP）
-
+  
   自身加力：门槛（按 .c 顺序）→ 少林派或喝过玄冰碧火酒（道具标记未建模，暂免检）→
   仅自身 → 真气>=150 → 未在运功中（`powerup`）。
   广播（按「有酒且少林派」/「少林派」/「其余」三条互斥文案）后按 skill 给
   `apply/attack`、`apply/defense`（各 `skill/3`）临时加成，置 `powerup` 标记，
   扣真气 100；持续 `skill` 秒后由 `remove_effect` 回收（本引擎以 buff 到期回执承担）；
   战斗中忙乱 3 轮。
-
+  
   核对说明：
   - `.c` 的 `userp(me) && fam != "少林派" && ! me->query("skybook/item/xuanbingjiu")`
     含未建模的门派/任务道具门槛；道具是**或**条件，单独按门派判定会误拦「非少林派但持有
@@ -103,6 +103,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanFumogong.Powerup do
     #      me->start_call_out((: call_other, __FILE__, "remove_effect", me, skill / 3 :), skill);
     #      if (me->is_fighting()) me->start_busy(3);
     fam = Family.name(Map.get(character.meta, :family, %{}))
+
     # `skybook/item/xuanbingjiu`（喝过玄冰碧火酒）是 set() 属性仓库（`meta.env`）里的任务
     # 道具标记，本引擎中不可得 → 「有酒且少林派」分支实际不可达，保留以对齐 .c。
     env = Map.get(character.meta, :env, %{}) || %{}

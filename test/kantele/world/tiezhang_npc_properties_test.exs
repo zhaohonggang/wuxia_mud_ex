@@ -1,7 +1,7 @@
 defmodule Kantele.World.TiezhangNpcPropertiesTest do
   @moduledoc """
   UG-05 GAP #929 定向测试：铁掌帮 NPC 银两 / coagents / accept_fight 动态敬称。
-
+  
   LPC 权威：
     - `kungfu/class/tiezhang/fen.c:58-60,78`：`coagents(startroom=/d/tiezhang/wztang,
       id="qiu qianren")` + `add_money("silver", 200)`；
@@ -16,7 +16,7 @@ defmodule Kantele.World.TiezhangNpcPropertiesTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, key) do

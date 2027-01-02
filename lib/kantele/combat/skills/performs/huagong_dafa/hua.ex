@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
   @moduledoc """
   exert「hua」（source huagong-dafa/hua.c，inherit F_SSERVER）
-
+  
   门槛（按 `.c` 顺序）：房间非 no_fight → 目标存在（非自身）→ 目标种族为人类 →
   自身非忙 → 空手 → 化功大法>=100 → 真气>=120 →
   目标 neili>=10 且 max_neili>=10 → 目标 max_neili <= 自身 max_neili*4/3。
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
   成功则目标 max_neili 减少 `random(4) + (化功-90)/8`（下限 0）、
   目标 busy 2（若非忙），攻击方忙乱 `2+random(2)`、扣 100 真气；
   失手则广播化解文案，攻击方忙乱 `2+random(3)`、扣 100 真气。
-
+  
   核对说明：
   - 房间 `no_fight` 经 `character.meta.room` 读取（同 `hamagong/tan.ex`）；
   - `me->want_kill(target)` / `target->kill_ob(me)` 的敌对标记未在引擎侧建模；
@@ -186,7 +186,9 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
           attacker: ref(character),
           perform_id: @perform_id,
           level: lvl,
-          sp: Stats.skill(character.meta.stats, "force") + Stats.skill(character.meta.stats, "dodge"),
+          sp:
+            Stats.skill(character.meta.stats, "force") +
+              Stats.skill(character.meta.stats, "dodge"),
           rng: rng
         }
       })
@@ -231,7 +233,11 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
       #      if (target->query("max_neili") < 1) target->set("max_neili", 0);
       #      if (! target->is_busy()) target->start_busy(2);
       amount = Engine.rand(rng, 4) + div(lvl - 90, 8)
-      vitals = %{character.meta.vitals | max_neili: max(character.meta.vitals.max_neili - amount, 0)}
+
+      vitals = %{
+        character.meta.vitals
+        | max_neili: max(character.meta.vitals.max_neili - amount, 0)
+      }
 
       combat =
         if Combat.busy?(character.meta.combat) do
@@ -243,7 +249,10 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
       character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
       # LPC: if (! target->is_killing(me)) target->kill_ob(me);
-      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      character = %{
+        character
+        | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+      }
 
       # LPC: me->start_busy(2 + random(2)); me->add("neili", -100);
       Performs.feedback(attacker, 100, 2 + Engine.rand(rng, 2))
@@ -258,15 +267,17 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Hua do
       Performs.feedback(attacker, 100, 2 + Engine.rand(rng, 3))
 
       # LPC: if (! target->is_killing(me)) target->kill_ob(me);
-      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      character = %{
+        character
+        | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+      }
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p看破了$P的企图，内力猛地一震，借势溜了开去。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p看破了$P的企图，内力猛地一震，借势溜了开去。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // hua.c
   # 

@@ -15,7 +15,7 @@ defmodule Kantele.World.OuyangGiveItemTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     case Items.start_link(name: Items) do
       {:ok, _pid} -> :ok

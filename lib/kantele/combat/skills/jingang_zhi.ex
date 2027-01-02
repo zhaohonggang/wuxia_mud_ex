@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.JingangZhi do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N身体半蹲，右指中宫直进，一式「降龙伏虎」击向$n的$l",
@@ -119,7 +118,7 @@ defmodule Kantele.Combat.Skills.JingangZhi do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练大力金刚指必须空手。\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -140,13 +139,13 @@ defmodule Kantele.Combat.Skills.JingangZhi do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练大力金刚指必须空手。\n"}
 
       Stats.skill(stats, "force") < 60 ->
         {:error, "你的内功火候不够，无法学大力金刚指。\n"}
 
-      (Stats.str(stats) < 30) or (Stats.con(stats) < 32) ->
+      Stats.str(stats) < 30 or Stats.con(stats) < 32 ->
         {:error, "你的先天条件不够，无法学大力金刚指。\n"}
 
       not is_nil(max_neili) and max_neili < 300 ->
@@ -184,5 +183,4 @@ defmodule Kantele.Combat.Skills.JingangZhi do
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

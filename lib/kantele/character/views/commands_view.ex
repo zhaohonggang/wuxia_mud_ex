@@ -8,7 +8,9 @@ defmodule Kantele.Character.CommandsView do
   alias Kalevala.Character.Conn.EventText
 
   def render("index", %{commands: commands}) do
-    lines = ["可用命令："] ++ Enum.map(commands, fn command -> render("_command", %{command: command}) end)
+    lines =
+      ["可用命令："] ++ Enum.map(commands, fn command -> render("_command", %{command: command}) end)
+
     %EventText{
       topic: "Commands.Index",
       data: %{commands: commands},

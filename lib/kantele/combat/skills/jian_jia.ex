@@ -40,7 +40,8 @@ defmodule Kantele.Combat.Skills.JianJia do
       character.meta.vitals.qi < 30 ->
         {:error, "你现在口干舌燥，实在是太累了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

@@ -235,14 +235,12 @@ defmodule Kantele.Character.BeastTaming do
     combat = Map.get(meta, :combat)
     vitals = Map.get(meta, :vitals)
 
-    not (
-      (is_map(combat) and Map.get(combat, :dead) == true) or
-        Map.get(meta, :dead) == true or
-        Map.get(attrs, "ghost") == true or
-        Map.get(attrs, "not_living") == true or
-        (is_binary(status) and String.contains?(status, "尸体")) or
-        (is_map(vitals) and is_integer(Map.get(vitals, :qi)) and Map.get(vitals, :qi) <= 0)
-    )
+    not ((is_map(combat) and Map.get(combat, :dead) == true) or
+           Map.get(meta, :dead) == true or
+           Map.get(attrs, "ghost") == true or
+           Map.get(attrs, "not_living") == true or
+           (is_binary(status) and String.contains?(status, "尸体")) or
+           (is_map(vitals) and is_integer(Map.get(vitals, :qi)) and Map.get(vitals, :qi) <= 0))
   end
 
   @doc "LPC `ob->is_fighting()`（BeastState 的敌人表 + 快照里的 combat）"

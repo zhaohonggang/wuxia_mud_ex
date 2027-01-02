@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.SanfenJianshu.Haishi do
   @moduledoc """
   perform「海市蜃楼」（对照 `kungfu/skill/sanfen-jianshu/haishi.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 持剑 → 基本剑法>=150 →
   三分剑术>=150 → 基本轻功>=150 → 真气>=200 → 目标存活。
   起手广播后攻击方无条件扣 150 真气并忙乱 `1 + random(2)`；命中判定
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.SanfenJianshu.Haishi do
   `damage = ap/2 + random(ap)`、外伤 70；再判 `ap/3 + random(ap)` 对同一
   闪避值，又中则 `damage = ap/2 + random(ap/2)`、外伤 80 并追加第二段
   刺中文案；未命中只发避招文案。
-
+  
   核对说明：
   - 起手文案被 `+ weapon->name() +` 切成两段（`.c` 里 `逼向$n` 与 `！\n\n`
     之间只有颜色宏，抽取器已合并成一体），故起手用 list + `Enum.join("")`；
@@ -262,6 +262,7 @@ defmodule Kantele.Combat.Skills.Performs.SanfenJianshu.Haishi do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // haishi.c 海市蜃楼
   # 

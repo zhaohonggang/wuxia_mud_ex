@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.HanbingZhang.Han do
   @moduledoc """
   perform「极天寒掌」（source hanbing-zhang/han.c，inherit F_SSERVER）
-
+  
   门槛（按 `.c` 顺序）：已学此招 → 目标在战斗中 → 空手（主/副兵器皆无）→
   寒冰掌>=160 → 准备寒冰掌 → 内功>=180 → 真气>=500 → 目标存活。
   起手广播后按 `ap/2 + random(ap) > 目标 parry`（`ap = strike`）判定：
   命中则伤 `寒冰掌 + random(寒冰掌)`、qi 上限伤 60%，攻击方忙乱 3、扣 220 真气；
   失手则攻击方忙乱 4、扣 120 真气。
-
+  
   核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., UNARMED_ATTACK, damage, 60, 文案)` 折算为
     目标侧 `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*60/100)`；
@@ -221,6 +221,7 @@ defmodule Kantele.Combat.Skills.Performs.HanbingZhang.Han do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

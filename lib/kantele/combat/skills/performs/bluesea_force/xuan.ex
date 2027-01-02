@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Xuan do
   @moduledoc """
   perform「玄黄连环掌」（source bluesea-force/perform/xuan.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 真气>=200 → 南海玄功>=150 →
   激发 strike 为南海玄功 → 准备 strike 招式 → 目标存活。
   ap = `南海玄功/2 + random(南海玄功)`，dp = 目标 `基本内功*2/3`（目标侧计算）。
   命中：连击数 `5 + random(5)`；失手：连击数恒 5。
   攻击方扣 `连击数*20` 真气并忙乱 `1+random(7)`。
-
+  
   核对说明：
   - LPC `me->add_temp("apply/attack", count)`（count=南海玄功/5）为出击期间的临时加成，
     折算为每击命中/伤害基数的一部分（与 `biluo_zhang/lian.ex` 同构），
@@ -91,7 +91,8 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Xuan do
       Stats.skill(stats, "bluesea-force") < 150 ->
         {:error, "你的南海玄功火候不够，无法施展玄黄连环掌！\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -170,7 +171,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Xuan do
 
     {vitals, combat} =
       Enum.reduce(1..strikes, {character.meta.vitals, character.meta.combat}, fn k,
-                                                                               {v_acc, c_acc} ->
+                                                                                 {v_acc, c_acc} ->
         # LPC: if (i > 4 && ! target->is_busy()) target->start_busy(1);
         # 折算 while (i--) 的后置自减语义：k 为 1 起计的第 k 击时循环变量已变为
         # strikes - k，故条件为 k < strikes - 4。

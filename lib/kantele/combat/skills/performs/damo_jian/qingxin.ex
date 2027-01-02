@@ -1,16 +1,16 @@
 defmodule Kantele.Combat.Skills.Performs.DamoJian.Qingxin do
   @moduledoc """
   清心剑「qingxin」（对照 `kungfu/skill/damo-jian/qingxin.c`）
-
+  
   门槛：达摩剑>=200、force ap（sword+force）、neili>=300、锻造 sword 为达摩剑、
   目标存活且战斗中、目标未中清心剑。
-
+  
   攻击方扣 200 内力并忙乱 1 回合（同步执行，同 LPC）；随后发 `perform-incoming`。
   目标侧 `resolve_incoming/4`：目标未运「powerup」则守方安然无恙；
   否则判 `ap/2 + random(ap)` vs 目标 `force*2`；命中则抽走目标 temp 的
   attack/defense 加成并挂 `damo-qingxin` buff，`ap/20` 秒后由
   `combat/buff-expire` 加回（文案「你觉得力气恢复了一些」）。
-
+  
   核对说明：
   - LPC 门槛在攻击侧查目标 `damo_qingxin`，本引擎敌列表只存引用快照，
     叠防改由目标侧幂等处理（重复命中直接再次覆盖）；

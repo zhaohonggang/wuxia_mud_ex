@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ZhuihunJian do
   @moduledoc """
   武学实装「zhuihun-jian」（源 zhuihun-jian.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -172,7 +172,8 @@ defmodule Kantele.Combat.Skills.ZhuihunJian do
       character.meta.vitals.neili < 90 ->
         {:error, "你的内力不够，无法练习追魂夺命剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -184,7 +185,7 @@ defmodule Kantele.Combat.Skills.ZhuihunJian do
     personality = personality_of(character)
 
     cond do
-      (personality != "心狠手辣") and (personality != "国士无双") ->
+      personality != "心狠手辣" and personality != "国士无双" ->
         {:error, "你只觉追魂夺命剑毒辣无比，并无精奇之举，不学也罢。\n"}
 
       Stats.dex(stats) < 24 ->

@@ -12,9 +12,7 @@ defmodule Kantele.Character.ItemView do
     description = Kalevala.Output.Tags.escape_attribute(item.description)
 
     [
-      ~i({item-instance id="#{item_instance.id}" context="#{context}" name="#{name_attribute}" description="#{
-        description
-      }"}),
+      ~i({item-instance id="#{item_instance.id}" context="#{context}" name="#{name_attribute}" description="#{description}"}),
       render("name", %{item: item, display: display}),
       ~i({/item-instance})
     ]

@@ -37,8 +37,7 @@ defmodule Kantele.Character.LogCommand do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 log 玩家日志记录机制（LPC cmds/arch/log.c）。\n" <> "底层 EXAMINE_D / 日志记录逻辑留待后续补齐。\n"
+          text: "EX 暂无 log 玩家日志记录机制（LPC cmds/arch/log.c）。\n" <> "底层 EXAMINE_D / 日志记录逻辑留待后续补齐。\n"
         })
     end
   end

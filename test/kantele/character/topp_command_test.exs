@@ -106,12 +106,12 @@ defmodule Kantele.Character.ToppCommandTest do
       sources = %{family: @family, league: @league}
 
       assert run(%{}, sources) ==
-               (build(sources) |> Top2Command.run(%{}) |> output_text())
+               build(sources) |> Top2Command.run(%{}) |> output_text()
     end
 
     test "与 top2 的非法参数输出完全一致" do
       assert run(%{"category" => "nope"}) ==
-               (build() |> Top2Command.run(%{"category" => "nope"}) |> output_text())
+               build() |> Top2Command.run(%{"category" => "nope"}) |> output_text()
     end
   end
 

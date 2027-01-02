@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.TiannanStep do
   @moduledoc """
   武学实装「tiannan-step」（源 tiannan-step.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.TiannanStep do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练天南身法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -41,7 +42,7 @@ defmodule Kantele.Combat.Skills.TiannanStep do
     "$n身随意转，一招「乘风而去」倏地往一旁挪开了三尺，避过了这一招。\n",
     "可是$n侧身一让，一招「鲧化大鹏」$N这一招扑了个空。\n",
     "却见$n足不点地，一招「青云直上」往旁窜开数尺，躲了开去。\n",
-    "$n身形微晃，一招「凤翔九天」有惊无险地避开了$N这一招。\n",
+    "$n身形微晃，一招「凤翔九天」有惊无险地避开了$N这一招。\n"
   ]
 
   @impl true

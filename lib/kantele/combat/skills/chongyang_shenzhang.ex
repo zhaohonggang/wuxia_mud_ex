@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.ChongyangShenzhang do
   @moduledoc """
   武学实装「chongyang-shenzhang」（源 chongyang-shenzhang.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：静态招式 9 式、valid_enable（strike/parry）、practice_cost（qi 60 / neili 0）、
   valid_learn（空手/max_neili 800/force 100/strike 基础/strike 等级）、query_skill_name、
   perform_list（lian）。
-
+  
   核对说明：
   - query_action/3 已实现 LPC NewRandom(i, 5, level/5)（chongyang-shenzhang.c 使用
     d=5，区别于大多数技能的 d=20）。
@@ -157,7 +157,7 @@ defmodule Kantele.Combat.Skills.ChongyangShenzhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练重阳神掌必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 800 ->

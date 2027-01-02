@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.CanheZhi.Zhi do
   @moduledoc """
   perform「七星指穴」（source canhe-zhi/zhi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 目标未忙乱 →
   参合指>=120 → 真气>=150 → 激发 finger 为参合指 → 准备 finger 招式 → 目标存活。
   前置广播；攻击方扣 120 真气并先忙乱 1。
@@ -119,7 +119,8 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Zhi do
       Stats.skill(stats, "canhe-zhi") < 120 ->
         {:error, "你的参合指修为有限，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -140,7 +141,8 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Zhi do
       not prepared_canhe?(stats) ->
         {:error, "你现在没有准备使用参合指, 难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -210,8 +212,7 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Zhi do
       combat = Combat.start_busy(character.meta.combat, div(ap, 20) + Engine.rand(rng, 4))
       character = %{character | meta: %{character.meta | combat: combat}}
 
-      result =
-        Messages.interpolate("结果只听“噗噗噗”数声，$p竟被$P以指力封住穴道，动弹不得。\n", bindings)
+      result = Messages.interpolate("结果只听“噗噗噗”数声，$p竟被$P以指力封住穴道，动弹不得。\n", bindings)
 
       conn
       |> Broadcast.publish(result)
@@ -221,8 +222,7 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Zhi do
       #      me->start_busy(2);
       Performs.feedback(attacker, 0, 2)
 
-      result =
-        Messages.interpolate("可是$p看破了$P的企图，轻轻一跃，躲开了这一招。\n", bindings)
+      result = Messages.interpolate("可是$p看破了$P的企图，轻轻一跃，躲开了这一招。\n", bindings)
 
       conn
       |> Broadcast.publish(result)

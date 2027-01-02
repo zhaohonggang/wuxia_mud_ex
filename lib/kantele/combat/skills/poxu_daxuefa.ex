@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.PoxuDaxuefa do
   @moduledoc """
   武学实装「poxu-daxuefa」（源 poxu-daxuefa.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -95,7 +95,8 @@ defmodule Kantele.Combat.Skills.PoxuDaxuefa do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练破虚打穴法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -112,10 +113,10 @@ defmodule Kantele.Combat.Skills.PoxuDaxuefa do
       Stats.skill(stats, "force") < 80 ->
         {:error, "你的内功火候太浅。\n"}
 
-      (Stats.skill(stats, "dagger") < 50) and (Stats.skill(stats, "finger") < 50) ->
+      Stats.skill(stats, "dagger") < 50 and Stats.skill(stats, "finger") < 50 ->
         {:error, "你基本短兵和基本指法水平有限，无法学习破虚打穴法。\n"}
 
-      (Stats.skill(stats, "dagger") < lvl) and (Stats.skill(stats, "finger") < lvl) ->
+      Stats.skill(stats, "dagger") < lvl and Stats.skill(stats, "finger") < lvl ->
         {:error, "你基本短兵或基本指法水平有限，无法领会更高深的破虚打穴法。\n"}
 
       true ->

@@ -35,7 +35,11 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhen do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "jiuyin-shengong")
-    ap = Stats.skill(stats, "whip") + Stats.skill(stats, "force") + Stats.skill(stats, "martial-cognize")
+
+    ap =
+      Stats.skill(stats, "whip") + Stats.skill(stats, "force") +
+        Stats.skill(stats, "martial-cognize")
+
     damage = ap + Engine.rand(rng, div(ap, 2))
 
     with {:ok, target} <- target(combat),
@@ -133,11 +137,12 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhen do
     weapon_name = Map.get(weapon, :name)
 
     lead =
-      "$N诡异的一笑，手中" <> weapon_name <>
+      "$N诡异的一笑，手中" <>
+        weapon_name <>
         "犹如一条银龙猛然飞向$n，正是九阴真经中的绝招「真·天诛龙蛟诀」！\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(lead, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(lead, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -164,7 +169,9 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhen do
 
     # LPC: dp = target->query_skill("force") + target->query_skill("parry")
     #          + target->query_skill("martial-cognize", 1);
-    dp = Stats.skill(stats, "force") + Stats.skill(stats, "parry") + Stats.skill(stats, "martial-cognize")
+    dp =
+      Stats.skill(stats, "force") + Stats.skill(stats, "parry") +
+        Stats.skill(stats, "martial-cognize")
 
     if div(ap * 11, 20) + Engine.rand(rng, ap) > dp do
       # LPC: 命中：do_damage(me, target, WEAPON_ATTACK, damage, 100, ...)
@@ -204,6 +211,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhen do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -1,7 +1,7 @@
 defmodule Kantele.NPC.MeInquiriesTest do
   @moduledoc """
   A-5-h 定向测试：剩余 48 条 `inquire about me (unimplemented)` 占位全数覆盖。
-
+  
   - 姚春 `Kantele.NPC.LiandanYaochun`（4 条 ask_me + 2 条 ask_yinzhen）
   - 10 名 NPC 的 `Kantele.NPC.MeInquiries`（22 条 ask_me）
   - 4 名 NPC 的 `give_item` 配置（桑土公/清虚道长/毒道人/诸葛不亮，共 11 条）
@@ -66,7 +66,7 @@ defmodule Kantele.NPC.MeInquiriesTest do
           "wudu:dujing1",
           "wudu:xingjunsan"
         ] do
-      case Enum.find(Loader.load().items, &(&1.id == id)) do
+      case Enum.find(Kantele.World.TestWorld.load().items, &(&1.id == id)) do
         nil -> :ok
         item -> Items.put(item.id, item)
       end
@@ -114,7 +114,7 @@ defmodule Kantele.NPC.MeInquiriesTest do
         "孟婆" => "Kantele.NPC.Mengpo"
       }
 
-      chars = Loader.load().characters
+      chars = Kantele.World.TestWorld.load().characters
 
       for {name, handler} <- expected do
         found = Enum.filter(chars, &(&1.name == name))
@@ -124,7 +124,7 @@ defmodule Kantele.NPC.MeInquiriesTest do
     end
 
     test "铁匠 job/工作 均为 smith_job；give_item 四 NPC 配置就位" do
-      chars = Loader.load().characters
+      chars = Kantele.World.TestWorld.load().characters
       smiths = Enum.filter(chars, &(&1.name in ["铁匠", "冯铁匠"]))
 
       for smith <- smiths do

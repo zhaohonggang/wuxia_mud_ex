@@ -69,12 +69,10 @@ defmodule Kantele.NPC.Niutou do
   defp niutou_execute(asker, _npc, keyword) do
     cond do
       keyword == "还阳" ->
-        {:ok,
-         "牛头厉声道：还阳之事自有白无常掌管，与我何干？\n你若想回阳世，去找鬼门关的白无常「ask 白无常 还阳」吧。\n"}
+        {:ok, "牛头厉声道：还阳之事自有白无常掌管，与我何干？\n你若想回阳世，去找鬼门关的白无常「ask 白无常 还阳」吧。\n"}
 
       true ->
-        {:ok,
-         "牛头看了你一眼，喝道：奈河桥北端由我把关，你这游魂休想越雷池一步。\n"}
+        {:ok, "牛头看了你一眼，喝道：奈河桥北端由我把关，你这游魂休想越雷池一步。\n"}
     end
   end
 end

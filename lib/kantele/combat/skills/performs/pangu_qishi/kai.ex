@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PanguQishi.Kai do
   @moduledoc """
   perform「开天辟地」（对照 `kungfu/skill/pangu-qishi/kai.c`）
-
+  
   门槛（按 .c 顺序）：已学此招（`.c` 的 `userp(me) && !can_perform`，文案即
   「你所使用的外功中没有这种功能。」）→ 战斗中的对手 → 持锤
   （`skill_type == "hammer"`）→ 内功>=300 → 盘古七势>=180 → 真气>=400 →
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PanguQishi.Kai do
   `ap/2 + random(ap) > dp` 命中则 `damage = ap/2 + random(ap)`、攻击方扣 500
   真气并忙乱 3 回合、目标受 `do_damage(WEAPON_ATTACK, damage, 80)`；
   否则攻击方扣 300 真气并忙乱 4 回合、广播「如中败絮」文案。
-
+  
   核对说明：
   - `ap` 含攻击方 `str`，只能由攻击方计算并经事件 data 传给目标侧；
     `dp` 含目标 `con`，在目标侧计算（同 `riyue_lun/po.ex` 的形状）；
@@ -218,7 +218,12 @@ defmodule Kantele.Combat.Skills.Performs.PanguQishi.Kai do
     {conn, character} =
       if hit do
         damage = div(ap, 2) + Engine.rand(rng, ap)
-        vitals = character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage * 80, 100))
+
+        vitals =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * 80, 100))
+
         character = %{character | meta: %{character.meta | vitals: vitals}}
         Performs.feedback(attacker, 500, 3)
 
@@ -245,6 +250,7 @@ defmodule Kantele.Combat.Skills.Performs.PanguQishi.Kai do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

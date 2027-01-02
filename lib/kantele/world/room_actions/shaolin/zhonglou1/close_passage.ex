@@ -66,6 +66,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Zhonglou1.ClosePassage do
       Room.tell_room(%Room{id: @room_id}, @arrival_vision)
 
       players = players_in(@room_id)
+
       Enum.each(1..4, fn _ ->
         case Spawn.npc(@room_id, @npc_id) do
           {:ok, npc} ->
@@ -99,5 +100,4 @@ defmodule Kantele.World.RoomActions.Shaolin.Zhonglou1.ClosePassage do
   catch
     _, _ -> []
   end
-
 end

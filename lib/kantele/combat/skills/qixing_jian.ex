@@ -141,7 +141,8 @@ defmodule Kantele.Combat.Skills.QixingJian do
       character.meta.vitals.neili < 40 ->
         {:error, "你的内力不够练七星剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -157,9 +158,9 @@ defmodule Kantele.Combat.Skills.QixingJian do
   def perform_list() do
     %{"xing" => Kantele.Combat.Skills.Performs.QixingJian.Xing}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

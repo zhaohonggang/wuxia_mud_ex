@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.HuilongZhang.Baiwei do
   @moduledoc """
   perform「神龙摆尾」（source huilong-zhang/baiwei.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 持杖 → 回龙杖>=80 →
   少林心法>=80 → 真气>=600。起手广播后连出 4 次快击
   （`COMBAT_D->do_attack(me, target, weapon, TYPE_QUICK)`），
   攻击方扣 100 真气并忙乱 `1+random(2)`（均为无条件）。
-
+  
   核对说明：
   - `.c` 顶部的 `extra = huilong-zhang + staff` 全程未被引用（死代码），
     未在 Elixir 侧保留；
@@ -174,6 +174,7 @@ defmodule Kantele.Combat.Skills.Performs.HuilongZhang.Baiwei do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <weapon.h>

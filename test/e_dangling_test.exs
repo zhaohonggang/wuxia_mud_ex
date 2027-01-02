@@ -16,7 +16,7 @@ defmodule EDanglingTest do
 
   @tag :world_data
   test "baituo/gebi east reaches xiyu/shamo10" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     gebi = Enum.find(world.rooms, fn r -> r.id == "baituo:gebi" end)
     east = Enum.find(gebi.exits, fn e -> e.exit_name == "east" end)
 
@@ -28,7 +28,7 @@ defmodule EDanglingTest do
 
   @tag :world_data
   test "city/guangchang liuxi exit now reaches liuxi/guangchang" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     gc = Enum.find(world.rooms, fn r -> r.id == "city:guangchang" end)
     liuxi = Enum.find(gc.exits, fn e -> e.exit_name == "liuxi" end)
 
@@ -44,7 +44,7 @@ defmodule EDanglingTest do
 
   @tag :world_data
   test "liuxi/guangchang has a way back to city/guangchang" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     lg = Enum.find(world.rooms, fn r -> r.id == "liuxi:guangchang" end)
 
     assert Enum.any?(lg.exits, fn e -> e.end_room_id == "city:guangchang" end),

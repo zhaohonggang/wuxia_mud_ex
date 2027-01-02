@@ -100,7 +100,10 @@ defmodule Kantele.Combat.SkillsDaojianGuizhenTest do
     end
 
     test "大宗师且刀剑均 >=320：其一低于本技能也放行（LPC ultrap 分支）" do
-      ultra = %{meta: %{vitals: %{max_neili: 5000}, character: "光明磊落", env: %{"opinion/ultra" => 1}}}
+      ultra = %{
+        meta: %{vitals: %{max_neili: 5000}, character: "光明磊落", env: %{"opinion/ultra" => 1}}
+      }
+
       # sword 400 / blade 340，均 >=320；本技能 400：blade 低于本技能，但 ultrap 放行
       assert DaojianGuizhen.valid_learn(stats(40, 30, 300, 400, 340, 400), ultra) == :ok
       # 大宗师但有一项 <320 仍拒

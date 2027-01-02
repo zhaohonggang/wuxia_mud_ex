@@ -1,18 +1,18 @@
 defmodule Kantele.Combat.Skills.Performs.LunhuiJian.Hui do
   @moduledoc """
   perform「真·六道轮回」（source lunhui-jian/hui.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 手持剑（`skill_type == "sword"`）
   → 基本内功>=750 → 内力上限>=7500 → 禅宗心法>=500 → 释迦轮回剑>=500 →
   激发 sword 为释迦轮回剑 → 真气>=1000 → 目标存活。
   `ap = 基本剑法 + 禅宗心法`，目标 `dp = 招架 + 禅宗心法`，`damage = ap + random(ap)`。
-
+  
   依次走过「六道」六间特殊房间，每道先出一段起手文案，再以
   `ap / 2 + random(ap) > dp` 判定命中：命中则 `do_damage(..., WEAPON_ATTACK, damage, 300, attackN)`
   （`300` 为外伤比例，即 `wound = damage * 300 / 100`），未命中则「将剑招卸于无形」。
   六道之后若攻击方 `lunhui-jian > 699`，追加「六道合一」一剑
   （`damage = lunhui-jian + random(lunhui-jian)`，外伤比例 500，附一段「卍」字符画）。
-
+  
   核对说明：
   - 「六道合一」段在 `.c` 里写作 `///* … //*/`：LPC 中 `//` 令 `/*`/`*/` 失效，该段
     实为**生效代码**（与 `longxiang/powerup.c` 里真正的 `/* … */` 块注释不同），
@@ -251,22 +251,23 @@ defmodule Kantele.Combat.Skills.Performs.LunhuiJian.Hui do
     # 六道轮回：人间道 / 畜生道 / 饿鬼道 / 修罗道 / 地狱道 / 天极道
     # （每道：先起手文案，再 `ap / 2 + random(ap) > dp` 判定，命中走 attackN，未命中「卸于无形」）
     blocks = [
-      {"\n$N左手轻轻一拨，右手所持的" <> weapon_name <> "叮呤做响，剑姿说不出的潇洒妙曼。\n",
-       &attack1/4, "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
-      {"\n却见$N面无表情，将手中" <> weapon_name <> "猛的往前一递，犹如毒蛇般噬向$n。\n",
-       &attack2/4, "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
-      {"\n$N一声长叹，左手捏着剑诀，忽闻" <> weapon_name <> "上血腥之气渐浓，朝$n迎头斩落。\n",
-       &attack3/4, "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
-      {"\n忽见$N身形微晃，顿时幻出十数个身影，十数柄" <> weapon_name <> "齐向$n刺去。\n",
-       &attack4/4, "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
-      {"\n紧接着$N" <> weapon_name <> "一颤，有若龙吟，剑身腾起一道滔天寒流，向四周扩散开去。\n",
-       &attack5/4, "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
-      {"\n$N身外化身，剑外化剑，手中" <> weapon_name <> "便似蛟龙腾空，拨云见日，天地为之失色。\n",
-       &attack6/4, "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"}
+      {"\n$N左手轻轻一拨，右手所持的" <> weapon_name <> "叮呤做响，剑姿说不出的潇洒妙曼。\n", &attack1/4,
+       "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
+      {"\n却见$N面无表情，将手中" <> weapon_name <> "猛的往前一递，犹如毒蛇般噬向$n。\n", &attack2/4,
+       "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
+      {"\n$N一声长叹，左手捏着剑诀，忽闻" <> weapon_name <> "上血腥之气渐浓，朝$n迎头斩落。\n", &attack3/4,
+       "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
+      {"\n忽见$N身形微晃，顿时幻出十数个身影，十数柄" <> weapon_name <> "齐向$n刺去。\n", &attack4/4,
+       "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
+      {"\n紧接着$N" <> weapon_name <> "一颤，有若龙吟，剑身腾起一道滔天寒流，向四周扩散开去。\n", &attack5/4,
+       "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"},
+      {"\n$N身外化身，剑外化剑，手中" <> weapon_name <> "便似蛟龙腾空，拨云见日，天地为之失色。\n", &attack6/4,
+       "可是$n收敛心神，奋力招架，将剑招卸于无形。\n"}
     ]
 
     {conn, character} =
-      Enum.reduce(blocks, {conn, character}, fn {lead, attack_fun, miss_text}, {conn, character} ->
+      Enum.reduce(blocks, {conn, character}, fn {lead, attack_fun, miss_text},
+                                                {conn, character} ->
         dao_block(conn, character, attacker, lead, attack_fun, miss_text, ap, dp, damage, rng)
       end)
 
@@ -330,8 +331,7 @@ defmodule Kantele.Combat.Skills.Performs.LunhuiJian.Hui do
         "             ┇卍┇\n" <>
         "              ＼／\n"
 
-    conn =
-      Broadcast.publish(conn, "$N集中精力，口宣佛号，手中" <> weapon_name <> art, bindings)
+    conn = Broadcast.publish(conn, "$N集中精力，口宣佛号，手中" <> weapon_name <> art, bindings)
 
     # LPC: damage = me->query_skill("lunhui-jian", 1); damage = damage + random(damage);
     damage = level + Engine.rand(rng, level)
@@ -446,8 +446,7 @@ defmodule Kantele.Combat.Skills.Performs.LunhuiJian.Hui do
             armor ->
               an = Map.get(armor, :name, "")
 
-              msg =
-                msg <> "忽听「哧啦」一声脆响，$n身着的" <> an <> "竟被$N震裂，化成块块碎片。\n"
+              msg = msg <> "忽听「哧啦」一声脆响，$n身着的" <> an <> "竟被$N震裂，化成块块碎片。\n"
 
               combat = Combat.unequip(combat, :armor)
               {%{character | meta: %{character.meta | combat: combat}}, msg}
@@ -544,6 +543,7 @@ defmodule Kantele.Combat.Skills.Performs.LunhuiJian.Hui do
       _ -> false
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

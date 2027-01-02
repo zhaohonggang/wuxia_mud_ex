@@ -53,9 +53,14 @@ defmodule Kantele.World.RoomActions.Gaochang.Entrance.Turn do
 
       String.starts_with?(arg, "huan ") ->
         dir = String.trim(String.trim_leading(arg, "huan"))
+
         cond do
-          dir == "right" -> do_twist(conn, room_id, "right")
-          dir == "left" -> do_twist(conn, room_id, "left")
+          dir == "right" ->
+            do_twist(conn, room_id, "right")
+
+          dir == "left" ->
+            do_twist(conn, room_id, "left")
+
           true ->
             Helpers.render_to_player(conn, @no_direction)
             conn
@@ -145,6 +150,7 @@ defmodule Kantele.World.RoomActions.Gaochang.Entrance.Turn do
     sc = 50 + :rand.uniform(50)
 
     stats = Map.get(character.meta, :stats) || %{}
+
     new_stats = %{
       stats
       | combat_exp: (stats.combat_exp || 0) + exp,
@@ -159,10 +165,14 @@ defmodule Kantele.World.RoomActions.Gaochang.Entrance.Turn do
       conn1
       |> put_character(character)
       |> Helpers.render_to_player(
-        @hic <> "通过这次的历练，你获得了" <> @nor <>
-        number_to_chinese(exp) <> "点经验、" <>
-        number_to_chinese(pot) <> "点潜能以及" <>
-        number_to_chinese(sc) <> "点江湖阅历。\n\n"
+        @hic <>
+          "通过这次的历练，你获得了" <>
+          @nor <>
+          number_to_chinese(exp) <>
+          "点经验、" <>
+          number_to_chinese(pot) <>
+          "点潜能以及" <>
+          number_to_chinese(sc) <> "点江湖阅历。\n\n"
       )
 
     # 4. 10 秒后自动关闭 down 出口（LPC call_out/remove_call_out）
@@ -183,13 +193,23 @@ defmodule Kantele.World.RoomActions.Gaochang.Entrance.Turn do
 
   defp max_neili(%{meta: %{stats: stats}}) when is_map(stats),
     do: stats.max_neili || 0
+
   defp max_neili(_), do: 0
 
   defp number_to_chinese(n) when is_integer(n) do
     # 简单中文数字，用于奖励文案（LPC chinese_number/1）
     case n do
-      0 -> "零"; 1 -> "一"; 2 -> "二"; 3 -> "三"; 4 -> "四"; 5 -> "五"
-      6 -> "六"; 7 -> "七"; 8 -> "八"; 9 -> "九"; 10 -> "十"
+      0 -> "零"
+      1 -> "一"
+      2 -> "二"
+      3 -> "三"
+      4 -> "四"
+      5 -> "五"
+      6 -> "六"
+      7 -> "七"
+      8 -> "八"
+      9 -> "九"
+      10 -> "十"
       _ -> Integer.to_string(n)
     end
   end

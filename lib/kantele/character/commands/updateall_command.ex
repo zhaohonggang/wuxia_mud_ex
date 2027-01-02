@@ -47,8 +47,7 @@ defmodule Kantele.Character.UpdateallCommand do
           CommandView,
           "text",
           %{
-            text:
-              "开始更新 #{arg} 下的全部档案（EX 占位，底层编译逻辑留待后续补齐）。\n"
+            text: "开始更新 #{arg} 下的全部档案（EX 占位，底层编译逻辑留待后续补齐）。\n"
           }
         )
     end

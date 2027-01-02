@@ -17,7 +17,6 @@ defmodule Kantele.World.RoomActions.City.PigRoomTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.City.PigRoomTest do
   @moduledoc """
   P5-4ad：拱猪房动作接线测试（`RoomActions.City.PigRoom`）。
@@ -47,8 +46,7 @@ defmodule Kantele.World.RoomActions.City.PigRoomTest do
 
   describe "注册表" do
     test "四间拱猪房的十个动词都指向 PigRoom" do
-      handlers =
-        ~w(do_sit do_leave do_deal do_bid do_pass do_play do_refresh do_skip do_claim)
+      handlers = ~w(do_sit do_leave do_deal do_bid do_pass do_play do_refresh do_skip do_claim)
 
       for room <- ["city:eproom", "city:nproom", "city:sproom", "city:wproom"] do
         for handler <- handlers do
@@ -345,4 +343,3 @@ defmodule Kantele.World.RoomActions.City.PigRoomTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

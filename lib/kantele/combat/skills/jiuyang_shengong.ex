@@ -92,7 +92,7 @@ defmodule Kantele.Combat.Skills.JiuyangShengong do
       "damage" => 180,
       "lvl" => 0,
       "damage_type" => "割伤"
-    },
+    }
   ]
 
   @actions_weapon [
@@ -145,7 +145,7 @@ defmodule Kantele.Combat.Skills.JiuyangShengong do
       "damage" => 420,
       "lvl" => 0,
       "damage_type" => "刺伤"
-    },
+    }
   ]
 
   @impl true
@@ -283,7 +283,7 @@ defmodule Kantele.Combat.Skills.JiuyangShengong do
         {:error, "你对基本拳脚的理解还不够，无法继续领会更高深的九阳神功。\n"}
 
       Skill.mark?(character, "can_learn/jiuyang-shengong/enable_weapon") and
-          Stats.skill(stats, "sword") < lvl and Stats.skill(stats, "blade") < lvl ->
+        Stats.skill(stats, "sword") < lvl and Stats.skill(stats, "blade") < lvl ->
         {:error, "你对刀剑功夫的理解还不够，无法继续领会更高深的九阳神功。\n"}
 
       true ->
@@ -334,7 +334,10 @@ defmodule Kantele.Combat.Skills.JiuyangShengong do
     env = Map.get(meta, :env, %{}) || %{}
     stats = Map.get(meta, :stats, %{}) || %{}
     count = Map.get(env, :reborn) || Map.get(env, "reborn") || %{}
-    count = if is_map(count), do: Map.get(count, :count) || Map.get(count, "count") || 0, else: count
+
+    count =
+      if is_map(count), do: Map.get(count, :count) || Map.get(count, "count") || 0, else: count
+
     bonus = if is_map(stats), do: Map.get(stats, :reborn) || %{}, else: %{}
 
     count > 0 or Enum.any?(bonus, fn {_k, v} -> is_number(v) and v > 0 end)

@@ -21,7 +21,7 @@ defmodule Kantele.NPC.LiwenxiuHuoTest do
   @dali_room "dali:huo_room"
 
   setup_all do
-    items = Loader.load().items
+    items = Kantele.World.TestWorld.load().items
 
     for id <- ["gaochang:map", "clone_lib:gold"] do
       case Enum.find(items, &(&1.id == id)) do
@@ -84,7 +84,7 @@ defmodule Kantele.NPC.LiwenxiuHuoTest do
 
   describe "UCL ask_handler 接线" do
     test "李文秀与霍先生都挂上了对应 ask_handler" do
-      characters = Loader.load().characters
+      characters = Kantele.World.TestWorld.load().characters
 
       liwenxius = Enum.filter(characters, &(&1.name == "李文秀"))
       assert liwenxius != []

@@ -46,8 +46,7 @@ defmodule Kantele.Character.CommandCommand do
           CommandView,
           "text",
           %{
-            text:
-              "强制执行 #{arg}（EX 占位，底层执行逻辑留待后续补齐）。\n"
+            text: "强制执行 #{arg}（EX 占位，底层执行逻辑留待后续补齐）。\n"
           }
         )
     end

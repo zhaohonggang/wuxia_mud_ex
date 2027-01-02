@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LingyuanXinfa.Break do
   @moduledoc """
   exert「以柔破钢」（source lingyuan-xinfa/break.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 目标未忙乱 → 灵元心法>=150 →
   目标存活 → 目标持有兵刃。
   起手广播后攻击方忙乱 2；以柔劲包裹对手兵刃，按
   `random(攻击方 combat_exp)` > 目标 `combat_exp/3` 判定：成功则兵刃震落
   （卸下 :weapon 装备槽）且目标忙乱 `灵元心法/20` 轮；失败则对手急急拆招闪开。
-
+  
   核对说明：
   - LPC 目标无兵器时以 notify_fail 打回攻击方；本引擎攻击方只能读到敌人
     引用快照（enemies 携带 meta 时才可查兵器），瘦引用时按有兵刃放行，
@@ -199,6 +199,7 @@ defmodule Kantele.Combat.Skills.Performs.LingyuanXinfa.Break do
         end
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // break -「以柔破钢」
   # // made by deaner

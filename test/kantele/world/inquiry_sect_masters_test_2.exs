@@ -1,14 +1,14 @@
 defmodule Kantele.World.InquirySectMastersTest2 do
   @moduledoc """
   P5-4at：门派师父 `ask_skillN` 绝招问询的数据回填 + 门控联验。
-
+  
   覆盖 5 个 NPC（LPC `kungfu/class/**` 的 ask_skill 闭包）：
     - heimuya/ren     任我行   5 门（日月神教）
     - kaifeng/wuchen  无尘道长 3 门（红花会）
     - xuedao/baoxiang 宝象     1 门（血刀门）
     - xuedao/shengdi  胜谛     1 门（血刀门）
     - guanwai/pingsi  平四     4 条纯文本问询 + 3 条传送服务（出关/办事/出去 → teleport_service）
-
+  
   断言分两层：① UCL 数据经 Loader 归一后的门控字段（含 min_levels 的
   `_`→`-` 键归一）；② 用**加载出来的真实配置**喂 `SectMaster.inquiry_grant/3`，
   验证同门派玩家过门 / 差贡献、杀气、内力时各走哪条拒绝文案。
@@ -25,7 +25,7 @@ defmodule Kantele.World.InquirySectMastersTest2 do
   alias Kantele.World.NpcInit
 
   setup_all do
-    %{world: Kantele.World.Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   # ---- NPC 定位（角色 id 是加载时生成的哈希，按 名字 + 房间 找） ----
@@ -482,5 +482,4 @@ defmodule Kantele.World.InquirySectMastersTest2 do
       assert "wudang-jiuyang" in zhang.meta.teach.no_teach
     end
   end
-
 end

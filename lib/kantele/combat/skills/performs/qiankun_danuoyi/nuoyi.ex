@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi do
   @moduledoc """
   perform「大挪移」（对照 `kungfu/skill/qiankun-danuoyi/nuoyi.c`）
-
+  
   门槛（按 .c 顺序）：战斗中的对手 → 乾坤大挪移>=50（"第二层"）→
   真气>=400 → 目标存活。（`.c` 无 `can_perform` 检查，故无「已学此招」。）
   起手广播后攻击方**无条件**忙乱 2 并扣 350 真气；随后由目标侧依
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi do
   - 介于两者之间且攻击方无其他敌人：招式失控但无人遭殃；
   - 介于两者之间且有其他敌人：招式转向该敌人，随后由目标对其连出
     `2 + random(3)` 次普通攻击。
-
+  
   核对说明：
   - `ap = 乾坤大挪移 + 内功*2/3`（第三层起再 +`level`）；`dp = 目标内功*2/3 +
     目标轻功`；`ultrap(target)` 时按源追加 `matrial-cognize`（.c 技能名拼写如此，
@@ -205,7 +205,9 @@ defmodule Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi do
     # 源技能名 `matrial-cognize` 系 LPC 拼写笔误（实际技能为 `martial-cognize`），
     # `query_skill` 对不存在的技能返回 0，故该加成为 0；此处按源逐字保留该分支
     # （`ultrap` 已由 `Kantele.Character.Reborn.ultrap?/1` 忠实建模）。
-    dp = div(Stats.skill(character.meta.stats, "force") * 2, 3) + Stats.skill(character.meta.stats, "dodge")
+    dp =
+      div(Stats.skill(character.meta.stats, "force") * 2, 3) +
+        Stats.skill(character.meta.stats, "dodge")
 
     dp =
       if Reborn.ultrap?(character) do
@@ -335,6 +337,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunDanuoyi.Nuoyi do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // nuoyi.c 大挪移
   # 

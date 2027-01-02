@@ -1,7 +1,7 @@
 defmodule Kantele.World.ZhenyuanFamilyExceptionTest do
   @moduledoc """
   #835 王维扬天刀八势 / zhenyuan.h 的商家堡例外。
-
+  
   收徒侧 permit_recruit 放行商家堡或商剑鸣弟子；授绝招侧 ask_skill6 则
   「商家堡」先过同门门、再吃专属拒绝。两侧语义相反，必须分别验证。
   """
@@ -18,7 +18,7 @@ defmodule Kantele.World.ZhenyuanFamilyExceptionTest do
   @neili_deny "你的内力修为不足，施展不出这招，等你内力有所攀升后再来找我吧。\n"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     npc =
       Enum.find(world.characters, fn character ->

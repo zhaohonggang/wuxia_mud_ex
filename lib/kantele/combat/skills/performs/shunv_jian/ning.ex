@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.ShunvJian.Ning do
   @moduledoc """
   宁氏一剑「ning」（对照 `kungfu/skill/shunv-jian/ning.c`）
-
+  
   淑女剑法单体攻击：需持剑、基本轻功>=100、基本内功>=100、淑女剑法>=100、
   激发 sword 为淑女剑法、真气>=250、目标存活。命中判定
   `ap*11/20 + random(ap) > 目标(parry+dodge)`（ap = sword + force）：命中造成
   `ap + random(ap/2)`（外伤 65%）并扣 220 真气、忙乱 `1 + random(3)`；
   未命中扣 120 真气、忙乱 2。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子走 `message_sort`，本引擎统一 `Broadcast.publish`；结果段走目标侧结算。

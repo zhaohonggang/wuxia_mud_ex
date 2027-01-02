@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
   @moduledoc """
   perform「碧焰滔天」（source chousui-zhang/tao.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 抽髓掌>=220 → 毒技>=250 →
   化功大法>=220 → 内力上限>=3000 → 真气>=3000 → 准备抽髓掌 → 运功中（powerup）→
   手中持有毒药（handing） → 目标存活。前置广播后攻击方忙乱 `4+random(4)`、
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
   - 否则 `ap = poison/2 + force`，`ap + random(ap) < 目标 dodge` 为失手
     （目标忙乱 5），命中则目标 qi 伤 `damage*2`、jing 伤 `damage/2`、
     附加 fire_poison 并忙乱 10（`damage = 1500 + random(lvl*3)`）。
-
+  
   核对说明：
   - `.c` 的 `me->query_skill("force, 1")` 系笔误（其上一行注释掉的
     `//me->query_skill("force")` 即原意），此处按原意取 `force` 等级；
@@ -275,9 +275,7 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
           bindings
         )
       )
-      |> Broadcast.publish(
-        Messages.interpolate("$N一声惨笑，长叹一声，眼前一黑，倒在了地上。\n\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$N一声惨笑，长叹一声，眼前一黑，倒在了地上。\n\n", bindings))
       # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
       |> put_character(%{
         character
@@ -289,12 +287,13 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
         # LPC: if (! target->is_busy()) target->start_busy(5);
         character = start_busy_unless(character, 5)
         # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
-        character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+        character = %{
+          character
+          | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+        }
 
         conn
-        |> Broadcast.publish(
-          Messages.interpolate("$n见势不妙，急忙腾挪身形，避开了$N的攻击。\n", bindings)
-        )
+        |> Broadcast.publish(Messages.interpolate("$n见势不妙，急忙腾挪身形，避开了$N的攻击。\n", bindings))
         |> put_character(character)
       else
         # LPC: target->receive_damage("qi", damage * 2); target->receive_damage("jing", damage / 2);
@@ -324,7 +323,10 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Tao do
         # LPC: if (! target->is_busy()) target->start_busy(10);
         character = start_busy_unless(character, 10)
         # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
-        character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+        character = %{
+          character
+          | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+        }
 
         conn
         |> Broadcast.publish(

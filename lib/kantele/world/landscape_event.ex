@@ -97,7 +97,8 @@ defmodule Kantele.World.LandscapeEvent do
   def create_event(:tianchi, now), do: schedule(:tianchi, now, {0, 0, 1, -1}, nil)
   def create_event(:wuliang, now), do: schedule(:wuliang, now, {0, 0, -15, -23}, nil)
 
-  def create_event(name, _now), do: raise ArgumentError, "unknown landscape event: #{inspect(name)}"
+  def create_event(name, _now),
+    do: raise(ArgumentError, "unknown landscape event: #{inspect(name)}")
 
   @doc "触发后重新登记（qiantang 由状态机决定 para，其余事件回到 create_event）"
   def next_schedule(:qiantang, @status_prompt, now),
@@ -154,7 +155,9 @@ defmodule Kantele.World.LandscapeEvent do
         msg =
           @hir <>
             "只见太阳一点一点的升了起来，倏的眼前一亮，只见一道光晕出现在云际，\n" <>
-            "朦朦胧胧似乎有一个人影立在当中，令人叹羡不已。\n" <> @nor <> @hig <>
+            "朦朦胧胧似乎有一个人影立在当中，令人叹羡不已。\n" <>
+            @nor <>
+            @hig <>
             "你冥冥中仿佛得到了佛主的指示，登时有茅塞顿开的感觉。\n" <> @nor
 
         effects = [
@@ -168,8 +171,7 @@ defmodule Kantele.World.LandscapeEvent do
         {
           player_actions(targets, msg, effects) ++
             [
-              {:channel, "rumor",
-               "听说峨嵋金顶佛光出现，令人叹为观止，赞叹不已。"}
+              {:channel, "rumor", "听说峨嵋金顶佛光出现，令人叹为观止，赞叹不已。"}
             ],
           nil
         }
@@ -226,7 +228,8 @@ defmodule Kantele.World.LandscapeEvent do
         msg =
           @hir <>
             "只听轰隆隆声音大做，发耳欲聩，令人心神俱摇！你抬头看去，只见\n" <>
-            "晨曦中黄果树瀑布笼罩着层层雾气，分外要人。水流飞泻，气势惊人！\n" <> @nor <>
+            "晨曦中黄果树瀑布笼罩着层层雾气，分外要人。水流飞泻，气势惊人！\n" <>
+            @nor <>
             @hig <>
             "你望着湍急的瀑布飞练，为这世间美景惊叹不已，从中不禁领悟到了武学的道理。\n" <>
             @nor
@@ -240,8 +243,7 @@ defmodule Kantele.World.LandscapeEvent do
         {
           player_actions(targets, msg, effects) ++
             [
-              {:channel, "rumor",
-               "听说黄果树激流澎湃，奇景非凡，无数游人叹羡不已。"}
+              {:channel, "rumor", "听说黄果树激流澎湃，奇景非凡，无数游人叹羡不已。"}
             ],
           nil
         }
@@ -266,7 +268,9 @@ defmodule Kantele.World.LandscapeEvent do
           end
 
         msg =
-          base <> extra <> @hig <>
+          base <>
+            extra <>
+            @hig <>
             "观赏着飞流直下的水瀑，你不由得感叹自然造化的奇妙，隐隐然对武学也有了一点领会。\n" <>
             @nor
 
@@ -331,7 +335,8 @@ defmodule Kantele.World.LandscapeEvent do
 
     # LPC 先对 obs 全体 message，再广播传闻，最后才筛 combat_exp 发奖励。
     actions =
-      player_actions(targets, msg, []) ++ actions ++ player_actions(qualified, reward_text, effects)
+      player_actions(targets, msg, []) ++
+        actions ++ player_actions(qualified, reward_text, effects)
 
     {actions, @status_start}
   end
@@ -353,7 +358,9 @@ defmodule Kantele.World.LandscapeEvent do
             "只听天空骤然传来一阵刺耳的摩擦声，你仰望上苍，发现穹苍里已豁然出现\n" <>
             "无数颗流星。夜陨如雨飞坠，锋芒划空，尔落入天池之中，又再激起万股七\n" <>
             "色浪涛，漆黑夜穹竟犹如白昼一般。你不禁感叹，大自然之威，当真神鬼莫\n" <>
-            "测。\n" <> @nor <> @hic <>
+            "测。\n" <>
+            @nor <>
+            @hic <>
             "你仔细的观察了流星雨的全过程，发现其中竟有很多奥秘可以融于武学。\n" <> @nor
 
         effects = [
@@ -362,16 +369,14 @@ defmodule Kantele.World.LandscapeEvent do
           {:lpc_improve_skill, "dodge"},
           {:lpc_improve_skill, "throwing"},
           {:learn_perform_if, "mantian-xing", 80, "can_perform/mantian-xing/xing",
-           "mantian-xing/xing",
-           @him <> "你心中一动，登时有所感悟，领悟了满天星中穹外飞星这一绝技！\n" <> @nor},
+           "mantian-xing/xing", @him <> "你心中一动，登时有所感悟，领悟了满天星中穹外飞星这一绝技！\n" <> @nor},
           {:record_rumor, "天池流星雨", query_detail("天池流星雨")}
         ]
 
         {
           player_actions(targets, msg, effects) ++
             [
-              {:channel, "rumor",
-               "听说长白山天池上夜空竟现流星雨，五彩缤纷，煞为壮观。"}
+              {:channel, "rumor", "听说长白山天池上夜空竟现流星雨，五彩缤纷，煞为壮观。"}
             ],
           nil
         }
@@ -380,7 +385,9 @@ defmodule Kantele.World.LandscapeEvent do
         msg =
           @red <>
             "只听远处一阵刺耳的摩擦声，举目望去，发现竟有流星从天边划过，怎奈距\n" <>
-            "隔委实太远，根本无法看清。\n" <> @nor <> @hic <>
+            "隔委实太远，根本无法看清。\n" <>
+            @nor <>
+            @hic <>
             "你观罢流星，隐隐的对暗器功夫有了一丝体会。\n" <> @nor
 
         effects = [
@@ -432,8 +439,7 @@ defmodule Kantele.World.LandscapeEvent do
         {
           actions ++
             [
-              {:channel, "rumor",
-               "听说大理无量山又出仙人剑舞，仙影玄奇，令人匪夷所思。"}
+              {:channel, "rumor", "听说大理无量山又出仙人剑舞，仙影玄奇，令人匪夷所思。"}
             ],
           nil
         }

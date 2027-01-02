@@ -65,6 +65,7 @@ defmodule Kantele.Combat.Skills.LinjiZhuang do
       _ -> false
     end
   end
+
   defp sex_recorded?(_), do: false
 
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
@@ -137,4 +138,4 @@ defmodule Kantele.Combat.Skills.LinjiZhuang.Powerup do
       expire_message: "你的临济庄运行完毕，将内力收回丹田。\n",
       message: "$N微一凝神，运起临济庄，一声娇喝，四周的空气仿佛都凝固了！\n"
     }
-  end
+end

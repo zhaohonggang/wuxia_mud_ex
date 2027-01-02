@@ -14,7 +14,6 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N蓦地腾空跃起，双手紧握$w，对准$n的头顶，自上而下地砍了下去，只\n在半空中留下一团巨大的黑影",
@@ -126,7 +125,9 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
     end
   end
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 80 / neili 52（须持锤，由 practice 流程把关）"
@@ -146,7 +147,8 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练盘根错节斧。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -162,9 +164,9 @@ defmodule Kantele.Combat.Skills.PangenCuojiefu do
   def perform_list() do
     %{"cuo" => Kantele.Combat.Skills.Performs.PangenCuojiefu.Cuo}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

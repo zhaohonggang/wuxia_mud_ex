@@ -62,9 +62,7 @@ defmodule Kantele.Character.Who3Command do
     level_marker = if wiz_level(character) > 0, do: "[W#{wiz_level(character)}]", else: "     "
     name = String.pad_trailing(character.name, 10)
 
-    "#{name} #{level_marker} #{base_int}:#{eff_int} #{base_con}:#{eff_con} #{base_dex}:#{eff_dex} #{
-      base_str
-    }:#{eff_str} #{eff_per}\n"
+    "#{name} #{level_marker} #{base_int}:#{eff_int} #{base_con}:#{eff_con} #{base_dex}:#{eff_dex} #{base_str}:#{eff_str} #{eff_per}\n"
   end
 
   defp wiz_level(char) do

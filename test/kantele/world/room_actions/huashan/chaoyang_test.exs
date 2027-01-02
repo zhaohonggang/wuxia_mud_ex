@@ -196,7 +196,8 @@ defmodule Kantele.World.RoomActions.Huashan.ChaoyangTest do
 
     combat = %Combat{
       busy: Keyword.get(opts, :busy, 0),
-      enemies: if(Keyword.get(opts, :fighting, false), do: [%{id: "npc:test", name: "对手"}], else: [])
+      enemies:
+        if(Keyword.get(opts, :fighting, false), do: [%{id: "npc:test", name: "对手"}], else: [])
     }
 
     %Conn{
@@ -233,4 +234,3 @@ defmodule Kantele.World.RoomActions.Huashan.ChaoyangTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

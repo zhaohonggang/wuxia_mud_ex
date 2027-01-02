@@ -16,7 +16,8 @@ defmodule Kantele.Combat.SouguMuyeyingyangTest do
   defp base_vitals, do: %{Vitals.new() | neili: 900, max_neili: 900}
 
   defp build_character(opts) do
-    stats = struct(Stats.new(), Keyword.take(opts, [:skills, :mapped, :performs, :str, :combat_exp]))
+    stats =
+      struct(Stats.new(), Keyword.take(opts, [:skills, :mapped, :performs, :str, :combat_exp]))
 
     %Kalevala.Character{
       id: "player-1",
@@ -79,10 +80,10 @@ defmodule Kantele.Combat.SouguMuyeyingyangTest do
     end
 
     test "无战斗目标被拒（牧野鹰扬只能对战斗中的对手使用）" do
-      character = build_character(str: 30, skills: @ok_skills, performs: MapSet.new(["sougu/muyeyingyang"]))
+      character =
+        build_character(str: 30, skills: @ok_skills, performs: MapSet.new(["sougu/muyeyingyang"]))
 
-      conn =
-        PerformCommand.run(build_conn(character), %{"action" => "sougu.muyeyingyang"})
+      conn = PerformCommand.run(build_conn(character), %{"action" => "sougu.muyeyingyang"})
 
       assert output_text(conn) =~ "牧野鹰扬只能对战斗中的对手使用"
     end

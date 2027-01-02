@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.WushenJian.Hui do
   @moduledoc """
   perform「回峰蜿蜒势」（source wushen-jian/hui.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -37,7 +37,9 @@ defmodule Kantele.Combat.Skills.Performs.WushenJian.Hui do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -148,8 +150,10 @@ defmodule Kantele.Combat.Skills.Performs.WushenJian.Hui do
     cond do
       character.meta.combat.dead ->
         Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+
       character.meta.combat.busy > 0 ->
         Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。", n1: attacker.name, n2: character.name)
+
       true ->
         do_resolve_incoming(conn, character, attacker, data)
     end
@@ -174,6 +178,7 @@ defmodule Kantele.Combat.Skills.Performs.WushenJian.Hui do
       end
 
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.PiaoxueZhang.Yun do
   @moduledoc """
   perform「云海明灯」（对照 `kungfu/skill/piaoxue-zhang/yun.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → **双手皆空**
   （`weapon` 与 `secondary_weapon` 均无）→ 内功>=200 → 飘雪穿云掌>=150 →
   真气>=200 且内力上限>=2000 → 激发 strike 为飘雪穿云掌 → 准备 strike 为
   飘雪穿云掌 → 目标存活。
   起手广播后攻击方扣 100 真气，连出 3 招（依次叠 `apply/attack` 30/90/180），
   收招忙乱 `2 + random(3)`。
-
+  
   核对说明：
   - `.c` 逐招累加 `me->add_temp("apply/attack", ±30/±60/±90)` 的临时加成折入
     目标侧逐击命中判定（累计 +30/+90/+180；攻击方本地 temp 对远程结算无意义），
@@ -241,6 +241,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaoxueZhang.Yun do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

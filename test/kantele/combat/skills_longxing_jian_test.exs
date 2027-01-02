@@ -53,7 +53,8 @@ defmodule Kantele.Combat.SkillsLongxingJianTest do
     end
 
     test "六项全满足则放行" do
-      assert LongxingJian.valid_learn(stats(50, 50, 300, 300, 50), char_with_max_neili(9999)) == :ok
+      assert LongxingJian.valid_learn(stats(50, 50, 300, 300, 50), char_with_max_neili(9999)) ==
+               :ok
     end
 
     test "character 为 nil 时跳过 max_neili 检查（其余门槛仍生效）" do

@@ -86,12 +86,13 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Powerup do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N脸色忽红忽白，邪气大现，眼中精光一亮，渐渐又失去神色。\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // powerup.c
   # 

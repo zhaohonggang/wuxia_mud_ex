@@ -25,18 +25,55 @@ defmodule Kantele.Character.BornPlayer do
 
   # LPC `/kungfu/special/` 全部技能文件名（updated.c:354 的 `get_dir` 等价）
   @all_specials [
-    "accuracy", "agile", "clever", "constitution", "cunning", "dexterity",
-    "divine", "energy", "greedy", "guibian", "guimai", "hatred", "health",
-    "herb", "intellect", "ironskin", "jinshen", "lighting", "lucky", "might",
-    "mystery", "piyi", "potential", "power", "qinzong", "self", "shenyan",
-    "strength", "tiandao", "trick", "wrath", "wuxing", "youth"
+    "accuracy",
+    "agile",
+    "clever",
+    "constitution",
+    "cunning",
+    "dexterity",
+    "divine",
+    "energy",
+    "greedy",
+    "guibian",
+    "guimai",
+    "hatred",
+    "health",
+    "herb",
+    "intellect",
+    "ironskin",
+    "jinshen",
+    "lighting",
+    "lucky",
+    "might",
+    "mystery",
+    "piyi",
+    "potential",
+    "power",
+    "qinzong",
+    "self",
+    "shenyan",
+    "strength",
+    "tiandao",
+    "trick",
+    "wrath",
+    "wuxing",
+    "youth"
   ]
 
   # 取消师门药品奖励等被剔除的技能（updated.c:364-366）
   @hard_excluded %{
-    "guibian" => true, "guimai" => true, "jinshen" => true, "piyi" => true,
-    "lighting" => true, "qinzong" => true, "wuxing" => true, "shenyan" => true,
-    "tiandao" => true, "herb" => true, "wrach" => true, "trick" => true
+    "guibian" => true,
+    "guimai" => true,
+    "jinshen" => true,
+    "piyi" => true,
+    "lighting" => true,
+    "qinzong" => true,
+    "wuxing" => true,
+    "shenyan" => true,
+    "tiandao" => true,
+    "herb" => true,
+    "wrach" => true,
+    "trick" => true
   }
 
   # 命中后额外 +2 的属性（updated.c:425-438 只列了这四项）
@@ -49,13 +86,27 @@ defmodule Kantele.Character.BornPlayer do
 
   # 显示名（LPC `SPECIAL_D(special)->name()` 等价），用于问答回显；缺失时回退到 id
   @names %{
-    "accuracy" => "精准之体", "agile" => "身轻如燕", "clever" => "天赋聪颖",
-    "constitution" => "镇蕴七星", "cunning" => "狡黠", "dexterity" => "玲珑玉躯",
-    "divine" => "神佑", "energy" => "精力充沛", "greedy" => "贪婪",
-    "hatred" => "仇恨之心", "health" => "康健", "intellect" => "罡睿神慧",
-    "ironskin" => "铁布衫", "lucky" => "福星高照", "might" => "神力",
-    "mystery" => "神秘", "power" => "力大无穷", "self" => "自在",
-    "strength" => "麒麟血臂", "youth" => "天颜永驻", "wrath" => "愤怒之心"
+    "accuracy" => "精准之体",
+    "agile" => "身轻如燕",
+    "clever" => "天赋聪颖",
+    "constitution" => "镇蕴七星",
+    "cunning" => "狡黠",
+    "dexterity" => "玲珑玉躯",
+    "divine" => "神佑",
+    "energy" => "精力充沛",
+    "greedy" => "贪婪",
+    "hatred" => "仇恨之心",
+    "health" => "康健",
+    "intellect" => "罡睿神慧",
+    "ironskin" => "铁布衫",
+    "lucky" => "福星高照",
+    "might" => "神力",
+    "mystery" => "神秘",
+    "power" => "力大无穷",
+    "self" => "自在",
+    "strength" => "麒麟血臂",
+    "youth" => "天颜永驻",
+    "wrath" => "愤怒之心"
   }
 
   @doc "显示名（回显用）"

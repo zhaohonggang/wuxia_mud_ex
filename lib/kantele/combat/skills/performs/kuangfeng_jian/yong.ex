@@ -146,11 +146,12 @@ defmodule Kantele.Combat.Skills.Performs.KuangfengJian.Yong do
   # 两处 weapon->name() 把文案拆成三段字面量，E 侧用 <> weapon_name <> 保持拆分
   defp apply_effect(conn, character, target, weapon_name) do
     msg =
-      "$N凝神聚气，运转手中" <> weapon_name <>
+      "$N凝神聚气，运转手中" <>
+        weapon_name <>
         "，刹那间犹如狂风骤起，风声萧萧，" <> weapon_name <> "猛地卷向$n。\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -201,9 +202,7 @@ defmodule Kantele.Combat.Skills.Performs.KuangfengJian.Yong do
       Performs.feedback(attacker, 120, 2)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$n微微一笑，轻轻格躲开了$N的剑招。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$n微微一笑，轻轻格躲开了$N的剑招。\n", bindings))
       |> put_character(character)
     end
   end
@@ -218,6 +217,7 @@ defmodule Kantele.Combat.Skills.Performs.KuangfengJian.Yong do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

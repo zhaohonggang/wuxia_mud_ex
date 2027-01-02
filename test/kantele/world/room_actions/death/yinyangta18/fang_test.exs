@@ -26,7 +26,7 @@ defmodule Kantele.World.RoomActions.Death.Yinyangta18.FangTest do
   @vision_spawn "\n神兽朱雀受到至宝七色璎珞的招引，突然出现在供奉台，你顿时大喜！\n"
 
   setup_all do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     item = Enum.find(world.items, &(&1.id == "death:qise"))
     if item, do: Kantele.World.Items.put(item.id, item)
     :ok
@@ -59,7 +59,8 @@ defmodule Kantele.World.RoomActions.Death.Yinyangta18.FangTest do
     end
 
     test "参数不是 qise yingluo" do
-      assert output_text(Fang.run(conn(), params(@room_id, "something", "fang"))) == @msg_wrong_arg
+      assert output_text(Fang.run(conn(), params(@room_id, "something", "fang"))) ==
+               @msg_wrong_arg
     end
 
     test "身上没有七色璎珞" do
@@ -103,7 +104,13 @@ defmodule Kantele.World.RoomActions.Death.Yinyangta18.FangTest do
           []
 
         _ ->
-          [%Item.Instance{id: "inst_yingluo", item_id: "death:qise", created_at: DateTime.utc_now()}]
+          [
+            %Item.Instance{
+              id: "inst_yingluo",
+              item_id: "death:qise",
+              created_at: DateTime.utc_now()
+            }
+          ]
       end
 
     character = %Kalevala.Character{

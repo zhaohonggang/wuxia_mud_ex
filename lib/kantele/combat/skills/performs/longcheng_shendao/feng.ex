@@ -195,7 +195,9 @@ defmodule Kantele.Combat.Skills.Performs.LongchengShendao.Feng do
             {dmg_acc, wound_acc, seg_acc}
 
           true ->
-            round = Engine.attack_round(attacker_fighter, Fighter.from_character(character), rng: rng)
+            round =
+              Engine.attack_round(attacker_fighter, Fighter.from_character(character), rng: rng)
+
             {dmg_acc + round.damage, wound_acc + round.wounded, seg_acc ++ round.segments}
         end
       end)

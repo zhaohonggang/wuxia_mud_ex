@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.PanlongZhao do
   @moduledoc """
   武学实装「panlong-zhao」（源 panlong-zhao.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -118,7 +118,7 @@ defmodule Kantele.Combat.Skills.PanlongZhao do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "越空盘龙爪必须空手练习！\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -127,7 +127,8 @@ defmodule Kantele.Combat.Skills.PanlongZhao do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练越空盘龙爪。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -149,7 +150,7 @@ defmodule Kantele.Combat.Skills.PanlongZhao do
     end
   end
 
-    @doc """
+  @doc """
   学习门槛（对照 `panlong-zhao.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
   @impl true
@@ -159,14 +160,19 @@ defmodule Kantele.Combat.Skills.PanlongZhao do
     cond do
       Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练越空盘龙爪必须空手。\n"}
+
       Stats.effective(stats, "force") < 50 ->
         {:error, "你的内功火候不够，无法学越空盘龙爪。\n"}
+
       not is_integer(max_neili) or max_neili < 400 ->
         {:error, "你的内力太弱，无法练越空盘龙爪。\n"}
+
       Stats.effective(stats, "claw") < 30 ->
         {:error, "你的基本爪法等级太低，无法学越空盘龙爪。\n"}
+
       Stats.skill(stats, "claw") < Stats.skill(stats, id()) ->
         {:error, "你的基本爪法火候水平有限，无法领会更高深的越空盘龙爪。\n"}
+
       true ->
         :ok
     end
@@ -174,9 +180,10 @@ defmodule Kantele.Combat.Skills.PanlongZhao do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
-@impl true
+  @impl true
   def perform_list() do
     %{
       "tan" => Kantele.Combat.Skills.Performs.PanlongZhao.Tan

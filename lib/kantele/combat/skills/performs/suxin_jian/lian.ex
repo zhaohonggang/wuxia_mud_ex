@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.SuxinJian.Lian do
   @moduledoc """
   连环剑术「lian」（对照 `kungfu/skill/suxin-jian/lian.c`）
-
+  
   玉女素心剑连击绝技：需持剑、玉女素心剑>=120、轻功>=100、激发 sword 为
   玉女素心剑、真气>=200、目标存活。命中判定
   `ap/2 + random(ap*2) > 目标dodge`（ap = sword）：命中则连击
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.SuxinJian.Lian do
   攻击折算（同 `biyan_dao/luo.ex` 的 do_attack 折叠先例：每次
   `level/2 + random(level) > dodge` 命中则累计 `level + random(level)`）。
   真气消耗 `attack_time * 20`，忙乱 `1 + random(attack_time)`。
-
+  
   核对说明：
   - `.c` 的 `me->add_temp("apply/attack", count * 2)`（命中后临时加成）本引擎
     无对应注入点，已略去（moduledoc 记录）；

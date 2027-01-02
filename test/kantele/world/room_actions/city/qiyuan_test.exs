@@ -23,7 +23,6 @@ defmodule Kantele.World.RoomActions.City.QiyuanTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.City.QiyuanTest do
   @moduledoc """
   P5-9 #9 一次性场景：棋苑围棋 / 五子棋对局（移植自 `d/city/qiyuan/qiyuan2.c`，
@@ -356,8 +355,7 @@ defmodule Kantele.World.RoomActions.City.QiyuanTest do
       {black, white} = seated_pair(@qiyuan2)
       black = run(black, "do_new", "-5", @qiyuan2)
 
-      {_black, _white, last} =
-        plays({black, white}, @qiyuan2, ~w(A1 A19 B1 B19 C1 C19 D1 D19 E1))
+      {_black, _white, last} = plays({black, white}, @qiyuan2, ~w(A1 A19 B1 B19 C1 C19 D1 D19 E1))
 
       published = published(last)
       assert List.last(published) == "黑方张三胜。\n"
@@ -614,4 +612,3 @@ defmodule Kantele.World.RoomActions.City.QiyuanTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

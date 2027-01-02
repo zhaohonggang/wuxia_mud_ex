@@ -3,7 +3,7 @@ defmodule Kantele.World.MingjiaoXiaozhaoInquiryTest do
   UG-05 GAP #949 定向测试：小昭 `kungfu/class/mingjiao/xiaozhao.c:101-140`
   五个函数式 inquiry 的 `say()` / `command("say"/"sigh"/"nod")` 广播与
   `ask_ge` 长诗换行排版。
-
+  
   对应新通用 handler `kind = "lpc_say"`；LPC 五问均不 `write`，只房间广播。
   """
 
@@ -15,7 +15,7 @@ defmodule Kantele.World.MingjiaoXiaozhaoInquiryTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     xiao =
       Enum.find(world.characters, fn c ->
@@ -125,6 +125,7 @@ defmodule Kantele.World.MingjiaoXiaozhaoInquiryTest do
     qiankun = configs["乾坤大挪移"]
 
     assert qiankun["say_mode"] == "command"
+
     assert qiankun["say"] == [
              "自上代教主阳顶天离奇失踪，乾坤大挪移心法已经失落很久了。",
              "后来张公子才在密道里面找了回来。"

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.WaiBagua do
   @moduledoc """
   武学实装「wai-bagua」（源 wai-bagua.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -72,7 +72,8 @@ defmodule Kantele.Combat.Skills.WaiBagua do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够练护体神功。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -124,13 +125,13 @@ defmodule Kantele.Combat.Skills.WaiBagua do
   @parry_msgs [
     "可是却被$n利用八卦四方的巧劲轻轻御开，化解了$N这一击。\n",
     "但是被$n手中兵刃利用八卦劲巧妙地卸开。\n",
-    "但是$n按照八卦方位，随手转动手中的$p，让$N只感无从下手。\n",
+    "但是$n按照八卦方位，随手转动手中的$p，让$N只感无从下手。\n"
   ]
 
   @unarmed_parry_msgs [
     "可是却被$n利用八卦四方的巧劲轻轻御开，化解了$N这一击。\n",
     "$n身形一转，双手按照八卦方位打出，使得$N所有的攻势全部落空。\n",
-    "但是$N感觉像打到棉花上一样，力道已全被$n利用八卦劲卸去。\n",
+    "但是$N感觉像打到棉花上一样，力道已全被$n利用八卦劲卸去。\n"
   ]
 
   @impl true

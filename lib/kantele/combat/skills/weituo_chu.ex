@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.WeituoChu do
   @moduledoc """
   武学实装「weituo-chu」（源 weituo-chu.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -126,7 +126,8 @@ defmodule Kantele.Combat.Skills.WeituoChu do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练韦陀杵。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -177,6 +178,7 @@ defmodule Kantele.Combat.Skills.WeituoChu do
   # `0 != "少林派"` 为真 → 拦；nil 行为一致，无需额外守卫。
   defp family_name_of(%{meta: %{family: family}}) when is_map(family),
     do: Map.get(family, :name) || Map.get(family, "name")
+
   defp family_name_of(_character), do: nil
 
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）

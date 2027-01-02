@@ -1,7 +1,7 @@
 defmodule Kantele.World.GiveItemMasterGateOrderTest do
   @moduledoc """
   #1188 `master_before_gates = true` 门序修复定向测试。
-
+  
   该键只能把「师父门」移到 shen/技能门之前，不能关闭整条 gate 链。
   以红花会陈家洛「剑盾珠索」真实 UCL 配置驱动，逐条锁定 LPC 顺序。
   """
@@ -17,7 +17,7 @@ defmodule Kantele.World.GiveItemMasterGateOrderTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     npc = Enum.find(world.characters, &(&1.name == "陈家洛")) || raise "陈家洛 not found"
     config = npc.meta.inquiries["剑盾珠索"] || raise "剑盾珠索 inquiry not found"
 

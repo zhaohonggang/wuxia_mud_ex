@@ -36,14 +36,23 @@ defmodule Kantele.World.RoomActions.Shaolin.ShangLianwuw.Jida do
     qi = Map.get(character.meta.vitals, :qi, 0) || 0
 
     cond do
-      String.trim(arg) != "shadai" -> Helpers.render_to_player(conn, @wrong)
-      Combat.busy?(character.meta.combat || %Combat{}) -> Helpers.render_to_player(conn, @busy)
-      not is_nil(Break.wielded_weapon(character)) ->
-          Helpers.broadcast_vision(conn, room_id, @weapon_msg)
+      String.trim(arg) != "shadai" ->
+        Helpers.render_to_player(conn, @wrong)
 
-      cuff < 30 or strike < 30 -> Helpers.render_to_player(conn, @low)
-      cuff >= @skill_cap and strike >= @skill_cap -> Helpers.render_to_player(conn, @high)
-      qi < @qi_gate -> Helpers.render_to_player(conn, @tired)
+      Combat.busy?(character.meta.combat || %Combat{}) ->
+        Helpers.render_to_player(conn, @busy)
+
+      not is_nil(Break.wielded_weapon(character)) ->
+        Helpers.broadcast_vision(conn, room_id, @weapon_msg)
+
+      cuff < 30 or strike < 30 ->
+        Helpers.render_to_player(conn, @low)
+
+      cuff >= @skill_cap and strike >= @skill_cap ->
+        Helpers.render_to_player(conn, @high)
+
+      qi < @qi_gate ->
+        Helpers.render_to_player(conn, @tired)
 
       true ->
         gain = Support.attr(character, :con) * 2

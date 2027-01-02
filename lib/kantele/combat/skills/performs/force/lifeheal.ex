@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Lifeheal do
   @moduledoc """
   exert「lifeheal」（source force/lifeheal.c）
-
+  
   为他人疗伤：需指定目标、双方均非战斗、目标非 `not_living`、已激发内功、
   该内功>=50、`max_neili>=300`、真气>=150、目标 `eff_qi < max_qi` 且
   `eff_qi >= max_qi/5`。扣真气 150；目标 `receive_curing("qi", 10+force/2)`、
   `add("qi", 10+force/3)`（上限 `eff_qi`）。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Lifeheal`（`skills/force_lifeheal.ex`），
     本文件为并存的对齐副本（仅供文案对齐）；目标侧回复由真实实现经
@@ -27,7 +27,6 @@ defmodule Kantele.Combat.Skills.Performs.Force.Lifeheal do
   alias Kantele.Character.Combat
   alias Kantele.Character.Stats
   alias Kantele.Combat.Broadcast
-
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()

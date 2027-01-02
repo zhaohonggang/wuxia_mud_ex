@@ -23,11 +23,10 @@ defmodule Kantele.NPC.ZhangSanfengTest do
       |> Map.put(:gongxian, Keyword.get(opts, :gongxian, 1000))
       |> Map.put(:shen, Keyword.get(opts, :shen, 200_000))
 
-    vitals =
-      %Vitals{
-        max_neili: Keyword.get(opts, :max_neili, 2000),
-        neili: Keyword.get(opts, :neili, 2000)
-      }
+    vitals = %Vitals{
+      max_neili: Keyword.get(opts, :max_neili, 2000),
+      neili: Keyword.get(opts, :neili, 2000)
+    }
 
     family =
       Keyword.get(opts, :family, %{name: "武当派", master_id: "zhang_sanfeng", master_name: "张三丰"})

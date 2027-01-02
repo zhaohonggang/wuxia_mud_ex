@@ -180,7 +180,8 @@ defmodule Kantele.Combat.Skills.YuxiaoJian do
       character.meta.vitals.neili < 70 ->
         {:error, "你的体力不够练玉箫剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

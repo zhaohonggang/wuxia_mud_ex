@@ -1,14 +1,14 @@
 defmodule Kantele.World.XuedaoApprenticeSideEffectTest do
   @moduledoc """
   #1577 血刀门/大轮寺 attempt_apprentice 拒绝副作用定向测试。
-
+  
   覆盖 LPC 原文：
   - `xuedao/laozu.c:159-164`、`shanyong.c:101-106`、`baoxiang.c:95-101`、
     `shengdi.c:93-99`：非 bonze 先 `set_temp("pending/join_bonze", 1)` 再拒绝；
   - `baoxiang.c:103-108`、`shengdi.c:101-106`：`shen > 0` 时 say 后
     `this_object()->kill_ob(ob)`；
   - `xueshan/fawang.c:179-185`：非 bonze 只拒绝，不置 pending。
-
+  
   同时验证 `npc_shop_event` 回执携带 `master_pid`，FamilyEvent 能据此投递
   `combat/start`（NPC 主动开战）。
   """
@@ -26,7 +26,7 @@ defmodule Kantele.World.XuedaoApprenticeSideEffectTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     find = fn name ->
       Enum.find(world.characters, &(&1.name == name)) ||

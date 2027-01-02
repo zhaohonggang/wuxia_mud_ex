@@ -1,10 +1,10 @@
 defmodule Kantele.World.HuashanRecruitDelayTest do
   @moduledoc """
   #744 华山岳不群/岳夫人 `attempt_apprentice` 收徒名额与延迟收徒定向测试。
-
+  
   LPC 依据：`kungfu/class/huashan/yue-buqun.c:46,157-164`、
   `yue-wife.c:34,93-100,143-146`：
-
+  
       set("apprentice_available", 3);
       void attempt_apprentice(object ob) {
         if( query("apprentice_available") ) {
@@ -12,7 +12,7 @@ defmodule Kantele.World.HuashanRecruitDelayTest do
           else call_out("do_recruit", 2, ob);
         } else command("say 老夫今天已经收了三个弟子，不想再收徒了。");
       }
-
+  
   注：LPC `recruit_apprentice` 的 `add("apprentice_availavble", -1)` 拼写错误
   （原文如此），计数从不递减，故名额分支实际不可达；本实现按原文读
   `apprentice_available` 并保留拒绝文案。
@@ -29,7 +29,7 @@ defmodule Kantele.World.HuashanRecruitDelayTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, alias_key) do
@@ -136,7 +136,8 @@ defmodule Kantele.World.HuashanRecruitDelayTest do
       conn = build_conn(build_player(%{"pending/recruit_delay" => 1}))
       data = Map.put(recruit_data(ap), :recruit_delayed, true)
 
-      result = FamilyEvent.recruit_delayed(conn, %Event{topic: "family/recruit-delayed", data: data})
+      result =
+        FamilyEvent.recruit_delayed(conn, %Event{topic: "family/recruit-delayed", data: data})
 
       enrolled = result.private.update_character || result.character
       assert enrolled.meta.family.name == "华山派"

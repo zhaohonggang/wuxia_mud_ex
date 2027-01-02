@@ -58,6 +58,7 @@ defmodule Kantele.World.RoomActions.Motianya.MtyadiClimb do
         conn
         |> Helpers.broadcast_vision(@room_id, @climbing)
         |> climb_or_fall()
+
       _ ->
         Helpers.render_to_player(conn, @prompt)
     end

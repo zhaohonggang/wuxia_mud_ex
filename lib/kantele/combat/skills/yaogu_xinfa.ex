@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YaoguXinfa do
   @moduledoc """
   武学实装「yaogu-xinfa」（源 yaogu-xinfa.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -20,7 +20,16 @@ defmodule Kantele.Combat.Skills.YaoguXinfa do
   def valid_enable(usage), do: usage in ["force"]
 
   @impl true
-  def valid_force(force), do: force in ["shennong-xinjing", "yaogu-xinfa", "lengyue-shengong", "hujia-neigong", "danyang-tunafa", "miaojia-neigong"]
+  def valid_force(force),
+    do:
+      force in [
+        "shennong-xinjing",
+        "yaogu-xinfa",
+        "lengyue-shengong",
+        "hujia-neigong",
+        "danyang-tunafa",
+        "miaojia-neigong"
+      ]
 
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true

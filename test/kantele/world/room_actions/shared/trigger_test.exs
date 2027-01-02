@@ -42,7 +42,6 @@ defmodule Kantele.World.RoomActions.TriggerTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.TriggerTest do
   @moduledoc """
   P5-4am：触发器型 `do_*` 一批（8 个房间 / 9 个 handler）的移植测试。
@@ -116,7 +115,9 @@ defmodule Kantele.World.RoomActions.TriggerTest do
 
       assert RoomActionHandlers.lookup("shenlong:lin1", "do_kan") == {:ok, {Lin1Kan, :run}}
       assert RoomActionHandlers.lookup("xiakedao:gudi", "do_mai") == {:ok, {GudiMai, :run}}
-      assert RoomActionHandlers.lookup("beijing:aofu_shufang", "do_turn") == {:ok, {AofuTurn, :run}}
+
+      assert RoomActionHandlers.lookup("beijing:aofu_shufang", "do_turn") ==
+               {:ok, {AofuTurn, :run}}
 
       assert RoomActionHandlers.lookup("xueshan:chanshi", "do_turn") ==
                {:ok, {ChanshiTurn, :run}}
@@ -134,7 +135,9 @@ defmodule Kantele.World.RoomActions.TriggerTest do
 
   describe "heimuya:huoting（circle wan 旋碗，双向切换）" do
     test "错词 → 你要旋什么" do
-      conn = HuotingCircle.run(conn("heimuya:huoting", str: 20), params("heimuya:huoting", "bowl"))
+      conn =
+        HuotingCircle.run(conn("heimuya:huoting", str: 20), params("heimuya:huoting", "bowl"))
+
       assert output(conn) == ["你要旋什么？\n"]
       refute DynamicExit.open?("heimuya:huoting", "down")
     end
@@ -177,6 +180,7 @@ defmodule Kantele.World.RoomActions.TriggerTest do
 
       refute DynamicExit.open?("heimuya:huoting", "down")
       refute DynamicExit.open?("heimuya:didao1", "out")
+
       # 第二次调用只播关闭文案（conn 复用，channel_changes 累积，取最后一条）
       assert List.last(published(conn)) == "很快碗又搬回了原位。侧墙上的洞口又被封住了。\n"
 
@@ -212,7 +216,11 @@ defmodule Kantele.World.RoomActions.TriggerTest do
     end
 
     test "内力不足 → 没砍开路 + 内力清零" do
-      conn = Lin1Kan.run(conn("shenlong:lin1", neili: 100, weapon: "sword"), params("shenlong:lin1", "bush"))
+      conn =
+        Lin1Kan.run(
+          conn("shenlong:lin1", neili: 100, weapon: "sword"),
+          params("shenlong:lin1", "bush")
+        )
 
       # LPC 先播「乱砍」再判内力，两条都播
       assert published(conn) == [
@@ -235,12 +243,16 @@ defmodule Kantele.World.RoomActions.TriggerTest do
       assert exit_target("shenlong:lin1", "north") == "shenlong:lin2"
       assert published(conn) |> Enum.any?(&(&1 =~ "终于砍出一条小路"))
       assert neili_of(conn) == 100
+
       assert {:once, _ref} =
                Room.get_state_by_id("shenlong:lin1", "exit_timer:trigger:shenlong:lin1")
     end
 
     test "20 秒后灌木合拢自关" do
-      Lin1Kan.run(conn("shenlong:lin1", neili: 150, weapon: "sword"), params("shenlong:lin1", "bush"))
+      Lin1Kan.run(
+        conn("shenlong:lin1", neili: 150, weapon: "sword"),
+        params("shenlong:lin1", "bush")
+      )
 
       :ok =
         DynamicExit.do_close_after(
@@ -281,6 +293,7 @@ defmodule Kantele.World.RoomActions.TriggerTest do
       assert exit_target("xiakedao:gudi", "east") == "xiakedao:midao6"
       assert published(conn) |> Enum.any?(&(&1 =~ "恭恭敬敬的把老者的遗骨放了进去"))
       assert neili_of(conn) == 100
+
       assert {:once, _ref} =
                Room.get_state_by_id("xiakedao:gudi", "exit_timer:trigger:xiakedao:gudi")
     end
@@ -328,8 +341,12 @@ defmodule Kantele.World.RoomActions.TriggerTest do
       assert DynamicExit.open?("beijing:aofu_shufang", "down")
       assert exit_target("beijing:aofu_shufang", "down") == "beijing:aofu_mishi"
       assert published(conn) == ["{npc}拉了拉把手，地面忽然「喀喀喀」现出一个洞口。\n"]
+
       assert {:once, _ref} =
-               Room.get_state_by_id("beijing:aofu_shufang", "exit_timer:trigger:beijing:aofu_shufang")
+               Room.get_state_by_id(
+                 "beijing:aofu_shufang",
+                 "exit_timer:trigger:beijing:aofu_shufang"
+               )
     end
 
     test "已开 → 你拉了拉把手，但似乎没什么作用" do
@@ -359,6 +376,7 @@ defmodule Kantele.World.RoomActions.TriggerTest do
       assert DynamicExit.open?("xueshan:chanshi", "down")
       assert exit_target("xueshan:chanshi", "down") == "xueshan:midao"
       assert published(conn) == ["{npc}使劲转动轮盘，地面忽然「喀喀喀」现出一个洞口。\n"]
+
       assert {:once, _ref} =
                Room.get_state_by_id("xueshan:chanshi", "exit_timer:trigger:xueshan:chanshi")
     end
@@ -498,8 +516,7 @@ defmodule Kantele.World.RoomActions.TriggerTest do
       assert exit_target("gumu:mishi1", "down") == "gumu:houting"
       assert published(conn) |> Enum.any?(&(&1 =~ "墙壁上就现出了一个大洞"))
       assert character_of(conn).meta.temp["tmarks/砖"] == 0
-      assert {:once, _ref} =
-               Room.get_state_by_id("gumu:mishi1", "exit_timer:trigger:gumu:mishi1")
+      assert {:once, _ref} = Room.get_state_by_id("gumu:mishi1", "exit_timer:trigger:gumu:mishi1")
     end
 
     test "zhan 用完后须再 ci 才能再开" do
@@ -544,7 +561,11 @@ defmodule Kantele.World.RoomActions.TriggerTest do
 
     vitals = %{Vitals.new() | neili: neili, max_neili: neili}
     stats = %{Stats.new() | str: str}
-    combat = if weapon, do: Combat.equip(Combat.new(), :weapon, weapon_snapshot(weapon)), else: Combat.new()
+
+    combat =
+      if weapon,
+        do: Combat.equip(Combat.new(), :weapon, weapon_snapshot(weapon)),
+        else: Combat.new()
 
     character = %Kalevala.Character{
       id: "test-player",
@@ -645,4 +666,3 @@ defmodule Kantele.World.RoomActions.TriggerTest do
     }
   end
 end
-

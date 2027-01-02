@@ -14,6 +14,7 @@ defmodule Kantele.Character.PushCommandTest do
 
   defp player(opts \\ []) do
     force = Keyword.get(opts, :force, 120)
+
     vitals = %Vitals{
       jing: Keyword.get(opts, :jing, 2000),
       jingli: 2000,
@@ -23,6 +24,7 @@ defmodule Kantele.Character.PushCommandTest do
       qi: Keyword.get(opts, :qi, 5000),
       max_qi: 5000
     }
+
     stats = %Stats{
       str: 20,
       dex: 20,
@@ -33,6 +35,7 @@ defmodule Kantele.Character.PushCommandTest do
       score: 0,
       weiwang: 0
     }
+
     %Kalevala.Character{
       id: "player-1",
       name: "张三",
@@ -54,6 +57,7 @@ defmodule Kantele.Character.PushCommandTest do
 
   defp target(opts \\ []) do
     force = Keyword.get(opts, :force, 20)
+
     %Kalevala.Character{
       id: "target-1",
       name: Keyword.get(opts, :name, "李四"),
@@ -147,18 +151,21 @@ defmodule Kantele.Character.PushCommandTest do
 
     test "没有这个方向" do
       conn = build(player(), room: source_room(%{}))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "没有这个方向。"
     end
 
     test "短别名 n 能解析到 north 出口（无人目标则报没有此人）" do
       conn = build(player(), target_room: target_room([]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "张三 to n"})) =~
                "你要推开谁？"
     end
 
     test "目标房间 no_fight 时禁止推人" do
       conn = build(player(), room_flags: ["no_fight"], target_room: target_room([target()]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "这里不是你嚣张的地方。"
     end
@@ -176,13 +183,22 @@ defmodule Kantele.Character.PushCommandTest do
 
     test "目标房间没有此人" do
       conn = build(player(), target_room: target_room([]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "你要推开谁？"
     end
 
     test "目标正在战斗时拒绝" do
-      t = %{target() | meta: %{target().meta | combat: %Kantele.Character.Combat{enemies: [%{pid: other_pid()}]}}}
+      t = %{
+        target()
+        | meta: %{
+            target().meta
+            | combat: %Kantele.Character.Combat{enemies: [%{pid: other_pid()}]}
+          }
+      }
+
       conn = build(player(), target_room: target_room([t]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "正在打架呢"
     end
@@ -190,6 +206,7 @@ defmodule Kantele.Character.PushCommandTest do
     test "目标是尸体时拒绝" do
       corpse = target(attributes: %{"not_living" => true})
       conn = build(player(), target_room: target_room([corpse]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "没有知觉"
     end
@@ -197,24 +214,28 @@ defmodule Kantele.Character.PushCommandTest do
     test "目标非玩家（NPC）时拒绝" do
       npc = %{target() | meta: %{guarder: true}}
       conn = build(player(), target_room: target_room([npc]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "没敢动"
     end
 
     test "推者 qi < 150 无法推人" do
       conn = build(player(qi: 100), target_room: target_room([target()]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "气力不佳"
     end
 
     test "推者 neili < 100 无法推人" do
       conn = build(player(neili: 50), target_room: target_room([target()]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "内力不济"
     end
 
     test "推者 force < 100 无法推人" do
       conn = build(player(force: 50), target_room: target_room([target()]))
+
       assert output_text(PushCommand.run(conn, %{"rest" => "李四 to north"})) =~
                "内功修为有限"
     end
@@ -242,14 +263,23 @@ defmodule Kantele.Character.PushCommandTest do
     test "目标 force >= 150 推不动：撞墙文案，推者 busy(1) 与扣费，不瞬移" do
       me = %{player() | pid: other_pid()}
       base = target()
-      t = %{base | pid: self(), meta: %{base.meta | stats: %Stats{
-        str: 20,
-        dex: 20,
-        con: 20,
-        int: 20,
-        skills: %{"force" => 150},
-        combat_exp: 0
-      }}}
+
+      t = %{
+        base
+        | pid: self(),
+          meta: %{
+            base.meta
+            | stats: %Stats{
+                str: 20,
+                dex: 20,
+                con: 20,
+                int: 20,
+                skills: %{"force" => 150},
+                combat_exp: 0
+              }
+          }
+      }
+
       conn = build(me, target_room: target_room([t]))
       conn = PushCommand.run(conn, %{"rest" => "李四 to north"})
 

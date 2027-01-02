@@ -33,7 +33,6 @@ defmodule Kantele.World.ShaolinGiveAccept do
   alias Kantele.World.RoomActions.DynamicExit
   alias Kantele.World.RoomActions.Helpers
 
-
   @min_value 1000
   @boat_room "shaolin:hanshuim"
   @delay_ms 10_000

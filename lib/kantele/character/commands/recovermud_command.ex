@@ -34,8 +34,7 @@ defmodule Kantele.Character.RecovermudCommand do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 recovermud 泥潭恢复机制（LPC cmds/arch/recovermud.c）。\n" <> "底层泥潭恢复逻辑留待后续补齐。\n"
+          text: "EX 暂无 recovermud 泥潭恢复机制（LPC cmds/arch/recovermud.c）。\n" <> "底层泥潭恢复逻辑留待后续补齐。\n"
         })
     end
   end

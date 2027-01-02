@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.LuohanFumogong do
   @moduledoc """
   罗汉伏魔神功（对照 `kungfu/skill/luohan-fumogong.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC 未声明 `valid_force`，故恒真。
-
+  
   核对说明：
   - LPC `valid_learn` 的性格/性别/`max_neili` 检查未实现。
   - powerup 的门派/物品门槛与分档文案未建模。
@@ -51,7 +51,7 @@ defmodule Kantele.Combat.Skills.LuohanFumogong do
       Stats.con(stats) < 30 ->
         {:error, "你先天根骨孱弱，无法修炼罗汉伏魔神功。\n"}
 
-      (gender == "无性") and (Stats.skill(stats, "luohan-fumogong") > 29) ->
+      gender == "无性" and Stats.skill(stats, "luohan-fumogong") > 29 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的罗汉伏魔神功。\n"}
 
       Stats.skill(stats, "force") < 100 ->
@@ -126,6 +126,7 @@ defmodule Kantele.Combat.Skills.LuohanFumogong do
   # LPC `me->query("class")`：出家状态存在 meta.family.class
   defp class_of(%{meta: %{family: family}}) when is_map(family),
     do: Map.get(family, :class) || Map.get(family, "class")
+
   defp class_of(_character), do: nil
 
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
@@ -136,13 +137,12 @@ defmodule Kantele.Combat.Skills.LuohanFumogong do
   # 与 LPC 未设定时 `query()` 返回 0 等价（`nil == "X"` 假、`nil != "X"` 真）。
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
-
 end
 
 defmodule Kantele.Combat.Skills.LuohanFumogong.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/luohan-fumogong/powerup.c`）
-
+  
   需 150 内力，耗 100；attack=defense=罗汉/3，持续 罗汉 秒；战斗中 busy 3 轮。
   """
 
@@ -171,7 +171,7 @@ end
 defmodule Kantele.Combat.Skills.LuohanFumogong.Fireice do
   @moduledoc """
   执行「冰火九重天」（对照 `kungfu/skill/luohan-fumogong/fireice.c`）
-
+  
   需 180 级、max_neili>=4000、500 内力，耗 300；
   armor=skill*2/5, damage=skill/5, unarmed_damage=skill/5，持续 skill 秒；busy 3。
   """

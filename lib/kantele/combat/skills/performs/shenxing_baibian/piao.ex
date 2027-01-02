@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.ShenxingBaibian.Piao do
   @moduledoc """
   虚无缥缈「piao」（对照 `kungfu/skill/shenxing-baibian/piao.c`）
-
+  
   神行百变身法：`dodge+skill`，持续 `skill/10` 秒，到期由
   `combat/buff-expire` 回收；扣 100 内力（LPC 无 busy）。
-
+  
   核对说明：
   - LPC 要求把神行百变激发为轻功，本版以 mapped 门槛表达。
   """

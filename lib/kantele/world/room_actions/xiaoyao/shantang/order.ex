@@ -47,7 +47,8 @@ defmodule Kantele.World.RoomActions.Xiaoyao.Shanthang.Order do
   @ricewater_key :ricewater
   @default_ricewater 5
   @shantang_room_id "xiaoyao:shantang"
-  @reset_interval_ms 300_000  # 5 分钟重置一次，对应 LPC reset() 周期
+  # 5 分钟重置一次，对应 LPC reset() 周期
+  @reset_interval_ms 300_000
 
   @err_no_arg "小二哥跑出来道：这样东西这里没有啊。\n"
   @text_serve "小二哥连声答应，从内厅一溜烟跑出来。\n不多时，便端着一碗米饭和一碗水拿了给{npc}。\n"
@@ -99,7 +100,8 @@ defmodule Kantele.World.RoomActions.Xiaoyao.Shanthang.Order do
   def reset_ricewater do
     case Room.put_state_by_id(@shantang_room_id, @ricewater_key, @default_ricewater) do
       :ok -> :ok
-      _error -> :ok  # 房间未加载时静默忽略
+      # 房间未加载时静默忽略
+      _error -> :ok
     end
   end
 end

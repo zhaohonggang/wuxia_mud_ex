@@ -347,6 +347,7 @@ defmodule Kantele.World.ItemDescHandlersTest do
     context = %Kalevala.World.Room.Context{data: %Room{}}
 
     got = PlayerSkill.run(context, requester_with_family("星宿派", 160), %{config: @pet_config})
+
     assert context_output(got) ==
              "上面刻有金蜈蚣，黑寡妇，赤蝎子，千年灵蛇，花斑毒蟾。你心中一惊：“难道这便是五圣剧毒？”\n"
   end
@@ -365,8 +366,6 @@ defmodule Kantele.World.ItemDescHandlersTest do
     assert context_output(got) == "上面刻有蜈蚣，蜘蛛，蝎子，蛇，蟾蜍五种毒物。\n"
   end
 
-
-
   test "lookup/2 resolves the room_temp_tiers room" do
     assert ItemDescHandlers.lookup("hengyang:outzigai1", "room_temp_tiers") ==
              {:ok, {RoomTempTiers, :run}}
@@ -374,6 +373,7 @@ defmodule Kantele.World.ItemDescHandlersTest do
 
   test "RoomTempTiers returns the default when no room temp is set" do
     context = %Kalevala.World.Room.Context{data: %Room{}}
+
     assert context_output(RoomTempTiers.run(context, requester(%{}), %{config: @bi_tiers_config})) ==
              "这块石壁看起来很坚实。\n"
   end
@@ -506,7 +506,10 @@ defmodule Kantele.World.ItemDescHandlersTest do
 
     output =
       context_output(
-        FingerDKiller.run(context, requester(%{}), %{config: @gaoshi_config, room_id: "city:beimen"})
+        FingerDKiller.run(context, requester(%{}), %{
+          config: @gaoshi_config,
+          room_id: "city:beimen"
+        })
       )
 
     # 无论当前有无通缉犯，落款（footer）一定被拼到正文后面
@@ -526,7 +529,10 @@ defmodule Kantele.World.ItemDescHandlersTest do
 
     output =
       context_output(
-        FingerDKiller.run(context, requester(%{}), %{config: @gaoshi_config, room_id: "chengdu:eastgate"})
+        FingerDKiller.run(context, requester(%{}), %{
+          config: @gaoshi_config,
+          room_id: "chengdu:eastgate"
+        })
       )
 
     # 通缉名单里出现了被 mark 的名字，且落款仍在
@@ -554,10 +560,9 @@ defmodule Kantele.World.ItemDescHandlersTest do
   test "GaoshiVisitor renders the 扬州府通告 banner with the seeded visitor count" do
     room_id = "city:guangchang"
 
-    context =
-      %Kalevala.World.Room.Context{
-        data: %Room{id: room_id, state: %{"visitor" => 365}}
-      }
+    context = %Kalevala.World.Room.Context{
+      data: %Room{id: room_id, state: %{"visitor" => 365}}
+    }
 
     output =
       context_output(
@@ -607,6 +612,7 @@ defmodule Kantele.World.ItemDescHandlersTest do
   @tag :pig_table
   test "PigTable 空桌：四个座位均空，给出 sit 提示" do
     room_id = "city:eproom"
+
     context = %Kalevala.World.Room.Context{
       data: %Room{id: room_id, state: %{"pig_game" => PigGame.new()}}
     }
@@ -682,6 +688,7 @@ defmodule Kantele.World.ItemDescHandlersTest do
   @tag :pig_table
   test "look scoreboard 渲染成绩表表头" do
     room_id = "city:wproom"
+
     context = %Kalevala.World.Room.Context{
       data: %Room{id: room_id, state: %{"pig_game" => PigGame.new()}}
     }

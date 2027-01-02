@@ -74,24 +74,36 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
   defp character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(default_stats(), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(default_vitals(), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(default_combat(), partial))
       end
@@ -132,7 +144,6 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
   # ---------------------------------------------------------------------------
 
   describe "run/1：门栓检查" do
-
     test "无手持箭 → 拒绝" do
       character = character(inventory: [])
       result = Baibu.run(conn(character))
@@ -158,7 +169,11 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
     end
 
     test "xuanyuan-arrow < 100 → 拒绝" do
-      stats = %Stats{default_stats() | skills: Map.put(default_stats().skills, "xuanyuan-arrow", 90)}
+      stats = %Stats{
+        default_stats()
+        | skills: Map.put(default_stats().skills, "xuanyuan-arrow", 90)
+      }
+
       character = character(stats: stats)
       result = Baibu.run(conn(character))
 
@@ -204,7 +219,8 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
       assert event.data.attacker.name == "张三"
 
       updated = updated(result)
-      assert updated.meta.vitals.neili == 920   # 1000 - 80
+      # 1000 - 80
+      assert updated.meta.vitals.neili == 920
       assert updated.meta.combat.busy == 2
 
       # 箭消耗 1 支：5 -> 4
@@ -228,28 +244,39 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
   # ---------------------------------------------------------------------------
 
   describe "resolve_incoming/4：目标侧结算" do
-
     defp target_character(overrides \\ []) do
       stats =
         case Keyword.get(overrides, :stats, nil) do
-          nil -> default_stats()
-          %Stats{} = full -> full
+          nil ->
+            default_stats()
+
+          %Stats{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Stats, Map.merge(default_stats(), partial))
         end
 
       vitals =
         case Keyword.get(overrides, :vitals, nil) do
-          nil -> default_vitals()
-          %Vitals{} = full -> full
+          nil ->
+            default_vitals()
+
+          %Vitals{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Vitals, Map.merge(default_vitals(), partial))
         end
 
       combat =
         case Keyword.get(overrides, :combat, nil) do
-          nil -> default_combat()
-          %Combat{} = full -> full
+          nil ->
+            default_combat()
+
+          %Combat{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Combat, Map.merge(default_combat(), partial))
         end
@@ -267,16 +294,20 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
 
     test "目标已死 → 不结算，返回原 conn" do
       target = %Character{
-        target_character() | meta: %PlayerMeta{
-          target_character().meta | combat: %Combat{target_character().meta.combat | dead: true}
-        }
+        target_character()
+        | meta: %PlayerMeta{
+            target_character().meta
+            | combat: %Combat{target_character().meta.combat | dead: true}
+          }
       }
+
       conn = build_conn(target)
       data = %{ap: 150, skill: 150, jiali: 0, attacker: attacker_ref(), rng: fn _n -> 0 end}
 
       result = Baibu.resolve_incoming(conn, target, attacker_ref(), data)
 
-      assert result == conn   # 未做任何修改
+      # 未做任何修改
+      assert result == conn
     end
 
     test "命中分支：目标 qi 受损（skill/3+random + jiali+120），busy 2" do
@@ -284,6 +315,7 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
       conn = build_conn(target)
       # ap=150, dp=200；hit = div(150,2)+rand(150)=75+999=1074 > 200 → 命中
       rng = fn _n -> 1000 end
+
       data = %{
         ap: 150,
         skill: 150,
@@ -300,7 +332,8 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
       # total wound = 1049 + 170 = 1219
       # qi: 1500 - 1219 = 281
       assert updated.meta.vitals.qi == 281
-      assert updated.meta.combat.busy == 0   # 目标侧不设 busy
+      # 目标侧不设 busy
+      assert updated.meta.combat.busy == 0
 
       # 攻击方通过 feedback 回执（由 CombatEvent 处理，此处只检查目标侧）
       # 目标侧不应有攻击方 neili 变更
@@ -311,6 +344,7 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
       conn = build_conn(target)
       # ap=150, dp=200；hit = div(150,2)+rand(150)=75+0=75 < 200 → 未命中
       rng = fn _n -> 1 end
+
       data = %{
         ap: 150,
         skill: 150,
@@ -322,8 +356,10 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
       result = Baibu.resolve_incoming(conn, target, attacker_ref(), data)
 
       updated = updated(result)
-      assert updated.meta.vitals.qi == 1500   # 未受损
-      assert updated.meta.combat.busy == 0    # 目标侧不设 busy
+      # 未受损
+      assert updated.meta.vitals.qi == 1500
+      # 目标侧不设 busy
+      assert updated.meta.combat.busy == 0
     end
 
     test "ap = 0 时命中概率极低（未传入 ap 的回退行为）" do
@@ -331,6 +367,7 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
       conn = build_conn(target)
       # ap=0, dp=200；hit = div(0,2)+rand(0)=0+0=0 < 200 → 未命中
       rng = fn _n -> 1 end
+
       data = %{
         ap: 0,
         skill: 150,
@@ -342,7 +379,8 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.BaibuTest do
       result = Baibu.resolve_incoming(conn, target, attacker_ref(), data)
 
       updated = updated(result)
-      assert updated.meta.vitals.qi == 1500   # 未受损
+      # 未受损
+      assert updated.meta.vitals.qi == 1500
     end
   end
 end

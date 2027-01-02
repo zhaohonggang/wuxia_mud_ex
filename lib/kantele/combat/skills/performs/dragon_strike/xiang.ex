@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.DragonStrike.Xiang do
   @moduledoc """
   perform「龙翔九天」（source dragon-strike/xiang.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 空手 → 内力上限>=2000 → 真气>=500 →
   体力>=800 → 降龙十八掌>=150 → 内功>=300 → 准备降龙十八掌 → 目标存活。
   起手广播后以 `ap = strike + str*10`、目标 `dp = parry + dex*6` 判定
   `ap/2 + random(ap) > dp`：命中则 `count = ap/9`、连击 6 次
   （每击 40% 概率令未忙乱的目标忙乱 1 回合）；攻击方扣 300 真气、100 体力
   并忙乱 `1 + random(5)`。
-
+  
   核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack(me, target, 0, 0)`（完整 AP/DP/招架/伤害管线）
     折算为每击 `level/15` 基础伤害 + 命中判定 `level/2 + count`（`count = ap/9`）

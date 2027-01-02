@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Bian do
   @moduledoc """
   perform「无边无际」（source kuihua-mogong/bian.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 武器须为剑/针（空手则须
   准备 unarmed 为葵花魔功）→ 葵花魔功>=260 → 内力上限>=3700 → 内力>=300 →
   有武器则须激发 sword、空手则须准备 unarmed 为葵花魔功 → 目标存活 →
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Bian do
   命中：伤害 = ap + random(ap)、90% 外伤（REMOTE_ATTACK），扣 200 内力、忙乱 2，
         目标被点中穴道（no_perform），10+random(ap/30) 后自行恢复；
   未命中：扣 150 内力、忙乱 3。
-
+  
   核对说明：
   - `final()` 的 `target->set_temp("no_perform", 1)` 折算为目标侧 combat.temp 标记；
     `call_out("bian_end", …)` 定时清除未建模，恢复文案保留在命中分支内；
@@ -202,11 +202,12 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Bian do
       end
 
     msg =
-      "$N一声尖啸，身体猛然旋转不定，" <> name <>
+      "$N一声尖啸，身体猛然旋转不定，" <>
+        name <>
         "顿时化成无数气流，犹如千万根银针，齐齐卷向$n！\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -243,7 +244,11 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Bian do
 
       # LPC: final(): target->set_temp("no_perform", 1);
       #               call_out("bian_end", 10 + random(ap / 30), me, target);
-      combat = %{character.meta.combat | temp: Map.put(character.meta.combat.temp, :no_perform, true)}
+      combat = %{
+        character.meta.combat
+        | temp: Map.put(character.meta.combat.temp, :no_perform, true)
+      }
+
       character = %{character | meta: %{character.meta | combat: combat}}
       Performs.feedback(attacker, 200, 2)
 
@@ -266,9 +271,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Bian do
       Performs.feedback(attacker, 150, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$n大惊之下全然无法招架，急忙抽身急退数尺，躲开了这一招。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$n大惊之下全然无法招架，急忙抽身急退数尺，躲开了这一招。\n", bindings))
       |> put_character(character)
     end
   end
@@ -283,6 +286,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Bian do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

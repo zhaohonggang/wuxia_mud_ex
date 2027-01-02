@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.QixingBu do
   @moduledoc """
   武学实装「qixing-bu」（源 qixing-bu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -31,7 +31,8 @@ defmodule Kantele.Combat.Skills.QixingBu do
       character.meta.vitals.neili < 30 ->
         {:error, "你的内力太差了，不能练倒转七星步。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -46,7 +47,7 @@ defmodule Kantele.Combat.Skills.QixingBu do
     "$n一式「直冲云霄」，身在空中，左脚在右足上一点，从$N头顶腾空而过。\n",
     "$n一式「芙蓉出水」，长袖一拂，全身化为一道白影，幽幽地从$N头顶飘落。\n",
     "$n一式「秋风扫落叶」，身行倏的从$N的眼前直绕到身后，$N瞪大了两眼，不明所以。\n",
-    "$n一式「蓦然回手」，身行倏的从$N的眼前飘过，潇洒之极。\n",
+    "$n一式「蓦然回手」，身行倏的从$N的眼前飘过，潇洒之极。\n"
   ]
 
   @impl true

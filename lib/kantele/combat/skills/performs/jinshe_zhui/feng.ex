@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JinsheZhui.Feng do
   @moduledoc """
   perform「截脉封穴」（source jinshe-zhui/feng.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：自身冷却（jinshe/feng）→ 目标为战斗中的对手 →
   内功>=150 → 金蛇锥法>=100 → 真气>=500 → 激发 throwing 为金蛇锥法 →
   目标存活。（`.c` 无 `can_perform`，故不设「已知此招」检查。）
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheZhui.Feng do
   `apply/{dodge,parry,force,armor,defense} -skill/4`，叠加、不自动消除），
   攻击方扣 200 真气 / 忙乱 1，播报「点中要穴…瘫倒」；
   未命中攻击方扣 50 真气 / 忙乱 3，播报「看破…拆解」。
-
+  
   核对说明：
   - `.c` 的 `me->set_temp("jinshe/feng",1)`（命中后置 5 秒冷却）此处简化为
     起手即给攻击方加 5 秒冷却 buff（命中/失手均进入冷却），文案与时限保留；
@@ -242,6 +242,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheZhui.Feng do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

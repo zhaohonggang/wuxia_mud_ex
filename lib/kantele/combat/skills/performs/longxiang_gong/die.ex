@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Die do
   @moduledoc """
   perform「象跌势」（source longxiang-gong/perform/die.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手 →
   龙象般若功>=240 → 内力上限>=4000 → 激发 unarmed 为龙象般若功 →
   激发 force 为龙象般若功 → 准备 unarmed 为龙象般若功 → 真气>=500 → 目标存活。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Die do
   - 否则 `ap/2 + random(ap) > dp` 取 `count = ap/10`，失手取 `count = 0`；
     连出 5 击（`COMBAT_D->do_attack`），其间 `random(5)<2` 且目标不忙则目标忙乱 1；
   - 攻击方无条件扣 300 真气、忙乱 `1 + random(5)`。
-
+  
   核对说明：
   - 起手文案中 `NOR + WHT` 的 `+` 使首段与「象跌势」分离，而「象跌势」与其后段
     只隔颜色宏会被 C 侧合并，故起手文案为两段（用 `Enum.join/2` 保持不合并）；

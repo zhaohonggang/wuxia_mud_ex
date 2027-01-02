@@ -28,8 +28,14 @@ defmodule Kantele.World.RoomActions.Xiakedao.Dating.Push do
 
       if Push.neili(char) >= 100 do
         conn
-        |> Push.reveal(room_id, "south", "xiakedao:yongdao3", @opened,
-          [{room_id, "south", @closed}], 5)
+        |> Push.reveal(
+          room_id,
+          "south",
+          "xiakedao:yongdao3",
+          @opened,
+          [{room_id, "south", @closed}],
+          5
+        )
         |> Push.deduct_neili(100)
       else
         conn = Push.set_neili(conn, 0)

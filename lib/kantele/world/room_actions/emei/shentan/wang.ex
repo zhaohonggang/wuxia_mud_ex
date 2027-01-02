@@ -99,6 +99,7 @@ defmodule Kantele.World.RoomActions.Emei.Shentan.Wang do
     conn =
       Enum.reduce(@dirs, conn, fn dir, acc ->
         target = table |> Map.fetch!(dir) |> Enum.at(:rand.uniform(4) - 1)
+
         # 没有「已开」守卫：无条件覆盖。出口本身不产生文案，所以 vision 传空串。
         DynamicExit.open(acc, room_id, dir, target, "")
       end)

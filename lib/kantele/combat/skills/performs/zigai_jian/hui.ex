@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ZigaiJian.Hui do
   @moduledoc """
   perform「紫盖回翔」（source zigai-jian/hui.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -40,7 +40,9 @@ defmodule Kantele.Combat.Skills.Performs.ZigaiJian.Hui do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,

@@ -38,30 +38,32 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Roar do
          :ok <- check_no_fight(character) do
       targets = combat.enemies
 
-      {_sent, conn, character} = Enum.reduce(targets, {[], conn, character}, fn target, {sent, conn, character} ->
-        if target.id != character.id and Process.alive?(target.pid) do
-        # LPC: me->want_kill(ob[i])，攻击方标记对每个受害者的敌意
-        combat = Combat.want_kill(character.meta.combat, target.id)
-        # LPC: me->fight_ob(ob[i])，攻击方对受害者建立战斗关系
-        {combat, _is_new} = Combat.add_enemy(combat, ref(target))
-        character = %{character | meta: %{character.meta | combat: combat}}
-        conn = put_character(conn, character)
+      {_sent, conn, character} =
+        Enum.reduce(targets, {[], conn, character}, fn target, {sent, conn, character} ->
+          if target.id != character.id and Process.alive?(target.pid) do
+            # LPC: me->want_kill(ob[i])，攻击方标记对每个受害者的敌意
+            combat = Combat.want_kill(character.meta.combat, target.id)
+            # LPC: me->fight_ob(ob[i])，攻击方对受害者建立战斗关系
+            {combat, _is_new} = Combat.add_enemy(combat, ref(target))
+            character = %{character | meta: %{character.meta | combat: combat}}
+            conn = put_character(conn, character)
 
-          send(target.pid, %Event{
-            from_pid: self(),
-            topic: "combat/perform-incoming",
-            data: %{
-              attacker: ref(character),
-              perform_id: @perform,
-              skill: skill,
-              rng: &:rand.uniform/1
-            }
-          })
-          {[target | sent], conn, character}
-        else
-          {sent, conn, character}
-        end
-      end)
+            send(target.pid, %Event{
+              from_pid: self(),
+              topic: "combat/perform-incoming",
+              data: %{
+                attacker: ref(character),
+                perform_id: @perform,
+                skill: skill,
+                rng: &:rand.uniform/1
+              }
+            })
+
+            {[target | sent], conn, character}
+          else
+            {sent, conn, character}
+          end
+        end)
 
       apply_effect(conn, character)
     else
@@ -103,7 +105,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Roar do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N气凝丹田，猛然一声断喝，一阵中平正和的声音远远的传了开去，激荡不止！\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
@@ -124,7 +126,11 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Roar do
         conn
       else
         # LPC: ob[i]->kill_ob(me)，受害者对攻击方建立战斗关系（无论是否造成伤害）
-        character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+        character = %{
+          character
+          | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+        }
+
         conn = put_character(conn, character)
 
         max_neili = character.meta.vitals.max_neili
@@ -155,9 +161,11 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Roar do
       end
     end
   end
+
   defp ref(character) do
     %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // roar.c 天外神音
   # 

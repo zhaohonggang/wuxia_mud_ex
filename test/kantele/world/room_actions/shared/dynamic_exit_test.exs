@@ -46,7 +46,6 @@ defmodule Kantele.World.RoomActions.DynamicExitTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.DynamicExitTest do
   @moduledoc """
   P5-4ae：动态出口（`set/delete("exits/<dir>")`）消费端首批。
@@ -311,7 +310,6 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
       assert output(Xiuxishi.Open.run(conn(room), params("door", room))) ==
                "大门已经是开着了。\n"
     end
-
   end
 
   # ---- huashan:xiuxishi ------------------------------------------------------
@@ -340,7 +338,6 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
       assert output(HuashanXiuxishi.Open.run(conn(room), params("door", room))) ==
                "大门已经是开着了。\n"
     end
-
   end
 
   # ---- lingxiao:shanya -------------------------------------------------------
@@ -401,7 +398,6 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
       assert output(PmRestroom.Open.run(conn(room, wiz_level: 3), params("door", room))) ==
                "门已经是开着的了。\n"
     end
-
   end
 
   # ---- meizhuang:didao3 ------------------------------------------------------
@@ -523,4 +519,3 @@ defmodule Kantele.World.RoomActions.DynamicExitTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

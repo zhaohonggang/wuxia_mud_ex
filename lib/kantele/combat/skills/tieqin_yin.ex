@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.TieqinYin do
   @moduledoc """
   武学实装「tieqin-yin」（源 tieqin-yin.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -44,7 +44,8 @@ defmodule Kantele.Combat.Skills.TieqinYin do
       character.meta.vitals.qi < 30 ->
         {:error, "你现在口干舌燥，实在是太累了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -92,6 +93,7 @@ defmodule Kantele.Combat.Skills.TieqinYin do
     #          || environment(me)->query("skybook")
     #          || lvl < 150) return;
     room = Map.get(character.meta, :room, %{})
+
     if Map.get(room, :no_fight, false) or
          Map.get(room, :skybook, false) or
          lvl < 150 do
@@ -158,8 +160,7 @@ defmodule Kantele.Combat.Skills.TieqinYin do
                       |> Vitals.damage(:jing, div(damage * 2, 3))
                       |> Vitals.wound(:jing, div(damage * 2, 9))
 
-                    target =
-                      %{target | meta: %{target.meta | vitals: target_vitals}}
+                    target = %{target | meta: %{target.meta | vitals: target_vitals}}
 
                     acc = put_character(acc, target)
 

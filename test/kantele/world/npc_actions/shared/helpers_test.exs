@@ -274,12 +274,23 @@ defmodule Kantele.World.NpcActions.HelpersTest do
     end
 
     test "rank_info/respect override 优先返回" do
-      char = %Kalevala.Character{name: "测试者", id: "ceshizhe", attributes: %{"rank_info/respect" => "圣侠"}, meta: %{env: %{}, gender: "男性", age: 30}}
+      char = %Kalevala.Character{
+        name: "测试者",
+        id: "ceshizhe",
+        attributes: %{"rank_info/respect" => "圣侠"},
+        meta: %{env: %{}, gender: "男性", age: 30}
+      }
+
       assert Helpers.respect(char) == "圣侠"
     end
 
     test "mudren 返回「仙尊」" do
-      char = %Kalevala.Character{name: "木道人", id: "mudren", meta: %{env: %{}, gender: "男性", age: 30}}
+      char = %Kalevala.Character{
+        name: "木道人",
+        id: "mudren",
+        meta: %{env: %{}, gender: "男性", age: 30}
+      }
+
       assert Helpers.respect(char) == "仙尊"
     end
 
@@ -333,7 +344,13 @@ defmodule Kantele.World.NpcActions.HelpersTest do
 
   describe "query_rank/1（等级称号）" do
     test "rank_info/rank override 优先返回" do
-      char = %Kalevala.Character{name: "测试者", id: "ceshizhe", attributes: %{"rank_info/rank" => "【自定义】"}, meta: %{env: %{}, stats: %{combat_exp: 60_000_000}}}
+      char = %Kalevala.Character{
+        name: "测试者",
+        id: "ceshizhe",
+        attributes: %{"rank_info/rank" => "【自定义】"},
+        meta: %{env: %{}, stats: %{combat_exp: 60_000_000}}
+      }
+
       assert Helpers.query_rank(char) == "【自定义】"
     end
 

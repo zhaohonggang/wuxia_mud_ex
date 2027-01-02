@@ -95,7 +95,7 @@ defmodule Kantele.World.ZhenyuanWangweiyangAcceptTest do
 
   describe "UCL 配置" do
     test "王维扬 accept 三分支按 LPC 顺序落位" do
-      world = Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       npc =
         Enum.find(world.characters, fn c ->
@@ -136,7 +136,7 @@ defmodule Kantele.World.ZhenyuanWangweiyangAcceptTest do
     end
 
     test "非信件非紫金刀：拒收并执行 LPC 原文案", %{junk: junk} do
-      world = Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       npc =
         Enum.find(world.characters, fn c ->

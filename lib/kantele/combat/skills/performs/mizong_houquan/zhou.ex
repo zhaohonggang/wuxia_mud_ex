@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.MizongHouquan.Zhou do
   @moduledoc """
   破釜沉舟「zhou」（对照 `kungfu/skill/mizong-houquan/zhou.c`）
-
+  
   迷踪猴拳连招：需空手（无兵器/副兵器）、猴拳>=200、真气>=500。连出
   `n = 2 + random(猴拳/40)`（上限 8；若已预备 unarmed/strike 绝招则减 3）招，
   每招随机取一句口诀并以 `COMBAT_D->do_attack` 结算；每招扣 50 真气，
   收招忙乱 `random(n)`。
-
+  
   核对说明：
   - LPC 无 can_perform 门槛，保留 perform_known 守卫（多 1 条信息性 EXTRA）；
   - `COMBAT_D->do_attack` 无自定义文案，折算为逐招命中判定 + 伤害；

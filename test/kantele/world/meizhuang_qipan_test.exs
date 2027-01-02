@@ -1,11 +1,11 @@
 defmodule Kantele.World.MeizhuangQipanTest do
   @moduledoc """
   #875 黑白子「玄铁棋盘」ask_qipan（LPC heibai.c:300-336）。
-
+  
   门序：family=梅庄 → 师父 id 匹配 → fenglei-panfa>=150 → chess>=100 →
   已持有（unique）→ NPC 有货（require_npc_item）→ 发放 + NPC 自补铁棋盘
   （`replenish_item`，LPC new + move + wield）。
-
+  
   另含 create() 全服单件持有者遍历（LPC heibai.c:104-118，同 #893 机制）：
   玄铁棋盘无人持有 → 拿；已有持有者 → fallback 铁棋盘；handing = 棋子。
   """
@@ -73,7 +73,7 @@ defmodule Kantele.World.MeizhuangQipanTest do
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     case Items.start_link(name: Items) do
       {:ok, _pid} -> :ok

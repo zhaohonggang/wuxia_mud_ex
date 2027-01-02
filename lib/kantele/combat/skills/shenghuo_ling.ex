@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ShenghuoLing do
   @moduledoc """
   武学实装「shenghuo-ling」（源 shenghuo-ling.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（末式「极意」已按 LPC 公式实装，见 @ultimate + ultimate_values/2）
@@ -111,7 +111,8 @@ defmodule Kantele.Combat.Skills.ShenghuoLing do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练圣火令法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -205,10 +206,10 @@ defmodule Kantele.Combat.Skills.ShenghuoLing do
 
   @doc """
   命中回调（LPC `hit_ob`）
-
+  
   无创伤气血伤害 `random(shenghuo-shengong / 2) + damage_bonus`
   （以 `plain_damage` 表达，对应 `victim->receive_damage("qi", count)`）。
-
+  
   LPC 另有 `me->query_temp("shenghuo-ling/max_hit")` 为真时追加
   `receive_wound("qi", damage_bonus)`；该 temp 由 perform 置位，
   `hit_ob` 快照读不到，故未建模。

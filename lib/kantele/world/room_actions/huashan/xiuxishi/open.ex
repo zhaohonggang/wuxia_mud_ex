@@ -100,8 +100,7 @@ defmodule Kantele.World.RoomActions.Huashan.Xiuxishi.Open do
   end
 
   defp tell_neighbor(conn, character) do
-    template =
-      if sleeped?(character), do: @awake_neighbor, else: @sleepy_neighbor
+    template = if sleeped?(character), do: @awake_neighbor, else: @sleepy_neighbor
 
     text = String.replace(template, "%{name}", name_of(character))
     Room.tell_room(%Room{id: @neighbor_room}, text)

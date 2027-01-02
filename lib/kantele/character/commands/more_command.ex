@@ -44,6 +44,7 @@ defmodule Kantele.Character.MoreCommand do
 
           true ->
             content = File.read!(file)
+
             conn
             |> render(CommandView, "text", %{text: content})
         end

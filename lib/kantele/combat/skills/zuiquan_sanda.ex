@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ZuiquanSanda do
   @moduledoc """
   武学实装「zuiquan-sanda」（源 zuiquan-sanda.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -91,7 +91,7 @@ defmodule Kantele.Combat.Skills.ZuiquanSanda do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "你必须空手练习！\n"}
 
       character.meta.vitals.qi < 35 ->
@@ -100,7 +100,8 @@ defmodule Kantele.Combat.Skills.ZuiquanSanda do
       character.meta.vitals.neili < 30 ->
         {:error, "你的内力不够了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -111,7 +112,7 @@ defmodule Kantele.Combat.Skills.ZuiquanSanda do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练醉拳三打必须空手。\n"}
 
       Stats.skill(stats, "force") < 20 ->
@@ -120,7 +121,7 @@ defmodule Kantele.Combat.Skills.ZuiquanSanda do
       not is_nil(max_neili) and max_neili < 50 ->
         {:error, "你的内力太弱，无法练醉拳三打。\n"}
 
-      (Stats.skill(stats, "unarmed") < lvl) and (Stats.skill(stats, "cuff") < lvl) ->
+      Stats.skill(stats, "unarmed") < lvl and Stats.skill(stats, "cuff") < lvl ->
         {:error, "你拳脚与拳法均火候不足，无法领会更高深的醉拳三打。\n"}
 
       true ->

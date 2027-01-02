@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.GuhongZhang.Qian do
   @moduledoc """
   perform「千山孤鸿影」（source guhong-zhang/qian.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手（主/副兵器皆无）→
   孤鸿掌法>=80 → 激发 `strike` 为孤鸿掌法 → 准备孤鸿掌法 → 内功>=100 →
   真气>=200 → 目标存活。
   起手广播后按 `random(ap) > 目标 parry/2` 判定：命中则攻击方 `apply/attack +10`
   （仅作用于随后的连击）；连击次数 `attack_time = min(3 + random(ap/40), 6)`，
   攻击方扣 `attack_time*20` 真气并忙乱 `1 + random(attack_time)`。
-
+  
   核对说明：
   - `attack_time` 在 `.c` 中未初始化（LPC 视为 0），此处按 `0 + 3 + random(ap/40)`
     取值并封顶 6；
@@ -264,6 +264,7 @@ defmodule Kantele.Combat.Skills.Performs.GuhongZhang.Qian do
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Roar do
   @moduledoc """
   exert「roar」（source force/roar.c，By Vin for heros.cn）
-
+  
   仅限 10 种内功（龙象/天寰/混天/九阳/九阴/葵花/吸星/战神/易筋/混元），
   门槛（按 `.c` 顺序）：已映射内功在允许表内 → 内功>=180 →
   房间非 `no_fight`/`skybook`（同文案 ×2）→ 真气>=800。
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Roar do
   失败者受 `skill - max_neili/10` 的精力伤害（`jing` ×2，`neili < skill*2`
   时再受等量 `eff_jing` 创伤），并随机播三种旁观文案、`jing`/`eff_jing`
   低于 1 时昏迷。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Roar`（`skills/force_roar.ex`），
     本文件为并存的对齐副本（仅供文案对齐）；受害者的伤害/昏迷在真实实现的

@@ -53,7 +53,6 @@ defmodule Kantele.NPC.Dizangwang do
         end,
         effects: [{:give_item, "death:qilinxue"}]
       },
-
       "转世" => %{
         check: fn asker, _npc ->
           cond do
@@ -69,6 +68,7 @@ defmodule Kantele.NPC.Dizangwang do
         end,
         execute: fn asker, npc ->
           env = asker.meta.env || %{}
+
           if Map.get(env, :SkyPass) == true do
             {:error, "地藏王道：精元丹你取来了吗？取来了就快给我！\n"}
           else
@@ -79,8 +79,9 @@ defmodule Kantele.NPC.Dizangwang do
 
             case NpcAttack.kill_ob(npc, asker) do
               :ok ->
-                if pid = asker.pid, do:
-                  send(pid, {:room_message, "地藏王厉声道：尔敢在老夫面前撒野，今日便让你见识见识老夫的手段！\n"})
+                if pid = asker.pid,
+                  do: send(pid, {:room_message, "地藏王厉声道：尔敢在老夫面前撒野，今日便让你见识见识老夫的手段！\n"})
+
                 :ok
 
               {:error, _reason} ->

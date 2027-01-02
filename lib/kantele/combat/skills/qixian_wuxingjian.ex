@@ -39,8 +39,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
 
   @action_unarmed [
     %{
-      "action" =>
-        "$N使一招「弦外有音」，双手猛然击出，空气中暴响出“呜”的一声，一股气流如风一般卷向$n的$l",
+      "action" => "$N使一招「弦外有音」，双手猛然击出，空气中暴响出“呜”的一声，一股气流如风一般卷向$n的$l",
       "force" => 350,
       "attack" => 80,
       "dodge" => 75,
@@ -52,8 +51,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N使出一招「吴阳琴音」，弹指向上一刺，接着再向下直划而出，顿时两股剑气如利刀般砍向$n",
+      "action" => "$N使出一招「吴阳琴音」，弹指向上一刺，接着再向下直划而出，顿时两股剑气如利刀般砍向$n",
       "force" => 370,
       "attack" => 81,
       "dodge" => 65,
@@ -65,8 +63,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N一声暴喝，陡然一招「天河紫气」，单手向$n凌空一劈，顿时一股劲气伴随着破空之声袭向$p$l",
+      "action" => "$N一声暴喝，陡然一招「天河紫气」，单手向$n凌空一劈，顿时一股劲气伴随着破空之声袭向$p$l",
       "force" => 410,
       "attack" => 85,
       "dodge" => 55,
@@ -78,8 +75,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N双掌缤纷拍出，劲气纵横，正是一式「七盘绝刹」，刹时“飕飕”破空声悠然而响，击向$n$l",
+      "action" => "$N双掌缤纷拍出，劲气纵横，正是一式「七盘绝刹」，刹时“飕飕”破空声悠然而响，击向$n$l",
       "force" => 430,
       "attack" => 79,
       "dodge" => 65,
@@ -103,8 +99,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N双手向外一分，使一招「清心普善」，手若拨琴弄萧，弹射出一股破体剑气，直涌$n$l而去",
+      "action" => "$N双手向外一分，使一招「清心普善」，手若拨琴弄萧，弹射出一股破体剑气，直涌$n$l而去",
       "force" => 490,
       "attack" => 105,
       "dodge" => 35,
@@ -116,8 +111,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N忽然眼中精光四射，一招「星河气旋」使出，顿时数股淳厚无比的剑气从指尖激射而出，直逼$n",
+      "action" => "$N忽然眼中精光四射，一招「星河气旋」使出，顿时数股淳厚无比的剑气从指尖激射而出，直逼$n",
       "force" => 480,
       "attack" => 95,
       "dodge" => 75,
@@ -173,8 +167,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N的$w凭空一指，一招「黄龙吐珠」直直刺出，剑尖陡然生出半寸吞吐不定的青芒刺向$n的$l",
+      "action" => "$N的$w凭空一指，一招「黄龙吐珠」直直刺出，剑尖陡然生出半寸吞吐不定的青芒刺向$n的$l",
       "force" => 225,
       "attack" => 63,
       "dodge" => 5,
@@ -184,8 +177,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       "damage_type" => "刺伤"
     },
     %{
-      "action" =>
-        "$N手中$w向外一分，使一招「清心普善」，单手在剑身轻轻弹拨，顿时一股剑气直涌$n$l而去",
+      "action" => "$N手中$w向外一分，使一招「清心普善」，单手在剑身轻轻弹拨，顿时一股剑气直涌$n$l而去",
       "force" => 250,
       "attack" => 80,
       "dodge" => 10,
@@ -225,7 +217,8 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
       character.meta.vitals.neili < 120 ->
         {:error, "你的内力不够练七弦无形剑！\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -254,19 +247,32 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
     victim_max_neili = Map.get(victim, :max_neili, 0)
 
     cond do
-      skill < 180 -> {0, nil}
-      me_max_neili < 2500 -> {0, nil}
-      me_neili < 500 -> {0, nil}
-      me_max_neili < victim_max_neili -> {0, nil}
-      victim_max_neili < 10 -> {0, nil}
-      Map.get(victim, :busy, 0) > 0 -> {0, nil}
-      damage_bonus < 150 -> {0, nil}
+      skill < 180 ->
+        {0, nil}
+
+      me_max_neili < 2500 ->
+        {0, nil}
+
+      me_neili < 500 ->
+        {0, nil}
+
+      me_max_neili < victim_max_neili ->
+        {0, nil}
+
+      victim_max_neili < 10 ->
+        {0, nil}
+
+      Map.get(victim, :busy, 0) > 0 ->
+        {0, nil}
+
+      damage_bonus < 150 ->
+        {0, nil}
+
       true ->
         name = Enum.at(@xue_names, Skill.lpc_random(rng, length(@xue_names)))
         wound = div(skill, 8) + div(damage_bonus, 5)
 
-        msg =
-          "只听一阵淳厚的弦音从$N处传来，$n『#{name}』顿时受震，两耳轰鸣，全身真气乱窜不止！\n"
+        msg = "只听一阵淳厚的弦音从$N处传来，$n『#{name}』顿时受震，两耳轰鸣，全身真气乱窜不止！\n"
 
         {wound, msg, [{"busy", %{"rounds" => 1}}],
          %{
@@ -385,6 +391,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
     #          || environment(me)->query("skybook")
     #          || lvl < 150) return;
     room = Map.get(character.meta, :room, %{})
+
     if Map.get(room, :no_fight, false) or
          Map.get(room, :skybook, false) or
          lvl < 150 do
@@ -471,8 +478,7 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
                           |> Vitals.damage(:qi, damage * 2)
                           |> Vitals.wound(:qi, damage * 2)
 
-                        target =
-                          %{target | meta: %{target.meta | vitals: target_vitals}}
+                        target = %{target | meta: %{target.meta | vitals: target_vitals}}
 
                         acc = put_character(acc, target)
 
@@ -498,12 +504,12 @@ defmodule Kantele.Combat.Skills.QixianWuxingjian do
           end
         end)
 
-    # 恢复行动方作为 conn 的更新角色（do_play 期望 conn.private.update_character
-    # 为行动方本人）
-    conn = put_character(conn, character)
+      # 恢复行动方作为 conn 的更新角色（do_play 期望 conn.private.update_character
+      # 为行动方本人）
+      conn = put_character(conn, character)
 
-    conn
-  end
+      conn
+    end
   end
 
   @impl true

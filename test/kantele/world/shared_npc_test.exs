@@ -26,7 +26,7 @@ defmodule Kantele.World.SharedNpcTest do
   @guanbing_zones ~w(zhongzhou)
 
   setup_all do
-    %{world: Kantele.World.Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp character_names(world, zone) do
@@ -233,7 +233,7 @@ defmodule Kantele.World.SharedNpcTest do
       # 但 loader 根本不解析 `carry`，NonPlayerMeta 也没有这个字段，
       # 所以 NPC 出生时并不会真的拿到钢刀和军服。
       # 这里把现状钉住，等哪天真实现了 carry 再改。
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       for zone <- @bing_zones do
         assert zone_defined?(world, zone, :items, "blade"),

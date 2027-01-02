@@ -77,11 +77,16 @@ defmodule Kantele.Combat.Skills.Performs.KurongChangong.Powerup do
     combat = character.meta.combat
     combat = Combat.apply_temp(combat, %{attack: amount, defense: amount})
     combat = %{combat | temp: Map.put(combat.temp || %{}, :powerup, 1)}
-    combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 1 + Engine.rand(rng, 3)), else: combat
+
+    combat =
+      if Combat.fighting?(combat),
+        do: Combat.start_busy(combat, 1 + Engine.rand(rng, 3)),
+        else: combat
+
     character = %{character | meta: %{character.meta | combat: combat}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(powerup_message(skill), [n1: character.name]))
+    |> Broadcast.publish(Messages.interpolate(powerup_message(skill), n1: character.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -92,14 +97,18 @@ defmodule Kantele.Combat.Skills.Performs.KurongChangong.Powerup do
     cond do
       skill > 250 ->
         "$N运起枯荣禅功，全身皮肤竟变得一半犹如婴儿，另一半却似干皱的树皮。\n"
+
       skill > 200 ->
         "$N暗自凝神，运起枯荣禅功，全身皮肤竟变得犹如婴儿般光滑亮泽。\n"
+
       skill > 150 ->
         "$N暗自凝神，运起枯荣禅功，全身皮肤竟变得犹如树皮般干皱苍老。\n"
+
       true ->
         "$N暗自凝神，运起枯荣禅功，真气顿时游遍全身。\n"
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

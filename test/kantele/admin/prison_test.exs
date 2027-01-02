@@ -28,7 +28,7 @@ defmodule Kantele.Admin.PrisonTest do
       assert Prison.parse_duration("2h") == {:ok, 120}
       assert Prison.parse_duration("1d") == {:ok, 1440}
       assert Prison.parse_duration("1m") == {:ok, 43200}
-      assert Prison.parse_duration("1y") == {:ok, 525600}
+      assert Prison.parse_duration("1y") == {:ok, 525_600}
     end
 
     test "非法输入返回 :error" do

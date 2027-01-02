@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.FumoJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一式「穿云势」，剑锋平指，剑势如风，一气呵成横扫$n的腰间",
@@ -175,5 +174,4 @@ defmodule Kantele.Combat.Skills.FumoJian do
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

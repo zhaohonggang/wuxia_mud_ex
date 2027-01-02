@@ -1,7 +1,7 @@
 defmodule Kantele.World.NpcActions.HostileLookTest do
   @moduledoc """
   GAP #1002 李莫愁 `do_look` 定向测试。
-
+  
   LPC 依据：`kungfu/class/gumu/li.c:98-114`。命中 `id(target)` 后，
   非女性玩家收到房间广播 HIR 喝斥并被 `kill_ob`；女性玩家只 `return 1`。
   """
@@ -16,7 +16,7 @@ defmodule Kantele.World.NpcActions.HostileLookTest do
   @room_id "gumu:liangong3"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     li = Enum.find(world.characters, &(&1.name == "李莫愁")) || raise "李莫愁 not found"
 
     %{

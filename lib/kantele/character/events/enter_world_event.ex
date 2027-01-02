@@ -23,11 +23,13 @@ defmodule Kantele.Character.EnterWorldEvent do
     "坠向无尽的黑暗......\n\n",
     "忽然仿佛一只大手托了你一下......\n\n",
     "冥冥中隐约传来阵阵叮叮当当碰撞声......\n\n",
-    "你睁眼一看，发现自己已置身于一个喧嚣而似乎并不陌生的世界......\n\n",
+    "你睁眼一看，发现自己已置身于一个喧嚣而似乎并不陌生的世界......\n\n"
   ]
 
   @impl true
-  def entering_world_step(conn, %{data: %{step: step, room_id: room_id, character_id: _character_id}}) do
+  def entering_world_step(conn, %{
+        data: %{step: step, room_id: room_id, character_id: _character_id}
+      }) do
     character = conn.character
 
     # 向玩家私发当前段文案（LPC tell_object(me, enter_msg[n])）
@@ -49,6 +51,7 @@ defmodule Kantele.Character.EnterWorldEvent do
           },
           3000
         )
+
         conn
     end
   end

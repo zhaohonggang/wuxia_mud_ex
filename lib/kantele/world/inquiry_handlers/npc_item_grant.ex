@@ -202,6 +202,7 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrant do
       topic: "npc/inquiry_consume",
       data: %{count_key: count_key}
     })
+
     conn
   end
 
@@ -307,10 +308,12 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrant do
 
   defp skill_level(skills, skill) do
     level = Map.get(skills, skill, 0) || 0
+
     level =
       if level == 0 and is_binary(skill),
         do: Map.get(skills, String.replace(skill, "_", "-"), 0) || 0,
         else: level
+
     level
   end
 
@@ -320,7 +323,9 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrant do
     case Map.get(config, "max_skill_levels") do
       levels when is_map(levels) ->
         Enum.any?(levels, fn {skill, max} -> skill_level(skills, skill) > max end)
-      _ -> false
+
+      _ ->
+        false
     end
   end
 
@@ -346,7 +351,9 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrant do
       levels when is_map(levels) and map_size(levels) > 0 ->
         # OR：任一达标即放行；全部未达标才拒
         not Enum.any?(levels, fn {skill, min} -> skill_level(skills, skill) >= min end)
-      _ -> false
+
+      _ ->
+        false
     end
   end
 
@@ -381,8 +388,9 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrant do
   end
 
   defp min_skill_or_deny_text(config),
-    do: Map.get(config, "min_skill_or_deny") || Map.get(config, "skill_deny") ||
-      "你这门功夫还练得不到家，自己下去练练再来吧！"
+    do:
+      Map.get(config, "min_skill_or_deny") || Map.get(config, "skill_deny") ||
+        "你这门功夫还练得不到家，自己下去练练再来吧！"
 
   defp max_skill_deny_text(config),
     do: Map.get(config, "max_skill_deny") || "你这方面的造诣已经不浅了，这个不看也罢。"

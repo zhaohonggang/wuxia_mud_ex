@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ChixinJian do
   @moduledoc """
   武学实装「chixin-jian」（源 chixin-jian.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -215,7 +215,8 @@ defmodule Kantele.Combat.Skills.ChixinJian do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够，无法练习痴心情长剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -227,7 +228,7 @@ defmodule Kantele.Combat.Skills.ChixinJian do
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   @doc """
   学习门槛（对照 `chixin-jian.c` valid_learn）
-
+  
   - `me->query("max_neili") < 900` → 内力不足（vitals，需 arity-2）
   - `me->query_skill("force") < 120` → 内功火候（1 参=有效等级，用 Stats.effective）
   - `me->query_skill("sword", 1) < 100` / `< 本门` → 基本剑法门槛

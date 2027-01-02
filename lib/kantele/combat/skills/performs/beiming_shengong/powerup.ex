@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Powerup do
   @moduledoc """
   exert「powerup」（source beiming-shengong/powerup.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 .c 顺序）：目标为自身 → neili>=500 → 未在运功。
   扣 100 真气；attack=defense=北冥/3；持续 北冥 秒；
   战斗中 busy `1+random(3)`；到期回收。
-
+  
   核对说明：
   - `apply/attack`、`apply/defense` 临时加成与 `set_temp("powerup")` 由
     引擎 buff 机制承担（真实运行为 `Kantele.Combat.Skills.BeimingShengong.Powerup`
@@ -82,7 +82,9 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Powerup do
     combat = character.meta.combat
 
     combat =
-      if Combat.fighting?(combat), do: Combat.start_busy(combat, 1 + :rand.uniform(3)), else: combat
+      if Combat.fighting?(combat),
+        do: Combat.start_busy(combat, 1 + :rand.uniform(3)),
+        else: combat
 
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
 

@@ -1,7 +1,7 @@
 defmodule Kantele.World.RoomActions.DoubleGateTest.FakeRoom do
   @moduledoc """
   `{:global, {Kalevala.World.Room, room_id}}` 的最小替身（同 `DynamicExitTest`）。
-
+  
   **全模块只注册一次**（`setup_all` 起、`setup` 复位）—— `:global` 的名字注销是
   异步的，按测试反复 stop/start 在高并发全量跑里必然撞 `already started`。
   """
@@ -63,10 +63,10 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
   @moduledoc """
   P5-4ag：两处「双向门 + 定时自动关」—— 凌霄内门吊桥（`lingxiao:gate` ↔
   `lingxiao:shanya`）与少林山门殿大门（`shaolin:smdian` ↔ `shaolin:guangchang1`）。
-
+  
   共同形状：`open` 开两边 + 10 秒后关；`close` 立刻播一句、2 秒后真正关（LPC 用
   同一个 `call_out` 槽位，所以 `close` 会顶掉 `open` 的 10 秒定时器）。
-
+  
   `do_close` 的用例已抽到 `test/kantele/world/room_actions_close_test.exs`
   （`CloseActionTest`），本模块只保留 `open`。
   """
@@ -89,7 +89,7 @@ defmodule Kantele.World.RoomActions.DoubleGateTest do
 
   setup_all do
     templates =
-      Kantele.World.Loader.load().rooms
+      Kantele.World.TestWorld.load().rooms
       |> Map.new(&{&1.id, &1})
       |> Map.take(@room_ids)
 

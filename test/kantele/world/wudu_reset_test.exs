@@ -12,7 +12,7 @@ defmodule Kantele.World.WuduResetTest do
   alias Kantele.World.Loader
 
   test "齐云敖 reset 配置存在，reset 后 jinshe_count 恢复为 1" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     qiyunao = Enum.find(world.characters, &(&1.name == "齐云敖")) || raise("missing 齐云敖")
 
     assert qiyunao.meta.reset_interval == 900

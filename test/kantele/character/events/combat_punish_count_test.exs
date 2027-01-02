@@ -27,13 +27,12 @@ defmodule Kantele.Character.CombatPunishCountTest do
       Stats.new()
       |> Map.put(:combat_exp, Keyword.get(overrides, :combat_exp, 100_000))
 
-    meta =
-      %PlayerMeta{
-        vitals: Vitals.new(),
-        stats: stats,
-        combat: Combat.new(),
-        env: Keyword.get(overrides, :env, %{})
-      }
+    meta = %PlayerMeta{
+      vitals: Vitals.new(),
+      stats: stats,
+      combat: Combat.new(),
+      env: Keyword.get(overrides, :env, %{})
+    }
 
     %Kalevala.Character{
       id: Keyword.get(overrides, :id, "player:killer"),
@@ -72,7 +71,13 @@ defmodule Kantele.Character.CombatPunishCountTest do
     end
 
     test "同一人再杀：victim_count 递增，total_count 递增" do
-      c = player(env: %{"combat/today" => %{"which_day" => td(), "total_count" => 1, "player:victim-a" => 1}})
+      c =
+        player(
+          env: %{
+            "combat/today" => %{"which_day" => td(), "total_count" => 1, "player:victim-a" => 1}
+          }
+        )
+
       conn = CombatEvent.punish_count(conn(c), punish_count_event("player:victim-a"))
 
       today = updated_char(conn).meta.env["combat/today"]
@@ -81,7 +86,13 @@ defmodule Kantele.Character.CombatPunishCountTest do
     end
 
     test "不同受害者：各自 victim_count 独立，total_count 累加" do
-      c = player(env: %{"combat/today" => %{"which_day" => td(), "total_count" => 1, "player:victim-a" => 1}})
+      c =
+        player(
+          env: %{
+            "combat/today" => %{"which_day" => td(), "total_count" => 1, "player:victim-a" => 1}
+          }
+        )
+
       conn = CombatEvent.punish_count(conn(c), punish_count_event("player:victim-b"))
 
       today = updated_char(conn).meta.env["combat/today"]
@@ -93,14 +104,26 @@ defmodule Kantele.Character.CombatPunishCountTest do
 
   describe "need_punish 阈值" do
     test "同一人第 2 次：未达阈值，不设 need_punish" do
-      c = player(env: %{"combat/today" => %{"which_day" => td(), "total_count" => 1, "player:victim-a" => 1}})
+      c =
+        player(
+          env: %{
+            "combat/today" => %{"which_day" => td(), "total_count" => 1, "player:victim-a" => 1}
+          }
+        )
+
       conn = CombatEvent.punish_count(conn(c), punish_count_event("player:victim-a"))
 
       refute Map.has_key?(updated_char(conn).meta.env, "combat/need_punish")
     end
 
     test "同一人第 3 次：need_punish = \"这厮逼人太甚，真是岂有此理！\"" do
-      c = player(env: %{"combat/today" => %{"which_day" => td(), "total_count" => 2, "player:victim-a" => 2}})
+      c =
+        player(
+          env: %{
+            "combat/today" => %{"which_day" => td(), "total_count" => 2, "player:victim-a" => 2}
+          }
+        )
+
       conn = CombatEvent.punish_count(conn(c), punish_count_event("player:victim-a"))
 
       assert updated_char(conn).meta.env["combat/need_punish"] ==
@@ -112,6 +135,7 @@ defmodule Kantele.Character.CombatPunishCountTest do
         Enum.reduce(1..8, %{"which_day" => td(), "total_count" => 8}, fn i, acc ->
           Map.put(acc, "player:victim-#{i}", 1)
         end)
+
       c = player(env: %{"combat/today" => today})
       conn = CombatEvent.punish_count(conn(c), punish_count_event("player:victim-9"))
 
@@ -129,10 +153,14 @@ defmodule Kantele.Character.CombatPunishCountTest do
     end
 
     test "已有 need_punish 且本次不触发新阈值：保留原值" do
-      c = player(env: %{
-        "combat/today" => %{"which_day" => td(), "total_count" => 2, "player:victim-a" => 1},
-        "combat/need_punish" => "这厮逼人太甚，真是岂有此理！"
-      })
+      c =
+        player(
+          env: %{
+            "combat/today" => %{"which_day" => td(), "total_count" => 2, "player:victim-a" => 1},
+            "combat/need_punish" => "这厮逼人太甚，真是岂有此理！"
+          }
+        )
+
       conn = CombatEvent.punish_count(conn(c), punish_count_event("player:victim-b"))
 
       assert updated_char(conn).meta.env["combat/need_punish"] ==
@@ -142,7 +170,13 @@ defmodule Kantele.Character.CombatPunishCountTest do
 
   describe "跨天重置" do
     test "which_day 变更：计数清零，重新从 1 开始" do
-      c = player(env: %{"combat/today" => %{"which_day" => td() - 1, "total_count" => 99, "player:old" => 99}})
+      c =
+        player(
+          env: %{
+            "combat/today" => %{"which_day" => td() - 1, "total_count" => 99, "player:old" => 99}
+          }
+        )
+
       conn = CombatEvent.punish_count(conn(c), punish_count_event("player:new"))
 
       today = updated_char(conn).meta.env["combat/today"]
@@ -155,10 +189,16 @@ defmodule Kantele.Character.CombatPunishCountTest do
 
   describe "门控" do
     test "巫师凶手：不累计 today，不设 need_punish" do
-      c = player(attributes: %{"wiz_level" => 1}, env: %{"combat/today" => %{"which_day" => td(), "total_count" => 8}})
+      c =
+        player(
+          attributes: %{"wiz_level" => 1},
+          env: %{"combat/today" => %{"which_day" => td(), "total_count" => 8}}
+        )
+
       conn = CombatEvent.punish_count(conn(c), punish_count_event("player:victim"))
 
       refute Map.has_key?(updated_char(conn).meta.env, "combat/need_punish")
+
       assert updated_char(conn).meta.env["combat/today"] ==
                %{"which_day" => td(), "total_count" => 8}
     end

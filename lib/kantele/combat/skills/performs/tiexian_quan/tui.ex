@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.TiexianQuan.Tui do
   @moduledoc """
   perform「破甲推山」（source tiexian-quan/tui.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -37,7 +37,9 @@ defmodule Kantele.Combat.Skills.Performs.TiexianQuan.Tui do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -89,7 +91,8 @@ defmodule Kantele.Combat.Skills.Performs.TiexianQuan.Tui do
       Stats.mapped(stats, "cuff") != "tiexian-quan" ->
         {:error, "你没有激发铁线拳法，难以施展「破甲推山」。\n"}
 
-      Stats.prepared_perform(stats, "cuff") == nil or String.split(Stats.prepared_perform(stats, "cuff"), "/") |> hd() != "tiexian-quan" ->
+      Stats.prepared_perform(stats, "cuff") == nil or
+          String.split(Stats.prepared_perform(stats, "cuff"), "/") |> hd() != "tiexian-quan" ->
         {:error, "你没有准备铁线拳法，难以施展「破甲推山」。\n"}
 
       true ->
@@ -157,14 +160,16 @@ defmodule Kantele.Combat.Skills.Performs.TiexianQuan.Tui do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 30, 1)
     msg = if hit, do: "$N出手既快，方位又奇，$n闪避不及，闷哼一声，已然中拳。", else: "$n不慌不忙，以快打快，将$N这招化去。"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

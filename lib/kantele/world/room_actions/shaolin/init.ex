@@ -78,6 +78,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Init do
   defp handle_player(conn, "shaolin:jlyuan", character) do
     meta = character.meta || %{}
     family = Map.get(meta, :family) || %{}
+
     exempt? =
       Map.get(family, :name) == "少林派" and
         Map.get(family, :generation) == 37 and
@@ -87,6 +88,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Init do
       conn
     else
       character = Support.set_startroom(character, "shaolin:jlyuan")
+
       conn =
         conn
         |> put_character(character)
@@ -113,8 +115,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Init do
       shaolin? = Map.get(family, :name) == "少林派"
       guilty = Map.get(meta, :guilty, 0) || 0
 
-      meta =
-        if shaolin? and guilty != 1, do: Map.put(meta, :guilty, 3), else: meta
+      meta = if shaolin? and guilty != 1, do: Map.put(meta, :guilty, 3), else: meta
 
       character = Support.set_startroom(%{character | meta: meta}, "shaolin:jlyuan")
       Records.save(character)

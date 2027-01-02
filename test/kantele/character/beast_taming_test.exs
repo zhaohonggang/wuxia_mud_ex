@@ -75,7 +75,10 @@ defmodule Kantele.Character.BeastTamingTest do
     test "登记表按短 id / 中文名 / 别名命中" do
       assert Taming.beast?(F.beast())
       assert Taming.beast?(F.beast(id: "other:dushe", name: "毒蛇"))
-      assert Taming.beast?(F.beast(id: "x:unknown", name: "无名", attributes: %{"aliases" => ["baihu"]}))
+
+      assert Taming.beast?(
+               F.beast(id: "x:unknown", name: "无名", attributes: %{"aliases" => ["baihu"]})
+             )
     end
 
     test "普通 NPC 不是野兽" do
@@ -168,7 +171,12 @@ defmodule Kantele.Character.BeastTamingTest do
   describe "roll_failure?/3" do
     test "注入固定成败" do
       conn = %{private: %{beast_roll: fn sp, dp -> {sp, dp} end}}
-      assert Taming.roll_failure?(conn, F.player(training: 20, int: 20), F.beast(combat_exp: 1000)) ==
+
+      assert Taming.roll_failure?(
+               conn,
+               F.player(training: 20, int: 20),
+               F.beast(combat_exp: 1000)
+             ) ==
                {40, 10}
     end
 

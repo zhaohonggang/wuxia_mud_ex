@@ -30,6 +30,7 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch3Test do
       env: %{gender: Keyword.get(opts, :gender, "男性")},
       combat: %{equipped: Keyword.get(opts, :equipped, %{})}
     }
+
     %{meta: meta}
   end
 
@@ -56,81 +57,171 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch3Test do
   # ---- wuyue-blade：max_neili / force / blade 门 ----
 
   test "wuyue-blade：max_neili < 600 → 拦" do
-    assert_error("wuyue-blade", stats(%{"force" => 200, "blade" => 200, "wuyue-blade" => 100}), char(max_neili: 500), "你的内力不够")
+    assert_error(
+      "wuyue-blade",
+      stats(%{"force" => 200, "blade" => 200, "wuyue-blade" => 100}),
+      char(max_neili: 500),
+      "你的内力不够"
+    )
   end
 
   test "wuyue-blade：force < 120 → 拦" do
-    assert_error("wuyue-blade", stats(%{"force" => 100, "blade" => 200, "wuyue-blade" => 100}), char(max_neili: 1000), "内功火候太浅")
+    assert_error(
+      "wuyue-blade",
+      stats(%{"force" => 100, "blade" => 200, "wuyue-blade" => 100}),
+      char(max_neili: 1000),
+      "内功火候太浅"
+    )
   end
 
   test "wuyue-blade：blade < 80 → 拦" do
-    assert_error("wuyue-blade", stats(%{"force" => 200, "blade" => 50, "wuyue-blade" => 100}), char(max_neili: 1000), "基本刀法火候不够")
+    assert_error(
+      "wuyue-blade",
+      stats(%{"force" => 200, "blade" => 50, "wuyue-blade" => 100}),
+      char(max_neili: 1000),
+      "基本刀法火候不够"
+    )
   end
 
   test "wuyue-blade：blade < 本门 → 拦" do
-    assert_error("wuyue-blade", stats(%{"force" => 200, "blade" => 80, "wuyue-blade" => 100}), char(max_neili: 1000), "刀法水平有限")
+    assert_error(
+      "wuyue-blade",
+      stats(%{"force" => 200, "blade" => 80, "wuyue-blade" => 100}),
+      char(max_neili: 1000),
+      "刀法水平有限"
+    )
   end
 
   test "wuyue-blade：全部达标 → :ok" do
-    assert :ok = learn("wuyue-blade", stats(%{"force" => 200, "blade" => 200, "wuyue-blade" => 100}), char(max_neili: 1000))
+    assert :ok =
+             learn(
+               "wuyue-blade",
+               stats(%{"force" => 200, "blade" => 200, "wuyue-blade" => 100}),
+               char(max_neili: 1000)
+             )
   end
 
   test "wuyue-blade：max_neili 为 nil 时跳过该门（无 vitals 回落 arity-1）" do
-    assert :ok = learn("wuyue-blade", stats(%{"force" => 200, "blade" => 200, "wuyue-blade" => 100}), %{meta: %{vitals: %{}, env: %{gender: "男性"}}})
+    assert :ok =
+             learn(
+               "wuyue-blade",
+               stats(%{"force" => 200, "blade" => 200, "wuyue-blade" => 100}),
+               %{meta: %{vitals: %{}, env: %{gender: "男性"}}}
+             )
   end
 
   # ---- wuyun-jianfa：max_neili / force 门 ----
 
   test "wuyun-jianfa：max_neili < 400 → 拦" do
-    assert_error("wuyun-jianfa", stats(%{"force" => 200, "wuyun-jianfa" => 100}), char(max_neili: 300), "你的内力不够")
+    assert_error(
+      "wuyun-jianfa",
+      stats(%{"force" => 200, "wuyun-jianfa" => 100}),
+      char(max_neili: 300),
+      "你的内力不够"
+    )
   end
 
   test "wuyun-jianfa：force < 80 → 拦" do
-    assert_error("wuyun-jianfa", stats(%{"force" => 50, "wuyun-jianfa" => 100}), char(max_neili: 1000), "内功火候不够")
+    assert_error(
+      "wuyun-jianfa",
+      stats(%{"force" => 50, "wuyun-jianfa" => 100}),
+      char(max_neili: 1000),
+      "内功火候不够"
+    )
   end
 
   test "wuyun-jianfa：全部达标 → :ok" do
-    assert :ok = learn("wuyun-jianfa", stats(%{"force" => 200, "wuyun-jianfa" => 100}), char(max_neili: 1000))
+    assert :ok =
+             learn(
+               "wuyun-jianfa",
+               stats(%{"force" => 200, "wuyun-jianfa" => 100}),
+               char(max_neili: 1000)
+             )
   end
 
   # ---- xuanfeng-leg：空手 / force / max_neili / unarmed 门 ----
 
   test "xuanfeng-leg：持兵器 → 拦" do
-    assert_error("xuanfeng-leg", stats(%{"force" => 200, "unarmed" => 200, "xuanfeng-leg" => 100}), char_armed(max_neili: 1000), "必须空手")
+    assert_error(
+      "xuanfeng-leg",
+      stats(%{"force" => 200, "unarmed" => 200, "xuanfeng-leg" => 100}),
+      char_armed(max_neili: 1000),
+      "必须空手"
+    )
   end
 
   test "xuanfeng-leg：force < 80 → 拦" do
-    assert_error("xuanfeng-leg", stats(%{"force" => 50, "unarmed" => 200, "xuanfeng-leg" => 100}), char(max_neili: 1000), "内功火候不够")
+    assert_error(
+      "xuanfeng-leg",
+      stats(%{"force" => 50, "unarmed" => 200, "xuanfeng-leg" => 100}),
+      char(max_neili: 1000),
+      "内功火候不够"
+    )
   end
 
   test "xuanfeng-leg：max_neili < 400 → 拦" do
-    assert_error("xuanfeng-leg", stats(%{"force" => 200, "unarmed" => 200, "xuanfeng-leg" => 100}), char(max_neili: 300), "内力太弱")
+    assert_error(
+      "xuanfeng-leg",
+      stats(%{"force" => 200, "unarmed" => 200, "xuanfeng-leg" => 100}),
+      char(max_neili: 300),
+      "内力太弱"
+    )
   end
 
   test "xuanfeng-leg：unarmed < 本门 → 拦" do
-    assert_error("xuanfeng-leg", stats(%{"force" => 200, "unarmed" => 50, "xuanfeng-leg" => 100}), char(max_neili: 1000), "基本拳脚水平有限")
+    assert_error(
+      "xuanfeng-leg",
+      stats(%{"force" => 200, "unarmed" => 50, "xuanfeng-leg" => 100}),
+      char(max_neili: 1000),
+      "基本拳脚水平有限"
+    )
   end
 
   test "xuanfeng-leg：全部达标（空手） → :ok" do
-    assert :ok = learn("xuanfeng-leg", stats(%{"force" => 200, "unarmed" => 200, "xuanfeng-leg" => 100}), char(max_neili: 1000))
+    assert :ok =
+             learn(
+               "xuanfeng-leg",
+               stats(%{"force" => 200, "unarmed" => 200, "xuanfeng-leg" => 100}),
+               char(max_neili: 1000)
+             )
   end
 
   # ---- xuantian-shengong：force / gender 门 ----
 
   test "xuantian-shengong：force < 120 → 拦" do
-    assert_error("xuantian-shengong", stats(%{"force" => 100, "xuantian-shengong" => 30}), char(max_neili: 1000), "基本内功火候还不够")
+    assert_error(
+      "xuantian-shengong",
+      stats(%{"force" => 100, "xuantian-shengong" => 30}),
+      char(max_neili: 1000),
+      "基本内功火候还不够"
+    )
   end
 
   test "xuantian-shengong：gender 无性 且 本门 > 49 → 拦" do
-    assert_error("xuantian-shengong", stats(%{"xuantian-shengong" => 50, "force" => 200}), char(max_neili: 1000, gender: "无性"), "无根无性")
+    assert_error(
+      "xuantian-shengong",
+      stats(%{"xuantian-shengong" => 50, "force" => 200}),
+      char(max_neili: 1000, gender: "无性"),
+      "无根无性"
+    )
   end
 
   test "xuantian-shengong：gender 无性 且 本门 <= 49 → 通过（性别门不触发）" do
-    assert :ok = learn("xuantian-shengong", stats(%{"xuantian-shengong" => 49, "force" => 200}), char(max_neili: 1000, gender: "无性"))
+    assert :ok =
+             learn(
+               "xuantian-shengong",
+               stats(%{"xuantian-shengong" => 49, "force" => 200}),
+               char(max_neili: 1000, gender: "无性")
+             )
   end
 
   test "xuantian-shengong：gender 男性 且 force 达标 → :ok" do
-    assert :ok = learn("xuantian-shengong", stats(%{"xuantian-shengong" => 100, "force" => 200}), char(max_neili: 1000, gender: "男性"))
+    assert :ok =
+             learn(
+               "xuantian-shengong",
+               stats(%{"xuantian-shengong" => 100, "force" => 200}),
+               char(max_neili: 1000, gender: "男性")
+             )
   end
 
   # ---- 覆盖性：4 个 arity-2 技能均已注册并导出 valid_learn/2 ----

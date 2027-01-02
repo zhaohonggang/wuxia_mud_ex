@@ -29,7 +29,7 @@ end
 defmodule Kantele.World.QuanzhenCommentsTest do
   @moduledoc """
   #57 `data/world/quanzhen.comments.txt`（1002 行 / 46 块）清理回归测试。
-
+  
   覆盖：
   - `baishulin4 do_kan`、`chanfang3 do_jingxiu/jingxiu/halt_jingxiu`、
     `liangong do_strike/do_finger`、`shantang do_serve`；
@@ -68,7 +68,7 @@ defmodule Kantele.World.QuanzhenCommentsTest do
   @seller_room "quanzhen:seller_room"
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do

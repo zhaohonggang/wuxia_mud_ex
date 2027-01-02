@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.MiaojiaZhang.Dan do
   @moduledoc """
   perform「丹阳劲」（对照 `kungfu/skill/miaojia-zhang/dan.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 空手（未持主武器）→
   苗家掌法>=40 → 内力上限>=200 → 激发 `strike` 为苗家掌法 → 准备苗家掌法 →
   真气>=50 → 目标存活。
   起手文案在攻击方广播；攻击方无条件扣 30 真气、忙乱 3（两分支相同）；
   命中判定 `random(攻击方内功) > 目标内功/2` 在目标侧结算：命中则目标忙乱
   `random(3)`，目标 qi 伤 `内功/3 + random(内功/3)`、qi 上限伤 30%。
-
+  
   核对说明：
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分
     （起手在攻击方 `apply_effect` 广播，分支在目标侧广播，同 `guzhuo_zhang/yu.ex`）；
@@ -236,6 +236,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaZhang.Dan do
       Broadcast.publish(conn, "可是$p看破了$P的企图，并没有上当。\n", bindings)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

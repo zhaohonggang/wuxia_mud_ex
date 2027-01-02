@@ -224,8 +224,8 @@ defmodule Kantele.Character.PushCommand do
       force_skill(target) >= 150 ->
         # 目标内功根基扎实，推不动
         full =
-          opening <>
-          "{npc}用力推了推，只觉得好象撞到了一堵墙一样。\n"
+          (opening <>
+             "{npc}用力推了推，只觉得好象撞到了一堵墙一样。\n")
           |> String.replace("{npc}", me.name)
 
         broadcast(me.room_id, full, me.pid)
@@ -238,8 +238,8 @@ defmodule Kantele.Character.PushCommand do
       true ->
         # 推成功：目标移入目标房间
         full =
-          opening <>
-          "顿时只见{npc}这一下把{target}「嘟噜嘟噜」的推了开去。\n"
+          (opening <>
+             "顿时只见{npc}这一下把{target}「嘟噜嘟噜」的推了开去。\n")
           |> String.replace("{npc}", me.name)
           |> String.replace("{target}", target.name)
 
@@ -274,6 +274,7 @@ defmodule Kantele.Character.PushCommand do
     meta = character.meta
 
     combat = Combat.start_busy(meta.combat || Combat.new(), 1)
+
     vitals =
       (meta.vitals || Vitals.new())
       |> Vitals.damage(:qi, 100)
@@ -314,6 +315,7 @@ defmodule Kantele.Character.PushCommand do
 
   defp snapshot(conn, room_id) do
     private = conn.private || %{}
+
     cond do
       room_id == conn.character.room_id and is_map(Map.get(private, :room)) ->
         Map.get(private, :room)
@@ -384,6 +386,7 @@ defmodule Kantele.Character.PushCommand do
 
   defp force_skill(character) do
     stats = Map.get(character.meta || %{}, :stats)
+
     case stats do
       %Stats{} -> Stats.skill(stats, "force")
       _ -> 0

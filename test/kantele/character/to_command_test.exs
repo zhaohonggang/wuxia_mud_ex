@@ -85,16 +85,17 @@ defmodule Kantele.Character.ToCommandTest do
       # 应该切换到编辑控制器
       assert Map.get(conn.private, :next_controller) == ToEditorController
       editor = Map.get(conn.private, :to_editor)
+
       assert editor == %{
-        verb: "say",
-        target: nil,
-        lines: [],
-        flags: %{
-          need_opp: false,
-          append_cr: true,
-          std: true
-        }
-      }
+               verb: "say",
+               target: nil,
+               lines: [],
+               flags: %{
+                 need_opp: false,
+                 append_cr: true,
+                 std: true
+               }
+             }
     end
 
     test "tell 带对象进入多行编辑态" do
@@ -128,11 +129,12 @@ defmodule Kantele.Character.ToCommandTest do
       result = ToEditorController.init(conn)
 
       assert Map.get(result.private, :next_controller) ==
-             Kantele.Character.CommandController
+               Kantele.Character.CommandController
     end
 
     test "recv 累积多行文本" do
       p = player()
+
       conn =
         build_conn(p)
         |> put_private(:to_editor, %{
@@ -151,6 +153,7 @@ defmodule Kantele.Character.ToCommandTest do
 
     test "recv 以 . 终止处理消息" do
       p = player()
+
       conn =
         build_conn(p)
         |> put_private(:to_editor, %{
@@ -164,7 +167,8 @@ defmodule Kantele.Character.ToCommandTest do
 
       # 应该切回命令控制器
       assert Map.get(result.private, :next_controller) ==
-             Kantele.Character.CommandController
+               Kantele.Character.CommandController
+
       # neili 应该被扣除（1 个换行 × 10 = 10）
       updated_char = result.private.update_character || result.character
       assert updated_char.meta.vitals.neili < 9000
@@ -173,6 +177,7 @@ defmodule Kantele.Character.ToCommandTest do
     test "recv 内容过长被拒绝" do
       p = player()
       long_line = String.duplicate("a", 5000)
+
       conn =
         build_conn(p)
         |> put_private(:to_editor, %{
@@ -189,6 +194,7 @@ defmodule Kantele.Character.ToCommandTest do
 
     test "internal force 不足时拒绝" do
       p = player(neili: 5, jing: 5)
+
       conn =
         build_conn(p)
         |> put_private(:to_editor, %{

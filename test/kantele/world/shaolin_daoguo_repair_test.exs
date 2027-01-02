@@ -1,7 +1,7 @@
 defmodule Kantele.World.ShaolinDaoguoRepairTest do
   @moduledoc """
   #1492 少林木人实体 + 道果修理演出链的定向测试。
-
+  
   LPC `dao-guo.c:79-170` 的 `init/repairing_1..4/do_back` 逐段锁定：
   damaged 分支、未损坏分支、50% 修好/修不好、follow none、两次 move 与
   generation token 丢弃旧链。同时锁定 `clone/npc/mu-ren.c` 的原型数据落位。
@@ -142,7 +142,7 @@ defmodule Kantele.World.ShaolinDaoguoRepairTest do
   # ---- 数据落位 ----
 
   test "mu-ren 原型按 LPC mu-ren.c + fighter.c 落位，且无静态房间放置" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     refute Enum.any?(world.characters, &(&1.name == "木人")),
            "LPC 全库无 /clone/npc/mu-ren 静态房间放置，不应凭空生成"

@@ -49,7 +49,8 @@ defmodule Kantele.Combat.Skills.LongzhanYuye do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够练降龙十八掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

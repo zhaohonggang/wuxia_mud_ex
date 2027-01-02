@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.TongbiZhang.Chu do
   @moduledoc """
   perform「孤雁出群」（source tongbi-zhang/chu.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -37,7 +37,9 @@ defmodule Kantele.Combat.Skills.Performs.TongbiZhang.Chu do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -86,7 +88,8 @@ defmodule Kantele.Combat.Skills.Performs.TongbiZhang.Chu do
     stats = character.meta.stats
 
     cond do
-      Stats.prepared_perform(stats, "strike") == nil or String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "tongbi-zhang" ->
+      Stats.prepared_perform(stats, "strike") == nil or
+          String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "tongbi-zhang" ->
         {:error, "你没有准备通臂六合掌，难以施展「孤雁出群」。\n"}
 
       true ->
@@ -157,14 +160,21 @@ defmodule Kantele.Combat.Skills.Performs.TongbiZhang.Chu do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 80, 4)
-    msg = if hit, do: "但见$N双掌拍来，掌风作响，当真迅捷无比。$n顿觉心惊胆战，毫无招架之力，微作迟疑间$N这掌已正中$n胸口，顿将$p震退数步。", else: "$n见$N这掌拍来，内力充盈，只得向后一纵，才躲过这一掌。"
+
+    msg =
+      if hit,
+        do: "但见$N双掌拍来，掌风作响，当真迅捷无比。$n顿觉心惊胆战，毫无招架之力，微作迟疑间$N这掌已正中$n胸口，顿将$p震退数步。",
+        else: "$n见$N这掌拍来，内力充盈，只得向后一纵，才躲过这一掌。"
+
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

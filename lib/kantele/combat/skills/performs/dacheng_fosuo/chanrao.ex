@@ -145,8 +145,9 @@ defmodule Kantele.Combat.Skills.Performs.DachengFosuo.Chanrao do
 
     # LPC: if ((random(me->query("combat_exp")) > target->query("combat_exp")/2)
     #       || (random(me->query_dex()) > target->query_dex()/2))
-    hit = Engine.rand(rng, max(ap, 1)) > div(dp, 2) or
-          Engine.rand(rng, max(adex, 1)) > div(tdex, 2)
+    hit =
+      Engine.rand(rng, max(ap, 1)) > div(dp, 2) or
+        Engine.rand(rng, max(adex, 1)) > div(tdex, 2)
 
     if hit do
       # LPC: msg += HIY "结果$p被$P一卷，两条腿被结结实实的捆起来，在地上无法爬起。\n" NOR;

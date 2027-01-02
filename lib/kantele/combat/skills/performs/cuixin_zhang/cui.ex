@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.CuixinZhang.Cui do
   @moduledoc """
   perform「夺命催心」（source cuixin-zhang/cui.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 催心掌>=120 →
   内功>=120 → 真气>=500 → 目标存活 → 目标未中本招。命中判定
   `(strike+force)*11/20 + random(strike+force)` vs 目标 `parry+force`
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.CuixinZhang.Cui do
   附加 cuixin_zhang 毒，并令目标 `apply/parry -count`（`count = lvl/8`）持续
   `5 + random(count/5)` 秒后由 `combat/buff-expire` 加回；攻击方扣 260 真气
   并忙乱 2。未命中扣 120 真气并忙乱 3。
-
+  
   核对说明：
   - `.c` 的攻击侧门槛 `target->query_temp("cuixin")` 需读目标状态，本引擎敌列表
     只存引用快照，改由目标侧幂等处理（重复命中直接覆盖 buff），门槛文案保留；
@@ -267,18 +267,14 @@ defmodule Kantele.Combat.Skills.Performs.CuixinZhang.Cui do
       Performs.feedback(attacker, 260, 2)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("只听$n惨叫一声，只感两耳轰鸣，目不视物，软软瘫倒。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("只听$n惨叫一声，只感两耳轰鸣，目不视物，软软瘫倒。\n", bindings))
       |> put_character(character)
     else
       # LPC: me->add("neili", -120); me->start_busy(3);
       Performs.feedback(attacker, 120, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$p见$P来势汹涌，踉踉跄跄的躲开了这致命的一击！\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$p见$P来势汹涌，踉踉跄跄的躲开了这致命的一击！\n", bindings))
       |> put_character(character)
     end
   end

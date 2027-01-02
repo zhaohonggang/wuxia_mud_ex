@@ -68,7 +68,9 @@ defmodule Kantele.Combat.Skills.Force.Dispel do
       %{state | messages: state.messages ++ ["结果你没发现自己有任何异常。\n"]}
     else
       dispel_ctx = %{force: force_level(ctx.stats), self?: true}
-      {remaining, results} = Conditions.dispel(conditions, dispel_ctx, &ConditionRegistry.daemon/1)
+
+      {remaining, results} =
+        Conditions.dispel(conditions, dispel_ctx, &ConditionRegistry.daemon/1)
 
       # 顺序：逐条 daemon 文案 → 总结文案（LPC 是「成功即 return，失败走 still_ill」）
       detail = for {_cnd, res} <- results, msg = result_message(res), do: msg

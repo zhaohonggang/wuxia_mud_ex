@@ -73,8 +73,10 @@ defmodule Kantele.World.RoomActions.City.Daxiao do
             Room.put_state_by_id(room_id, "daxiao", new_state)
 
             conn2
-            |> Helpers.broadcast_vision(room_id,
-              "#{player.name}押#{amount}文铜钱于#{DaxiaoGame.kind_name(kind)}。\n")
+            |> Helpers.broadcast_vision(
+              room_id,
+              "#{player.name}押#{amount}文铜钱于#{DaxiaoGame.kind_name(kind)}。\n"
+            )
             |> then(&{:handled, &1})
         end
     end

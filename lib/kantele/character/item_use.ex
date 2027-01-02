@@ -225,7 +225,10 @@ defmodule Kantele.Character.ItemUse do
 
   defp item_instances_of(room) do
     list = get_in(room, [Access.key(:private), Access.key(:item_instances)])
-    if is_list(list), do: list, else: if(is_list(Map.get(room, :items)), do: Map.get(room, :items), else: [])
+
+    if is_list(list),
+      do: list,
+      else: if(is_list(Map.get(room, :items)), do: Map.get(room, :items), else: [])
   end
 
   # ---- handler 解析 ----

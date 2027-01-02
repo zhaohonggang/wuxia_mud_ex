@@ -52,8 +52,7 @@ defmodule Kantele.World.Trap.XiyuShamo do
 
     cond do
       escaped ->
-        {:block, "",
-         override_effects ++ [{:force_move, escaped_dest}, {:text, @escape_text}]}
+        {:block, "", override_effects ++ [{:force_move, escaped_dest}, {:text, @escape_text}]}
 
       true ->
         {:block, "", override_effects ++ base_effects(mover)}
@@ -86,14 +85,23 @@ defmodule Kantele.World.Trap.XiyuShamo do
       cond do
         (Map.get(vitals, :qi, 0) || 0) < qi_cost or
             (Map.get(vitals, :jing, 0) || 0) < jing_cost ->
-          [{:set_vitals, %{water: water, food: food}}, {:text, @faint_text},
-           {:force_move, @shanjiao}, {:faint}]
+          [
+            {:set_vitals, %{water: water, food: food}},
+            {:text, @faint_text},
+            {:force_move, @shanjiao},
+            {:faint}
+          ]
 
         true ->
           dest = "xiyu:shamo#{:rand.uniform(10)}"
 
-          [{:set_vitals, %{water: water, food: food}}, {:damage, :qi, qi_cost},
-           {:damage, :jing, jing_cost}, {:force_move, dest}, {:text, Enum.random(@lost_texts)}]
+          [
+            {:set_vitals, %{water: water, food: food}},
+            {:damage, :qi, qi_cost},
+            {:damage, :jing, jing_cost},
+            {:force_move, dest},
+            {:text, Enum.random(@lost_texts)}
+          ]
       end
     else
       dest = "xiyu:shamo#{:rand.uniform(10)}"

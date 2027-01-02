@@ -227,4 +227,3 @@ defmodule Kantele.World.RoomActions.GaibangTest do
     end
   end
 end
-

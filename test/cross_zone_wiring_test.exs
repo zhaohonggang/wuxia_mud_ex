@@ -7,11 +7,11 @@ defmodule CrossZoneWiringTest do
   dot-segment of a reference as a zone id when it is not rooms/characters/items
   (loader.ex:1315-1343), so `<zone>.rooms.<room>.id` must resolve to
   `"<zone>:<room>"`.
-
+  
   `zone.rooms` is a LIST of %Room{} after `zone_rooms_to_list/1`, not a map.
   """
 
-  defp world, do: Kantele.World.Loader.load()
+  defp world, do: Kantele.World.TestWorld.load()
 
   defp all_rooms(w), do: Enum.flat_map(w.zones, & &1.rooms)
 

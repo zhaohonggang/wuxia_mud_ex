@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Lei do
   @moduledoc """
   perform「雷动九天」（对照 `kungfu/skill/poyu-quan/lei.c`，自身增益）
-
+  
   门槛（按 .c 顺序）：已学此招 → 未在运功中（`query_temp("lei")`）→
   真气>=500 → 劈石破玉拳>=120。
   通过后无条件扣 400 真气，广播状态文案，按等级折算
   `count = 劈石破玉拳/6`，给 `str`/`dex` 各 +`count` 临时加成，
   战斗中忙乱 2，并置 `lei` 标记；`劈石破玉拳/3` 秒后回收加成并提示
   「你的雷动九天运行完毕，将内力收回丹田。」
-
+  
   核对说明：
   - `.c` 为单参数 perform（无 target），框架侧同样只在自身生效；
   - `me->add_temp("str", count)` / `add_temp("dex", count)` 与回收：

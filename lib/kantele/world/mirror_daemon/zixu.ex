@@ -223,8 +223,7 @@ defmodule Kantele.World.MirrorDaemon.Zixu do
     %Kalevala.Character{
       id: id,
       name: "心魔",
-      description:
-        "一团由执念凝成的黑影，面目依稀是你自己的模样，手中长剑泛着森然寒气。",
+      description: "一团由执念凝成的黑影，面目依稀是你自己的模样，手中长剑泛着森然寒气。",
       brain: %Kalevala.Brain{root: %Kalevala.Brain.NullNode{}},
       room_id: room_id,
       meta: meta

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.BingxinJue.Freeze do
   @moduledoc """
   exert「freeze」（source bingxin-jue/freeze.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 冰心决>=150 → 真气>=1000 → 目标存活。
   前置广播；攻击方忙乱 2（先于判定）。
   ap=dp=基本内功（.c 两行均为 `me->query_skill("force")`，非目标侧数值）；
@@ -80,7 +80,8 @@ defmodule Kantele.Combat.Skills.Performs.BingxinJue.Freeze do
       Stats.skill(stats, "bingxin-jue") < 150 ->
         {:error, "你的冰心决火候不够，无法运用寒气。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -161,8 +162,7 @@ defmodule Kantele.Combat.Skills.Performs.BingxinJue.Freeze do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     # LPC: target->start_busy(1);（仅命中）
-    combat =
-      if hit, do: Combat.start_busy(character.meta.combat, 1), else: character.meta.combat
+    combat = if hit, do: Combat.start_busy(character.meta.combat, 1), else: character.meta.combat
 
     character = %{character | meta: %{character.meta | combat: combat}}
 

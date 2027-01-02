@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YangyanShu do
   @moduledoc """
   武学实装「yangyan-shu」（源 yangyan-shu.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：valid_enable(_usage) 返回 false（LPC 无 valid_enable 覆盖，基类默认）。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -33,17 +33,21 @@ defmodule Kantele.Combat.Skills.YangyanShu do
   @impl true
   def skill_improved(stats, _context) do
     lvl = Stats.skill(stats, "yangyan-shu")
+
     {stats, notices} =
       if rem(lvl, 10) == 0 and Stats.per(stats) < 30 do
         {Stats.add_per(stats, 1), ["\e[1;32m你感觉自己的颜值要爆表了。\e[0m\n"]}
       else
-        notices = if rem(lvl, 10) == 0 do
-          ["\e[1;32m你感觉自己的颜值要爆表了。\e[0m\n"]
-        else
-          ["\e[1;35m你用心学习养颜术，感觉自己的颜值有所提升。\e[0m\n"]
-        end
+        notices =
+          if rem(lvl, 10) == 0 do
+            ["\e[1;32m你感觉自己的颜值要爆表了。\e[0m\n"]
+          else
+            ["\e[1;35m你用心学习养颜术，感觉自己的颜值有所提升。\e[0m\n"]
+          end
+
         {stats, notices}
       end
+
     {stats, notices}
   end
 

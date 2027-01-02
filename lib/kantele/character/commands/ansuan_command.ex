@@ -378,10 +378,12 @@ defmodule Kantele.Character.AnsuanCommand do
 
   defp competitor?(%{meta: meta}) when is_map(meta) do
     flat = Map.get(meta, :attack_competitor)
-    nested = case Map.get(meta, :attack) do
-      %{competitor: value} -> value
-      _ -> nil
-    end
+
+    nested =
+      case Map.get(meta, :attack) do
+        %{competitor: value} -> value
+        _ -> nil
+      end
 
     not is_nil(flat) or not is_nil(nested)
   end

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Yu do
   @moduledoc """
   perform「大智若愚」（source guzhuo-zhang/yu.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手（主/副兵器皆无）→
   内功>=260 → 内力上限>=2800 → 古拙掌法>=180 → 激发 `strike` 为古拙掌法 →
   准备古拙掌法 → 真气>=600 → 目标存活。
   攻击方无条件忙乱 3。命中判定 `ap/2 + random(ap)`（`ap = strike + str*10`）对目标
   `force + int*10`：命中则目标 qi 伤 `ap + random(ap/2)`、qi 上限伤 `damage*70/100`，
   攻击方扣 300 真气。
-
+  
   核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 70, "…")`（第 6 参为文案字面量）折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*70/100)` 并广播该文案；
@@ -244,6 +244,7 @@ defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Yu do
       Broadcast.publish(conn, "$n见$N这掌来势非凡，不敢轻易招架，当即飞身纵跃闪开。\n", bindings)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

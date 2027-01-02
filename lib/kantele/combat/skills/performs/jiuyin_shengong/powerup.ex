@@ -84,12 +84,13 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Powerup do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N缓缓的吐出了一口气，只见衣袖飘飘、气涨如鼓，似要飞扬！\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // powerup.c
   # 

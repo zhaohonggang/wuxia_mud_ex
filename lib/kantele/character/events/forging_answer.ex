@@ -52,8 +52,7 @@ defmodule Kantele.Character.ForgingAnswer do
     valid = not is_nil(entry) and type in session.types
 
     if not valid do
-      room_say(conn, npc,
-        "#{npc.name}看了看#{from_name}，有一搭没一搭的“嗯”了一声。\n")
+      room_say(conn, npc, "#{npc.name}看了看#{from_name}，有一搭没一搭的“嗯”了一声。\n")
     else
       material = Kantele.World.Item.fetch(session.material_item_id)
       point = div((material.meta.power_point || 0) * entry.point, 100)
@@ -102,8 +101,7 @@ defmodule Kantele.Character.ForgingAnswer do
     Records.save(new_npc)
     Forging.delete(session.owner_id)
 
-    room_say(conn, npc,
-      "#{npc.name}看了看四周，不禁一呆，说道：我夫君呢？没他在就没办法做了……你改天再来吧。\n")
+    room_say(conn, npc, "#{npc.name}看了看四周，不禁一呆，说道：我夫君呢？没他在就没办法做了……你改天再来吧。\n")
 
     send(reply_to, %Event{
       from_pid: self(),
@@ -127,14 +125,21 @@ defmodule Kantele.Character.ForgingAnswer do
     Forging.put(session.owner_id, new_session)
     ForgingTimeout.cancel(session.owner_id)
 
-    room_say(conn, npc,
+    room_say(
+      conn,
+      npc,
       "#{npc.name}对#{from_name}道：就打造「#{type}」吧！\n" <>
-        "#{npc.name}点了点头，把#{material.name}交给了#{ganjiang.name}。\n")
+        "#{npc.name}点了点头，把#{material.name}交给了#{ganjiang.name}。\n"
+    )
 
     send(ganjiang.pid, %Event{
       from_pid: self(),
       topic: "forge/handoff",
-      data: %{material_instance: material_instance, session: new_session, from_id: session.owner_id}
+      data: %{
+        material_instance: material_instance,
+        session: new_session,
+        from_id: session.owner_id
+      }
     })
 
     Conn.put_character(conn, new_npc)

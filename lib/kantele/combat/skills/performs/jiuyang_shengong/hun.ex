@@ -35,7 +35,10 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Hun do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "jiuyang-shengong")
-    ap = Stats.skill(stats, "jiuyang-shengong") * 2 + Stats.query_con(stats) * 10 + Stats.skill(stats, "martial-cognize")
+
+    ap =
+      Stats.skill(stats, "jiuyang-shengong") * 2 + Stats.query_con(stats) * 10 +
+        Stats.skill(stats, "martial-cognize")
 
     with :ok <- check_perform_known(character),
          {:ok, target} <- target(combat),
@@ -156,7 +159,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Hun do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -182,16 +185,16 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Hun do
 
     # LPC: dp = target->query_skill("force") + target->query("con") * 10
     #           + target->query_skill("martial-cognize", 1);
-    dp = Stats.skill(stats, "force") + Stats.query_con(stats) * 10 + Stats.skill(stats, "martial-cognize")
+    dp =
+      Stats.skill(stats, "force") + Stats.query_con(stats) * 10 +
+        Stats.skill(stats, "martial-cognize")
 
     if div(ap, 2) + Engine.rand(rng, ap) < dp do
       # LPC: 未命中分支
       Performs.feedback(attacker, 0, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("然而$n全力抵挡，终于将$N发出的气团拨开。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("然而$n全力抵挡，终于将$N发出的气团拨开。\n", bindings))
       |> put_character(character)
     else
       # LPC: 命中分支：damage = ap/2 + random(ap/2)，50% 外伤
@@ -216,6 +219,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Hun do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

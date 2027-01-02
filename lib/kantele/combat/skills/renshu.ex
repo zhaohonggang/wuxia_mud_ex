@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Renshu do
   @moduledoc """
   武学实装「renshu」（源 renshu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.Renshu do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，无法练习东洋忍术。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -39,7 +40,7 @@ defmodule Kantele.Combat.Skills.Renshu do
     "可是$n突然抱头滚地而走，躲过了$N这一招。\n",
     "$n突然身边弥漫起一团白雾，让$N失去了方向。\n",
     "$n忽然身形加快，使$N失去了$n的踪迹。\n",
-    "$n突然匍匐于地，使$N招数全然落空。\n",
+    "$n突然匍匐于地，使$N招数全然落空。\n"
   ]
 
   @impl true

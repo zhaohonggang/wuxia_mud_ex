@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.ShenlongXinfa do
   @moduledoc """
   神龙心法（对照 `kungfu/skill/shenlong-xinfa.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 蛇岛内功 共存。
-
+  
   核对说明：
   - LPC `valid_learn` 的「无性 & 等级 > 49」性别限制按 `meta.env[:gender]` 实装；
     引擎无 LPC `::valid_learn` 的父类附加检查（如 `can_learn` 系列），此层未迁移。
@@ -51,7 +51,7 @@ end
 defmodule Kantele.Combat.Skills.ShenlongXinfa.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/shenlong-xinfa/powerup.c`）
-
+  
   取**基本 force** 等级：耗 100 内力，临时提升 attack=dodge=基本内功/3，
   持续 基本内功 秒；战斗中 busy 3 轮。
   """

@@ -1,7 +1,7 @@
 defmodule Kantele.World.NpcMetaAttributesTest do
   @moduledoc """
   #898/#974 NPC 通用属性建模：shen_type/gender/age/title/nickname。
-
+  
   - `shen_type`（LPC `set("shen_type", N)`，全库 1,162 条）：绝招 is_good()/
     is_bad() 判定（`shen > 500 || shen_type == 1`）此前只看 shen 数值
     （NPC 恒 0），全体 NPC 走中立分支——wanshi（灵蛇杖法）消费端已接。
@@ -17,7 +17,7 @@ defmodule Kantele.World.NpcMetaAttributesTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   describe "shen_type 数据落位" do
@@ -33,7 +33,7 @@ defmodule Kantele.World.NpcMetaAttributesTest do
     test "缺省 NPC shen_type 恒 0（字段默认）" do
       # 狄修 LPC set("shen_type", -1)，但数据在 kungfu/class 真身——
       # d/ 薄壳无该 set 时按转换器口径缺省 0（回填以 class 真身为准已覆盖 83 块）
-      world = Loader.load()
+      world = Kantele.World.TestWorld.load()
       dizi = Enum.find(world.characters, &(&1.name == "史婆"))
       assert dizi == nil or is_integer(Map.get(dizi.meta, :shen_type))
     end

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.AnyingFuxiang do
   @moduledoc """
   武学实装「anying-fuxiang」（源 anying-fuxiang.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -30,7 +30,8 @@ defmodule Kantele.Combat.Skills.AnyingFuxiang do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练暗影浮香。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -42,7 +43,7 @@ defmodule Kantele.Combat.Skills.AnyingFuxiang do
     "$n身形一摇，幻出几个人影，一招「碎影舞斜阳」躲过了$N的攻势。\n",
     "$n一招「燕子三抄水」纵身跃起，倏忽已落至$N身后。\n",
     "$n左一摇，右一晃，一招「云深不知处」已轻松闪过。\n",
-    "$n双足一点，斜斜飞起，使出「斜日杏花飞」已闪到$N身侧。\n",
+    "$n双足一点，斜斜飞起，使出「斜日杏花飞」已闪到$N身侧。\n"
   ]
 
   @impl true

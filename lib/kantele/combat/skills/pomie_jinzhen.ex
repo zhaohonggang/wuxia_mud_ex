@@ -53,7 +53,8 @@ defmodule Kantele.Combat.Skills.PomieJinzhen do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练破灭金针。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

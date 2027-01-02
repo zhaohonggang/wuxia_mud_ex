@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.ShenghuoXinfa do
   @moduledoc """
   圣火心法（对照 `kungfu/skill/shenghuo-xinfa.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 圣火神功 共存。
-
+  
   核对说明：
   - LPC `valid_learn` 的「无性」性别限制按 `meta.env[:gender]` 实装
     （门控对象是**圣火神功** >100 级，非本技能自身）；
@@ -61,7 +61,7 @@ end
 defmodule Kantele.Combat.Skills.ShenghuoXinfa.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/shenghuo-xinfa/powerup.c`）
-
+  
   取**基本 force** 等级：需 150 内力，耗 150；临时提升
   attack=dodge=parry=基本内功/6，持续 基本内功 秒；战斗中 busy 3 轮。
   """

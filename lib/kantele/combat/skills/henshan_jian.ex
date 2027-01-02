@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.HenshanJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N右手$w慢慢指出，突然间在空中一颤，嗡嗡作响，剑光暴长，向$n刺去",
@@ -137,9 +136,9 @@ defmodule Kantele.Combat.Skills.HenshanJian do
   def perform_list() do
     %{"huan" => Kantele.Combat.Skills.Performs.HenshanJian.Huan}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

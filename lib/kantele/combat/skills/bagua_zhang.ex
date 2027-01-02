@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.BaguaZhang do
   @impl true
   def main_skill, do: "baihua-cuoquan"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -153,7 +152,7 @@ defmodule Kantele.Combat.Skills.BaguaZhang do
       Stats.skill(stats, "baihua-cuoquan") > 0 ->
         {:error, "你已经练成了百花错拳，不必再单独学习了。\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练八卦掌必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 150 ->

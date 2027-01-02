@@ -32,8 +32,15 @@ defmodule Kantele.Character.ToCommand do
     "sing" => %{need_opp: false, append_cr: true, std: false},
     "party" => %{need_opp: false, append_cr: true, std: false},
     "shout" => %{need_opp: false, append_cr: true, std: false},
-    "describe" => %{need_opp: false, append_cr: false, std: false, usr: true,
-                   no_cost: true, no_space: true, limit_long: true}
+    "describe" => %{
+      need_opp: false,
+      append_cr: false,
+      std: false,
+      usr: true,
+      no_cost: true,
+      no_space: true,
+      limit_long: true
+    }
   }
 
   @doc """
@@ -106,8 +113,9 @@ defmodule Kantele.Character.ToCommand do
     |> put_private(:to_editor, editor_state)
     |> put_controller(ToEditorController)
     |> assign(:prompt, false)
-    |> render(CommandView, "text",
-      %{text: "请输入#{verb}#{if target, do: "（对象：" <> target <> "）", else: ""}内容，单独一行输入 . 结束：\n"})
+    |> render(CommandView, "text", %{
+      text: "请输入#{verb}#{if target, do: "（对象：" <> target <> "）", else: ""}内容，单独一行输入 . 结束：\n"
+    })
   end
 
   # Conn 模块中 put_private 是私有函数，此处直接操作 struct

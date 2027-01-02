@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.QingyunShou.Zhuo do
   @moduledoc """
   perform「捕风捉影」（对照 `kungfu/skill/qingyun-shou/zhuo.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 青云手>=50 → 内功>=100 →
   真气>=100 → 激发 hand 为青云手 → 准备 hand 为青云手 → 目标存活。
   起手广播后由目标侧判定 `random(基本手法)` 对 `目标闪避/2`：
   命中则攻击方忙乱 2、`damage = 手法/3 + random(手法/3)`、外伤 35、
   扣 50 真气；未命中则攻击方忙乱 3、扣 30 真气。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
-
+  
   核对说明：
   - `ZHUO` 宏展开后的 `「捕风捉影」` 已并入门槛字面量，E 侧直接写全串；
   - `query_skill_prepared("hand")` 按引擎约定做绝招 ID 前缀比对
@@ -202,6 +202,7 @@ defmodule Kantele.Combat.Skills.Performs.QingyunShou.Zhuo do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

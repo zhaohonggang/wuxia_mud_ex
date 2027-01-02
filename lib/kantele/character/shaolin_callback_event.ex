@@ -90,21 +90,21 @@ defmodule Kantele.Character.ShaolinCallbackEvent do
 
       cond do
         not shaolin? ->
-            conn
+          conn
 
         guilty == 1 ->
-            broadcast_named(conn, room_id, @guilty_one_trial, character.name)
+          broadcast_named(conn, room_id, @guilty_one_trial, character.name)
 
         guilty == 3 ->
-            broadcast_named(conn, room_id, @guilty_three_trial, character.name)
+          broadcast_named(conn, room_id, @guilty_three_trial, character.name)
 
         guilty == 2 ->
-            conn
-            |> broadcast_named(room_id, @guilty_two_pardon, character.name)
-            |> clear_guilty_and_release()
+          conn
+          |> broadcast_named(room_id, @guilty_two_pardon, character.name)
+          |> clear_guilty_and_release()
 
         true ->
-            conn
+          conn
       end
       |> maybe_schedule_responsing(shaolin? and guilty == 2)
     end
@@ -113,7 +113,12 @@ defmodule Kantele.Character.ShaolinCallbackEvent do
   defp maybe_schedule_responsing(conn, true), do: conn
 
   defp maybe_schedule_responsing(conn, false) do
-    Support.schedule_callback(Support.pid(conn), %{kind: :jlyuan_responsing, room_id: @trial_room, round: 3}, 3_000)
+    Support.schedule_callback(
+      Support.pid(conn),
+      %{kind: :jlyuan_responsing, room_id: @trial_room, round: 3},
+      3_000
+    )
+
     conn
   end
 
@@ -127,10 +132,19 @@ defmodule Kantele.Character.ShaolinCallbackEvent do
       round = round - 1
 
       if round <= 0 do
-        Support.schedule_callback(Support.pid(conn), %{kind: :jlyuan_beating, room_id: room_id}, 3_000)
+        Support.schedule_callback(
+          Support.pid(conn),
+          %{kind: :jlyuan_beating, room_id: room_id},
+          3_000
+        )
       else
         delay = Support.random(3) * 1_000
-        Support.schedule_callback(Support.pid(conn), %{kind: :jlyuan_responsing, room_id: room_id, round: round}, delay)
+
+        Support.schedule_callback(
+          Support.pid(conn),
+          %{kind: :jlyuan_responsing, room_id: room_id, round: round},
+          delay
+        )
       end
 
       conn

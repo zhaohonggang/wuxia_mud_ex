@@ -173,8 +173,12 @@ defmodule Kantele.World.NpcActions.Helpers do
     family = Map.get(meta, :family) || %{}
 
     cond do
-      override = rank_override(attrs, env, "respect") -> override
-      Map.get(character, :id) == "mudren" -> "仙尊"
+      override = rank_override(attrs, env, "respect") ->
+        override
+
+      Map.get(character, :id) == "mudren" ->
+        "仙尊"
+
       true ->
         gender =
           Map.get(meta, :gender) || Map.get(meta, "gender") ||
@@ -285,8 +289,12 @@ defmodule Kantele.World.NpcActions.Helpers do
         Map.get(env, :age) || Map.get(env, "age") || 20
 
     cond do
-      override = rank_override(attrs, env, "self") -> override
-      Map.get(character, :id) == "mudren" -> "小仙"
+      override = rank_override(attrs, env, "self") ->
+        override
+
+      Map.get(character, :id) == "mudren" ->
+        "小仙"
+
       true ->
         cond do
           gender == "女性" -> self_female(char_class, age)
@@ -364,10 +372,12 @@ defmodule Kantele.World.NpcActions.Helpers do
 
     cond do
       # LPC `if (stringp(str = ob->query("rank_info/self_rude"))) return str;`
-      override = rank_override(attrs, env, "self_rude") -> override
+      override = rank_override(attrs, env, "self_rude") ->
+        override
 
       # LPC `if ((string)ob->query("id") == "mudren") return "本仙尊";`
-      Map.get(character, :id) == "mudren" -> "本仙尊"
+      Map.get(character, :id) == "mudren" ->
+        "本仙尊"
 
       true ->
         cond do
@@ -470,12 +480,15 @@ defmodule Kantele.World.NpcActions.Helpers do
     env = Map.get(meta, :env) || %{}
     attrs = Map.get(character, :attributes) || %{}
     family = Map.get(meta, :family) || %{}
+
     gender =
       Map.get(meta, :gender) || Map.get(meta, "gender") ||
         Map.get(env, :gender) || Map.get(env, "gender") || "男性"
+
     char_class =
       Map.get(meta, :class) || Map.get(meta, "class") ||
         Map.get(family, :class) || Map.get(family, "class")
+
     age =
       Map.get(meta, :age) || Map.get(meta, "age") ||
         Map.get(env, :age) || Map.get(env, "age") || 20
@@ -541,7 +554,8 @@ defmodule Kantele.World.NpcActions.Helpers do
 
     cond do
       # LPC `if (ob->query("rank_info/rank")) return ...;`
-      override = rank_override(attrs, env, "rank") -> override
+      override = rank_override(attrs, env, "rank") ->
+        override
 
       true ->
         # LPC `if (ob->query("reborn")) return ...元神X转...;`
@@ -571,10 +585,12 @@ defmodule Kantele.World.NpcActions.Helpers do
 
   defp _combat_exp(%{meta: %{stats: stats}}) when is_map(stats),
     do: stats.combat_exp || 0
+
   defp _combat_exp(_), do: 0
 
   defp _gender(meta, env) do
     meta = meta || %{}
+
     Map.get(meta, :gender) || Map.get(meta, "gender") ||
       Map.get(env, :gender) || Map.get(env, "gender") || "男性"
   end
@@ -968,6 +984,7 @@ defmodule Kantele.World.NpcActions.Helpers do
   # ---- 中文数字（用于转世次数） ----
 
   defp _chinese_number(0), do: "零"
+
   defp _chinese_number(n) when is_integer(n) and n > 0 do
     Enum.join(Enum.map(Integer.digits(n), fn d -> _chinese_digit(d) end), "")
   end
@@ -993,6 +1010,7 @@ defmodule Kantele.World.NpcActions.Helpers do
   def query_close(%{meta: meta} = _ob, a1, a2) when is_integer(a1) and is_integer(a2) do
     meta = meta || %{}
     env = Map.get(meta, :env) || %{}
+
     gender =
       Map.get(meta, :gender) || Map.get(meta, "gender") ||
         Map.get(env, :gender) || Map.get(env, "gender") || "男性"
@@ -1010,9 +1028,10 @@ defmodule Kantele.World.NpcActions.Helpers do
   a1 是自身年龄，a2 是对方年龄。a1 >= a2：自身年长（愚兄我/姐姐我）；a1 < a2：自身年幼（小弟我/小妹我）。
   """
   def query_self_close(%{meta: meta} = _me, _ob, a1, a2)
-     when is_integer(a1) and is_integer(a2) do
+      when is_integer(a1) and is_integer(a2) do
     meta = meta || %{}
     env = Map.get(meta, :env) || %{}
+
     gender =
       Map.get(meta, :gender) || Map.get(meta, "gender") ||
         Map.get(env, :gender) || Map.get(env, "gender") || "男性"

@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.ChangshengJue.Powerup do
   @moduledoc """
   exert「powerup」（source changsheng-jue/powerup.c，由 translate_perform.py 生成，inherit F_CLEAN_UP）
-
+  
   门槛（按 .c 顺序）：目标为自身 → 真气>=100 → 未在运功。
   扣 100 真气；attack=parry=dodge=基本内功*2/5；持续 基本内功 秒；
   战斗中 busy 3；到期回收。
-
+  
   核对说明：
   - `apply/attack`、`apply/parry`、`apply/dodge` 临时加成与 `set_temp("powerup")` 由
     引擎 buff 机制承担（真实运行为 `Kantele.Combat.Skills.ChangshengJue.Powerup`
@@ -86,8 +86,7 @@ defmodule Kantele.Combat.Skills.Performs.ChangshengJue.Powerup do
 
     combat = character.meta.combat
 
-    combat =
-      if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
+    combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
 
     # LPC: add_temp 是 skill * 2 / 5；remove_effect 回收的 amount 是 skill * 2
     #      （.c 自身不对称）。引擎 Buff.applies 精确抵消施加值，不复制该缺陷。

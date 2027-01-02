@@ -23,7 +23,9 @@ defmodule Kantele.World.Trap.XueshanBieyuan do
   end
 
   defp is_guard?(%{name: name}) when is_binary(name), do: name in @guard_names
+
   defp is_guard?(%{meta: %{aliases: aliases}}) when is_list(aliases),
     do: Enum.any?(aliases, &(&1 in @guard_names))
+
   defp is_guard?(_), do: false
 end

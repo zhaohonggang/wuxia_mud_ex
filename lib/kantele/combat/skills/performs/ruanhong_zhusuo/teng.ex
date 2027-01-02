@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.RuanhongZhusuo.Teng do
   @moduledoc """
   腾蛇诀「teng」（对照 `kungfu/skill/ruanhong-zhusuo/teng.c`）
-
+  
   软红蛛索单体攻击：需持鞭、软红蛛索>=60、真气>=200、激发 whip 为软红蛛索、
   目标存活。命中判定
   `ap/2 + random(ap) > 目标(force+parry)`（ap = whip + force）：命中造成
   `ap/4 + random(ap/4)`（外伤 30%）并扣 150 真气、忙乱 1；
   未命中扣 100 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子被 `+` 断成多段字面量，本版以 `Enum.join/2` 保持分段

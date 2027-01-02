@@ -147,7 +147,8 @@ defmodule Kantele.World.LuohanZhen do
         {:error, :guilty}
 
       true ->
-        {:ok, new_challenge(fighter, master_side(master_npc)), summoning_effects(fighter, master_npc)}
+        {:ok, new_challenge(fighter, master_side(master_npc)),
+         summoning_effects(fighter, master_npc)}
     end
   end
 
@@ -202,13 +203,17 @@ defmodule Kantele.World.LuohanZhen do
       # 超时 300秒
       challenge.wait_time >= @max_wait_seconds ->
         {:ok,
-         %{challenge | state: :finished, result: :timeout, temp_flags: Map.delete(challenge.temp_flags, @t_xuanku_asked) |> Map.delete(@t_xuannan_asked)},
-         do_back_effects(:timeout, challenge)}
+         %{
+           challenge
+           | state: :finished,
+             result: :timeout,
+             temp_flags:
+               Map.delete(challenge.temp_flags, @t_xuanku_asked) |> Map.delete(@t_xuannan_asked)
+         }, do_back_effects(:timeout, challenge)}
 
       # 另一位长老尚未被问，或玩家未设对方临时标志：继续等
       not other_master_asked?(challenge) or not other_flag_set?(challenge) ->
-        {:ok,
-         %{challenge | wait_time: challenge.wait_time + 1},
+        {:ok, %{challenge | wait_time: challenge.wait_time + 1},
          [schedule(:waiting, @wait_interval)]}
 
       # 双方齐备：进入 preparing
@@ -226,13 +231,15 @@ defmodule Kantele.World.LuohanZhen do
   重置战斗临时标志、启动 10s 后首轮战斗定时器。
   """
   def preparing(challenge) do
-    {:ok,
-     %{challenge | state: :fighting, round: 0, beat_count: 0},
+    {:ok, %{challenge | state: :fighting, round: 0, beat_count: 0},
      List.flatten([
        move_npc(@daojue_npc, @arena_room, @houdian_room),
        broadcast(@arena_room, "\n玄苦大师大声宣布：东罗汉大阵合围！\n"),
-       broadcast(@arena_room, "\n只听四周响起沙沙的脚步声，东西十八位罗汉们个个神情肃杀，\n"
-                              <> "或赤手空拳，或手持兵器，慢慢地围了上来，堵住了通路。\n\n"),
+       broadcast(
+         @arena_room,
+         "\n只听四周响起沙沙的脚步声，东西十八位罗汉们个个神情肃杀，\n" <>
+           "或赤手空拳，或手持兵器，慢慢地围了上来，堵住了通路。\n\n"
+       ),
        say(@arena_room, "玄苦", "准备，罗汉大阵即刻发动！\n\n"),
        delete_temp(challenge.fighter_id, @t_beat_count),
        delete_temp(challenge.fighter_id, @t_fighting),
@@ -257,26 +264,23 @@ defmodule Kantele.World.LuohanZhen do
   """
   def fighting(challenge, round) when round >= 0 and round <= 9 do
     effects =
-      maybe_move_monk_in(challenge, round)
-      ++ maybe_move_monk_out(challenge, round)
+      maybe_move_monk_in(challenge, round) ++
+        maybe_move_monk_out(challenge, round)
 
     cond do
       # 十轮结束：判定胜负
       round >= 9 ->
         if beat_count_enough?(challenge) do
-          {:ok,
-           %{challenge | state: :finished, result: :won},
+          {:ok, %{challenge | state: :finished, result: :won},
            effects ++ recruit_effects(challenge)}
         else
-          {:ok,
-           %{challenge | state: :finished, result: :lost},
+          {:ok, %{challenge | state: :finished, result: :lost},
            effects ++ do_back_effects(:lost, challenge)}
         end
 
       # 进入下一轮
       true ->
-        {:ok,
-         %{challenge | round: round + 1},
+        {:ok, %{challenge | round: round + 1},
          effects ++ [schedule(:fighting, @fight_round_delay_ms)]}
     end
   end
@@ -298,17 +302,25 @@ defmodule Kantele.World.LuohanZhen do
 
     result =
       if shaolin_fighter?(challenge) do
-        effects ++ [
-          broadcast(@arena_room, "\n玄苦大师说道：恭喜你闯过了十八罗汉大阵！ 本寺有\n"
-                                 <> "此等杰出弟子，届时必当为武林放一异彩！\n"),
-          schedule(:do_back, @do_recruit_delay_ms)
-        ]
+        effects ++
+          [
+            broadcast(
+              @arena_room,
+              "\n玄苦大师说道：恭喜你闯过了十八罗汉大阵！ 本寺有\n" <>
+                "此等杰出弟子，届时必当为武林放一异彩！\n"
+            ),
+            schedule(:do_back, @do_recruit_delay_ms)
+          ]
       else
-        effects ++ [
-          broadcast(@arena_room, "玄苦大师说道：此番过阵，当对本身修行大有助益，百尺竿头，更\n"
-                                 <> "进一步，老衲就此别过！\n"),
-          schedule(:do_back, @do_back_delay_ms)
-        ]
+        effects ++
+          [
+            broadcast(
+              @arena_room,
+              "玄苦大师说道：此番过阵，当对本身修行大有助益，百尺竿头，更\n" <>
+                "进一步，老衲就此别过！\n"
+            ),
+            schedule(:do_back, @do_back_delay_ms)
+          ]
       end
 
     {:ok, %{challenge | state: :finished, result: :won}, result}
@@ -316,8 +328,7 @@ defmodule Kantele.World.LuohanZhen do
 
   @doc "do_back：失败/超时/胜利后，僧众返回原房、出口恢复、清除 assigned_fighter。"
   def do_back(challenge) do
-    {:ok,
-     %{challenge | state: :finished, result: challenge.result || :reset},
+    {:ok, %{challenge | state: :finished, result: challenge.result || :reset},
      do_back_effects(:reset, challenge)}
   end
 
@@ -328,10 +339,12 @@ defmodule Kantele.World.LuohanZhen do
   end
 
   defp shaolin_fighter?(%{fighter_id: nil}), do: false
-  defp shaolin_fighter?(_challenge), do: true  # 运行时由 Coordinator 从 fighter.meta 校验
+  # 运行时由 Coordinator 从 fighter.meta 校验
+  defp shaolin_fighter?(_challenge), do: true
 
   defp skills_enough?(fighter) do
     skills = Map.get(fighter.meta.stats || %{}, :skills, %{})
+
     map_size(skills) > 1 and
       Enum.any?(@check_skills, fn skill ->
         Map.get(skills, skill, 0) >= @min_skill_level
@@ -348,8 +361,12 @@ defmodule Kantele.World.LuohanZhen do
 
     # 非少林派玩家不受辈份限制
     cond do
-      fighter_family != "少林派" -> true
-      master_family != "少林派" -> true
+      fighter_family != "少林派" ->
+        true
+
+      master_family != "少林派" ->
+        true
+
       true ->
         fighter_gen = Map.get(fighter.meta.family || %{}, :generation, 0)
         master_gen = Map.get(master_npc.meta.family || %{}, :generation, 0)
@@ -409,7 +426,11 @@ defmodule Kantele.World.LuohanZhen do
     master_side = master_side(master_npc)
 
     List.flatten([
-      put_temp(fighter.id, if(master_side == "xuanku", do: @t_xuanku_asked, else: @t_xuannan_asked), 1),
+      put_temp(
+        fighter.id,
+        if(master_side == "xuanku", do: @t_xuanku_asked, else: @t_xuannan_asked),
+        1
+      ),
       set_env(fighter.id, "assigned_fighter", fighter.id),
       broadcast(
         master_room,
@@ -442,8 +463,11 @@ defmodule Kantele.World.LuohanZhen do
     List.flatten([
       move_npc(@daojue_npc, @arena_room, @houdian_room),
       broadcast(@arena_room, "\n玄苦大师大声宣布：东罗汉大阵合围！\n"),
-      broadcast(@arena_room, "\n只听四周响起沙沙的脚步声，东西十八位罗汉们个个神情肃杀，\n"
-                             <> "或赤手空拳，或手持兵器，慢慢地围了上来，堵住了通路。\n\n"),
+      broadcast(
+        @arena_room,
+        "\n只听四周响起沙沙的脚步声，东西十八位罗汉们个个神情肃杀，\n" <>
+          "或赤手空拳，或手持兵器，慢慢地围了上来，堵住了通路。\n\n"
+      ),
       say(@arena_room, "玄苦", "准备，罗汉大阵即刻发动！\n\n"),
       delete_temp(challenge.fighter_id, @t_beat_count),
       delete_temp(challenge.fighter_id, @t_fighting),
@@ -509,8 +533,11 @@ defmodule Kantele.World.LuohanZhen do
 
   defp recruit_effects(challenge) do
     [
-      broadcast(@arena_room, "\n玄苦大师说道：恭喜你闯过了十八罗汉大阵！ 本寺有\n"
-                             <> "此等杰出弟子，届时必当为武林放一异彩！\n"),
+      broadcast(
+        @arena_room,
+        "\n玄苦大师说道：恭喜你闯过了十八罗汉大阵！ 本寺有\n" <>
+          "此等杰出弟子，届时必当为武林放一异彩！\n"
+      ),
       schedule(:do_back, @do_recruit_delay_ms)
     ]
   end

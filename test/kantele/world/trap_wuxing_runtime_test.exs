@@ -1,12 +1,12 @@
 defmodule Kantele.World.TrapWuxingRuntimeTest do
   @moduledoc """
   五行迷宫陷阱的**运行时**链路（走真实 movement_request）
-
+  
   刻意不只测纯函数（那是 trap_wuxing_test.exs 的事），而是复现这条链路：
-
+  
       房间进程 check_traps/3 纯算-> dispatch_trap_effects 发 "trap/effect"
       -> 角色进程 TrapEvent 应用副作用 -> 落盘 -> 渲染正文
-
+  
   这条链路以前**根本不存在**，所以要钉住三件事：
     1. 房间侧真的判定了（不是被 enforceable? 挡掉）
     2. 副作用真的下发到角色进程
@@ -24,7 +24,7 @@ defmodule Kantele.World.TrapWuxingRuntimeTest do
   @room_id "shaolin:wuxing0"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     Enum.each(world.zones, fn
       %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)

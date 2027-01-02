@@ -132,7 +132,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Xin do
         "只见$N各种招式千奇百怪、变化多端，脸上喜怒哀乐，怪状百出。\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(lead, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(lead, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -205,6 +205,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Xin do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

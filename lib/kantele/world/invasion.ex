@@ -193,7 +193,14 @@ defmodule Kantele.World.Invasion do
 
   @impl true
   def handle_info({:spawn_one_invader, {level, nation, number, room_id}}, state) do
-    invader = Kantele.World.Invasion.NPC.build_invader(nation, level, number, room_id, Map.get(state, :born_time))
+    invader =
+      Kantele.World.Invasion.NPC.build_invader(
+        nation,
+        level,
+        number,
+        room_id,
+        Map.get(state, :born_time)
+      )
 
     config = [
       supervisor_name: Kalevala.World.CharacterSupervisor.global_name(invader.meta.zone_id),
@@ -276,9 +283,7 @@ defmodule Kantele.World.Invasion do
         nation_title = invader_nation_title(invader.nation, invader.level)
 
         announce(
-          "{color foreground=\"magenta\"}【 入  侵 】{/color} #{killer_name} 在 #{invader.room_id} 击杀了 #{
-            nation_title
-          }#{invader.name}！\n"
+          "{color foreground=\"magenta\"}【 入  侵 】{/color} #{killer_name} 在 #{invader.room_id} 击杀了 #{nation_title}#{invader.name}！\n"
         )
 
         # 单击杀奖励：额外掉落玄铁令（已在 NPC loot 里），击杀者自动拾取
@@ -369,9 +374,7 @@ defmodule Kantele.World.Invasion do
           Process.exit(invader.pid, :shutdown)
 
           announce(
-            "{color foreground=\"magenta\"}【 入  侵 】{/color} #{
-              invader_nation_title(invader.nation, invader.level)
-            }#{invader.name} 久候不遇，悻悻撤退了。\n"
+            "{color foreground=\"magenta\"}【 入  侵 】{/color} #{invader_nation_title(invader.nation, invader.level)}#{invader.name} 久候不遇，悻悻撤退了。\n"
           )
 
           {:noreply, new_state}

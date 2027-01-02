@@ -77,11 +77,9 @@ defmodule Kantele.World.NewsFormat do
   def trans_color(arg, raw \\ 0) when is_binary(arg) do
     arg = replace_codes(arg, @foreground)
 
-    arg =
-      if raw >= 1, do: replace_codes(arg, @background), else: arg
+    arg = if raw >= 1, do: replace_codes(arg, @background), else: arg
 
-    arg =
-      if raw >= 2, do: replace_codes(arg, @special), else: arg
+    arg = if raw >= 2, do: replace_codes(arg, @special), else: arg
 
     arg <> @nor
   end

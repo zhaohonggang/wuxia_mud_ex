@@ -1,7 +1,7 @@
 defmodule Kantele.World.RoomActions.Wudang.Guangchang.Float do
   @moduledoc """
   武当广场（`d/wudang/guangchang.c`）的 `do_float`（`add_action("float","do_flo
-at")` / `add_action("piao","do_float")`）。
+  at")` / `add_action("piao","do_float")`）。
 
   纵身跃起：需梯云纵>=120 且 轻功>=120，内力>=100。不达标则原地蹦哒或提示
   内力不足。对应 LPC：

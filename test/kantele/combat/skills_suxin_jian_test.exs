@@ -16,7 +16,13 @@ defmodule Kantele.Combat.SkillsSuxinJianTest do
     do: %{int: int, skills: %{"force" => force, "sword" => sword, "suxin-jian" => suxin}}
 
   defp char_female_with_max_neili(mn),
-    do: %{meta: %{env: %{gender: "女性"}, vitals: %{max_neili: mn}, combat: %{equipped: %{weapon: %{skill_type: "sword"}}}}}
+    do: %{
+      meta: %{
+        env: %{gender: "女性"},
+        vitals: %{max_neili: mn},
+        combat: %{equipped: %{weapon: %{skill_type: "sword"}}}
+      }
+    }
 
   defp char_male(), do: %{meta: %{env: %{gender: "男性"}}}
 
@@ -57,7 +63,8 @@ defmodule Kantele.Combat.SkillsSuxinJianTest do
     end
 
     test "女性且各项达标则放行" do
-      assert SuxinJian.valid_learn(stats(50, 200, 200, 50), char_female_with_max_neili(2000)) == :ok
+      assert SuxinJian.valid_learn(stats(50, 200, 200, 50), char_female_with_max_neili(2000)) ==
+               :ok
     end
   end
 

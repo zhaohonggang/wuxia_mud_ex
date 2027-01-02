@@ -1,18 +1,18 @@
 defmodule Kantele.World.ArenaRuntimeTest do
   @moduledoc """
   擂台拦截的**运行时**链路（走真实 movement_request，跨房间读状态）
-
+  
   LPC 结构（d/city/underlt.c 被 wudao1~4 继承）：
-
+  
       dest = query("exits/" + dir);
       if (!stringp(dest)) return ::valid_leave(me, dir);
       ob = find_object(dest);
       if (!objectp(ob) || wizardp(me)) return ::valid_leave(me, dir);
       if (ob->refuse(me)) return notify_fail("你凑什么热闹，现在不是你上去的时候。\n");
-
+  
   注意 `ob` 是**目标房间**，而条件写在**观众席**房间上 —— 判定时要读另一个
   房间的状态。
-
+  
   `underlt` 本身**没有通往 leitai 的出口**（LPC 里它是抽象基类，
   `create()` 是空的，只有 wudao1~4 真正实例化并定义了带 leitai 的出口），
   转换器把它也变成了一个实体房间，于是它的 `ob->refuse(me)` 条件
@@ -30,7 +30,7 @@ defmodule Kantele.World.ArenaRuntimeTest do
   @wudao1 "city:wudao1"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     Enum.each(world.zones, fn
       %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)

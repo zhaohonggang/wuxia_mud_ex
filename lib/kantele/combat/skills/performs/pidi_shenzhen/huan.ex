@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PidiShenzhen.Huan do
   @moduledoc """
   幻遁寒星「huan」（对照 `kungfu/skill/pidi-shenzhen/huan.c`）
-
+  
   辟地神针暗器绝技：手中须持 throwing 类暗器（≥20 枚）、辟地神针>=140、
   内功>=200、真气>=150、目标存活。扣 100 内力、忙乱 2，并掷尽全部暗器。
   命中判定 `random(my_exp) > 目标combat_exp`
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PidiShenzhen.Huan do
   再以 `random(my_exp)` / `random(my_exp/2)` / `random(my_exp/4)` 三档各追加
   `4+random(4)`（末档为 `4+random(8)`），上限为暗器数量；造成
   `辟地神针 + random(辟地神针)` 外伤与 `辟地神针/2 + random(辟地神针/2)` 内伤。
-
+  
   核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo`/`eff_status_msg` 与 `hit_ob`
     的附加信息未建模，折算为单次伤害结算；

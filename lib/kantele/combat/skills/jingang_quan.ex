@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.JingangQuan do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N盘膝而坐，二手合十，一式「莲花座」，双拳蓄势而发，击向$n的$l",
@@ -110,7 +109,7 @@ defmodule Kantele.Combat.Skills.JingangQuan do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "你必须空手练习！\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -131,7 +130,7 @@ defmodule Kantele.Combat.Skills.JingangQuan do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练大金刚拳必须空手。\n"}
 
       Stats.skill(stats, "force") < 30 ->
@@ -160,9 +159,9 @@ defmodule Kantele.Combat.Skills.JingangQuan do
   def perform_list() do
     %{"jingang" => Kantele.Combat.Skills.Performs.JingangQuan.Jingang}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

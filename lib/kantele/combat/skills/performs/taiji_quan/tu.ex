@@ -93,6 +93,7 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.Tu do
   #          return notify_fail("你所使用的外功中没有这种功能。\n");
   defp check_counter(character) do
     counter = PlayerMeta.mark(character.meta, @counter_key) || 0
+
     if counter >= @max_count do
       :ok
     else

@@ -79,6 +79,9 @@ defmodule Kantele.Character.Precepts do
 
   @doc "名字是否疑似少林僧侣（子串启发式 v0）。"
   def monk_name?(nil), do: false
-  def monk_name?(name) when is_binary(name), do: Enum.any?(@monk_substrings, &String.contains?(name, &1))
+
+  def monk_name?(name) when is_binary(name),
+    do: Enum.any?(@monk_substrings, &String.contains?(name, &1))
+
   def monk_name?(_), do: false
 end

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Six do
   @moduledoc """
   perform「六脉剑气」（source liumai-shenjian/six.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 准备 finger 为六脉神剑 →
   六脉神剑>=220 → 内功>=400 → 最大内力>=7000 → 真气>=500 → 空手 → 目标存活。
   起手广播为单段合并文案；随后 `ap/2 + random(ap) > dp`（ap = finger，
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Six do
   之后连出 6 指剑气（每击命中判定 + 基础伤害，折算自 `COMBAT_D->do_attack`），
   每击一半几率令目标忙乱 1；结束后撤除临时下降。攻击方无条件扣 400 真气、
   忙乱 1+random(5)。
-
+  
   核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack(me, target, 0, i * 3)`（完整 AP/DP/招架/
     伤害管线）折算为每击 `skill/15` 基础伤害 + 命中判定 `skill/2 + random(skill)`
@@ -269,6 +269,7 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Six do
   defp retreat_message do
     "$n见此剑气纵横，微一愣神，不禁心萌退意。\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ShiyingLianhuan.Sha do
   @moduledoc """
   perform「无痕杀」（source shiying-lianhuan/sha.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -30,7 +30,7 @@ defmodule Kantele.Combat.Skills.Performs.ShiyingLianhuan.Sha do
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "shiying-lianhuan")
     ap = Stats.skill(stats, "blade")
-    damage = (div(ap, 2) + Engine.rand(rng, ap))
+    damage = div(ap, 2) + Engine.rand(rng, ap)
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.ShiyingLianhuan.Sha do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -78,10 +80,14 @@ defmodule Kantele.Combat.Skills.Performs.ShiyingLianhuan.Sha do
     stats = character.meta.stats
 
     cond do
-      Stats.skill(stats, "force") < 200 -> {:error, "你的内功修为不够，难以施展「无痕杀」。\n"}
+      Stats.skill(stats, "force") < 200 ->
+        {:error, "你的内功修为不够，难以施展「无痕杀」。\n"}
+
       Stats.skill(stats, "shiying-lianhuan") < 150 ->
         {:error, "你弑鹰九连环修为不够，难以施展「无痕杀」。\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -91,7 +97,9 @@ defmodule Kantele.Combat.Skills.Performs.ShiyingLianhuan.Sha do
     cond do
       Stats.mapped(stats, "blade") != "shiying-lianhuan" ->
         {:error, "你没有激发弑鹰九连环，难以施展「无痕杀」。\n"}
-      true -> :ok
+
+      true ->
+        :ok
     end
   end
 
@@ -177,14 +185,16 @@ defmodule Kantele.Combat.Skills.Performs.ShiyingLianhuan.Sha do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 250, 4)
     msg = if hit, do: "只听“嗤啦”一声，$n被$N的刀芒划中气门，登时痛声长呼，几欲晕倒。", else: "$n见$P来势汹涌，连忙飞身向后挪移数尺，躲闪开来。"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

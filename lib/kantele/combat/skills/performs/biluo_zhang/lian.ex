@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.BiluoZhang.Lian do
   @moduledoc """
   perform「峰连碧罗」（source biluo-zhang/lian.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：未持兵器 → 碧罗掌法>=100 → 激发 strike 为碧罗掌法 →
   准备 strike 招式 → 内功>=120 → 真气>=200 → 目标存活。
   前置广播后判定 `random(strike) > parry/2`：命中则挂 `apply/attack` +50，
   连出 6 击，结束后撤除；攻击方扣 `attack_time*20`（=120）真气并忙乱
   `1+random(6)`。
-
+  
   核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/10` 基础伤害 + 命中判定（命中文档的 `apply/attack` +50
@@ -53,7 +53,9 @@ defmodule Kantele.Combat.Skills.Performs.BiluoZhang.Lian do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -105,7 +107,8 @@ defmodule Kantele.Combat.Skills.Performs.BiluoZhang.Lian do
       Stats.skill(stats, "biluo-zhang") < 100 ->
         {:error, "你碧罗掌法不够娴熟，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -116,7 +119,8 @@ defmodule Kantele.Combat.Skills.Performs.BiluoZhang.Lian do
       Stats.mapped(stats, "strike") != "biluo-zhang" ->
         {:error, "你没有激发碧罗掌法，难以施展#{@move_name}。\n"}
 
-      Stats.prepared_perform(stats, "strike") == nil or String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "biluo-zhang" ->
+      Stats.prepared_perform(stats, "strike") == nil or
+          String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "biluo-zhang" ->
         {:error, "你没有准备碧罗掌法，难以施展#{@move_name}。\n"}
 
       true ->
@@ -131,7 +135,8 @@ defmodule Kantele.Combat.Skills.Performs.BiluoZhang.Lian do
       Stats.skill(stats, "force") < 120 ->
         {:error, "你的内功修为不够，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

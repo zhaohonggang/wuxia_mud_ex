@@ -1,7 +1,7 @@
 defmodule Kantele.World.SingletonItemsTest do
   @moduledoc """
   #893 全服单件物品（LPC /clone/lonely/*）持有者遍历。
-
+  
   LPC zuo.c create()：残阳宝剑无 environment → 发给该 NPC；已有持有者 →
   fallback 普通长剑。ex 侧用 SingletonItems ETS 登记"已发放"，SpawnController
   equip_carry 消费；发放后不回池（尸体腐烂是把物品 move(env)，不销毁），
@@ -71,7 +71,7 @@ defmodule Kantele.World.SingletonItemsTest do
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     zuo =
       Enum.find(world.characters, fn c ->
@@ -96,7 +96,7 @@ defmodule Kantele.World.SingletonItemsTest do
     end
 
     test "canyang 物品定义存在于世界（clone_lib 单件）" do
-      world = Loader.load()
+      world = Kantele.World.TestWorld.load()
       item = Enum.find(world.items, &(&1.id == "clone_lib:canyang"))
 
       assert item && item.name == "残阳宝剑"

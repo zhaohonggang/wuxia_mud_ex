@@ -145,7 +145,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Sheng do
     msg = "$N身子忽进忽退，身形诡秘异常，在$n身边飘忽不定。\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -180,21 +180,18 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Sheng do
       Performs.feedback(attacker, 120, 1)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("结果$p只能紧守门户，不敢妄自出击！\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("结果$p只能紧守门户，不敢妄自出击！\n", bindings))
       |> put_character(character)
     else
       # LPC: me->start_busy(1 + random(2)); me->add("neili", -80);
       Performs.feedback(attacker, 80, 1 + Engine.rand(rng, 2))
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p看破了$P的身法，并没有受到任何影响。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p看破了$P的身法，并没有受到任何影响。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // sheng.c 无声无息
   # 

@@ -33,6 +33,7 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard2.PracticeTest do
 
     test "非本房 → :not_handled" do
       conn = conn(room_id: "beijing:gate")
+
       assert Practice.run(conn, %{verb: "do_jida", trailing: "muzhuang", room_id: "beijing:gate"}) ==
                :not_handled
     end
@@ -101,6 +102,7 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard2.PracticeTest do
       assert c.meta.combat.busy <= 1
 
       assert published(result) == ["\n{npc}站稳马步，一掌一拳对着木桩打了起来。\n"]
+
       assert output(result) ==
                "你在击打过程中领悟了不少「八卦拳法」及「八卦掌法」的窍门。\n"
     end
@@ -145,6 +147,7 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard2.PracticeTest do
       refute published(result) == [
                "你操起手中兵器向木桩砍去，砍了半天发现毫无成效。\n"
              ]
+
       assert character_of(result).meta.vitals.qi == 70
     end
 
@@ -181,6 +184,7 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard2.PracticeTest do
       assert published(result) == [
                "\n{npc}深吸一口气，“飕”的一声跳过了沙坑，接着翻身一纵又跳了回来。\n"
              ]
+
       assert output(result) ==
                "你对「八卦步法」及「基本轻功」有了新的理解。\n"
     end
@@ -233,12 +237,12 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard2.PracticeTest do
           },
           stats: %Stats{
             con: con,
-          skills: %{
-            "bagua-quan" => bagua_quan,
-            "bagua-zhang" => bagua_zhang,
-            "dodge" => dodge,
-            "bagua-bu" => bagua_bu
-          }
+            skills: %{
+              "bagua-quan" => bagua_quan,
+              "bagua-zhang" => bagua_zhang,
+              "dodge" => dodge,
+              "bagua-bu" => bagua_bu
+            }
           },
           vitals: %Vitals{
             qi: qi,

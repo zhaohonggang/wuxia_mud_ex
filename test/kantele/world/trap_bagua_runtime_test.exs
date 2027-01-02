@@ -1,12 +1,12 @@
 defmodule Kantele.World.TrapBaguaRuntimeTest do
   @moduledoc """
   八卦阵陷阱的**运行时**链路（走真实 movement_request）
-
+  
   前两轮 bug 都是纯逻辑测试全绿、运行时静默失效：
-
+  
     * 五行迷宫 `room_key` 没剥掉区前缀 -> 所有方向都不触发
     * `force_move` 只改 room_id -> 提示弹了但人没动
-
+  
   所以这里坚持从「房间 id + 方向」一路断言到「下发了什么 effects」。
   """
   use ExUnit.Case, async: false
@@ -20,7 +20,7 @@ defmodule Kantele.World.TrapBaguaRuntimeTest do
   @handler Kalevala.World.Room.Callbacks.Kantele.World.Room
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     Enum.each(world.zones, fn
       %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)

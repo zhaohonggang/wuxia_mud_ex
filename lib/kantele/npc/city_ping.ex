@@ -110,6 +110,7 @@ defmodule Kantele.NPC.CityPing do
 
   defp job_pending?(%{meta: %{temp: temp}}) when is_map(temp),
     do: Map.get(temp, "job/peiyao") not in [nil, false]
+
   defp job_pending?(_), do: false
 
   defp too_rich?(%{meta: %{stats: stats, marks: marks}}) when is_map(stats) and is_map(marks) do
@@ -117,16 +118,19 @@ defmodule Kantele.NPC.CityPing do
     job_count = Map.get(marks, "job/peiyao", 0) || 0
     combat_exp > @rich_exp_threshold and job_count > @rich_job_count
   end
+
   defp too_rich?(_), do: false
 
   defp too_weak?(%{meta: %{stats: stats}}) when is_map(stats) do
     (Map.get(stats, :combat_exp, 0) || 0) < @weak_exp_threshold
   end
+
   defp too_weak?(_), do: false
 
   defp too_low_qi?(%{meta: %{vitals: vitals}}) when is_map(vitals) do
     (Map.get(vitals, :qi, 0) || 0) < @min_qi
   end
+
   defp too_low_qi?(_), do: false
 
   # ---- helpers ----

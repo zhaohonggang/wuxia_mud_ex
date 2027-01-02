@@ -1,7 +1,7 @@
 defmodule Kantele.World.XiaoyaoGuarderTest do
   @moduledoc """
   逍遥派 #809 coagents / #810 苏星河自定义 permit_pass 定向测试。
-
+  
   LPC 依据：
     - `kungfu/class/xiaoyao/goudu.c:62-67` → 康广陵 @ muwu1 / 薛慕华 @ muwu2
     - `kungfu/class/xiaoyao/suxingh.c:99-102` → 无崖子 @ shishi
@@ -16,7 +16,7 @@ defmodule Kantele.World.XiaoyaoGuarderTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, alias_key) do
@@ -59,7 +59,7 @@ defmodule Kantele.World.XiaoyaoGuarderTest do
 
       assert guarder.family == "逍遥派"
       assert guarder.allow_master_ids == ["wuya zi"]
-      assert guarder.min_exp == 300000
+      assert guarder.min_exp == 300_000
       assert guarder.min_skills == %{"xiaoyao_xinfa" => 120}
 
       assert guarder.msgs.refuse_other ==
@@ -80,13 +80,15 @@ defmodule Kantele.World.XiaoyaoGuarderTest do
              ]
 
       refute Enum.any?(Map.values(guarder.msgs), fn
-        text when is_binary(text) -> String.contains?(text, "$N") or String.contains?(text, "$n")
-        texts when is_list(texts) ->
-          Enum.any?(texts, &String.contains?(&1, "$N") or String.contains?(&1, "$n"))
+               text when is_binary(text) ->
+                 String.contains?(text, "$N") or String.contains?(text, "$n")
 
-        _ ->
-          false
-      end)
+               texts when is_list(texts) ->
+                 Enum.any?(texts, &(String.contains?(&1, "$N") or String.contains?(&1, "$n")))
+
+               _ ->
+                 false
+             end)
     end
 
     test "青草坪仅 in 方向盘查（qingcaop.c:35）", %{world: world} do

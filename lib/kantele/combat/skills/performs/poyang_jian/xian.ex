@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PoyangJian.Xian do
   @moduledoc """
   perform「神光再现」（对照 `kungfu/skill/poyang-jian/xian.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 武器为 sword →
   **目标未忙乱** → 破阳冷光剑>=120 → 激发 sword 为破阳冷光剑 →
   内功>=200 → 真气>=150 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyangJian.Xian do
   在分支之外，直接在 apply_effect 结算）；随后由目标侧判定
   `level/2 + random(level) > 目标轻功`：命中则攻击方忙乱 1、
   目标忙乱 `level/26 + 2`；未命中则攻击方忙乱 2。
-
+  
   核对说明：
   - 目标忙乱门槛（`target->is_busy()`）与目标侧忙乱设置都在目标侧结算
     （目标 ref 无 combat，攻击方不可查），命中后的目标忙乱经
@@ -257,6 +257,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyangJian.Xian do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

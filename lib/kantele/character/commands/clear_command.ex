@@ -56,8 +56,7 @@ defmodule Kantele.Character.ClearCommand do
   end
 
   defp clear_user_data(conn, target, item) do
-    valid? =
-      item in ~w(all board couple item name room brothers league title)
+    valid? = item in ~w(all board couple item name room brothers league title)
 
     cond do
       not valid? ->

@@ -38,9 +38,11 @@ defmodule Kantele.Character.EnterworldCommand do
 
       true ->
         startroom = valid_startroom(arg)
+
         case Teleport.teleport(conn, startroom) do
           conn when is_map(conn) ->
             updated = conn.private.update_character || conn.character
+
             conn
             |> broadcast_vision(updated)
             |> assign(:prompt, false)
@@ -75,6 +77,7 @@ defmodule Kantele.Character.EnterworldCommand do
 
   defp broadcast_vision(conn, character) do
     vision = String.replace(@vision_msg, "__NAME__", character.name)
+
     conn
     |> Helpers.broadcast_vision(character.room_id, vision)
   end

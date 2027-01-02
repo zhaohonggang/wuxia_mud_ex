@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wanshi do
   @moduledoc """
   perform「千蛇万噬」（source lingshe-zhangfa/wanshi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持杖类武器 → 灵蛇杖法>=160 →
   真气>=400 → 激发 staff 为灵蛇杖法 → 目标存活。
   前置广播后攻击方忙乱 `2+random(4)`；命中判定 `ap/3 + random(ap)` > 目标 `parry`
   （目标为正派时 ap 再加 1/10）；命中扣 350 真气、伤害 `ap + random(ap/4)`
   （50% 外伤比例）并附 final() 的 jing 伤害（damage/4 伤、damage/8 创）与拐杖文案；
   未命中扣 100 真气、化解文案。
-
+  
   核对说明：
   - `COMBAT_D->do_damage(WEAPON_ATTACK, damage, 50, final)` 折算为
     `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage, 2))`；
@@ -249,6 +249,7 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wanshi do
     ]
     |> Enum.join("")
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // wanshi.c 灵蛇杖法「千蛇万噬」
   # // by jeeny

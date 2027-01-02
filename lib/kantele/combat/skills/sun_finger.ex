@@ -21,7 +21,6 @@ defmodule Kantele.Combat.Skills.SunFinger do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N右手食指微点，出招「晓天初阳」，一股雄浑的一阳指力射向$n，出手沉稳，招数正大",
@@ -167,7 +166,7 @@ defmodule Kantele.Combat.Skills.SunFinger do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练一阳指必须空手。\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -176,7 +175,8 @@ defmodule Kantele.Combat.Skills.SunFinger do
       character.meta.vitals.neili < 120 ->
         {:error, "你的内力不够练一阳指!\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -197,7 +197,7 @@ defmodule Kantele.Combat.Skills.SunFinger do
       Stats.dex(stats) < 30 ->
         {:error, "你的先天身法孱弱，无法修炼一阳指。\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练一阳指必须空手。\n"}
 
       Stats.skill(stats, "force") < 240 ->
@@ -240,15 +240,12 @@ defmodule Kantele.Combat.Skills.SunFinger do
 
       (Map.get(attacker, :neili) || 0) > 300 and Skill.skill_of(attacker, id()) > 100 ->
         drain = div(damage, 4)
-        victim_neili = (Map.get(victim, :neili) || 0)
+        victim_neili = Map.get(victim, :neili) || 0
 
-        victim_neili =
-          if victim_neili <= drain + 50, do: victim_neili, else: drain
+        victim_neili = if victim_neili <= drain + 50, do: victim_neili, else: drain
 
-        {div(damage - 100, 3),
-         "只听“嗤”的一声，$n被$N凌空一指点中#{xue}，真气不由得一滞。\n",
-         [{"busy", %{"rounds" => 2}}],
-         %{attacker_neili: 50, victim_neili: victim_neili}}
+        {div(damage - 100, 3), "只听“嗤”的一声，$n被$N凌空一指点中#{xue}，真气不由得一滞。\n",
+         [{"busy", %{"rounds" => 2}}], %{attacker_neili: 50, victim_neili: victim_neili}}
 
       true ->
         {0, nil}
@@ -271,9 +268,9 @@ defmodule Kantele.Combat.Skills.SunFinger do
       "qiankun" => Kantele.Combat.Skills.Performs.SunFinger.Qiankun
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

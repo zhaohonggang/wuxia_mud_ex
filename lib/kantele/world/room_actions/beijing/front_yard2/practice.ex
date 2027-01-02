@@ -74,14 +74,23 @@ defmodule Kantele.World.RoomActions.Beijing.FrontYard2.Practice do
     qi = Map.get(character.meta.vitals, :qi, 0) || 0
 
     cond do
-      arg != cfg.target -> Helpers.render_to_player(conn, cfg.wrong)
-      Combat.busy?(character.meta.combat || %Combat{}) -> Helpers.render_to_player(conn, cfg.busy)
-      cfg.check_weapon? and not is_nil(Break.wielded_weapon(character)) ->
-          Helpers.render_to_player(conn, cfg.weapon_msg)
+      arg != cfg.target ->
+        Helpers.render_to_player(conn, cfg.wrong)
 
-      l1 < 30 or l2 < 30 -> Helpers.render_to_player(conn, cfg.low)
-      l1 >= @skill_cap and l2 >= @skill_cap -> Helpers.render_to_player(conn, cfg.high)
-      qi < @qi_gate -> Helpers.render_to_player(conn, cfg.tired)
+      Combat.busy?(character.meta.combat || %Combat{}) ->
+        Helpers.render_to_player(conn, cfg.busy)
+
+      cfg.check_weapon? and not is_nil(Break.wielded_weapon(character)) ->
+        Helpers.render_to_player(conn, cfg.weapon_msg)
+
+      l1 < 30 or l2 < 30 ->
+        Helpers.render_to_player(conn, cfg.low)
+
+      l1 >= @skill_cap and l2 >= @skill_cap ->
+        Helpers.render_to_player(conn, cfg.high)
+
+      qi < @qi_gate ->
+        Helpers.render_to_player(conn, cfg.tired)
 
       true ->
         gain = Support.attr(character, :con) * 2

@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w平平一刀，一式「万里乌云」，挥向$n$l",
@@ -95,7 +94,8 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
       character.meta.vitals.neili < 40 ->
         {:error, "你的内力不够练洛云刀法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -138,9 +138,9 @@ defmodule Kantele.Combat.Skills.LuoyunDao do
   def perform_list() do
     %{"tian" => Kantele.Combat.Skills.Performs.LuoyunDao.Tian}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

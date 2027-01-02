@@ -67,38 +67,49 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
   defp character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(default_stats(), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(default_vitals(), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(default_combat(), partial))
       end
 
     room = Keyword.get(overrides, :room, %{})
 
-    character =
-      %Character{
-        id: "player-1",
-        name: "张三",
-        pid: self(),
-        room_id: @room,
-        meta: %PlayerMeta{stats: stats, combat: combat, vitals: vitals}
-      }
+    character = %Character{
+      id: "player-1",
+      name: "张三",
+      pid: self(),
+      room_id: @room,
+      meta: %PlayerMeta{stats: stats, combat: combat, vitals: vitals}
+    }
 
     # room 不是 PlayerMeta 结构体字段，通过 Map.put 附加（do_effect/2 读 Map.get(meta, :room)）
     %{character | meta: Map.put(character.meta, :room, room)}
@@ -115,24 +126,36 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
   defp target_character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(default_stats(), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(default_vitals(), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(default_combat(), partial))
       end
@@ -166,7 +189,6 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：门栓检查" do
-
     test "no_fight 房间 → 空操作，conn 未变更" do
       character = character(room: %{:no_fight => true})
       conn = conn(character)
@@ -188,9 +210,11 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
     test "lvl < 150 → 空操作，conn 未变更" do
       # 门栓检查使用重算前的 lvl = chuixiao-jifa/2 + bihai-chaosheng
       # chuixiao-jifa=100, bihai-chaosheng=40 → lvl = 50 + 40 = 90 < 150 → 门栓拦截
-      stats = %Stats{default_stats() |
-        skills: %{"chuixiao-jifa" => 100, "bihai-chaosheng" => 40, "force" => 100}
+      stats = %Stats{
+        default_stats()
+        | skills: %{"chuixiao-jifa" => 100, "bihai-chaosheng" => 40, "force" => 100}
       }
+
       character = character(stats: stats)
       conn = conn(character)
 
@@ -215,10 +239,10 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：目标过滤" do
-
     test "自身不作为目标" do
       character = character()
-      target = character(id: "player-1", name: "张三")  # 同 id 视为自身
+      # 同 id 视为自身
+      target = character(id: "player-1", name: "张三")
       conn = conn_with_targets(character, [target])
 
       result = BihaiChaosheng.do_effect(conn, character)
@@ -229,12 +253,15 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
 
     test "死亡目标被跳过" do
       character = character()
+
       target = %Character{
         target_character()
         | meta: %PlayerMeta{
-          target_character().meta | combat: %Combat{target_character().meta.combat | dead: true}
-        }
+            target_character().meta
+            | combat: %Combat{target_character().meta.combat | dead: true}
+          }
       }
+
       conn = conn_with_targets(character, [target])
 
       result = BihaiChaosheng.do_effect(conn, character)
@@ -245,12 +272,15 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
 
     test "die_guard 目标被跳过（PlayerMeta.temp guard_death=1）" do
       character = character()
+
       target = %Character{
         target_character()
         | meta: %PlayerMeta{
-          target_character().meta | temp: Map.put(target_character().meta.temp, "guard_death", 1)
-        }
+            target_character().meta
+            | temp: Map.put(target_character().meta.temp, "guard_death", 1)
+          }
       }
+
       conn = conn_with_targets(character, [target])
 
       result = BihaiChaosheng.do_effect(conn, character)
@@ -263,8 +293,10 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
       character = character()
       # 施术者 bihai-chaosheng=300，300*2/3=200；目标 bihai-chaosheng=300 > 200
       target_stats = %Stats{
-        default_stats() | skills: %{"bihai-chaosheng" => 300, "force" => 1}
+        default_stats()
+        | skills: %{"bihai-chaosheng" => 300, "force" => 1}
       }
+
       target = target_character(stats: target_stats)
       conn = conn_with_targets(character, [target])
 
@@ -280,7 +312,6 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：灵力对抗" do
-
     test "目标 force 过高 → 抵抗，收到「颇有奥妙之处」文案，无伤害" do
       character = character()
       # lvl=150，lvl+:rand.uniform(150) 最大 300；目标 force=500 > 300，必定抵抗
@@ -301,9 +332,16 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
       character = character()
       # 目标 force=1 < lvl+1=151，必定不抵抗
       target_stats = %Stats{default_stats() | skills: %{"force" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 1600
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 1600
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = BihaiChaosheng.do_effect(conn, character)
@@ -321,14 +359,20 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：内力差值门槛" do
-
     test "max_neili 差值 < 500 → 目标「迷乱」，无 jing 伤害" do
       character = character()
       # 施术者 max_neili=3000，目标 max_neili=2600，diff=400 < 500
       target_stats = %Stats{default_stats() | skills: %{"force" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 2600
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 2600
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = BihaiChaosheng.do_effect(conn, character)
@@ -344,9 +388,16 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
       character = character()
       # diff = 3000 - 2500 = 500，不 < 500，继续
       target_stats = %Stats{default_stats() | skills: %{"force" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 2500
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 2500
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = BihaiChaosheng.do_effect(conn, character)
@@ -362,15 +413,21 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：伤害应用" do
-
     test "正常命中：目标 jing 受损并受创，broadcast 中招文案" do
       character = character()
       # 施术者 max_neili=3000，目标 max_neili=2000，diff=1000 >= 500
       # damage = 1000 / 10 = 100
       target_stats = %Stats{default_stats() | skills: %{"force" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 2000
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 2000
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = BihaiChaosheng.do_effect(conn, character)
@@ -384,19 +441,22 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
       character = character()
 
       # 目标 1：易伤（force=1, max_neili=2000）
-      target1 = target_character(
-        id: "target-1",
-        name: "李四",
-        stats: %Stats{default_stats() | skills: %{"force" => 1}},
-        vitals: %Vitals{default_vitals() | max_neili: 2000}
-      )
+      target1 =
+        target_character(
+          id: "target-1",
+          name: "李四",
+          stats: %Stats{default_stats() | skills: %{"force" => 1}},
+          vitals: %Vitals{default_vitals() | max_neili: 2000}
+        )
+
       # 目标 2：高 force 抵抗（force=500）
-      target2 = target_character(
-        id: "target-2",
-        name: "王五",
-        stats: %Stats{default_stats() | skills: %{"force" => 500}},
-        vitals: %Vitals{default_vitals() | max_neili: 2000}
-      )
+      target2 =
+        target_character(
+          id: "target-2",
+          name: "王五",
+          stats: %Stats{default_stats() | skills: %{"force" => 500}},
+          vitals: %Vitals{default_vitals() | max_neili: 2000}
+        )
 
       conn = conn_with_targets(character, [target1, target2])
 
@@ -417,13 +477,15 @@ defmodule Kantele.Combat.Skills.BihaiChaoshengTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：conn 角色恢复" do
-
     test "处理目标后，conn.private.update_character 恢复为施术者" do
       character = character()
-      target = target_character(
-        stats: %Stats{default_stats() | skills: %{"force" => 1}},
-        vitals: %Vitals{default_vitals() | max_neili: 2000}
-      )
+
+      target =
+        target_character(
+          stats: %Stats{default_stats() | skills: %{"force" => 1}},
+          vitals: %Vitals{default_vitals() | max_neili: 2000}
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = BihaiChaosheng.do_effect(conn, character)

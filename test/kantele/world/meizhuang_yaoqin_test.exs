@@ -1,11 +1,11 @@
 defmodule Kantele.World.MeizhuangYaoqinTest do
   @moduledoc """
   #876 黄钟公「白玉瑶琴/绿玉洞箫」（LPC huang.c:339-421）。
-
+  
   qin 门序：family=梅庄 → 师父 id 匹配 → qixian-wuxingjian>=150 → tanqin-jifa>=150 →
   已持有（unique）→ NPC 有货（require_npc_item）→ 发放 + NPC 自补檀木琴
   （replenish_item，LPC new + move + wield）。
-
+  
   xiao 门序：family=梅庄 → 师父 id 匹配 → owner_check 持有者遍历（:asker/:character/:outsider）→
   发放（silent_success，LPC 返回 1 无私发文本，无 replenish）。
   """
@@ -92,7 +92,7 @@ defmodule Kantele.World.MeizhuangYaoqinTest do
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     case Items.start_link(name: Items) do
       {:ok, _pid} -> :ok
@@ -198,20 +198,21 @@ defmodule Kantele.World.MeizhuangYaoqinTest do
     end
 
     test "提问者已持有 → owner_self_deny", %{xiao_config: config} do
-      result =
-        GiveItem.run(conn(), config, xiao_data(%{kind: :asker, name: "测试玩家", family: nil}))
+      result = GiveItem.run(conn(), config, xiao_data(%{kind: :asker, name: "测试玩家", family: nil}))
       assert output_text(result) =~ @xiao_owner_self
     end
 
     test "同门持有 → owner_sect_deny", %{xiao_config: config} do
       result =
         GiveItem.run(conn(), config, xiao_data(%{kind: :character, name: "同门师兄", family: "梅庄"}))
+
       assert output_text(result) =~ String.replace(@xiao_owner_sect, "{name}", "同门师兄")
     end
 
     test "异派持有 → owner_outsider_deny", %{xiao_config: config} do
       result =
         GiveItem.run(conn(), config, xiao_data(%{kind: :character, name: "外人", family: "武当派"}))
+
       assert output_text(result) =~ String.replace(@xiao_owner_outsider, "{name}", "外人")
     end
 

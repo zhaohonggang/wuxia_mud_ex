@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.BaishengDaofa do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手持$w一刀劈下，迅即无比，势不可当",
@@ -154,6 +153,6 @@ defmodule Kantele.Combat.Skills.BaishengDaofa do
   def perform_list() do
     %{"heng" => Kantele.Combat.Skills.Performs.BaishengDaofa.Heng}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

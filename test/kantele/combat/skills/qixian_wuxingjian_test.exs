@@ -69,38 +69,49 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   defp character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(Map.from_struct(default_stats()), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(Map.from_struct(default_vitals()), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(Map.from_struct(default_combat()), partial))
       end
 
     room = Keyword.get(overrides, :room, %{})
 
-    character =
-      %Character{
-        id: "player-1",
-        name: "张三",
-        pid: self(),
-        room_id: @room,
-        meta: %PlayerMeta{stats: stats, combat: combat, vitals: vitals}
-      }
+    character = %Character{
+      id: "player-1",
+      name: "张三",
+      pid: self(),
+      room_id: @room,
+      meta: %PlayerMeta{stats: stats, combat: combat, vitals: vitals}
+    }
 
     # room 不是 PlayerMeta 结构体字段，通过 Map.put 附加（do_effect/2 读 Map.get(meta, :room)）
     %{character | meta: Map.put(character.meta, :room, room)}
@@ -117,24 +128,36 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   defp target_character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(Map.from_struct(default_stats()), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(Map.from_struct(default_vitals()), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(Map.from_struct(default_combat()), partial))
       end
@@ -168,7 +191,6 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：门栓检查" do
-
     test "no_fight 房间 → 空操作，conn 未变更" do
       character = character(room: %{:no_fight => true})
       conn = conn(character)
@@ -191,9 +213,10 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
       # 门栓检查使用重算前的 lvl = tanqin-jifa/2 + qixian-wuxingjian
       # tanqin-jifa=100, qixian-wuxingjian=40 → lvl = 50 + 40 = 90 < 150 → 门栓拦截
       stats = %Stats{
-        default_stats() |
-        skills: %{"tanqin-jifa" => 100, "qixian-wuxingjian" => 40, "force" => 100}
+        default_stats()
+        | skills: %{"tanqin-jifa" => 100, "qixian-wuxingjian" => 40, "force" => 100}
       }
+
       character = character(stats: stats)
       conn = conn(character)
 
@@ -218,10 +241,10 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：目标过滤" do
-
     test "自身不作为目标" do
       character = character()
-      target = character(id: "player-1", name: "张三")  # 同 id 视为自身
+      # 同 id 视为自身
+      target = character(id: "player-1", name: "张三")
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -232,12 +255,15 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
 
     test "死亡目标被跳过" do
       character = character()
+
       target = %Character{
         target_character()
         | meta: %PlayerMeta{
-          target_character().meta | combat: %Combat{target_character().meta.combat | dead: true}
-        }
+            target_character().meta
+            | combat: %Combat{target_character().meta.combat | dead: true}
+          }
       }
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -248,12 +274,15 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
 
     test "die_guard 目标被跳过（PlayerMeta.temp guard_death=1）" do
       character = character()
+
       target = %Character{
         target_character()
         | meta: %PlayerMeta{
-          target_character().meta | temp: Map.put(target_character().meta.temp, "guard_death", 1)
-        }
+            target_character().meta
+            | temp: Map.put(target_character().meta.temp, "guard_death", 1)
+          }
       }
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -266,8 +295,10 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
       character = character()
       # 施术者 qixian-wuxingjian=300，300*2/3=200；目标 qixian-wuxingjian=300 > 200
       target_stats = %Stats{
-        default_stats() | skills: %{"qixian-wuxingjian" => 300, "force" => 1}
+        default_stats()
+        | skills: %{"qixian-wuxingjian" => 300, "force" => 1}
       }
+
       target = target_character(stats: target_stats)
       conn = conn_with_targets(character, [target])
 
@@ -283,13 +314,19 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：内力门槛" do
-
     test "目标 max_neili < 10 → 「平平常常」，无伤害" do
       character = character()
       target_stats = %Stats{default_stats() | skills: %{"qixian-wuxingjian" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 5
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 5
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -303,9 +340,16 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
       character = character()
       # 施术者 max_neili=3000，目标 max_neili=2600，2600+500=3100 > 3000
       target_stats = %Stats{default_stats() | skills: %{"qixian-wuxingjian" => 1, "force" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 2600
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 2600
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -321,15 +365,21 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：灵力对抗" do
-
     test "目标 force 过高 → 抵抗，收到「颇有奥妙之处」文案，无伤害" do
       character = character()
       # lvl=150，lvl+:rand.uniform(150) 最大 300；目标 force=500 > 300，必定抵抗
       # 目标 max_neili=2000，2000+500=2500 <= 3000，不会被内力门槛截断
       target_stats = %Stats{default_stats() | skills: %{"force" => 500, "qixian-wuxingjian" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 2000
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 2000
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -343,9 +393,16 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
       character = character()
       # 目标 force=1 < lvl+1=151，必定不抵抗
       target_stats = %Stats{default_stats() | skills: %{"force" => 1, "qixian-wuxingjian" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 1600
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 1600
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -361,16 +418,22 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：伤害门槛" do
-
     test "max_neili 差值 < 500 → 因条件等价被「内力深厚」门槛先拦截" do
       # LPC 中：damage = my_max_neili - target_max_neili < 500
       #   ⇔ target_max_neili + 500 > my_max_neili
       # 两个条件完全等价，且「内力深厚」门槛在先，故「迷乱」分支不可达
       character = character()
       target_stats = %Stats{default_stats() | skills: %{"force" => 1, "qixian-wuxingjian" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 2600
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 2600
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -384,9 +447,16 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
       character = character()
       # diff = 3000 - 2500 = 500，不 < 500，继续
       target_stats = %Stats{default_stats() | skills: %{"force" => 1, "qixian-wuxingjian" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 2500
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 2500
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -402,16 +472,22 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：伤害应用" do
-
     test "正常命中：目标 jing 和 qi 受损并受创，broadcast 中招文案" do
       character = character()
       # 施术者 max_neili=3000，目标 max_neili=2000，diff=1000 >= 500
       # damage = 1000 / 10 = 100
       # jing: damage/2 = 50，qi: damage*2 = 200
       target_stats = %Stats{default_stats() | skills: %{"force" => 1, "qixian-wuxingjian" => 1}}
-      target = target_character(stats: target_stats, vitals: %Vitals{
-        default_vitals() | max_neili: 2000
-      })
+
+      target =
+        target_character(
+          stats: target_stats,
+          vitals: %Vitals{
+            default_vitals()
+            | max_neili: 2000
+          }
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)
@@ -425,19 +501,22 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
       character = character()
 
       # 目标 1：易伤（force=1, max_neili=2000）
-      target1 = target_character(
-        id: "target-1",
-        name: "李四",
-        stats: %Stats{default_stats() | skills: %{"force" => 1, "qixian-wuxingjian" => 1}},
-        vitals: %Vitals{default_vitals() | max_neili: 2000}
-      )
+      target1 =
+        target_character(
+          id: "target-1",
+          name: "李四",
+          stats: %Stats{default_stats() | skills: %{"force" => 1, "qixian-wuxingjian" => 1}},
+          vitals: %Vitals{default_vitals() | max_neili: 2000}
+        )
+
       # 目标 2：高 force 抵抗（force=500）
-      target2 = target_character(
-        id: "target-2",
-        name: "王五",
-        stats: %Stats{default_stats() | skills: %{"force" => 500, "qixian-wuxingjian" => 1}},
-        vitals: %Vitals{default_vitals() | max_neili: 2000}
-      )
+      target2 =
+        target_character(
+          id: "target-2",
+          name: "王五",
+          stats: %Stats{default_stats() | skills: %{"force" => 500, "qixian-wuxingjian" => 1}},
+          vitals: %Vitals{default_vitals() | max_neili: 2000}
+        )
 
       conn = conn_with_targets(character, [target1, target2])
 
@@ -459,13 +538,15 @@ defmodule Kantele.Combat.Skills.QixianWuxingjianTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：conn 角色恢复" do
-
     test "处理目标后，conn.private.update_character 恢复为施术者" do
       character = character()
-      target = target_character(
-        stats: %Stats{default_stats() | skills: %{"force" => 1, "qixian-wuxingjian" => 1}},
-        vitals: %Vitals{default_vitals() | max_neili: 2000}
-      )
+
+      target =
+        target_character(
+          stats: %Stats{default_stats() | skills: %{"force" => 1, "qixian-wuxingjian" => 1}},
+          vitals: %Vitals{default_vitals() | max_neili: 2000}
+        )
+
       conn = conn_with_targets(character, [target])
 
       result = QixianWuxingjian.do_effect(conn, character)

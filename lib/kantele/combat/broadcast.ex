@@ -26,7 +26,7 @@ defmodule Kantele.Combat.Broadcast do
     # 不应凭空产生 update_character（失手/忽略分支要求目标角色不动）。
     character = character(conn)
     combat = character.meta.combat
-    ahinfo = combat && combat.ahinfo || ""
+    ahinfo = (combat && combat.ahinfo) || ""
     final_text = if ahinfo != "", do: interpolated <> ahinfo, else: interpolated
 
     conn =

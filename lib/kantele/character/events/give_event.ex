@@ -347,14 +347,14 @@ defmodule Kantele.Character.GiveEvent do
           {:zhenyuan_wangweiyang, _rule} ->
             acc
 
-      {:shaolin_du} ->
-        acc
+          {:shaolin_du} ->
+            acc
 
-      {:shaolin_chuanfu} ->
-        acc
+          {:shaolin_chuanfu} ->
+            acc
 
-      {:shaolin_yuzu} ->
-        acc
+          {:shaolin_yuzu} ->
+            acc
 
           {:jiumozhi_book, _rule} ->
             acc

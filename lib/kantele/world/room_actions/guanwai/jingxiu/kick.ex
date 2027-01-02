@@ -94,12 +94,14 @@ defmodule Kantele.World.RoomActions.Guanwai.Jingxiu.Kick do
               %Room{id: @inside},
               String.replace(@neighbor_open, "%{name}", name)
             )
+
             c
           end)
           |> damage_qi(100)
 
         DynamicExit.cancel_close(@self_room, "exit_timer:push")
         Room.delete_state_by_id(@inside, "person_inside")
+
         conn =
           Push.reveal(
             conn,

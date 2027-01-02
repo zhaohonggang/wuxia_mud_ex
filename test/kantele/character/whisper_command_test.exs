@@ -27,10 +27,13 @@ defmodule Kantele.Character.WhisperCommandTest do
   end
 
   setup_all do
-    {:ok, _pid} = MockRoom.start_link(%{private: %{characters: [], item_instances: []}, data: %{}})
+    {:ok, _pid} =
+      MockRoom.start_link(%{private: %{characters: [], item_instances: []}, data: %{}})
+
     on_exit(fn ->
       :global.unregister_name({Kalevala.World.Room, "test:room"})
     end)
+
     :ok
   end
 

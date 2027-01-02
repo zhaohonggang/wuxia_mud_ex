@@ -19,8 +19,15 @@ defmodule Kantele.World.RoomActions.Wanjiegu.Entrance.Push do
     arg = String.trim(arg)
 
     if arg in @args do
-      Push.reveal(conn, room_id, "enter", "wanjiegu:tree_hole", @opened,
-        [{room_id, "enter", @closed}], 10)
+      Push.reveal(
+        conn,
+        room_id,
+        "enter",
+        "wanjiegu:tree_hole",
+        @opened,
+        [{room_id, "enter", @closed}],
+        10
+      )
     else
       :not_handled
     end

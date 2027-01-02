@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.FanliangyiDao.Makearray do
   @moduledoc """
   双剑和壁「makearray」（对照 `kungfu/skill/fanliangyi-dao/makearray.c`）
-
+  
   组阵：队伍恰 2 人，全队均可满足刀阵门槛后，以
   `n = (两人反两仪刀平均) + 队长技能*5 / (max-min+1)` 为当量、
   attack/defense/damage/armor +n。
-
+  
   本版降级实现（核对项）：
   - 队友只是 `%{id, name, pid, room_id}` 引用快照，技能/武器/内力远程不可得；
     各门槛以**队长自身**代检（`.c` 的 `ob->query(...)` 对队长同样成立），

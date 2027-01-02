@@ -44,7 +44,8 @@ defmodule Kantele.World.RoomActionsBackPassageTest do
 
   describe "on_enter（进房触发密信）" do
     test "五毒教弟子进柴房：得密信 + 置 want_back_wudu" do
-      conn = RoomItemInit.on_enter(build_conn(player("city:ma_chufang", "五毒教")), "city:ma_chufang")
+      conn =
+        RoomItemInit.on_enter(build_conn(player("city:ma_chufang", "五毒教")), "city:ma_chufang")
 
       assert output_text(conn) =~ "五毒教的独门密信"
       assert output_text(conn) =~ "直通(back)"
@@ -52,7 +53,8 @@ defmodule Kantele.World.RoomActionsBackPassageTest do
     end
 
     test "非五毒教弟子进柴房：无密信、无 temp" do
-      conn = RoomItemInit.on_enter(build_conn(player("city:ma_chufang", "武当派")), "city:ma_chufang")
+      conn =
+        RoomItemInit.on_enter(build_conn(player("city:ma_chufang", "武当派")), "city:ma_chufang")
 
       assert output_text(conn) == ""
       refute Map.has_key?(temp_of(conn), "want_back_wudu")
@@ -117,4 +119,3 @@ defmodule Kantele.World.RoomActionsBackPassageTest do
     end
   end
 end
-

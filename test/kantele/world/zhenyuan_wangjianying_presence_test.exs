@@ -1,7 +1,7 @@
 defmodule Kantele.World.ZhenyuanWangjianyingPresenceTest do
   @moduledoc """
   #837 王剑英 ask_skill1/2 双技能存在门逐字文案。
-
+  
   LPC `wangjianying.c:136-149` / `190-203` 对两招都先查 bagua-zhang < 1
   再查 bagua-biao < 1，且两句「没学」文案不同。旧 Ex 只有单一 `skill`
   门，次级技能缺失会落到「练得不到家」。本测试锁定 opt-in
@@ -33,7 +33,7 @@ defmodule Kantele.World.ZhenyuanWangjianyingPresenceTest do
   ]
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     npc =
       Enum.find(world.characters, fn character ->

@@ -74,7 +74,7 @@ defmodule Kantele.World.LanzhouCommentsTest do
                Kantele.World.ItemDescHandlers.lookup("lanzhou:" <> id, "finger_d_killer")
     end
 
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     kedian = Enum.find(world.rooms, &(&1.id == "lanzhou:kedian"))
     conditions = Enum.map(kedian.exit_vetoes, &Map.get(&1, :condition))
 

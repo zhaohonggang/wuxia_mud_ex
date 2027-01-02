@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.RuanhongZhusuo do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N端坐不动，一式「天蛛盘丝」，手腕力抬，$w滚动飞舞，宛如灵蛇乱颤扫向$n",
@@ -92,8 +91,6 @@ defmodule Kantele.Combat.Skills.RuanhongZhusuo do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 软红蛛索之极意",
     "lvl" => 300,
@@ -105,7 +102,9 @@ defmodule Kantele.Combat.Skills.RuanhongZhusuo do
   @impl true
   def valid_enable(usage), do: usage in ["whip", "parry"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 75 / neili 85（须持鞭，由 practice 流程把关）"
@@ -124,7 +123,8 @@ defmodule Kantele.Combat.Skills.RuanhongZhusuo do
       character.meta.vitals.neili < 90 ->
         {:error, "你的内力不够练软红蛛索。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -181,6 +181,7 @@ defmodule Kantele.Combat.Skills.RuanhongZhusuo do
       "teng" => Kantele.Combat.Skills.Performs.RuanhongZhusuo.Teng
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
@@ -193,6 +194,7 @@ defmodule Kantele.Combat.Skills.RuanhongZhusuo do
     parry = Skill.skill_of(attacker, "parry")
     whip = Skill.skill_of(attacker, "whip")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(whip, 4) + r.(div(whip, 2)),
@@ -201,5 +203,4 @@ defmodule Kantele.Combat.Skills.RuanhongZhusuo do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

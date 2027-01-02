@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.CanheZhi.You do
   @moduledoc """
   perform「幽冥剑气」（source canhe-zhi/you.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 已知此招 → 空手 →
   参合指>=200 → 激发 finger 为参合指 → 准备 finger 招式 →
   内力上限>=2500 → 真气>=500 → 目标存活。
   前置广播；攻击方忙乱 `1+random(5)` 并扣 300 真气（皆无条件）。
   随后连出 6 击（`COMBAT_D->do_attack`），每击 50% 概率在目标未忙乱时
   令其忙乱 1。
-
+  
   核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击独立命中判定（与 `duanjia_jian/lian.ex` 同构）。
@@ -114,7 +114,8 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.You do
       Stats.skill(stats, "canhe-zhi") < 200 ->
         {:error, "你的参合指修为有限，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -126,7 +127,8 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.You do
       not prepared_canhe?(stats) ->
         {:error, "你现在没有准备使用参合指，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -147,7 +149,8 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.You do
       vitals.neili < 500 ->
         {:error, "你的真气不够，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -205,7 +208,7 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.You do
     # LPC: for (i = 0; i < 6; i++) { ... do_attack ... }
     {vitals, combat} =
       Enum.reduce(1..@strikes, {character.meta.vitals, character.meta.combat}, fn _,
-                                                                               {v_acc, c_acc} ->
+                                                                                  {v_acc, c_acc} ->
         # LPC: if (random(2) == 1 && ! target->is_busy()) target->start_busy(1);
         c_acc =
           if Engine.rand(rng, 2) == 0 and not Combat.busy?(c_acc) do

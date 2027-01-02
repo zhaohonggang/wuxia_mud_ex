@@ -671,6 +671,7 @@ defmodule Kantele.World.LpcCondition do
           limit when limit > 0 -> :rand.uniform(limit) - 1
           _ -> 0
         end
+
       _ ->
         0
     end

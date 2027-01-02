@@ -31,8 +31,7 @@ defmodule Kantele.World.Trap.ZhongzhouMiaojiaHouting do
   defp guard_present?(room, guard_name) do
     characters = Map.get(room, :characters) || []
 
-    characters =
-      if is_map(characters), do: Map.values(characters), else: characters
+    characters = if is_map(characters), do: Map.values(characters), else: characters
 
     Enum.any?(characters, fn c ->
       Map.get(c, :name) == guard_name or

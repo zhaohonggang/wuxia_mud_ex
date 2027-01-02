@@ -191,9 +191,14 @@ defmodule Kantele.Item.Qianzhumiji do
   end
 
   defp grant_perform(player, tech) do
-    {stats, _} = Kantele.Character.Stats.learn_perform(player.meta.stats, "qianzhu-wandushou/#{tech.name}")
+    {stats, _} =
+      Kantele.Character.Stats.learn_perform(player.meta.stats, "qianzhu-wandushou/#{tech.name}")
+
     player = %{player | meta: %{player.meta | stats: stats}}
-    {stats, player, _improved, _notices} = SkillUpgrade.improve(player.meta.stats, "qianzhu-wandushou", player)
+
+    {stats, player, _improved, _notices} =
+      SkillUpgrade.improve(player.meta.stats, "qianzhu-wandushou", player)
+
     %{player | meta: %{player.meta | stats: stats}}
   end
 end

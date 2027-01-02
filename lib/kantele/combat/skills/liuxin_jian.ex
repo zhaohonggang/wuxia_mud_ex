@@ -100,7 +100,8 @@ defmodule Kantele.Combat.Skills.LiuxinJian do
       character.meta.vitals.neili < 40 ->
         {:error, "你的内力不够练柳心剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

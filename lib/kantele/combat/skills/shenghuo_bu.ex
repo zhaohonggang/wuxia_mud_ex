@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ShenghuoBu do
   @moduledoc """
   武学实装「shenghuo-bu」（源 shenghuo-bu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.ShenghuoBu do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，无法练习圣火步法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -37,7 +38,7 @@ defmodule Kantele.Combat.Skills.ShenghuoBu do
   @dodge_msgs [
     "$n身形急转，避过了$N的攻势。\n",
     "可是$n拔地而起，躲过了$N这一招。\n",
-    "$n作闪右避，总算躲过了$N这一招。\n",
+    "$n作闪右避，总算躲过了$N这一招。\n"
   ]
 
   @impl true

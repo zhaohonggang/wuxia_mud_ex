@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.FireiceStrike do
   @moduledoc """
   烈焰寒冰掌（对照 `kungfu/skill/fireice-strike.c`）
-
+  
   拳掌载体：`valid_enable("strike")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/fireice_strike/`。
-
+  
   核对说明：
   - LPC `valid_learn` 还要求空手、max_neili>=450，本版以 force>=100 代理；
   - LPC `main_skill("meinv-quan")` / `valid_combine` 合璧用法未建模；
@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.FireiceStrike do
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -96,7 +95,7 @@ defmodule Kantele.Combat.Skills.FireiceStrike do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练烈焰寒冰掌必须空手。\n"}
 
       Stats.skill(stats, "force") < 100 ->
@@ -131,5 +130,4 @@ defmodule Kantele.Combat.Skills.FireiceStrike do
   defp max_neili_of(_character), do: nil
 
   def actions(), do: @actions
-
 end

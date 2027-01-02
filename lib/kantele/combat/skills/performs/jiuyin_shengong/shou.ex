@@ -123,7 +123,9 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Shou do
     prepared_hand = Stats.prepared_perform(stats, "hand")
     prepared_unarmed = Stats.prepared_perform(stats, "unarmed")
     ok_hand = prepared_hand != nil and hd(String.split(prepared_hand, "/")) == "jiuyin-shengong"
-    ok_unarmed = prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
+
+    ok_unarmed =
+      prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
 
     if not ok_hand and not ok_unarmed do
       {:error, "你没有准备使用九阴神功，无法施展#{@move_name}。\n"}
@@ -156,7 +158,8 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Shou do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N“哈”的一声吐出了一口气，手势奇特，软绵绵的奔向$n的要穴！\n",
-        [n1: character.name, n2: target.name]
+        n1: character.name,
+        n2: target.name
       )
     )
     |> put_character(character)
@@ -256,6 +259,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Shou do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // shou.c 九阴神手
   # 

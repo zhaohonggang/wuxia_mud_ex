@@ -29,6 +29,7 @@ defmodule Kantele.World.RoomActions.MessageOnlyTest do
 
       text = published_text(conn2)
       assert is_binary(text)
+
       # 不预替换名字：行动者经 VisionView echo 渲染成「你」，旁观者渲染成姓名
       assert String.contains?(text, "{npc}")
       refute String.contains?(text, "李四")
@@ -83,7 +84,8 @@ defmodule Kantele.World.RoomActions.MessageOnlyTest do
     test "register:prison drop：房间动作覆盖全局 drop，只给本人「这里不能乱仍东西！」" do
       conn = conn_for("register:prison")
 
-      conn2 = MessageOnly.run(conn, %{verb: "drop", trailing: "sword", room_id: "register:prison"})
+      conn2 =
+        MessageOnly.run(conn, %{verb: "drop", trailing: "sword", room_id: "register:prison"})
 
       assert [%Conn.Text{data: "这里不能乱仍东西！\n"}] = conn2.output
     end
@@ -97,4 +99,3 @@ defmodule Kantele.World.RoomActions.MessageOnlyTest do
     end
   end
 end
-

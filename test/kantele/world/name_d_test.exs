@@ -62,11 +62,13 @@ defmodule Kantele.World.NameDTest do
 
   test "change_name success returns ok" do
     assert NameD.change_name("旧名", "player:test", "新名", false) == {:ok, "新名"}
-    assert NameD.who_is("新名") == nil # change_name doesn't auto map; caller maps
+    # change_name doesn't auto map; caller maps
+    assert NameD.who_is("新名") == nil
   end
 
   test "change_name duplicate returns error" do
     NameD.map_name("已占名", "player:other")
+
     assert NameD.change_name("旧名", "player:test", "已占名", false) ==
              {:error, "这个名字和 player:other 的名字重复了。"}
   end

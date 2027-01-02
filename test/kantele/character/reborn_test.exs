@@ -78,10 +78,20 @@ defmodule Kantele.Character.RebornTest do
       base = character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
       assert Reborn.prereqs_met?(base)
 
-      refute Reborn.prereqs_met?(character(combat_exp: 800_000_000))  # 缺大宗师（无 opinion/ultra）
-      refute Reborn.prereqs_met?(put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:HellZhenPass)], nil))
-      refute Reborn.prereqs_met?(put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:DiZangPass)], nil))
-      refute Reborn.prereqs_met?(put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:SkyPass)], nil))
+      # 缺大宗师（无 opinion/ultra）
+      refute Reborn.prereqs_met?(character(combat_exp: 800_000_000))
+
+      refute Reborn.prereqs_met?(
+               put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:HellZhenPass)], nil)
+             )
+
+      refute Reborn.prereqs_met?(
+               put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:DiZangPass)], nil)
+             )
+
+      refute Reborn.prereqs_met?(
+               put_in(base, [Access.key(:meta), Access.key(:env), Access.key(:SkyPass)], nil)
+             )
     end
   end
 
@@ -175,7 +185,14 @@ defmodule Kantele.Character.RebornTest do
 
     test "reborn/count 与 point +1；reborn 属性加成 ∈ {0,1}" do
       c =
-        character(env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true, reborn: %{count: 3, point: 2, family: %{"a" => 1}}})
+        character(
+          env: %{
+            HellZhenPass: true,
+            DiZangPass: true,
+            SkyPass: true,
+            reborn: %{count: 3, point: 2, family: %{"a" => 1}}
+          }
+        )
         |> Reborn.zhuan_player()
 
       assert c.meta.env[:reborn][:count] == 4
@@ -290,8 +307,7 @@ defmodule Kantele.Character.RebornTest do
     end
 
     test "trigger 后 4 包含门技能因国士无双身份而解锁（end-to-end）" do
-      c =
-        character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+      c = character(ultrap: true, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
 
       assert {:ok, reborn} = Reborn.trigger(c)
       assert reborn.meta.character == "国士无双"
@@ -300,7 +316,10 @@ defmodule Kantele.Character.RebornTest do
       ready =
         reborn
         |> put_in([Access.key(:meta), Access.key(:stats), Access.key(:con)], 25)
-        |> put_in([Access.key(:meta), Access.key(:stats), Access.key(:skills)], %{"force" => 60, "unarmed" => 60})
+        |> put_in([Access.key(:meta), Access.key(:stats), Access.key(:skills)], %{
+          "force" => 60,
+          "unarmed" => 60
+        })
         |> put_in([Access.key(:meta), Access.key(:vitals), Access.key(:max_neili)], 600)
 
       assert :ok = WudoumiShengong.valid_learn(ready.meta.stats, ready)
@@ -313,7 +332,9 @@ defmodule Kantele.Character.RebornTest do
       assert :ok = Dizangwang.check(ready, %{}, "转世")
 
       # 无 opinion/ultra：ask 层首项即被大宗师门拦截
-      low_exp = character(combat_exp: 100, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+      low_exp =
+        character(combat_exp: 100, env: %{HellZhenPass: true, DiZangPass: true, SkyPass: true})
+
       assert {:error, msg} = Dizangwang.check(low_exp, %{}, "转世")
       assert msg =~ "大宗师"
 

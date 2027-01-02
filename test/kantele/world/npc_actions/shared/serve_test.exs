@@ -57,8 +57,14 @@ defmodule Kantele.World.NpcActions.ServeTest do
   describe "run/2（守卫：身上已有）" do
     test "身上同时有饭和茶 → 拒绝「你身上不是还有么」" do
       npc = npc("厨师")
-      inventory = [inst("wuguan:rice", "饭", ["rice", "fan"]), inst("wuguan:tea", "茶", ["tea", "cha"])]
-      conn2 = Serve.run(conn("wuguan:guofu_fanting", inventory), params("wuguan:guofu_fanting", npc))
+
+      inventory = [
+        inst("wuguan:rice", "饭", ["rice", "fan"]),
+        inst("wuguan:tea", "茶", ["tea", "cha"])
+      ]
+
+      conn2 =
+        Serve.run(conn("wuguan:guofu_fanting", inventory), params("wuguan:guofu_fanting", npc))
 
       assert conn2 != :not_handled
       assert String.contains?(out_text(conn2), "你身上不是还有么")
@@ -69,7 +75,9 @@ defmodule Kantele.World.NpcActions.ServeTest do
     test "身上只有饭 → 守卫不触发（走发饭茶路径）" do
       npc = npc("厨师")
       inventory = [inst("wuguan:rice", "饭", ["rice", "fan"])]
-      conn2 = Serve.run(conn("wuguan:guofu_fanting", inventory), params("wuguan:guofu_fanting", npc))
+
+      conn2 =
+        Serve.run(conn("wuguan:guofu_fanting", inventory), params("wuguan:guofu_fanting", npc))
 
       assert Enum.any?(vision_texts(conn2), &String.contains?(&1, "你慢用"))
     end
@@ -84,6 +92,7 @@ defmodule Kantele.World.NpcActions.ServeTest do
       texts = vision_texts(conn2)
       assert Enum.any?(texts, &String.contains?(&1, "厨师将热气腾腾的饭菜递到"))
       assert Enum.any?(texts, &String.contains?(&1, "你慢用"))
+
       assert [{:publish, "rooms:wuguan:guofu_fanting", _event, _opts, _err}] =
                conn2.private.channel_changes
     end

@@ -1,7 +1,7 @@
 defmodule Kantele.World.DuanYidengGrantGateTest do
   @moduledoc """
   #845 一灯大师 `yideng.c ask_skill2`「先天功乾阳剑气」定向测试。
-
+  
   覆盖：全真教/段氏皇族双门派同门门、yiyang-zhi/xiantian-gong 两道技能存在门、
   `shen → force → max_neili → gongxian → 后天等级链` 原序，以及既有 lpc_kunlun 零回归。
   """
@@ -21,7 +21,7 @@ defmodule Kantele.World.DuanYidengGrantGateTest do
   @xiantian_level_deny "你的先天功功力还不够，练高了再说吧。\n"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     yideng = Enum.find(world.characters, &(&1.name == "一灯大师")) || raise("一灯大师 not found")
 
     config = yideng.meta.inquiries["先天功乾阳剑气"] || raise("先天功乾阳剑气 inquiry not found")

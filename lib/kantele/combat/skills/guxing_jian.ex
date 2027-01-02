@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.GuxingJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w快速猛刺，连连逼迫向$n",
@@ -134,6 +133,6 @@ defmodule Kantele.Combat.Skills.GuxingJian do
   def perform_list() do
     %{"lian" => Kantele.Combat.Skills.Performs.GuxingJian.Lian}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

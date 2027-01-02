@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.TaxueWuhen do
   @moduledoc """
   武学实装「taxue-wuhen」（源 taxue-wuhen.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.TaxueWuhen do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练踏雪无痕。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -42,7 +43,7 @@ defmodule Kantele.Combat.Skills.TaxueWuhen do
     "$n身形急闪，斜向前一步，竟然已经躲开了$N的这一招。\n",
     "$N眼前一花，却见$n竟然已离自己有数丈之远，却没见$n如何躲过自己的攻击。\n",
     "$N一个不留神，$n已没了踪影。$N急转身，却见$n在那儿向自己招手。\n",
-    "$N一招攻出，$n已然不见，$N茫然四顾，却不见$n的影子！\n",
+    "$N一招攻出，$n已然不见，$N茫然四顾，却不见$n的影子！\n"
   ]
 
   @impl true

@@ -25,6 +25,7 @@ defmodule Kantele.World.Trap.LingzhouJiangjungateGuard do
 
       true ->
         characters = Map.get(room, :characters) || %{}
+
         has_guard =
           Enum.any?(characters, fn {_id, c} ->
             aliases = Map.get(Map.get(c, :meta) || %{}, :aliases) || []
@@ -34,7 +35,9 @@ defmodule Kantele.World.Trap.LingzhouJiangjungateGuard do
         guard_present = has_guard
         weiwang = Map.get(Map.get(mover, :stats) || %{}, :weiwang) || 0
         weiwang_low = weiwang < 10000
-        no_trick = not Kantele.Character.SpecialSkills.owned?(Map.get(mover, :attributes) || %{}, "trick")
+
+        no_trick =
+          not Kantele.Character.SpecialSkills.owned?(Map.get(mover, :attributes) || %{}, "trick")
 
         if guard_present and weiwang_low and no_trick do
           {:block, @block_msg, []}

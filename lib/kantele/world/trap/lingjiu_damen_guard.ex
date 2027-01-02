@@ -23,6 +23,7 @@ defmodule Kantele.World.Trap.LingjiuDamenGuard do
 
       true ->
         characters = Map.get(room, :characters) || %{}
+
         has_guard =
           Enum.any?(characters, fn {_id, c} ->
             aliases = Map.get(Map.get(c, :meta) || %{}, :aliases) || []

@@ -57,7 +57,8 @@ defmodule Kantele.World.NpcActions.ConvertBian do
           # arg 不命中：LPC return 0，放行
           :not_handled
 
-        iid when is_binary(iid) -> iid
+        iid when is_binary(iid) ->
+          iid
       end
 
     cond do

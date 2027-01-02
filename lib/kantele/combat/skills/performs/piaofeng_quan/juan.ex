@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.PiaofengQuan.Juan do
   @moduledoc """
   perform「卷字决」（对照 `kungfu/skill/piaofeng-quan/juan.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 飘风拳法>=30 →
   准备 cuff 为飘风拳法 → 真气>=80 → 目标存活；**目标不忙乱**的门槛在目标侧
   结算（见下）。
   起手广播后由目标侧判定 `random(掌法) > 目标内功/2`：命中则目标忙乱
   `掌法/22`；未命中则攻击方忙乱 1。两种情况攻击方均扣 40 真气
   （`.c` 中该消耗位于目标忙乱门槛之后、命中分支之外）。
-
+  
   核对说明：
   - **目标忙乱门槛**（`target->is_busy()`，文案 `target->name() + "目前正自顾不暇，
     放胆攻击吧！\\n"`）在攻击方不可得（`combat.enemies` 仅存
@@ -219,6 +219,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaofengQuan.Juan do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

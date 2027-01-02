@@ -149,7 +149,14 @@ defmodule Kantele.World.ItemStudyTest do
 
     test "招架超出 100：不生效" do
       combat = %{Kantele.Character.Combat.new() | enemies: [%{id: "npc-1", pid: self()}]}
-      p = player(skills: %{"literate" => 50, "parry" => 150}, inventory: [iron_hand()], combat: combat)
+
+      p =
+        player(
+          skills: %{"literate" => 50, "parry" => 150},
+          inventory: [iron_hand()],
+          combat: combat
+        )
+
       conn = StudyCommand.run(build_conn(p), %{"parse" => "hand"})
 
       assert Stats.skill(current(conn).meta.stats, "parry") == 150
@@ -203,7 +210,12 @@ defmodule Kantele.World.ItemStudyTest do
     end
 
     test "忙碌 → 拒绝" do
-      p = player(inventory: [tianshu()], combat: Kantele.Character.Combat.start_busy(Kantele.Character.Combat.new(), 3))
+      p =
+        player(
+          inventory: [tianshu()],
+          combat: Kantele.Character.Combat.start_busy(Kantele.Character.Combat.new(), 3)
+        )
+
       assert {:done, conn} = read(build_conn(p), "tianshu")
 
       assert output_text(conn) =~ "你现在正忙着呢"

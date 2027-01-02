@@ -8,7 +8,6 @@ defmodule Kantele.World.RoomActions.HelpersTest.FailingCommunication do
   def unsubscribe(_channel_name, _options), do: :ok
 end
 
-
 defmodule Kantele.World.RoomActions.HelpersTest do
   use ExUnit.Case, async: true
 
@@ -43,6 +42,7 @@ defmodule Kantele.World.RoomActions.HelpersTest do
       assert event.topic == Kalevala.Event.Message
       assert event.data.type == "vision"
       assert event.data.channel_name == "rooms:z:r"
+
       # {npc} 留给 VisionView 按接收者渲染：行动者→「你」，旁观者→行动者姓名
       assert event.data.text == "{npc} 拍了拍手。\n"
     end
@@ -59,6 +59,7 @@ defmodule Kantele.World.RoomActions.HelpersTest do
       assert [{:publish, _c, event, _opts, _err}] = conn2.private.channel_changes
 
       echo = Kantele.Character.VisionView.render("echo", %{text: event.data.text})
+
       listen =
         Kantele.Character.VisionView.render("listen", %{
           text: event.data.text,
@@ -127,4 +128,3 @@ defmodule Kantele.World.RoomActions.HelpersTest do
     end
   end
 end
-

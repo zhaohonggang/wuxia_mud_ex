@@ -134,7 +134,7 @@ defmodule Kantele.Combat.Skills.NeverDefeated do
       "damage" => 220,
       "lvl" => 0,
       "damage_type" => "刺伤"
-    },
+    }
   ]
 
   @actions_weapon [
@@ -187,7 +187,7 @@ defmodule Kantele.Combat.Skills.NeverDefeated do
       "damage" => 200,
       "lvl" => 0,
       "damage_type" => "刺伤"
-    },
+    }
   ]
 
   @impl true
@@ -199,7 +199,19 @@ defmodule Kantele.Combat.Skills.NeverDefeated do
 
   @impl true
   def valid_enable(usage) do
-    usage in ["sword", "blade", "dagger", "staff", "hammer", "club", "whip", "dodge", "parry", "force", "throwing"]
+    usage in [
+      "sword",
+      "blade",
+      "dagger",
+      "staff",
+      "hammer",
+      "club",
+      "whip",
+      "dodge",
+      "parry",
+      "force",
+      "throwing"
+    ]
   end
 
   # LPC `valid_learn(object me)`（源 never-defeated.c）
@@ -210,7 +222,7 @@ defmodule Kantele.Combat.Skills.NeverDefeated do
     personality = personality_of(character)
 
     cond do
-      stats.combat_exp < 3000000 ->
+      stats.combat_exp < 3_000_000 ->
         {:error, "你觉得不败神功深奥之极，凭自己的战斗经验一时间难以领会。\n"}
 
       Stats.skill(stats, "martial-cognize") < 50 ->
@@ -222,7 +234,7 @@ defmodule Kantele.Combat.Skills.NeverDefeated do
       Stats.int(stats) < 22 ->
         {:error, "你觉得不败神功过于深奥，绝非自己的智力所能理解。\n"}
 
-      (gender == "无性") and (lvl > 239) ->
+      gender == "无性" and lvl > 239 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的不败神功。\n"}
 
       Stats.skill(stats, "martial-cognize") < lvl ->
@@ -268,7 +280,7 @@ defmodule Kantele.Combat.Skills.NeverDefeated do
     "$n移开数步，恰好躲过了$N的攻击。\n",
     "$n忽然反击，直指$N的破绽，逼得$N只能回守。\n",
     "$n轻身闪避，将$N的实招全部躲过。\n",
-    "$n脚下一个跄踉，似乎无意，却刚好躲过$N这一击。\n",
+    "$n脚下一个跄踉，似乎无意，却刚好躲过$N这一击。\n"
   ]
 
   @impl true

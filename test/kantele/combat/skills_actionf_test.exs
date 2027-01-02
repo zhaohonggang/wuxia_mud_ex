@@ -180,7 +180,8 @@ defmodule Kantele.Combat.SkillsActionfTest do
       actions = [%{"action" => "一拳", "lvl" => 0}]
       weapon_actions = [%{"action" => "一剑", "lvl" => 0}]
 
-      assert Skill.pick_action_for(actions, weapon_actions, 10, weapon(nil), rng())["action"] == "一拳"
+      assert Skill.pick_action_for(actions, weapon_actions, 10, weapon(nil), rng())["action"] ==
+               "一拳"
     end
 
     test "持械且武器表非空 → 走武器表" do
@@ -224,7 +225,10 @@ defmodule Kantele.Combat.SkillsActionfTest do
 
   describe "Skill.mark?/2（LPC me->query(\"can_learn/...\")）" do
     test "marks 里有非零值 → true" do
-      assert Skill.mark?(character(marks: %{"can_learn/x/enable_weapon" => 1}), "can_learn/x/enable_weapon")
+      assert Skill.mark?(
+               character(marks: %{"can_learn/x/enable_weapon" => 1}),
+               "can_learn/x/enable_weapon"
+             )
     end
 
     test "缺键 / 0 / false → false" do

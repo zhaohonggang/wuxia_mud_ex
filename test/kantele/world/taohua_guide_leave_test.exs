@@ -1,7 +1,7 @@
 defmodule Kantele.World.TaohuaGuideLeaveTest do
   @moduledoc """
   UG-05 #911 桃花岛「带路 / 离岛 / 桃花迷阵」定向测试。
-
+  
   LPC 依据：
     * `kungfu/class/taohua/feng.c:167-188` `ask_learn`（`can_learn/huang/count` 门 + 带人过阵）
     * `kungfu/class/taohua/feng.c:199-240` `ask_me`（门派/师父/detach/betrayer 四门 + 带人过阵）
@@ -21,7 +21,7 @@ defmodule Kantele.World.TaohuaGuideLeaveTest do
   alias Kantele.World.Trap.TaohuaMaze
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp character(world, alias_key) do

@@ -1,7 +1,7 @@
 defmodule Kantele.World.GumuAskXinjingTest do
   @moduledoc """
   GAP #1000 林朝英 `ask_xinjing` 定向测试。
-
+  
   LPC 依据：`kungfu/class/gumu/lin.c:172-197`。三条拒绝走 `command("say ...")`
   房间广播且 `return 1` 无私发文案；成功为 nod → ANSI message_vision（$N=玩家）
   → 写 `can_learn/yunv-xinjing/wall` 标记。
@@ -15,7 +15,7 @@ defmodule Kantele.World.GumuAskXinjingTest do
   alias Kantele.World.{InquiryHandlers.GumuXinjing, Loader}
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     lin = Enum.find(world.characters, &(&1.name == "林朝英")) || raise "林朝英 not found"
 
     %{

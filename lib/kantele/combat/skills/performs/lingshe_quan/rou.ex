@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.LingsheQuan.Rou do
   @moduledoc """
   perform「柔字诀」（source lingshe-quan/rou.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 未持兵器 → 灵蛇拳法>=100 → 真气>=200 →
   目标存活。命中判定 `(cuff+驯兽)/2 + random(cuff+驯兽)` > 目标 `dodge`；
   命中则目标忙乱 1、伤害 `(force+cuff)/2 + random(同值)`（50% 外伤比例）、
   扣 100 真气、攻击方忙乱 2；未命中扣 50 真气、忙乱 3。
-
+  
   核对说明：LPC 无 can_perform 门槛，故无 check_perform_known；
   内力/忙乱由目标侧 feedback 回执。
   """
@@ -182,6 +182,7 @@ defmodule Kantele.Combat.Skills.Performs.LingsheQuan.Rou do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // rou.c 柔字诀
   # 

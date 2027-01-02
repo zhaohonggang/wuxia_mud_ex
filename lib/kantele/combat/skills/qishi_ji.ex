@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.QishiJi do
   @moduledoc """
   齐氏戟法（对照 `kungfu/skill/qishi-ji.c`）
-
+  
   戟/棍法载体：`valid_enable("club")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/qishi_ji/`。
-
+  
   学习门槛 `valid_learn/2`（max_neili>=100 / force>=30 / club>=self）与练招消耗
   `practice_cost`（qi 70 / neili 40）已按 LPC 迁移（2026-10-30）。须持戟检查由 practice 流程把关；LPC 重复行已合并，末门文案 verbatim「基本剑法」保真不修；招式表已从 LPC 迁移。
   """
@@ -13,7 +13,6 @@ defmodule Kantele.Combat.Skills.QishiJi do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -87,7 +86,9 @@ defmodule Kantele.Combat.Skills.QishiJi do
   @impl true
   def valid_enable(usage), do: usage in ["club", "parry"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 70 / neili 40（须持戟，由 practice 流程把关）"
@@ -107,7 +108,8 @@ defmodule Kantele.Combat.Skills.QishiJi do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够练圣骑士戟。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -150,6 +152,6 @@ defmodule Kantele.Combat.Skills.QishiJi do
       "juan" => Kantele.Combat.Skills.Performs.QishiJi.Juan
     }
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

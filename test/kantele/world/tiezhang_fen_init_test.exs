@@ -2,7 +2,7 @@ defmodule Kantele.World.TiezhangFenInitTest do
   @moduledoc """
   UG-05 GAP #924 定向测试：司徒焚 `init()` 守卫警告 / 开战链
   （LPC `kungfu/class/tiezhang/fen.c:133-174`）。
-
+  
   覆盖 LPC 的三档：
     1. `warned < 3` → 两句警告 + `add_temp("warned", 1)`；
     2. `warned >= 3 && stay < 3` → 静默 `add_temp("stay", 1)`；
@@ -25,7 +25,7 @@ defmodule Kantele.World.TiezhangFenInitTest do
   @fen_mark "绝情谷--铁掌帮"
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp fen(world) do

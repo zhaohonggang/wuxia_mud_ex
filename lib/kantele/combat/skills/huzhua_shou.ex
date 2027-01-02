@@ -120,7 +120,7 @@ defmodule Kantele.Combat.Skills.HuzhuaShou do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练虎抓绝户手必须空手。\n"}
 
       Stats.skill(stats, "force") < 50 ->

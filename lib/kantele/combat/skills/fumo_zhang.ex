@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.FumoZhang do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N纵步上前，手中$w自下而上，沉猛无比地向$n的小腹挑去",
@@ -94,8 +93,6 @@ defmodule Kantele.Combat.Skills.FumoZhang do
       "lvl" => 160
     }
   ]
-
-
 
   @ultimate %{
     "action" => "$N凝神静气，使出极招 伏魔杖之极意",
@@ -194,6 +191,7 @@ defmodule Kantele.Combat.Skills.FumoZhang do
     parry = Skill.skill_of(attacker, "parry")
     staff = Skill.skill_of(attacker, "staff")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(staff, 4) + r.(div(staff, 2)),
@@ -202,5 +200,4 @@ defmodule Kantele.Combat.Skills.FumoZhang do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

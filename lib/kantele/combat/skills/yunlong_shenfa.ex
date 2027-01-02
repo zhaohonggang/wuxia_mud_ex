@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YunlongShenfa do
   @moduledoc """
   武学实装「yunlong-shenfa」（源 yunlong-shenfa.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.YunlongShenfa do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练云龙身法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -44,7 +45,7 @@ defmodule Kantele.Combat.Skills.YunlongShenfa do
     "$n一式「九龙在天」，忽的拔地而起，在半空中一转，已落到几丈远的地方。\n",
     "$n一式「瀑落九天」，全身化为一道白影，忽的一个空翻，从左边飘到右边。\n",
     "$n一式「幻眼云烟」，身形陡地变得飘忽不定，令$N无法看清。\n",
-    "$n一式「九天揽月」，宛若一条矫矢苍龙，倏的拔地而起，令$N不敢仰视。\n",
+    "$n一式「九天揽月」，宛若一条矫矢苍龙，倏的拔地而起，令$N不敢仰视。\n"
   ]
 
   @impl true

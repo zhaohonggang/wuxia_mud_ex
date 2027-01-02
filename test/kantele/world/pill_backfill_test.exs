@@ -10,7 +10,7 @@ defmodule Kantele.World.PillBackfillTest do
   @moduletag :world_data
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp find_pill(world, pred), do: Enum.find(world.items, pred)
@@ -19,6 +19,7 @@ defmodule Kantele.World.PillBackfillTest do
     pill =
       find_pill(world, fn it ->
         effect = it.meta.effect
+
         effect && effect[:kind] == "pill" && effect[:cooldown_key] == "last_eat/dan(A)" &&
           it.meta.medicine[:jing] == 100
       end)

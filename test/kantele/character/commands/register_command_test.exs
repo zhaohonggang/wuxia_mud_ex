@@ -74,7 +74,9 @@ defmodule Kantele.Character.Commands.RegisterCommandTest do
 
   describe "合法 register：不再返回「未建模」，且明确回执" do
     test "带 id + email 给出明确结果且不崩溃" do
-      conn = RegisterCommand.run(build_conn(arch_player()), %{"rest" => "zhangsan zhang@example.com"})
+      conn =
+        RegisterCommand.run(build_conn(arch_player()), %{"rest" => "zhangsan zhang@example.com"})
+
       text = output_text(conn)
 
       refute text =~ "未建模"

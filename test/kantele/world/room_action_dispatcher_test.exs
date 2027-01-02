@@ -10,7 +10,9 @@ defmodule Kantele.World.RoomActionDispatcherTest do
   # 假 handler：实现 RoomAction 行为，把 verb/trailing 记到 conn 上以便断言被调用。
   defmodule FakeMove do
     use RoomAction
-    def run(conn, %{verb: verb, trailing: trailing}), do: Map.put(conn, :fake_called, {verb, trailing})
+
+    def run(conn, %{verb: verb, trailing: trailing}),
+      do: Map.put(conn, :fake_called, {verb, trailing})
   end
 
   defp room_with_actions(actions) do
@@ -42,7 +44,11 @@ defmodule Kantele.World.RoomActionDispatcherTest do
 
     test "CJK 动词原样匹配（大小写/分词无关）" do
       conn = conn_with_room(room_with_actions(%{"面壁" => "do_mianbi"}))
-      cjk_lookup = fn _room_id, "do_mianbi" -> {:ok, {FakeMove, :run}}; _room_id, _ -> {:unimplemented, "x"} end
+
+      cjk_lookup = fn
+        _room_id, "do_mianbi" -> {:ok, {FakeMove, :run}}
+        _room_id, _ -> {:unimplemented, "x"}
+      end
 
       assert {:handled, {FakeMove, :run}, params} =
                RoomActionDispatcher.resolve(conn, "面壁 一下", cjk_lookup)
@@ -81,7 +87,8 @@ defmodule Kantele.World.RoomActionDispatcherTest do
     test "房间有 verb 但 handler 未移植 → :not_handled（真实空注册表其余房间）" do
       conn = conn_with_room(room_with_actions(%{"move" => "do_move"}))
 
-      assert :not_handled = RoomActionDispatcher.resolve(conn, "move", &RoomActionHandlers.lookup/2)
+      assert :not_handled =
+               RoomActionDispatcher.resolve(conn, "move", &RoomActionHandlers.lookup/2)
     end
 
     test "conn 没有房间（private.room 为 nil）→ :not_handled（不崩溃）" do
@@ -120,7 +127,8 @@ defmodule Kantele.World.RoomActionDispatcherTest do
     test " dormant 路径（真实注册表其余房间）：返回 :not_handled，放行全局命令" do
       conn = conn_with_room(room_with_actions(%{"move" => "do_move"}))
 
-      assert :not_handled = RoomActionDispatcher.dispatch(conn, "move", &RoomActionHandlers.lookup/2)
+      assert :not_handled =
+               RoomActionDispatcher.dispatch(conn, "move", &RoomActionHandlers.lookup/2)
     end
 
     test "房间无 verb：返回 :not_handled" do
@@ -136,7 +144,8 @@ defmodule Kantele.World.RoomActionDispatcherTest do
       room = room_with_actions(%{"tiao" => "do_tiao"})
       conn = %{private: %{room: room}, character: %{room_id: "huashan:lianhua"}, output: []}
 
-      assert {:handled, conn2} = RoomActionDispatcher.dispatch(conn, "tiao", &RoomActionHandlers.lookup/2)
+      assert {:handled, conn2} =
+               RoomActionDispatcher.dispatch(conn, "tiao", &RoomActionHandlers.lookup/2)
 
       texts =
         Enum.flat_map(conn2.output, fn
@@ -151,7 +160,8 @@ defmodule Kantele.World.RoomActionDispatcherTest do
       room = room_with_actions(%{"move" => "do_move"})
       conn = %{private: %{room: room}, character: %{room_id: "some:other"}, output: []}
 
-      assert :not_handled = RoomActionDispatcher.dispatch(conn, "move", &RoomActionHandlers.lookup/2)
+      assert :not_handled =
+               RoomActionDispatcher.dispatch(conn, "move", &RoomActionHandlers.lookup/2)
     end
 
     test "emei:shierpan3 的 clap → 真实 Clap handler 向房间频道广播 vision 消息" do
@@ -167,7 +177,9 @@ defmodule Kantele.World.RoomActionDispatcherTest do
       assert {:handled, conn2} =
                RoomActionDispatcher.dispatch(conn, "clap", &RoomActionHandlers.lookup/2)
 
-      assert [{:publish, "rooms:emei:shierpan3", event, _opts, _err}] = conn2.private.channel_changes
+      assert [{:publish, "rooms:emei:shierpan3", event, _opts, _err}] =
+               conn2.private.channel_changes
+
       assert event.topic == Kalevala.Event.Message
       assert event.data.type == "vision"
       assert String.contains?(event.data.text, "群蛙")
@@ -205,7 +217,8 @@ defmodule Kantele.World.RoomActionDispatcherTest do
         output: []
       }
 
-      assert {:handled, conn2} = RoomActionDispatcher.dispatch(conn, "drink", &RoomActionHandlers.lookup/2)
+      assert {:handled, conn2} =
+               RoomActionDispatcher.dispatch(conn, "drink", &RoomActionHandlers.lookup/2)
 
       assert Enum.any?(conn2.output, fn
                %Text{data: data} -> String.contains?(data, "别在这里喝")
@@ -218,7 +231,8 @@ defmodule Kantele.World.RoomActionDispatcherTest do
 
       conn = %{private: %{room: room}, character: %{room_id: "some:other"}, output: []}
 
-      assert :not_handled = RoomActionDispatcher.dispatch(conn, "drink", &RoomActionHandlers.lookup/2)
+      assert :not_handled =
+               RoomActionDispatcher.dispatch(conn, "drink", &RoomActionHandlers.lookup/2)
     end
   end
 end

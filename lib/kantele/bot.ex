@@ -539,9 +539,7 @@ defmodule Kantele.Bot do
         cond do
           now > pending.level_before ->
             Logger.info(
-              "bot #{state.config.name} learn success: #{pending.skill} (#{pending.level_before}->#{
-                now
-              })"
+              "bot #{state.config.name} learn success: #{pending.skill} (#{pending.level_before}->#{now})"
             )
 
             %{
@@ -554,9 +552,7 @@ defmodule Kantele.Bot do
 
           state.seq - pending.since >= @learn_grace_ticks ->
             Logger.warning(
-              "bot #{state.config.name} learn failed: no progress for #{pending.skill} (cmd: #{
-                pending.line
-              })"
+              "bot #{state.config.name} learn failed: no progress for #{pending.skill} (cmd: #{pending.line})"
             )
 
             failed = MapSet.put(state.failed_train_commands, pending.line)

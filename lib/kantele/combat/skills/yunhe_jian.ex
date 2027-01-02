@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.YunheJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N剑尖向右，绕身一周，一式「百鹤鸣晓」，$w突然向$n的$l刺去，",
@@ -162,7 +161,8 @@ defmodule Kantele.Combat.Skills.YunheJian do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够练云鹤七剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -178,9 +178,9 @@ defmodule Kantele.Combat.Skills.YunheJian do
   def perform_list() do
     %{"chong" => Kantele.Combat.Skills.Performs.YunheJian.Chong}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

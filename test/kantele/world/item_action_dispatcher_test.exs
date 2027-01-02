@@ -62,9 +62,14 @@ defmodule Kantele.World.ItemActionDispatcherTest do
       conn = conn() |> put_room_id("z:r")
 
       assert {:handled, {FakePlay, :run}, params} =
-               ItemActionDispatcher.resolve(conn, "  play   guangling-san  ", fake_lookup(), fn _ ->
-                 [instance(huqin)]
-               end)
+               ItemActionDispatcher.resolve(
+                 conn,
+                 "  play   guangling-san  ",
+                 fake_lookup(),
+                 fn _ ->
+                   [instance(huqin)]
+                 end
+               )
 
       assert params.verb == "play"
       assert params.trailing == "guangling-san"
@@ -103,7 +108,9 @@ defmodule Kantele.World.ItemActionDispatcherTest do
       conn = conn() |> put_room_id("z:r")
 
       assert :not_handled =
-               ItemActionDispatcher.resolve(conn, "play x", fake_lookup(), fn _ -> [instance(book)] end)
+               ItemActionDispatcher.resolve(conn, "play x", fake_lookup(), fn _ ->
+                 [instance(book)]
+               end)
     end
 
     test "handler 未移植 → :not_handled（首个候选跳过，找下一个已注册候选）" do
@@ -167,7 +174,9 @@ defmodule Kantele.World.ItemActionDispatcherTest do
       conn = conn() |> put_room_id("z:r")
 
       assert :not_handled =
-               ItemActionDispatcher.dispatch(conn, "play x", fake_lookup(), fn _ -> [instance(zheng)] end)
+               ItemActionDispatcher.dispatch(conn, "play x", fake_lookup(), fn _ ->
+                 [instance(zheng)]
+               end)
     end
 
     test "无候选（空房间/空背包）→ :not_handled" do
@@ -181,8 +190,10 @@ defmodule Kantele.World.ItemActionDispatcherTest do
   describe "候选物品取数（生产路径：背包优先、房间地上次之）" do
     test "private.room 注入 item_instances 时按房间地上取数" do
       huqin = item("胡琴", [%{verb: "play", handler: "play_qin"}])
-      room = %Kantele.World.Room{id: "z:r", key: "r", zone_id: "z"}
-             |> Map.put(:item_instances, [instance(huqin)])
+
+      room =
+        %Kantele.World.Room{id: "z:r", key: "r", zone_id: "z"}
+        |> Map.put(:item_instances, [instance(huqin)])
 
       conn = %{private: %{room: room}, character: %Kalevala.Character{room_id: "z:r"}, output: []}
 
@@ -194,8 +205,9 @@ defmodule Kantele.World.ItemActionDispatcherTest do
       carried = item("铁琴剑", [%{verb: "play", handler: "play_qin"}])
       ground = item("胡琴", [%{verb: "play", handler: "play_qin"}])
 
-      room = %Kantele.World.Room{id: "z:r", key: "r", zone_id: "z"}
-             |> Map.put(:item_instances, [instance(ground)])
+      room =
+        %Kantele.World.Room{id: "z:r", key: "r", zone_id: "z"}
+        |> Map.put(:item_instances, [instance(ground)])
 
       conn = %{
         private: %{room: room},
@@ -208,7 +220,11 @@ defmodule Kantele.World.ItemActionDispatcherTest do
     end
 
     test "默认 items_fun 查房间进程：未知房间 → :not_handled（安全降级，不崩溃）" do
-      conn = %{private: %{room: nil}, character: %Kalevala.Character{room_id: "no:such_room"}, output: []}
+      conn = %{
+        private: %{room: nil},
+        character: %Kalevala.Character{room_id: "no:such_room"},
+        output: []
+      }
 
       assert :not_handled = ItemActionDispatcher.dispatch(conn, "play x", fake_lookup())
     end
@@ -229,8 +245,7 @@ defmodule Kantele.World.ItemActionDispatcherTest do
 
   describe "ItemActionHandlers.lookup/1（真实注册表）" do
     test "play_qin / play_xiao / play_zheng / do_read 已注册" do
-      assert {:ok, {Kantele.World.ItemActions.Play, :run}} =
-               ItemActionHandlers.lookup("play_qin")
+      assert {:ok, {Kantele.World.ItemActions.Play, :run}} = ItemActionHandlers.lookup("play_qin")
 
       assert {:ok, {Kantele.World.ItemActions.Play, :run}} =
                ItemActionHandlers.lookup("play_xiao")
@@ -238,8 +253,7 @@ defmodule Kantele.World.ItemActionDispatcherTest do
       assert {:ok, {Kantele.World.ItemActions.Play, :run}} =
                ItemActionHandlers.lookup("play_zheng")
 
-      assert {:ok, {Kantele.World.ItemActions.Read, :run}} =
-               ItemActionHandlers.lookup("do_read")
+      assert {:ok, {Kantele.World.ItemActions.Read, :run}} = ItemActionHandlers.lookup("do_read")
     end
 
     test "未移植 handler → {:unimplemented, handler}" do

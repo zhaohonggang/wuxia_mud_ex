@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.QuanzhenJian.Chan do
   @moduledoc """
   缠字诀「chan」（对照 `kungfu/skill/quanzhen-jian/chan.c`）
-
+  
   全真剑法牵制攻击：需持剑、目标未忙乱且存活、全真剑法>=80、激发 sword 为
   全真剑法、真气>=100。攻击方恒扣 50 真气；命中判定
   `ap/2 + random(ap) > 目标force`（ap = sword）：命中令目标忙乱
   `level/28 + 2` 轮（level = 全真剑法）；未命中攻击方忙乱 1。
-
+  
   核对说明：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；

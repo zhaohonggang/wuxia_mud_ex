@@ -85,7 +85,9 @@ defmodule Kantele.Character.UptimeCommandTest do
       first = UptimeCommand.format_uptime(:erlang.statistics(:wall_clock) |> elem(0) |> div(1000))
       # 轻微等待后再次取值，应仅追加秒数且格式保持一致
       Process.sleep(5)
-      second = UptimeCommand.format_uptime(:erlang.statistics(:wall_clock) |> elem(0) |> div(1000))
+
+      second =
+        UptimeCommand.format_uptime(:erlang.statistics(:wall_clock) |> elem(0) |> div(1000))
 
       assert is_binary(first) and is_binary(second)
       assert String.ends_with?(first, "秒")

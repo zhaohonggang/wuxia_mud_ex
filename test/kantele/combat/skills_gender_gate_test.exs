@@ -53,44 +53,26 @@ defmodule Kantele.Combat.SkillsGenderGateTest do
 
   # {模块, 技能 id, LPC 阈值（无性 && lvl > N 拒绝）, 拒绝文案, 其余门槛已满足的技能表}
   @wu_xing [
-    {BahuangGong, "bahuang-gong", 49,
-     "你无根无性，阴阳不调，难以领会高深的八荒六合唯我独尊功。\n", %{"force" => 80}},
-    {BiboShengong, "bibo-shengong", 49, "你无根无性，阴阳不调，难以领会高深的碧波神功。\n",
-     %{"chuixiao-jifa" => 100}},
-    {DahaiWuliang, "dahai-wuliang", 49, "你无根无性，阴阳不调，难以领会高深的大海无量。\n",
-     %{"force" => 50}},
-    {FenxinJue, "fenxin-jue", 99, "你无根无性，阴阳不调，难以领会高深的焚心诀。\n",
-     %{"force" => 70}},
-    {HuntianQigong, "huntian-qigong", 49, "你无根无性，阴阳不调，难以领会更高深的混天气功。\n",
-     %{"force" => 30}},
-    {LiangyiShengong, "liangyi-shengong", 49, "你无根无性，阴阳不调，难以领会高深的两仪神功。\n",
-     %{"force" => 60}},
+    {BahuangGong, "bahuang-gong", 49, "你无根无性，阴阳不调，难以领会高深的八荒六合唯我独尊功。\n", %{"force" => 80}},
+    {BiboShengong, "bibo-shengong", 49, "你无根无性，阴阳不调，难以领会高深的碧波神功。\n", %{"chuixiao-jifa" => 100}},
+    {DahaiWuliang, "dahai-wuliang", 49, "你无根无性，阴阳不调，难以领会高深的大海无量。\n", %{"force" => 50}},
+    {FenxinJue, "fenxin-jue", 99, "你无根无性，阴阳不调，难以领会高深的焚心诀。\n", %{"force" => 70}},
+    {HuntianQigong, "huntian-qigong", 49, "你无根无性，阴阳不调，难以领会更高深的混天气功。\n", %{"force" => 30}},
+    {LiangyiShengong, "liangyi-shengong", 49, "你无根无性，阴阳不调，难以领会高深的两仪神功。\n", %{"force" => 60}},
     {NeiBagua, "nei-bagua", 49, "你无根无性，阴阳难调，无法学习更高深的内八卦。\n",
      %{"force" => 80, "wai-bagua" => 100}},
-    {ShenghuoShengong, "shenghuo-shengong", 49,
-     "你无根无性，阴阳不调，难以领会高深的圣火神功。\n", %{"force" => 180}},
-    {TianhuanShenjue, "tianhuan-shenjue", 99, "你无根无性，阴阳不调，难以领会高深的天寰神诀。\n",
-     %{"force" => 50}},
-    {TianleiShengong, "tianlei-shengong", 49, "你无根无性，阴阳不调，难以领会高深的天雷神功。\n",
-     %{"force" => 70}},
-    {WuwangShengong, "wuwang-shengong", 49, "你无根无性，阴阳不调，难以领会高深的无妄神功。\n",
-     %{"force" => 60}},
-    {Xiaowuxiang, "xiaowuxiang", 49, "你无根无性，阴阳不调，难以领会高深的小无相功。\n",
-     %{"force" => 80}},
-    {XiuluoYinshagong, "xiuluo-yinshagong", 49,
-     "你无根无性，阴阳不调，难以领会高深的修罗阴煞功。\n", %{"force" => 60}},
-    {XuanmenNeigong, "xuanmen-neigong", 29, "你无根无性，阴阳不调，难以领会高深的玄门内功。\n",
-     %{"force" => 60}},
-    {XuantianWujigong, "xuantian-wujigong", 19,
-     "你无根无性，阴阳不调，难以领会高深的玄天无极功。\n", %{"force" => 60}},
-    {YunlongShengong, "yunlong-shengong", 49, "你无根无性，阴阳不调，难以领会高深的云龙神功。\n",
-     %{"force" => 30}},
-    {ZhanshenXinjing, "zhanshen-xinjing", 19, "你无根无性，阴阳不调，难以领会高深的战神心经。\n",
-     %{"force" => 100}},
-    {ZhenyueJue, "zhenyue-jue", 99, "你无根无性，阴阳不调，难以领会高深的镇岳诀。\n",
-     %{"force" => 70}},
-    {ZihuiXinfa, "zihui-xinfa", 49, "你无根无性，阴阳不调，难以领会更高深的紫徽心法。\n",
-     %{"force" => 20}}
+    {ShenghuoShengong, "shenghuo-shengong", 49, "你无根无性，阴阳不调，难以领会高深的圣火神功。\n", %{"force" => 180}},
+    {TianhuanShenjue, "tianhuan-shenjue", 99, "你无根无性，阴阳不调，难以领会高深的天寰神诀。\n", %{"force" => 50}},
+    {TianleiShengong, "tianlei-shengong", 49, "你无根无性，阴阳不调，难以领会高深的天雷神功。\n", %{"force" => 70}},
+    {WuwangShengong, "wuwang-shengong", 49, "你无根无性，阴阳不调，难以领会高深的无妄神功。\n", %{"force" => 60}},
+    {Xiaowuxiang, "xiaowuxiang", 49, "你无根无性，阴阳不调，难以领会高深的小无相功。\n", %{"force" => 80}},
+    {XiuluoYinshagong, "xiuluo-yinshagong", 49, "你无根无性，阴阳不调，难以领会高深的修罗阴煞功。\n", %{"force" => 60}},
+    {XuanmenNeigong, "xuanmen-neigong", 29, "你无根无性，阴阳不调，难以领会高深的玄门内功。\n", %{"force" => 60}},
+    {XuantianWujigong, "xuantian-wujigong", 19, "你无根无性，阴阳不调，难以领会高深的玄天无极功。\n", %{"force" => 60}},
+    {YunlongShengong, "yunlong-shengong", 49, "你无根无性，阴阳不调，难以领会高深的云龙神功。\n", %{"force" => 30}},
+    {ZhanshenXinjing, "zhanshen-xinjing", 19, "你无根无性，阴阳不调，难以领会高深的战神心经。\n", %{"force" => 100}},
+    {ZhenyueJue, "zhenyue-jue", 99, "你无根无性，阴阳不调，难以领会高深的镇岳诀。\n", %{"force" => 70}},
+    {ZihuiXinfa, "zihui-xinfa", 49, "你无根无性，阴阳不调，难以领会更高深的紫徽心法。\n", %{"force" => 20}}
   ]
 
   defp stats(skills), do: %{skills: skills, int: 40, str: 50, con: 40}
@@ -140,6 +122,7 @@ defmodule Kantele.Combat.SkillsGenderGateTest do
   describe "shenghuo-xinfa 特殊门：查的是**圣火神功**等级，不是本技能" do
     test "无性 + 圣火神功 101 级 → 拒绝" do
       s = stats(%{"force" => 10, "shenghuo-shengong" => 101})
+
       assert ShenghuoXinfa.valid_learn(s, char("无性")) ==
                {:error, "你无根无性，阴阳不调，难以领会高深的圣火心法。\n"}
     end
@@ -234,8 +217,7 @@ defmodule Kantele.Combat.SkillsGenderGateTest do
 
   describe "授艺事件管线：学生 env 必须送达师父侧" do
     test "learn 命令随事件携带 student_env / student_spouse" do
-      conn =
-        LearnCommand.run(build_conn(student()), %{"skill" => "yujiashu", "name" => "某师父"})
+      conn = LearnCommand.run(build_conn(student()), %{"skill" => "yujiashu", "name" => "某师父"})
 
       event = Enum.find(conn.events, &match?(%Event{topic: "skills/learn"}, &1))
 

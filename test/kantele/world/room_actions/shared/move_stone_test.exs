@@ -55,7 +55,6 @@ defmodule Kantele.World.RoomActions.MoveStoneTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.MoveStoneTest do
   @moduledoc """
   P5-4an：「移像/推石/推桌」型 `do_*` 一批（10 房 `do_move` + 1 房 `do_push`）的移植测试。
@@ -133,11 +132,15 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
 
   describe "注册表" do
     test "十一房都已注册" do
-      assert RoomActionHandlers.lookup("emei:hcadadian", "do_move") == {:ok, {HcadadianMove, :run}}
+      assert RoomActionHandlers.lookup("emei:hcadadian", "do_move") ==
+               {:ok, {HcadadianMove, :run}}
+
       assert RoomActionHandlers.lookup("gumu:mumen", "do_move") == {:ok, {MumenMove, :run}}
       assert RoomActionHandlers.lookup("jingzhou:luan2", "do_move") == {:ok, {Luan2Move, :run}}
       assert RoomActionHandlers.lookup("tiezhang:wmfeng", "do_move") == {:ok, {WmfengMove, :run}}
-      assert RoomActionHandlers.lookup("jinshe:yongdao2", "do_move") == {:ok, {Yongdao2Move, :run}}
+
+      assert RoomActionHandlers.lookup("jinshe:yongdao2", "do_move") ==
+               {:ok, {Yongdao2Move, :run}}
 
       assert RoomActionHandlers.lookup("kaifeng:hh_xiaozhu", "do_move") ==
                {:ok, {HhXiaozhuMove, :run}}
@@ -149,7 +152,9 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
                {:ok, {NanyangongMove, :run}}
 
       assert RoomActionHandlers.lookup("wudu:huating2", "do_move") == {:ok, {Huating2Move, :run}}
-      assert RoomActionHandlers.lookup("hengyang:outzigai1", "do_push") == {:ok, {Outzigai1Push, :run}}
+
+      assert RoomActionHandlers.lookup("hengyang:outzigai1", "do_push") ==
+               {:ok, {Outzigai1Push, :run}}
     end
   end
 
@@ -173,8 +178,10 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
 
       assert DynamicExit.open?("emei:hcadadian", "down")
       assert exit_target("emei:hcadadian", "down") == "emei:midao"
+
       assert published(conn) ==
                ["\n{npc}刚一推动普贤菩萨像，那座像却自己向一方移开，地面现出一个洞口。\n\n"]
+
       assert {:once, _ref} =
                Room.get_state_by_id("emei:hcadadian", "exit_timer:movestone:emei:hcadadian")
     end
@@ -207,8 +214,7 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
       assert DynamicExit.open?("gumu:mumen", "south")
       assert exit_target("gumu:mumen", "south") == "gumu:qianting"
       assert published(conn) |> Enum.any?(&(&1 =~ "现出一道门户来"))
-      assert {:once, _ref} =
-               Room.get_state_by_id("gumu:mumen", "exit_timer:movestone:gumu:mumen")
+      assert {:once, _ref} = Room.get_state_by_id("gumu:mumen", "exit_timer:movestone:gumu:mumen")
     end
   end
 
@@ -233,6 +239,7 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
       assert DynamicExit.open?("wudu:huating2", "down")
       assert exit_target("wudu:huating2", "down") == "wudu:midao"
       assert published(conn) |> Enum.any?(&(&1 =~ "地面豁然现出一个洞口"))
+
       assert {:once, _ref} =
                Room.get_state_by_id("wudu:huating2", "exit_timer:movestone:wudu:huating2")
     end
@@ -282,6 +289,7 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
       assert exit_target("jinshe:yongdao2", "north") == "jinshe:shandong"
       assert published(conn) |> Enum.any?(&(&1 =~ "现出一个山洞来"))
       assert neili_of(conn) == 1000
+
       assert {:once, _ref} =
                Room.get_state_by_id("jinshe:yongdao2", "exit_timer:movestone:jinshe:yongdao2")
     end
@@ -334,6 +342,7 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
 
       assert DynamicExit.open?("jingzhou:luan2", "enter")
       assert exit_target("jingzhou:luan2", "enter") == "jingzhou:tomb"
+
       assert {:once, _ref} =
                Room.get_state_by_id("jingzhou:luan2", "exit_timer:movestone:jingzhou:luan2")
     end
@@ -358,16 +367,26 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
     end
 
     test "臂力不足 → 吃奶的劲都用上了" do
-      conn = WmfengMove.run(conn("tiezhang:wmfeng", str: 20, force: 100), params("tiezhang:wmfeng", "bei"))
+      conn =
+        WmfengMove.run(
+          conn("tiezhang:wmfeng", str: 20, force: 100),
+          params("tiezhang:wmfeng", "bei")
+        )
+
       assert output(conn) == ["你将吃奶的劲都用上了，可还是无法把石碑推开。\n"]
     end
 
     test "move bei → 开 enter→shijie_1 + 10s 定时器（文件名 shijie-1 规范化为 shijie_1）" do
-      conn = WmfengMove.run(conn("tiezhang:wmfeng", str: 40, force: 100), params("tiezhang:wmfeng", "bei"))
+      conn =
+        WmfengMove.run(
+          conn("tiezhang:wmfeng", str: 40, force: 100),
+          params("tiezhang:wmfeng", "bei")
+        )
 
       assert DynamicExit.open?("tiezhang:wmfeng", "enter")
       assert exit_target("tiezhang:wmfeng", "enter") == "tiezhang:shijie_1"
       assert output(conn) == ["你扎下马步，深深的吸了口气，将墓碑缓缓的向旁推开，下面露出一个黑洞洞的入口。\n"]
+
       assert {:once, _ref} =
                Room.get_state_by_id("tiezhang:wmfeng", "exit_timer:movestone:tiezhang:wmfeng")
     end
@@ -382,28 +401,50 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
     end
 
     test "已开 → 石桌已经被移开了" do
-      HhXiaozhuMove.run(conn("kaifeng:hh_xiaozhu", max_neili: 1000), params("kaifeng:hh_xiaozhu", "zhuo"))
-      conn = HhXiaozhuMove.run(conn("kaifeng:hh_xiaozhu", max_neili: 1000), params("kaifeng:hh_xiaozhu", "zhuo"))
+      HhXiaozhuMove.run(
+        conn("kaifeng:hh_xiaozhu", max_neili: 1000),
+        params("kaifeng:hh_xiaozhu", "zhuo")
+      )
+
+      conn =
+        HhXiaozhuMove.run(
+          conn("kaifeng:hh_xiaozhu", max_neili: 1000),
+          params("kaifeng:hh_xiaozhu", "zhuo")
+        )
+
       assert output(conn) == ["石桌已经被移开了，你还移它作甚？\n"]
     end
 
     test "非红花会 + 余鱼同在场 → 被喝退" do
-      FakeRoom.set_characters("kaifeng:hh_xiaozhu", [%Kalevala.Character{id: "clone_lib:honghua_yu", name: "余鱼同"}])
+      FakeRoom.set_characters("kaifeng:hh_xiaozhu", [
+        %Kalevala.Character{id: "clone_lib:honghua_yu", name: "余鱼同"}
+      ])
 
-      conn = HhXiaozhuMove.run(conn("kaifeng:hh_xiaozhu", max_neili: 1000), params("kaifeng:hh_xiaozhu", "zhuo"))
+      conn =
+        HhXiaozhuMove.run(
+          conn("kaifeng:hh_xiaozhu", max_neili: 1000),
+          params("kaifeng:hh_xiaozhu", "zhuo")
+        )
 
       assert output(conn) == ["余鱼同眉头一皱，喝道：阁下什么来头，居然敢在这里猖狂？\n"]
       refute DynamicExit.open?("kaifeng:hh_xiaozhu", "down")
     end
 
     test "非红花会 + 余鱼同不在场 → 放行（NPC 被杀后）" do
-      conn = HhXiaozhuMove.run(conn("kaifeng:hh_xiaozhu", max_neili: 1000), params("kaifeng:hh_xiaozhu", "zhuo"))
+      conn =
+        HhXiaozhuMove.run(
+          conn("kaifeng:hh_xiaozhu", max_neili: 1000),
+          params("kaifeng:hh_xiaozhu", "zhuo")
+        )
+
       assert DynamicExit.open?("kaifeng:hh_xiaozhu", "down")
       assert neili_of(conn) == 0
     end
 
     test "红花会弟子 + 余鱼同在场 → 放行" do
-      FakeRoom.set_characters("kaifeng:hh_xiaozhu", [%Kalevala.Character{id: "clone_lib:honghua_yu", name: "余鱼同"}])
+      FakeRoom.set_characters("kaifeng:hh_xiaozhu", [
+        %Kalevala.Character{id: "clone_lib:honghua_yu", name: "余鱼同"}
+      ])
 
       conn =
         HhXiaozhuMove.run(
@@ -416,7 +457,11 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
     end
 
     test "最大内力不足 → 纹丝不动 + 内力清零" do
-      conn = HhXiaozhuMove.run(conn("kaifeng:hh_xiaozhu", max_neili: 500), params("kaifeng:hh_xiaozhu", "zhuo"))
+      conn =
+        HhXiaozhuMove.run(
+          conn("kaifeng:hh_xiaozhu", max_neili: 500),
+          params("kaifeng:hh_xiaozhu", "zhuo")
+        )
 
       assert published(conn) |> Enum.any?(&(&1 =~ "石桌还是纹丝不动"))
       assert neili_of(conn) == 0
@@ -424,14 +469,22 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
     end
 
     test "move zhuo（达标）→ 开 down→hh_mishi + 10s 定时器 + 成功也清内力" do
-      conn = HhXiaozhuMove.run(conn("kaifeng:hh_xiaozhu", max_neili: 1000), params("kaifeng:hh_xiaozhu", "zhuo"))
+      conn =
+        HhXiaozhuMove.run(
+          conn("kaifeng:hh_xiaozhu", max_neili: 1000),
+          params("kaifeng:hh_xiaozhu", "zhuo")
+        )
 
       assert DynamicExit.open?("kaifeng:hh_xiaozhu", "down")
       assert exit_target("kaifeng:hh_xiaozhu", "down") == "kaifeng:hh_mishi"
       assert published(conn) |> Enum.any?(&(&1 =~ "向下露出一个黑洞洞的入口"))
       assert neili_of(conn) == 0
+
       assert {:once, _ref} =
-               Room.get_state_by_id("kaifeng:hh_xiaozhu", "exit_timer:movestone:kaifeng:hh_xiaozhu")
+               Room.get_state_by_id(
+                 "kaifeng:hh_xiaozhu",
+                 "exit_timer:movestone:kaifeng:hh_xiaozhu"
+               )
     end
   end
 
@@ -444,13 +497,26 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
     end
 
     test "已开 → 佛塔已经被移开了" do
-      Beilin2Move.run(conn("shaolin:beilin2", max_neili: 1000), params("shaolin:beilin2", "stone"))
-      conn = Beilin2Move.run(conn("shaolin:beilin2", max_neili: 1000), params("shaolin:beilin2", "stone"))
+      Beilin2Move.run(
+        conn("shaolin:beilin2", max_neili: 1000),
+        params("shaolin:beilin2", "stone")
+      )
+
+      conn =
+        Beilin2Move.run(
+          conn("shaolin:beilin2", max_neili: 1000),
+          params("shaolin:beilin2", "stone")
+        )
+
       assert output(conn) == ["佛塔已经被移开了，你还移它作甚？\n"]
     end
 
     test "最大内力不足 → 纹丝不动 + 内力清零" do
-      conn = Beilin2Move.run(conn("shaolin:beilin2", max_neili: 500), params("shaolin:beilin2", "stone"))
+      conn =
+        Beilin2Move.run(
+          conn("shaolin:beilin2", max_neili: 500),
+          params("shaolin:beilin2", "stone")
+        )
 
       assert published(conn) |> Enum.any?(&(&1 =~ "佛塔还是纹丝不动"))
       assert neili_of(conn) == 0
@@ -458,7 +524,11 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
     end
 
     test "move stone → 开 down→beilin3，无定时器，成功清内力" do
-      conn = Beilin2Move.run(conn("shaolin:beilin2", max_neili: 1000), params("shaolin:beilin2", "stone"))
+      conn =
+        Beilin2Move.run(
+          conn("shaolin:beilin2", max_neili: 1000),
+          params("shaolin:beilin2", "stone")
+        )
 
       assert DynamicExit.open?("shaolin:beilin2", "down")
       assert exit_target("shaolin:beilin2", "down") == "shaolin:beilin3"
@@ -570,7 +640,12 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
 
   describe "hengyang:outzigai1（push/tui bi 推石壁）" do
     test "错词 → 你要推什么" do
-      conn = Outzigai1Push.run(conn("hengyang:outzigai1", neili: 2000, unarmed: 100), params("hengyang:outzigai1", "qiang"))
+      conn =
+        Outzigai1Push.run(
+          conn("hengyang:outzigai1", neili: 2000, unarmed: 100),
+          params("hengyang:outzigai1", "qiang")
+        )
+
       assert output(conn) == ["你要推什么？\n"]
       refute DynamicExit.open?("hengyang:outzigai1", "enter")
     end
@@ -624,7 +699,10 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
       assert neighbor_msg =~ "洞外轰！地一声，像是有人将石门推开了。"
 
       assert {:once, _ref} =
-               Room.get_state_by_id("hengyang:outzigai1", "exit_timer:movestone:hengyang:outzigai1")
+               Room.get_state_by_id(
+                 "hengyang:outzigai1",
+                 "exit_timer:movestone:hengyang:outzigai1"
+               )
     end
 
     test "房间 temp 已置 → 石门已经被推开了（幂等守卫）" do
@@ -762,4 +840,3 @@ defmodule Kantele.World.RoomActions.MoveStoneTest do
       )
   end
 end
-

@@ -554,7 +554,17 @@ defmodule Kantele.Character.EatCommandTest do
       conn1 = EatCommand.run(build_conn(p1), %{"item_name" => "养精丹"})
       updated = conn1.private.update_character || conn1.character
 
-      p2 = %{updated | inventory: [%Kalevala.World.Item.Instance{id: "pill-2", item_id: @pill_id, created_at: DateTime.utc_now()}]}
+      p2 = %{
+        updated
+        | inventory: [
+            %Kalevala.World.Item.Instance{
+              id: "pill-2",
+              item_id: @pill_id,
+              created_at: DateTime.utc_now()
+            }
+          ]
+      }
+
       conn2 = EatCommand.run(build_conn(p2), %{"item_name" => "养精丹"})
       text2 = output_text(conn2)
 

@@ -60,16 +60,20 @@ defmodule Kantele.Character.SetenvCommand do
         new_env =
           Enum.reduce(items, env, fn item, acc ->
             item = String.trim(item)
+
             case String.split(item, ~r/\s+/, parts: 2) do
               [index, val] ->
                 trimmed_val = String.trim(val)
+
                 if trimmed_val != "" do
                   Map.put(acc, index, trimmed_val)
                 else
                   Map.delete(acc, index)
                 end
+
               [index] ->
                 Map.delete(acc, index)
+
               _ ->
                 acc
             end

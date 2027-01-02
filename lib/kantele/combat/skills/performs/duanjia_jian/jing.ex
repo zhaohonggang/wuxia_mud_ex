@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.DuanjiaJian.Jing do
   @moduledoc """
   惊天一剑「jing」（对照 `kungfu/skill/duanjia-jian/jing.c`）
-
+  
   门槛：剑、段家剑法>=80、激发 sword=段家剑法、force>=120、neili>=300、
   目标存活且战斗中。
   攻击方发 `perform-incoming`（带 force/sword）；目标侧掷 `random(force)`
   对抗 `target force/2`：成则造成 `(force+sword)/5 + random(...)` 伤害
   （创伤 50%）、攻击方扣同额内力并忙乱 2；失手攻击方扣 100 内力并忙乱 3
   （由 `combat/perform-feedback` 回执）。
-
+  
   核对说明：
   - LPC 的 `COMBAT_D->do_damage` 折算为一次性 qi 伤害 + 50% 创伤；
   - `living(target)` 门槛未实现：敌人列表只存引用快照，无 vitals 可查，
@@ -131,31 +131,31 @@ defmodule Kantele.Combat.Skills.Performs.DuanjiaJian.Jing do
       bindings = [n1: attacker.name, n2: character.name]
 
       if Engine.rand(rng, attacker_force) > div(target_force, 2) do
-      base = max(div(attacker_force + attacker_sword, 5), 1)
-      damage = base + Engine.rand(rng, base)
+        base = max(div(attacker_force + attacker_sword, 5), 1)
+        damage = base + Engine.rand(rng, base)
 
-      vitals =
-        character.meta.vitals
-        |> Vitals.damage(:qi, damage)
-        |> Vitals.wound(:qi, div(damage, 2))
+        vitals =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage, 2))
 
-      character = %{character | meta: %{character.meta | vitals: vitals}}
+        character = %{character | meta: %{character.meta | vitals: vitals}}
 
-      Performs.feedback(attacker, damage, 2)
+        Performs.feedback(attacker, damage, 2)
 
-      conn
-      |> Broadcast.publish(
-        Messages.interpolate(
-          "只见$N人剑合一，穿向$n，$n只觉一股热流穿心而过，喉头一甜，鲜血狂喷而出！\n",
-          bindings
+        conn
+        |> Broadcast.publish(
+          Messages.interpolate(
+            "只见$N人剑合一，穿向$n，$n只觉一股热流穿心而过，喉头一甜，鲜血狂喷而出！\n",
+            bindings
+          )
         )
-      )
-      |> put_character(character)
-    else
-      Performs.feedback(attacker, 100, 3)
+        |> put_character(character)
+      else
+        Performs.feedback(attacker, 100, 3)
 
-      conn
-      |> Broadcast.publish(Messages.interpolate("可是$p猛地向边上一跃，跳出了$P的攻击范围。\n", bindings))
+        conn
+        |> Broadcast.publish(Messages.interpolate("可是$p猛地向边上一跃，跳出了$P的攻击范围。\n", bindings))
       end
     end
   end

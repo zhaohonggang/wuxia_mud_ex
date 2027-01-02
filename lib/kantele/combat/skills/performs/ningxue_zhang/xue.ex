@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.NingxueZhang.Xue do
   @moduledoc """
   缤纷雪舞「xue」（对照 `kungfu/skill/ningxue-zhang/xue.c`）
-
+  
   凝雪杖法绝技：需持杖、凝雪杖法>=50、激发 staff 为凝雪杖法、真气>=200、
   目标存活。起手广播后连出 `attack_time` 击
   （`attack_time = 4 + random(sword/40)`，上限 6；`COMBAT_D->do_attack`），
   扣 `attack_time*20` 真气并忙乱 `1 + random(attack_time)`。
-
+  
   核对说明：
   - LPC 的 `attack_time` 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）
     折算为逐击命中判定 + 伤害（同 `biyan_dao/luo.ex`）；`.c` 的 `dp`

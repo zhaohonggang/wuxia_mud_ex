@@ -87,7 +87,7 @@ defmodule Kantele.Combat.Skills.TaixuanGong do
       "damage" => 380,
       "lvl" => 0,
       "damage_type" => "瘀伤"
-    },
+    }
   ]
 
   @actions_weapon [
@@ -140,7 +140,7 @@ defmodule Kantele.Combat.Skills.TaixuanGong do
       "damage" => 420,
       "lvl" => 0,
       "damage_type" => "刺伤"
-    },
+    }
   ]
 
   @actions_bad [
@@ -153,7 +153,7 @@ defmodule Kantele.Combat.Skills.TaixuanGong do
       "damage" => 10,
       "lvl" => 0,
       "damage_type" => "内伤"
-    },
+    }
   ]
 
   @impl true
@@ -337,7 +337,7 @@ defmodule Kantele.Combat.Skills.TaixuanGong do
     "$n体内太玄真气迸发，忽见$n左手拍出，劲风到处，把$N震到一边。\n",
     "$n手臂回转，抓住$N手肘一推，将$N远远掷开。\n",
     "$n默念太玄口诀，两腿轻蹬，激跃而出，竟已落在十数丈外。\n",
-    "$N只觉眼前一花，只见到$n身形一幌，自己的招数居然莫名其妙就落空了。\n",
+    "$N只觉眼前一花，只见到$n身形一幌，自己的招数居然莫名其妙就落空了。\n"
   ]
 
   @impl true

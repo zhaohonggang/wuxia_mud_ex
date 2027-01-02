@@ -26,8 +26,11 @@ defmodule Kantele.World.RoomActions.TerrainMoveTest do
     dodge = Map.get(overrides, :dodge, 200)
     stats = Stats.new() |> Map.put(:skills, Map.put(Stats.new().skills, "dodge", dodge))
 
-    combat =
-      %{Combat.new() | busy: Map.get(overrides, :busy, 0), enemies: Map.get(overrides, :enemies, [])}
+    combat = %{
+      Combat.new()
+      | busy: Map.get(overrides, :busy, 0),
+        enemies: Map.get(overrides, :enemies, [])
+    }
 
     %PlayerMeta{
       vitals: vitals,
@@ -373,8 +376,7 @@ defmodule Kantele.World.RoomActions.TerrainMoveTest do
       assert {:handled, conn2} = dispatch(conn, "cross tan")
 
       assert publishes(conn2) == [
-               {"rooms:jueqing:eyutan1",
-                "{npc}飞身前跃，跳向鄂鱼潭，只见{npc}到至深潭上空却力气已尽，落入潭中。\n"}
+               {"rooms:jueqing:eyutan1", "{npc}飞身前跃，跳向鄂鱼潭，只见{npc}到至深潭上空却力气已尽，落入潭中。\n"}
              ]
 
       assert publish_metas(conn2) == [{"rooms:jueqing:eyutan1", %{exclude_actor: true}}]
@@ -489,4 +491,3 @@ defmodule Kantele.World.RoomActions.TerrainMoveTest do
     end
   end
 end
-

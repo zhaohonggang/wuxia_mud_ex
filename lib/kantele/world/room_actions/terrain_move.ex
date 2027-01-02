@@ -76,14 +76,14 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     otherwise: {:write, "你想往哪儿爬？\n"},
     branches: [
       %{
-        :"when" => [{:qi, :<, 100}],
+        :when => [{:qi, :<, 100}],
         :path => %{
           before: "\n$N拉着树藤往峭壁上爬去。\n$N体力不知，从峭壁上摔了下来。\n",
           unconcious: true
         }
       },
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
           before: "\n$N拉着树藤往峭壁上爬去。\n",
           after: "\n$N从峭壁下面爬了上来。\n",
@@ -99,10 +99,9 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     otherwise: {:write, "你要往哪儿爬？\n"},
     branches: [
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
-          player_msg:
-            "\n你走到洞壁旁，手拉上面突石，脚踩下面突石，不一会而便到了高处。\n\n",
+          player_msg: "\n你走到洞壁旁，手拉上面突石，脚踩下面突石，不一会而便到了高处。\n\n",
           target: "hengyang:outzigai1"
         }
       }
@@ -114,10 +113,9 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     otherwise: {:write, "你要往哪儿跳？\n"},
     branches: [
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
-          before:
-            "\n$N纵身往突石上一跳，不料上面却长满了青苔，$N一个不留神摔了下来，顿时晕了过去。\n\n",
+          before: "\n$N纵身往突石上一跳，不料上面却长满了青苔，$N一个不留神摔了下来，顿时晕了过去。\n\n",
           unconcious: true
         }
       }
@@ -132,7 +130,7 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     otherwise: {:write, "你要往哪儿跳？\n"},
     branches: [
       %{
-        :"when" => [{:dodge, :<, 120, :raw}],
+        :when => [{:dodge, :<, 120, :raw}],
         :path => %{
           before: "\n$N鼓起勇气纵身往下一跳...\n",
           target: "hengyang:outzigai",
@@ -141,7 +139,7 @@ defmodule Kantele.World.RoomActions.TerrainMove do
         }
       },
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
           before: "\n$N你纵身一跳，稳稳地落在了地上。\n\n",
           target: "hengyang:outzigai",
@@ -157,28 +155,25 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     otherwise: {:write, "你想往哪儿跳？\n"},
     branches: [
       %{
-        :"when" => [{:dodge, :<, 60, :raw}],
+        :when => [{:dodge, :<, 60, :raw}],
         :path => %{
-          before:
-            "\n$N使劲向前一跃，眼见要到洞口，但$N感觉气力已尽，身在半空却被瀑布冲了下去。\n\n",
-          player_msg:
-            "你迷迷糊糊地任湍急的水流将你冲走，身上却是一点力气也使不出来。\n\n",
+          before: "\n$N使劲向前一跃，眼见要到洞口，但$N感觉气力已尽，身在半空却被瀑布冲了下去。\n\n",
+          player_msg: "你迷迷糊糊地任湍急的水流将你冲走，身上却是一点力气也使不出来。\n\n",
           target: "hengyang:heishatan",
           unconcious: true
         }
       },
       %{
-        :"when" => [{:dodge, :<, 140, :raw}],
+        :when => [{:dodge, :<, 140, :raw}],
         :path => %{
-          before:
-            "\n$N奋力往前一跳，险些被瀑布打落，但有惊无险，$N终于落在洞口处，可样子却甚是狼狈。\n\n",
+          before: "\n$N奋力往前一跳，险些被瀑布打落，但有惊无险，$N终于落在洞口处，可样子却甚是狼狈。\n\n",
           after: "\n$N从瀑布外跳狼狈万分地跳了进来。\n\n",
           after_excl: true,
           target: "hengyang:inhole"
         }
       },
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
           before: "\n$N提气向前一纵，轻松地落在洞口处。\n\n",
           after: "\n$N从瀑布外跳了进来。\n",
@@ -194,14 +189,14 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     otherwise: {:write, "你想往哪儿爬？\n"},
     branches: [
       %{
-        :"when" => [{:arg, "teng"}, {:qi, :<, 100}],
+        :when => [{:arg, "teng"}, {:qi, :<, 100}],
         :path => %{
           before: "\n$N拉着树藤往峭壁上爬去。\n$N体力不知，从峭壁上摔了下来。\n",
           unconcious: true
         }
       },
       %{
-        :"when" => [{:arg, "teng"}],
+        :when => [{:arg, "teng"}],
         :path => %{
           before: "\n$N拉着树藤往峭壁上爬去。\n",
           after: "\n$N从峭壁下面爬了上来。\n",
@@ -210,7 +205,7 @@ defmodule Kantele.World.RoomActions.TerrainMove do
         }
       },
       %{
-        :"when" => [{:arg, "tree"}],
+        :when => [{:arg, "tree"}],
         :path => %{target: "hengyang:ontree"}
       }
     ]
@@ -222,26 +217,22 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     guard: :busy_fighting,
     branches: [
       %{
-        :"when" => [{:dodge, :>, 120, :effective}],
+        :when => [{:dodge, :>, 120, :effective}],
         :path => %{
-          before:
-            "$N飞身前跃，跳向鄂鱼潭，只见$N到至深潭上空却又忽地落下，眼见要坠入潭中。却见$N双足在鄂鱼背上一点，顷刻间腾向对岸。\n",
+          before: "$N飞身前跃，跳向鄂鱼潭，只见$N到至深潭上空却又忽地落下，眼见要坠入潭中。却见$N双足在鄂鱼背上一点，顷刻间腾向对岸。\n",
           before_excl: true,
-          player_msg:
-            "你飞身前跃，跳至深潭半空身双足在鄂鱼背上一点，眨眼间已到得对岸。\n\n",
+          player_msg: "你飞身前跃，跳至深潭半空身双足在鄂鱼背上一点，眨眼间已到得对岸。\n\n",
           after: "$N从对岸跳了过来。\n",
           after_excl: true,
           target: "jueqing:eyutan3"
         }
       },
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
-          before:
-            "$N飞身前跃，跳向鄂鱼潭，只见$N到至深潭上空却力气已尽，落入潭中。\n",
+          before: "$N飞身前跃，跳向鄂鱼潭，只见$N到至深潭上空却力气已尽，落入潭中。\n",
           before_excl: true,
-          player_msg:
-            "你飞身前跃，跳至深潭半空身却感觉力气已尽，想回头已不能，只听“扑咚”一声，你已经落入深潭之中。\n\n",
+          player_msg: "你飞身前跃，跳至深潭半空身却感觉力气已尽，想回头已不能，只听“扑咚”一声，你已经落入深潭之中。\n\n",
           target: "jueqing:eyutan2"
         }
       }
@@ -254,7 +245,7 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     guard: :busy_fighting,
     branches: [
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
           player_msg: "你使尽所有力气向岸边游去…\n",
           after: "$N游了上来。\n",
@@ -271,26 +262,22 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     guard: :busy_fighting,
     branches: [
       %{
-        :"when" => [{:dodge, :>, 120, :effective}],
+        :when => [{:dodge, :>, 120, :effective}],
         :path => %{
-          before:
-            "$N飞身前跃，跳向鄂鱼潭，只见$N到至深潭上空却又忽地落下，眼见要坠入潭中。却见$N双足在鄂鱼背上一点，顷刻间腾向对岸。\n",
+          before: "$N飞身前跃，跳向鄂鱼潭，只见$N到至深潭上空却又忽地落下，眼见要坠入潭中。却见$N双足在鄂鱼背上一点，顷刻间腾向对岸。\n",
           before_excl: true,
-          player_msg:
-            "你飞身前跃，跳至深潭半空身双足在鄂鱼背上一点，眨眼间已到得对岸。\n\n",
+          player_msg: "你飞身前跃，跳至深潭半空身双足在鄂鱼背上一点，眨眼间已到得对岸。\n\n",
           after: "$N从对岸跳了过来。\n",
           after_excl: true,
           target: "jueqing:eyutan1"
         }
       },
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
-          before:
-            "$N飞身前跃，跳向鄂鱼潭，只见$N到至深潭上空却力气已尽，落入潭中。\n",
+          before: "$N飞身前跃，跳向鄂鱼潭，只见$N到至深潭上空却力气已尽，落入潭中。\n",
           before_excl: true,
-          player_msg:
-            "你飞身前跃，跳至深潭半空身却感觉力气已尽，想回头已不能，只听“扑咚”一声，你已经落入深潭之中。\n\n",
+          player_msg: "你飞身前跃，跳至深潭半空身却感觉力气已尽，想回头已不能，只听“扑咚”一声，你已经落入深潭之中。\n\n",
           target: "jueqing:eyutan2"
         }
       }
@@ -303,7 +290,7 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     guard: :busy_fighting,
     branches: [
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
           after: "$N从大枣树上跳了下来。\n",
           after_excl: true,
@@ -319,7 +306,7 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     guard: :busy_fighting,
     branches: [
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
           before: "$N顺着树藤向上爬去…\n",
           target: "jueqing:ligui"
@@ -334,7 +321,7 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     guard: :busy_fighting,
     branches: [
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
           after: "$N从下面爬了上来。\n",
           after_excl: true,
@@ -350,10 +337,9 @@ defmodule Kantele.World.RoomActions.TerrainMove do
     guard: :busy_fighting,
     branches: [
       %{
-        :"when" => :always,
+        :when => :always,
         :path => %{
-          player_msg:
-            "你纵身入潭，顺势而下忙，向光亮处游去，过不多时，便到了寒潭另一侧，你迫不及待，纵身跃出水面。\n\n",
+          player_msg: "你纵身入潭，顺势而下忙，向光亮处游去，过不多时，便到了寒潭另一侧，你迫不及待，纵身跃出水面。\n\n",
           target: "jueqing:underya"
         }
       }
@@ -408,7 +394,7 @@ defmodule Kantele.World.RoomActions.TerrainMove do
   end
 
   defp find_branch(branches, conn, arg) do
-    Enum.find(branches, fn %{:"when" => when_spec} ->
+    Enum.find(branches, fn %{:when => when_spec} ->
       when_matches?(when_spec, conn, arg)
     end)
   end

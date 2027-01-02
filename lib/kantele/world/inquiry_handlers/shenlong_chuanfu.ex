@@ -58,13 +58,13 @@ defmodule Kantele.World.InquiryHandlers.ShenlongChuanfu do
     respect = Helpers.respect(character)
     text = String.replace(text_tpl, "%{respect}", respect)
 
-    character =
-      %{character |
-        meta: %{
-          character.meta |
-          temp: Map.delete(Map.get(character.meta, :temp) || %{}, "出海")
+    character = %{
+      character
+      | meta: %{
+          character.meta
+          | temp: Map.delete(Map.get(character.meta, :temp) || %{}, "出海")
         }
-      }
+    }
 
     new_character = Teleport.teleport(character, "shenlong:dahai")
 

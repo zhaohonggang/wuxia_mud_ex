@@ -1,16 +1,16 @@
 defmodule Kantele.Combat.Skills.Performs.LonelySword.Yi do
   @moduledoc """
   perform「剑意」（source lonely-sword/yi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 持剑 → 真气>=200 →
   `lonely-sword`>=120 → 激发 `sword` 为独孤九剑 → 目标存活。
   起手文案按 `random(3)` 三选一（其中一支含手中兵器名）。
-
+  
   对抗：`ap = 基本剑法`；目标 `dp = 招架 + 技击常识 + 独孤九剑`。
   - `ap/2 + random(ap) > dp`：伤害 `ap + random(ap)`（外伤 60%），
     攻击方真气 -180、忙乱 2；
   - 否则：攻击方真气 -60、忙乱 3。
-
+  
   核对说明：
   - 起手文案三选一与命中结算依赖目标属性，故整体在目标侧
     `resolve_incoming/4` 完成；攻击方仅下发 `ap`/兵器名，其真气消耗与忙乱

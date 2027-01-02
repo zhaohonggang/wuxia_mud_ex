@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.LonelySword.Po do
   @moduledoc """
   perform「破剑式」（source lonely-sword/po.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → `lonely-sword`>=50 → 持剑 → 目标存活。
   （`.c` 无 `can_perform`/`query_skill_mapped` 门槛。）
-
+  
   对抗：`ap = 独孤九剑 + 基本剑法/2`（学会本招则翻倍），
   目标 `dp = 目标技击类型等级*2 + ss*2`，
   其中 `ss = max(never-defeated*11/10, 独孤九剑, 辟邪剑法)`。
@@ -15,7 +15,7 @@ defmodule Kantele.Combat.Skills.Performs.LonelySword.Po do
   - 上述连攻条件不成立：目标"连忙抵挡"，攻击方忙乱 1、目标忙乱
     `1 + random(skill/20)`；
   - 破绽未找到：攻击方忙乱 `3 + random(2)`、目标忙乱 1。
-
+  
   核对说明：
   - 起手文案含目标技击类型（`to_chinese(type)[4..<1]`），命中判定依赖目标
     `query_skill`/兵器/忙乱，故全部结算（含起手广播）在目标侧
@@ -174,7 +174,9 @@ defmodule Kantele.Combat.Skills.Performs.LonelySword.Po do
     # LPC: msg = HIC "$N" HIC "随意挥洒手中的" + weapon->name() + HIC
     #            "，招招从出其不意的方位直指$n" HIC + to_chinese(type)[4..<1] + "中的破绽。\n" NOR;
     opening =
-      "$N随意挥洒手中的" <> weapon_name <> "，招招从出其不意的方位直指" <>
+      "$N随意挥洒手中的" <>
+        weapon_name <>
+        "，招招从出其不意的方位直指" <>
         type_break(type) <> "中的破绽。\n"
 
     # LPC: if (ap / 2 + random(ap) > dp)
@@ -262,7 +264,8 @@ defmodule Kantele.Combat.Skills.Performs.LonelySword.Po do
 
       conn
       |> Broadcast.publish(
-        "$N拿着手中的" <> weapon_name <>
+        "$N拿着手中的" <>
+          weapon_name <>
           "，东戳西指，不过$n防守的异常严密，$N一时竟然无法找到破绽。\n",
         bindings
       )

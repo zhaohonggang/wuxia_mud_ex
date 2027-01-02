@@ -32,7 +32,8 @@ defmodule Kantele.Character.ChklogCommand do
         deny(conn)
 
       true ->
-        logfile = if arg == nil or String.trim(arg) == "", do: @default_logfile, else: String.trim(arg)
+        logfile =
+          if arg == nil or String.trim(arg) == "", do: @default_logfile, else: String.trim(arg)
 
         cond do
           File.regular?(logfile) ->

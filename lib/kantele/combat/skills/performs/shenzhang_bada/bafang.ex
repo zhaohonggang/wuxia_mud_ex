@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ShenzhangBada.Bafang do
   @moduledoc """
   perform「bafang」（source shenzhang-bada/bafang.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -29,7 +29,7 @@ defmodule Kantele.Combat.Skills.Performs.ShenzhangBada.Bafang do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "shenzhang-bada")
-    ap = (Stats.skill(stats, "strike") + Stats.skill(stats, "shenzhang-bada"))
+    ap = Stats.skill(stats, "strike") + Stats.skill(stats, "shenzhang-bada")
     damage = div(ap, 2)
 
     with :ok <- check_perform_known(character),
@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.ShenzhangBada.Bafang do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -121,8 +123,7 @@ defmodule Kantele.Combat.Skills.Performs.ShenzhangBada.Bafang do
     combat = Combat.start_busy(combat, 2)
     combat = Combat.start_busy(combat, 3)
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
-    preamble =
-      "$N深深的吸了一口气，大喝一声，全身衣袍无风自鼓，然后提气往上一纵，居高临下，双掌奋力击下，刹那间，内劲犹如旋风般击向$n"
+    preamble = "$N深深的吸了一口气，大喝一声，全身衣袍无风自鼓，然后提气往上一纵，居高临下，双掌奋力击下，刹那间，内劲犹如旋风般击向$n"
 
     conn = Broadcast.publish(conn, preamble <> "！\n", n1: character.name)
 
@@ -160,14 +161,16 @@ defmodule Kantele.Combat.Skills.Performs.ShenzhangBada.Bafang do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 350, 3)
     msg = if hit, do: "$n被$N击中！", else: "可是$p看破了$N的企图，轻轻向后飘出数丈，躲过了这一致命的一击！"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

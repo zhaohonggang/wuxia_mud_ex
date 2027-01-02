@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.LingyunJian do
   @moduledoc """
   武学实装「lingyun-jian」（源 lingyun-jian.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -94,7 +94,8 @@ defmodule Kantele.Combat.Skills.LingyunJian do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不足，没有办法练习凌云剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -116,7 +117,7 @@ defmodule Kantele.Combat.Skills.LingyunJian do
     end
   end
 
-    @doc """
+  @doc """
   学习门槛（对照 `lingyun-jian.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
   @impl true
@@ -126,14 +127,19 @@ defmodule Kantele.Combat.Skills.LingyunJian do
     cond do
       Skill.wielded_skill_type(character) != "sword" ->
         {:error, "你必须先找一把剑才能练剑法。\n"}
+
       not is_integer(max_neili) or max_neili < 300 ->
         {:error, "你的内力不够，没有办法练凌云剑法。\n"}
+
       Stats.effective(stats, "force") < 100 ->
         {:error, "你的内功火候太浅。\n"}
+
       Stats.skill(stats, "sword") < 90 ->
         {:error, "你的基本剑法火候不够，无法学习凌云剑法。\n"}
+
       Stats.skill(stats, "sword") < Stats.skill(stats, id()) ->
         {:error, "你的基本剑法火候有限，无法领会更高深的凌云剑法。\n"}
+
       true ->
         :ok
     end
@@ -141,9 +147,10 @@ defmodule Kantele.Combat.Skills.LingyunJian do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
-@impl true
+  @impl true
   def perform_list() do
     %{
       "xiao" => Kantele.Combat.Skills.Performs.LingyunJian.Xiao

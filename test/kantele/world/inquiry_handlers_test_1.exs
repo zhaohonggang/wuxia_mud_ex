@@ -1,7 +1,7 @@
 defmodule Kantele.World.InquiryHandlers.CitySmithBackTest do
   @moduledoc """
   中原铁匠「血海无边」问询定向测试（LPC `d/city/npc/smith.c` `ask_back()`）。
-
+  
   覆盖：
     - 非血刀门 → message_vision 拒绝「自顾自的干活」，不传送
     - 血刀门 → message_sort 长文案（提问者「你」版 / 旁观者姓名版，含 `$p`）
@@ -148,11 +148,12 @@ defmodule Kantele.World.InquiryHandlers.CitySmithBackTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.CounterPerformTest do
   @moduledoc """
   P5-4ar：计数器式渐进授绝招（`kind = "counter_perform"`），镜像
   `kungfu/class/wudang/zhang.c` `ask_skill6`（张三丰「太极图」）。
-
+  
   覆盖：计数器封顶 / 门派 / 必修技能 / 贡献 / 杀气 / 各技能等级（独立文案）/
   精力 / 潜能 / 计数递增 / 第 10 次学会绝招并扣贡献。
   """
@@ -172,7 +173,7 @@ defmodule Kantele.World.InquiryHandlers.CounterPerformTest do
   # 真实数据校验：整库加载一次（~15s，clone_fallback_test 同成本），验证
   # wudang.ucl 的太极图 inquiry 端到端解析为 counter_perform 管道。
   setup_all do
-    %{world: Kantele.World.Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp config(overrides \\ %{}) do
@@ -249,17 +250,18 @@ defmodule Kantele.World.InquiryHandlers.CounterPerformTest do
     %Event{
       topic: "npc/inquiry",
       from_pid: self(),
-      data: %{
-        kind: "counter_perform",
-        config: config,
-        npc_name: "张三丰",
-        npc_pid: self(),
-        npc_room_id: @room,
-        asker_id: "player-1",
-        asker_name: "张三",
-        remaining: :infinity
-      }
-      |> Map.merge(Map.new(opts))
+      data:
+        %{
+          kind: "counter_perform",
+          config: config,
+          npc_name: "张三丰",
+          npc_pid: self(),
+          npc_room_id: @room,
+          asker_id: "player-1",
+          asker_name: "张三",
+          remaining: :infinity
+        }
+        |> Map.merge(Map.new(opts))
     }
   end
 
@@ -455,7 +457,12 @@ defmodule Kantele.World.InquiryHandlers.CounterPerformTest do
       assert inquiry["potential_cost"] == 100
       assert inquiry["cost_gongxian"] == 3000
       # loader 归一后的技能门槛（下划线→连字符）
-      assert inquiry["min_levels"] == %{"taiji-quan" => 250, "taiji-shengong" => 300, "taoism" => 300}
+      assert inquiry["min_levels"] == %{
+               "taiji-quan" => 250,
+               "taiji-shengong" => 300,
+               "taoism" => 300
+             }
+
       assert inquiry["level_deny"]["taiji-quan"] == "你的太极拳法还不到家，要多练练！"
 
       # 同 NPC 其余绝招仍走 perform_id 布尔管道（未被误改）
@@ -469,15 +476,16 @@ defmodule Kantele.World.InquiryHandlers.CounterPerformTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.EmeiLiBackTest do
   @moduledoc """
   #855 李明霞「上山/back」带人传送 + 回程定时器定向测试。
-
+  
   镜像 LPC `li.c` `ask_back/0`：
   - 门控：NPC 在 startroom → 同门 → age < 18
   - 成功：NPC say + 房间广播 + 玩家私发 + 玩家瞬移金顶 + NPC 随行 + start_busy(1)
   - 5 秒后 NPC 自动返回 startroom（call_out("back_to_startroom", 5)）
-
+  
   覆盖：
   - NPC 不在 startroom → room_deny
   - 非峨嵋派 → family_deny
@@ -627,7 +635,7 @@ defmodule Kantele.World.InquiryHandlers.EmeiLiBackTest do
 
       # 玩家已传送到 emei:jinding
       assert result.private.update_character.room_id == "emei:jinding" or
-             result.character.room_id == "emei:jinding"
+               result.character.room_id == "emei:jinding"
 
       # vision2: 李明霞一手拉着测试玩家快步的向山上走去...
       assert channel_texts(result) =~ "李明霞一手拉着测试玩家快步的向山上走去"
@@ -658,14 +666,15 @@ defmodule Kantele.World.InquiryHandlers.EmeiLiBackTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.EmeiQuitBonzeTest do
   @moduledoc """
   #857 灭绝师太「还俗」pending/quit_bonze 状态门定向测试。
-
+  
   镜像 LPC `kungfu/class/emei/miejue.c` `ask_for_quit/0`：
   - 门控：非峨嵋派 → family_deny；未出家（class != bonze）→ not_bonze_deny
   - 成功：设置 pending/quit_bonze + NPC say "哼" + 私发还俗文本
-
+  
   覆盖：
   - 非峨嵋派玩家 → family_deny
   - 峨嵋派但非 bonze（俗家） → not_bonze_deny
@@ -778,6 +787,7 @@ defmodule Kantele.World.InquiryHandlers.EmeiQuitBonzeTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.EmeiTonsureTest do
   use ExUnit.Case, async: true
 
@@ -908,6 +918,7 @@ defmodule Kantele.World.InquiryHandlers.EmeiTonsureTest do
     assert conn() == EmeiTonsure.run(conn(), @config, "not a map")
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GaibangQingzhuTest do
   @moduledoc """
   丐帮 #994：简长老「青竹令」ask_me 定向测试。
@@ -923,7 +934,7 @@ defmodule Kantele.World.InquiryHandlers.GaibangQingzhuTest do
   alias Kantele.World.InquiryHandlers.GaibangQingzhu
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do
@@ -1006,10 +1017,14 @@ defmodule Kantele.World.InquiryHandlers.GaibangQingzhuTest do
   end
 
   test "动态贡献门：lvl 3 → 需要 500" do
-    c = conn(family: %{name: "丐帮", beggarlvl: 3}, stats: %Stats{combat_exp: 50_000, gongxian: 499})
+    c =
+      conn(family: %{name: "丐帮", beggarlvl: 3}, stats: %Stats{combat_exp: 50_000, gongxian: 499})
+
     assert out_text(run(c)) =~ "效力不够"
 
-    ok = conn(family: %{name: "丐帮", beggarlvl: 3}, stats: %Stats{combat_exp: 50_000, gongxian: 500})
+    ok =
+      conn(family: %{name: "丐帮", beggarlvl: 3}, stats: %Stats{combat_exp: 50_000, gongxian: 500})
+
     assert out_text(run(ok)) =~ "凭这面青竹令"
   end
 
@@ -1017,7 +1032,9 @@ defmodule Kantele.World.InquiryHandlers.GaibangQingzhuTest do
     c = conn(family: %{name: "丐帮", beggarlvl: 0}, stats: %Stats{combat_exp: 50_000, gongxian: 99})
     assert out_text(run(c)) =~ "效力不够"
 
-    ok = conn(family: %{name: "丐帮", beggarlvl: 0}, stats: %Stats{combat_exp: 50_000, gongxian: 100})
+    ok =
+      conn(family: %{name: "丐帮", beggarlvl: 0}, stats: %Stats{combat_exp: 50_000, gongxian: 100})
+
     assert out_text(run(ok)) =~ "凭这面青竹令"
   end
 
@@ -1039,16 +1056,17 @@ defmodule Kantele.World.InquiryHandlers.GaibangQingzhuTest do
     assert out_text(result) =~ "凭这面青竹令"
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GiveItemEmeiTest do
   @moduledoc """
   #854 静风师太「伤药/软剑」give_item 库存门定向测试。
-
+  
   镜像 LPC `feng.c`：
   - `ask_yao()`：`present("tianxiang gao")` 已持有 → 拒；`gao_count < 1` 库存 → 拒
     （已持有 → 库存顺序）
   - `ask_jian()`：`jian_count < 1` 库存 → 拒；`present("ruanjian")` 已持有 → 拒
     （库存 → 已持有顺序，需 `exhausted_before_already = true`）
-
+  
   覆盖：
   - 受伤门（require_wounded）：qi >= max_qi → wound_deny
   - 已持有门（plain_already）：无 RANK_D 敬称前缀
@@ -1078,7 +1096,12 @@ defmodule Kantele.World.InquiryHandlers.GiveItemEmeiTest do
       {:error, {:already_started, _pid}} -> :ok
     end
 
-    Items.put("emei:tianxiang_gao", %Item{id: "emei:tianxiang_gao", name: "天香膏", description: "本门秘药"})
+    Items.put("emei:tianxiang_gao", %Item{
+      id: "emei:tianxiang_gao",
+      name: "天香膏",
+      description: "本门秘药"
+    })
+
     Items.put("emei:ruanjian", %Item{id: "emei:ruanjian", name: "软剑", description: "峨嵋派软剑"})
 
     :ok
@@ -1267,9 +1290,10 @@ defmodule Kantele.World.InquiryHandlers.GiveItemEmeiTest do
       assert output_text(result) =~ "我这里有本门秘药，你拿去疗伤吧。"
 
       assert_receive %Kalevala.Event{
-        topic: "npc/inquiry_consume",
-        data: %{count_key: "gao_count"}
-      }, 200
+                       topic: "npc/inquiry_consume",
+                       data: %{count_key: "gao_count"}
+                     },
+                     200
     end
 
     test "软剑发放成功：输出 success 并向 NPC 发送 inquiry_consume" do
@@ -1279,17 +1303,19 @@ defmodule Kantele.World.InquiryHandlers.GiveItemEmeiTest do
       assert output_text(result) =~ "我这里有一把软剑，你拿去用吧。"
 
       assert_receive %Kalevala.Event{
-        topic: "npc/inquiry_consume",
-        data: %{count_key: "jian_count"}
-      }, 200
+                       topic: "npc/inquiry_consume",
+                       data: %{count_key: "jian_count"}
+                     },
+                     200
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GiveItemFumoquanTest do
   @moduledoc """
   `Kantele.World.InquiryHandlers.GiveItem` 的 `require_fumoquan` 门控：
   少林三老发放物品（九环锡杖/锦襕袈裟/神草结）要求玩家在金刚伏魔圈内。
-
+  
   测试 `run/3` 通过 `gate_denial/2` 校验 `require_fumoquan` 配置。
   """
 
@@ -1307,7 +1333,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemFumoquanTest do
 
     meta = %PlayerMeta{
       vitals: %Vitals{qi: 100},
-      stats: %Stats{combat_exp: 2000000, shen: 0, skills: %{}},
+      stats: %Stats{combat_exp: 2_000_000, shen: 0, skills: %{}},
       family: family,
       temp: temp
     }
@@ -1402,6 +1428,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemFumoquanTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GiveItemHenshanTest do
   @moduledoc """
   #863 莫大「镇岳尚方」give_item：master_id（仅直传弟子）、min_shen=50000、
@@ -1512,10 +1539,11 @@ defmodule Kantele.World.InquiryHandlers.GiveItemHenshanTest do
     assert output_text(result) =~ "还不够熟练"
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GiveItemHoubeiTest do
   @moduledoc """
   #833 王维扬 `ask_dao` 厚背紫金刀持有者遍历（LPC wangweiyang.c:565-614）。
-
+  
   与 #820 masterd.c 的五分支共用引擎 `GiveItem.owner_denial/3`；ask_dao 因
   family 门已限八卦门，LPC 仅有四分支（本人 / 借出 / 同门师兄 / 外人夺回），
   无「你派」分支。本测试用 loader 载入的真实配置驱动，且断言逐字文案与门序。
@@ -1568,7 +1596,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemHoubeiTest do
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     npc =
       Enum.find(world.characters, fn c ->
@@ -1637,6 +1665,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemHoubeiTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GiveItemOwnerTest do
   @moduledoc """
   #820 LPC `adm/daemons/masterd.c:474-509` give_item 持有者遍历五分支：
@@ -1834,11 +1863,12 @@ defmodule Kantele.World.InquiryHandlers.GiveItemOwnerTest do
     refute output_text(result) =~ "不就是你拿着"
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GiveItemShaolinTest do
   @moduledoc """
   `Kantele.World.InquiryHandlers.GiveItem` 的 #1045 少林门控：
   道象 bonze_drug 条件 / 清乐 guilty 戒律 / min_int 资质 / generation_skill 辈分动态门槛。
-
+  
   测试 `run/3` 通过 `gate_denial/3` 校验新增配置键。
   """
 
@@ -1853,7 +1883,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemShaolinTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     case Items.start_link(name: Items) do
       {:ok, _pid} -> :ok

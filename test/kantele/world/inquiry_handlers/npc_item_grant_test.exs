@@ -1,11 +1,11 @@
 defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
   @moduledoc """
   昆仑独特物品发放问询处理器测试（kind = "npc_item_grant"，#756）。
-
+  
   对应 LPC：
   - `kungfu/class/kunlun/hetaichong.c` ask_jian / ask_jing
   - `kungfu/class/kunlun/hezudao.c` ask_jian / accept_object
-
+  
   覆盖：
   - kind 注册
   - UCL 数据落地（何太冲/何足道 inquiries + carry + inquiry_state）
@@ -150,7 +150,7 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
     end
 
     test "何太冲 inquiries 含铁琴剑/剑经/迅雷剑经且为 npc_item_grant" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       npc = Enum.find(world.characters, &(&1.id == "clone_lib:kunlun_hetaichong"))
 
       # loader 用 hash id，按 aliases 定位
@@ -162,14 +162,20 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
       end
 
       assert Map.get(inq, "铁琴剑")["item"] == "clone_lib:tieqin"
-      assert Map.get(inq, "铁琴剑")["allowed_master_ids"] == ["he zudao", "ban shuxian", "he taichong"]
+
+      assert Map.get(inq, "铁琴剑")["allowed_master_ids"] == [
+               "he zudao",
+               "ban shuxian",
+               "he taichong"
+             ]
+
       assert Map.get(inq, "剑经")["item"] == "clone_lib:xunleijian"
       assert "clone_lib:tieqin" in npc.meta.carry
       assert npc.meta.inquiry_state["tieqin_count"] == 1
     end
 
     test "何足道 inquiries 含两极剑（OR 技能门）+ 归还 accept 规则" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       npc = Enum.find(world.characters, &("kunlun_hezudao" in (&1.meta.aliases || [])))
       cfg = Map.get(npc.meta.inquiries, "两极剑")
 
@@ -186,7 +192,7 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
     end
 
     test "迅雷剑经物品定义已落地（零信息丢失）" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       item = Enum.find(world.items, &(&1.id == "clone_lib:xunleijian"))
       assert item != nil
       assert item.name == "「迅雷剑经」"
@@ -205,6 +211,7 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
         temp: %{},
         vitals: vitals()
       }
+
       c = conn(player(%{meta: meta}))
       c2 = NpcItemGrant.run(c, liangji_config(), data())
       assert String.contains?(output_text(c2), "阁下素来和本派并无渊源")
@@ -218,6 +225,7 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
         temp: %{},
         vitals: vitals()
       }
+
       c = conn(player(%{meta: meta}))
       c2 = NpcItemGrant.run(c, liangji_config(), data(%{npc_id: "kunlun_hezudao"}))
       assert String.contains?(output_text(c2), "只有我的弟子才有资格")
@@ -253,6 +261,7 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
           "tanqin_jifa" => "你连琴都弹不好，还用什么铁琴剑？"
         }
       }
+
       c = conn(player_with_skills(%{"kunlun-jian" => 100, "tanqin-jifa" => 200}))
       c2 = NpcItemGrant.run(c, cfg, data())
       assert String.contains?(output_text(c2), "还不快给我滚回去用心练剑")
@@ -266,6 +275,7 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
         "max_skill_levels" => %{"xunlei_jian" => 120},
         "max_skill_deny" => "你的迅雷剑法已经到这个地步，没必要再去参读剑经了。"
       }
+
       c = conn(player_with_skills(%{"xunlei-jian" => 150, "sword" => 100}))
       c2 = NpcItemGrant.run(c, cfg, data())
       assert String.contains?(output_text(c2), "没必要再去参读剑经了")
@@ -307,7 +317,10 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
       c = conn(player_with_skills(%{"qiankun-jian" => 200, "chess" => 150}))
       NpcItemGrant.run(c, liangji_config(), d)
 
-      assert_received %Kalevala.Event{topic: "npc/inquiry_equip", data: %{item_id: "clone_lib:changjian"}}
+      assert_received %Kalevala.Event{
+        topic: "npc/inquiry_equip",
+        data: %{item_id: "clone_lib:changjian"}
+      }
     end
   end
 
@@ -323,10 +336,17 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
         inventory: [],
         meta: %Kantele.Character.NonPlayerMeta{}
       }
+
       c = conn(npc)
       inst = %{item_id: "clone_lib:liangjijian", id: "inst:liangji"}
 
-      Kantele.World.KunlunLiangjiAccept.handle(c, npc, inst, %{reply_to: parent, from_id: "player:test"}, "测试玩家")
+      Kantele.World.KunlunLiangjiAccept.handle(
+        c,
+        npc,
+        inst,
+        %{reply_to: parent, from_id: "player:test"},
+        "测试玩家"
+      )
 
       assert_received %Kalevala.Event{
         topic: "kunlun/liangji_return",
@@ -338,10 +358,17 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
       inst = %{item_id: "clone_lib:liangjijian", id: "inst:liangji"}
       c = conn(player_with_skills(%{}, %{inventory: [inst]}))
 
-      c2 = Kantele.Character.GiveEvent.kunlun_liangji_return(
-        c,
-        %{data: %{item_id: "clone_lib:liangjijian", instance_id: "inst:liangji", from_id: "player:test"}}
-      )
+      c2 =
+        Kantele.Character.GiveEvent.kunlun_liangji_return(
+          c,
+          %{
+            data: %{
+              item_id: "clone_lib:liangjijian",
+              instance_id: "inst:liangji",
+              from_id: "player:test"
+            }
+          }
+        )
 
       assert String.contains?(output_text(c2), "很好，很好！")
       final_char = c2.private.update_character || c2.character
@@ -358,12 +385,20 @@ defmodule Kantele.World.InquiryHandlers.NpcItemGrantTest do
         temp: %{},
         vitals: vitals()
       }
+
       c = conn(player(%{meta: meta, inventory: [inst]}))
 
-      c2 = Kantele.Character.GiveEvent.kunlun_liangji_return(
-        c,
-        %{data: %{item_id: "clone_lib:liangjijian", instance_id: "inst:liangji", from_id: "player:test"}}
-      )
+      c2 =
+        Kantele.Character.GiveEvent.kunlun_liangji_return(
+          c,
+          %{
+            data: %{
+              item_id: "clone_lib:liangjijian",
+              instance_id: "inst:liangji",
+              from_id: "player:test"
+            }
+          }
+        )
 
       assert String.contains?(output_text(c2), "将我的宝剑交回")
       final_char = c2.private.update_character || c2.character

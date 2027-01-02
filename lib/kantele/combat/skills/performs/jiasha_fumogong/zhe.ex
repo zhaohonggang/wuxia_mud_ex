@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JiashaFumogong.Zhe do
   @moduledoc """
   perform「避云遮日」（source jiasha-fumogong/zhe.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手 →
   内力上限>=2000 → 袈裟伏魔功>=140 → 激发 unarmed 为袈裟伏魔功 →
   准备 unarmed 为袈裟伏魔功 → 真气>=400 → 目标存活。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.JiashaFumogong.Zhe do
   攻击方无条件扣 300 真气并忙乱 `1+random(5)`。
   命中且攻击方 `max_neili > 目标 max_neili * 2` 且攻击方 `neili > 500` 时，
   追加「击飞」文案、额外扣 500 真气、忙乱 3，并把目标 `eff_qi`/`eff_jing` 归零。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 9 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击 `count`
@@ -288,6 +288,7 @@ defmodule Kantele.Combat.Skills.Performs.JiashaFumogong.Zhe do
     Map.get(data, :attacker_max_neili, 0) > character.meta.vitals.max_neili * 2 and
       Map.get(data, :attacker_neili, 0) > 500
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -42,7 +42,8 @@ defmodule Kantele.Combat.Skills.BihaiChaosheng do
       character.meta.vitals.qi < 30 ->
         {:error, "你现在口干舌燥，实在是太累了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -90,6 +91,7 @@ defmodule Kantele.Combat.Skills.BihaiChaosheng do
     #          || environment(me)->query("skybook")
     #          || lvl < 150) return;
     room = Map.get(character.meta, :room, %{})
+
     if Map.get(room, :no_fight, false) or
          Map.get(room, :skybook, false) or
          lvl < 150 do

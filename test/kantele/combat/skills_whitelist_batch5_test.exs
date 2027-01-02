@@ -189,7 +189,14 @@ defmodule Kantele.Combat.SkillsWhitelistBatch5Test do
 
   describe "qixian-wuxingjian valid_learn/2" do
     defp qx_stats(force, unarmed, sword, tanqin, lvl),
-      do: stats(%{"force" => force, "unarmed" => unarmed, "sword" => sword, "tanqin-jifa" => tanqin, "qixian-wuxingjian" => lvl})
+      do:
+        stats(%{
+          "force" => force,
+          "unarmed" => unarmed,
+          "sword" => sword,
+          "tanqin-jifa" => tanqin,
+          "qixian-wuxingjian" => lvl
+        })
 
     test "force < 270 被拒" do
       assert QixianWuxingjian.valid_learn(qx_stats(269, 200, 200, 200, 0), char(3000)) ==
@@ -250,7 +257,9 @@ defmodule Kantele.Combat.SkillsWhitelistBatch5Test do
     end
 
     test "极意动态五项按出招者技能生成" do
-      attacker = unarmed(%{skills: %{"force" => 200, "finger" => 200, "dodge" => 60, "parry" => 60}})
+      attacker =
+        unarmed(%{skills: %{"force" => 200, "finger" => 200, "dodge" => 60, "parry" => 60}})
+
       action = TanzhiShentong.query_action(0, rng_max(), attacker)
 
       # rng_max 使每个 lpc_random 取上界
@@ -337,7 +346,9 @@ defmodule Kantele.Combat.SkillsWhitelistBatch5Test do
     end
 
     test "指法表 300 级可抽到极意" do
-      attacker = unarmed(%{skills: %{"force" => 300, "finger" => 300, "dodge" => 300, "parry" => 300}})
+      attacker =
+        unarmed(%{skills: %{"force" => 300, "finger" => 300, "dodge" => 300, "parry" => 300}})
+
       action = YiyangZhi.query_action(300, rng_max(), attacker)
       assert action["skill_name"] == "极意"
       assert action["lvl"] == 300

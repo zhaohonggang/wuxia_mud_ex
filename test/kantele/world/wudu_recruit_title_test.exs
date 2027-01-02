@@ -15,7 +15,7 @@ defmodule Kantele.World.WuduRecruitTitleTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     %{world: world}
   end
 

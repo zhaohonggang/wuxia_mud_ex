@@ -84,12 +84,13 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Shield do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N身子一晃，衣袖一波波的不住激荡，劲气逼人！\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // shield.c 九阴神功护体神功
   # //

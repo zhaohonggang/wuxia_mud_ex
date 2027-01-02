@@ -199,10 +199,10 @@ defmodule Kantele.Character.Top2CommandTest do
       sources = %{family: @family, league: @league}
 
       assert run(%{}, sources) ==
-               (build(sources) |> ToppCommand.run(%{}) |> output_text())
+               build(sources) |> ToppCommand.run(%{}) |> output_text()
 
       assert run(%{"category" => "league"}, sources) ==
-               (build(sources) |> ToppCommand.run(%{"category" => "league"}) |> output_text())
+               build(sources) |> ToppCommand.run(%{"category" => "league"}) |> output_text()
     end
   end
 end

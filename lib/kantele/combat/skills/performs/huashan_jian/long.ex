@@ -1,15 +1,15 @@
 defmodule Kantele.Combat.Skills.Performs.HuashanJian.Long do
   @moduledoc """
   天外飞龙「long」（对照 `kungfu/skill/huashan-jian/long.c`）
-
+  
   华山剑法掷剑绝招：需持剑、华山剑法>=150、force>=150、真气>=220、
   激发 sword 为华山剑法。攻击方算 `ap`（sword 技能）并下发
   `combat/perform-incoming`，由目标侧 `resolve_incoming` 以 dodge 判定命中。
-
+  
   命中条件：`ap > dp / 2 * 3 && ap / 2 + random(ap) > dp`；
   命中伤害 `max_qi/4 + ap + random(damage/4)`（外伤 55%），扣 200 内力、忙乱 3；
   落空扣 120 内力、忙乱 3。
-
+  
   核对说明：
   - LPC 命中后武器脱手落于此地（`weapon->move(environment(me))`），本版不加此效果。
   """

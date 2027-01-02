@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.HonglianDao.Huo do
   @moduledoc """
   perform「流星火雨」（source honglian-dao/huo.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 兵器为刀 →
   基本内功>=120 → 红莲刀法>=80 → 内力上限>=800 → 真气>=100 → 激发 blade
   为红莲刀法 → 目标存活。起手广播后连出 4 击（`COMBAT_D->do_attack`）。
   攻击方扣 80 真气并忙乱 `1+random(4)`（均为无条件）。
-
+  
   核对说明：
   - LPC 的 4 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level` 基础判定 + 伤害（与 `biyan_dao/luo.ex` 同构）；
@@ -223,6 +223,7 @@ defmodule Kantele.Combat.Skills.Performs.HonglianDao.Huo do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

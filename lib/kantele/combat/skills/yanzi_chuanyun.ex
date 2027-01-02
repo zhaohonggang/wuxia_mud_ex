@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YanziChuanyun do
   @moduledoc """
   武学实装「yanzi-chuanyun」（源 yanzi-chuanyun.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.YanziChuanyun do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练燕子穿云。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -38,7 +39,7 @@ defmodule Kantele.Combat.Skills.YanziChuanyun do
     "$n一个「飞燕回翔」，跃起数尺，躲过了$N这一招。\n",
     "$n身形向后一纵，使出一招「乳燕归巢」，避过了$N的攻击。\n",
     "$n使出「燕子穿云」，恰好躲过了$N的攻势。\n",
-    "$n一招「灵燕九转」，姿态美妙地躲了开去。\n",
+    "$n一招「灵燕九转」，姿态美妙地躲了开去。\n"
   ]
 
   @impl true

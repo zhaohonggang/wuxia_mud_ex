@@ -34,9 +34,11 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Ri do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "jiuyang-shengong")
-    ap = Stats.skill(stats, "force") + Stats.skill(stats, "unarmed") +
-         Stats.skill(stats, "martial-cognize") + Stats.skill(stats, "jiuyang-shengong") +
-         Stats.query_con(stats) * 10
+
+    ap =
+      Stats.skill(stats, "force") + Stats.skill(stats, "unarmed") +
+        Stats.skill(stats, "martial-cognize") + Stats.skill(stats, "jiuyang-shengong") +
+        Stats.query_con(stats) * 10
 
     with :ok <- check_perform_known(character),
          :ok <- check_fighting(combat),
@@ -153,9 +155,11 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Ri do
   # LPC: msg 由 3 段字面量组成（武器名为空）；me->add("neili", -1000); me->start_busy(5);
   defp apply_effect(conn, character, target) do
     msg =
-      ["只见$N双目微闭，单手托天。掌心顿时腾起一个无比刺眼的气团，正是奥\n义「",
-       "魔光日无极",
-       "」。霎时金光万道，尘沙四起，空气炽热，几欲沸腾。$N\n随即收拢掌心，气团爆裂开来，向四周电射而出，光芒足以和日月争辉。\n\n"]
+      [
+        "只见$N双目微闭，单手托天。掌心顿时腾起一个无比刺眼的气团，正是奥\n义「",
+        "魔光日无极",
+        "」。霎时金光万道，尘沙四起，空气炽热，几欲沸腾。$N\n随即收拢掌心，气团爆裂开来，向四周电射而出，光芒足以和日月争辉。\n\n"
+      ]
       |> Enum.join("")
 
     vitals = %{character.meta.vitals | neili: character.meta.vitals.neili - 1000}
@@ -171,7 +175,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Ri do
       end
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -195,7 +199,9 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Ri do
     stats = character.meta.stats
 
     # LPC: dp = obs[i]->query_skill("force") * 2 + 武学参悟 + con*10
-    dp = Stats.skill(stats, "force") * 2 + Stats.skill(stats, "martial-cognize") + Stats.query_con(stats) * 10
+    dp =
+      Stats.skill(stats, "force") * 2 + Stats.skill(stats, "martial-cognize") +
+        Stats.query_con(stats) * 10
 
     if div(ap, 2) + Engine.rand(rng, ap) > dp do
       # LPC: 命中
@@ -253,6 +259,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Ri do
   defp no_hit_message() do
     "只见光芒顿敛，却没有任何人被这招击中。\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

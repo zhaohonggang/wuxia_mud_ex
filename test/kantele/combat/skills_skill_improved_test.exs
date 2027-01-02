@@ -212,7 +212,10 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
   # ---- dugu-jiujian fixture ------------------------------------------------
   defp dugu_char(marks \\ %{}, dugu_lvl \\ 1, int \\ 30) do
     %Character{
-      id: "dugu-t", name: "独测", pid: self(), room_id: "t:r",
+      id: "dugu-t",
+      name: "独测",
+      pid: self(),
+      room_id: "t:r",
       meta: %PlayerMeta{
         stats: %Stats{skills: %{"dugu-jiujian" => dugu_lvl}, int: int},
         marks: marks
@@ -256,7 +259,10 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
   # ---- longxiang-gong fixture ----------------------------------------------
   defp longxiang_char(marks \\ %{}, lvl \\ 1) do
     %Character{
-      id: "lx-t", name: "龙测", pid: self(), room_id: "t:r",
+      id: "lx-t",
+      name: "龙测",
+      pid: self(),
+      room_id: "t:r",
       meta: %PlayerMeta{
         stats: %Stats{skills: %{"longxiang-gong" => lvl}},
         marks: marks
@@ -298,13 +304,16 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
     char = longxiang_char(%{}, 31)
     stats = %Stats{skills: %{"longxiang-gong" => 31}}
     {_stats, notices, _character} = LongxiangGong.skill_improved(stats, char)
-    refute Enum.any?(notices, &(String.contains?(&1, "层")))
+    refute Enum.any?(notices, &String.contains?(&1, "层"))
   end
 
   # ---- qiankun-danuoyi fixture ---------------------------------------------
   defp qiankun_char(ql \\ 1, fl \\ 100, mn \\ 5000) do
     %Character{
-      id: "qk-t", name: "乾测", pid: self(), room_id: "t:r",
+      id: "qk-t",
+      name: "乾测",
+      pid: self(),
+      room_id: "t:r",
       meta: %PlayerMeta{
         stats: %Stats{skills: %{"qiankun-danuoyi" => ql, "force" => fl}, int: 50},
         vitals: %Vitals{max_neili: mn},
@@ -372,7 +381,10 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
   # ---- wudoumi-shengong fixture --------------------------------------------
   defp wudoumi_char(marks \\ %{}, wm_lvl \\ 1, mn \\ 5000) do
     %Character{
-      id: "wd-t", name: "五测", pid: self(), room_id: "t:r",
+      id: "wd-t",
+      name: "五测",
+      pid: self(),
+      room_id: "t:r",
       meta: %PlayerMeta{
         stats: %Stats{skills: %{"wudoumi-shengong" => wm_lvl}},
         vitals: %Vitals{max_neili: mn},
@@ -393,7 +405,8 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
     stats = %Stats{skills: %{"wudoumi-shengong" => 10}}
     {_stats, _notices, character} = WudoumiShengong.skill_improved(stats, char)
     # count = 1000 + 10 + 1 = 1011 > 1000，max_neili=3000 >= 3000
-    assert Map.get(character.meta.marks, "exception/wudoumi-count", 0) == 0  # 已删除
+    # 已删除
+    assert Map.get(character.meta.marks, "exception/wudoumi-count", 0) == 0
     assert Map.get(Map.get(character, :conditions, %{}), "wudoumi-fanshi", 0) == div(1011, 10)
   end
 
@@ -408,7 +421,10 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
   # ---- xixing-dafa fixture -------------------------------------------------
   defp xixing_char(marks \\ %{}, xx_lvl \\ 1, mn \\ 5000) do
     %Character{
-      id: "xx-t", name: "吸测", pid: self(), room_id: "t:r",
+      id: "xx-t",
+      name: "吸测",
+      pid: self(),
+      room_id: "t:r",
       meta: %PlayerMeta{
         stats: %Stats{skills: %{"xixing-dafa" => xx_lvl}},
         vitals: %Vitals{max_neili: mn},
@@ -428,12 +444,15 @@ defmodule Kantele.Combat.SkillsSkillImprovedTest do
     char = xixing_char(%{"exception/xixing-count" => 1000}, 10, 3000)
     stats = %Stats{skills: %{"xixing-dafa" => 10}}
     {_stats, _notices, character} = XixingDafa.skill_improved(stats, char)
-    assert Map.get(character.meta.marks, "exception/xixing-count", 0) == 0  # 已删除
+    # 已删除
+    assert Map.get(character.meta.marks, "exception/xixing-count", 0) == 0
     assert Map.get(Map.get(character, :conditions, %{}), "xixing-fanshi", 0) == div(1011, 10)
   end
 
   test "xixing-dafa skill_improved 已获 can_learn/ren 不施加条件" do
-    char = xixing_char(%{"can_learn/xixing-dafa/ren" => 1, "exception/xixing-count" => 1000}, 10, 3000)
+    char =
+      xixing_char(%{"can_learn/xixing-dafa/ren" => 1, "exception/xixing-count" => 1000}, 10, 3000)
+
     stats = %Stats{skills: %{"xixing-dafa" => 10}}
     {_stats, _notices, character} = XixingDafa.skill_improved(stats, char)
     assert Map.get(character.meta.marks, "exception/xixing-count", 0) == 1011

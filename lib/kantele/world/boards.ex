@@ -128,8 +128,7 @@ defmodule Kantele.World.Boards do
           boards ->
             instances = Enum.map(boards, &room_instance/1)
 
-            existing =
-              Map.get(room, :item_instances, []) || []
+            existing = Map.get(room, :item_instances, []) || []
 
             existing_ids = MapSet.new(existing, & &1.id)
 
@@ -318,8 +317,7 @@ defmodule Kantele.World.Boards do
   def board_last_read(character, board_id) do
     env = get_in_env(character)
 
-    read_map =
-      Map.get(env, :board_last_read) || Map.get(env, "board_last_read") || %{}
+    read_map = Map.get(env, :board_last_read) || Map.get(env, "board_last_read") || %{}
 
     case map_get_key(read_map, board_id) do
       value when is_integer(value) -> value
@@ -371,9 +369,7 @@ defmodule Kantele.World.Boards do
   def ctime_15(time) when is_integer(time) do
     dt = Kantele.World.GameTime.Calendar.real_datetime(time)
 
-    "#{ctime_date(time)} #{String.pad_leading(to_string(dt.hour), 2)}:#{
-      String.pad_leading(to_string(dt.minute), 2)
-    }"
+    "#{ctime_date(time)} #{String.pad_leading(to_string(dt.hour), 2)}:#{String.pad_leading(to_string(dt.minute), 2)}"
   end
 
   def ctime_15(_), do: "Thu Jan  1 00:00"

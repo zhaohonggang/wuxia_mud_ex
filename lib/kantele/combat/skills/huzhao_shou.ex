@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.HuzhaoShou do
   @impl true
   def main_skill, do: "baihua-cuoquan"
 
-
   alias Kantele.Character.Stats
 
   @actions [
@@ -136,7 +135,8 @@ defmodule Kantele.Combat.Skills.HuzhaoShou do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 end

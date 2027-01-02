@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Wan do
   @moduledoc """
   perform「万蛊噬天」（对照 `kungfu/skill/qianzhu-wandushou/wan.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 目标存活 →
   准备 hand 为千蛛万毒手 → 千蛛万毒手>=220 → 内功>=300 →
   内力上限>=3500 → 真气>=500 → 空手。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Wan do
   各减 `delta`（`delta = 千蛛万毒手/6`）、自身 `apply/unarmed_damage`
   加 `count`（五毒教为 `基本毒技/50*3`，其余门派为 0），持续 5 连击，
   连击结束即还原；收招忙乱 `1 + random(5)`。
-
+  
   核对说明：
   - `.c` 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架管线）折算为一次
     五连击累加（同 `chongyang_shenzhang/lian.ex` 的裸 `do_attack` 折算）：
@@ -255,6 +255,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Wan do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.HunyuanYiqi.Powerup do
   @moduledoc """
   exert「powerup」（source hunyuan-yiqi/powerup.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 `.c` 顺序）：目标为自身 → 真气>=150 → 未在运功。
   扣 100 真气；`attack`=`defense`=**混元一气功/3**；持续 混元一气功 秒；
   战斗中忙乱 `1+random(3)`；到期回收加成。
-
+  
   核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `apply/attack`、`apply/defense` 与 `set_temp("powerup")` 由引擎 buff 机制承担
@@ -103,10 +103,7 @@ defmodule Kantele.Combat.Skills.Performs.HunyuanYiqi.Powerup do
 
     character = %{character | meta: %{character.meta | combat: combat}}
 
-    conn =
-      Broadcast.publish(conn, "$N爆喝一声，浑身的骨骼哗啦哗啦一阵响，脸色变得赤红慑人。\n",
-        n1: character.name
-      )
+    conn = Broadcast.publish(conn, "$N爆喝一声，浑身的骨骼哗啦哗啦一阵响，脸色变得赤红慑人。\n", n1: character.name)
 
     # LPC: start_call_out(remove_effect, skill) —— 持续 skill 秒
     schedule_expire(buff, skill)

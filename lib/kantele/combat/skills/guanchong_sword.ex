@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.GuanchongSword do
   @impl true
   def main_skill, do: "six-finger"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -64,7 +63,8 @@ defmodule Kantele.Combat.Skills.GuanchongSword do
       character.meta.vitals.neili < 200 ->
         {:error, "你的内力不够练关冲剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -75,7 +75,7 @@ defmodule Kantele.Combat.Skills.GuanchongSword do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练关冲剑必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 2250 ->
@@ -96,6 +96,7 @@ defmodule Kantele.Combat.Skills.GuanchongSword do
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
+
   # LPC action 表使用 "name" 键，而 query_skill_name 读取 "skill_name"，LPC 实际返回 nil。
   @doc "LPC query_skill_name：action 表无 skill_name 键，返回 nil"
   def query_skill_name(_level), do: nil

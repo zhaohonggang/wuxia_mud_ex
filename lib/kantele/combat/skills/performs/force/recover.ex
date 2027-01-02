@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Recover do
   @moduledoc """
   exert「recover」（source force/recover.c）
-
+  
   自我调息：`target != me` 恒不成立（本引擎 exert 恒以自身为目标）→ 保留文案；
   真气>=20；`eff_qi - qi >= 10`，否则「气力充沛」。
   扣真气 `n = 100*q/force`（`breakup` 与 `special_skill/self` 各 ×7/10，下限 20；
   真气不足时按 `neili/n` 比例缩减回气量）；回气 `q`（上限 `eff_qi`）；
   战斗中且无 `special_skill/self` 忙乱 1。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Recover`（`skills/force_recover.ex`）
     的 `Performs.Simple` spec，本文件为并存的对齐副本（仅供文案对齐）；
@@ -26,7 +26,6 @@ defmodule Kantele.Combat.Skills.Performs.Force.Recover do
   alias Kantele.Character.Stats
   alias Kantele.Character.Vitals
   alias Kantele.Combat.Broadcast
-
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -111,8 +110,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Recover do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     # LPC: message_vision("$N深深吸了几口气，脸色看起来好多了。\n", me);
-    conn =
-      Broadcast.publish(conn, "$N深深吸了几口气，脸色看起来好多了。\n", n1: character.name)
+    conn = Broadcast.publish(conn, "$N深深吸了几口气，脸色看起来好多了。\n", n1: character.name)
 
     # LPC: if (me->is_fighting() && ! me->query("special_skill/self")) me->start_busy(1);
     combat = character.meta.combat
@@ -130,6 +128,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Recover do
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // recover.c
   # 

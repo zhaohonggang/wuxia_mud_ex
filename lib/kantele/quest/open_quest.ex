@@ -28,10 +28,14 @@ defmodule Kantele.Quest.OpenQuest do
   alias Kantele.World.QuestTarget
   alias Kantele.World.QuestTargetNPC
 
-  @default_limit_capture 1800  # 30 分鐘
-  @default_limit_shen 1800     # 30 分鐘
-  @default_limit_judge 900     # 15 分鐘
-  @default_limit_trace 900     # 15 分鐘
+  # 30 分鐘
+  @default_limit_capture 1800
+  # 30 分鐘
+  @default_limit_shen 1800
+  # 15 分鐘
+  @default_limit_judge 900
+  # 15 分鐘
+  @default_limit_trace 900
 
   # ---- 狀態結構 ----
   # %{
@@ -92,15 +96,15 @@ defmodule Kantele.Quest.OpenQuest do
     now = Map.get(opts, :now) || :os.system_time(:second)
 
     cond do
-      not (type in [:capture, :judge, :shen, :trace]) ->
+      type not in [:capture, :judge, :shen, :trace] ->
         {:error, :invalid_type}
 
       true ->
         do_create(type, player_id, level, combat_exp, rng, now, opts)
     end
-end
+  end
 
-defp do_create(type, player_id, level, combat_exp, rng, now, opts) do
+  defp do_create(type, player_id, level, combat_exp, rng, now, opts) do
     # 選取隨機地點（LPC NPC_D->random_place({ "西域", ... }））
     places = select_places(type, rng, Map.get(opts, :places))
 
@@ -113,12 +117,14 @@ defp do_create(type, player_id, level, combat_exp, rng, now, opts) do
 
     # 落地所有 NPC（LPC NPC_D->place_npc(npc, 0, {place}））
     npcs = spawn_all_npcs(npcs_specs, task_id)
+
     case npcs do
       {:error, reason} ->
         # 回滾：銷毀已落地的 NPC
         Enum.each(Map.values(npcs_specs), fn spec ->
           QuestTarget.unregister(spec.id)
         end)
+
         {:error, reason}
 
       {:ok, npcs_map} ->
@@ -136,10 +142,14 @@ defp do_create(type, player_id, level, combat_exp, rng, now, opts) do
           cancelled?: false
         }
 
-        {:ok, _pid} = GenServer.start_link(__MODULE__, task, name: {:via, Registry, {OpenQuestRegistry, task_id}})
+        {:ok, _pid} =
+          GenServer.start_link(__MODULE__, task,
+            name: {:via, Registry, {OpenQuestRegistry, task_id}}
+          )
+
         {:ok, task}
     end
-end
+  end
 
   @doc "查詢任務狀態（{:ok, task} 或 {:error, :not_found}）"
   def get(task_id) when is_binary(task_id) do
@@ -181,6 +191,7 @@ end
     case handle_npc_death(task, npc_id) do
       {:ok, new_task} ->
         {:reply, {:ok, new_task.stage}, new_task}
+
       {:error, reason} ->
         {:reply, {:error, reason}, task}
     end
@@ -219,6 +230,7 @@ end
 
       true ->
         npc = entry
+
         stage_key =
           Enum.find_value(npcs, fn {stage, n} ->
             if n.id == npc_id, do: stage, else: nil
@@ -234,10 +246,15 @@ end
 
         result =
           case task.type do
-            :capture -> handle_capture_death(task, npcs2, npc_id)
+            :capture ->
+              handle_capture_death(task, npcs2, npc_id)
+
             :shen ->
               {:ok, %{task | stage: :completed, npcs: npcs2}}
-            :judge -> handle_judge_death(task, npcs2, npc_id)
+
+            :judge ->
+              handle_judge_death(task, npcs2, npc_id)
+
             :trace ->
               {:ok, %{task | stage: :completed, npcs: npcs2}}
           end
@@ -325,7 +342,9 @@ end
     }
 
   defp select_places(:capture, rng, _places) do
-    allowed = QuestTargetNPC.allowed_places(0)  # 捕殺任務不限經驗門檻，使用全部地點
+    # 捕殺任務不限經驗門檻，使用全部地點
+    allowed = QuestTargetNPC.allowed_places(0)
+
     [place1, place2, place3] =
       Enum.map(1..3, fn _ ->
         case QuestTargetNPC.place_npc(allowed_places: allowed, rng: rng) do
@@ -333,6 +352,7 @@ end
           :error -> "西域"
         end
       end)
+
     %{place1: place1, place2: place2, place3: place3}
   end
 
@@ -341,6 +361,7 @@ end
 
   defp select_places(:judge, rng, _places) do
     allowed = QuestTargetNPC.allowed_places(0)
+
     [place1, place2] =
       Enum.map(1..2, fn _ ->
         case QuestTargetNPC.place_npc(allowed_places: allowed, rng: rng) do
@@ -348,6 +369,7 @@ end
           :error -> "西域"
         end
       end)
+
     %{place1: place1, place2: place2}
   end
 
@@ -356,6 +378,7 @@ end
 
   defp select_places(:trace, rng, _places) do
     allowed = QuestTargetNPC.allowed_places(0)
+
     [place1, place2] =
       Enum.map(1..2, fn _ ->
         case QuestTargetNPC.place_npc(allowed_places: allowed, rng: rng) do
@@ -363,6 +386,7 @@ end
           :error -> "西域"
         end
       end)
+
     %{place1: place1, place2: place2}
   end
 
@@ -371,6 +395,7 @@ end
 
   defp select_places(:shen, rng, _places) do
     allowed = QuestTargetNPC.allowed_places(0)
+
     case QuestTargetNPC.place_npc(allowed_places: allowed, rng: rng) do
       {:ok, %{place: p}} -> %{place1: p}
       :error -> %{place1: "西域"}
@@ -388,8 +413,7 @@ end
 
     Enum.map(specs, fn spec ->
       place = spec.place
-      {_ok, placement} =
-        QuestTargetNPC.place_npc(allowed_places: [place], rng: rng)
+      {_ok, placement} = QuestTargetNPC.place_npc(allowed_places: [place], rng: rng)
 
       npc_spec =
         QuestTargetNPC.build_spec(
@@ -416,8 +440,7 @@ end
 
     Enum.map(specs, fn spec ->
       place = spec.place
-      {_ok, placement} =
-        QuestTargetNPC.place_npc(allowed_places: [place], rng: rng)
+      {_ok, placement} = QuestTargetNPC.place_npc(allowed_places: [place], rng: rng)
 
       npc_spec =
         QuestTargetNPC.build_spec(
@@ -445,8 +468,7 @@ end
 
     Enum.map(specs, fn spec ->
       place = spec.place
-      {_ok, placement} =
-        QuestTargetNPC.place_npc(allowed_places: [place], rng: rng)
+      {_ok, placement} = QuestTargetNPC.place_npc(allowed_places: [place], rng: rng)
 
       npc_spec =
         QuestTargetNPC.build_spec(
@@ -472,8 +494,7 @@ end
 
     Enum.map(specs, fn spec ->
       place = spec.place
-      {_ok, placement} =
-        QuestTargetNPC.place_npc(allowed_places: [place], rng: rng)
+      {_ok, placement} = QuestTargetNPC.place_npc(allowed_places: [place], rng: rng)
 
       shen_align = if rng.(2) == 1, do: :bad, else: :good
 
@@ -501,18 +522,26 @@ end
   defp spawn_one([], acc, _task_id), do: {:ok, acc}
 
   defp spawn_one([{stage, spec} | rest], acc, task_id) do
-    case QuestTargetNPC.spawn(placement: %{place: spec.place, room_id: spec.room_id},
-                             quester: spec.quester,
-                             quest_ob: task_id,
-                             level: spec.level,
-                             combat_exp: spec.combat_exp,
-                             shen_align: spec.shen_align,
-                             rng: &:rand.uniform/1,
-                             name_rng: &:rand.uniform/1,
-                             now: spec.born_time) do
+    case QuestTargetNPC.spawn(
+           placement: %{place: spec.place, room_id: spec.room_id},
+           quester: spec.quester,
+           quest_ob: task_id,
+           level: spec.level,
+           combat_exp: spec.combat_exp,
+           shen_align: spec.shen_align,
+           rng: &:rand.uniform/1,
+           name_rng: &:rand.uniform/1,
+           now: spec.born_time
+         ) do
       {:ok, spawned_spec} ->
         # NPC 已落地並註冊到 QuestTarget；記錄其 id 與房間
-        npcs = Map.put(acc, stage, Map.merge(spec, %{id: spawned_spec.id, room_id: spawned_spec.room_id, alive: true}))
+        npcs =
+          Map.put(
+            acc,
+            stage,
+            Map.merge(spec, %{id: spawned_spec.id, room_id: spawned_spec.room_id, alive: true})
+          )
+
         spawn_one(rest, npcs, task_id)
 
       {:error, _reason} ->
@@ -531,16 +560,43 @@ end
 
   @doc false
   def task_rewards(:capture, level),
-    do: %{exp: 250 * level, potential: 100 * level, score: 40 * level, weiwang: 10 * level, coins: 200 * level}
+    do: %{
+      exp: 250 * level,
+      potential: 100 * level,
+      score: 40 * level,
+      weiwang: 10 * level,
+      coins: 200 * level
+    }
+
   @doc false
   def task_rewards(:shen, level),
-    do: %{exp: 400 * level, potential: 150 * level, score: 60 * level, weiwang: 15 * level, coins: 250 * level}
+    do: %{
+      exp: 400 * level,
+      potential: 150 * level,
+      score: 60 * level,
+      weiwang: 15 * level,
+      coins: 250 * level
+    }
+
   @doc false
   def task_rewards(:judge, level),
-    do: %{exp: 180 * level, potential: 80 * level, score: 30 * level, weiwang: 5 * level, coins: 120 * level}
+    do: %{
+      exp: 180 * level,
+      potential: 80 * level,
+      score: 30 * level,
+      weiwang: 5 * level,
+      coins: 120 * level
+    }
+
   @doc false
   def task_rewards(:trace, level),
-    do: %{exp: 200 * level, potential: 90 * level, score: 35 * level, weiwang: 6 * level, coins: 150 * level}
+    do: %{
+      exp: 200 * level,
+      potential: 90 * level,
+      score: 35 * level,
+      weiwang: 6 * level,
+      coins: 150 * level
+    }
 
   defp rand_between(min, max) when is_integer(min) and is_integer(max) and min <= max do
     min + :rand.uniform(max - min + 1) - 1

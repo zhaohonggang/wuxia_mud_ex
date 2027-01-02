@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YintuoluoZhua do
   @moduledoc """
   武学实装「yintuoluo-zhua」（源 yintuoluo-zhua.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -91,7 +91,7 @@ defmodule Kantele.Combat.Skills.YintuoluoZhua do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "你必须空手练习！\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -100,7 +100,8 @@ defmodule Kantele.Combat.Skills.YintuoluoZhua do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够因陀罗爪。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -111,7 +112,7 @@ defmodule Kantele.Combat.Skills.YintuoluoZhua do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练因陀罗爪必须空手。\n"}
 
       Stats.skill(stats, "buddhism") < 250 ->
@@ -120,7 +121,7 @@ defmodule Kantele.Combat.Skills.YintuoluoZhua do
       Stats.skill(stats, "force") < 250 ->
         {:error, "你的内功火候不够，无法学因陀罗爪。\n"}
 
-      (Stats.dex(stats) < 30) or (Stats.str(stats) < 30) or (Stats.int(stats) < 30) ->
+      Stats.dex(stats) < 30 or Stats.str(stats) < 30 or Stats.int(stats) < 30 ->
         {:error, "你的先天不够，无法学因陀罗爪。\n"}
 
       not is_nil(max_neili) and max_neili < 2500 ->

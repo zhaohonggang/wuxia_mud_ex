@@ -41,7 +41,10 @@ defmodule Kantele.World.Wudu.Huxue2.TrainTest do
 
   defp output_text(conn) do
     conn.output
-    |> Enum.map(fn %Conn.Text{data: data} -> data; _ -> "" end)
+    |> Enum.map(fn
+      %Conn.Text{data: data} -> data
+      _ -> ""
+    end)
     |> Enum.join("")
   end
 
@@ -80,8 +83,7 @@ defmodule Kantele.World.Wudu.Huxue2.TrainTest do
 
   describe "安全降级" do
     test "别的房间 → :not_handled" do
-      assert :not_handled =
-               Train.run(conn(), params(room_id: "city:kedian"))
+      assert :not_handled = Train.run(conn(), params(room_id: "city:kedian"))
     end
 
     test "别的动词 → :not_handled" do

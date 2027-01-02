@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PixieJian.Pi do
   @moduledoc """
   perform「群邪辟易」（对照 `kungfu/skill/pixie-jian/pi.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 武器为 sword/pin 或无武器 →
   辟邪剑法>=120 → 真气>=200 → 持械时激发 sword 为辟邪剑法、空手时准备
   unarmed 为辟邪剑法 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Pi do
   `finger_name[random(6)]` 六指之一）；随后由目标侧判定
   `ap/2 + random(ap) > 目标闪避`（`ap = 轻功`）取 `count = ap/4`（命中）或
   `ap/8`（未命中），并连出 9 击，攻击方扣 100 真气、忙乱 `1 + random(7)`。
-
+  
   核对说明：
   - `me->add_temp("apply/attack|apply/damage|apply/unarmed_damage", ±count)`
     三组临时加成折入目标侧逐击（attack 类折入命中判定、damage 类折入每击伤害），
@@ -294,6 +294,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Pi do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

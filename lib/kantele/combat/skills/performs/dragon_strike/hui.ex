@@ -1,17 +1,17 @@
 defmodule Kantele.Combat.Skills.Performs.DragonStrike.Hui do
   @moduledoc """
   perform「亢龙有悔」（source dragon-strike/hui.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 内功>=360 →
   内力上限>=5000 → 降龙十八掌>=240 → 激发 strike 为降龙十八掌 → 准备降龙十八掌 →
   真气>=1000 → 目标存活。
-
+  
   三掌连击（`ap = strike + str*5` 恒定），各掌目标防御不同：
   - 第一掌 `dp = dodge + dex*5`，命中 `damage = ap + random(ap/2)`、创伤 40%；
   - 第二掌 `dp = parry + int*5`，命中同上、创伤 50%；
   - 第三掌 `dp = force + con*5`，命中同上、创伤 60%；收掌后攻击方忙乱 `3+random(4)`、
     扣 `400 + random(600)` 真气。
-
+  
   核对说明：
   - 起手广播与命中判定依赖目标 `dodge/parry/force` 与 `dex/int/con`，故三掌整体在
     目标侧 `resolve_incoming/4` 完成；攻击方忙乱/扣气经 `combat/perform-feedback` 回执；

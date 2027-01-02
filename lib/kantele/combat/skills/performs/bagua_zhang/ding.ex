@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.BaguaZhang.Ding do
   @moduledoc """
   perform「背心钉」（source bagua-zhang/ding.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -40,7 +40,9 @@ defmodule Kantele.Combat.Skills.Performs.BaguaZhang.Ding do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -93,7 +95,8 @@ defmodule Kantele.Combat.Skills.Performs.BaguaZhang.Ding do
       Stats.mapped(stats, "strike") != "bagua-zhang" ->
         {:error, "你没有激发八卦掌，难以施展#{@move_name}。\n"}
 
-      Stats.prepared_perform(stats, "strike") == nil or String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "bagua-zhang" ->
+      Stats.prepared_perform(stats, "strike") == nil or
+          String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "bagua-zhang" ->
         {:error, "你没有准备八卦掌，难以施展#{@move_name}。\n"}
 
       true ->

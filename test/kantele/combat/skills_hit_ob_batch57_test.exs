@@ -89,7 +89,11 @@ defmodule Kantele.Combat.SkillsHitObBatch57Test do
       atk(Map.merge(base, overrides),
         neili: 500,
         weapon_name: "长剑",
-        mapped: %{"sword" => "huashan-jian", "parry" => "kuangfeng-jian", "force" => "zixia-shengong"}
+        mapped: %{
+          "sword" => "huashan-jian",
+          "parry" => "kuangfeng-jian",
+          "force" => "zixia-shengong"
+        }
       )
     end
 
@@ -133,7 +137,9 @@ defmodule Kantele.Combat.SkillsHitObBatch57Test do
 
       for key <- ["sword", "parry", "force"] do
         a = put_in(hs_atk().mapped[key], "other-skill")
-        assert {0, nil, [], %{plain_damage: 25}} = HuashanJian.hit_ob(a, v, 100, 0, miss_two_rng())
+
+        assert {0, nil, [], %{plain_damage: 25}} =
+                 HuashanJian.hit_ob(a, v, 100, 0, miss_two_rng())
       end
     end
 
@@ -173,6 +179,7 @@ defmodule Kantele.Combat.SkillsHitObBatch57Test do
       assert SunFinger.hit_ob(a, vic(%{}, busy: 1), 200, 0, min_rng()) == {0, nil}
       assert SunFinger.hit_ob(a, vic(), 149, 0, min_rng()) == {0, nil}
       assert SunFinger.hit_ob(%{a | neili: 300}, vic(), 200, 0, min_rng()) == {0, nil}
+
       assert SunFinger.hit_ob(atk(%{"sun-finger" => 100}, neili: 301), vic(), 200, 0, min_rng()) ==
                {0, nil}
     end
@@ -197,10 +204,22 @@ defmodule Kantele.Combat.SkillsHitObBatch57Test do
 
   describe "sanwu-shou" do
     test "neili<200 或本技能<120 → 不触发" do
-      assert SanwuShou.hit_ob(atk(%{"sanwu-shou" => 120}, neili: 199), vic(%{}, shen: 10), 200, 0, max_rng()) ==
+      assert SanwuShou.hit_ob(
+               atk(%{"sanwu-shou" => 120}, neili: 199),
+               vic(%{}, shen: 10),
+               200,
+               0,
+               max_rng()
+             ) ==
                {0, nil}
 
-      assert SanwuShou.hit_ob(atk(%{"sanwu-shou" => 119}, neili: 200), vic(%{}, shen: 10), 200, 0, max_rng()) ==
+      assert SanwuShou.hit_ob(
+               atk(%{"sanwu-shou" => 119}, neili: 200),
+               vic(%{}, shen: 10),
+               200,
+               0,
+               max_rng()
+             ) ==
                {0, nil}
     end
 

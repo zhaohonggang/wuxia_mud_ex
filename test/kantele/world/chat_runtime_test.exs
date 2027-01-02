@@ -169,7 +169,7 @@ defmodule Kantele.World.ChatRuntimeTest do
   describe "Loader 挂载" do
     @tag :world_data
     test "jinhua 的 chat_chance/chats 组装为 ChatChance + ChatAction 行为树节点" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       jinhua = Enum.find(world.characters, &String.contains?(&1.name, "金花"))
       assert jinhua != nil
 
@@ -195,7 +195,7 @@ defmodule Kantele.World.ChatRuntimeTest do
 
     @tag :world_data
     test "全世界的闲聊节点都用 ChatChance（回归：不得回退到裸 Random）" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       # 找出真正带 ChatAction 的 NPC：loader.build_brain/2 把闲聊挂成
       # Sequence[ ConditionalSelector[Condition, ChatAction], base ]。

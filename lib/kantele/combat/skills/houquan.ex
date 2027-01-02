@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.Houquan do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N单腿微曲，忽的向前扑出，一式「仙猴摘桃」，二爪直出，抓向$n的双眼",
@@ -132,7 +131,7 @@ defmodule Kantele.Combat.Skills.Houquan do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练猴拳必须空手。\n"}
 
       Stats.skill(stats, "force") < 30 ->
@@ -158,9 +157,9 @@ defmodule Kantele.Combat.Skills.Houquan do
   def perform_list() do
     %{"zhen" => Kantele.Combat.Skills.Performs.Houquan.Zhen}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

@@ -17,7 +17,6 @@ defmodule Kantele.World.RoomActions.Jueqing.Xiangfang1Test.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.Jueqing.Xiangfang1Test do
   @moduledoc """
   P5-4aq-B：`d/jueqing/xiangfang1.c` 的 `do_turn` / `do_jump`。
@@ -54,8 +53,11 @@ defmodule Kantele.World.RoomActions.Jueqing.Xiangfang1Test do
         Map.get(overrides, :vitals, %{})
       )
 
-    combat =
-      %{Combat.new() | busy: Map.get(overrides, :busy, 0), enemies: Map.get(overrides, :enemies, [])}
+    combat = %{
+      Combat.new()
+      | busy: Map.get(overrides, :busy, 0),
+        enemies: Map.get(overrides, :enemies, [])
+    }
 
     %PlayerMeta{vitals: vitals, stats: Stats.new(), combat: combat, temp: %{}}
   end
@@ -81,7 +83,8 @@ defmodule Kantele.World.RoomActions.Jueqing.Xiangfang1Test do
     }
   end
 
-  defp run(conn, verb, arg), do: Xiangfang1.run(conn, %{verb: verb, trailing: arg, room_id: conn.character.room_id})
+  defp run(conn, verb, arg),
+    do: Xiangfang1.run(conn, %{verb: verb, trailing: arg, room_id: conn.character.room_id})
 
   defp texts(conn) do
     Enum.flat_map(conn.output, fn
@@ -114,7 +117,10 @@ defmodule Kantele.World.RoomActions.Jueqing.Xiangfang1Test do
       conn = conn_in(room_id)
       conn2 = run(conn, "turn", "pen")
       assert Room.get_state_by_id(room_id, "marks/转") == 1
-      assert Enum.any?(publishes(conn2), fn {_c, t} -> String.contains?(t, "露出") and String.contains?(t, "洞口") end)
+
+      assert Enum.any?(publishes(conn2), fn {_c, t} ->
+               String.contains?(t, "露出") and String.contains?(t, "洞口")
+             end)
     end
 
     test "第二次 turn pen → 删 marks/转 + 广播封洞", %{room_id: room_id} do
@@ -195,4 +201,3 @@ defmodule Kantele.World.RoomActions.Jueqing.Xiangfang1Test do
     end
   end
 end
-

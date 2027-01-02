@@ -23,7 +23,13 @@ defmodule Kantele.World.NpcActions.ExchangeTest do
     }
   end
 
-  defp params(trailing), do: %{verb: "exchange", trailing: trailing, room_id: @room_id, npc: %Kalevala.Character{name: "店小二"}}
+  defp params(trailing),
+    do: %{
+      verb: "exchange",
+      trailing: trailing,
+      room_id: @room_id,
+      npc: %Kalevala.Character{name: "店小二"}
+    }
 
   @present "clone_lib:puti1"
   # !ob 分支依赖世界数据里「没有定义」的物品。全量套件里其它测试会加载
@@ -39,8 +45,7 @@ defmodule Kantele.World.NpcActions.ExchangeTest do
       meta: %{}
     })
 
-    saved =
-      Map.new(@absent, fn id -> {id, Kantele.World.Items.get(id)} end)
+    saved = Map.new(@absent, fn id -> {id, Kantele.World.Items.get(id)} end)
 
     Enum.each(@absent, &Kantele.World.Items.delete/1)
 
@@ -77,7 +82,8 @@ defmodule Kantele.World.NpcActions.ExchangeTest do
     end
 
     test "其他房间 → :not_handled" do
-      assert :not_handled = Exchange.run(conn(10), params("血菩提") |> Map.put(:room_id, "city:shuyuan"))
+      assert :not_handled =
+               Exchange.run(conn(10), params("血菩提") |> Map.put(:room_id, "city:shuyuan"))
     end
   end
 

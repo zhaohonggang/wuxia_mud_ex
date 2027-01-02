@@ -214,9 +214,7 @@ defmodule Kantele.World.MirrorDaemon do
         }
 
         announce(
-          "{color foreground=\"yellow\"}【 宝  镜 】{/color} #{player.name} 将 #{task.owner} 的 #{
-            task_name
-          } 送还，获得丰厚奖赏！\n"
+          "{color foreground=\"yellow\"}【 宝  镜 】{/color} #{player.name} 将 #{task.owner} 的 #{task_name} 送还，获得丰厚奖赏！\n"
         )
 
         # 里程碑奖励在 give_task 命令里已处理

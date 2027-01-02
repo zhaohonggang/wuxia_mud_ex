@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
   @moduledoc """
   exert「tan」（source hamagong/tan.c，inherit F_SSERVER）
-
+  
   门槛（按 `.c` 顺序）：房间非 `no_fight` → 目标存在且非自身 → 非比武对手 →
   基本毒技>=80 → 蛤蟆功>=100 → 真气>=500 → 手中有 `handing` 的毒药 →
   该物有 `poison` → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
   扣 200 真气；随后以 `真气/2 + random(真气)` 对目标真气判定，不足则被震开；
   否则以 `poison/2 + force` 对目标 `dodge*3/2` 判定，命中则施加毒药，
   否则被避开；最后消耗手中毒药。
-
+  
   核对说明：
   - `.c` 在攻击方一处 `message_combatd` 汇总全部文案；引擎把「被震开 / 被避开 /
     中毒」三段分支放在目标侧 `resolve_incoming/4` 结算（与 `force/shot.c` 的真实
@@ -271,7 +271,11 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
 
             poison_type ->
               conditions =
-                Map.put(get_session(conn, "conditions") || %{}, poison_type, Map.get(data, :poison))
+                Map.put(
+                  get_session(conn, "conditions") || %{},
+                  poison_type,
+                  Map.get(data, :poison)
+                )
 
               put_session(conn, "conditions", conditions)
           end
@@ -286,6 +290,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tan do
       end
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // 弹射毒药
   # 

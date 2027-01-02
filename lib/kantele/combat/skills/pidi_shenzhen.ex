@@ -47,7 +47,8 @@ defmodule Kantele.Combat.Skills.PidiShenzhen do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够，没有办法练习辟地神针。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

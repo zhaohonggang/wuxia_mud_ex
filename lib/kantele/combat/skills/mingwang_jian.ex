@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.MingwangJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N怒目圆睁，使出一招「不动」，手中$w一抖，直刺$n的$l",
@@ -132,7 +131,8 @@ defmodule Kantele.Combat.Skills.MingwangJian do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够，练不了不动明王剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -151,9 +151,9 @@ defmodule Kantele.Combat.Skills.MingwangJian do
       "xiang" => Kantele.Combat.Skills.Performs.MingwangJian.Xiang
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

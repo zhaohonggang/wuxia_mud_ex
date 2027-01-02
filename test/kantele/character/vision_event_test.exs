@@ -26,13 +26,16 @@ defmodule Kantele.Character.VisionEventTest do
   end
 
   defp message_event(attrs) do
-    struct!(%Event.Message{
-      channel_name: "rooms:test:room",
-      type: "vision",
-      text: "{npc}抖出一柄长剑握在手中。",
-      character: character("player-1", "张三"),
-      id: "msg-1"
-    }, attrs)
+    struct!(
+      %Event.Message{
+        channel_name: "rooms:test:room",
+        type: "vision",
+        text: "{npc}抖出一柄长剑握在手中。",
+        character: character("player-1", "张三"),
+        id: "msg-1"
+      },
+      attrs
+    )
   end
 
   describe "interested?/1" do
@@ -131,7 +134,9 @@ defmodule Kantele.Character.VisionEventTest do
   defp output_text(conn) do
     conn.output
     |> Enum.flat_map(fn
-      %Kalevala.Character.Conn.Text{data: data} -> [IO.iodata_to_binary(data)]
+      %Kalevala.Character.Conn.Text{data: data} ->
+        [IO.iodata_to_binary(data)]
+
       %Kalevala.Character.Conn.EventText{text: %Kalevala.Character.Conn.Text{data: data}} ->
         [IO.iodata_to_binary(data)]
 

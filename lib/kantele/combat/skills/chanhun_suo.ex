@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.ChanhunSuo do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N单手一扬，一招「虐目」，手中$w抖得笔直，直点$n的双眼",
@@ -153,9 +152,9 @@ defmodule Kantele.Combat.Skills.ChanhunSuo do
       "suo" => Kantele.Combat.Skills.Performs.ChanhunSuo.Suo
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

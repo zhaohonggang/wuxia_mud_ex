@@ -19,7 +19,18 @@ defmodule Kantele.Character.FcryptCommandTest do
 
   defp arch() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "arch-1",
@@ -28,13 +39,29 @@ defmodule Kantele.Character.FcryptCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{"wiz_level" => 5},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
   defp wizard() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "wiz-1",
@@ -43,13 +70,29 @@ defmodule Kantele.Character.FcryptCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{"wiz_level" => 1},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
   defp mortal() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "mortal-1",
@@ -58,7 +101,12 @@ defmodule Kantele.Character.FcryptCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
@@ -76,9 +124,11 @@ defmodule Kantele.Character.FcryptCommandTest do
     :ok = File.write(@tmp_c_file, "test content\n")
     :ok = File.write(@tmp_h_file, "header content\n")
     :ok = File.write(@tmp_txt_file, "text content\n")
+
     on_exit(fn ->
       File.rm_rf(@tmp_dir)
     end)
+
     :ok
   end
 

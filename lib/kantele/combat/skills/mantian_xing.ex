@@ -53,7 +53,8 @@ defmodule Kantele.Combat.Skills.MantianXing do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练满天星。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

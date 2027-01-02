@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.QingliangJian.Ming do
   @moduledoc """
   禅心自明「ming」（对照 `kungfu/skill/qingliang-jian/ming.c`）
-
+  
   清凉剑法单体攻击：需持剑、内功>=100、清凉剑法>=80、激发 sword 为清凉剑法、
   真气>=80、目标存活。命中判定
   `ap*2/3 + random(ap) > 目标parry`（ap = sword）：命中造成
   `ap/3 + random(ap/2)`（外伤 20%）并扣 40 真气、忙乱 2；
   未命中扣 20 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子在攻击方广播，命中/落空在目标侧结算。

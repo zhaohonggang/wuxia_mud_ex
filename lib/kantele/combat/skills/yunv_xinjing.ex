@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.YunvXinjing do
   @moduledoc """
   玉女心经（对照 `kungfu/skill/yunv-xinjing.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 素心诀/玄门内功/先天功/全真心法 共存。
-
+  
   核对说明：
   - LPC `valid_learn` 的「无性」性别限制与 `max_neili>=2000` 检查
     （`valid_learn/1` 仅有 stats，无 vitals）未实现。
@@ -39,14 +39,26 @@ defmodule Kantele.Combat.Skills.YunvXinjing do
 
       case {wst, Map.get(attacker.mapped, "sword"), Map.get(attacker.mapped, "whip")} do
         {"sword", "suxin-jian", _} ->
-          yunv_wound(attacker, lvl, div(lvl, 5), rng,
-            "$N手中" <> attacker.weapon_name <>
-              "忽的一振，将玉女心经功力运于剑端，漫出无边寒意。\n")
+          yunv_wound(
+            attacker,
+            lvl,
+            div(lvl, 5),
+            rng,
+            "$N手中" <>
+              attacker.weapon_name <>
+              "忽的一振，将玉女心经功力运于剑端，漫出无边寒意。\n"
+          )
 
         {"whip", _, "yinsuo-jinling"} ->
-          yunv_wound(attacker, lvl, div(lvl, 4), rng,
-            "$N一声娇喝，将玉女心经功力运至" <> attacker.weapon_name <>
-              "之上，姿势妙曼，令人肃然起敬。\n")
+          yunv_wound(
+            attacker,
+            lvl,
+            div(lvl, 4),
+            rng,
+            "$N一声娇喝，将玉女心经功力运至" <>
+              attacker.weapon_name <>
+              "之上，姿势妙曼，令人肃然起敬。\n"
+          )
 
         _ ->
           {0, nil}
@@ -122,13 +134,12 @@ defmodule Kantele.Combat.Skills.YunvXinjing do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
-
 end
 
 defmodule Kantele.Combat.Skills.YunvXinjing.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/yunv-xinjing/powerup.c`）
-
+  
   需 150 内力，耗 100；临时提升 attack=defense=玉女/3，持续 玉女 秒；
   战斗中 busy 1..3 轮。
   """

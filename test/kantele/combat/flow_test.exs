@@ -191,7 +191,12 @@ defmodule Kantele.Combat.FlowTest do
     conn =
       Enum.reduce_while(1..30, build_conn(b), fn _, acc ->
         current = current_character(acc)
-        rebusy = %{current | meta: %{current.meta | combat: Combat.start_busy(current.meta.combat, 3)}}
+
+        rebusy = %{
+          current
+          | meta: %{current.meta | combat: Combat.start_busy(current.meta.combat, 3)}
+        }
+
         next =
           CombatEvent.incoming(
             build_conn(rebusy),
@@ -213,10 +218,15 @@ defmodule Kantele.Combat.FlowTest do
     a = player()
     initial_boar = boar(vitals: [qi: 8, max_qi: 150])
 
+    # status 在死亡结算时才被置为尸体文案，存活期间是 nil，
+    # 因此谓词必须 nil 安全（do_rounds/8 每回合都会调用它）。
     {_all_text, conn, final_boar, rounds} =
-      # status 在死亡结算时才被置为尸体文案，存活期间是 nil，
-      # 因此谓词必须 nil 安全（do_rounds/8 每回合都会调用它）。
-      exchange_rounds(a, initial_boar, fn ch -> is_binary(ch.status) and ch.status =~ "尸体" end, 40)
+      exchange_rounds(
+        a,
+        initial_boar,
+        fn ch -> is_binary(ch.status) and ch.status =~ "尸体" end,
+        40
+      )
 
     # 击杀奖励消息是死亡结算的权威信号
     assert_receive %Event{topic: "combat/enemy-died", data: data}, @recv_timeout

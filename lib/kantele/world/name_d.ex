@@ -63,6 +63,7 @@ defmodule Kantele.World.NameD do
     ensure_table()
 
     path = name_path(name)
+
     case :ets.lookup(@table, path) do
       [{^path, old}] ->
         ids = String.split(old, "/")
@@ -95,14 +96,17 @@ defmodule Kantele.World.NameD do
     end
 
     path = name_path(name)
+
     case :ets.lookup(@table, path) do
       [] ->
         :ets.insert(@table, {path, id})
 
       [{^path, old}] ->
         ids = String.split(old, "/")
+
         if id in ids do
-          :ok # already exist
+          # already exist
+          :ok
         else
           :ets.insert(@table, {path, Enum.join([id | ids], "/")})
         end
@@ -135,9 +139,11 @@ defmodule Kantele.World.NameD do
       true ->
         # assure_map_name：清理掉已失效的 id（离线/不存在），再检查重复
         path = name_path(name)
+
         case :ets.lookup(@table, path) do
           [] ->
-            nil # 没人用这个名字，可用
+            # 没人用这个名字，可用
+            nil
 
           [{^path, id_list}] ->
             valid_ids = filter_really_exist(name, String.split(id_list, "/"))
@@ -145,7 +151,8 @@ defmodule Kantele.World.NameD do
             case valid_ids do
               [] ->
                 :ets.delete(@table, path)
-                nil # 没有 id 匹配了，删除记录，名字可用
+                # 没有 id 匹配了，删除记录，名字可用
+                nil
 
               [_ | _] ->
                 "这个名字和 #{Enum.join(valid_ids, "/")} 的名字重复了。"
@@ -189,6 +196,7 @@ defmodule Kantele.World.NameD do
     ensure_table()
 
     path = name_path(name)
+
     case :ets.lookup(@table, path) do
       [{^path, id_list}] ->
         id_list
@@ -296,6 +304,7 @@ defmodule Kantele.World.NameD do
             Enum.each(names, fn %{name: name, ids: id_list} ->
               :ets.insert(@table, {{:name, name}, id_list})
             end)
+
             %{}
 
           _ ->

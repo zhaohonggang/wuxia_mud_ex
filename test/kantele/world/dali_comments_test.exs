@@ -29,7 +29,7 @@ end
 defmodule Kantele.World.DaliCommentsTest do
   @moduledoc """
   #58 `data/world/dali.comments.txt`（1399 行 / 58 块）清理回归测试。
-
+  
   覆盖：
   - `bing` / `duanwuwei` / `guanjia` / `jiading` engage.handler 接线；
   - `xiaoer` dali_xiaoer accept（>= 500 置 rent_paid，< 500 / 非钱币拒收）；
@@ -69,7 +69,7 @@ defmodule Kantele.World.DaliCommentsTest do
   @title_jiading "大理镇南王府家臣"
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do

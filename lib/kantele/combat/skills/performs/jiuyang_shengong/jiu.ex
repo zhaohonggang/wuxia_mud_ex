@@ -159,7 +159,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Jiu do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -212,6 +212,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Jiu do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

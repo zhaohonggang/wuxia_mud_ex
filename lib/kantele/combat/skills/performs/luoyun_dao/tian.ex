@@ -1,9 +1,9 @@
 defmodule Kantele.Combat.Skills.Performs.LuoyunDao.Tian do
   @moduledoc """
   天刀落云式「tian」（对照 `kungfu/skill/luoyun-dao/tian.c`）
-
+  
   洛云刀法连击绝招：消耗真气 `attack_time*20`，对战斗中对手出招。
-
+  
   核对说明：
   - LPC 仅 `level:luoyun-dao>=100`；本版逐条对齐各门槛；
   - `attack_time = 4 + random(ap/40)`（初值 4，上限 8）；

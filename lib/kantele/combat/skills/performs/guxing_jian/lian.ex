@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
   @moduledoc """
   九星连珠「lian」（对照 `kungfu/skill/guxing-jian/lian.c`，inherit F_SSERVER）
-
+  
   孤星剑法（剑 sword）连击绝招：要求真气 >= 300、guxing-jian >= 100、剑已激发
   映射；按 sword 与 dodge 判定命中，随后连续 do_attack（attack_time 次）。
-
+  
   LPC 命中后循环 do_attack(attack_time) 多次连击（attack_time 起始 4，随 ap/40
   增加，上限 8，消耗 neili = attack_time*20，busy = 1+random(attack_time)）。
   已落地：命中后经 Performs.feedback 回传 neili 自耗与忙乱，再逐轮重放 attack_time
@@ -230,7 +230,13 @@ defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
     victim_fighter = Fighter.from_character(character)
     round = Engine.attack_round(fighter, victim_fighter)
 
-    bindings = [n1: attacker.name, n2: character.name, limb: round.limb, weapon: fighter.weapon_name || "拳头"]
+    bindings = [
+      n1: attacker.name,
+      n2: character.name,
+      limb: round.limb,
+      weapon: fighter.weapon_name || "拳头"
+    ]
+
     text = Messages.interpolate(IO.iodata_to_binary(round.segments), bindings)
     conn = Broadcast.publish(conn, text)
 
@@ -244,10 +250,12 @@ defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
 
     # 伤害/创伤落地
     damage = round.damage + round.plain_damage
+
     {conn, character} =
       case {round.outcome, damage > 0 or round.wounded > 0} do
         {:hit, true} ->
           apply_extra_hit(conn, character, %{damage: damage, wounded: round.wounded})
+
         _ ->
           {conn, character}
       end
@@ -258,6 +266,7 @@ defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
   defp still_fighting?(%{meta: %{combat: %Combat{} = combat}}, attacker) do
     not combat.dead and Combat.enemy?(combat, attacker.id)
   end
+
   defp still_fighting?(_character, _attacker), do: false
 
   defp apply_round_conditions(conn, character, conditions) when is_list(conditions) do
@@ -266,18 +275,22 @@ defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
         char = read_character(conn)
         combat = Combat.start_busy(char.meta.combat, rounds)
         put_character(conn, %{char | meta: %{char.meta | combat: combat}})
+
       {cnd, para}, conn when is_binary(cnd) and is_map(para) ->
         ConditionEvent.apply_poison_condition(conn, cnd, para)
+
       _other, conn ->
         conn
     end)
   end
+
   defp apply_round_conditions(_conn, _character, _conditions), do: _conn
 
   defp apply_victim_neili(character, amount) when is_integer(amount) and amount > 0 do
     vitals = character.meta.vitals
     put_vitals(character, %{vitals | neili: max(vitals.neili - amount, 0)})
   end
+
   defp apply_victim_neili(character, _amount), do: character
 
   defp apply_extra_hit(conn, character, data) do
@@ -321,6 +334,7 @@ defmodule Kantele.Combat.Skills.Performs.GuxingJian.Lian do
 
   defp read_character(%{private: %{update_character: character}}) when not is_nil(character),
     do: character
+
   defp read_character(%{character: character}), do: character
 
   defp ref(character),

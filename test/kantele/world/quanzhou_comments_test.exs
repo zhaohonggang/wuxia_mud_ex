@@ -28,7 +28,9 @@ defmodule Kantele.World.QuanzhouCommentsTest do
   test "trap.ex 按 UCL condition 识别并派发 quanzhou_xijie_guard" do
     room = %{
       id: "quanzhou:xijie",
-      exit_vetoes: [%{condition: "quanzhou_xijie_guard(me, dir)", direction: "west", message: @block_msg}]
+      exit_vetoes: [
+        %{condition: "quanzhou_xijie_guard(me, dir)", direction: "west", message: @block_msg}
+      ]
     }
 
     assert {:block, @block_msg, []} = Trap.dispatch(room, mover("男性"), "west")
@@ -46,6 +48,7 @@ defmodule Kantele.World.QuanzhouCommentsTest do
     assert {:say, ["红毛鬼瞪着你，看了半天。"]} = NpcGreeting.greet(npc, mover("男性"))
 
     armed = %{npc | meta: %{startroom: "quanzhou:chiqian"}}
+
     assert {:say, ["红毛鬼抬手就是一枪，“砰”的一团火焰从枪口窜出。"],
             {:trap_effects, [{:text, "你躲避不及，只觉得伤口一痛。\n"}, {:wound, :qi, 90}]}} =
              NpcGreeting.greet(armed, mover("男性"))

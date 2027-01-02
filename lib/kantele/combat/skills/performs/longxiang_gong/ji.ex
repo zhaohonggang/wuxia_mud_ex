@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Ji do
   @moduledoc """
   perform「般若极」（source longxiang-gong/perform/ji.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手 →
   龙象般若功>=300 → 内力上限>=5000 → 激发 unarmed 为龙象般若功 →
   激发 force 为龙象般若功 → 准备 unarmed 为龙象般若功 → 真气>=800 → 目标存活。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.LongxiangGong.Ji do
     `apply/armor` 并清 `shield`（追加「护体真气被摧毁」文案）；伤害
     `ap/2 + random(jiali*5)`（外伤 80%），攻击方扣 600 真气、忙乱 4；
   - 否则：攻击方扣 400 真气、忙乱 4，追加「斜斜一跃避开」文案。
-
+  
   核对说明：
   - 起手文案含 `chinese_number(layer)`，且护体/伤害结算依赖目标属性，
     故全部结算（含起手广播）在目标侧 `resolve_incoming/4` 完成；攻击方的

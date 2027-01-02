@@ -1,7 +1,7 @@
 defmodule Kantele.World.KunlunGuarderTest do
   @moduledoc """
   昆仑派 guarder / coagent 回填定向测试（Task #757）。
-
+  
   数据来源：LPC `kungfu/class/kunlun/{banshuxian,xihuazi,hetaichong}.c`：
     1. 班淑娴、西华子 `inherit F_GUARDER` + `set("guarder", ...)`
        的 refuse_other / refuse_carry 逐字文案（family = 昆仑派）；
@@ -18,7 +18,7 @@ defmodule Kantele.World.KunlunGuarderTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, alias_key) do

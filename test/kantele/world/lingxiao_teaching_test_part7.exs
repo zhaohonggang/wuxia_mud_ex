@@ -10,7 +10,7 @@ defmodule Kantele.World.LingxiaoTeachingTest_part7 do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, alias_key) do
@@ -31,7 +31,7 @@ defmodule Kantele.World.LingxiaoTeachingTest_part7 do
     @handler Kalevala.World.Room.Callbacks.Kantele.World.Room
 
     setup do
-      world = Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       Enum.each(world.zones, fn
         %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)

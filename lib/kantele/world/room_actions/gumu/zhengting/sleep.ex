@@ -82,7 +82,12 @@ defmodule Kantele.World.RoomActions.Gumu.Zhengting.Sleep do
           qi_cost = div(lvl_force, 3) + roll.(max(div(lvl_force, 3), 1)) - 1
           gain_vitals = %{vitals | max_neili: max_neili + 1}
           combat2 = Combat.start_busy(combat, 1 + roll.(3) - 1)
-          character = %{character | meta: %{character.meta | vitals: gain_vitals, combat: combat2}}
+
+          character = %{
+            character
+            | meta: %{character.meta | vitals: gain_vitals, combat: combat2}
+          }
+
           {:ok, character} = Damage.receive_damage(character, :qi, qi_cost)
 
           conn

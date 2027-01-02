@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.ShunvJian do
   @moduledoc """
   淑女剑法（对照 `kungfu/skill/shunv-jian.c`）
-
+  
   剑法载体：`valid_enable("sword")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/shunv_jian/`。
-
+  
   学习门槛 `valid_learn/2`（max_neili>=100 / dodge>=40 / dex>=24 / sword>=shunv-jian）与
   练招消耗 `practice_cost`（LPC 扣 qi 40 / neili 34，须持剑）已按 LPC 迁移（2026-10-30）。
   LPC 的须持剑（weapon skill_type=="sword"）检查由 practice 流程把关，未写入 `valid_learn`；招式表已从 LPC 迁移。
@@ -14,7 +14,6 @@ defmodule Kantele.Combat.Skills.ShunvJian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -107,7 +106,8 @@ defmodule Kantele.Combat.Skills.ShunvJian do
       character.meta.vitals.neili < 38 ->
         {:error, "你的内力不够。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -123,6 +123,6 @@ defmodule Kantele.Combat.Skills.ShunvJian do
   def perform_list() do
     %{"ning" => Kantele.Combat.Skills.Performs.ShunvJian.Ning}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

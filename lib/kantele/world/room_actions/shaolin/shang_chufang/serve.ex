@@ -33,21 +33,21 @@ defmodule Kantele.World.RoomActions.Shaolin.ShangChufang.Serve do
 
     cond do
       Map.get(family, :name) != "商家堡" ->
-          Helpers.render_to_player(conn, @not_family)
+        Helpers.render_to_player(conn, @not_family)
 
       Helpers.carries?(character, "tangcu liji") or soup_in_room?(room_id) ->
-          Helpers.render_to_player(conn, @already)
+        Helpers.render_to_player(conn, @already)
 
       ricewater(room_id) > 0 ->
-          Room.put_state_by_id(room_id, @ricewater_key, ricewater(room_id) - 1)
+        Room.put_state_by_id(room_id, @ricewater_key, ricewater(room_id) - 1)
 
-          conn
-          |> Helpers.give_item("shaolin:food")
-          |> Helpers.give_item("shaolin:soup")
-          |> Helpers.broadcast_vision(room_id, @served)
+        conn
+        |> Helpers.give_item("shaolin:food")
+        |> Helpers.give_item("shaolin:soup")
+        |> Helpers.broadcast_vision(room_id, @served)
 
       true ->
-          Helpers.broadcast_vision(conn, room_id, @empty_vision)
+        Helpers.broadcast_vision(conn, room_id, @empty_vision)
     end
   end
 

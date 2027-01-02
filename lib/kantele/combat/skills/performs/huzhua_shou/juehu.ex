@@ -109,8 +109,7 @@ defmodule Kantele.Combat.Skills.Performs.HuzhuaShou.Juehu do
   #                         "的一番告诫，不得不中途放弃了攻击。\n" NOR);
   defp check_shen(character) do
     if character.meta.stats.shen < 10_000 do
-      {:error,
-       "\n你恶念顿生，刚想施展毒招，可突然想到当初俞莲舟的一番告诫，不得不中途放弃了攻击。\n"}
+      {:error, "\n你恶念顿生，刚想施展毒招，可突然想到当初俞莲舟的一番告诫，不得不中途放弃了攻击。\n"}
     else
       :ok
     end
@@ -240,12 +239,11 @@ defmodule Kantele.Combat.Skills.Performs.HuzhuaShou.Juehu do
       Performs.feedback(attacker, 100, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p看破了$N的企图，躲开了这招杀着。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p看破了$N的企图，躲开了这招杀着。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

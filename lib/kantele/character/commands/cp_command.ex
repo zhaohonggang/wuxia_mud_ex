@@ -62,6 +62,7 @@ defmodule Kantele.Character.CpCommand do
 
   defp parse_args(arg) do
     parts = String.split(arg, " ")
+
     case parts do
       ["-R", src, dst] -> {true, src, dst}
       [src, dst] -> {false, src, dst}

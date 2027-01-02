@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PoshuiZhang.Tai do
   @moduledoc """
   perform「泰山压顶」（对照 `kungfu/skill/poshui-zhang/tai.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 →
   武器为 staff → 内功>=180 → 真气>=300 → 八十一路泼水杖>=120 →
   激发 staff 为八十一路泼水杖 → 目标存活。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.PoshuiZhang.Tai do
   并扣真气 180；未命中则 `start_busy(4)` 并扣真气 100。
   两种消耗都依赖命中结果，故经 `Performs.feedback(attacker, neili, busy)`
   在目标侧回授。
-
+  
   核对说明：
   - `.c` 在选目标时先 `clean_up_enemy()` 再 `select_opponent()`；框架侧由
     `combat.enemies` 直接提供当前对手，无对应清理动作（信息性差异）；
@@ -237,6 +237,7 @@ defmodule Kantele.Combat.Skills.Performs.PoshuiZhang.Tai do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -16,7 +16,18 @@ defmodule Kantele.Character.CheckuserCommandTest do
 
   defp arch() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "arch-1",
@@ -25,13 +36,29 @@ defmodule Kantele.Character.CheckuserCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{"wiz_level" => 5},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
   defp wizard() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "wiz-1",
@@ -40,13 +67,29 @@ defmodule Kantele.Character.CheckuserCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{"wiz_level" => 1},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
   defp mortal() do
     vitals = %Vitals{jing: 2000, qi: 5000, max_jing: 2000, max_qi: 5000}
-    stats = %Stats{str: 20, dex: 20, con: 20, int: 20, skills: %{}, mapped: %{}, combat_exp: 0, score: 0, weiwang: 0}
+
+    stats = %Stats{
+      str: 20,
+      dex: 20,
+      con: 20,
+      int: 20,
+      skills: %{},
+      mapped: %{},
+      combat_exp: 0,
+      score: 0,
+      weiwang: 0
+    }
 
     %Kalevala.Character{
       id: "mortal-1",
@@ -55,7 +98,12 @@ defmodule Kantele.Character.CheckuserCommandTest do
       room_id: "test:room",
       inventory: [],
       attributes: %{},
-      meta: %PlayerMeta{vitals: vitals, stats: stats, combat: Kantele.Character.Combat.new(), env: %{}}
+      meta: %PlayerMeta{
+        vitals: vitals,
+        stats: stats,
+        combat: Kantele.Character.Combat.new(),
+        env: %{}
+      }
     }
   end
 
@@ -78,7 +126,9 @@ defmodule Kantele.Character.CheckuserCommandTest do
           case Process.whereis(Presence) do
             pid when is_pid(pid) ->
               if Process.alive?(pid), do: GenServer.stop(Presence, :normal, :infinity)
-            _ -> :ok
+
+            _ ->
+              :ok
           end
         end)
 
@@ -123,8 +173,9 @@ defmodule Kantele.Character.CheckuserCommandTest do
           env: %{}
         }
       }
+
       Presence.track(player)
-      on_exit fn -> Presence.untrack(player) end
+      on_exit(fn -> Presence.untrack(player) end)
 
       conn = CheckuserCommand.run(build_conn(arch()), %{"arg" => "张三"})
       text = output_text(conn)
@@ -146,8 +197,9 @@ defmodule Kantele.Character.CheckuserCommandTest do
           env: %{}
         }
       }
+
       Presence.track(player)
-      on_exit fn -> Presence.untrack(player) end
+      on_exit(fn -> Presence.untrack(player) end)
 
       conn = CheckuserCommand.run(build_conn(arch()), %{"arg" => "player-2"})
       text = output_text(conn)

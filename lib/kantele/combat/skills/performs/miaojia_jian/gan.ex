@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Gan do
   @moduledoc """
   perform「流星赶月」（对照 `kungfu/skill/miaojia-jian/gan.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 手持 sword 类武器 →
   苗家剑法>=200 → 内功>=280 → 内力上限>=3000 → 真气>=600 → 激发 `sword` 为苗家剑法 →
   目标存活。
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Gan do
   目标 qi 伤 `ap/2 + random(ap)` 再 `+random(该值)`、qi 上限伤 80%；
   未命中则攻击方忙乱 4、扣 500 真气。收尾按「苗家剑法 < 260」分两段文案
   （低熟练度武器脱手、高熟练度抄回），在攻击方广播。
-
+  
   核对说明：
   - `.c` 把起手/分支/收尾累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分
     （起手与收尾在攻击方 `apply_effect` 广播，命中/未命中分支在目标侧广播，
@@ -189,7 +189,12 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Gan do
     #      else { msg += HIY "然而$N" HIY "身形一展，…将射出的" + wn + HIY "又抄回手中。\n" NOR; }
     {combat, conn} =
       if Stats.skill(stats, "miaojia-jian") < 260 do
-        conn = Broadcast.publish(conn, "只见" <> wn <> "余势不尽，又向前飞出数丈，方才没入土中。\n", n1: character.name, n2: target.name)
+        conn =
+          Broadcast.publish(conn, "只见" <> wn <> "余势不尽，又向前飞出数丈，方才没入土中。\n",
+            n1: character.name,
+            n2: target.name
+          )
+
         # LPC: weapon->move(environment(me)); —— 脱手折算为卸下主武器（无地面掉落）。
         {Combat.unequip(character.meta.combat, :weapon), conn}
       else
@@ -273,6 +278,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Gan do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

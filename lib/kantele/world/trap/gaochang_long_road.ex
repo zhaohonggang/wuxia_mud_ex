@@ -40,10 +40,12 @@ defmodule Kantele.World.Trap.GaochangLongRoad do
           count < @max_attempts ->
             # 前 3 次：阻止，计数 +1，私发提示
             new_count = count + 1
+
             effects = [
               {:set_temp, "long_road", new_count},
               {:text, @block_msg}
             ]
+
             {:block, @block_msg, effects}
 
           true ->

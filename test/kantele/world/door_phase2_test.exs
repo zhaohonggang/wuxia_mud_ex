@@ -1,7 +1,7 @@
 defmodule Kantele.World.DoorPhase2Test do
   @moduledoc """
   §63/§64 二期：门数据回填 + movement 门拦截 + look_door。
-
+  
   覆盖：
   - loader 从真实 UCL 世界数据解析出 16 区 59 房 96 门（status 位值原样、
     ANSI 门名包色码、item_desc 方向键合成）；
@@ -23,7 +23,7 @@ defmodule Kantele.World.DoorPhase2Test do
   @handler Kalevala.World.Room.Callbacks.Kantele.World.Room
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     Enum.each(world.zones, fn
       %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)

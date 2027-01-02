@@ -272,7 +272,7 @@ defmodule Kantele.World.VirtualMazeTest do
 
   # ExUnit 1.13 不允许在 describe 内调 setup_all —— 放模块级，整个文件只装载一次世界。
   setup_all do
-    {:ok, world: Kantele.World.Loader.load()}
+    {:ok, world: Kantele.World.TestWorld.load()}
   end
 
   describe "world data wiring" do

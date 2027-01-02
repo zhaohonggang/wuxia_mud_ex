@@ -1,11 +1,11 @@
 defmodule Kantele.World.KunlunCombatChatTest do
   @moduledoc """
   昆仑派动态文案与战斗闲聊定向测试（Task #758）。
-
+  
   数据来源：LPC `kungfu/class/kunlun/*.c` 的 `set("chat_chance_combat", 100)` +
   `set("chat_msg_combat", ({ (: perform_action, "..." :), ... }))`，以及
   `hezudao.c` 的 `init()` / `greeting()` 30% 延迟 `play jian-jia`。
-
+  
   重点锁定：
     1. 8/8 昆仑 NPC 的 chat_chance_combat=100 + chat_msg_combat 逐招载荷；
     2. 何足道 greeting 别名派发（hash id 无法按 id 注册）；
@@ -23,7 +23,7 @@ defmodule Kantele.World.KunlunCombatChatTest do
   alias Kantele.World.NpcGreeting
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, alias_key) do
@@ -36,9 +36,23 @@ defmodule Kantele.World.KunlunCombatChatTest do
 
   describe "chat_msg_combat 载荷逐字保留（LPC perform_action/exert_function）" do
     @payloads %{
-      "kunlun_banshuxian" => ["sword.wu", "throwing.liu", "cuff.shi", "hand.sun", "recover", "powerup"],
+      "kunlun_banshuxian" => [
+        "sword.wu",
+        "throwing.liu",
+        "cuff.shi",
+        "hand.sun",
+        "recover",
+        "powerup"
+      ],
       "kunlun_gaozecheng" => ["cuff.shi", "sword.xun", "recover", "powerup"],
-      "kunlun_hetaichong" => ["sword.fanyin", "throwing.liu", "cuff.shi", "hand.sun", "recover", "powerup"],
+      "kunlun_hetaichong" => [
+        "sword.fanyin",
+        "throwing.liu",
+        "cuff.shi",
+        "hand.sun",
+        "recover",
+        "powerup"
+      ],
       "kunlun_hezudao" => ["sword.ni", "sword.riyue", "strike.kong", "recover", "powerup"],
       "kunlun_jiangtao" => ["cuff.shi", "sword.xun", "recover", "powerup"],
       "kunlun_weisiniang" => ["cuff.shi", "sword.xun", "recover", "powerup"],

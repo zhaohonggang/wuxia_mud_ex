@@ -48,13 +48,30 @@ defmodule Kantele.Character.Reborn do
 
   # 普通技能 12 选 1（updated.c:611-624）
   @ordinary_skills [
-    "agile", "power", "ironskin", "hatred", "self", "divine",
-    "cunning", "mystery", "health", "energy", "wrath", "might"
+    "agile",
+    "power",
+    "ironskin",
+    "hatred",
+    "self",
+    "divine",
+    "cunning",
+    "mystery",
+    "health",
+    "energy",
+    "wrath",
+    "might"
   ]
 
   # 转世技能 8 选 1（updated.c:643-652）；shenyan 固定赠送故先剔除
   @reborn_skills [
-    "guibian", "guimai", "jinshen", "piyi", "qinzong", "wuxing", "shenyan", "tiandao"
+    "guibian",
+    "guimai",
+    "jinshen",
+    "piyi",
+    "qinzong",
+    "wuxing",
+    "shenyan",
+    "tiandao"
   ]
 
   # env 中需在转世时按键清除的记录（保留 startroom/setup_done/gender/born/surname/
@@ -66,15 +83,44 @@ defmodule Kantele.Character.Reborn do
   # 故除下列原子键外，`clear_env_records/1` 另按 `"opinion/"`、`"opinions/"`
   # 前缀清除（原子键 `:opinion/:opinions` 仅覆盖历史/镜像形态）。
   @clear_env_keys [
-    :DiZangPass, :HellZhenPass, :SkyPass, :over_quest,
-    :can_learn, :can_perform, :learned_literate, :skybook, :rumor, :map,
+    :DiZangPass,
+    :HellZhenPass,
+    :SkyPass,
+    :over_quest,
+    :can_learn,
+    :can_perform,
+    :learned_literate,
+    :skybook,
+    :rumor,
+    :map,
     # LPC updated.c:531-534 重置 experience / learned_experience；EX 景观事件
     # 将这两条 LPC 成长曲线存于 meta.env，转世时须同步清空。
-    :experience, :learned_experience,
-    :opinion, :opinions, :out_family, :quest, :quest_count, :luohan_winner,
-    :story, :couple, :sex, :combat, :animaout, :breakup, :detach, :betrayer,
-    :long, :born_family, :class, :static, :mark, :death, :mirror_task,
-    :mirror_count, :can_learned, :gift
+    :experience,
+    :learned_experience,
+    :opinion,
+    :opinions,
+    :out_family,
+    :quest,
+    :quest_count,
+    :luohan_winner,
+    :story,
+    :couple,
+    :sex,
+    :combat,
+    :animaout,
+    :breakup,
+    :detach,
+    :betrayer,
+    :long,
+    :born_family,
+    :class,
+    :static,
+    :mark,
+    :death,
+    :mirror_task,
+    :mirror_count,
+    :can_learned,
+    :gift
   ]
 
   # LPC `delete("opinion")` / `delete("opinions")` 在 Ex 对应的字符串前缀键。
@@ -149,7 +195,9 @@ defmodule Kantele.Character.Reborn do
 
     []
     |> then(&if(ultrap?(character), do: &1, else: ["大宗师（尚未获四位大宗师「宗师」评价，opinion/ultra 未置位）" | &1]))
-    |> then(&if(Map.get(env, :HellZhenPass) == true, do: &1, else: ["十八层地狱未通关（HellZhenPass）" | &1]))
+    |> then(
+      &if(Map.get(env, :HellZhenPass) == true, do: &1, else: ["十八层地狱未通关（HellZhenPass）" | &1])
+    )
     |> then(&if(Map.get(env, :DiZangPass) == true, do: &1, else: ["未击败地藏王（DiZangPass）" | &1]))
     |> then(&if(Map.get(env, :SkyPass) == true, do: &1, else: ["未献上精元丹·十二重天未过（SkyPass）" | &1]))
     |> Enum.reverse()
@@ -229,12 +277,14 @@ defmodule Kantele.Character.Reborn do
     env = Map.drop(env, @clear_env_keys)
     # LPC delete("opinion")/delete("opinions")：清掉 "opinion/…" / "opinions/…" 前缀键
     env = drop_env_prefixes(env, @clear_env_prefixes)
+
     # 清 reborn/family 子键（updated.c:509 delete("reborn/family/mark")），保留 count/point
     # 统一补齐 count/point（缺省 0）再删 family：env[:reborn] 可能为 nil / %{} / 仅含
     # :family 的残缺 map（部分既有玩家数据），避免留下无 count/point 的 map 让后续
     # bump_reborn 步崩（%{reborn | count: ...} 要求键必存在）。首次转世前无记录 → 0/0，
     # 经 bump_reborn +1 后得 count=1/point=1，与 LPC reborn/count 起点一致。
     reborn = env[:reborn] || %{}
+
     reborn =
       reborn
       |> Map.put(:count, reborn[:count] || 0)
@@ -262,6 +312,7 @@ defmodule Kantele.Character.Reborn do
       |> Map.put(:tattoo, %{str: 0, int: 0, con: 0, dex: 0, per: 0})
 
     vitals = character.meta.vitals
+
     vitals =
       vitals
       |> Map.put(:max_neili, 0)
@@ -294,6 +345,7 @@ defmodule Kantele.Character.Reborn do
     # 用 Map.put 而非 %{reborn | count: ...}：env[:reborn] 可能为 nil / %{} / 仅含
     # :family 的残缺 map（部分既有玩家数据），`|` 更新要求键必存在会崩；Map.put 兼容。
     reborn = env[:reborn] || %{}
+
     reborn =
       reborn
       |> Map.put(:count, (reborn[:count] || 0) + 1)

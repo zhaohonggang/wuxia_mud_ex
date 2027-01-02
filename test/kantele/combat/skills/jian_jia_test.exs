@@ -59,38 +59,49 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
   defp character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(Map.from_struct(default_stats()), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(Map.from_struct(default_vitals()), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(Map.from_struct(default_combat()), partial))
       end
 
     room = Keyword.get(overrides, :room, %{})
 
-    character =
-      %Character{
-        id: "player-1",
-        name: "张三",
-        pid: self(),
-        room_id: @room,
-        meta: %PlayerMeta{stats: stats, combat: combat, vitals: vitals}
-      }
+    character = %Character{
+      id: "player-1",
+      name: "张三",
+      pid: self(),
+      room_id: @room,
+      meta: %PlayerMeta{stats: stats, combat: combat, vitals: vitals}
+    }
 
     %{character | meta: Map.put(character.meta, :room, room)}
   end
@@ -105,24 +116,36 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
   defp target_character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(Map.from_struct(default_stats()), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(Map.from_struct(default_vitals()), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(Map.from_struct(default_combat()), partial))
       end
@@ -158,7 +181,6 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：基本执行" do
-
     test "无房间上下文（meta.room 为空）→ 正常返回，无崩溃" do
       character = character()
       conn = conn(character)
@@ -184,7 +206,6 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：目标过滤" do
-
     test "自身不作为目标" do
       character = character()
       target = character(id: "player-1", name: "张三")
@@ -198,12 +219,15 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
 
     test "死亡目标被跳过" do
       character = character()
+
       target = %Character{
         target_character()
         | meta: %PlayerMeta{
-          target_character().meta | combat: %Combat{target_character().meta.combat | dead: true}
-        }
+            target_character().meta
+            | combat: %Combat{target_character().meta.combat | dead: true}
+          }
       }
+
       conn = conn_with_targets(character, [target])
 
       result = JianJia.do_effect(conn, character)
@@ -218,7 +242,6 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：琴韵文案" do
-
     test "普通目标 → 收到主文案" do
       character = character()
       target = target_character()
@@ -233,12 +256,15 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
 
     test "temp love 匹配 → 额外收到「伊人」文案与「脸红」vision 文案" do
       character = character()
+
       target = %Character{
         target_character()
         | meta: %PlayerMeta{
-          target_character().meta | temp: Map.put(target_character().meta.temp, "love", "player-1")
-        }
+            target_character().meta
+            | temp: Map.put(target_character().meta.temp, "love", "player-1")
+          }
       }
+
       conn = conn_with_targets(character, [target])
 
       result = JianJia.do_effect(conn, character)
@@ -252,17 +278,21 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
     test "多个目标：每个目标独立广播" do
       character = character()
 
-      target1 = target_character(
-        id: "target-1",
-        name: "李四"
-      )
-      target2 = target_character(
-        id: "target-2",
-        name: "王五",
-        meta: %PlayerMeta{
-          target_character().meta | temp: Map.put(target_character().meta.temp, "love", "player-1")
-        }
-      )
+      target1 =
+        target_character(
+          id: "target-1",
+          name: "李四"
+        )
+
+      target2 =
+        target_character(
+          id: "target-2",
+          name: "王五",
+          meta: %PlayerMeta{
+            target_character().meta
+            | temp: Map.put(target_character().meta.temp, "love", "player-1")
+          }
+        )
 
       conn = conn_with_targets(character, [target1, target2])
 
@@ -284,7 +314,6 @@ defmodule Kantele.Combat.Skills.JianJiaTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：conn 角色恢复" do
-
     test "处理目标后，conn.private.update_character 恢复为施术者" do
       character = character()
       target = target_character()

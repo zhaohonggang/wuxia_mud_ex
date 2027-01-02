@@ -134,6 +134,7 @@ defmodule Kantele.Character.BankVerbAliasesTest do
       via_bank = BankCommand.run(build_conn(player(500)), %{"rest" => "deposit 5 silver"})
 
       assert updated_meta(via_alias).coins == updated_meta(via_bank).coins
+
       assert PlayerMeta.bank_coins(updated_meta(via_alias)) ==
                PlayerMeta.bank_coins(updated_meta(via_bank))
 

@@ -1,7 +1,7 @@
 defmodule Kantele.World.TaohuaChenMeiCoagentTest do
   @moduledoc """
   UG-05 GAP #912 定向测试：陈玄风 / 梅超风 互救。
-
+  
   LPC 依据：
   - `kungfu/class/taohua/chen.c:94-122` `accept_fight` / `accept_hit` / `kill_ob` 覆写
   - `kungfu/class/taohua/mei.c:110-138` 同上（对称）
@@ -25,7 +25,7 @@ defmodule Kantele.World.TaohuaChenMeiCoagentTest do
   @black_wind "\\n$N大怒道：居然欺负到我们黑风双煞头上来了，死吧！\\n\\n"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     {:ok, world: world}
   end
 

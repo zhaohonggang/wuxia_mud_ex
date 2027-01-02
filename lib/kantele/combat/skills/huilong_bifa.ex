@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.HuilongBifa do
   @moduledoc """
   回龙璧法（对照 `kungfu/skill/huilong-bifa.c`）
-
+  
   暗器载体：`valid_enable("throwing")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/huilong_bifa/`。
-
+  
   核对说明：
   - LPC `valid_learn` 还要求 throwing>=100，本版保留该门槛；
   - 招式表与 `practice_skill` 未建模。
@@ -59,7 +59,8 @@ defmodule Kantele.Combat.Skills.HuilongBifa do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够，没有办法练习回龙壁法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 end

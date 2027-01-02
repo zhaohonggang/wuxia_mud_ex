@@ -285,6 +285,7 @@ defmodule Kantele.Character.PerformCommand do
 
   # 将目标名写入 conn.params，供绝招模块在 run/1 中读取。
   defp maybe_set_target_param(conn, nil), do: conn
+
   defp maybe_set_target_param(conn, target_name) do
     params = Map.put(conn.params || %{}, "target", target_name)
     %{conn | params: params}

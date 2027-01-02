@@ -1,14 +1,14 @@
 defmodule Kantele.World.TaohuaHuangNoTeachTest do
   @moduledoc """
   GAP #909 LPC huang.c `no_teach` 三条件解锁定向测试。
-
+  
   LPC 依据：`kungfu/class/taohua/huang.c:117-121` (`no_teach` 三项)、
   `:294-311` `try_to_learn_bibo`（bihai-chaosheng>=120 && chuixiao-jifa>=120 →
     set can_learn/huang/bibo-shengong）、
   `:313-333` `try_to_learn_tanzhi`（qimen-wuxing/jingluo-xue/finger/throwing>=120 →
     set can_learn/huang/tanzhi-shentong）、
   `:276-292` `try_to_learn_count`（mathematics>=100 → set can_learn/huang/count）。
-
+  
   ex 走 `SectMaster.teachable?/3` → `check_mark_exp_unlock/3` 的 `min_skills`
   复合门（AND，严格大于，对齐 LPC `>= N`，故 UCL 填 N-1）。
   """
@@ -19,7 +19,7 @@ defmodule Kantele.World.TaohuaHuangNoTeachTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, alias_key) do

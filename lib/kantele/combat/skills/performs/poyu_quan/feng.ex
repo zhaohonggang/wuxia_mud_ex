@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Feng do
   @moduledoc """
   perform「封闭手」（对照 `kungfu/skill/poyu-quan/feng.c`）
-
+  
   门槛（按 .c 顺序）：战斗中的对手 → 已学此招 → 目标未忙乱 →
   劈石破玉拳>=60 → 准备 cuff 为劈石破玉拳 → 真气>=80 → 目标存活。
   起手广播后**无条件**扣 40 真气（`me->add("neili", -40)` 在分支之外，
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Feng do
   `random(拳法) > 目标内功/2`：命中则目标忙乱 `拳法/20 + 2`；
   未命中则攻击方忙乱 1（经 `Performs.feedback(attacker, 0, busy)` 回授）。
   本招不产生伤害。
-
+  
   核对说明：
   - 目标忙乱门槛（`target->is_busy()`）与命中后的目标忙乱都在目标侧结算
     （目标 ref 无 combat，攻击方不可查）；未命中的攻击方忙乱 1 经
@@ -225,6 +225,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Feng do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // feng.c 破玉拳「封闭手」
   # 

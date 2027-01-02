@@ -140,7 +140,13 @@ defmodule Kantele.World.ForgingQiankunTest do
       item = inst(@stone)
 
       conn2 =
-        ForgingAccept.handle(conn, conn.character, item, data_for(item, %{bag_extra: 0}), @from_name)
+        ForgingAccept.handle(
+          conn,
+          conn.character,
+          item,
+          data_for(item, %{bag_extra: 0}),
+          @from_name
+        )
 
       session = Forging.get(@from_id)
       assert session.status == "item_gived"
@@ -159,7 +165,13 @@ defmodule Kantele.World.ForgingQiankunTest do
       item = inst(@stone)
 
       conn2 =
-        ForgingAccept.handle(conn, conn.character, item, data_for(item, %{bag_extra: 6}), @from_name)
+        ForgingAccept.handle(
+          conn,
+          conn.character,
+          item,
+          data_for(item, %{bag_extra: 6}),
+          @from_name
+        )
 
       assert Forging.get(@from_id) == nil
       assert Enum.any?(updated_char(conn2).inventory, &(&1.id == item.id))
@@ -175,7 +187,13 @@ defmodule Kantele.World.ForgingQiankunTest do
       item = inst(@stone)
 
       conn2 =
-        ForgingAccept.handle(conn, conn.character, item, data_for(item, %{bag_extra: 100}), @from_name)
+        ForgingAccept.handle(
+          conn,
+          conn.character,
+          item,
+          data_for(item, %{bag_extra: 100}),
+          @from_name
+        )
 
       assert Forging.get(@from_id) == nil
       refute Enum.any?(updated_char(conn2).inventory, &(&1.id == item.id))
@@ -231,7 +249,13 @@ defmodule Kantele.World.ForgingQiankunTest do
     end
 
     test "upgrade_bag → 只改该实例 meta（定义 1 + 5 = 6），全局定义不变" do
-      bag_inst = %Instance{id: "bag-inst", item_id: @bag, created_at: DateTime.utc_now(), meta: %{}}
+      bag_inst = %Instance{
+        id: "bag-inst",
+        item_id: @bag,
+        created_at: DateTime.utc_now(),
+        meta: %{}
+      }
+
       conn = build_conn(player([bag_inst]))
 
       conn2 =

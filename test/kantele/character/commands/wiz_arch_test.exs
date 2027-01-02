@@ -104,7 +104,10 @@ defmodule Kantele.Character.Commands.WizArchTest do
   # 存档核验注入等，便于纯函数测试不依赖 Room 进程 / Ecto。
   defp wiz_conn(character, private_overrides) do
     conn = build_conn(character)
-    private = Enum.reduce(private_overrides, conn.private || %{}, fn {k, v}, acc -> Map.put(acc, k, v) end)
+
+    private =
+      Enum.reduce(private_overrides, conn.private || %{}, fn {k, v}, acc -> Map.put(acc, k, v) end)
+
     %{conn | private: private}
   end
 
@@ -178,7 +181,9 @@ defmodule Kantele.Character.Commands.WizArchTest do
       W3ObjectEngine.ensure!()
       W3ObjectEngine.register("wizarch_obj_ping", __MODULE__.CallTarget, %{}, nil)
 
-      conn = CallCommand.run(build_conn(wizard_player()), %{"rest" => "wizarch_obj_ping ping hello"})
+      conn =
+        CallCommand.run(build_conn(wizard_player()), %{"rest" => "wizarch_obj_ping ping hello"})
+
       text = output_text(conn)
 
       assert text =~ "调用 ping 结果", "应返回函数调用结果"
@@ -320,19 +325,24 @@ defmodule Kantele.Character.Commands.WizArchTest do
 
   describe "setsk：设置技能等级（已真化）" do
     test "非巫师被拒绝" do
-      conn = Kantele.Character.SetskCommand.run(build_conn(mortal_player()), %{"rest" => "sword 50"})
+      conn =
+        Kantele.Character.SetskCommand.run(build_conn(mortal_player()), %{"rest" => "sword 50"})
+
       assert output_text(conn) =~ "没有巫师的权限"
     end
 
     test "设置技能等级并写回 stats.skills" do
-      conn = Kantele.Character.SetskCommand.run(build_conn(wizard_player()), %{"rest" => "sword 50"})
+      conn =
+        Kantele.Character.SetskCommand.run(build_conn(wizard_player()), %{"rest" => "sword 50"})
 
       assert output_text(conn) =~ "已设置技能 sword = 50"
       assert conn.character.meta.stats.skills["sword"] == 50
     end
 
     test "等级为负整数时提示用法" do
-      conn = Kantele.Character.SetskCommand.run(build_conn(wizard_player()), %{"rest" => "sword -5"})
+      conn =
+        Kantele.Character.SetskCommand.run(build_conn(wizard_player()), %{"rest" => "sword -5"})
+
       assert output_text(conn) =~ "用法"
       refute conn.character.meta.stats.skills["sword"] == -5
     end
@@ -352,14 +362,24 @@ defmodule Kantele.Character.Commands.WizArchTest do
 
     test "巫师附身房间内活物：记录关系 + 广播愿景 + 回执" do
       target = room_npc("test:huangbiaoma", "黄骠马")
-      conn = wiz_conn(wizard_player(), %{beast_characters: [target], possess_broadcast: capture_broadcast()})
+
+      conn =
+        wiz_conn(wizard_player(), %{
+          beast_characters: [target],
+          possess_broadcast: capture_broadcast()
+        })
 
       conn = PossessCommand.run(conn, %{"rest" => "黄骠马"})
       text = output_text(conn)
 
       assert text =~ "你附身到了黄骠马"
       assert Possession.possessed?("test:huangbiaoma")
-      assert Possession.target_of("wizard-1") == %{target_id: "test:huangbiaoma", target_name: "黄骠马"}
+
+      assert Possession.target_of("wizard-1") == %{
+               target_id: "test:huangbiaoma",
+               target_name: "黄骠马"
+             }
+
       assert_received {:possess_broadcast, broadcast_text}
       assert broadcast_text =~ "钻进了"
       assert broadcast_text =~ "黄骠马"
@@ -430,7 +450,11 @@ defmodule Kantele.Character.Commands.WizArchTest do
     end
 
     test "巫师恢复自己：向自身进程发送 character/restore 事件" do
-      conn = wiz_conn(wizard_player(), %{restore_save_for: fn _name -> {:ok, %{name: "巫师", saved_at: nil}} end})
+      conn =
+        wiz_conn(wizard_player(), %{
+          restore_save_for: fn _name -> {:ok, %{name: "巫师", saved_at: nil}} end
+        })
+
       conn = RestoreCommand.run(conn, %{"rest" => ""})
       assert output_text(conn) =~ "已向巫师发送恢复指令"
       assert_received %Kalevala.Event{topic: "character/restore"}
@@ -438,10 +462,13 @@ defmodule Kantele.Character.Commands.WizArchTest do
 
     test "巫师恢复房间内指定玩家：向目标进程发送事件" do
       target = room_npc("test:xiaobai", "小白", pid: self())
-      conn = wiz_conn(wizard_player(), %{
-        beast_characters: [target],
-        restore_save_for: fn _name -> {:ok, %{name: "小白", saved_at: nil}} end
-      })
+
+      conn =
+        wiz_conn(wizard_player(), %{
+          beast_characters: [target],
+          restore_save_for: fn _name -> {:ok, %{name: "小白", saved_at: nil}} end
+        })
+
       conn = RestoreCommand.run(conn, %{"rest" => "小白"})
       assert output_text(conn) =~ "已向小白发送恢复指令"
       assert_received %Kalevala.Event{topic: "character/restore"}
@@ -455,10 +482,12 @@ defmodule Kantele.Character.Commands.WizArchTest do
     end
 
     test "目标不在房间时拒绝" do
-      conn = wiz_conn(wizard_player(), %{
-        beast_characters: [],
-        restore_save_for: fn _name -> {:ok, %{name: "小白", saved_at: nil}} end
-      })
+      conn =
+        wiz_conn(wizard_player(), %{
+          beast_characters: [],
+          restore_save_for: fn _name -> {:ok, %{name: "小白", saved_at: nil}} end
+        })
+
       conn = RestoreCommand.run(conn, %{"rest" => "小白"})
       assert output_text(conn) =~ "这里没有名字叫 小白"
       refute_received %Kalevala.Event{topic: "character/restore"}

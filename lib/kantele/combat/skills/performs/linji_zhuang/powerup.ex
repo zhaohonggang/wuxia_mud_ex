@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.LinjiZhuang.Powerup do
   @moduledoc """
   exert「powerup」（source linji-zhuang/powerup.c，inherit F_CLEAN_UP）
-
+  
   自身加力：消耗 100 内力，按临济庄等级给 attack/dodge 临时加成 skill/3、
   给 damage 临时加成 di；置 powerup 临时标记（运功中不可重复施展）；
   战斗中收招忙乱 1~3。起手式固定一句；若手持武器，再按 di 分三档
   （>=95 光华四射 / >=80 闪过一道光华 / >=30 隐隐透出光芒）播一条兵器文案。
-
+  
   核对说明：
   - `di = (sex ? 0 : skill/2)`，封顶 100，再 `+ mahayana/10`。
     框架未建模 sex（`Map.get(meta, :sex)` 恒为 nil），走 else 分支 `di = skill/2`；
@@ -130,16 +130,20 @@ defmodule Kantele.Combat.Skills.Performs.LinjiZhuang.Powerup do
       cond do
         di >= 95 ->
           "$N脸色一沉，运起临济庄神通，霎时间" <> weapon_name <> "光华四射，漫起无边杀意。\n"
+
         di >= 80 ->
           "$N潜运内力，只见" <> weapon_name <> "闪过一道光华，气势摄人，令人肃穆。\n"
+
         di >= 30 ->
           "$N默运内力，就见那" <> weapon_name <> "隐隐透出一股光芒，闪烁不定。\n"
+
         true ->
           nil
       end
 
     if msg, do: Broadcast.publish(conn, msg, n1: me_name), else: conn
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // powerup.c
   # 

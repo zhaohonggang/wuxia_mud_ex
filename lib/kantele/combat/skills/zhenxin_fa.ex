@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ZhenxinFa do
   @moduledoc """
   武学实装「zhenxin-fa」（源 zhenxin-fa.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -29,7 +29,7 @@ defmodule Kantele.Combat.Skills.ZhenxinFa do
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   @doc """
   学习门槛（对照 `zhenxin-fa.c` valid_learn）
-
+  
   medical>=100 / medical>=本门。LPC 以 `return 1` 收尾。
   """
   @impl true

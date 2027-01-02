@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.CanheZhi do
   @impl true
   def main_skill, do: "canhe-zhi"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -119,13 +118,14 @@ defmodule Kantele.Combat.Skills.CanheZhi do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练参合指必须空手。\n"}
 
       character.meta.vitals.qi < 130 ->
         {:error, "你的体力太低了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -136,7 +136,7 @@ defmodule Kantele.Combat.Skills.CanheZhi do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练参合指必须空手。\n"}
 
       Stats.int(stats) < 34 ->
@@ -172,7 +172,7 @@ defmodule Kantele.Combat.Skills.CanheZhi do
   @parry_msgs [
     "$n不退反进，右手食指径直指向$N胸前大穴，$N一惊，连忙回身自救。\n",
     "$n双指连连点出，迅捷有力，无数道钢劲的参合剑气护出周身，令$N无从下手。\n",
-    "$n长啸一声，但见无数剑气自$N双指而出，笼罩在$P周围，犹如一张网一般，毫无破绽。\n",
+    "$n长啸一声，但见无数剑气自$N双指而出，笼罩在$P周围，犹如一张网一般，毫无破绽。\n"
   ]
 
   @impl true
@@ -258,8 +258,7 @@ defmodule Kantele.Combat.Skills.CanheZhi do
         {0, nil}
 
       true ->
-        {div(damage_bonus - 80, 3), "你只听「嗤嗤嗤」破空声骤响，脸上竟溅到一些血滴！\n", [],
-         %{attacker_neili: 80}}
+        {div(damage_bonus - 80, 3), "你只听「嗤嗤嗤」破空声骤响，脸上竟溅到一些血滴！\n", [], %{attacker_neili: 80}}
     end
   end
 

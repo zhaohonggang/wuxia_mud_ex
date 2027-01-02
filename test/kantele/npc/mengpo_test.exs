@@ -62,6 +62,7 @@ defmodule Kantele.NPC.MengpoTest do
         pid: self(),
         meta: %PlayerMeta{env: %{ghost: false}}
       }
+
       assert {:error, msg} = Mengpo.check(asker, npc(), "孟婆汤")
       assert msg =~ "阳人喝什么孟婆汤"
     end

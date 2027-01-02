@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.LunhuiJian do
   @moduledoc """
   武学实装「lunhui-jian」（源 lunhui-jian.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -116,7 +116,8 @@ defmodule Kantele.Combat.Skills.LunhuiJian do
       character.meta.vitals.neili < 150 ->
         {:error, "你的内力不够练释迦轮回剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -138,7 +139,7 @@ defmodule Kantele.Combat.Skills.LunhuiJian do
     end
   end
 
-    @doc """
+  @doc """
   学习门槛（对照 `lunhui-jian.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
   @impl true
@@ -148,12 +149,16 @@ defmodule Kantele.Combat.Skills.LunhuiJian do
     cond do
       not is_integer(max_neili) or max_neili < 5000 ->
         {:error, "你的内力修为不够，难以修炼释迦轮回剑。\n"}
+
       Stats.effective(stats, "force") < 350 ->
         {:error, "你的内功火候太浅，难以修炼释迦轮回剑。\n"}
+
       Stats.skill(stats, "sword") < 250 ->
         {:error, "你的剑法根基不足，难以修炼释迦轮回剑。\n"}
+
       Stats.skill(stats, "sword") < Stats.skill(stats, id()) ->
         {:error, "你的基本剑法水平有限，无法领会更高深的释迦轮回剑。\n"}
+
       true ->
         :ok
     end
@@ -161,9 +166,10 @@ defmodule Kantele.Combat.Skills.LunhuiJian do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
-@impl true
+  @impl true
   def perform_list() do
     %{
       "hui" => Kantele.Combat.Skills.Performs.LunhuiJian.Hui

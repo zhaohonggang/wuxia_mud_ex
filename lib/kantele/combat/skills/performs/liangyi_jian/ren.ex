@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LiangyiJian.Ren do
   @moduledoc """
   perform「天地同仁」（source liangyi-jian/ren.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 持剑类武器 → 两仪剑法>=120 →
   内力上限>=1500 → 激发 sword 为两仪剑法 → 真气>=200 → 目标存活。
   命中判定 `sword/2 + random(sword)` > 目标 `parry`；命中伤害
   `(sword*4/3)/2 + random(同值*2/3)`（50% 外伤）、扣 180 真气、忙乱 2；
   未命中扣 100 真气、忙乱 3。
-
+  
   核对说明：LPC 的 can_perform 被注释掉（冲虚 NPC 说明），
   故无 check_perform_known；内力/忙乱由目标侧 feedback 回执。
   """
@@ -155,7 +155,8 @@ defmodule Kantele.Combat.Skills.Performs.LiangyiJian.Ren do
     conn =
       Broadcast.publish(
         conn,
-        "$N手中" <> weapon_name <>
+        "$N手中" <>
+          weapon_name <>
           "剑芒跃动，剑光暴长，剑尖颤动似乎分左右刺向$n，$n看到剑\n光偏左，疾侧身右转，但只这一刹，剑光刹时袭向右首！\n",
         n1: character.name,
         n2: target.name
@@ -204,7 +205,8 @@ defmodule Kantele.Combat.Skills.Performs.LiangyiJian.Ren do
 
       conn
       |> Broadcast.publish(
-        "$n疾忙左转，却发现$N的" <> weapon_name <>
+        "$n疾忙左转，却发现$N的" <>
+          weapon_name <>
           "疾往左转，登时穿胸而过，血如泉涌。\n",
         n1: attacker.name,
         n2: character.name
@@ -223,6 +225,7 @@ defmodule Kantele.Combat.Skills.Performs.LiangyiJian.Ren do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

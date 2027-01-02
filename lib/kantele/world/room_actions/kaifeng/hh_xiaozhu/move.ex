@@ -50,7 +50,8 @@ defmodule Kantele.World.RoomActions.Kaifeng.HhXiaozhu.Move do
   @impl true
   def run(conn, %{trailing: arg}) do
     cond do
-      String.trim(arg) != "zhuo" -> :not_handled
+      String.trim(arg) != "zhuo" ->
+        :not_handled
 
       DynamicExit.open?(@self_room, @dir) ->
         MoveStone.render(conn, @already_open)

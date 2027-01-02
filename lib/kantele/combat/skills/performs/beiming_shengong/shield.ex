@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Shield do
   @moduledoc """
   exert「shield」（source beiming-shengong/shield.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 .c 顺序）：目标为自身 → neili>=100 → 北冥神功>=50 → 未在运功。
   扣 100 真气；armor=北冥/2；持续 北冥 秒；
   战斗中 busy 2；到期回收。
-
+  
   核对说明：
   - `apply/armor` 临时加成由引擎 buff 机制承担，本文件未建模 armor 加成
     （仅对齐门槛/消耗/忙乱/文案）。

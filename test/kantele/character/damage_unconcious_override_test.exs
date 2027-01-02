@@ -33,7 +33,7 @@ defmodule Kantele.Character.DamageUnconciousOverrideTest do
   end
 
   test "loader 数据：马钰/王重阳标记 unconcious=die" do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for name <- ["马钰", "王重阳"] do
       character = Enum.find(world.characters, &(&1.name == name)) || raise("missing #{name}")

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.FiveAvoid.Break do
   @moduledoc """
   perform「五遁绝杀」（source five-avoid/break.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 气>=70 → 内功>=200 → 真气>=max_neili/2 →
   目标存活。起手广播后按 `five-avoid/30 + 2`（上限 5）循环：
   每轮若目标已脱离（不在敌列表/不同房间）或自身气/真气 < 20，则播「收身停住了
   脚步」并中断；否则播「身影在$n身旁时隐时现 ...」，随后扣气 10、真气 10。
   循环结束后忙乱 1 回合。
-
+  
   核对说明：
   - `if (! COMBAT_D->fight(me, target))` —— `COMBAT_D->fight()` 在
     `adm/daemons/combatd.c` 中声明为 `void`，FluffOS 下以 void 调用作表达式取值
@@ -123,10 +123,7 @@ defmodule Kantele.Combat.Skills.Performs.FiveAvoid.Break do
   defp apply_effect(conn, character, target) do
     # LPC: msg = HIC "$N使出五行遁中的「五遁绝杀」，身法" "陡然间变得变幻莫测！\n" NOR;
     #      message_combatd(msg, me);
-    conn =
-      Broadcast.publish(conn, "$N使出五行遁中的「五遁绝杀」，身法陡然间变得变幻莫测！\n",
-        n1: character.name
-      )
+    conn = Broadcast.publish(conn, "$N使出五行遁中的「五遁绝杀」，身法陡然间变得变幻莫测！\n", n1: character.name)
 
     # LPC: count = (int)me->query_skill("five-avoid") / 30 + 2; if (count > 5) count = 5;
     count = min(div(Stats.skill(character.meta.stats, "five-avoid"), 30) + 2, 5)
@@ -140,8 +137,7 @@ defmodule Kantele.Combat.Skills.Performs.FiveAvoid.Break do
         #         ! me->is_fighting(target) || me->query("qi") < 20 || me->query("neili") < 20)
         if target_gone?(combat, char_acc) or vitals.qi < 20 or vitals.neili < 20 do
           # LPC: message_combatd(WHT "$N的身形倏地一转，收身停住了脚步。\n" NOR, me); break;
-          conn_acc =
-            Broadcast.publish(conn_acc, "$N的身形倏地一转，收身停住了脚步。\n", n1: char_acc.name)
+          conn_acc = Broadcast.publish(conn_acc, "$N的身形倏地一转，收身停住了脚步。\n", n1: char_acc.name)
 
           {:halt, {conn_acc, char_acc}}
         else
@@ -155,8 +151,7 @@ defmodule Kantele.Combat.Skills.Performs.FiveAvoid.Break do
           # LPC: if (! COMBAT_D->fight(me, target))
           #        message_combatd(WHT "但是$N始终没有找到机会出手！\n" NOR, me);
           # `COMBAT_D->fight()` 为 void，作表达式取值恒 0 → 该分支必然执行。
-          conn_acc =
-            Broadcast.publish(conn_acc, "但是$N始终没有找到机会出手！\n", n1: char_acc.name)
+          conn_acc = Broadcast.publish(conn_acc, "但是$N始终没有找到机会出手！\n", n1: char_acc.name)
 
           # LPC: me->receive_damage("qi", 10); me->add("neili", -10);
           vitals =

@@ -14,7 +14,7 @@ defmodule Kantele.World.InquiryHandlers.XueshanLunTest do
   alias Kantele.World.InquiryHandlers.XueshanLun
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do
@@ -189,6 +189,7 @@ defmodule Kantele.World.InquiryHandlers.XueshanLunTest do
 
   defp character(conn), do: conn.private.update_character || conn.character
 end
+
 defmodule Kantele.World.InquiryHandlers.XueshanMidaoTest do
   @moduledoc """
   大轮寺 #796：金轮法王 ask_midao（密道/秘道）定向测试。
@@ -202,7 +203,7 @@ defmodule Kantele.World.InquiryHandlers.XueshanMidaoTest do
   alias Kantele.World.{InquiryHandlers, Loader}
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp conn(overrides \\ []) do
@@ -290,6 +291,7 @@ defmodule Kantele.World.InquiryHandlers.XueshanMidaoTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.XueshanTonsureTest do
   use ExUnit.Case, async: true
 
@@ -330,8 +332,10 @@ defmodule Kantele.World.InquiryHandlers.XueshanTonsureTest do
     |> Enum.map(fn
       %Kalevala.Character.Conn.Text{data: data} when is_binary(data) ->
         data
+
       %Kalevala.Character.Conn.EventText{text: %Kalevala.Character.Conn.Text{data: iodata}} ->
         IO.iodata_to_binary(iodata)
+
       _ ->
         ""
     end)
@@ -391,11 +395,12 @@ defmodule Kantele.World.InquiryHandlers.XueshanTonsureTest do
     assert conn() == XueshanTonsure.run(conn(), %{}, "not a map")
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.YelvqiJobTest do
   @moduledoc """
   P5-1d：耶律齐领活计问询（kind = "yelvqi_job"），镜像 LPC
   `/d/wuguan/npc/yelvqi.c` `ask_job()`。
-
+  
   覆盖：asker 守门 / 已领活 / 经验过高 / 已外出 / random 派活写 job_name temp +
   wuguan_job 计时 condition；另含 `Kantele.WuguanJob` condition daemon 单元。
   """

@@ -92,47 +92,50 @@ defmodule Kantele.World.HuntingTest do
   describe "roll/3 —— drop_c / drop_b 二选一（互斥）" do
     test "drop_c：random(skill)>60 且 random(5)>3 时掉落 c" do
       # 第1骰入门(>10)，第2骰 random(skill)(>60)，第3骰 random(5)(>3 即 4)
-      assert Hunting.roll(%{a: "zhurou", c: "xiongdan"}, 61,
-                          seq_rng([11, 61, 4])) == ["zhurou", "xiongdan"]
+      assert Hunting.roll(%{a: "zhurou", c: "xiongdan"}, 61, seq_rng([11, 61, 4])) == [
+               "zhurou",
+               "xiongdan"
+             ]
     end
 
     test "drop_c 稀有度门 random(5)>3 不通过则不掉 c" do
       # random(5)=3 不满足 >3，b 为 nil，只掉 a
-      assert Hunting.roll(%{a: "zhurou", c: "xiongdan"}, 61,
-                          seq_rng([11, 61, 3])) == ["zhurou"]
+      assert Hunting.roll(%{a: "zhurou", c: "xiongdan"}, 61, seq_rng([11, 61, 3])) == ["zhurou"]
     end
 
     test "drop_c random(skill) 不大于 60 时不进入 c 分支" do
-      assert Hunting.roll(%{a: "zhurou", c: "xiongdan"}, 61,
-                          seq_rng([11, 50, 4])) == ["zhurou"]
+      assert Hunting.roll(%{a: "zhurou", c: "xiongdan"}, 61, seq_rng([11, 50, 4])) == ["zhurou"]
     end
 
     test "drop_b：random(skill)>30 且 random(4)>2 时掉落 b" do
       # 第1骰入门，第2骰 random(skill)(>30)，第3骰 random(4)(>2 即 3)
-      assert Hunting.roll(%{a: "zhurou", b: "zhupi"}, 31,
-                          seq_rng([11, 31, 3])) == ["zhurou", "zhupi"]
+      assert Hunting.roll(%{a: "zhurou", b: "zhupi"}, 31, seq_rng([11, 31, 3])) == [
+               "zhurou",
+               "zhupi"
+             ]
     end
 
     test "drop_b 稀有度门 random(4)>2 不通过则不掉 b" do
-      assert Hunting.roll(%{a: "zhurou", b: "zhupi"}, 31,
-                          seq_rng([11, 31, 2])) == ["zhurou"]
+      assert Hunting.roll(%{a: "zhurou", b: "zhupi"}, 31, seq_rng([11, 31, 2])) == ["zhurou"]
     end
 
     test "drop_b random(skill) 不大于 30 时不进入 b 分支" do
-      assert Hunting.roll(%{a: "zhurou", b: "zhupi"}, 31,
-                          seq_rng([11, 20, 3])) == ["zhurou"]
+      assert Hunting.roll(%{a: "zhurou", b: "zhupi"}, 31, seq_rng([11, 20, 3])) == ["zhurou"]
     end
 
     test "drop_c 优先于 drop_b（互斥，c 命中则不再掷 b）" do
       # 三项齐全，c 分支命中 -> 结果含 c 不含 b
-      assert Hunting.roll(%{a: "zhurou", b: "zhupi", c: "xiongdan"}, 61,
-                          seq_rng([11, 61, 4])) == ["zhurou", "xiongdan"]
+      assert Hunting.roll(%{a: "zhurou", b: "zhupi", c: "xiongdan"}, 61, seq_rng([11, 61, 4])) ==
+               ["zhurou", "xiongdan"]
     end
 
     test "drop_c 不命中时退回 drop_b" do
       # c 的 random(5)=3 不通过，b 的 random(skill)=50>30 且 random(4)=3>2 通过
-      assert Hunting.roll(%{a: "zhurou", b: "zhupi", c: "xiongdan"}, 61,
-                          seq_rng([11, 61, 3, 50, 3])) == ["zhurou", "zhupi"]
+      assert Hunting.roll(
+               %{a: "zhurou", b: "zhupi", c: "xiongdan"},
+               61,
+               seq_rng([11, 61, 3, 50, 3])
+             ) == ["zhurou", "zhupi"]
     end
   end
 

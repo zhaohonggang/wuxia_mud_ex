@@ -220,7 +220,9 @@ defmodule Kantele.Item.Effect do
 
     parts = []
     parts = if qi_actual > 0, do: ["气血+#{qi_actual}" | parts], else: parts
-    parts = if new_food > current_food, do: ["饱食度+#{new_food - current_food}" | parts], else: parts
+
+    parts =
+      if new_food > current_food, do: ["饱食度+#{new_food - current_food}" | parts], else: parts
 
     {Enum.reverse(parts), %{vitals | qi: current_qi + qi_actual, food: new_food}}
   end

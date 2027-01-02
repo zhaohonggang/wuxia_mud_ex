@@ -76,19 +76,25 @@ defmodule Kantele.Combat.Skills.Performs.LengyueShengong.Powerup do
     combat = character.meta.combat
     combat = Combat.apply_temp(combat, %{attack: amount, defense: amount})
     combat = %{combat | temp: Map.put(combat.temp || %{}, :powerup, 1)}
-    combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 1 + Engine.rand(rng, 3)), else: combat
+
+    combat =
+      if Combat.fighting?(combat),
+        do: Combat.start_busy(combat, 1 + Engine.rand(rng, 3)),
+        else: combat
+
     character = %{character | meta: %{character.meta | combat: combat}}
 
     conn
     |> Broadcast.publish(
       Messages.interpolate(
         "$N全身关节“格啦格啦”一阵爆响，一股至阴的内劲从浑身经脉迸发出来。\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // freeze.c
   # 

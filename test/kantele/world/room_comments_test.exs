@@ -8,7 +8,15 @@ defmodule Kantele.World.RoomCommentsTest do
 
   alias Kalevala.Character
   alias Kantele.Character.{InteractionFixtures, PlayerMeta, Stats, Vitals}
-  alias Kantele.World.{InquiryHandlers, ItemActionHandlers, Loader, RoomActionHandlers, RoomLeaveHandlers}
+
+  alias Kantele.World.{
+    InquiryHandlers,
+    ItemActionHandlers,
+    Loader,
+    RoomActionHandlers,
+    RoomLeaveHandlers
+  }
+
   alias Kantele.World.ItemActions.Paper
   alias Kantele.World.RoomActions.Room.Sit
   alias Kantele.World.RoomActions.Room.Shufang.Sign
@@ -81,14 +89,17 @@ defmodule Kantele.World.RoomCommentsTest do
     assert {:ok, {Paper, :run}} = ItemActionHandlers.lookup("do_draw")
     assert {:ok, {Paper, :run}} = ItemActionHandlers.lookup("do_clear")
 
-    paper = InteractionFixtures.item(
-      id: "room:paper",
-      name: "纸张",
-      aliases: ["paper", "paper of drawing"]
-    )
+    paper =
+      InteractionFixtures.item(
+        id: "room:paper",
+        name: "纸张",
+        aliases: ["paper", "paper of drawing"]
+      )
+
     inst = InteractionFixtures.instance(id: "paper-1", item: paper)
 
     base = InteractionFixtures.player(id: "player:room", inventory: [inst])
+
     player_char = %{
       base
       | meta: %{base.meta | stats: %{base.meta.stats | skills: %{"drawing" => 100}}}
@@ -106,7 +117,18 @@ defmodule Kantele.World.RoomCommentsTest do
     c = conn(player_char)
     assert text(Paper.run(c, %{params | trailing: ""})) =~ "你想画什么？"
 
-    low = Paper.run(conn(%{player_char | meta: %{player_char.meta | stats: %{player_char.meta.stats | skills: %{"drawing" => 20}}}}), params)
+    low =
+      Paper.run(
+        conn(%{
+          player_char
+          | meta: %{
+              player_char.meta
+              | stats: %{player_char.meta.stats | skills: %{"drawing" => 20}}
+            }
+        }),
+        params
+      )
+
     assert text(low) =~ "画画技巧实在是太差了"
     drawn = current(low).inventory |> hd() |> Map.get(:meta)
     assert drawn["draw/type"] == "风景"
@@ -118,34 +140,38 @@ defmodule Kantele.World.RoomCommentsTest do
     again = Paper.run(conn(current(low)), %{params | instance: drawn_inst})
     assert text(again) == "这张纸已经画了东西，如果想再画需要先抹去(clear)。\n"
 
-    cleared = Paper.run(conn(current(again)), %{
-      params
-      | handler: "do_clear",
-        verb: "clear",
-        trailing: "paper",
-        instance: current(again).inventory |> hd()
-    })
+    cleared =
+      Paper.run(conn(current(again)), %{
+        params
+        | handler: "do_clear",
+          verb: "clear",
+          trailing: "paper",
+          instance: current(again).inventory |> hd()
+      })
 
     assert vision(cleared) =~ "轻轻的将纸插抹干净"
     refute Map.has_key?(current(cleared).inventory |> hd() |> Map.get(:meta), "draw/type")
 
-    empty_clear = Paper.run(conn(current(cleared)), %{
-      params
-      | handler: "do_clear",
-        verb: "clear",
-        trailing: "paper",
-        instance: current(cleared).inventory |> hd()
-    })
+    empty_clear =
+      Paper.run(conn(current(cleared)), %{
+        params
+        | handler: "do_clear",
+          verb: "clear",
+          trailing: "paper",
+          instance: current(cleared).inventory |> hd()
+      })
 
     assert text(empty_clear) == "上面干干净净的什么也没有，不用再擦了。\n"
   end
 
   test "画纸 draw 人物与物品分支" do
-    paper = InteractionFixtures.item(
-      id: "room:paper",
-      name: "纸张",
-      aliases: ["paper", "paper of drawing"]
-    )
+    paper =
+      InteractionFixtures.item(
+        id: "room:paper",
+        name: "纸张",
+        aliases: ["paper", "paper of drawing"]
+      )
+
     inst = InteractionFixtures.instance(id: "paper-1", item: paper)
 
     target = %Character{
@@ -214,7 +240,7 @@ defmodule Kantele.World.RoomCommentsTest do
   test "金临 accept_ask 与免费卡/食物数据落地" do
     assert Kantele.World.InquiryHandlers.JinlinAsk = InquiryHandlers.lookup("jinlin_ask")
 
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     jinlin = Enum.find(world.characters, &(&1.name == "金临"))
     assert get_in(jinlin.meta.inquiries, ["", "kind"]) == "jinlin_ask"
 

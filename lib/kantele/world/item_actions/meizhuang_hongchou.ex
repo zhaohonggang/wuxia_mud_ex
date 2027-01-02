@@ -53,8 +53,8 @@ defmodule Kantele.World.ItemActions.MeizhuangHongchou do
 
     cond do
       String.trim(arg || "") == "hong chou" and
-          not has_zhanyi?(current(conn)) and
-          is_integer(count) and count >= 1 ->
+        not has_zhanyi?(current(conn)) and
+        is_integer(count) and count >= 1 ->
         conn
         |> update_cloth_count(instance, count - 1)
         |> drop_zhanyi()

@@ -362,6 +362,7 @@ defmodule Kantele.World.PigGameTest do
     test "卖猪：bid_flag 置位、allow_playbid 关掉黑桃" do
       game =
         bidding_game(%{"north" => [@spig, 0], "west" => [13], "south" => [26], "east" => [39]})
+
       {:ok, game, events} = PigGame.bid(game, player("p1"), "sq")
 
       assert game.bid_flag == 1
@@ -373,6 +374,7 @@ defmodule Kantele.World.PigGameTest do
     test "第二家卖牌时卖牌串用逗号分隔" do
       game =
         bidding_game(%{"north" => [@spig], "west" => [@hace], "south" => [26], "east" => [39]})
+
       {:ok, game, _} = PigGame.bid(game, player("p1"), "sq")
       {:ok, game, _} = PigGame.bid(game, player("p2"), "ha")
 
@@ -393,16 +395,16 @@ defmodule Kantele.World.PigGameTest do
       assert {:error, "这张牌已经被卖过了！\n"} = PigGame.bid(game, player("p1"), "sq")
 
       # 阶段不对
-      assert {:error, "现在不是卖牌的时候！\n"} =
-               PigGame.bid(%{game | stage: :playing}, player("p1"), "sq")
+      assert {:error, "现在不是卖牌的时候！\n"} = PigGame.bid(%{game | stage: :playing}, player("p1"), "sq")
     end
   end
 
   describe "pass/2" do
     test "四人全停卖后开拱，庄家先出" do
-      game = game_with(%{"north" => [0], "west" => [13], "south" => [26], "east" => [39]},
-        stage: :bidding
-      )
+      game =
+        game_with(%{"north" => [0], "west" => [13], "south" => [26], "east" => [39]},
+          stage: :bidding
+        )
 
       {:ok, game, events} = PigGame.pass(game, player("p1"))
       assert {:vision, "$N说道：我停卖！\n"} in events
@@ -457,8 +459,7 @@ defmodule Kantele.World.PigGameTest do
       assert {:error, "你手里没有这张牌！\n"} = PigGame.play(game, player("p1"), "s3")
       assert {:error, "你要出哪张牌？\n"} = PigGame.play(game, player("p1"), "")
 
-      assert {:error, "现在不是出牌阶段！\n"} =
-               PigGame.play(%{game | stage: :bidding}, player("p1"), "s2")
+      assert {:error, "现在不是出牌阶段！\n"} = PigGame.play(%{game | stage: :bidding}, player("p1"), "s2")
     end
 
     test "有领出花色时必须跟牌" do
@@ -791,6 +792,7 @@ defmodule Kantele.World.PigGameTest do
           %{"north" => [0]},
           hscore: %{"north" => -100, "west" => 0, "south" => 0, "east" => 0}
         )
+
       text = PigGame.scoreboard_str(game)
 
       assert text =~ "拱猪成绩表(Scoreboard)"

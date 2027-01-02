@@ -22,9 +22,7 @@ defmodule Kantele.World.RoomActions.Xiakedao.Midao4.Break do
       if Break.neili(Break.current(conn)) > 200 do
         conn
         |> Break.broadcast(room_id, "$N丹田一运气，猛的一拍，石门慢慢的开了。\n")
-        |> Break.reveal(room_id, "west", "xiakedao:midao5", "",
-          {5, "石门自动的合上了。\n"}
-        )
+        |> Break.reveal(room_id, "west", "xiakedao:midao5", "", {5, "石门自动的合上了。\n"})
         |> Break.deduct_neili(200)
       else
         conn

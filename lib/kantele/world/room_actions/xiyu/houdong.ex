@@ -44,17 +44,19 @@ defmodule Kantele.World.RoomActions.Xiyu.Houdong do
   @move_arg "你想移动什么？\n"
   @moved_already "你已经将石桌移开了！\n"
   @move_death "\n{npc}试图将石桌移开，但是{npc}手刚碰到石桌，却听到一声惨叫，" <>
-              "{npc}倒在地上，连挣也没有挣扎便一命呜呼了！\n"
+                "{npc}倒在地上，连挣也没有挣扎便一命呜呼了！\n"
   @move_ok "{npc}轻轻地将石桌移开！\n"
 
   @pick_arg "你要拿什么？\n"
   @pick_not_moved "你要拿什么？桌子上没什么好拿的！\n"
   @pick_taken "神木王鼎已经被人拿走了！看来你来晚了！\n"
   @pick_death "\n{npc}将手伸进石桌试图拿取神木王鼎，但是突然一只赤蝎跳了出来一口" <>
-              "咬在{npc}的手上，{npc}怪叫一声，顿时毙命！\n"
+                "咬在{npc}的手上，{npc}怪叫一声，顿时毙命！\n"
   @pick_ok "\n{npc}将手伸进石桌试图拿取神木王鼎，突然一只赤蝎跳了出来一口" <>
-           "咬在{npc}的" <> @gloves_cn <> "上，但是{npc}却丝毫无伤地将" <>
-           "神木王鼎取了出来！\n"
+             "咬在{npc}的" <>
+             @gloves_cn <>
+             "上，但是{npc}却丝毫无伤地将" <>
+             "神木王鼎取了出来！\n"
 
   @impl true
   def run_move(conn, %{trailing: arg, room_id: room_id}) do

@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.HuntianQigong.Powerup do
   @moduledoc """
   exert「powerup」（source huntian-qigong/powerup.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 `.c` 顺序）：目标为自身 → 真气>=100 → 未在运功。
   扣 100 真气；`attack`=`defense`=**基本内功/3**；持续 基本内功 秒；
   战斗中忙乱 `1+random(3)`；到期回收加成。
-
+  
   核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `apply/attack`、`apply/defense` 与 `set_temp("powerup")` 由引擎 buff 机制承担
@@ -102,10 +102,7 @@ defmodule Kantele.Combat.Skills.Performs.HuntianQigong.Powerup do
 
     character = %{character | meta: %{character.meta | combat: combat}}
 
-    conn =
-      Broadcast.publish(conn, "$N微一凝神，运起混天气功，全身骨节发出一阵爆豆般的声响。\n",
-        n1: character.name
-      )
+    conn = Broadcast.publish(conn, "$N微一凝神，运起混天气功，全身骨节发出一阵爆豆般的声响。\n", n1: character.name)
 
     # LPC: start_call_out(remove_effect, skill) —— 持续 skill 秒
     schedule_expire(buff, skill)

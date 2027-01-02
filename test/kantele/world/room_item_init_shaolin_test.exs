@@ -34,6 +34,7 @@ defmodule Kantele.World.RoomItemInit.ShaolinTest do
 
   defp temp_of(conn) do
     character = conn.private.update_character || conn.character
+
     case Map.get(character.meta || %{}, :temp) do
       nil -> %{}
       temp -> temp
@@ -47,13 +48,19 @@ defmodule Kantele.World.RoomItemInit.ShaolinTest do
   end
 
   test "少林辈分 = 36 边界：置位 valid_in_fumoquan = 1" do
-    conn = RoomItemInit.on_enter(conn(shaolin_player(36)), @fumoquan, fn _room_id, _keyword -> false end)
+    conn =
+      RoomItemInit.on_enter(conn(shaolin_player(36)), @fumoquan, fn _room_id, _keyword ->
+        false
+      end)
 
     assert temp_of(conn) == %{"valid_in_fumoquan" => 1}
   end
 
   test "少林辈分 = 37 不置位：超过上限" do
-    conn = RoomItemInit.on_enter(conn(shaolin_player(37)), @fumoquan, fn _room_id, _keyword -> false end)
+    conn =
+      RoomItemInit.on_enter(conn(shaolin_player(37)), @fumoquan, fn _room_id, _keyword ->
+        false
+      end)
 
     assert temp_of(conn) == %{}
   end
@@ -80,7 +87,10 @@ defmodule Kantele.World.RoomItemInit.ShaolinTest do
   test "其它房间不触发 fumoquan 逻辑" do
     other_room = %{shaolin_player(35) | room_id: "shaolin:guangchang1"}
 
-    conn = RoomItemInit.on_enter(conn(other_room), "shaolin:guangchang1", fn _room_id, _keyword -> false end)
+    conn =
+      RoomItemInit.on_enter(conn(other_room), "shaolin:guangchang1", fn _room_id, _keyword ->
+        false
+      end)
 
     assert temp_of(conn) == %{}
   end

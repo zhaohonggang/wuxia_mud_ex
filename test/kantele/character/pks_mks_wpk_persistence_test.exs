@@ -21,15 +21,14 @@ defmodule Kantele.Character.PksMksWpkPersistenceTest do
   @name "pks-mks-wpk-#{System.unique_integer([:positive])}"
 
   defp build_character() do
-    stats =
-      %{
-        Stats.new()
-        | combat_exp: 10_000,
-          potential: 200,
-          skills: %{"unarmed" => 60, "sword" => 60, "dodge" => 60, "parry" => 60, "force" => 20},
-          performs: MapSet.new(["unarmed"]),
-          shen: 600
-      }
+    stats = %{
+      Stats.new()
+      | combat_exp: 10_000,
+        potential: 200,
+        skills: %{"unarmed" => 60, "sword" => 60, "dodge" => 60, "parry" => 60, "force" => 20},
+        performs: MapSet.new(["unarmed"]),
+        shen: 600
+    }
 
     combat =
       %Combat{}
@@ -79,8 +78,7 @@ defmodule Kantele.Character.PksMksWpkPersistenceTest do
       assert metadata.wpk_notbad == 8
 
       # —— apply 恢复到 combat.temp ——
-      restored =
-        Records.apply_to_character(character, {:ok, metadata}, 0)
+      restored = Records.apply_to_character(character, {:ok, metadata}, 0)
 
       temp = restored.meta.combat.temp
       assert Map.get(temp, :PKS) == 5
@@ -93,18 +91,17 @@ defmodule Kantele.Character.PksMksWpkPersistenceTest do
     end
 
     test "无击杀计数时退化为 0" do
-      character =
-        %Kalevala.Character{
-          id: @name,
-          name: @name,
-          meta: %PlayerMeta{
-            vitals: Vitals.new(),
-            stats: Stats.new(),
-            combat: Combat.new(),
-            env: %{gender: "男性", setup_done: true},
-            setup_done: true
-          }
+      character = %Kalevala.Character{
+        id: @name,
+        name: @name,
+        meta: %PlayerMeta{
+          vitals: Vitals.new(),
+          stats: Stats.new(),
+          combat: Combat.new(),
+          env: %{gender: "男性", setup_done: true},
+          setup_done: true
         }
+      }
 
       assert :ok = Records.save(character)
 
@@ -118,8 +115,7 @@ defmodule Kantele.Character.PksMksWpkPersistenceTest do
       assert metadata.wpk_notgood == 0
       assert metadata.wpk_notbad == 0
 
-      restored =
-        Records.apply_to_character(character, {:ok, metadata}, 0)
+      restored = Records.apply_to_character(character, {:ok, metadata}, 0)
 
       temp = restored.meta.combat.temp
       assert Map.get(temp, :PKS, 0) == 0
@@ -141,21 +137,19 @@ defmodule Kantele.Character.PksMksWpkPersistenceTest do
         wpk_notbad: nil
       }
 
-      character =
-        %Kalevala.Character{
-          id: @name,
-          name: @name,
-          meta: %PlayerMeta{
-            vitals: Vitals.new(),
-            stats: Stats.new(),
-            combat: Combat.new(),
-            env: %{gender: "男性", setup_done: true},
-            setup_done: true
-          }
+      character = %Kalevala.Character{
+        id: @name,
+        name: @name,
+        meta: %PlayerMeta{
+          vitals: Vitals.new(),
+          stats: Stats.new(),
+          combat: Combat.new(),
+          env: %{gender: "男性", setup_done: true},
+          setup_done: true
         }
+      }
 
-      restored =
-        Records.apply_to_character(character, {:ok, metadata}, 0)
+      restored = Records.apply_to_character(character, {:ok, metadata}, 0)
 
       temp = restored.meta.combat.temp
       assert Map.get(temp, :PKS, 0) == 0
@@ -178,21 +172,19 @@ defmodule Kantele.Character.PksMksWpkPersistenceTest do
         wpk_notbad: 14
       }
 
-      character =
-        %Kalevala.Character{
-          id: @name,
-          name: @name,
-          meta: %PlayerMeta{
-            vitals: Vitals.new(),
-            stats: Stats.new(),
-            combat: %Combat{temp: %{PKS: 1, MKS: 2, WPK: 0}},
-            env: %{gender: "男性", setup_done: true},
-            setup_done: true
-          }
+      character = %Kalevala.Character{
+        id: @name,
+        name: @name,
+        meta: %PlayerMeta{
+          vitals: Vitals.new(),
+          stats: Stats.new(),
+          combat: %Combat{temp: %{PKS: 1, MKS: 2, WPK: 0}},
+          env: %{gender: "男性", setup_done: true},
+          setup_done: true
         }
+      }
 
-      restored =
-        Records.apply_to_character(character, {:ok, metadata}, 0)
+      restored = Records.apply_to_character(character, {:ok, metadata}, 0)
 
       temp = restored.meta.combat.temp
       assert Map.get(temp, :PKS) == 10

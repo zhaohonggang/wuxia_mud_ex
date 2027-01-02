@@ -1,7 +1,7 @@
 defmodule Kantele.World.XiaoyaoItemGrantTest do
   @moduledoc """
   逍遥派 #805 冯阿三铁八卦/布阵箱、#806 苟读论语 定向测试。
-
+  
   LPC 依据：
     - `fengas.c:59-68,100-154`：family + master_id OR（wuya zi / su xinghe）
       + qimen-wuxing>=80 + random 初值库存 + 两句耗尽文案；
@@ -17,7 +17,7 @@ defmodule Kantele.World.XiaoyaoItemGrantTest do
   alias Kantele.World.{InquiryHandlers, Items, Loader}
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do
@@ -58,7 +58,14 @@ defmodule Kantele.World.XiaoyaoItemGrantTest do
         stats: %Stats{skills: %{"qimen_wuxing" => 80}},
         env: %{},
         temp: %{},
-        vitals: %Vitals{qi: 100, max_qi: 100, jing: 100, max_jing: 100, neili: 100, max_neili: 100}
+        vitals: %Vitals{
+          qi: 100,
+          max_qi: 100,
+          jing: 100,
+          max_jing: 100,
+          neili: 100,
+          max_neili: 100
+        }
       }
     }
     |> Map.merge(overrides)
@@ -179,8 +186,7 @@ defmodule Kantele.World.XiaoyaoItemGrantTest do
   describe "#805 铁八卦/布阵箱门控" do
     test "master_id OR：wuya zi 与 su xinghe 均放行" do
       for master <- ["wuya zi", "su xinghe"] do
-        character =
-          player(%{meta: %{player().meta | family: %{name: "逍遥派", master_id: master}}})
+        character = player(%{meta: %{player().meta | family: %{name: "逍遥派", master_id: master}}})
 
         result = InquiryHandlers.lookup("npc_item_grant").run(conn(character), config(), data())
         assert output_text(result) =~ "这只铁八卦你就先拿去用吧。"
@@ -189,15 +195,21 @@ defmodule Kantele.World.XiaoyaoItemGrantTest do
     end
 
     test "非指定师父拒绝，奇门五行不足拒绝" do
-      outsider =
-        player(%{meta: %{player().meta | family: %{name: "逍遥派", master_id: "other"}}})
+      outsider = player(%{meta: %{player().meta | family: %{name: "逍遥派", master_id: "other"}}})
 
       result = InquiryHandlers.lookup("npc_item_grant").run(conn(outsider), config(), data())
       assert output_text(result) =~ "哈哈，你刚入我逍遥派就问我要东西？"
 
       weak = player()
       weak_meta = %{weak.meta | stats: %Stats{skills: %{"qimen_wuxing" => 79}}}
-      result = InquiryHandlers.lookup("npc_item_grant").run(conn(%{weak | meta: weak_meta}), config(), data())
+
+      result =
+        InquiryHandlers.lookup("npc_item_grant").run(
+          conn(%{weak | meta: weak_meta}),
+          config(),
+          data()
+        )
+
       assert output_text(result) =~ "你又不懂奇门五行，拿去干嘛用？"
     end
 
@@ -269,7 +281,11 @@ defmodule Kantele.World.XiaoyaoItemGrantTest do
           data(%{npc_name: "苟读"})
         )
 
-      assert Enum.any?(inventory_ids(result), &(&1 in ["clone_lib:strike_book", "clone_lib:hand_book"]))
+      assert Enum.any?(
+               inventory_ids(result),
+               &(&1 in ["clone_lib:strike_book", "clone_lib:hand_book"])
+             )
+
       assert vision_text(result) =~ "翻箱倒柜找了半天"
     end
 

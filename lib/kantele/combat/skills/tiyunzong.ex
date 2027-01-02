@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Tiyunzong do
   @moduledoc """
   武学实装「tiyunzong」（源 tiyunzong.c，由 translate_skill.exs 生成）
-
+  
   已自动化：静态招式 0 式、valid_enable、practice_cost。
   已迁移：`valid_learn`（dodge >= 80 且 max_neili >= 800）、
   `practice_check`（qi >= 70 / neili >= 60，LPC 原文案）、
@@ -24,7 +24,7 @@ defmodule Kantele.Combat.Skills.Tiyunzong do
     "$n身随意转，倏地往一旁挪开了三尺，避过了这一招。\n",
     "可是$n侧身一让，$N这一招扑了个空。\n",
     "却见$n足不点地，往旁窜开数尺，躲了开去。\n",
-    "$n身形微晃，有惊无险地避开了$N这一招。\n",
+    "$n身形微晃，有惊无险地避开了$N这一招。\n"
   ]
 
   @impl true

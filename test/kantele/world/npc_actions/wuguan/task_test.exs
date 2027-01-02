@@ -43,7 +43,8 @@ defmodule Kantele.World.NpcActions.TaskTest do
     end
 
     test "其他房间（wuguan 饭厅，serve 同区）→ :not_handled" do
-      assert :not_handled = Task.run(conn(), params() |> Map.put(:room_id, "wuguan:guofu_fanting"))
+      assert :not_handled =
+               Task.run(conn(), params() |> Map.put(:room_id, "wuguan:guofu_fanting"))
     end
   end
 
@@ -131,12 +132,14 @@ defmodule Kantele.World.NpcActions.TaskTest do
         temp: %{"job_name" => "劈柴", "mark/劈完了" => 1, "mark/还了" => 1},
         stats: %Stats{combat_exp: 1000, potential: 100, learned_points: 0}
       }
+
       c = %Conn{
         character: %Kalevala.Character{name: "玩家", room_id: @room_id, meta: meta},
         private: %Conn.Private{room: %Kantele.World.Room{id: @room_id}, channel_changes: []},
         session: %{},
         output: []
       }
+
       conn2 = Task.run(c, params())
 
       # NPC 台词 + 奖励文案
@@ -153,7 +156,8 @@ defmodule Kantele.World.NpcActions.TaskTest do
       assert rem(coins, 100) == 0
 
       # 经验：50~69
-      assert character(conn2).meta.stats.combat_exp >= 1050   # 默认 1000 + 50~69
+      # 默认 1000 + 50~69
+      assert character(conn2).meta.stats.combat_exp >= 1050
       assert character(conn2).meta.stats.combat_exp <= 1069
 
       # 潜能：LPC 上限 = learned 0 + int 0*100 + 20000 = 20000，room 19900
@@ -178,16 +182,19 @@ defmodule Kantele.World.NpcActions.TaskTest do
         temp: %{"job_name" => "锯木头", "mark/锯完了" => 1, "mark/还了" => 1},
         stats: %Stats{potential: 50, learned_points: 0, combat_exp: 1000}
       }
+
       c = %Conn{
         character: %Kalevala.Character{name: "玩家", room_id: @room_id, meta: meta},
         private: %Conn.Private{room: %Kantele.World.Room{id: @room_id}, channel_changes: []},
         session: %{},
         output: []
       }
+
       conn2 = Task.run(c, params())
 
       pot = character(conn2).meta.stats.potential
-      assert pot >= 75   # 50 + 25~34
+      # 50 + 25~34
+      assert pot >= 75
       assert pot <= 84
       assert character(conn2).meta.marks["mark/guofu_job"] == 1
       assert Map.get(character(conn2).meta.temp, "job_name") == nil
@@ -200,12 +207,14 @@ defmodule Kantele.World.NpcActions.TaskTest do
         temp: %{"job_name" => "浇菜地", "mark/浇完了" => 1, "mark/还了" => 1},
         stats: %Stats{potential: 20_050, learned_points: 50, combat_exp: 2000}
       }
+
       c = %Conn{
         character: %Kalevala.Character{name: "玩家", room_id: @room_id, meta: meta},
         private: %Conn.Private{room: %Kantele.World.Room{id: @room_id}, channel_changes: []},
         session: %{},
         output: []
       }
+
       conn2 = Task.run(c, params())
 
       assert character(conn2).meta.stats.potential == 20_055

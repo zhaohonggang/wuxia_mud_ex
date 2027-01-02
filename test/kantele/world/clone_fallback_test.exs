@@ -20,7 +20,7 @@ defmodule Kantele.World.CloneFallbackTest do
   # （一个 UCL 文件里不会有两个同 key 的块），所以回退到它是确定性的。
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   @clone "clone_lib"
@@ -90,7 +90,7 @@ defmodule Kantele.World.CloneFallbackTest do
       assert m, "clone_lib 应至少有一个物品"
 
       [_, short] = m
-      world = Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       # 找一个引用了 clone_lib 物品的区：加载后该物品实例应存在于 world.items
       assert Enum.any?(world.items, &(&1.id == "clone_lib:#{short}"))

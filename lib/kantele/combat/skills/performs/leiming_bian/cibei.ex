@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LeimingBian.Cibei do
   @moduledoc """
   perform「慈悲字诀」（source leiming-bian/cibei.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 雷鸣鞭法>=160 → 禅宗心法>=150 →
   正神>=200000 → 内力>=1500 → 手持鞭类武器 → 目标存活。
   命中判定 `random(at)+at/2 > df`（at=战斗经验*鞭法/1000，df=目标战斗经验*躲闪/1000）；
   命中则受佛法感动文案 + 气血状态 + 目标忙乱 3，伤害=正神/2000（上限 1500），
   随后 lmt（3~6）次挥鞭连击，攻击方扣 300 内力、忙乱 random(2)+2；
   未命中仅化解文案，扣 200 内力、忙乱 random(2)。
-
+  
   核对说明：
   - LPC 的 can_perform 检查被注释掉，故无 check_perform_known（同
     jiuyin_shengong/zhen 先例）；
@@ -102,8 +102,10 @@ defmodule Kantele.Combat.Skills.Performs.LeimingBian.Cibei do
     cond do
       Stats.skill(stats, "leiming-bian") < 160 ->
         {:error, "你的雷鸣鞭法修为太差,还不能使用慈悲字诀！\n"}
+
       Stats.skill(stats, "buddhism") < 150 ->
         {:error, "你的禅宗心法等级不够，怎能支持慈悲字诀？ \n"}
+
       true ->
         :ok
     end
@@ -262,6 +264,7 @@ defmodule Kantele.Combat.Skills.Performs.LeimingBian.Cibei do
     )
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HunyuanZhang.Wuji do
   @moduledoc """
   perform「混元无极」（source hunyuan-zhang/wuji.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 混元掌>=120 →
   基本内功>=120 → 内力上限>=1400 → 真气>=240 → 准备 strike 为混元掌 →
   目标存活。
   命中判定 `ap/2 + random(ap)` vs 目标 `force`（`ap = 基本掌法`）：
   命中则伤害 `ap + random(ap/2)`（qi 伤 + 80% 外伤）、扣 220 真气、
   忙乱 `1+random(2)`；未命中则扣 120 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传；
@@ -207,12 +207,11 @@ defmodule Kantele.Combat.Skills.Performs.HunyuanZhang.Wuji do
       Performs.feedback(attacker, 120, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("只见$n不慌不忙，轻轻一闪，躲过了$N的必杀一击！\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("只见$n不慌不忙，轻轻一闪，躲过了$N的必杀一击！\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // wuji.c 混元无极
   # 

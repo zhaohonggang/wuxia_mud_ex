@@ -90,7 +90,10 @@ defmodule Kantele.World.RoomActions.Vehicle do
       Room.delete_exit(room_id, cfg.enter_dir)
       Room.delete_exit(cfg.vehicle, cfg.out_dir)
       if cfg.on_board_vision, do: Room.tell_room(%Room{id: room_id}, cfg.on_board_vision)
-      if cfg.on_board_vehicle_vision, do: Room.tell_room(%Room{id: cfg.vehicle}, cfg.on_board_vehicle_vision)
+
+      if cfg.on_board_vehicle_vision,
+        do: Room.tell_room(%Room{id: cfg.vehicle}, cfg.on_board_vehicle_vision)
+
       schedule(cfg.vehicle, cfg, :arrive, cfg.timings.arrive)
     end
 
@@ -130,8 +133,12 @@ defmodule Kantele.World.RoomActions.Vehicle do
 
   defp cancel(owner, key) do
     case Room.get_state_by_id(owner, key) do
-      nil -> :ok
-      tref -> :timer.cancel(tref); Room.delete_state_by_id(owner, key)
+      nil ->
+        :ok
+
+      tref ->
+        :timer.cancel(tref)
+        Room.delete_state_by_id(owner, key)
     end
   end
 end

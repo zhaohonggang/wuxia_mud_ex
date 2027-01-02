@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Powerup do
   @moduledoc """
   exert「powerup」（source bluesea-force/exert/powerup.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 .c 顺序）：目标为自身 → 真气>=100 → 未在运功。
   扣 100 真气；attack=defense=基本内功*2/5；持续 基本内功 秒；
   战斗中 busy 3；到期回收。
-
+  
   核对说明：
   - `apply/attack`、`apply/defense` 临时加成与 `set_temp("powerup")` 由
     引擎 buff 机制承担，本文件为并存的对齐副本。
@@ -80,8 +80,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Powerup do
 
     combat = character.meta.combat
 
-    combat =
-      if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
+    combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
 
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
 

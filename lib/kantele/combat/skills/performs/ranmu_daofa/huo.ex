@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.RanmuDaofa.Huo do
   @moduledoc """
   perform「huo」（source ranmu-daofa/huo.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -90,7 +90,7 @@ defmodule Kantele.Combat.Skills.Performs.RanmuDaofa.Huo do
     stats = character.meta.stats
 
     cond do
-      not (Stats.mapped(stats, "force") in ["hunyuan-yiqi", "yijinjing", "luohan-fumogong"]) ->
+      Stats.mapped(stats, "force") not in ["hunyuan-yiqi", "yijinjing", "luohan-fumogong"] ->
         {:error, "你现在没有激发少林内功为内功，难以施展「火麒蚀月」。\n"}
 
       Stats.mapped(stats, "blade") != "ranmu-daofa" ->

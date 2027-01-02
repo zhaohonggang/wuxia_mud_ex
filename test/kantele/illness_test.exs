@@ -24,6 +24,7 @@ defmodule Kantele.IllnessTest do
   describe "update_condition/1 —— duration 倒计时，<1 到期" do
     test "duration 减 1 并保留其余字段" do
       info = %{"duration" => 5, "announce" => "test"}
+
       assert {:continue, %{"duration" => 4, "announce" => "test"}} =
                Illness.update_condition(info)
     end
@@ -44,6 +45,7 @@ defmodule Kantele.IllnessTest do
       {:ok, state} = Illness.do_effect(state(1000), "ill_kesou", nil)
 
       assert state.attributes.qi == 996
+
       assert state.condition_messages == [
                {:tell, "你嘶哑着嗓子咳了两声，然后又连续咳了好一阵，看来是病的不轻！\n"},
                {:vision, "{npc}嘶哑着嗓子咳了两声，然后\n又连续咳了好一阵，看来是病的不轻！\n"}
@@ -90,7 +92,8 @@ defmodule Kantele.IllnessTest do
   describe "dispel_condition/2 —— 驱火候/内力门控" do
     test "force 不足：{:fail, \"内功火候...\"" do
       info = %{"duration" => 10}
-      ctx = %{force: 60, neili: 999, self?: true}  # need_lvl = 10+60 = 70 > 60
+      # need_lvl = 10+60 = 70 > 60
+      ctx = %{force: 60, neili: 999, self?: true}
 
       assert {:fail, msg} = Illness.dispel_condition(info, ctx)
       assert msg =~ "内功火候"
@@ -98,7 +101,8 @@ defmodule Kantele.IllnessTest do
 
     test "neili 不足：{:fail, \"内力...\"" do
       info = %{"duration" => 10}
-      ctx = %{force: 999, neili: 50, self?: true}  # need_neili = 10*10 = 100 > 50
+      # need_neili = 10*10 = 100 > 50
+      ctx = %{force: 999, neili: 50, self?: true}
 
       assert {:fail, msg} = Illness.dispel_condition(info, ctx)
       assert msg =~ "内力"
@@ -107,7 +111,11 @@ defmodule Kantele.IllnessTest do
     test "他人驱散：门槛 ×3/2" do
       info = %{"duration" => 10}
       # 自身：need_lvl=70, need_neili=100；他人：need_lvl=105, need_neili=150
-      refute match?({:ok, _}, Illness.dispel_condition(info, %{force: 100, neili: 120, self?: false}))
+      refute match?(
+               {:ok, _},
+               Illness.dispel_condition(info, %{force: 100, neili: 120, self?: false})
+             )
+
       assert {:ok, _} = Illness.dispel_condition(info, %{force: 200, neili: 300, self?: false})
     end
 

@@ -118,7 +118,7 @@ defmodule Kantele.Combat.Skills.LuohanQuan do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "罗汉拳必须空手。\n"}
 
       character.meta.vitals.qi < 35 ->
@@ -127,7 +127,8 @@ defmodule Kantele.Combat.Skills.LuohanQuan do
       character.meta.vitals.neili < 10 ->
         {:error, "你的内力不够练罗汉拳。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -139,7 +140,7 @@ defmodule Kantele.Combat.Skills.LuohanQuan do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练罗汉拳必须空手。\n"}
 
       Stats.skill(stats, "force") < 20 ->

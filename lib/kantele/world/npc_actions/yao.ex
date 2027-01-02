@@ -95,8 +95,7 @@ defmodule Kantele.World.NpcActions.Yao do
   # ---- 田嫂：发两个蛇肉包子 ----
 
   defp tian(conn, room_id, npc) do
-    conn =
-      Helpers.broadcast(conn, room_id, "$N向田嫂问道：大嫂，开饭了吗？\n")
+    conn = Helpers.broadcast(conn, room_id, "$N向田嫂问道：大嫂，开饭了吗？\n")
 
     character = conn.character
 

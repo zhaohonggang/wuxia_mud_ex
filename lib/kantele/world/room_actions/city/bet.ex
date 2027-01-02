@@ -96,8 +96,10 @@ defmodule Kantele.World.RoomActions.City.Bet do
             Room.put_state_by_id(room_id, "casino", new_state)
 
             conn2
-            |> Helpers.broadcast_vision(room_id,
-              "#{player.name}拿出#{amount}文铜钱，押在#{Casino.kind_name(kind)}上。\n")
+            |> Helpers.broadcast_vision(
+              room_id,
+              "#{player.name}拿出#{amount}文铜钱，押在#{Casino.kind_name(kind)}上。\n"
+            )
             |> then(&{:handled, &1})
         end
     end

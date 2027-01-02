@@ -464,6 +464,7 @@ defmodule Kantele.Character.NpcScriptEventTest do
                allowed.private.update_character.inventory,
                &(&1.item_id == "clone_lib:baguadao")
              )
+
       assert output_text(allowed) =~ "拿去吧"
     end
 
@@ -528,9 +529,7 @@ defmodule Kantele.Character.NpcScriptEventTest do
       # 技能不足
       denied_skill =
         NpcScriptEvent.inquiry_result(
-          build_conn(
-            player(stats: %{skills: %{"bagua_dao" => 199}}, family: %{name: "商家堡"})
-          ),
+          build_conn(player(stats: %{skills: %{"bagua_dao" => 199}}, family: %{name: "商家堡"})),
           inquiry_event(config)
         )
 

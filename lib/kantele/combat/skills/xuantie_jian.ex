@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.XuantieJian do
   @moduledoc """
   武学实装「xuantie-jian」（源 xuantie-jian.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -102,7 +102,8 @@ defmodule Kantele.Combat.Skills.XuantieJian do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练玄铁剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -157,11 +158,11 @@ defmodule Kantele.Combat.Skills.XuantieJian do
 
   @doc """
   命中回调（LPC `hit_ob`）
-
+  
   首道门（`damage < 120` / `skill < 160` / `random(2) != 0` / `neili < 500` /
   映射 sword 非本技能）任一成立时，LPC 是 `return damage_bonus / 4` ——
   combatd 里即 `damage += damage_bonus / 4`，故以 `plain_damage` 等价表达。
-
+  
   首道门全过、且 `skill / 2 + random(skill) > 对方 parry` 时，自耗内力 120、
   追加创伤 `damage * 4 / 5`；若 parry 比较未过则 LPC 隐式 `return 0`（不加伤）。
   """
@@ -190,8 +191,7 @@ defmodule Kantele.Combat.Skills.XuantieJian do
         {0, nil, [], quarter}
 
       div(skill, 2) + Skill.lpc_random(rng, skill) > victim_parry ->
-        {div(damage_bonus * 4, 5),
-         "$N手中$w犹如神助，从天而下，威不可挡地劈向$n，气势恢弘之极。\n", [],
+        {div(damage_bonus * 4, 5), "$N手中$w犹如神助，从天而下，威不可挡地劈向$n，气势恢弘之极。\n", [],
          %{attacker_neili: 120}}
 
       true ->

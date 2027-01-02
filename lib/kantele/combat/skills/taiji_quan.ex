@@ -308,7 +308,7 @@ defmodule Kantele.Combat.Skills.TaijiQuan do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练太极拳必须空手。\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -317,7 +317,8 @@ defmodule Kantele.Combat.Skills.TaijiQuan do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练太极拳。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -331,7 +332,7 @@ defmodule Kantele.Combat.Skills.TaijiQuan do
       Stats.int(stats) < 26 ->
         {:error, "你先天悟性太差，难以领会太极拳的要诣。\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练太极拳必须空手。\n"}
 
       Stats.skill(stats, "force") < 180 ->
@@ -484,7 +485,6 @@ defmodule Kantele.Combat.Skills.TaijiQuan do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
-
 end
 
 defmodule Kantele.Combat.Skills.TaijiQuan.Extreme do

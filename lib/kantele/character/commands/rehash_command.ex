@@ -34,8 +34,7 @@ defmodule Kantele.Character.RehashCommand do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 rehash 哈希重建机制（LPC cmds/arch/rehash.c）。\n" <> "底层哈希重建逻辑留待后续补齐。\n"
+          text: "EX 暂无 rehash 哈希重建机制（LPC cmds/arch/rehash.c）。\n" <> "底层哈希重建逻辑留待后续补齐。\n"
         })
     end
   end

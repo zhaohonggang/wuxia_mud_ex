@@ -55,7 +55,12 @@ defmodule Kantele.World.ItemActions.PlayEffectTest do
   end
 
   defp instance(%Item{} = item) do
-    %Instance{id: "inst-#{item.id}", item_id: item.id, item: item, created_at: ~U[2026-01-01 00:00:00Z]}
+    %Instance{
+      id: "inst-#{item.id}",
+      item_id: item.id,
+      item: item,
+      created_at: ~U[2026-01-01 00:00:00Z]
+    }
   end
 
   defp conn(player, room_id \\ "z:room") do
@@ -68,7 +73,15 @@ defmodule Kantele.World.ItemActions.PlayEffectTest do
 
   defp params(trailing, item, room_id \\ "z:room") do
     handler = Enum.find_value(item.meta.actions, fn a -> if a.verb == "play", do: a.handler end)
-    %{verb: "play", trailing: trailing, room_id: room_id, item: item, instance: instance(item), handler: handler}
+
+    %{
+      verb: "play",
+      trailing: trailing,
+      room_id: room_id,
+      item: item,
+      instance: instance(item),
+      handler: handler
+    }
   end
 
   defp vision_texts(conn) do

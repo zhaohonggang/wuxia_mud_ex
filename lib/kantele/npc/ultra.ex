@@ -83,7 +83,7 @@ defmodule Kantele.NPC.Ultra do
   # 四位大宗师还有大量静态 inquiry（独孤九剑/剑意/武学修养…），ask_handler
   # 接管全部 ask 关键词后必须自己回这些静态文案，否则会全部掉进「无此问询」。
   defp static_inquiry(npc, keyword) do
-    case Map.get((npc.meta.inquiries || %{}), keyword) do
+    case Map.get(npc.meta.inquiries || %{}, keyword) do
       text when is_binary(text) -> {:error, decorate(text, npc, nil)}
       _ -> {:error, "他没有回答。"}
     end
@@ -118,6 +118,7 @@ defmodule Kantele.NPC.Ultra do
   defp execute_ask_opinion(asker, npc) do
     cfg = ultra_config(npc)
     count = want_count(asker, cfg)
+
     prompt_key =
       case count do
         0 -> :ask_prompt_a
@@ -144,13 +145,26 @@ defmodule Kantele.NPC.Ultra do
     cfg = ultra_config(npc)
 
     cond do
-      Map.get(cfg, :category) != "unarmed" -> {:error, "他不懂摄心大法。"}
-      env_get(asker, "can_perform/jiuyin-shengong/xin") -> {:error, msg(cfg, :skill_already)}
-      not env_get(asker, "can_learn/jiuyin-shengong/xin") -> {:error, msg(cfg, :skill_need_books)}
-      Stats.skill(asker.meta.stats, "jiuyin-shengong") < 240 -> {:error, msg(cfg, :skill_force_low)}
-      Stats.skill(asker.meta.stats, "martial-cognize") < 240 -> {:error, msg(cfg, :skill_cognize_low)}
-      not all_performs?(asker, ["shou", "zhi", "zhua", "zhang"]) -> {:error, msg(cfg, :skill_other_performs)}
-      true -> :ok
+      Map.get(cfg, :category) != "unarmed" ->
+        {:error, "他不懂摄心大法。"}
+
+      env_get(asker, "can_perform/jiuyin-shengong/xin") ->
+        {:error, msg(cfg, :skill_already)}
+
+      not env_get(asker, "can_learn/jiuyin-shengong/xin") ->
+        {:error, msg(cfg, :skill_need_books)}
+
+      Stats.skill(asker.meta.stats, "jiuyin-shengong") < 240 ->
+        {:error, msg(cfg, :skill_force_low)}
+
+      Stats.skill(asker.meta.stats, "martial-cognize") < 240 ->
+        {:error, msg(cfg, :skill_cognize_low)}
+
+      not all_performs?(asker, ["shou", "zhi", "zhua", "zhang"]) ->
+        {:error, msg(cfg, :skill_other_performs)}
+
+      true ->
+        :ok
     end
   end
 
@@ -166,7 +180,9 @@ defmodule Kantele.NPC.Ultra do
     asker = %{asker | meta: PlayerMeta.put_temp(asker.meta, "ultrap/skill_granted", true)}
     env = Map.put(asker.meta.env || %{}, "can_perform/jiuyin-shengong/xin", true)
     asker = put_in(asker.meta.env, env)
-    {:ok, msg(cfg, :skill_granted) <> "你学会了「摄心大法」！\n", %{asker | meta: %{asker.meta | stats: stats}}}
+
+    {:ok, msg(cfg, :skill_granted) <> "你学会了「摄心大法」！\n",
+     %{asker | meta: %{asker.meta | stats: stats}}}
   end
 
   # ---- fight 动态门控（EngageRule.decide/4）----
@@ -179,12 +195,15 @@ defmodule Kantele.NPC.Ultra do
     cfg = ultra_config(npc)
 
     cond do
-      cfg == nil or type != "fight" -> :allow
+      cfg == nil or type != "fight" ->
+        :allow
+
       opinion_of(attacker, Map.get(cfg, :category, "")) == "宗师" ->
         notify(npc, attacker, decorate(msg(cfg, :fight_already), npc, attacker))
         :allow
 
-      want_count(attacker, cfg) == 0 -> deny_msg(cfg, :fight_no_intent, npc, attacker)
+      want_count(attacker, cfg) == 0 ->
+        deny_msg(cfg, :fight_no_intent, npc, attacker)
 
       Map.get(cfg, :weapon_required) and not armed?(attacker) ->
         deny_msg(cfg, :fight_need_weapon, npc, attacker)
@@ -316,7 +335,9 @@ defmodule Kantele.NPC.Ultra do
 
   defp next_threshold(rank) do
     case Enum.find_index(@opinion_ranks, fn {_lvl, name} -> name == rank end) do
-      nil -> 200
+      nil ->
+        200
+
       idx ->
         case Enum.at(@opinion_ranks, idx + 1) do
           {lvl, _} -> lvl
@@ -343,8 +364,7 @@ defmodule Kantele.NPC.Ultra do
     if is_nil(type) do
       0
     else
-      action =
-        Kantele.Combat.Skills.query_action(type, Stats.skill(asker.meta.stats, sp))
+      action = Kantele.Combat.Skills.query_action(type, Stats.skill(asker.meta.stats, sp))
 
       get = fn key -> Map.get(action, key, 0) end
 
@@ -451,7 +471,9 @@ defmodule Kantele.NPC.Ultra do
 
   defp decorate(_, _, _), do: ""
 
-  defp replace(text, placeholder, value) when is_binary(text), do: String.replace(text, placeholder, value)
+  defp replace(text, placeholder, value) when is_binary(text),
+    do: String.replace(text, placeholder, value)
+
   defp replace(_, _, _), do: ""
 
   defp notify(npc, attacker, text) when is_binary(text) and text != "" do

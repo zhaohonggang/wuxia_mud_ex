@@ -28,6 +28,7 @@ defmodule Kantele.World.ItemMissingDefinitionTest do
       item = Item.fetch("ghost_zone:no_such_item")
 
       assert item.callback_module == Kantele.World.Item
+
       # matches? 是纯函数：对占位物品返回布尔（占位名不含 "长剑" → false），不抛
       result = item.callback_module.matches?(item, "长剑")
       assert is_boolean(result)

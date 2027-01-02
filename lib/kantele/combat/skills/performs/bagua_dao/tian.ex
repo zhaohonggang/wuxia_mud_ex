@@ -202,9 +202,10 @@ defmodule Kantele.Combat.Skills.Performs.BaguaDao.Tian do
 
     {vitals, combat, hit?, busy?} =
       Enum.reduce(1..@strikes, {character.meta.vitals, character.meta.combat, false, false}, fn _,
-                                                                                               {v, c,
-                                                                                                hit?,
-                                                                                                busy?} ->
+                                                                                                {v,
+                                                                                                 c,
+                                                                                                 hit?,
+                                                                                                 busy?} ->
         if Engine.rand(rng, max(ap, 1)) + div(ap, 2) > dp do
           v = Vitals.damage(v, :qi, damage)
           {v, c, true, busy?}

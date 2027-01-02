@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Hamagong.Zhen do
   @moduledoc """
   perform「蟾震九天」（source hamagong/perform/zhen.c，inherit F_SSERVER）
-
+  
   门槛（按 `.c` 顺序）：已学此招 → 目标在战斗中 → 蛤蟆功>=240 →
   内力上限>=4000 → 真气>=800 → 掌法>=200 → 空手 →
   激发且准备 `strike` 为蛤蟆功 → 目标存活。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Zhen do
   `random(damage/2)`（第三段为 `random(damage)`）并造成
   qi 伤与 `50/60/70 + random(蛤蟆功/30)`% 的 qi 上限伤。
   最后攻击方忙乱 `3+random(4)`、扣 `400+random(400)` 真气。
-
+  
   核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., UNARMED_ATTACK, damage, N, 文案)` 折算为
     目标侧 `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*N/100)`；
@@ -149,8 +149,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Zhen do
   defp check_mapped(stats) do
     prepared = Stats.prepared_perform(stats, "strike")
 
-    prepared_ok =
-      is_binary(prepared) and prepared |> String.split("/") |> hd() == "hamagong"
+    prepared_ok = is_binary(prepared) and prepared |> String.split("/") |> hd() == "hamagong"
 
     if prepared_ok and Stats.mapped(stats, "strike") == "hamagong" do
       :ok
@@ -236,8 +235,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Zhen do
       )
 
     # LPC: damage = ap; if (skill > 500) damage += poison; else damage += poison * skill / 500;
-    base =
-      if skill > 500, do: ap + poison, else: ap + div(poison * skill, 500)
+    base = if skill > 500, do: ap + poison, else: ap + div(poison * skill, 500)
 
     # LPC: if (me->query_temp("reverse")) hamagong_effect = skill / 20;
     #      else hamagong_effect = skill / 30;   —— reverse 全库无写入点，恒取 /30
@@ -293,6 +291,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Zhen do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

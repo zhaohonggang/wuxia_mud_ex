@@ -76,7 +76,10 @@ defmodule Kantele.World.NpcActions.GongxianTest do
 
     test "其他房间 → :not_handled" do
       assert :not_handled =
-               Gongxian.run(conn(0), params("duihuan", "7 1") |> Map.put(:room_id, "changan:qunyulou1"))
+               Gongxian.run(
+                 conn(0),
+                 params("duihuan", "7 1") |> Map.put(:room_id, "changan:qunyulou1")
+               )
     end
 
     test "未注册动词 → :not_handled" do

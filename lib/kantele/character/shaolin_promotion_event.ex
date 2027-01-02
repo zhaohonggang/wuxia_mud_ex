@@ -292,7 +292,8 @@ defmodule Kantele.Character.ShaolinPromotionEvent do
     instance_id = Map.get(data, :instance_id)
 
     character =
-      if is_binary(item_id) and is_binary(instance_id) and not carries_instance?(character, instance_id) do
+      if is_binary(item_id) and is_binary(instance_id) and
+           not carries_instance?(character, instance_id) do
         instance = %Item.Instance{
           id: instance_id,
           item_id: item_id,

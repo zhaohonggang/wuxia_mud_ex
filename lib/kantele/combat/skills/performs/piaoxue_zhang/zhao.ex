@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PiaoxueZhang.Zhao do
   @moduledoc """
   perform「佛光普照」（对照 `kungfu/skill/piaoxue-zhang/zhao.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → **双手皆空** →
   内功>=300 → 飘雪穿云掌>=180 → 真气>=1000 且内力上限>=3500 →
   激发 strike 为飘雪穿云掌 → 准备 strike 为飘雪穿云掌 → **已提起全身功力**
@@ -14,7 +14,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaoxueZhang.Zhao do
   ② 否则 `ap/2 + random(ap) > dp` → 攻击方同样扣 600、忙乱 3，目标受
     `do_damage(UNARMED_ATTACK, damage, 100)`；
   ③ 否则 → 攻击方扣 400 真气、忙乱 4，广播「躲开了这一击！」文案。
-
+  
   核对说明：
   - `ap` 含攻击方 `str`、`dp` 含目标 `con`，故 ap 在攻击方算好经事件 data
     下发，dp 与「目标激发 force 为九阳神功」判定在目标侧完成；
@@ -283,6 +283,7 @@ defmodule Kantele.Combat.Skills.Performs.PiaoxueZhang.Zhao do
         )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -22,7 +22,16 @@ defmodule Kantele.Combat.Skills.WudangXinfa do
   def valid_enable(usage), do: usage in ["force"]
 
   @impl true
-  def valid_force(force), do: force in ["yijinjing", "taiji-shengong", "linji-zhuang", "emei-xinfa", "shaolin-xinfa", "hunyuan-yiqi"]
+  def valid_force(force),
+    do:
+      force in [
+        "yijinjing",
+        "taiji-shengong",
+        "linji-zhuang",
+        "emei-xinfa",
+        "shaolin-xinfa",
+        "hunyuan-yiqi"
+      ]
 
   # LPC 继承 `FORCE::valid_learn`（inherit/skill/force.c）：基本内功 >= 10。
   @impl true

@@ -48,11 +48,13 @@ defmodule Kantele.WuguanJob do
   defp int(nil), do: 0
   defp int(n) when is_integer(n), do: n
   defp int(n) when is_float(n), do: trunc(n)
+
   defp int(n) when is_binary(n) do
     case Integer.parse(String.trim(n)) do
       {v, _} -> v
       _ -> 0
     end
   end
+
   defp int(_), do: 0
 end

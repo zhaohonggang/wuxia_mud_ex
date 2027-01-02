@@ -3,7 +3,7 @@ defmodule Kantele.World.GongxianCloneLibItemsTest do
   验证「门贡兑换」(gongxian.ex `@convert_list`) 里原本缺失的 12 件 fam 物品定义
   已补入 `data/world/clone_lib.ucl`，且整份 UCL 能被 Loader 正常解析、物品 id 与
   关键 meta 字段正确。
-
+  
   这是 `npc_actions_gongxian_test.exs` 的互补：那个测试只注入乾坤石、不加载世界
   数据，只能验证「没货」分支与列表列宽；本测试加载真实世界，确认定义本身存在，
   让 12 件物品不再走「没货」兜底。
@@ -14,7 +14,7 @@ defmodule Kantele.World.GongxianCloneLibItemsTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp find(world, id), do: Enum.find(world.items, &(&1.id == id))

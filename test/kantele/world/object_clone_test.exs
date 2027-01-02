@@ -111,8 +111,10 @@ defmodule Kantele.World.ObjectCloneTest do
 
   describe "授权检查" do
     test "平民无 clone 授权时被拒绝" do
-      assert match?({:error, :not_authorized},
-        ObjectClone.clone_by_path("clone_lib:arrow", 1, mortal_actor()))
+      assert match?(
+               {:error, :not_authorized},
+               ObjectClone.clone_by_path("clone_lib:arrow", 1, mortal_actor())
+             )
     end
 
     test "巫师可克隆" do
@@ -138,18 +140,22 @@ defmodule Kantele.World.ObjectCloneTest do
     test "按 zone:id 查找 clone_lib 物品" do
       {:ok, %ObjectClone{object: obj}} =
         ObjectClone.clone_by_path("clone_lib:arrow", 1, arch_actor())
+
       assert obj.item.name == "羽箭"
       assert obj.item.id == "clone_lib:arrow"
     end
 
     test "查找不存在的对象返回 not_found" do
-      assert match?({:error, :not_found},
-        ObjectClone.clone_by_path("clone_lib:nonexistent", 1, arch_actor()))
+      assert match?(
+               {:error, :not_found},
+               ObjectClone.clone_by_path("clone_lib:nonexistent", 1, arch_actor())
+             )
     end
 
     test "按 NPC 定义查找 clone_tong_ren" do
       {:ok, %ObjectClone{object: obj}} =
         ObjectClone.clone_by_path("clone_lib:clone_tong_ren", 1, arch_actor())
+
       assert obj.name == "铜人"
     end
   end
@@ -167,8 +173,10 @@ defmodule Kantele.World.ObjectCloneTest do
     end
 
     test "数量为 0 时返回 invalid_args" do
-      assert match?({:error, :invalid_args},
-        ObjectClone.clone_by_path("clone_lib:arrow", 0, arch_actor()))
+      assert match?(
+               {:error, :invalid_args},
+               ObjectClone.clone_by_path("clone_lib:arrow", 0, arch_actor())
+             )
     end
   end
 
@@ -194,24 +202,43 @@ defmodule Kantele.World.ObjectCloneTest do
   describe "站点特权" do
     test "admin 站点特权不限制路径" do
       # admin 的 site 为 "gift" 时，非 admin 会被拒绝，但 admin 自己放行
-      actor = character(id: "gift-admin", name: "礼物管理员",
-        attributes: %{"wiz_level" => 3, "site" => "gift"})
-      assert match?({:ok, _},
-        ObjectClone.clone_by_path("clone_lib:arrow", 1, actor))
+      actor =
+        character(
+          id: "gift-admin",
+          name: "礼物管理员",
+          attributes: %{"wiz_level" => 3, "site" => "gift"}
+        )
+
+      assert match?(
+               {:ok, _},
+               ObjectClone.clone_by_path("clone_lib:arrow", 1, actor)
+             )
     end
 
     test "非 admin site=gift 的 /clone/special 路径通过站点特权检查" do
-      actor = character(id: "gift-user", name: "礼物用户",
-        attributes: %{"wiz_level" => 2, "site" => "gift"})
+      actor =
+        character(
+          id: "gift-user",
+          name: "礼物用户",
+          attributes: %{"wiz_level" => 2, "site" => "gift"}
+        )
+
       result = ObjectClone.clone_by_path("/clone/special/sword.c", 1, actor)
       refute match?({:error, :site_denied}, result)
     end
 
     test "非 admin site=gift 的非允许路径被拒绝" do
-      actor = character(id: "gift-user2", name: "礼物用户2",
-        attributes: %{"wiz_level" => 2, "site" => "gift"})
-      assert match?({:error, :site_denied},
-        ObjectClone.clone_by_path("/clone/weapon/sword.c", 1, actor))
+      actor =
+        character(
+          id: "gift-user2",
+          name: "礼物用户2",
+          attributes: %{"wiz_level" => 2, "site" => "gift"}
+        )
+
+      assert match?(
+               {:error, :site_denied},
+               ObjectClone.clone_by_path("/clone/weapon/sword.c", 1, actor)
+             )
     end
   end
 end

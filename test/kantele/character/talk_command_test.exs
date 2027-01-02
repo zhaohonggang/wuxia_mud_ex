@@ -92,8 +92,7 @@ defmodule Kantele.Character.TalkCommandTest do
     end
 
     test "about 形式允许带空格的话题" do
-      assert {:ok, "libai", "今日 天气 如何"} =
-               TalkCommand.parse("libai about 今日 天气 如何")
+      assert {:ok, "libai", "今日 天气 如何"} = TalkCommand.parse("libai about 今日 天气 如何")
     end
 
     test "空参数 / 非字符串" do

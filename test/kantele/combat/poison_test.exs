@@ -62,7 +62,7 @@ defmodule Kantele.Combat.Skills.PoisonTest do
       m = Skills.get("poison")
 
       assert m.valid_learn(stats(), char("光明磊落")) ==
-             {:error, "你心中暗想：我行事光明磊落，学什么毒技！\n"}
+               {:error, "你心中暗想：我行事光明磊落，学什么毒技！\n"}
     end
 
     test "非光明磊落人格放行（含 nil 人格）" do

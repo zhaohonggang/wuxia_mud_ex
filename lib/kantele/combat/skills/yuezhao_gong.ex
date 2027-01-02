@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YuezhaoGong do
   @moduledoc """
   武学实装「yuezhao-gong」（源 yuezhao-gong.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -119,7 +119,7 @@ defmodule Kantele.Combat.Skills.YuezhaoGong do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "越爪功必须空手练习！\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -128,7 +128,8 @@ defmodule Kantele.Combat.Skills.YuezhaoGong do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练越爪功。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -139,7 +140,7 @@ defmodule Kantele.Combat.Skills.YuezhaoGong do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练越爪功必须空手。\n"}
 
       Stats.skill(stats, "force") < 50 ->

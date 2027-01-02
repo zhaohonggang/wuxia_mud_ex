@@ -1,7 +1,7 @@
 defmodule Kantele.World.AcceptRulePlumbingTest do
   @moduledoc """
   accept 规则的**端到端管线**回归（第 166 批）：
-
+  
   修复前三个 accept handler 全链断裂：
   1. `loader.parse_accept_rules/1` 白名单缺 `"hongqigong"` / `"gaibang_jian"`
      → UCL 规则被静默过滤为 nil，handler 是死代码。
@@ -12,7 +12,7 @@ defmodule Kantele.World.AcceptRulePlumbingTest do
   3. `parse_item_meta` 丢弃 `food_supply`/`level`/`by`，且 handler 读不存在的
      `item.attrs` / `item.item_id`
      → 洪七公恒在 Gate 1 拒收。
-
+  
   本测试按「数据 → 事件 → handler」真实链路断言，避免只测 handle/5 而漏掉管线缺口。
   """
 
@@ -31,7 +31,7 @@ defmodule Kantele.World.AcceptRulePlumbingTest do
   alias Kantele.World.Items
 
   setup_all do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     {:ok, world: world}
   end
 

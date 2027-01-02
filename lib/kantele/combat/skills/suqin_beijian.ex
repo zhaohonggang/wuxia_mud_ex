@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.SuqinBeijian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N纵身跃起手中$w轻挥，一招「礼贤下士」，斩向$n后颈",
@@ -109,7 +108,8 @@ defmodule Kantele.Combat.Skills.SuqinBeijian do
       character.meta.vitals.neili < 30 ->
         {:error, "你的内力不够练苏秦背剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -125,9 +125,9 @@ defmodule Kantele.Combat.Skills.SuqinBeijian do
   def perform_list() do
     %{"can" => Kantele.Combat.Skills.Performs.SuqinBeijian.Can}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

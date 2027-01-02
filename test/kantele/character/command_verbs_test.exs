@@ -14,7 +14,8 @@ defmodule Kantele.Character.CommandVerbsTest do
     assert length(all) >= 400
     assert all == Enum.sort(Enum.uniq(all)), "动词表应去重且有序"
 
-    Enum.each(["look", "get", "drop", "ask", "map", "option", "commands", "hints", "交互", "提示"],
+    Enum.each(
+      ["look", "get", "drop", "ask", "map", "option", "commands", "hints", "交互", "提示"],
       fn verb -> assert verb in all, "#{verb} 应出现在动词表" end
     )
   end

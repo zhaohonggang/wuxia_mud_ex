@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.BadaoDaofa do
   @moduledoc """
   武学实装「badao-daofa」（源 badao-daofa.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -138,7 +138,8 @@ defmodule Kantele.Combat.Skills.BadaoDaofa do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练霸刀刀法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -150,7 +151,7 @@ defmodule Kantele.Combat.Skills.BadaoDaofa do
     personality = personality_of(character)
 
     cond do
-      (personality != "心狠手辣") and (personality != "国士无双") ->
+      personality != "心狠手辣" and personality != "国士无双" ->
         {:error, "你觉得这霸刀刀法实在过于狠毒，自己委实学不会。\n"}
 
       not is_nil(max_neili) and max_neili < 2000 ->

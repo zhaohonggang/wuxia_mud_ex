@@ -110,7 +110,7 @@ defmodule Kantele.World.TaohuaCommentsTest do
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for id <- ~w(taohua:gao taohua:cha taohua:xiang taohua:bagua) do
       case Enum.find(world.items, &(&1.id == id)) do

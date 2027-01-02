@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.CibeiDao.Sheshen do
   @moduledoc """
   舍身喂鹰「sheshen」（对照 `kungfu/skill/cibei-dao/sheshen.c`）
-
+  
   自我增益：把浑身功力运到刀上，`attack+skill/3`、`dodge-skill/5`
   （以柔破钢的代价），持续 `skill/4` 秒，到期由 `combat/buff-expire` 回收；
   战斗中忙乱 2；扣 100 内力。
-
+  
   核对说明：
   - LPC 文案夹带武器名（`weapon->name()`），本版取固定文案；
   - `add_temp("apply/dodge", -skill/5)` 的负闪避加成经 buff 负值表达，

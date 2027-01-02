@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.HuntianBaojian.Sword do
   @moduledoc """
   exert「sword」（source huntian-baojian/sword.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 `.c` 顺序）：目标为自身 → 真气>=50 → 手中无武器 → 身上无剑气。
   扣 30 真气；生出一束 `/clone/weapon/jianqi`（`clone_lib:jianqi`）并持为武器；
   战斗中忙乱 1 轮。
-
+  
   核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `present("jian qi", me)` 按 `item_id == "clone_lib:jianqi"` 判定（引擎无 LPC
@@ -116,10 +116,7 @@ defmodule Kantele.Combat.Skills.Performs.HuntianBaojian.Sword do
 
     character = %{character | meta: %{character.meta | combat: combat}}
 
-    conn =
-      Broadcast.publish(conn, "$N食指虚点，指尖顿时生出半尺吞吐不定的青芒，宛若一束无形剑气。\n",
-        n1: character.name
-      )
+    conn = Broadcast.publish(conn, "$N食指虚点，指尖顿时生出半尺吞吐不定的青芒，宛若一束无形剑气。\n", n1: character.name)
 
     conn
     |> put_character(character)
@@ -157,6 +154,7 @@ defmodule Kantele.Combat.Skills.Performs.HuntianBaojian.Sword do
   defp start_busy_if_fighting(combat, rounds) do
     if Combat.fighting?(combat), do: Combat.start_busy(combat, rounds), else: combat
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

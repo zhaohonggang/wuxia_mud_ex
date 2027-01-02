@@ -64,9 +64,12 @@ defmodule Kantele.World.NpcActions.Jobs do
       refuse_text: "$N摸起毛笔，刚想蘸墨，就听见书童喊道：拜托拜托，千万别动文房四宝，我要收拾呢。\n",
       step_text: "$N埋头抄写第 {step} 页书，笔走龙蛇。\n",
       finish_text: "书童点头道：这几页抄得不错，这是给你的工钱。\n",
-      exp_base: 50, exp_span: 20,
-      pot_base: 25, pot_span: 10,
-      coin_base: 100, coin_span: 100,
+      exp_base: 50,
+      exp_span: 20,
+      pot_base: 25,
+      pot_span: 10,
+      coin_base: 100,
+      coin_span: 100,
       mark: "mark/job_copy"
     },
     "city:shuyuan" => %{
@@ -76,9 +79,12 @@ defmodule Kantele.World.NpcActions.Jobs do
       refuse_text: "$N摸起毛笔，刚想蘸墨，就听见朱熹大喝道：给我放下，别乱动文房四宝。\n",
       step_text: "$N在朱熹面前抄写第 {step} 页书，朱先生不时指点一二。\n",
       finish_text: "朱熹微微颔首：「这抄得工整，多承了。」\n",
-      exp_base: 60, exp_span: 25,
-      pot_base: 30, pot_span: 10,
-      coin_base: 120, coin_span: 100,
+      exp_base: 60,
+      exp_span: 25,
+      pot_base: 30,
+      pot_span: 10,
+      coin_base: 120,
+      coin_span: 100,
       mark: "mark/job_copy"
     },
     "city:garments" => %{
@@ -88,9 +94,12 @@ defmodule Kantele.World.NpcActions.Jobs do
       refuse_text: "$N偷偷的拿起一个顶针，曾柔一声娇吒道：你给我放下，有什么好玩的？\n",
       step_text: "$N顶针一推，针线飞舞，缝补第 {step} 件衣料。\n",
       finish_text: "曾柔检看一番，笑道：「手艺不错，这是你的工钱。」\n",
-      exp_base: 40, exp_span: 15,
-      pot_base: 20, pot_span: 10,
-      coin_base: 80, coin_span: 80,
+      exp_base: 40,
+      exp_span: 15,
+      pot_base: 20,
+      pot_span: 10,
+      coin_base: 80,
+      coin_span: 80,
       mark: "mark/job_sew"
     },
     "guanwai:shichang" => %{
@@ -100,9 +109,12 @@ defmodule Kantele.World.NpcActions.Jobs do
       refuse_text: "你又没领活，瞎忙活啥？\n",
       step_text: "$N搬起一块石料，搬运进度第 {step} 趟。\n",
       finish_text: "监工冷笑一声：「搬完了，这是你的工钱。」\n",
-      exp_base: 60, exp_span: 25,
-      pot_base: 30, pot_span: 15,
-      coin_base: 120, coin_span: 120,
+      exp_base: 60,
+      exp_span: 25,
+      pot_base: 30,
+      pot_span: 15,
+      coin_base: 120,
+      coin_span: 120,
       mark: "mark/job_move"
     },
     "hangzhou:kuangshan" => %{
@@ -112,9 +124,12 @@ defmodule Kantele.World.NpcActions.Jobs do
       refuse_text: "你又没领活，瞎忙活啥？\n",
       step_text: "$N挥动镐头，在第 {step} 趟采矿中。\n",
       finish_text: "监工看了看矿石，哼了一声：「凑合吧，这是你的工钱。」\n",
-      exp_base: 60, exp_span: 25,
-      pot_base: 30, pot_span: 15,
-      coin_base: 120, coin_span: 120,
+      exp_base: 60,
+      exp_span: 25,
+      pot_base: 30,
+      pot_span: 15,
+      coin_base: 120,
+      coin_span: 120,
       mark: "mark/job_mine"
     }
   }
@@ -158,12 +173,16 @@ defmodule Kantele.World.NpcActions.Jobs do
 
   defp broadcast_step(conn, room_id, config, step) do
     text = String.replace(config.step_text, "{step}", to_string(step))
-    conn = case config.mode do
-      :broadcast ->
-        Helpers.broadcast(conn, room_id, text)
-      :render ->
-        Helpers.render(conn, text)
-    end
+
+    conn =
+      case config.mode do
+        :broadcast ->
+          Helpers.broadcast(conn, room_id, text)
+
+        :render ->
+          Helpers.render(conn, text)
+      end
+
     conn
   end
 
@@ -185,8 +204,7 @@ defmodule Kantele.World.NpcActions.Jobs do
     job_count = (meta.marks || %{})[config.mark] || 0
 
     # 清会话 temp：job/* 与 job/*/step
-    cleared_temp =
-      Enum.reduce([config.job, step_key], meta.temp || %{}, &Map.delete(&2, &1))
+    cleared_temp = Enum.reduce([config.job, step_key], meta.temp || %{}, &Map.delete(&2, &1))
 
     # 记持久 mark：计数 +1（落 meta.marks，随角色落盘）
     new_marks = Map.put(meta.marks || %{}, config.mark, job_count + 1)

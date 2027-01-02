@@ -41,8 +41,17 @@ defmodule Kantele.Character.GiveEvent.WuxiuwenTest do
     added =
       Enum.filter(ids, fn id ->
         case Items.get(id) do
-          {:ok, _} -> false
-          _ -> Items.put(id, %Item{id: id, name: id, verbs: [], callback_module: Kantele.World.Item, meta: %{}})
+          {:ok, _} ->
+            false
+
+          _ ->
+            Items.put(id, %Item{
+              id: id,
+              name: id,
+              verbs: [],
+              callback_module: Kantele.World.Item,
+              meta: %{}
+            })
         end
       end)
 
@@ -79,7 +88,8 @@ defmodule Kantele.Character.GiveEvent.WuxiuwenTest do
     }
   end
 
-  defp npc_inventory_ids(conn), do: Enum.map(conn.private.update_character.inventory, & &1.item_id)
+  defp npc_inventory_ids(conn),
+    do: Enum.map(conn.private.update_character.inventory, & &1.item_id)
 
   describe "WuxiuwenAccept.handle（武修文收工具）" do
     test "给对工具（chutou）→ 收下进武修文背包" do

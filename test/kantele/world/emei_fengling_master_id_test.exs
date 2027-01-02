@@ -1,10 +1,10 @@
 defmodule Kantele.World.EmeiFenglingMasterIdTest do
   @moduledoc """
   #852 风陵师太 `fengling.c ask_skill1/2` 的直传弟子门：
-
+  
       me->query("family/family_name") != query("family/family_name") -> 非同门
       me->query("family/master_id")    != query("id")                -> 非本师弟子
-
+  
   ex 侧必须把 `meta.family.master_id` 带入 grant stats、把 NPC id 带入 npc_stats，
   再由 `require_master_id = true` 逐招开启；未配置该键的其它峨眉授艺零影响。
   """
@@ -25,7 +25,7 @@ defmodule Kantele.World.EmeiFenglingMasterIdTest do
   @master_deny "只有我的弟子才能学习此招，你还是走吧。"
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp config(world, key) do

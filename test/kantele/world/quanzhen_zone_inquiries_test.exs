@@ -15,7 +15,7 @@ defmodule Kantele.World.QuanzhenZoneInquiriesTest do
 
   @tag :quanzhen
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, name) do

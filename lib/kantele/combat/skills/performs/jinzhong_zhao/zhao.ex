@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.JinzhongZhao.Zhao do
   @moduledoc """
   金钟罩「zhao」（对照 `kungfu/skill/jinzhong-zhao/zhao.c`）
-
+  
   自我增益：以 `skill = force + jinzhong-zhao/2` 为当量，`armor+skill/2`、
   `force+skill/4`，持续 `skill` 秒，到期由 `combat/buff-expire` 回收；
   战斗中忙乱 3；扣 300 内力。与金刚不坏/神魔金身互斥。
-
+  
   核对说明：
   - LPC `apply/force` 键不在引擎 @applies_keys 白名单，本版仅记 buff 状态、
     `force` 加成不参与战力计算；

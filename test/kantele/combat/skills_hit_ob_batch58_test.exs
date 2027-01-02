@@ -1,9 +1,9 @@
 defmodule Kantele.Combat.SkillsHitObBatch58Test do
   @moduledoc """
   `hit_ob/5` 迁移批 58：kunlun-jian / yuxiao-jian / wudu-shenzhang / shenlong-baiwei。
-
+  
   本批同时补了三处引擎能力：
-
+  
   - `Fighter.gender`（LPC `query("gender")`）与 `Fighter.is_npc`（`userp(me)` 取反）；
   - `Round.victim_jing_wound` + `extra[:victim_jing_wound]`，对应
     `victim->receive_wound("jing", n)`（削 max_jing，区别于蛇毒的当前 jing 削减）；
@@ -49,14 +49,25 @@ defmodule Kantele.Combat.SkillsHitObBatch58Test do
       v = vic(%{"parry" => 0})
 
       assert KunlunJian.hit_ob(kl_atk(), v, 119, 0, pass_two_rng()) == {0, nil}
-      assert KunlunJian.hit_ob(kl_atk(%{"kunlun-jian" => 159}), v, 120, 0, pass_two_rng()) == {0, nil}
+
+      assert KunlunJian.hit_ob(kl_atk(%{"kunlun-jian" => 159}), v, 120, 0, pass_two_rng()) ==
+               {0, nil}
+
       assert KunlunJian.hit_ob(kl_atk(), v, 120, 0, fail_two_rng()) == {0, nil}
       assert KunlunJian.hit_ob(%{kl_atk() | neili: 499}, v, 120, 0, pass_two_rng()) == {0, nil}
-      assert KunlunJian.hit_ob(put_in(kl_atk().mapped["sword"], "other"), v, 120, 0, pass_two_rng()) == {0, nil}
+
+      assert KunlunJian.hit_ob(
+               put_in(kl_atk().mapped["sword"], "other"),
+               v,
+               120,
+               0,
+               pass_two_rng()
+             ) == {0, nil}
     end
 
     test "lvl/2 + random(lvl) 未超过对手 parry → 不触发" do
-      assert KunlunJian.hit_ob(kl_atk(), vic(%{"parry" => 999}), 200, 0, pass_two_rng()) == {0, nil}
+      assert KunlunJian.hit_ob(kl_atk(), vic(%{"parry" => 999}), 200, 0, pass_two_rng()) ==
+               {0, nil}
     end
 
     test "弹琴技法 < 200：自耗 80 + damage/2 气血创伤" do
@@ -91,10 +102,20 @@ defmodule Kantele.Combat.SkillsHitObBatch58Test do
       v = vic(%{}, con: 20)
 
       assert YuxiaoJian.hit_ob(yx_atk(), v, 119, 0, pass_two_rng()) == {0, nil}
-      assert YuxiaoJian.hit_ob(yx_atk(%{"yuxiao-jian" => 159}), v, 120, 0, pass_two_rng()) == {0, nil}
+
+      assert YuxiaoJian.hit_ob(yx_atk(%{"yuxiao-jian" => 159}), v, 120, 0, pass_two_rng()) ==
+               {0, nil}
+
       assert YuxiaoJian.hit_ob(yx_atk(), v, 120, 0, fail_two_rng()) == {0, nil}
       assert YuxiaoJian.hit_ob(%{yx_atk() | neili: 499}, v, 120, 0, pass_two_rng()) == {0, nil}
-      assert YuxiaoJian.hit_ob(put_in(yx_atk().mapped["sword"], "other"), v, 120, 0, pass_two_rng()) == {0, nil}
+
+      assert YuxiaoJian.hit_ob(
+               put_in(yx_atk().mapped["sword"], "other"),
+               v,
+               120,
+               0,
+               pass_two_rng()
+             ) == {0, nil}
     end
 
     test "damage/6 <= 对手 con → 不触发" do
@@ -115,10 +136,22 @@ defmodule Kantele.Combat.SkillsHitObBatch58Test do
 
   describe "wudu-shenzhang" do
     test "neili<200 或本技能<120 → 不触发" do
-      assert WuduShenzhang.hit_ob(atk(%{"wudu-shenzhang" => 120}, neili: 199), vic(), 200, 0, max_rng()) ==
+      assert WuduShenzhang.hit_ob(
+               atk(%{"wudu-shenzhang" => 120}, neili: 199),
+               vic(),
+               200,
+               0,
+               max_rng()
+             ) ==
                {0, nil}
 
-      assert WuduShenzhang.hit_ob(atk(%{"wudu-shenzhang" => 119}, neili: 200), vic(), 200, 0, max_rng()) ==
+      assert WuduShenzhang.hit_ob(
+               atk(%{"wudu-shenzhang" => 119}, neili: 200),
+               vic(),
+               200,
+               0,
+               max_rng()
+             ) ==
                {0, nil}
     end
 
@@ -155,12 +188,24 @@ defmodule Kantele.Combat.SkillsHitObBatch58Test do
 
   describe "shenlong-baiwei" do
     test "玩家（is_npc=false）不触发，即使 damage 足够" do
-      assert ShenlongBaiwei.hit_ob(atk(%{"shenlong-baiwei" => 200}, is_npc: false), vic(), 300, 0, max_rng()) ==
+      assert ShenlongBaiwei.hit_ob(
+               atk(%{"shenlong-baiwei" => 200}, is_npc: false),
+               vic(),
+               300,
+               0,
+               max_rng()
+             ) ==
                {0, nil}
     end
 
     test "NPC 且 damage<150 → 不触发" do
-      assert ShenlongBaiwei.hit_ob(atk(%{"shenlong-baiwei" => 200}, is_npc: true), vic(), 149, 0, max_rng()) ==
+      assert ShenlongBaiwei.hit_ob(
+               atk(%{"shenlong-baiwei" => 200}, is_npc: true),
+               vic(),
+               149,
+               0,
+               max_rng()
+             ) ==
                {0, nil}
     end
 

@@ -105,7 +105,8 @@ defmodule Kantele.Combat.Skills.KunlunJian do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练昆仑剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -152,8 +153,7 @@ defmodule Kantele.Combat.Skills.KunlunJian do
         tanqin = Skill.skill_of(attacker, "tanqin-jifa")
 
         if tanqin < 200 do
-          {div(damage, 2),
-           "$N手中#{weapon}犹如神助，从天而下，威不可挡地劈向$n，气势恢弘之极。\n", [],
+          {div(damage, 2), "$N手中#{weapon}犹如神助，从天而下，威不可挡地劈向$n，气势恢弘之极。\n", [],
            %{attacker_neili: 80}}
         else
           jing_wound = div(damage, 2) + Skill.lpc_random(rng, div(tanqin, 2))

@@ -86,6 +86,7 @@ defmodule Kantele.NPC.Taishan.Jiang do
     conn = maybe_increment_fight_times(conn)
 
     npc = conn.character
+
     if fighting?(npc) and qi_low?(npc) do
       conn = restore_full_vitals(conn)
       broadcast_jiang(conn)
@@ -101,6 +102,7 @@ defmodule Kantele.NPC.Taishan.Jiang do
   defp fight_times_of(%{meta: %{temp: temp}}) when is_map(temp) do
     Map.get(temp, "fight_times", 0)
   end
+
   defp fight_times_of(_), do: 0
 
   defp maybe_increment_fight_times(conn) do
@@ -125,6 +127,7 @@ defmodule Kantele.NPC.Taishan.Jiang do
     case Map.get(Map.get(npc, :meta, %{}), :combat) do
       %Kantele.Character.Combat{enemies: enemies} when is_list(enemies) ->
         not Enum.empty?(enemies)
+
       _ ->
         false
     end
@@ -145,8 +148,12 @@ defmodule Kantele.NPC.Taishan.Jiang do
     max_neili = Map.get(vitals, :max_neili, 0)
 
     new_vitals = %Kantele.Character.Vitals{
-      vitals | qi: max_qi, jing: max_jing, neili: max_neili
+      vitals
+      | qi: max_qi,
+        jing: max_jing,
+        neili: max_neili
     }
+
     new_meta = %{npc.meta | vitals: new_vitals}
     new_npc = %{npc | meta: new_meta}
     Records.save(new_npc)

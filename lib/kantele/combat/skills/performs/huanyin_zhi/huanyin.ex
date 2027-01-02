@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
   @moduledoc """
   perform「幻阴神指」（source huanyin-zhi/huanyin.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：房间非 no_fight → 目标为对手（且为 character）→
   目标非 `not_living` → 基本内功>=300 → 幻阴指法>=150 → 激发 finger 为幻阴指法 →
   真气>=400 → 目标存活。
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
   附加 huanyin_poison（`level = lvl/2 + random(lvl/2)`，
   `duration = lvl/40 + random(lvl/18)`）、扣 320 真气、忙乱 2；
   未命中则扣 80 真气、忙乱 4。
-
+  
   核对说明：
   - 房间 `no_fight` 经 `character.meta.room` 读取（同 `hamagong/tan.ex`）；
   - `target->query("not_living")` 取引用快照的 meta（缺 meta 时按存活处理）；
@@ -236,7 +236,10 @@ defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
       Performs.feedback(attacker, 320, 2)
 
       # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
-      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      character = %{
+        character
+        | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+      }
 
       conn
       |> Broadcast.publish(
@@ -252,15 +255,17 @@ defmodule Kantele.Combat.Skills.Performs.HuanyinZhi.Huanyin do
       Performs.feedback(attacker, 80, 4)
 
       # LPC: target->kill_ob(me)，目标对攻击方建立战斗关系
-      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      character = %{
+        character
+        | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+      }
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p运足内力，以深厚的内功化解了这一指的阴寒内力。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p运足内力，以深厚的内功化解了这一指的阴寒内力。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // huanyin.c 幻阴神指
   # 

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wuji do
   @moduledoc """
   perform「横行无忌」（source lingshe-zhangfa/wuji.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持杖类武器 → 内功>=200 →
   真气>=300 → 灵蛇杖法>=150 → 激发 staff 为灵蛇杖法 → 目标存活。
   前置广播后攻击方忙乱 3；命中判定 `ap/2 + random(ap)` > 目标 `parry`，
   命中扣 200 真气、伤害 `ap + random(ap)`（55% 外伤比例）、目标忙乱 1；
   未命中扣 80 真气、攻击方忙乱 4、目标忙乱 1。
-
+  
   核对说明：
   - `COMBAT_D->do_damage(WEAPON_ATTACK, damage, 55, msg)` 折算为
     `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage*55, 100))`；
@@ -169,7 +169,8 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wuji do
     conn =
       Broadcast.publish(
         conn,
-        "$N一声冷笑，手中的" <> weapon_name <>
+        "$N一声冷笑，手中的" <>
+          weapon_name <>
           "忽然变得如同活物一般，时上时下，忽左忽右，不知攻向$n何处！\n",
         n1: character.name,
         n2: target.name
@@ -218,7 +219,8 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wuji do
         c = Combat.start_busy(character.meta.combat, 1)
         {v, c, hit_message(), 200, 3}
       else
-        {character.meta.vitals, Combat.start_busy(character.meta.combat, 1), miss_message(), 80, 4}
+        {character.meta.vitals, Combat.start_busy(character.meta.combat, 1), miss_message(), 80,
+         4}
       end
 
     character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
@@ -241,6 +243,7 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Wuji do
   defp miss_message do
     "$n奋力招架，总算抵挡住了$P的攻击！\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // wuji.c 横行无忌
   # 

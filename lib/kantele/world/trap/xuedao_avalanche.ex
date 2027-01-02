@@ -102,8 +102,7 @@ defmodule Kantele.World.Trap.XuedaoAvalanche do
         {:force_move, @sroad5}
       end
 
-    effects =
-      [{:vision, @avalanche_vision}] ++ damage_effects ++ [move_effect]
+    effects = [{:vision, @avalanche_vision}] ++ damage_effects ++ [move_effect]
 
     {:block, @escape_text, effects}
   end

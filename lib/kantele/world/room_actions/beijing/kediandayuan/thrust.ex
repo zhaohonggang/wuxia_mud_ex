@@ -65,6 +65,7 @@ defmodule Kantele.World.RoomActions.Beijing.Kediandayuan.Thrust do
 
   defp npc_present?(room_id, npc_id) do
     characters = Room.npc_characters_by_id(room_id)
+
     Enum.any?(characters, fn c ->
       aliases = c.meta.aliases || []
       Enum.member?(aliases, npc_id) or c.meta.name == npc_id

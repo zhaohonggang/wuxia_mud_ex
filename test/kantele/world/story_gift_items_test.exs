@@ -1,13 +1,13 @@
 defmodule Kantele.World.StoryGiftItemsTest do
   @moduledoc """
   剧情赠礼物品 id 必须能在世界数据里解析到（2026-12-21 回归守卫）。
-
+  
   背景：7 个赠礼模块此前传的都是**无区前缀的裸 id**（`gift/str2` / `book/guigu` /
   `misc/xuantie-ling` 等），而 `Kantele.World.Items` 的缓存键是 `"\#{zone.id}:\#{key}"`，
   裸 id 查不到 → `Kantele.World.Item.fetch/1` 回落「未知物品」占位、`sys` 频道也会播
   「赠品未知物品（...）」。同时这些裸 id 对应的 `liuxi:*` 物品是 Q3 时期自建的同名替代品，
   并非 LPC 源文件转换产物。
-
+  
   本测试加载真实世界数据，确认每个剧情模块的 `item_id/0` 都能在世界里找到定义，
   且名称/描述与 LPC 源一致（防止再次退回裸 id 或自建替代品）。
   """
@@ -18,7 +18,7 @@ defmodule Kantele.World.StoryGiftItemsTest do
   alias Kantele.World.Story.{Bizhen, Guanzhang, Guigu, Laojun, Liandan, Mengzi, Nanji}
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp find(world, id), do: Enum.find(world.items, &(&1.id == id))

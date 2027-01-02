@@ -101,7 +101,7 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
       "damage" => 220,
       "lvl" => 0,
       "damage_type" => "刺伤"
-    },
+    }
   ]
 
   @actions_weapon [
@@ -164,7 +164,7 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
       "damage" => 300,
       "lvl" => 0,
       "damage_type" => "刺伤"
-    },
+    }
   ]
 
   @impl true
@@ -355,7 +355,7 @@ defmodule Kantele.Combat.Skills.KuihuaMogong do
     "$n微微一动，已然远去，使$N的进攻全然无用。\n",
     "$n霎时间平移了数步，如鬼如魅，使$N全然无法掌握。\n",
     "$n忽的一退，闪去天下任何追击。\n",
-    "$n足不离地，腰肢猛摆，居然将$N的进攻全部躲过。\n",
+    "$n足不离地，腰肢猛摆，居然将$N的进攻全部躲过。\n"
   ]
 
   @impl true

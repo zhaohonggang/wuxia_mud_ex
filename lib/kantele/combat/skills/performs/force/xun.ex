@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Xun do
   @moduledoc """
   exert「xun」（source force/xun.c）
-
+  
   巫师调试运功：需 `can_perform/wiz_test` 与 `quest/id`（两处为同一文案）；
   按 `quest/id` 反查目标，查不到提示「没有找到这个人物。」；
   目标无所在环境提示「这个人不知道在那里耶。」；
   目标 `place` 为「西域」或「很远的地方」时传送回 `/d/foshan/street3`；
   最后输出 `%s(%s)现在在%s(%s).\\n`。不消耗资源、不忙乱。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Xun`（`skills/force_xun.ex`）的
     `Performs.Simple` spec，本文件为并存的对齐副本（仅供文案对齐）；
@@ -22,7 +22,6 @@ defmodule Kantele.Combat.Skills.Performs.Force.Xun do
   import Kalevala.Character.Conn
 
   alias Kantele.Character.CommandView
-
 
   @impl true
   @spec run(Kalevala.Character.Conn.t()) :: Kalevala.Character.Conn.t()
@@ -118,6 +117,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Xun do
     |> String.replace("%s", to_string(short), global: false)
     |> String.replace("%s", to_string(file), global: false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // xun.c
   # 

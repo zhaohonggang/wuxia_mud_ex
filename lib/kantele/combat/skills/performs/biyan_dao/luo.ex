@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.BiyanDao.Luo do
   @moduledoc """
   perform「瀑落九霄」（source biyan-dao/luo.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 兵器为刀 →
   碧烟刀法>=80 → 基本内功>=120 → 激发 blade 为碧烟刀法 → 真气>=80 → 目标存活。
   起手广播后连出 5 击（`COMBAT_D->do_attack`）。
   攻击方扣 80 真气（循环结束后无条件扣除）并忙乱 `1+random(3)`。
-
+  
   核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level` 基础判定 + 伤害（与 `duanjia_jian/lian.ex` 同构）；
@@ -105,7 +105,8 @@ defmodule Kantele.Combat.Skills.Performs.BiyanDao.Luo do
       Stats.skill(stats, "biyan-dao") < 80 ->
         {:error, "你碧烟刀法不够娴熟，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -114,7 +115,8 @@ defmodule Kantele.Combat.Skills.Performs.BiyanDao.Luo do
       Stats.skill(stats, "force") < 120 ->
         {:error, "你内功火候不够，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -123,7 +125,8 @@ defmodule Kantele.Combat.Skills.Performs.BiyanDao.Luo do
       Stats.mapped(stats, "blade") != "biyan-dao" ->
         {:error, "你没有激发碧烟刀法，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -191,8 +194,7 @@ defmodule Kantele.Combat.Skills.Performs.BiyanDao.Luo do
 
     # LPC 连击 5 次，每次 COMBAT_D->do_attack(me, target, weapon, 0)
     {combat, damage} =
-      Enum.reduce(1..@strikes, {character.meta.combat, 0}, fn _,
-                                                               {combat_acc, damage_acc} ->
+      Enum.reduce(1..@strikes, {character.meta.combat, 0}, fn _, {combat_acc, damage_acc} ->
         if div(level, 2) + Engine.rand(rng, level) > dodge do
           {combat_acc, damage_acc + level + Engine.rand(rng, level)}
         else

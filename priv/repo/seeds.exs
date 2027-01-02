@@ -1,5 +1,7 @@
 {:ok, _api_token} =
-  case ExVenture.Repo.get_by(ExVenture.APIKeys.APIKey, token: "6e8d83d9-a028-4eb7-bc7b-9b32bac697b6") do
+  case ExVenture.Repo.get_by(ExVenture.APIKeys.APIKey,
+         token: "6e8d83d9-a028-4eb7-bc7b-9b32bac697b6"
+       ) do
     nil ->
       ExVenture.APIKeys.create(%{
         token: "6e8d83d9-a028-4eb7-bc7b-9b32bac697b6",
@@ -74,6 +76,7 @@ defmodule Seeds do
 
       existing_zone ->
         IO.puts("[seeds] skip existing zone #{zone_data.id}")
+
         Enum.each(zone_data.rooms, fn room ->
           create_room(existing_zone, room)
         end)

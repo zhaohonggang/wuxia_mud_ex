@@ -78,8 +78,7 @@ defmodule Kantele.Character.MakeloveCommand do
         render_text(conn, @no_target)
 
       true ->
-        target =
-          find_same_room_target(conn, target_name)
+        target = find_same_room_target(conn, target_name)
 
         cond do
           is_nil(target) ->
@@ -121,7 +120,7 @@ defmodule Kantele.Character.MakeloveCommand do
           qi_pct < 60 ->
             render_text(conn, @low_qi)
 
-          gender == "男性" and (now - last_makelove < 120) ->
+          gender == "男性" and now - last_makelove < 120 ->
             render_text(conn, @male_cooldown)
 
           not tell_allowed?(character, target) ->
@@ -182,9 +181,9 @@ defmodule Kantele.Character.MakeloveCommand do
 
     msg =
       "\n$N轻轻搂着$n，双手从$n的脸颊慢慢的抚摸下去直至胸膛，只见$p" <>
-      "不由的颤动了一下，一时间意乱情迷，双手紧紧的抱住了$N，把脸深" <>
-      "深的埋在$N的怀中，磨擦着$P坚实的胸口。霎时间满堂春意，锦绣亦" <>
-      "添光华，两人相互缠绵，渐渐的进入了忘我的状态。\n"
+        "不由的颤动了一下，一时间意乱情迷，双手紧紧的抱住了$N，把脸深" <>
+        "深的埋在$N的怀中，磨擦着$P坚实的胸口。霎时间满堂春意，锦绣亦" <>
+        "添光华，两人相互缠绵，渐渐的进入了忘我的状态。\n"
 
     msg_man = fmt_msg(msg, man.name, woman.name, "你", "她")
     msg_woman = fmt_msg(msg, man.name, woman.name, "他", "你")
@@ -277,6 +276,7 @@ defmodule Kantele.Character.MakeloveCommand do
           # 通过事件通知房间侧恢复并广播“清醒过来”文案（命令上下文已结束，
           # 实际文案渲染由事件侧完成；此处仅做状态清理 + 事件通知）
           event_conn = build_event_conn(me)
+
           event_conn =
             event(event_conn, "makelove/over", %{
               lover: me
@@ -316,6 +316,7 @@ defmodule Kantele.Character.MakeloveCommand do
 
   defp speakable?(target) do
     env = Map.get(target.meta, :env, %{})
+
     Map.get(env, "can_speak") != false and
       Map.get(env, "not_living") != true
   end
@@ -323,8 +324,8 @@ defmodule Kantele.Character.MakeloveCommand do
   defp same_gender?(gender, target) do
     target_gender =
       Map.get(target.meta.env, "gender") ||
-      Map.get(target.meta.env, :gender) ||
-      "男性"
+        Map.get(target.meta.env, :gender) ||
+        "男性"
 
     gender == target_gender
   end
@@ -406,6 +407,7 @@ defmodule Kantele.Character.MakeloveCommand do
 
   defp set_vitals(meta, opts) do
     vitals = meta.vitals
+
     new_vitals =
       vitals
       |> Map.put(:jing, Map.fetch(opts, :jing, vitals.jing))

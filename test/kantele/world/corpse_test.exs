@@ -25,6 +25,7 @@ defmodule Kantele.World.CorpseTest do
 
   setup_all do
     {:ok, _pid} = FakeRoom.start_link({@room_id, []})
+
     on_exit(fn ->
       case :global.whereis_name({Kalevala.World.Room, @room_id}) do
         pid when is_pid(pid) -> GenServer.stop(pid)
@@ -216,6 +217,7 @@ defmodule Kantele.World.CorpseTest do
         end)
 
       assert length(refs) >= 80
+
       assert Enum.all?(refs, &MapSet.member?(item_keys, &1)),
              "存在无法解析的掉落物引用：#{inspect(refs -- MapSet.to_list(item_keys))}"
     end
@@ -332,10 +334,14 @@ defmodule Kantele.World.CorpseTest do
 
   describe "take_corpse_item/3" do
     setup do
-      Room.add_item(@room_id, corpse_instance([
-        meat_instance("meat-1", "test:zhurou"),
-        meat_instance("meat-2", "test:langrou")
-      ]))
+      Room.add_item(
+        @room_id,
+        corpse_instance([
+          meat_instance("meat-1", "test:zhurou"),
+          meat_instance("meat-2", "test:langrou")
+        ])
+      )
+
       :ok
     end
 
@@ -344,10 +350,12 @@ defmodule Kantele.World.CorpseTest do
       assert match?({:ok, %Kalevala.World.Item.Instance{id: "meat-1"}}, result)
 
       # 再次读取尸体，meat-1 应已不在 contents 里（按 id 断言，避免 created_at 不等）
-      corpse = case Room.get_item(@room_id, "corpse-instance-1") do
-                 {:ok, c} -> c
-                 :error -> nil
-               end
+      corpse =
+        case Room.get_item(@room_id, "corpse-instance-1") do
+          {:ok, c} -> c
+          :error -> nil
+        end
+
       refute corpse == nil
       assert Enum.all?(Corpse.contents(corpse), &(&1.id == "meat-2"))
       assert length(Corpse.contents(corpse)) == 1

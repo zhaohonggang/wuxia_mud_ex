@@ -36,7 +36,7 @@ defmodule Kantele.Combat.Skills.BiyunXinfa do
       Stats.skill(stats, "force") < 40 ->
         {:error, "你的基本内功太差了。\n"}
 
-      (gender == "无性") and (lvl > 49) ->
+      gender == "无性" and lvl > 49 ->
         {:error, "唐门不要你这种无根无性的人，你无法领会高深的碧云心法。\n"}
 
       true ->
@@ -63,7 +63,6 @@ defmodule Kantele.Combat.Skills.BiyunXinfa do
   # LPC `me->query("gender")`
   defp gender_of(%{meta: %{env: %{gender: gender}}}), do: gender
   defp gender_of(_character), do: "男性"
-
 end
 
 defmodule Kantele.Combat.Skills.BiyunXinfa.Powerup do

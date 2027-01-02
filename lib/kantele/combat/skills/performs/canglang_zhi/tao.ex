@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.CanglangZhi.Tao do
   @moduledoc """
   perform「碧浪滔天」（source canglang-zhi/tao.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 沧浪指法>=80 →
   激发 finger 为沧浪指法 → 准备 finger 招式 → 基本内功>=100 → 真气>=100 → 目标存活。
   前置广播；ap = 基本指法，命中判定 `random(finger) > 目标招架/2`。
@@ -103,7 +103,8 @@ defmodule Kantele.Combat.Skills.Performs.CanglangZhi.Tao do
       Stats.skill(stats, "canglang-zhi") < 80 ->
         {:error, "你沧浪指法不够娴熟，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -132,7 +133,8 @@ defmodule Kantele.Combat.Skills.Performs.CanglangZhi.Tao do
       vitals.neili < 100 ->
         {:error, "你现在的真气不够，难以施展#{@move_name}。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -200,8 +202,7 @@ defmodule Kantele.Combat.Skills.Performs.CanglangZhi.Tao do
       # LPC: me->start_busy(2); me->add("neili", -80);
       Performs.feedback(attacker, 80, 2)
 
-      result =
-        Messages.interpolate("结果$n躲闪不及，被$N一指命中，全身气血翻腾不已。\n", bindings)
+      result = Messages.interpolate("结果$n躲闪不及，被$N一指命中，全身气血翻腾不已。\n", bindings)
 
       conn
       |> Broadcast.publish(result)

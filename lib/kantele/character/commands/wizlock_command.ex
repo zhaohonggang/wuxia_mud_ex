@@ -34,8 +34,7 @@ defmodule Kantele.Character.WizlockCommand do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 wizlock 巫师锁定机制（LPC cmds/arch/wizlock.c）。\n" <> "底层锁定逻辑留待后续补齐。\n"
+          text: "EX 暂无 wizlock 巫师锁定机制（LPC cmds/arch/wizlock.c）。\n" <> "底层锁定逻辑留待后续补齐。\n"
         })
     end
   end

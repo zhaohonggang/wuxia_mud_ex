@@ -42,7 +42,8 @@ defmodule Kantele.Character.SetupPersistenceTest do
   # 复刻 SetupController.apply_born 的数据效果（不含 move/控制器切换）
   defp apply_born_data(character, spec) do
     character
-    |> put_in([Access.key(:meta), Access.key(:env)],
+    |> put_in(
+      [Access.key(:meta), Access.key(:env)],
       Map.merge(character.meta.env, %{
         born: spec.born,
         born_family: spec.born_family,

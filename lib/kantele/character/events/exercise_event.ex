@@ -152,7 +152,8 @@ defmodule Kantele.Character.ExerciseEvent do
             0
           end
 
-        v -> v
+        v ->
+          v
       end
 
     base_gain + room_improve

@@ -1,9 +1,9 @@
 defmodule Kantele.World.XiakedaoGiveLingTest do
   @moduledoc """
   #800/#1145 侠客岛张三「赏善罚恶令」give_ling 多状态门控（真实配置驱动）。
-
+  
   LPC zhangsan2.c:78-121 逐条 return 门序：
-
+  
       shen < -100000          → heng + say + kill_ob（敌对）
       force < 200             → "阁下内功不济…"
       weiwang < 100000        → "阁下非江湖成名人士…"
@@ -11,7 +11,7 @@ defmodule Kantele.World.XiakedaoGiveLingTest do
       present(shangfa ling)   → "阁下也太贪心了吧！"
       query("lingpai") < 1    → "我手头上的赏善罚恶令已经全送出去了。"
       → nod + say + move 令牌
-
+  
   引擎新增：`skill_gate_order`（"@weiwang" 插入点，表达 weiwang 夹在两个技能门
   之间的交错序）+ `min_skill_deny` 逐技能 map。
   """
@@ -71,14 +71,17 @@ defmodule Kantele.World.XiakedaoGiveLingTest do
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     case Items.start_link(name: Items) do
       {:ok, _pid} -> :ok
       {:error, {:already_started, _pid}} -> :ok
     end
 
-    item = Enum.find(world.items, &(&1.id == "clone_lib:shangfaling")) || raise("shangfaling not found")
+    item =
+      Enum.find(world.items, &(&1.id == "clone_lib:shangfaling")) ||
+        raise("shangfaling not found")
+
     Items.put("clone_lib:shangfaling", item)
 
     zhangsan =

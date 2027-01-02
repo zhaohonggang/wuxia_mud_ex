@@ -53,7 +53,7 @@ end
 defmodule Kantele.World.AreaTest do
   @moduledoc """
   area 子系统：A1 数据落位 + A2 坐标移动 + A3 按格广播 + A4 消费点接线。
-
+  
   对齐 LPC `mudcore/inherit/area/{area,map}.c` 与 `world/area/*.c`：
   - check_scope / move_in / move_out / query_inventory（map.c）
   - set_loads / set_area_detail / area_environment（area.c + area.c simul_efun）
@@ -185,7 +185,7 @@ defmodule Kantele.World.AreaTest do
     end
 
     test "city:mudren 的 enter 入口传送门数据落位（LPC x=75 y=69）" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       world_area = Enum.find(world.areas, &(&1.id == "city:world"))
       assert %{} = portal = Area.portal(world_area, "city:mudren", "enter")
       assert portal.x_axis == 75
@@ -194,7 +194,7 @@ defmodule Kantele.World.AreaTest do
 
     @tag :world_data
     test "city:mudren 恢复 enter 出口，终点是华夏地图 (75,69) 格 room" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       room = Enum.find(world.rooms, &(&1.id == "city:mudren"))
 
       exit = Enum.find(room.exits, &(&1.exit_name == "enter"))
@@ -320,7 +320,7 @@ defmodule Kantele.World.AreaTest do
     @handler Kalevala.World.Room.Callbacks.Kantele.World.Room
 
     test "NPC 不能 enter，玩家放行" do
-      world = Kantele.World.Loader.load()
+      world = Kantele.World.TestWorld.load()
       room = Enum.find(world.rooms, &(&1.id == "city:mudren"))
       exit = Enum.find(room.exits, &(&1.exit_name == "enter"))
       ctx = %Kalevala.World.Room.Context{data: room}

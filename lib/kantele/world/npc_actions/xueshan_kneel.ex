@@ -84,6 +84,7 @@ defmodule Kantele.World.NpcActions.XueshanKneel do
         else
           :not_handled
         end
+
       :error ->
         :not_handled
     end
@@ -111,7 +112,9 @@ defmodule Kantele.World.NpcActions.XueshanKneel do
   end
 
   defp pending?(meta),
-    do: truthy?(PlayerMeta.get_temp(meta, @pending_key)) or truthy?(PlayerMeta.get_temp(meta, @pending_key_lpc))
+    do:
+      truthy?(PlayerMeta.get_temp(meta, @pending_key)) or
+        truthy?(PlayerMeta.get_temp(meta, @pending_key_lpc))
 
   defp truthy?(nil), do: false
   defp truthy?(false), do: false

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.WuliangXinfa do
   @moduledoc """
   武学实装「wuliang-xinfa」（源 wuliang-xinfa.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -20,7 +20,8 @@ defmodule Kantele.Combat.Skills.WuliangXinfa do
   def valid_enable(usage), do: usage in ["force"]
 
   @impl true
-  def valid_force(force), do: force in ["dahai-wuliang", "lingjiu-xinfa", "bahuang-gong", "wudoumi-shengong"]
+  def valid_force(force),
+    do: force in ["dahai-wuliang", "lingjiu-xinfa", "bahuang-gong", "wudoumi-shengong"]
 
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true

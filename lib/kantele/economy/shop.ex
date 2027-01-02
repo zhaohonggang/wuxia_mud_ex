@@ -411,7 +411,9 @@ defmodule Kantele.Economy.Shop do
     end
   rescue
     exception ->
-      Logger.warning("Shop DB 加载失败，降级用默认态：#{shop_id} #{safe_message(Exception.message(exception))}")
+      Logger.warning(
+        "Shop DB 加载失败，降级用默认态：#{shop_id} #{safe_message(Exception.message(exception))}"
+      )
 
       :error
   catch
@@ -434,7 +436,10 @@ defmodule Kantele.Economy.Shop do
     end
   rescue
     exception ->
-      Logger.warning("Shop DB 保存失败（数据未落盘）：#{shop_id} #{safe_message(Exception.message(exception))}")
+      Logger.warning(
+        "Shop DB 保存失败（数据未落盘）：#{shop_id} #{safe_message(Exception.message(exception))}"
+      )
+
       :ok
   catch
     kind, reason ->

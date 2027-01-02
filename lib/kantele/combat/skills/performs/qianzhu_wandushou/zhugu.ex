@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
   @moduledoc """
   perform「蛛蛊决」（对照 `kungfu/skill/qianzhu-wandushou/zhugu.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 房间 no_fight → 目标（ offensive_target ）
   且是活体角色 → 目标未死 → 内功>=200 → 千蛛万毒手>=130 →
   激发 hand 为千蛛万毒手 → 真气>=400。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
   命中则 `damage = lvl + random(lvl/2)`、外伤 `50 + poison` 比例，
   并令目标中 `qianzhu_wandushou` 毒（level/duration 见 LPC），攻击方
   扣 200 真气并忙乱 2；未命中则攻击方扣 80 真气并忙乱 4。
-
+  
   核对说明：
   - `target->affect_by("qianzhu_wandushou", …)` 折算为
     `ConditionEvent.apply_poison/2`（`.c` 未给毒名，此处补 `"蛛蛊毒"`
@@ -270,11 +270,16 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
       Performs.feedback(attacker, 200, 2)
 
       # LPC: if (! target->is_killing(me)) target->kill_ob(me)
-      character = if Combat.is_killing?(character.meta.combat, attacker.id) do
-        character
-      else
-        %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
-      end
+      character =
+        if Combat.is_killing?(character.meta.combat, attacker.id) do
+          character
+        else
+          %{
+            character
+            | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+          }
+        end
+
       conn = put_character(conn, character)
 
       conn
@@ -288,11 +293,16 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
       #      msg += CYN "可是$p" CYN "运足内力，以深厚的内功"
       #             "化解了这一指的毒劲。\n" NOR;
       # LPC: if (! target->is_killing(me)) target->kill_ob(me)
-      character = if Combat.is_killing?(character.meta.combat, attacker.id) do
-        character
-      else
-        %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
-      end
+      character =
+        if Combat.is_killing?(character.meta.combat, attacker.id) do
+          character
+        else
+          %{
+            character
+            | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+          }
+        end
+
       conn = put_character(conn, character)
 
       Performs.feedback(attacker, 80, 4)
@@ -302,6 +312,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Zhugu do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

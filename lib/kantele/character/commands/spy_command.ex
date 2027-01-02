@@ -35,8 +35,7 @@ defmodule Kantele.Character.SpyCommand do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 spy 玩家监视机制（LPC cmds/arch/spy.c）。\n" <> "底层监视逻辑留待后续补齐。\n"
+          text: "EX 暂无 spy 玩家监视机制（LPC cmds/arch/spy.c）。\n" <> "底层监视逻辑留待后续补齐。\n"
         })
     end
   end

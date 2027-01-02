@@ -116,8 +116,13 @@ defmodule Kantele.Combat.SkillsDagouBangTest do
       fighter = %Fighter{
         attack_skill: "staff",
         mapped: %{"staff" => "dagou-bang"},
-        skills: %{"dagou-bang" => 300, "force" => 300, "staff" => 300,
-                  "dodge" => 300, "parry" => 300},
+        skills: %{
+          "dagou-bang" => 300,
+          "force" => 300,
+          "staff" => 300,
+          "dodge" => 300,
+          "parry" => 300
+        },
         weapon_name: "staff"
       }
 

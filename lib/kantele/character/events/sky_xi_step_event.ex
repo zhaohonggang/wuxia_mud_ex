@@ -160,7 +160,11 @@ defmodule Kantele.Character.SkyXiStepEvent do
       conn
     else
       character = current(conn)
-      character = %{character | meta: PlayerMeta.put_temp(character.meta, "die_reason", texts[:die_reason])}
+
+      character = %{
+        character
+        | meta: PlayerMeta.put_temp(character.meta, "die_reason", texts[:die_reason])
+      }
 
       case Damage.die(character) do
         {:ok, dead} -> put_character(conn, dead)
@@ -194,6 +198,7 @@ defmodule Kantele.Character.SkyXiStepEvent do
     {stats, _} = LearnGate.improve_skill(stats, "force")
 
     env = Map.put(character.meta.env || %{}, texts[:power], 1)
+
     character = %{
       character
       | meta: %{
@@ -237,6 +242,7 @@ defmodule Kantele.Character.SkyXiStepEvent do
 
   defp clear_chain_mark(conn) do
     character = current(conn)
+
     character = %{
       character
       | meta: PlayerMeta.delete_temp(character.meta, "sky_xi/issued_at")
@@ -276,7 +282,9 @@ defmodule Kantele.Character.SkyXiStepEvent do
   defp delay_for(_step, tick_ms) when is_integer(tick_ms) and tick_ms >= 0, do: tick_ms
   defp delay_for(step, _), do: Map.get(@delays, step, 4000)
 
-  defp current(%{private: %{update_character: character}}) when not is_nil(character), do: character
+  defp current(%{private: %{update_character: character}}) when not is_nil(character),
+    do: character
+
   defp current(%{character: character}), do: character
 
   # chinesed.c chinese_number（同 answer_command.ex 的移植）

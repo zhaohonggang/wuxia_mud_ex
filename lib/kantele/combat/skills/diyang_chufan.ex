@@ -48,7 +48,8 @@ defmodule Kantele.Combat.Skills.DiyangChufan do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够练羝羊触蕃。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

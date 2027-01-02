@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Zhuo do
   @moduledoc """
   perform「大巧若拙」（source guzhuo-zhang/zhuo.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手（主/副兵器皆无）→
   目标未忙乱 → 内功>=220 → 内力上限>=1800 → 古拙掌法>=150 →
   激发 `strike` 为古拙掌法 → 准备古拙掌法 → 真气>=300 → 目标存活。
   攻击方无条件扣 150 真气。命中判定 `ap/2 + random(ap)`（`ap = strike`）对目标
   `parry`：命中则目标忙乱 `古拙掌法/22 + 2`、攻击方忙乱 1；否则攻击方忙乱 2。
-
+  
   核对说明：
   - `.c` 的 `target->is_busy()` 门槛读的是目标忙乱；敌人列表只存引用快照
     （%{id,pid,name,room_id}）时无 busy 可查，此处保守恒判未忙乱（文案照留）；
@@ -253,6 +253,7 @@ defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Zhuo do
       Broadcast.publish(conn, "可是$n不慌不忙，看破了$N此招虚实，并没有受到半点影响。\n", bindings)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -2,14 +2,14 @@ defmodule Kantele.World.GaibangTeachingTest do
   @moduledoc """
   #986 丐帮教学门控定向测试。
   数据来源：LPC `kungfu/class/gaibang/{gaibang.h,ada,bai,hong,jian,li,liang,lu,ma,peng,quan,wu,xi}.c`。
-
+  
   重点锁定：
     1. 两个方向性 bug 修复：ada 无条件拒收（曾误收徒）、li 真实收徒（曾永不收徒）。
     2. `gate_order = "lpc_gaibang"` 的门序：permit(3) → exp → shen → beggarlvl →
        force(min_skills) → 属性门(str/四属性 OR) → max_neili。
     3. hong sk7 天下无狗的 requires_performs 四棒诀前置门。
     4. no_teach / coagents / shen_type / grant force=150 门。
-
+  
   LPC→ex 已知偏差（已登记 GAP §5，非本测试覆盖项）：
     family/beggarlvl 落库、破布升袋/青竹令状态机、玉竹杖持有者、accept_object 食物链。
   """
@@ -21,7 +21,7 @@ defmodule Kantele.World.GaibangTeachingTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   # 名字 + clone_lib 区定位（阿大在 tulong 区有同名 NPC；clone_lib id 是哈希值）。

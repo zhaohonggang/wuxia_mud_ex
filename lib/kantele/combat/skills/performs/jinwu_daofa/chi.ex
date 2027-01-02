@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JinwuDaofa.Chi do
   @moduledoc """
   perform「赤焰暴长」（source jinwu-daofa/chi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 手持 blade →
   金乌刀法>=120 → 真气>=200 → 激发 blade 为金乌刀法 → 目标存活。
   （`.c` 有 `can_perform`，故设「已知此招」检查。）
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.JinwuDaofa.Chi do
   若目标持 sword 且激发为雪山剑法则 `ap += ap/2`（并播报克星文案）。
   命中 `damage = ap/2 + random(ap/2)`、qi 伤 + 40% 外伤，播报
   `final()`「被这一刀劈个正中…鲜血四处飞溅」；未命中播报「镇定逾恒…化解」。
-
+  
   核对说明：
   - 命中判定与伤害需目标 `parry`、雪山剑法克星判定需目标武器/激发，
     故全部在目标侧结算；攻击方消耗/忙乱（无条件）在起手侧处理；
@@ -233,8 +233,7 @@ defmodule Kantele.Combat.Skills.Performs.JinwuDaofa.Chi do
       wn = Map.get(target_weapon, :name, "")
 
       msg =
-        ["$n慌忙中忙以雪山剑法作出抵挡，哪知$N刀法竟似雪山剑法克星般，", wn,
-         "焰芒霎时\n又暴涨数倍，完全封锁$n的所有剑招！\n"]
+        ["$n慌忙中忙以雪山剑法作出抵挡，哪知$N刀法竟似雪山剑法克星般，", wn, "焰芒霎时\n又暴涨数倍，完全封锁$n的所有剑招！\n"]
         |> Enum.join("")
 
       {ap + div(ap, 2), msg}
@@ -242,6 +241,7 @@ defmodule Kantele.Combat.Skills.Performs.JinwuDaofa.Chi do
       {ap, ""}
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

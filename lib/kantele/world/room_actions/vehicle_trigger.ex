@@ -86,8 +86,7 @@ defmodule Kantele.World.RoomActions.Vehicle.Trigger do
       busy_vision: "只听得湖面上隐隐传来：“别急嘛，这儿正忙着呐……”\n",
       already_vision: "岸边一只渡船上的老艄公说道：正等着你呢，上来吧。\n",
       on_board_vision: "艄公把踏脚板收了起来，竹篙一点，扁舟向湖心驶去。\n",
-      on_board_vehicle_vision:
-        "艄公把踏脚板收起来，说了一声“坐稳喽”，竹篙一点，扁舟向\n湖心驶去。\n",
+      on_board_vehicle_vision: "艄公把踏脚板收起来，说了一声“坐稳喽”，竹篙一点，扁舟向\n湖心驶去。\n",
       arrive_vision: "艄公说“到啦，上岸吧”，随即把一块踏脚板搭上堤岸。\n",
       close_vision: "艄公把踏脚板收起来，把扁舟驶向湖心。\n",
       trigger_flag: "vehicle:guiyun_duchuan",
@@ -105,8 +104,7 @@ defmodule Kantele.World.RoomActions.Vehicle.Trigger do
       busy_vision: "只听得湖面上隐隐传来：“别急嘛，这儿正忙着呐……”\n",
       already_vision: "岸边一只渡船上的老艄公说道：正等着你呢，上来吧。\n",
       on_board_vision: "艄公把踏脚板收了起来，竹篙一点，扁舟向湖心驶去。\n",
-      on_board_vehicle_vision:
-        "艄公把踏脚板收起来，说了一声“坐稳喽”，竹篙一点，扁舟向\n湖心驶去。\n",
+      on_board_vehicle_vision: "艄公把踏脚板收起来，说了一声“坐稳喽”，竹篙一点，扁舟向\n湖心驶去。\n",
       arrive_vision: "艄公说“到啦，上岸吧”，随即把一块踏脚板搭上堤岸。\n",
       close_vision: "艄公把踏脚板收起来，把扁舟驶向湖心。\n",
       trigger_flag: "vehicle:guiyun_duchuan",

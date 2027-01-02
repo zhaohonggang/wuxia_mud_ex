@@ -29,19 +29,21 @@ defmodule Kantele.World.RoomActionsDeathTest do
   end
 
   defp base_character(room_id, extra \\ %{}) do
-    stats = %{
-      str: 20,
-      dex: 20,
-      con: 20,
-      int: 20,
-      skills: %{},
-      mapped: %{},
-      performs: MapSet.new(),
-      combat_exp: 2_000_000,
-      score: 0,
-      potential: 100,
-      weiwang: 0
-    } |> Map.merge(Map.new(extra))
+    stats =
+      %{
+        str: 20,
+        dex: 20,
+        con: 20,
+        int: 20,
+        skills: %{},
+        mapped: %{},
+        performs: MapSet.new(),
+        combat_exp: 2_000_000,
+        score: 0,
+        potential: 100,
+        weiwang: 0
+      }
+      |> Map.merge(Map.new(extra))
 
     %Character{
       id: "player-1",
@@ -103,24 +105,36 @@ defmodule Kantele.World.RoomActionsDeathTest do
 
     test "错误参数 → :not_handled" do
       character = base_character("death:diyin")
-      result = Qiao.run(conn(character), %{verb: "qiao", trailing: "stone", room_id: "death:diyin"})
+
+      result =
+        Qiao.run(conn(character), %{verb: "qiao", trailing: "stone", room_id: "death:diyin"})
+
       assert result == :not_handled
     end
 
     test "正确参数但不满足条件（exp<1.5M）→ 提示无反应，已处理" do
       character = base_character("death:diyin", combat_exp: 100)
-      conn2 = as_conn(Qiao.run(conn(character), %{verb: "qiao", trailing: "jingti", room_id: "death:diyin"}))
+
+      conn2 =
+        as_conn(
+          Qiao.run(conn(character), %{verb: "qiao", trailing: "jingti", room_id: "death:diyin"})
+        )
 
       assert Enum.any?(output_text(conn2), &String.contains?(&1, "轻微的晃动"))
     end
 
     test "正确参数且满足条件 → 广播 + 发放 diyin + 已处理" do
       character = base_character("death:diyin")
-      conn2 = as_conn(Qiao.run(conn(character), %{verb: "qiao", trailing: "晶体", room_id: "death:diyin"}))
+
+      conn2 =
+        as_conn(
+          Qiao.run(conn(character), %{verb: "qiao", trailing: "晶体", room_id: "death:diyin"})
+        )
 
       pub = published_text(conn2)
       assert is_binary(pub)
       assert String.contains?(pub, "喀嚓")
+
       # 物品发放通过 channel_changes 事件（无房间进程时 inventory 不直接变更）
     end
   end
@@ -130,14 +144,24 @@ defmodule Kantele.World.RoomActionsDeathTest do
 
     test "get 动词被阻断，返回原 conn" do
       character = base_character("death:emptyroom")
-      conn2 = as_conn(Get.run(conn(character), %{verb: "get", trailing: "", room_id: "death:emptyroom"}))
+
+      conn2 =
+        as_conn(
+          Get.run(conn(character), %{verb: "get", trailing: "", room_id: "death:emptyroom"})
+        )
+
       assert conn2.character.name == character.name
       assert conn2.character.room_id == character.room_id
     end
 
     test "kill 动词被阻断" do
       character = base_character("death:emptyroom")
-      conn2 = as_conn(Get.run(conn(character), %{verb: "kill", trailing: "ghost", room_id: "death:emptyroom"}))
+
+      conn2 =
+        as_conn(
+          Get.run(conn(character), %{verb: "kill", trailing: "ghost", room_id: "death:emptyroom"})
+        )
+
       assert conn2.character.name == character.name
     end
   end
@@ -153,14 +177,21 @@ defmodule Kantele.World.RoomActionsDeathTest do
 
     test "table → 提示纹丝不动，已处理" do
       character = base_character("death:lunhuisi")
-      conn2 = as_conn(Move.run(conn(character), %{verb: "move", trailing: "table", room_id: "death:lunhuisi"}))
+
+      conn2 =
+        as_conn(
+          Move.run(conn(character), %{verb: "move", trailing: "table", room_id: "death:lunhuisi"})
+        )
 
       assert Enum.any?(output_text(conn2), &String.contains?(&1, "纹丝不动"))
     end
 
     test "其他参数 → :not_handled" do
       character = base_character("death:lunhuisi")
-      result = Move.run(conn(character), %{verb: "move", trailing: "chair", room_id: "death:lunhuisi"})
+
+      result =
+        Move.run(conn(character), %{verb: "move", trailing: "chair", room_id: "death:lunhuisi"})
+
       assert result == :not_handled
     end
   end
@@ -176,7 +207,11 @@ defmodule Kantele.World.RoomActionsDeathTest do
 
     test "首次《天地崩裂时》→ 广播触发文案 + 置 poem_said" do
       character = base_character("death:lunhuisi")
-      conn2 = as_conn(Say.run(conn(character), %{verb: "say", trailing: "天地崩裂时", room_id: "death:lunhuisi"}))
+
+      conn2 =
+        as_conn(
+          Say.run(conn(character), %{verb: "say", trailing: "天地崩裂时", room_id: "death:lunhuisi"})
+        )
 
       pub = published_text(conn2)
       assert is_binary(pub)
@@ -189,7 +224,10 @@ defmodule Kantele.World.RoomActionsDeathTest do
       character = base_character("death:lunhuisi")
       Room.put_state_by_id("death:lunhuisi", "poem_said", 1)
 
-      conn2 = as_conn(Say.run(conn(character), %{verb: "say", trailing: "天地崩裂时", room_id: "death:lunhuisi"}))
+      conn2 =
+        as_conn(
+          Say.run(conn(character), %{verb: "say", trailing: "天地崩裂时", room_id: "death:lunhuisi"})
+        )
 
       # 无 FakeRoom → Room.get_state_by_id 返回 nil → 等价首次处理
       pub = published_text(conn2)
@@ -200,7 +238,10 @@ defmodule Kantele.World.RoomActionsDeathTest do
 
     test "其他内容 → :not_handled" do
       character = base_character("death:lunhuisi")
-      result = Say.run(conn(character), %{verb: "say", trailing: "hello", room_id: "death:lunhuisi"})
+
+      result =
+        Say.run(conn(character), %{verb: "say", trailing: "hello", room_id: "death:lunhuisi"})
+
       assert result == :not_handled
     end
   end
@@ -216,7 +257,10 @@ defmodule Kantele.World.RoomActionsDeathTest do
 
     test "turn lunpan 未置 poem_said → :not_handled" do
       character = base_character("death:lunhuisi")
-      result = Turn.run(conn(character), %{verb: "turn", trailing: "lunpan", room_id: "death:lunhuisi"})
+
+      result =
+        Turn.run(conn(character), %{verb: "turn", trailing: "lunpan", room_id: "death:lunhuisi"})
+
       assert result == :not_handled
     end
 
@@ -224,7 +268,9 @@ defmodule Kantele.World.RoomActionsDeathTest do
       character = base_character("death:lunhuisi")
       Room.put_state_by_id("death:lunhuisi", "poem_said", 1)
 
-      result = Turn.run(conn(character), %{verb: "turn", trailing: "lunpan", room_id: "death:lunhuisi"})
+      result =
+        Turn.run(conn(character), %{verb: "turn", trailing: "lunpan", room_id: "death:lunhuisi"})
+
       assert result == :not_handled
     end
 
@@ -232,7 +278,13 @@ defmodule Kantele.World.RoomActionsDeathTest do
       character = base_character("death:lunhuisi")
       Room.put_state_by_id("death:lunhuisi", "poem_said", 1)
 
-      result = Turn.run(conn(character), %{verb: "turn", trailing: "lunpan left", room_id: "death:lunhuisi"})
+      result =
+        Turn.run(conn(character), %{
+          verb: "turn",
+          trailing: "lunpan left",
+          room_id: "death:lunhuisi"
+        })
+
       assert result == :not_handled
     end
 
@@ -240,7 +292,13 @@ defmodule Kantele.World.RoomActionsDeathTest do
       character = base_character("death:lunhuisi")
       Room.put_state_by_id("death:lunhuisi", "poem_said", 1)
 
-      result = Turn.run(conn(character), %{verb: "turn", trailing: "lunpan right", room_id: "death:lunhuisi"})
+      result =
+        Turn.run(conn(character), %{
+          verb: "turn",
+          trailing: "lunpan right",
+          room_id: "death:lunhuisi"
+        })
+
       assert result == :not_handled
     end
 
@@ -251,11 +309,21 @@ defmodule Kantele.World.RoomActionsDeathTest do
       result =
         conn(character)
         |> Turn.run(%{verb: "turn", trailing: "lunpan left", room_id: "death:lunhuisi"})
-        |> then(&Turn.run(&1, %{verb: "turn", trailing: "lunpan left", room_id: "death:lunhuisi"}))
-        |> then(&Turn.run(&1, %{verb: "turn", trailing: "lunpan left", room_id: "death:lunhuisi"}))
-        |> then(&Turn.run(&1, %{verb: "turn", trailing: "lunpan right", room_id: "death:lunhuisi"}))
-        |> then(&Turn.run(&1, %{verb: "turn", trailing: "lunpan right", room_id: "death:lunhuisi"}))
-        |> then(&Turn.run(&1, %{verb: "turn", trailing: "lunpan right", room_id: "death:lunhuisi"}))
+        |> then(
+          &Turn.run(&1, %{verb: "turn", trailing: "lunpan left", room_id: "death:lunhuisi"})
+        )
+        |> then(
+          &Turn.run(&1, %{verb: "turn", trailing: "lunpan left", room_id: "death:lunhuisi"})
+        )
+        |> then(
+          &Turn.run(&1, %{verb: "turn", trailing: "lunpan right", room_id: "death:lunhuisi"})
+        )
+        |> then(
+          &Turn.run(&1, %{verb: "turn", trailing: "lunpan right", room_id: "death:lunhuisi"})
+        )
+        |> then(
+          &Turn.run(&1, %{verb: "turn", trailing: "lunpan right", room_id: "death:lunhuisi"})
+        )
 
       assert result == :not_handled
     end
@@ -274,7 +342,10 @@ defmodule Kantele.World.RoomActionsDeathTest do
       character = base_character("death:qiao1")
       Room.put_state_by_id("death:qiao1", "npcs", [%{meta: %{aliases: ["meng po"]}}])
 
-      conn2 = as_conn(Move.run(conn(character), %{verb: "jump", trailing: "qiao", room_id: "death:qiao1"}))
+      conn2 =
+        as_conn(
+          Move.run(conn(character), %{verb: "jump", trailing: "qiao", room_id: "death:qiao1"})
+        )
 
       # 无 FakeRoom → 孟婆不在场 → 跳桥成功
       pub = published_text(conn2)
@@ -283,4 +354,3 @@ defmodule Kantele.World.RoomActionsDeathTest do
     end
   end
 end
-

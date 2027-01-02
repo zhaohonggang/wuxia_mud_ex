@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Xiaoyaoyou do
   @moduledoc """
   武学实装「xiaoyaoyou」（源 xiaoyaoyou.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -114,7 +114,8 @@ defmodule Kantele.Combat.Skills.Xiaoyaoyou do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力太差了，不能练逍遥游拳法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -125,7 +126,7 @@ defmodule Kantele.Combat.Skills.Xiaoyaoyou do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "学习逍遥游拳法必须空手。\n"}
 
       Stats.skill(stats, "force") < 100 ->
@@ -151,7 +152,7 @@ defmodule Kantele.Combat.Skills.Xiaoyaoyou do
     "$n一个「蜻蜓点水」，躲过了$N这一招。\n",
     "$n身形向后一纵，使出一招「细胸巧翻云」，避过了$N的攻击。\n",
     "$n使出「虚怀若谷」，恰好躲过了$N的攻势。\n但是$n身形飘忽，轻轻一纵，早已避开。\n",
-    "$n身形微晃，有惊无险地避开了$N这一招。\n",
+    "$n身形微晃，有惊无险地避开了$N这一招。\n"
   ]
 
   @impl true

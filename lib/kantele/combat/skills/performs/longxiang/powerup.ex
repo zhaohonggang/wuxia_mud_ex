@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.Longxiang.Powerup do
   @moduledoc """
   exert「powerup / 龙象加力」（source longxiang/powerup.c，inherit F_CLEAN_UP）
-
+  
   自身加力：`layer = min(龙象般若功/30, 13)`；门槛（按 .c 顺序）：仅自身 →
   `layer>=3` → 真气>=500 → 未在运功中。广播后按 force 等级给 attack/parry/dodge
   临时加成（attack 另加 `layer*15`），置 `powerup` 标记，扣真气 100；
   战斗中忙乱 3。定时移除（remove_effect，`.c` 内已注释）未做 call_out 自动回收。
-
+  
   核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `.c` 的 `me->query_temp("powerup")` 以 `combat.temp[:powerup]` 代理；

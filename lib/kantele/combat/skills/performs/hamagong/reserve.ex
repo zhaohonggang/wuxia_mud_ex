@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.Hamagong.Reserve do
   @moduledoc """
   exert「reserve」（source hamagong/reserve.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 `.c` 顺序）：蛤蟆功>=120 → 真气>=200 → 未倒转经脉。
   扣 100 真气；临时提升 `dodge`/`parry` 各 `蛤蟆功/3`、`armor`/`dispel_poison`
   各 `蛤蟆功/2`；战斗中忙乱 2。
-
+  
   核对说明：
   - `.c` 的 `set_temp("hmg_dzjm", skill)` 折算为引擎 buff
     （`Buff{key: "hmg_dzjm", applies: 各加成的负值}`），既作 `hui` 的回收依据，

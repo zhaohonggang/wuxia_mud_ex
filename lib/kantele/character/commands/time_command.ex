@@ -45,7 +45,8 @@ defmodule Kantele.Character.TimeCommand do
     "#{name}已运行：#{TimeDescription.uptime(now)}\n" <>
       "现在 游戏 时间是：#{TimeDescription.game_description(now)}\n" <>
       "现在 北京 时间是：#{TimeDescription.real_description(now)} " <>
-      Enum.join(solar_names) <> "\n" <>
+      Enum.join(solar_names) <>
+      "\n" <>
       "现在 农历 日期是：#{lunar_today(now)}\n" <>
       TimeDescription.upcoming(now)
   end

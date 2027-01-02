@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.GuanriJian.Guan do
   @moduledoc """
   perform「天洪地炉观日神诀」（source guanri-jian/guan.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持剑 → 观日剑法>=280 →
   激发 `sword` 为观日剑法 → 内力上限>=5000 → 真气>=800 → 目标存活。
   攻击方无条件忙乱 3、扣 600 真气。起手广播后按 `ap/2 + random(ap) > 目标 force`
   判定：命中则目标 qi 伤 `damage`（`ap + random(ap)`）、qi 上限伤 `damage*150/100`，
   附加「烈炎剑气」；随后 `count = sword`，`apply/attack`/`apply/damage` 各 +count，
   连出 9 击，收招撤除加成。
-
+  
   核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 150, (: final, …))` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*150/100)`；

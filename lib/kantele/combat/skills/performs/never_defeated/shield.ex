@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Shield do
   @moduledoc """
   exert「shield / 不败神功护体」（对照 `kungfu/skill/never-defeated/exert/shield.c`）
-
+  
   门槛（按 .c 顺序）：仅自身 → 真气>=100 → 不败神功>=50 → 未在运护体中。
   广播后扣 100 真气，按**内功等级**给 armor +`等级/2` 临时加成，置 `shield` 标记；
   战斗中忙乱 2；`内功` 秒后到期移除加成并提示。
-
+  
   核对说明：
   - `target != me` 在框架 exert 中恒为自身，`check_target/1` 恒为 :ok，仅保留文案；
   - `.c` 的 `skill = me->query_skill("force")`（内功等级），非不败神功等级；
@@ -91,8 +91,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Shield do
     amount = div(skill, 2)
 
     # LPC: message_combatd(HIC "$N" HIC "双臂轻轻一展，一股劲气登时笼罩全身！\n" NOR, me);
-    conn =
-      Broadcast.publish(conn, "$N双臂轻轻一展，一股劲气登时笼罩全身！\n", n1: character.name)
+    conn = Broadcast.publish(conn, "$N双臂轻轻一展，一股劲气登时笼罩全身！\n", n1: character.name)
 
     # LPC: me->add("neili", -100);
     vitals = %{character.meta.vitals | neili: character.meta.vitals.neili - 100}
@@ -137,6 +136,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Shield do
       max(buff.duration, 1) * 1000
     )
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // shield.c 护体神功
   # //

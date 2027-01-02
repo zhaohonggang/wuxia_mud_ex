@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ZuixianBu do
   @moduledoc """
   武学实装「zuixian-bu」（源 zuixian-bu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.ZuixianBu do
       character.meta.vitals.qi < 100 ->
         {:error, "你的体力太差了，不能练醉仙望月步。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -39,7 +40,7 @@ defmodule Kantele.Combat.Skills.ZuixianBu do
     "$n一式「太白醉酒」，双脚点地，身子突然拔高了丈许，缓缓飘落在$N身后。\n",
     "$n一式「移行幻影」，身行一晃，顿时无数条身影一下子出现在$N的面前。\n",
     "$n一式「醉仙望月」，飘然向后一退，躲开$N的凌厉攻势。\n",
-    "$n一式「如梦似幻」，身体急转，化为一道白光，虚幻不定的出现在$N的周围。\n",
+    "$n一式「如梦似幻」，身体急转，化为一道白光，虚幻不定的出现在$N的周围。\n"
   ]
 
   @impl true

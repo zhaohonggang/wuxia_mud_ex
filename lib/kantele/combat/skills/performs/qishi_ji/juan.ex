@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.QishiJi.Juan do
   @moduledoc """
   旋转卷刺「juan」（对照 `kungfu/skill/qishi-ji/juan.c`）
-
+  
   齐氏戟法单体攻击：需持棍棒类武器（club）、齐氏戟法>=100、激发 club 为
   齐氏戟法、内功>=150、真气>=200、目标存活。命中判定
   `ap/2 + random(ap) > 目标parry`（ap = club）：命中造成 `ap + random(ap)`
   （外伤 90%）并扣 50 真气、忙乱 2；未命中扣 30 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 引子在攻击方广播，命中/落空在目标侧结算；命中文案需攻击方兵器名，随 data 传递。

@@ -65,9 +65,7 @@ defmodule Kantele.World.RoomActions.Tiezhang.Mishi.Open do
     else
       conn
       |> Helpers.give_item("tiezhang:zhangpu")
-      |> Helpers.render_to_player(
-        "你用力打开石盒，发现里面有一本落满尘土的书籍。你急忙把它捡起揣在怀中。\n"
-      )
+      |> Helpers.render_to_player("你用力打开石盒，发现里面有一本落满尘土的书籍。你急忙把它捡起揣在怀中。\n")
     end
   end
 end

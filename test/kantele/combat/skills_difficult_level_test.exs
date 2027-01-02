@@ -37,7 +37,8 @@ defmodule Kantele.Combat.SkillsDifficultLevelTest do
     zixia_shengong: 50
   }
 
-  defp module(stem), do: Module.concat([Kantele.Combat.Skills, Macro.camelize(Atom.to_string(stem))])
+  defp module(stem),
+    do: Module.concat([Kantele.Combat.Skills, Macro.camelize(Atom.to_string(stem))])
 
   # 与 research_command 的调度一致：优先带角色上下文的形态。
   defp difficulty(stem, stats, character) do
@@ -58,7 +59,9 @@ defmodule Kantele.Combat.SkillsDifficultLevelTest do
   end
 
   test "dugu-jiujian 的 can_learn 权限位切到 1000" do
-    assert difficulty(:dugu_jiujian, %{}, %{meta: %{marks: %{"can_learn/dugu-jiujian/nothing" => 1}}}) == 1000
+    assert difficulty(:dugu_jiujian, %{}, %{
+             meta: %{marks: %{"can_learn/dugu-jiujian/nothing" => 1}}
+           }) == 1000
   end
 
   test "hanbing-zhenqi / zixia-shengong 以 pixie-jian>300 切档" do

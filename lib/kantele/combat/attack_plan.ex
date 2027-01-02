@@ -169,7 +169,9 @@ defmodule Kantele.Combat.AttackPlan do
   defp skill_double_attack?(id) do
     case Skills.get(id) do
       mod when is_atom(mod) and not is_nil(mod) ->
-        if function_exported?(mod, :double_attack, 0), do: mod.double_attack() == true, else: false
+        if function_exported?(mod, :double_attack, 0),
+          do: mod.double_attack() == true,
+          else: false
 
       _ ->
         false

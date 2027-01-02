@@ -1,17 +1,17 @@
 defmodule Kantele.Combat.Skills.Performs.DouzhuanXingyi.Yi do
   @moduledoc """
   perform「斗转星移」（source douzhuan-xingyi/yi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 斗转星移>=100 → 紫徽心法>=100 →
   真气>=60 → 目标存活 → 目标未持针类兵器。
   攻击方扣 50 真气、忙乱 2，并广播起手式（`$N运起紫徽心法…牵引着$n的招式！`）。
-
+  
   对抗：`ap = 斗转星移 + 紫徽心法/2`，`dp = 目标 force`。
   - `ap > dp*13/10`：牵引成功，目标自伤 `max_qi/2`（qi 伤 + 创伤各半）；
   - 否则 `ap/3 + random(ap) < dp`：目标内功深厚，未被带动；
   - 否则攻击方无其它敌人：招式落空，未酿成大祸；
   - 否则：目标招式转向攻击方另一敌人（连击 `2 + random(3)` 次）。
-
+  
   核对说明：
   - `der = me->query_enemy() - {target}` 在攻击方进程选取，随事件下发；
     目标侧结算分支文案，并以目标自身的 `combat/incoming` 快照连攻 `der`
@@ -238,9 +238,7 @@ defmodule Kantele.Combat.Skills.Performs.DouzhuanXingyi.Yi do
       # LPC: else if (ap / 3 + random(ap) < dp) —— 对方内功深厚，未被带动
       div(ap, 3) + Engine.rand(rng, ap) < dp ->
         conn
-        |> Broadcast.publish(
-          Messages.interpolate("然而$p内功深厚，并没有被$P这巧妙的劲力所带动。\n", bindings)
-        )
+        |> Broadcast.publish(Messages.interpolate("然而$p内功深厚，并没有被$P这巧妙的劲力所带动。\n", bindings))
 
       # LPC: else if (sizeof(obs = me->query_enemy() - ({ target })) == 0) —— 身边没有别人
       der == nil ->

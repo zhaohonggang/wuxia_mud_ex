@@ -80,12 +80,16 @@ defmodule Kantele.Combat.Skills.Performs.XuanyuanArrow.Baibu do
     cond do
       is_nil(arrow) ->
         {:error, "你现在手中并没有拿着箭，怎么施展百步穿杨？\n"}
+
       arrow_amount(arrow) < 3 ->
         {:error, "至少要有三支箭你才能施展百步穿杨。\n"}
+
       Stats.skill(character.meta.stats, "xuanyuan-arrow") < 100 ->
         {:error, "你的轩辕箭法不够娴熟，不会使用百步穿杨。\n"}
+
       character.meta.vitals.neili < 100 ->
         {:error, "你内力不够了。\n"}
+
       true ->
         :ok
     end

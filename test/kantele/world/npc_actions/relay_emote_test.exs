@@ -301,7 +301,9 @@ defmodule Kantele.World.NpcActions.RelayEmoteTest do
 
     test "社交动词 + 登记 NPC（按别名 tao）→ 命中" do
       chars = [npc("桃干仙", ["tao", "gan"])]
-      assert {:handled, _conn} = RelayEmoteDispatcher.dispatch(conn(), "hug tao", fn _ -> chars end)
+
+      assert {:handled, _conn} =
+               RelayEmoteDispatcher.dispatch(conn(), "hug tao", fn _ -> chars end)
     end
 
     test "社交动词但目标未登记 → :not_handled" do

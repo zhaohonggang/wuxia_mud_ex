@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.HuashanZhang.Piao do
   @moduledoc """
   perform「飞絮飘渺」（source huashan-zhang/piao.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 目标非忙 →
   华山掌法>=30 → 准备 strike 为华山掌法 → 真气>=60 → 目标存活。
   攻击方恒扣 30 真气；命中判定 `random(cuff)` vs 目标 `force/2`：
   命中则广播「无法施招」并令目标忙乱 `strike/25 + 2`；
   未命中则广播「看破虚实」并令攻击方忙乱 1。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` 取引用快照 meta 的 `combat.busy`（缺 meta 时按非忙处理）；
@@ -196,9 +196,7 @@ defmodule Kantele.Combat.Skills.Performs.HuashanZhang.Piao do
       character = %{character | meta: %{character.meta | combat: combat}}
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("结果$p一时无法辨别其中虚实，竟无法施招。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("结果$p一时无法辨别其中虚实，竟无法施招。\n", bindings))
       |> put_character(character)
     else
       # LPC: msg += CYN "可是$n" CYN "看破其中虚实，更不理会。\n" NOR;
@@ -206,12 +204,11 @@ defmodule Kantele.Combat.Skills.Performs.HuashanZhang.Piao do
       Performs.feedback(attacker, 0, 1)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$n看破其中虚实，更不理会。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$n看破其中虚实，更不理会。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // MODIFY BY RCWIZ 2003
   # 

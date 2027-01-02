@@ -108,12 +108,17 @@ defmodule Kantele.World.DingdianAccept do
           :sys.replace_state(pid, fn state ->
             private = Map.get(state, :private, %{}) || %{}
             characters = Map.get(private, :characters, []) || []
-            updated = Enum.map(characters, fn c ->
-              if c.id == npc.id, do: npc, else: c
-            end)
+
+            updated =
+              Enum.map(characters, fn c ->
+                if c.id == npc.id, do: npc, else: c
+              end)
+
             %{state | private: %{private | characters: updated}}
           end)
-        _ -> :ok
+
+        _ ->
+          :ok
       end
     end
 
@@ -130,6 +135,7 @@ defmodule Kantele.World.DingdianAccept do
           item_id: @shenzhaojing_id,
           created_at: DateTime.utc_now()
         }
+
         if is_pid(reply_to) do
           send(reply_to, %Event{
             from_pid: self(),
@@ -144,8 +150,7 @@ defmodule Kantele.World.DingdianAccept do
 
         # 玩家侧提示
         if is_pid(reply_to) do
-          send(reply_to, {:room_message,
-            "丁典取出一本#{@shenzhaojing_name}，郑重递到你手中。\n"})
+          send(reply_to, {:room_message, "丁典取出一本#{@shenzhaojing_name}，郑重递到你手中。\n"})
         end
 
         conn
@@ -153,9 +158,9 @@ defmodule Kantele.World.DingdianAccept do
       _ ->
         # 无书可给：丁典拒绝
         if is_pid(reply_to) do
-          send(reply_to, {:room_message,
-            "丁典说道：我已经托人把书带给霜华了，不劳您大驾了。\n"})
+          send(reply_to, {:room_message, "丁典说道：我已经托人把书带给霜华了，不劳您大驾了。\n"})
         end
+
         conn
     end
   end

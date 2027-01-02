@@ -1,7 +1,7 @@
 defmodule Kantele.World.XiaoyaoZhihuanTest do
   @moduledoc """
   逍遥派 #807：无崖子 ask_zhihuan（逍遥神仙环 / 掌门人信物）定向测试。
-
+  
   LPC 依据：`kungfu/class/xiaoyao/wuyazi.c:605-654`。
   """
 
@@ -14,7 +14,7 @@ defmodule Kantele.World.XiaoyaoZhihuanTest do
   alias Kantele.World.{InquiryHandlers, Items, Loader}
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do
@@ -51,7 +51,14 @@ defmodule Kantele.World.XiaoyaoZhihuanTest do
         stats: %Stats{skills: %{"zhemei_shou" => 200, "liuyang_zhang" => 0}},
         env: %{},
         temp: %{},
-        vitals: %Vitals{qi: 100, max_qi: 100, jing: 100, max_jing: 100, neili: 100, max_neili: 100}
+        vitals: %Vitals{
+          qi: 100,
+          max_qi: 100,
+          jing: 100,
+          max_jing: 100,
+          neili: 100,
+          max_neili: 100
+        }
       }
     }
 
@@ -196,7 +203,10 @@ defmodule Kantele.World.XiaoyaoZhihuanTest do
     test "折梅手/六阳掌均未达 200 -> 你拿去也没用。" do
       weak =
         player(%{
-          meta: %{player().meta | stats: %Stats{skills: %{"zhemei_shou" => 199, "liuyang_zhang" => 0}}}
+          meta: %{
+            player().meta
+            | stats: %Stats{skills: %{"zhemei_shou" => 199, "liuyang_zhang" => 0}}
+          }
         })
 
       conn =
@@ -213,8 +223,7 @@ defmodule Kantele.World.XiaoyaoZhihuanTest do
       for {owner, expected} <- [
             {%{kind: :asker}, "本门的信物不就在你手中吗？"},
             {%{kind: :object}, "你来晚了，逍遥神仙环现在不在我手中。"},
-            {%{kind: :character, name: "苏星河", family: "逍遥派"},
-             "逍遥神仙环现在落在本派苏星河手中，你要用就去找他吧。"},
+            {%{kind: :character, name: "苏星河", family: "逍遥派"}, "逍遥神仙环现在落在本派苏星河手中，你要用就去找他吧。"},
             {%{kind: :character, name: "丁春秋", family: "星宿派"},
              "我正为此事担忧呢，本门信物现在落入了丁春秋之手，你赶快去把他杀了，把指环取回来！"}
           ] do

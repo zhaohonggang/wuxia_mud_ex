@@ -123,11 +123,11 @@ defmodule Kantele.World.NpcActions.Peiyao do
       |> put_character(%{
         wounded
         | meta: %{
-              wounded.meta
-              | stats: %{stats | combat_exp: new_exp, potential: new_potential},
-                marks: Map.put(meta.marks || %{}, "job/peiyao", new_job_count),
-                temp: Map.delete((meta.temp || %{}), "job/peiyao")
-            }
+            wounded.meta
+            | stats: %{stats | combat_exp: new_exp, potential: new_potential},
+              marks: Map.put(meta.marks || %{}, "job/peiyao", new_job_count),
+              temp: Map.delete(meta.temp || %{}, "job/peiyao")
+          }
       })
 
     conn =
@@ -141,6 +141,7 @@ defmodule Kantele.World.NpcActions.Peiyao do
     # @todo：`/clone/misc/dymo` item 定义缺，发物路径 `Helpers.give_item` 未就绪，
     #       此处仅文案呈现，不发物。
     rare = new_job_count > @rare_job_count and :rand.uniform(@rare_span) == 1
+
     conn =
       if rare do
         Helpers.render(conn, "#{@npc_name}嘿嘿一笑，道：干得不错，有点意思，这个丹玉磨就算是我送给你的礼物吧。\n")

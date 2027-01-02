@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.PanyangZhang.Pan do
   @moduledoc """
   perform「攀阳邀月」（对照 `kungfu/skill/panyang-zhang/pan.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 攀阳掌>=60 → 内功>=100 →
   真气>=100 → 激发 strike 为攀阳掌 → 准备 strike 为攀阳掌 → 目标存活。
   起手广播后由目标侧判定 `random(掌法) > 目标闪避/2`：命中则攻击方忙乱 2、
   扣 50 真气，`damage = 掌法/2 + random(掌法/2)`，目标受
   `do_damage(UNARMED_ATTACK, damage, 10)`；否则攻击方忙乱 3、扣 30 真气，
   广播「斜斜一跃避开」文案。
-
+  
   核对说明：
   - 两条分支的 neili 消耗/忙乱为命中相关，故经
     `Performs.feedback(attacker, neili, busy)` 回授攻击方；
@@ -204,7 +204,12 @@ defmodule Kantele.Combat.Skills.Performs.PanyangZhang.Pan do
       if hit do
         Performs.feedback(attacker, 50, 2)
         damage = div(ap, 2) + Engine.rand(rng, div(ap, 2))
-        vitals = character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage * 10, 100))
+
+        vitals =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * 10, 100))
+
         character = %{character | meta: %{character.meta | vitals: vitals}}
 
         conn =
@@ -230,6 +235,7 @@ defmodule Kantele.Combat.Skills.Performs.PanyangZhang.Pan do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

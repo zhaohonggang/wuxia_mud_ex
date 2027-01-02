@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Jue do
   @moduledoc """
   perform「总诀式」（source dugu-jiujian/jue.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招（`dugu-jiujian`<60 亦归此文案）→ 非战斗 →
   持剑 → `dugu-jiujian`>=60 → 基本剑法>=`dugu-jiujian` → 真气>=85 →
   精神>=`-jing_cost`（`jing_cost = max(80-int, 30)`）→ 尚可提升。
   演练广播后扣 `50 + random(30)` 真气、耗 `jing_cost` 精神；
   令「基本剑法」「独孤九剑」各提升 `10 + random(int)/2`，并忙乱 `random(3)`。
-
+  
   核对说明：
   - 房间 `no_fight` 标记与 `me->query("doing")` 未建模，`check_no_fight/1`
     恒为 :ok，仅保留文案以对齐 .c；

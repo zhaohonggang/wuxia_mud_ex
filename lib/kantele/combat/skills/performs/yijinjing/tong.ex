@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Yijinjing.Tong do
   @moduledoc """
   exert「tong」（source yijinjing/tong.c，由 translate_perform.py 生成，inherit F_CLEAN_UP）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -66,7 +66,6 @@ defmodule Kantele.Combat.Skills.Performs.Yijinjing.Tong do
   defp check_weapon(character) do
     # 核对说明 武器检查需人工核对（自动提取的文案仅供参考）：
     :ok
-
   end
 
   defp check_other(character) do

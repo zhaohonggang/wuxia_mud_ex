@@ -249,8 +249,11 @@ defmodule Kantele.Character.SchemeCommandTest do
   end
 
   test "apply_break 跳出循环指向 LOOP 之后并弹栈" do
-    state = %{Scheme.init_state(["REPEAT", "lianxi", "BREAK", "LOOP", "study"])
-             | repeat_stack: [{0, 3}]}
+    state = %{
+      Scheme.init_state(["REPEAT", "lianxi", "BREAK", "LOOP", "study"])
+      | repeat_stack: [{0, 3}]
+    }
+
     assert {:ok, ns, "Ok.\n"} = Scheme.apply_break(state)
     assert ns.step == 4
     assert ns.repeat_stack == []

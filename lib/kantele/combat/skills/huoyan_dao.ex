@@ -21,7 +21,6 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
   alias Kantele.Combat.Skill
   alias Kantele.Combat.Skill
 
-
   @actions [
     %{
       "action" => "$N使出一招「钻木取火」，飞身急转，双掌向前平平拍向$n",
@@ -105,8 +104,6 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 火焰刀之极意",
     "lvl" => 250,
@@ -123,6 +120,7 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
   #   + max_neili>=1200 + force>=150 + strike>=huoyan-dao。
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
   defp shen_of(%{meta: %{stats: %{shen: shen}}}) when is_integer(shen), do: shen
@@ -187,6 +185,7 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
       "yan" => Kantele.Combat.Skills.Performs.HuoyanDao.Yan
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
@@ -199,6 +198,7 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
     parry = Skill.skill_of(attacker, "parry")
     strike = Skill.skill_of(attacker, "strike")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(strike, 4) + r.(div(strike, 2)),
@@ -244,7 +244,7 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练火焰刀必须空手。\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -253,7 +253,8 @@ defmodule Kantele.Combat.Skills.HuoyanDao do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够，练不了火焰刀。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 end

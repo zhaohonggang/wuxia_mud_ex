@@ -169,7 +169,7 @@ defmodule Kantele.World.Invasion.NPC do
       |> Map.put(:invader_number, number)
       # LPC invasiond.c:84 `ob->set("born_time", record/born_time)`：
       # NPC 本体携带所属波次 born_time，死亡结算据此写玩家 waidi/born_time
-      #（invader.c:151-160）。nil = 旧调用兼容（record 查询兜底）。
+      # （invader.c:151-160）。nil = 旧调用兼容（record 查询兜底）。
       |> Map.put(:born_time, born_time)
 
     %Kalevala.Character{

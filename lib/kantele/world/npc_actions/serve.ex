@@ -114,9 +114,9 @@ defmodule Kantele.World.NpcActions.Serve do
             |> Helpers.give_item(@mantou)
             |> Helpers.give_item(@water)
             |> (fn c ->
-              Room.put_state_by_id(room_id, "ricewater", remaining - 1)
-              c
-            end).()
+                  Room.put_state_by_id(room_id, "ricewater", remaining - 1)
+                  c
+                end).()
           else
             Helpers.render(conn, "厨师道：没了，下次再来吧。\n")
             conn

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Po do
   @moduledoc """
   perform「破石一击」（对照 `kungfu/skill/poyu-quan/po.c`）
-
+  
   门槛（按 .c 顺序）：战斗中的对手 → 已学此招 → 劈石破玉拳>=140 →
   内功>=120 → 真气>=300 → 准备 cuff 为劈石破玉拳 → 目标存活。
   起手广播后由目标侧单次判定
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Po do
   命中则 `damage = ap/2 + random(ap/2)`、外伤比例 80、攻击方扣 220 真气并
   忙乱 2；未命中则攻击方扣 120 真气并忙乱 3。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
-
+  
   核对说明：
   - `.c` 起手与分支文案分两次发布（都累加进同一 `msg` 后一次
     `message_combatd`）；E 侧同样拆两处——起手在攻击方发布，分支文案在
@@ -219,6 +219,7 @@ defmodule Kantele.Combat.Skills.Performs.PoyuQuan.Po do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // poshi.c 破石一击
   # 

@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.ShenxingBaibian do
   @moduledoc """
   神行百变（对照 `kungfu/skill/shenxing-baibian.c`）
-
+  
   轻功载体：`valid_enable("dodge")` / `valid_enable("move")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/shenxing_baibian/`。
-
+  
   核对说明：
   - LPC `valid_learn` 无门槛（return 1），本版同样放行；
   - LPC `practice_skill` 已迁移：qi<50 / neili<30 时拒（由 practice 流程的体力检查把关），
@@ -38,7 +38,8 @@ defmodule Kantele.Combat.Skills.ShenxingBaibian do
       character.meta.vitals.neili < 30 ->
         {:error, "你的内力太差了，不能练神行百变。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -54,7 +55,7 @@ defmodule Kantele.Combat.Skills.ShenxingBaibian do
     "$n一式「仙子出水」，长袖一拂，全身化为一道白影，幽幽地从$N头顶飘落。\n",
     "$n一式「峰回路转」，身体如陀螺般急转，登时一股气流涌出，令$N难以动弹。\n",
     "$n一式「临行秋波」，身行倏的从$N的眼前直绕到身后，$N瞪大了两眼，不明所以。\n",
-    "$n一式「浪子回头」，身行倏的从$N的眼前飘过，长发一甩，潇洒之极。\n",
+    "$n一式「浪子回头」，身行倏的从$N的眼前飘过，长发一甩，潇洒之极。\n"
   ]
 
   @impl true

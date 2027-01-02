@@ -114,15 +114,14 @@ defmodule Kantele.Combat.Skills.Performs.KuangfengBlade.Kuang do
   # （C 侧各段字面量仅由颜色宏/空白分隔，合并为同一条文案）
   # LPC: me->add("neili", -60); me->start_busy(2);（命中与否都扣）
   defp apply_effect(conn, character, target) do
-    msg =
-      "$N淡然一笑，本就快捷绝伦的刀法骤然变得更加凌厉！就在这一瞬之间，$N已劈出二十一刀！\n刀夹杂着风，风里含着刀影！$n只觉得心跳都停止了！\n"
+    msg = "$N淡然一笑，本就快捷绝伦的刀法骤然变得更加凌厉！就在这一瞬之间，$N已劈出二十一刀！\n刀夹杂着风，风里含着刀影！$n只觉得心跳都停止了！\n"
 
     vitals = %{character.meta.vitals | neili: character.meta.vitals.neili - 60}
     combat = Combat.start_busy(character.meta.combat, 2)
     character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -168,9 +167,7 @@ defmodule Kantele.Combat.Skills.Performs.KuangfengBlade.Kuang do
       |> put_character(character)
     else
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p急忙抽身躲开，使$P这招没有得逞。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p急忙抽身躲开，使$P这招没有得逞。\n", bindings))
       |> put_character(character)
     end
   end
@@ -185,6 +182,7 @@ defmodule Kantele.Combat.Skills.Performs.KuangfengBlade.Kuang do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // kuang.c -「狂风二十一式」
   # 

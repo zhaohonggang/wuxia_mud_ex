@@ -1,7 +1,7 @@
 defmodule Kantele.Character.ShaolinPromotionTest do
   @moduledoc """
   少林辈分晋升（#633–#635）两端测试。
-
+  
   覆盖 LPC `qing.h`/`dao.h`/`cheng.h`/`hui.h`/`xuan.h`/`du.h` 的关键链路：
   达摩令 → fight_ok → accept_fight → checking → 推荐信；推荐信 → apprentice_ok；
   UCL 六个辈分 master_generation / 发信 / 改名配置已落到 NPC meta。
@@ -264,7 +264,7 @@ defmodule Kantele.Character.ShaolinPromotionTest do
 
   describe "UCL 辈分配置（ Loader ）" do
     test "六辈师父的 master_generation / 推荐信 / 改名前缀全部落地" do
-      world = Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       expectations = [
         {"清法比丘", 40, nil, nil},

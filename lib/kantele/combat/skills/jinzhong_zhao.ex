@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.JinzhongZhao do
   @moduledoc """
   金钟罩（对照 `kungfu/skill/jinzhong-zhao.c`）
-
+  
   护体内功载体：`valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/jinzhong_zhao/`。
-
+  
   核对说明：
   - LPC `valid_learn` 的 max_neili>=4000 门槛本版以 force>=350+str/con>=33 代理；
   - LPC `valid_damage` 被动（护体罡气反弹）与 `query_effect_parry` 未建模。
@@ -69,7 +69,8 @@ defmodule Kantele.Combat.Skills.JinzhongZhao do
       character.meta.vitals.neili < 120 ->
         {:error, "你的内力不够练金钟罩。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -132,5 +133,4 @@ defmodule Kantele.Combat.Skills.JinzhongZhao do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
-
 end

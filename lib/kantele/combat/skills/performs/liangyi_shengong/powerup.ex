@@ -75,7 +75,12 @@ defmodule Kantele.Combat.Skills.Performs.LiangyiShengong.Powerup do
     combat = character.meta.combat
     combat = Combat.apply_temp(combat, %{attack: amount, defense: amount})
     combat = %{combat | temp: Map.put(combat.temp || %{}, :powerup, 1)}
-    combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 1 + Engine.rand(rng, 3)), else: combat
+
+    combat =
+      if Combat.fighting?(combat),
+        do: Combat.start_busy(combat, 1 + Engine.rand(rng, 3)),
+        else: combat
+
     character = %{character | meta: %{character.meta | combat: combat}}
 
     # LPC: HIY "$N" HIY "陡然一声清啸，运起两仪神功，全身" "骨骼一阵爆响，真气荡漾，
@@ -84,12 +89,13 @@ defmodule Kantele.Combat.Skills.Performs.LiangyiShengong.Powerup do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N陡然一声清啸，运起两仪神功，全身骨骼一阵爆响，真气荡漾，衣衫顿时膨胀，气势迫人。\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // powerup.c 两仪神功加力
   # 

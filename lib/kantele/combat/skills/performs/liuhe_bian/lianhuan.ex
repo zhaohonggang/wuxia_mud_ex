@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.LiuheBian.Lianhuan do
   @moduledoc """
   perform「六合连环诀」（source liuhe-bian/lianhuan.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 未处于连环诀运功中 → 持鞭类武器且激发
   六合鞭法（合并为一句门槛文案）→ 内功>=270 → 鞭法>=180 → 六合鞭法>=180 →
   真气>300 → 目标存活 → 轻功>=180。`.c` 的 can_perform 检查被注释掉，故无
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuheBian.Lianhuan do
   （ap = force+六合鞭法+dodge + random(同值)，dp = 目标 parry+dodge）；
   命中则连出六击【天/地/人/神/鬼/六合】，第 i 击伤害 `hurt/i`（i 自 6 递减到 1）、
   50% 外伤比例，扣 300 真气、忙乱 2；未命中扣 200 真气、忙乱 2+random(3)。
-
+  
   核对说明：
   - `.c` 的 6 次 `COMBAT_D->do_damage(WEAPON_ATTACK, hurt/i, 50, msg)` 折算为
     逐击 `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage*50, 100))`；
@@ -45,7 +45,9 @@ defmodule Kantele.Combat.Skills.Performs.LiuheBian.Lianhuan do
 
     # LPC: skill = force + liuhe-bian + dodge; lvl = liuhe-bian / 3;
     #      ap = skill + random(skill); hurt = skill / 3;
-    skill = Stats.skill(stats, "force") + Stats.skill(stats, "liuhe-bian") + Stats.skill(stats, "dodge")
+    skill =
+      Stats.skill(stats, "force") + Stats.skill(stats, "liuhe-bian") + Stats.skill(stats, "dodge")
+
     lvl = Stats.skill(stats, "liuhe-bian")
     ap = skill + Engine.rand(rng, skill)
 
@@ -277,6 +279,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuheBian.Lianhuan do
   defp miss_message do
     "$n不慌不忙，以快打快，将$N的招式完全化去。\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   #          
   # #include <ansi.h> 

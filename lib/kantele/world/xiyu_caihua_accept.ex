@@ -58,6 +58,7 @@ defmodule Kantele.World.XiyuCaihuaAccept do
     room_id =
       Map.get(data, :npc_room_id) || Map.get(npc, :room_id) ||
         Map.get(Map.get(conn, :character) || %{}, :room_id)
+
     family = Map.get(data, :from_family_name)
     gender = Map.get(data, :from_gender)
 
@@ -69,8 +70,7 @@ defmodule Kantele.World.XiyuCaihuaAccept do
           lines = [@thank, @say_money]
           {Enum.reduce(lines, conn, &Helpers.broadcast_vision(&2, room_id, &1)), nil}
         else
-          first =
-            if gender == "女性", do: [@kiss, @say_sister], else: [@bow, @say_brother]
+          first = if gender == "女性", do: [@kiss, @say_sister], else: [@bow, @say_brother]
 
           lines = first ++ [@say_gone, @say_rest]
           {Enum.reduce(lines, conn, &Helpers.broadcast_vision(&2, room_id, &1)), 1}

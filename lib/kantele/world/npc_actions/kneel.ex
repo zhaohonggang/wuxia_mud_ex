@@ -118,9 +118,15 @@ defmodule Kantele.World.NpcActions.Kneel do
       conn
       |> put_character(%{
         character
-        | meta: %{meta | marks: Map.put(meta.marks || %{}, "qianlong", 1), stats: %{stats | combat_exp: stats.combat_exp + 10_000}}
+        | meta: %{
+            meta
+            | marks: Map.put(meta.marks || %{}, "qianlong", 1),
+              stats: %{stats | combat_exp: stats.combat_exp + 10_000}
+          }
       })
-      |> then(&Helpers.broadcast(&1, @room_id, "#{character.name}恭恭敬敬地跪了下来，磕头道：奴才救驾来迟，皇上恕奴才死罪！\n"))
+      |> then(
+        &Helpers.broadcast(&1, @room_id, "#{character.name}恭恭敬敬地跪了下来，磕头道：奴才救驾来迟，皇上恕奴才死罪！\n")
+      )
       |> then(&Helpers.render(&1, "你恭恭敬敬地跪了下来，磕头请安。\n"))
       |> then(&Helpers.say(&1, @room_id, @npc_name, "免了！看在你救驾有功，免你死罪，朕自有封赏。"))
 

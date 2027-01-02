@@ -165,8 +165,10 @@ defmodule Kantele.Character.HandCommandTest do
     end
 
     test "物品已装备时无法手持" do
-      p = player(inventory: [instance("test:sword")]) |>
-           equipped_in_slot(:cloth, "长剑")
+      p =
+        player(inventory: [instance("test:sword")])
+        |> equipped_in_slot(:cloth, "长剑")
+
       conn = HandCommand.run(build_conn(p), %{"rest" => "长剑"})
       assert output_text(conn) =~ "你正装备着长剑呢"
     end

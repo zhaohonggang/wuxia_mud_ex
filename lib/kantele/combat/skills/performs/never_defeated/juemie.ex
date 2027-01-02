@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Juemie do
   @moduledoc """
   perform「天地绝灭」（对照 `kungfu/skill/never-defeated/perform/juemie.c`，源注释 juemi.c）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 不败神功>=120 → 手持兵刃 →
   真气>=200 → 目标存活。
   起手文案（含武器名）在攻击方广播；攻击方无条件忙乱 2、扣 50 真气。
   命中判定 `ap/2 + random(ap)`（`dp = 目标 dodge + dex*20 + 目标 martical-cognize`，
   `.c` 为「ap/2 + random(ap) < dp 则失手」）在目标侧结算：命中则攻击方再扣 70 真气，
   目标 qi 伤 `ap/2 + random(ap/3)`、qi 上限伤 40%。
-
+  
   核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
@@ -224,6 +224,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Juemie do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // juemi.c 天地绝灭
   # 

@@ -70,24 +70,36 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   defp character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(default_stats(), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(default_vitals(), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(default_combat(), partial))
       end
@@ -132,7 +144,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "check_counter：can_perform/taiji-quan/tu 计数器门栓" do
-
     test "计数器 < 10 → 拒绝，文案与 LPC 一致" do
       character = character(marks: %{@counter_key => 9})
       result = Tu.run(conn(character))
@@ -169,7 +180,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "check_perform_known：绝招已学会门栓" do
-
     test "未学会绝招 → 拒绝" do
       stats = %Stats{default_stats() | performs: MapSet.new()}
       character = character(stats: stats)
@@ -192,7 +202,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "check_levels：技能等级门栓" do
-
     test "taiji-quan < 250 → 拒绝" do
       stats = %Stats{default_stats() | skills: Map.put(default_stats().skills, "taiji-quan", 200)}
       character = character(stats: stats)
@@ -202,7 +211,11 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
     end
 
     test "taiji-shengong < 300 → 拒绝" do
-      stats = %Stats{default_stats() | skills: Map.put(default_stats().skills, "taiji-shengong", 200)}
+      stats = %Stats{
+        default_stats()
+        | skills: Map.put(default_stats().skills, "taiji-shengong", 200)
+      }
+
       character = character(stats: stats)
       result = Tu.run(conn(character))
 
@@ -232,13 +245,12 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "check_mapped：激发与预备门栓" do
-
     test "unarmed 未激发 taiji-quan → 拒绝" do
-      stats =
-        %Stats{
-          default_stats()
-          | mapped: %{"unarmed" => "other-quan", "force" => "taiji-shengong"}
-        }
+      stats = %Stats{
+        default_stats()
+        | mapped: %{"unarmed" => "other-quan", "force" => "taiji-shengong"}
+      }
+
       character = character(stats: stats)
       result = Tu.run(conn(character))
 
@@ -246,11 +258,11 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
     end
 
     test "force 未激发 taiji-shengong → 拒绝" do
-      stats =
-        %Stats{
-          default_stats()
-          | mapped: %{"unarmed" => "taiji-quan", "force" => "other-force"}
-        }
+      stats = %Stats{
+        default_stats()
+        | mapped: %{"unarmed" => "taiji-quan", "force" => "other-force"}
+      }
+
       character = character(stats: stats)
       result = Tu.run(conn(character))
 
@@ -288,7 +300,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "check_resources：精力 / 真气门栓" do
-
     test "jingli < 1000 → 拒绝" do
       vitals = %Vitals{default_vitals() | jingli: 500}
       character = character(vitals: vitals)
@@ -329,7 +340,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "check_weapon：空手门栓" do
-
     test "持有武器 → 拒绝" do
       combat = %Combat{default_combat() | equipped: %{weapon: %{name: "木剑"}}}
       character = character(combat: combat)
@@ -352,7 +362,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "check_state：战斗中门栓" do
-
     test "不在战斗中（enemies 为空） → 拒绝" do
       combat = %Combat{default_combat() | enemies: []}
       character = character(combat: combat)
@@ -375,7 +384,6 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "run/1 成功分支：多目标与效果" do
-
     test "单目标：发送 1 条 perform-incoming 事件" do
       character = character()
       result = Tu.run(conn(character))
@@ -399,23 +407,26 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
     end
 
     test "多目标：每个敌人各收到 1 条 perform-incoming 事件" do
-      combat =
-        %Combat{
-          default_combat()
-          | enemies: [
-              %{id: "enemy-1", pid: self(), name: "敌人一", room_id: @room},
-              %{id: "enemy-2", pid: self(), name: "敌人二", room_id: @room},
-              %{id: "enemy-3", pid: self(), name: "敌人三", room_id: @room}
-            ]
-        }
+      combat = %Combat{
+        default_combat()
+        | enemies: [
+            %{id: "enemy-1", pid: self(), name: "敌人一", room_id: @room},
+            %{id: "enemy-2", pid: self(), name: "敌人二", room_id: @room},
+            %{id: "enemy-3", pid: self(), name: "敌人三", room_id: @room}
+          ]
+      }
+
       character = character(combat: combat)
       Tu.run(conn(character))
 
       Enum.map(1..3, fn _ ->
-        assert_received %Event{topic: "combat/perform-incoming", data: %{
-          perform_id: @perform_id,
-          attacker: %{name: "张三"}
-        }}
+        assert_received %Event{
+          topic: "combat/perform-incoming",
+          data: %{
+            perform_id: @perform_id,
+            attacker: %{name: "张三"}
+          }
+        }
       end)
     end
 
@@ -444,8 +455,10 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
       result = Tu.run(conn(character))
 
       updated = updated(result)
-      assert updated.meta.vitals.jingli == 1000   # 2000 - 1000
-      assert updated.meta.vitals.neili == 1000    # 2000 - 1000
+      # 2000 - 1000
+      assert updated.meta.vitals.jingli == 1000
+      # 2000 - 1000
+      assert updated.meta.vitals.neili == 1000
       assert updated.meta.combat.busy == 4
     end
 
@@ -471,28 +484,39 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
   # ---------------------------------------------------------------------------
 
   describe "resolve_incoming/4：目标侧命中 / 未命中" do
-
     defp target_character(overrides \\ []) do
       stats =
         case Keyword.get(overrides, :stats, nil) do
-          nil -> default_stats()
-          %Stats{} = full -> full
+          nil ->
+            default_stats()
+
+          %Stats{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Stats, Map.merge(default_stats(), partial))
         end
 
       vitals =
         case Keyword.get(overrides, :vitals, nil) do
-          nil -> default_vitals()
-          %Vitals{} = full -> full
+          nil ->
+            default_vitals()
+
+          %Vitals{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Vitals, Map.merge(default_vitals(), partial))
         end
 
       combat =
         case Keyword.get(overrides, :combat, nil) do
-          nil -> default_combat()
-          %Combat{} = full -> full
+          nil ->
+            default_combat()
+
+          %Combat{} = full ->
+            full
+
           partial when is_map(partial) ->
             Kernel.struct(Combat, Map.merge(default_combat(), partial))
         end
@@ -511,9 +535,11 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
     test "命中分支：目标 qi/jing 受损，busy 3，neili -500，收到人称消息" do
       target = target_character()
       conn = build_conn(target)
+
       data = %{
         ap: 3000,
-        rng: fn _n -> 1000 end,   # 确保命中：div(3000,2)+(1000-1)=2499 > dp=1110
+        # 确保命中：div(3000,2)+(1000-1)=2499 > dp=1110
+        rng: fn _n -> 1000 end,
         attacker: attacker_ref(),
         perform_id: @perform_id,
         level: 100,
@@ -531,15 +557,18 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
       # jing: 1500 - div(1999,3) - div(1999,6) = 1500 - 666 - 333 = 501
       assert updated.meta.vitals.jing == 501
       assert updated.meta.combat.busy == 3
-      assert updated.meta.vitals.neili == 1500   # 2000 - 500
+      # 2000 - 500
+      assert updated.meta.vitals.neili == 1500
     end
 
     test "未命中分支：无伤害，busy 3，neili -200，收到私人提示" do
       target = target_character()
       conn = build_conn(target)
+
       data = %{
         ap: 100,
-        rng: fn _n -> 1 end,    # div(100,2)+(1-1)=50 < dp=1110，未命中
+        # div(100,2)+(1-1)=50 < dp=1110，未命中
+        rng: fn _n -> 1 end,
         attacker: attacker_ref(),
         perform_id: @perform_id,
         level: 100,
@@ -550,14 +579,17 @@ defmodule Kantele.Combat.Skills.Performs.TaijiQuan.TuTest do
       result = Tu.resolve_incoming(conn, target, attacker_ref(), data)
 
       updated = updated(result)
-      assert updated.meta.vitals.qi == 1500   # 未受损
+      # 未受损
+      assert updated.meta.vitals.qi == 1500
       assert updated.meta.combat.busy == 3
-      assert updated.meta.vitals.neili == 1800   # 2000 - 200
+      # 2000 - 200
+      assert updated.meta.vitals.neili == 1800
     end
 
     test "neili 不低于 0（未命中时 neili 不足 200）" do
       target = target_character(vitals: %Vitals{default_vitals() | neili: 100})
       conn = build_conn(target)
+
       data = %{
         ap: 100,
         rng: fn _n -> 1 end,

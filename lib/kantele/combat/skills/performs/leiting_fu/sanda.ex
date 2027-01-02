@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.LeitingFu.Sanda do
   @moduledoc """
   perform「三板斧」（source leiting-fu/sanda.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标在战斗中 → 持锤类武器 → 激发 hammer 为雷霆斧法 →
   臂力>=40 → 内功>=200 → 锤法>=180 → 真气>=500 → 目标存活。
   三斧依次「劈脑袋 / 鬼剔牙 / 掏耳朵」，各斧独立命中判定：
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.LeitingFu.Sanda do
     3) ap+=根骨*5 vs 目标 dodge，命中 `ap/3+random(ap*3/5)`。
   伤害按 `do_damage(WEAPON_ATTACK, damage, count)` 结算（count 为外伤比例），
   命中扣真气 80/110/140、未命中 40/55/70；收招忙乱 3+random(3)。
-
+  
   核对说明：
   - LPC 无 can_perform 门槛，故无 check_perform_known；
   - `me->query("reborn/count")`（转世次数）框架未建模，zhuan 取 0，
@@ -120,8 +120,10 @@ defmodule Kantele.Combat.Skills.Performs.LeitingFu.Sanda do
     cond do
       Stats.skill(stats, "force") < 200 ->
         {:error, "你的内功火候不够，难以施展「三板斧」！\n"}
+
       Stats.skill(stats, "hammer") < 180 ->
         {:error, "你的棍法修为不够，不会使用「三板斧」！\n"}
+
       true ->
         :ok
     end
@@ -175,7 +177,8 @@ defmodule Kantele.Combat.Skills.Performs.LeitingFu.Sanda do
     dex = Map.get(data, :dex, 0)
     con = Map.get(data, :con, 0)
     base_damage = Map.get(data, :damage, 0)
-    zhuan = 0  # LPC: me->query("reborn/count") 未建模
+    # LPC: me->query("reborn/count") 未建模
+    zhuan = 0
 
     # LPC 三斧的 ap / damage / count 依次累加：
     ap1 = hammer + str * 2
@@ -189,34 +192,49 @@ defmodule Kantele.Combat.Skills.Performs.LeitingFu.Sanda do
     cnt3 = cnt2 + con - zhuan * 20
 
     # 第一斧劈脑袋：ap*2/3 + random(ap) vs force
-    {conn, character, n1} = resolve_axe(conn, character, attacker, rng, %{
-      lead: "\n$N喝道：劈脑袋！\n",
-      hit_msg: "$p一楞，只见$P身形一闪，已晃至自己跟前，躲闪不及，被这招击个正中。\n",
-      miss_msg: "$p冷静非凡，丝毫不为这奇幻的招数所动，凝神抵挡，不漏半点破绽！\n",
-      ap: ap1, dp: Stats.skill(stats, "force"), damage: dmg1, count: cnt1,
-      hit: fn r, ap -> div(ap * 2, 3) + Engine.rand(r, ap) end,
-      neili_hit: 80, neili_miss: 40
-    })
+    {conn, character, n1} =
+      resolve_axe(conn, character, attacker, rng, %{
+        lead: "\n$N喝道：劈脑袋！\n",
+        hit_msg: "$p一楞，只见$P身形一闪，已晃至自己跟前，躲闪不及，被这招击个正中。\n",
+        miss_msg: "$p冷静非凡，丝毫不为这奇幻的招数所动，凝神抵挡，不漏半点破绽！\n",
+        ap: ap1,
+        dp: Stats.skill(stats, "force"),
+        damage: dmg1,
+        count: cnt1,
+        hit: fn r, ap -> div(ap * 2, 3) + Engine.rand(r, ap) end,
+        neili_hit: 80,
+        neili_miss: 40
+      })
 
     # 第二斧鬼剔牙：ap/2 + random(ap*4/5) vs parry
-    {conn, character, n2} = resolve_axe(conn, character, attacker, rng, %{
-      lead: "\n$N喝道：鬼剔牙！\n",
-      hit_msg: "$p一楞，只见$P身形一闪，已晃至自己跟前，躲闪不及，被这招击个正中。\n",
-      miss_msg: "$p冷静非凡，丝毫不为这奇幻的招数所动，凝神抵挡，不漏半点破绽！\n",
-      ap: ap2, dp: Stats.skill(stats, "parry"), damage: dmg2, count: cnt2,
-      hit: fn r, ap -> div(ap, 2) + Engine.rand(r, div(ap * 4, 5)) end,
-      neili_hit: 110, neili_miss: 55
-    })
+    {conn, character, n2} =
+      resolve_axe(conn, character, attacker, rng, %{
+        lead: "\n$N喝道：鬼剔牙！\n",
+        hit_msg: "$p一楞，只见$P身形一闪，已晃至自己跟前，躲闪不及，被这招击个正中。\n",
+        miss_msg: "$p冷静非凡，丝毫不为这奇幻的招数所动，凝神抵挡，不漏半点破绽！\n",
+        ap: ap2,
+        dp: Stats.skill(stats, "parry"),
+        damage: dmg2,
+        count: cnt2,
+        hit: fn r, ap -> div(ap, 2) + Engine.rand(r, div(ap * 4, 5)) end,
+        neili_hit: 110,
+        neili_miss: 55
+      })
 
     # 第三斧掏耳朵：ap/3 + random(ap*3/5) vs dodge
-    {conn, character, n3} = resolve_axe(conn, character, attacker, rng, %{
-      lead: "\n$N喝道：掏耳朵！\n",
-      hit_msg: "$p一楞，只见$P身形一闪，已晃至自己跟前，躲闪不及，被这招击个正中。\n",
-      miss_msg: "$p冷静非凡，丝毫不为这奇幻的招数所动，凝神抵挡，不漏半点破绽！\n",
-      ap: ap3, dp: Stats.skill(stats, "dodge"), damage: dmg3, count: cnt3,
-      hit: fn r, ap -> div(ap, 3) + Engine.rand(r, div(ap * 3, 5)) end,
-      neili_hit: 140, neili_miss: 70
-    })
+    {conn, character, n3} =
+      resolve_axe(conn, character, attacker, rng, %{
+        lead: "\n$N喝道：掏耳朵！\n",
+        hit_msg: "$p一楞，只见$P身形一闪，已晃至自己跟前，躲闪不及，被这招击个正中。\n",
+        miss_msg: "$p冷静非凡，丝毫不为这奇幻的招数所动，凝神抵挡，不漏半点破绽！\n",
+        ap: ap3,
+        dp: Stats.skill(stats, "dodge"),
+        damage: dmg3,
+        count: cnt3,
+        hit: fn r, ap -> div(ap, 3) + Engine.rand(r, div(ap * 3, 5)) end,
+        neili_hit: 140,
+        neili_miss: 70
+      })
 
     # LPC: me->start_busy(3 + random(3))（三斧之后）
     Performs.feedback(attacker, n1 + n2 + n3, 3 + Engine.rand(rng, 3))
@@ -235,7 +253,12 @@ defmodule Kantele.Combat.Skills.Performs.LeitingFu.Sanda do
       if hit? do
         damage = Map.get(opts, :damage, 0)
         count = max(Map.get(opts, :count, 0), 0)
-        v = character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage * count, 100))
+
+        v =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * count, 100))
+
         {v, Map.get(opts, :hit_msg), Map.get(opts, :neili_hit, 0)}
       else
         {character.meta.vitals, Map.get(opts, :miss_msg), Map.get(opts, :neili_miss, 0)}
@@ -248,6 +271,7 @@ defmodule Kantele.Combat.Skills.Performs.LeitingFu.Sanda do
 
     {conn, character, neili}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // sanda.c 三板斧
   # #include <ansi.h>

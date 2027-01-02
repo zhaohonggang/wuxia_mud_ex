@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.HanbingZhenqi.Powerup do
   @moduledoc """
   exert「powerup」（source hanbing-zhenqi/powerup.c）
-
+  
   门槛（按 `.c` 顺序）：目标为自身 → 内力>=150 → 未在运功。
   扣 100 内力；`attack`=`defense`=`寒冰真气/3`；持续 寒冰真气 秒；
   战斗中忙乱 `1+random(3)`；到期回收加成。
-
+  
   核对说明：
   - `apply/attack`、`apply/defense` 与 `set_temp("powerup")` 由引擎 buff
     机制承担（真实运行为 `Kantele.Combat.Skills.HanbingZhenqi.Powerup` 的

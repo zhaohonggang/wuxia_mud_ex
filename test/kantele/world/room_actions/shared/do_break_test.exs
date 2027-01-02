@@ -40,7 +40,6 @@ defmodule Kantele.World.RoomActions.DoBreakTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.DoBreakTest do
   @moduledoc """
   P5-4ah：`do_break` 砸墙/砸门/劈石门 一批（10 个房间）的移植测试；
@@ -153,7 +152,9 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
     end
 
     test "内力充足 → 开 north→beijing:zhuang5、扣 200、登记 5s 定时器" do
-      conn = BeijingZhuang3.run(conn("beijing:zhuang3", neili: 500), params("beijing:zhuang3", "men"))
+      conn =
+        BeijingZhuang3.run(conn("beijing:zhuang3", neili: 500), params("beijing:zhuang3", "men"))
+
       assert DynamicExit.open?("beijing:zhuang3", "north")
       assert exit_target("beijing:zhuang3", "north") == "beijing:zhuang5"
       assert neili_of(conn) == 300
@@ -162,7 +163,9 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
     end
 
     test "内力不足 → 内力清零 + 提示，不开门" do
-      conn = BeijingZhuang3.run(conn("beijing:zhuang3", neili: 100), params("beijing:zhuang3", "men"))
+      conn =
+        BeijingZhuang3.run(conn("beijing:zhuang3", neili: 100), params("beijing:zhuang3", "men"))
+
       assert neili_of(conn) == 0
       refute DynamicExit.open?("beijing:zhuang3", "north")
     end
@@ -181,24 +184,47 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
 
   describe "chengdu:eastroad3" do
     test "错词 → :not_handled（LPC return 0 无 notify_fail）" do
-      assert ChengduEastroad3.run(conn("chengdu:eastroad3"), params("chengdu:eastroad3", "men")) == :not_handled
+      assert ChengduEastroad3.run(conn("chengdu:eastroad3"), params("chengdu:eastroad3", "men")) ==
+               :not_handled
     end
 
     test "已开 → 提示「房梁已经被震飞」" do
-      DynamicExit.open(conn("chengdu:eastroad3"), "chengdu:eastroad3", "enter", "chengdu:minju", "")
-      conn = ChengduEastroad3.run(conn("chengdu:eastroad3", max_neili: 2000), params("chengdu:eastroad3", "liang"))
+      DynamicExit.open(
+        conn("chengdu:eastroad3"),
+        "chengdu:eastroad3",
+        "enter",
+        "chengdu:minju",
+        ""
+      )
+
+      conn =
+        ChengduEastroad3.run(
+          conn("chengdu:eastroad3", max_neili: 2000),
+          params("chengdu:eastroad3", "liang")
+        )
+
       assert output_text(conn) =~ "房梁已经被震飞"
     end
 
     test "max_neili 不足 → 昏厥（内力清零、qi=0）" do
-      conn = ChengduEastroad3.run(conn("chengdu:eastroad3", neili: 1500, max_neili: 500), params("chengdu:eastroad3", "liang"))
+      conn =
+        ChengduEastroad3.run(
+          conn("chengdu:eastroad3", neili: 1500, max_neili: 500),
+          params("chengdu:eastroad3", "liang")
+        )
+
       assert neili_of(conn) == 0
       assert qi_of(conn) == 0
       refute DynamicExit.open?("chengdu:eastroad3", "enter")
     end
 
     test "max_neili 充足 → 开 enter→chengdu:minju、内力清零、无定时器" do
-      conn = ChengduEastroad3.run(conn("chengdu:eastroad3", neili: 1500, max_neili: 2000), params("chengdu:eastroad3", "liang"))
+      conn =
+        ChengduEastroad3.run(
+          conn("chengdu:eastroad3", neili: 1500, max_neili: 2000),
+          params("chengdu:eastroad3", "liang")
+        )
+
       assert DynamicExit.open?("chengdu:eastroad3", "enter")
       assert exit_target("chengdu:eastroad3", "enter") == "chengdu:minju"
       assert neili_of(conn) == 0
@@ -210,14 +236,18 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
 
   describe "fuzhou:houyuan" do
     test "错词提示「什么？」，开门则开 south→fuzhou:laozhai" do
-      conn = FuzhouHouyuan.run(conn("fuzhou:houyuan", neili: 300), params("fuzhou:houyuan", "men"))
+      conn =
+        FuzhouHouyuan.run(conn("fuzhou:houyuan", neili: 300), params("fuzhou:houyuan", "men"))
+
       assert DynamicExit.open?("fuzhou:houyuan", "south")
       assert exit_target("fuzhou:houyuan", "south") == "fuzhou:laozhai"
       assert neili_of(conn) == 100
     end
 
     test "内力不足 → 内力清零、不开门" do
-      conn = FuzhouHouyuan.run(conn("fuzhou:houyuan", neili: 100), params("fuzhou:houyuan", "men"))
+      conn =
+        FuzhouHouyuan.run(conn("fuzhou:houyuan", neili: 100), params("fuzhou:houyuan", "men"))
+
       assert neili_of(conn) == 0
       refute DynamicExit.open?("fuzhou:houyuan", "south")
     end
@@ -226,7 +256,12 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
       subscribe_room("fuzhou:houyuan")
       FuzhouHouyuan.run(conn("fuzhou:houyuan", neili: 300), params("fuzhou:houyuan", "men"))
       flush_room_messages()
-      DynamicExit.do_close_after([{"fuzhou:houyuan", "south", "门上的砖头瓦块稀里花拉坍塌下来，又挡住了小门。\n"}], false)
+
+      DynamicExit.do_close_after(
+        [{"fuzhou:houyuan", "south", "门上的砖头瓦块稀里花拉坍塌下来，又挡住了小门。\n"}],
+        false
+      )
+
       refute DynamicExit.open?("fuzhou:houyuan", "south")
       assert_received {:room_message, msg}, 200
       assert msg =~ "砖头瓦块"
@@ -235,7 +270,9 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
 
   describe "fuzhou:laozhai" do
     test "开门开 north→fuzhou:houyuan、扣 200" do
-      conn = FuzhouLaozhai.run(conn("fuzhou:laozhai", neili: 300), params("fuzhou:laozhai", "men"))
+      conn =
+        FuzhouLaozhai.run(conn("fuzhou:laozhai", neili: 300), params("fuzhou:laozhai", "men"))
+
       assert DynamicExit.open?("fuzhou:laozhai", "north")
       assert exit_target("fuzhou:laozhai", "north") == "fuzhou:houyuan"
       assert neili_of(conn) == 100
@@ -272,7 +309,8 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
 
   describe "jinshe:shanbi" do
     test "错词 → :not_handled" do
-      assert JinsheShanbi.run(conn("jinshe:shanbi"), params("jinshe:shanbi", "men")) == :not_handled
+      assert JinsheShanbi.run(conn("jinshe:shanbi"), params("jinshe:shanbi", "men")) ==
+               :not_handled
     end
 
     test "内力充足 → 开 enter→jinshe:yongdao1、扣 200" do
@@ -311,25 +349,45 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
 
   describe "mingjiao:shandong" do
     test "错词提示「你在干吗」" do
-      conn = MingjiaoShandong.run(conn("mingjiao:shandong", neili: 3000, force: 400), params("mingjiao:shandong", "menx"))
+      conn =
+        MingjiaoShandong.run(
+          conn("mingjiao:shandong", neili: 3000, force: 400),
+          params("mingjiao:shandong", "menx")
+        )
+
       assert output_text(conn) =~ "你在干吗"
     end
 
     test "内力不足 → 仅提示，内力不变" do
-      conn = MingjiaoShandong.run(conn("mingjiao:shandong", neili: 1000, force: 400), params("mingjiao:shandong", "men"))
+      conn =
+        MingjiaoShandong.run(
+          conn("mingjiao:shandong", neili: 1000, force: 400),
+          params("mingjiao:shandong", "men")
+        )
+
       assert neili_of(conn) == 1000
       refute DynamicExit.open?("mingjiao:shandong", "enter")
     end
 
     test "内力足但武力<300 → 不开门，内力扣 2000" do
-      conn = MingjiaoShandong.run(conn("mingjiao:shandong", neili: 3000, force: 200), params("mingjiao:shandong", "men"))
+      conn =
+        MingjiaoShandong.run(
+          conn("mingjiao:shandong", neili: 3000, force: 200),
+          params("mingjiao:shandong", "men")
+        )
+
       assert neili_of(conn) == 1000
       refute DynamicExit.open?("mingjiao:shandong", "enter")
       assert output_text(conn) =~ "内功火候还不够"
     end
 
     test "内力足且武力≥300 → 开 enter→mingjiao:midao0、再扣 400（共 2400）" do
-      conn = MingjiaoShandong.run(conn("mingjiao:shandong", neili: 3000, force: 400), params("mingjiao:shandong", "men"))
+      conn =
+        MingjiaoShandong.run(
+          conn("mingjiao:shandong", neili: 3000, force: 400),
+          params("mingjiao:shandong", "men")
+        )
+
       assert DynamicExit.open?("mingjiao:shandong", "enter")
       assert exit_target("mingjiao:shandong", "enter") == "mingjiao:midao0"
       assert neili_of(conn) == 600
@@ -340,13 +398,17 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
 
   describe "xiakedao:midao4" do
     test "内力恰为 200 → 不开门（LPC n>200 严格）" do
-      conn = XiakedaoMidao4.run(conn("xiakedao:midao4", neili: 200), params("xiakedao:midao4", "men"))
+      conn =
+        XiakedaoMidao4.run(conn("xiakedao:midao4", neili: 200), params("xiakedao:midao4", "men"))
+
       refute DynamicExit.open?("xiakedao:midao4", "west")
       assert neili_of(conn) == 0
     end
 
     test "内力 201 → 开 west→xiakedao:midao5、扣 200" do
-      conn = XiakedaoMidao4.run(conn("xiakedao:midao4", neili: 201), params("xiakedao:midao4", "men"))
+      conn =
+        XiakedaoMidao4.run(conn("xiakedao:midao4", neili: 201), params("xiakedao:midao4", "men"))
+
       assert DynamicExit.open?("xiakedao:midao4", "west")
       assert exit_target("xiakedao:midao4", "west") == "xiakedao:midao5"
       assert neili_of(conn) == 1
@@ -362,20 +424,42 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
     end
 
     test "已开 → 提示「石门已经被劈开了」" do
-      DynamicExit.open(conn("shenfeng:yongdao3"), "shenfeng:yongdao3", "north", "shenfeng:yongdao4", "")
-      conn = ShenfengYongdao3.run(conn("shenfeng:yongdao3", force: 300), params("shenfeng:yongdao3", "gate"))
+      DynamicExit.open(
+        conn("shenfeng:yongdao3"),
+        "shenfeng:yongdao3",
+        "north",
+        "shenfeng:yongdao4",
+        ""
+      )
+
+      conn =
+        ShenfengYongdao3.run(
+          conn("shenfeng:yongdao3", force: 300),
+          params("shenfeng:yongdao3", "gate")
+        )
+
       assert output_text(conn) =~ "石门已经被劈开了"
     end
 
     test "空手 + 武力<200 → 扣 qi 300 + 内力清零 + 昏厥" do
-      conn = ShenfengYongdao3.run(conn("shenfeng:yongdao3", neili: 800, force: 100), params("shenfeng:yongdao3", "gate"))
+      conn =
+        ShenfengYongdao3.run(
+          conn("shenfeng:yongdao3", neili: 800, force: 100),
+          params("shenfeng:yongdao3", "gate")
+        )
+
       assert neili_of(conn) == 0
       assert qi_of(conn) == 0
       refute DynamicExit.open?("shenfeng:yongdao3", "north")
     end
 
     test "空手 + 武力≥200 → 仅内力清零、不开门、不昏厥" do
-      conn = ShenfengYongdao3.run(conn("shenfeng:yongdao3", neili: 800, force: 300), params("shenfeng:yongdao3", "gate"))
+      conn =
+        ShenfengYongdao3.run(
+          conn("shenfeng:yongdao3", neili: 800, force: 300),
+          params("shenfeng:yongdao3", "gate")
+        )
+
       assert neili_of(conn) == 0
       assert qi_of(conn) > 0
       refute DynamicExit.open?("shenfeng:yongdao3", "north")
@@ -448,7 +532,8 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
     end
 
     test "中文「船」也认" do
-      conn = TulongBoat2.run(conn("tulong:boat2", inventory: [stone()]), params("tulong:boat2", "船"))
+      conn =
+        TulongBoat2.run(conn("tulong:boat2", inventory: [stone()]), params("tulong:boat2", "船"))
 
       assert [vision] = published(conn)
       assert vision =~ "举起手中大石头，向船上的桅杆砸去"
@@ -489,6 +574,7 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
 
       assert Room.get_state_by_id("tulong:boat2", "dao") == 1
       assert Room.get_state_by_id("tulong:boat2", "long") =~ "只是桅杆都被砸断了"
+
       assert Room.long_description(%Kantele.World.Room{
                id: "tulong:boat2",
                state: %{"long" => "砸过了"}
@@ -633,4 +719,3 @@ defmodule Kantele.World.RoomActions.DoBreakTest do
     end
   end
 end
-

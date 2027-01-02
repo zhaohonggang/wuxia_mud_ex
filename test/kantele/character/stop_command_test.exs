@@ -35,10 +35,12 @@ defmodule Kantele.Character.StopCommandTest do
 
     test "不是自己的（含无主）都不理你" do
       b = F.beast()
+
       assert text(run(F.player(), %{"target" => "黄骠马"}, characters: [b])) =~
                "你不是它的主人"
 
       F.set_state(b.id, %{owner_id: "player-2"})
+
       assert text(run(F.player(), %{"target" => "黄骠马"}, characters: [b])) =~
                "你不是它的主人"
     end

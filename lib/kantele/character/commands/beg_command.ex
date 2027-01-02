@@ -44,10 +44,10 @@ defmodule Kantele.Character.BegCommand do
           reject(conn, "只有乞丐才能乞讨。\n")
 
         Enum.member?(Kantele.World.room_flags(character.room_id), "no_beg") or
-          Enum.member?(Kantele.World.room_flags(character.room_id), "no_fight") ->
+            Enum.member?(Kantele.World.room_flags(character.room_id), "no_fight") ->
           reject(conn, "这里不是你叫化子能来讨饭的地方。\n")
 
-        not (coin in @money_keywords) ->
+        coin not in @money_keywords ->
           reject(conn, "你只能乞讨硬通货。\n")
 
         fighting?(character) ->

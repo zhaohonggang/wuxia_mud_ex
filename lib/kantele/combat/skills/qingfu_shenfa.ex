@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.QingfuShenfa do
   @moduledoc """
   武学实装「qingfu-shenfa」（源 qingfu-shenfa.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -68,7 +68,8 @@ defmodule Kantele.Combat.Skills.QingfuShenfa do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练青蝠身法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -109,7 +110,7 @@ defmodule Kantele.Combat.Skills.QingfuShenfa do
   @dodge_msgs [
     "只见$n一招「福满乾坤」，身形陡然纵起，躲过了$N这一招。\n",
     "$n一式「五蝠献寿」，身形晃动，向一旁飘出，避开了$N这一招。。\n$n使出「洞天福地」，一个空心筋斗向后翻出，避开了$N的凌厉攻势。\n",
-    "$n一招「云龙百蝠」，身随意转，$N只觉眼前一花，$n已绕至$N的身后。\n",
+    "$n一招「云龙百蝠」，身随意转，$N只觉眼前一花，$n已绕至$N的身后。\n"
   ]
 
   @impl true

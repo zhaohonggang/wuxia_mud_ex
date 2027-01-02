@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.FurongJinzhen.Xian do
   @moduledoc """
   金针现影「xian」（对照 `kungfu/skill/furong-jinzhen/xian.c`）
-
+  
   门槛：已学会、战斗中且有目标、手持 throwing 暗器（amount>=1）、
   芙蓉金针>=80、force>=120、neili>=150。
   施放即扣所持暗器数量 1（数量归零则脱手消失）；攻击方发
   `perform-incoming`，目标侧掷 `ap/2 + random(ap)` 对抗其
   dodge+parry（ap = force + throwing）：命中造成 `ap/5 + random(ap/5)`
   伤害并创伤，失手则落空；两种情况攻击方均扣 100 内力并 busy 2（回执）。
-
+  
   核对说明：LPC `living(target)` 检查省略（由分派层
   CombatEvent 在目标进程先行拦截死亡目标）；`hit_ob` 的附加
   （jiali+100 的暗器吸血/毒效）未建模，武器名/量词随事件透传。

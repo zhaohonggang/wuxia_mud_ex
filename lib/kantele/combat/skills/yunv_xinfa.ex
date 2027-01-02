@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YunvXinfa do
   @moduledoc """
   武学实装「yunv-xinfa」（源 yunv-xinfa.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -72,14 +72,26 @@ defmodule Kantele.Combat.Skills.YunvXinfa do
 
       case {wst, Map.get(attacker.mapped, "sword"), Map.get(attacker.mapped, "whip")} do
         {"sword", "suxin-jian", _} ->
-          yunv_wound(attacker, lvl, div(lvl, 5), rng,
-            "$N手中" <> attacker.weapon_name <>
-              "忽的一振，将玉女心经功力运于剑端，漫出无边寒意。\n")
+          yunv_wound(
+            attacker,
+            lvl,
+            div(lvl, 5),
+            rng,
+            "$N手中" <>
+              attacker.weapon_name <>
+              "忽的一振，将玉女心经功力运于剑端，漫出无边寒意。\n"
+          )
 
         {"whip", _, "yinsuo-jinling"} ->
-          yunv_wound(attacker, lvl, div(lvl, 4), rng,
-            "$N一声娇喝，将玉女心经功力运至" <> attacker.weapon_name <>
-              "之上，姿势妙曼，令人肃然起敬。\n")
+          yunv_wound(
+            attacker,
+            lvl,
+            div(lvl, 4),
+            rng,
+            "$N一声娇喝，将玉女心经功力运至" <>
+              attacker.weapon_name <>
+              "之上，姿势妙曼，令人肃然起敬。\n"
+          )
 
         _ ->
           {0, nil}
@@ -98,6 +110,7 @@ defmodule Kantele.Combat.Skills.YunvXinfa do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
+
   defp max_neili_of(_), do: nil
 
   # LPC `query_neili_improve(object me)`（源 yunv-xinfa.c）：`lvl*lvl*15*16/100/200`，逐步整除。（LPC 原文查 `yunv-xinjing`，与技能 id 不同，属源笔误，照抄）

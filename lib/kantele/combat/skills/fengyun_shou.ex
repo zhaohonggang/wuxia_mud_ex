@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.FengyunShou do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一式「风满长空」，以掌化爪，五指如钩，直逼$n的膻中要穴",
@@ -140,7 +139,7 @@ defmodule Kantele.Combat.Skills.FengyunShou do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练风云手必须空手。\n"}
 
       Stats.skill(stats, "force") < 40 ->
@@ -178,5 +177,4 @@ defmodule Kantele.Combat.Skills.FengyunShou do
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

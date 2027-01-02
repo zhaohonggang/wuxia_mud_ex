@@ -34,8 +34,7 @@ defmodule Kantele.Character.TestCommand do
       true ->
         conn
         |> render(CommandView, "text", %{
-          text:
-            "EX 暂无 test 测试机制（LPC cmds/test/test.c）。\n" <> "底层测试逻辑留待后续补齐。\n"
+          text: "EX 暂无 test 测试机制（LPC cmds/test/test.c）。\n" <> "底层测试逻辑留待后续补齐。\n"
         })
     end
   end

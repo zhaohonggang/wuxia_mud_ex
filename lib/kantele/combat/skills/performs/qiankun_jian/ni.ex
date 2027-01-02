@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QiankunJian.Ni do
   @moduledoc """
   perform「逆转乾坤」（对照 `kungfu/skill/qiankun-jian/ni.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 武器为 sword →
   内功>=300 → 乾坤神剑>=180 → 真气>=400 → 激发 sword 为乾坤神剑 →
   目标存活。
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunJian.Ni do
   攻击方扣 200 真气并忙乱 2；未命中则扣 80 真气并忙乱 4。
   两种消耗都依赖命中结果，故经 `Performs.feedback(attacker, neili, busy)`
   在目标侧回授。
-
+  
   核对说明：
   - `improve` 的「最多累加 5 个可用剑类技能」折算为 `stats.skills` 取前 5 项
     等级之和（同 `baihua_cuoquan/hong.ex`、`poyang_jian/long.ex` 先例）；
@@ -204,7 +204,8 @@ defmodule Kantele.Combat.Skills.Performs.QiankunJian.Ni do
         "$N一声清啸，手中" <> weapon_name(combat),
         "一振，将乾坤剑法逆行施展，顿时剑影重重，万道光华直追$n",
         "而去！\n"
-      ] |> Enum.join(""),
+      ]
+      |> Enum.join(""),
       n1: character.name,
       n2: target.name
     )
@@ -227,6 +228,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunJian.Ni do
   defp do_resolve_incoming(conn, character, attacker, data) do
     rng = Map.get(data, :rng, &:rand.uniform/1)
     ap = max(Map.get(data, :ap, 0), 1)
+
     # 武器名经 event data 由攻击方传入（门槛已保证持械，此处仅防御性缺省）
     weapon_name = Map.get(data, :weapon_name, "")
     bindings = [n1: attacker.name, n2: character.name]
@@ -280,6 +282,7 @@ defmodule Kantele.Combat.Skills.Performs.QiankunJian.Ni do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

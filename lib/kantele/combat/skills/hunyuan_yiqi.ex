@@ -83,6 +83,7 @@ defmodule Kantele.Combat.Skills.HunyuanYiqi do
       _ -> false
     end
   end
+
   defp sex_recorded?(_), do: false
 
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"

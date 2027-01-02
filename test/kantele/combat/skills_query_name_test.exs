@@ -64,7 +64,7 @@ defmodule Kantele.Combat.SkillsQueryNameTest do
     {Kantele.Combat.Skills.WudangJian, "飞燕入林", "反身朝阳"},
     {Kantele.Combat.Skills.WushenJian, nil, "极意"},
     {Kantele.Combat.Skills.YiyangZhi, "晓天初阳", "极意"},
-    {Kantele.Combat.Skills.YunheJian, "百鹤鸣晓", "鹤舞十二天"},
+    {Kantele.Combat.Skills.YunheJian, "百鹤鸣晓", "鹤舞十二天"}
   ]
 
   @batch64_cases [
@@ -84,8 +84,7 @@ defmodule Kantele.Combat.SkillsQueryNameTest do
     {Kantele.Combat.Skills.TiangangZhi, "浪起湖心", "泰山压顶"}
   ]
 
-  @jinshe_names ["金光蛇影", "蛇影万道", "雪地飞蛇", "金蛇吞信", "金蛇狂舞", "灵蛇电闪", "蛇困愁城",
-                 "金蛇化龙", "极意"]
+  @jinshe_names ["金光蛇影", "蛇影万道", "雪地飞蛇", "金蛇吞信", "金蛇狂舞", "灵蛇电闪", "蛇困愁城", "金蛇化龙", "极意"]
   @lingshe_names ["灵蛇出洞", "摇头摆尾", "灵蛇下涧", "灵蛇挺身", "蛇游蟒走", "蛇缠左右", "巨蟒下山"]
   @sanhua_names ["春深芳草尽", "夏闲独兰馨", "秋酣菊霜清", "冬卧听梅吟"]
 
@@ -120,6 +119,7 @@ defmodule Kantele.Combat.SkillsQueryNameTest do
   test "61 newly covered skills expose query_skill_name/1 with LPC low/high results" do
     for {mod, low, high} <- @cases do
       assert function_exported?(mod, :query_skill_name, 1), "#{inspect(mod)}"
+
       if low == :random do
         assert mod.query_skill_name(0) in @tanzhi_names
       else

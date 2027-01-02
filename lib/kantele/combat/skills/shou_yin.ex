@@ -110,8 +110,7 @@ defmodule Kantele.Combat.Skills.ShouYin do
   @impl true
   def hit_ob(_attacker, victim, damage_bonus, _factor, _rng) do
     if damage_bonus >= 100 and div(damage_bonus, 5) > Map.get(victim, :str, 0) do
-      {div(damage_bonus - 100, 2),
-       "只听$n一声闷哼，一双手印重重的印在胸前，“哇”的喷出了一大口鲜血！\n"}
+      {div(damage_bonus - 100, 2), "只听$n一声闷哼，一双手印重重的印在胸前，“哇”的喷出了一大口鲜血！\n"}
     else
       {0, nil}
     end
@@ -126,7 +125,7 @@ defmodule Kantele.Combat.Skills.ShouYin do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练手印法必须空手。\n"}
 
       character.meta.vitals.qi < 350 ->
@@ -135,7 +134,8 @@ defmodule Kantele.Combat.Skills.ShouYin do
       character.meta.vitals.neili < 500 ->
         {:error, "你的内力不够，练不了手印。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -146,7 +146,7 @@ defmodule Kantele.Combat.Skills.ShouYin do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练手印必须空手。\n"}
 
       Stats.int(stats) < 36 ->

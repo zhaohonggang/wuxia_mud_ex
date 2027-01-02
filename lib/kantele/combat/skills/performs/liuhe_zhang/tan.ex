@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LiuheZhang.Tan do
   @moduledoc """
   perform「乌龙探海」（source liuhe-zhang/tan.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 六合掌法>=60 →
   内功>=100 → 真气>=100 → 激发 strike 为六合掌法 → 准备六合掌法 → 目标存活。
   起手广播为单段合并文案；命中判定 `random(strike) > dodge/2`，命中伤害
   `strike/2 + random(strike/3)`（20% 外伤比例）、扣 50 真气、忙乱 2；
   未命中扣 30 真气、忙乱 3。
-
+  
   核对说明：
   - `COMBAT_D->do_damage(UNARMED_ATTACK, damage, 20, msg)` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, div(damage*20, 100))`；
@@ -232,6 +232,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuheZhang.Tan do
   defp miss_message do
     "可是$p识破了$P这一招，斜斜一跃避开。\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

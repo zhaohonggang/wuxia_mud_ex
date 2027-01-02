@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.XuanmingZhang do
   @moduledoc """
   武学实装「xuanming-zhang」（源 xuanming-zhang.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（末式「极意」已按 LPC 公式实装，见 @ultimate + ultimate_values/2）
@@ -201,7 +201,8 @@ defmodule Kantele.Combat.Skills.XuanmingZhang do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够练玄冥神掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -216,7 +217,7 @@ defmodule Kantele.Combat.Skills.XuanmingZhang do
       personality == "光明磊落" ->
         {:error, "你心中暗想：我为人光明磊落，岂能学习这种阴毒武功？\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练玄冥神掌必须空手。\n"}
 
       Stats.skill(stats, "force") < 200 ->

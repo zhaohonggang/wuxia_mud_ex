@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LingxiaoQuan.Jue do
   @moduledoc """
   perform「凌宵总诀」（source lingxiao-quan/jue.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 凌霄拳法>=60 →
   内功>=100 → 真气>=100 → 激发 cuff 为凌霄拳法 → 准备凌霄拳法 → 目标存活。
   前置广播后命中判定 `random(cuff)` > 目标 `dodge/2`，命中扣 50 真气、
   攻击方忙乱 2、伤害 `cuff/2 + random(cuff/2)`（20% 外伤比例）；
   未命中扣 30 真气、攻击方忙乱 3。
-
+  
   核对说明：
   - `COMBAT_D->do_damage(UNARMED_ATTACK, damage, 20, msg)` 折算为
     `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage, 5))`；
@@ -236,6 +236,7 @@ defmodule Kantele.Combat.Skills.Performs.LingxiaoQuan.Jue do
   defp miss_message do
     "可是$p识破了$P这一招，斜斜一跃避开。\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

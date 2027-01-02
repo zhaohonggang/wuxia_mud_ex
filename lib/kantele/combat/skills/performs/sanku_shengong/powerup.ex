@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.SankuShengong.Powerup do
   @moduledoc """
   exert「powerup」（source sanku-shengong/powerup.c，由 translate_perform.py 生成，inherit F_CLEAN_UP）
-
+  
   门槛（按 .c 顺序）：目标为自身 → 真气>=80 → 未在运功。
   扣 100 真气；attack=defense=基本内功/3；持续 基本内功 秒；
   战斗中 busy 3；到期回收。
-
+  
   核对说明：
   - `apply/attack`、`apply/defense` 临时加成与 `set_temp("powerup")` 由
     引擎 buff 机制承担（真实运行为 `Kantele.Combat.Skills.SankuShengong.Powerup`
@@ -85,8 +85,7 @@ defmodule Kantele.Combat.Skills.Performs.SankuShengong.Powerup do
 
     combat = character.meta.combat
 
-    combat =
-      if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
+    combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
 
     # LPC: me->add_temp("apply/attack", skill / 3);
     #      me->add_temp("apply/defense", skill / 3);

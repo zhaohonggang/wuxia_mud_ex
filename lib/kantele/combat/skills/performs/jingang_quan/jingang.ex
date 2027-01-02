@@ -1,15 +1,15 @@
 defmodule Kantele.Combat.Skills.Performs.JingangQuan.Jingang do
   @moduledoc """
   大金刚神通「jingang」（对照 `kungfu/skill/jingang-quan/jingang.c`，inherit F_SSERVER）
-
+  
   金刚拳自我增益：门槛（按 .c 顺序）已学此招 → 未在运功中 → 目标战斗中 →
   激发少林内功（hunyuan-yiqi/yijinjing/luohan-fumogong）→ 真气>=500 →
   force>=150 → cuff>=150 → 激发金刚拳 → 目标存活。
-
+  
   气血 > 上限 40%：广播起手、`str +count*2 / dex -d_count`、扣 150 内力，
   定时 `remove_effect` 回收；否则拼死一击（`str +count*10`、真气清零、
   内力上限 -10、`unconcious`）。
-
+  
   核对说明：
   - `call_out remove_effect` 由 `combat/buff-expire` + `expire_message/0` 承担；
   - 低气血分支的 `COMBAT_D->do_attack` 与 `unconcious` 未建模（核对说明）。

@@ -1256,9 +1256,7 @@ defmodule Kantele.World.LPCConverter do
               brace_pos = String.length(before) + String.length(match) - 1
 
               IO.puts(
-                "DEBUG extract_function_body: name=#{name}, brace_pos=#{brace_pos}, char=#{
-                  String.at(content, brace_pos)
-                }"
+                "DEBUG extract_function_body: name=#{name}, brace_pos=#{brace_pos}, char=#{String.at(content, brace_pos)}"
               )
 
               find_matching_brace(content, brace_pos)

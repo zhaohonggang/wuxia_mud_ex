@@ -32,8 +32,7 @@ defmodule Kantele.World.ShaolinApprenticeDialogue do
 
       {:qing, :zero} ->
         [
-          {:say,
-           override(apprentice, :zero_generation_msg, "阿弥陀佛！贫僧就收下你做我的弟子了。")}
+          {:say, override(apprentice, :zero_generation_msg, "阿弥陀佛！贫僧就收下你做我的弟子了。")}
         ]
 
       {:qing, :direct} ->

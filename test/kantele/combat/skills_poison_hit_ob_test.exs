@@ -108,20 +108,22 @@ defmodule Kantele.Combat.SkillsPoisonHitObTest do
 
   describe "引擎接线：中毒 hit_ob 把条件落进 Round.conditions" do
     test "cuixin-zhang 命中后 round.conditions 含 cuixin_zhang" do
-      a = fighter(%{
-        attack_skill: "strike",
-        mapped: %{"strike" => "cuixin-zhang"},
-        skills: %{"strike" => 100, "cuixin-zhang" => 100, "force" => 100},
-        jiali: 100,
-        str: 300,
-        applies: %{damage: 200, armor: 0}
-      })
+      a =
+        fighter(%{
+          attack_skill: "strike",
+          mapped: %{"strike" => "cuixin-zhang"},
+          skills: %{"strike" => 100, "cuixin-zhang" => 100, "force" => 100},
+          jiali: 100,
+          str: 300,
+          applies: %{damage: 200, armor: 0}
+        })
 
-      v = fighter(%{
-        skills: %{"dodge" => 1, "parry" => 1, "force" => 0},
-        con: 10,
-        applies: %{armor: 0}
-      })
+      v =
+        fighter(%{
+          skills: %{"dodge" => 1, "parry" => 1, "force" => 0},
+          con: 10,
+          applies: %{armor: 0}
+        })
 
       round = Engine.attack_round(a, v, rng: max_rng())
 
@@ -137,16 +139,22 @@ defmodule Kantele.Combat.SkillsPoisonHitObTest do
     end
 
     test "未映射该技能 → 不落条件（回落 {0, nil, []}）" do
-      a = fighter(%{
-        attack_skill: "strike",
-        mapped: %{},
-        skills: %{"strike" => 100, "cuixin-zhang" => 100},
-        jiali: 100,
-        str: 300,
-        applies: %{damage: 200, armor: 0}
-      })
+      a =
+        fighter(%{
+          attack_skill: "strike",
+          mapped: %{},
+          skills: %{"strike" => 100, "cuixin-zhang" => 100},
+          jiali: 100,
+          str: 300,
+          applies: %{damage: 200, armor: 0}
+        })
 
-      v = fighter(%{skills: %{"dodge" => 1, "parry" => 1, "force" => 0}, con: 10, applies: %{armor: 0}})
+      v =
+        fighter(%{
+          skills: %{"dodge" => 1, "parry" => 1, "force" => 0},
+          con: 10,
+          applies: %{armor: 0}
+        })
 
       round = Engine.attack_round(a, v, rng: max_rng())
       assert round.conditions == []

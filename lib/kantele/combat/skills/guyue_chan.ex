@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.GuyueChan do
   @moduledoc """
   孤月铲法（对照 `kungfu/skill/guyue-chan.c`）
-
+  
   铲/杖载体：`valid_enable("staff")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/guyue_chan/`。
-
+  
   核对说明：
   - LPC `valid_learn` 还要求持杖、max_neili>=400，本版以 force>=60 代理；
   - `practice_check/1` 已实现 LPC `practice_skill` 门控：须持杖（weapon skill_type=="staff"）、
@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.GuyueChan do
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -169,5 +168,4 @@ defmodule Kantele.Combat.Skills.GuyueChan do
   defp max_neili_of(_character), do: nil
 
   def actions(), do: @actions
-
 end

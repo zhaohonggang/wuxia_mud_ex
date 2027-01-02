@@ -59,12 +59,16 @@ defmodule Kantele.World.NpcActions.Task do
   # LPC do_task 成功段奖励字面量：银两 1+random(5) 两、经验 50+random(20)、
   # 潜能 25+random(10)（封顶，超上限降为 5）。
   @silver_count_base 1
-  @silver_count_span 5        # 1 + random(5) 两白银
+  # 1 + random(5) 两白银
+  @silver_count_span 5
   @exp_base 50
-  @exp_span 20                # 50 + random(20) 经验
+  # 50 + random(20) 经验
+  @exp_span 20
   @pot_base 25
-  @pot_span 10                # 25 + random(10) 潜能
-  @pot_min_when_capped 5      # 潜能超上限时的最小发放
+  # 25 + random(10) 潜能
+  @pot_span 10
+  # 潜能超上限时的最小发放
+  @pot_min_when_capped 5
 
   @impl true
   def run(conn, %{room_id: room_id, trailing: trailing}) when is_binary(room_id) do
@@ -150,13 +154,18 @@ defmodule Kantele.World.NpcActions.Task do
     meta = character.meta || %{}
     stats = meta.stats || %Stats{}
 
-    silver_count = @silver_count_base + :rand.uniform(@silver_count_span) - 1   # 1 + random(5)
-    coin = silver_count * 100                                                   # 1 silver = 100 coin
-    exp = @exp_base + :rand.uniform(@exp_span) - 1                              # 50 + random(20)
-    pot_gain = @pot_base + :rand.uniform(@pot_span) - 1                         # 25 + random(10)
+    # 1 + random(5)
+    silver_count = @silver_count_base + :rand.uniform(@silver_count_span) - 1
+    # 1 silver = 100 coin
+    coin = silver_count * 100
+    # 50 + random(20)
+    exp = @exp_base + :rand.uniform(@exp_span) - 1
+    # 25 + random(10)
+    pot_gain = @pot_base + :rand.uniform(@pot_span) - 1
 
     # LPC improve_potential：封顶发放；潜能超上限时按 LPC 语义降为 5。
     after_pot = Stats.improve_potential(stats, pot_gain, character)
+
     new_stats =
       if after_pot.potential == stats.potential and pot_gain > 0 do
         # 潜能已达上限，LPC 仍给最小值 5
@@ -164,7 +173,7 @@ defmodule Kantele.World.NpcActions.Task do
       else
         after_pot
       end
-    |> Map.put(:combat_exp, (stats.combat_exp || 0) + exp)
+      |> Map.put(:combat_exp, (stats.combat_exp || 0) + exp)
 
     # 清会话 temp：job_name、完成 mark 六个、mark/还了
     cleared_temp =

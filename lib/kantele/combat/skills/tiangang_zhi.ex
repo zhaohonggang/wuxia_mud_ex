@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N左手轻轻拨动，右手五指徐徐弹出拨，一式「浪起湖心」，拂向$n的$l",
@@ -130,7 +129,9 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
     end
   end
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 55 / neili 51（须空手，由 practice 流程把关）"
@@ -141,7 +142,7 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练天罡指穴法必须空手。\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -150,7 +151,8 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够，无法练天罡指穴法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -166,9 +168,9 @@ defmodule Kantele.Combat.Skills.TiangangZhi do
   def perform_list() do
     %{"ling" => Kantele.Combat.Skills.Performs.TiangangZhi.Ling}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

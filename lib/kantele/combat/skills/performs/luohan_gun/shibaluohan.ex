@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LuohanGun.Shibaluohan do
   @moduledoc """
   perform「shibaluohan」（对照 `kungfu/skill/luohan-gun/shibaluohan.c`）
-
+  
   十八罗汉棍阵：与同门结阵。攻击方扣 jingli 100、neili 300、busy 1，
   `apply/dexerity`、`apply/strength` 各 +amount
   （`amount = ((i+j)/10 + 双方 str)/5`，上限 20，i/j 为双方罗汉棍法等级）；
   队友侧同扣 jingli 100、neili 300、busy 1；攻击方主对手 busy `amount/3`。
   阵成后双方挂 `gunzhen` buff，到期（`combat/buff-expire`）收阵并提示
   「各僧众将阵法施展完毕，各自收招。」。
-
+  
   核对说明：
   - LPC 的 `target` 由 `perform … <对象>` 传入（`present` 任意在场对象）；本引擎
     perform 命令不带对象参数，改取同队队友（同 `fanliangyi_dao/makearray` 先例）。
@@ -61,8 +61,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanGun.Shibaluohan do
          :ok <- check_own_gates(character, combat) do
       amount = array_amount(stats)
 
-      conn =
-        Broadcast.publish(conn, formation_text(), n1: character.name, n2: partner.name)
+      conn = Broadcast.publish(conn, formation_text(), n1: character.name, n2: partner.name)
 
       notify_partner(character, combat, partner, amount)
       busy_primary_enemy(character, combat, amount)
@@ -204,7 +203,11 @@ defmodule Kantele.Combat.Skills.Performs.LuohanGun.Shibaluohan do
     vitals = character.meta.vitals |> Vitals.damage(:jingli, 100)
     vitals = %{vitals | neili: max(vitals.neili - 300, 0)}
 
-    buff = %Buff{key: @key, applies: %{}, duration: Stats.skill(character.meta.stats, "luohan-gun")}
+    buff = %Buff{
+      key: @key,
+      applies: %{},
+      duration: Stats.skill(character.meta.stats, "luohan-gun")
+    }
 
     combat =
       character.meta.combat
@@ -303,6 +306,7 @@ defmodule Kantele.Combat.Skills.Performs.LuohanGun.Shibaluohan do
 
   defp ref(character),
     do: %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // luohan-gun perform 罗汉棍阵
   # 

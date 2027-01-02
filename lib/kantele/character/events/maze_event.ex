@@ -40,8 +40,7 @@ defmodule Kantele.Character.MazeEvent do
         |> Teleport.teleport(@maze_room)
         |> spawn_xinmo(character.id)
         |> render(CommandView, "text", %{
-          text:
-            "眼前光影扭曲，你踏入心魔幻境。一尊心魔自虚空中凝形，面目竟与你一般无二，举剑便刺了过来！\n"
+          text: "眼前光影扭曲，你踏入心魔幻境。一尊心魔自虚空中凝形，面目竟与你一般无二，举剑便刺了过来！\n"
         })
         |> prompt(CommandView, "prompt", %{})
     end

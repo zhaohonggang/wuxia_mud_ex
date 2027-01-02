@@ -41,7 +41,6 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.PanlongDoorTest do
   @moduledoc """
   P5-4ap 续：盘龙居前庭/走道双向木门（`room:qianting` <-> `room:zoudao`）。
@@ -128,7 +127,6 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest do
       assert output_text(conn) =~ "大门开着呢"
       assert DynamicExit.open?(@self_room, @self_dir)
     end
-
   end
 
   # ---- 走道 push / close -------------------------------------------------
@@ -142,7 +140,6 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest do
       assert DynamicExit.open?(@self_room, @self_dir)
       assert exit_target(@self_room, @self_dir) == @neighbor_room
     end
-
   end
 
   # ---- 自动关门 ----------------------------------------------------------
@@ -253,4 +250,3 @@ defmodule Kantele.World.RoomActions.PanlongDoorTest do
       )
   end
 end
-

@@ -170,7 +170,7 @@ defmodule Kantele.Combat.Skills.Performs.KongmingQuan.Ruo do
       |> Enum.join("")
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -203,21 +203,18 @@ defmodule Kantele.Combat.Skills.Performs.KongmingQuan.Ruo do
       character = %{character | meta: %{character.meta | combat: combat}}
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("结果$n被$N的拳招所牵制，招架不迭，全然无法反击！\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("结果$n被$N的拳招所牵制，招架不迭，全然无法反击！\n", bindings))
       |> put_character(character)
     else
       # LPC: me->start_busy(2);
       Performs.feedback(attacker, 0, 2)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p看破了$P的企图，镇定逾恒，全神应对自如。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p看破了$P的企图，镇定逾恒，全神应对自如。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.XiyangBoji do
   @moduledoc """
   武学实装「xiyang-boji」（源 xiyang-boji.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.XiyangBoji do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，无法练习西洋搏击术。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -39,7 +40,7 @@ defmodule Kantele.Combat.Skills.XiyangBoji do
     "可是$n突然飞身后退，敏捷的躲过了$N这一招。\n",
     "$n奋力横移，闪开了$N的追击。\n",
     "$n身随$N转动，忽快忽慢，让$N无法捕捉到$n的踪影。\n",
-    "$n嗔目大喝，气势异样恢弘，$N手一软，招数全然落空。\n",
+    "$n嗔目大喝，气势异样恢弘，$N手一软，招数全然落空。\n"
   ]
 
   @impl true

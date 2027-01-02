@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Qianshe do
   @moduledoc """
   perform「千蛇出洞」（source lingshe-zhangfa/qianshe.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持杖类武器 → 内功>=150 →
   真气>=100 → 灵蛇杖法>=120 → 激发 staff 为灵蛇杖法 → 目标存活。
   前置广播后攻击方扣 100 真气；命中判定 `lvl/2 + random(lvl)` > 目标 `parry*2/3`，
   命中则 apply/attack 的 lvl/6 加成折入每击伤害；连续 `do_attack` 5 击，
   每击 `random(2)` 有几率令目标忙乱 1；收招忙乱 `1+random(5)`。
-
+  
   核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack` 折算为每击 `level/15`（+命中分支 lvl/6）
     基础伤害 + 命中判定 `level/2 + random(level)` vs 目标 `dodge`；
@@ -217,7 +217,10 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Qianshe do
       Enum.reduce(1..5, {0, false}, fn _, {damage_acc, busy_acc} ->
         hit_flag? = div(level, 2) + Engine.rand(rng, level) > dodge
         busy_acc = busy_acc or Engine.rand(rng, 2) == 1
-        damage_acc = if hit_flag?, do: damage_acc + per_hit + Engine.rand(rng, per_hit), else: damage_acc
+
+        damage_acc =
+          if hit_flag?, do: damage_acc + per_hit + Engine.rand(rng, per_hit), else: damage_acc
+
         {damage_acc, busy_acc}
       end)
 
@@ -227,7 +230,10 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Qianshe do
       |> Vitals.wound(:qi, div(damage, 3))
 
     combat = character.meta.combat
-    combat = if busy_roll? and not Combat.busy?(combat), do: Combat.start_busy(combat, 1), else: combat
+
+    combat =
+      if busy_roll? and not Combat.busy?(combat), do: Combat.start_busy(combat, 1), else: combat
+
     character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
 
     # LPC: me->start_busy(1 + random(5))（收招后，位于连击之后）
@@ -249,6 +255,7 @@ defmodule Kantele.Combat.Skills.Performs.LingsheZhangfa.Qianshe do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.SanfenJianshu do
   @moduledoc """
   武学实装「sanfen-jianshu」（源 sanfen-jianshu.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -150,7 +150,8 @@ defmodule Kantele.Combat.Skills.SanfenJianshu do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够，无法练习三分剑术。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

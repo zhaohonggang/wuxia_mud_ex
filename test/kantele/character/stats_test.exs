@@ -23,7 +23,6 @@ defmodule Kantele.Character.StatsTest do
   # =========================================================
 
   describe "派生属性查询 (LPC attribute.c 移植)" do
-
     test "query_str: base + tattoo + reborn + skill/10 + temp" do
       stats = %Stats{
         str: 20,
@@ -152,7 +151,6 @@ defmodule Kantele.Character.StatsTest do
   end
 
   describe "Stats.effective/3（LPC query_skill 语义）" do
-
     test "未映射：基本技能折半" do
       s = stats_effective(%{"sword" => 60})
       assert Stats.effective(s, "sword") == 30
@@ -189,7 +187,6 @@ defmodule Kantele.Character.StatsTest do
   end
 
   describe "Combat.skill_applies/1" do
-
     test "角色无 combat 状态 → 空表（不抛错）" do
       character = %Character{id: "p1", name: "张三", meta: %PlayerMeta{}}
       assert Combat.skill_applies(character) == %{}
@@ -251,7 +248,6 @@ defmodule Kantele.Character.StatsTest do
   end
 
   describe "potential_limit/2 —— LPC query_potential_limit()" do
-
     test "普通角色 = learned_points + int*100 + 20000" do
       stats = Stats.new()
       # int=20，literate 缺省 0 → query_int()=20
@@ -291,6 +287,7 @@ defmodule Kantele.Character.StatsTest do
       stats = Stats.new()
 
       assert Stats.potential_limit(stats, special_potential?: true) == 50_000 + 20 * 200
+
       assert Stats.potential_limit(stats, %{special_potential?: true, longjia?: true}) ==
                52_500 + 20 * 200
     end
@@ -349,7 +346,6 @@ defmodule Kantele.Character.StatsTest do
   end
 
   describe "improve_potential/3 —— LPC improve_potential()" do
-
     test "达到上限时不再发放（room = limit - 累计总潜能 = 0）" do
       stats = Stats.new() |> Map.put(:potential, 20_000 + 20 * 100)
 

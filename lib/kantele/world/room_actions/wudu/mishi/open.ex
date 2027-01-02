@@ -68,7 +68,10 @@ defmodule Kantele.World.RoomActions.Wudu.Mishi.Open do
 
     if book_left?(room_id) and Helpers.flag?(character, @flag) do
       conn
-      |> then(fn c -> Room.put_state_by_id(room_id, @state_key, 0); c end)
+      |> then(fn c ->
+        Room.put_state_by_id(room_id, @state_key, 0)
+        c
+      end)
       |> Helpers.broadcast_vision(room_id, "{npc}打开石匣，发现内有一束绢册，连忙取了出来。\n")
       |> Helpers.give_item("wudu:qianzhumiji")
     else

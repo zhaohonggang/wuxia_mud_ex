@@ -49,8 +49,7 @@ defmodule Kantele.Character.DeathCommand do
     stats = character.meta.stats
 
     # `params[:room_flags]` 仅供单测注入；真实分发不带该键，走房间真实 flags
-    room_flags =
-      Map.get(params, :room_flags) || Kantele.World.room_flags(character.room_id)
+    room_flags = Map.get(params, :room_flags) || Kantele.World.room_flags(character.room_id)
 
     available_potential =
       (Map.get(stats, :potential) || 0) - (Map.get(stats, :learned_points) || 0)
@@ -170,15 +169,18 @@ defmodule Kantele.Character.DeathCommand do
       CommandView,
       "text",
       %{
-        text:
-          "你盘膝坐下，开始冥神运功，闭关修行。\n" <> Enum.random(@meditate_msgs)
+        text: "你盘膝坐下，开始冥神运功，闭关修行。\n" <> Enum.random(@meditate_msgs)
       }
     )
     |> prompt(CommandView, "prompt", %{})
   end
 
   defp bump_learned_points(%{stats: stats} = meta) when is_map(stats) do
-    Map.put(meta, :stats, Map.put(stats, :learned_points, (Map.get(stats, :learned_points) || 0) + 1))
+    Map.put(
+      meta,
+      :stats,
+      Map.put(stats, :learned_points, (Map.get(stats, :learned_points) || 0) + 1)
+    )
   end
 
   defp bump_learned_points(meta), do: meta

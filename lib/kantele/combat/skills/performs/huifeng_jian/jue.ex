@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.HuifengJian.Jue do
   @moduledoc """
   绝剑「jue」（对照 `kungfu/skill/huifeng-jian/jue.c`）
-
+  
   回风拂柳剑法绝技：需持剑、激发 sword 为回风拂柳剑法、回风拂柳剑法>=120、
   内功>=200、真气>=500、目标存活。共五招，依次以攻击方臂力/悟性/根骨/身法/
   剑法对目标臂力/悟性/根骨/身法/招架判定，命中按 `do_damage(WEAPON_ATTACK,
   damage, pct)` 结算（pct 依次 10/10/15/20/20）。收招扣 400+random(100) 内力，
   忙乱 2+random(5)。
-
+  
   核对说明：
   - 五招的 do_damage 在目标侧依次结算，真力消耗累加后一次性 feedback；
   - 首招引子在攻击方广播，其余四招引子与全部结果在目标侧广播。

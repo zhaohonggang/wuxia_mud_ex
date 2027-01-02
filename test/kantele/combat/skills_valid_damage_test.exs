@@ -110,6 +110,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
   describe "dagou-bang valid_damage" do
     test "持棍且等级达标 -> 化解" do
       atk = attacker(skills: %{"force" => 100, "count" => 0})
+
       vic =
         victim(
           skills: %{"dagou-bang" => 150, "parry" => 100},
@@ -128,6 +129,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "等级不足 -> 原样返还" do
       atk = attacker(skills: %{"force" => 100, "count" => 0})
+
       vic =
         victim(
           skills: %{"dagou-bang" => 50, "parry" => 100},
@@ -266,6 +268,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
   describe "jiuyang-shengong valid_damage" do
     test "三项均映射自身且 neili 充足 -> 化解" do
       atk = attacker(skills: %{"force" => 10}, max_neili: 1000)
+
       vic =
         victim(
           skills: %{"jiuyang-shengong" => 150, "force" => 100},
@@ -282,6 +285,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "攻击方持械 -> 原样返还" do
       atk = attacker(skills: %{"force" => 10}, max_neili: 1000, weapon: "长剑")
+
       vic =
         victim(
           skills: %{"jiuyang-shengong" => 150, "force" => 100},
@@ -298,6 +302,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "等级不足 -> 原样返还" do
       atk = attacker(skills: %{"force" => 10}, max_neili: 1000)
+
       vic =
         victim(
           skills: %{"jiuyang-shengong" => 100, "force" => 100},
@@ -321,6 +326,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
   describe "jiuyin-shengong valid_damage" do
     test "parry/force 均映射自身且 neili 充足 -> 化解" do
       atk = attacker(skills: %{"force" => 10}, max_neili: 1000)
+
       vic =
         victim(
           skills: %{"jiuyin-shengong" => 150, "force" => 100},
@@ -333,6 +339,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "等级不足 -> 原样返还" do
       atk = attacker(skills: %{"force" => 10}, max_neili: 1000)
+
       vic =
         victim(
           skills: %{"jiuyin-shengong" => 100, "force" => 100},
@@ -377,6 +384,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
   describe "kuihua-mogong valid_damage" do
     test "dodge 映射自身且等级达标 -> 化解" do
       atk = attacker(skills: %{"dodge" => 100, "count" => 0})
+
       vic =
         victim(
           skills: %{"kuihua-mogong" => 250, "dodge" => 200},
@@ -388,6 +396,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "等级不足 -> 原样返还" do
       atk = attacker(skills: %{"dodge" => 100, "count" => 0})
+
       vic =
         victim(
           skills: %{"kuihua-mogong" => 100, "dodge" => 200},
@@ -507,6 +516,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
   describe "taiji-jian valid_damage" do
     test "持剑且等级达标 -> 化解" do
       atk = attacker(skills: %{"force" => 100, "count" => 0})
+
       vic =
         victim(
           skills: %{"taiji-jian" => 150, "parry" => 200},
@@ -525,6 +535,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "等级不足 -> 原样返还" do
       atk = attacker(skills: %{"force" => 100, "count" => 0})
+
       vic =
         victim(
           skills: %{"taiji-jian" => 50, "parry" => 200},
@@ -569,6 +580,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
   describe "taixuan-gong valid_damage" do
     test "三项均映射自身且 neili 充足 -> 化解" do
       atk = attacker(skills: %{"force" => 10}, max_neili: 1000)
+
       vic =
         victim(
           skills: %{"taixuan-gong" => 150, "force" => 100, "literate" => 0},
@@ -585,6 +597,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "攻击方持械 -> 原样返还" do
       atk = attacker(skills: %{"force" => 10}, max_neili: 1000, weapon: "长剑")
+
       vic =
         victim(
           skills: %{"taixuan-gong" => 150, "force" => 100, "literate" => 0},
@@ -601,6 +614,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "等级不足 -> 原样返还" do
       atk = attacker(skills: %{"force" => 10}, max_neili: 1000)
+
       vic =
         victim(
           skills: %{"taixuan-gong" => 100, "force" => 100, "literate" => 0},
@@ -624,6 +638,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
   describe "tanzhi-shentong valid_damage" do
     test "双项映射自身且空手 -> 化解" do
       atk = attacker(skills: %{"force" => 100})
+
       vic =
         victim(
           skills: %{"tanzhi-shentong" => 150, "parry" => 200},
@@ -635,6 +650,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "防守方持械 -> 原样返还" do
       atk = attacker(skills: %{"force" => 100})
+
       vic =
         victim(
           skills: %{"tanzhi-shentong" => 150, "parry" => 200},
@@ -647,6 +663,7 @@ defmodule Kantele.Combat.Skills.ValidDamageTest do
 
     test "等级不足 -> 原样返还" do
       atk = attacker(skills: %{"force" => 100})
+
       vic =
         victim(
           skills: %{"tanzhi-shentong" => 100, "parry" => 200},

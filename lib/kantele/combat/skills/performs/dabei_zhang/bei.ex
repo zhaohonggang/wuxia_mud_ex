@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.DabeiZhang.Bei do
   @moduledoc """
   perform「万里鲸涛大悲神诀」（source dabei-zhang/bei.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 未持兵器 → 内功>=300 →
   内力上限>=3500 → 大悲神掌>=220 → 激发 strike 为大悲神掌 → 准备大悲神掌 →
   真气>=500 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.DabeiZhang.Bei do
   `ap/2 + random(ap) > dp`：命中则主招 `damage = ap + random(ap/2)`、按 200% 计
   qi 伤；随后连出 4 击（每击 1/3 概率令未忙乱的目标忙乱 1 回合）。攻击方扣 300
   真气并忙乱 `4 + random(3)`。
-
+  
   核对说明：
   - LPC 的 4 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击
     `ap/10` 基础伤害 + 命中判定 `ap/2 + random(ap)` vs 目标 `dodge`；

@@ -65,7 +65,14 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Powerup do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     combat = character.meta.combat
-    combat = Combat.apply_temp(combat, %{attack: div(skill, 3), parry: div(skill, 3), dodge: div(skill, 3)})
+
+    combat =
+      Combat.apply_temp(combat, %{
+        attack: div(skill, 3),
+        parry: div(skill, 3),
+        dodge: div(skill, 3)
+      })
+
     combat = %{combat | temp: Map.put(combat.temp || %{}, :powerup, 1)}
     combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
     character = %{character | meta: %{character.meta | combat: combat}}
@@ -74,12 +81,13 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Powerup do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N微一凝神，运起九阳神功，将真气凝聚在丹田之中，沿奇经八脉遍布全身！\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // powerup.c 九阳神功加力
   # 

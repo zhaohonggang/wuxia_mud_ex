@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LongchengShendao.Fengyu do
   @moduledoc """
   perform「风雨交加」（source longcheng-shendao/fengyu.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持刀 → 真气>=270 →
   内功>=150 → 龙城神刀>=120 → 目标存活。
   起手广播（含手中兵器名）后，按 `lvl/2 + random(lvl) > 目标招架*2/3` 追加文案：
   命中则给自身 `apply/attack` 临时加成 `lvl/5`，否则无加成；随后无条件扣
   真气 120，连击 5 次 `do_attack`，收招后忙乱 `1 + random(5)`。
-
+  
   核对说明：
   - 起手文案与命中分支依赖目标招架，故整体在目标侧 `resolve_incoming/4` 完成；
     攻击方无条件的内力消耗与忙乱在 `run` 侧直接结算；
@@ -177,7 +177,8 @@ defmodule Kantele.Combat.Skills.Performs.LongchengShendao.Fengyu do
     # LPC: msg = HIC "$N" HIC "大喝一声，手中的" + weapon->name() + HIC
     #            "如雨点一般向$n" HIC "打去，$n" HIC "如同小舟一般在刀雨中漂泊不定。\n" NOR;
     opening =
-      "$N大喝一声，手中的" <> weapon_name <>
+      "$N大喝一声，手中的" <>
+        weapon_name <>
         "如雨点一般向$n打去，$n如同小舟一般在刀雨中漂泊不定。\n"
 
     # LPC: if (lvl / 2 + random(lvl) > target->query_skill("parry") * 2 / 3)

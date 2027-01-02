@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.XiyangJian.Ci do
   @moduledoc """
   刺剑「ci」（对照 `kungfu/skill/xiyang-jian/ci.c`）
-
+  
   西洋剑法绝技：需持剑、西洋剑术>=70、内功>=120、真气>=300、激发 sword 为
   西洋剑法、目标存活。命中判定 `ap/2 + random(ap) > 目标parry`（ap = sword）：
   命中造成 `ap/2 + random(ap*2/3)`（外伤 70%）并扣 70 真气、忙乱 2；
   未命中扣 30 真气、忙乱 3。
-
+  
   核对说明：
   - 引子在攻击方广播，命中/落空在目标侧结算；
   - `.c` 无 `can_perform` 门槛，本引擎保留 `perform_known?` 守卫（多 1 条

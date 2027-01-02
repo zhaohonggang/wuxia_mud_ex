@@ -40,7 +40,7 @@ defmodule Kantele.Character.LandscapeRewardEvent do
     end
 
     text = Map.get(data, :text, "")
-    texts = (if is_binary(text) and text != "", do: [text], else: []) ++ private_texts
+    texts = if(is_binary(text) and text != "", do: [text], else: []) ++ private_texts
 
     conn =
       Enum.reduce(texts, put_character(conn, character), fn line, acc ->
@@ -179,6 +179,7 @@ defmodule Kantele.Character.LandscapeRewardEvent do
 
   defp out_family?(meta) do
     env = meta.env || %{}
+
     truthy(env_get(env, :out_family)) or truthy(env_get(env, "out_family")) or
       truthy(PlayerMeta.mark(meta, "out_family")) or truthy(PlayerMeta.mark(meta, :out_family))
   end

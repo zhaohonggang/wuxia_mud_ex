@@ -14,7 +14,7 @@ defmodule Kantele.World.InquirySectMastersTest4_part1 do
   alias Kantele.World.NpcInit
 
   setup_all do
-    %{world: Kantele.World.Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   # ---- NPC 定位（角色 id 是加载时生成的哈希，按 名字 + 房间 找） ----

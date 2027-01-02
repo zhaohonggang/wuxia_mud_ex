@@ -1,7 +1,7 @@
 defmodule Kantele.World.HetieshouShowNeedleTest do
   @moduledoc """
   GAP #978：何铁手 `do_show` 毒针补满（`kungfu/class/wudu/hetieshou.c:716-751`）。
-
+  
   六道 `notify_fail`：无参 / 身上没有 / 非五毒教 / 不是含沙射影 / 已装备 /
   `zhen > 5`；通过后 `message_vision` + `command("say ...")` + `set("zhen", 10)`。
   """
@@ -22,7 +22,7 @@ defmodule Kantele.World.HetieshouShowNeedleTest do
   @sheying "clone_lib:sheying"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     case Items.start_link(name: Items) do
       {:ok, _pid} -> :ok

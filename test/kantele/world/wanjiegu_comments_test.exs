@@ -40,7 +40,7 @@ end
 defmodule Kantele.World.WanjieguCommentsTest do
   @moduledoc """
   #53 `data/world/wanjiegu.comments.txt`（822 行 / 47 块）清理回归测试。
-
+  
   覆盖：后院推石 9 次开北通道、药房/右厢房容器装填、黄眉大师 savemu 问询、
   木婉清收绝情花与离场、钟灵 init/收闪电貂/被杀标记、钟万仇 init 开战、
   UCL 数据与 handler 注册。
@@ -66,7 +66,7 @@ defmodule Kantele.World.WanjieguCommentsTest do
   @right_room "wanjiegu:right_room"
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do

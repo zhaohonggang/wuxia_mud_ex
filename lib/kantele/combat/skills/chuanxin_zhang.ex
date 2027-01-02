@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.ChuanxinZhang do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N使出一招「破山刀」，运掌如飞，招招直打$n的$l",
@@ -114,7 +113,7 @@ defmodule Kantele.Combat.Skills.ChuanxinZhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练穿心掌必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 200 ->
@@ -143,9 +142,9 @@ defmodule Kantele.Combat.Skills.ChuanxinZhang do
   def perform_list() do
     %{"zhui" => Kantele.Combat.Skills.Performs.ChuanxinZhang.Zhui}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

@@ -171,6 +171,7 @@ defmodule Kantele.World.RoomActions.Beijing.LiandanLin.Cai do
       {:ok, npc} ->
         NpcAttack.kill_ob(npc, character_ref(character))
         conn
+
       _ ->
         conn
     end

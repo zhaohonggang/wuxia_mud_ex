@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.KunlunZhang.Kong do
   @moduledoc """
   perform「日入空山」（source kunlun-zhang/kong.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 不可双手都持武器 →
   目标未忙乱 → 昆仑掌法>=120 → 激发 strike 为昆仑掌法 → 准备昆仑掌法 →
   内力>=200 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.KunlunZhang.Kong do
   命中：伤害 = ap/3 + random(ap/3)、20% 外伤（UNARMED_ATTACK），扣 150 内力、
         忙乱 1，目标忙乱 ap/30+2；
   未命中：扣 80 内力、忙乱 3。
-
+  
   核对说明：
   - 双持武器门槛的副手（`secondary_weapon`）未建模，取 `combat.equipped`
     的副手键，缺键时按未双持处理；
@@ -185,7 +185,7 @@ defmodule Kantele.Combat.Skills.Performs.KunlunZhang.Kong do
       |> Enum.join("")
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -258,6 +258,7 @@ defmodule Kantele.Combat.Skills.Performs.KunlunZhang.Kong do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -333,4 +333,3 @@ defmodule Kantele.World.RoomActions.VisionMoveTest do
     end
   end
 end
-

@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Dan do
   @moduledoc """
   绝招「炼心弹」（对照 kungfu/skill/chousui-zhang/dan.c）
-
+  
   星宿派远程火弹：按 `chousui-zhang`/`poison` 等级分档决定威力与焰色，弹射
   火团袭向战斗中的对手。与「截手式」同为攻击型 perform，走 `combat/perform-incoming`
   由目标结算；内力消耗分三档（被震灭 -150 / 命中 -220 / 被闪避 -100），
   目标以 `combat/perform-feedback` 回执由本模块补扣，忙乱同理由回执设置。
-
+  
   核对说明：
   - 手中毒药（`query_temp("handing")`）的物品名与消耗：本引擎无 handing 物品，
     缺省以「毒丸」代名（与 `.c` 的 `name = NOR + RED "毒丸"` 分支一致）。
@@ -211,8 +211,9 @@ defmodule Kantele.Combat.Skills.Performs.ChousuiZhang.Dan do
         pos: pos,
         damage: damage,
         an: vitals.max_neili + div(vitals.neili, 4),
-        ap: Stats.effective(stats, "strike", Combat.skill_applies(character)) +
-          Stats.skill(stats, "poison"),
+        ap:
+          Stats.effective(stats, "strike", Combat.skill_applies(character)) +
+            Stats.skill(stats, "poison"),
         userp: true
       }
     })

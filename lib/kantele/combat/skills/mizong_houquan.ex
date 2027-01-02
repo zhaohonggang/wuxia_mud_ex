@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.MizongHouquan do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N单腿微曲，忽的向前扑出，一式「仙猴摘桃」，二爪直出，抓向$n的双眼",
@@ -110,7 +109,7 @@ defmodule Kantele.Combat.Skills.MizongHouquan do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练迷踪猴拳必须空手。\n"}
 
       character.meta.vitals.qi < 60 ->
@@ -119,7 +118,8 @@ defmodule Kantele.Combat.Skills.MizongHouquan do
       character.meta.vitals.neili < 90 ->
         {:error, "你的内力不够练迷踪猴拳。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -130,7 +130,7 @@ defmodule Kantele.Combat.Skills.MizongHouquan do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练迷踪猴拳必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 1200 ->
@@ -162,9 +162,9 @@ defmodule Kantele.Combat.Skills.MizongHouquan do
   def perform_list() do
     %{"zhou" => Kantele.Combat.Skills.Performs.MizongHouquan.Zhou}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

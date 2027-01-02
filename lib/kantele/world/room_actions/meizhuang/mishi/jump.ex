@@ -62,9 +62,13 @@ defmodule Kantele.World.RoomActions.Meizhuang.Mishi.Jump do
       else
         conn
         |> Helpers.render_to_player(@self_jump)
-        |> Helpers.broadcast_vision(room_id, "#{character.name}#{@leave_vision}", exclude_actor: true)
+        |> Helpers.broadcast_vision(room_id, "#{character.name}#{@leave_vision}",
+          exclude_actor: true
+        )
         |> Helpers.move_to(@dest_room)
-        |> Helpers.broadcast_vision(@dest_room, "#{character.name}#{@arrive_vision}", exclude_actor: true)
+        |> Helpers.broadcast_vision(@dest_room, "#{character.name}#{@arrive_vision}",
+          exclude_actor: true
+        )
       end
     else
       :not_handled

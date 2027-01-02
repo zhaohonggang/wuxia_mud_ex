@@ -74,9 +74,9 @@ defmodule Kantele.Character.AnswerCommandTest do
       meta: %{}
     })
 
-    on_exit fn ->
+    on_exit(fn ->
       Items.delete(@item_id)
-    end
+    end)
 
     :ok
   end
@@ -84,6 +84,7 @@ defmodule Kantele.Character.AnswerCommandTest do
   describe "quest_gift 路径" do
     test "answer Y：扣门贡、发物品、清 temp" do
       player = player(gongxian: 500)
+
       conn =
         conn_with_temp(player, %{quest_gift: %{npc: @npc_name, obj: @item_id, gongxian: 300}})
 
@@ -109,6 +110,7 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "answer yes：同 Y，扣门贡、发物品" do
       player = player(gongxian: 500)
+
       conn =
         conn_with_temp(player, %{quest_gift: %{npc: @npc_name, obj: @item_id, gongxian: 300}})
 
@@ -122,6 +124,7 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "answer 是：同 Y，扣门贡、发物品" do
       player = player(gongxian: 500)
+
       conn =
         conn_with_temp(player, %{quest_gift: %{npc: @npc_name, obj: @item_id, gongxian: 300}})
 
@@ -134,6 +137,7 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "answer N：婉拒、清 temp、不扣门贡、不发物品" do
       player = player(gongxian: 500)
+
       conn =
         conn_with_temp(player, %{quest_gift: %{npc: @npc_name, obj: @item_id, gongxian: 300}})
 
@@ -149,6 +153,7 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "answer no：同 N，婉拒" do
       player = player(gongxian: 500)
+
       conn =
         conn_with_temp(player, %{quest_gift: %{npc: @npc_name, obj: @item_id, gongxian: 300}})
 
@@ -162,6 +167,7 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "answer 否：同 N，婉拒" do
       player = player(gongxian: 500)
+
       conn =
         conn_with_temp(player, %{quest_gift: %{npc: @npc_name, obj: @item_id, gongxian: 300}})
 
@@ -174,6 +180,7 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "门贡不足：拒绝、不扣钱、不发物品、temp 保留" do
       player = player(gongxian: 100)
+
       conn =
         conn_with_temp(player, %{quest_gift: %{npc: @npc_name, obj: @item_id, gongxian: 300}})
 
@@ -189,6 +196,7 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "有待处理 quest_gift 但输入非 Y/N：提示，temp 保留" do
       player = player(gongxian: 500)
+
       conn =
         conn_with_temp(player, %{quest_gift: %{npc: @npc_name, obj: @item_id, gongxian: 300}})
 
@@ -234,8 +242,7 @@ defmodule Kantele.Character.AnswerCommandTest do
   describe "ask_you 路径" do
     test "answer <asker> <msg>：房间广播、清 temp" do
       player = player()
-      conn =
-        conn_with_temp(player, %{ask_you: "张三"})
+      conn = conn_with_temp(player, %{ask_you: "张三"})
 
       result = AnswerCommand.run(conn, %{"rest" => "张三 你好"})
 
@@ -245,15 +252,14 @@ defmodule Kantele.Character.AnswerCommandTest do
 
       # 广播事件：向房间频道发布 vision 消息
       assert Enum.any?(result.private.channel_changes, fn
-        {:publish, "rooms:test:room", _, _, _} -> true
-        _ -> false
-      end)
+               {:publish, "rooms:test:room", _, _, _} -> true
+               _ -> false
+             end)
     end
 
     test "answer 错误的玩家名：pass through，temp 保留" do
       player = player()
-      conn =
-        conn_with_temp(player, %{ask_you: "张三"})
+      conn = conn_with_temp(player, %{ask_you: "张三"})
 
       result = AnswerCommand.run(conn, %{"rest" => "李四 你好"})
 
@@ -266,8 +272,7 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "answer 只有玩家名无消息：pass through" do
       player = player()
-      conn =
-        conn_with_temp(player, %{ask_you: "张三"})
+      conn = conn_with_temp(player, %{ask_you: "张三"})
 
       result = AnswerCommand.run(conn, %{"rest" => "张三"})
 
@@ -292,7 +297,6 @@ defmodule Kantele.Character.AnswerCommandTest do
   # =========================================================
 
   describe "answer 命令 (legacy 占位桩)" do
-
     test "无参数时提示" do
       p = player()
       conn = AnswerCommand.run(build_conn(p), %{})
@@ -314,19 +318,19 @@ defmodule Kantele.Character.AnswerCommandTest do
   describe "AskCommand quest_gift 设置" do
     test "ask <npc> quest：NPC 有 quest_gift 时设置 temp[:quest_gift]" do
       player = player()
-      npc =
-        %Character{
-          id: "test-npc",
-          name: @npc_name,
-          pid: self(),
-          room_id: "test:room",
-          attributes: %{},
-          meta: %{
-            aliases: [@npc_name],
-            ask_handler: nil,
-            quest_gift: %{"obj" => @item_id, "gongxian" => 300}
-          }
+
+      npc = %Character{
+        id: "test-npc",
+        name: @npc_name,
+        pid: self(),
+        room_id: "test:room",
+        attributes: %{},
+        meta: %{
+          aliases: [@npc_name],
+          ask_handler: nil,
+          quest_gift: %{"obj" => @item_id, "gongxian" => 300}
         }
+      }
 
       conn = build_conn(player)
       private = %{conn.private | room: %{private: %{characters: [npc]}}}
@@ -348,18 +352,18 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "ask <npc> quest：NPC 无 quest_gift 时落回事件流" do
       player = player()
-      npc =
-        %Character{
-          id: "test-npc",
-          name: @npc_name,
-          pid: self(),
-          room_id: "test:room",
-          attributes: %{},
-          meta: %{
-            aliases: [@npc_name],
-            ask_handler: nil
-          }
+
+      npc = %Character{
+        id: "test-npc",
+        name: @npc_name,
+        pid: self(),
+        room_id: "test:room",
+        attributes: %{},
+        meta: %{
+          aliases: [@npc_name],
+          ask_handler: nil
         }
+      }
 
       conn = build_conn(player)
       private = %{conn.private | room: %{private: %{characters: [npc]}}}
@@ -375,19 +379,19 @@ defmodule Kantele.Character.AnswerCommandTest do
 
     test "ask <npc> 非 quest 关键词：不设置 quest_gift" do
       player = player()
-      npc =
-        %Character{
-          id: "test-npc",
-          name: @npc_name,
-          pid: self(),
-          room_id: "test:room",
-          attributes: %{},
-          meta: %{
-            aliases: [@npc_name],
-            ask_handler: nil,
-            quest_gift: %{"obj" => @item_id, "gongxian" => 300}
-          }
+
+      npc = %Character{
+        id: "test-npc",
+        name: @npc_name,
+        pid: self(),
+        room_id: "test:room",
+        attributes: %{},
+        meta: %{
+          aliases: [@npc_name],
+          ask_handler: nil,
+          quest_gift: %{"obj" => @item_id, "gongxian" => 300}
         }
+      }
 
       conn = build_conn(player)
       private = %{conn.private | room: %{private: %{characters: [npc]}}}

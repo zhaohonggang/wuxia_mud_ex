@@ -72,8 +72,7 @@ defmodule Kantele.Combat.Skills.FreezingForce do
         {0, nil}
 
       flvl * 2 + Engine.rand(rng, lvl) > Map.get(victim.skills, "force", 0) ->
-        {0,
-         "$n只觉得寒风袭体，有种说不出的难受。\n",
+        {0, "$n只觉得寒风袭体，有种说不出的难受。\n",
          [
            {"freezingbc",
             %{

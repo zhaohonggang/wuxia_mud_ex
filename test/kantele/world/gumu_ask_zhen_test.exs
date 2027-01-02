@@ -1,7 +1,7 @@
 defmodule Kantele.World.GumuAskZhenTest do
   @moduledoc """
   GAP #999 古墓派 `ask_zhen` 定向测试。
-
+  
   LPC 依据：
   - `kungfu/class/gumu/li.c:260-294` 李莫愁问冰魄银针（master_name / 冰魄神针 100 / 库存 3 / reset 4+random(2)）。
   - `kungfu/class/gumu/longnv.c:133-152,240-243` 小龙女问玉蜂针（古墓派 / 玉蜂针 100 / 库存 3 / reset 4+random(2)）。
@@ -17,7 +17,7 @@ defmodule Kantele.World.GumuAskZhenTest do
   import Kalevala.ConnTest
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     li = Enum.find(world.characters, &(&1.name == "李莫愁")) || raise "李莫愁 not found"
     longnv = Enum.find(world.characters, &(&1.name == "小龙女")) || raise "小龙女 not found"

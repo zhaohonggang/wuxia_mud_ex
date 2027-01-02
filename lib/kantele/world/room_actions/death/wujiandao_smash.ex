@@ -81,7 +81,7 @@ defmodule Kantele.World.RoomActions.Death.WujiandaoSmash do
 
   defp matches_name?(character, name) when is_binary(name) and name != "" do
     character.name == name or
-      (Map.get(character.meta, :aliases, []) |> List.wrap() |> Enum.member?(name)) or
+      Map.get(character.meta, :aliases, []) |> List.wrap() |> Enum.member?(name) or
       character.id == name
   end
 

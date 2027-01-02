@@ -172,16 +172,14 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Po do
     weapon_name = Map.get(Combat.weapon(character.meta.combat) || %{}, :name, "")
 
     msg =
-      ["$N一声长吟，内力瀑涨，全身真气贯与剑柄。手中",
-       weapon_name,
-       "光芒四射，刹那间一股强劲的剑气已涌向$n！\n"]
+      ["$N一声长吟，内力瀑涨，全身真气贯与剑柄。手中", weapon_name, "光芒四射，刹那间一股强劲的剑气已涌向$n！\n"]
       |> Enum.join("")
 
     vitals = %{character.meta.vitals | neili: character.meta.vitals.neili - 150}
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -241,6 +239,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Po do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

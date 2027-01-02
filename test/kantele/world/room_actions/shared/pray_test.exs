@@ -280,8 +280,7 @@ defmodule Kantele.World.RoomActions.PrayTest do
     end
 
     test "当日已祝福 → 提示明天再来，不改属性" do
-      character =
-        character(room_id: "city:wumiao2", env: %{"festival/2026/6" => 15})
+      character = character(room_id: "city:wumiao2", env: %{"festival/2026/6" => 15})
 
       conn =
         Wumiao2.run(
@@ -378,8 +377,7 @@ defmodule Kantele.World.RoomActions.PrayTest do
     end
 
     test "保护丹已 ≥ 倍率 → 不回退（只增不减）" do
-      character =
-        character(room_id: "city:wumiao2", env: %{"skybook/guard/death" => 9})
+      character = character(room_id: "city:wumiao2", env: %{"skybook/guard/death" => 9})
 
       conn =
         Wumiao2.run(
@@ -514,4 +512,3 @@ defmodule Kantele.World.RoomActions.PrayTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

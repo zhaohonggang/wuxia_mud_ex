@@ -22,19 +22,17 @@ defmodule Kantele.Character.CommandVerbs do
   @commands_path Path.join(__DIR__, "commands.ex")
   @external_resource @commands_path
 
-  @verbs (
-    @commands_path
-    |> File.read!()
-    |> String.split("\n")
-    |> Enum.flat_map(fn line ->
-      # 只认行首的 parse("...")，避免把注释/文档里的 parse( 文字当成命令
-      case Regex.run(~r/^\s*parse\(\s*"([^"]+)"/, line) do
-        [_, verb] -> [verb]
-        _ -> []
-      end
-    end)
-    |> MapSet.new()
-  )
+  @verbs @commands_path
+         |> File.read!()
+         |> String.split("\n")
+         |> Enum.flat_map(fn line ->
+           # 只认行首的 parse("...")，避免把注释/文档里的 parse( 文字当成命令
+           case Regex.run(~r/^\s*parse\(\s*"([^"]+)"/, line) do
+             [_, verb] -> [verb]
+             _ -> []
+           end
+         end)
+         |> MapSet.new()
 
   @doc "全部已注册的全局命令动词（排序后的列表）"
   def all, do: @verbs |> MapSet.to_list() |> Enum.sort()

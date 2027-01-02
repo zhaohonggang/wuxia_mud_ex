@@ -48,7 +48,10 @@ defmodule Kantele.NPC.Xiaoer do
     do: true
 
   def is_xiaoer?(%{meta: %{accept: accept_rules}} = character) when is_list(accept_rules) do
-    Enum.any?(accept_rules, fn %{kind: "money"} -> true; _ -> false end)
+    Enum.any?(accept_rules, fn
+      %{kind: "money"} -> true
+      _ -> false
+    end)
   end
 
   def is_xiaoer?(_), do: false

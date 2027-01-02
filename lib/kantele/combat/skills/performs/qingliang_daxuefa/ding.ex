@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QingliangDaxuefa.Ding do
   @moduledoc """
   perform「透骨钉」（对照 `kungfu/skill/qingliang-daxuefa/ding.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 持匕首 → 内功>=150 →
   真气>=500 → 清凉打穴法>=100 → 激发 dagger 为清凉打穴法 → 目标存活。
   起手广播后由目标侧两段判定（都用攻击方 `ap = 基本刺法`）：
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.QingliangDaxuefa.Ding do
   `damage = 100 + ap/3 + random(ap/3)`、外伤 50、攻击方扣 200 真气并忙乱 1，
   再判第二段 `ap/3 + random(ap)` 对目标招架且目标未忙乱时令目标忙乱
   `ap/25 + 1`；未命中则攻击方扣 50 真气并忙乱 3。
-
+  
   核对说明：
   - 起手文案在 `.c` 里被 `+ weapon->name() +` 与一个独立的 `+` 拆成三段
     字面量（`$N侧身将手中` / `斜刺而出，一式「透骨钉` / `」卷带着呼呼风声，将$n包围紧裹。\n`），
@@ -231,6 +231,7 @@ defmodule Kantele.Combat.Skills.Performs.QingliangDaxuefa.Ding do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HuashanQuan.Song do
   @moduledoc """
   perform「苍松式」（source huashan-quan/song.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 华山拳法>=40 →
   真气>=100 → 准备 cuff 为华山拳法 → 目标存活。
   命中判定 `ap/2 + random(ap)` vs 目标 `force + 臂力*10`
   （`ap = 基本拳脚 + 臂力*10`）：命中则伤害 `ap/3 + random(ap/3)`
   （qi 伤 + 30% 外伤）、扣 60 真气、忙乱 2；
   未命中则扣 50 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `me->query_str()` / `target->query_str()` 折算为 `Stats.query_str/1`；
@@ -195,12 +195,11 @@ defmodule Kantele.Combat.Skills.Performs.HuashanQuan.Song do
       Performs.feedback(attacker, 50, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p奋力招架，硬生生的挡开了$P这一招。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p奋力招架，硬生生的挡开了$P这一招。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // modify by rcwiz 2003
   # 

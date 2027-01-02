@@ -70,7 +70,11 @@ defmodule Kantele.World.InquiryHandlers.SectMasterUnlockPerform do
         reply(conn, msg)
 
       {:exhausted, msg} ->
-        stats = %{character.meta.stats | learned_points: stats_value(character.meta.stats, :potential)}
+        stats = %{
+          character.meta.stats
+          | learned_points: stats_value(character.meta.stats, :potential)
+        }
+
         save_and_reply(conn, character, stats, msg)
 
       {:ok, perform_id, learned_points} ->

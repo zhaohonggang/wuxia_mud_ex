@@ -56,7 +56,6 @@ defmodule Kantele.World.RoomActions.DoKnockTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.DoKnockTest do
   @moduledoc """
   P5-6 门/容器收尾批：4 处 `do_knock` 的移植测试。
@@ -244,8 +243,7 @@ defmodule Kantele.World.RoomActions.DoKnockTest do
           params("huashan:xiaolu2", "door")
         )
 
-      assert_receive {:room_message,
-                      "外面传来一阵敲门声，你从门缝往外一瞧，是玩家一脸焦急地站在门外，\n看样子也想进来休息。\n"},
+      assert_receive {:room_message, "外面传来一阵敲门声，你从门缝往外一瞧，是玩家一脸焦急地站在门外，\n看样子也想进来休息。\n"},
                      500
     end
   end
@@ -310,7 +308,12 @@ defmodule Kantele.World.RoomActions.DoKnockTest do
       assert_receive %Event{topic: "trap/effect", data: %{effects: effects}}, 500
 
       texts = for {:text, text} <- effects, do: text
-      assert texts == ["不一会儿，只听不远处隐约传来一阵说话声：“洒国梦语…”\n", "你想了想，觉得像是一句暗语，你很想回答(whisper)但又不知道说些什么！\n"]
+
+      assert texts == [
+               "不一会儿，只听不远处隐约传来一阵说话声：“洒国梦语…”\n",
+               "你想了想，觉得像是一句暗语，你很想回答(whisper)但又不知道说些什么！\n"
+             ]
+
       assert {:set_temp, "can_whisper", 1} in effects
     end
 
@@ -319,9 +322,11 @@ defmodule Kantele.World.RoomActions.DoKnockTest do
 
       assert_receive %Event{topic: "trap/effect", data: %{effects: effects}}, 500
 
-      assert [{:text, "过了良久，只听见一阵不耐烦的声音传来：“算了，没事别在这来捣乱。”\n"},
-              {:delete_temp, "marks/pen"},
-              {:delete_temp, "can_whisper"}] = effects
+      assert [
+               {:text, "过了良久，只听见一阵不耐烦的声音传来：“算了，没事别在这来捣乱。”\n"},
+               {:delete_temp, "marks/pen"},
+               {:delete_temp, "can_whisper"}
+             ] = effects
     end
   end
 
@@ -404,4 +409,3 @@ defmodule Kantele.World.RoomActions.DoKnockTest do
     end
   end
 end
-

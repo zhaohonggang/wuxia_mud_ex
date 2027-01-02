@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PixieJian.Duo do
   @moduledoc """
   perform「鬼影夺目」（对照 `kungfu/skill/pixie-jian/duo.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 武器为 sword/pin 或无武器 →
   辟邪剑法>=80 → 内力上限>=800 → 真气>=100 → 持械时激发 sword 为辟邪剑法、
   空手时准备 unarmed 为辟邪剑法 → 目标存活 → **目标未失明**。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Duo do
   `do_damage(REMOTE_ATTACK, damage, 30)`，并陷入失明
   （`block_msg/all`，`10 + random(ap/30)` 秒后恢复）；否则攻击方扣 50 真气并
   忙乱 3，广播「情急智生」文案。
-
+  
   核对说明：
   - 「目标失明」门槛（`target->query_temp("block_msg/all")`）在攻击方不可得，
     故移到目标侧 `resolve_incoming` 判定，以 `Combat.buff_active?/2` 检查本招
@@ -257,7 +257,12 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Duo do
     #        me->start_busy(3);  me->add("neili", -50); }
     if div(ap, 2) + Engine.rand(rng, ap) > dp do
       damage = ap + Engine.rand(rng, ap)
-      vitals = character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage * 30, 100))
+
+      vitals =
+        character.meta.vitals
+        |> Vitals.damage(:qi, damage)
+        |> Vitals.wound(:qi, div(damage * 30, 100))
+
       character = %{character | meta: %{character.meta | vitals: vitals}}
 
       # LPC: me->start_busy(2);  me->add("neili", -80);
@@ -318,6 +323,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Duo do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

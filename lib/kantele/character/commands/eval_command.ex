@@ -31,8 +31,10 @@ defmodule Kantele.Character.EvalCommand do
 
       true ->
         code = String.trim(arg)
+
         try do
           {result, _bindings} = Code.eval_string(code)
+
           conn
           |> render(CommandView, "text", %{text: "Result = #{inspect(result)}\n"})
         rescue

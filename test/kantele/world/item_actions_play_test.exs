@@ -1,7 +1,7 @@
 defmodule Kantele.World.ItemActions.PlayTest do
   @moduledoc """
   乐器 `play` 动作单测（第十二批，物品动作通道）。
-
+  
   直接调用 `Play.run/2`，构造 `params` 与真实 `%Conn{}`，覆盖：守卫四态、
   7 档分级文案、`$n`/`$N` 替换、`start_busy`、`<song> with <id>` 的 id 匹配
   语义（匹配 → 演奏，不匹配 → 返回 `:not_handled` 等价 LPC `return 0`）。
@@ -43,7 +43,12 @@ defmodule Kantele.World.ItemActions.PlayTest do
   end
 
   defp instance(%Item{} = item) do
-    %Instance{id: "inst-#{item.id}", item_id: item.id, item: item, created_at: ~U[2026-01-01 00:00:00Z]}
+    %Instance{
+      id: "inst-#{item.id}",
+      item_id: item.id,
+      item: item,
+      created_at: ~U[2026-01-01 00:00:00Z]
+    }
   end
 
   defp conn(player, room_id \\ "z:room") do
@@ -56,7 +61,15 @@ defmodule Kantele.World.ItemActions.PlayTest do
 
   defp params(trailing, item, room_id \\ "z:room") do
     handler = Enum.find_value(item.meta.actions, fn a -> if a.verb == "play", do: a.handler end)
-    %{verb: "play", trailing: trailing, room_id: room_id, item: item, instance: instance(item), handler: handler}
+
+    %{
+      verb: "play",
+      trailing: trailing,
+      room_id: room_id,
+      item: item,
+      instance: instance(item),
+      handler: handler
+    }
   end
 
   defp vision_texts(conn) do
@@ -160,7 +173,11 @@ defmodule Kantele.World.ItemActions.PlayTest do
     test "lvl >= 300 → 仙境档" do
       c = conn(player(%{@song => 300}))
       c2 = Play.run(c, params(@song, item(@item_name)))
-      assert Enum.any?(vision_texts(c2), &(&1 == "\n{npc}摆好胡琴弹了一首广陵散，宛若清溪流上心头，令人无酒自醉，却又似身至仙境，心灵空明。\n"))
+
+      assert Enum.any?(
+               vision_texts(c2),
+               &(&1 == "\n{npc}摆好胡琴弹了一首广陵散，宛若清溪流上心头，令人无酒自醉，却又似身至仙境，心灵空明。\n")
+             )
     end
   end
 
@@ -206,14 +223,24 @@ defmodule Kantele.World.ItemActions.PlayTest do
   describe "handler 名分派（qin / xiao / zheng）" do
     test "play_xiao 用 chuixiao 守门措辞" do
       # handler 为 play_xiao → jifa chuixiao-jifa；空 arg 触发其 no_arg 守门
-      item = %Item{id: "z:箫", name: "箫", meta: %{actions: [%{verb: "play", handler: "play_xiao"}]}}
+      item = %Item{
+        id: "z:箫",
+        name: "箫",
+        meta: %{actions: [%{verb: "play", handler: "play_xiao"}]}
+      }
+
       c = conn(player(%{"xiaoao-jianghu" => 10, "chuixiao-jifa" => 0}))
       c2 = Play.run(c, params("", item))
       assert String.contains?(out_text(c2), "你要吹什么曲子？")
     end
 
     test "play_zheng 用 guzheng 守门措辞" do
-      item = %Item{id: "z:筝", name: "筝", meta: %{actions: [%{verb: "play", handler: "play_zheng"}]}}
+      item = %Item{
+        id: "z:筝",
+        name: "筝",
+        meta: %{actions: [%{verb: "play", handler: "play_zheng"}]}
+      }
+
       c = conn(player(%{"wushe-qu" => 10, "guzheng-jifa" => 0}))
       c2 = Play.run(c, params("", item))
       assert String.contains?(out_text(c2), "你要演奏什么曲子？")

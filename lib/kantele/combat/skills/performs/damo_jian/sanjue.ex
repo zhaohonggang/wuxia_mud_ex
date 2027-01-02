@@ -164,8 +164,10 @@ defmodule Kantele.Combat.Skills.Performs.DamoJian.Sanjue do
 
     {total_damage, total_wounded, all_segments} =
       Enum.reduce([0, 100, 300], {0, 0, []}, fn attack_bonus, {dmg_acc, wound_acc, seg_acc} ->
-        round_attacker =
-          %Fighter{attacker_fighter | applies: Map.put(attacker_fighter.applies, :attack, base_attack + attack_bonus)}
+        round_attacker = %Fighter{
+          attacker_fighter
+          | applies: Map.put(attacker_fighter.applies, :attack, base_attack + attack_bonus)
+        }
 
         round = Engine.attack_round(round_attacker, victim_fighter, rng: rng)
 

@@ -17,7 +17,6 @@ defmodule Kantele.Combat.Skills.PoguangDao do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w横空而出，一式「破空式」，$w已到$n$l",
@@ -115,7 +114,8 @@ defmodule Kantele.Combat.Skills.PoguangDao do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不足，没有办法练习破光刀法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -161,9 +161,9 @@ defmodule Kantele.Combat.Skills.PoguangDao do
       "yang" => Kantele.Combat.Skills.Performs.PoguangDao.Yang
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

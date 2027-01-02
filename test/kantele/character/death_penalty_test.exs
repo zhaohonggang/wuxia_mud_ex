@@ -129,27 +129,37 @@ defmodule Kantele.Character.DeathPenaltyTest do
 
   describe "已打通生死玄关 → 掉技能概率按实战经验分档" do
     test "60M → 0%（不掉技能）" do
-      assert DeathPenalty.skill_loss_chance(character(env: %{death: true}, combat_exp: 60_000_000)) == 0
+      assert DeathPenalty.skill_loss_chance(
+               character(env: %{death: true}, combat_exp: 60_000_000)
+             ) == 0
     end
 
     test "35M → 10%" do
-      assert DeathPenalty.skill_loss_chance(character(env: %{death: true}, combat_exp: 35_000_000)) == 10
+      assert DeathPenalty.skill_loss_chance(
+               character(env: %{death: true}, combat_exp: 35_000_000)
+             ) == 10
     end
 
     test "25M → 20%" do
-      assert DeathPenalty.skill_loss_chance(character(env: %{death: true}, combat_exp: 25_000_000)) == 20
+      assert DeathPenalty.skill_loss_chance(
+               character(env: %{death: true}, combat_exp: 25_000_000)
+             ) == 20
     end
 
     test "12M → 40%" do
-      assert DeathPenalty.skill_loss_chance(character(env: %{death: true}, combat_exp: 12_000_000)) == 40
+      assert DeathPenalty.skill_loss_chance(
+               character(env: %{death: true}, combat_exp: 12_000_000)
+             ) == 40
     end
 
     test "6M → 50%" do
-      assert DeathPenalty.skill_loss_chance(character(env: %{death: true}, combat_exp: 6_000_000)) == 50
+      assert DeathPenalty.skill_loss_chance(character(env: %{death: true}, combat_exp: 6_000_000)) ==
+               50
     end
 
     test "1M → 70%" do
-      assert DeathPenalty.skill_loss_chance(character(env: %{death: true}, combat_exp: 1_000_000)) == 70
+      assert DeathPenalty.skill_loss_chance(character(env: %{death: true}, combat_exp: 1_000_000)) ==
+               70
     end
 
     test "未打通 → 100%" do

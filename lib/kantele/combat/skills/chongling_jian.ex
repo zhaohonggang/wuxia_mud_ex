@@ -81,7 +81,8 @@ defmodule Kantele.Combat.Skills.ChonglingJian do
       character.meta.vitals.neili < 40 ->
         {:error, "你的内力不够，没有办法练习冲灵剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -116,6 +117,7 @@ defmodule Kantele.Combat.Skills.ChonglingJian do
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
+
   # LPC action 表使用 "name" 键，而 query_skill_name 读取 "skill_name"，LPC 实际返回 nil。
   @doc "LPC query_skill_name：action 表无 skill_name 键，返回 nil"
   def query_skill_name(_level), do: nil

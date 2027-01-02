@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.MurongJian.Xing do
   @moduledoc """
   perform「剑转七星」（对照 `kungfu/skill/murong-jian/xing.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 手持 sword 类武器 →
   慕容剑法>=80 → 激发 `sword` 为慕容剑法 → 轻功>=120 → 真气>=200 → 目标存活。
   起手文案（含武器名 `weapon->name()`）在攻击方广播；攻击方无条件扣 210 真气、
   忙乱 `3 + random(5)`。目标侧连续 7 击（每击前若目标不忙乱且 `random(2)==1`
   则先给目标忙乱 1），每击按 `慕容剑法/2 + random(慕容剑法)` 对目标 `dodge`
   判定命中，命中累加 qi 伤害（qi 上限伤为累计值/3）。
-
+  
   核对说明：
   - `.c` 用 `message_vision(msg, me, target)` 广播起手；7 击为
     `COMBAT_D->do_attack(me, target, weapon, 13)`（第 4 参为 attack_type、无独立文案），
@@ -243,6 +243,7 @@ defmodule Kantele.Combat.Skills.Performs.MurongJian.Xing do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

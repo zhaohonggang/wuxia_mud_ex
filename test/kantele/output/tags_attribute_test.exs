@@ -35,8 +35,6 @@ defmodule Kantele.Output.TagsAttributeTest do
   end
 
   defp character_tag(name, description) do
-    ~s(- {character id="c1" name="#{Tags.escape_attribute(name)}" description="#{
-      Tags.escape_attribute(description)
-    }"}#{Tags.escape(name)}{/character})
+    ~s(- {character id="c1" name="#{Tags.escape_attribute(name)}" description="#{Tags.escape_attribute(description)}"}#{Tags.escape(name)}{/character})
   end
 end

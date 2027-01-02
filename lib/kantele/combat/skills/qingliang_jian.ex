@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.QingliangJian do
   @moduledoc """
   清凉剑法（对照 `kungfu/skill/qingliang-jian.c`）
-
+  
   剑法载体：`valid_enable("sword")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/qingliang_jian/`。
-
+  
   学习门槛 `valid_learn/2`（max_neili>=500 / shaolin-xinfa>=50 / sword>=50）与
   练招消耗 `practice_cost`（LPC 扣 qi 35（不耗内力），须持剑）已按 LPC 迁移（2026-10-30）。
   LPC 的「须持剑（weapon skill_type=="sword"）」检查未在 `valid_learn` 建模
@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.QingliangJian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -122,7 +121,8 @@ defmodule Kantele.Combat.Skills.QingliangJian do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力不够练清凉剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -138,6 +138,6 @@ defmodule Kantele.Combat.Skills.QingliangJian do
   def perform_list() do
     %{"ming" => Kantele.Combat.Skills.Performs.QingliangJian.Ming}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

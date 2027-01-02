@@ -65,11 +65,15 @@ defmodule Kantele.World.SnakeInitTest do
 
   describe "shedu_low?/1" do
     test "蛇毒奇巧 99 → true" do
-      assert SnakeInit.shedu_low?(player(%{meta: %{stats: %Stats{skills: %{"shedu-qiqiao" => 99}}}}))
+      assert SnakeInit.shedu_low?(
+               player(%{meta: %{stats: %Stats{skills: %{"shedu-qiqiao" => 99}}}})
+             )
     end
 
     test "蛇毒奇巧 100 → false（恰好不触发）" do
-      refute SnakeInit.shedu_low?(player(%{meta: %{stats: %Stats{skills: %{"shedu-qiqiao" => 100}}}}))
+      refute SnakeInit.shedu_low?(
+               player(%{meta: %{stats: %Stats{skills: %{"shedu-qiqiao" => 100}}}})
+             )
     end
 
     test "没有该技能 → true（等级 0）" do
@@ -159,7 +163,10 @@ defmodule Kantele.World.SnakeInitTest do
     test "0 拍把 npc/call-out 投回蛇自己" do
       assert :ok == SnakeInit.schedule(snake())
 
-      assert_receive %Event{topic: "npc/call-out", data: %{module: SnakeInit, function: :kill_ob}},
+      assert_receive %Event{
+                       topic: "npc/call-out",
+                       data: %{module: SnakeInit, function: :kill_ob}
+                     },
                      1_000
     end
 

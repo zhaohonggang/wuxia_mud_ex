@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.HanbingZhenqi.Freezing do
   @moduledoc """
   exert「freezing」（source hanbing-zhenqi/freezing.c）
-
+  
   门槛（按 `.c` 顺序）：已学此招 → 未在「寒冰真气」状态 → 目标为自身 →
   寒冰真气>=140 → 先天根骨>=34 → 内力上限>=2200 → 已运功（`powerup`）→
   真气>=1000。
   扣 300 真气；置 `freezing` 标记（持续 寒冰真气 秒）；战斗中忙乱 3。
-
+  
   核对说明：
   - `apply/attack`、`apply/defense` 与 `set_temp("freezing")` 由引擎 buff
     机制承担（真实运行为 `Kantele.Combat.Skills.HanbingZhenqi.Freezing` 的

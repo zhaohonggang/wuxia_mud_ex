@@ -71,8 +71,8 @@ defmodule Kantele.World.RoomActions.OpenAction do
         check?(cfg, "arg_first") and not arg_ok?(cfg, arg) ->
           Helpers.render_to_player(conn, Map.fetch!(cfg, "wrong_arg"))
 
-      DynamicExit.open?(room_id, Map.fetch!(cfg, "dir")) ->
-        Helpers.render_to_player(conn, Map.fetch!(cfg, "already_open"))
+        DynamicExit.open?(room_id, Map.fetch!(cfg, "dir")) ->
+          Helpers.render_to_player(conn, Map.fetch!(cfg, "already_open"))
 
         check?(cfg, "open_first") and not arg_ok?(cfg, arg) ->
           Helpers.render_to_player(conn, Map.fetch!(cfg, "wrong_arg"))
@@ -105,11 +105,11 @@ defmodule Kantele.World.RoomActions.OpenAction do
     conn =
       conn
       |> DynamicExit.open(
-           room_id,
-           Map.fetch!(cfg, "dir"),
-           Map.fetch!(cfg, "neighbor_room"),
-           Map.fetch!(cfg, "vision")
-         )
+        room_id,
+        Map.fetch!(cfg, "dir"),
+        Map.fetch!(cfg, "neighbor_room"),
+        Map.fetch!(cfg, "vision")
+      )
 
     open_neighbor(conn, room_id, cfg)
 
@@ -123,8 +123,7 @@ defmodule Kantele.World.RoomActions.OpenAction do
     conn
   end
 
-  defp open_neighbor(_conn, room_id,
-                   %{"neighbor_room" => room, "neighbor_dir" => dir} = cfg) do
+  defp open_neighbor(_conn, room_id, %{"neighbor_room" => room, "neighbor_dir" => dir} = cfg) do
     Room.set_exit(room, dir, room_id)
 
     if notice = Map.get(cfg, "neighbor_notice") do

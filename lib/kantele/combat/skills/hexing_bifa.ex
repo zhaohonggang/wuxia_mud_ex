@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.HexingBifa do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一招「飞鸿展翅」，手中$w猛然点向$n小腹",
@@ -150,9 +149,9 @@ defmodule Kantele.Combat.Skills.HexingBifa do
   def perform_list() do
     %{"dian" => Kantele.Combat.Skills.Performs.HexingBifa.Dian}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

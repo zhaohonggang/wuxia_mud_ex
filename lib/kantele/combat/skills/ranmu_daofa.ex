@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.RanmuDaofa do
   @moduledoc """
   燃木刀法（对照 `kungfu/skill/ranmu-daofa.c`）
-
+  
   刀法载体：`valid_enable("blade")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/ranmu_daofa/`。
-
+  
   核对说明：
   - LPC `valid_learn` 的 max_neili>=2000 与「必须持刀」门槛本版省略
     （max_neili 以 force>=250 代理；持刀判断引擎 `valid_learn/1`
@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.RanmuDaofa do
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -119,7 +118,8 @@ defmodule Kantele.Combat.Skills.RanmuDaofa do
       character.meta.vitals.neili < 90 ->
         {:error, "你的内力不够练燃木刀法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -145,7 +145,7 @@ defmodule Kantele.Combat.Skills.RanmuDaofa do
       Stats.skill(stats, "blade") < lvl ->
         {:error, "你的基本刀法水平还不够，无法领会更高深的燃木刀法。\n"}
 
-      (Stats.int(stats) < 32) or (Stats.con(stats) < 30) ->
+      Stats.int(stats) < 32 or Stats.con(stats) < 30 ->
         {:error, "你先天太差，难以领会燃木刀法的要诣。\n"}
 
       true ->
@@ -174,5 +174,4 @@ defmodule Kantele.Combat.Skills.RanmuDaofa do
   defp max_neili_of(_character), do: nil
 
   def actions(), do: @actions
-
 end

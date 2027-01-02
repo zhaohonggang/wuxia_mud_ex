@@ -19,7 +19,6 @@ defmodule Kantele.Combat.Skills.DuanyunFu do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N蓦地腾空跃起，双手紧握$w，对准$n的头顶，自上而下地砍了下去，只在半空中留下一团巨大的黑影",
@@ -85,7 +84,8 @@ defmodule Kantele.Combat.Skills.DuanyunFu do
       "damage_type" => "砍伤"
     },
     %{
-      "action" => "$N前脚猛地往地上一顿，大地也微微一震，接着举起斧头在头顶急转数圈，$w就隐含风云之声平直而沉稳地袭向$n，$n无论向何处闪躲，总看见斧尖离自己不到一尺，不由大惊失色",
+      "action" =>
+        "$N前脚猛地往地上一顿，大地也微微一震，接着举起斧头在头顶急转数圈，$w就隐含风云之声平直而沉稳地袭向$n，$n无论向何处闪躲，总看见斧尖离自己不到一尺，不由大惊失色",
       "dodge" => -50,
       "parry" => -30,
       "damage" => 150,
@@ -158,9 +158,9 @@ defmodule Kantele.Combat.Skills.DuanyunFu do
   def perform_list() do
     %{"tiaoyan" => Kantele.Combat.Skills.Performs.DuanyunFu.Tiaoyan}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

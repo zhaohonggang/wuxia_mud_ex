@@ -80,8 +80,7 @@ defmodule Kantele.World.TaishanCommentsTest do
   # ---- 注册表 ----
 
   test "房间动词注册表包含 taishan:shijin do_study" do
-    assert {:ok, {Shinjin, :run}} =
-             RoomActionHandlers.lookup(@shijin, "do_study")
+    assert {:ok, {Shinjin, :run}} = RoomActionHandlers.lookup(@shijin, "do_study")
   end
 
   test "RoomLeaveHandlers 覆盖 taishan:kedian2" do
@@ -109,8 +108,7 @@ defmodule Kantele.World.TaishanCommentsTest do
     stats = Stats.set_skill(Stats.new(), "literate", 1)
     conn = conn_in(@shijin, stats: stats)
 
-    result =
-      Shinjin.run(conn, %{verb: "study", trailing: "stone", room_id: @shijin})
+    result = Shinjin.run(conn, %{verb: "study", trailing: "stone", room_id: @shijin})
 
     # message_vision → broadcast_vision 发布到房间频道 rooms:taishan:shijin，
     # 不写入当前玩家的 conn.output（私有 write("你对佛学有点心得了。") 才写入 output）
@@ -125,8 +123,7 @@ defmodule Kantele.World.TaishanCommentsTest do
     stats = Stats.set_skill(Stats.set_skill(Stats.new(), "literate", 1), "buddhism", 50)
     conn = conn_in(@shijin, stats: stats)
 
-    result =
-      Shinjin.run(conn, %{verb: "study", trailing: "stone", room_id: @shijin})
+    result = Shinjin.run(conn, %{verb: "study", trailing: "stone", room_id: @shijin})
 
     assert joined(result) =~ "你对佛学有点心得了。\n"
     char = final_char(result)
@@ -138,8 +135,7 @@ defmodule Kantele.World.TaishanCommentsTest do
     stats = Stats.set_skill(Stats.set_skill(Stats.new(), "literate", 1), "buddhism", 100)
     conn = conn_in(@shijin, stats: stats)
 
-    result =
-      Shinjin.run(conn, %{verb: "study", trailing: "stone", room_id: @shijin})
+    result = Shinjin.run(conn, %{verb: "study", trailing: "stone", room_id: @shijin})
 
     assert joined(result) =~ "太过浅显"
     char = final_char(result)
@@ -150,11 +146,9 @@ defmodule Kantele.World.TaishanCommentsTest do
   # ---- RoomLeaveHandlers kedian2 down ----
 
   test "kedian2 下山删除 rent_paid temp" do
-    conn =
-      conn_in(@kedian2, temp: %{"rent_paid" => 1})
+    conn = conn_in(@kedian2, temp: %{"rent_paid" => 1})
 
-    result =
-      RoomLeaveHandlers.run(conn, @kedian2, "down")
+    result = RoomLeaveHandlers.run(conn, @kedian2, "down")
 
     char = final_char(result)
     temp = Map.get(char.meta || %{}, :temp, %{})
@@ -162,11 +156,9 @@ defmodule Kantele.World.TaishanCommentsTest do
   end
 
   test "kedian2 非下山方向不删除 rent_paid" do
-    conn =
-      conn_in(@kedian2, temp: %{"rent_paid" => 1})
+    conn = conn_in(@kedian2, temp: %{"rent_paid" => 1})
 
-    result =
-      RoomLeaveHandlers.run(conn, @kedian2, "west")
+    result = RoomLeaveHandlers.run(conn, @kedian2, "west")
 
     char = final_char(result)
     temp = Map.get(char.meta || %{}, :temp, %{})
@@ -209,6 +201,7 @@ defmodule Kantele.World.TaishanCommentsTest do
       },
       temp: %{"fight_times" => 10}
     }
+
     npc = %Kalevala.Character{name: "江百胜", meta: npc_meta}
     attacker = %Kalevala.Character{name: "玩家"}
 
@@ -223,6 +216,7 @@ defmodule Kantele.World.TaishanCommentsTest do
       },
       temp: %{"fight_times" => 3}
     }
+
     npc = %Kalevala.Character{name: "江百胜", meta: npc_meta}
     attacker = %Kalevala.Character{name: "玩家"}
 
@@ -236,6 +230,7 @@ defmodule Kantele.World.TaishanCommentsTest do
       },
       temp: %{}
     }
+
     npc = %Kalevala.Character{name: "江百胜", meta: npc_meta}
     attacker = %Kalevala.Character{name: "玩家"}
 

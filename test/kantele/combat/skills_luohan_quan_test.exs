@@ -22,12 +22,19 @@ defmodule Kantele.Combat.SkillsLuohanQuanTest do
   alias Kantele.Combat.Skills.LuohanQuan
   alias Kantele.Combat.Engine
 
-  defp rng, do: fn _ -> 1 end  # NewRandom 取最靠后可用招式
+  # NewRandom 取最靠后可用招式
+  defp rng, do: fn _ -> 1 end
 
   @expected_lvls [0, 8, 15, 24, 33, 42, 50, 58]
   @expected_names [
-    "黄莺落架", "丹凤朝阳", "洛钟东应", "偏花七星",
-    "苦海回头", "挟山超海", "慑服外道", "三入地狱"
+    "黄莺落架",
+    "丹凤朝阳",
+    "洛钟东应",
+    "偏花七星",
+    "苦海回头",
+    "挟山超海",
+    "慑服外道",
+    "三入地狱"
   ]
 
   describe "招式表长度与 LPC 对照（8 式）" do
@@ -95,7 +102,7 @@ defmodule Kantele.Combat.SkillsLuohanQuanTest do
 
       for _ <- 1..20 do
         assert LuohanQuan.query_action(300, rng(), attacker) ==
-               LuohanQuan.query_action(300, rng())
+                 LuohanQuan.query_action(300, rng())
       end
     end
 

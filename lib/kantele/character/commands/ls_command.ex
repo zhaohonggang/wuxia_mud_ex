@@ -50,6 +50,7 @@ defmodule Kantele.Character.LsCommand do
     cond do
       String.contains?(arg, "-l") ->
         {true, String.replace(arg, "-l", "") |> String.trim()}
+
       true ->
         {false, String.trim(arg)}
     end

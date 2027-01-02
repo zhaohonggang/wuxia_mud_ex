@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HenshanQuan.Lan do
   @moduledoc """
   perform「青天揽日月」（source henshan-quan/lan.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手（weapon/secondary_weapon）→
   衡山拳法>=60 → 激发衡山拳法(cuff) → 准备衡山拳法(cuff) → 内功>=80 →
   真气>=200 → 目标存活。命中判定 `ap/2 + random(ap)` vs 目标 `parry`
   （`ap = cuff`）：命中则伤害 `henshan-quan + random(henshan-quan/2)`
   （qi 伤 + 40% 外伤），攻击方扣 100 真气并忙乱 `2 + random(2)`；
   未命中扣 30 真气并忙乱 `2 + random(3)`。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传
@@ -217,21 +217,18 @@ defmodule Kantele.Combat.Skills.Performs.HenshanQuan.Lan do
       Performs.feedback(attacker, 100, 2 + Engine.rand(rng, 2))
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$N出手既快，方位又奇，$n闪避不及，闷哼一声，已然中拳。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$N出手既快，方位又奇，$n闪避不及，闷哼一声，已然中拳。\n", bindings))
       |> put_character(character)
     else
       # LPC: me->add("neili", -30); me->start_busy(2 + random(3));
       Performs.feedback(attacker, 30, 2 + Engine.rand(rng, 3))
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$n不慌不忙，以快打快，将$N这招化去。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$n不慌不忙，以快打快，将$N这招化去。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

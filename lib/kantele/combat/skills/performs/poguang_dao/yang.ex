@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PoguangDao.Yang do
   @moduledoc """
   perform「破阳刀」（对照 `kungfu/skill/poguang-dao/yang.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 武器为 blade →
   破光刀法>=120 → 激发 blade 为破光刀法 → 内功>=150 → 真气>=400 →
   目标存活。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.PoguangDao.Yang do
   `start_busy(2 + random(4))` 并扣真气 200；未命中则攻击方
   `start_busy(2)` 并扣真气 180。两种消耗都依赖命中结果，
   故经 `Performs.feedback(attacker, neili, busy)` 在目标侧回授。
-
+  
   核对说明：
   - `.c` 在命中分支内才算 `damage` 与消耗；E 侧目标侧结算时重新取
     `rng`（经 event data 传递）以保证与 LPC 同分布的随机消耗；
@@ -240,6 +240,7 @@ defmodule Kantele.Combat.Skills.Performs.PoguangDao.Yang do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

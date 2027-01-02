@@ -70,7 +70,8 @@ defmodule Kantele.World.SnowRegionTest do
 
     test "正午（11-13）：×0.5" do
       {damage, _msg} = SnowRegion.cold_damage(10, 0, 11, 1, false)
-      assert 13 = damage  # 25-12=13
+      # 25-12=13
+      assert 13 = damage
     end
 
     test "scale=3（出关）：damage × 3" do
@@ -118,9 +119,12 @@ defmodule Kantele.World.SnowRegionTest do
 
   describe "dongshang_duration/2 —— 冻伤持续时间" do
     test "damage > 10：existing + 5 + damage/3" do
-      assert 15 = SnowRegion.dongshang_duration(30, 0)   # 0 + 5 + 10
-      assert 20 = SnowRegion.dongshang_duration(30, 5)   # 5 + 5 + 10
-      assert 12 = SnowRegion.dongshang_duration(21, 0)   # 0 + 5 + 7
+      # 0 + 5 + 10
+      assert 15 = SnowRegion.dongshang_duration(30, 0)
+      # 5 + 5 + 10
+      assert 20 = SnowRegion.dongshang_duration(30, 5)
+      # 0 + 5 + 7
+      assert 12 = SnowRegion.dongshang_duration(21, 0)
     end
 
     test "damage <= 10：0（不落冻伤）" do

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Bo do
   @moduledoc """
   perform「碧海清波」（source bluesea-force/perform/bo.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 目标未忙乱 → 南海玄功>=100 → 目标存活。
   起手广播；ap = `南海玄功*3/2 + 武学修养`，
   dp = 目标 `招架 + 武学修养`（目标侧计算）。
@@ -88,7 +88,8 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Bo do
       Stats.skill(stats, "bluesea-force") < 100 ->
         {:error, "你的南海玄功不够深厚，不会使用碧海清波。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

@@ -32,6 +32,7 @@ defmodule Kantele.World.RoomActions.Lingjiu.Jian.Zou do
       true ->
         # 传送到 lingjiu:xianchou（对应 LPC move_object(me, find_object(__DIR__"xianchou"))）
         character = Teleport.teleport(conn.character, "lingjiu:xianchou")
+
         conn
         |> put_character(character)
         |> Helpers.render_to_player(@move_msg)

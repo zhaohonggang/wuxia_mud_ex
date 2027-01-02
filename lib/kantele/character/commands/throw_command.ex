@@ -50,13 +50,19 @@ defmodule Kantele.Character.ThrowCommand do
         [name | maybe_duration] = String.split(String.trim(left), ~r/\s+/, trim: true)
 
         cond do
-          name == "" -> {:error, :no_target}
-          length(maybe_duration) > 1 -> {:error, :syntax}
+          name == "" ->
+            {:error, :no_target}
+
+          length(maybe_duration) > 1 ->
+            {:error, :syntax}
+
           true ->
-            duration = case maybe_duration do
-              [tok] -> tok
-              [] -> nil
-            end
+            duration =
+              case maybe_duration do
+                [tok] -> tok
+                [] -> nil
+              end
+
             {:ok, name, duration, reason}
         end
 

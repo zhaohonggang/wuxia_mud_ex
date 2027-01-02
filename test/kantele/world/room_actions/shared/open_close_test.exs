@@ -59,12 +59,12 @@ end
 defmodule Kantele.World.RoomActions.OpenCloseTest do
   @moduledoc """
   P5-4ak：`do_open`/`do_close` 收尾一批（2 个房间）的移植测试。
-
+  
   - `hangzhou:loveroom`：`open` 动词，开 `down`→`hangzhou:jiulou`
     （单向、无定时关；附带 `temp["plugin"]` 置位 + 江湖通告广播）。
   - `meizhuang:tianjing`：`open` 动词，开 `south`→`meizhuang:gate` 双向门 + 10s
     定时自关（close 走 `close_gate` 定时器）。
-
+  
   `do_close` 的用例已抽到 `test/kantele/world/room_actions_close_test.exs`
   （`CloseActionTest`），本模块只保留 `open`。
   """
@@ -83,7 +83,7 @@ defmodule Kantele.World.RoomActions.OpenCloseTest do
 
   setup_all do
     templates =
-      Kantele.World.Loader.load().rooms
+      Kantele.World.TestWorld.load().rooms
       |> Map.new(&{&1.id, &1})
       |> Map.take(@room_ids)
 

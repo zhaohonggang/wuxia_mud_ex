@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.EmeiJiuyang do
   @impl true
   def main_skill, do: "jiuyang-shengong"
 
-
   alias Kantele.Character.Stats
 
   @actions [
@@ -61,7 +60,7 @@ defmodule Kantele.Combat.Skills.EmeiJiuyang do
       Stats.skill(stats, "jiuyang-shengong") > 0 ->
         {:error, "你已将三种九阳神功全部融汇贯通，不必再分开学习了。\n"}
 
-      (gender == "无性") and (Stats.skill(stats, "emei-jiuyang") > 9) ->
+      gender == "无性" and Stats.skill(stats, "emei-jiuyang") > 9 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的峨嵋九阳神功。\n"}
 
       Stats.con(stats) < 34 ->

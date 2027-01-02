@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.HuilongBifa.Cang do
   @moduledoc """
   掌藏龙「cang」（对照 `kungfu/skill/huilong-bifa/cang.c`，inherit F_SSERVER）
-
+  
   回龙璧法暗器攻击：要求袖中持有暗器（handing，throwing）、huilong-bifa >= 120、
   force >= 150、真气 >= 150；消耗 100 内力，扬袖掷出暗器远程攻击，发起
   `combat/perform-incoming` 事件，由目标侧 `resolve_incoming` 判定命中并施加伤害。
-
+  
   核对说明：
   - 命中判定：`rand(level) > parry/2`，忙乱 3 轮；
   - 回龙璧（id `huilong bi`）返手与"非回龙璧暗器销毁"效果未建模（核对说明）。

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.DuanjiaJian.Lian do
   @moduledoc """
   五绝连环「lian」（对照 `kungfu/skill/duanjia-jian/lian.c`）
-
+  
   门槛：杖/剑、段家剑法>=120、激发武器对应用法（staff/sword）为段家剑法、
   force>=150、neili>=300、目标存活且战斗中。
   攻击方发 `perform-incoming`；连出 5 击，每击 20% 概率令目标忙乱 1 回合；
   命中每击造成 `level/15 + random(level/15)` 伤害（创伤 1/3）。
   攻击方扣 100 内力并忙乱 `1+random(5)`（由目标侧 `combat/perform-feedback` 回执）。
-
+  
   核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/15` 基础伤害 + 「缠字诀」同构的命中判定（`level/2 + random(level)` vs dodge）；
@@ -134,7 +134,8 @@ defmodule Kantele.Combat.Skills.Performs.DuanjiaJian.Lian do
       per_hit = max(div(level, 15), 1)
 
       {combat, damage, hits} =
-        Enum.reduce(1..5, {character.meta.combat, 0, 0}, fn _, {combat_acc, damage_acc, hit_acc} ->
+        Enum.reduce(1..5, {character.meta.combat, 0, 0}, fn _,
+                                                            {combat_acc, damage_acc, hit_acc} ->
           # 每击 20% 概率令目标忙乱 1 回合（仅当目标未忙乱，LPC random(5)==0）
           combat_acc =
             if Engine.rand(rng, 5) == 0 && combat_acc.busy == 0 do

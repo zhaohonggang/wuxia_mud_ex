@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.LutouZhang do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N右手托住杖端，一招「拦鹊式」，左掌居中一击，令其凭惯性倒向$n的肩头",
@@ -122,7 +121,8 @@ defmodule Kantele.Combat.Skills.LutouZhang do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练鹿头杖法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -165,6 +165,6 @@ defmodule Kantele.Combat.Skills.LutouZhang do
   def perform_list() do
     %{"tong" => Kantele.Combat.Skills.Performs.LutouZhang.Tong}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

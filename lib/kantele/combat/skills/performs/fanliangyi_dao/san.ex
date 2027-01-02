@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.FanliangyiDao.San do
   @moduledoc """
   华岳三神峰「san」（对照 `kungfu/skill/fanliangyi-dao/san.c`）
-
+  
   反两仪刀法刀法绝招：需装备 `blade` 类武器，连出三刀
   （反转 / 回转 / 飞身跃起），三式均以目标 `parry` 为防御值判定命中。
-
+  
   攻击方算 `ap`（blade 技能）并下发 `combat/perform-incoming`，
   由目标侧 `resolve_incoming` 逐式判定并广播，最后回执忙乱。
-
+  
   核对说明：
   - LPC 首句用 `message_sort`，本引擎统一走 `Broadcast.publish`（同
     `chilian_shenzhang/lian.ex` 惯例）。

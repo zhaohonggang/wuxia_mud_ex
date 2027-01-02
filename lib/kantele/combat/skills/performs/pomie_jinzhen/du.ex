@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PomieJinzhen.Du do
   @moduledoc """
   金针渡劫「du」（对照 `kungfu/skill/pomie-jinzhen/du.c`）
-
+  
   破灭金针暗器绝技：手中须持 throwing 类暗器（≥30 枚）、破灭金针>=150、
   内功>=200、真气>=150、目标存活。掷尽全部暗器，扣 100 内力、忙乱 2。
   命中判定 `random(my_exp) > 目标combat_exp`
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PomieJinzhen.Du do
   再以 `random(my_exp)` / `random(my_exp/2)` / `random(my_exp/4)` 三档各追加
   `4+random(4)`（末档为 `4+random(8)`），上限为暗器数量；造成
   `破灭金针 + random(破灭金针)` 外伤与 `破灭金针/2 + random(破灭金针/2)` 内伤。
-
+  
   核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo`/`eff_status_msg` 与 `hit_ob`
     的附加信息未建模，折算为单次伤害结算；

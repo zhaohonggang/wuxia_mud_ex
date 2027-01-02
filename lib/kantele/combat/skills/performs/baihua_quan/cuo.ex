@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.BaihuaQuan.Cuo do
   @moduledoc """
   perform「百花错乱」（source baihua-quan/cuo.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：unarmed/cuff/strike/claw/hand 任一激发为百花错拳 →
   未持兵器 → neili>=300 → 百花拳>=160 → 目标存活。
   命中判定 `lvl*2/3 - random(lvl)` vs `parry/2`；命中时 `apply/attack` 临时
   加成 `lvl/6`（折算入每击命中），连击数 `10 + random(5)`，前 4 击各有概率
   令目标忙乱 1 回合。攻击方扣 300 内力并忙乱 `1+random(6)`。
-
+  
   核对说明：
   - LPC 的 10~14 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为
     每击 `level/10` 基础伤害 + 命中判定（`apply/attack` 加成并入）；
@@ -47,7 +47,9 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaQuan.Cuo do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -182,7 +184,9 @@ defmodule Kantele.Combat.Skills.Performs.BaihuaQuan.Cuo do
     hit_ap = div(lvl, 2) + count
 
     {damage, _hits, combat} =
-      Enum.reduce(i_count - 1..0, {0, 0, character.meta.combat}, fn j, {damage_acc, hit_acc, combat_acc} ->
+      Enum.reduce((i_count - 1)..0, {0, 0, character.meta.combat}, fn j,
+                                                                      {damage_acc, hit_acc,
+                                                                       combat_acc} ->
         combat_acc =
           if j > 5 and combat_acc.busy <= 0 do
             Combat.start_busy(combat_acc, 1)

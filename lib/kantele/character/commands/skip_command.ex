@@ -95,6 +95,7 @@ defmodule Kantele.Character.SkipCommand do
       # tell_list 存在但为空（已 drain 过）→ 已无历史消息
       Map.has_key?(temp, "tell_list") ->
         conn = clear_buffer(conn, character)
+
         conn
         |> render(CommandView, "text", %{text: @drained})
         |> prompt(CommandView, "prompt", %{})
@@ -102,6 +103,7 @@ defmodule Kantele.Character.SkipCommand do
       # tell_list 从未设置过（从未收到过 tell）→ 空缓冲
       true ->
         conn = clear_buffer(conn, character)
+
         conn
         |> render(CommandView, "text", %{text: @empty_buffer})
         |> prompt(CommandView, "prompt", %{})
@@ -112,7 +114,9 @@ defmodule Kantele.Character.SkipCommand do
   # 找到首条合法的即停。EX 条目为 %{"name", "id", "text"} map。
   defp find_next(list) do
     case list do
-      [] -> {nil, []}
+      [] ->
+        {nil, []}
+
       [entry | rest] ->
         if valid_entry?(entry) do
           {entry, rest}

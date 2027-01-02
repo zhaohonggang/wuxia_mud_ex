@@ -557,11 +557,12 @@ defmodule Kantele.Combat.T2SelfBuffsTest do
 
       assert_receive %Kalevala.Event{
         topic: "combat/perform-incoming",
-        data: %{
-          perform_id: "kuangfeng-jian/sao",
-          level: 150,
-          attacker: %{id: "player-1"}
-        } = data
+        data:
+          %{
+            perform_id: "kuangfeng-jian/sao",
+            level: 150,
+            attacker: %{id: "player-1"}
+          } = data
       }
 
       # LPC: count = random(me->query_skill("kuangfeng-jian", 1))

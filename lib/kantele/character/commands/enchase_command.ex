@@ -144,9 +144,7 @@ defmodule Kantele.Character.EnchaseCommand do
     new_conn
     |> render(CommandView, "text", %{
       text:
-        "你把#{tessera_item.name}镶嵌到了#{weapon_item.name}上，#{weapon_item.name}泛起了一阵#{
-          Craft.chinese_s(Map.get(new_meta, :type))
-        }的光芒！\n"
+        "你把#{tessera_item.name}镶嵌到了#{weapon_item.name}上，#{weapon_item.name}泛起了一阵#{Craft.chinese_s(Map.get(new_meta, :type))}的光芒！\n"
     })
     |> prompt(CommandView, "prompt", %{})
     |> Records.save(new_character)

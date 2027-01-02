@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.ShangjiaDao do
   @moduledoc """
   尚家刀法（对照 `kungfu/skill/shangjia-dao.c`）
-
+  
   刀法载体：`valid_enable("blade")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/shangjia_dao/`。
-
+  
   学习门槛 `valid_learn/2`（max_neili>=350 / force>=50 / blade>=shangjia-dao）与
   练招消耗 `practice_cost`（LPC 扣 qi 50 / neili 35，须持刀）已按 LPC 迁移（2026-10-30）。
   LPC 的须持刀（weapon skill_type=="blade"）检查由 practice 流程把关，未写入 `valid_learn`；招式表已从 LPC 迁移。
@@ -14,7 +14,6 @@ defmodule Kantele.Combat.Skills.ShangjiaDao do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -131,7 +130,8 @@ defmodule Kantele.Combat.Skills.ShangjiaDao do
       character.meta.vitals.neili < 40 ->
         {:error, "你的内力不够练商家刀法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -147,6 +147,6 @@ defmodule Kantele.Combat.Skills.ShangjiaDao do
   def perform_list() do
     %{"juan" => Kantele.Combat.Skills.Performs.ShangjiaDao.Juan}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

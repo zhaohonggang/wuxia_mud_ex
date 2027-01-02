@@ -20,8 +20,26 @@ defmodule Kantele.Character.MapCommand do
   @nor "\e[0m"
 
   @no_break_graphemes [
-    "’", "”", "、", "。", "！", "）", "，", "：", "；", "？",
-    " ", "!", "\"", "'", ")", ",", ".", ":", ";", "?"
+    "’",
+    "”",
+    "、",
+    "。",
+    "！",
+    "）",
+    "，",
+    "：",
+    "；",
+    "？",
+    " ",
+    "!",
+    "\"",
+    "'",
+    ")",
+    ",",
+    ".",
+    ":",
+    ";",
+    "?"
   ]
 
   def run(conn, %{"arg" => arg}) when is_binary(arg) do
@@ -69,15 +87,20 @@ defmodule Kantele.Character.MapCommand do
               |> MapData.to_query_colors()
 
             character = if wizard, do: character, else: start_busy(character, 2)
-            text(put_character(conn, character), MapData.query_map_short(zone) <> "的地图信息：\n" <> result)
+
+            text(
+              put_character(conn, character),
+              MapData.query_map_short(zone) <> "的地图信息：\n" <> result
+            )
           else
             text(conn, "你的地图册中并没有有关 " <> arg <> " 的信息啊！\n")
           end
 
         arg == "all" ->
-          lines = Enum.map(mapped_zones(character), fn zone ->
-            MapData.query_map_short(zone) <> "(" <> @hiy <> zone <> @nor <> ")\n"
-          end)
+          lines =
+            Enum.map(mapped_zones(character), fn zone ->
+              MapData.query_map_short(zone) <> "(" <> @hiy <> zone <> @nor <> ")\n"
+            end)
 
           text(conn, Enum.join(["目前你已经绘制了以下这些地区的地图：\n" | lines]))
 
@@ -105,7 +128,9 @@ defmodule Kantele.Character.MapCommand do
           mapped_zones(character)
           |> Enum.map(fn zone ->
             names = mapped_names(character, zone) || []
-            MapData.query_map_short(zone) <> "(" <> @hiy <> zone <> @nor <> ")\n" <> Enum.join(names, "|") <> "\n"
+
+            MapData.query_map_short(zone) <>
+              "(" <> @hiy <> zone <> @nor <> ")\n" <> Enum.join(names, "|") <> "\n"
           end)
 
         text(conn, "目前你已经绘制了以下这些地点的地图：\n" <> Enum.join(lines))
@@ -187,13 +212,18 @@ defmodule Kantele.Character.MapCommand do
 
       names = (mapped_names(character, outdoors) || []) ++ [name]
       character = put_env(character, [:map, outdoors], names)
-      character = if wizard?(character), do: character, else: start_busy(character, 1 + random_below(3, conn))
 
-      lvl = cond do
-        skill > 200 -> div(skill - 200, 4) + 150
-        skill > 100 -> div(skill - 100, 2) + 100
-        true -> skill
-      end
+      character =
+        if wizard?(character),
+          do: character,
+          else: start_busy(character, 1 + random_below(3, conn))
+
+      lvl =
+        cond do
+          skill > 200 -> div(skill - 200, 4) + 150
+          skill > 100 -> div(skill - 100, 2) + 100
+          true -> skill
+        end
 
       exp = 20 + random_below(20, conn)
       pot_raw = 10 + random_below(div(lvl - 20, 2), conn)
@@ -203,8 +233,11 @@ defmodule Kantele.Character.MapCommand do
       stats_with_pot = Stats.improve_potential(stats, pot_raw, character)
       pot = Stats.potential(stats_with_pot) - Stats.potential(stats)
 
-      stats =
-        %{stats_with_pot | combat_exp: (stats_with_pot.combat_exp || 0) + exp, score: (stats_with_pot.score || 0) + score}
+      stats = %{
+        stats_with_pot
+        | combat_exp: (stats_with_pot.combat_exp || 0) + exp,
+          score: (stats_with_pot.score || 0) + score
+      }
 
       character = %{character | meta: %{character.meta | stats: stats}}
 
@@ -225,7 +258,9 @@ defmodule Kantele.Character.MapCommand do
         end
 
       text =
-        "你精心的绘制了" <> name <> "附近的地形。\n" <>
+        "你精心的绘制了" <>
+          name <>
+          "附近的地形。\n" <>
           @hic <> msg <> "。\n" <> @nor
 
       conn
@@ -287,7 +322,9 @@ defmodule Kantele.Character.MapCommand do
 
   defp mapped_zone(character, arg) do
     cond do
-      Map.has_key?(mapped(character), arg) -> arg
+      Map.has_key?(mapped(character), arg) ->
+        arg
+
       true ->
         zone = MapData.zone_by_short(arg)
         if zone && Map.has_key?(mapped(character), zone), do: zone, else: nil
@@ -303,7 +340,9 @@ defmodule Kantele.Character.MapCommand do
 
   defp rumor_detail(character, topic) do
     case rumor_map(character) do
-      nil -> nil
+      nil ->
+        nil
+
       rumor ->
         case Map.get(rumor, topic) || Map.get(rumor, to_string(topic)) do
           detail when is_binary(detail) -> detail
@@ -329,7 +368,9 @@ defmodule Kantele.Character.MapCommand do
 
   defp room(conn) do
     case Map.get(conn.private || %{}, :map_room) do
-      value when is_map(value) or is_binary(value) -> value
+      value when is_map(value) or is_binary(value) ->
+        value
+
       _ ->
         try do
           Room.snapshot(conn.character.room_id)
@@ -366,12 +407,18 @@ defmodule Kantele.Character.MapCommand do
     opts = []
 
     opts =
-      if Map.has_key?(private, :map_files), do: Keyword.put(opts, :map_to, Map.get(private, :map_files)), else: opts
+      if Map.has_key?(private, :map_files),
+        do: Keyword.put(opts, :map_to, Map.get(private, :map_files)),
+        else: opts
 
     opts =
-      if Map.has_key?(private, :map_outdoors), do: Keyword.put(opts, :outdoors, Map.get(private, :map_outdoors)), else: opts
+      if Map.has_key?(private, :map_outdoors),
+        do: Keyword.put(opts, :outdoors, Map.get(private, :map_outdoors)),
+        else: opts
 
-    if Map.has_key?(private, :map_no_map), do: Keyword.put(opts, :no_map, Map.get(private, :map_no_map)), else: opts
+    if Map.has_key?(private, :map_no_map),
+      do: Keyword.put(opts, :no_map, Map.get(private, :map_no_map)),
+      else: opts
   end
 
   defp broadcast(conn, value, except) do

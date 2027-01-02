@@ -92,7 +92,7 @@ defmodule Kantele.Combat.SkillsKuangfengJianTest do
 
       for _ <- 1..20 do
         assert KuangfengJian.query_action(300, rng(), attacker) ==
-               KuangfengJian.query_action(300, rng())
+                 KuangfengJian.query_action(300, rng())
       end
     end
 

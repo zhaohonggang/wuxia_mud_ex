@@ -115,7 +115,9 @@ defmodule Kantele.Combat.Skills.TanzhiShentong do
       {damage, nil}
     else
       ap = Map.get(attacker.skills, "force", 0)
-      dp = div(Map.get(victim.skills, "parry", 0), 2) + Map.get(victim.skills, "tanzhi-shentong", 0)
+
+      dp =
+        div(Map.get(victim.skills, "parry", 0), 2) + Map.get(victim.skills, "tanzhi-shentong", 0)
 
       if div(ap, 2) + rng.(max(ap, 1)) - 1 < dp do
         {0, "$n不理会$N的攻势，随意弹出一指，指劲正指向$N招式中的破绽。\n"}
@@ -141,7 +143,8 @@ defmodule Kantele.Combat.Skills.TanzhiShentong do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练弹指神通。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -167,11 +170,21 @@ defmodule Kantele.Combat.Skills.TanzhiShentong do
     jingluo = Map.get(attacker.skills, "jingluo-xue", 0)
 
     cond do
-      damage_bonus < 150 -> {0, nil}
-      me_neili < 800 -> {0, nil}
-      skill < 100 -> {0, nil}
-      jingluo < 100 -> {0, nil}
-      Map.get(victim, :busy, 0) > 0 -> {0, nil}
+      damage_bonus < 150 ->
+        {0, nil}
+
+      me_neili < 800 ->
+        {0, nil}
+
+      skill < 100 ->
+        {0, nil}
+
+      jingluo < 100 ->
+        {0, nil}
+
+      Map.get(victim, :busy, 0) > 0 ->
+        {0, nil}
+
       true ->
         name = Enum.at(@xue_names, Skill.lpc_random(rng, length(@xue_names)))
         wound = div(damage_bonus - 100, 4)

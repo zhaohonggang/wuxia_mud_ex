@@ -306,8 +306,7 @@ defmodule Kantele.Character.WenxuanCommand do
       meta = character.meta
       env = Map.get(meta, :env) || %{}
 
-      read_map =
-        Map.get(env, :analecta_last_read) || Map.get(env, "analecta_last_read") || %{}
+      read_map = Map.get(env, :analecta_last_read) || Map.get(env, "analecta_last_read") || %{}
 
       read_map =
         read_map
@@ -327,8 +326,7 @@ defmodule Kantele.Character.WenxuanCommand do
   defp analecta_last_read(character, year) do
     env = Map.get(character.meta, :env) || %{}
 
-    read_map =
-      Map.get(env, :analecta_last_read) || Map.get(env, "analecta_last_read") || %{}
+    read_map = Map.get(env, :analecta_last_read) || Map.get(env, "analecta_last_read") || %{}
 
     case Map.get(read_map, year) || Map.get(read_map, to_string(year)) do
       value when is_integer(value) -> value

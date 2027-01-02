@@ -15,7 +15,8 @@ defmodule Kantele.Character.TouchCommandTest do
     def run(conn, _params), do: %{conn | private: Map.put(conn.private, :touched, true)}
   end
 
-  defp sword_instance, do: F.instance(id: "inst-1", item: F.item(id: "item:changjian", name: "长剑"))
+  defp sword_instance,
+    do: F.instance(id: "inst-1", item: F.item(id: "item:changjian", name: "长剑"))
 
   defp bell_instance, do: F.instance(id: "inst-2", item: F.item(id: "item:zhong", name: "铜钟"))
 
@@ -44,18 +45,29 @@ defmodule Kantele.Character.TouchCommandTest do
 
   describe "物品自定义 do_touch 分发" do
     test "背包里的物品走 LPC 兜底文案" do
-      conn = run("长剑", inventory: [sword_instance()], items: %{"item:changjian" => F.item(id: "item:changjian", name: "长剑")})
+      conn =
+        run("长剑",
+          inventory: [sword_instance()],
+          items: %{"item:changjian" => F.item(id: "item:changjian", name: "长剑")}
+        )
+
       assert F.output_text(conn) == "你摸了一下长剑。\n"
     end
 
     test "房间地上的物品走 LPC 兜底文案" do
-      conn = run("铜钟", [], room_items: [bell_instance()], items: %{"item:zhong" => F.item(id: "item:zhong", name: "铜钟")})
+      conn =
+        run("铜钟", [],
+          room_items: [bell_instance()],
+          items: %{"item:zhong" => F.item(id: "item:zhong", name: "铜钟")}
+        )
+
       assert F.output_text(conn) == "你摸了一下铜钟。\n"
     end
 
     test "注册了 do_touch handler 则调用" do
       conn =
-        run("铜钟",
+        run(
+          "铜钟",
           [],
           room_items: [bell_instance()],
           items: %{"item:zhong" => F.item(id: "item:zhong", name: "铜钟")},

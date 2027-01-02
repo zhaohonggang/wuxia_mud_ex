@@ -15,7 +15,8 @@ defmodule Kantele.Character.StabCommandTest do
     def run(conn, _params), do: %{conn | private: Map.put(conn.private, :stabbed, true)}
   end
 
-  defp sword_instance, do: F.instance(id: "inst-1", item: F.item(id: "item:changjian", name: "长剑"))
+  defp sword_instance,
+    do: F.instance(id: "inst-1", item: F.item(id: "item:changjian", name: "长剑"))
 
   defp run(arg, player_opts \\ [], conn_opts \\ []) do
     p = F.player(player_opts)
@@ -49,9 +50,13 @@ defmodule Kantele.Character.StabCommandTest do
   describe "物品自定义 do_stab 分发" do
     test "注册了 do_stab handler 则调用" do
       conn =
-        run("长剑",
-          [inventory: [sword_instance()], items: %{"item:changjian" => F.item(id: "item:changjian", name: "长剑")}],
-          [handlers: %{"do_stab" => {TestStab, :run}}]
+        run(
+          "长剑",
+          [
+            inventory: [sword_instance()],
+            items: %{"item:changjian" => F.item(id: "item:changjian", name: "长剑")}
+          ],
+          handlers: %{"do_stab" => {TestStab, :run}}
         )
 
       assert Map.get(conn.private, :stabbed) == true

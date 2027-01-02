@@ -17,7 +17,6 @@ defmodule Kantele.Combat.Skills.LuoyingShenjian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N使一招「落英缤纷」，身形向上飘起，手中$w幻出万点剑花撒向$n",
@@ -108,7 +107,8 @@ defmodule Kantele.Combat.Skills.LuoyingShenjian do
       character.meta.vitals.neili < 35 ->
         {:error, "你的内力不够练落英神剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -148,9 +148,9 @@ defmodule Kantele.Combat.Skills.LuoyingShenjian do
   def perform_list() do
     %{"sui" => Kantele.Combat.Skills.Performs.LuoyingShenjian.Sui}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

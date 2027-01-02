@@ -33,7 +33,7 @@ defmodule Kantele.World.InquiryHandlers.JobsJob do
     "city:shuyuan" => "job/copy",
     "city:garments" => "job/sew",
     "guanwai:shichang" => "job/move",
-    "hangzhou:kuangshan" => "job/mine",
+    "hangzhou:kuangshan" => "job/mine"
   }
 
   @assign_texts %{

@@ -52,7 +52,8 @@ defmodule Kantele.Combat.Skills.ChuancaiJiyi do
       character.meta.vitals.jing < 50 ->
         {:error, "你的精神不济，无法锻炼手艺。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

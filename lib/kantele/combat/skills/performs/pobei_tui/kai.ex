@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PobeiTui.Kai do
   @moduledoc """
   perform「五岳为开」（对照 `kungfu/skill/pobei-tui/kai.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 空手 → 内功>=150 →
   破碑腿>=100 → 激发 unarmed 为破碑腿 → 准备 unarmed 为破碑腿 →
   真气>=150 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PobeiTui.Kai do
   `random(内功 + 拳脚) > 目标内功`：命中则广播「全然分辨不清真伪…」并取
   `count = 破碑腿/5`，否则广播「丝毫不受腿影的干扰，。」且 `count = 0`；
   随后连出 4 击，收招忙乱 `random(4)`。
-
+  
   核对说明：
   - `me->add_temp("apply/attack", ±count)` 的临时加成折入目标侧逐击命中判定
     （攻击方本地 temp 对远程结算无意义），收招的 `-count` 不再重复落账
@@ -276,6 +276,7 @@ defmodule Kantele.Combat.Skills.Performs.PobeiTui.Kai do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

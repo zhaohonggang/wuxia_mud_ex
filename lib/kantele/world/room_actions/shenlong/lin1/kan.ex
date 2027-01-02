@@ -57,7 +57,10 @@ defmodule Kantele.World.RoomActions.Shenlong.Lin1.Kan do
         Trigger.render(conn, @no_weapon)
 
       Trigger.weapon_skill_type(char) not in ["blade", "sword"] ->
-        Trigger.render(conn, String.replace(@wrong_weapon_tpl, "%s", Trigger.weapon_name(char) || ""))
+        Trigger.render(
+          conn,
+          String.replace(@wrong_weapon_tpl, "%s", Trigger.weapon_name(char) || "")
+        )
 
       true ->
         chop(conn, char)

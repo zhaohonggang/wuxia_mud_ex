@@ -1,7 +1,7 @@
 defmodule Kantele.World.RiyueRenTeachingTest do
   @moduledoc """
   #日月 任我行（LPC `kungfu/class/riyue/ren.c`）回填 + 门控联验。
-
+  
   覆盖三层：
     1. UCL 数据（Loader 归一）：5 门绝招 `gate_order = "lpc_ren"` + `force_deny`/
        `skill_level_deny` + `improve_skills` + `requires_performs` + `learned` + `msg_one`；
@@ -23,7 +23,7 @@ defmodule Kantele.World.RiyueRenTeachingTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp ren(world), do: Enum.find(world.characters, fn c -> c.name == "任我行" end)

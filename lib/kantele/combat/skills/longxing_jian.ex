@@ -20,13 +20,83 @@ defmodule Kantele.Combat.Skills.LongxingJian do
   # LPC `query_skill_name/1` 按 lvl 倒序查 action 表（longxing-jian.c:92）。
   # LPC `query_action/2` 随机选表中任意一式。EX 用 skill_name_from/pick_action 对齐。
   @actions [
-    %{"action" => "$N使一招「苍龙无形」手中$w一提，插向$n的$l", "force" => 150, "attack" => 0, "dodge" => 0, "parry" => 40, "damage" => 40, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "苍龙无形"},
-    %{"action" => "$N使出「飞龙擎天」，身形微弓,手中$w倏的向$n的$l戳去", "force" => 250, "attack" => 0, "dodge" => 80, "parry" => 10, "damage" => 50, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "飞龙擎天"},
-    %{"action" => "$N身子微曲，左足反踢，乘势转身，使一招「龙形万裂」，右手$w已戳向$n$l", "force" => 250, "attack" => 0, "dodge" => 80, "parry" => 20, "damage" => 60, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "龙形万裂"},
-    %{"action" => "$N使一式「神龙初现」，身子往下一缩,$w掠过其咽喉,急奔$n急射而来", "force" => 450, "attack" => 0, "dodge" => 90, "parry" => 0, "damage" => 170, "lvl" => 100, "damage_type" => "刺伤", "skill_name" => "神龙初现"},
-    %{"action" => "$N忽的在地上一个筋斗,使一招「金龙腾空」,从$n胯下钻过,手中$w直击$n", "force" => 350, "attack" => 0, "dodge" => 80, "parry" => 70, "damage" => 180, "lvl" => 0, "damage_type" => "刺伤", "skill_name" => "金龙腾空"},
-    %{"action" => "$N双腿一缩，似欲跪拜，一招「龙飞凤舞」左手抓向$n右脚足踝，右手$w直击$n小腹", "force" => 400, "attack" => 0, "dodge" => 80, "parry" => -10, "damage" => 80, "lvl" => 0, "damage_type" => "内伤", "skill_name" => "龙飞凤舞"},
-    %{"action" => "$N突然一个倒翻筋斗，一招「狄青降龙」，双腿一分，跨在肩头，双掌直击$n", "force" => 400, "attack" => 0, "dodge" => 90, "parry" => 30, "damage" => 90, "lvl" => 0, "damage_type" => "内伤", "skill_name" => "狄青降龙"}
+    %{
+      "action" => "$N使一招「苍龙无形」手中$w一提，插向$n的$l",
+      "force" => 150,
+      "attack" => 0,
+      "dodge" => 0,
+      "parry" => 40,
+      "damage" => 40,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "苍龙无形"
+    },
+    %{
+      "action" => "$N使出「飞龙擎天」，身形微弓,手中$w倏的向$n的$l戳去",
+      "force" => 250,
+      "attack" => 0,
+      "dodge" => 80,
+      "parry" => 10,
+      "damage" => 50,
+      "lvl" => 0,
+      "damage_type" => "刺伤",
+      "skill_name" => "飞龙擎天"
+    },
+    %{
+      "action" => "$N身子微曲，左足反踢，乘势转身，使一招「龙形万裂」，右手$w已戳向$n$l",
+      "force" => 250,
+      "attack" => 0,
+      "dodge" => 80,
+      "parry" => 20,
+      "damage" => 60,
+      "lvl" => 0,
+      "damage_type" => "刺伤",
+      "skill_name" => "龙形万裂"
+    },
+    %{
+      "action" => "$N使一式「神龙初现」，身子往下一缩,$w掠过其咽喉,急奔$n急射而来",
+      "force" => 450,
+      "attack" => 0,
+      "dodge" => 90,
+      "parry" => 0,
+      "damage" => 170,
+      "lvl" => 100,
+      "damage_type" => "刺伤",
+      "skill_name" => "神龙初现"
+    },
+    %{
+      "action" => "$N忽的在地上一个筋斗,使一招「金龙腾空」,从$n胯下钻过,手中$w直击$n",
+      "force" => 350,
+      "attack" => 0,
+      "dodge" => 80,
+      "parry" => 70,
+      "damage" => 180,
+      "lvl" => 0,
+      "damage_type" => "刺伤",
+      "skill_name" => "金龙腾空"
+    },
+    %{
+      "action" => "$N双腿一缩，似欲跪拜，一招「龙飞凤舞」左手抓向$n右脚足踝，右手$w直击$n小腹",
+      "force" => 400,
+      "attack" => 0,
+      "dodge" => 80,
+      "parry" => -10,
+      "damage" => 80,
+      "lvl" => 0,
+      "damage_type" => "内伤",
+      "skill_name" => "龙飞凤舞"
+    },
+    %{
+      "action" => "$N突然一个倒翻筋斗，一招「狄青降龙」，双腿一分，跨在肩头，双掌直击$n",
+      "force" => 400,
+      "attack" => 0,
+      "dodge" => 90,
+      "parry" => 30,
+      "damage" => 90,
+      "lvl" => 0,
+      "damage_type" => "内伤",
+      "skill_name" => "狄青降龙"
+    }
   ]
 
   @impl true
@@ -82,7 +152,8 @@ defmodule Kantele.Combat.Skills.LongxingJian do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够练龙形剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

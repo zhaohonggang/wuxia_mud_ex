@@ -130,6 +130,7 @@ defmodule Kantele.World.Trap.ShaolinGate do
     env = Map.get(meta, :env) || %{}
     combat = Map.get(meta, :combat) || %{}
     temp = Map.get(combat, :temp) || %{}
+
     Map.get(env, key) || Map.get(env, to_string(key)) ||
       Map.get(temp, key) || Map.get(temp, to_string(key)) ||
       Map.get(combat, key) || Map.get(combat, to_string(key)) || 0

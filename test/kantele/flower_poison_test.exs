@@ -111,7 +111,11 @@ defmodule Kantele.FlowerPoisonTest do
 
     test "气/精不足 25 时记死因并归零（玩家侧不直接处决），且不结算伤害" do
       {:ok, out} =
-        FlowerPoison.do_effect(state(duration: 5, jing: 0, qi: 10, max_jing: 0, max_qi: 10), @cnd, nil)
+        FlowerPoison.do_effect(
+          state(duration: 5, jing: 0, qi: 10, max_jing: 0, max_qi: 10),
+          @cnd,
+          nil
+        )
 
       assert out.condition_die_reason == "断肠花毒发作，不治身亡了"
       assert duration_of(out) == 0

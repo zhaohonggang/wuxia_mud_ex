@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Qufeng do
   @moduledoc """
   武学实装「qufeng」（源 qufeng.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：valid_enable(_usage) 返回 false（LPC 无 valid_enable 覆盖，基类默认）。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -31,6 +31,7 @@ defmodule Kantele.Combat.Skills.Qufeng do
 
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   def actions(), do: @actions
+
   @doc """
   学习门槛（对照 `qufeng.c` valid_learn，LPC 以 `return 1` 收尾，全显式门）
   """
@@ -41,8 +42,10 @@ defmodule Kantele.Combat.Skills.Qufeng do
     cond do
       Stats.skill(stats, "yunv-xinfa") < 30 ->
         {:error, "你的玉女心法火候不够，无法学驱蜂之术。\n"}
+
       not is_integer(max_neili) or max_neili < 300 ->
         {:error, "你的内力太弱，无法学习驱蜂之术。\n"}
+
       true ->
         :ok
     end
@@ -50,6 +53,6 @@ defmodule Kantele.Combat.Skills.Qufeng do
 
   defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
     do: max_neili
-  defp max_neili_of(_), do: nil
 
+  defp max_neili_of(_), do: nil
 end

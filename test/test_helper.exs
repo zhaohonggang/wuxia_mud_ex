@@ -38,8 +38,14 @@ if db_available do
     )
   end
 else
-  IO.puts("[test_helper] Database unavailable, skipping DB cleanup. Pure-function tests can still run.")
+  IO.puts(
+    "[test_helper] Database unavailable, skipping DB cleanup. Pure-function tests can still run."
+  )
 end
+
+# 创建全局 world 缓存表（仅在测试会话内有效），避免各测试文件重复
+# 调用 Kantele.World.TestWorld.load()（单次 ~500 MB BEAM）导致容器 OOM。
+:ets.new(:kantele_test_world, [:named_table, :public])
 
 ExUnit.start()
 

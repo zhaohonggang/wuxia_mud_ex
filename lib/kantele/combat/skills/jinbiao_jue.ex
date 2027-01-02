@@ -55,7 +55,8 @@ defmodule Kantele.Combat.Skills.JinbiaoJue do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够，没有办法练习金镖诀。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 end

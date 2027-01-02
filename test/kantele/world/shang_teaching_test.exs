@@ -1,10 +1,10 @@
 defmodule Kantele.World.ShangTeachingTest do
   @moduledoc """
   #1031 商家堡（shang）教学门控定向测试。
-
+  
   数据来源：LPC `kungfu/class/shang/{shang.h,ming.c,tai.c,zhen.c}` 与
   `d/shaolin/{shang_dating.c,shang_men.c}`。重点锁定：
-
+  
     1. `shang.h::permit_recruit` 无条件 `return 0` → 商剑鸣 / 商老太 `deny_all = true`
        + 逐字 `deny_msg`（不可达的改名/经验/杀气/内功门全部关闭）；
        商宝震 LPC 不调 permit_recruit，自己 `command("shake")` + say 回绝 → 也须 deny_all；
@@ -23,7 +23,7 @@ defmodule Kantele.World.ShangTeachingTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   # loader 给 NPC 分配的运行时 id 是短 uuid（`zone_id` 另存在 meta.zone_id），
@@ -251,7 +251,7 @@ defmodule Kantele.World.ShangTeachingTest do
     @handler Kalevala.World.Room.Callbacks.Kantele.World.Room
 
     setup do
-      world = Loader.load()
+      world = Kantele.World.TestWorld.load()
 
       Enum.each(world.zones, fn
         %{id: _} = zone -> Kantele.World.ZoneCache.cache(zone)

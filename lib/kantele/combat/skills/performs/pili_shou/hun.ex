@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PiliShou.Hun do
   @moduledoc """
   perform「天地混元」（对照 `kungfu/skill/pili-shou/hun.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 混元霹雳手>=140 →
   内功>=160 → 内力上限>=2400 → 真气>=340 → 准备 hand 为混元霹雳手 →
   目标存活。
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.PiliShou.Hun do
   攻击方扣 300 真气并忙乱 `1 + random(2)`，目标受
   `do_damage(UNARMED_ATTACK, damage, 70)`；否则攻击方扣 200 真气并忙乱 3，
   广播「躲过了必杀一击」文案。
-
+  
   核对说明：
   - `ap` 在攻击方算好经事件 data 下发，`dp` 在目标侧计算（同
     `pangu_qishi/kai.ex`）；
@@ -206,7 +206,12 @@ defmodule Kantele.Combat.Skills.Performs.PiliShou.Hun do
     if div(ap, 2) + Engine.rand(rng, ap) > dp do
       Performs.feedback(attacker, 300, 1 + Engine.rand(rng, 2))
       damage = ap + Engine.rand(rng, div(ap, 2))
-      vitals = character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage * 70, 100))
+
+      vitals =
+        character.meta.vitals
+        |> Vitals.damage(:qi, damage)
+        |> Vitals.wound(:qi, div(damage * 70, 100))
+
       character = %{character | meta: %{character.meta | vitals: vitals}}
 
       conn
@@ -225,6 +230,7 @@ defmodule Kantele.Combat.Skills.Performs.PiliShou.Hun do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // 天地混元
   # 

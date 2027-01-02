@@ -40,7 +40,8 @@ defmodule Kantele.World.RoomActions.Shaolin.Beilin2.Move do
   @impl true
   def run(conn, %{trailing: arg}) do
     cond do
-      String.trim(arg) != "stone" -> :not_handled
+      String.trim(arg) != "stone" ->
+        :not_handled
 
       DynamicExit.open?(@self_room, @dir) ->
         MoveStone.render(conn, @already_open)

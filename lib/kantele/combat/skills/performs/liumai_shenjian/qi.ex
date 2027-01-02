@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Qi do
   @moduledoc """
   perform「无形剑气」（source liumai-shenjian/qi.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 内功>=420 → 最大内力>=5000 →
   真气>=500 → 六脉神剑>=200 → 准备 finger 为六脉神剑 → 目标存活。
   起手广播为单段合并文案；命中判定 `ap*2/3 + random(ap) > dp`（ap = finger，
   dp = 目标 force）；命中伤害 `ap + random(ap/2)`，并按**目标手中兵器**分三档：
   无兵器/针类 86% 外伤、坚硬兵器（damage>180 或锤类）74%、普通兵器 55% 且兵器
   碎裂脱手；命中扣 400 真气。攻击方无条件忙乱 3。
-
+  
   核对说明：
   - `do_damage(UNARMED_ATTACK, damage, percent, msg)` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, div(damage*percent, 100))`；
@@ -234,10 +234,18 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Qi do
   # `is_item_make()` 未建模；脱手折算为 `Combat.unequip(:weapon)`。
   defp weapon_branch(weapon, combat) do
     cond do
-      not is_map(weapon) -> {86, combat}
-      Map.get(weapon, :skill_type) == "pin" -> {86, combat}
-      Map.get(weapon, :damage, 0) > 180 -> {74, combat}
-      Map.get(weapon, :skill_type) == "hammer" -> {74, combat}
+      not is_map(weapon) ->
+        {86, combat}
+
+      Map.get(weapon, :skill_type) == "pin" ->
+        {86, combat}
+
+      Map.get(weapon, :damage, 0) > 180 ->
+        {74, combat}
+
+      Map.get(weapon, :skill_type) == "hammer" ->
+        {74, combat}
+
       true ->
         # LPC: weapon->move(environment(me));（兵器脱手）
         #      weapon->set("no_wield", weapon->name() + "已经碎掉了，没法装备了。\n");
@@ -261,7 +269,10 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Qi do
   #      + name + HIR "直震得$n" HIR "狂吐鲜血，五脏六腑都要翻转过来！\n"
   # （name 出现两次，文案被拆成三段）
   defp hit_message(74, weapon_name) do
-    "$n横" <> weapon_name <> "试图招架，怎奈这股剑气如此犀利，透过" <> weapon_name <>
+    "$n横" <>
+      weapon_name <>
+      "试图招架，怎奈这股剑气如此犀利，透过" <>
+      weapon_name <>
       "直震得$n狂吐鲜血，五脏六腑都要翻转过来！\n"
   end
 
@@ -269,7 +280,10 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Qi do
   #      HIR "碎成数截，激飞上天！\n$n" HIR "连退" "几步，“哇”的吐了一口鲜血，脸色变的惨白。\n"
   # （name 出现两次，文案被拆成三段）
   defp hit_message(_percent, weapon_name) do
-    "$n横转" <> weapon_name <> "，挡在胸前，只听啪啦一声，" <> weapon_name <>
+    "$n横转" <>
+      weapon_name <>
+      "，挡在胸前，只听啪啦一声，" <>
+      weapon_name <>
       "碎成数截，激飞上天！\n$n连退几步，“哇”的吐了一口鲜血，脸色变的惨白。\n"
   end
 
@@ -278,6 +292,7 @@ defmodule Kantele.Combat.Skills.Performs.LiumaiShenjian.Qi do
   defp miss_message do
     "可是$p内功颇为深厚，轻轻将这道剑气化解于无形。\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // qi.c 无形剑气
   # 

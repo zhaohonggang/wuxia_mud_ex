@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Yuce do
   @moduledoc """
   perform「御策诀」（对照 `kungfu/skill/never-defeated/perform/yuce.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 手持 throwing 类暗器（余量>=1）→
   不败神功>=100 → 真气>=150 → 目标存活。
   攻击方扣 120 真气、消耗 1 枚暗器并发起手广播（含 `base_unit` 与暗器名）；
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Yuce do
   （`my_exp = 攻击方 combat_exp + 不败神功*不败神功/10*不败神功`）：
   命中则目标 qi **上限伤** `不败神功/2 + random(不败神功/2)`（仅 wound、无 damage），
   并广播命中文案；未命中则广播闪避文案。
-
+  
   核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；

@@ -105,7 +105,7 @@ defmodule Kantele.NPC.Hunter do
     # 显示等级 = floor(sqrt(累计点数))，累计点数以 等级² 估算。故单层教学收益约为
     # floor(sqrt(原等级² + add)) - 原等级（递减收益，与 LPC 一致）。
     learned_skill = Stats.skill(stats, "hunting")
-    new_level = learned_skill * learned_skill + add |> :math.sqrt() |> floor()
+    new_level = (learned_skill * learned_skill + add) |> :math.sqrt() |> floor()
     gain = new_level - learned_skill
 
     stats =

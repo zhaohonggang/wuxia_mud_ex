@@ -47,7 +47,6 @@ defmodule Kantele.World.RoomActions.VehicleTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.VehicleTest do
   @moduledoc """
   P5-8 / 通信中继·载具：`on_board` 定时载具（heimuya 吊篮 + guiyun 渡船）移植测试。
@@ -337,4 +336,3 @@ defmodule Kantele.World.RoomActions.VehicleTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.HujiaDaofa.Cang do
   @moduledoc """
   perform「八方藏刀势」（source hujia-daofa/cang.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 兵器为刀 →
   基本内功>=250 → 胡家刀法>=180 → 激发 blade 为胡家刀法 → 真气>=200 →
   目标存活。起手广播后判定 `random(blade) > 目标 parry/2`：
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HujiaDaofa.Cang do
   攻击方扣 220 真气、`apply/attack += count`（结算后还原）、忙乱 `1+random(8)`，
   连出 8 击（`COMBAT_D->do_attack`），每击前 `random(3)==1` 且目标非忙时
   令目标忙乱 1。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `add_temp("apply/attack", count)` 折算为命中判定 `ap = 基本刀法 + count`
@@ -260,6 +260,7 @@ defmodule Kantele.Combat.Skills.Performs.HujiaDaofa.Cang do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # 

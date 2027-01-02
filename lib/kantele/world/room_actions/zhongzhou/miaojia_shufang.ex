@@ -221,7 +221,8 @@ defmodule Kantele.World.RoomActions.Zhongzhou.MiaojiaShufang do
     end
   end
 
-  defp skill_level(stats, hyphen), do: skill_level(stats, hyphen, String.replace(hyphen, "-", "_"))
+  defp skill_level(stats, hyphen),
+    do: skill_level(stats, hyphen, String.replace(hyphen, "-", "_"))
 
   defp skill_level(stats, hyphen, underscore),
     do: max(Stats.skill(stats, hyphen), Stats.skill(stats, underscore))

@@ -64,7 +64,7 @@ defmodule Kantele.World.Casino do
       state.status != 1 ->
         {:error, "庄家赔笑道：现在正在赌呢，请你稍等片刻。\n"}
 
-      not (kind in @kinds) ->
+      kind not in @kinds ->
         {:error, "庄家皱眉道：你要押哪一种骰？\n"}
 
       amount < 1 ->
@@ -104,10 +104,12 @@ defmodule Kantele.World.Casino do
   """
   def finish(state) do
     {winner, total} = resolve(state.big, state.res)
-    payouts = Enum.map(state.bettors, fn b ->
-      won = b.kind == winner
-      b |> Map.put(:won, won) |> Map.put(:payout, if(won, do: total * b.amount, else: 0))
-    end)
+
+    payouts =
+      Enum.map(state.bettors, fn b ->
+        won = b.kind == winner
+        b |> Map.put(:won, won) |> Map.put(:payout, if(won, do: total * b.amount, else: 0))
+      end)
 
     {%{state | status: 0, bettors: []}, winner, total, payouts}
   end
@@ -118,7 +120,7 @@ defmodule Kantele.World.Casino do
       r1 == b1 and r2 == b2 -> {"tc", 36}
       r1 == r2 and rem(r1, 2) == 0 -> {"sd", 12}
       r1 + r2 == 7 -> {"qx", 6}
-      r1 + r2 in [3, 5, 9, 11] -> {"sx", 3}
+      (r1 + r2) in [3, 5, 9, 11] -> {"sx", 3}
       true -> {"none", 0}
     end
   end

@@ -52,20 +52,18 @@ defmodule Kantele.T5PreparedGatesTest do
     # huashan-jian enable sword/parry，不 enable unarmed
     {:error, reason} =
       Kantele.Character.Stats.prepare_perform(base, "unarmed", "huashan-jian/jie")
+
     assert String.contains?(reason, "不能预备到 unarmed")
 
     # taiji-quan enable unarmed/parry，不 enable sword
-    {:error, reason} =
-      Kantele.Character.Stats.prepare_perform(base, "sword", "taiji-quan/chan")
+    {:error, reason} = Kantele.Character.Stats.prepare_perform(base, "sword", "taiji-quan/chan")
     assert String.contains?(reason, "不能预备到 sword")
 
     # 有效组合应放行
-    {:ok, stats} =
-      Kantele.Character.Stats.prepare_perform(base, "sword", "huashan-jian/jie")
+    {:ok, stats} = Kantele.Character.Stats.prepare_perform(base, "sword", "huashan-jian/jie")
     assert Kantele.Character.Stats.prepared_perform(stats, "sword") == "huashan-jian/jie"
 
-    {:ok, stats} =
-      Kantele.Character.Stats.prepare_perform(stats, "unarmed", "taiji-quan/chan")
+    {:ok, stats} = Kantele.Character.Stats.prepare_perform(stats, "unarmed", "taiji-quan/chan")
     assert Kantele.Character.Stats.prepared_perform(stats, "unarmed") == "taiji-quan/chan"
   end
 

@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.MantianXing.Shan do
   @moduledoc """
   星光闪烁「shan」（对照 `kungfu/skill/mantian-xing/shan.c`）
-
+  
   满天星暗器绝技：手中须持 throwing 类暗器（≥3 枚）、满天星>=100、真气>=100、
   目标存活。扣 80 内力、掷出 3 枚暗器后，命中判定
   `random(my_exp) > 目标combat_exp`（`my_exp = combat_exp + 满天星³/10`）：
   命中造成 `满天星/3 + random(满天星/3)` 外伤；未命中则被闪过。攻击方忙乱 2。
-
+  
   核对说明：
   - `COMBAT_D->clear_ahinfo`/`query_ahinfo`/`eff_status_msg` 与 `hit_ob`
     的附加信息未建模，折算为单次 wound 结算；

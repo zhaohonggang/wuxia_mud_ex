@@ -122,7 +122,9 @@ defmodule Kantele.Combat.Skills.Performs.DagouBang.Chuo do
     conn = Broadcast.publish(conn, start_msg, n1: character.name, n2: target.name)
 
     ap = Stats.skill(stats, "staff") + Stats.skill(stats, "martial-cognize")
-    dp = Stats.skill(target.meta.stats, "dodge") + Stats.skill(target.meta.stats, "martial-cognize")
+
+    dp =
+      Stats.skill(target.meta.stats, "dodge") + Stats.skill(target.meta.stats, "martial-cognize")
 
     send(target.pid, %Event{
       from_pid: self(),

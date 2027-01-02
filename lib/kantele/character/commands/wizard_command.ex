@@ -33,8 +33,7 @@ defmodule Kantele.Character.WizardCommand do
           CommandView,
           "text",
           %{
-            text:
-              "巫师模式切换（EX 占位，底层巫师模式状态持久化留待后续补齐）。\n"
+            text: "巫师模式切换（EX 占位，底层巫师模式状态持久化留待后续补齐）。\n"
           }
         )
     end

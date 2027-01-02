@@ -24,7 +24,6 @@ defmodule Kantele.World.RoomActions.City.BetTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.City.BetTest do
   @moduledoc """
   P5-9 #9 一次性场景：赌场 `bet`（移植自 `d/city/bet.c`）。
@@ -75,7 +74,9 @@ defmodule Kantele.World.RoomActions.City.BetTest do
 
     test "非 do_bet 动词 → :not_handled（不接管全局命令）" do
       conn = conn("some:room", "p1", "张三")
-      assert Bet.run(conn, %{verb: "do_something", trailing: "", room_id: "some:room"}) == :not_handled
+
+      assert Bet.run(conn, %{verb: "do_something", trailing: "", room_id: "some:room"}) ==
+               :not_handled
     end
 
     test "无角色上下文 → :not_handled" do
@@ -93,6 +94,7 @@ defmodule Kantele.World.RoomActions.City.BetTest do
   describe "changan:duchang 第二赌场实例（复用 City.Bet）" do
     test "下注：扣铜钱 + 记入房间状态 + 广播 vision（庄家 id 为 changan:zhuangjia）" do
       room_id = "changan:duchang:test#{System.unique_integer([:positive])}"
+
       # 长安本地庄家 NPC：id 含 zhuangjia、name 为「庄家」，与 UCL room_characters 一致
       start_supervised!(
         {FakeRoom,
@@ -128,6 +130,7 @@ defmodule Kantele.World.RoomActions.City.BetTest do
   describe "do_bet 接线" do
     test "庄家不在场 → 拒绝", %{room_id: base} do
       room_id = base <> "-nodlr"
+
       # 第二个 FakeRoom 需指定独立 child id，避免与 setup 里那个（默认 id 同为 FakeRoom）冲突
       start_supervised!({FakeRoom, {room_id, []}}, id: :bet_nodlr)
 
@@ -226,18 +229,21 @@ defmodule Kantele.World.RoomActions.City.BetTest do
 
     test "place_bet/4：非押注窗口" do
       state = %{status: 2, big: {1, 2}, res: [3, 4], bettors: []}
+
       assert Casino.place_bet(state, %{id: "p1", name: "张三"}, "tc", 10) ==
                {:error, "庄家赔笑道：现在正在赌呢，请你稍等片刻。\n"}
     end
 
     test "place_bet/4：种类非法" do
       state = %{status: 1, big: {1, 2}, res: nil, bettors: []}
+
       assert Casino.place_bet(state, %{id: "p1", name: "张三"}, "xx", 10) ==
                {:error, "庄家皱眉道：你要押哪一种骰？\n"}
     end
 
     test "place_bet/4：数量 < 1" do
       state = %{status: 1, big: {1, 2}, res: nil, bettors: []}
+
       assert Casino.place_bet(state, %{id: "p1", name: "张三"}, "tc", 0) ==
                {:error, "庄家皱眉道：那么少？不够，不够，再多押点。\n"}
     end
@@ -357,8 +363,10 @@ defmodule Kantele.World.RoomActions.City.BetTest do
 
       assert winner == "tc"
       # p1 头彩命中 360；p2 双对未中 0
-      assert [%{player_id: "p1", won: true, payout: 360}, %{player_id: "p2", won: false, payout: 0}] =
-               payouts
+      assert [
+               %{player_id: "p1", won: true, payout: 360},
+               %{player_id: "p2", won: false, payout: 0}
+             ] = payouts
     end
 
     test "payout/1 与 kind_name/1 可读名" do
@@ -481,4 +489,3 @@ defmodule Kantele.World.RoomActions.City.BetTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

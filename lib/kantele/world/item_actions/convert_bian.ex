@@ -42,7 +42,13 @@ defmodule Kantele.World.ItemActions.ConvertBian do
   }
 
   @impl true
-  def run(conn, %{handler: handler, trailing: arg, item: item, instance: instance, room_id: room_id}) do
+  def run(conn, %{
+        handler: handler,
+        trailing: arg,
+        item: item,
+        instance: instance,
+        room_id: room_id
+      }) do
     arg = arg |> to_string() |> String.trim()
 
     cond do
@@ -156,7 +162,8 @@ defmodule Kantele.World.ItemActions.ConvertBian do
     zone_id = room_id |> String.split(":") |> hd()
 
     with %Kalevala.Character{} = proto <- Kantele.World.find_npc_definition(npc_id),
-         sup when is_pid(sup) <- GenServer.whereis(Kalevala.World.CharacterSupervisor.global_name(zone_id)),
+         sup when is_pid(sup) <-
+           GenServer.whereis(Kalevala.World.CharacterSupervisor.global_name(zone_id)),
          npc = %{
            proto
            | id: Kalevala.Character.generate_id(),

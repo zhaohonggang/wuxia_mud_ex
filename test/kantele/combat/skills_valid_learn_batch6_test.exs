@@ -40,10 +40,12 @@ defmodule Kantele.Combat.SkillsValidLearnBatch6Test do
 
     base =
       Enum.reduce(@stat_keys, base, fn k, acc ->
-        if MapSet.member?(provided, k), do: acc, else: Map.put(acc, String.to_atom(k), @stat_default)
+        if MapSet.member?(provided, k),
+          do: acc,
+          else: Map.put(acc, String.to_atom(k), @stat_default)
       end)
 
-    skills = Map.new(for({k, v} <- map, not (k in @stat_keys), do: {k, v}))
+    skills = Map.new(for({k, v} <- map, k not in @stat_keys, do: {k, v}))
     Map.put(base, :skills, skills)
   end
 

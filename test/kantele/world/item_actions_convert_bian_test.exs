@@ -48,7 +48,10 @@ defmodule Kantele.World.ItemActions.ConvertBianTest do
 
     %Conn{
       character: character,
-      private: %Conn.Private{room: %Kantele.World.Room{id: "baituo:xiaoyuan"}, channel_changes: []},
+      private: %Conn.Private{
+        room: %Kantele.World.Room{id: "baituo:xiaoyuan"},
+        channel_changes: []
+      },
       output: []
     }
   end
@@ -78,7 +81,9 @@ defmodule Kantele.World.ItemActions.ConvertBianTest do
   describe "守门分支（notify_fail 文案）" do
     test "参数非 shezhang/staff/zhang → :not_handled（LPC return 0）" do
       c = conn(family: %{name: "丐帮"})
-      assert ConvertBian.run(c, params("convert_lingshe", staff("convert_lingshe"), "lingshe")) == :not_handled
+
+      assert ConvertBian.run(c, params("convert_lingshe", staff("convert_lingshe"), "lingshe")) ==
+               :not_handled
     end
 
     test "非欧阳世家 → 你不能化杖为蛇。" do
@@ -110,9 +115,21 @@ defmodule Kantele.World.ItemActions.ConvertBianTest do
       c2 = ConvertBian.run(c, params("convert_lingshe", staff("convert_lingshe")))
       assert String.contains?(out_text(c2), "你身上没有灵蛇杖。")
 
-      c3 = conn(family: %{name: "欧阳世家"}, jing: 200, carry: false,
-                handler: "convert_snake", item_id: "baituo:shezhang")
-      c4 = ConvertBian.run(c3, params("convert_snake", staff("convert_snake", "baituo:shezhang", "蛇杖")))
+      c3 =
+        conn(
+          family: %{name: "欧阳世家"},
+          jing: 200,
+          carry: false,
+          handler: "convert_snake",
+          item_id: "baituo:shezhang"
+        )
+
+      c4 =
+        ConvertBian.run(
+          c3,
+          params("convert_snake", staff("convert_snake", "baituo:shezhang", "蛇杖"))
+        )
+
       assert String.contains?(out_text(c4), "你身上没有蛇杖。")
     end
 
@@ -127,9 +144,20 @@ defmodule Kantele.World.ItemActions.ConvertBianTest do
     end
 
     test "蛇杖 training=0 → random(0)<20 → 发疯广播 + 扣 95 精力且保杖" do
-      c = conn(family: %{name: "欧阳世家"}, jing: 200, training: 0,
-               handler: "convert_snake", item_id: "baituo:shezhang")
-      c2 = ConvertBian.run(c, params("convert_snake", staff("convert_snake", "baituo:shezhang", "蛇杖")))
+      c =
+        conn(
+          family: %{name: "欧阳世家"},
+          jing: 200,
+          training: 0,
+          handler: "convert_snake",
+          item_id: "baituo:shezhang"
+        )
+
+      c2 =
+        ConvertBian.run(
+          c,
+          params("convert_snake", staff("convert_snake", "baituo:shezhang", "蛇杖"))
+        )
 
       refute c2 == :not_handled
       assert String.contains?(channel_text(c2), "手握蛇杖手舞足蹈，好像发疯一般")
@@ -141,14 +169,16 @@ defmodule Kantele.World.ItemActions.ConvertBianTest do
   describe "落空分支" do
     test "未知 handler → :not_handled，不输出" do
       c = conn(family: %{name: "欧阳世家"}, jing: 200)
-      c2 = ConvertBian.run(c, %{
-        verb: "bian",
-        trailing: "shezhang",
-        room_id: "baituo:xiaoyuan",
-        item: staff("convert_lingshe"),
-        instance: instance(staff("convert_lingshe")),
-        handler: "unknown_handler"
-      })
+
+      c2 =
+        ConvertBian.run(c, %{
+          verb: "bian",
+          trailing: "shezhang",
+          room_id: "baituo:xiaoyuan",
+          item: staff("convert_lingshe"),
+          instance: instance(staff("convert_lingshe")),
+          handler: "unknown_handler"
+        })
 
       assert c2 == :not_handled
     end

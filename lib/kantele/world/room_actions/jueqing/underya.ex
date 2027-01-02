@@ -36,7 +36,9 @@ defmodule Kantele.World.RoomActions.Jueqing.Underya do
       Helpers.render_to_player(conn, "你要做什么？\n")
     else
       case guard(conn) do
-        {:halt, c} -> c
+        {:halt, c} ->
+          c
+
         :ok ->
           conn
           |> Helpers.render_to_player("你拉着树藤向上爬去…\n爬了许久，你感觉疲惫之极，但终于达到了山峰。\n\n")
@@ -50,7 +52,9 @@ defmodule Kantele.World.RoomActions.Jueqing.Underya do
       Helpers.render_to_player(conn, "你要抱什么？\n")
     else
       case guard(conn) do
-        {:halt, c} -> c
+        {:halt, c} ->
+          c
+
         :ok ->
           if PlayerMeta.get_temp(current(conn).meta, "marks/抱") do
             Helpers.render_to_player(conn, "你已经抱了一块石头了。\n")

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.WuduShu do
   @moduledoc """
   武学实装「wudu-shu」（源 wudu-shu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -31,7 +31,8 @@ defmodule Kantele.Combat.Skills.WuduShu do
       character.meta.vitals.neili < 300 ->
         {:error, "你的内力太差了，不能练习乌渡术。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -43,7 +44,7 @@ defmodule Kantele.Combat.Skills.WuduShu do
     "只见$n身行随意转，如同水蛇一般，倏地往一旁挪开了三尺，避过了这一招。\n",
     "可是$n着地一个猛翻，侧身一让，$N这一招扑了个空。\n",
     "却见$n蛮腰摆动，足不点地，往旁窜开数尺，躲了开去。\n",
-    "$n飞身跃起，在半空中一个翻滚，身形一晃，有惊无险地避开了$N这一招。\n",
+    "$n飞身跃起，在半空中一个翻滚，身形一晃，有惊无险地避开了$N这一招。\n"
   ]
 
   @impl true

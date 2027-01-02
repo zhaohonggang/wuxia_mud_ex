@@ -29,7 +29,11 @@ defmodule Kantele.Character.SaveCommand do
         %{attrs: attrs} when is_map(attrs) ->
           if Map.get(attrs, "valid_startroom", true) do
             env = Map.get(character.meta, :env, %{})
-            %{character | meta: %{character.meta | env: Map.put(env, :startroom, character.room_id)}}
+
+            %{
+              character
+              | meta: %{character.meta | env: Map.put(env, :startroom, character.room_id)}
+            }
           else
             character
           end

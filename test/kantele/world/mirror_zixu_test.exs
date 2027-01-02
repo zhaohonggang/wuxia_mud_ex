@@ -20,7 +20,7 @@ defmodule Kantele.World.MirrorZixuTest do
 
   describe "UCL 里程碑赠礼物品加载" do
     setup do
-      %{items: Loader.load().items}
+      %{items: Kantele.World.TestWorld.load().items}
     end
 
     test "16 个里程碑物品都在世界数据里", %{items: items} do
@@ -75,6 +75,7 @@ defmodule Kantele.World.MirrorZixuTest do
         topic: "maze/enter",
         data: %{npc_name: "子虚道人", asker_id: "player-1"}
       }
+
       refute_receive %Event{topic: "mirror/give"}, 100
     end
 
@@ -105,6 +106,7 @@ defmodule Kantele.World.MirrorZixuTest do
       conn = NpcAskEvent.call(build_conn(npc), ask_event("信"))
 
       assert conn != nil
+
       # 闭包占位应静默：不产生任何 channel publish（tell），避免泄露源码形态
       assert [] == conn.private.channel_changes
     end

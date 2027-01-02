@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Qian do
   @moduledoc """
   剑舞千秋「qian」（对照 `kungfu/skill/miaojia-jian/qian.c`）
-
+  
   苗家剑法绝技：需持剑、苗家剑法>=160、内功>=220、max_neili>=1800、
   真气>=300、激发 sword 为苗家剑法、目标存活。命中判定
   `ap/2 + random(ap*2) > 目标parry`（ap = sword）：命中后
   `attack_time = 5 + random(ap/45)`（上限 8）、临时 `apply/attack += ap/10`；
   未命中则 `attack_time = 5`。连出 `attack_time` 击后扣
   `attack_time*25` 内力，忙乱 `1 + random(attack_time)`。
-
+  
   核对说明：
   - LPC 的 `attack_time` 次 `COMBAT_D->do_attack`（完整管线）折算为逐击命中
     判定 + 伤害（同 `biyan_dao/luo.ex`）；

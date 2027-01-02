@@ -1,7 +1,7 @@
 defmodule Kantele.World.TianlongsiKurongTest do
   @moduledoc """
   #913 枯荣 start_fight / close_exit / die 配置与解析的定向测试。
-
+  
   覆盖：
   - `loader.parse_start_fight/1` / `parse_death/1` 从 UCL 正确落位
   - 六脉神剑谱单件物品定义存在
@@ -15,7 +15,7 @@ defmodule Kantele.World.TianlongsiKurongTest do
   alias Kantele.World.NpcActions.Helpers
 
   setup_all do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     zone = Enum.find(world.zones, &(&1.id == "tianlongsi"))
 
     kurong =
@@ -77,8 +77,7 @@ defmodule Kantele.World.TianlongsiKurongTest do
 
   describe "六脉神剑谱单件物品" do
     test "clone_lib 定义了 liumai_shenjian", %{world: world} do
-      clone_lib =
-        Enum.find(world.zones, &(&1.id == "clone_lib"))
+      clone_lib = Enum.find(world.zones, &(&1.id == "clone_lib"))
 
       item =
         clone_lib.items

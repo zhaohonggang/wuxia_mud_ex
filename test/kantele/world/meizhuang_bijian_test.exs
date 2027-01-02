@@ -60,12 +60,14 @@ defmodule Kantele.World.MeizhuangBijianTest do
       case weapon do
         nil ->
           %{"equipped" => %{}}
+
         w when is_map(w) ->
           %{"equipped" => %{"weapon" => w}}
       end
 
     character = %Kalevala.Character{
-      base.character | meta: %{base.character.meta | combat: combat}
+      base.character
+      | meta: %{base.character.meta | combat: combat}
     }
 
     %Conn{base | character: character}
@@ -130,7 +132,11 @@ defmodule Kantele.World.MeizhuangBijianTest do
 
     test "skybook/xiaoao/bijian env 已设 → 已比试过" do
       result =
-        AskBijian.run(conn_with_combat(env: %{"skybook/xiaoao/bijian" => 1}), config(), bijian_data())
+        AskBijian.run(
+          conn_with_combat(env: %{"skybook/xiaoao/bijian" => 1}),
+          config(),
+          bijian_data()
+        )
 
       assert output_text(result) =~ "我们已经比试过了，没必要再战一场。"
     end
@@ -167,7 +173,11 @@ defmodule Kantele.World.MeizhuangBijianTest do
 
     test "全部门达标 → 设 want_bijian temp 并发起决斗" do
       result =
-        AskBijian.run(conn_with_combat(weapon: %{skill_type: "sword", name: "长剑"}), config(), bijian_data())
+        AskBijian.run(
+          conn_with_combat(weapon: %{skill_type: "sword", name: "长剑"}),
+          config(),
+          bijian_data()
+        )
 
       updated = result.private.update_character || result.character
       temp = Map.get(updated.meta, :temp) || %{}

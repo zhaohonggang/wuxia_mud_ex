@@ -37,11 +37,12 @@ defmodule Kantele.World.RoomActions.Guanwai.Jingxiu.KickTest.FakeRoom do
     end)
 
     {:reply, :ok,
-     %{data: %Kantele.World.Room{id: state.data.id, state: %{}},
-       private: %{characters: [], item_instances: []}}}
+     %{
+       data: %Kantele.World.Room{id: state.data.id, state: %{}},
+       private: %{characters: [], item_instances: []}
+     }}
   end
 end
-
 
 defmodule Kantele.World.RoomActions.Guanwai.Jingxiu.KickTest do
   @moduledoc """
@@ -157,6 +158,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Jingxiu.KickTest do
                "{npc}飞起一脚，狠狠将大门踹开。\n",
                "{npc}飞起一脚，狠狠将大门踹开。\n"
              ]
+
       assert_received {:room_message, msg}, 500
       assert msg =~ "张三"
       assert {:once, _ref} = Room.get_state_by_id(@self_room, "exit_timer:push")
@@ -233,6 +235,7 @@ defmodule Kantele.World.RoomActions.Guanwai.Jingxiu.KickTest do
         |> Enum.find_value(fn exit ->
           if Map.get(exit, :exit_name) == dir, do: Map.get(exit, :end_room_id)
         end)
+
       _ ->
         nil
     end

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PanlongZhao.Tan do
   @moduledoc """
   perform「云中探爪」（对照 `kungfu/skill/panlong-zhao/tan.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 空手 → 越空盘龙爪>=130 →
   激发 claw 为越空盘龙爪 → 准备 claw 为越空盘龙爪 → 真气>=200 → 目标存活。
   起手广播后由目标侧结算：`ap = 爪法`、`dp = 目标招架`，
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.PanlongZhao.Tan do
   攻击方扣 150 真气并忙乱 1 回合、目标受
   `do_damage(UNARMED_ATTACK, damage, 45)`；否则攻击方扣 50 真气并忙乱
   3 回合、广播「巧妙的招架开来」文案。
-
+  
   核对说明：
   - 两条分支的 neili 消耗/忙乱为命中相关，故经
     `Performs.feedback(attacker, neili, busy)` 回授攻击方；
@@ -211,7 +211,12 @@ defmodule Kantele.Combat.Skills.Performs.PanlongZhao.Tan do
     {conn, character} =
       if hit do
         damage = 60 + div(ap, 3) + Engine.rand(rng, div(ap, 3))
-        vitals = character.meta.vitals |> Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage * 45, 100))
+
+        vitals =
+          character.meta.vitals
+          |> Vitals.damage(:qi, damage)
+          |> Vitals.wound(:qi, div(damage * 45, 100))
+
         character = %{character | meta: %{character.meta | vitals: vitals}}
         Performs.feedback(attacker, 150, 1)
 
@@ -238,6 +243,7 @@ defmodule Kantele.Combat.Skills.Performs.PanlongZhao.Tan do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

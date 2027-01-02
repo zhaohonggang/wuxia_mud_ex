@@ -28,6 +28,7 @@ defmodule Kantele.Character.StatusCommand do
 
       true ->
         msg = build_status(String.trim(arg || ""))
+
         conn
         |> render(CommandView, "text", %{text: msg})
     end
@@ -40,24 +41,22 @@ defmodule Kantele.Character.StatusCommand do
   defp build_status("detail") do
     online = length(Presence.characters())
     hb_count = count_heart_beat()
-    <<"#{status_header()}\n",
-      "Object with heart beating: #{hb_count}\n",
+
+    <<"#{status_header()}\n", "Object with heart beating: #{hb_count}\n",
       "Online players: #{online}\n",
       "Detail mode: heart-beat object listing not implemented in EX.\n">>
   end
 
   defp build_status("object") do
     online = length(Presence.characters())
-    <<"#{status_header()}\n",
-      "Online players: #{online}\n",
+
+    <<"#{status_header()}\n", "Online players: #{online}\n",
       "Object duplication listing not implemented in EX.\n">>
   end
 
   defp build_status(_other) do
     online = length(Presence.characters())
-    <<"#{status_header()}\n",
-      "Object with heart beating: 0\n",
-      "Online players: #{online}\n">>
+    <<"#{status_header()}\n", "Object with heart beating: 0\n", "Online players: #{online}\n">>
   end
 
   defp status_header do

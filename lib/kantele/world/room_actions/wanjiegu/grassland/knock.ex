@@ -40,7 +40,14 @@ defmodule Kantele.World.RoomActions.Wanjiegu.Grassland.Knock do
         Helpers.render_to_player(conn, @what)
 
       true ->
-        KnockPull.reveal_one(conn, @self_room, @dir, @target_room, @open_vision, {@delay_s, @close_msg})
+        KnockPull.reveal_one(
+          conn,
+          @self_room,
+          @dir,
+          @target_room,
+          @open_vision,
+          {@delay_s, @close_msg}
+        )
     end
   end
 end

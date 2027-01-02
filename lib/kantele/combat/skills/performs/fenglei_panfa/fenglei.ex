@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.FengleiPanfa.Fenglei do
   @moduledoc """
   风雷四击「fenglei」（对照 `kungfu/skill/fenglei-panfa/fenglei.c`）
-
+  
   风雷盘法锤法绝招：需装备 `hammer` 类武器，连出四式
   （风起云涌 / 狂风骤雨 / 雷霆万钧 / 电闪雷鸣），依次以目标
   dodge / dodge / force / parry 为防御值判定命中。
-
+  
   攻击方算 `ap`（hammer 技能）与基础 `damage` 并下发 `combat/perform-incoming`，
   由目标侧 `resolve_incoming` 逐式判定并广播，最后回执消耗与忙乱。
-
+  
   核对说明：
   - LPC 的 `me->query_temp("weapon")` 对应 `combat.equipped[:weapon]`。
   """

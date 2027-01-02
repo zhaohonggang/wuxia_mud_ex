@@ -33,8 +33,19 @@ defmodule Kantele.Character.GiveEvent.HunterTest do
 
     added =
       case Items.get(@trap_id) do
-        {:ok, _} -> []
-        _ -> [Items.put(@trap_id, %Item{id: @trap_id, name: "捕兽夹", verbs: [], callback_module: Kantele.World.Item, meta: %Kantele.World.Item.Meta{}})]
+        {:ok, _} ->
+          []
+
+        _ ->
+          [
+            Items.put(@trap_id, %Item{
+              id: @trap_id,
+              name: "捕兽夹",
+              verbs: [],
+              callback_module: Kantele.World.Item,
+              meta: %Kantele.World.Item.Meta{}
+            })
+          ]
       end
 
     on_exit(fn ->
@@ -183,23 +194,22 @@ defmodule Kantele.Character.GiveEvent.HunterTest do
     end
 
     test "NPC 无 accept 规则时仍能收到事件（不再静默丢弃）走 handle_normal_give" do
-      conn0 =
-        %Conn{
-          character: %Kalevala.Character{
-            id: "hengyang:hunter",
-            name: "猎人",
-            room_id: "hengyang:hunter_room",
-            inventory: [],
-            meta: %NonPlayerMeta{
-              zone_id: "hengyang",
-              vitals: Vitals.new(),
-              stats: Stats.new(),
-              combat: Kantele.Character.Combat.new()
-            }
-          },
-          private: %Conn.Private{channel_changes: []},
-          output: []
-        }
+      conn0 = %Conn{
+        character: %Kalevala.Character{
+          id: "hengyang:hunter",
+          name: "猎人",
+          room_id: "hengyang:hunter_room",
+          inventory: [],
+          meta: %NonPlayerMeta{
+            zone_id: "hengyang",
+            vitals: Vitals.new(),
+            stats: Stats.new(),
+            combat: Kantele.Character.Combat.new()
+          }
+        },
+        private: %Conn.Private{channel_changes: []},
+        output: []
+      }
 
       event = %Event{
         from_pid: self(),
@@ -252,7 +262,11 @@ defmodule Kantele.Character.GiveEvent.HunterTest do
 
       conn1 =
         GiveEvent.hunter_give_trap(conn0, %{
-          data: %{item_id: @trap_id, instance_id: List.first(conn0.character.inventory).id, from_id: "player:test"}
+          data: %{
+            item_id: @trap_id,
+            instance_id: List.first(conn0.character.inventory).id,
+            from_id: "player:test"
+          }
         })
 
       char = character(conn1)
@@ -267,7 +281,11 @@ defmodule Kantele.Character.GiveEvent.HunterTest do
 
       conn1 =
         GiveEvent.hunter_give_trap(conn0, %{
-          data: %{item_id: @trap_id, instance_id: List.first(conn0.character.inventory).id, from_id: "someone-else"}
+          data: %{
+            item_id: @trap_id,
+            instance_id: List.first(conn0.character.inventory).id,
+            from_id: "someone-else"
+          }
         })
 
       assert conn1.private.update_character == nil

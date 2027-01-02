@@ -3,10 +3,10 @@ defmodule Kantele.World.RoomActions.PullActionTest.FakeRoom do
   `{:global, {Kalevala.World.Room, room_id}}` 的最小替身（同
   `OpenActionTest.FakeRoom` / `CloseActionTest.FakeRoom`），额外携带从 UCL
   加载的 `action_config`。
-
+  
   **全模块只注册一次**（`setup_all` 起、`setup` 复位）—— `:global` 的名字注销是
   异步的，按测试反复 stop/start 在高并发全量跑里必然撞 `already started`。
-
+  
   `action_config` 由 `start_link/1` 的 `template`（`Loader.load/0` 里的真实
   `%Room{}`）带入，`reset/1` 保留它、只清空 `exits` / `state`。
   """
@@ -37,7 +37,11 @@ defmodule Kantele.World.RoomActions.PullActionTest.FakeRoom do
 
     {:ok,
      %{
-       data: %Kantele.World.Room{id: room_id, action_config: action_config, state: template.state || %{}},
+       data: %Kantele.World.Room{
+         id: room_id,
+         action_config: action_config,
+         state: template.state || %{}
+       },
        private: %{characters: [], item_instances: []}
      }}
   end
@@ -64,20 +68,20 @@ end
 defmodule Kantele.World.RoomActions.PullActionTest do
   @moduledoc """
   P5-4al：`do_pull` 数据驱动重构的独立验证——3 间「单向开门 + 定时自关」房间。
-
+  
   覆盖：
   - `quanzhen:diziju`（拉 cabinet，开 `down`→`quanc:mishi`，8s 后柜子合上）
   - `quanzhen:fu_woshi`（拉 drawer，开 `down`→`quanc:fu-midao`，5s 后床板合上）
   - `wanjiegu:tree_hole`（拉 大铁环/ring，开 `enter`→`wanjiegu:tunnel1`，10s 后木板盖住）
-
+  
   3 个 handler 均已改为委托 `Kantele.World.RoomActions.PullAction.run/2`，
   配置下沉到 `data/world/*.ucl` 房间的 `action_config.pull`。
-
+  
   `hengyang:furong1`（无出口操作，只设房间 temp）与
   `meizhuang:didao3`（自定义报错文案）形状独特，未纳入本表，仍保留
   各自 `.ex`，不在此验证范围内。
-
-  房间由 `setup_all` 从 `Loader.load()` 的真实 UCL 模板注册，携带
+  
+  房间由 `setup_all` 从 `Kantele.World.TestWorld.load()` 的真实 UCL 模板注册，携带
   `action_config.pull`；`setup` 复位只清 exits/state，保留 action_config。
   """
 
@@ -100,7 +104,7 @@ defmodule Kantele.World.RoomActions.PullActionTest do
   ]
 
   setup_all do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     templates = Map.new(world.rooms, &{&1.id, &1})
 
     pids =
@@ -153,6 +157,7 @@ defmodule Kantele.World.RoomActions.PullActionTest do
 
       assert DynamicExit.open?("quanzhen:diziju", "down")
       assert exit_target("quanzhen:diziju", "down") == "quanc:mishi"
+
       assert {:once, _ref} =
                Room.get_state_by_id("quanzhen:diziju", "exit_timer:knockpull:quanc:diziju")
     end
@@ -184,6 +189,7 @@ defmodule Kantele.World.RoomActions.PullActionTest do
 
       assert DynamicExit.open?("quanzhen:fu_woshi", "down")
       assert exit_target("quanzhen:fu_woshi", "down") == "quanc:fu-midao"
+
       assert {:once, _ref} =
                Room.get_state_by_id("quanzhen:fu_woshi", "exit_timer:knockpull:quanc:fu_woshi")
     end
@@ -215,8 +221,12 @@ defmodule Kantele.World.RoomActions.PullActionTest do
 
       assert DynamicExit.open?("wanjiegu:tree_hole", "enter")
       assert exit_target("wanjiegu:tree_hole", "enter") == "wanjiegu:tunnel1"
+
       assert {:once, _ref} =
-               Room.get_state_by_id("wanjiegu:tree_hole", "exit_timer:knockpull:wanjiegu:tree_hole")
+               Room.get_state_by_id(
+                 "wanjiegu:tree_hole",
+                 "exit_timer:knockpull:wanjiegu:tree_hole"
+               )
     end
 
     test "ring 别名也能拉开（参数校验走 aliases 一致）" do

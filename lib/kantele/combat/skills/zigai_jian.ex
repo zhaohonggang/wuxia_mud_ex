@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.ZigaiJian do
   @impl true
   def main_skill, do: "wushen-jian"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -100,7 +99,8 @@ defmodule Kantele.Combat.Skills.ZigaiJian do
       character.meta.vitals.qi < 65 ->
         {:error, "你的体力不够练紫盖剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

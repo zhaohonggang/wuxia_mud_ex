@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.PanlongSuo.Chan do
   @moduledoc """
   跗骨缠魂「chan」（对照 `kungfu/skill/panlong-suo/chan.c`）
-
+  
   霹雳盘龙索绝技：需持鞭、内功>=180、霹雳盘龙索>=120、真气>=100、
   激发 whip 为霹雳盘龙索、目标未忙乱且存活。
   命中判定 `random(whip) > 目标parry/2`：命中令目标忙乱
   `panlong-suo/20 + 1` 轮、扣 80 真气、攻击方忙乱 1；
   未命中扣 30 真气、攻击方忙乱 2。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` 取引用快照（`%{id,pid,name,room_id}`）的 meta，缺 meta 时按「非忙」处理；

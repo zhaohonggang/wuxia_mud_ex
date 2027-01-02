@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QingyunBian.Duan do
   @moduledoc """
   perform「duan」（对照 `kungfu/skill/qingyun-bian/duan.c`）
-
+  
   门槛（按 .c 顺序）：战斗中的对手（`!target || !is_character() || !is_fighting`）→
   基本内功>=100 → 基本鞭法>=100 → 真气>200 → 目标存活。
   起手广播（房间可见，`$n` 在 `.c` 里绑的是**武器**对象）后：
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.QingyunBian.Duan do
   连击期间自身 `apply/attack`、`apply/damage` 各 +`power/5`，目标
   `apply/armor`、`apply/dodge` 各 -`power/5`，连击结束即还原；
   攻击方扣 `power` 真气并忙乱 `2 + random(2)`。
-
+  
   核对说明：
   - `.c` 的连击是 2 次必出 `do_attack` 加 5 次概率出招
     （`random(10)>0` 恒真、`>2`、`>4`、`>6`、`>8`）；E 侧按
@@ -242,6 +242,7 @@ defmodule Kantele.Combat.Skills.Performs.QingyunBian.Duan do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # //duan.c
   # // gladiator

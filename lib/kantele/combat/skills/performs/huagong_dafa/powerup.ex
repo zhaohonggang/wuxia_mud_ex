@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Powerup do
   @moduledoc """
   exert「powerup」（source huagong-dafa/powerup.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 `.c` 顺序）：目标为自身 → 真气>=100 → 未在运功。
   扣 100 真气；`attack`=`dodge`=`化功大法/3`；持续 化功大法 秒；
   战斗中忙乱 `1+random(3)`；到期回收加成。
-
+  
   核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `apply/attack`、`apply/dodge` 与 `set_temp("powerup")` 由引擎 buff 机制承担
@@ -103,10 +103,7 @@ defmodule Kantele.Combat.Skills.Performs.HuagongDafa.Powerup do
 
     character = %{character | meta: %{character.meta | combat: combat}}
 
-    conn =
-      Broadcast.publish(conn, "$N脸色一青，充满了煞气，周身泛起萤萤绿光，诡秘异常！\n",
-        n1: character.name
-      )
+    conn = Broadcast.publish(conn, "$N脸色一青，充满了煞气，周身泛起萤萤绿光，诡秘异常！\n", n1: character.name)
 
     # LPC: start_call_out(remove_effect, skill) —— 持续 skill 秒
     schedule_expire(buff, skill)

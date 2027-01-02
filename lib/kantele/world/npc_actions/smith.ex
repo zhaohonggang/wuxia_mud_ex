@@ -304,7 +304,7 @@ defmodule Kantele.World.NpcActions.Smith do
         # LPC: ob->set("consistence", 100) —— 写实例 meta（会话级，见 moduledoc）
         character = put_instance_consistence(character, inst, 100)
         # LPC: me->start_busy(1 + random(100 - consistence) / 10)（C 整数除法）
-        busy = 1 + :rand.uniform(max(100 - consistence, 1)) |> div(10)
+        busy = (1 + :rand.uniform(max(100 - consistence, 1))) |> div(10)
         combat = Combat.start_busy(meta.combat || %Combat{}, busy)
 
         conn =

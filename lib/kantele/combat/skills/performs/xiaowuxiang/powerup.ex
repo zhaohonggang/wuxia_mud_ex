@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Xiaowuxiang.Powerup do
   @moduledoc """
   exert「powerup」（source xiaowuxiang/powerup.c，由 translate_perform.py 生成，inherit F_CLEAN_UP）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 

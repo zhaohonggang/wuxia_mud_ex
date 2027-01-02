@@ -60,7 +60,9 @@ defmodule Kantele.Character.MobileCommand do
 
               true ->
                 code = :rand.uniform(9000) + 1000
-                new_temp = Map.put(Map.put(temp, :verify_code, Integer.to_string(code)), :mobile, arg)
+
+                new_temp =
+                  Map.put(Map.put(temp, :verify_code, Integer.to_string(code)), :mobile, arg)
 
                 conn
                 |> put_character(%{character | meta: %{character.meta | temp: new_temp}})
@@ -76,7 +78,9 @@ defmodule Kantele.Character.MobileCommand do
             cond do
               arg =~ @phone_regex ->
                 code = :rand.uniform(9000) + 1000
-                new_temp = Map.put(Map.put(temp, :verify_code, Integer.to_string(code)), :mobile, arg)
+
+                new_temp =
+                  Map.put(Map.put(temp, :verify_code, Integer.to_string(code)), :mobile, arg)
 
                 conn
                 |> put_character(%{character | meta: %{character.meta | temp: new_temp}})
@@ -91,7 +95,10 @@ defmodule Kantele.Character.MobileCommand do
                   new_temp = Map.delete(Map.delete(temp, :verify_code), :mobile)
 
                   conn
-                  |> put_character(%{character | meta: %{character.meta | env: new_env, temp: new_temp}})
+                  |> put_character(%{
+                    character
+                    | meta: %{character.meta | env: new_env, temp: new_temp}
+                  })
                   |> save
                   |> render(CommandView, "text", %{text: @bound_ok})
                   |> prompt(CommandView, "prompt", %{})
@@ -121,6 +128,7 @@ defmodule Kantele.Character.MobileCommand do
 
       phone ->
         text = String.replace(@bound_fmt, "__PHONE__", phone)
+
         conn
         |> render(CommandView, "text", %{text: text})
         |> prompt(CommandView, "prompt", %{})

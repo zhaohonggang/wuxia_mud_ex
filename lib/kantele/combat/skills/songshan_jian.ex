@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.SongshanJian do
   @moduledoc """
   嵩山剑法（对照 `kungfu/skill/songshan-jian.c`）
-
+  
   剑法载体：`valid_enable("sword")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/songshan_jian/`。
-
+  
   学习门槛 `valid_learn/2`（max_neili>=100 / sword>=15 / sword>=songshan-jian）与
   练招消耗 `practice_cost`（LPC 扣 qi 45 / neili 30，须持剑）已按 LPC 迁移（2026-10-30）。
   LPC 的「须持剑（weapon skill_type=="sword"）」检查未在 `valid_learn` 建模
@@ -17,7 +17,6 @@ defmodule Kantele.Combat.Skills.SongshanJian do
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -88,7 +87,8 @@ defmodule Kantele.Combat.Skills.SongshanJian do
       character.meta.vitals.neili < 40 ->
         {:error, "你的内力不足，没有办法练习嵩山剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -128,6 +128,6 @@ defmodule Kantele.Combat.Skills.SongshanJian do
   def perform_list() do
     %{"meng" => Kantele.Combat.Skills.Performs.SongshanJian.Meng}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

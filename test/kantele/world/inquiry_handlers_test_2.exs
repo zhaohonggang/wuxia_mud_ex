@@ -1,10 +1,10 @@
 defmodule Kantele.World.InquiryHandlers.GiveItemTaohuaCanLearnTest do
   @moduledoc """
   GAP #908 LPC huang.c ask_book1/ask_book2：family == "桃花岛" OR can_learn/huang/count。
-
+  
   验证 `give_item.ex` 的 `can_learn_mark` 配置键：已持有该 mark 的玩家
   不受 `family = "桃花岛"` 门限制，等价于 LPC 的 `||` 关系。
-
+  
   测试 `run/3` 通过 `gate_denial/3` → `family_denial/2` → `family_denied?/2`。
   """
 
@@ -20,10 +20,9 @@ defmodule Kantele.World.InquiryHandlers.GiveItemTaohuaCanLearnTest do
     family = Keyword.get(opts, :family, %{name: "丐帮", master_id: "gaibang:hong"})
     marks = Keyword.get(opts, :marks, %{})
 
-
     meta = %PlayerMeta{
       vitals: %Vitals{qi: 100},
-      stats: %Stats{combat_exp: 2000000, shen: 0, skills: %{}},
+      stats: %Stats{combat_exp: 2_000_000, shen: 0, skills: %{}},
       family: family,
       marks: marks
     }
@@ -113,11 +112,12 @@ defmodule Kantele.World.InquiryHandlers.GiveItemTaohuaCanLearnTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GiveItemXiakedaoTest do
   @moduledoc """
   `Kantele.World.InquiryHandlers.GiveItem` 的 #800 侠客岛「赏善罚恶令」give_ling 多状态门控，
   镜像 LPC `kungfu/class/xiakedao/zhangsan2.c:78-129`。
-
+  
   覆盖：shen < -100000 翻脸开打（emote+say+kill_ob）/ weiwang < 100000 拒绝 /
   force < 200 / martial-cognize < 200 技能门 / 全部门控通过不拒绝。
   """
@@ -134,9 +134,9 @@ defmodule Kantele.World.InquiryHandlers.GiveItemXiakedaoTest do
     meta = %PlayerMeta{
       vitals: %Vitals{qi: 100},
       stats: %Stats{
-        combat_exp: 2000000,
+        combat_exp: 2_000_000,
         shen: Keyword.get(opts, :shen, 0),
-        weiwang: Keyword.get(opts, :weiwang, 200000),
+        weiwang: Keyword.get(opts, :weiwang, 200_000),
         skills: Keyword.get(opts, :skills, %{"force" => 300, "martial-cognize" => 300})
       },
       temp: %{}
@@ -178,10 +178,10 @@ defmodule Kantele.World.InquiryHandlers.GiveItemXiakedaoTest do
       "kind" => "give_item",
       "item" => "clone_lib:shangfaling",
       "unique" => true,
-      "hostile_shen" => -100000,
+      "hostile_shen" => -100_000,
       "hostile_emote" => "哼了一声",
       "hostile_say" => "尔等邪魔歪道，我正欲相除，你却反找上门来了！",
-      "min_weiwang" => 100000,
+      "min_weiwang" => 100_000,
       "min_weiwang_deny" => "阁下非江湖成名人士，还是请回吧！",
       "min_skill_levels" => %{"force" => 200, "martial_cognize" => 200},
       "min_skill_deny" => "阁下内功不济，这腊八粥你还是喝不得！",
@@ -202,7 +202,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemXiakedaoTest do
 
   describe "shen 低于 -100000：翻脸开打（LPC give_ling 首项）" do
     test "shen < -100000：广播 emote 与 say，双方收 combat/start，且不私发文本" do
-      conn0 = conn(shen: -200000)
+      conn0 = conn(shen: -200_000)
       config = base_config()
       data = base_data()
 
@@ -217,17 +217,20 @@ defmodule Kantele.World.InquiryHandlers.GiveItemXiakedaoTest do
       assert conn2.output == []
 
       assert_receive %Kalevala.Event{
-        topic: "combat/start",
-        data: %{type: "kill", enemy: %{id: "xiakedao_zhangsan2"}}
-      }, 200
+                       topic: "combat/start",
+                       data: %{type: "kill", enemy: %{id: "xiakedao_zhangsan2"}}
+                     },
+                     200
+
       assert_receive %Kalevala.Event{
-        topic: "combat/start",
-        data: %{type: "kill", enemy: %{id: "player:test"}}
-      }, 200
+                       topic: "combat/start",
+                       data: %{type: "kill", enemy: %{id: "player:test"}}
+                     },
+                     200
     end
 
     test "shen = -100000 不触发敌对，后续 weiwang/force 均达标则不拒绝" do
-      conn0 = conn(shen: -100000)
+      conn0 = conn(shen: -100_000)
       config = base_config()
       data = base_data()
 
@@ -251,7 +254,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemXiakedaoTest do
     end
 
     test "weiwang >= 100000：不拒绝，继续门控" do
-      conn0 = conn(weiwang: 100000)
+      conn0 = conn(weiwang: 100_000)
       config = base_config()
       data = base_data()
 
@@ -293,11 +296,12 @@ defmodule Kantele.World.InquiryHandlers.GiveItemXiakedaoTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.GiveItemXingxiuTest do
   @moduledoc """
   `Kantele.World.InquiryHandlers.GiveItem` 的 #814 星宿派 丁春秋 香料：
   NPC 忙/战斗门控、玩家 cooldown_temp 冷却门控。
-
+  
   随机发放数量（amount_base + random(amount_random)）走 `Helpers.give_items/3`，
   需 Items 缓存与 Records 落盘，与既有 give_item 单元测试一致不在此直接覆盖；
   逻辑通过 `give_amount/1` 的分支与 UCL `amount_base`/`amount_random` 保证。
@@ -316,7 +320,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemXingxiuTest do
 
     meta = %PlayerMeta{
       vitals: %Vitals{qi: 100},
-      stats: %Stats{combat_exp: 2000000, shen: 0, skills: %{"poison" => 50}},
+      stats: %Stats{combat_exp: 2_000_000, shen: 0, skills: %{"poison" => 50}},
       family: %{name: "星宿派"},
       temp: temp
     }
@@ -441,6 +445,7 @@ defmodule Kantele.World.InquiryHandlers.GiveItemXingxiuTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlersHireHelperTest do
   @moduledoc """
   #801 侠客岛黄衣使者雇助：ask_rent 七门 / 师兄弟列表 / try_to_hire 价目表
@@ -825,12 +830,13 @@ defmodule Kantele.World.InquiryHandlersHireHelperTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.HostileTest do
   @moduledoc """
   P5-R23：问询触怒 NPC 直接开打（kind = "hostile"），镜像 LPC
   `d/fuzhou/npc/linzhennan.c` `ask_pixie()` 与
   `d/emei/npc/songqingshu.c` `ask_for_zhou()`。
-
+  
   覆盖：kind 注册 / asker 守门 / message 缺省静默 / message_vision 放话 +
   combat/start 双方 / say + emote 链与 `{name}` 占位替换 / 无房间时不广播仍开打。
   """
@@ -941,9 +947,10 @@ defmodule Kantele.World.InquiryHandlers.HostileTest do
       Hostile.run(conn(), data.config, data)
 
       assert_receive %Kalevala.Event{
-        topic: "combat/start",
-        data: %{type: "kill", enemy: %{id: "npc-lin", name: "林震南"}}
-      }, 200
+                       topic: "combat/start",
+                       data: %{type: "kill", enemy: %{id: "npc-lin", name: "林震南"}}
+                     },
+                     200
     end
 
     test "给 NPC 发 combat/start（enemy 为问者）" do
@@ -951,9 +958,10 @@ defmodule Kantele.World.InquiryHandlers.HostileTest do
       Hostile.run(conn(), data.config, data)
 
       assert_receive %Kalevala.Event{
-        topic: "combat/start",
-        data: %{type: "kill", enemy: %{id: "player:test"}}
-      }, 200
+                       topic: "combat/start",
+                       data: %{type: "kill", enemy: %{id: "player:test"}}
+                     },
+                     200
     end
 
     test "不私发任何文本（LPC return -1）" do
@@ -1009,7 +1017,7 @@ defmodule Kantele.World.InquiryHandlers.HostileTest do
     @du_yuan_message "{color foreground=\"red\"}渡元禅师尖叫道：你怎么知道？今日要怪就只能怪你多嘴了！{/color}"
 
     test "UCL 两条占位已换成 hostile 配置，逐字文案与 HIR 红色标签都在" do
-      npc = Enum.find(Loader.load().characters, &(&1.name == "渡元禅师"))
+      npc = Enum.find(Kantele.World.TestWorld.load().characters, &(&1.name == "渡元禅师"))
       assert npc, "clone_lib:shaolin_du_yuan 应加载进 world.characters"
 
       for key <- ["葵花宝典", "辟邪剑法"] do
@@ -1037,10 +1045,11 @@ defmodule Kantele.World.InquiryHandlers.HostileTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.JobAskTest do
   @moduledoc """
   A-5-b：`job_ask` 问询处理器（平一指/书童/厨娘）与 11 个 UCL 占位回填的定向测试。
-
+  
   LPC 源：
   - `d/city/npc/ping.c:113-145` ask_job()
   - `d/city/npc/shutong.c:45-83` ask_job()
@@ -1246,7 +1255,7 @@ defmodule Kantele.World.InquiryHandlers.JobAskTest do
              )
     end
 
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     ping = Enum.find(world.characters, &(&1.name == "平一指" and &1.meta.zone_id == "clone_lib"))
     assert ping
@@ -1273,11 +1282,12 @@ defmodule Kantele.World.InquiryHandlers.JobAskTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.JobsJobTest do
   @moduledoc """
   P5-1e：打工类领活问询（kind = "jobs_job"），镜像 LPC
   `shutong.c` / `zhu.c` / `zeng.c` / `jiangong.c` 的 `ask_job()`。
-
+  
   覆盖：asker 守门 / 房间不在注册表 / 已领活追问 / 按 `character.room_id`
   分流写对应 `job/*` temp + 回话文案。
   """
@@ -1348,7 +1358,13 @@ defmodule Kantele.World.InquiryHandlers.JobsJobTest do
     end
 
     test "asker 不匹配 → 静默（无输出）" do
-      conn2 = JobsJob.run(conn("guiyun:shufang"), %{}, data("guiyun:shufang", %{asker_id: "player:other"}))
+      conn2 =
+        JobsJob.run(
+          conn("guiyun:shufang"),
+          %{},
+          data("guiyun:shufang", %{asker_id: "player:other"})
+        )
+
       assert out_text(conn2) == ""
     end
 
@@ -1363,14 +1379,17 @@ defmodule Kantele.World.InquiryHandlers.JobsJobTest do
     end
 
     test "已领活（job/* temp 非空）→ 「你不是已经领了工作吗？」" do
-      conn2 = JobsJob.run(conn("guiyun:shufang", temp: %{"job/copy" => 1}), %{}, data("guiyun:shufang"))
+      conn2 =
+        JobsJob.run(conn("guiyun:shufang", temp: %{"job/copy" => 1}), %{}, data("guiyun:shufang"))
+
       assert out_text(conn2) =~ "你不是已经领了工作吗？还不快去做。"
       # temp 不被覆盖（仍是原值）
       assert character(conn2).meta.temp["job/copy"] == 1
     end
 
     test "temp 为 0 → 按未领处理（LPC 0 为假）→ 派新活" do
-      conn2 = JobsJob.run(conn("guiyun:shufang", temp: %{"job/copy" => 0}), %{}, data("guiyun:shufang"))
+      conn2 =
+        JobsJob.run(conn("guiyun:shufang", temp: %{"job/copy" => 0}), %{}, data("guiyun:shufang"))
 
       refute out_text(conn2) =~ "你不是已经领了工作吗"
       assert character(conn2).meta.temp["job/copy"] == 1
@@ -1411,18 +1430,23 @@ defmodule Kantele.World.InquiryHandlers.JobsJobTest do
 
   describe "已领活追问（不重复派活）" do
     test "job/copy 已领 → 提示已领且 temp 不变" do
-      conn2 = JobsJob.run(conn("city:shuyuan", temp: %{"job/copy" => 1}), %{}, data("city:shuyuan"))
+      conn2 =
+        JobsJob.run(conn("city:shuyuan", temp: %{"job/copy" => 1}), %{}, data("city:shuyuan"))
+
       assert out_text(conn2) =~ "你不是已经领了工作吗？还不快去做。"
       assert character(conn2).meta.temp["job/copy"] == 1
     end
 
     test "job/sew 已领（非空串）→ 同样提示已领" do
-      conn2 = JobsJob.run(conn("city:garments", temp: %{"job/sew" => "缝补"}), %{}, data("city:garments"))
+      conn2 =
+        JobsJob.run(conn("city:garments", temp: %{"job/sew" => "缝补"}), %{}, data("city:garments"))
+
       assert out_text(conn2) =~ "你不是已经领了工作吗？还不快去做。"
       assert character(conn2).meta.temp["job/sew"] == "缝补"
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlersMessageSortTest do
   @moduledoc """
   #803 侠客岛腊八粥：`message_sort` 问询广播（问者「你」版 + 旁观者姓名版）。
@@ -1526,7 +1550,7 @@ defmodule Kantele.World.InquiryHandlersMessageSortTest do
   end
 
   test "clone_lib 两名岛主的腊八粥均已落 message_sort 配置" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for {block_id, npc_name} <- [{"xiakedao_long", "龙岛主"}, {"xiakedao_mu", "木岛主"}] do
       npc = Enum.find(world.characters, &(&1.name == npc_name))
@@ -1539,10 +1563,11 @@ defmodule Kantele.World.InquiryHandlersMessageSortTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.NpcReplyTest do
   @moduledoc """
   `Kantele.World.InquiryHandlers.NpcReply` 的 #1045 少林道果服务型问询：
-
+  
   `dao-guo.c#ask_me` 四步逐条对应——门派门、NPC say、`follow <id>` 双向事件、
   `return "我们走罢！\\n"`（含 set_temp("pending/daoguo_repair", 1)）。
   """
@@ -1687,10 +1712,11 @@ defmodule Kantele.World.InquiryHandlers.NpcReplyTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlersQuestLilianTest do
   @moduledoc """
   #813 QUEST_D->accept_ask("历练"/"历炼"/"锻炼")：丁春秋门派历练流程。
-
+  
   LPC `adm/daemons/questd.c:398-468` 的门序、正/邪/中立三分支、message_sort
   三视角、地图册提示、out_family 标记与 rumor 均需逐条落地。
   """
@@ -1882,7 +1908,7 @@ defmodule Kantele.World.InquiryHandlersQuestLilianTest do
   end
 
   test "clone_lib 丁春秋三键全部落 quest_lilian 配置，阈值与三分支文案齐全" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     npc = Enum.find(world.characters, &(&1.name == "丁春秋"))
     assert npc
 
@@ -1899,7 +1925,7 @@ defmodule Kantele.World.InquiryHandlersQuestLilianTest do
   end
 
   test "clone_lib 莫大三键全部落 quest_lilian 配置，门派为衡山派且为正派分支" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     npc = Enum.find(world.characters, &(&1.name == "莫大"))
     assert npc
 
@@ -1917,7 +1943,7 @@ defmodule Kantele.World.InquiryHandlersQuestLilianTest do
   end
 
   test "A-5-a 六个剩余 QUEST_D NPC 全部落 quest_lilian 配置" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     npcs = [
       {"岳不群", "华山派", 1},
@@ -1958,7 +1984,7 @@ defmodule Kantele.World.InquiryHandlersQuestLilianTest do
   end
 
   test "#1003 clone_lib 李莫愁三键落 quest_lilian，走 shen_type=-1 邪派大笑分支" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     npc = Enum.find(world.characters, &(&1.name == "李莫愁"))
     assert npc
 
@@ -1990,7 +2016,7 @@ defmodule Kantele.World.InquiryHandlersQuestLilianTest do
   end
 
   test "#1003 clone_lib 林朝英三键落 quest_lilian，走 shen_type=1 正派欣慰分支" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     npc = Enum.find(world.characters, &(&1.name == "林朝英"))
     assert npc
 
@@ -2020,6 +2046,7 @@ defmodule Kantele.World.InquiryHandlersQuestLilianTest do
     assert updated(result).meta.env[:out_family] == 1
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.QuestTest do
   @moduledoc """
   明教 #948/#955：张无忌 "历练"/"历炼"/"锻炼" → kind="quest" 问询 handler。
@@ -2034,7 +2061,7 @@ defmodule Kantele.World.InquiryHandlers.QuestTest do
   alias Kantele.World.InquiryHandlers.Quest
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do
@@ -2140,6 +2167,7 @@ defmodule Kantele.World.InquiryHandlers.QuestTest do
       state1 = Kantele.Quest.set_todo(state0, %{file: "mingjiao_lilian", kill: [], item: []})
       {:ok, state1} = state1
       meta1 = PlayerMeta.put_quests(c0.character.meta, state1)
+
       c1 = %Conn{
         c0
         | character: %{c0.character | meta: meta1}
@@ -2173,11 +2201,12 @@ defmodule Kantele.World.InquiryHandlers.QuestTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.SmithJobTest do
   @moduledoc """
   P5-9：铁匠派活问询（kind = "smith_job"），镜像 LPC
   `/inherit/char/smith.c` `ask_me()`。
-
+  
   覆盖：asker 守门 / 打工次数上限 / 气血不足 / 三个进行中活计的追问 /
   random(3) 派活写 temp。
   """

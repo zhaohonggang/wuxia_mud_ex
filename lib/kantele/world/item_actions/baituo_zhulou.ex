@@ -142,9 +142,10 @@ defmodule Kantele.World.ItemActions.BaituoZhulou do
     env = Map.get(meta, :env) || %{}
 
     Map.get(env, "race") || Map.get(env, :race) || Map.get(meta, :race) ||
-      if Map.get(env, "is_snake") == 1 or String.contains?(to_string(Map.get(npc, :name, "")), "蛇"),
-        do: "蛇类",
-        else: nil
+      if Map.get(env, "is_snake") == 1 or
+           String.contains?(to_string(Map.get(npc, :name, "")), "蛇"),
+         do: "蛇类",
+         else: nil
   end
 
   defp truthy?(nil), do: false

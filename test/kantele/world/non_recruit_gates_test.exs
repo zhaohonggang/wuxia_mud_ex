@@ -1,7 +1,7 @@
 defmodule Kantele.World.NonRecruitGatesTest do
   @moduledoc """
   Task #1634/B2：LPC「先 permit_recruit 再无条件拒收」师父的门控保真测试。
-
+  
   覆盖两组：
     1. clone_lib 中 15 位师父的专用 gate_order / deny_all 数据落位。
     2. SectMaster.recruit_gate?/3 直接判定：permit 门仍先生效，通过后才拒收。
@@ -13,7 +13,7 @@ defmodule Kantele.World.NonRecruitGatesTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, name) do

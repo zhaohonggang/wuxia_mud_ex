@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.QiankunJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中的$w荡出，一招「太阳剑」，就如大江东去，势不可挡",
@@ -119,8 +118,6 @@ defmodule Kantele.Combat.Skills.QiankunJian do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 乾坤神剑之极意",
     "lvl" => 300,
@@ -178,7 +175,8 @@ defmodule Kantele.Combat.Skills.QiankunJian do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练乾坤神剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -207,6 +205,7 @@ defmodule Kantele.Combat.Skills.QiankunJian do
       "riyue" => Kantele.Combat.Skills.Performs.QiankunJian.Riyue
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
@@ -219,6 +218,7 @@ defmodule Kantele.Combat.Skills.QiankunJian do
     parry = Skill.skill_of(attacker, "parry")
     sword = Skill.skill_of(attacker, "sword")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(sword, 4) + r.(div(sword, 2)),
@@ -227,5 +227,4 @@ defmodule Kantele.Combat.Skills.QiankunJian do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

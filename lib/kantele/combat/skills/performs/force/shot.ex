@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Shot do
   @moduledoc """
   exert「shot」（source force/shot.c）
-
+  
   仅限 5 种内功（修罗/化功/蛤蟆/神农/华血），门槛（按 `.c` 顺序）：
   已映射内功在允许表内 → 内功>=150 → `poison>=100` → `throwing>=100` →
   房间非 `no_fight`/`skybook`（同文案 ×2）→ 真气>=300 →
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Shot do
   随后以 `max_neili+neili/2` 对抗，失败则目标震落；否则以
   `force+poison+throwing` 对目标 `dodge+parry+martial-cognize` 判定，
   命中则施加毒药并令目标忙乱 2，否则被避开；最后消耗一枚毒药。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Shot`（`skills/force_shot.ex`），
     本文件为并存的对齐副本（仅供文案对齐）；内力对抗、毒素施加与目标忙乱
@@ -285,7 +285,11 @@ defmodule Kantele.Combat.Skills.Performs.Force.Shot do
   end
 
   defp do_resolve_incoming(conn, character, attacker, data) do
-    character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+    character = %{
+      character
+      | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+    }
+
     conn |> put_character(character)
   end
 

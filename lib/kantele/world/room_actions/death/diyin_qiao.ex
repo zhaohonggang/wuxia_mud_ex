@@ -27,7 +27,7 @@ defmodule Kantele.World.RoomActions.Death.Diyin.Qiao do
     trimmed = String.trim(arg)
 
     cond do
-      trimmed == "" or not (trimmed in ["jingti", "晶体"]) ->
+      trimmed == "" or trimmed not in ["jingti", "晶体"] ->
         :not_handled
 
       true ->

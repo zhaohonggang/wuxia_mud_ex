@@ -134,8 +134,7 @@ defmodule Kantele.World.ItemActions.Board do
           "[#{num}] #{pad_trailing(note.title, 40)} #{note.author}(#{Boards.ctime_date(note.time)})\n" <>
             String.duplicate("-", 70) <> "\n"
 
-        body =
-          if String.ends_with?(note.msg, "\n"), do: note.msg, else: note.msg <> "\n"
+        body = if String.ends_with?(note.msg, "\n"), do: note.msg, else: note.msg <> "\n"
 
         updated = Boards.put_board_last_read(character, board.board_id, note.time)
         updated = persist(conn, updated)

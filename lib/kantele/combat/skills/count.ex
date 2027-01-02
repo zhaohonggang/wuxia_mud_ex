@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Count do
   @moduledoc """
   武学实装「count」（源 count.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：valid_enable(_usage) 返回 false（LPC 无 valid_enable 覆盖，基类默认）。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -59,5 +59,6 @@ defmodule Kantele.Combat.Skills.Count do
   # `0 != "少林派"` 为真 → 拦；nil 行为一致，无需额外守卫。
   defp family_name_of(%{meta: %{family: family}}) when is_map(family),
     do: Map.get(family, :name) || Map.get(family, "name")
+
   defp family_name_of(_character), do: nil
 end

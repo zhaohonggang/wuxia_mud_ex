@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.NingxueShenzhao.Ji do
   @moduledoc """
   perform「疾电」（对照 `kungfu/skill/ningxue-shenzhao/ji.c`）
-
+  
   门槛（按 .c 顺序）：已学此招（`.c` 的 `userp(me) && !can_perform`，文案沿用
   `.c` 原句）→ 战斗中的对手 → 已准备 claw 为凝血神爪 → 凝血神爪>=250 →
   内功>=350 → 内力上限>=5000 → 真气>=500 → 空手 → 目标存活。
   起手广播后攻击方扣 300 真气，随后连出 7 击（每击 1/3 概率令未忙乱的目标
   忙乱 1 回合），收招忙乱 `1 + random(5)`。
-
+  
   核对说明：
   - LPC 的 `delta` 声明后从未赋值（恒 0），故 `add_temp("apply/parry", ±delta)`
     与 `add_temp("apply/dodge", ±delta)` 均为空操作，E 侧不折算（信息保留在
@@ -246,6 +246,7 @@ defmodule Kantele.Combat.Skills.Performs.NingxueShenzhao.Ji do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // ji.c 疾电
   # 

@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.CaiyanGong do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一招「乳燕归巢」，手中$w如蜻蜓点水般，招招向$n的$l点去",
@@ -135,7 +134,7 @@ defmodule Kantele.Combat.Skills.CaiyanGong do
     "$n一招「蜻蜓点水」，身形微微一抖，向后跳开了数尺。\n",
     "可是$n一招「平步青云」，双足点地，飘然而起，使$N攻势落空。\n",
     "$n一招「雪燕南归」，身子向后横移开来，躲开了攻击。\n",
-    "$n使出一招「燕落长空」，整个身体一个盘旋，绕开了$N攻击。\n",
+    "$n使出一招「燕落长空」，整个身体一个盘旋，绕开了$N攻击。\n"
   ]
 
   @impl true
@@ -156,9 +155,9 @@ defmodule Kantele.Combat.Skills.CaiyanGong do
   def perform_list() do
     %{"huan" => Kantele.Combat.Skills.Performs.CaiyanGong.Huan}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

@@ -60,6 +60,7 @@ defmodule Kantele.Character.PayCommand do
     [amount_part, target] = String.split(rest, " to ", parts: 2)
 
     target = String.trim(target)
+
     if target == "" do
       {:error, "你要付给谁？\n"}
     else
@@ -92,6 +93,7 @@ defmodule Kantele.Character.PayCommand do
               {:ok, denom} -> {:ok, amount, denom}
               :error -> {:error, "没有这种货币。\n"}
             end
+
           _ ->
             {:error, "金额必须是正整数。\n"}
         end

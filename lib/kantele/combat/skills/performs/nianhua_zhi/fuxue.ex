@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.NianhuaZhi.Fuxue do
   @moduledoc """
   拈花拂穴「fuxue」（对照 `kungfu/skill/nianhua-zhi/fuxue.c`）
-
+  
   拈花指绝技：需内功>=150、指法>=150、真气>=200、激发 finger 为拈花指、
   目标未忙乱且存活。命中判定 `random(战斗经验) > 目标战斗经验/3`：
   命中令目标忙乱 `nianhua-zhi/19 + 2` 轮并扣 100 真气；
   未命中扣 30 真气、攻击方忙乱 3 轮。
-
+  
   核对说明：
   - `.c` 无 `can_perform` 门槛，本引擎保留 `perform_known?` 守卫（多 1 条信息性 EXTRA）；
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；

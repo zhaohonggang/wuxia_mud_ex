@@ -14,7 +14,7 @@ defmodule Kantele.World.TiezhangGuTuitionTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     zone = Enum.find(world.zones, &(&1.id == "tiezhang"))
     %{gu: Map.get(zone.characters || %{}, :gu)}
   end
@@ -47,21 +47,21 @@ defmodule Kantele.World.TiezhangGuTuitionTest do
     })
 
     assert_receive %Event{
-                     topic: "trap/effect",
-                     data: %{effects: [{:delete_temp, "mark/顾"}]}
-                   }
+      topic: "trap/effect",
+      data: %{effects: [{:delete_temp, "mark/顾"}]}
+    }
 
     assert_receive %Event{
-                     topic: "skills/learn-result",
-                     data: %{failure_message: message}
-                   }
+      topic: "skills/learn-result",
+      data: %{failure_message: message}
+    }
 
     assert message =~ "你现在的学费是每次一两白银，请备好零钱。\n"
 
     assert_receive %Event{
-                     topic: "skills/learn-result",
-                     data: %{skill: "literate"}
-                   }
+      topic: "skills/learn-result",
+      data: %{skill: "literate"}
+    }
   end
 
   test "学费足够：trap/effect 先删标记、扣 100 文，再写回 temp/mark/顾", %{gu: gu} do
@@ -83,20 +83,20 @@ defmodule Kantele.World.TiezhangGuTuitionTest do
     })
 
     assert_receive %Event{
-                     topic: "trap/effect",
-                     data: %{
-                       effects: [
-                         {:delete_temp, "mark/顾"},
-                         {:pay_coins, 100},
-                         {:set_temp, "mark/顾", 1}
-                       ]
-                     }
-                   }
+      topic: "trap/effect",
+      data: %{
+        effects: [
+          {:delete_temp, "mark/顾"},
+          {:pay_coins, 100},
+          {:set_temp, "mark/顾", 1}
+        ]
+      }
+    }
 
     assert_receive %Event{
-                     topic: "skills/learn-result",
-                     data: %{failure_message: message}
-                   }
+      topic: "skills/learn-result",
+      data: %{failure_message: message}
+    }
 
     refute message =~ "学费"
   end

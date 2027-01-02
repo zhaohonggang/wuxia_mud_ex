@@ -60,7 +60,7 @@ defmodule Kantele.Character.GuileiCommand do
 
   defp do_guilei(conn, dir, type) do
     cond do
-      not (type in @valid_types) ->
+      type not in @valid_types ->
         conn
         |> render(
           CommandView,
@@ -78,6 +78,7 @@ defmodule Kantele.Character.GuileiCommand do
 
       true ->
         normalized = if String.ends_with?(dir, "/"), do: dir, else: dir <> "/"
+
         conn
         |> render(
           CommandView,

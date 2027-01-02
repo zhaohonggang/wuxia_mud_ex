@@ -3,10 +3,10 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
   P5 传送服务问询（kind = "teleport_service"），镜像 LPC `kungfu/class/hu/pingsi.c` 的 `ask_me`：
   出关/办事/出去 三门，同门派 + 在本房（平四所在房间）才受理，然后把玩家
   瞬移到 beijing:majiu 并播报马车文案。
-
+  
   覆盖：InquiryHandlers 注册、asker_id 守门、family 门禁、startroom 门禁、
   target_room/room_id 缺失降级、全流程（广播 + Teleport.teleport 意图 + 成功回话）。
-
+  
   生产调用：`module.run(conn, Map.get(data, :config) || %{}, data)`，
   故测试把 config 放入 `data[:config]`。
   """
@@ -78,9 +78,14 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
   defp out_text(conn) do
     conn.output
     |> Enum.flat_map(fn
-      %Kalevala.Character.Conn.Text{data: data} -> [IO.iodata_to_binary(data)]
-      %Kalevala.Character.Conn.EventText{text: %Kalevala.Character.Conn.Text{data: data}} -> [IO.iodata_to_binary(data)]
-      _ -> []
+      %Kalevala.Character.Conn.Text{data: data} ->
+        [IO.iodata_to_binary(data)]
+
+      %Kalevala.Character.Conn.EventText{text: %Kalevala.Character.Conn.Text{data: data}} ->
+        [IO.iodata_to_binary(data)]
+
+      _ ->
+        []
     end)
     |> Enum.join("")
   end
@@ -108,7 +113,13 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
 
   describe "run/3 守门：asker_id" do
     test "asker_id 不匹配 → 静默（无输出，conn 不变）" do
-      conn2 = TeleportService.run(conn(), Map.get(data(), :config) || %{}, data(%{asker_id: "player:other"}))
+      conn2 =
+        TeleportService.run(
+          conn(),
+          Map.get(data(), :config) || %{},
+          data(%{asker_id: "player:other"})
+        )
+
       assert out_text(conn2) == ""
       assert conn2.private.channel_changes == []
     end
@@ -129,6 +140,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(),
           data(%{config: config()})
         )
+
       assert out_text(conn2) =~ "你自己没长腿么？"
     end
 
@@ -139,6 +151,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(),
           data(%{config: config()})
         )
+
       refute out_text(conn2) =~ "你自己没长腿么？"
     end
 
@@ -149,6 +162,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(%{"family" => nil}),
           data(%{config: config(%{"family" => nil})})
         )
+
       refute out_text(conn2) =~ "你自己没长腿么？"
     end
   end
@@ -163,6 +177,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(),
           data(%{config: config(), npc_room_id: "guanwai:other"})
         )
+
       assert out_text(conn2) =~ "我这里还有事，你就自己走回去吧。"
     end
 
@@ -173,6 +188,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(),
           data(%{config: config()})
         )
+
       refute out_text(conn2) =~ "我这里还有事，你就自己走回去吧。"
     end
 
@@ -183,6 +199,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(%{"startroom" => nil}),
           data(%{config: config(%{"startroom" => nil}), npc_room_id: "anywhere"})
         )
+
       refute out_text(conn2) =~ "我这里还有事，你就自己走回去吧。"
     end
   end
@@ -197,12 +214,13 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(%{"target_room" => nil}),
           data(%{config: config(%{"target_room" => nil})})
         )
+
       assert out_text(conn2) =~ "马车已备，请上车。"
       # 没有 publish 广播，也没有 subscribe 意图
       refute Enum.any?(conn2.private.channel_changes, fn
-        {:publish, _, _, _, _} -> true
-        _ -> false
-      end)
+               {:publish, _, _, _, _} -> true
+               _ -> false
+             end)
     end
 
     test "npc_room_id 缺失 → 不跳转，仍回 success 回话" do
@@ -212,6 +230,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(%{"startroom" => nil}),
           data(%{config: config(%{"startroom" => nil}), npc_room_id: nil})
         )
+
       assert out_text(conn2) =~ "马车已备，请上车。"
     end
 
@@ -222,6 +241,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
           config(%{"target_room" => :foo}),
           data(%{config: config(%{"target_room" => :foo})})
         )
+
       assert out_text(conn2) =~ "马车已备，请上车。"
     end
   end
@@ -246,16 +266,20 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
       assert hd(visions) =~ "平四朝远方一招手"
 
       # Teleport.teleport 意图：unsubscribe 旧房 + subscribe 新房
-      subs = Enum.filter(conn2.private.channel_changes, fn
-        {:subscribe, "rooms:beijing:majiu", _, _} -> true
-        _ -> false
-      end)
+      subs =
+        Enum.filter(conn2.private.channel_changes, fn
+          {:subscribe, "rooms:beijing:majiu", _, _} -> true
+          _ -> false
+        end)
+
       assert length(subs) == 1
 
-      unsubs = Enum.filter(conn2.private.channel_changes, fn
-        {:unsubscribe, "rooms:guanwai:xiaoyuan", _, _} -> true
-        _ -> false
-      end)
+      unsubs =
+        Enum.filter(conn2.private.channel_changes, fn
+          {:unsubscribe, "rooms:guanwai:xiaoyuan", _, _} -> true
+          _ -> false
+        end)
+
       assert length(unsubs) == 1
 
       # 角色 room_id 已更新
@@ -315,9 +339,9 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
       assert hd(visions) =~ "你没长腿？"
 
       refute Enum.any?(conn2.private.channel_changes, fn
-        {:subscribe, "rooms:beijing:majiu", _, _} -> true
-        _ -> false
-      end)
+               {:subscribe, "rooms:beijing:majiu", _, _} -> true
+               _ -> false
+             end)
     end
 
     test "combat_exp < max_exp → 传送并在目标房间广播 target_vision" do
@@ -349,6 +373,7 @@ defmodule Kantele.World.InquiryHandlers.TeleportServiceTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlersTiandihuiQuitTest do
   @moduledoc """
   #831 天地会陈近南 ask_tuihui：party/party_name 门控 + 退会清 party/rank/level。
@@ -464,6 +489,7 @@ defmodule Kantele.World.InquiryHandlersTiandihuiQuitTest do
 
   test "Party.name 兼容扁平键与 LPC 整体 mapping；quit 清两套键" do
     conn = player(env: %{})
+
     character = %{
       meta: %{env: %{"party" => %{"party_name" => "天地会", "rank" => "会众", "level" => 1}}}
     }
@@ -474,6 +500,7 @@ defmodule Kantele.World.InquiryHandlersTiandihuiQuitTest do
 
     quit = Party.quit(set)
     assert Party.name(quit) == nil
+
     assert Party.quit_keys() == [
              "party/party_name",
              "party/rank",
@@ -484,6 +511,7 @@ defmodule Kantele.World.InquiryHandlersTiandihuiQuitTest do
            ]
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.TransitJobTest do
   @moduledoc """
   A-5-i 定向测试：监工 `ask_transit()`（guanwai / hangzhou 两套货单）。
@@ -590,7 +618,7 @@ defmodule Kantele.World.InquiryHandlers.TransitJobTest do
   end
 
   test "UCL：两名监工的 transit 与运货都挂 transit_job profile" do
-    chars = Loader.load().characters |> Enum.filter(&(&1.name == "监工"))
+    chars = Kantele.World.TestWorld.load().characters |> Enum.filter(&(&1.name == "监工"))
 
     expected = %{
       "guanwai:shichang" => "guanwai",
@@ -723,10 +751,11 @@ defmodule Kantele.World.InquiryHandlers.TransitJobTest do
     end
   end
 end
+
 defmodule Kantele.World.InquiryHandlers.WeiwangTest do
   @moduledoc """
   北京 NPC `ask_weiwang()`（威望/江湖威望）定向测试。
-
+  
   覆盖：
     - 私有 tell 读取 `meta.stats.weiwang`
     - 两次 `say()` 广播的逐字文案（多数派变体 + 徐天川变体）
@@ -744,7 +773,7 @@ defmodule Kantele.World.InquiryHandlers.WeiwangTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp conn(weiwang \\ 42) do
@@ -823,8 +852,7 @@ defmodule Kantele.World.InquiryHandlers.WeiwangTest do
   test "徐天川变体：interest_suffix 覆写为句号且无省略点" do
     config = %{"kind" => "weiwang", "interest_suffix" => "。"}
 
-    result =
-      Weiwang.run(conn(), config, data(npc_id: "beijing_xutianchuan", npc_name: "徐天川"))
+    result = Weiwang.run(conn(), config, data(npc_id: "beijing_xutianchuan", npc_name: "徐天川"))
 
     assert channel_texts(result) ==
              "\n徐天川说：如果你威望值很高，有些人见了你不但不会杀你，还会教你武功，送你宝贝。\n" <>

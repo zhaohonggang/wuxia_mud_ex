@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.ChongtianZhang.Zhan do
   @moduledoc """
   perform「翅展九州」（source chongtian-zhang/zhan.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 未持兵器 → 内功>=150 →
   白鹤冲天掌>=120 → 激发 strike 为白鹤冲天掌 → 准备白鹤冲天掌 → 真气>=300 →
   目标存活。攻击方无条件扣 50 真气；命中判定 `strike/2 + random(strike)` vs
   目标 `force`：命中则伤害 `strike*3/5 + random(strike*3/5/3)`、按 30% 计伤，
   攻击方再扣 100 真气并忙乱 3；未命中忙乱 4。
-
+  
   核对说明：
   - LPC 的 `COMBAT_D->do_damage`（含 armor 减免）折算为 `Vitals.damage(:qi, ...)`
     + `Vitals.wound(:qi, damage*30/100)`；

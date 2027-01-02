@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.XiaoyaoJian do
   @moduledoc """
   武学实装「xiaoyao-jian」（源 xiaoyao-jian.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -172,7 +172,8 @@ defmodule Kantele.Combat.Skills.XiaoyaoJian do
       character.meta.vitals.neili < 90 ->
         {:error, "你的内力不够，无法练习逍遥剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -213,11 +214,11 @@ defmodule Kantele.Combat.Skills.XiaoyaoJian do
 
   @doc """
   命中回调（LPC `hit_ob`）
-
+  
   门槛：`skill >= 130` / `skill / 2 + random(skill) >= 对方 dodge` /
   自身 neili >= 150 / 自身 dodge >= 180 / 自身 force >= 150 / 对方未 busy。
   命中则自耗内力 80、对方 `start_busy(2 + random(skill / 30))`。
-
+  
   LPC 末尾 `return 1` 在 combatd 里是 `damage += 1`，此处以
   `plain_damage: 1` 等价表达。
   """
@@ -251,8 +252,7 @@ defmodule Kantele.Combat.Skills.XiaoyaoJian do
       true ->
         rounds = 2 + Skill.lpc_random(rng, div(skill, 30))
 
-        {0, "\n$N右手$w猛然旋转，剑光突现，刹那间已将$n退路全部封死。\n",
-         [{"busy", %{"rounds" => rounds}}],
+        {0, "\n$N右手$w猛然旋转，剑光突现，刹那间已将$n退路全部封死。\n", [{"busy", %{"rounds" => rounds}}],
          %{attacker_neili: 80, plain_damage: 1}}
     end
   end

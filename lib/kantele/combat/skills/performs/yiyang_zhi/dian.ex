@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Dian do
   @moduledoc """
   perform「神指点穴」（source yiyang-zhi/dian.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -30,7 +30,7 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Dian do
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "yiyang-zhi")
     ap = Stats.skill(stats, "finger")
-    damage = (div(ap, 4) + Engine.rand(rng, div(ap, 2)))
+    damage = div(ap, 4) + Engine.rand(rng, div(ap, 2))
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Dian do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -93,7 +95,8 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Dian do
       Stats.mapped(stats, "finger") != "yiyang-zhi" ->
         {:error, "你没有激发一阳指诀，难以施展「神指点穴」。\n"}
 
-      Stats.prepared_perform(stats, "finger") == nil or String.split(Stats.prepared_perform(stats, "finger"), "/") |> hd() != "yiyang-zhi" ->
+      Stats.prepared_perform(stats, "finger") == nil or
+          String.split(Stats.prepared_perform(stats, "finger"), "/") |> hd() != "yiyang-zhi" ->
         {:error, "你没有准备一阳指诀，难以施展「神指点穴」。\n"}
 
       true ->
@@ -180,7 +183,11 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Dian do
 
     vitals =
       if hit? do
-        Vitals.damage(character.meta.vitals, :qi, div(ap, 4) + Engine.rand(rng, max(div(ap, 2), 1)))
+        Vitals.damage(
+          character.meta.vitals,
+          :qi,
+          div(ap, 4) + Engine.rand(rng, max(div(ap, 2), 1))
+        )
       else
         character.meta.vitals
       end

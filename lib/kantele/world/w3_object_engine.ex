@@ -95,11 +95,12 @@ defmodule Kantele.World.W3ObjectEngine do
   def lookup(id) do
     ensure_table()
 
-    rows = try do
-      :ets.lookup(@table, {:object, id})
-    rescue
-      ArgumentError -> []
-    end
+    rows =
+      try do
+        :ets.lookup(@table, {:object, id})
+      rescue
+        ArgumentError -> []
+      end
 
     case rows do
       [{{:object, ^id}, entry}] -> entry
@@ -119,6 +120,7 @@ defmodule Kantele.World.W3ObjectEngine do
       rescue
         ArgumentError -> :ok
       end
+
       :ok
     else
       {:error, :not_found}
@@ -131,11 +133,12 @@ defmodule Kantele.World.W3ObjectEngine do
   def list do
     ensure_table()
 
-    ids = try do
-      :ets.select(@table, [{{{:object, :"$1"}, :_}, [], [:"$1"]}])
-    rescue
-      ArgumentError -> []
-    end
+    ids =
+      try do
+        :ets.select(@table, [{{{:object, :"$1"}, :_}, [], [:"$1"]}])
+      rescue
+        ArgumentError -> []
+      end
 
     ids
   end
@@ -164,11 +167,12 @@ defmodule Kantele.World.W3ObjectEngine do
   defp scheduled_system do
     key = @system_key
 
-    rows = try do
-      :ets.lookup(@table, key)
-    rescue
-      ArgumentError -> []
-    end
+    rows =
+      try do
+        :ets.lookup(@table, key)
+      rescue
+        ArgumentError -> []
+      end
 
     case rows do
       [{^key, info}] -> info

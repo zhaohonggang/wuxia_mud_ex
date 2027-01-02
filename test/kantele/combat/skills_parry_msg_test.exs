@@ -38,8 +38,7 @@ defmodule Kantele.Combat.SkillsParryMsgTest do
   end
 
   test "LPC switch 分支的色码被剥离，占位符与换行保留" do
-    assert "$n不退反进，右手食指径直指向$N胸前大穴，$N一惊，连忙回身自救。\n" in
-             module("canhe_zhi").parry_msgs()
+    assert "$n不退反进，右手食指径直指向$N胸前大穴，$N一惊，连忙回身自救。\n" in module("canhe_zhi").parry_msgs()
 
     assert Enum.all?(module("liumai_shenjian").parry_msgs(), fn msg ->
              String.ends_with?(msg, "\n") and not String.contains?(msg, ["HIY", "NOR", "WHT"])

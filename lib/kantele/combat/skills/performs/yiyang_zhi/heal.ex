@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Heal do
   @moduledoc """
   perform「起死回生」（source yiyang-zhi/heal.c，由 translate_perform.py 生成，inherit ?）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -36,7 +36,9 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Heal do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -89,7 +91,8 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Heal do
       Stats.mapped(stats, "finger") != "yiyang-zhi" ->
         {:error, "你没有激发一阳指，难以施展「起死回生」。\n"}
 
-      Stats.prepared_perform(stats, "finger") == nil or String.split(Stats.prepared_perform(stats, "finger"), "/") |> hd() != "yiyang-zhi" ->
+      Stats.prepared_perform(stats, "finger") == nil or
+          String.split(Stats.prepared_perform(stats, "finger"), "/") |> hd() != "yiyang-zhi" ->
         {:error, "你没有准备一阳指，难以施展「起死回生」。\n"}
 
       true ->
@@ -121,11 +124,16 @@ defmodule Kantele.Combat.Skills.Performs.YiyangZhi.Heal do
     end
   end
 
-defp check_other(character) do
+  defp check_other(character) do
     cond do
-      not Stats.perform_known?(character.meta.stats, @perform_id) -> {:error, "你所学的外功中没有这种功能。\n"}
-      Map.get(character.meta.stats.mapped, "force", nil) == nil -> {:error, "你必须激发一种内功才能施展「起死回生」。\n"}
-      true -> :ok
+      not Stats.perform_known?(character.meta.stats, @perform_id) ->
+        {:error, "你所学的外功中没有这种功能。\n"}
+
+      Map.get(character.meta.stats.mapped, "force", nil) == nil ->
+        {:error, "你必须激发一种内功才能施展「起死回生」。\n"}
+
+      true ->
+        :ok
     end
   end
 
@@ -147,8 +155,18 @@ defp check_other(character) do
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
 
     # LPC: message_sort with force name interpolation
-    force_name = "一阳指诀"  # LPC: to_chinese(force)
-    conn = Broadcast.publish(conn, "\n只见$N默默运转" <> force_name <> "，深深吸进一口气，头上隐隐冒出白雾，陡然施展开一阳指诀，以纯阳指力瞬时点遍了$n全身七十二处大穴。过得一会，便见得“哇”的一下吐出几口瘀血，脸色登时看起来红润多了。\n", n1: character.name, n2: target.name)
+    # LPC: to_chinese(force)
+    force_name = "一阳指诀"
+
+    conn =
+      Broadcast.publish(
+        conn,
+        "\n只见$N默默运转" <>
+          force_name <>
+          "，深深吸进一口气，头上隐隐冒出白雾，陡然施展开一阳指诀，以纯阳指力瞬时点遍了$n全身七十二处大穴。过得一会，便见得“哇”的一下吐出几口瘀血，脸色登时看起来红润多了。\n",
+        n1: character.name,
+        n2: target.name
+      )
 
     # LPC: condition curing messages
     conn = Broadcast.publish(conn, "你只觉体内残存的铁掌掌劲慢慢消退，感觉好多了。\n", n1: target.name)
@@ -165,15 +183,26 @@ defp check_other(character) do
     case combat.enemies do
       [enemy | _] ->
         cond do
-          enemy.id == combat.character_id -> {:error, "「起死回生」只能对别人施展。\n"}
-          Combat.fighting?(enemy.meta.combat) -> {:error, "战斗中无法运功疗伤。\n"}
-          Map.get(enemy.meta, :not_living, false) -> {:error, not_living_prefix() <> not_living_suffix() <> "\n"}
+          enemy.id == combat.character_id ->
+            {:error, "「起死回生」只能对别人施展。\n"}
+
+          Combat.fighting?(enemy.meta.combat) ->
+            {:error, "战斗中无法运功疗伤。\n"}
+
+          Map.get(enemy.meta, :not_living, false) ->
+            {:error, not_living_prefix() <> not_living_suffix() <> "\n"}
+
           Map.get(enemy.meta.vitals, :eff_qi, 100) >= Map.get(enemy.meta.vitals, :max_qi, 100) and
-            Map.get(enemy.meta.vitals, :eff_jing, 100) >= Map.get(enemy.meta.vitals, :max_jing, 100) ->
+              Map.get(enemy.meta.vitals, :eff_jing, 100) >=
+                Map.get(enemy.meta.vitals, :max_jing, 100) ->
             {:error, "对方没有受伤，不需要接受治疗。\n"}
-          true -> {:ok, enemy}
+
+          true ->
+            {:ok, enemy}
         end
-      [] -> {:error, "你要用真气为谁疗伤？\n"}
+
+      [] ->
+        {:error, "你要用真气为谁疗伤？\n"}
     end
   end
 

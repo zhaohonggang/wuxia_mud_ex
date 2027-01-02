@@ -56,7 +56,6 @@ defmodule Kantele.World.RoomActions.DoPushTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.DoPushTest do
   @moduledoc """
   P5-4aj：`do_push` 推门/推石壁/推草丛/推大床 一批（8 个房间）的移植测试。
@@ -144,7 +143,14 @@ defmodule Kantele.World.RoomActions.DoPushTest do
     end
 
     test "已开 → 提示「门已经是开着了」" do
-      DynamicExit.open(conn("guanwai:jingxiu"), "guanwai:jingxiu", "south", "guanwai:xiuxishi", "")
+      DynamicExit.open(
+        conn("guanwai:jingxiu"),
+        "guanwai:jingxiu",
+        "south",
+        "guanwai:xiuxishi",
+        ""
+      )
+
       conn = GuanwaiJingxiu.run(conn("guanwai:jingxiu"), params("guanwai:jingxiu", "men"))
       assert output_text(conn) =~ "门已经是开着了"
     end
@@ -218,18 +224,23 @@ defmodule Kantele.World.RoomActions.DoPushTest do
 
   describe "hengyang:liufugate" do
     test "无 marks → 提示「门关得牢牢的」，不开门" do
-      conn = HengyangLiufugate.run(conn("hengyang:liufugate"), params("hengyang:liufugate", "gate"))
+      conn =
+        HengyangLiufugate.run(conn("hengyang:liufugate"), params("hengyang:liufugate", "gate"))
+
       assert output_text(conn) =~ "门关得牢牢的"
       refute DynamicExit.open?("hengyang:liufugate", "enter")
     end
 
     test "错词 ≠ gate → :not_handled" do
-      assert HengyangLiufugate.run(conn("hengyang:liufugate", temp: %{"marks/liufu" => 1}),
-               params("hengyang:liufugate", "door")) == :not_handled
+      assert HengyangLiufugate.run(
+               conn("hengyang:liufugate", temp: %{"marks/liufu" => 1}),
+               params("hengyang:liufugate", "door")
+             ) == :not_handled
     end
 
     test "有 marks → 开 enter→hengyang:liufudayuan、5s 定时器" do
-      HengyangLiufugate.run(conn("hengyang:liufugate", temp: %{"marks/liufu" => 1}),
+      HengyangLiufugate.run(
+        conn("hengyang:liufugate", temp: %{"marks/liufu" => 1}),
         params("hengyang:liufugate", "gate")
       )
 
@@ -282,14 +293,20 @@ defmodule Kantele.World.RoomActions.DoPushTest do
     end
 
     test "neili < 100 → 内力清零、不开门" do
-      conn = XiakedaoDating.run(conn("xiakedao:dating", neili: 50), params("xiakedao:dating", "pingfeng"))
+      conn =
+        XiakedaoDating.run(
+          conn("xiakedao:dating", neili: 50),
+          params("xiakedao:dating", "pingfeng")
+        )
+
       assert neili_of(conn) == 0
       refute DynamicExit.open?("xiakedao:dating", "south")
     end
 
     test "neili >= 100 → 开 south→xiakedao:yongdao3、扣 100、5s 定时器" do
       conn =
-        XiakedaoDating.run(conn("xiakedao:dating", neili: 300),
+        XiakedaoDating.run(
+          conn("xiakedao:dating", neili: 300),
           params("xiakedao:dating", "pingfeng")
         )
 
@@ -304,7 +321,12 @@ defmodule Kantele.World.RoomActions.DoPushTest do
 
   describe "xiakedao:yadi" do
     test "错词 → 提示「你想推什么呀」" do
-      conn = XiakedaoYadi.run(conn("xiakedao:yadi", temp: %{"yadi_swim" => true}), params("xiakedao:yadi", "wall"))
+      conn =
+        XiakedaoYadi.run(
+          conn("xiakedao:yadi", temp: %{"yadi_swim" => true}),
+          params("xiakedao:yadi", "wall")
+        )
+
       assert output_text(conn) =~ "你想推什么呀"
       refute DynamicExit.open?("xiakedao:yadi", "west")
     end
@@ -317,7 +339,8 @@ defmodule Kantele.World.RoomActions.DoPushTest do
 
     test "neili <= 150 → 内力清零、不开门（yadi_swim 被消费）" do
       conn =
-        XiakedaoYadi.run(conn("xiakedao:yadi", neili: 150, temp: %{"yadi_swim" => true}),
+        XiakedaoYadi.run(
+          conn("xiakedao:yadi", neili: 150, temp: %{"yadi_swim" => true}),
           params("xiakedao:yadi", "men")
         )
 
@@ -328,7 +351,8 @@ defmodule Kantele.World.RoomActions.DoPushTest do
 
     test "neili > 150 → 开 west→xiakedao:shidong9、扣 150、5s 定时器" do
       conn =
-        XiakedaoYadi.run(conn("xiakedao:yadi", neili: 300, temp: %{"yadi_swim" => true}),
+        XiakedaoYadi.run(
+          conn("xiakedao:yadi", neili: 300, temp: %{"yadi_swim" => true}),
           params("xiakedao:yadi", "men")
         )
 
@@ -482,4 +506,3 @@ defmodule Kantele.World.RoomActions.DoPushTest do
     end
   end
 end
-

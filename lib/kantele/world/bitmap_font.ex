@@ -48,10 +48,12 @@ defmodule Kantele.World.BitmapFont do
 
     case load_pack() do
       {font_maps, asc} ->
-        font = case Keyword.get(opts, :font) do
-          nil -> Enum.random(@font_variants)
-          f -> f
-        end
+        font =
+          case Keyword.get(opts, :font) do
+            nil -> Enum.random(@font_variants)
+            f -> f
+          end
+
         font_map = Map.get(font_maps, font) || Map.get(font_maps, "C")
         do_render(word, size, font_map, asc)
 
@@ -168,9 +170,7 @@ defmodule Kantele.World.BitmapFont do
 
   # pack: "HZK16PACK" + version u8 + font_count u8
   #   每 font: tag 1B + count u16le + count × { codepoint u32le + bitmap 32B }
-  defp parse_pack(
-         <<"HZK16PACK", 1, font_count, rest::binary>> = bin
-       ) do
+  defp parse_pack(<<"HZK16PACK", 1, font_count, rest::binary>> = bin) do
     # asc16 与 pack 同目录
     asc_path = Application.app_dir(:ex_venture, "priv/fonts/asc16")
 

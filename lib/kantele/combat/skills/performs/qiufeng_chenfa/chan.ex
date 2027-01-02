@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.QiufengChenfa.Chan do
   @moduledoc """
   缠字诀「chan」（对照 `kungfu/skill/qiufeng-chenfa/chan.c`）
-
+  
   秋风尘法牵制攻击：需真气>=200、秋风尘法>=80、目标未处于忙乱且存活。
   命中判定 `random(自身combat_exp) > 目标combat_exp/2`：命中令目标忙乱
   `whip/28 + 2` 轮；未命中攻击方忙乱 4。两者均扣 100 真气
   （LPC 前置 `start_busy(random(1))` 恒为 0，故命中时攻击方不忙乱）。
-
+  
   核对说明：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；

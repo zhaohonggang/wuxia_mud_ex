@@ -1,7 +1,7 @@
 defmodule Kantele.World.ItemActions.LonelyBookTest do
   @moduledoc """
   #1415 `/clone/lonely/book/*` 物品动作定向测试。
-
+  
   覆盖 nie / pick|turn / skeleton move / jinshe mai|bury / smallbox open / bigbox open，
   以及 UCL actions 与 handler 注册表。单件分支用 `SingletonItems` 的 owner 快照验证
   LPC `environment(ob)` 语义。
@@ -143,7 +143,7 @@ defmodule Kantele.World.ItemActions.LonelyBookTest do
   end
 
   test "UCL actions 与 handler 注册表完整落地" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     expected = [
       {"clone_lib:18niou", "nie", "do_nie_18niou"},

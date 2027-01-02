@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.JiuquJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N左晃右蹿，手中$w突然刺向$n$l，正是一招「千沟万壑」",
@@ -154,9 +153,9 @@ defmodule Kantele.Combat.Skills.JiuquJian do
   def perform_list() do
     %{"wan" => Kantele.Combat.Skills.Performs.JiuquJian.Wan}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.LuohanJian do
   @moduledoc """
   武学实装「luohan-jian」（源 luohan-jian.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -138,7 +138,8 @@ defmodule Kantele.Combat.Skills.LuohanJian do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练罗汉剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -149,7 +150,7 @@ defmodule Kantele.Combat.Skills.LuohanJian do
     max_neili = max_neili_of(character)
 
     cond do
-      (Stats.skill(stats, "fumo-jian") < 80) and (Stats.skill(stats, "qingliang-jian") < 80) ->
+      Stats.skill(stats, "fumo-jian") < 80 and Stats.skill(stats, "qingliang-jian") < 80 ->
         {:error, "你得必须先精通伏魔剑，清凉剑中的一种才能继续学习高深的剑法。\n"}
 
       not is_nil(max_neili) and max_neili < 650 ->

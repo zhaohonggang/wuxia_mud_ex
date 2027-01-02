@@ -40,7 +40,7 @@ end
 defmodule Kantele.World.BaituoCommentsTest do
   @moduledoc """
   #52 `data/world/baituo.comments.txt`（821 行 / 42 块）清理回归测试。
-
+  
   覆盖：UCL 数据补齐、竹篓 reject、蛇胆粉/金丹/青丹/蛇胆膏/引路神蛇、
   金花收绣花鞋、张妈问询、门卫条件问候、山贼/灵蛇/毒蛇 init、
   舞蛇人/教练 accept_fight、化杖为蛇与化蛇为杖 handler 注册。
@@ -53,7 +53,17 @@ defmodule Kantele.World.BaituoCommentsTest do
   alias Kalevala.World.Item.Instance
   alias Kantele.Character.{Combat, ItemCommand, PlayerMeta, Stats, Vitals}
   alias Kantele.Npc.EngageRule
-  alias Kantele.World.{ItemActionHandlers, Items, JinhuaAccept, Loader, NpcGreeting, NpcInit, Room}
+
+  alias Kantele.World.{
+    ItemActionHandlers,
+    Items,
+    JinhuaAccept,
+    Loader,
+    NpcGreeting,
+    NpcInit,
+    Room
+  }
+
   alias Kantele.World.InquiryHandlers.BaituoZhangma
   alias Kantele.World.ItemActions.{BaituoEat, BaituoHome, BaituoZhulou}
   alias Kantele.World.ItemEats.BaituoFen
@@ -62,15 +72,18 @@ defmodule Kantele.World.BaituoCommentsTest do
   @room "baituo:ximen"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     %{world: world}
   end
 
   setup do
     start_supervised!({Kantele.World.BaituoCommentsTest.FakeRoom, {@room, name: "西门"}})
+
     start_supervised!(
-      Supervisor.child_spec({Kantele.World.BaituoCommentsTest.FakeRoom,
-                             {"baituo:desert", name: "大沙漠"}}, id: :baituo_desert_room)
+      Supervisor.child_spec(
+        {Kantele.World.BaituoCommentsTest.FakeRoom, {"baituo:desert", name: "大沙漠"}},
+        id: :baituo_desert_room
+      )
     )
 
     Items.put("baituo:shoe", item("baituo:shoe", "绣花鞋"))
@@ -80,8 +93,7 @@ defmodule Kantele.World.BaituoCommentsTest do
   # ---- 工具 ------------------------------------------------------------
 
   defp item(id, name, meta \\ %{}) do
-    %Kalevala.World.Item{id: id, name: name, meta: meta,
-                         callback_module: Kantele.World.Item}
+    %Kalevala.World.Item{id: id, name: name, meta: meta, callback_module: Kantele.World.Item}
   end
 
   defp inst(id, item_id, item, meta \\ %{}) do
@@ -96,8 +108,15 @@ defmodule Kantele.World.BaituoCommentsTest do
       inventory: Keyword.get(opts, :inventory, []),
       meta: %PlayerMeta{
         family: Keyword.get(opts, :family, %{}),
-        vitals: Keyword.get(opts, :vitals, %Vitals{qi: 100, max_qi: 100, base_qi: 100,
-                                                  jing: 100, max_jing: 100, base_jing: 100}),
+        vitals:
+          Keyword.get(opts, :vitals, %Vitals{
+            qi: 100,
+            max_qi: 100,
+            base_qi: 100,
+            jing: 100,
+            max_jing: 100,
+            base_jing: 100
+          }),
         stats: Keyword.get(opts, :stats, %Stats{}),
         combat: Keyword.get(opts, :combat, %Combat{})
       }
@@ -157,25 +176,37 @@ defmodule Kantele.World.BaituoCommentsTest do
       assert loaded_item(world, "fen").meta.only_do_effect == true
       assert loaded_item(world, "fen").name == "蛇胆粉"
 
-      assert Enum.any?(loaded_item(world, "jindan").meta.actions,
-                       &(&1.verb == "eat" and &1.handler == "do_eat_jindan"))
+      assert Enum.any?(
+               loaded_item(world, "jindan").meta.actions,
+               &(&1.verb == "eat" and &1.handler == "do_eat_jindan")
+             )
 
-      assert Enum.any?(loaded_item(world, "qingdan").meta.actions,
-                       &(&1.verb == "eat" and &1.handler == "do_eat_qingdan"))
+      assert Enum.any?(
+               loaded_item(world, "qingdan").meta.actions,
+               &(&1.verb == "eat" and &1.handler == "do_eat_qingdan")
+             )
 
-      assert Enum.any?(loaded_item(world, "shedangao").meta.actions,
-                       &(&1.verb == "eat" and &1.handler == "do_eat_shedangao"))
+      assert Enum.any?(
+               loaded_item(world, "shedangao").meta.actions,
+               &(&1.verb == "eat" and &1.handler == "do_eat_shedangao")
+             )
 
-      assert Enum.any?(loaded_item(world, "shenshe").meta.actions,
-                       &(&1.verb == "home" and &1.handler == "do_home_shenshe"))
+      assert Enum.any?(
+               loaded_item(world, "shenshe").meta.actions,
+               &(&1.verb == "home" and &1.handler == "do_home_shenshe")
+             )
     end
 
     test "灵蛇杖/蛇杖 bian handler 注册", %{world: world} do
-      assert Enum.any?(loaded_item(world, "lingshezhang").meta.actions,
-                       &(&1.verb == "bian" and &1.handler == "convert_lingshe"))
+      assert Enum.any?(
+               loaded_item(world, "lingshezhang").meta.actions,
+               &(&1.verb == "bian" and &1.handler == "convert_lingshe")
+             )
 
-      assert Enum.any?(loaded_item(world, "shezhang").meta.actions,
-                       &(&1.verb == "bian" and &1.handler == "convert_snake"))
+      assert Enum.any?(
+               loaded_item(world, "shezhang").meta.actions,
+               &(&1.verb == "bian" and &1.handler == "convert_snake")
+             )
     end
 
     test "NPC env / accept / apprentice / engage / inquiries 补齐", %{world: world} do
@@ -187,7 +218,9 @@ defmodule Kantele.World.BaituoCommentsTest do
       assert loaded_char(world, "snaker").meta.env["snake_mount"] == 3
 
       assert loaded_char(world, "snaker").meta.engage.fight.handler == "Kantele.NPC.BaituoSnaker"
-      assert loaded_char(world, "trainer").meta.engage.fight.handler == "Kantele.NPC.BaituoTrainer"
+
+      assert loaded_char(world, "trainer").meta.engage.fight.handler ==
+               "Kantele.NPC.BaituoTrainer"
 
       assert loaded_char(world, "li").meta.apprentice.deny_all == true
       assert loaded_char(world, "trainer").meta.apprentice.deny_all == true
@@ -199,9 +232,14 @@ defmodule Kantele.World.BaituoCommentsTest do
 
     test "所有 #52 handler 已注册" do
       for handler <- [
-            "do_eat_jindan", "do_eat_qingdan", "do_eat_shedangao",
-            "do_home_shenshe", "do_catch_zhulou", "do_free_zhulou",
-            "convert_lingshe", "convert_snake"
+            "do_eat_jindan",
+            "do_eat_qingdan",
+            "do_eat_shedangao",
+            "do_home_shenshe",
+            "do_catch_zhulou",
+            "do_free_zhulou",
+            "convert_lingshe",
+            "convert_snake"
           ] do
         assert {:ok, {_mod, :run}} = ItemActionHandlers.lookup(handler)
       end
@@ -214,10 +252,17 @@ defmodule Kantele.World.BaituoCommentsTest do
     test "放蛇类进竹篓 → 请用捕捉指令", %{world: world} do
       zhulou = loaded_item(world, "zhulou")
       snake = item("baituo:lingshe", "灵蛇", %{race: "蛇类", is_container: false})
-      c = conn(inventory: [
-        inst("i-zhulou", "baituo:zhulou", %{zhulou | meta: Map.put(zhulou.meta, :is_container, 1)}),
-        inst("i-snake", "baituo:lingshe", snake)
-      ])
+
+      c =
+        conn(
+          inventory: [
+            inst("i-zhulou", "baituo:zhulou", %{
+              zhulou
+              | meta: Map.put(zhulou.meta, :is_container, 1)
+            }),
+            inst("i-snake", "baituo:lingshe", snake)
+          ]
+        )
 
       c2 = ItemCommand.put(c, %{"item" => "灵蛇", "target" => "竹篓"})
       assert String.contains?(out_text(c2), "请用捕捉(catch | buzhuo)指令。")
@@ -226,10 +271,17 @@ defmodule Kantele.World.BaituoCommentsTest do
     test "放非蛇类进竹篓 → 这竹篓是用来捉蛇的", %{world: world} do
       zhulou = loaded_item(world, "zhulou")
       shoe = item("baituo:shoe", "绣花鞋", %{is_container: false})
-      c = conn(inventory: [
-        inst("i-zhulou", "baituo:zhulou", %{zhulou | meta: Map.put(zhulou.meta, :is_container, 1)}),
-        inst("i-shoe", "baituo:shoe", shoe)
-      ])
+
+      c =
+        conn(
+          inventory: [
+            inst("i-zhulou", "baituo:zhulou", %{
+              zhulou
+              | meta: Map.put(zhulou.meta, :is_container, 1)
+            }),
+            inst("i-shoe", "baituo:shoe", shoe)
+          ]
+        )
 
       c2 = ItemCommand.put(c, %{"item" => "绣花鞋", "target" => "竹篓"})
       assert String.contains?(out_text(c2), "这竹篓是用来捉蛇的。")
@@ -258,10 +310,12 @@ defmodule Kantele.World.BaituoCommentsTest do
           assert length((c2.private.update_character || c2.character).inventory) == 1
         else
           assert String.contains?(channel, "吃下一包蛇胆粉")
+
           assert Enum.any?([
-            String.contains?(channel, "觉得象是土豆粉，连呼上当"),
-            String.contains?(channel, "顿觉真气上涌，精神好了些")
-          ])
+                   String.contains?(channel, "觉得象是土豆粉，连呼上当"),
+                   String.contains?(channel, "顿觉真气上涌，精神好了些")
+                 ])
+
           assert c2.private.update_character.inventory == []
         end
       end
@@ -287,24 +341,54 @@ defmodule Kantele.World.BaituoCommentsTest do
       gao = item("baituo:shedangao", "蛇胆膏", %{aliases: ["蛇胆膏"]})
       inst_gao = inst("i-gao", "baituo:shedangao", gao)
 
-      c_full = conn(inventory: [inst_gao],
-                    vitals: %Vitals{qi: 200, max_qi: 200, base_qi: 200,
-                                    jing: 200, max_jing: 200, base_jing: 200})
+      c_full =
+        conn(
+          inventory: [inst_gao],
+          vitals: %Vitals{
+            qi: 200,
+            max_qi: 200,
+            base_qi: 200,
+            jing: 200,
+            max_jing: 200,
+            base_jing: 200
+          }
+        )
+
       params = %{handler: "do_eat_shedangao", trailing: "蛇胆膏", item: gao, instance: inst_gao}
       assert String.contains?(out_text(BaituoEat.run(c_full, params)), "你吃『蛇胆膏』已无效用！")
 
-      c_low = conn(inventory: [inst_gao],
-                   vitals: %Vitals{qi: 50, max_qi: 50, base_qi: 100,
-                                   jing: 50, max_jing: 50, base_jing: 100})
+      c_low =
+        conn(
+          inventory: [inst_gao],
+          vitals: %Vitals{
+            qi: 50,
+            max_qi: 50,
+            base_qi: 100,
+            jing: 50,
+            max_jing: 50,
+            base_jing: 100
+          }
+        )
+
       c2 = BaituoEat.run(c_low, params)
       v = c2.private.update_character.meta.vitals
       assert {v.max_jing, v.max_qi, v.jing, v.qi} == {60, 60, 60, 60}
       assert String.contains?(channel_text(c2), "精，气大增")
       assert c2.private.update_character.inventory == []
 
-      c_mid = conn(inventory: [inst_gao],
-                   vitals: %Vitals{qi: 180, max_qi: 180, base_qi: 200,
-                                   jing: 180, max_jing: 180, base_jing: 200})
+      c_mid =
+        conn(
+          inventory: [inst_gao],
+          vitals: %Vitals{
+            qi: 180,
+            max_qi: 180,
+            base_qi: 200,
+            jing: 180,
+            max_jing: 180,
+            base_jing: 200
+          }
+        )
+
       c3 = BaituoEat.run(c_mid, params)
       v3 = c3.private.update_character.meta.vitals
       assert {v3.max_jing, v3.max_qi} == {182, 182}
@@ -317,8 +401,11 @@ defmodule Kantele.World.BaituoCommentsTest do
       assert String.contains?(out_text(BaituoHome.run(c1, params)), "必须在西域沙漠")
 
       c2 = conn(room_id: "baituo:desert")
-      assert String.contains?(out_text(BaituoHome.run(c2, params)),
-                              "不知道怎么使用「引路神蛇」")
+
+      assert String.contains?(
+               out_text(BaituoHome.run(c2, params)),
+               "不知道怎么使用「引路神蛇」"
+             )
     end
 
     test "竹篓 do_catch / do_free 可达门序" do
@@ -326,22 +413,36 @@ defmodule Kantele.World.BaituoCommentsTest do
       inst_zhulou = inst("i-basket", "baituo:zhulou", zhulou)
 
       c = conn(inventory: [inst_zhulou])
+
       catch_params = fn arg ->
         %{handler: "do_catch_zhulou", trailing: arg, item: zhulou, instance: inst_zhulou}
       end
 
-      assert BaituoEat.run(c, %{handler: "unused", trailing: "", item: zhulou,
-                                instance: inst_zhulou}) == :not_handled
+      assert BaituoEat.run(c, %{
+               handler: "unused",
+               trailing: "",
+               item: zhulou,
+               instance: inst_zhulou
+             }) == :not_handled
+
       assert String.contains?(out_text(BaituoZhulou.run(c, catch_params.(""))), "你要捕捉什么？")
       assert String.contains?(out_text(BaituoZhulou.run(c, catch_params.("灵蛇"))), "你要捕捉什么？")
 
-      free_params = %{handler: "do_free_zhulou", trailing: "", item: zhulou,
-                      instance: inst_zhulou}
+      free_params = %{
+        handler: "do_free_zhulou",
+        trailing: "",
+        item: zhulou,
+        instance: inst_zhulou
+      }
+
       assert String.contains?(out_text(BaituoZhulou.run(c, free_params)), "你想把什麽放出竹篓？")
 
       free_params2 = %{free_params | trailing: "all"}
-      assert String.contains?(out_text(BaituoZhulou.run(c, free_params2)),
-                              "这不是你的竹篓，还是别乱动的好。")
+
+      assert String.contains?(
+               out_text(BaituoZhulou.run(c, free_params2)),
+               "这不是你的竹篓，还是别乱动的好。"
+             )
     end
   end
 
@@ -351,26 +452,39 @@ defmodule Kantele.World.BaituoCommentsTest do
     test "金花：错物、gold_times=0 拒绝；绣花鞋首次给 20 两银并置 gold_times=0" do
       shoe = inst("i-shoe", "baituo:shoe", item("baituo:shoe", "绣花鞋"))
       other = inst("i-other", "baituo:shoe2", item("baituo:shoe2", "别的东西"))
-      npc = %{id: "baituo:jinhua", name: "金花", room_id: @room,
-              meta: %{env: %{"gold_times" => 1}}}
+      npc = %{id: "baituo:jinhua", name: "金花", room_id: @room, meta: %{env: %{"gold_times" => 1}}}
       parent = self()
 
       base_data = %{reply_to: parent, respect: "大侠", npc_room_id: @room, from_name: "测试玩家"}
 
       JinhuaAccept.handle(conn(), npc, other, base_data, "测试玩家")
-      assert_received %Event{topic: "give_character_object/result", data: %{ok: false, reason: r1}}
+
+      assert_received %Event{
+        topic: "give_character_object/result",
+        data: %{ok: false, reason: r1}
+      }
+
       assert String.contains?(r1, "你给我这个东西干嘛？")
 
       c2 = JinhuaAccept.handle(conn(), npc, shoe, base_data, "测试玩家")
-      assert_received %Event{topic: "give_character_object/result",
-                             data: %{ok: true, coins: 2000, instance_id: "i-shoe"}}
+
+      assert_received %Event{
+        topic: "give_character_object/result",
+        data: %{ok: true, coins: 2000, instance_id: "i-shoe"}
+      }
+
       assert c2.private.update_character.meta.env["gold_times"] == 0
       assert String.contains?(channel_text(c2), "泪如雨下")
       assert String.contains?(channel_text(c2), "一大堆白银")
 
       npc_used = %{npc | meta: %{env: %{"gold_times" => 0}}}
       JinhuaAccept.handle(conn(), npc_used, shoe, base_data, "测试玩家")
-      assert_received %Event{topic: "give_character_object/result", data: %{ok: false, reason: r2}}
+
+      assert_received %Event{
+        topic: "give_character_object/result",
+        data: %{ok: false, reason: r2}
+      }
+
       assert String.contains?(r2, "我已经有绣花鞋了。")
     end
 
@@ -378,14 +492,23 @@ defmodule Kantele.World.BaituoCommentsTest do
       c = conn()
       parent = self()
       config = %{"kind" => "zhangma_hua", "count" => "shoe"}
-      data = %{asker_id: c.character.id, npc_room_id: @room, npc_pid: parent,
-               respect: "大侠", remaining: 1}
+
+      data = %{
+        asker_id: c.character.id,
+        npc_room_id: @room,
+        npc_pid: parent,
+        respect: "大侠",
+        remaining: 1
+      }
 
       c2 = BaituoZhangma.run(c, config, data)
       assert_received %Event{topic: "npc/inquiry_consume", data: %{count_key: "shoe"}}
       assert String.contains?(channel_text(c2), "把鞋交给她")
-      assert Enum.any?(c2.private.update_character.inventory || [],
-                       &(&1.item_id == "baituo:shoe"))
+
+      assert Enum.any?(
+               c2.private.update_character.inventory || [],
+               &(&1.item_id == "baituo:shoe")
+             )
 
       c3 = BaituoZhangma.run(c, config, %{data | remaining: 0})
       assert String.contains?(out_text(c3), "唉…也不知道现在她到底怎么样了。")
@@ -394,13 +517,11 @@ defmodule Kantele.World.BaituoCommentsTest do
 
     test "门卫条件问候：欧阳世家 / shen>200 / 其余静默" do
       npc = %{id: "baituo:menwei", name: "门卫"}
-      assert {:say, [line1]} =
-               NpcGreeting.greet(npc, conn(family: %{name: "欧阳世家"}).character)
+      assert {:say, [line1]} = NpcGreeting.greet(npc, conn(family: %{name: "欧阳世家"}).character)
 
       assert String.contains?(line1, "您辛苦了，快请进吧")
 
-      assert {:say, [line2]} =
-               NpcGreeting.greet(npc, conn(stats: %Stats{shen: 300}).character)
+      assert {:say, [line2]} = NpcGreeting.greet(npc, conn(stats: %Stats{shen: 300}).character)
 
       assert String.contains?(line2, "你是来找麻烦的吧")
 
@@ -411,34 +532,50 @@ defmodule Kantele.World.BaituoCommentsTest do
   describe "init 自动开战与 accept_fight 动态判定" do
     test "NpcInit.Baituo 对 shanzei2 / lingshe / snake 均生效且不误报" do
       p = conn()
+
       for id <- ["baituo:shanzei2", "baituo:lingshe", "baituo:snake"] do
         assert :skip == NpcInit.init(%{id: id, name: "test", pid: self()}, p.character, p)
       end
+
       assert :skip == NpcInit.init(%{id: "baituo:menwei", name: "门卫"}, p.character, p)
     end
 
     test "教练 accept_fight：非欧阳世家 shake+拒绝，欧阳世家放行" do
       npc = %{id: "baituo:trainer", name: "教练", room_id: @room}
       other = conn()
+
       assert {:deny, "看起来教练并不想跟你较量。\n"} =
                EngageRule.decide(
                  %{engage: %{fight: %{accept: true, handler: "Kantele.NPC.BaituoTrainer"}}},
-                 "fight", "教练", npc, other.character
+                 "fight",
+                 "教练",
+                 npc,
+                 other.character
                )
 
-      ouyang = %{other.character | meta: %{other.character.meta |
-                                          family: %{name: "欧阳世家", born_family: "欧阳世家"}}}
+      ouyang = %{
+        other.character
+        | meta: %{other.character.meta | family: %{name: "欧阳世家", born_family: "欧阳世家"}}
+      }
 
       assert :allow ==
                EngageRule.decide(
                  %{engage: %{fight: %{accept: true, handler: "Kantele.NPC.BaituoTrainer"}}},
-                 "fight", "教练", npc, ouyang
+                 "fight",
+                 "教练",
+                 npc,
+                 ouyang
                )
     end
 
     test "舞蛇人 accept_fight：无蟒蛇且 snake_mount=0 拒绝；有蟒蛇放行" do
-      npc = %{id: "baituo:snaker", name: "舞蛇人", room_id: @room,
-              meta: %{env: %{"snake_mount" => 0}}}
+      npc = %{
+        id: "baituo:snaker",
+        name: "舞蛇人",
+        room_id: @room,
+        meta: %{env: %{"snake_mount" => 0}}
+      }
+
       engage = %{engage: %{fight: %{accept: true, handler: "Kantele.NPC.BaituoSnaker"}}}
       attacker = conn().character
 

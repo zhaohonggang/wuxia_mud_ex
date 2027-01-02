@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.MingwangJian.Ruo do
   @moduledoc """
   若悲「ruo」（对照 `kungfu/skill/mingwang-jian/ruo.c`）
-
+  
   明王剑法绝技：需持剑、不动明王剑>=100、激发 sword 为不动明王剑、真气>=100、
   目标未忙乱且存活。命中判定 `random(战斗经验) > 目标战斗经验/3`：
   命中令目标忙乱 `sword/26 + 2` 轮；未命中令攻击方忙乱 1 轮。LPC 不消耗真气。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` / 目标战斗经验取引用快照（`%{id,pid,name,room_id}`）的 meta，

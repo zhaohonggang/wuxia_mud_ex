@@ -1,7 +1,7 @@
 defmodule Kantele.World.XingxiuFlatterTest do
   @moduledoc """
   星宿派 #812 丁春秋 flatter 两步拜师定向测试。
-
+  
   LPC 依据：`kungfu/class/xingxiu/ding.c:141-200` 与 `xingxiu.h welcome()`。
   覆盖：数字门后置 pending、重复 attempt 拒绝、flatter 文案双条件、
   成功 recruit / 失败拒绝 / 无参数 / 无 pending 放行。
@@ -160,7 +160,7 @@ defmodule Kantele.World.XingxiuFlatterTest do
     end
 
     test "丁春秋 UCL apprentice 段已落完整 pending_recruit 配置" do
-      ding = Enum.find(Loader.load().characters, &(&1.name == @npc_name))
+      ding = Enum.find(Kantele.World.TestWorld.load().characters, &(&1.name == @npc_name))
       assert ding != nil
       cfg = ding.meta.apprentice
       assert cfg.pending_recruit == "flatter"

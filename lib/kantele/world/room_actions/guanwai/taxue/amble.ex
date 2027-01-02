@@ -97,7 +97,12 @@ defmodule Kantele.World.RoomActions.Guanwai.Taxue.Amble do
   defp winter_amble(conn, character, vitals) do
     cost = 50 + :rand.uniform(50) - 1
     neili = max((vitals.neili || 0) - cost, 0)
-    conn = put_character(conn, %{character | meta: %{character.meta | vitals: %{vitals | neili: neili}}})
+
+    conn =
+      put_character(conn, %{
+        character
+        | meta: %{character.meta | vitals: %{vitals | neili: neili}}
+      })
 
     conn = Helpers.render_to_player(conn, @start)
 

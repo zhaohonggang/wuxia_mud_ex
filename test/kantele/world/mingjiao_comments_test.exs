@@ -50,7 +50,7 @@ defmodule Kantele.World.MingjiaoCommentsTest do
       start_supervised!({FakeRoom, {id, state}}, id: String.to_atom("room_" <> id))
     end
 
-    # Loader.load() 不灌 Items ETS，give_item 需要显式定义
+    # Kantele.World.TestWorld.load() 不灌 Items ETS，give_item 需要显式定义
     for {id, name} <- [
           {"mingjiao:fish", "大白鱼"},
           {"mingjiao:yixin", "阳教主遗信"},

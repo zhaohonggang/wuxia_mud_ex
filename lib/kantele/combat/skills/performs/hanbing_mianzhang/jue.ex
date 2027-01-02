@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.HanbingMianzhang.Jue do
   @moduledoc """
   perform「连绵不绝」（source hanbing-mianzhang/jue.c，inherit F_SSERVER）
-
+  
   门槛（按 `.c` 顺序）：已学此招 → 目标在战斗中 → 空手（主/副兵器皆无）→
   寒冰绵掌>=100 → 激发 `strike` 为寒冰绵掌 → 准备寒冰绵掌 → 真气>=250 →
   目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.HanbingMianzhang.Jue do
   命中则本次连击获得 `ap/2` 的攻击加成；连击次数
   `attack_time = min(3 + random(ap/40), 7)`，攻击方扣 `attack_time*30` 真气、
   忙乱 `1 + random(attack_time)`。
-
+  
   核对说明：
   - `attack_time` 在 `.c` 中未初始化（LPC 视为 0），此处按 `0 + 3 + random(ap/40)`
     取值并封顶 7；
@@ -253,6 +253,7 @@ defmodule Kantele.Combat.Skills.Performs.HanbingMianzhang.Jue do
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

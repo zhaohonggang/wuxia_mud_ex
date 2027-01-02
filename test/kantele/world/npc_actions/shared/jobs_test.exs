@@ -23,7 +23,12 @@ defmodule Kantele.World.NpcActions.JobsTest do
   end
 
   defp params(room_id, trailing \\ ""),
-    do: %{verb: "job", trailing: trailing, room_id: room_id, npc: %Kalevala.Character{name: "NPC"}}
+    do: %{
+      verb: "job",
+      trailing: trailing,
+      room_id: room_id,
+      npc: %Kalevala.Character{name: "NPC"}
+    }
 
   defp out_text(conn), do: conn.output |> Enum.map(& &1.data) |> Enum.join()
 
@@ -118,7 +123,8 @@ defmodule Kantele.World.NpcActions.JobsTest do
     end
 
     test "job/mine 已领（非空串）→ step 推进并渲染第 1 步（玩家可见，非广播）" do
-      conn2 = Jobs.run(conn("hangzhou:kuangshan", %{"job/mine" => "采矿"}), params("hangzhou:kuangshan"))
+      conn2 =
+        Jobs.run(conn("hangzhou:kuangshan", %{"job/mine" => "采矿"}), params("hangzhou:kuangshan"))
 
       assert conn2 != :not_handled
       assert String.contains?(out_text(conn2), "第 1 趟采矿中")
@@ -129,10 +135,11 @@ defmodule Kantele.World.NpcActions.JobsTest do
 
   describe "run/2（多轮完成：step 达总步数 → 结算奖励）" do
     test "copy 7 步完成：书童结尾文案 + 经验/潜能/钱 + temp 清 + mark 计数" do
-      conn2 = Jobs.run(
-        conn("guiyun:shufang", %{"job/copy" => 1, "job/copy/step" => 6}),
-        params("guiyun:shufang")
-      )
+      conn2 =
+        Jobs.run(
+          conn("guiyun:shufang", %{"job/copy" => 1, "job/copy/step" => 6}),
+          params("guiyun:shufang")
+        )
 
       assert conn2 != :not_handled
       # 完成文案
@@ -151,10 +158,11 @@ defmodule Kantele.World.NpcActions.JobsTest do
     end
 
     test "sew 5 步完成：曾柔结尾文案 + 奖励 + temp 清 + mark 计数" do
-      conn2 = Jobs.run(
-        conn("city:garments", %{"job/sew" => 1, "job/sew/step" => 4}),
-        params("city:garments")
-      )
+      conn2 =
+        Jobs.run(
+          conn("city:garments", %{"job/sew" => 1, "job/sew/step" => 4}),
+          params("city:garments")
+        )
 
       assert conn2 != :not_handled
       assert String.contains?(out_text(conn2), "手艺不错，这是你的工钱。")
@@ -166,10 +174,11 @@ defmodule Kantele.World.NpcActions.JobsTest do
     end
 
     test "mine 10 步完成：监工结尾文案 + 奖励 + temp 清 + mark 计数（渲染模式，不广播）" do
-      conn2 = Jobs.run(
-        conn("hangzhou:kuangshan", %{"job/mine" => 1, "job/mine/step" => 9}),
-        params("hangzhou:kuangshan")
-      )
+      conn2 =
+        Jobs.run(
+          conn("hangzhou:kuangshan", %{"job/mine" => 1, "job/mine/step" => 9}),
+          params("hangzhou:kuangshan")
+        )
 
       assert conn2 != :not_handled
       assert String.contains?(out_text(conn2), "凑合吧，这是你的工钱。")

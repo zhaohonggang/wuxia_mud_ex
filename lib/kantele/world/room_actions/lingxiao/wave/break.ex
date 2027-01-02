@@ -21,9 +21,7 @@ defmodule Kantele.World.RoomActions.Lingxiao.Wave.Break do
     else
       conn
       |> Break.broadcast(room_id, "$N只听一声轰响，冰壁被轰穿了，露出一个小洞来。\n")
-      |> Break.reveal(room_id, "enter", "lingxiao:yudong", "",
-        {5, "一股寒气自洞中冒出，将洞口又冻了个严严实实。\n"}
-      )
+      |> Break.reveal(room_id, "enter", "lingxiao:yudong", "", {5, "一股寒气自洞中冒出，将洞口又冻了个严严实实。\n"})
       |> Break.set_neili(0)
     end
   end

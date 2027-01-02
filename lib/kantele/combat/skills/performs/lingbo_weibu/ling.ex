@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.LingboWeibu.Ling do
   @moduledoc """
   洛神凌波「ling」（对照 `kungfu/skill/lingbo-weibu/ling.c`）
-
+  
   自我增益：运起轻功身法，持续 `lingbo-weibu/2` 秒，战斗中忙乱 2、
   扣 400 内力；到期由 `combat/buff-expire` 回收。
-
+  
   核对说明：
   - LPC 文案按性别分档（`me->query("gender") == "女性"`）；引擎角色模型无
     gender 字段，本版按 meta 的 `:gender` 取档、缺省走非女性档（两档文案均保留）；
@@ -31,11 +31,9 @@ defmodule Kantele.Combat.Skills.Performs.LingboWeibu.Ling do
     }
 
   defp ling_message(%{character: character}) do
-    female =
-      "\n$N提起真气，依照先天伏羲六十四卦，将凌波微步由头到尾迅速无比的走了一次。$N仿如洛神再生，身形顿时轻盈无比，微步凌波，真个将逍遥二字发挥得淋漓尽至。\n"
+    female = "\n$N提起真气，依照先天伏羲六十四卦，将凌波微步由头到尾迅速无比的走了一次。$N仿如洛神再生，身形顿时轻盈无比，微步凌波，真个将逍遥二字发挥得淋漓尽至。\n"
 
-    other =
-      "\n$N提起真气，依照先天伏羲六十四卦，将凌波微步由头到尾迅速无比的走了一次。只见$N意态飘逸，影子乱飞，身形顿时轻盈无比，真个将逍遥二字发挥得淋漓尽至。\n"
+    other = "\n$N提起真气，依照先天伏羲六十四卦，将凌波微步由头到尾迅速无比的走了一次。只见$N意态飘逸，影子乱飞，身形顿时轻盈无比，真个将逍遥二字发挥得淋漓尽至。\n"
 
     if Map.get(character.meta, :gender) == "女性", do: female, else: other
   end

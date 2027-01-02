@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Heal do
   @moduledoc """
   exert「heal」（source force/heal.c）
-
+  
   自我疗伤，门槛（按 `.c` 顺序）：非战斗 → 非忙乱 → 非「天魔解体」状态 →
   已激发内功 → `eff_qi < max_qi` → 该内功>=20 → 真气>=50 →
   非（`eff_qi < max_qi/5` 且无 `special_skill/divine`）。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Heal do
   每轮 `receive_curing("qi", 10+force/3)`（`divine` 再 +`con*2`，`breakup` ×3）
   并扣真气 50；无内功/真气不足时中断，伤愈时播收功文案；
   `halt_healing/1` 为手动中断回调（扣 100 真气）。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Heal`（`skills/force_heal.ex`）的
     `Performs.Simple` spec（单次回复版），本文件为并存的对齐副本（仅供文案对齐）；
@@ -144,8 +144,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Heal do
 
   defp apply_effect(conn, character) do
     # LPC: message_vision(HIW "$N" HIW "全身放松，坐下来开始运功疗伤。\n" NOR, me);
-    conn =
-      Broadcast.publish(conn, "$N全身放松，坐下来开始运功疗伤。\n", n1: character.name)
+    conn = Broadcast.publish(conn, "$N全身放松，坐下来开始运功疗伤。\n", n1: character.name)
 
     # LPC: me->set_temp("pending/healing", 1);
     #      me->set_short_desc("正坐在地下运功疗伤。");

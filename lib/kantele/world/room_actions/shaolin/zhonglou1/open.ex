@@ -35,19 +35,22 @@ defmodule Kantele.World.RoomActions.Shaolin.Zhonglou1.Open do
 
     cond do
       arg != "brick" ->
-          :not_handled
+        :not_handled
 
       not Helpers.carries?(Support.current(conn), "blade") ->
-          Helpers.render_to_player(conn, "空手挖？ 恐怕不行吧！\n")
+        Helpers.render_to_player(conn, "空手挖？ 恐怕不行吧！\n")
 
       DynamicExit.open?(room_id, "down") ->
-          :not_handled
+        :not_handled
 
       true ->
         conn
         |> DynamicExit.open(room_id, "down", @neighbor, @brick_vision)
         |> open_neighbor()
-        |> then(fn c -> ClosePassage.schedule(); c end)
+        |> then(fn c ->
+          ClosePassage.schedule()
+          c
+        end)
     end
   end
 

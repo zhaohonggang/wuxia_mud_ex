@@ -74,10 +74,12 @@ defmodule Kantele.Combat.SkillsValidLearnBatch7Test do
 
     base =
       Enum.reduce(@stat_keys, base, fn k, acc ->
-        if MapSet.member?(provided, k), do: acc, else: Map.put(acc, String.to_atom(k), @stat_default)
+        if MapSet.member?(provided, k),
+          do: acc,
+          else: Map.put(acc, String.to_atom(k), @stat_default)
       end)
 
-    skills = Map.new(for({k, v} <- map, not (k in @stat_keys), do: {k, v}))
+    skills = Map.new(for({k, v} <- map, k not in @stat_keys, do: {k, v}))
     Map.put(base, :skills, skills)
   end
 
@@ -336,11 +338,13 @@ defmodule Kantele.Combat.SkillsValidLearnBatch7Test do
 
   describe "wudoumi-shengong（五斗米神功）" do
     test "全部门槛满足（性格心狠手辣）→ :ok" do
-      assert :ok = learn("wudoumi-shengong", wudoumi_ok(), char(max_neili: 1000, character: "心狠手辣"))
+      assert :ok =
+               learn("wudoumi-shengong", wudoumi_ok(), char(max_neili: 1000, character: "心狠手辣"))
     end
 
     test "性格「国士无双」（转世）→ :ok" do
-      assert :ok = learn("wudoumi-shengong", wudoumi_ok(), char(max_neili: 1000, character: "国士无双"))
+      assert :ok =
+               learn("wudoumi-shengong", wudoumi_ok(), char(max_neili: 1000, character: "国士无双"))
     end
 
     test "性格「光明磊落」被拒（损人不利己）" do

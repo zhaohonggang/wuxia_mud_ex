@@ -35,10 +35,12 @@ defmodule Kantele.Combat.SankuShengongTest do
 
   defp target_character(opts) do
     stats = struct(Stats.new(), Keyword.take(opts, [:skills, :mapped, :performs]))
-    stats = case Keyword.get(opts, :con) do
-      nil -> stats
-      con -> %{stats | con: con}
-    end
+
+    stats =
+      case Keyword.get(opts, :con) do
+        nil -> stats
+        con -> %{stats | con: con}
+      end
 
     %Kalevala.Character{
       id: "target-1",
@@ -266,8 +268,7 @@ defmodule Kantele.Combat.SankuShengongTest do
     end
 
     test "con 对抗失败：受 jing 伤害" do
-      character =
-        target_character(con: 10, vitals: %{@vitals | max_neili: 100, jing: 100})
+      character = target_character(con: 10, vitals: %{@vitals | max_neili: 100, jing: 100})
 
       data = %{perform_id: "sanku-shengong/roar", skill: 100, rng: fn _ -> 100 end}
 

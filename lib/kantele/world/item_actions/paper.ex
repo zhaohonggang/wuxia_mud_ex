@@ -39,7 +39,13 @@ defmodule Kantele.World.ItemActions.Paper do
   @clear_vision "$N轻轻的将纸插抹干净。\n"
 
   @impl true
-  def run(conn, %{handler: handler, trailing: arg, room_id: room_id, item: item, instance: instance}) do
+  def run(conn, %{
+        handler: handler,
+        trailing: arg,
+        room_id: room_id,
+        item: item,
+        instance: instance
+      }) do
     case handler do
       "do_draw" -> do_draw(conn, room_id, String.trim(arg || ""), item, instance)
       "do_clear" -> do_clear(conn, room_id, String.trim(arg || ""), item, instance)
@@ -103,26 +109,32 @@ defmodule Kantele.World.ItemActions.Paper do
         conn
         |> Helpers.broadcast_vision(room_id, @clear_vision)
         |> update_instance(instance, fn meta ->
-          Enum.reduce(["draw/type", "draw/content", "draw/info", "no_sell", "value"], meta, &Map.delete(&2, &1))
+          Enum.reduce(
+            ["draw/type", "draw/content", "draw/info", "no_sell", "value"],
+            meta,
+            &Map.delete(&2, &1)
+          )
         end)
     end
   end
 
   defp landscape_copy(lvl, room_name, room_id) do
     cond do
-      lvl < 30 -> {@low_skill, @scribble, @unknown}
+      lvl < 30 ->
+        {@low_skill, @scribble, @unknown}
+
       lvl < 80 ->
-        {"虽然你的画画技巧不怎么样，但是好在学过一点，勉强画得。\n",
-         "上面画的虽然有些凌乱，但是还能看得出是#{room_name}的风景。\n", room_id}
+        {"虽然你的画画技巧不怎么样，但是好在学过一点，勉强画得。\n", "上面画的虽然有些凌乱，但是还能看得出是#{room_name}的风景。\n", room_id}
+
       true ->
-        {"你随意挥洒，风景登时飘然跃在纸上。\n",
-         "上面画的是#{room_name}的风景，极为传神，宛若亲临。\n", room_id}
+        {"你随意挥洒，风景登时飘然跃在纸上。\n", "上面画的是#{room_name}的风景，极为传神，宛若亲临。\n", room_id}
     end
   end
 
   defp target_copy(lvl, target, me) do
     name = target_name(target)
     id = target_id(target)
+
     character? =
       not is_struct(target, Kalevala.World.Item.Instance) and
         Map.has_key?(target, :meta) and
@@ -130,7 +142,9 @@ defmodule Kantele.World.ItemActions.Paper do
 
     intro =
       cond do
-        not character? -> "你拿出一支笔，仔细的临摹#{name}。\n"
+        not character? ->
+          "你拿出一支笔，仔细的临摹#{name}。\n"
+
         id == me.id ->
           "你拿出一支笔，仔细的按照记忆中的样子描绘自己。\n"
 
@@ -140,18 +154,17 @@ defmodule Kantele.World.ItemActions.Paper do
 
     {skill_text, content, info} =
       cond do
-        lvl < 30 -> {@low_skill, @scribble, @unknown}
+        lvl < 30 ->
+          {@low_skill, @scribble, @unknown}
+
         lvl < 80 ->
-          {"虽然你的画画技巧不怎么样，但是好在学过一点，勉强画得。\n",
-           "上面画的虽然有些凌乱，但是还能看得出是#{name}，有点神似。\n", id}
+          {"虽然你的画画技巧不怎么样，但是好在学过一点，勉强画得。\n", "上面画的虽然有些凌乱，但是还能看得出是#{name}，有点神似。\n", id}
 
         character? ->
-          {"你随意挥洒，#{name}登时飘然跃在纸上。\n",
-           "摊看纸来，原来上面画的是#{name}，果然传神之至，庶几破纸而出。\n", id}
+          {"你随意挥洒，#{name}登时飘然跃在纸上。\n", "摊看纸来，原来上面画的是#{name}，果然传神之至，庶几破纸而出。\n", id}
 
         true ->
-          {"你随意挥洒，#{me.name}登时飘然跃在纸上。\n",
-           "上面画的是#{name}，逼真之极。\n", id}
+          {"你随意挥洒，#{me.name}登时飘然跃在纸上。\n", "上面画的是#{name}，逼真之极。\n", id}
       end
 
     type = if character?, do: "人物", else: "物品"
@@ -224,7 +237,9 @@ defmodule Kantele.World.ItemActions.Paper do
     end
   end
 
-  defp target_name(%Kalevala.World.Item.Instance{} = inst), do: Map.get(Item.instance_item(inst), :name)
+  defp target_name(%Kalevala.World.Item.Instance{} = inst),
+    do: Map.get(Item.instance_item(inst), :name)
+
   defp target_name(target), do: Map.get(target, :name) || Map.get(target, "name")
 
   defp target_id(%Kalevala.World.Item.Instance{} = inst), do: inst.item_id

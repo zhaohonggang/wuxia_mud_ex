@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Zhu do
   @moduledoc """
   perform「黄龙吐珠」（对照 `kungfu/skill/miaojia-jian/zhu.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 手持 sword 类武器 →
   苗家剑法>=120 → 内功>=150 → 内力上限>=1200 → 真气>=200 → 激发 `sword` 为苗家剑法 →
   目标存活。
   起手文案（含一次武器名 `weapon->name()`）在攻击方广播；命中判定 `ap/2 + random(ap)`
   （`ap = sword`）对目标 `parry` 在目标侧结算：命中则攻击方扣 150 真气、忙乱 2，
   目标 qi 伤 `ap/2 + random(ap/2)`、qi 上限伤 60%；未命中则攻击方扣 50 真气、忙乱 3。
-
+  
   核对说明：
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_combatd`；此处按引擎惯例拆分
     （起手在攻击方 `apply_effect` 广播，命中/未命中分支在目标侧广播，
@@ -242,6 +242,7 @@ defmodule Kantele.Combat.Skills.Performs.MiaojiaJian.Zhu do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

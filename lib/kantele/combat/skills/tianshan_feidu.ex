@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.TianshanFeidu do
   @moduledoc """
   武学实装「tianshan-feidu」（源 tianshan-feidu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.TianshanFeidu do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练天山飞渡。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -41,7 +42,7 @@ defmodule Kantele.Combat.Skills.TianshanFeidu do
     "$n一式「摆荷势」，缓缓的向后一退，轻松让过了$N的凌厉攻势。\n",
     "$n一式「插柳势」，左手一扬，身行一晃，便向右飘出丈远。\n",
     "$n一式「落瀑势」，全身化为一道白影，忽的一个空翻，从左边飘到右边。\n",
-    "$n一式「揽月势」，宛若一条矫矢苍龙，倏的拔地而起，令$N不敢仰视。\n",
+    "$n一式「揽月势」，宛若一条矫矢苍龙，倏的拔地而起，令$N不敢仰视。\n"
   ]
 
   @impl true

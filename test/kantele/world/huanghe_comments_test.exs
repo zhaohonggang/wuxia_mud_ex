@@ -21,8 +21,7 @@ defmodule Kantele.World.HuangheCommentsTest do
   end
 
   test "shamo 满 ±10 步出阵，清计数并强制传送" do
-    assert {:block, @exit_msg,
-            [{:delete_temp, "shamo/steps"}, {:force_move, "huanghe:jingyuan"}]} =
+    assert {:block, @exit_msg, [{:delete_temp, "shamo/steps"}, {:force_move, "huanghe:jingyuan"}]} =
              HuangheShamo.evaluate(mover(9), "north")
 
     assert {:block, @exit_msg,
@@ -42,6 +41,7 @@ defmodule Kantele.World.HuangheCommentsTest do
 
   test "mazei 未交钱问候两句并落 mazei 标记，已标记则大吼开战" do
     npc = %{id: "huanghe:mazei", name: "马贼", pid: self(), room_id: "huanghe:shamo1"}
+
     player = %{
       id: "player:1",
       name: "测试玩家",
@@ -63,6 +63,7 @@ defmodule Kantele.World.HuangheCommentsTest do
 
   test "kedian3 出客房清除 rent_paid" do
     temp = %{"rent_paid" => 1}
+
     character = %{
       id: "player:1",
       name: "测试玩家",

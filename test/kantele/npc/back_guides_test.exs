@@ -1,9 +1,9 @@
 defmodule Kantele.NPC.BackGuidesTest do
   @moduledoc """
   A-5-i 定向测试：三名「带人返回」NPC 的 `ask_back()` 与朱熹买书静态回话。
-
+  
   LPC 源：
-
+  
   - `d/city/npc/tang.c::ask_back`
   - `kungfu/class/shenlong/pang.c::ask_back`
   - `d/gaochang/npc/waer.c::ask_back`
@@ -66,7 +66,7 @@ defmodule Kantele.NPC.BackGuidesTest do
         "瓦耳拉齐" => "Kantele.NPC.BackGuides"
       }
 
-      chars = Loader.load().characters
+      chars = Kantele.World.TestWorld.load().characters
 
       for {name, handler} <- expected do
         found = Enum.filter(chars, &(&1.name == name))
@@ -76,7 +76,7 @@ defmodule Kantele.NPC.BackGuidesTest do
     end
 
     test "朱熹买书为 LPC 静态回话" do
-      zhus = Loader.load().characters |> Enum.filter(&(&1.name == "朱熹"))
+      zhus = Kantele.World.TestWorld.load().characters |> Enum.filter(&(&1.name == "朱熹"))
       assert zhus != []
 
       assert Enum.any?(zhus, fn zhu ->

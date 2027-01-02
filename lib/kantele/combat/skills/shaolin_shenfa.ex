@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ShaolinShenfa do
   @moduledoc """
   武学实装「shaolin-shenfa」（源 shaolin-shenfa.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.ShaolinShenfa do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练少林身法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -42,7 +43,7 @@ defmodule Kantele.Combat.Skills.ShaolinShenfa do
     "$n一式「孤骛落日」，全身笔直，拔地而起，在半空中一转，已落到几丈远的地方。\n",
     "$n一式「鸿雁双飞」，两臂鹏举如翼，在剌剌风声中，从$N头顶横跃而过。\n",
     "$n一式「苍龙出水」，双脚点地，全身化为一道白影，急速绕着$N打了几转。\n",
-    "$n一式「稚凤归巢」，身体如陀螺般急转，气流形成一个个漩涡，令$N陷身其间，动弹不得。\n",
+    "$n一式「稚凤归巢」，身体如陀螺般急转，气流形成一个个漩涡，令$N陷身其间，动弹不得。\n"
   ]
 
   @impl true

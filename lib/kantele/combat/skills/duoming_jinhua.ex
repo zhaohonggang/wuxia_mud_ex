@@ -39,7 +39,9 @@ defmodule Kantele.Combat.Skills.DuomingJinhua do
     end
   end
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 35 / neili 48"
@@ -55,7 +57,8 @@ defmodule Kantele.Combat.Skills.DuomingJinhua do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够，没有办法练习夺命金花。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

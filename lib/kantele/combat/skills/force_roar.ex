@@ -70,29 +70,31 @@ defmodule Kantele.Combat.Skills.Force.Roar do
 
       targets = combat.enemies
 
-      {_sent, conn, character} = Enum.reduce(targets, {[], conn, character}, fn target, {sent, conn, character} ->
-        if target.id != character.id and Process.alive?(target.pid) do
-          # LPC: me->want_kill(ob[i])；me->fight_ob(ob[i])
-          combat = Combat.want_kill(character.meta.combat, target.id)
-          {combat, _is_new} = Combat.add_enemy(combat, ref(target))
-          character = %{character | meta: %{character.meta | combat: combat}}
-          conn = put_character(conn, character)
+      {_sent, conn, character} =
+        Enum.reduce(targets, {[], conn, character}, fn target, {sent, conn, character} ->
+          if target.id != character.id and Process.alive?(target.pid) do
+            # LPC: me->want_kill(ob[i])；me->fight_ob(ob[i])
+            combat = Combat.want_kill(character.meta.combat, target.id)
+            {combat, _is_new} = Combat.add_enemy(combat, ref(target))
+            character = %{character | meta: %{character.meta | combat: combat}}
+            conn = put_character(conn, character)
 
-          send(target.pid, %Event{
-            from_pid: self(),
-            topic: "combat/perform-incoming",
-            data: %{
-              attacker: ref(character),
-              perform_id: @perform,
-              skill: skill,
-              rng: &:rand.uniform/1
-            }
-          })
-          {[target | sent], conn, character}
-        else
-          {sent, conn, character}
-        end
-      end)
+            send(target.pid, %Event{
+              from_pid: self(),
+              topic: "combat/perform-incoming",
+              data: %{
+                attacker: ref(character),
+                perform_id: @perform,
+                skill: skill,
+                rng: &:rand.uniform/1
+              }
+            })
+
+            {[target | sent], conn, character}
+          else
+            {sent, conn, character}
+          end
+        end)
 
       vitals = %{vitals | neili: vitals.neili - 800}
       combat = Combat.start_busy(combat, 5)
@@ -136,7 +138,11 @@ defmodule Kantele.Combat.Skills.Force.Roar do
         conn
       else
         # LPC: ob[i]->kill_ob(me)，受害者对攻击方建立战斗关系（无论是否造成伤害）
-        character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+        character = %{
+          character
+          | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+        }
+
         conn = put_character(conn, character)
 
         max_neili = character.meta.vitals.max_neili

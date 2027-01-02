@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.DispelPoison do
   @moduledoc """
   武学实装「dispel-poison」（源 dispel-poison.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -34,7 +34,7 @@ defmodule Kantele.Combat.Skills.DispelPoison do
       not is_nil(max_neili) and max_neili < 350 ->
         {:error, "你的内力太弱，无法学习妙手驱毒。\n"}
 
-      (Stats.skill(stats, "poison") < lvl) and (Stats.skill(stats, "medical") < lvl + 20) ->
+      Stats.skill(stats, "poison") < lvl and Stats.skill(stats, "medical") < lvl + 20 ->
         {:error, "你的基本毒技和基本医术都水平有限，无法领会更高深的妙手驱毒。\n"}
 
       true ->

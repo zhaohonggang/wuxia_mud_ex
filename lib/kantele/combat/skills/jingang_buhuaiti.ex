@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.JingangBuhuaiti do
   @moduledoc """
   金刚不坏体神功（对照 `kungfu/skill/jingang-buhuaiti.c`）
-
+  
   护体内功载体：`valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/jingang_buhuaiti/`。
-
+  
   核对说明：
   - LPC `valid_learn` 的 max_neili>=3000 门槛本版以 force>=300 代理；
   - LPC `valid_damage` 被动（反弹伤害/抵消）与 `query_effect_parry` 未建模。
@@ -63,7 +63,8 @@ defmodule Kantele.Combat.Skills.JingangBuhuaiti do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够练护体神功。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -118,5 +119,4 @@ defmodule Kantele.Combat.Skills.JingangBuhuaiti do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
-
 end

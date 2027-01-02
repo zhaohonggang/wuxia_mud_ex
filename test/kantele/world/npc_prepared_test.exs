@@ -1,7 +1,7 @@
 defmodule Kantele.World.NpcPreparedTest do
   @moduledoc """
   #899 NPC 初始 prepared 状态（LPC `prepare_skill("<usage>", "<skill>")`）。
-
+  
   313 个 class 真身 NPC / 359 个块回填；此前 Stats.prepared 恒空，绝招判定
   `Stats.prepared_perform(stats, "cuff")` 永远 nil（相关绝招对 NPC 不可用）。
   """
@@ -12,7 +12,7 @@ defmodule Kantele.World.NpcPreparedTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   describe "loader 落位" do
@@ -26,8 +26,7 @@ defmodule Kantele.World.NpcPreparedTest do
     end
 
     test "童兆和双技能 prepared（cuff + strike）", %{world: world} do
-      tong =
-        Enum.find(world.characters, &(&1.name == "童兆和")) || raise("童兆和 not found")
+      tong = Enum.find(world.characters, &(&1.name == "童兆和")) || raise("童兆和 not found")
 
       assert Stats.prepared(tong.meta.stats) == %{
                "cuff" => "bagua-quan",

@@ -153,7 +153,7 @@ defmodule Kantele.Combat.Skills.Performs.ChansiShou.Qin do
     #              "折忽扭，或抓或甩，直琐$p" HIW "各处要脉。\n" NOR;
     #      message_combatd(msg, me, target);
     # 命中/未命中的 neili 与 busy 由目标侧结算后经 Performs.feedback 回执
-    #（hit -80/busy 2，miss -20/busy 3），因为分支判定需要目标 dp。
+    # （hit -80/busy 2，miss -20/busy 3），因为分支判定需要目标 dp。
     conn =
       Broadcast.publish(
         conn,

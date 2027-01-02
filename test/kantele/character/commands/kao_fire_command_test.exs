@@ -70,7 +70,9 @@ defmodule Kantele.Character.KaoFireCommandTest do
           private = Map.get(state, :private, %{}) || %{}
           %{state | private: Map.put(private, :item_instances, [])}
         end)
-      _ -> :ok
+
+      _ ->
+        :ok
     end
 
     :ok

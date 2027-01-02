@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.JinsheZhui.Tuwu do
   @moduledoc """
   金蛇吐雾「tuwu」（对照 `kungfu/skill/jinshe-zhui/tuwu.c`，inherit F_SSERVER）
-
+  
   金蛇锥法（暗器 throwing，持于 handing 槽）单体绝招：要求手持 `jinshe zhui`
   且余量 >= 1、jinshe-zhui >= 100、真气 >= 300、目标存活。
   起手消耗暗器 1 枚；命中判定 `skill / 2 + random(skill) > target->query_skill("dodge")`，
   命中则造成 qi 伤/创伤各 `skill / 3`、扣 200 真气、给目标挂 `skill / 30` 秒
   「血雾遮眼」失明 buff（对应 `set_temp("block_msg/all")` + `tuwu_target_end`）。
-
+  
   核对说明：
   - `.c` 的自身冷却 `me->set_temp("jinshe/tuwu")` 仅在命中后置、`skill / 30` 秒后由
     `tuwu_me_end` 清除；本版简化为起手即置冷却 buff（命中/失手均进入冷却，同

@@ -133,8 +133,7 @@ defmodule Kantele.World.ItemActions.TiezhangZhangpuDu do
     roll = :rand.uniform(3) - 1
     vision = Enum.at(@vision_lines, roll) |> String.replace("{name}", to_string(char.name))
 
-    conn =
-      Helpers.broadcast_vision(conn, room_id, vision, exclude_actor: true)
+    conn = Helpers.broadcast_vision(conn, room_id, vision, exclude_actor: true)
 
     {:ok, char} = Damage.receive_damage(char, :jing, 25)
 

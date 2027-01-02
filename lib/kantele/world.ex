@@ -129,6 +129,7 @@ defmodule Kantele.World do
 
   defp exercise_improve_from_zone(room_id) do
     zone_id = room_id |> String.split(":") |> hd()
+
     case ZoneCache.get(zone_id) do
       {:ok, zone} ->
         zone
@@ -138,12 +139,15 @@ defmodule Kantele.World do
           nil -> nil
           room -> Map.get(room, :exercise_improve, 0)
         end
-      _ -> nil
+
+      _ ->
+        nil
     end
   end
 
   defp practice_improve_from_zone(room_id) do
     zone_id = room_id |> String.split(":") |> hd()
+
     case ZoneCache.get(zone_id) do
       {:ok, zone} ->
         zone
@@ -153,7 +157,9 @@ defmodule Kantele.World do
           nil -> nil
           room -> Map.get(room, :practice_improve, 0)
         end
-      _ -> nil
+
+      _ ->
+        nil
     end
   end
 

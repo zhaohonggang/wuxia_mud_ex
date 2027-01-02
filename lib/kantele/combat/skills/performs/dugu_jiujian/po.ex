@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
   @moduledoc """
   perform「总破式」（source dugu-jiujian/po.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招（`can_learn/dugu-jiujian/nothing` 与
   `can_perform/dugu/po`<100 两处同文案，本框架归并为 `perform_known?/2`）→
   目标在战斗中 → `dugu-jiujian`>=150 → 持剑 → 激发 `sword` 为独孤九剑 →
   目标存活。
-
+  
   对抗：`ap = 独孤九剑 + 基本剑法`（学会本招则翻倍），
   目标 `dp = 目标技击类型等级*2 + max(辟邪剑法, 独孤九剑)`。
   - `ap + random(ap) > dp`：破绽在握，连攻 `n = 7 + random(7)` 剑
@@ -16,7 +16,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
   - 上述连攻条件不成立：目标"连忙抵挡"，攻击方忙乱 1、目标忙乱
     `1 + random(skill/30)`。
   - 破绽未找到：攻击方忙乱 `3 + random(2)`、目标忙乱 1。
-
+  
   核对说明：
   - 起手文案含目标技击类型（`to_chinese(type)[4..<1]`），命中判定依赖目标
     `query_skill`/兵器/忙乱，故全部结算（含起手广播）在目标侧
@@ -212,8 +212,7 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
     # LPC: learned = me->query("can_perform/dugu-jiujian");
     #      if (arrayp(learned) && member_array(type, learned) != -1) ap *= 2;
     # #743 已习得的武器类型由攻击侧随事件带入；命中目标当前技击类型才翻倍。
-    ap =
-      if type in (Map.get(data, :learned_types) || []), do: ap * 2, else: ap
+    ap = if type in (Map.get(data, :learned_types) || []), do: ap * 2, else: ap
 
     # LPC: ss = target->query_skill("pixie-jian", 1);
     #      if (ss < target->query_skill("dugu-jiujian", 1)) ss = target->query_skill("dugu-jiujian", 1);
@@ -225,7 +224,9 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
     # LPC: msg = HIC "$N" HIC "随意挥洒手中的" + weapon->name() + HIC
     #            "，招招从出其不意的方位直指$n" HIC + to_chinese(type)[4..<1] + "中的破绽。\n" NOR;
     opening =
-      "$N随意挥洒手中的" <> weapon_name <> "，招招从出其不意的方位直指" <>
+      "$N随意挥洒手中的" <>
+        weapon_name <>
+        "，招招从出其不意的方位直指" <>
         type_break(type) <> "中的破绽。\n"
 
     # LPC: if (ap + random(ap) > dp)
@@ -319,7 +320,8 @@ defmodule Kantele.Combat.Skills.Performs.DuguJiujian.Po do
 
       conn
       |> Broadcast.publish(
-        "$N拿着手中的" <> weapon_name <>
+        "$N拿着手中的" <>
+          weapon_name <>
           "，东戳西指，不过$n防守的异常严密，$N一时竟然无法找到破绽。\n",
         bindings
       )

@@ -88,7 +88,13 @@ defmodule Kantele.Combat.SkillsValidLearnBatch3Test do
     # 命中任一放行天性 → 过此门，轮到内力门
     for p <- ["心狠手辣", "国士无双"] do
       assert_error("badao-daofa", stats(), char(personality: p, max_neili: 1999), "内力不足")
-      assert :ok = learn("badao-daofa", stats(%{"blade" => 180, "force" => 150}), char(personality: p, max_neili: 2000))
+
+      assert :ok =
+               learn(
+                 "badao-daofa",
+                 stats(%{"blade" => 180, "force" => 150}),
+                 char(personality: p, max_neili: 2000)
+               )
     end
   end
 
@@ -106,7 +112,12 @@ defmodule Kantele.Combat.SkillsValidLearnBatch3Test do
   end
 
   test "kuihua-mogong：三连 `!=` 天性门（阴险奸诈 / 心狠手辣 / 国士无双 三者任一可学）" do
-    base = stats(%{"martial-cognize" => 150, "unarmed" => 0}, %{combat_exp: 3_000_000, dex: 38, int: 34})
+    base =
+      stats(%{"martial-cognize" => 150, "unarmed" => 0}, %{
+        combat_exp: 3_000_000,
+        dex: 38,
+        int: 34
+      })
 
     assert_error("kuihua-mogong", base, char(personality: "光明磊落"), "心惊肉跳")
 
@@ -121,7 +132,11 @@ defmodule Kantele.Combat.SkillsValidLearnBatch3Test do
     # cognize 150 < lvl 200 且 < 500 → 拦
     assert_error(
       "kuihua-mogong",
-      stats(%{"martial-cognize" => 150, "kuihua-mogong" => 200}, %{combat_exp: 3_000_000, dex: 38, int: 34}),
+      stats(%{"martial-cognize" => 150, "kuihua-mogong" => 200}, %{
+        combat_exp: 3_000_000,
+        dex: 38,
+        int: 34
+      }),
       c,
       "武学修养有限"
     )
@@ -152,7 +167,12 @@ defmodule Kantele.Combat.SkillsValidLearnBatch3Test do
     )
 
     # con 22 时左半边为假 → 不看 query_con
-    assert :ok = learn("bluesea-force", stats(%{"martial-cognize" => 50}, %{con: 22, combat_exp: 3_000_000}), c)
+    assert :ok =
+             learn(
+               "bluesea-force",
+               stats(%{"martial-cognize" => 50}, %{con: 22, combat_exp: 3_000_000}),
+               c
+             )
   end
 
   test "zhonghua-aojue：`!= 光明磊落` 是硬门" do
@@ -173,7 +193,10 @@ defmodule Kantele.Combat.SkillsValidLearnBatch3Test do
     # 循环门：dodge 低于本门 → 拦（unarmed 够，否则会先命中拳脚门）
     assert_error(
       "jiuyin-shengong",
-      stats(%{"martial-cognize" => 260, "jiuyin-shengong" => 100, "unarmed" => 100, "dodge" => 99}, %{str: 38, con: 34}),
+      stats(
+        %{"martial-cognize" => 260, "jiuyin-shengong" => 100, "unarmed" => 100, "dodge" => 99},
+        %{str: 38, con: 34}
+      ),
       char(personality: "心狠手辣"),
       "基本轻功的理解还不够"
     )
@@ -256,7 +279,12 @@ defmodule Kantele.Combat.SkillsValidLearnBatch3Test do
     assert :ok = learn("qiankun-danuoyi", pair, char(max_neili: 5000))
 
     # 非明教时 int 28 < 29 → 第一道门就拦
-    assert_error("qiankun-danuoyi", stats(%{"force" => 550}, %{int: 28}), char(max_neili: 5000), "深奥无比")
+    assert_error(
+      "qiankun-danuoyi",
+      stats(%{"force" => 550}, %{int: 28}),
+      char(max_neili: 5000),
+      "深奥无比"
+    )
   end
 
   test "qufannao-zhi：aa=hunyuan-yiqi、bb=本门，`bb>=60 && aa<140 && 5*aa<=4*bb`" do
@@ -285,12 +313,23 @@ defmodule Kantele.Combat.SkillsValidLearnBatch3Test do
     )
 
     assert :ok =
-             learn("qufannao-zhi", stats(%{"qufannao-zhi" => 60, "hunyuan-yiqi" => 49, "finger" => 120}, %{str: 24}), char())
+             learn(
+               "qufannao-zhi",
+               stats(%{"qufannao-zhi" => 60, "hunyuan-yiqi" => 49, "finger" => 120}, %{str: 24}),
+               char()
+             )
   end
 
   test "taixuan-gong：识字（literate > 0）即参不透蝌蚪文" do
     base = stats(%{}, %{int: 38, dex: 34})
-    assert_error("taixuan-gong", stats(%{"literate" => 1}, %{int: 38, dex: 34}), char(), "一时间难以领会")
+
+    assert_error(
+      "taixuan-gong",
+      stats(%{"literate" => 1}, %{int: 38, dex: 34}),
+      char(),
+      "一时间难以领会"
+    )
+
     assert_error("taixuan-gong", base, char(gender: "无性"), "无根无性")
     assert :ok = learn("taixuan-gong", base, char())
   end
@@ -309,7 +348,13 @@ defmodule Kantele.Combat.SkillsValidLearnBatch3Test do
 
     test "yinlong-bian：`jiuyin-shengong > 0` 在源里是 // 注释" do
       ok = stats(%{"jiuyin-shengong" => 999, "force" => 100, "whip" => 100})
-      assert :ok = learn("yinlong-bian", ok, char(max_neili: 1200, equipped: %{weapon: %{skill_type: "whip"}}))
+
+      assert :ok =
+               learn(
+                 "yinlong-bian",
+                 ok,
+                 char(max_neili: 1200, equipped: %{weapon: %{skill_type: "whip"}})
+               )
     end
 
     test "dispel-poison：被注释的 `poison < 30` / `poison < 本门` 不生效，只剩 && 复合门" do

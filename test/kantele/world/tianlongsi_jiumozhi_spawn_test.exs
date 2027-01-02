@@ -1,11 +1,11 @@
 defmodule Kantele.World.TianlongsiJiumozhiSpawnTest do
   @moduledoc """
   #915 枯荣战中动态生成鸠摩智的定向测试。
-
+  
   LPC `kungfu/class/tianlongsi/kurong.c:233`：
   `new(CLASS_D("tianlongsi") + "/jiumozhi.c")` 无静态房间放置，50% 随机生成，
   生成后 `move(environment())` / `kill_ob(me)` / `force_me("say ...")`。
-
+  
   本测试锁定：
   - 世界数据里不存在静态鸠摩智，定义唯一地在 clone_lib；
   - LPC 风格路径 `tianlongsi:jiumozhi` 能解析到该定义；
@@ -27,7 +27,7 @@ defmodule Kantele.World.TianlongsiJiumozhiSpawnTest do
   alias Kantele.World.ZoneCache
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     clone_zone = Enum.find(world.zones, &(&1.id == "clone_lib"))
     ZoneCache.cache(clone_zone)
 

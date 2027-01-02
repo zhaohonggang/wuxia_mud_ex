@@ -26,13 +26,20 @@ defmodule Kantele.Combat.SkillsQiankunDanuoyiTest do
   describe "valid_learn/2 学习门槛（LPC 逐条保真 + E1 condition 门）" do
     test "有 qiankun-except 条件被拒（体内若冰、四肢皆寒）" do
       conditions = %{"qiankun-except" => %{}}
+
       assert QiankunDanuoyi.valid_learn(stats(), char(conditions)) ==
                {:error, "你现在体内若冰、四肢皆寒、面赤如火，无法继续修炼神功。\n"}
     end
 
     test "Conditions.query_condition 返回非 nil 即触发（等价 LPC 行为）" do
-      conditions = Conditions.query_condition(%{conditions: %{"qiankun-except" => %{from: "x"}}}, "qiankun-except")
+      conditions =
+        Conditions.query_condition(
+          %{conditions: %{"qiankun-except" => %{from: "x"}}},
+          "qiankun-except"
+        )
+
       refute is_nil(conditions)
+
       assert QiankunDanuoyi.valid_learn(stats(), char(%{"qiankun-except" => %{from: "x"}})) ==
                {:error, "你现在体内若冰、四肢皆寒、面赤如火，无法继续修炼神功。\n"}
     end
@@ -48,18 +55,21 @@ defmodule Kantele.Combat.SkillsQiankunDanuoyiTest do
       }
 
       stats = %{skills: %{"qiankun-danuoyi" => 60, "force" => 450, "parry" => 0}, int: 100}
+
       assert QiankunDanuoyi.valid_learn(stats, char) ==
                {:error, "你试图按照心法修炼大挪移，却觉得心中一阵迷茫，难以继续。\n"}
     end
 
     test "悟性不足被拒（深奥无比）" do
       stats = %{skills: %{"qiankun-danuoyi" => 0, "force" => 450, "parry" => 0}, int: 10}
+
       assert QiankunDanuoyi.valid_learn(stats, char(%{})) ==
                {:error, "你觉得乾坤大挪移实在是深奥无比，全然无法理解。\n"}
     end
 
     test "内力修为太差被拒（max_neili < 5000）" do
       char = %{meta: %{vitals: %{max_neili: 1000}}, conditions: %{}}
+
       assert QiankunDanuoyi.valid_learn(stats(), char) ==
                {:error, "你的内力修为太差，无法修炼乾坤大挪移。\n"}
     end

@@ -77,11 +77,13 @@ defmodule Kantele.Character.SkillUpgrade do
         cond do
           function_exported?(mod, :skill_improved, 2) ->
             result = mod.skill_improved(stats, character)
+
             {stats, notices, character} =
               case result do
                 {s, n} -> {s, List.wrap(n), character}
                 {s, n, c} -> {s, List.wrap(n), c}
               end
+
             {stats, notices, character}
 
           function_exported?(mod, :skill_improved, 1) ->

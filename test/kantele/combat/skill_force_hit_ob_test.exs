@@ -93,17 +93,18 @@ defmodule Kantele.Combat.SkillForceHitObTest do
 
   describe "force 技能 hit_ob 经 apply_force_hit_ob 触发（combatd.c:707）" do
     test "freezing-force：命中后给 victim 上 freezingbc 寒毒" do
-      round = Engine.attack_round(base_attacker("freezing-force"), low_force_victim(), rng: max_rng())
+      round =
+        Engine.attack_round(base_attacker("freezing-force"), low_force_victim(), rng: max_rng())
 
       assert round.outcome == :hit
 
       assert Enum.any?(round.conditions, fn
-        {"freezingbc", para} ->
-          para["id"] == "attacker" and is_integer(para["level"]) and para["level"] > 0
+               {"freezingbc", para} ->
+                 para["id"] == "attacker" and is_integer(para["level"]) and para["level"] > 0
 
-        _ ->
-          false
-      end)
+               _ ->
+                 false
+             end)
     end
 
     test "未映射 force 技能时不触发冰封" do
@@ -123,29 +124,35 @@ defmodule Kantele.Combat.SkillForceHitObTest do
     end
 
     test "hanbing-zhenqi：已运 freezing 且全门通过时给 victim 上 freezing 寒毒" do
-      attacker =
-        %{base_attacker("hanbing-zhenqi") | jiali: 120, neili: 900,
+      attacker = %{
+        base_attacker("hanbing-zhenqi")
+        | jiali: 120,
+          neili: 900,
           skills: %{"force-martial-test" => 1, "hanbing-zhenqi" => 300, "force" => 300},
-          freezing_buff: true}
+          freezing_buff: true
+      }
 
       round = Engine.attack_round(attacker, low_force_victim(), rng: max_rng())
 
       assert round.outcome == :hit
 
       assert Enum.any?(round.conditions, fn
-        {"freezing", para} ->
-          para["id"] == "attacker" and para["level"] == 360
+               {"freezing", para} ->
+                 para["id"] == "attacker" and para["level"] == 360
 
-        _ ->
-          false
-      end)
+               _ ->
+                 false
+             end)
     end
 
     test "hanbing-zhenqi：未运 freezing（freezing_buff=false）不触发" do
-      attacker =
-        %{base_attacker("hanbing-zhenqi") | jiali: 120, neili: 900,
+      attacker = %{
+        base_attacker("hanbing-zhenqi")
+        | jiali: 120,
+          neili: 900,
           skills: %{"force-martial-test" => 1, "hanbing-zhenqi" => 300, "force" => 300},
-          freezing_buff: false}
+          freezing_buff: false
+      }
 
       round = Engine.attack_round(attacker, low_force_victim(), rng: max_rng())
 

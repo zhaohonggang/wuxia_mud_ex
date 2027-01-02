@@ -153,7 +153,8 @@ defmodule Kantele.Combat.Skills.ShenfengBian do
       character.meta.vitals.neili < 50 ->
         {:error, "你的内力不够练神风鞭法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -202,8 +203,7 @@ defmodule Kantele.Combat.Skills.ShenfengBian do
          (Map.get(attacker, :neili) || 0) > 100 do
       if is_binary(victim_weapon) do
         if Skill.lpc_random(rng, 5) > 2 do
-          head =
-            "只见$N急速挥舞#{weapon}，转出无数个大小圈子，以阴柔之劲缠住对方的#{victim_weapon}！\n"
+          head = "只见$N急速挥舞#{weapon}，转出无数个大小圈子，以阴柔之劲缠住对方的#{victim_weapon}！\n"
 
           if Skill.lpc_random(rng, Skill.skill_of(attacker, "parry")) >
                div(Skill.skill_of(victim, "parry"), 3) do

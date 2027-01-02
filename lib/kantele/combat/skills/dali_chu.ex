@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.DaliChu do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N高高举起$w，施一招「天神降世」，狠狠的向$n的$l砸去",
@@ -140,9 +139,9 @@ defmodule Kantele.Combat.Skills.DaliChu do
   def perform_list() do
     %{"hong" => Kantele.Combat.Skills.Performs.DaliChu.Hong}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

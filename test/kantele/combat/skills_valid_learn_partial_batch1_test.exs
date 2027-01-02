@@ -28,6 +28,7 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch1Test do
       env: %{gender: Keyword.get(opts, :gender, "男性")},
       combat: %{equipped: Keyword.get(opts, :equipped, %{})}
     }
+
     %{meta: meta}
   end
 
@@ -41,8 +42,20 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch1Test do
   # ---- linji-zhuang：性别门（必须女性） ----
 
   test "linji-zhuang：gender 男性/无性/nil → 拦" do
-    assert_error("linji-zhuang", stats(%{"force" => 100, "mahayana" => 300}), char(gender: "男性"), "你非女子")
-    assert_error("linji-zhuang", stats(%{"force" => 100, "mahayana" => 300}), char(gender: "无性"), "你非女子")
+    assert_error(
+      "linji-zhuang",
+      stats(%{"force" => 100, "mahayana" => 300}),
+      char(gender: "男性"),
+      "你非女子"
+    )
+
+    assert_error(
+      "linji-zhuang",
+      stats(%{"force" => 100, "mahayana" => 300}),
+      char(gender: "无性"),
+      "你非女子"
+    )
+
     assert_error("linji-zhuang", stats(%{"force" => 100, "mahayana" => 300}), char(), "你非女子")
   end
 
@@ -56,7 +69,12 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch1Test do
   end
 
   test "linji-zhuang：gender 女性，force < 40 → 拦" do
-    assert_error("linji-zhuang", stats(%{"force" => 39, "mahayana" => 300}), char(gender: "女性"), "基本内功火候还不够")
+    assert_error(
+      "linji-zhuang",
+      stats(%{"force" => 39, "mahayana" => 300}),
+      char(gender: "女性"),
+      "基本内功火候还不够"
+    )
   end
 
   test "linji-zhuang：gender 女性，mahayana 不够 → 拦" do
@@ -101,7 +119,10 @@ defmodule Kantele.Combat.SkillsValidLearnPartialBatch1Test do
     assert :ok =
              learn(
                "longxiang-gong",
-               stats(%{"longxiang-gong" => 30, "force" => 200, "lamaism" => 200}, %{str: 40, con: 40}),
+               stats(%{"longxiang-gong" => 30, "force" => 200, "lamaism" => 200}, %{
+                 str: 40,
+                 con: 40
+               }),
                char(gender: "男性")
              )
   end

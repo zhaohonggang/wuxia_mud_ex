@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Power do
   @moduledoc """
   运功「power」（对照 `kungfu/skill/force/power.c`）
-
+  
   要求内力 ≥100、基本内功 force ≥200、武学修养 martial-cognize ≥120
   （或已处于运功中则拒绝）。成功后：
-
+  
     - 内力量清零（LPC `me->set("neili", 0)`）；
     - 取"已激发且已学会"、等级高于 force 的武功中最高等级者（`sk`），
       按 `martial-cognize / 5` 对 attack/defense 各加临时加成
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Power do
       攻防当量按 usage 都吃 applies 的 attack/defense）；无更高技能时
       用 force 自身（此时只提 force 的攻防）；
     - 战斗中运功 `start_busy(3)`。
-
+  
   与 LPC 差异（核对项）：
     - LPC `apply/<sk>` 按技能名加，本引擎临时加成键收敛为 attack/defense；
     - LPC 无自动消退（temp 挂在战斗心跳上），本引擎以 Buff key

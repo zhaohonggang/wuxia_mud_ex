@@ -68,6 +68,7 @@ defmodule Kantele.Character.WhisperCommand do
           not say_allowed?(room) ->
             # 房间禁语（等价 LPC env->query("no_say")）
             no_say_msg = no_say_message(room)
+
             conn
             |> render(CommandView, "text", %{text: no_say_msg})
             |> prompt(CommandView, "prompt", %{})
@@ -115,6 +116,7 @@ defmodule Kantele.Character.WhisperCommand do
     # 等价 LPC me->query("doing") == "scheme" → jing < 100 拒绝
     # ex 暂无 scheme 命令，默认通过。未来若引入 scheme，在此检查 meta.temp["doing"]
     doing = Map.get(meta.temp, "doing")
+
     if doing == "scheme" do
       vitals = meta.vitals
       jing = Map.get(vitals, :jing, 0) || Map.get(vitals, "jing", 0)
@@ -127,6 +129,7 @@ defmodule Kantele.Character.WhisperCommand do
   defp deduct_scheme_jing(conn, character) do
     # 等价 LPC me->add("jing", -50)
     doing = Map.get(character.meta.temp, "doing")
+
     if doing == "scheme" do
       vitals = character.meta.vitals
       jing = Map.get(vitals, :jing, 0) || Map.get(vitals, "jing", 0)

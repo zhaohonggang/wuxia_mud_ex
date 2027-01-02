@@ -49,7 +49,8 @@ defmodule Kantele.Npc.BankerTest do
 
     test "与 convert/4 的实际成交一致（quote 是唯一的取整实现）" do
       # 都喂同一份可直接对比的 money_map：coin 100 换 silver
-      {:ok, new_map} = Banker.convert(%{"coin" => 100, "silver" => 0, "gold" => 0}, 100, "coin", "silver")
+      {:ok, new_map} =
+        Banker.convert(%{"coin" => 100, "silver" => 0, "gold" => 0}, 100, "coin", "silver")
 
       {from_amount, to_amount} = Banker.convert_quote(100, "coin", "silver")
 

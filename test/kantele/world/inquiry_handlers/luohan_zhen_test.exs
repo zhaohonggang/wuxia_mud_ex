@@ -38,7 +38,8 @@ defmodule Kantele.World.InquiryHandlers.LuohanZhenTest do
         env: %{},
         temp: %{}
       }
-    } |> Map.merge(Map.new(overrides))
+    }
+    |> Map.merge(Map.new(overrides))
   end
 
   defp data(npc_id, overrides \\ %{}) do
@@ -49,7 +50,8 @@ defmodule Kantele.World.InquiryHandlers.LuohanZhenTest do
       npc_name: "玄苦大师",
       npc_room_id: "shaolin:wuchang",
       asker_id: "player:test"
-    } |> Map.merge(Map.new(overrides))
+    }
+    |> Map.merge(Map.new(overrides))
   end
 
   describe "run/3" do
@@ -62,9 +64,9 @@ defmodule Kantele.World.InquiryHandlers.LuohanZhenTest do
       conn2 = LuohanZhen.run(c, %{kind: "luohan_zhen"}, data("nonexistent_npc_id"))
 
       assert any?(
-        conn2.output,
-        fn entry -> String.contains?(entry.data, "这里没有这位长老") end
-      )
+               conn2.output,
+               fn entry -> String.contains?(entry.data, "这里没有这位长老") end
+             )
     end
   end
 end

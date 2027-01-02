@@ -50,8 +50,7 @@ defmodule Kantele.Character.CdCommand do
               conn.character.meta
               |> PlayerMeta.put_temp(@cwd_key, resolved)
 
-            new_conn =
-              put_character(conn, %{conn.character | meta: meta})
+            new_conn = put_character(conn, %{conn.character | meta: meta})
 
             new_conn
             |> render(CommandView, "text", %{text: "当前目录变更为：#{resolved}\n"})

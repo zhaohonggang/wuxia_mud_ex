@@ -23,7 +23,6 @@ defmodule Kantele.World.RoomActions.Hangzhou.Loveroom.OrderTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.Hangzhou.Loveroom.OrderTest do
   @moduledoc """
   P5-9 #9 一次性场景：杭州楼外楼「相约轩」`order`（移植自
@@ -183,10 +182,12 @@ defmodule Kantele.World.RoomActions.Hangzhou.Loveroom.OrderTest do
   end
 
   defp conn(opts \\ []) do
-    conn(Keyword.get(opts, :room_id, @room),
-         Keyword.get(opts, :id, "player:loveroom_test"),
-         Keyword.get(opts, :name, "张三"),
-         Keyword.get(opts, :coins, 100_000))
+    conn(
+      Keyword.get(opts, :room_id, @room),
+      Keyword.get(opts, :id, "player:loveroom_test"),
+      Keyword.get(opts, :name, "张三"),
+      Keyword.get(opts, :coins, 100_000)
+    )
   end
 
   defp character_of(conn), do: conn.private.update_character || conn.character
@@ -205,4 +206,3 @@ defmodule Kantele.World.RoomActions.Hangzhou.Loveroom.OrderTest do
     |> Enum.map(fn {:publish, _chan, event, _opts, _err} -> event.data.text end)
   end
 end
-

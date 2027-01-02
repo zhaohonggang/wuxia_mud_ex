@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.TaijiJian do
   @moduledoc """
   太极剑法（对照 `kungfu/skill/taiji-jian.c`）
-
+  
   剑法载体：`valid_enable("sword")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/taiji_jian/`。
-
+  
   学习门槛 `valid_learn/2`（int>=26 / max_neili>=1500 / force>=200 /
   taiji-quan>=100 / sword>=100 / sword>=taiji-jian）与练招消耗 `practice_cost`
   （LPC 扣 qi 50 / neili 64，须持剑）已按 LPC 迁移（2026-10-30）。
@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.TaijiJian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -270,8 +269,6 @@ defmodule Kantele.Combat.Skills.TaijiJian do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 太极剑之极意",
     "lvl" => 350,
@@ -372,7 +369,8 @@ defmodule Kantele.Combat.Skills.TaijiJian do
       character.meta.vitals.neili < 75 ->
         {:error, "你的内力不够练太极剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -424,6 +422,7 @@ defmodule Kantele.Combat.Skills.TaijiJian do
       "zhuan" => Kantele.Combat.Skills.Performs.TaijiJian.Zhuan
     }
   end
+
   def actions(), do: @actions
 
   defp ultimate_values(attacker, rng) do
@@ -432,6 +431,7 @@ defmodule Kantele.Combat.Skills.TaijiJian do
     parry = Skill.skill_of(attacker, "parry")
     sword = Skill.skill_of(attacker, "sword")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(sword, 4) + r.(div(sword, 2)),
@@ -440,5 +440,4 @@ defmodule Kantele.Combat.Skills.TaijiJian do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

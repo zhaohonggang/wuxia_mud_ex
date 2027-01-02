@@ -81,12 +81,13 @@ defmodule Kantele.Combat.Skills.Performs.JiuyangShengong.Shield do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N默念九阳神功的口诀：他强由他强，清风拂山冈。他横任他横，明月照大江……\n刹那间只见$N全身顿时浮现出一层刚猛的劲气，将$P全全笼罩。\n",
-        [n1: character.name]
+        n1: character.name
       )
     )
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // shield.c 九阳护体神功
   # 

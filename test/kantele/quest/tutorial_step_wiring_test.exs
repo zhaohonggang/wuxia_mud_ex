@@ -35,7 +35,7 @@ defmodule Kantele.Quest.TutorialStepWiringTest do
 
   describe "Q1-T4 新手六步发放方接线" do
     setup do
-      %{world: Loader.load()}
+      %{world: Kantele.World.TestWorld.load()}
     end
 
     test "六步发放 NPC 齐备：quest 链递进 + turn_in 物品在库", %{world: world} do

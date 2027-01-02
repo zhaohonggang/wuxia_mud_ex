@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ZileiJian.Feng do
   @moduledoc """
   perform「狂风式」（source zilei-jian/feng.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -38,7 +38,9 @@ defmodule Kantele.Combat.Skills.Performs.ZileiJian.Feng do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           sword: level,
@@ -148,8 +150,10 @@ defmodule Kantele.Combat.Skills.Performs.ZileiJian.Feng do
     cond do
       character.meta.combat.dead ->
         Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+
       character.meta.combat.busy > 0 ->
         Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。", n1: attacker.name, n2: character.name)
+
       true ->
         do_resolve_incoming(conn, character, attacker, data)
     end
@@ -171,7 +175,9 @@ defmodule Kantele.Combat.Skills.Performs.ZileiJian.Feng do
       #                 "护住自己全身，一时竟无以应对！\n" NOR;
       #      target->start_busy(2 + random(level / 24));
       #      me->start_busy(random(2));
-      combat = Combat.start_busy(character.meta.combat, 2 + Engine.rand(rng, max(div(level, 24), 1)))
+      combat =
+        Combat.start_busy(character.meta.combat, 2 + Engine.rand(rng, max(div(level, 24), 1)))
+
       character = %{character | meta: %{character.meta | combat: combat}}
 
       conn =

@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.LanhuaShou do
   @moduledoc """
   武学实装「lanhua-shou」（源 lanhua-shou.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：静态招式 8 式、valid_enable（hand/parry）、practice_cost（qi 80 / neili 53）、
   valid_learn（空手/force 150/max_neili 1200/hand 基础/hand 等级）、query_skill_name、
   perform_list（fei/fu）。
-
+  
   核对说明：
   - 动态招式：query_action/3 已实现 LPC「兰花指」分支（level>100 且 10% 概率且
     jingluo-xue>100 且 neili>1000 时施展固定数值动态招式；否则 NewRandom(i, 20,
@@ -148,7 +148,7 @@ defmodule Kantele.Combat.Skills.LanhuaShou do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练兰花拂穴手必须空手。\n"}
 
       Stats.skill(stats, "force") < 150 ->
@@ -185,9 +185,9 @@ defmodule Kantele.Combat.Skills.LanhuaShou do
     #     return dynamic 兰花指
     dynamic? =
       level > 100 and
-      Skill.lpc_random(rng, 10) == 0 and
-      jingluo > 100 and
-      neili > 1000
+        Skill.lpc_random(rng, 10) == 0 and
+        jingluo > 100 and
+        neili > 1000
 
     if dynamic? do
       %{

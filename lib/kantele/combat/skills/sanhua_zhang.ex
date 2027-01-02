@@ -21,10 +21,50 @@ defmodule Kantele.Combat.Skills.SanhuaZhang do
   # LPC `query_skill_name/1` 从 action 表随机取招式名（sanhua-zhang.c:65）。
   # LPC `query_action/2` 亦随机选表中任意一式。EX 用 pick_action/skill_name_random 对齐。
   @actions [
-    %{"action" => "$N合掌抱球，一式「春深芳草尽」，双掌变幻吞吐，缓缓推向$n的$l", "force" => 350, "attack" => 69, "dodge" => 75, "parry" => 50, "damage" => 25, "lvl" => 0, "damage_type" => "瘀伤", "skill_name" => "春深芳草尽"},
-    %{"action" => "$N五指绽开，一式「夏闲独兰馨」，左右掌穿插翻飞，疾向$n的$l拍去", "force" => 360, "attack" => 72, "dodge" => 60, "parry" => 65, "damage" => 20, "lvl" => 0, "damage_type" => "瘀伤", "skill_name" => "夏闲独兰馨"},
-    %{"action" => "$N使一式「秋酣菊霜清」，左掌虚托，右掌乍伸乍合，猛地插往$n的$l", "force" => 340, "attack" => 79, "dodge" => 55, "parry" => 70, "damage" => 32, "lvl" => 0, "damage_type" => "瘀伤", "skill_name" => "秋酣菊霜清"},
-    %{"action" => "$N双掌血红，一式「冬卧听梅吟」，幻成漫天梅花朵朵，雨点般向$n击去", "force" => 370, "attack" => 67, "dodge" => 50, "parry" => 60, "damage" => 35, "lvl" => 0, "damage_type" => "瘀伤", "skill_name" => "冬卧听梅吟"}
+    %{
+      "action" => "$N合掌抱球，一式「春深芳草尽」，双掌变幻吞吐，缓缓推向$n的$l",
+      "force" => 350,
+      "attack" => 69,
+      "dodge" => 75,
+      "parry" => 50,
+      "damage" => 25,
+      "lvl" => 0,
+      "damage_type" => "瘀伤",
+      "skill_name" => "春深芳草尽"
+    },
+    %{
+      "action" => "$N五指绽开，一式「夏闲独兰馨」，左右掌穿插翻飞，疾向$n的$l拍去",
+      "force" => 360,
+      "attack" => 72,
+      "dodge" => 60,
+      "parry" => 65,
+      "damage" => 20,
+      "lvl" => 0,
+      "damage_type" => "瘀伤",
+      "skill_name" => "夏闲独兰馨"
+    },
+    %{
+      "action" => "$N使一式「秋酣菊霜清」，左掌虚托，右掌乍伸乍合，猛地插往$n的$l",
+      "force" => 340,
+      "attack" => 79,
+      "dodge" => 55,
+      "parry" => 70,
+      "damage" => 32,
+      "lvl" => 0,
+      "damage_type" => "瘀伤",
+      "skill_name" => "秋酣菊霜清"
+    },
+    %{
+      "action" => "$N双掌血红，一式「冬卧听梅吟」，幻成漫天梅花朵朵，雨点般向$n击去",
+      "force" => 370,
+      "attack" => 67,
+      "dodge" => 50,
+      "parry" => 60,
+      "damage" => 35,
+      "lvl" => 0,
+      "damage_type" => "瘀伤",
+      "skill_name" => "冬卧听梅吟"
+    }
   ]
 
   @impl true
@@ -48,7 +88,7 @@ defmodule Kantele.Combat.Skills.SanhuaZhang do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "你必须空手练习！\n"}
 
       character.meta.vitals.qi < 70 ->
@@ -57,7 +97,8 @@ defmodule Kantele.Combat.Skills.SanhuaZhang do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练散花掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -68,7 +109,7 @@ defmodule Kantele.Combat.Skills.SanhuaZhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练散花掌必须空手。\n"}
 
       Stats.skill(stats, "force") < 60 ->

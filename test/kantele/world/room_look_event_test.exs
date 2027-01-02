@@ -1,15 +1,15 @@
 defmodule Kantele.World.RoomLookEventTest do
   @moduledoc """
   `Room.LookEvent` 的**运行期房述覆盖**回归（P5-6 批新增的 `set("long", ...)` 消费端）
-
+  
   这里固化一个真实打到线上的 bug：
-
+  
       LookEvent 曾无条件把 `Room.long_description/1` 的返回值写进 `room.description`，
       而该函数在**没有** `"long"` 房态时返回 `nil`（这是绝大多数房间的情况）
       → `LookView` 把 nil 混进文本列表
       → `Kalevala.Output.Tags.parse_string(nil, ...)` FunctionClauseError
       → websocket 连接进程直接退出（玩家一 look 就掉线）。
-
+  
   **为什么 4653/0 的全量回归没抓住**：`Room.LookEvent` 此前**零测试覆盖**，
   而 `room_actions_break_test.exs` 对 `long_description/1` 的单测只断言了
   「无 long 时返回 nil」——正好把坏契约锁死了。本文件同时覆盖**调用点**与
@@ -26,7 +26,7 @@ defmodule Kantele.World.RoomLookEventTest do
   @room_id "beijing:kangfu_men"
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     # ZoneCache 真实运行时由 Kickoff 填充；LookEvent 的 mini_map 要靠它取小地图
     Enum.each(world.zones, fn
@@ -102,7 +102,10 @@ defmodule Kantele.World.RoomLookEventTest do
   end
 
   describe "look with no runtime \"long\" override (the normal case)" do
-    test "keeps the static description and never emits nil", %{room: room, static_description: desc} do
+    test "keeps the static description and never emits nil", %{
+      room: room,
+      static_description: desc
+    } do
       context = look_event(room, %{})
 
       strings = context |> texts() |> flat_strings()

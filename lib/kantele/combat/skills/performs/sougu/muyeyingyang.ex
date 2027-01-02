@@ -1,20 +1,20 @@
 defmodule Kantele.Combat.Skills.Performs.Sougu.Muyeyingyang do
   @moduledoc """
   牧野鹰扬「muyeyingyang」（对照 `kungfu/skill/sougu/muyeyingyang.c`）
-
+  
   搜骨鹰爪功单体攻击。逐条对应 `muyeyingyang.c` 的 `perform()`：
-
+  
   门槛（攻击方）：目标须在战斗中、`query_str()>=30`、`sougu>=150`、`neili>=800`。
   攻击方广播起手式后发 `perform-incoming`；目标侧依次判定
   `target->is_busy()`、`!living(target)`，再掷
   `random(me->combat_exp) > target->combat_exp / 2`：
   - 命中：目标 `start_busy(sougu/22 + 1)`，攻击方扣 150 内力；
   - 未中：攻击方 `start_busy(4)`，不扣内力。
-
+  
   攻击/目标分处两个进程：攻击方只持有轻量 enemy 引用，命中判定需双方
   `combat_exp`，故由攻击方把 `combat_exp` 随事件下发，在目标侧
   `resolve_incoming/4` 结算（与 `fenglei-zifa/she` 同构）。
-
+  
   核对说明：无。LPC 的 `offensive_target(me)` 在本库
   等价于取 `combat.enemies` 首项（perform 命令无目标参数）。
   """
@@ -132,9 +132,7 @@ defmodule Kantele.Combat.Skills.Performs.Sougu.Muyeyingyang do
       # if (target->is_busy()) return notify_fail(target->name()+"目前正自顾不暇，放胆攻击吧！\n");
       character.meta.combat.busy > 0 ->
         conn
-        |> Broadcast.publish(
-          Messages.interpolate("$n目前正自顾不暇，放胆攻击吧！\n", bindings)
-        )
+        |> Broadcast.publish(Messages.interpolate("$n目前正自顾不暇，放胆攻击吧！\n", bindings))
 
       # if (! living(target)) return notify_fail("对方都已经这样了，用不着这么费力吧？\n");
       character.meta.combat.dead ->
@@ -153,9 +151,7 @@ defmodule Kantele.Combat.Skills.Performs.Sougu.Muyeyingyang do
         Performs.feedback(attacker, 150, 0)
 
         conn
-        |> Broadcast.publish(
-          Messages.interpolate("结果$p被$P点中要穴，立时动弹不得！\n", bindings)
-        )
+        |> Broadcast.publish(Messages.interpolate("结果$p被$P点中要穴，立时动弹不得！\n", bindings))
         |> put_character(character)
 
       # else: msg += "可是$p看破了$P的企图，并没有上当。\n"; me->start_busy(4);

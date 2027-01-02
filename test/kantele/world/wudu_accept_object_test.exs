@@ -13,7 +13,7 @@ defmodule Kantele.World.WuduAcceptObjectTest do
   alias Kantele.World.WuduWeaponAccept
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     %{
       qiyunao: Enum.find(world.characters, &(&1.name == "齐云敖")),

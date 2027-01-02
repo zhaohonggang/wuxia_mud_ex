@@ -2,13 +2,13 @@ defmodule Kantele.World.RoomActions.KnockPullTest.FakeRoom do
   @moduledoc """
   `{:global, {Kalevala.World.Room, room_id}}` 的最小替身，额外携带从 UCL
   加载的 `action_config`（同 `PullActionTest.FakeRoom`）。
-
+  
   **全模块只注册一次**（`setup_all` 起、`setup` 复位）—— `:global` 的名字注销是
   异步的，按测试反复 stop/start 在高并发全量跑里必然撞 `already started`。
-
+  
   `action_config` 由 `start_link/1` 的 `template`（`Loader.load/0` 里的真实
   `%Room{}`）带入，`reset/1` 保留它、只清空 `exits` / `state`。
-
+  
   Knock 类 handler（shaolin:guangchang1 / meizhuang:gate / wanjiegu:grassland）
   是独立实现，不读取 `action_config`；Pull 类 handler（quanzhen:diziju /
   quanzhen:fu_woshi / wanjiegu:tree_hole）委托给 `PullAction.run/2`，需要
@@ -40,7 +40,11 @@ defmodule Kantele.World.RoomActions.KnockPullTest.FakeRoom do
 
     {:ok,
      %{
-       data: %Kantele.World.Room{id: room_id, action_config: action_config, state: template.state || %{}},
+       data: %Kantele.World.Room{
+         id: room_id,
+         action_config: action_config,
+         state: template.state || %{}
+       },
        private: %{characters: [], item_instances: []}
      }}
   end
@@ -64,11 +68,10 @@ defmodule Kantele.World.RoomActions.KnockPullTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.KnockPullTest do
   @moduledoc """
   P5-4al：`do_knock` / `do_pull` 开门机关一批（6 个房间）的移植测试。
-
+  
   共用 `RoomActions.KnockPull` 原语：
   - 5 房为「参数命中即开单向出口 + 定时自关」（少林广场例外为双向）。
   - `meizhuang:gate` 为铜环暗号 4-2-5-3（玩家级 `meta.temp["knock_step"]`）。
@@ -102,7 +105,7 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
   ]
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     templates = Map.new(world.rooms, &{&1.id, &1})
 
     pids =
@@ -154,14 +157,19 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
 
   describe "shaolin:guangchang1（敲 gate 开 north↔smdian）" do
     test "错词 → 你要敲什么" do
-      conn = Guangchang1Knock.run(conn("shaolin:guangchang1"), params("shaolin:guangchang1", "wall"))
+      conn =
+        Guangchang1Knock.run(conn("shaolin:guangchang1"), params("shaolin:guangchang1", "wall"))
+
       assert output(conn) == ["你要敲什么？\n"]
       refute DynamicExit.open?("shaolin:guangchang1", "north")
     end
 
     test "已经开着 → 大门已经是开着了" do
       Guangchang1Knock.run(conn("shaolin:guangchang1"), params("shaolin:guangchang1", "gate"))
-      conn = Guangchang1Knock.run(conn("shaolin:guangchang1"), params("shaolin:guangchang1", "gate"))
+
+      conn =
+        Guangchang1Knock.run(conn("shaolin:guangchang1"), params("shaolin:guangchang1", "gate"))
+
       assert output(conn) == ["大门已经是开着了。\n"]
       assert published(conn) == []
     end
@@ -170,7 +178,8 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
       subscribe_room("shaolin:guangchang1")
       subscribe_room("shaolin:smdian")
 
-      conn = Guangchang1Knock.run(conn("shaolin:guangchang1"), params("shaolin:guangchang1", "gate"))
+      conn =
+        Guangchang1Knock.run(conn("shaolin:guangchang1"), params("shaolin:guangchang1", "gate"))
 
       assert DynamicExit.open?("shaolin:guangchang1", "north")
       assert exit_target("shaolin:guangchang1", "north") == "shaolin:smdian"
@@ -180,8 +189,12 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
       assert published(conn) == ["{npc}轻轻地敲了敲门，只听吱地一声，衣位壮年僧人应声打开大门。\n"]
       assert_received {:room_message, msg}, 200
       assert msg =~ "壮年僧人应声上前把大门开"
+
       assert {:once, _ref} =
-               Room.get_state_by_id("shaolin:guangchang1", "exit_timer:knockpull:shaolin:guangchang1")
+               Room.get_state_by_id(
+                 "shaolin:guangchang1",
+                 "exit_timer:knockpull:shaolin:guangchang1"
+               )
     end
 
     test "10 秒后双向自关（close_gate 回调）" do
@@ -216,8 +229,12 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
       assert DynamicExit.open?("wanjiegu:grassland", "north")
       assert exit_target("wanjiegu:grassland", "north") == "wanjiegu:xiaoting"
       assert published(conn) |> Enum.any?(&(&1 =~ "将门打开了"))
+
       assert {:once, _ref} =
-               Room.get_state_by_id("wanjiegu:grassland", "exit_timer:knockpull:wanjiegu:grassland")
+               Room.get_state_by_id(
+                 "wanjiegu:grassland",
+                 "exit_timer:knockpull:wanjiegu:grassland"
+               )
     end
 
     test "10 秒后自关" do
@@ -241,6 +258,7 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
 
       assert DynamicExit.open?("quanzhen:diziju", "down")
       assert exit_target("quanzhen:diziju", "down") == "quanc:mishi"
+
       assert {:once, _ref} =
                Room.get_state_by_id("quanzhen:diziju", "exit_timer:knockpull:quanc:diziju")
     end
@@ -272,6 +290,7 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
 
       assert DynamicExit.open?("quanzhen:fu_woshi", "down")
       assert exit_target("quanzhen:fu_woshi", "down") == "quanc:fu-midao"
+
       assert {:once, _ref} =
                Room.get_state_by_id("quanzhen:fu_woshi", "exit_timer:knockpull:quanc:fu_woshi")
     end
@@ -300,8 +319,12 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
 
       assert DynamicExit.open?("wanjiegu:tree_hole", "enter")
       assert exit_target("wanjiegu:tree_hole", "enter") == "wanjiegu:tunnel1"
+
       assert {:once, _ref} =
-               Room.get_state_by_id("wanjiegu:tree_hole", "exit_timer:knockpull:wanjiegu:tree_hole")
+               Room.get_state_by_id(
+                 "wanjiegu:tree_hole",
+                 "exit_timer:knockpull:wanjiegu:tree_hole"
+               )
     end
 
     test "10 秒后自关" do
@@ -345,6 +368,7 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
 
       assert_received {:room_message, msg}, 200
       assert msg =~ "大门给打开了"
+
       assert {:once, _ref} =
                Room.get_state_by_id("meizhuang:gate", "exit_timer:gate_close_passage")
     end
@@ -440,4 +464,3 @@ defmodule Kantele.World.RoomActions.KnockPullTest do
       )
   end
 end
-

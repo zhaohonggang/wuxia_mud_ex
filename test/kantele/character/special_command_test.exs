@@ -21,7 +21,9 @@ defmodule Kantele.Character.SpecialCommandTest do
   defmodule TestPiyi do
     @behaviour SpecialSkill
     def name, do: "辟邪"
-    def perform(conn, _skill, _arg), do: %{conn | private: Map.put(conn.private, :performed, "piyi")}
+
+    def perform(conn, _skill, _arg),
+      do: %{conn | private: Map.put(conn.private, :performed, "piyi")}
   end
 
   defmodule TestCast do

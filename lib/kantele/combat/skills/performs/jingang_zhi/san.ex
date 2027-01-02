@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JingangZhi.San do
   @moduledoc """
   perform「一指点三脉」（source jingang-zhi/san.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手 →
   大力金刚指>=200 → 激发 force 为少林内功（混元一气 / 易筋经 / 罗汉伏魔功之一）→
   经络学(`jingluo-xue`)>=200 → 激发 finger 为大力金刚指 →
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.JingangZhi.San do
   命中则伤害 `(基本指法 + 基本内功 + jinluo-xue) + random(...)`
   （qi 伤 + 150% 外伤），并从 18 处穴道中随机取一处播报；目标忙乱 `大力金刚指/30`。
   未命中播报化解文案。攻击方无条件忙乱 `3+random(3)` 并扣 800 真气。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 命中判定需目标 `parry`，故命中/失手两支的文案与伤害均在目标侧结算；
@@ -287,12 +287,11 @@ defmodule Kantele.Combat.Skills.Performs.JingangZhi.San do
     else
       # LPC: msg += CYN "可是$p" CYN "镇定自如，全力化解了$P" CYN "这精妙的一指。\n" NOR;
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p镇定自如，全力化解了$P这精妙的一指。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p镇定自如，全力化解了$P这精妙的一指。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

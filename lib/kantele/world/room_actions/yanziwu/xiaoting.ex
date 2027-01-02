@@ -60,6 +60,7 @@ defmodule Kantele.World.RoomActions.Yanziwu.Xiaoting do
       Helpers.render_to_player(conn, "你已经有了个座位了。\n")
     else
       character = %{character | meta: PlayerMeta.put_temp(character.meta, @sit_key, 1)}
+
       conn
       |> put_character(character)
       |> Helpers.render_to_player("你找了个空位座下，等着上茶。\n")

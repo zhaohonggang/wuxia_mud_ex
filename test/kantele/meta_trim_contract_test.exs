@@ -1,11 +1,11 @@
 defmodule Kantele.Meta.TrimContractTest do
   @moduledoc """
   `Kalevala.Meta.Trim` 的保留字段契约
-
+  
   背景：角色进入房间时，Movement 事件里的 character、房间 state 里的 characters
   都经过 `Conn.private/1`（内部就是 `Meta.trim`）。**房间侧逻辑读到的 meta 是裁剪过的**，
   所以裁剪清单少一个字段，就等于让某个功能静默失效：
-
+  
     - 少了 `:guarder` -> `Room.check_guarders` 恒拿到 nil，守卫/盘查从未拦截
     - 少了 `:temp`    -> 护主 guarded 逻辑读不到数据；更糟的是 valid_leave 条件
                         `!me->query_temp('rent_paid')` 恒为真，玩家永远上不了客栈二楼
@@ -15,7 +15,7 @@ defmodule Kantele.Meta.TrimContractTest do
     - 少了 `:init`    -> NPC 私有动词分发读不到 `init.add_actions`，整套 add_action 通道静默失效
     - 少了 `:marks`   -> 剧情守护进程（`adm/daemons/story/*.c` 的 `select_character`）
                         读不到 `query("story/xxx")`，会把已获剧情的人重复选中
-
+  
   本模块把这些「不能裁」写成测试，避免以后有人为了省内存把它裁回去。
   """
   use ExUnit.Case, async: true
@@ -24,8 +24,22 @@ defmodule Kantele.Meta.TrimContractTest do
   alias Kantele.Character.PlayerMeta
 
   @player_keep [:vitals, :stats, :family, :temp, :env, :combat, :coins, :marks]
-  @npc_keep [:vitals, :stats, :guarder, :aliases, :init, :ask_handler, :temp, :combat, :combat_config, :coins,
-             :drop_a, :drop_b, :drop_c, :power]
+  @npc_keep [
+    :vitals,
+    :stats,
+    :guarder,
+    :aliases,
+    :init,
+    :ask_handler,
+    :temp,
+    :combat,
+    :combat_config,
+    :coins,
+    :drop_a,
+    :drop_b,
+    :drop_c,
+    :power
+  ]
 
   test "PlayerMeta 裁剪后仍带房间侧要读的字段" do
     meta = %PlayerMeta{
@@ -108,7 +122,7 @@ defmodule Kantele.Meta.TrimContractTest do
 
   @tag :world_data
   test "valid_leave 条件在裁剪后的玩家 meta 上求值正确（客栈交房费才能上楼）" do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     # changan:kezhan 的 valid_leave：没交房费不许上楼（对应 LPC changan/kezhan.c）
     room = Enum.find(world.rooms, &(&1.id == "changan:kezhan"))

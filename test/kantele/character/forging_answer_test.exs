@@ -91,11 +91,13 @@ defmodule Kantele.Character.ForgingAnswerTest do
   end
 
   defp answer_event(type, opts \\ []) do
-    %{data:
-      Map.merge(
-        %{type: type, from_id: @from_id, from_name: @from_name, reply_to: self()},
-        Enum.into(opts, %{})
-      )}
+    %{
+      data:
+        Map.merge(
+          %{type: type, from_id: @from_id, from_name: @from_name, reply_to: self()},
+          Enum.into(opts, %{})
+        )
+    }
   end
 
   defp output_text(conn) do
@@ -150,7 +152,9 @@ defmodule Kantele.Character.ForgingAnswerTest do
         conn
         | private: %{
             conn.private
-            | room: %{characters: [%{id: Forging.ganjiang_id(), pid: self(), name: "干将 Ganjiang"}]}
+            | room: %{
+                characters: [%{id: Forging.ganjiang_id(), pid: self(), name: "干将 Ganjiang"}]
+              }
           }
       }
 

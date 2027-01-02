@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Po do
   @moduledoc """
   perform「破字诀」（对照 `kungfu/skill/never-defeated/perform/po.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 手持兵刃 →
   **兵器所属技能>=150** → 兵器技能已激发为不败神功 → 不败神功>=100 →
   真气>=150 → 目标存活。
@@ -13,7 +13,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Po do
     若目标持兵刃且 `random(ap)/2 > dp` 且兵器非「pin」则缴械，否则广播「竭力抵挡…」；
     未成立则目标忙乱 `4 + random(不败神功/30)` 并广播「只办了个勉力遮挡…」；
   - 未命中则攻击方忙乱 `3 + random(2)` 并广播「不过…没有露出半点破绽。」。
-
+  
   核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
@@ -267,7 +267,6 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Po do
 
   # LPC: 命中后再命中：广播「连出 N 招」→ 攻击方忙乱 → N 连击 → 缴械/格挡文案。
   defp resolve_hit_hit(conn, character, attacker, _data, ap, _skill, _dp, n, bindings, rng) do
-
     # LPC: msg += "$n见来招即巧又拙，不同于人间任何招式，不禁大为慌乱，一时破绽迭出，$N"
     #            + HIY "见状连出" + chinese_number(n) + "招！\n";
     #      message_combatd(msg, me, target);

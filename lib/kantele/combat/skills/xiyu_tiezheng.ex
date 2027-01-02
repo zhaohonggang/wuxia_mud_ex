@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.XiyuTiezheng do
   @moduledoc """
   武学实装「xiyu-tiezheng」（源 xiyu-tiezheng.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -43,7 +43,8 @@ defmodule Kantele.Combat.Skills.XiyuTiezheng do
       character.meta.vitals.qi < 30 ->
         {:error, "你现在实在是太疲惫了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -91,6 +92,7 @@ defmodule Kantele.Combat.Skills.XiyuTiezheng do
     #          || environment(me)->query("skybook")
     #          || lvl < 150) return;
     room = Map.get(character.meta, :room, %{})
+
     if Map.get(room, :no_fight, false) or
          Map.get(room, :skybook, false) or
          lvl < 150 do
@@ -154,8 +156,7 @@ defmodule Kantele.Combat.Skills.XiyuTiezheng do
                     |> Vitals.damage(:jing, damage)
                     |> Vitals.wound(:jing, div(damage, 3))
 
-                  target =
-                    %{target | meta: %{target.meta | vitals: target_vitals}}
+                  target = %{target | meta: %{target.meta | vitals: target_vitals}}
 
                   acc = put_character(acc, target)
 

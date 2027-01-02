@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.FuhuQuan do
   @moduledoc """
   武学实装「fuhu-quan」（源 fuhu-quan.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：静态招式 8 式、valid_enable（cuff/parry）、practice_cost（qi 25 / neili 5）、
   valid_learn（空手/max_neili 1000/hunyuan-yiqi 100/cuff 等级）、query_skill_name。
-
+  
   核对说明：
   - query_action/3 已实现 LPC NewRandom(i, 20, level/5)（fuhu-quan.c 使用 d=20）。
   - practice_check/1 已实现 LPC practice_skill 的 jingli<30 / neili<20 门控及空手检查。
@@ -147,7 +147,7 @@ defmodule Kantele.Combat.Skills.FuhuQuan do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练罗汉伏虎拳必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 1000 ->

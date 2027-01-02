@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.WuduShenzhang.Huan do
   @moduledoc """
   perform「千幻神诀」（source wudu-shenzhang/huan.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -29,7 +29,7 @@ defmodule Kantele.Combat.Skills.Performs.WuduShenzhang.Huan do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "wudu-shenzhang")
-    ap = (Stats.skill(stats, "wudu-shenzhang") + div(Stats.skill(stats, "dodge"), 2))
+    ap = Stats.skill(stats, "wudu-shenzhang") + div(Stats.skill(stats, "dodge"), 2)
 
     with :ok <- check_perform_known(character),
          :ok <- check_gates(character),
@@ -37,7 +37,9 @@ defmodule Kantele.Combat.Skills.Performs.WuduShenzhang.Huan do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           ap: ap,
@@ -86,7 +88,8 @@ defmodule Kantele.Combat.Skills.Performs.WuduShenzhang.Huan do
     stats = character.meta.stats
 
     cond do
-      Stats.prepared_perform(stats, "strike") == nil or String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "wudu-shenzhang" ->
+      Stats.prepared_perform(stats, "strike") == nil or
+          String.split(Stats.prepared_perform(stats, "strike"), "/") |> hd() != "wudu-shenzhang" ->
         {:error, "你没有准备五毒神掌，难以施展「千幻神诀」。\n"}
 
       true ->
@@ -146,8 +149,10 @@ defmodule Kantele.Combat.Skills.Performs.WuduShenzhang.Huan do
     cond do
       character.meta.combat.dead ->
         Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
+
       character.meta.combat.busy > 0 ->
         Broadcast.publish(conn, "$n目前正自顾不暇，放胆攻击吧。", n1: attacker.name, n2: character.name)
+
       true ->
         do_resolve_incoming(conn, character, attacker, data)
     end
@@ -171,6 +176,7 @@ defmodule Kantele.Combat.Skills.Performs.WuduShenzhang.Huan do
         else: "$n看破$N毫无攻击之意，于是大胆反攻，将$N这招尽数化解。"
 
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

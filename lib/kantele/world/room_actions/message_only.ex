@@ -25,8 +25,7 @@ defmodule Kantele.World.RoomActions.MessageOnly do
 
   @messages %{
     # d/hangzhou/liuzhuang.c: do_knock —— 敲门无反应（房间广播）
-    {"hangzhou:liuzhuang", "knock"} =>
-      {:vision, "$N“咚，咚，咚”地敲着门，可里面却一点动静都没有。\n"},
+    {"hangzhou:liuzhuang", "knock"} => {:vision, "$N“咚，咚，咚”地敲着门，可里面却一点动静都没有。\n"},
     # d/huanggong/inwell.c: do_reach —— 按 arg 分支（木桶 / 长绳）广播
     {"huanggong:inwell", "reach"} =>
       {:vision_args,

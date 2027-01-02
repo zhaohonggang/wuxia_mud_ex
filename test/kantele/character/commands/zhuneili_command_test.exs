@@ -17,7 +17,7 @@ defmodule Kantele.Character.ZhuneiliCommandTest do
   setup do
     Forging.ensure_table()
     Forging.delete(@owner_id)
-    on_exit fn -> Forging.delete(@owner_id) end
+    on_exit(fn -> Forging.delete(@owner_id) end)
     :ok
   end
 
@@ -66,7 +66,8 @@ defmodule Kantele.Character.ZhuneiliCommandTest do
   defp vision_text(conn) do
     conn.private.channel_changes
     |> Enum.flat_map(fn
-      {:publish, _channel, %Kalevala.Event{topic: Kalevala.Event.Message, data: data}, _opts, _fun} ->
+      {:publish, _channel, %Kalevala.Event{topic: Kalevala.Event.Message, data: data}, _opts,
+       _fun} ->
         [data.text]
 
       _ ->

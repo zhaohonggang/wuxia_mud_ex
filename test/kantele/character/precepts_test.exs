@@ -120,7 +120,9 @@ defmodule Kantele.Character.PreceptsTest do
     test "从 DB 列 guilty 读回并写入 meta.guilty" do
       base =
         char(guilty: 0)
-        |> Map.update!(:meta, fn m -> %{m | vitals: Vitals.new(), stats: Stats.new(), combat: Combat.new()} end)
+        |> Map.update!(:meta, fn m ->
+          %{m | vitals: Vitals.new(), stats: Stats.new(), combat: Combat.new()}
+        end)
 
       md = %Metadata{guilty: 7}
       result = Records.apply_to_character(base, {:ok, md}, 0)
@@ -130,7 +132,9 @@ defmodule Kantele.Character.PreceptsTest do
     test "guilty 缺列时退化为 0（旧档兼容）" do
       base =
         char(guilty: 3)
-        |> Map.update!(:meta, fn m -> %{m | vitals: Vitals.new(), stats: Stats.new(), combat: Combat.new()} end)
+        |> Map.update!(:meta, fn m ->
+          %{m | vitals: Vitals.new(), stats: Stats.new(), combat: Combat.new()}
+        end)
 
       md = %Metadata{}
       result = Records.apply_to_character(base, {:ok, md}, 0)

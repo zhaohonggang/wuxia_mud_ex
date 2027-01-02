@@ -109,7 +109,6 @@ defmodule Kantele.Character.CloneCommandTest do
   end
 
   describe "clone 命令（arch 巫师）" do
-
     test "无参数时提示需要对象" do
       p = arch_player()
       conn = CloneCommand.run(build_conn(p), %{"rest" => ""})

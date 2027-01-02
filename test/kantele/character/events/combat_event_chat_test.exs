@@ -53,15 +53,14 @@ defmodule Kantele.Character.CombatEventChatTest do
     busy = Keyword.get(overrides, :busy, 0)
     enemies = Keyword.get(overrides, :enemies, [enemy()])
 
-    meta =
-      %NonPlayerMeta{
-        zone_id: "test",
-        vitals: Vitals.new(),
-        stats: Stats.new(),
-        chat_msg_combat: chat_msg_combat,
-        chat_chance_combat: chat_chance_combat,
-        combat: %Combat{enemies: enemies, busy: busy}
-      }
+    meta = %NonPlayerMeta{
+      zone_id: "test",
+      vitals: Vitals.new(),
+      stats: Stats.new(),
+      chat_msg_combat: chat_msg_combat,
+      chat_chance_combat: chat_chance_combat,
+      combat: %Combat{enemies: enemies, busy: busy}
+    }
 
     %Kalevala.Character{
       id: "npc:chat",
@@ -73,7 +72,9 @@ defmodule Kantele.Character.CombatEventChatTest do
     }
   end
 
-  defp tick(npc), do: CombatEvent.tick(build_conn(npc), %Event{from_pid: self(), topic: "combat/tick", data: %{}})
+  defp tick(npc),
+    do:
+      CombatEvent.tick(build_conn(npc), %Event{from_pid: self(), topic: "combat/tick", data: %{}})
 
   test "战斗中 NPC 按 chat_chance_combat 概率说 chat_msg_combat" do
     tick(npc())
@@ -82,21 +83,21 @@ defmodule Kantele.Character.CombatEventChatTest do
   end
 
   test "玩家（PlayerMeta）战斗中不触发闲聊" do
-    player =
-      %Kalevala.Character{
-        id: "player:1",
-        name: "张三",
-        pid: self(),
-        room_id: @room_id,
-        inventory: [],
-        meta: %PlayerMeta{
-          vitals: Vitals.new(),
-          stats: Stats.new(),
-          combat: %Combat{enemies: [enemy()]}
-        }
+    player = %Kalevala.Character{
+      id: "player:1",
+      name: "张三",
+      pid: self(),
+      room_id: @room_id,
+      inventory: [],
+      meta: %PlayerMeta{
+        vitals: Vitals.new(),
+        stats: Stats.new(),
+        combat: %Combat{enemies: [enemy()]}
       }
+    }
 
     CombatEvent.tick(build_conn(player), %Event{from_pid: self(), topic: "combat/tick", data: %{}})
+
     refute_receive {:room_message, _}, 100
   end
 

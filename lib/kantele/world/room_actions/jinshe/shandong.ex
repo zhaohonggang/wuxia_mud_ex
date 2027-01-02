@@ -176,13 +176,14 @@ defmodule Kantele.World.RoomActions.Jinshe.Shandong do
 
               vitals2 = Vitals.damage(character.meta.vitals, :jing, 15)
 
-              character =
-                %{character |
-                  meta: %{
-                    character.meta |
-                    stats: stats2,
-                    vitals: vitals2
-                  }}
+              character = %{
+                character
+                | meta: %{
+                    character.meta
+                    | stats: stats2,
+                      vitals: vitals2
+                  }
+              }
 
               conn
               |> Break.broadcast(room_id, @learned)

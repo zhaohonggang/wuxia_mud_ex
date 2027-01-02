@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LonelySword.Jue do
   @moduledoc """
   perform「总诀式」（source lonely-sword/jue.c，inherit F_SSERVER）
-
+  
   自练型绝招（无目标）。门槛（按 .c 顺序）：房间 `no_fight` 且非 `scheme`
   状态 → 非战斗 → 持剑 → `lonely-sword`>=20 → 真气>=50 →
   精神>=`-jing_cost`（`jing_cost = max(80-int, 30)`）→ 尚可提升。
   演练广播后扣 `40 + random(10)` 真气、耗 `jing_cost` 精神；
   `improve = 1 + random(int)`，「基本剑法」提升 `improve/2`、
   「独孤九剑」提升 `improve`，并忙乱 `random(3)`。
-
+  
   核对说明：
   - 房间 `no_fight` 标记与 `me->query("doing")` 未建模，`check_no_fight/1`
     恒为 :ok，仅保留文案以对齐 .c；

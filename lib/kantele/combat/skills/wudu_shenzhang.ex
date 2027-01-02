@@ -155,7 +155,8 @@ defmodule Kantele.Combat.Skills.WuduShenzhang do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练五毒神掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -167,10 +168,10 @@ defmodule Kantele.Combat.Skills.WuduShenzhang do
     personality = personality_of(character)
 
     cond do
-      (personality != "心狠手辣") and (personality != "国士无双") ->
+      personality != "心狠手辣" and personality != "国士无双" ->
         {:error, "练五毒神掌必须要心狠手辣，我看你这点做得还不够。\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练五毒神掌必须空手。\n"}
 
       Stats.skill(stats, "force") < 150 ->

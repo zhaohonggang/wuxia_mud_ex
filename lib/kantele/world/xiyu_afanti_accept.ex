@@ -43,7 +43,7 @@ defmodule Kantele.World.XiyuAfantiAccept do
 
       message =
         "\n阿凡提笑得嘴都合不上了，说：多谢这位#{respect}的帮助。\n" <>
-          (if bonus > 0, do: "你的江湖阅历提高了。\n", else: "")
+          if bonus > 0, do: "你的江湖阅历提高了。\n", else: ""
 
       payload =
         Map.merge(
@@ -52,7 +52,7 @@ defmodule Kantele.World.XiyuAfantiAccept do
             instance_id: Map.get(item_instance, :id),
             message: message
           },
-          (if bonus > 0, do: %{stats_delta: %{score: bonus}}, else: %{})
+          if(bonus > 0, do: %{stats_delta: %{score: bonus}}, else: %{})
         )
 
       case Map.get(data, :reply_to) do

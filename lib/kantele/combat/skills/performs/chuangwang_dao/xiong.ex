@@ -128,7 +128,9 @@ defmodule Kantele.Combat.Skills.Performs.ChuangwangDao.Xiong do
     conn = Broadcast.publish(conn, start_msg, n1: character.name, n2: target.name)
 
     ap = Stats.skill(stats, "blade") + Stats.skill(stats, "martial-cognize")
-    dp = Stats.skill(target.meta.stats, "parry") + Stats.skill(target.meta.stats, "martial-cognize")
+
+    dp =
+      Stats.skill(target.meta.stats, "parry") + Stats.skill(target.meta.stats, "martial-cognize")
 
     send(target.pid, %Event{
       from_pid: self(),

@@ -175,7 +175,8 @@ defmodule Kantele.Combat.SkillsUltimateTest do
     test "并入后可被抽中（表尾）" do
       values = fn _attacker, _rng -> %{"force" => 999} end
       # count = 3 → NewRandom 在 remaining=14 时落 n-1 = 2 → 表尾（极意）
-      action = Skill.pick_action_with_ultimate(@sample_static, 101, nil, @sample_ultimate, values, hi())
+      action =
+        Skill.pick_action_with_ultimate(@sample_static, 101, nil, @sample_ultimate, values, hi())
 
       assert action["skill_name"] == "极意"
       assert action["force"] == 999
@@ -269,10 +270,20 @@ defmodule Kantele.Combat.SkillsUltimateTest do
     end
 
     test "level <= lvl 抽不到极意，level > lvl 抽得到" do
-      attacker = fighter(%{"force" => 300, "unarmed" => 300, "strike" => 300,
-                           "sword" => 300, "blade" => 300, "whip" => 300,
-                           "finger" => 300, "claw" => 300, "cuff" => 300,
-                           "dodge" => 300, "parry" => 300})
+      attacker =
+        fighter(%{
+          "force" => 300,
+          "unarmed" => 300,
+          "strike" => 300,
+          "sword" => 300,
+          "blade" => 300,
+          "whip" => 300,
+          "finger" => 300,
+          "claw" => 300,
+          "cuff" => 300,
+          "dodge" => 300,
+          "parry" => 300
+        })
 
       for {mod, _nstatic, lvl} <- @ultimates do
         for level <- [0, lvl] do
@@ -286,10 +297,20 @@ defmodule Kantele.Combat.SkillsUltimateTest do
     end
 
     test "极意数值全部为正整数且含 force/damage（各类型必有项）" do
-      attacker = fighter(%{"force" => 200, "unarmed" => 200, "strike" => 200,
-                           "sword" => 200, "blade" => 200, "whip" => 200,
-                           "finger" => 200, "claw" => 200, "cuff" => 200,
-                           "dodge" => 200, "parry" => 200})
+      attacker =
+        fighter(%{
+          "force" => 200,
+          "unarmed" => 200,
+          "strike" => 200,
+          "sword" => 200,
+          "blade" => 200,
+          "whip" => 200,
+          "finger" => 200,
+          "claw" => 200,
+          "cuff" => 200,
+          "dodge" => 200,
+          "parry" => 200
+        })
 
       for {mod, _nstatic, lvl} <- @ultimates do
         action = mod.query_action(lvl + 1, hi(), attacker)
@@ -301,8 +322,8 @@ defmodule Kantele.Combat.SkillsUltimateTest do
     end
 
     test "七伤拳极意缺 attack/parry，黯然销魂缺 parry（照 LPC）" do
-      attacker = fighter(%{"force" => 200, "unarmed" => 200, "cuff" => 200,
-                           "dodge" => 200, "parry" => 200})
+      attacker =
+        fighter(%{"force" => 200, "unarmed" => 200, "cuff" => 200, "dodge" => 200, "parry" => 200})
 
       qishang = QishangQuan.query_action(201, hi(), attacker)
       assert qishang["skill_name"] == "极意"

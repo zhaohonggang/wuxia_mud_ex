@@ -43,7 +43,6 @@ defmodule Kantele.World.RoomActions.EmeiShentanTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.EmeiShentanTest do
   @moduledoc """
   P5-4ag：峨眉舍身崖下「深潭」三连房（`emei:st0`/`st1`/`st2`）的 `wang`。
@@ -317,4 +316,3 @@ defmodule Kantele.World.RoomActions.EmeiShentanTest do
     end
   end
 end
-

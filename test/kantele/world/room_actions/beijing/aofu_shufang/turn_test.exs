@@ -36,8 +36,7 @@ defmodule Kantele.World.RoomActions.Beijing.AofuShufang.TurnTest do
 
   describe "do_xian" do
     test "错词（非 hua）→ :not_handled，不动作" do
-      assert :not_handled =
-               Turn.run(conn(temp: %{} |> Map.put(@mark1, 1)), params("xian", "men"))
+      assert :not_handled = Turn.run(conn(temp: %{} |> Map.put(@mark1, 1)), params("xian", "men"))
     end
 
     test "无 marks/画1 → :not_handled，不动作" do
@@ -57,8 +56,7 @@ defmodule Kantele.World.RoomActions.Beijing.AofuShufang.TurnTest do
 
   describe "do_turn" do
     test "错词（非 bashou）→ :not_handled" do
-      assert :not_handled =
-               Turn.run(conn(temp: %{} |> Map.put(@mark2, 1)), params("turn", "men"))
+      assert :not_handled = Turn.run(conn(temp: %{} |> Map.put(@mark2, 1)), params("turn", "men"))
     end
 
     test "无 marks/画2 → :not_handled，不动作" do

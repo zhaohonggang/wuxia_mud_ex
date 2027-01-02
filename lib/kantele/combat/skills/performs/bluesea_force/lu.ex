@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Lu do
   @moduledoc """
   perform「lu」（source bluesea-force/lu.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -36,7 +36,9 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Lu do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -90,7 +92,6 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Lu do
   defp check_weapon(character) do
     # 核对说明 武器检查需人工核对（自动提取的文案仅供参考）：
     :ok
-
   end
 
   defp apply_effect(conn, character) do
@@ -138,14 +139,19 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Lu do
     dp = Stats.skill(stats, "dodge") + Stats.skill(stats, "parry")
     hit = div(ap, 2) + Engine.rand(rng, ap) > dp
     vitals = character.meta.vitals
+
     if hit do
-          vitals = Vitals.damage(vitals, :qi, damage)
+      vitals = Vitals.damage(vitals, :qi, damage)
     end
 
     character = %{character | meta: %{character.meta | vitals: vitals}}
     Performs.feedback(attacker, 75, 2)
-    msg = if hit, do: "$n不明所以，运功抵挡，只觉得$P的掌力怪异之极，直渗入至奇经八脉，登时受了内伤！", else: "然而$n看破了$N的掌势，不慌不忙的躲过了这一击！"
+
+    msg =
+      if hit, do: "$n不明所以，运功抵挡，只觉得$P的掌力怪异之极，直渗入至奇经八脉，登时受了内伤！", else: "然而$n看破了$N的掌势，不慌不忙的躲过了这一击！"
+
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

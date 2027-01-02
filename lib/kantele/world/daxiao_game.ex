@@ -38,6 +38,7 @@ defmodule Kantele.World.DaxiaoGame do
   # 点数和分类：:big / :small / :triple
   defp classify(dice) do
     [a, b, c] = dice
+
     if a == b and b == c do
       :triple
     else
@@ -87,9 +88,9 @@ defmodule Kantele.World.DaxiaoGame do
           end
 
         payout = if won, do: bet.amount * 2, else: 0
+
         {[%{player_id: bet.player_id, won: won, payout: payout} | acc],
-         if(won and is_nil(_winner), do: result, else: _winner),
-         _total + bet.amount}
+         if(won and is_nil(_winner), do: result, else: _winner), _total + bet.amount}
       end)
 
     new_state = %{state | status: :settled}

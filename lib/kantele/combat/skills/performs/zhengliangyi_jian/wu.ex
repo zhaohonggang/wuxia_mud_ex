@@ -217,14 +217,17 @@ defmodule Kantele.Combat.Skills.Performs.ZhengliangyiJian.Wu do
         character.meta.vitals
       end
 
-  character = %{character | meta: %{character.meta | vitals: vitals}}
-  character = if Combat.is_killing?(character.meta.combat, attacker.id) do
-    character
-  else
-    combat = Combat.kill_ob(character.meta.combat, ref(attacker))
-    %{character | meta: Map.put(character.meta, :combat, combat)}
-  end
-  Performs.feedback(attacker, 200, 2)
+    character = %{character | meta: %{character.meta | vitals: vitals}}
+
+    character =
+      if Combat.is_killing?(character.meta.combat, attacker.id) do
+        character
+      else
+        combat = Combat.kill_ob(character.meta.combat, ref(attacker))
+        %{character | meta: Map.put(character.meta, :combat, combat)}
+      end
+
+    Performs.feedback(attacker, 200, 2)
 
     # LPC else: HIC "可是$p" HIC "看破了$P" HIC "的企图，飞身" "一跃而起，将$P" HIC "这招化解于无形。\n" NOR;
     msg =

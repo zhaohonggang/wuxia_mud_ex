@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.BeidouXianzong do
   @moduledoc """
   武学实装「beidou-xianzong」（源 beidou-xianzong.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -30,7 +30,8 @@ defmodule Kantele.Combat.Skills.BeidouXianzong do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练北斗仙踪步法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -44,7 +45,7 @@ defmodule Kantele.Combat.Skills.BeidouXianzong do
     "$n身随意转，一招「化身金虹」倏的不见踪影。\n",
     "可是$n身形不断闪动，一招「流星破空」$N这一招扑了个空。\n",
     "却见$n足不点地，一招「群星送客」往旁窜开数尺，躲了开去。\n",
-    "$n身形微晃，一招「仙过九天」有惊无险地避开了$N这一招。\n",
+    "$n身形微晃，一招「仙过九天」有惊无险地避开了$N这一招。\n"
   ]
 
   @impl true

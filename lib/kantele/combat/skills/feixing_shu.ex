@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.FeixingShu do
   @moduledoc """
   飞星术（对照 `kungfu/skill/feixing-shu.c`）
-
+  
   暗器/飞星载体：`valid_enable("throwing")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/feixing_shu/`。
-
+  
   学习门槛 `valid_learn/2`（force>=50 / dodge>=40 / poison>=30 / dex>=25 / poison>=self / throwing>=self）与
   练招消耗 `practice_cost`（qi 50 / neili 48）已按 LPC 迁移（2026-10-30）。招式表沿用基类占位 TODO。
   """
@@ -59,7 +59,8 @@ defmodule Kantele.Combat.Skills.FeixingShu do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练飞星术。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -73,7 +74,7 @@ defmodule Kantele.Combat.Skills.FeixingShu do
     "$n身形急闪，斜向前一步，竟然已经躲开了$N的这一招。\n",
     "$N眼前一花，却见$n竟然已离自己有数丈之远，却没见$n如何躲过自己的攻击的?�n",
     "$N一个不留神，$n已没了踪影。$N急转身，却见$n在那儿向自己招手。\n",
-    "$N一招攻出，$n已然不见，$N茫然四顾，却不见$n的影子！\n",
+    "$N一招攻出，$n已然不见，$N茫然四顾，却不见$n的影子！\n"
   ]
 
   @impl true

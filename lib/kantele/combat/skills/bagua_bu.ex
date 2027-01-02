@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.BaguaBu do
   @moduledoc """
   武学实装「bagua-bu」（源 bagua-bu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -30,7 +30,8 @@ defmodule Kantele.Combat.Skills.BaguaBu do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练八卦步。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -47,7 +48,7 @@ defmodule Kantele.Combat.Skills.BaguaBu do
     "可是$n的身形陡地变得飘忽不定，竟丝毫不着力，令$N无法看清，正是一式「移艮走巽」的身法。\n",
     "$n一式「跑坎游离」，双臂前伸，全身贴地平飞，犹如在水面滑行一般，顿时闪过了$N的凌厉攻势。\n",
     "$n一式「离震回兑」，两臂鹏举如翼，在剌剌风声中，轻盈地一跃，$N以为$n要绕到自己的身后，但再定睛\n一看，$n却又回到了原来的位置。\n",
-    "$n陡然使出一式「八面埋伏」，身形由一分二，由二变四，又四为八，犹如鬼魅忽隐忽现，令人难以琢磨。\n",
+    "$n陡然使出一式「八面埋伏」，身形由一分二，由二变四，又四为八，犹如鬼魅忽隐忽现，令人难以琢磨。\n"
   ]
 
   @impl true

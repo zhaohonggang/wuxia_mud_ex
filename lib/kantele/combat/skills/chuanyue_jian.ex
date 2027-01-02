@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w一转，回身一剑，刺向$n$l，正是一招「月挂长空」",
@@ -165,9 +164,9 @@ defmodule Kantele.Combat.Skills.ChuanyueJian do
   def perform_list() do
     %{"hao" => Kantele.Combat.Skills.Performs.ChuanyueJian.Hao}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

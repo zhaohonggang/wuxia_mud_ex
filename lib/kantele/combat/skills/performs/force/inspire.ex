@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Inspire do
   @moduledoc """
   exert「inspire」（source force/inspire.c）
-
+  
   自我振奋，门槛（按 `.c` 顺序）：已打通任督（`breakup`）→ 非战斗 →
   已激发内功 → 该内功>=200 → `eff_jing < max_jing` → 真气>=200 →
   `eff_jing >= max_jing/4`。
   起手广播并设 `short_desc`，随后进入 LPC 的 `start_busy` 异步循环 `inspiring/1`：
   每轮 `receive_curing("jing", 5+force/6)` 并扣真气 100；无内功/真气不足时中断，
   精满时播收功文案；`halt_inspiring/1` 为手动中断回调。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Inspire`（`skills/force_inspire.ex`）的
     `Performs.Simple` spec（单次回复版），本文件为并存的对齐副本（仅供文案对齐）；
@@ -134,8 +134,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Inspire do
 
   defp apply_effect(conn, character) do
     # LPC: message_vision(HIW "$N" HIW "盘膝坐下，闭目冥神，缓缓的呼吸吐纳。\n" NOR, me);
-    conn =
-      Broadcast.publish(conn, "$N盘膝坐下，闭目冥神，缓缓的呼吸吐纳。\n", n1: character.name)
+    conn = Broadcast.publish(conn, "$N盘膝坐下，闭目冥神，缓缓的呼吸吐纳。\n", n1: character.name)
 
     # LPC: me->set_temp("pending/inspiring", 1);
     #      me->set_short_desc("正坐在地下运功疗伤。");

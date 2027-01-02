@@ -24,7 +24,11 @@ defmodule Kantele.World.RoomActions.Jinshe.Shanbi.Break do
       else
         conn
         |> Break.broadcast(room_id, "$N只听一声轰响，土层被捅穿了，原来里面有一个大洞！\n")
-        |> Break.reveal(room_id, "enter", "jinshe:yongdao1", "",
+        |> Break.reveal(
+          room_id,
+          "enter",
+          "jinshe:yongdao1",
+          "",
           {5, "崖上忽然掉下来一块大土块，将洞口封了个严严实实。\n"}
         )
         |> Break.deduct_neili(200)

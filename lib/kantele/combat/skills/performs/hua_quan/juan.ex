@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.HuaQuan.Juan do
   @moduledoc """
   perform「风卷霹雳上九天」（source hua-quan/juan.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手（weapon/secondary_weapon）→
   西岳华拳>=120 → 基本内功>=180 → 真气>=400 → 激发 cuff 为西岳华拳 →
   准备 cuff 为西岳华拳 → 目标存活。
   命中判定 `random(cuff)` vs `目标 dodge/2`：命中则伤害 `cuff/2 + random(cuff)`
   （qi 伤 + 45% 外伤），攻击方忙乱 2、扣 250 真气；未命中则忙乱 3、扣 80 真气。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - 攻击方消耗/忙乱分属命中与失手两支，经 `Performs.feedback/3` 由目标侧回传
@@ -220,12 +220,11 @@ defmodule Kantele.Combat.Skills.Performs.HuaQuan.Juan do
       Performs.feedback(attacker, 80, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$p见$P拳势汹涌，不敢硬作抵挡，当即斜斜一跃避开。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$p见$P拳势汹涌，不敢硬作抵挡，当即斜斜一跃避开。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

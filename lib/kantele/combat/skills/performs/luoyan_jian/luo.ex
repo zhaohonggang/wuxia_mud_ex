@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LuoyanJian.Luo do
   @moduledoc """
   perform「一剑落九雁」（对照 `kungfu/skill/luoyan-jian/luo.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 持剑 → 回风落雁剑>=150 →
   激发 sword 为回风落雁剑 → 真气>=400 → 目标存活。
   起手广播后攻击方扣 200 真气；以 `ap = sword 等级`、`dp = 目标 dodge` 判定，
   命中则 `count = 回风落雁剑/40` 并广播「连连后退…」，否则 `count = 0` 且广播
   「只得小心应付。」；随后连出 9 击（每击 1/3 概率令未忙乱的目标忙乱 1 回合）；
   收招忙乱 `1 + random(9)`。
-
+  
   核对说明：
   - `ap`/`dp` 判定及其两条分支文案在目标侧结算（目标 dodge 只在自身进程可得），
     故 `message_combatd` 的两条文案由目标侧广播；
@@ -254,6 +254,7 @@ defmodule Kantele.Combat.Skills.Performs.LuoyanJian.Luo do
 
     put_character(conn, character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

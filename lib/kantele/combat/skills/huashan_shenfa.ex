@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.HuashanShenfa do
   @moduledoc """
   武学实装「huashan-shenfa」（源 huashan-shenfa.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -33,7 +33,7 @@ defmodule Kantele.Combat.Skills.HuashanShenfa do
     "$n一式「金雁横空」，身体如一只金雁般行云流水地滑出丈余。\n",
     "$n一式「晚月朗星」，双脚点地，全身化为一道白影，急速绕着$N打了几转。\n",
     "$n一式「幻眼云湮」，身形陡地变得飘忽不定，令$N无法看清。\n",
-    "$n一式「苍龙盘岭」，宛若一条矫矢苍龙，围着$N急速地盘旋了几圈。\n",
+    "$n一式「苍龙盘岭」，宛若一条矫矢苍龙，围着$N急速地盘旋了几圈。\n"
   ]
 
   @impl true
@@ -56,7 +56,8 @@ defmodule Kantele.Combat.Skills.HuashanShenfa do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练华山身法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 end

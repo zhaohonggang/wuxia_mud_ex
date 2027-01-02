@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LutouZhang.Tong do
   @moduledoc """
   通天彻地「tong」（对照 `kungfu/skill/lutou-zhang/tong.c`）
-
+  
   鹿头杖法绝技：需持杖、内功>=140、真气>=200、鹿头杖法>=100、激发 staff 为
   鹿头杖法、目标存活。命中判定
   `ap/2 + random(ap) > 目标parry + 目标dex*10`（ap = staff + 自身con*10）；
   命中造成 `ap + random(ap/2)`（外伤 55%）并扣 180 内力、忙乱 3；
   未命中扣 100 内力、忙乱 4。
-
+  
   核对说明：
   - LPC 首句用 `message_sort`，本引擎统一走 `Broadcast.publish`；
   - 引子在攻击方广播，命中/落空在目标侧结算。

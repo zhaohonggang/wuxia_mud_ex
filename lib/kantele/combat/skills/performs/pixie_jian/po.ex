@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PixieJian.Po do
   @moduledoc """
   perform「破元剑闪」（对照 `kungfu/skill/pixie-jian/po.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 武器为 sword/pin 或无武器 →
   辟邪剑法>=180 → 内力上限>=2600 → 真气>=300 → 持械时激发 sword 为辟邪剑法、
   空手时准备 unarmed 为辟邪剑法 → 目标存活 → **目标真气未被打散**。
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Po do
   `do_damage(REMOTE_ATTACK, damage, random(15) + 80)`，且真气被打散
   （`no_perform`，`10 + random(ap/30)` 秒后恢复）；否则攻击方扣 150 真气并
   忙乱 3，广播「抽身急退数尺」文案。
-
+  
   核对说明：
   - 「目标真气被打散」门槛（`target->query_temp("no_perform")`）在攻击方不可得，
     故移到目标侧 `resolve_incoming` 判定，以 `Combat.buff_active?/2` 检查本招
@@ -342,6 +342,7 @@ defmodule Kantele.Combat.Skills.Performs.PixieJian.Po do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

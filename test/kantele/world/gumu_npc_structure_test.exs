@@ -1,13 +1,13 @@
 defmodule Kantele.World.GumuNpcStructureTest do
   @moduledoc """
   GAP #1005 古墓 NPC 结构项定向测试：
-
+  
     1. li/lin/longnv/yang 的 LPC `set_temp("apply/*")` → `combat.temp`；
     2. 杨过 `couple/id` / `couple/name`（含父 map）逐字落位；
     3. 杨过 `inherit F_GUARDER` 的门派与默认拒绝文案；
     4. 小龙女 `inherit F_COAGENT` 在 ex 已由 `Coagent.is_coagent?/1` 覆盖，
        且 LPC 未配置 `coagents` 召唤名单，故无需新增数据。
-
+  
   全局 `static/sadly` 写入器属 #1005a（Task #1342），不在本测试范围。
   """
 
@@ -26,7 +26,7 @@ defmodule Kantele.World.GumuNpcStructureTest do
   }
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     %{
       li: find(world, "李莫愁"),

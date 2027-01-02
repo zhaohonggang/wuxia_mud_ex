@@ -28,7 +28,7 @@ defmodule Kantele.Combat.Skills.GuoshiXinfa do
     gender = gender_of(character)
 
     cond do
-      (gender == "无性") and (lvl > 49) ->
+      gender == "无性" and lvl > 49 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的郭氏心法。\n"}
 
       Stats.skill(stats, "force") < 10 ->

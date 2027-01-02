@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.SankuShengong.Roar do
   @moduledoc """
   exert「roar」（source sanku-shengong/roar.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 .c 顺序）：房间非 no_fight → neili>=500 且 sanku-shengong>=50。
   扣 neili 150、qi 10，busy 1；全房间遍历（con 对抗失败者受 jing 伤、可能昏迷）。
-
+  
   核对说明：
   - 全房间 AOE 遍历（all_inventory + con 对抗 + die_protect + 仇恨标志
     want_kill/fight_ob/kill_ob）由真实运行版本 `Kantele.Combat.Skills.SankuShengong.Roar`

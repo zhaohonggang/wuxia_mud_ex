@@ -63,38 +63,49 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
   defp character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(Map.from_struct(default_stats()), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(Map.from_struct(default_vitals()), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(Map.from_struct(default_combat()), partial))
       end
 
     room = Keyword.get(overrides, :room, %{})
 
-    character =
-      %Character{
-        id: "player-1",
-        name: "张三",
-        pid: self(),
-        room_id: @room,
-        meta: %PlayerMeta{stats: stats, combat: combat, vitals: vitals}
-      }
+    character = %Character{
+      id: "player-1",
+      name: "张三",
+      pid: self(),
+      room_id: @room,
+      meta: %PlayerMeta{stats: stats, combat: combat, vitals: vitals}
+    }
 
     # room 不是 PlayerMeta 结构体字段，通过 Map.put 附加（do_effect/2 读 Map.get(meta, :room)）
     %{character | meta: Map.put(character.meta, :room, room)}
@@ -111,24 +122,36 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
   defp target_character(overrides \\ []) do
     stats =
       case Keyword.get(overrides, :stats, nil) do
-        nil -> default_stats()
-        %Stats{} = full -> full
+        nil ->
+          default_stats()
+
+        %Stats{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Stats, Map.merge(Map.from_struct(default_stats()), partial))
       end
 
     vitals =
       case Keyword.get(overrides, :vitals, nil) do
-        nil -> default_vitals()
-        %Vitals{} = full -> full
+        nil ->
+          default_vitals()
+
+        %Vitals{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Vitals, Map.merge(Map.from_struct(default_vitals()), partial))
       end
 
     combat =
       case Keyword.get(overrides, :combat, nil) do
-        nil -> default_combat()
-        %Combat{} = full -> full
+        nil ->
+          default_combat()
+
+        %Combat{} = full ->
+          full
+
         partial when is_map(partial) ->
           Kernel.struct(Combat, Map.merge(Map.from_struct(default_combat()), partial))
       end
@@ -162,13 +185,13 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：门栓检查" do
-
     test "lvl < 100 → 空操作，conn 未变更" do
       # tanqin-jifa=80, xiaoxiang-yeyu=10 → lvl = 40 + 10 = 50 < 100 → 拦截
       stats = %Stats{
-        default_stats() |
-        skills: %{"tanqin-jifa" => 80, "xiaoxiang-yeyu" => 10}
+        default_stats()
+        | skills: %{"tanqin-jifa" => 80, "xiaoxiang-yeyu" => 10}
       }
+
       character = character(stats: stats)
       conn = conn(character)
 
@@ -180,9 +203,10 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
     test "lvl = 100 刚好达标 → 继续执行" do
       # tanqin-jifa=100, xiaoxiang-yeyu=50 → lvl = 50 + 50 = 100
       stats = %Stats{
-        default_stats() |
-        skills: %{"tanqin-jifa" => 100, "xiaoxiang-yeyu" => 50}
+        default_stats()
+        | skills: %{"tanqin-jifa" => 100, "xiaoxiang-yeyu" => 50}
       }
+
       character = character(stats: stats)
       conn = conn(character)
 
@@ -208,10 +232,10 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：目标过滤" do
-
     test "自身不作为目标" do
       character = character()
-      target = character(id: "player-1", name: "张三")  # 同 id 视为自身
+      # 同 id 视为自身
+      target = character(id: "player-1", name: "张三")
       conn = conn_with_targets(character, [target])
 
       result = XiaoxiangYeyu.do_effect(conn, character)
@@ -222,12 +246,15 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
 
     test "死亡目标被跳过" do
       character = character()
+
       target = %Character{
         target_character()
         | meta: %PlayerMeta{
-          target_character().meta | combat: %Combat{target_character().meta.combat | dead: true}
-        }
+            target_character().meta
+            | combat: %Combat{target_character().meta.combat | dead: true}
+          }
       }
+
       conn = conn_with_targets(character, [target])
 
       result = XiaoxiangYeyu.do_effect(conn, character)
@@ -242,7 +269,6 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：疗伤应用" do
-
     test "正常命中：目标 qi 回复，broadcast 疗伤文案" do
       character = character()
       # lvl = 500，heal_amount = :rand.uniform(500) + 20，范围 21..520
@@ -261,16 +287,19 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
     test "多个目标：每个目标独立判定，单条房间广播" do
       character = character()
 
-      target1 = target_character(
-        id: "target-1",
-        name: "李四",
-        vitals: %{qi: 500, max_qi: 1500}
-      )
-      target2 = target_character(
-        id: "target-2",
-        name: "王五",
-        vitals: %{qi: 300, max_qi: 1500}
-      )
+      target1 =
+        target_character(
+          id: "target-1",
+          name: "李四",
+          vitals: %{qi: 500, max_qi: 1500}
+        )
+
+      target2 =
+        target_character(
+          id: "target-2",
+          name: "王五",
+          vitals: %{qi: 300, max_qi: 1500}
+        )
 
       conn = conn_with_targets(character, [target1, target2])
 
@@ -292,7 +321,6 @@ defmodule Kantele.Combat.Skills.XiaoxiangYeyuTest do
   # ---------------------------------------------------------------------------
 
   describe "do_effect/2：conn 角色恢复" do
-
     test "处理目标后，conn.private.update_character 恢复为施术者" do
       character = character()
       target = target_character()

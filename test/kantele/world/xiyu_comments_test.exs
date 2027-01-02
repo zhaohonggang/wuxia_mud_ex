@@ -28,7 +28,7 @@ end
 defmodule Kantele.World.XiyuCommentsTest do
   @moduledoc """
   #54 `data/world/xiyu.comments.txt`（904 行 / 57 块）清理回归测试。
-
+  
   覆盖：南疆/沙漠/天山脚 valid_leave 迷阵、客店房租清除、日月后洞石桌移动与取鼎、
   丝路爬沙山、天山跳深涧、阿凡提/采花子/维吾尔少女收受、官兵 killer 开战与采花子
   marks/花 清零、冬不拉/伊犁马/火折/毒蛇胆私有动词、三笑逍遥散与清心散 do_effect。
@@ -64,7 +64,7 @@ defmodule Kantele.World.XiyuCommentsTest do
   @shanjiao "xiyu:shanjiao"
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   setup do
@@ -81,7 +81,16 @@ defmodule Kantele.World.XiyuCommentsTest do
     Items.put("xiyu:shachongke", item("xiyu:shachongke", "沙虫壳"))
     Items.put("clone_lib:items.money", currency("clone_lib:items.money", 6000))
 
-    for room_id <- [@houdong, @silk3, @tianroad3, @tianroad4, @nanjiang, @shamo1, @shamo10, @shanjiao] do
+    for room_id <- [
+          @houdong,
+          @silk3,
+          @tianroad3,
+          @tianroad4,
+          @nanjiang,
+          @shamo1,
+          @shamo10,
+          @shanjiao
+        ] do
       start_supervised!(
         Supervisor.child_spec(
           {Kantele.World.XiyuCommentsTest.FakeRoom, {room_id, name: room_id}},
@@ -203,7 +212,9 @@ defmodule Kantele.World.XiyuCommentsTest do
     assert loaded_item(world, :xxqingxin_san).meta.only_do_effect == true
     assert loaded_item(world, :fire).meta.no_light =~ "点火折"
 
-    assert [%{verb: "play", handler: "do_play_dongbula"}] = loaded_item(world, :dongbula).meta.actions
+    assert [%{verb: "play", handler: "do_play_dongbula"}] =
+             loaded_item(world, :dongbula).meta.actions
+
     assert [%{verb: "ride", handler: "do_ride_horse"}] = loaded_item(world, :horse).meta.actions
     assert [%{verb: "eat", handler: "do_eat_shedan"}] = loaded_item(world, :shedan).meta.actions
 
@@ -232,12 +243,17 @@ defmodule Kantele.World.XiyuCommentsTest do
   test "南疆 water == 0 → 昏迷送天山脚下" do
     c = conn(vitals: %Vitals{water: 0})
     assert {:block, "", effects} = XiyuNanjiang.evaluate(c.character, "north")
-    assert effects == [{:text, "你已经感到不行了，冥冥中你觉得有人把你抬到天山脚下。\n"},
-                       {:force_move, @shanjiao}, {:faint}]
+
+    assert effects == [
+             {:text, "你已经感到不行了，冥冥中你觉得有人把你抬到天山脚下。\n"},
+             {:force_move, @shanjiao},
+             {:faint}
+           ]
   end
 
   test "南疆 water <= 20 → 眼冒金星且 water 归零" do
     c = conn(vitals: %Vitals{water: 15})
+
     case XiyuNanjiang.evaluate(c.character, "north") do
       {:block, "", effects} ->
         assert [{:text, "你过于缺水，眼冒金星。\n"}, {:set_vitals, %{water: 0}} | _] = effects
@@ -255,59 +271,85 @@ defmodule Kantele.World.XiyuCommentsTest do
   test "shamo1 east 走满三次 → 出沙漠到 silk4；shamo10 west 走满三次 → gebi" do
     c2 = conn(temp: %{"out_shamo" => 2})
     assert {:block, "", effects} = XiyuShamo.evaluate(c2.character, "east", %Room{id: @shamo1})
-    assert effects == [{:set_temp, "out_shamo", 3}, {:force_move, "xiyu:silk4"},
-                       {:text, "你累得半死，终於走出了沙漠。\n"}]
+
+    assert effects == [
+             {:set_temp, "out_shamo", 3},
+             {:force_move, "xiyu:silk4"},
+             {:text, "你累得半死，终於走出了沙漠。\n"}
+           ]
 
     c3 = conn(temp: %{"out_shamo" => -2})
     assert {:block, "", effects} = XiyuShamo.evaluate(c3.character, "west", %Room{id: @shamo10})
-    assert effects == [{:set_temp, "out_shamo", -3}, {:force_move, "baituo:gebi"},
-                       {:text, "你累得半死，终於走出了沙漠。\n"}]
+
+    assert effects == [
+             {:set_temp, "out_shamo", -3},
+             {:force_move, "baituo:gebi"},
+             {:text, "你累得半死，终於走出了沙漠。\n"}
+           ]
   end
 
   test "shamo1 east 未达阈值 → out_shamo 递增且继续沙漠迷阵" do
-    c = conn(temp: %{"out_shamo" => 0}, vitals: %Vitals{qi: 500, max_qi: 500, jing: 500, max_jing: 500, water: 100, food: 100})
+    c =
+      conn(
+        temp: %{"out_shamo" => 0},
+        vitals: %Vitals{qi: 500, max_qi: 500, jing: 500, max_jing: 500, water: 100, food: 100}
+      )
+
     assert {:block, "", effects} = XiyuShamo.evaluate(c.character, "east", %Room{id: @shamo1})
     assert [{:set_temp, "out_shamo", 1}, {:set_vitals, %{water: w, food: f}} | _] = effects
     assert w < 100 and w >= 0
     assert f < 100 and f >= 0
+
     assert Enum.any?(effects, fn
-      {:force_move, "xiyu:shamo" <> _} -> true
-      _ -> false
-    end)
+             {:force_move, "xiyu:shamo" <> _} -> true
+             _ -> false
+           end)
   end
 
   test "shamo qi/jing 不足 → 昏迷送天山脚下" do
     c = conn(vitals: %Vitals{qi: 1, max_qi: 500, jing: 500, max_jing: 500, water: 100, food: 100})
-    assert {:block, "", effects} = XiyuShamo.evaluate(c.character, "east", %Room{id: "xiyu:shamo5"})
+
+    assert {:block, "", effects} =
+             XiyuShamo.evaluate(c.character, "east", %Room{id: "xiyu:shamo5"})
+
     assert {:text, "你已经感到不行了，冥冥中你觉得有人把你抬到天山脚下。\n"} in effects
     assert {:force_move, @shanjiao} in effects
     assert {:faint} in effects
   end
 
   test "shanjiao 仅禁止非玩家往 southwest" do
-    assert {:block, "", []} = XiyuShanjiao.evaluate(%{id: "xiyu:shachong", meta: %{}}, "southwest")
+    assert {:block, "", []} =
+             XiyuShanjiao.evaluate(%{id: "xiyu:shachong", meta: %{}}, "southwest")
+
     assert {:allow, []} = XiyuShanjiao.evaluate(conn().character, "southwest")
     assert {:allow, []} = XiyuShanjiao.evaluate(%{id: "xiyu:shachong", meta: %{}}, "up")
   end
 
   test "Trap.dispatch 识别 UCL 中的三个 xiyu_* 标记", %{world: world} do
     nanjiang_room = loaded_room(world, :nanjiang)
-    assert {:block, "", effects} = Trap.dispatch(nanjiang_room, conn(vitals: %Vitals{water: 0}).character, "north")
+
+    assert {:block, "", effects} =
+             Trap.dispatch(nanjiang_room, conn(vitals: %Vitals{water: 0}).character, "north")
+
     assert {:force_move, @shanjiao} in effects
 
     shamo_room = loaded_room(world, :shamo1)
+
     assert {:block, "", effects} =
              Trap.dispatch(shamo_room, conn(temp: %{"out_shamo" => 2}).character, "east")
 
     assert {:force_move, "xiyu:silk4"} in effects
 
     shanjiao_room = loaded_room(world, :shanjiao)
-    assert {:block, "", []} = Trap.dispatch(shanjiao_room, %{id: "xiyu:shachong", meta: %{}}, "southwest")
+
+    assert {:block, "", []} =
+             Trap.dispatch(shanjiao_room, %{id: "xiyu:shachong", meta: %{}}, "southwest")
   end
 
   test "kedian3 出房清除 rent_paid" do
     assert "xiyu:kedian3" in RoomLeaveHandlers.rooms()
     c = conn(temp: %{"rent_paid" => 1})
+
     assert RoomLeaveHandlers.run(c, "xiyu:kedian3", "out").private.update_character.meta.temp ==
              %{}
   end
@@ -316,24 +358,34 @@ defmodule Kantele.World.XiyuCommentsTest do
 
   test "houdong move desk：参数错误、已移开、无金丝手套致死、戴手套成功" do
     c = conn()
+
     assert out_text(HoudongActions.run_move(c, %{trailing: "chair", room_id: @houdong})) ==
              "你想移动什么？\n"
 
     moved = conn(temp: %{"move" => 1})
+
     assert out_text(HoudongActions.run_move(moved, %{trailing: "desk", room_id: @houdong})) ==
              "你已经将石桌移开了！\n"
 
     death = HoudongActions.run_move(c, %{trailing: "desk", room_id: @houdong})
     assert channel_text(death) =~ "试图将石桌移开"
 
-    ok = HoudongActions.run_move(conn(combat: gloves_combat()), %{trailing: "desk", room_id: @houdong})
+    ok =
+      HoudongActions.run_move(conn(combat: gloves_combat()), %{
+        trailing: "desk",
+        room_id: @houdong
+      })
+
     assert HoudongActions.moved?(ok.private.update_character) == true
     assert channel_text(ok) == "{npc}轻轻地将石桌移开！\n"
   end
 
   test "houdong pick：未移桌、已取走、无手套致死、戴手套取鼎" do
     c = conn()
-    assert out_text(HoudongActions.run_pick(c, %{trailing: "mu ding from desk", room_id: @houdong})) ==
+
+    assert out_text(
+             HoudongActions.run_pick(c, %{trailing: "mu ding from desk", room_id: @houdong})
+           ) ==
              "你要拿什么？桌子上没什么好拿的！\n"
 
     moved = conn(temp: %{"move" => 1})
@@ -341,20 +393,31 @@ defmodule Kantele.World.XiyuCommentsTest do
     assert channel_text(death) =~ "一只赤蝎跳了出来"
 
     SingletonItems.register("clone_lib:swmuding", %{id: "player:other", name: "别人"})
-    taken = HoudongActions.run_pick(conn(temp: %{"move" => 1}, combat: gloves_combat()),
-                                    %{trailing: "mu ding from desk", room_id: @houdong})
+
+    taken =
+      HoudongActions.run_pick(
+        conn(temp: %{"move" => 1}, combat: gloves_combat()),
+        %{trailing: "mu ding from desk", room_id: @houdong}
+      )
+
     assert out_text(taken) == "神木王鼎已经被人拿走了！看来你来晚了！\n"
 
     SingletonItems.reset()
-    ok = HoudongActions.run_pick(conn(temp: %{"move" => 1}, combat: gloves_combat()),
-                                 %{trailing: "mu ding from desk", room_id: @houdong})
+
+    ok =
+      HoudongActions.run_pick(
+        conn(temp: %{"move" => 1}, combat: gloves_combat()),
+        %{trailing: "mu ding from desk", room_id: @houdong}
+      )
+
     assert SingletonItems.taken?("clone_lib:swmuding") == true
     assert channel_text(ok) =~ "丝毫无伤地将神木王鼎取了出来！"
     assert Enum.any?(ok.private.update_character.inventory, &(&1.item_id == "clone_lib:swmuding"))
   end
 
   test "silk3 climb mount → 爬上沙山并两条广播" do
-    assert Silk3Climb.run(conn(room_id: @silk3), %{trailing: "other", room_id: @silk3}) == :not_handled
+    assert Silk3Climb.run(conn(room_id: @silk3), %{trailing: "other", room_id: @silk3}) ==
+             :not_handled
 
     result = Silk3Climb.run(conn(room_id: @silk3), %{trailing: "mount", room_id: @silk3})
     assert result.private.update_character.room_id == "xiyu:shashan"
@@ -373,13 +436,21 @@ defmodule Kantele.World.XiyuCommentsTest do
     assert channel_text(fail) =~ "朝着对面的山崖跳了过去"
     assert channel_text(fail) =~ "突然听得「砰」的一声"
 
-    ok = TianroadJump.run(conn(room_id: @tianroad3, stats: %Stats{con: 20, skills: %{"dodge" => 150}}),
-                          %{trailing: "valley", room_id: @tianroad3})
+    ok =
+      TianroadJump.run(
+        conn(room_id: @tianroad3, stats: %Stats{con: 20, skills: %{"dodge" => 150}}),
+        %{trailing: "valley", room_id: @tianroad3}
+      )
+
     assert ok.private.update_character.room_id == @tianroad4
     assert channel_text(ok) =~ "测试玩家从对面的山崖上跳了过来。\n"
 
-    back = TianroadJump.run(conn(room_id: @tianroad4, stats: %Stats{con: 20, skills: %{"dodge" => 160}}),
-                            %{trailing: "valley", room_id: @tianroad4})
+    back =
+      TianroadJump.run(
+        conn(room_id: @tianroad4, stats: %Stats{con: 20, skills: %{"dodge" => 160}}),
+        %{trailing: "valley", room_id: @tianroad4}
+      )
+
     assert back.private.update_character.room_id == @tianroad3
   end
 
@@ -389,13 +460,33 @@ defmodule Kantele.World.XiyuCommentsTest do
     parent = self()
     data = %{reply_to: parent, from_score: 50, from_gender: "男性"}
 
-    assert :ok = World.XiyuAfantiAccept.handle(conn(), %Kalevala.Character{}, inst("i1", "mao lv"), data, "测试玩家")
+    assert :ok =
+             World.XiyuAfantiAccept.handle(
+               conn(),
+               %Kalevala.Character{},
+               inst("i1", "mao lv"),
+               data,
+               "测试玩家"
+             )
 
-    assert_receive %Event{topic: "give_character_object/result", data: %{ok: true, stats_delta: %{score: bonus}}}
+    assert_receive %Event{
+      topic: "give_character_object/result",
+      data: %{ok: true, stats_delta: %{score: bonus}}
+    }
+
     assert bonus in 15..29
 
     data2 = %{reply_to: parent, from_score: 150}
-    assert :ok = World.XiyuAfantiAccept.handle(conn(), %Kalevala.Character{}, inst("i2", "mao lv"), data2, "测试玩家")
+
+    assert :ok =
+             World.XiyuAfantiAccept.handle(
+               conn(),
+               %Kalevala.Character{},
+               inst("i2", "mao lv"),
+               data2,
+               "测试玩家"
+             )
+
     assert_receive %Event{topic: "give_character_object/result", data: %{ok: true, message: msg}}
     refute msg =~ "你的江湖阅历提高了"
   end
@@ -405,21 +496,39 @@ defmodule Kantele.World.XiyuCommentsTest do
     npc = %Kalevala.Character{name: "采花子", room_id: @houdong}
 
     assert %Conn{} =
-             World.XiyuCaihuaAccept.handle(conn(), npc, inst("i1", "xiyu:hamigua"),
-                                           %{reply_to: parent, from_family_name: {}, from_gender: "男性"}, "测试玩家")
+             World.XiyuCaihuaAccept.handle(
+               conn(),
+               npc,
+               inst("i1", "xiyu:hamigua"),
+               %{reply_to: parent, from_family_name: {}, from_gender: "男性"},
+               "测试玩家"
+             )
 
     assert_receive %Event{topic: "give_character_object/result", data: %{ok: true}}
     refute_receive %Event{topic: "give_character_object/result", data: %{temp_set: _}}
 
     assert %Conn{} =
-             World.XiyuCaihuaAccept.handle(conn(), npc, inst("i2", "xiyu:hamigua"),
-                                           %{reply_to: parent, from_family_name: "星宿派", from_gender: "女性"}, "测试玩家")
+             World.XiyuCaihuaAccept.handle(
+               conn(),
+               npc,
+               inst("i2", "xiyu:hamigua"),
+               %{reply_to: parent, from_family_name: "星宿派", from_gender: "女性"},
+               "测试玩家"
+             )
 
-    assert_receive %Event{topic: "give_character_object/result", data: %{ok: true, temp_set: %{"marks/花" => 1}}}
+    assert_receive %Event{
+      topic: "give_character_object/result",
+      data: %{ok: true, temp_set: %{"marks/花" => 1}}
+    }
 
     assert %Conn{} =
-             World.XiyuCaihuaAccept.handle(conn(), npc, inst("i3", "clone_lib:items.money"),
-                                           %{reply_to: parent, from_family_name: "星宿派", from_gender: "男性"}, "测试玩家")
+             World.XiyuCaihuaAccept.handle(
+               conn(),
+               npc,
+               inst("i3", "clone_lib:items.money"),
+               %{reply_to: parent, from_family_name: "星宿派", from_gender: "男性"},
+               "测试玩家"
+             )
 
     assert_receive %Event{topic: "give_character_object/result", data: %{ok: true}}
     refute_receive %Event{topic: "give_character_object/result", data: %{temp_set: _}}
@@ -429,26 +538,47 @@ defmodule Kantele.World.XiyuCommentsTest do
     parent = self()
 
     assert :ok =
-             World.XiyuShaonvAccept.handle(conn(), %Kalevala.Character{},
-                                           inst("i1", "clone_lib:items.money"),
-                                           %{reply_to: parent}, "测试玩家")
+             World.XiyuShaonvAccept.handle(
+               conn(),
+               %Kalevala.Character{},
+               inst("i1", "clone_lib:items.money"),
+               %{reply_to: parent},
+               "测试玩家"
+             )
 
-    assert_receive %Event{topic: "give_character_object/result", data: %{ok: true, temp_set: %{"rent_paid" => 1}}}
+    assert_receive %Event{
+      topic: "give_character_object/result",
+      data: %{ok: true, temp_set: %{"rent_paid" => 1}}
+    }
 
     Items.put("clone_lib:items.money", currency("clone_lib:items.money", 4999))
+
     assert :ok =
-             World.XiyuShaonvAccept.handle(conn(), %Kalevala.Character{},
-                                           inst("i2", "clone_lib:items.money"),
-                                           %{reply_to: parent}, "测试玩家")
+             World.XiyuShaonvAccept.handle(
+               conn(),
+               %Kalevala.Character{},
+               inst("i2", "clone_lib:items.money"),
+               %{reply_to: parent},
+               "测试玩家"
+             )
 
     assert_receive %Event{topic: "give_character_object/result", data: %{ok: false}}
   end
 
   test "NpcInit.Xiyu：采花子 reset marks/花 = 0，官兵遇 killer 不崩" do
-    assert XiyuNpcInit.init(%Kalevala.Character{id: "xiyu:caihua", name: "采花子"}, conn(pid: self()).character, conn()) == :skip
+    assert XiyuNpcInit.init(
+             %Kalevala.Character{id: "xiyu:caihua", name: "采花子"},
+             conn(pid: self()).character,
+             conn()
+           ) == :skip
+
     assert_receive %Event{topic: "trap/effect", data: %{effects: [{:set_temp, "marks/花", 0}]}}
 
-    assert XiyuNpcInit.init(%Kalevala.Character{id: "xiyu:bing", name: "官兵"}, conn(pid: self()).character, conn()) == :skip
+    assert XiyuNpcInit.init(
+             %Kalevala.Character{id: "xiyu:bing", name: "官兵"},
+             conn(pid: self()).character,
+             conn()
+           ) == :skip
   end
 
   # ---- 物品私有动词与 only_do_effect ----
@@ -457,14 +587,32 @@ defmodule Kantele.World.XiyuCommentsTest do
     dongbula = item("xiyu:dongbula", "冬不拉")
     inst = inst("i-db", "xiyu:dongbula")
 
-    assert ItemActions.XiyuDongbula.run(conn(), %{trailing: "guitar", item: dongbula, room_id: @houdong}) ==
+    assert ItemActions.XiyuDongbula.run(conn(), %{
+             trailing: "guitar",
+             item: dongbula,
+             room_id: @houdong
+           }) ==
              :not_handled
 
-    c = ItemActions.XiyuDongbula.run(conn(), %{trailing: "dongbula", item: dongbula, room_id: @houdong})
+    c =
+      ItemActions.XiyuDongbula.run(conn(), %{
+        trailing: "dongbula",
+        item: dongbula,
+        room_id: @houdong
+      })
+
     assert out_text(c) == "你必须把冬不拉拿在手中。\n"
 
     handed = conn(combat: %Combat{equipped: %{handing: %{name: "冬不拉"}}})
-    ok = ItemActions.XiyuDongbula.run(handed, %{trailing: "dongbula", item: dongbula, instance: inst, room_id: @houdong})
+
+    ok =
+      ItemActions.XiyuDongbula.run(handed, %{
+        trailing: "dongbula",
+        item: dongbula,
+        instance: inst,
+        room_id: @houdong
+      })
+
     assert channel_text(ok) =~ "弹起冬不拉"
     assert Combat.busy?(ok.private.update_character.meta.combat)
   end
@@ -476,8 +624,12 @@ defmodule Kantele.World.XiyuCommentsTest do
     assert channel_text(c) =~ "翻身上马。\n"
     assert c.private.update_character.meta.temp["marks/骑"] == 1
 
-    again = ItemActions.XiyuHorse.run(conn(temp: %{"marks/骑" => 1}),
-                                      %{trailing: "horse", item: horse, room_id: @houdong})
+    again =
+      ItemActions.XiyuHorse.run(
+        conn(temp: %{"marks/骑" => 1}),
+        %{trailing: "horse", item: horse, room_id: @houdong}
+      )
+
     assert out_text(again) == "你已经骑在马上了。\n"
   end
 
@@ -485,44 +637,96 @@ defmodule Kantele.World.XiyuCommentsTest do
     fire = item("xiyu:fire", "火折")
     inst_f = inst("i-fire", "xiyu:fire", %{"fire_count" => 2})
 
-    assert out_text(ItemActions.XiyuFire.run(conn(), %{trailing: "", item: fire, instance: inst_f, room_id: @houdong})) ==
+    assert out_text(
+             ItemActions.XiyuFire.run(conn(), %{
+               trailing: "",
+               item: fire,
+               instance: inst_f,
+               room_id: @houdong
+             })
+           ) ==
              "你要点什么东西？\n"
 
-    assert out_text(ItemActions.XiyuFire.run(conn(), %{trailing: "nothing", item: fire, instance: inst_f, room_id: @houdong})) ==
+    assert out_text(
+             ItemActions.XiyuFire.run(conn(), %{
+               trailing: "nothing",
+               item: fire,
+               instance: inst_f,
+               room_id: @houdong
+             })
+           ) ==
              "你身上和附近没有这样东西啊。\n"
 
     Items.put("xiyu:hamigua", item("xiyu:hamigua", "哈密瓜"))
     melon_inst = inst("i-melon", "xiyu:hamigua")
     c_melon = conn(inventory: [inst_f, melon_inst])
-    assert out_text(ItemActions.XiyuFire.run(c_melon, %{trailing: "哈密瓜", item: fire, instance: inst_f, room_id: @houdong})) ==
+
+    assert out_text(
+             ItemActions.XiyuFire.run(c_melon, %{
+               trailing: "哈密瓜",
+               item: fire,
+               instance: inst_f,
+               room_id: @houdong
+             })
+           ) ==
              "这东西看上去没什么好点的。\n"
 
     wood_inst = inst("i-wood", "xiyu:wood")
     c_wood = conn(inventory: [inst_f, wood_inst])
-    lit = ItemActions.XiyuFire.run(c_wood, %{trailing: "干柴", item: fire, instance: inst_f, room_id: @houdong})
+
+    lit =
+      ItemActions.XiyuFire.run(c_wood, %{
+        trailing: "干柴",
+        item: fire,
+        instance: inst_f,
+        room_id: @houdong
+      })
+
     assert out_text(lit) =~ "你用干柴点燃了一堆篝火"
-    assert Enum.find(lit.private.update_character.inventory, &(&1.id == "i-fire")).meta["fire_count"] == 1
+
+    assert Enum.find(lit.private.update_character.inventory, &(&1.id == "i-fire")).meta[
+             "fire_count"
+           ] == 1
 
     last_inst = inst("i-fire", "xiyu:fire", %{"fire_count" => 1})
     c_last = conn(inventory: [last_inst, wood_inst])
-    exhausted = ItemActions.XiyuFire.run(c_last, %{trailing: "干柴", item: fire, instance: last_inst, room_id: @houdong})
+
+    exhausted =
+      ItemActions.XiyuFire.run(c_last, %{
+        trailing: "干柴",
+        item: fire,
+        instance: last_inst,
+        room_id: @houdong
+      })
+
     assert out_text(exhausted) =~ "你把火折用完，随手扔到了一边。"
     refute Enum.any?(exhausted.private.update_character.inventory, &(&1.id == "i-fire"))
   end
 
   test "毒蛇胆 eat → 你找死啊；id 不符 :not_handled" do
     shedan = item("xiyu:shedan", "毒蛇胆")
-    assert out_text(ItemActions.XiyuShedan.run(conn(), %{trailing: "shedan", item: shedan})) == "你找死啊。\n"
-    assert ItemActions.XiyuShedan.run(conn(), %{trailing: "hamigua", item: shedan}) == :not_handled
+
+    assert out_text(ItemActions.XiyuShedan.run(conn(), %{trailing: "shedan", item: shedan})) ==
+             "你找死啊。\n"
+
+    assert ItemActions.XiyuShedan.run(conn(), %{trailing: "hamigua", item: shedan}) ==
+             :not_handled
   end
 
   test "清心散 do_effect：清 xx_poison 并销毁实例" do
-    c = conn(inventory: [inst("i-qx", "xiyu:xxqingxin_san")],
-             session: %{"conditions" => %{"xx_poison" => 10}})
+    c =
+      conn(
+        inventory: [inst("i-qx", "xiyu:xxqingxin_san")],
+        session: %{"conditions" => %{"xx_poison" => 10}}
+      )
 
     assert {:done, result} =
-             ItemEats.XiyuQingxinSan.eat(c, inst("i-qx", "xiyu:xxqingxin_san"),
-                                         item("xiyu:xxqingxin_san", "清心散"), c.character)
+             ItemEats.XiyuQingxinSan.eat(
+               c,
+               inst("i-qx", "xiyu:xxqingxin_san"),
+               item("xiyu:xxqingxin_san", "清心散"),
+               c.character
+             )
 
     assert result.session["conditions"]["xx_poison"] == nil
     assert channel_text(result) == "{npc}吃下一包清心散。\n"

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.RuyingSuixingtui do
   @moduledoc """
   武学实装「ruying-suixingtui」（源 ruying-suixingtui.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -103,7 +103,8 @@ defmodule Kantele.Combat.Skills.RuyingSuixingtui do
       character.meta.vitals.neili < 20 ->
         {:error, "你的内力不够练如影随形腿。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -113,13 +114,13 @@ defmodule Kantele.Combat.Skills.RuyingSuixingtui do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "学如影随形腿时手里不能拿武器。\n"}
 
       Stats.skill(stats, "hunyuan-yiqi") < 150 ->
         {:error, "你的内功火候不够，无法学如影随形腿。\n"}
 
-      (Stats.str(stats) < 26) or (Stats.dex(stats) < 24) ->
+      Stats.str(stats) < 26 or Stats.dex(stats) < 24 ->
         {:error, "你的先天属性不足，无法学习如影随形腿。。\n"}
 
       not is_nil(max_neili) and max_neili < 600 ->

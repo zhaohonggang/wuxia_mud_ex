@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.ShaolinQuan do
   @impl true
   def main_skill, do: "baihua-cuoquan"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -102,7 +101,8 @@ defmodule Kantele.Combat.Skills.ShaolinQuan do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -115,7 +115,7 @@ defmodule Kantele.Combat.Skills.ShaolinQuan do
       Stats.skill(stats, "baihua-cuoquan") > 0 ->
         {:error, "你已经练成了百花错拳，不必再单独学习了。\n"}
 
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练少林长拳必须空手。\n"}
 
       Stats.skill(stats, "unarmed") < lvl ->

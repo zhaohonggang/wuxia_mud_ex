@@ -29,7 +29,8 @@ defmodule Kantele.World.RoomActions.Death.Inn1.RedirectAskTest do
     end
 
     test "其它房间 → :not_handled" do
-      assert :not_handled = RedirectAsk.run(conn(), params("city:kedian", "player:inn1_test about 回家"))
+      assert :not_handled =
+               RedirectAsk.run(conn(), params("city:kedian", "player:inn1_test about 回家"))
     end
 
     test "无 about / 关键词不是回家 / 目标不是自己 → :not_handled" do
@@ -66,7 +67,17 @@ defmodule Kantele.World.RoomActions.Death.Inn1.RedirectAskTest do
 
   defp conn(opts \\ []) do
     ghost = Keyword.get(opts, :ghost, false)
-    vitals = %Vitals{qi: 10, max_qi: 150, jing: 5, max_jing: 120, neili: 20, max_neili: 200, jingli: 0, max_jingli: 100}
+
+    vitals = %Vitals{
+      qi: 10,
+      max_qi: 150,
+      jing: 5,
+      max_jing: 120,
+      neili: 20,
+      max_neili: 200,
+      jingli: 0,
+      max_jingli: 100
+    }
 
     character = %Kalevala.Character{
       id: "player:inn1_test",

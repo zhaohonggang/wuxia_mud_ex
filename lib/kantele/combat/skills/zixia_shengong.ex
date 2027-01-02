@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.ZixiaShengong do
   @moduledoc """
   紫霞神功（对照 `kungfu/skill/zixia-shengong.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   `valid_force` 接受 混元一气/太极神功/武当心法/少林心法 共存。
-
+  
   核对说明：
   - `ziqi`（紫气东来）需持剑、qi>40%max_qi、skill>=150、neili>=200；
   - `hit_ob` 被动未接入。
@@ -70,7 +70,7 @@ end
 defmodule Kantele.Combat.Skills.ZixiaShengong.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/zixia-shengong/powerup.c`）
-
+  
   耗 100 内力，临时提升 attack=defense=紫霞/3，持续 紫霞 秒；
   战斗中 busy 1..3 轮。
   """
@@ -100,7 +100,7 @@ end
 defmodule Kantele.Combat.Skills.ZixiaShengong.Ziqi do
   @moduledoc """
   紫气东来「ziqi」（对照 `kungfu/skill/zixia-shengong/ziqi.c`）
-
+  
   门槛：紫霞>=150、持剑、qi>40%max_qi、neili>=200、非 ziqi 状态。
   扣 neili 200，damage=紫霞/10, sword=紫霞/10，持续 紫霞 秒；busy 3。
   若 qi <= 40% max_qi 则失败（仅消耗 busy/内力）。

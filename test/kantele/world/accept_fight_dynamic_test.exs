@@ -33,8 +33,17 @@ defmodule Kantele.World.AcceptFightDynamicTest do
   end
 
   # npc: id, name, attitude, qi, max_qi, jing, max_jing, engage
-  defp npc(id, name, pid \\ make_ref(), attitude \\ nil,
-           qi \\ 5000, max_qi \\ 5000, jing \\ 2000, max_jing \\ 2000, engage \\ nil) do
+  defp npc(
+         id,
+         name,
+         pid \\ make_ref(),
+         attitude \\ nil,
+         qi \\ 5000,
+         max_qi \\ 5000,
+         jing \\ 2000,
+         max_jing \\ 2000,
+         engage \\ nil
+       ) do
     %Character{
       id: id,
       name: name,
@@ -90,11 +99,14 @@ defmodule Kantele.World.AcceptFightDynamicTest do
   end
 
   describe "accept_fight 动态判定（LPC inherit/char/npc.c 基类等价）" do
-
     test "UCL engage.fight.accept: false → 绝对拒绝，不受态度/气血影响" do
       a = player("a", "张三")
-      t = npc("t", "守卫", make_ref(), "aggressive", 5000, 5000, 2000, 2000,
-             %{fight: %{accept: false, msg: "小的不敢！"}})
+
+      t =
+        npc("t", "守卫", make_ref(), "aggressive", 5000, 5000, 2000, 2000, %{
+          fight: %{accept: false, msg: "小的不敢！"}
+        })
+
       ctx = context(a, t)
 
       result = CombatEvent.call(ctx, attack_event(a, "守卫"))
@@ -106,8 +118,10 @@ defmodule Kantele.World.AcceptFightDynamicTest do
 
     test "UCL accept: true + 气血充足 + aggressive 态度 → 接受开战" do
       a = player("a", "张三")
-      t = npc("t", "恶人", make_ref(), "aggressive", 5000, 5000, 2000, 2000,
-             %{fight: %{accept: true}})
+
+      t =
+        npc("t", "恶人", make_ref(), "aggressive", 5000, 5000, 2000, 2000, %{fight: %{accept: true}})
+
       ctx = context(a, t)
 
       result = CombatEvent.call(ctx, attack_event(a, "恶人"))
@@ -118,8 +132,11 @@ defmodule Kantele.World.AcceptFightDynamicTest do
     test "UCL accept: true + 气血不足（qi < 75%） → 拒绝，提示疲惫" do
       a = player("a", "张三")
       # qi = 3000/5000 = 60% < 75%
-      t = npc("t", "疲惫者", make_ref(), "aggressive", 3000, 5000, 2000, 2000,
-             %{fight: %{accept: true}})
+      t =
+        npc("t", "疲惫者", make_ref(), "aggressive", 3000, 5000, 2000, 2000, %{
+          fight: %{accept: true}
+        })
+
       ctx = context(a, t)
 
       result = CombatEvent.call(ctx, attack_event(a, "疲惫者"))
@@ -131,8 +148,10 @@ defmodule Kantele.World.AcceptFightDynamicTest do
 
     test "UCL accept: true + friendly 态度 + 气血充足 → 拒战，提示不是对手" do
       a = player("a", "张三")
-      t = npc("t", "善人", make_ref(), "friendly", 5000, 5000, 2000, 2000,
-             %{fight: %{accept: true}})
+
+      t =
+        npc("t", "善人", make_ref(), "friendly", 5000, 5000, 2000, 2000, %{fight: %{accept: true}})
+
       ctx = context(a, t)
 
       result = CombatEvent.call(ctx, attack_event(a, "善人"))
@@ -166,8 +185,12 @@ defmodule Kantele.World.AcceptFightDynamicTest do
 
     test "UCL accept: true + 自定义 msg + 气血充足 + 敌对态度 → 用 UCL msg 开战" do
       a = player("a", "张三")
-      t = npc("t", "武者", make_ref(), "aggressive", 5000, 5000, 2000, 2000,
-             %{fight: %{accept: true, msg: "来的好！咱们就较量一番！"}})
+
+      t =
+        npc("t", "武者", make_ref(), "aggressive", 5000, 5000, 2000, 2000, %{
+          fight: %{accept: true, msg: "来的好！咱们就较量一番！"}
+        })
+
       ctx = context(a, t)
 
       result = CombatEvent.call(ctx, attack_event(a, "武者"))
@@ -181,8 +204,12 @@ defmodule Kantele.World.AcceptFightDynamicTest do
       a = player("a", "张三")
       # t 已经把 a 列为敌人，模拟已在战斗中
       t_combat = %{Combat.new() | enemies: [%{id: "a", pid: a.pid}]}
-      t = npc("t", "战斗中者", make_ref(), "aggressive", 5000, 5000, 2000, 2000,
-             %{fight: %{accept: true}})
+
+      t =
+        npc("t", "战斗中者", make_ref(), "aggressive", 5000, 5000, 2000, 2000, %{
+          fight: %{accept: true}
+        })
+
       t = %{t | meta: %{t.meta | combat: t_combat}}
       ctx = context(a, t)
 
@@ -197,8 +224,7 @@ defmodule Kantele.World.AcceptFightDynamicTest do
       a = player("a", "张三")
       t_combat = %{Combat.new() | enemies: [%{id: "a", pid: a.pid}]}
       # qi = 3000/5000 = 60% >= 50%，heroism 应战
-      t = npc("t", "豪杰", make_ref(), "heroism", 3000, 5000, 2000, 2000,
-             %{fight: %{accept: true}})
+      t = npc("t", "豪杰", make_ref(), "heroism", 3000, 5000, 2000, 2000, %{fight: %{accept: true}})
       t = %{t | meta: %{t.meta | combat: t_combat}}
       ctx = context(a, t)
 
@@ -222,8 +248,10 @@ defmodule Kantele.World.AcceptFightDynamicTest do
         },
         attributes: %{"can_speak" => true}
       }
-      t = npc("t", "守卫", make_ref(), "aggressive", 5000, 5000, 2000, 2000,
-             %{fight: %{accept: true}})
+
+      t =
+        npc("t", "守卫", make_ref(), "aggressive", 5000, 5000, 2000, 2000, %{fight: %{accept: true}})
+
       ctx = context(a, t)
 
       result = CombatEvent.call(ctx, attack_event(a, "守卫"))

@@ -14,7 +14,7 @@ defmodule Kantele.World.QuanzhenTeachingTest do
 
   @tag :quanzhen
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, name) do
@@ -216,8 +216,7 @@ defmodule Kantele.World.QuanzhenTeachingTest do
 
       gate = %{min_skills: %{"sword" => 100}, sword_deny: "你的剑法差成这样，如何能够杀敌？"}
 
-      assert {:error, "你的剑法差成这样，如何能够杀敌？\n"} =
-               SectMaster.recruit_gate?(nil, student, gate)
+      assert {:error, "你的剑法差成这样，如何能够杀敌？\n"} = SectMaster.recruit_gate?(nil, student, gate)
 
       gate2 = %{min_skills: %{"taoism" => 100}, taoism_deny: "你的道学心法还不够。"}
       assert {:error, "你的道学心法还不够。\n"} = SectMaster.recruit_gate?(nil, student, gate2)

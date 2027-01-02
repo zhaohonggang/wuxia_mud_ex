@@ -104,6 +104,7 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
       case state.challenge do
         %LuohanZhen{} = challenge when challenge.fighter_id == fighter_id ->
           Map.get(challenge.temp_flags || %{}, key)
+
         _ ->
           nil
       end
@@ -146,8 +147,14 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
     case state.challenge do
       %LuohanZhen{} = challenge when challenge.fighter_id == fighter_id ->
         {:noreply,
-         %{state | challenge: %{challenge | temp_flags: Map.put(challenge.temp_flags || %{}, key, value)}},
-         []}
+         %{
+           state
+           | challenge: %{
+               challenge
+               | temp_flags: Map.put(challenge.temp_flags || %{}, key, value)
+             }
+         }, []}
+
       _ ->
         {:noreply, state, []}
     end
@@ -187,8 +194,7 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
                 {c, effects} -> {c, effects}
               end
 
-            state3 =
-              %{state2 | challenge: new_challenge, timer_refs: refs2}
+            state3 = %{state2 | challenge: new_challenge, timer_refs: refs2}
 
             {:noreply, state3, execute_effects(state3, effects)}
         end
@@ -268,9 +274,11 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
         state
 
       {:schedule_timer, ref_key, ms} ->
-        ref = Scheduler.schedule_once(ms, fn ->
-          send(__MODULE__, {:luohan_zhen_timer, ref_key})
-        end)
+        ref =
+          Scheduler.schedule_once(ms, fn ->
+            send(__MODULE__, {:luohan_zhen_timer, ref_key})
+          end)
+
         %{state | timer_refs: Map.put(state.timer_refs || %{}, ref_key, ref)}
 
       {:cancel_timer, ref} ->
@@ -278,22 +286,27 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
         state
 
       {:put_temp, _fighter_id, _key, _value} ->
-        state  # 已由 handle_cast({:put_temp, ...}) 处理
+        # 已由 handle_cast({:put_temp, ...}) 处理
+        state
 
       {:delete_temp, _fighter_id, _key} ->
-        state  # 由 LuohanZhen 纯函数返回，Coordinator 层不再重复处理
+        # 由 LuohanZhen 纯函数返回，Coordinator 层不再重复处理
+        state
 
       {:set_env, _fighter_id, _key, _value} ->
-        state  # 持久化由 player 进程或 Records 层处理，此处降级
+        # 持久化由 player 进程或 Records 层处理，此处降级
+        state
 
       {:delete_env, _fighter_id, _key} ->
         state
 
       {:add_combat_exp, _fighter_id, _amount} ->
-        state  # 同上
+        # 同上
+        state
 
       {:start_combat, _npc, _player} ->
-        state  # 由 NpcAttack 处理，此处降级
+        # 由 NpcAttack 处理，此处降级
+        state
 
       _ ->
         Logger.warn("LuohanZhen 未知 effect：#{inspect(effect)}")
@@ -308,8 +321,10 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
       {:ok, _pid} ->
         Room.tell_room(%Room{id: room_id}, message)
         :ok
+
       _ ->
-        :ok  # 房间未启动时静默降级
+        # 房间未启动时静默降级
+        :ok
     end
   end
 
@@ -327,7 +342,8 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
 
         case Enum.find(chars, &(&1.id == npc_id)) do
           nil ->
-            :ok  # NPC 不在源房间，忽略
+            # NPC 不在源房间，忽略
+            :ok
 
           character when is_map(character) ->
             remove_character_from_room(from_room_id, character)
@@ -339,7 +355,8 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
         end
 
       _ ->
-        :ok  # 房间未启动时静默降级
+        # 房间未启动时静默降级
+        :ok
     end
   end
 
@@ -349,10 +366,15 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
         :sys.replace_state(pid, fn state ->
           private = Map.get(state, :private, %{}) || %{}
           chars = Map.get(private, :characters, []) || []
-          new_private = Map.put(private, :characters, Enum.reject(chars, &(&1.id == character.id)))
+
+          new_private =
+            Map.put(private, :characters, Enum.reject(chars, &(&1.id == character.id)))
+
           %{state | private: new_private}
         end)
+
         :ok
+
       _ ->
         :error
     end
@@ -367,7 +389,9 @@ defmodule Kantele.World.LuohanZhen.Coordinator do
           new_private = Map.put(private, :characters, [character | chars])
           %{state | private: new_private}
         end)
+
         :ok
+
       _ ->
         :error
     end

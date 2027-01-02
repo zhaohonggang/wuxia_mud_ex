@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JiechenDao.Xiuluo do
   @moduledoc """
   perform「修罗焰」（source jiechen-dao/xiuluo.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 手持刀 → 激发 blade 为戒尘刀 →
   戒尘刀>=180 → 基本刀法>=180 → 心意气混元功>=140 → 先天根骨
   `query_con()`>=34 → 激发 force 为心意气混元功 → 内力上限>=3000 →
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.JiechenDao.Xiuluo do
   起手广播后连出 `4+random(4)` 击（`COMBAT_D->do_attack`）。
   攻击方扣 600 真气（`.c` 的固定 300 + `xiuluo` 标记分支的 300）并忙乱
   `1+random(3)`（均为无条件）。
-
+  
   核对说明：
   - `.c` 无 `can_perform` 门槛，故本文件不设「已知此招」检查（`perform_command.ex`
     已在调用点按 `perform_list` 放行）；
@@ -229,6 +229,7 @@ defmodule Kantele.Combat.Skills.Performs.JiechenDao.Xiuluo do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

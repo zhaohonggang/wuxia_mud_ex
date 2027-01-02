@@ -137,6 +137,7 @@ defmodule Kantele.Character.ChangeuserCommand do
   # 本端口用 Unicode 中文字数（graphemes），与 LPC 按字节计略有差异（记录于 moduledoc）。
   defp legal_name?(name) do
     graphemes = String.graphemes(name)
+
     length(graphemes) in 1..8 and
       Enum.all?(graphemes, &Regex.match?(~r/^\p{Han}$/u, &1))
   end

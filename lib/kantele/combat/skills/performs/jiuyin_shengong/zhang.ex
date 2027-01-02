@@ -111,8 +111,12 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhang do
     stats = character.meta.stats
     prepared_unarmed = Stats.prepared_perform(stats, "unarmed")
     prepared_strike = Stats.prepared_perform(stats, "strike")
-    ok_unarmed = prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
-    ok_strike = prepared_strike != nil and hd(String.split(prepared_strike, "/")) == "jiuyin-shengong"
+
+    ok_unarmed =
+      prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
+
+    ok_strike =
+      prepared_strike != nil and hd(String.split(prepared_strike, "/")) == "jiuyin-shengong"
 
     if not ok_unarmed and not ok_strike do
       {:error, "你没有准备使用九阴神功，无法施展#{@move_name}。\n"}
@@ -146,7 +150,8 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhang do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N双掌一错，幻化出无数掌影，层层叠荡向$n逼去！\n",
-        [n1: character.name, n2: target.name]
+        n1: character.name,
+        n2: target.name
       )
     )
     |> put_character(character)
@@ -211,6 +216,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhang do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // zhang.c 九阴神掌
   # 

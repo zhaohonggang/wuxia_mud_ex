@@ -89,6 +89,7 @@ defmodule Kantele.World.RoomActions.Taishan.Shinjin do
 
         # improve_skill("buddhism", 1)：佛学 < 100 时 +1，否则太浅显
         buddhism = Stats.skill(stats, "buddhism")
+
         cond do
           buddhism < @buddhism_limit ->
             {new_stats, _} = Stats.improve_skill(stats, "buddhism")

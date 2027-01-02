@@ -25,7 +25,12 @@ defmodule Kantele.World.NpcActions.YunTest do
       conn = conn("tulong:huichang_back", npc)
 
       assert conn2 =
-               Yun.run(conn, %{verb: "yun", trailing: "roar", room_id: "tulong:huichang_back", npc: npc})
+               Yun.run(conn, %{
+                 verb: "yun",
+                 trailing: "roar",
+                 room_id: "tulong:huichang_back",
+                 npc: npc
+               })
 
       assert [{:publish, "rooms:tulong:huichang_back", event, _opts, _err}] =
                conn2.private.channel_changes
@@ -57,7 +62,12 @@ defmodule Kantele.World.NpcActions.YunTest do
       conn = conn("tulong:huichang_back", npc)
 
       assert :not_handled =
-               Yun.run(conn, %{verb: "yun", trailing: "", room_id: "tulong:huichang_back", npc: npc})
+               Yun.run(conn, %{
+                 verb: "yun",
+                 trailing: "",
+                 room_id: "tulong:huichang_back",
+                 npc: npc
+               })
     end
 
     test "其它 arg → :not_handled" do
@@ -65,7 +75,12 @@ defmodule Kantele.World.NpcActions.YunTest do
       conn = conn("tulong:huichang_back", npc)
 
       assert :not_handled =
-               Yun.run(conn, %{verb: "yun", trailing: "foo", room_id: "tulong:huichang_back", npc: npc})
+               Yun.run(conn, %{
+                 verb: "yun",
+                 trailing: "foo",
+                 room_id: "tulong:huichang_back",
+                 npc: npc
+               })
     end
   end
 
@@ -79,4 +94,3 @@ defmodule Kantele.World.NpcActions.YunTest do
     end
   end
 end
-

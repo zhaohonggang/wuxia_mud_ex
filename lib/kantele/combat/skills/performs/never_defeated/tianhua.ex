@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Tianhua do
   @moduledoc """
   perform「天花乱坠」（对照 `kungfu/skill/never-defeated/perform/tianhua.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 手持兵刃 → **目标不忙乱** →
   不败神功>=100 → 目标存活。
   起手文案（含武器名 `weapon->name()`）在攻击方广播（无真气消耗）。
   目标侧以 `ap/2 + random(ap)`（`ap = 不败神功*3/2 + 武学修养`）对目标
   `parry + 武学修养`：命中则目标忙乱 `ap/45 + 2`；未命中则攻击方忙乱 1。
-
+  
   核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
@@ -196,6 +196,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Tianhua do
       Broadcast.publish(conn, "可是$p看破了$P的招数，镇定自若，应对自如。\n", bindings)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // tianhua.c 天花乱坠
   # 

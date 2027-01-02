@@ -284,8 +284,7 @@ defmodule Kantele.Item.Cutable do
         |> rename_part()
         |> List.replace_at(4, new_id)
 
-      {sub_parts, sub_cut, sub_src} =
-        collect_associated(parts, ass_map(sub, 5), source_been_cut)
+      {sub_parts, sub_cut, sub_src} = collect_associated(parts, ass_map(sub, 5), source_been_cut)
 
       cut = if old_id in source_been_cut, do: [new_id | acc_cut], else: acc_cut
       merged = Map.merge(acc_parts, Map.merge(%{new_id => renamed}, sub_parts))

@@ -10,7 +10,16 @@ defmodule Kantele.World.SuzhouCommentsTest do
   alias Kalevala.World.Item.Instance
   alias Kantele.Character.{Combat, ItemCommand, PlayerMeta, Stats, Vitals}
   alias Kantele.SectMaster
-  alias Kantele.World.{ItemDescHandlers, Items, Loader, NpcGreeting, RoomItemInit, RoomLeaveHandlers}
+
+  alias Kantele.World.{
+    ItemDescHandlers,
+    Items,
+    Loader,
+    NpcGreeting,
+    RoomItemInit,
+    RoomLeaveHandlers
+  }
+
   alias Kantele.World.Trap.SuzhouKedian
 
   defp player(opts \\ []) do
@@ -60,14 +69,20 @@ defmodule Kantele.World.SuzhouCommentsTest do
   defp current(%{character: c}), do: c
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     Items.put("suzhou:test_silver", %Kalevala.World.Item{
       id: "suzhou:test_silver",
       name: "白银",
       verbs: [],
       callback_module: Kantele.World.Item,
-      meta: %{"is_money" => true, "money_id" => "silver", "unit" => "两", "combined" => true, "amount" => 500}
+      meta: %{
+        "is_money" => true,
+        "money_id" => "silver",
+        "unit" => "两",
+        "combined" => true,
+        "amount" => 500
+      }
     })
 
     Items.put("suzhou:test_box", %Kalevala.World.Item{
@@ -88,7 +103,10 @@ defmodule Kantele.World.SuzhouCommentsTest do
   defp character_by_name_and_greeting(world, name) do
     Enum.find(world.characters, fn c ->
       c.name == name and is_list(c.meta.greetings) and
-        String.starts_with?(to_string(Map.get(c.meta.combat_config || %{}, :spawn_room_id) || ""), "suzhou:")
+        String.starts_with?(
+          to_string(Map.get(c.meta.combat_config || %{}, :spawn_room_id) || ""),
+          "suzhou:"
+        )
     end)
   end
 
@@ -125,12 +143,10 @@ defmodule Kantele.World.SuzhouCommentsTest do
     conditions = Enum.map(kedian.exit_vetoes, &Map.get(&1, :condition))
     assert Enum.any?(conditions, &String.contains?(&1, "suzhou_kedian(me, dir)"))
 
-    assert {:block, "店小二一下挡在楼梯前，白眼一翻：怎麽着，想白住啊！\n", []} =
-             SuzhouKedian.evaluate(player(), "up")
+    assert {:block, "店小二一下挡在楼梯前，白眼一翻：怎麽着，想白住啊！\n", []} = SuzhouKedian.evaluate(player(), "up")
 
-    assert {:block,
-            "店小二跑到门边拦住：客官已经付了银子，怎麽不住店就走了呢！\n旁人还以为小店伺候不周呢！\n",
-            []} = SuzhouKedian.evaluate(player(temp: %{"rent_paid" => 1}), "west")
+    assert {:block, "店小二跑到门边拦住：客官已经付了银子，怎麽不住店就走了呢！\n旁人还以为小店伺候不周呢！\n", []} =
+             SuzhouKedian.evaluate(player(temp: %{"rent_paid" => 1}), "west")
 
     assert {:allow, []} = SuzhouKedian.evaluate(player(temp: %{"rent_paid" => 1}), "up")
     assert {:allow, []} = SuzhouKedian.evaluate(player(), "west")
@@ -156,6 +172,7 @@ defmodule Kantele.World.SuzhouCommentsTest do
 
     female = player(env: %{gender: "女性"})
     results = for _ <- 1..12, do: NpcGreeting.greet(gongzi, female)
+
     assert Enum.all?(results, fn
              {:say, [line]} ->
                String.contains?(line, "公子哥") and String.contains?(line, "{name}") and
@@ -165,6 +182,7 @@ defmodule Kantele.World.SuzhouCommentsTest do
              _ ->
                false
            end)
+
     assert Enum.any?(results, fn {:say, [l]} -> String.contains?(l, "陪我玩玩可好？") end)
     assert Enum.any?(results, fn {:say, [l]} -> String.contains?(l, "乐乐去？") end)
   end
@@ -188,7 +206,9 @@ defmodule Kantele.World.SuzhouCommentsTest do
         %{npc_room_id: "suzhou:shuyuan", reply_to: self()},
         "测试玩家"
       )
+
     assert vision(result) =~ "老夫子同意指点{npc}一些读书写字的问题。"
+
     assert_received %Kalevala.Event{
       topic: "give_character_object/result",
       data: %{ok: true, temp_add: %{"mark/朱2" => 10}}
@@ -197,6 +217,7 @@ defmodule Kantele.World.SuzhouCommentsTest do
     # mark/朱2 为 0 时拒绝授艺；有标记时放行并消耗 1 点。
     assert {:error, _} = SectMaster.teachable?(jiaoxi, p, "literate")
     paid = %{p | meta: %{p.meta | temp: %{"mark/朱2" => 3}}}
+
     assert {:unlock, _, _, [{:add_temp, "mark/朱2", -1}]} =
              SectMaster.teachable?(jiaoxi, paid, "literate")
   end

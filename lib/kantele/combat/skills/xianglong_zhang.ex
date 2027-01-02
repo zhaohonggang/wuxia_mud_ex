@@ -15,7 +15,6 @@ defmodule Kantele.Combat.Skills.XianglongZhang do
   @impl true
   def main_skill, do: "xianglong-zhang"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
@@ -258,17 +257,19 @@ defmodule Kantele.Combat.Skills.XianglongZhang do
   @impl true
   def practice_check(character) do
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练降龙十八掌必须空手。\n"}
 
       character.meta.vitals.qi < 150 ->
         {:error, "你的体力太低了。\n"}
 
       # LPC：cost = me->query_skill("xianglong-zhang", 1) / 5 + 90
-      character.meta.vitals.neili < div(Stats.skill(character.meta.stats, "xianglong-zhang"), 5) + 90 ->
+      character.meta.vitals.neili <
+          div(Stats.skill(character.meta.stats, "xianglong-zhang"), 5) + 90 ->
         {:error, "你的内力不够练降龙十八掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

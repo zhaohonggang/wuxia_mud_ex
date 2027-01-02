@@ -53,7 +53,8 @@ defmodule Kantele.Combat.Skills.BingpoShenzhen do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练冰魄神针。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

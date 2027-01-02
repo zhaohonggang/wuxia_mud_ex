@@ -110,7 +110,8 @@ defmodule Kantele.Combat.Skills.ShenmenJian do
       character.meta.vitals.neili < 65 ->
         {:error, "你的内力不足以练神门十三剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -144,14 +145,13 @@ defmodule Kantele.Combat.Skills.ShenmenJian do
     victim_weapon = Map.get(victim, :weapon_name)
 
     if not is_binary(victim_weapon) or
-         div((Map.get(attacker, :max_neili) || 0), 2) < (Map.get(victim, :max_neili) || 0) or
+         div(Map.get(attacker, :max_neili) || 0, 2) < (Map.get(victim, :max_neili) || 0) or
          damage < 100 or (Map.get(attacker, :neili) || 0) < 500 or
          Skill.skill_of(attacker, id()) < 80 or (Map.get(victim, :busy) || 0) > 0 or
          Skill.lpc_random(rng, 2) == 1 do
       {0, nil}
     else
-      {div(damage - 100, 4),
-       "突然间$n被$N一剑刺中神门要穴，手中#{victim_weapon}再也抓拿不住，不禁脱手飞出。\n",
+      {div(damage - 100, 4), "突然间$n被$N一剑刺中神门要穴，手中#{victim_weapon}再也抓拿不住，不禁脱手飞出。\n",
        [{"busy", %{"rounds" => 2}}], %{victim_disarm: true}}
     end
   end

@@ -23,7 +23,15 @@ defmodule Kantele.Combat.Skills.ShennongXinjing do
 
   @impl true
   def valid_force(force),
-    do: force in ["shennong-xinjing", "yaogu-xinfa", "lengyue-shengong", "hujia-neigong", "danyang-tunafa", "miaojia-neigong"]
+    do:
+      force in [
+        "shennong-xinjing",
+        "yaogu-xinfa",
+        "lengyue-shengong",
+        "hujia-neigong",
+        "danyang-tunafa",
+        "miaojia-neigong"
+      ]
 
   @doc "只能学(learn)不能练（LPC practice_skill 返回失败）"
   @impl true

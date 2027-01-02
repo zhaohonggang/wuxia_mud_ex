@@ -38,7 +38,10 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhua do
     stats = character.meta.stats
     rng = &:rand.uniform/1
     lvl = Stats.skill(stats, "jiuyin-shengong")
-    ap = max(Stats.skill(stats, "unarmed"), Stats.skill(stats, "claw")) + Stats.skill(stats, "martial-cognize")
+
+    ap =
+      max(Stats.skill(stats, "unarmed"), Stats.skill(stats, "claw")) +
+        Stats.skill(stats, "martial-cognize")
 
     with :ok <- check_perform_known(character),
          {:ok, target} <- target(combat),
@@ -124,7 +127,9 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhua do
     prepared_claw = Stats.prepared_perform(stats, "claw")
     prepared_unarmed = Stats.prepared_perform(stats, "unarmed")
     ok_claw = prepared_claw != nil and hd(String.split(prepared_claw, "/")) == "jiuyin-shengong"
-    ok_unarmed = prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
+
+    ok_unarmed =
+      prepared_unarmed != nil and hd(String.split(prepared_unarmed, "/")) == "jiuyin-shengong"
 
     if not ok_claw and not ok_unarmed do
       {:error, "你没有准备使用九阴神功，无法施展#{@move_name}。\n"}
@@ -152,7 +157,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhua do
     character = %{character | meta: %{character.meta | vitals: vitals}}
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -257,6 +262,7 @@ defmodule Kantele.Combat.Skills.Performs.JiuyinShengong.Zhua do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // zhua.c 九阴神抓
   # 

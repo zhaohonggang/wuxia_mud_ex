@@ -127,6 +127,7 @@ defmodule Kantele.World.ItemActions.QuFeng do
         character = current(conn)
         steps = max(2, min(6, div(mylev - objlev, 10)))
         roll = rand_fn(conn)
+
         # `message_vision(msg, me, obj)`：行动者看「你 / 对手名」，其余人看「行动者名 / 对手名」。
         # 引擎 broadcast_vision 只替换 `$N`，故行动者一份用 render_to_player 预替换，
         # 房间其余人一份用 exclude_actor: true 广播（不重复发给行动者）。
@@ -139,6 +140,7 @@ defmodule Kantele.World.ItemActions.QuFeng do
             |> String.replace("$N", "你")
             |> String.replace("$n", name_of(target) || "对手")
           )
+
         combat2 = Combat.start_busy(combat, 3)
         character = %{character | meta: %{character.meta | combat: combat2}}
 
@@ -237,6 +239,7 @@ defmodule Kantele.World.ItemActions.QuFeng do
 
   defp skill_level(target, skill) do
     stats = get_in(target, [Access.key(:meta), Access.key(:stats)]) || %{}
+
     case Map.get(stats, :skills) || Map.get(stats, "skills") || %{} do
       skills when is_map(skills) -> Map.get(skills, skill) || 0
       _ -> 0

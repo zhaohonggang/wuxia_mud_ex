@@ -33,6 +33,7 @@ defmodule Kantele.NPC.WangYuyan do
   def engage_decide(npc, attacker, "kill") do
     # LPC: command('chat 不好啦！这位<respect>要行凶杀人啊！')
     respect = Helpers.respect(attacker)
+
     Room.tell_room(
       %Room{id: npc.room_id},
       "#{@npc_name}惊叫道：不好啦！这位#{respect}要行凶杀人啊！\n"
@@ -40,6 +41,7 @@ defmodule Kantele.NPC.WangYuyan do
 
     # LPC: if (duan = present("duan yu", environment(me))) duan->help_girl(ob);
     duan = find_duan_yu(npc.room_id)
+
     if duan do
       Room.tell_room(
         %Room{id: npc.room_id},

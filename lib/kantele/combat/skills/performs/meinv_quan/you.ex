@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.MeinvQuan.You do
   @moduledoc """
   perform「古墓幽居」（对照 `kungfu/skill/meinv-quan/you.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 空手（未持武器）→
   美女拳法>=80 → 内功>=120 → 真气>=180 → 激发 `unarmed` 为美女拳法 →
   准备美女拳法 → 目标存活。
   起手文案在攻击方广播；命中判定 `random(攻击方内功) > 目标内功/2` 在目标侧结算：
   命中则攻击方扣 100 真气、忙乱 2，目标 qi 伤 `(unarmed/2 + random(unarmed/2))`、
   qi 上限伤 `damage*45/100`；未命中则攻击方忙乱 3。
-
+  
   核对说明：
   - `.c` 把起手与分支文案累积到 `msg` 后一次 `message_sort`；此处按引擎惯例拆分
     （起手在攻击方 `apply_effect` 广播，分支在目标侧广播，同 `guzhuo_zhang/yu.ex`），
@@ -230,6 +230,7 @@ defmodule Kantele.Combat.Skills.Performs.MeinvQuan.You do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

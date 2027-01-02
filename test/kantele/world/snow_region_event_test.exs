@@ -70,6 +70,7 @@ defmodule Kantele.World.SnowRegionEventTest do
   describe "cold/2 —— 雪原寒冷事件处理（snow/cold）" do
     test "damage > 0：渲染文案并扣气" do
       conn = cold_conn(100)
+
       event = %Event{
         topic: "snow/cold",
         data: %{damage: 20, msg: "天气非常的冷！\n"}
@@ -78,11 +79,13 @@ defmodule Kantele.World.SnowRegionEventTest do
       result = SnowRegionEvent.cold(conn, event)
 
       assert output_text(result) =~ "天气非常的冷"
-      assert result.private.update_character.meta.vitals.qi == 80  # 100 - 20
+      # 100 - 20
+      assert result.private.update_character.meta.vitals.qi == 80
     end
 
     test "damage = 0：渲染文案但不扣气" do
       conn = cold_conn(100)
+
       event = %Event{
         topic: "snow/cold",
         data: %{damage: 0, msg: "挺暖和的。\n"}
@@ -98,6 +101,7 @@ defmodule Kantele.World.SnowRegionEventTest do
       # qi=30，damage=20 -> 扣气后 qi=10 < 50，落冻伤
       # duration = 0 + 5 + div(20, 3) = 5 + 6 = 11
       conn = cold_conn(30)
+
       event = %Event{
         topic: "snow/cold",
         data: %{damage: 20, msg: "天气非常的冷！\n"}
@@ -113,6 +117,7 @@ defmodule Kantele.World.SnowRegionEventTest do
     test "damage > 10 但 qi >= 50（扣气后）：不落 ill_dongshang" do
       # qi=100，damage=20 -> 扣气后 qi=80 >= 50，不落冻伤
       conn = cold_conn(100)
+
       event = %Event{
         topic: "snow/cold",
         data: %{damage: 20, msg: "天气非常的冷！\n"}
@@ -127,6 +132,7 @@ defmodule Kantele.World.SnowRegionEventTest do
     test "damage <= 10：不落 ill_dongshang 即使 qi < 50" do
       # qi=30，damage=5 -> 扣气后 qi=25 < 50，但 damage <= 10，不落冻伤
       conn = cold_conn(30)
+
       event = %Event{
         topic: "snow/cold",
         data: %{damage: 5, msg: "有点冷！\n"}
@@ -142,6 +148,7 @@ defmodule Kantele.World.SnowRegionEventTest do
       # qi=30，damage=20 -> 扣气后 qi=10 < 50，落冻伤
       # existing=10，duration = 10 + 5 + div(20, 3) = 10 + 5 + 6 = 21
       conn = cold_conn(30, %{"ill_dongshang" => %{"duration" => 10}})
+
       event = %Event{
         topic: "snow/cold",
         data: %{damage: 20, msg: "天气非常的冷！\n"}
@@ -166,10 +173,12 @@ defmodule Kantele.World.SnowRegionEventTest do
 
     test "非 snow/cold 主题且 data 缺损：返回 conn 不变（兜底条款）" do
       conn = cold_conn(100)
+
       event = %Event{
         topic: "other/event",
         data: %{foo: "bar"}
       }
+
       before = inspect(conn)
 
       result = SnowRegionEvent.cold(conn, event)

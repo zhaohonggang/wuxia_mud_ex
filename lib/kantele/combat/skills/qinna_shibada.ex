@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.QinnaShibada do
   @moduledoc """
   武学实装「qinna-shibada」（源 qinna-shibada.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -125,7 +125,8 @@ defmodule Kantele.Combat.Skills.QinnaShibada do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力不够练「擒拿十八打」。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -135,7 +136,7 @@ defmodule Kantele.Combat.Skills.QinnaShibada do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练「擒拿十八打」必须空手。\n"}
 
       not is_nil(max_neili) and max_neili < 1000 ->

@@ -43,8 +43,7 @@ defmodule Kantele.Character.InvasionCommand do
     born_time = Map.get(record, :born_time)
     minutes = next_wave_minutes(born_time, now)
 
-    footer =
-      "{color foreground=\"cyan\"}目前距离下一次外敌入侵还有#{minutes}分钟。\n{/color}"
+    footer = "{color foreground=\"cyan\"}目前距离下一次外敌入侵还有#{minutes}分钟。\n{/color}"
 
     header <> rows <> footer
   end

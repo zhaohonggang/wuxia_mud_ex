@@ -17,6 +17,7 @@ defmodule Kantele.World.SeasonEventTest do
   defp seq_rng(values) do
     :erlang.put(:season_rng_vals, values)
     :erlang.put(:season_rng_i, 0)
+
     fn _max ->
       vals = :erlang.get(:season_rng_vals)
       i = :erlang.get(:season_rng_i)
@@ -27,7 +28,8 @@ defmodule Kantele.World.SeasonEventTest do
 
   describe "plan_noon/3 —— 正午发病指令（纯函数，零 I/O 依赖）" do
     test "random(4) != 0 时不发病（3/4 空拦，与 LPC 一致）" do
-      rng = seq_rng([3])  # gate: 3 != 0 -> 返回 []
+      # gate: 3 != 0 -> 返回 []
+      rng = seq_rng([3])
       assert [] = SeasonEvent.plan_noon(4, [candidate()], rng)
     end
 
@@ -62,7 +64,8 @@ defmodule Kantele.World.SeasonEventTest do
     end
 
     test "fashao 覆盖：两次 random(4) 都为 0" do
-      rng = seq_rng([0, 0])  # gate 过 + fashao 覆盖
+      # gate 过 + fashao 覆盖
+      rng = seq_rng([0, 0])
       result = SeasonEvent.plan_noon(4, [candidate()], rng)
 
       assert [%{cnd: "ill_fashao", announce: _}] = result
@@ -102,12 +105,18 @@ defmodule Kantele.World.SeasonEventTest do
 
     test "多个候选角色分别计算，不符合的过滤掉" do
       rng = seq_rng([0, 1, 0, 1])
+
       cands = [
-        candidate(con: 20),        # 发病 (con+ic=15<25)
-        candidate(outdoors?: false), # 不户外，跳过
-        candidate(player?: false),   # 非玩家，跳过
-        candidate(con: 40)           # 抗力达标，不发病
+        # 发病 (con+ic=15<25)
+        candidate(con: 20),
+        # 不户外，跳过
+        candidate(outdoors?: false),
+        # 非玩家，跳过
+        candidate(player?: false),
+        # 抗力达标，不发病
+        candidate(con: 40)
       ]
+
       result = SeasonEvent.plan_noon(4, cands, rng)
 
       assert length(result) == 1

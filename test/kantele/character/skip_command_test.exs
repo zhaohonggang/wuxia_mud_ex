@@ -13,6 +13,7 @@ defmodule Kantele.Character.SkipCommandTest do
 
   defp build_character(tell_list) do
     player = F.player()
+
     # 只有非空时才设 tell_list key，模拟"从未收到过 tell"的情形（key 不存在）
     temp = if tell_list == [], do: %{}, else: Map.put(%{}, "tell_list", tell_list)
     meta = %{player.meta | temp: temp}
@@ -91,10 +92,13 @@ defmodule Kantele.Character.SkipCommandTest do
 
     test "非法条目被剔除，取下一条合法的" do
       entries = [
-        %{"name" => "张三"},        # 缺 text，非法
-        "not a map",                 # 非法
+        # 缺 text，非法
+        %{"name" => "张三"},
+        # 非法
+        "not a map",
         tell_entry("李四", "p2", "valid\n")
       ]
+
       conn = run("", entries)
       assert F.output_text(conn) == "valid\n"
       assert reply_to(conn) == "李四"
@@ -102,9 +106,12 @@ defmodule Kantele.Character.SkipCommandTest do
 
     test "全部条目非法则 drain 后提示无历史并清空" do
       entries = [
-        %{"name" => "张三"},  # 非法
-        "not a map"            # 非法
+        # 非法
+        %{"name" => "张三"},
+        # 非法
+        "not a map"
       ]
+
       conn = run("", entries)
       assert F.output_text(conn) == "现在没有任何历史消息了。\n"
       assert reply_to(conn) == nil
@@ -122,6 +129,7 @@ defmodule Kantele.Character.SkipCommandTest do
         tell_entry("张三", "p1", "first\n"),
         tell_entry("李四", "p2", "second\n")
       ]
+
       conn = run("all", entries)
       assert F.output_text(conn) == "以下是你收到的所有信息：\nfirst\nsecond\n"
       assert reply_to(conn) == nil

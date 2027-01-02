@@ -226,6 +226,7 @@ defmodule Kantele.Combat.SkillsHitObTest do
       assert msg2 =~ "肋骨断折"
 
       assert XianglongZhang.hit_ob(a, v, 149, 0, max_rng()) == {0, nil}
+
       assert XianglongZhang.hit_ob(atk(%{"xianglong-zhang" => 149}), v, 200, 0, max_rng()) ==
                {0, nil}
 
@@ -263,19 +264,21 @@ defmodule Kantele.Combat.SkillsHitObTest do
 
   describe "引擎接线：damage_calc 内按 damage_bonus 调用并拼接文案" do
     test "命中后 hit_ob 触发，文案进 segments 且追加创伤" do
-      a = fighter(%{
-        attack_skill: "strike",
-        mapped: %{"strike" => "xianglong-zhang"},
-        skills: %{"strike" => 150, "force" => 100, "xianglong-zhang" => 150},
-        str: 300,
-        applies: %{damage: 200, armor: 0}
-      })
+      a =
+        fighter(%{
+          attack_skill: "strike",
+          mapped: %{"strike" => "xianglong-zhang"},
+          skills: %{"strike" => 150, "force" => 100, "xianglong-zhang" => 150},
+          str: 300,
+          applies: %{damage: 200, armor: 0}
+        })
 
-      v = fighter(%{
-        skills: %{"dodge" => 1, "parry" => 1},
-        con: 10,
-        applies: %{armor: 0}
-      })
+      v =
+        fighter(%{
+          skills: %{"dodge" => 1, "parry" => 1},
+          con: 10,
+          applies: %{armor: 0}
+        })
 
       round = Engine.attack_round(a, v, rng: max_rng())
 
@@ -285,13 +288,14 @@ defmodule Kantele.Combat.SkillsHitObTest do
     end
 
     test "未映射到该技能时不出现该文案（回落 {0, nil}）" do
-      a = fighter(%{
-        attack_skill: "strike",
-        mapped: %{},
-        skills: %{"strike" => 150},
-        str: 300,
-        applies: %{damage: 200, armor: 0}
-      })
+      a =
+        fighter(%{
+          attack_skill: "strike",
+          mapped: %{},
+          skills: %{"strike" => 150},
+          str: 300,
+          applies: %{damage: 200, armor: 0}
+        })
 
       v = fighter(%{skills: %{"dodge" => 1, "parry" => 1}, con: 10, applies: %{armor: 0}})
 
@@ -347,8 +351,7 @@ defmodule Kantele.Combat.SkillsHitObTest do
       a = atk(@freezing_atk, jiali: 20, weapon_name: nil, id: "atk1")
       v = vic(%{"force" => 0})
 
-      assert {0, msg, [{"freezingbc", para}]} =
-               FreezingForce.hit_ob(a, v, 100, 0, max_rng())
+      assert {0, msg, [{"freezingbc", para}]} = FreezingForce.hit_ob(a, v, 100, 0, max_rng())
 
       assert msg =~ "寒风袭体"
       assert para["id"] == "atk1"
@@ -405,8 +408,7 @@ defmodule Kantele.Combat.SkillsHitObTest do
       a = atk(@hanbing_atk, ctx.atk_base)
       v = vic(%{"force" => 0})
 
-      assert {0, msg, [{"freezing", para}]} =
-               HanbingZhenqi.hit_ob(a, v, 100, 0, max_rng())
+      assert {0, msg, [{"freezing", para}]} = HanbingZhenqi.hit_ob(a, v, 100, 0, max_rng())
 
       # max_rng 下 random(2)==1 → 第一条文案；level=flvl*3=360
       assert msg =~ "接下"
@@ -452,8 +454,14 @@ defmodule Kantele.Combat.SkillsHitObTest do
   # 仅还原「文案」；自耗/抽干内力、learned/wall/prepared 门控未建模（按满足近似）。
   describe "force 路径（taixuan / kuihua / shenghuo / yunv-xinjing）" do
     test "taixuan-gong 空手触发：db>=150/lvl>=140/neili>=300 + db/5>对手con → 追加 (db-76)/2" do
-      a = atk(%{"taixuan-gong" => 200},
-        mapped: %{"force" => "taixuan-gong"}, neili: 500, weapon_name: nil, id: "x")
+      a =
+        atk(%{"taixuan-gong" => 200},
+          mapped: %{"force" => "taixuan-gong"},
+          neili: 500,
+          weapon_name: nil,
+          id: "x"
+        )
+
       v = vic(%{}, con: 5)
 
       assert {62, msg, []} = TaixuanGong.hit_ob(a, v, 200, 0, min_rng())
@@ -464,35 +472,75 @@ defmodule Kantele.Combat.SkillsHitObTest do
       base = fn wn, wst, sw, bl ->
         atk(%{"taixuan-gong" => 200},
           mapped:
-            Map.merge(%{"force" => "taixuan-gong"},
+            Map.merge(
+              %{"force" => "taixuan-gong"},
               [{"sword", sw}, {"blade", bl}]
               |> Enum.reject(fn {_, v} -> is_nil(v) end)
               |> Map.new()
             ),
-          neili: 500, weapon_name: wn, weapon_skill_type: wst, id: "x")
+          neili: 500,
+          weapon_name: wn,
+          weapon_skill_type: wst,
+          id: "x"
+        )
       end
 
       v_low = vic(%{}, con: 5)
       v_high = vic(%{}, con: 50)
 
       assert TaixuanGong.hit_ob(base.(nil, nil, nil, nil), v_low, 100, 0, min_rng()) == {0, nil}
-      assert TaixuanGong.hit_ob(atk(%{"taixuan-gong" => 100}, mapped: %{"force" => "taixuan-gong"}, neili: 500, weapon_name: nil, id: "x"), v_low, 200, 0, min_rng()) == {0, nil}
-      assert TaixuanGong.hit_ob(atk(%{"taixuan-gong" => 200}, mapped: %{"force" => "taixuan-gong"}, neili: 200, weapon_name: nil, id: "x"), v_low, 200, 0, min_rng()) == {0, nil}
+
+      assert TaixuanGong.hit_ob(
+               atk(%{"taixuan-gong" => 100},
+                 mapped: %{"force" => "taixuan-gong"},
+                 neili: 500,
+                 weapon_name: nil,
+                 id: "x"
+               ),
+               v_low,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
+      assert TaixuanGong.hit_ob(
+               atk(%{"taixuan-gong" => 200},
+                 mapped: %{"force" => "taixuan-gong"},
+                 neili: 200,
+                 weapon_name: nil,
+                 id: "x"
+               ),
+               v_low,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
       assert TaixuanGong.hit_ob(base.(nil, nil, nil, nil), v_low, 200, 0, max_rng()) == {0, nil}
       assert TaixuanGong.hit_ob(base.(nil, nil, nil, nil), v_high, 200, 0, min_rng()) == {0, nil}
-      assert TaixuanGong.hit_ob(base.("长棍", "staff", nil, nil), v_low, 200, 0, min_rng()) == {0, nil}
+
+      assert TaixuanGong.hit_ob(base.("长棍", "staff", nil, nil), v_low, 200, 0, min_rng()) ==
+               {0, nil}
     end
 
     test "taixuan-gong 持刀/剑且 mapped 对应 → 触发" do
       a_sword =
         atk(%{"taixuan-gong" => 200},
           mapped: %{"force" => "taixuan-gong", "sword" => "taixuan-gong"},
-          neili: 500, weapon_name: "长剑", weapon_skill_type: "sword", id: "x")
+          neili: 500,
+          weapon_name: "长剑",
+          weapon_skill_type: "sword",
+          id: "x"
+        )
 
       a_blade =
         atk(%{"taixuan-gong" => 200},
           mapped: %{"force" => "taixuan-gong", "blade" => "taixuan-gong"},
-          neili: 500, weapon_name: "戒刀", weapon_skill_type: "blade", id: "x")
+          neili: 500,
+          weapon_name: "戒刀",
+          weapon_skill_type: "blade",
+          id: "x"
+        )
 
       v = vic(%{}, con: 5)
       assert {62, msg, []} = TaixuanGong.hit_ob(a_sword, v, 200, 0, min_rng())
@@ -501,9 +549,7 @@ defmodule Kantele.Combat.SkillsHitObTest do
     end
 
     test "kuihua-mogong 触发：七门全过 → finger_name 文案 + 自耗/多段 do_attack" do
-      a =
-        atk(%{"kuihua-mogong" => 250},
-          neili: 500, weapon_name: nil, id: "x", action_flag: 1)
+      a = atk(%{"kuihua-mogong" => 250}, neili: 500, weapon_name: nil, id: "x", action_flag: 1)
 
       assert {0, msg, [], extra} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
       # max_rng 下 finger_name 取最后一式「右手食指」
@@ -514,9 +560,7 @@ defmodule Kantele.Combat.SkillsHitObTest do
     end
 
     test "kuihua-mogong 持械时用「手中<兵器>」，不掷 finger_name 随机" do
-      a =
-        atk(%{"kuihua-mogong" => 250},
-          neili: 500, weapon_name: "长剑", id: "x", action_flag: 1)
+      a = atk(%{"kuihua-mogong" => 250}, neili: 500, weapon_name: "长剑", id: "x", action_flag: 1)
 
       assert {0, msg, [], _extra} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
       assert msg =~ "化分为无数身影，手中长剑宛若流星"
@@ -524,11 +568,13 @@ defmodule Kantele.Combat.SkillsHitObTest do
 
     test "kuihua-mogong 负门：busy / rand(2)==0 / dead / db<120 / neili<300 / action_flag==0 / lvl<200" do
       base = fn attrs ->
-        atk(%{"kuihua-mogong" => 250},
+        atk(
+          %{"kuihua-mogong" => 250},
           Map.merge(
             %{neili: 500, weapon_name: nil, id: "x", action_flag: 1},
             Map.new(attrs)
-          ))
+          )
+        )
       end
 
       assert KuihuaMogong.hit_ob(base.(busy: 1), vic(), 200, 0, max_rng()) == {0, nil}
@@ -537,26 +583,37 @@ defmodule Kantele.Combat.SkillsHitObTest do
       assert KuihuaMogong.hit_ob(base.([]), vic(), 100, 0, max_rng()) == {0, nil}
       assert KuihuaMogong.hit_ob(base.(neili: 200), vic(), 200, 0, max_rng()) == {0, nil}
       assert KuihuaMogong.hit_ob(base.(action_flag: 0), vic(), 200, 0, max_rng()) == {0, nil}
+
       assert KuihuaMogong.hit_ob(
-               atk(%{"kuihua-mogong" => 100}, neili: 500, weapon_name: nil, id: "x", action_flag: 1),
-               vic(), 200, 0, max_rng()
+               atk(%{"kuihua-mogong" => 100},
+                 neili: 500,
+                 weapon_name: nil,
+                 id: "x",
+                 action_flag: 1
+               ),
+               vic(),
+               200,
+               0,
+               max_rng()
              ) == {0, nil}
     end
 
     test "kuihua-mogong hit_msg 临时标记已置 → 无文案但多段仍触发" do
       a =
         atk(%{"kuihua-mogong" => 250},
-          neili: 500, weapon_name: nil, id: "x", action_flag: 1,
-          temp: %{"kuihua-mogong/hit_msg" => 1})
+          neili: 500,
+          weapon_name: nil,
+          id: "x",
+          action_flag: 1,
+          temp: %{"kuihua-mogong/hit_msg" => 1}
+        )
 
       assert {0, nil, [], extra} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
       assert extra.extra_attacks.count == 6
     end
 
     test "kuihua-mogong attack_time 上限 9（skill>=360）" do
-      a =
-        atk(%{"kuihua-mogong" => 500},
-          neili: 500, weapon_name: nil, id: "x", action_flag: 1)
+      a = atk(%{"kuihua-mogong" => 500}, neili: 500, weapon_name: nil, id: "x", action_flag: 1)
 
       assert {0, _msg, [], extra} = KuihuaMogong.hit_ob(a, vic(), 200, 0, max_rng())
       assert extra.attacker_neili == 9 * 30
@@ -567,7 +624,11 @@ defmodule Kantele.Combat.SkillsHitObTest do
       a =
         atk(%{"shenghuo-shengong" => 300, "shenghuo-ling" => 200},
           mapped: %{"force" => "shenghuo-shengong", "sword" => "shenghuo-ling"},
-          neili: 500, weapon_name: "圣火令", weapon_skill_type: "sword", id: "x")
+          neili: 500,
+          weapon_name: "圣火令",
+          weapon_skill_type: "sword",
+          id: "x"
+        )
 
       v = vic(%{"force" => 0})
       assert {0, msg, []} = ShenghuoShengong.hit_ob(a, v, 200, 0, max_rng())
@@ -578,12 +639,68 @@ defmodule Kantele.Combat.SkillsHitObTest do
       base =
         atk(%{"shenghuo-shengong" => 300, "shenghuo-ling" => 200},
           mapped: %{"force" => "shenghuo-shengong", "sword" => "shenghuo-ling"},
-          neili: 500, weapon_name: "圣火令", weapon_skill_type: "sword", id: "x")
+          neili: 500,
+          weapon_name: "圣火令",
+          weapon_skill_type: "sword",
+          id: "x"
+        )
 
-      assert ShenghuoShengong.hit_ob(atk(%{"shenghuo-shengong" => 100, "shenghuo-ling" => 200}, mapped: %{"force" => "shenghuo-shengong", "sword" => "shenghuo-ling"}, neili: 500, weapon_name: "圣火令", weapon_skill_type: "sword", id: "x"), vic(%{"force" => 0}), 200, 0, max_rng()) == {0, nil}
-      assert ShenghuoShengong.hit_ob(atk(%{"shenghuo-shengong" => 300, "shenghuo-ling" => 200}, mapped: %{"force" => "shenghuo-shengong", "sword" => "shenghuo-ling"}, neili: 500, weapon_name: nil, weapon_skill_type: nil, id: "x"), vic(%{"force" => 0}), 200, 0, max_rng()) == {0, nil}
-      assert ShenghuoShengong.hit_ob(atk(%{"shenghuo-shengong" => 300, "shenghuo-ling" => 200}, mapped: %{"force" => "shenghuo-shengong", "sword" => "shenghuo-ling"}, neili: 500, weapon_name: "刀", weapon_skill_type: "blade", id: "x"), vic(%{"force" => 0}), 200, 0, max_rng()) == {0, nil}
-      assert ShenghuoShengong.hit_ob(atk(%{"shenghuo-shengong" => 300, "shenghuo-ling" => 200}, mapped: %{"force" => "other", "sword" => "shenghuo-ling"}, neili: 500, weapon_name: "圣火令", weapon_skill_type: "sword", id: "x"), vic(%{"force" => 0}), 200, 0, max_rng()) == {0, nil}
+      assert ShenghuoShengong.hit_ob(
+               atk(%{"shenghuo-shengong" => 100, "shenghuo-ling" => 200},
+                 mapped: %{"force" => "shenghuo-shengong", "sword" => "shenghuo-ling"},
+                 neili: 500,
+                 weapon_name: "圣火令",
+                 weapon_skill_type: "sword",
+                 id: "x"
+               ),
+               vic(%{"force" => 0}),
+               200,
+               0,
+               max_rng()
+             ) == {0, nil}
+
+      assert ShenghuoShengong.hit_ob(
+               atk(%{"shenghuo-shengong" => 300, "shenghuo-ling" => 200},
+                 mapped: %{"force" => "shenghuo-shengong", "sword" => "shenghuo-ling"},
+                 neili: 500,
+                 weapon_name: nil,
+                 weapon_skill_type: nil,
+                 id: "x"
+               ),
+               vic(%{"force" => 0}),
+               200,
+               0,
+               max_rng()
+             ) == {0, nil}
+
+      assert ShenghuoShengong.hit_ob(
+               atk(%{"shenghuo-shengong" => 300, "shenghuo-ling" => 200},
+                 mapped: %{"force" => "shenghuo-shengong", "sword" => "shenghuo-ling"},
+                 neili: 500,
+                 weapon_name: "刀",
+                 weapon_skill_type: "blade",
+                 id: "x"
+               ),
+               vic(%{"force" => 0}),
+               200,
+               0,
+               max_rng()
+             ) == {0, nil}
+
+      assert ShenghuoShengong.hit_ob(
+               atk(%{"shenghuo-shengong" => 300, "shenghuo-ling" => 200},
+                 mapped: %{"force" => "other", "sword" => "shenghuo-ling"},
+                 neili: 500,
+                 weapon_name: "圣火令",
+                 weapon_skill_type: "sword",
+                 id: "x"
+               ),
+               vic(%{"force" => 0}),
+               200,
+               0,
+               max_rng()
+             ) == {0, nil}
+
       # 对手 force 过高：lvl/2+rand(lvl)<=对手force（min_rng 使 rand=0 → 150<=200）
       assert ShenghuoShengong.hit_ob(base, vic(%{"force" => 200}), 200, 0, min_rng()) == {0, nil}
     end
@@ -592,7 +709,11 @@ defmodule Kantele.Combat.SkillsHitObTest do
       a =
         atk(%{"yunv-xinjing" => 300, "force" => 300},
           mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"},
-          neili: 500, weapon_name: "玉女剑", weapon_skill_type: "sword", id: "x")
+          neili: 500,
+          weapon_name: "玉女剑",
+          weapon_skill_type: "sword",
+          id: "x"
+        )
 
       v = vic(%{}, con: 0)
       assert {100, msg, []} = YunvXinjing.hit_ob(a, v, 200, 0, min_rng())
@@ -603,7 +724,11 @@ defmodule Kantele.Combat.SkillsHitObTest do
       a =
         atk(%{"yunv-xinjing" => 300, "force" => 300},
           mapped: %{"force" => "yunv-xinjing", "whip" => "yinsuo-jinling"},
-          neili: 500, weapon_name: "银索金铃", weapon_skill_type: "whip", id: "x")
+          neili: 500,
+          weapon_name: "银索金铃",
+          weapon_skill_type: "whip",
+          id: "x"
+        )
 
       v = vic(%{}, con: 0)
       assert {125, msg, []} = YunvXinjing.hit_ob(a, v, 200, 0, min_rng())
@@ -614,14 +739,71 @@ defmodule Kantele.Combat.SkillsHitObTest do
       base =
         atk(%{"yunv-xinjing" => 300, "force" => 300},
           mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"},
-          neili: 500, weapon_name: "玉女剑", weapon_skill_type: "sword", id: "x")
+          neili: 500,
+          weapon_name: "玉女剑",
+          weapon_skill_type: "sword",
+          id: "x"
+        )
 
       v = vic(%{}, con: 0)
-      assert YunvXinjing.hit_ob(atk(%{"yunv-xinjing" => 100, "force" => 300}, mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"}, neili: 500, weapon_name: "玉女剑", weapon_skill_type: "sword", id: "x"), v, 200, 0, min_rng()) == {0, nil}
-      assert YunvXinjing.hit_ob(atk(%{"yunv-xinjing" => 300, "force" => 300}, mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"}, neili: 200, weapon_name: "玉女剑", weapon_skill_type: "sword", id: "x"), v, 200, 0, min_rng()) == {0, nil}
-      assert YunvXinjing.hit_ob(atk(%{"yunv-xinjing" => 300, "force" => 300}, mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"}, neili: 500, weapon_name: nil, weapon_skill_type: nil, id: "x"), v, 200, 0, min_rng()) == {0, nil}
+
+      assert YunvXinjing.hit_ob(
+               atk(%{"yunv-xinjing" => 100, "force" => 300},
+                 mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"},
+                 neili: 500,
+                 weapon_name: "玉女剑",
+                 weapon_skill_type: "sword",
+                 id: "x"
+               ),
+               v,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
+      assert YunvXinjing.hit_ob(
+               atk(%{"yunv-xinjing" => 300, "force" => 300},
+                 mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"},
+                 neili: 200,
+                 weapon_name: "玉女剑",
+                 weapon_skill_type: "sword",
+                 id: "x"
+               ),
+               v,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
+      assert YunvXinjing.hit_ob(
+               atk(%{"yunv-xinjing" => 300, "force" => 300},
+                 mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"},
+                 neili: 500,
+                 weapon_name: nil,
+                 weapon_skill_type: nil,
+                 id: "x"
+               ),
+               v,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
       assert YunvXinjing.hit_ob(base, v, 200, 0, max_rng()) == {0, nil}
-      assert YunvXinjing.hit_ob(atk(%{"yunv-xinjing" => 300, "force" => 300}, mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"}, neili: 500, weapon_name: "刀", weapon_skill_type: "blade", id: "x"), v, 200, 0, min_rng()) == {0, nil}
+
+      assert YunvXinjing.hit_ob(
+               atk(%{"yunv-xinjing" => 300, "force" => 300},
+                 mapped: %{"force" => "yunv-xinjing", "sword" => "suxin-jian"},
+                 neili: 500,
+                 weapon_name: "刀",
+                 weapon_skill_type: "blade",
+                 id: "x"
+               ),
+               v,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
     end
   end
 
@@ -640,7 +822,10 @@ defmodule Kantele.Combat.SkillsHitObTest do
       assert msg =~ "肋骨断折"
 
       assert BaihuaCuoquan.hit_ob(a, v, 149, 0, min_rng()) == {0, nil}
-      assert BaihuaCuoquan.hit_ob(atk(%{"baihua-cuoquan" => 149}), v, 200, 0, min_rng()) == {0, nil}
+
+      assert BaihuaCuoquan.hit_ob(atk(%{"baihua-cuoquan" => 149}), v, 200, 0, min_rng()) ==
+               {0, nil}
+
       assert BaihuaCuoquan.hit_ob(a, vic(%{}, con: 100), 200, 0, min_rng()) == {0, nil}
     end
 
@@ -653,9 +838,15 @@ defmodule Kantele.Combat.SkillsHitObTest do
 
       # random(5) != 0
       assert CanheZhi.hit_ob(a, v, 300, 0, max_rng()) == {0, nil}
-      assert CanheZhi.hit_ob(atk(%{"canhe-zhi" => 200}, neili: 65), v, 300, 0, min_rng()) == {0, nil}
+
+      assert CanheZhi.hit_ob(atk(%{"canhe-zhi" => 200}, neili: 65), v, 300, 0, min_rng()) ==
+               {0, nil}
+
       assert CanheZhi.hit_ob(a, v, 219, 0, min_rng()) == {0, nil}
-      assert CanheZhi.hit_ob(atk(%{"canhe-zhi" => 139}, neili: 200), v, 300, 0, min_rng()) == {0, nil}
+
+      assert CanheZhi.hit_ob(atk(%{"canhe-zhi" => 139}, neili: 200), v, 300, 0, min_rng()) ==
+               {0, nil}
+
       assert CanheZhi.hit_ob(a, vic(%{}, dex: 100), 300, 0, min_rng()) == {0, nil}
     end
 
@@ -668,13 +859,40 @@ defmodule Kantele.Combat.SkillsHitObTest do
 
       assert msg =~ "封死"
 
-      assert {0, _, [{"busy", %{"rounds" => 7}}], _} =
-               XiaoyaoJian.hit_ob(a, v, 200, 0, max_rng())
+      assert {0, _, [{"busy", %{"rounds" => 7}}], _} = XiaoyaoJian.hit_ob(a, v, 200, 0, max_rng())
 
-      assert XiaoyaoJian.hit_ob(atk(%{"xiaoyao-jian" => 129, "dodge" => 200, "force" => 200}, neili: 200), v, 200, 0, min_rng()) == {0, nil}
-      assert XiaoyaoJian.hit_ob(atk(%{"xiaoyao-jian" => 200, "dodge" => 179, "force" => 200}, neili: 200), v, 200, 0, min_rng()) == {0, nil}
-      assert XiaoyaoJian.hit_ob(atk(%{"xiaoyao-jian" => 200, "dodge" => 200, "force" => 149}, neili: 200), v, 200, 0, min_rng()) == {0, nil}
-      assert XiaoyaoJian.hit_ob(atk(%{"xiaoyao-jian" => 200, "dodge" => 200, "force" => 200}, neili: 149), v, 200, 0, min_rng()) == {0, nil}
+      assert XiaoyaoJian.hit_ob(
+               atk(%{"xiaoyao-jian" => 129, "dodge" => 200, "force" => 200}, neili: 200),
+               v,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
+      assert XiaoyaoJian.hit_ob(
+               atk(%{"xiaoyao-jian" => 200, "dodge" => 179, "force" => 200}, neili: 200),
+               v,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
+      assert XiaoyaoJian.hit_ob(
+               atk(%{"xiaoyao-jian" => 200, "dodge" => 200, "force" => 149}, neili: 200),
+               v,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
+      assert XiaoyaoJian.hit_ob(
+               atk(%{"xiaoyao-jian" => 200, "dodge" => 200, "force" => 200}, neili: 149),
+               v,
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
       assert XiaoyaoJian.hit_ob(a, vic(%{"dodge" => 20}, busy: 2), 200, 0, min_rng()) == {0, nil}
     end
   end
@@ -694,12 +912,34 @@ defmodule Kantele.Combat.SkillsHitObTest do
 
       # 首道门失败 → plain_damage = damage/4
       assert {0, nil, [], %{plain_damage: 25}} = XuantieJian.hit_ob(a, v, 100, 0, min_rng())
+
       assert {0, nil, [], %{plain_damage: 25}} =
-               XuantieJian.hit_ob(atk(%{"xuantie-jian" => 159}, neili: 600, mapped: %{"sword" => "xuantie-jian"}), v, 100, 0, min_rng())
+               XuantieJian.hit_ob(
+                 atk(%{"xuantie-jian" => 159}, neili: 600, mapped: %{"sword" => "xuantie-jian"}),
+                 v,
+                 100,
+                 0,
+                 min_rng()
+               )
+
       assert {0, nil, [], %{plain_damage: 25}} =
-               XuantieJian.hit_ob(atk(%{"xuantie-jian" => 200}, neili: 499, mapped: %{"sword" => "xuantie-jian"}), v, 100, 0, min_rng())
+               XuantieJian.hit_ob(
+                 atk(%{"xuantie-jian" => 200}, neili: 499, mapped: %{"sword" => "xuantie-jian"}),
+                 v,
+                 100,
+                 0,
+                 min_rng()
+               )
+
       assert {0, nil, [], %{plain_damage: 25}} =
-               XuantieJian.hit_ob(atk(%{"xuantie-jian" => 200}, neili: 600, mapped: %{"sword" => "other"}), v, 100, 0, min_rng())
+               XuantieJian.hit_ob(
+                 atk(%{"xuantie-jian" => 200}, neili: 600, mapped: %{"sword" => "other"}),
+                 v,
+                 100,
+                 0,
+                 min_rng()
+               )
+
       assert {0, nil, [], %{plain_damage: 50}} = XuantieJian.hit_ob(a, v, 200, 0, max_rng())
 
       # 门全过但 parry 比较未过 → 不加伤
@@ -730,8 +970,23 @@ defmodule Kantele.Combat.SkillsHitObTest do
       assert msg =~ "剑气横飞"
 
       assert WushenJian.hit_ob(a, v, 134, 0, rng) == {0, nil}
-      assert WushenJian.hit_ob(atk(%{"wushen-jian" => 200}, neili: 499, mapped: %{"sword" => "wushen-jian"}), v, 200, 0, rng) == {0, nil}
-      assert WushenJian.hit_ob(atk(%{"wushen-jian" => 200}, neili: 600, mapped: %{"sword" => "other"}), v, 200, 0, rng) == {0, nil}
+
+      assert WushenJian.hit_ob(
+               atk(%{"wushen-jian" => 200}, neili: 499, mapped: %{"sword" => "wushen-jian"}),
+               v,
+               200,
+               0,
+               rng
+             ) == {0, nil}
+
+      assert WushenJian.hit_ob(
+               atk(%{"wushen-jian" => 200}, neili: 600, mapped: %{"sword" => "other"}),
+               v,
+               200,
+               0,
+               rng
+             ) == {0, nil}
+
       # random(2) != 1
       assert WushenJian.hit_ob(a, v, 200, 0, min_rng()) == {0, nil}
       # case 0
@@ -739,6 +994,7 @@ defmodule Kantele.Combat.SkillsHitObTest do
                2 -> 2
                _ -> 1
              end) == {0, nil}
+
       # case 1 但 con 过高
       assert WushenJian.hit_ob(a, vic(%{}, con: 100), 200, 0, rng) == {0, nil}
     end
@@ -755,8 +1011,22 @@ defmodule Kantele.Combat.SkillsHitObTest do
                YipaiLiangsan.hit_ob(a, vic(%{}, neili: 500), 200, 0, min_rng())
 
       assert YipaiLiangsan.hit_ob(a, vic(%{}, neili: 500), 99, 0, min_rng()) == {0, nil}
-      assert YipaiLiangsan.hit_ob(atk(%{}, jiali: 49, neili: 400), vic(%{}, neili: 500), 200, 0, min_rng()) == {0, nil}
-      assert YipaiLiangsan.hit_ob(atk(%{}, jiali: 100, neili: 299), vic(%{}, neili: 500), 200, 0, min_rng()) == {0, nil}
+
+      assert YipaiLiangsan.hit_ob(
+               atk(%{}, jiali: 49, neili: 400),
+               vic(%{}, neili: 500),
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
+
+      assert YipaiLiangsan.hit_ob(
+               atk(%{}, jiali: 100, neili: 299),
+               vic(%{}, neili: 500),
+               200,
+               0,
+               min_rng()
+             ) == {0, nil}
     end
   end
 end

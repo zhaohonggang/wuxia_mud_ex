@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.RaozhiRoujian do
   @moduledoc """
   柔指柔剑（对照 `kungfu/skill/raozhi-roujian.c`）
-
+  
   剑法载体：`valid_enable("sword")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/raozhi_roujian/`。
-
+  
   学习门槛 `valid_learn/2`（max_neili>=100 / force>=20 / sword>=self）与练招消耗
   `practice_cost`（qi 35 / neili 30）已按 LPC 迁移（2026-10-30）。须持剑检查由 practice 流程把关；招式表已从 LPC 迁移。
   """
@@ -13,7 +13,6 @@ defmodule Kantele.Combat.Skills.RaozhiRoujian do
   use Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -107,7 +106,9 @@ defmodule Kantele.Combat.Skills.RaozhiRoujian do
     end
   end
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 35 / neili 30（须持剑，由 practice 流程把关）"
@@ -127,7 +128,8 @@ defmodule Kantele.Combat.Skills.RaozhiRoujian do
       character.meta.vitals.neili < 40 ->
         {:error, "你的内力不够练绕指柔剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -143,6 +145,6 @@ defmodule Kantele.Combat.Skills.RaozhiRoujian do
   def perform_list() do
     %{"chuan" => Kantele.Combat.Skills.Performs.RaozhiRoujian.Chuan}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

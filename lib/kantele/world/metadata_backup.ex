@@ -60,22 +60,59 @@ defmodule Kantele.World.MetadataBackup do
   defp generate_backup_sql(rows) do
     header =
       "-- character_metadata backup (auto-generated on game start)\n" <>
-      "-- Generated at: #{inspect(DateTime.utc_now())}\n\n"
+        "-- Generated at: #{inspect(DateTime.utc_now())}\n\n"
 
-    columns =
-      [
-        :id, :character_id, :str, :dex, :con, :int, :combat_exp, :potential,
-        :learned_points, :max_neili, :max_jingli, :coins, :bank_coins, :score,
-        :weiwang, :gongxian, :shen, :family, :gender, :skills, :mapped,
-        :performs, :inventory, :equipment, :nickname, :title, :option,
-        :alias_commands, :bag, :quest, :league, :brothers, :spouse, :schedule,
-        :tianshu_books, :jifen, :marks, :env, :personality, :per, :kar,
-        :setup_done, :inserted_at, :updated_at
-      ]
+    columns = [
+      :id,
+      :character_id,
+      :str,
+      :dex,
+      :con,
+      :int,
+      :combat_exp,
+      :potential,
+      :learned_points,
+      :max_neili,
+      :max_jingli,
+      :coins,
+      :bank_coins,
+      :score,
+      :weiwang,
+      :gongxian,
+      :shen,
+      :family,
+      :gender,
+      :skills,
+      :mapped,
+      :performs,
+      :inventory,
+      :equipment,
+      :nickname,
+      :title,
+      :option,
+      :alias_commands,
+      :bag,
+      :quest,
+      :league,
+      :brothers,
+      :spouse,
+      :schedule,
+      :tianshu_books,
+      :jifen,
+      :marks,
+      :env,
+      :personality,
+      :per,
+      :kar,
+      :setup_done,
+      :inserted_at,
+      :updated_at
+    ]
 
     statements =
       Enum.map(rows, fn row ->
         values = Enum.map(columns, fn col -> sql_value(Map.get(row, col)) end)
+
         "INSERT INTO character_metadata (#{Enum.join(columns, ", ")}) VALUES (#{Enum.join(values, ", ")});\n"
       end)
 
@@ -86,6 +123,7 @@ defmodule Kantele.World.MetadataBackup do
   defp sql_value(value) when is_integer(value), do: Integer.to_string(value)
   defp sql_value(value) when is_boolean(value), do: if(value, do: "true", else: "false")
   defp sql_value(value) when is_binary(value), do: quote_string(value)
+
   defp sql_value(value) when is_struct(value) do
     if value.__struct__ == Ecto.DateTime do
       quote_string(Ecto.DateTime.to_iso8601(value))
@@ -93,7 +131,10 @@ defmodule Kantele.World.MetadataBackup do
       quote_string(inspect(value))
     end
   end
-  defp sql_value(value) when is_map(value) or is_list(value), do: quote_string(Jason.encode!(value))
+
+  defp sql_value(value) when is_map(value) or is_list(value),
+    do: quote_string(Jason.encode!(value))
+
   defp sql_value(value), do: quote_string(inspect(value))
 
   defp quote_string(s) do

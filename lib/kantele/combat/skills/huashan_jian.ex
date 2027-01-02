@@ -150,8 +150,7 @@ defmodule Kantele.Combat.Skills.HuashanJian do
       if roll > Skill.skill_of(victim, "force") do
         weapon = Map.get(attacker, :weapon_name) || ""
 
-        {div(damage * 4, 5), "$N手中#{weapon}突然紫色剑气迸发,疾如闪电向$n冲去。\n", [],
-         %{attacker_neili: 60}}
+        {div(damage * 4, 5), "$N手中#{weapon}突然紫色剑气迸发,疾如闪电向$n冲去。\n", [], %{attacker_neili: 60}}
       else
         {0, nil}
       end
@@ -254,5 +253,4 @@ defmodule Kantele.Combat.Skills.HuashanJian do
   # LPC `me->query("max_neili")`：vitals 里的上限值（不在 Stats 里）
   defp max_neili_of(%{meta: %{vitals: %{max_neili: n}}}) when is_integer(n), do: n
   defp max_neili_of(_character), do: nil
-
 end

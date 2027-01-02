@@ -71,7 +71,7 @@ defmodule Kantele.World.RoomActions.Death.Qinglongtan.Move do
 
   defp set_dying_vitals(conn, character) do
     vitals = %{
-      character.meta.vitals || %{}
+      (character.meta.vitals || %{})
       | neili: 0,
         jingli: 0,
         qi: 10,
@@ -83,9 +83,9 @@ defmodule Kantele.World.RoomActions.Death.Qinglongtan.Move do
     character = %{
       character
       | meta: %{
-        character.meta
-        | vitals: vitals
-      }
+          character.meta
+          | vitals: vitals
+        }
     }
 
     put_character(conn, character)

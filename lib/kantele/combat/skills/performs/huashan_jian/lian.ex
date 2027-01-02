@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.HuashanJian.Lian do
   @moduledoc """
   剑掌五连环「lian」（对照 `kungfu/skill/huashan-jian/lian.c`）
-
+  
   门槛：持剑、neili>=160、force>=100、华山剑法>=50、激发 sword 为华山剑法、
   目标存活且战斗中。
   攻击方发 `perform-incoming`；连出 5 击，每击 `random(3)==1` 且目标未忙乱时
   令目标忙乱 1 回合；攻击方扣 120 内力并忙乱 `1+random(3)`。
-
+  
   核对说明：
   - LPC 的 5 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线，无自定义文案）
     折算为每击 `level/10 + random(level/10)` 基础伤害 + 命中判定

@@ -27,13 +27,16 @@ defmodule Kantele.Character.IdleCommandTest do
           case Process.whereis(Presence) do
             pid when is_pid(pid) ->
               if Process.alive?(pid), do: GenServer.stop(Presence, :normal, :infinity)
-            _ -> :ok
+
+            _ ->
+              :ok
           end
         end)
 
       {:error, {:already_started, _pid}} ->
         :ok
     end
+
     :ok
   end
 

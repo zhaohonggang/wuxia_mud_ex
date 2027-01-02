@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.HanbingZhang.Hen do
   @moduledoc """
   perform「踏雪无痕」（source hanbing-zhang/hen.c，inherit F_SSERVER）
-
+  
   门槛（按 `.c` 顺序）：已学此招 → 目标在战斗中 → 空手（主/副兵器皆无）→
   目标未忙乱 → 寒冰掌>=100 → 准备寒冰掌 → 轻功>=150 → 真气>=400 → 目标存活。
   起手广播后按 `random(ap) > 目标 dodge/2`
   （`ap = 寒冰掌 + 轻功/2`）判定：命中则目标忙乱 `ap/40 + 2`、
   攻击方忙乱 1 扣 100 真气；失手则攻击方忙乱 2、扣 30 真气。
-
+  
   核对说明：
   - `.c` 的 `target->is_busy()` 门槛读的是目标忙乱；敌人列表只存引用快照
     （%{id,pid,name,room_id}）时无 busy 可查，此处保守恒判未忙乱（文案照留）；
@@ -226,6 +226,7 @@ defmodule Kantele.Combat.Skills.Performs.HanbingZhang.Hen do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

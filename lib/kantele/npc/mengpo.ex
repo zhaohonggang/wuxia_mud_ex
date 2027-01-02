@@ -114,7 +114,7 @@ defmodule Kantele.NPC.Mengpo do
 
   defp within_cooldown?(%{meta: %{temp: temp}}) when is_map(temp) do
     last = Map.get(temp, :last_eat_mengpo_tang)
-    is_integer(last) and (System.system_time(:second) - last) < @cooldown_sec
+    is_integer(last) and System.system_time(:second) - last < @cooldown_sec
   end
 
   defp within_cooldown?(_), do: false
@@ -138,7 +138,7 @@ defmodule Kantele.NPC.Mengpo do
           created_at: DateTime.utc_now()
         }
 
-        character = %{character | inventory: [instance | (character.inventory || [])]}
+        character = %{character | inventory: [instance | character.inventory || []]}
 
         # 落盘
         Records.save(character)

@@ -167,6 +167,7 @@ defmodule Kantele.World.RoomActions.City.PigRoom do
         topic: "pig/feed_power",
         data: %{amount: amount}
       })
+
       conn
     end
   end
@@ -183,6 +184,7 @@ defmodule Kantele.World.RoomActions.City.PigRoom do
         topic: "pig/stat",
         data: deltas
       })
+
       conn
     end
   end

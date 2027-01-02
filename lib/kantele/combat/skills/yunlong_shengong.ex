@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.YunlongShengong do
   @moduledoc """
   云龙神功（对照 `kungfu/skill/yunlong-shengong.c`）
-
+  
   内功载体：`valid_enable("force")`；仅可学不可练。
   LPC 未声明 `valid_force`，故恒真。
-
+  
   核对说明：
   - LPC `valid_learn` 的「无性」性别限制按 `meta.env[:gender]` 实装（>49 级拒绝）；
     引擎无 LPC `::valid_learn` 的父类附加检查（`can_learn` 系列），此层未迁移。
@@ -60,10 +60,10 @@ end
 defmodule Kantele.Combat.Skills.YunlongShengong.Powerup do
   @moduledoc """
   运功「powerup」（对照 `kungfu/skill/yunlong-shengong/powerup.c`）
-
+  
   取**基本 force** 等级：需 100 内力，耗 100；临时提升 attack=defense=基本内功/3，
   持续 基本内功 秒；战斗中 busy 3 轮。
-
+  
   注：LPC 源码误用 `me->add("force", -100)` 扣除 force 技能等级，本实现按常规扣 neili。
   """
 

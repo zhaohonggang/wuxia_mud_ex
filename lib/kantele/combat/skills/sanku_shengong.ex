@@ -192,34 +192,36 @@ defmodule Kantele.Combat.Skills.SankuShengong.Roar do
       # 引擎未向 perform 暴露房间角色列表（conn.private 无 room_characters），
       # 全房间 AoE 退化为对战斗敌人发 perform-incoming（与 jie/dan 一致；
       # LPC 全房间广播差异记 核对说明）。
-    room_chars = combat.enemies
+      room_chars = combat.enemies
 
-    {_sent, conn, character} = Enum.reduce(room_chars, {[], conn, character}, fn target, {sent, conn, character} ->
-      if target.meta.combat.dead do
-        {sent, conn, character}
-      else
-        # LPC: me->want_kill(ob[i])，攻击方标记对每个受害者的敌意
-        combat = Combat.want_kill(character.meta.combat, target.id)
-        character = %{character | meta: %{character.meta | combat: combat}}
-        conn = put_character(conn, character)
+      {_sent, conn, character} =
+        Enum.reduce(room_chars, {[], conn, character}, fn target, {sent, conn, character} ->
+          if target.meta.combat.dead do
+            {sent, conn, character}
+          else
+            # LPC: me->want_kill(ob[i])，攻击方标记对每个受害者的敌意
+            combat = Combat.want_kill(character.meta.combat, target.id)
+            character = %{character | meta: %{character.meta | combat: combat}}
+            conn = put_character(conn, character)
 
-        send(target.pid, %Event{
-          from_pid: self(),
-          topic: "combat/perform-incoming",
-          data: %{
-            attacker: ref(character),
-            perform_id: @perform,
-            skill: skill,
-            rng: &:rand.uniform/1
-          }
-        })
-        {[target | sent], conn, character}
-      end
-    end)
+            send(target.pid, %Event{
+              from_pid: self(),
+              topic: "combat/perform-incoming",
+              data: %{
+                attacker: ref(character),
+                perform_id: @perform,
+                skill: skill,
+                rng: &:rand.uniform/1
+              }
+            })
 
-    conn
-    |> Broadcast.publish(message, n1: character.name)
-    |> assign(:prompt, false)
+            {[target | sent], conn, character}
+          end
+        end)
+
+      conn
+      |> Broadcast.publish(message, n1: character.name)
+      |> assign(:prompt, false)
     else
       {:error, message} ->
         conn
@@ -239,7 +241,11 @@ defmodule Kantele.Combat.Skills.SankuShengong.Roar do
       conn
     else
       # LPC: ob[i]->kill_ob(me)，受害者对攻击方建立战斗关系（无论是否造成伤害）
-      character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+      character = %{
+        character
+        | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+      }
+
       conn = put_character(conn, character)
 
       max_neili = character.meta.vitals.max_neili

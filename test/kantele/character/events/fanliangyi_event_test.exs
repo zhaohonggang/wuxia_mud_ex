@@ -12,16 +12,14 @@ defmodule Kantele.Character.FanliangyiEventTest do
   @array_key "array/fanliangyi-dao"
 
   defp base_conn(opts \\ []) do
-    stats =
-      %Stats{
-        skills: Keyword.get(opts, :skills, %{"fanliangyi-dao" => 30}),
-        mapped: Keyword.get(opts, :mapped, %{"blade" => "fanliangyi-dao"})
-      }
+    stats = %Stats{
+      skills: Keyword.get(opts, :skills, %{"fanliangyi-dao" => 30}),
+      mapped: Keyword.get(opts, :mapped, %{"blade" => "fanliangyi-dao"})
+    }
 
-    vitals =
-      %Vitals{
-        max_neili: Keyword.get(opts, :max_neili, 100)
-      }
+    vitals = %Vitals{
+      max_neili: Keyword.get(opts, :max_neili, 100)
+    }
 
     equipped =
       if Keyword.get(opts, :wield_blade, true) do
@@ -30,18 +28,16 @@ defmodule Kantele.Character.FanliangyiEventTest do
         %{}
       end
 
-    combat =
-      %Combat{
-        equipped: equipped,
-        buffs: Keyword.get(opts, :buffs, [])
-      }
+    combat = %Combat{
+      equipped: equipped,
+      buffs: Keyword.get(opts, :buffs, [])
+    }
 
-    meta =
-      %PlayerMeta{
-        stats: stats,
-        vitals: vitals,
-        combat: combat
-      }
+    meta = %PlayerMeta{
+      stats: stats,
+      vitals: vitals,
+      combat: combat
+    }
 
     %Conn{
       character: %Character{
@@ -77,11 +73,12 @@ defmodule Kantele.Character.FanliangyiEventTest do
     test "条件全满足：成功加入刀阵，获得临时加成并显示成功文案" do
       conn0 = base_conn()
 
-      conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
-        from_pid: self(),
-        topic: "fanliangyi-dao/array",
-        data: event_data()
-      })
+      conn1 =
+        FanliangyiEvent.array(conn0, %Kalevala.Event{
+          from_pid: self(),
+          topic: "fanliangyi-dao/array",
+          data: event_data()
+        })
 
       text = output_text(conn1)
       assert text =~ "[反两仪刀阵]"
@@ -95,11 +92,12 @@ defmodule Kantele.Character.FanliangyiEventTest do
     test "反两仪刀法等级不足：队友侧静默忽略（提示由队长侧输出）" do
       conn0 = base_conn(skills: %{"fanliangyi-dao" => 29})
 
-      conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
-        from_pid: self(),
-        topic: "fanliangyi-dao/array",
-        data: event_data()
-      })
+      conn1 =
+        FanliangyiEvent.array(conn0, %Kalevala.Event{
+          from_pid: self(),
+          topic: "fanliangyi-dao/array",
+          data: event_data()
+        })
 
       # LPC makearray.c 的 notify_fail 只给队长（调用者）输出，队友侧 array/2 静默
       assert output_text(conn1) == ""
@@ -112,11 +110,12 @@ defmodule Kantele.Character.FanliangyiEventTest do
     test "刀法未映射到反两仪刀法：队友侧静默忽略" do
       conn0 = base_conn(mapped: %{"blade" => "huashan-jian"})
 
-      conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
-        from_pid: self(),
-        topic: "fanliangyi-dao/array",
-        data: event_data()
-      })
+      conn1 =
+        FanliangyiEvent.array(conn0, %Kalevala.Event{
+          from_pid: self(),
+          topic: "fanliangyi-dao/array",
+          data: event_data()
+        })
 
       assert output_text(conn1) == ""
     end
@@ -124,11 +123,12 @@ defmodule Kantele.Character.FanliangyiEventTest do
     test "未持刀：队友侧静默忽略" do
       conn0 = base_conn(wield_blade: false)
 
-      conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
-        from_pid: self(),
-        topic: "fanliangyi-dao/array",
-        data: event_data()
-      })
+      conn1 =
+        FanliangyiEvent.array(conn0, %Kalevala.Event{
+          from_pid: self(),
+          topic: "fanliangyi-dao/array",
+          data: event_data()
+        })
 
       assert output_text(conn1) == ""
     end
@@ -136,11 +136,12 @@ defmodule Kantele.Character.FanliangyiEventTest do
     test "内力上限不足：队友侧静默忽略" do
       conn0 = base_conn(max_neili: 49)
 
-      conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
-        from_pid: self(),
-        topic: "fanliangyi-dao/array",
-        data: event_data()
-      })
+      conn1 =
+        FanliangyiEvent.array(conn0, %Kalevala.Event{
+          from_pid: self(),
+          topic: "fanliangyi-dao/array",
+          data: event_data()
+        })
 
       assert output_text(conn1) == ""
     end
@@ -149,11 +150,12 @@ defmodule Kantele.Character.FanliangyiEventTest do
       buff = %Combat.Buff{key: @array_key, applies: %{attack: 5, defense: 5, damage: 5, armor: 5}}
       conn0 = base_conn(buffs: [buff])
 
-      conn1 = FanliangyiEvent.array(conn0, %Kalevala.Event{
-        from_pid: self(),
-        topic: "fanliangyi-dao/array",
-        data: event_data()
-      })
+      conn1 =
+        FanliangyiEvent.array(conn0, %Kalevala.Event{
+          from_pid: self(),
+          topic: "fanliangyi-dao/array",
+          data: event_data()
+        })
 
       assert output_text(conn1) == ""
     end

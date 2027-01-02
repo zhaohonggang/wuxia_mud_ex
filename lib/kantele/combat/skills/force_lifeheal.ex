@@ -77,9 +77,7 @@ defmodule Kantele.Combat.Skills.Force.Lifeheal do
 
       conn
       |> Broadcast.publish(
-        "$N坐了下来运起#{force_name}，将手掌贴在#{target.name}背心，缓缓地将真气输入#{target.name}体内....\n过了不久，$N额头上冒出豆大的汗珠，#{
-          target.name
-        }吐出一口瘀血，脸色看起来红润多了。\n",
+        "$N坐了下来运起#{force_name}，将手掌贴在#{target.name}背心，缓缓地将真气输入#{target.name}体内....\n过了不久，$N额头上冒出豆大的汗珠，#{target.name}吐出一口瘀血，脸色看起来红润多了。\n",
         n1: character.name,
         n2: target.name
       )

@@ -127,7 +127,10 @@ defmodule Kantele.Character.ZhuneiliCommand do
     new_max_neili = max((vitals.max_neili || 0) - @max_neili_cost, 0)
     new_neili = max(min((vitals.neili || 0) - @neili_cost, new_max_neili), 0)
 
-    character = %{character | meta: %{character.meta | vitals: %{vitals | max_neili: new_max_neili, neili: new_neili}}}
+    character = %{
+      character
+      | meta: %{character.meta | vitals: %{vitals | max_neili: new_max_neili, neili: new_neili}}
+    }
 
     Forging.put(character.id, %{session | can_help: false, point: new_point})
     Records.save(character)

@@ -197,11 +197,13 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Wan do
     #      me->add_temp("apply/damage", count / 2);
     base_attack = Map.get(attacker_fighter.applies, :attack, 0)
     base_damage = Map.get(attacker_fighter.applies, :damage, 0)
-    round_attacker =
-      %Fighter{attacker_fighter
-        | applies:
-            Map.put(attacker_fighter.applies, :attack, base_attack + count)
-            |> Map.put(:damage, base_damage + div(count, 2))}
+
+    round_attacker = %Fighter{
+      attacker_fighter
+      | applies:
+          Map.put(attacker_fighter.applies, :attack, base_attack + count)
+          |> Map.put(:damage, base_damage + div(count, 2))
+    }
 
     # LPC: for (i = 0; i < attack_time; i++) {
     #        if (! me->is_fighting(target)) break;
@@ -219,12 +221,17 @@ defmodule Kantele.Combat.Skills.Performs.JinsheJian.Wan do
             # LPC: if (! target->is_busy() && random(3) == 1) target->start_busy(1);
             character =
               if character.meta.combat.busy == 0 and Engine.rand(rng, 3) == 0 do
-                %{character | meta: %{character.meta | combat: Combat.start_busy(character.meta.combat, 1)}}
+                %{
+                  character
+                  | meta: %{character.meta | combat: Combat.start_busy(character.meta.combat, 1)}
+                }
               else
                 character
               end
 
-            round = Engine.attack_round(round_attacker, Fighter.from_character(character), rng: rng)
+            round =
+              Engine.attack_round(round_attacker, Fighter.from_character(character), rng: rng)
+
             {dmg_acc + round.damage, wound_acc + round.wounded, seg_acc ++ round.segments}
         end
       end)

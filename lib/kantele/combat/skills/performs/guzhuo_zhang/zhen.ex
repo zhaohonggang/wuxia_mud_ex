@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Zhen do
   @moduledoc """
   perform「反璞归真」（source guzhuo-zhang/zhen.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手（主/副兵器皆无）→
   内功>=300 → 内力上限>=3600 → 古拙掌法>=220 → 激发 `strike` 为古拙掌法 →
   准备古拙掌法 → 真气>=500 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Zhen do
   `force + int*8` 判定：命中则目标 qi 伤 `ap + random(ap/2)`、qi 上限伤
   `damage*70/100`；随后变招广播，连出 4 击（每击 1/3 概率令未忙乱的目标忙乱 1），
   攻击方扣 400 真气并忙乱 `2 + random(4)`。
-
+  
   核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 70, "…")`（第 6 参为文案字面量）折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*70/100)` 并广播该文案；
@@ -286,6 +286,7 @@ defmodule Kantele.Combat.Skills.Performs.GuzhuoZhang.Zhen do
     |> Broadcast.publish(msg, bindings)
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

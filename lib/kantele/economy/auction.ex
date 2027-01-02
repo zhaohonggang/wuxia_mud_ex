@@ -192,9 +192,7 @@ defmodule Kantele.Economy.Auction do
 
     if record.now_bidder_id do
       broadcast_auction_message(
-        "#{record.character_name}的#{record.goods_name}与#{record.now_bidder_name}成交#{
-          money_str(record.value)
-        }。"
+        "#{record.character_name}的#{record.goods_name}与#{record.now_bidder_name}成交#{money_str(record.value)}。"
       )
     else
       broadcast_auction_message("#{record.goods_name}无人竞价，流拍。")

@@ -18,11 +18,9 @@ defmodule Kantele.Combat.Skills.HujiaDaofa do
   @impl true
   def main_skill, do: "daojian-guizhen"
 
-
   alias Kantele.Character.Stats
 
   alias Kantele.Combat.Skill
-
 
   @actions [
     %{
@@ -106,8 +104,6 @@ defmodule Kantele.Combat.Skills.HujiaDaofa do
       "skill_name" => "八方藏刀"
     }
   ]
-
-
 
   @ultimate %{
     "action" => "$N凝神静气，使出极招 胡家刀法之极意",
@@ -193,6 +189,7 @@ defmodule Kantele.Combat.Skills.HujiaDaofa do
     force = Skill.skill_of(attacker, "force")
     parry = Skill.skill_of(attacker, "parry")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(blade, 4) + r.(div(blade, 2)),
@@ -214,7 +211,8 @@ defmodule Kantele.Combat.Skills.HujiaDaofa do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够，练不了胡家刀法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 end

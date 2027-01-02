@@ -1,7 +1,7 @@
 defmodule Kantele.World.NpcInitZhuangyuTest do
   @moduledoc """
   #1245 庄允城 `init()` 定向测试（LPC `d/beijing/npc/zhuangyu.c:45-62`）。
-
+  
   覆盖：
     - 威望 <20 → +10、房间广播「江湖威望提高了」、私有 tell 新值；
     - 威望 >=20 → 只 tell 现值，不广播提升；
@@ -20,7 +20,7 @@ defmodule Kantele.World.NpcInitZhuangyuTest do
   alias Kantele.World.NpcInit
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp zhuangyu(world) do
@@ -93,14 +93,13 @@ defmodule Kantele.World.NpcInitZhuangyuTest do
     assert text =~ "\n{name}的江湖威望提高了！\n"
 
     assert_receive %Event{
-                     topic: "npc/init/weiwang",
-                     data: %{weiwang: 15, npc_name: "庄允城"}
-                   }
+      topic: "npc/init/weiwang",
+      data: %{weiwang: 15, npc_name: "庄允城"}
+    }
   end
 
   test "威望不低于 20：不广播提升，只 tell 现值", %{world: world} do
-    assert {:vision, text} =
-             NpcInit.init(zhuangyu(world), player(pid: self(), weiwang: 25))
+    assert {:vision, text} = NpcInit.init(zhuangyu(world), player(pid: self(), weiwang: 25))
 
     assert text =~ "终于有人来救我了"
     refute text =~ "江湖威望提高了"

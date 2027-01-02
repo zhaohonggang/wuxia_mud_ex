@@ -1,10 +1,10 @@
 defmodule Kantele.Combat.Skills.Performs.JingangZhi.Fumo do
   @moduledoc """
   金刚伏魔诀「fumo」（对照 `kungfu/skill/jingang-zhi/fumo.c`）
-
+  
   大力金刚指绝技：须空手，消耗 300 内力发出指劲远程攻击，发起
   `combat/perform-incoming` 事件，由目标侧 `resolve_incoming` 判定命中并施加伤害。
-
+  
   核对说明：
   - LPC 要求 mapped force 为 hunyuan-yiqi/yijinjing/luohan-fumogong，本版保留；
   - LPC 命中/落空分别消耗 300/100，本版统一 300；

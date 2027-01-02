@@ -48,6 +48,7 @@ defmodule Kantele.Character.CatCommand do
 
           true ->
             content = File.read!(file)
+
             conn
             |> render(CommandView, "text", %{text: content})
         end

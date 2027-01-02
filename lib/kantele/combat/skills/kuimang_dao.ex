@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.KuimangDao do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N手中$w斜指，一招「蝰蛇翻身」，反身一顿，一刀向$n的$l撩去",
@@ -144,9 +143,9 @@ defmodule Kantele.Combat.Skills.KuimangDao do
   def perform_list() do
     %{"pan" => Kantele.Combat.Skills.Performs.KuimangDao.Pan}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

@@ -21,11 +21,9 @@ defmodule Kantele.Combat.Skills.FurongJian do
   @impl true
   def main_skill, do: "wushen-jian"
 
-
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -177,5 +175,4 @@ defmodule Kantele.Combat.Skills.FurongJian do
 
   @doc "当前等级对应的招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

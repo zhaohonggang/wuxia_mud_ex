@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.SanwuShou.Wei do
   @moduledoc """
   无所不为「wei」（对照 `kungfu/skill/sanwu-shou/wei.c`）
-
+  
   三无三不手牵制攻击：需持鞭、三无三不手>=70、真气>=100、激发 whip 为三无三不手、
   目标未忙乱且存活。攻击方恒扣 80 真气、忙乱 1；命中判定
   `random(自身combat_exp) > 目标combat_exp/2`：命中令目标忙乱
   `三无三不手/20 + 2` 轮。
-
+  
   核对说明：
   - `.c` 的 `target->is_busy()` 与 `living(target)` 门槛由目标侧
     `combat/perform-incoming` 的 `cond` 兜底（攻击方拿不到目标 meta）；

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HeishaZhang.Cui do
   @moduledoc """
   perform「催魂掌」（source heisha-zhang/cui.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 激发黑砂掌(strike) →
   准备黑砂掌(strike) → 黑砂掌>=100 → 内功>=150 → 真气>=200 → 目标存活。
   攻击方恒忙乱 3。命中判定 `ap/2 + random(ap)` vs 目标 `force`（`ap = strike`）：
   命中则伤害 `ap/2 + random(ap/3)`（qi 伤 + 20% 外伤）、附加 sha_poison
   （`level = jiali + random(jiali)`，`duration = lvl/50 + random(lvl/20)`），
   攻击方扣 100 真气；未命中不扣真气。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->affect_by("sha_poison", …)` 折算为 `ConditionEvent.apply_poison/2`
@@ -247,12 +247,11 @@ defmodule Kantele.Combat.Skills.Performs.HeishaZhang.Cui do
     else
       # LPC: msg += CYN "$n" CYN "见$N" CYN "来势汹涌，奋力格挡，终于化解开来。\n" NOR;
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$n见$N来势汹涌，奋力格挡，终于化解开来。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$n见$N来势汹涌，奋力格挡，终于化解开来。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

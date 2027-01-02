@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ShexingLifan do
   @moduledoc """
   武学实装「shexing-lifan」（源 shexing-lifan.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -35,7 +35,10 @@ defmodule Kantele.Combat.Skills.ShexingLifan do
     else
       mp = Map.get(attacker.skills, "count", 0)
       ap = Map.get(attacker.skills, "dodge", 0) + mp
-      dp = div(Map.get(victim.skills, "dodge", 0) * 2, 5) + Map.get(victim.skills, "shexing-lifan", 0)
+
+      dp =
+        div(Map.get(victim.skills, "dodge", 0) * 2, 5) +
+          Map.get(victim.skills, "shexing-lifan", 0)
 
       if div(ap, 2) + rng.(max(ap, 1)) - 1 < dp do
         {0, shexing_msg(rng)}
@@ -80,7 +83,8 @@ defmodule Kantele.Combat.Skills.ShexingLifan do
       character.meta.vitals.neili < 200 ->
         {:error, "你的内力太差了，不能练习蛇行狸翻。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -92,7 +96,7 @@ defmodule Kantele.Combat.Skills.ShexingLifan do
     "只见$n身行随意转，如同水蛇一般，倏地往一旁挪开了三尺，避过了这一招。\n",
     "可是$n着地一个猛翻，侧身一让，$N这一招扑了个空。\n",
     "却见$n蛮腰摆动，足不点地，往旁窜开数尺，躲了开去。\n",
-    "$n飞身跃起，在半空中一个翻滚，身形一晃，有惊无险地避开了$N这一招。\n",
+    "$n飞身跃起，在半空中一个翻滚，身形一晃，有惊无险地避开了$N这一招。\n"
   ]
 
   @impl true

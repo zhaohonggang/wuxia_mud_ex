@@ -94,7 +94,13 @@ defmodule Kantele.Character.NewsAutoNoticeEvent do
               @nor <>
               " [#{index + 1}] #{pad_trailing(note.title, 40)} #{author_string(note)}" <>
               "#{@wht}『 #{@cyn}#{NewsFormat.ctime_date(note.time)}#{@nor}#{@wht} 』\n" <>
-              @hic <> "≡" <> @hiy <> @rule76 <> @hic <> "≡\n" <> @nor <>
+              @hic <>
+              "≡" <>
+              @hiy <>
+              @rule76 <>
+              @hic <>
+              "≡\n" <>
+              @nor <>
               note.content <> "\n"
 
           conn =

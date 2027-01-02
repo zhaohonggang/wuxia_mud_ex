@@ -19,14 +19,94 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
   # LPC `query_skill_name/1` 从 action 表随机取招式名（lingshe-zhangfa.c:82）。
   # LPC `query_action/2` 亦随机选表中任意一式。EX 用 pick_action/skill_name_random 对齐。
   @actions [
-    %{"action" => "$N使出一招「灵蛇出洞」，手中$w大开大阖扫向$n的$l", "force" => 380, "attack" => 85, "dodge" => 35, "parry" => 50, "damage" => 85, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "灵蛇出洞"},
-    %{"action" => "$N手中$w阵阵风响，一招「摇头摆尾」向$n的$l攻去", "force" => 370, "attack" => 87, "dodge" => 25, "parry" => 45, "damage" => 88, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "摇头摆尾"},
-    %{"action" => "$N举起$w，居高临下使一招「灵蛇下涧」砸向$n的$l", "force" => 365, "attack" => 80, "dodge" => 35, "parry" => 43, "damage" => 80, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "灵蛇下涧"},
-    %{"action" => "$N一招「灵蛇挺身」，手中$w猛烈扫向$n的$l", "force" => 410, "attack" => 85, "dodge" => 35, "parry" => 40, "damage" => 100, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "灵蛇挺身"},
-    %{"action" => "$N使出一招「蛇游蟒走」，$w左右迂回向$n的$l扫去", "force" => 350, "attack" => 89, "dodge" => 35, "parry" => 50, "damage" => 95, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "蛇游蟒走"},
-    %{"action" => "$N手中$w一挥，使出一招「蛇缠左右」，忽左忽右扫向$n的$l", "force" => 340, "attack" => 90, "dodge" => 45, "parry" => 35, "damage" => 110, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "蛇缠左右"},
-    %{"action" => "$N使出一招「巨蟒下山」，高举手中$w，劈头砸向$n的$l", "force" => 390, "attack" => 97, "dodge" => 40, "parry" => 45, "damage" => 115, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "巨蟒下山"},
-    %{"action" => "$N使出一招「灵蛇出洞」，手中$w猛一探，直扫$n的$l", "force" => 410, "attack" => 105, "dodge" => 45, "parry" => 45, "damage" => 135, "lvl" => 0, "damage_type" => "挫伤", "skill_name" => "灵蛇出洞"}
+    %{
+      "action" => "$N使出一招「灵蛇出洞」，手中$w大开大阖扫向$n的$l",
+      "force" => 380,
+      "attack" => 85,
+      "dodge" => 35,
+      "parry" => 50,
+      "damage" => 85,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "灵蛇出洞"
+    },
+    %{
+      "action" => "$N手中$w阵阵风响，一招「摇头摆尾」向$n的$l攻去",
+      "force" => 370,
+      "attack" => 87,
+      "dodge" => 25,
+      "parry" => 45,
+      "damage" => 88,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "摇头摆尾"
+    },
+    %{
+      "action" => "$N举起$w，居高临下使一招「灵蛇下涧」砸向$n的$l",
+      "force" => 365,
+      "attack" => 80,
+      "dodge" => 35,
+      "parry" => 43,
+      "damage" => 80,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "灵蛇下涧"
+    },
+    %{
+      "action" => "$N一招「灵蛇挺身」，手中$w猛烈扫向$n的$l",
+      "force" => 410,
+      "attack" => 85,
+      "dodge" => 35,
+      "parry" => 40,
+      "damage" => 100,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "灵蛇挺身"
+    },
+    %{
+      "action" => "$N使出一招「蛇游蟒走」，$w左右迂回向$n的$l扫去",
+      "force" => 350,
+      "attack" => 89,
+      "dodge" => 35,
+      "parry" => 50,
+      "damage" => 95,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "蛇游蟒走"
+    },
+    %{
+      "action" => "$N手中$w一挥，使出一招「蛇缠左右」，忽左忽右扫向$n的$l",
+      "force" => 340,
+      "attack" => 90,
+      "dodge" => 45,
+      "parry" => 35,
+      "damage" => 110,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "蛇缠左右"
+    },
+    %{
+      "action" => "$N使出一招「巨蟒下山」，高举手中$w，劈头砸向$n的$l",
+      "force" => 390,
+      "attack" => 97,
+      "dodge" => 40,
+      "parry" => 45,
+      "damage" => 115,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "巨蟒下山"
+    },
+    %{
+      "action" => "$N使出一招「灵蛇出洞」，手中$w猛一探，直扫$n的$l",
+      "force" => 410,
+      "attack" => 105,
+      "dodge" => 45,
+      "parry" => 45,
+      "damage" => 135,
+      "lvl" => 0,
+      "damage_type" => "挫伤",
+      "skill_name" => "灵蛇出洞"
+    }
   ]
 
   @impl true
@@ -57,7 +137,9 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
     end
   end
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 60 / neili 69（须持杖，由 practice 流程把关）"
@@ -76,7 +158,8 @@ defmodule Kantele.Combat.Skills.LingsheZhangfa do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练灵蛇杖法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

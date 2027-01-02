@@ -173,11 +173,10 @@ defmodule Kantele.Combat.Skills.Performs.JueqingZhang.Wan do
   # LPC: msg = HIC "\n$N" HIC "一声长啸，……但内中却隐藏无限杀机。\n" NOR;
   # （C 侧各段字面量仅由颜色宏/空白分隔，合并为同一条文案）
   defp apply_effect(conn, character, target) do
-    msg =
-      "\n$N一声长啸，声音震耳欲聋，悲痛欲绝，顿感万念俱灰，猛然间双掌疯狂般的拍向$n，看似杂乱无章，但内中却隐藏无限杀机。\n"
+    msg = "\n$N一声长啸，声音震耳欲聋，悲痛欲绝，顿感万念俱灰，猛然间双掌疯狂般的拍向$n，看似杂乱无章，但内中却隐藏无限杀机。\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -212,9 +211,7 @@ defmodule Kantele.Combat.Skills.Performs.JueqingZhang.Wan do
       Performs.feedback(attacker, 80, 1)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("$n心神惧裂，一时间竟无从应对，竟被困在$N的掌风之中。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("$n心神惧裂，一时间竟无从应对，竟被困在$N的掌风之中。\n", bindings))
       |> put_character(character)
     else
       # LPC: me->start_busy(2); me->add("neili", -30);
@@ -230,6 +227,7 @@ defmodule Kantele.Combat.Skills.Performs.JueqingZhang.Wan do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

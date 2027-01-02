@@ -105,7 +105,8 @@ defmodule Kantele.Character.BrothersCommand do
     _ = Characters.remove_brother(name, self_id)
 
     # 3) rumor 广播（对应 LPC CHANNEL_D->do_channel "rumor"）
-    Kantele.Communication.announce("rumor",
+    Kantele.Communication.announce(
+      "rumor",
       "听说#{self_name}(#{self_id})和#{name}(#{name})割袍断义，断绝了来往。"
     )
 

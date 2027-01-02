@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LingyunJian.Xiao do
   @moduledoc """
   perform「剑气冲霄」（source lingyun-jian/xiao.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持剑类武器 → 凌云剑法>=120 →
   激发 sword 为凌云剑法 → 内功>=120 → 真气>=300 → 目标存活。
   起手广播（兵刃名出现两次，把文案拆成三段）；命中判定 `sword/2 + random(sword)`
   > 目标 `parry`，命中伤害 `sword + random(sword/2)`（40% 外伤比例）、扣 200 真气、
   忙乱 `2+random(4)`；未命中扣 180 真气、忙乱 2。
-
+  
   核对说明：
   - `COMBAT_D->do_damage(WEAPON_ATTACK, damage, 40, msg)` 折算为
     `Vitals.damage(:qi, damage) |> Vitals.wound(:qi, div(damage*40, 100))`；
@@ -165,8 +165,10 @@ defmodule Kantele.Combat.Skills.Performs.LingyunJian.Xiao do
     conn =
       Broadcast.publish(
         conn,
-        "\n$N长叹一声，语调宛然，忽然右手斜指长空，手中" <> weapon_name <>
-          "寒光闪闪，猛然间使出绝招「剑气冲霄」，刹时间剑风凌厉，" <> weapon_name <>
+        "\n$N长叹一声，语调宛然，忽然右手斜指长空，手中" <>
+          weapon_name <>
+          "寒光闪闪，猛然间使出绝招「剑气冲霄」，刹时间剑风凌厉，" <>
+          weapon_name <>
           "以直冲云霄之势，斩向$n\n。",
         n1: character.name,
         n2: target.name
@@ -236,6 +238,7 @@ defmodule Kantele.Combat.Skills.Performs.LingyunJian.Xiao do
   defp miss_message do
     "然而$n眼明手快，侧身一跳躲过$N这一剑。\n"
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

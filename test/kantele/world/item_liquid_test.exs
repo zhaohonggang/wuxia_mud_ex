@@ -84,7 +84,8 @@ defmodule Kantele.World.Item.LiquidTest do
     end
 
     test "name/type 为 nil 时不写键（避免存 nil 覆盖定义回退）" do
-      updated = Liquid.put_state(instance(), %{remaining: 1, name: nil, type: nil, drunk_apply: 0})
+      updated =
+        Liquid.put_state(instance(), %{remaining: 1, name: nil, type: nil, drunk_apply: 0})
 
       assert updated.meta["liquid_remaining"] == 1
       refute Map.has_key?(updated.meta, "liquid_name")
@@ -138,7 +139,9 @@ defmodule Kantele.World.Item.LiquidTest do
     end
 
     test "serialize → restore 往返一致" do
-      inst = Liquid.put_state(instance(), %{remaining: 9, name: "米酒", type: "alcohol", drunk_apply: 3})
+      inst =
+        Liquid.put_state(instance(), %{remaining: 9, name: "米酒", type: "alcohol", drunk_apply: 3})
+
       entry = Map.merge(%{"item_id" => inst.item_id}, Liquid.serialize(inst))
       restored = Liquid.restore(instance(), entry)
 

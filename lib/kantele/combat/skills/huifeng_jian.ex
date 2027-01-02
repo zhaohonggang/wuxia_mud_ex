@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.HuifengJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N剑尖剑芒暴长，一招「清风袭月」，手中$w自左下大开大阖，一剑\n向右上向$n的$l",
@@ -93,8 +92,6 @@ defmodule Kantele.Combat.Skills.HuifengJian do
       "skill_name" => "天地鹤翔"
     }
   ]
-
-
 
   @ultimate %{
     "action" => "$N凝神静气，使出极招 回风拂柳剑之极意",
@@ -196,6 +193,7 @@ defmodule Kantele.Combat.Skills.HuifengJian do
     parry = Skill.skill_of(attacker, "parry")
     sword = Skill.skill_of(attacker, "sword")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(sword, 4) + r.(div(sword, 2)),
@@ -204,5 +202,4 @@ defmodule Kantele.Combat.Skills.HuifengJian do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

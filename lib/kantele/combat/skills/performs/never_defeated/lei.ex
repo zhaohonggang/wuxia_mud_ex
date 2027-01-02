@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Lei do
   @moduledoc """
   perform「天打雷劈」（对照 `kungfu/skill/never-defeated/perform/lei.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 不败神功>=150 → 手持兵刃 →
   真气>=300 → 目标存活。
   起手文案（含武器名 `weapon->name()`）在攻击方广播；攻击方无条件扣 60 真气、
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Lei do
   - `dp >= 100` → 「使出平生所学，奋力化解，没出一点差错。」；
   - 否则 `random(ap) > dp` → 「平生何曾见过这样的招数…颓然倒地！」并**目标即死**；
   - 否则 → 「大吃一惊，连忙胡乱抵挡，居然没有一点伤害，侥幸得脱！」。
-
+  
   核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
@@ -226,6 +226,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Lei do
         )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // lei.c 天打雷劈
   # 

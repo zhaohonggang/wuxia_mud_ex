@@ -41,7 +41,12 @@ defmodule Kantele.World.NpcActionDispatcher do
   不启动房间进程的情况下验证「NPC 动词表」取数路径。生产环境引擎不填
   `conn.private.room`，故默认走房间进程查询。
   """
-  def dispatch(conn, text, lookup_fun \\ &NpcActionHandlers.lookup/2, chars_fun \\ &room_characters/1) do
+  def dispatch(
+        conn,
+        text,
+        lookup_fun \\ &NpcActionHandlers.lookup/2,
+        chars_fun \\ &room_characters/1
+      ) do
     case resolve(conn, text, lookup_fun, chars_fun) do
       {:handled, {module, function}, params} ->
         case apply(module, function, [conn, params]) do

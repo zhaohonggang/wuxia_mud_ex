@@ -47,8 +47,10 @@ defmodule Kantele.World.RoomActions.Huashan.Jianzhong.Jump do
             Helpers.render_to_player(conn, @busy)
 
           true ->
-            meta =
-              %{character.meta | combat: Combat.start_busy(character.meta.combat, 1 + :rand.uniform(3))}
+            meta = %{
+              character.meta
+              | combat: Combat.start_busy(character.meta.combat, 1 + :rand.uniform(3))
+            }
 
             conn = put_character(conn, %{character | meta: meta})
 
@@ -66,5 +68,6 @@ defmodule Kantele.World.RoomActions.Huashan.Jianzhong.Jump do
 
   defp current(%{private: %{update_character: character}}) when not is_nil(character),
     do: character
+
   defp current(%{character: character}), do: character
 end

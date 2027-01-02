@@ -80,7 +80,9 @@ defmodule Kantele.World.NpcActions.Yitian do
   # ---- 玩家侧入口 ----
 
   @impl true
-  def run(conn, %{verb: "bi", room_id: room_id}) when is_binary(room_id), do: attempt(room_id, conn)
+  def run(conn, %{verb: "bi", room_id: room_id}) when is_binary(room_id),
+    do: attempt(room_id, conn)
+
   def run(_conn, _params), do: :not_handled
 
   # 按链条顺序逐关试：跳过未在场/已倒下的 NPC；守卫拒了即消费命令

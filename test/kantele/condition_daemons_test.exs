@@ -308,15 +308,21 @@ defmodule Kantele.ConditionDaemonsTest do
     end
 
     test "ill_kesou update_condition：每跳减一，< 1 到期" do
-      assert {:continue, %{"duration" => 2}} = Kantele.Illness.update_condition(%{"duration" => 3})
-      assert {:continue, %{"duration" => 1}} = Kantele.Illness.update_condition(%{"duration" => 2})
+      assert {:continue, %{"duration" => 2}} =
+               Kantele.Illness.update_condition(%{"duration" => 3})
+
+      assert {:continue, %{"duration" => 1}} =
+               Kantele.Illness.update_condition(%{"duration" => 2})
+
       assert {:expire} = Kantele.Illness.update_condition(%{"duration" => 1})
       assert {:expire} = Kantele.Illness.update_condition(%{"duration" => 0})
       assert {:expire} = Kantele.Illness.update_condition(%{})
     end
 
     test "ill_shanghan update_condition：每跳减一，< 1 到期" do
-      assert {:continue, %{"duration" => 4}} = Kantele.Illness.update_condition(%{"duration" => 5})
+      assert {:continue, %{"duration" => 4}} =
+               Kantele.Illness.update_condition(%{"duration" => 5})
+
       assert {:expire} = Kantele.Illness.update_condition(%{"duration" => 1})
     end
 
@@ -359,7 +365,11 @@ defmodule Kantele.ConditionDaemonsTest do
     test "dispel_condition/2：自身驱散，火候 + 内力均达标即成功" do
       # duration=10：need_lvl = 70, need_neili = 100
       assert {:ok, msg} =
-               Kantele.Illness.dispel_condition(%{"duration" => 10}, %{force: 70, neili: 100, self?: true})
+               Kantele.Illness.dispel_condition(%{"duration" => 10}, %{
+                 force: 70,
+                 neili: 100,
+                 self?: true
+               })
 
       assert msg =~ "此症被消除了"
     end
@@ -367,7 +377,11 @@ defmodule Kantele.ConditionDaemonsTest do
     test "dispel_condition/2：自身驱散，火候不足则失败" do
       # need_lvl = 70，force = 69
       assert {:fail, msg} =
-               Kantele.Illness.dispel_condition(%{"duration" => 10}, %{force: 69, neili: 1000, self?: true})
+               Kantele.Illness.dispel_condition(%{"duration" => 10}, %{
+                 force: 69,
+                 neili: 1000,
+                 self?: true
+               })
 
       assert msg =~ "内功火候尚有欠缺"
     end
@@ -375,7 +389,11 @@ defmodule Kantele.ConditionDaemonsTest do
     test "dispel_condition/2：自身驱散，内力不足则失败" do
       # need_neili = 100，neili = 99
       assert {:fail, msg} =
-               Kantele.Illness.dispel_condition(%{"duration" => 10}, %{force: 70, neili: 99, self?: true})
+               Kantele.Illness.dispel_condition(%{"duration" => 10}, %{
+                 force: 70,
+                 neili: 99,
+                 self?: true
+               })
 
       assert msg =~ "内力现在不足"
     end
@@ -408,7 +426,12 @@ defmodule Kantele.ConditionDaemonsTest do
     end
 
     test "Conditions 引擎集成：ill_kesou 走注册表 daemon，递减后移除" do
-      s = %{conditions: %{"ill_kesou" => %{"duration" => 2}}, cond_applyer: nil, attributes: %{qi: 1000}}
+      s = %{
+        conditions: %{"ill_kesou" => %{"duration" => 2}},
+        cond_applyer: nil,
+        attributes: %{qi: 1000}
+      }
+
       daemon = &ConditionRegistry.daemon/1
 
       {s, live?} = Conditions.update_condition(s, daemon)

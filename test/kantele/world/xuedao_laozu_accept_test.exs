@@ -2,7 +2,7 @@ defmodule Kantele.World.XuedaoLaozuAcceptTest do
   @moduledoc """
   血刀老祖（`xuedao_laozu`）accept_object（对应 LPC
   `kungfu/class/xuedao/laozu.c:817-837`）。
-
+  
   - `XuedaoLaozuAccept.handle/5`（NPC 进程侧）：非血刀 -> 拒收（`give/result` ok:false）；
     血刀 -> 按是否嫡传选台词，发 `give_character_object/result`（ok:true，destruct 等价）
     由玩家进程移除实例。
@@ -222,7 +222,7 @@ defmodule Kantele.World.XuedaoLaozuAcceptTest do
   end
 
   defp clone_lib_laozu do
-    world = Kantele.World.Loader.load()
+    world = Kantele.World.TestWorld.load()
     zone = Enum.find(world.zones, &(&1.id == "clone_lib"))
 
     zone.characters

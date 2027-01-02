@@ -66,8 +66,7 @@ defmodule Kantele.Character.HandCommand do
       true ->
         item = equipped_item(character, Map.get(holding, :name))
         combat = Combat.unequip(character.meta.combat, :handing)
-        conn =
-          put_character(conn, %{character | meta: %{character.meta | combat: combat}})
+        conn = put_character(conn, %{character | meta: %{character.meta | combat: combat}})
 
         text =
           case item do
@@ -97,8 +96,7 @@ defmodule Kantele.Character.HandCommand do
               old = Map.get(combat.equipped, :handing)
               old_item = equipped_item(character, Map.get(old, :name))
               combat = Combat.unequip(combat, :handing)
-              conn =
-                put_character(conn, %{character | meta: %{character.meta | combat: combat}})
+              conn = put_character(conn, %{character | meta: %{character.meta | combat: combat}})
 
               text =
                 case old_item do
@@ -170,7 +168,9 @@ defmodule Kantele.Character.HandCommand do
 
   defp with_item(conn, character, item_name, callback) do
     case find_instance(character.inventory, item_name) do
-      nil -> render_error(conn, "你的身上没有这样东西。\n")
+      nil ->
+        render_error(conn, "你的身上没有这样东西。\n")
+
       item_instance ->
         item = Kantele.World.Item.fetch(item_instance.item_id)
         callback.(item)
@@ -212,6 +212,7 @@ defmodule Kantele.Character.HandCommand do
 
       template ->
         text = String.replace(template, "{name}", item.name)
+
         conn
         |> publish_message(
           "rooms:#{conn.character.room_id}",
@@ -227,6 +228,7 @@ defmodule Kantele.Character.HandCommand do
 
   defp equip_message(item, keys) do
     messages = Map.get(item.meta, :messages) || %{}
+
     Enum.find_value(keys, fn key ->
       case Map.get(messages, key) do
         template when is_binary(template) and template != "" -> template

@@ -17,10 +17,11 @@ defmodule Kantele.World.SkyCommentsTest do
     stats = %{
       Stats.new()
       | combat_exp: Keyword.get(opts, :combat_exp, 3_000_000),
-        skills: Map.merge(
-          %{"force" => Keyword.get(opts, :force, 400), "dodge" => 100},
-          Keyword.get(opts, :skills, %{})
-        )
+        skills:
+          Map.merge(
+            %{"force" => Keyword.get(opts, :force, 400), "dodge" => 100},
+            Keyword.get(opts, :skills, %{})
+          )
     }
 
     vitals =
@@ -60,7 +61,7 @@ defmodule Kantele.World.SkyCommentsTest do
   end
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp loaded(world, key) do
@@ -123,16 +124,29 @@ defmodule Kantele.World.SkyCommentsTest do
     kou = character(world, "寇仲")
     xu = character(world, "徐子陵")
 
-    assert Enum.any?(kou.meta.coagents, &(&1["id"] == "xu ziling" and &1["startroom"] == "sky:sky4" and &1["help_msg"] =~ "阁下欺人太甚"))
-    assert Enum.any?(xu.meta.coagents, &(&1["id"] == "kou zhong" and &1["startroom"] == "sky:sky4" and &1["help_msg"] =~ "阁下欺人太甚"))
+    assert Enum.any?(
+             kou.meta.coagents,
+             &(&1["id"] == "xu ziling" and &1["startroom"] == "sky:sky4" and
+                 &1["help_msg"] =~ "阁下欺人太甚")
+           )
+
+    assert Enum.any?(
+             xu.meta.coagents,
+             &(&1["id"] == "kou zhong" and &1["startroom"] == "sky:sky4" and
+                 &1["help_msg"] =~ "阁下欺人太甚")
+           )
 
     attacker = %{id: "player:sky", pid: self(), name: "测试玩家", room_id: "sky:sky4"}
     c = conn(player(room_id: "sky:sky4"))
 
     helped =
       CoagentEvent.help(c, %{
-        data: %{attacker: attacker, mate_room: "sky:sky4", mate_name: "寇仲",
-                help_msg: "{npc}大怒道：阁下欺人太甚，别怪我无情！\n"}
+        data: %{
+          attacker: attacker,
+          mate_room: "sky:sky4",
+          mate_name: "寇仲",
+          help_msg: "{npc}大怒道：阁下欺人太甚，别怪我无情！\n"
+        }
       })
 
     assert vision(helped) =~ "大怒道：阁下欺人太甚，别怪我无情！"
@@ -146,7 +160,9 @@ defmodule Kantele.World.SkyCommentsTest do
     item = loaded(world, "heshibi")
     instance = %Kalevala.World.Item.Instance{id: "inst:heshibi", item_id: "sky:heshibi"}
 
-    c = conn(player(inventory: [instance]), sky_xi_tick: 0, sky_xi_roll: {35_000, 6_000, 350, 320})
+    c =
+      conn(player(inventory: [instance]), sky_xi_tick: 0, sky_xi_roll: {35_000, 6_000, 350, 320})
+
     params = %{trailing: "heshi", item: item, instance: instance, handler: "do_xi_heshibi"}
 
     assert text(SkyXi.run(c, %{params | trailing: "wrong"})) == "你要干什么？\n"
@@ -163,11 +179,16 @@ defmodule Kantele.World.SkyCommentsTest do
     issued_at = Map.get(current(started).meta.temp, "sky_xi/issued_at")
 
     data = %{kind: "heshibi", step: 1, issued_at: issued_at, instance_id: instance.id, tick_ms: 0}
-    chain = Enum.reduce(1..7, started, fn step_no, acc ->
-      SkyXiStepEvent.step(conn(current(acc), %{sky_xi_tick: 0, sky_xi_roll: {35_000, 6_000, 350, 320}}), %{
-        data: %{data | step: step_no}
-      })
-    end)
+
+    chain =
+      Enum.reduce(1..7, started, fn step_no, acc ->
+        SkyXiStepEvent.step(
+          conn(current(acc), %{sky_xi_tick: 0, sky_xi_roll: {35_000, 6_000, 350, 320}}),
+          %{
+            data: %{data | step: step_no}
+          }
+        )
+      end)
 
     assert vision(chain) =~ "光华稍退"
     assert vision(chain) =~ "变成了一堆粉末"
@@ -231,7 +252,14 @@ defmodule Kantele.World.SkyCommentsTest do
     assert {:done, busy_conn} = ItemEats.eat(busy, pill_inst, pill, current(busy))
     assert text(busy_conn) == "急什么，小心别噎着了。\n"
 
-    {:done, ate} = ItemEats.eat(conn(player(inventory: [pill_inst])), pill_inst, pill, player(inventory: [pill_inst]))
+    {:done, ate} =
+      ItemEats.eat(
+        conn(player(inventory: [pill_inst])),
+        pill_inst,
+        pill,
+        player(inventory: [pill_inst])
+      )
+
     assert vision(ate) =~ "吃下一粒天霞神丹"
     assert current(ate).meta.vitals.qi == 5000
     assert current(ate).meta.combat.busy == 6

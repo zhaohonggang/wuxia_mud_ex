@@ -150,11 +150,9 @@ defmodule Kantele.World.BoardSystemTest do
 
   describe "BoardService 留言存取" do
     test "留言时间单调递增" do
-      {:ok, first} =
-        BoardService.add_note("baituo_b", %{title: "一", author: "甲-jia", msg: "正文一"})
+      {:ok, first} = BoardService.add_note("baituo_b", %{title: "一", author: "甲-jia", msg: "正文一"})
 
-      {:ok, second} =
-        BoardService.add_note("baituo_b", %{title: "二", author: "乙-yi", msg: "正文二"})
+      {:ok, second} = BoardService.add_note("baituo_b", %{title: "二", author: "乙-yi", msg: "正文二"})
 
       assert second.time > first.time
       assert length(BoardService.notes("baituo_b")) == 2
@@ -353,13 +351,20 @@ defmodule Kantele.World.BoardSystemTest do
       assert BoardDisplay.short_text(item, player()) == "欧阳世家留言板 [ 没有任何留言 ]"
 
       {:ok, first} = BoardService.add_note("baituo_b", %{title: "一", author: "甲-jia", msg: "正文一"})
-      {:ok, _second} = BoardService.add_note("baituo_b", %{title: "二", author: "乙-yi", msg: "正文二"})
+
+      {:ok, _second} =
+        BoardService.add_note("baituo_b", %{title: "二", author: "乙-yi", msg: "正文二"})
 
       text = strip_ansi(BoardDisplay.short_text(item, player()))
       assert text == "欧阳世家留言板 [ 2 张留言，2 张未读]"
 
       read_player = player()
-      read_player = %{read_player | meta: %{read_player.meta | env: %{board_last_read: %{"baituo_b" => first.time}}}}
+
+      read_player = %{
+        read_player
+        | meta: %{read_player.meta | env: %{board_last_read: %{"baituo_b" => first.time}}}
+      }
+
       text2 = strip_ansi(BoardDisplay.short_text(item, read_player))
       assert text2 == "欧阳世家留言板 [ 2 张留言，1 张未读]"
     end
@@ -376,7 +381,11 @@ defmodule Kantele.World.BoardSystemTest do
       assert text =~ "[ 1]  一"
       assert text =~ "甲-jia"
 
-      assert BoardDisplay.long_text(item, player(room_id: "wizard:noname_room"), "wizard:noname_room") =~
+      assert BoardDisplay.long_text(
+               item,
+               player(room_id: "wizard:noname_room"),
+               "wizard:noname_room"
+             ) =~
                "该留言版只有巫师才能查阅。"
     end
   end

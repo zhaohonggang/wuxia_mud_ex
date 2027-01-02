@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.BaishengDaofa.Heng do
   @moduledoc """
   横扫千军「heng」（对照 `kungfu/skill/baisheng-daofa/heng.c`）
-
+  
   百胜刀法必杀绝招：须持 blade 类武器，发起 `combat/perform-incoming` 事件，
   由目标侧 `resolve_incoming` 判定命中并施加伤害。
-
+  
   门槛（攻击方，逐条对齐 LPC）：目标在战斗中、手持 blade 类武器、
   `baisheng-daofa>=150`、`mapped("blade")=="baisheng-daofa"`、`force>=200`、
   `neili>=500`。
-
+  
   攻击方按 `query("character")` 选起手文案（`光明磊落` 额外 `ap += ap/4`）、
   发 `perform-incoming`；目标侧按 `ap/2 + rand(ap) > dp`
   （ap=blade+str*5，dp=force+str*5）判定：
@@ -16,7 +16,7 @@ defmodule Kantele.Combat.Skills.Performs.BaishengDaofa.Heng do
     追加 `final` 文案：`ap/3>dp` → `就此毙命！`（目标即死）；
     `ap/2>dp` 且目标持械 → `<目标兵器>再也拿捏不住，应声而出。`；
   - 未中：`$n奋力招架，硬生生的挡住了这令天地失色之必杀一击！`，扣 150 内力、忙乱 4。
-
+  
   核对说明：
   - LPC `final` 分支的 `weapon->move(environment(me))`（缴械落地）本版仅保留文案，
     未实现实际移出（沿用 shenmen_jian/ci 先例）。

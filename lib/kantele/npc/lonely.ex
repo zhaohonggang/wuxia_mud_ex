@@ -69,11 +69,12 @@ defmodule Kantele.NPC.Lonely do
 
     case NpcAttack.kill_ob(npc, asker) do
       :ok ->
-        if pid = asker.pid, do:
-          send(
-            pid,
-            {:room_message, "高处不胜寒冷笑道：要精元丹？先接我几招再说！\n"}
-          )
+        if pid = asker.pid,
+          do:
+            send(
+              pid,
+              {:room_message, "高处不胜寒冷笑道：要精元丹？先接我几招再说！\n"}
+            )
 
         :ok
 

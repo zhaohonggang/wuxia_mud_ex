@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.WoshiZhang do
   @moduledoc """
   武学实装「woshi-zhang」（源 woshi-zhang.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -125,7 +125,8 @@ defmodule Kantele.Combat.Skills.WoshiZhang do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力太差，无法继续练习握石掌。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -135,10 +136,10 @@ defmodule Kantele.Combat.Skills.WoshiZhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练「握石掌」必须空手。\n"}
 
-      (Stats.skill(stats, "sanhua-zhang") < 80) and (Stats.skill(stats, "banruo-zhang") < 80) ->
+      Stats.skill(stats, "sanhua-zhang") < 80 and Stats.skill(stats, "banruo-zhang") < 80 ->
         {:error, "你得必须先精通散花掌、般若掌中的一种才能继续学习高深的掌法。\n"}
 
       Stats.skill(stats, "force") < 80 ->

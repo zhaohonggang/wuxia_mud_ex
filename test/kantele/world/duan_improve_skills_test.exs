@@ -1,7 +1,7 @@
 defmodule Kantele.World.DuanImproveSkillsTest do
   @moduledoc """
   #846 大理段氏 14 条 `sect_master_grant` 的 `improve_skills` 逐技能提升量核对。
-
+  
   LPC 权威：`kungfu/class/duan/*.c` 每次 `me->improve_skill(skill, 1500000)`
   在 ex 引擎中对应数组中的一项 +1；重复调用必须以重复元素保留。
   """
@@ -77,7 +77,7 @@ defmodule Kantele.World.DuanImproveSkillsTest do
   ]
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp config(world, name, room, key) do

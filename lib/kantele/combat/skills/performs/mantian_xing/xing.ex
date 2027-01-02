@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
   @moduledoc """
   perform「穹外飞星」（对照 `kungfu/skill/mantian-xing/xing.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 手持 throwing 类暗器 →
   暗器余量>=15 → 满天星>=80 → 内功>=150 → 内力上限>=1200 → 真气>=150 →
   目标未中 `feixing` → 目标存活。
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
   qi 上限伤 50，并挂 `feixing` 减益（attack/dodge -70、parry -20，
   `2 + random(满天星/15)` 秒后由 `back` 恢复）；否则目标 qi 伤 100、上限伤 40、
   攻击方忙乱 `1 + random(2)`；未命中则攻击方忙乱 3。
-
+  
   核对说明：
   - 起手文案（含两次 `weapon->name()`）在攻击方广播；命中/未命中分支文案在目标侧
     广播（exp/parry 需双方数据，只能在目标侧判定）；`.c` 是累积到 `msg` 后一次
@@ -209,7 +209,8 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
       Broadcast.publish(
         conn,
         "$N蓦地飞身跃起，十指箕张，施出#{@move_name}将手中" <>
-          anqi_name <> "尽数凌空射出。\n霎时破空声骤响，" <>
+          anqi_name <>
+          "尽数凌空射出。\n霎时破空声骤响，" <>
           anqi_name <> "便如同陨星飞坠一般，笼罩$n各处大穴！\n",
         n1: character.name,
         n2: target.name
@@ -269,9 +270,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
       conn
     else
       if Combat.buff_active?(character.meta.combat, @feixing_key) do
-        render(conn, CommandView, "text",
-          text: "对方已经中了你的绝招，现在是废人一个，赶快进攻吧！\n"
-        )
+        render(conn, CommandView, "text", text: "对方已经中了你的绝招，现在是废人一个，赶快进攻吧！\n")
       else
         do_resolve_incoming(conn, character, attacker, data)
       end
@@ -294,7 +293,19 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
     if div(my_exp, 2) + Engine.rand(rng, div(my_exp * 3, 2)) > ob_exp do
       # LPC: if (target->query_skill("parry") < me->query_skill("throwing"))
       if Stats.skill(stats, "parry") < throwing do
-        hit_vital(conn, character, attacker, bindings, rng, skill, my_exp, ob_exp, jiali, anqi_name, anqi_unit)
+        hit_vital(
+          conn,
+          character,
+          attacker,
+          bindings,
+          rng,
+          skill,
+          my_exp,
+          ob_exp,
+          jiali,
+          anqi_name,
+          anqi_unit
+        )
       else
         light_wound(conn, character, attacker, bindings, rng)
       end
@@ -307,7 +318,19 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
   end
 
   # 命中要穴：枚数随机链 → n；qi 伤 150 + hit_ob 折算；挂 feixing 减益。
-  defp hit_vital(conn, character, attacker, bindings, rng, skill, my_exp, ob_exp, jiali, anqi_name, anqi_unit) do
+  defp hit_vital(
+         conn,
+         character,
+         attacker,
+         bindings,
+         rng,
+         skill,
+         my_exp,
+         ob_exp,
+         jiali,
+         anqi_name,
+         anqi_unit
+       ) do
     # LPC: n = 2 + random(2);
     #      if (random(my_exp) > ob_exp) n += 1 + random(2);
     #      if (random(my_exp / 2) > ob_exp) n += 1 + random(2);
@@ -360,9 +383,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
 
     conn
     |> Broadcast.publish(text, bindings)
-    |> render(CommandView, "text",
-      text: "你现在要穴受到重损，乃至全身乏力，提不上半点力道！\n"
-    )
+    |> render(CommandView, "text", text: "你现在要穴受到重损，乃至全身乏力，提不上半点力道！\n")
     |> Broadcast.publish("你心知刚才这招已打中对方要寒，不禁暗自冷笑。\n", bindings)
   end
 
@@ -380,8 +401,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
     p = div(vitals.qi * 100, max(vitals.max_qi, 1))
     suffix = "( $n" <> Messages.eff_status_msg(p) <> " )\n"
 
-    text =
-      "$n集中生智，双手画圈回旋挥舞，拨弄开了要害处的杀着，可还是受了点轻伤。\n" <> suffix
+    text = "$n集中生智，双手画圈回旋挥舞，拨弄开了要害处的杀着，可还是受了点轻伤。\n" <> suffix
 
     # LPC: me->start_busy(1 + random(2));
     Performs.feedback(attacker, 0, 1 + Engine.rand(rng, 2))
@@ -393,9 +413,7 @@ defmodule Kantele.Combat.Skills.Performs.MantianXing.Xing do
 
     conn
     |> Broadcast.publish(text, bindings)
-    |> render(CommandView, "text",
-      text: "你只觉全身几处一阵刺痛，知道自己虽被击中，但却是避开了要穴。\n"
-    )
+    |> render(CommandView, "text", text: "你只觉全身几处一阵刺痛，知道自己虽被击中，但却是避开了要穴。\n")
   end
 
   # LPC: call_out("back", …) 到期恢复 add_temp 并 tell_object。

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.RiyueBian.He do
   @moduledoc """
   合字诀「he」（对照 `kungfu/skill/riyue-bian/he.c`）
-
+  
   攻击型绝招：鞭、日月鞭法>=120、neili>=350、激发 whip=日月鞭法、
   目标存活且战斗中。攻击方发 `perform-incoming`；目标侧掷 `whip/2 + random(whip*2)`
   对抗其 parry：命中 `attack_time = 5 + random(whip/45)`（上限 10）、
   `count = whip/5`；失手 `attack_time = 5`、`count = 0`。
   攻击方按 `attack_time*20` 扣内力、busy `1+random(attack_time)`。
-
+  
   核对说明：LPC `do_attack` 逐次连击与 `apply/attack` 临时加成
   未建模，折算为一次合计伤害；`living(target)` 检查省略。
   """
@@ -114,41 +114,41 @@ defmodule Kantele.Combat.Skills.Performs.RiyueBian.He do
       Broadcast.publish(conn, "对方都已经这样了，用不着这么费力吧？", n1: attacker.name, n2: character.name)
     else
       rng = Map.get(data, :rng, &:rand.uniform/1)
-    ap = max(Map.get(data, :ap, 0), 1)
-    bindings = [n1: attacker.name, n2: character.name]
-    stats = character.meta.stats
+      ap = max(Map.get(data, :ap, 0), 1)
+      bindings = [n1: attacker.name, n2: character.name]
+      stats = character.meta.stats
 
-    dp = Stats.effective(stats, "parry", Combat.skill_applies(character))
+      dp = Stats.effective(stats, "parry", Combat.skill_applies(character))
 
-    {attack_time, count, hit} =
-      if div(ap, 2) + Engine.rand(rng, ap * 2) > dp do
-        {5 + Engine.rand(rng, max(div(ap, 45), 1)), div(ap, 5), true}
-      else
-        {5, 0, false}
-      end
+      {attack_time, count, hit} =
+        if div(ap, 2) + Engine.rand(rng, ap * 2) > dp do
+          {5 + Engine.rand(rng, max(div(ap, 45), 1)), div(ap, 5), true}
+        else
+          {5, 0, false}
+        end
 
-    attack_time = min(attack_time, 10)
-    neili_cost = attack_time * 20
-    busy = 1 + Engine.rand(rng, max(attack_time, 1))
+      attack_time = min(attack_time, 10)
+      neili_cost = attack_time * 20
+      busy = 1 + Engine.rand(rng, max(attack_time, 1))
 
-    # 折算合计伤害（LPC 逐次 do_attack + apply/attack 加成）
-    damage = attack_time * max(div(ap, 20), 1) + div(count, 2)
-    vitals = Vitals.damage(character.meta.vitals, :qi, damage)
-    vitals = Vitals.wound(vitals, :qi, div(damage, 3))
-    character = %{character | meta: %{character.meta | vitals: vitals}}
+      # 折算合计伤害（LPC 逐次 do_attack + apply/attack 加成）
+      damage = attack_time * max(div(ap, 20), 1) + div(count, 2)
+      vitals = Vitals.damage(character.meta.vitals, :qi, damage)
+      vitals = Vitals.wound(vitals, :qi, div(damage, 3))
+      character = %{character | meta: %{character.meta | vitals: vitals}}
 
-    Performs.feedback(attacker, neili_cost, busy)
+      Performs.feedback(attacker, neili_cost, busy)
 
-    result =
-      if hit do
-        Messages.interpolate("结果$p被$P攻了个措手不及，目接不暇，疲于奔命！\n", bindings)
-      else
-        Messages.interpolate("$n见$N鞭势恢弘，心下凛然，凝神应付。\n", bindings)
-      end
+      result =
+        if hit do
+          Messages.interpolate("结果$p被$P攻了个措手不及，目接不暇，疲于奔命！\n", bindings)
+        else
+          Messages.interpolate("$n见$N鞭势恢弘，心下凛然，凝神应付。\n", bindings)
+        end
 
-    conn
-    |> Broadcast.publish(result)
-    |> put_character(character)
+      conn
+      |> Broadcast.publish(result)
+      |> put_character(character)
     end
   end
 

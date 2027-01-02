@@ -218,8 +218,8 @@ defmodule Kantele.Combat.Skills.Performs.CanheZhi.Canhe do
         clv: clv,
         reversed?: reversed?,
         attacker_vitals: attacker_vitals,
-blood_msg: "你听到「嗤啦」一声轻响，脸上竟溅到一些血滴！\n",
-miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击。\n",
+        blood_msg: "你听到「嗤啦」一声轻响，脸上竟溅到一些血滴！\n",
+        miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击。\n",
         dp: Stats.skill(stats, "dodge"),
         min_slv: 140,
         roll: 5,
@@ -229,8 +229,7 @@ miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击
         percent: 64,
         wound_base: 3,
         wound_rand: 4,
-        reverse_msg:
-          "\n但见$n斜斜一指点出，指出如风，剑气纵横，嗤然作响，竟将$N的剑气全部折回，反向自己射去！\n",
+        reverse_msg: "\n但见$n斜斜一指点出，指出如风，剑气纵横，嗤然作响，竟将$N的剑气全部折回，反向自己射去！\n",
         hit_msg: "\n顿时只听“嗤啦”的一声，$n躲闪不及，剑气顿时穿胸而过，带出一蓬血雨。\n"
       })
 
@@ -244,8 +243,8 @@ miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击
         clv: clv,
         reversed?: reversed?,
         attacker_vitals: attacker_vitals,
-blood_msg: "你听到「嗤啦」一声轻响，脸上竟溅到一些血滴！\n",
-miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击。\n",
+        blood_msg: "你听到「嗤啦」一声轻响，脸上竟溅到一些血滴！\n",
+        miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击。\n",
         dp: Stats.skill(stats, "force"),
         min_slv: 160,
         roll: 8,
@@ -255,8 +254,7 @@ miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击
         percent: 75,
         wound_base: 2,
         wound_rand: 4,
-        reverse_msg:
-          "\n忽见$n左手小指一伸，一招「少泽剑」至指尖透出，真气鼓荡，轻灵迅速，顿将$N剑气逼回！\n",
+        reverse_msg: "\n忽见$n左手小指一伸，一招「少泽剑」至指尖透出，真气鼓荡，轻灵迅速，顿将$N剑气逼回！\n",
         hit_msg: "\n只听$n一声惨嚎，被$N的剑气刺中了要害，血肉模糊，鲜血迸流不止。\n"
       })
 
@@ -271,8 +269,8 @@ miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击
         clv: clv,
         reversed?: reversed?,
         attacker_vitals: attacker_vitals,
-blood_msg: "你听到「嗤啦」一声轻响，脸上竟溅到一些血滴！\n",
-miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击。\n",
+        blood_msg: "你听到「嗤啦」一声轻响，脸上竟溅到一些血滴！\n",
+        miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击。\n",
         dp: Stats.skill(stats, "parry"),
         min_slv: 180,
         roll: 10,
@@ -283,8 +281,7 @@ miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击
         wound_base: 2,
         wound_rand: 2,
         last_round?: true,
-        reverse_msg:
-          "\n可电光火石之间，$n猛然翻掌，右手陡然探出，中指「中冲剑」向$N一竖，登将参合剑气化于无形！\n",
+        reverse_msg: "\n可电光火石之间，$n猛然翻掌，右手陡然探出，中指「中冲剑」向$N一竖，登将参合剑气化于无形！\n",
         hit_msg: "\n$n奋力招架，仍是不敌，$N的无形剑气已透体而入，鲜血飞射，无力再战。\n"
       })
 
@@ -350,8 +347,7 @@ miss_msg: "\n$n见$N来势汹涌，急忙飞身一跃而起，避开了这一击
         conn = Broadcast.publish(conn, opts.hit_msg, bindings)
         {conn, character, attacker_vitals, 0, 0}
       else
-        conn =
-          Broadcast.publish(conn, opts.miss_msg, bindings)
+        conn = Broadcast.publish(conn, opts.miss_msg, bindings)
 
         {conn, character, attacker_vitals, 0, 0}
       end

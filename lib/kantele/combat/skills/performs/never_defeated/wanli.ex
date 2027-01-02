@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Wanli do
   @moduledoc """
   perform「晴空万里」（对照 `kungfu/skill/never-defeated/perform/wanli.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 不败神功>=120 → 真气>=200 →
   手持兵刃 → 目标存活。
   起手文案（含武器名）在攻击方广播；攻击方无条件扣 20 真气、忙乱 2。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Wanli do
   `parry + 武学修养`：命中则攻击方再扣 180 真气，目标忙乱 `1 + random(3)`，
   qi 伤 `(ap + 内功)/2 + random((ap + 内功)/2)`、qi 上限伤 50%（命中部位取目标
   个体 `limbs`，缺失时回退「要害」）；未命中则只广播格挡文案。
-
+  
   核对说明：
   - `.c` 未列「是否已学此招」门槛（`can_perform`），本引擎以框架层
     `perform_known?/2` 统一把关（多出的文案不影响对齐）；
@@ -243,6 +243,7 @@ defmodule Kantele.Combat.Skills.Performs.NeverDefeated.Wanli do
       )
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // wanli.c 晴空万里
   # 

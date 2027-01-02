@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Dispel do
   @moduledoc """
   exert「dispel」（source force/dispel.c）
-
+  
   排除异常症状。门槛：真气>=300（`write` + `return 1`，非 `notify_fail`）。
   随后按 `me == target` 分两路：
   - 自身：播「深吸一口气，又缓缓的吐了出来」+「你默运…开始排除身体中的异常症状」，
@@ -12,7 +12,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Dispel do
   （他人路另有目标提示与「将手掌从$n背后收了回来」）并按分支忙乱；
   全部失败（`still_ill`）播「你调息良久/你运功良久」失败文案；
   无异常则播「结果你没发现…有任何异常」文案。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Dispel`（`skills/force_dispel.ex`）的
     `Performs.Simple` spec（仅自身路），本文件为并存的对齐副本（仅供文案对齐）；
@@ -69,8 +69,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Dispel do
     force_name = force_name(character)
 
     # LPC: message_vision(HIW "$N" HIW "深吸一口气，又缓缓的吐了出来。\n" NOR, me);
-    conn =
-      Broadcast.publish(conn, "$N深吸一口气，又缓缓的吐了出来。\n", n1: character.name)
+    conn = Broadcast.publish(conn, "$N深吸一口气，又缓缓的吐了出来。\n", n1: character.name)
 
     # LPC: tell_object(me, YEL "你默运" + force_name + YEL "，开始排除身体中的异常症状。\n" NOR);
     # C 侧被 `+ force_name +` 切成两段，E 侧同粒度。

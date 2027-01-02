@@ -98,6 +98,7 @@ defmodule Kantele.Character.ComeCommandTest do
     test "精力不足" do
       b = F.beast()
       F.set_state(b.id, %{owner_id: "player-1"})
+
       assert text(run(F.player(jing: 1), %{"target" => "黄骠马"}, characters: [b])) =~
                "现在你太累了"
     end

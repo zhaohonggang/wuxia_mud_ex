@@ -47,10 +47,16 @@ defmodule Kantele.World.ItemActionDispatcher do
   `lookup_fun` 可注入（默认 `ItemActionHandlers.lookup/1`）；`items_fun`
   亦可注入（默认「背包 + 房间地上」），便于单测。
   """
-  def dispatch(conn, text, lookup_fun \\ &ItemActionHandlers.lookup/1, items_fun \\ &candidate_items/1) do
+  def dispatch(
+        conn,
+        text,
+        lookup_fun \\ &ItemActionHandlers.lookup/1,
+        items_fun \\ &candidate_items/1
+      ) do
     verb = extract_verb(text)
 
-    Enum.reduce_while(action_candidates(conn, verb, items_fun), :not_handled, fn candidate, _acc ->
+    Enum.reduce_while(action_candidates(conn, verb, items_fun), :not_handled, fn candidate,
+                                                                                 _acc ->
       case dispatch_candidate(conn, verb, text, candidate, lookup_fun) do
         {:handled, conn} -> {:halt, {:handled, conn}}
         :not_handled -> {:cont, :not_handled}

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ChaoyangFengwu do
   @moduledoc """
   武学实装「chaoyang-fengwu」（源 chaoyang-fengwu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -30,7 +30,8 @@ defmodule Kantele.Combat.Skills.ChaoyangFengwu do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练朝阳凤舞。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -40,7 +41,7 @@ defmodule Kantele.Combat.Skills.ChaoyangFengwu do
     "$n一个「百鸟朝奉」，跃起数尺，躲过了$N这一招。\n",
     "$n身形向后一纵，使出一招「凤翼天翔」，避过了$N的攻击。\n",
     "$n使出「丹凤朝阳」，向前跃开数步，恰好躲过了$N的攻势。\n",
-    "$n一招「凤舞九天」，身形一展，姿态美妙地躲了开去。\n",
+    "$n一招「凤舞九天」，身形一展，姿态美妙地躲了开去。\n"
   ]
 
   @impl true

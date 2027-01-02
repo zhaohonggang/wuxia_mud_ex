@@ -49,7 +49,8 @@ defmodule Kantele.Combat.Skills.BaguaBiao do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够，没有办法练习八卦镖诀。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

@@ -75,7 +75,7 @@ defmodule Kantele.Combat.Skills.HuagongDafa do
       Stats.skill(stats, "poison") < 120 ->
         {:error, "你的基本毒技火候不足，不能学化功大法。\n"}
 
-      (gender == "无性") and (lvl > 99) ->
+      gender == "无性" and lvl > 99 ->
         {:error, "你无根无性，阴阳不调，难以领会高深的化功大法。\n"}
 
       Stats.skill(stats, "poison") < lvl ->
@@ -125,7 +125,6 @@ defmodule Kantele.Combat.Skills.HuagongDafa do
   # 与 LPC 未设定时 `query()` 返回 0 等价（`nil == "X"` 假、`nil != "X"` 真）。
   defp personality_of(%{meta: meta}) when is_map(meta), do: Map.get(meta, :character)
   defp personality_of(_character), do: nil
-
 end
 
 defmodule Kantele.Combat.Skills.HuagongDafa.Powerup do

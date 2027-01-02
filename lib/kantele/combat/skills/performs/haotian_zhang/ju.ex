@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HaotianZhang.Ju do
   @moduledoc """
   perform「三花聚顶」（source haotian-zhang/ju.c，inherit F_SSERVER）
-
+  
   门槛（按 `.c` 顺序）：已学此招 → 目标在战斗中 → 空手（无主兵器）→
   昊天掌>=120 → 内功>=180 → 激发 `strike` 为昊天掌法 → 准备昊天掌法 →
   真气>=300 → 目标存活。
   起手广播后按 `random(内功) > 目标内功/2` 判定：命中则伤
   `掌法/2 + random(掌法/2)`、qi 上限伤 50%，攻击方忙乱 2、扣 200 真气；
   失手则攻击方忙乱 3、扣 60 真气。
-
+  
   核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., UNARMED_ATTACK, damage, 50, 文案)` 折算为
     目标侧 `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*50/100)`；
@@ -225,6 +225,7 @@ defmodule Kantele.Combat.Skills.Performs.HaotianZhang.Ju do
       Broadcast.publish(conn, "可是$p识破了$P这一招，斜斜一跃避开。\n", bindings)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

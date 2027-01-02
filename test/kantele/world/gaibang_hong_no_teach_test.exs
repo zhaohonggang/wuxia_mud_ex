@@ -1,7 +1,7 @@
 defmodule Kantele.World.GaibangHongNoTeachTest do
   @moduledoc """
   #993 洪七公 `no_teach` 双闭包定向测试。
-
+  
   LPC 依据：`kungfu/class/gaibang/hong.c:98-101`（`no_teach` 两项闭包）、
   `:234-256` `try_to_learn_db`（打狗棒法）、`:261-335` `try_to_learn_ds`
   （降龙十八掌十八路子技能）。
@@ -13,7 +13,7 @@ defmodule Kantele.World.GaibangHongNoTeachTest do
   alias Kantele.World.Loader
 
   setup_all do
-    %{world: Loader.load()}
+    %{world: Kantele.World.TestWorld.load()}
   end
 
   defp npc(world, alias_key) do
@@ -23,8 +23,7 @@ defmodule Kantele.World.GaibangHongNoTeachTest do
   end
 
   defp student(family, stats_overrides, marks \\ %{}) do
-    stats =
-      Map.merge(%{shen: 100_000, combat_exp: 500_000, skills: %{}}, stats_overrides)
+    stats = Map.merge(%{shen: 100_000, combat_exp: 500_000, skills: %{}}, stats_overrides)
 
     %{
       meta: %{family: family, stats: stats, marks: marks, temp: %{}}

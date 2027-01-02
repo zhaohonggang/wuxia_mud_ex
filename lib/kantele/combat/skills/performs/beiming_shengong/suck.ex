@@ -1,17 +1,17 @@
 defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Suck do
   @moduledoc """
   exert「suck」（source beiming-shengong/suck.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：房间允许战斗 → 目标有效且在战斗中 → 目标为活人 →
   未处于吸取冷却 → 空手 → 北冥神功>=90 → 真气>=20 → 内功上限未满 →
   目标 max_neili>=100 → 目标 max_neili>=自身/5 → 目标未运太玄功。
   前置广播后置 temp "sucked" 冷却（成功 10 秒 / 失败 15 秒）。
-
+  
   对抗：`force + random(force)` > 目标 `force + random(force)`。
   成功：目标 max_neili 扣 `1+(北冥-90)/10`（按差距逐级折半），
   自身 max_neili 加同值；目标忙乱 2、自身忙乱 4、扣 10 真气。
   失败：目标忙乱 6。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.BeimingShengong.Suck`
     （由 `exert_list`/`perform_list` 双路派发），本文件为并存的对齐副本；
@@ -183,8 +183,7 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Suck do
           n2: target.name
         )
 
-      {:error, conn,
-       "你伸出右手，轻轻握在" <> target.name <> "的手臂上，却猛的感觉一股内劲将你的手弹回。\n"}
+      {:error, conn, "你伸出右手，轻轻握在" <> target.name <> "的手臂上，却猛的感觉一股内劲将你的手弹回。\n"}
     else
       {:ok, conn, target}
     end
@@ -201,8 +200,8 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Suck do
   end
 
   defp resolve_suck(conn, character, target) do
-    conn = Broadcast.publish(conn, "$N全身一振，伸出右手，轻轻握在$n的手臂上。\n\n",
-             n1: character.name, n2: target.name)
+    conn =
+      Broadcast.publish(conn, "$N全身一振，伸出右手，轻轻握在$n的手臂上。\n\n", n1: character.name, n2: target.name)
 
     sp = Stats.skill(character.meta.stats, "force")
     dp = Stats.skill(target.meta.stats, "force")
@@ -253,11 +252,19 @@ defmodule Kantele.Combat.Skills.Performs.BeimingShengong.Suck do
         target
         | meta: %{
             target.meta
-            | vitals: %{target.meta.vitals | max_neili: max(target.meta.vitals.max_neili - sucked, 0)},
+            | vitals: %{
+                target.meta.vitals
+                | max_neili: max(target.meta.vitals.max_neili - sucked, 0)
+              },
               combat:
-              target.meta.combat
-              |> Combat.kill_ob(%{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id})
-              |> Combat.start_busy(2)
+                target.meta.combat
+                |> Combat.kill_ob(%{
+                  id: character.id,
+                  pid: character.pid,
+                  name: character.name,
+                  room_id: character.room_id
+                })
+                |> Combat.start_busy(2)
           }
       })
 

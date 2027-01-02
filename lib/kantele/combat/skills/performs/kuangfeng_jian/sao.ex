@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.KuangfengJian.Sao do
   @moduledoc """
   风扫落叶「sao」（对照 `kungfu/skill/kuangfeng-jian/sao.c`，inherit F_SSERVER）
-
+  
   门槛：持剑、sword 已激发为 kuangfeng-jian、真气 >= 180、kuangfeng-jian >= 100、
   dodge >= 100、目标存活且战斗中。攻击方广播起手、扣 150 内力并发
   `combat/perform-incoming`；目标侧连受 6 击，每击以
   `level/2 + random(level)` 对抗 dodge，命中造成 `level/3 + random(level/3)`
   伤害、50% 概率令目标忙乱 1 回合。
   攻击方忙乱 `1+random(6)` 由目标侧 `combat/perform-feedback` 回执。
-
+  
   核对说明：
   - 每击 `level/3 + random(level/3)` 是对 LPC `COMBAT_D->do_attack` 的**近似**，
     不是 LPC 数值。同类「循环 do_attack」的招式各写各的近似，例如

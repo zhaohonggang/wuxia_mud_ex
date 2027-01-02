@@ -1,7 +1,7 @@
 defmodule Kantele.World.DuanMaijingGiveItemTest do
   @moduledoc """
   #844 段正明 `ask_maijing1/2` 两本脉经多状态给书定向测试。
-
+  
   逐条覆盖 LPC duanzm.c:345-451：门派 → 师父 → 侠义 → 经验 → 经络学上限
   → owner 遍历四分支 → NPC say + give。第二本的门限与书本身 skill.max_skill 不同，
   两份数据都按 LPC 分别保留。
@@ -18,7 +18,7 @@ defmodule Kantele.World.DuanMaijingGiveItemTest do
   alias Kantele.World.Loader
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     npc = Enum.find(world.characters, &(&1.name == "段正明")) || raise "段正明 not found"
 
     case Items.start_link(name: Items) do
@@ -131,15 +131,13 @@ defmodule Kantele.World.DuanMaijingGiveItemTest do
 
   describe "王叔和脉经门序" do
     test "门派门先于师父/侠义/经验门", %{first: cfg} do
-      result =
-        GiveItem.run(conn(family: "武当派", shen: 0, exp: 0, skill: 0), cfg, data())
+      result = GiveItem.run(conn(family: "武当派", shen: 0, exp: 0, skill: 0), cfg, data())
 
       assert output_text(result) =~ "你又不是我们段家的传人，这话是什么意思？"
     end
 
     test "师父门先于侠义门", %{first: cfg} do
-      result =
-        GiveItem.run(conn(master_id: "other", shen: 0, exp: 0, skill: 0), cfg, data())
+      result = GiveItem.run(conn(master_id: "other", shen: 0, exp: 0, skill: 0), cfg, data())
 
       assert output_text(result) =~ "…嗯…等你成为我的弟子后再说吧。"
       refute output_text(result) =~ "侠义正事做得不够"

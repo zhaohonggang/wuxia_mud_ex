@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Shenzhaojing do
   @moduledoc """
   武学实装「shenzhaojing」（源 shenzhaojing.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -83,8 +83,7 @@ defmodule Kantele.Combat.Skills.Shenzhaojing do
       if div(damage, 6) > victim.con do
         flvl = attacker.jiali
 
-        {div(damage - 100, 3),
-         "$n一声惨嚎，全身骨骼格格格格爆声不绝，肋骨、臂骨、腿骨同时断折。\n",
+        {div(damage - 100, 3), "$n一声惨嚎，全身骨骼格格格格爆声不绝，肋骨、臂骨、腿骨同时断折。\n",
          [
            {"shenzhao",
             %{

@@ -386,7 +386,10 @@ defmodule Kantele.World.NpcGreetingTest do
   end
 
   test "老鸨：太监进门后收到 character/teleport 事件" do
-    MoveEvent.notice(build_conn(laobao_npc()), notice_event(player_env_family(%{gender: "无性"}, nil)))
+    MoveEvent.notice(
+      build_conn(laobao_npc()),
+      notice_event(player_env_family(%{gender: "无性"}, nil))
+    )
 
     assert_receive %Event{topic: "character/teleport", data: %{room_id: "luoyang:sroad5"}}
   end

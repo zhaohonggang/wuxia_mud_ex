@@ -15,19 +15,24 @@ defmodule Kantele.Character.SetupController do
 
   require Logger
 
-alias Kantele.Character.BornPlayer
-alias Kantele.Character.CommandController
-alias Kantele.Character.LoginView
-alias Kantele.Character.MoveView
-alias Kantele.Character.Records
-alias Kantele.Character.SetupView
+  alias Kantele.Character.BornPlayer
+  alias Kantele.Character.CommandController
+  alias Kantele.Character.LoginView
+  alias Kantele.Character.MoveView
+  alias Kantele.Character.Records
+  alias Kantele.Character.SetupView
 
   # LPC `yanluodian.c:12-39` 的 born 映射（zone:room 等价见 world.ex 注释）
   @birthplaces %{
     "扬州人氏" => %{startroom: "city:kedian", born: "扬州人氏", born_family: "没有", surname: nil},
     "欧阳世家" => %{startroom: "baituo:dating", born: "西域人氏", born_family: "欧阳世家", surname: "欧阳"},
     "关外胡家" => %{startroom: "guanwai:xiaowu", born: "关外人氏", born_family: "关外胡家", surname: "胡"},
-    "中原苗家" => %{startroom: "zhongzhou:miaojia_houting", born: "中原人氏", born_family: "中原苗家", surname: "苗"},
+    "中原苗家" => %{
+      startroom: "zhongzhou:miaojia_houting",
+      born: "中原人氏",
+      born_family: "中原苗家",
+      surname: "苗"
+    },
     "段氏皇族" => %{startroom: "dali:wangfugate", born: "大理人氏", born_family: "段氏皇族", surname: "段"},
     "慕容世家" => %{startroom: "yanziwu:cuixia", born: "江南人氏", born_family: "慕容世家", surname: "慕容"}
   }

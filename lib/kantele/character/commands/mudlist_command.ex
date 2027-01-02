@@ -25,9 +25,9 @@ defmodule Kantele.Character.MudlistCommand do
   alias Kantele.Character.CommandView
 
   @placeholder "EX 暂无 mudlist 网络查询机制（LPC cmds/usr/mudlist.c）。\n" <>
-    "本指令用于列出跟本 Mud 取得联系的其他 Mud。\n" <>
-    "指令格式：mudlist | sites | all | <MUD名>\n" <>
-    "底层网络查询逻辑留待后续补齐。\n"
+                 "本指令用于列出跟本 Mud 取得联系的其他 Mud。\n" <>
+                 "指令格式：mudlist | sites | all | <MUD名>\n" <>
+                 "底层网络查询逻辑留待后续补齐。\n"
 
   def run(conn, %{"arg" => arg}) do
     arg = String.trim(arg || "")

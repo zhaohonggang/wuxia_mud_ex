@@ -116,7 +116,8 @@ defmodule Kantele.Character.QuestTurninMultiTest do
       assert output_text(conn) =~ "还需要3件"
       assert Quest.get_todo(updated.meta.quests, "supply-test") != nil
       refute "supply-test" in Quest.get_solved(updated.meta.quests)
-      assert conn.private.update_character != nil  # 状态已落盘
+      # 状态已落盘
+      assert conn.private.update_character != nil
     end
 
     test "分两次交付：第二次补齐后结算" do
@@ -146,15 +147,16 @@ defmodule Kantele.Character.QuestTurninMultiTest do
       assert Quest.get_todo(updated1.meta.quests, "supply-test") != nil
 
       # 第二次：包里再放 1 个包子，交齐后结算
-      p2 =
-        %{
-          updated1
-          | inventory: [%Kalevala.World.Item.Instance{
-            id: "inst-baozi-2",
-            item_id: "test:baozi",
-            created_at: DateTime.utc_now()
-          }]
-        }
+      p2 = %{
+        updated1
+        | inventory: [
+            %Kalevala.World.Item.Instance{
+              id: "inst-baozi-2",
+              item_id: "test:baozi",
+              created_at: DateTime.utc_now()
+            }
+          ]
+      }
 
       conn2 =
         QuestEvent.turnin_request(build_conn(p2), %Event{
@@ -194,14 +196,16 @@ defmodule Kantele.Character.QuestTurninMultiTest do
       assert length(updated.inventory) == 0
       assert output_text(conn) =~ "包子"
       assert Quest.get_todo(updated.meta.quests, "supply-test") != nil
-      assert conn.private.update_character == nil  # 未发生变更，不落盘
+      # 未发生变更，不落盘
+      assert conn.private.update_character == nil
     end
 
     test "entry 门控：不在 start_room 时拒绝交付" do
-      p = player(
-        inventory: ["test:baozi", "test:baozi", "test:baozi"],
-        room_id: "other:room"
-      )
+      p =
+        player(
+          inventory: ["test:baozi", "test:baozi", "test:baozi"],
+          room_id: "other:room"
+        )
 
       {:ok, quests} =
         Quest.set_todo(Quest.new(), %{

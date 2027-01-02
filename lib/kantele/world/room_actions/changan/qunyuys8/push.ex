@@ -43,8 +43,15 @@ defmodule Kantele.World.RoomActions.Changan.Qunyuys8.Push do
       conn = Push.render(conn, @revealed)
 
       unless Push.open?(room_id, "enter") do
-        Push.reveal(conn, room_id, "enter", "changan:qunyums", "",
-          [{room_id, "enter", @closed}], 5)
+        Push.reveal(
+          conn,
+          room_id,
+          "enter",
+          "changan:qunyums",
+          "",
+          [{room_id, "enter", @closed}],
+          5
+        )
       else
         conn
       end

@@ -49,7 +49,14 @@ defmodule Kantele.Combat.Skills.WusheQuTest do
   end
 
   defp vitals(overrides \\ %{}) do
-    base = %Vitals{qi: 1500, max_qi: 1500, jing: 1500, max_jing: 1500, neili: 1500, max_neili: 3000}
+    base = %Vitals{
+      qi: 1500,
+      max_qi: 1500,
+      jing: 1500,
+      max_jing: 1500,
+      neili: 1500,
+      max_neili: 3000
+    }
 
     if map_size(overrides) == 0 do
       base
@@ -175,7 +182,7 @@ defmodule Kantele.Combat.Skills.WusheQuTest do
     end
 
     test "quarrys 有权重 → 选中蛇但世界未装载模板，走 LPC new() 失败分支" do
-      character = character(room: %{quarrys: %{"jinshe" => 100000, "dushe" => 50000}})
+      character = character(room: %{quarrys: %{"jinshe" => 100_000, "dushe" => 50000}})
       conn = build_conn(character)
 
       result = WusheQu.do_effect(conn, character)

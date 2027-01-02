@@ -42,7 +42,7 @@ defmodule Kantele.World.RoomActions.Shaolin.Bagua.Enter do
   @dive_vision "$N取出辟水灵珠，含在嘴里，轻轻一纵，跃入寒潭之中。\n"
   @splash_vision "只听水面哗啦一声响，似乎有人也潜下水来。\n"
   @cold_text "你一跳入水中，只觉蚀骨寒气从全身无数个毛孔侵入，四肢几乎完全麻木，\n" <>
-              "你拚着丹田中残余的一股内力，攀住潭边的岩石，急急忙忙地爬了出来！\n"
+               "你拚着丹田中残余的一股内力，攀住潭边的岩石，急急忙忙地爬了出来！\n"
   @fail_vision "下半身一浸入水中，立刻大叫一声，落汤鸡似地跳了出来！，\n"
 
   @impl true
@@ -56,7 +56,10 @@ defmodule Kantele.World.RoomActions.Shaolin.Bagua.Enter do
         conn
         |> Helpers.broadcast_vision(room_id, @dive_vision)
         |> Helpers.move_to(@dest)
-        |> then(fn c -> Room.tell_room(%Room{id: room_id}, @splash_vision, [character.pid]); c end)
+        |> then(fn c ->
+          Room.tell_room(%Room{id: room_id}, @splash_vision, [character.pid])
+          c
+        end)
       else
         Room.tell_room(%Room{id: room_id}, character.name <> @fail_vision, [character.pid])
 

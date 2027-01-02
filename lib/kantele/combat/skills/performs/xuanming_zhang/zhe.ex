@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.XuanmingZhang.Zhe do
   @moduledoc """
   perform「只手遮天」（source xuanming-zhang/zhe.c，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 

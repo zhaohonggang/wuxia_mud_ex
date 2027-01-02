@@ -22,12 +22,10 @@ defmodule Kantele.World.RoomActions.Beijing.Zhuang3.Break do
 
       if Break.neili(Break.current(conn)) >= 200 do
         conn
-        |> Break.reveal(room_id, "north", "beijing:zhuang5",
-          "$N只听一声轰响，$N把门震开了！\n", {5, nil})
+        |> Break.reveal(room_id, "north", "beijing:zhuang5", "$N只听一声轰响，$N把门震开了！\n", {5, nil})
         |> Break.deduct_neili(200)
       else
-        conn = Break.broadcast(conn, room_id,
-          "$N大吼一声“开！”，结果什么也没发生。看来$N的内力不够强。\n")
+        conn = Break.broadcast(conn, room_id, "$N大吼一声“开！”，结果什么也没发生。看来$N的内力不够强。\n")
         Break.set_neili(conn, 0)
       end
     end

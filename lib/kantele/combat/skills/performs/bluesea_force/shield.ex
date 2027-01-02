@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Shield do
   @moduledoc """
   exert「shield」护体神功（source bluesea-force/exert/shield.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 .c 顺序）：目标为自身 → 真气>=100 → 南海玄功>=50 → 未在运功。
   扣 100 真气；armor=基本内功/2；持续 基本内功 秒；
   战斗中 busy 2；到期回收。
-
+  
   核对说明：
   - `apply/armor` 临时加成与 `set_temp("shield")` 由引擎 buff 机制承担，
     本文件为并存的对齐副本。
@@ -90,8 +90,7 @@ defmodule Kantele.Combat.Skills.Performs.BlueseaForce.Shield do
 
     combat = character.meta.combat
 
-    combat =
-      if Combat.fighting?(combat), do: Combat.start_busy(combat, 2), else: combat
+    combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 2), else: combat
 
     character = %{character | meta: Map.put(character.meta, :combat, combat)}
 

@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.LuohanGun do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一招「罗汉问路」，手中$w如罗汉长手，招招向$n的下盘点去",
@@ -151,7 +150,8 @@ defmodule Kantele.Combat.Skills.LuohanGun do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练罗汉棍法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -170,9 +170,9 @@ defmodule Kantele.Combat.Skills.LuohanGun do
       "xiangmo" => Kantele.Combat.Skills.Performs.LuohanGun.Xiangmo
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

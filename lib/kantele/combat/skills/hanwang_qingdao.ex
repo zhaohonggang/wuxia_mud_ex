@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.HanwangQingdao do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一招「青刀现影」，$w有如一条黑龙在$n的周身旋游，勿快勿慢，变化若神",
@@ -127,7 +126,9 @@ defmodule Kantele.Combat.Skills.HanwangQingdao do
     end
   end
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 55 / neili 58（须持刀，由 practice 流程把关）"
@@ -166,9 +167,9 @@ defmodule Kantele.Combat.Skills.HanwangQingdao do
   def perform_list() do
     %{"ying" => Kantele.Combat.Skills.Performs.HanwangQingdao.Ying}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

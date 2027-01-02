@@ -36,8 +36,16 @@ defmodule Kantele.Item.Effect.PillTest do
   defp character(vitals_overrides \\ %{}, cooldowns \\ %{}) do
     vitals =
       Map.merge(
-        %Vitals{jing: 100, max_jing: 2000, qi: 1000, max_qi: 5000, jingli: 2000, max_jingli: 2000,
-                neili: 9000, max_neili: 10000},
+        %Vitals{
+          jing: 100,
+          max_jing: 2000,
+          qi: 1000,
+          max_qi: 5000,
+          jingli: 2000,
+          max_jingli: 2000,
+          neili: 9000,
+          max_neili: 10000
+        },
         vitals_overrides
       )
 
@@ -85,7 +93,8 @@ defmodule Kantele.Item.Effect.PillTest do
     end
 
     test "effect.kind 非 pill → 拒绝 :not_pill" do
-      {:reject, :not_pill, _} = Pill.plan(character(), %{id: "x", meta: %{effect: %{kind: "food"}}})
+      {:reject, :not_pill, _} =
+        Pill.plan(character(), %{id: "x", meta: %{effect: %{kind: "food"}}})
     end
 
     test "无 effect → 拒绝 :not_pill" do

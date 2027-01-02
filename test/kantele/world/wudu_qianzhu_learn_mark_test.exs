@@ -91,7 +91,7 @@ defmodule Kantele.World.WuduQianzhuLearnMarkTest do
   end
 
   test "UCL 千蛛万毒手已从 unimplemented_gap 改为 learn_mark" do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
     he = Enum.find(world.characters, &(&1.name == "何铁手")) || raise("missing 何铁手")
     cfg = he.meta.inquiries["千蛛万毒手"]
     assert cfg["kind"] == "learn_mark"

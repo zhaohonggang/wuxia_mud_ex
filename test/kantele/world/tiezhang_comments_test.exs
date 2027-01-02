@@ -50,11 +50,28 @@ defmodule Kantele.World.TiezhangCommentsTest do
   alias Kalevala.World.Item.Instance, as: ItemInstance
   alias Kantele.Character.{Combat, PlayerMeta, Stats, Vitals}
   alias Kantele.Util.TreeMap
-  alias Kantele.World.{Container, ItemActionHandlers, Items, Loader, Room, RoomActionHandlers,
-                       RoomItemInit, Trap}
+
+  alias Kantele.World.{
+    Container,
+    ItemActionHandlers,
+    Items,
+    Loader,
+    Room,
+    RoomActionHandlers,
+    RoomItemInit,
+    Trap
+  }
+
   alias Kantele.World.Item.Liquid
-  alias Kantele.World.ItemActions.{TiezhangHaigu, TiezhangShanshuiJiao, TiezhangWumuYishuDu,
-                                   TiezhangYcjJian, TiezhangZhangpuDu}
+
+  alias Kantele.World.ItemActions.{
+    TiezhangHaigu,
+    TiezhangShanshuiJiao,
+    TiezhangWumuYishuDu,
+    TiezhangYcjJian,
+    TiezhangZhangpuDu
+  }
+
   alias Kantele.World.RoomActions.Tiezhang.Hhyuan3.Cross
   alias Kantele.World.RoomActions.Tiezhang.Lgfang.Cha
   alias Kantele.World.RoomActions.Tiezhang.Mzfeng.Caiqi
@@ -140,7 +157,7 @@ defmodule Kantele.World.TiezhangCommentsTest do
         pid
       end
 
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for item <- world.items do
       Items.put(item.id, item)
@@ -221,7 +238,9 @@ defmodule Kantele.World.TiezhangCommentsTest do
 
     hclu = room(world, "hclu")
     assert {:allow, []} = Trap.dispatch(hclu, player(%{}), "north")
-    assert {:allow, [{:text, _}, {:damage, :qi, 50}]} = TiezhangThorns.evaluate(player(%{}), "northup", hclu)
+
+    assert {:allow, [{:text, _}, {:damage, :qi, 50}]} =
+             TiezhangThorns.evaluate(player(%{}), "northup", hclu)
   end
 
   test "guangchang / shanmen 守卫 trap：门派、方向、守卫在场与豁免", %{world: world} do
@@ -235,11 +254,9 @@ defmodule Kantele.World.TiezhangCommentsTest do
     assert {:allow, []} = Trap.dispatch(with_guard, outsider, "south")
     assert {:allow, []} = Trap.dispatch(Map.put(guangchang, :characters, []), outsider, "northup")
 
-    assert {:allow, []} =
-             Trap.dispatch(with_guard, player(%{family: %{name: "铁掌帮"}}), "northup")
+    assert {:allow, []} = Trap.dispatch(with_guard, player(%{family: %{name: "铁掌帮"}}), "northup")
 
-    exempt =
-      player(%{env: TreeMap.set(%{}, ["move_party", "绝情谷--铁掌帮"], 1)})
+    exempt = player(%{env: TreeMap.set(%{}, ["move_party", "绝情谷--铁掌帮"], 1)})
 
     assert {:allow, []} = Trap.dispatch(with_guard, exempt, "northup")
 
@@ -255,8 +272,7 @@ defmodule Kantele.World.TiezhangCommentsTest do
     weak = player(%{stats: %{Stats.new() | combat_exp: 9_999}})
     assert {:allow, []} = Trap.dispatch(with_guard, weak, "northup")
 
-    member =
-      player(%{stats: %{Stats.new() | combat_exp: 10_000}, family: %{name: "铁掌帮"}})
+    member = player(%{stats: %{Stats.new() | combat_exp: 10_000}, family: %{name: "铁掌帮"}})
 
     assert {:allow, []} = Trap.dispatch(with_guard, member, "northup")
     assert {:allow, []} = Trap.dispatch(Map.put(shanmen, :characters, []), strong, "northup")
@@ -326,7 +342,9 @@ defmodule Kantele.World.TiezhangCommentsTest do
     refute Enum.any?(Room.item_instances_by_id("tiezhang:shishi"), &(&1.id == inst.id))
 
     # 已显字且已持书 → 劝退
-    has_book = player(%{room_id: "tiezhang:shishi", temp: %{"wumu_shanshui" => 1}, inventory: [book]})
+    has_book =
+      player(%{room_id: "tiezhang:shishi", temp: %{"wumu_shanshui" => 1}, inventory: [book]})
+
     c3 = TiezhangHaigu.run(conn(has_book), params)
     assert channel_text(c3) =~ "骸骨急道：书都拿到了还不快滚"
 
@@ -337,14 +355,17 @@ defmodule Kantele.World.TiezhangCommentsTest do
     inst1 = instance("tiezhang:haigu_1")
 
     c4 =
-      TiezhangHaigu.run(conn(player(%{room_id: "tiezhang:shishi", vitals: %Vitals{Vitals.new() | qi: 150}})), %{
-        handler: "do_move_haigu_1",
-        verb: "move",
-        trailing: "haigu",
-        item: item(world, "haigu_1"),
-        instance: inst1,
-        room_id: "tiezhang:shishi"
-      })
+      TiezhangHaigu.run(
+        conn(player(%{room_id: "tiezhang:shishi", vitals: %Vitals{Vitals.new() | qi: 150}})),
+        %{
+          handler: "do_move_haigu_1",
+          verb: "move",
+          trailing: "haigu",
+          item: item(world, "haigu_1"),
+          instance: inst1,
+          room_id: "tiezhang:shishi"
+        }
+      )
 
     assert channel_text(c4) =~ "突然从骸骨的身后射出一枚钢针，刺入{npc}的体内。"
     assert current(c4).room_id == "tiezhang:shanlu_6"
@@ -468,7 +489,9 @@ defmodule Kantele.World.TiezhangCommentsTest do
       Cha.run(conn(p), lg_params)
     end
 
-    assert text(Cha.run(conn(player(%{room_id: "tiezhang:lgfang"})), %{lg_params | trailing: "x"})) ==
+    assert text(
+             Cha.run(conn(player(%{room_id: "tiezhang:lgfang"})), %{lg_params | trailing: "x"})
+           ) ==
              "你想往哪儿插呀！\n"
 
     assert text(lg.(%{combat: %Combat{busy: 1}})) == "你现在正忙着呢。\n"
@@ -485,6 +508,7 @@ defmodule Kantele.World.TiezhangCommentsTest do
 
     no_exp = %{strike50 | combat_exp: 0}
     assert text(lg.(%{stats: no_exp})) == "你的实战经验不够，无法再加深你的掌法！\n"
+
     assert text(lg.(%{vitals: %{Vitals.new() | qi: 39}})) ==
              "你觉得一股热气直逼上来，焦燥难当。还是休息一下再接着练吧！\n"
 
@@ -534,12 +558,16 @@ defmodule Kantele.World.TiezhangCommentsTest do
     assert text(Qian.run(conn(player(%{room_id: "tiezhang:shishi"})), %{qian | trailing: "x"})) ==
              "你要干什么？\n"
 
-    low = player(%{room_id: "tiezhang:shishi", stats: Stats.set_skill(Stats.new(), "tie-zhang", 49)})
+    low =
+      player(%{room_id: "tiezhang:shishi", stats: Stats.set_skill(Stats.new(), "tie-zhang", 49)})
+
     c_low = Qian.run(conn(low), qian)
     assert channel_text(c_low) =~ "将双手嵌在石桌的手印上，结果什么都没有发生。\n"
     assert current(c_low).inventory == []
 
-    no_book = player(%{room_id: "tiezhang:shishi", stats: Stats.set_skill(Stats.new(), "tie-zhang", 50)})
+    no_book =
+      player(%{room_id: "tiezhang:shishi", stats: Stats.set_skill(Stats.new(), "tie-zhang", 50)})
+
     c_empty = Qian.run(conn(no_book), qian)
     assert text(c_empty) == "\n你将双手嵌在石桌的手印上，只听「轰隆隆」一阵闷响，石桌移开，可是下面什么也没有。\n"
 
@@ -550,10 +578,17 @@ defmodule Kantele.World.TiezhangCommentsTest do
     assert channel_text(c_ok) =~ "石桌下豁然有一本书籍。"
     assert channel_text(c_ok) =~ "见状大喜，立忙将其拣了起来。"
 
-    cross = Cross.run(conn(player(%{room_id: "tiezhang:hhyuan_3"})), %{verb: "cross", trailing: "pubu", room_id: "tiezhang:hhyuan_3"})
+    cross =
+      Cross.run(conn(player(%{room_id: "tiezhang:hhyuan_3"})), %{
+        verb: "cross",
+        trailing: "pubu",
+        room_id: "tiezhang:hhyuan_3"
+      })
+
     assert text(cross) == "你要往哪儿穿？\n"
 
     move = %{verb: "move", trailing: "bei", room_id: "tiezhang:wmfeng"}
+
     assert text(Move.run(conn(player(%{room_id: "tiezhang:wmfeng"})), %{move | trailing: "x"})) ==
              "你要推什么？\n"
 

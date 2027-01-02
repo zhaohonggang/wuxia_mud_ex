@@ -80,7 +80,9 @@ defmodule Kantele.World.RoomActions.Kaifeng.HhJianlou2.Zou do
 
           true ->
             improve =
-              if LearnGate.can_improve_skill?(stats, @skill), do: (Stats.dex(stats) || 0) * 10, else: 0
+              if LearnGate.can_improve_skill?(stats, @skill),
+                do: (Stats.dex(stats) || 0) * 10,
+                else: 0
 
             stats2 =
               if improve > 0 do

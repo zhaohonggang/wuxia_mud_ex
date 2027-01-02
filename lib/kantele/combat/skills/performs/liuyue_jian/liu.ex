@@ -144,7 +144,8 @@ defmodule Kantele.Combat.Skills.Performs.LiuyueJian.Liu do
     conn =
       Broadcast.publish(
         conn,
-        "$N一声清啸，剑法忽变，手中" <> weapon_name(character.meta.combat) <>
+        "$N一声清啸，剑法忽变，手中" <>
+          weapon_name(character.meta.combat) <>
           "轻轻划出，带出一条无比绚丽的剑芒，遥指$n而去。\n",
         n1: character.name,
         n2: target.name
@@ -214,6 +215,7 @@ defmodule Kantele.Combat.Skills.Performs.LiuyueJian.Liu do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

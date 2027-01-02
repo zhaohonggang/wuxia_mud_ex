@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.WuchangZhang.Wuchang do
   @moduledoc """
   perform「wuchang」（source wuchang-zhang/wuchang.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -37,7 +37,9 @@ defmodule Kantele.Combat.Skills.Performs.WuchangZhang.Wuchang do
       send(target.pid, %Event{
         from_pid: self(),
         topic: "combat/perform-incoming",
-        data: %{attacker: ref(character), perform_id: @perform_id,
+        data: %{
+          attacker: ref(character),
+          perform_id: @perform_id,
           level: lvl,
           skill: lvl,
           rng: rng
@@ -118,7 +120,9 @@ defmodule Kantele.Combat.Skills.Performs.WuchangZhang.Wuchang do
     combat = character.meta.combat
     weapon = Combat.weapon(combat)
     weapon_name = (weapon && Map.get(weapon, :name)) || ""
-    conn = Broadcast.publish(conn, "$N将手中的" <> weapon_name <> "一荡，化作无数杖影扫向$n！", n1: character.name)
+
+    conn =
+      Broadcast.publish(conn, "$N将手中的" <> weapon_name <> "一荡，化作无数杖影扫向$n！", n1: character.name)
 
     conn
     |> put_character(character)
@@ -155,6 +159,7 @@ defmodule Kantele.Combat.Skills.Performs.WuchangZhang.Wuchang do
     Performs.feedback(attacker, 100, 1)
     msg = "$n被$N击中！"
     result = Messages.interpolate(msg, n1: attacker.name, n2: character.name)
+
     conn
     |> Broadcast.publish(result)
     |> put_character(character)

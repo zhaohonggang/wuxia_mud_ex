@@ -45,8 +45,7 @@ defmodule Kantele.Character.RinemoteCommand do
           CommandView,
           "text",
           %{
-            text:
-              "远程表情已发送至 #{arg}（EX 占位，底层广播逻辑留待后续补齐）。\n"
+            text: "远程表情已发送至 #{arg}（EX 占位，底层广播逻辑留待后续补齐）。\n"
           }
         )
     end

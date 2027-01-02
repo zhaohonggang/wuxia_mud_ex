@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HujiaQuan.Kuai do
   @moduledoc """
   perform「奔拳快打」（source hujia-quan/kuai.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 空手（weapon/secondary_weapon）→
   目标非忙 → 基本内功>=100 → 胡家拳法>=80 → 激发 cuff 为胡家拳法 →
   准备 cuff 为胡家拳法 → 真气>=80 → 目标存活。
   攻击方恒扣 40 真气；命中判定 `random(战斗经验)` vs 目标 `战斗经验/3`：
   命中则广播「手忙脚乱」并令目标忙乱 `cuff/25 + 2`；
   未命中则广播「避开拳影」并令攻击方忙乱 2。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` / `target->query("combat_exp")` 取引用快照
@@ -222,9 +222,7 @@ defmodule Kantele.Combat.Skills.Performs.HujiaQuan.Kuai do
       character = %{character | meta: %{character.meta | combat: combat}}
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("结果$n无法分清$N招式中的虚实，不由手忙脚乱。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("结果$n无法分清$N招式中的虚实，不由手忙脚乱。\n", bindings))
       |> put_character(character)
     else
       # LPC: msg += CYN "可是$p" CYN "看破了$P" CYN "的虚招，轻轻一闪，" "避开了这骤雨般的拳影。\n" NOR;
@@ -232,12 +230,11 @@ defmodule Kantele.Combat.Skills.Performs.HujiaQuan.Kuai do
       Performs.feedback(attacker, 0, 2)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p看破了$P的虚招，轻轻一闪，避开了这骤雨般的拳影。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p看破了$P的虚招，轻轻一闪，避开了这骤雨般的拳影。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

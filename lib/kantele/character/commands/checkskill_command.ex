@@ -128,9 +128,7 @@ defmodule Kantele.Character.CheckskillCommand do
         effective = base_level + Stats.skill(stats, skill_id)
         usage_title = Map.get(@skill_titles, usage, usage)
 
-        "\n映射到：#{usage_title}（基本 #{base_level} + 特殊 #{Stats.skill(stats, skill_id)} = 有效 #{
-          effective
-        } 级）\n"
+        "\n映射到：#{usage_title}（基本 #{base_level} + 特殊 #{Stats.skill(stats, skill_id)} = 有效 #{effective} 级）\n"
     end
   end
 

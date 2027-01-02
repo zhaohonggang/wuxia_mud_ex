@@ -157,7 +157,7 @@ defmodule Kantele.Combat.Skills.Performs.KongmingQuan.Kong do
       |> Enum.join("")
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -227,6 +227,7 @@ defmodule Kantele.Combat.Skills.Performs.KongmingQuan.Kong do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

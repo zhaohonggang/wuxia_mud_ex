@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.IdleForce do
   @moduledoc """
   武学实装「idle-force」（源 idle-force.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。

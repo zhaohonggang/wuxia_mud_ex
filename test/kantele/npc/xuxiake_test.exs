@@ -69,7 +69,7 @@ defmodule Kantele.NPC.XuxiakeTest do
 
   describe "UCL 接线与门序" do
     test "徐霞客挂 Xuxiake" do
-      chars = Loader.load().characters |> Enum.filter(&(&1.name == "徐霞客"))
+      chars = Kantele.World.TestWorld.load().characters |> Enum.filter(&(&1.name == "徐霞客"))
       assert chars != []
       assert Enum.any?(chars, &(&1.meta.ask_handler == "Kantele.NPC.Xuxiake"))
     end

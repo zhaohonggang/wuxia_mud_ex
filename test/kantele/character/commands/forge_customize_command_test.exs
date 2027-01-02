@@ -25,7 +25,9 @@ defmodule Kantele.Character.ForgeCustomizeCommandTest do
 
     # 落盘目录指到临时目录，别把 JSON 写进仓库的 data/forge（之前泄漏过
     # `forge:player-forge-custom-1-.json`，被误提交）。
-    forge_dir = Path.join(System.tmp_dir!(), "forge_customize_test_#{System.unique_integer([:positive])}")
+    forge_dir =
+      Path.join(System.tmp_dir!(), "forge_customize_test_#{System.unique_integer([:positive])}")
+
     previous_forge_dir = Application.get_env(:ex_venture, :forge_dir)
     Application.put_env(:ex_venture, :forge_dir, forge_dir)
 
@@ -44,7 +46,7 @@ defmodule Kantele.Character.ForgeCustomizeCommandTest do
       }
     })
 
-    on_exit fn ->
+    on_exit(fn ->
       # 清理 S3 测试生成的动态模板与 JSON
       for sid <- ["xuantiejian", "xuantiejian2"] do
         Items.delete("forge:#{@owner_id}-#{sid}")
@@ -57,7 +59,7 @@ defmodule Kantele.Character.ForgeCustomizeCommandTest do
       else
         Application.delete_env(:ex_venture, :forge_dir)
       end
-    end
+    end)
 
     :ok
   end
@@ -203,13 +205,16 @@ defmodule Kantele.Character.ForgeCustomizeCommandTest do
 
   describe "finish 生成物品" do
     test "走完全流程：ETS 注册 + JSON 落盘 + 实例入包 + 会话清" do
-      Forging.put(@owner_id, session(%{
-        name: "玄铁剑",
-        sid: "xuantiejian",
-        long: "一把由玄铁炼制的利剑。",
-        wield_msg: "你腰间悬起了玄铁剑。",
-        unwield_msg: "你将玄铁剑收回鞘中。"
-      }))
+      Forging.put(
+        @owner_id,
+        session(%{
+          name: "玄铁剑",
+          sid: "xuantiejian",
+          long: "一把由玄铁炼制的利剑。",
+          wield_msg: "你腰间悬起了玄铁剑。",
+          unwield_msg: "你将玄铁剑收回鞘中。"
+        })
+      )
 
       item_id = "forge:#{@owner_id}-xuantiejian"
 
@@ -252,10 +257,13 @@ defmodule Kantele.Character.ForgeCustomizeCommandTest do
     end
 
     test "裸 finish（无 rest 参数）→ 生成物品" do
-      Forging.put(@owner_id, session(%{
-        name: "玄铁剑",
-        sid: "xuantiejian2"
-      }))
+      Forging.put(
+        @owner_id,
+        session(%{
+          name: "玄铁剑",
+          sid: "xuantiejian2"
+        })
+      )
 
       item_id = "forge:#{@owner_id}-xuantiejian2"
 
@@ -339,7 +347,12 @@ defmodule Kantele.Character.ForgeCustomizeCommandTest do
       meta = forge_meta("护甲", 80, "xuantiejian2")
       assert meta.armor_prop == %{parry: 6}
 
-      path = Path.join(ForgeTemplates.dir(), ForgeTemplates.file_name("forge:#{@owner_id}-xuantiejian2"))
+      path =
+        Path.join(
+          ForgeTemplates.dir(),
+          ForgeTemplates.file_name("forge:#{@owner_id}-xuantiejian2")
+        )
+
       decoded = Jason.decode!(File.read!(path))
 
       assert decoded["meta"]["armor"] == 80

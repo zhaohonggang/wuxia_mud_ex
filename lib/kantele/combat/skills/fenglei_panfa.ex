@@ -17,7 +17,6 @@ defmodule Kantele.Combat.Skills.FengleiPanfa do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N一招「秋风起夕」，右手立掌而出，左手单臂抡起$w，夹杂着阵阵风声向$n$l砸去",
@@ -143,5 +142,4 @@ defmodule Kantele.Combat.Skills.FengleiPanfa do
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

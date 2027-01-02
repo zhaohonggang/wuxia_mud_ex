@@ -23,7 +23,12 @@ defmodule Kantele.World.EmeiThreeNpcsTest do
   defp block(name) do
     text = File.read!(@ucl_path)
     idx = :binary.match(text, ~s(name = "#{name}")) |> elem(0)
-    start = text |> binary_part(0, idx) |> then(&(:binary.matches(&1, ~s(characters ")) |> List.last() |> elem(0)))
+
+    start =
+      text
+      |> binary_part(0, idx)
+      |> then(&(:binary.matches(&1, ~s(characters ")) |> List.last() |> elem(0)))
+
     rest = binary_part(text, idx, byte_size(text) - idx)
     stop = :binary.match(rest, "\n    characters \"") |> elem(0)
     binary_part(text, start, idx - start + stop)

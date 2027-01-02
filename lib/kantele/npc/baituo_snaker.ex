@@ -62,7 +62,8 @@ defmodule Kantele.NPC.BaituoSnaker do
     zone_id = room_id |> String.split(":") |> hd()
 
     with %Kalevala.Character{} = proto <- Kantele.World.find_npc_definition(@mangshe_id),
-         sup when is_pid(sup) <- GenServer.whereis(Kalevala.World.CharacterSupervisor.global_name(zone_id)),
+         sup when is_pid(sup) <-
+           GenServer.whereis(Kalevala.World.CharacterSupervisor.global_name(zone_id)),
          mangshe = %{
            proto
            | id: Kalevala.Character.generate_id(),
@@ -109,11 +110,13 @@ defmodule Kantele.NPC.BaituoSnaker do
   defp snake_mount(%{meta: %{env: env}}) when is_map(env) do
     Map.get(env, "snake_mount", Map.get(env, :snake_mount, 0)) || 0
   end
+
   defp snake_mount(_), do: 0
 
   defp decrement_mount(%{meta: %{env: env}} = npc) when is_map(env) do
     current = Map.get(env, "snake_mount", Map.get(env, :snake_mount, 0)) || 0
     %{npc | meta: %{npc.meta | env: Map.put(env, "snake_mount", current - 1)}}
   end
+
   defp decrement_mount(npc), do: npc
 end

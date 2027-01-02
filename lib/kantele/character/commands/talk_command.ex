@@ -106,8 +106,7 @@ defmodule Kantele.Character.TalkCommand do
   defp reply(npc, topic) do
     answer = find_answer(inquiries_of(npc), topic)
 
-    usable? =
-      is_binary(answer) and answer != "" and not closure_literal?(answer)
+    usable? = is_binary(answer) and answer != "" and not closure_literal?(answer)
 
     if usable? do
       "#{npc.name}说道：#{answer}\n"
@@ -143,8 +142,8 @@ defmodule Kantele.Character.TalkCommand do
     characters =
       (Map.get(room, :private, %{}) || %{})
       |> Map.get(:characters) ||
-      Map.get(room, :characters) ||
-      []
+        Map.get(room, :characters) ||
+        []
 
     Enum.find(characters, fn character ->
       character.pid != conn.character.pid and matches?(character, name)
@@ -164,8 +163,7 @@ defmodule Kantele.Character.TalkCommand do
 
     has_inquiries? = is_map(inquiries) and map_size(inquiries) > 0
 
-    has_ai_id? =
-      not is_nil(Map.get(meta, :ai_npc_id)) or not is_nil(Map.get(meta, :talk_id))
+    has_ai_id? = not is_nil(Map.get(meta, :ai_npc_id)) or not is_nil(Map.get(meta, :talk_id))
 
     has_inquiries? or has_ai_id?
   end

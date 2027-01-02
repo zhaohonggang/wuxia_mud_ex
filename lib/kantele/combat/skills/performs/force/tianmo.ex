@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Force.Tianmo do
   @moduledoc """
   exert「天魔解体大法」（source force/tianmo.c）
-
+  
   极限门槛（按 `.c` 顺序）：未在运功 → `str>=30 || con>=30` → 真气>=8000 →
   `shen <= -10000000` → `martial-cognize>=300 && force>=300`。
   设真气为 0；`qi`/`jing` 各受 `skill + shen_lvl + random(1000)` 的
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Tianmo do
   `attack` +count、`damage`/`unarmed_damage` +`str*3`、每个已映射武学技能
   +count/2（`count = (shen_lvl + skill)/4`，`shen_lvl = int((-shen)^(1/3))`）；
   战斗中忙乱 3。
-
+  
   核对说明：
   - 真实运行为 `Kantele.Combat.Skills.Force.Tianmo`（`skills/force_tianmo.ex`）
     的 `Performs.Simple` spec，本文件为并存的对齐副本（仅供文案对齐）；
@@ -180,8 +180,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Tianmo do
       )
 
     # LPC: if (me->is_fighting()) me->start_busy(3);
-    combat =
-      if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
+    combat = if Combat.fighting?(combat), do: Combat.start_busy(combat, 3), else: combat
 
     character = %{character | meta: %{character.meta | combat: combat}}
 
@@ -189,6 +188,7 @@ defmodule Kantele.Combat.Skills.Performs.Force.Tianmo do
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // 天魔解体大法
   # //此buff下，不能yun heal，不能吃先天丹，无法中先天故事

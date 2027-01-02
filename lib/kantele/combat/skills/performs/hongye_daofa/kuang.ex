@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.Performs.HongyeDaofa.Kuang do
   @moduledoc """
   perform「狂风落叶」（source hongye-daofa/kuang.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手（且为 character）→ 红叶刀法>=150 →
   兵器为刀 → 真气>=800。攻击方扣 300 真气并忙乱 `2+random(2)`（均为无条件）。
   起手广播后分三组各连出 2 击，共 6 击（`COMBAT_D->do_attack`）。
-
+  
   核对说明：
   - `.c` 顶部的 `extra = me->query_skill("hongye-daofa",1)` 全程未被引用（死代码），
     未在 Elixir 侧保留；
@@ -189,6 +189,7 @@ defmodule Kantele.Combat.Skills.Performs.HongyeDaofa.Kuang do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   #           
   # #include <ansi.h>  

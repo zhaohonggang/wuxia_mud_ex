@@ -143,7 +143,6 @@ defmodule Kantele.Character.LeagueCommandTest do
   # =========================================================
 
   describe "league 命令" do
-
     test "无帮派时 league 查看信息提示" do
       conn = LeagueCommand.run(build_conn(player(league: nil)), %{})
       assert output_text(conn) =~ "你现在还没有和别人结义成盟呢"
@@ -450,7 +449,6 @@ defmodule Kantele.Character.LeagueCommandTest do
   # =========================================================
 
   describe "league kill 号召协同攻击" do
-
     # ---- 门控测试 ----
 
     test "没有同盟：提示未结义" do

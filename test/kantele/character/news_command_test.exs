@@ -194,7 +194,7 @@ defmodule Kantele.Character.NewsCommandTest do
       assert text =~ "目前武林中的最新消息如下。"
       assert text =~ "[  2] 第二篇"
       assert text =~ "[  1] 第一篇"
-      assert :binary.match(text, "第二篇") |> elem(0) < (:binary.match(text, "第一篇") |> elem(0))
+      assert :binary.match(text, "第二篇") |> elem(0) < :binary.match(text, "第一篇") |> elem(0)
 
       # 已读第一篇：默认只显示第二篇
       p = player(env: %{last_read_news: 100})

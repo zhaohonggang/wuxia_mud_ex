@@ -11,11 +11,13 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
   alias Kantele.Character.{Combat, CombatEvent, EatCommand, PlayerMeta, Stats, Vitals}
   alias Kantele.Combat.Skill, as: CombatSkill
   alias Kantele.World.{Items, Loader, RoomActionHandlers, Trap}
+
   alias Kantele.World.RoomActions.Zhongzhou.{
     MiaojiaChufang,
     MiaojiaHouyuan,
     MiaojiaShufang
   }
+
   alias Kantele.World.Trap.ZhongzhouMiaojiaHouting
 
   defp player(opts \\ []) do
@@ -66,7 +68,7 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
   defp current(%{character: c}), do: c
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for id <- ["kaifeng:rice", "kaifeng:soup", "zhongzhou:jitui", "zhongzhou:jitui_bone"] do
       case Enum.find(world.items, &(&1.id == id)) do
@@ -109,20 +111,36 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
   test "苗家厨房 do_serve：门派、背包米饭、房间汤、余量与发物", %{world: world} do
     chufang = room(world, "miaojia_chufang")
     assert chufang.actions["serve"] == "do_serve"
+
     assert {:ok, {MiaojiaChufang, :run}} =
              RoomActionHandlers.lookup("zhongzhou:miaojia_chufang", "do_serve")
 
     outsider = conn(player())
-    assert text(MiaojiaChufang.run(outsider, %{verb: "serve", room_id: "zhongzhou:miaojia_chufang"})) =~
+
+    assert text(
+             MiaojiaChufang.run(outsider, %{verb: "serve", room_id: "zhongzhou:miaojia_chufang"})
+           ) =~
              "厨师大眼一瞪，说道：你又不是苗家的，吃白食啊？"
 
     miao = %{name: "中原苗家"}
     carries_rice = conn(player(family: miao, inventory: [inst("r1", "kaifeng:rice")]))
-    assert text(MiaojiaChufang.run(carries_rice, %{verb: "serve", room_id: "zhongzhou:miaojia_chufang"})) =~
+
+    assert text(
+             MiaojiaChufang.run(carries_rice, %{
+               verb: "serve",
+               room_id: "zhongzhou:miaojia_chufang"
+             })
+           ) =~
              "厨师眉头一皱，说道：吃完了再拿，别浪费食物。"
 
     soup_on_floor = conn(player(family: miao), %{miaojia_chufang_room_soup: true})
-    assert text(MiaojiaChufang.run(soup_on_floor, %{verb: "serve", room_id: "zhongzhou:miaojia_chufang"})) =~
+
+    assert text(
+             MiaojiaChufang.run(soup_on_floor, %{
+               verb: "serve",
+               room_id: "zhongzhou:miaojia_chufang"
+             })
+           ) =~
              "厨师眉头一皱，说道：吃完了再拿，别浪费食物。"
 
     normal = conn(player(family: miao), %{miaojia_chufang_ricewater: 5})
@@ -131,7 +149,10 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
     assert Enum.map(current(result).inventory, & &1.item_id) == ["kaifeng:soup", "kaifeng:rice"]
 
     sold_out = conn(player(family: miao), %{miaojia_chufang_ricewater: 0})
-    assert vision(MiaojiaChufang.run(sold_out, %{verb: "serve", room_id: "zhongzhou:miaojia_chufang"})) =~
+
+    assert vision(
+             MiaojiaChufang.run(sold_out, %{verb: "serve", room_id: "zhongzhou:miaojia_chufang"})
+           ) =~
              "厨师对{npc}歉声道：嗨，吃的喝的都没了。"
   end
 
@@ -141,18 +162,25 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
     assert Enum.any?(conditions, &String.contains?(&1, "zhongzhou_miaojia_houting(me, dir)"))
 
     miao = character_by_name(world, "苗人凤")
+
     room_with_guard = %{
       id: "zhongzhou:miaojia_houting",
       characters: %{"miao" => %{name: miao.name, aliases: ["miao renfeng", "miao", "renfeng"]}}
     }
 
     outsider = player()
+
     assert {:block, "苗人凤眉头微微一皱，喝道：阁下未免太过放肆，是瞧不起苗某人吗？\n", []} =
              ZhongzhouMiaojiaHouting.evaluate(outsider, "north", room_with_guard)
 
     assert {:block, _, []} = ZhongzhouMiaojiaHouting.evaluate(outsider, "south", room_with_guard)
     assert {:allow, []} = ZhongzhouMiaojiaHouting.evaluate(outsider, "west", room_with_guard)
-    assert {:allow, []} = ZhongzhouMiaojiaHouting.evaluate(outsider, "north", %{room_with_guard | characters: %{}})
+
+    assert {:allow, []} =
+             ZhongzhouMiaojiaHouting.evaluate(outsider, "north", %{
+               room_with_guard
+               | characters: %{}
+             })
 
     insider = player(family: %{name: "中原苗家"})
     assert {:allow, []} = ZhongzhouMiaojiaHouting.evaluate(insider, "north", room_with_guard)
@@ -161,8 +189,20 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
       %{condition: "zhongzhou_miaojia_houting(me, dir)", direction: "north"},
       %{condition: "zhongzhou_miaojia_houting(me, dir)", direction: "south"}
     ]
-    assert {:block, _, []} = Trap.dispatch(%{exit_vetoes: vetoes, characters: room_with_guard.characters}, outsider, "south")
-    assert {:allow, []} = Trap.dispatch(%{exit_vetoes: vetoes, characters: room_with_guard.characters}, outsider, "west")
+
+    assert {:block, _, []} =
+             Trap.dispatch(
+               %{exit_vetoes: vetoes, characters: room_with_guard.characters},
+               outsider,
+               "south"
+             )
+
+    assert {:allow, []} =
+             Trap.dispatch(
+               %{exit_vetoes: vetoes, characters: room_with_guard.characters},
+               outsider,
+               "west"
+             )
   end
 
   test "苗家大门 guarded_exit 与锺兆文 guarder 配置落地", %{world: world} do
@@ -182,6 +222,7 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
   test "苗家后院 do_think(jiashan)：门序与内功提升", %{world: world} do
     houyuan = room(world, "miaojia_houyuan")
     assert houyuan.actions["think"] == "do_think"
+
     assert {:ok, {MiaojiaHouyuan, :run}} =
              RoomActionHandlers.lookup("zhongzhou:miaojia_houyuan", "do_think")
 
@@ -191,15 +232,26 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
 
     base = player(stats: stats(skills: %{"miaojia-neigong" => 120}))
     assert text(run.(conn(base), "wall")) =~ "你要参悟什么？"
+
     assert text(run.(conn(%{base | meta: %{base.meta | combat: %Combat{busy: 1}}}), "jiashan")) =~
              "你现在正忙着呢。"
+
     assert text(run.(conn(player()), "jiashan")) =~ "你发现假山上所记载的东西与自己所学毫无干系"
+
     assert text(run.(conn(player(stats: stats(skills: %{"miaojia-neigong" => 50}))), "jiashan")) =~
              "过于深奥"
+
     assert text(run.(conn(player(stats: stats(skills: %{"miaojia-neigong" => 200}))), "jiashan")) =~
              "过于肤浅"
-    assert text(run.(conn(player(stats: stats(combat_exp: 0, skills: %{"miaojia-neigong" => 120}))), "jiashan")) =~
+
+    assert text(
+             run.(
+               conn(player(stats: stats(combat_exp: 0, skills: %{"miaojia-neigong" => 120}))),
+               "jiashan"
+             )
+           ) =~
              "可能是实战经验不足的缘故"
+
     assert text(run.(conn(%{base | meta: %{base.meta | vitals: %Vitals{jing: 40}}}), "jiashan")) =~
              "你现在精神不济"
 
@@ -214,12 +266,14 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
     shufang = room(world, "miaojia_shufang")
     assert shufang.actions["think"] == "do_think"
     assert shufang.actions["canwu"] == "do_canwu"
+
     assert {:ok, {MiaojiaShufang, :run}} =
              RoomActionHandlers.lookup("zhongzhou:miaojia_shufang", "do_canwu")
 
     think = fn c, arg ->
       MiaojiaShufang.run(c, %{verb: "think", trailing: arg, room_id: "zhongzhou:miaojia_shufang"})
     end
+
     canwu = fn c, arg, roll ->
       MiaojiaShufang.run(conn(c, %{miaojia_shufang_roll: roll}), %{
         verb: "canwu",
@@ -230,8 +284,10 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
 
     assert text(think.(conn(player()), "wall")) =~ "你要干什么？"
     tu_player = player(stats: stats(skills: %{"strike" => 40, "chongtian-zhang" => 40}))
+
     assert text(think.(conn(tu_player), "tu")) =~
              "你对「基本掌法」和「白鹤冲天掌」有了新的领悟。"
+
     assert vision(think.(conn(tu_player), "tu")) =~
              "\n{npc}聚精会神的参详图中所记载的掌法，似有所悟。"
 
@@ -265,17 +321,44 @@ defmodule Kantele.World.ZhongzhouCommentsTest do
 
     wu = character_by_name_in_zhongzhou(world, "巫攀冰")
     assert wu != nil
-    assert %Kalevala.Brain{root: %Kalevala.Brain.Sequence{nodes: [%Kalevala.Brain.ConditionalSelector{nodes: [
-      %Kalevala.Brain.Condition{type: Kantele.Brain.Conditions.ChatChance, data: %{chance: 5}},
-      %Kalevala.Brain.Action{type: Kantele.Character.ChatAction, data: %{lines: chat_lines}}
-    ]} | _]}} = wu.brain
+
+    assert %Kalevala.Brain{
+             root: %Kalevala.Brain.Sequence{
+               nodes: [
+                 %Kalevala.Brain.ConditionalSelector{
+                   nodes: [
+                     %Kalevala.Brain.Condition{
+                       type: Kantele.Brain.Conditions.ChatChance,
+                       data: %{chance: 5}
+                     },
+                     %Kalevala.Brain.Action{
+                       type: Kantele.Character.ChatAction,
+                       data: %{lines: chat_lines}
+                     }
+                   ]
+                 }
+                 | _
+               ]
+             }
+           } = wu.brain
+
     assert length(chat_lines) == 3
     assert Enum.count(wu.meta.carry, &(&1 == "clone_lib:mbook1")) == 5
     assert Enum.count(wu.meta.carry, &(&1 == "clone_lib:mbook2")) == 5
 
     yao = character_by_name_in_zhongzhou(world, "姚德忠")
     assert yao != nil
-    assert yao.meta.init.add_actions == ["check", "chazhang", "convert", "duihuan", "deposit", "cun", "withdraw", "qu"]
+
+    assert yao.meta.init.add_actions == [
+             "check",
+             "chazhang",
+             "convert",
+             "duihuan",
+             "deposit",
+             "cun",
+             "withdraw",
+             "qu"
+           ]
 
     zhao = character_by_name_in_zhongzhou(world, "赵德言")
     assert zhao != nil

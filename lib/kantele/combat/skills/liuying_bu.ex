@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.LiuyingBu do
   @moduledoc """
   武学实装「liuying-bu」（源 liuying-bu.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -29,7 +29,8 @@ defmodule Kantele.Combat.Skills.LiuyingBu do
       character.meta.vitals.qi < 45 ->
         {:error, "你的体力太差了，不能练流影步法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -39,7 +40,7 @@ defmodule Kantele.Combat.Skills.LiuyingBu do
     "$n一式「高山流水」，身子掣忽一转，$N只觉的眼前一花，失去了目标。\n",
     "$n一式「玄冥幽幽」，双脚点地，身子突然拔高了丈许，缓缓飘落在$N身后。\n",
     "$n一式「幽幽空行」，身行一晃，顿时无数条身影一下子出现在$N的面前。\n",
-    "$n一式「皓月冥星」，身体急转，化为一道白光，虚幻不定的出现在$N的周围。\n",
+    "$n一式「皓月冥星」，身体急转，化为一道白光，虚幻不定的出现在$N的周围。\n"
   ]
 
   @impl true

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.ZuiGun.Zuida do
   @moduledoc """
   perform「八仙醉打」（source zui-gun/zuida.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   自增益绝招：临时提升臂力/身法（skill/3 秒后由 remove_effect 回收），
   耗 150 内力，战斗中忙乱 2 轮。原提取器生成的攻击型骨架（perform-incoming
   事件 + resolve_incoming）与本招无关（.c 无攻击结算），已按 ziqi 先例
@@ -59,7 +59,8 @@ defmodule Kantele.Combat.Skills.Performs.ZuiGun.Zuida do
       mapped != "hunyuan-yiqi" and mapped != "yijinjing" and mapped != "luohan-fumogong" ->
         {:error, "你现在没有激发少林内功为内功，难以施展「八仙醉打」。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

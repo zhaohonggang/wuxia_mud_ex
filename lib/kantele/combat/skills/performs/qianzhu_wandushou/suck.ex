@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Suck do
   @moduledoc """
   perform「suck」（对照 `kungfu/skill/qianzhu-wandushou/suck.c`）
-
+  
   自修炼绝招：对**自己拥有**的毒虫（worm）吸取毒素练技。门槛（按 .c 顺序）：
   已学此招 → 房间 no_fight → 目标是自己的毒虫（`worm_poison`）→
   千蛛万毒手>=100 → 空手 → 自身未在战斗中 → 自身未忙乱 → 毒虫未在战斗中
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Suck do
   `tg_age>300` 为 7，`.c` 在 200/300 两点上留空即 0），
   `skill_count = duli * (50 + random(int))` 用于历练「千蛛万毒手」与
   「基本毒技」；`set_temp("wudu_suck")` 后 3 秒触发 `del_wudusuck`。
-
+  
   核对说明：
   - LPC 的目标是玩家指定的毒虫生物；引擎 perform 命令不带目标参数，按
     `shedu_qiqiao/liandu.ex` 的做法从 `rooms:<room_id>` 订阅者里取第一个
@@ -271,8 +271,10 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Suck do
   #      call_out("del_wudusuck", 3, me, target);
   defp apply_effect(conn, character, target) do
     narrative =
-      "你小心翼翼的将手伸到" <> worm_name(target) <>
-        "的面前，它张嘴就咬住了你的中指。你深吸一口气，面上顿时罩着一股黑气，豆大的汗珠从额头滚了下来。你只觉得" <> worm_name(target) <>
+      "你小心翼翼的将手伸到" <>
+        worm_name(target) <>
+        "的面前，它张嘴就咬住了你的中指。你深吸一口气，面上顿时罩着一股黑气，豆大的汗珠从额头滚了下来。你只觉得" <>
+        worm_name(target) <>
         "的\n毒素自伤处源源不绝地流了进来，随真气遍布全身。\n\n"
 
     conn =
@@ -292,7 +294,8 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Suck do
     #                          "吸饱了鲜\n血，身上透出一层宝光，身子顿时涨大"
     #                          "了许多！\n\n\n" NOR,);
     expire_message =
-      "\n只见它的肚子越涨越大，“吧嗒”一声，松开口掉在了地上。" <> worm_name(target) <>
+      "\n只见它的肚子越涨越大，“吧嗒”一声，松开口掉在了地上。" <>
+        worm_name(target) <>
         "吸饱了鲜\n血，身上透出一层宝光，身子顿时涨大了许多！\n\n\n"
 
     Process.send_after(
@@ -313,6 +316,7 @@ defmodule Kantele.Combat.Skills.Performs.QianzhuWandushou.Suck do
     |> put_character(character)
     |> assign(:prompt, false)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # inherit F_SSERVER;

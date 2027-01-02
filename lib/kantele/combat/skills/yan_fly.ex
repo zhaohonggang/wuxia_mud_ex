@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.YanFly do
   @moduledoc """
   武学实装「yan-fly」（源 yan-fly.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.YanFly do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练燕双飞。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -39,7 +40,7 @@ defmodule Kantele.Combat.Skills.YanFly do
     "$n使出一招「巧燕穿云」，猛然纵起丈余，结果$N扑了个空。\n",
     "$n身形一摇，幻出几个人影，一招「叶底飞燕」躲过了$N的攻势。\n",
     "$n一招「飞鸟投林」纵身跃起，倏忽已落至$N身后。\n",
-    "$n左一摇，右一晃，一招「紫燕呢喃」已轻松闪过。\n",
+    "$n左一摇，右一晃，一招「紫燕呢喃」已轻松闪过。\n"
   ]
 
   @impl true

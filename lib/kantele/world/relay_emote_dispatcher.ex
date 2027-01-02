@@ -54,7 +54,12 @@ defmodule Kantele.World.RelayEmoteDispatcher do
   defp resolve(conn, data, chars_fun) do
     text = String.trim(to_string(data))
     [verb | rest] = String.split(text, ~r/\s+/, parts: 2)
-    target = case rest do [t] -> String.trim(t); _ -> "" end
+
+    target =
+      case rest do
+        [t] -> String.trim(t)
+        _ -> ""
+      end
 
     if MapSet.member?(@social_verbs, verb) and target != "" do
       npc = find_target(conn, target, chars_fun)

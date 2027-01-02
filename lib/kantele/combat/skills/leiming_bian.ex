@@ -89,7 +89,8 @@ defmodule Kantele.Combat.Skills.LeimingBian do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力不够练雷鸣鞭法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -125,14 +126,13 @@ defmodule Kantele.Combat.Skills.LeimingBian do
          is_binary(victim_weapon) and Skill.lpc_random(rng, 10) > 5 do
       weapon = Map.get(attacker, :weapon_name) || ""
 
-      head =
-        "只见$N急速挥舞#{weapon}，转出无数个大小圈子，以阴柔之劲缠住对方的#{victim_weapon}！\n"
+      head = "只见$N急速挥舞#{weapon}，转出无数个大小圈子，以阴柔之劲缠住对方的#{victim_weapon}！\n"
 
-      if Skill.lpc_random(rng, (Map.get(attacker, :str) || 0)) > div((Map.get(victim, :str) || 0), 2) do
+      if Skill.lpc_random(rng, Map.get(attacker, :str) || 0) > div(Map.get(victim, :str) || 0, 2) do
         {0,
          head <>
-           "$N气运手臂用力一拽，#{victim_weapon}却无法从#{weapon}的缠绕中脱开，情急之下只好放弃了手中的兵刃。\n",
-         [], %{attacker_neili: 50, victim_disarm: true, plain_damage: 1}}
+           "$N气运手臂用力一拽，#{victim_weapon}却无法从#{weapon}的缠绕中脱开，情急之下只好放弃了手中的兵刃。\n", [],
+         %{attacker_neili: 50, victim_disarm: true, plain_damage: 1}}
       else
         {0,
          head <>

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.KunlunJian.Fanyin do
   @moduledoc """
   perform「域外梵音」（source kunlun-jian/fanyin.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 装备剑类武器 →
   弹琴技法>=120 → 昆仑剑法>=120 → 内功>=180 → 内力上限>=2000 → 内力>=300 →
   激发 sword 为昆仑剑法 → 目标存活。
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.KunlunJian.Fanyin do
   命中：伤害 = (剑法+弹琴技法)/2 + random((剑法+弹琴技法)/2)、60% 外伤
         （WEAPON_ATTACK），扣 200 内力、忙乱 2+random(2)；
   未命中：扣 50 内力、忙乱 3。
-
+  
   核对说明：
   - 起手式被 weapon->name() 拆成两段字面量（前段含「五指对准」相邻字面量合并），
     E 侧用 <> weapon_name <> 保持拆分；
@@ -165,11 +165,12 @@ defmodule Kantele.Combat.Skills.Performs.KunlunJian.Fanyin do
   # E 侧用 <> weapon_name <> 保持拆分
   defp apply_effect(conn, character, target, weapon_name) do
     msg =
-      "$N微微一笑，左手横握剑柄，右手五指对准" <> weapon_name <>
+      "$N微微一笑，左手横握剑柄，右手五指对准" <>
+        weapon_name <>
         "剑脊轻轻弹拨，剑身微颤，声若龙吟。\n顿时发出一阵清脆的琴音……\n"
 
     conn
-    |> Broadcast.publish(Messages.interpolate(msg, [n1: character.name, n2: target.name]))
+    |> Broadcast.publish(Messages.interpolate(msg, n1: character.name, n2: target.name))
     |> put_character(character)
     |> assign(:prompt, false)
   end
@@ -240,6 +241,7 @@ defmodule Kantele.Combat.Skills.Performs.KunlunJian.Fanyin do
 
     %{character | meta: %{character.meta | vitals: vitals}}
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

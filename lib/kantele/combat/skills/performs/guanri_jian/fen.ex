@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.GuanriJian.Fen do
   @moduledoc """
   perform「焚阳剑」（source guanri-jian/fen.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 持剑 → 观日剑法>=150 →
   激发 `sword` 为观日剑法 → 内力上限>=2000 → 真气>=500 → 目标存活。
   起手广播后按 `ap/2 + random(ap) > 目标 force` 判定：命中则目标 qi 伤
   `damage`、qi 上限伤 `damage*75/100`，附加「烈炎剑气」，并令攻击方忙乱 3、
   扣 300 真气；失手则攻击方忙乱 4、扣 100 真气。
-
+  
   核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., 75, (: final, ...))` 折算为
     `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*75/100)`；

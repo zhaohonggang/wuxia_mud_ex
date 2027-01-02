@@ -38,16 +38,21 @@ defmodule Kantele.World.NpcActions.TxbwTest do
 
   describe "run/2（分派）" do
     test "room_id 为 nil → :not_handled（不崩溃）" do
-      assert :not_handled = Txbw.run(rich_conn(), params("shaolin-shenfa") |> Map.put(:room_id, nil))
+      assert :not_handled =
+               Txbw.run(rich_conn(), params("shaolin-shenfa") |> Map.put(:room_id, nil))
     end
 
     test "room_id 为空字符串 → :not_handled" do
-      assert :not_handled = Txbw.run(rich_conn(), params("shaolin-shenfa") |> Map.put(:room_id, ""))
+      assert :not_handled =
+               Txbw.run(rich_conn(), params("shaolin-shenfa") |> Map.put(:room_id, ""))
     end
 
     test "其他房间（wuguan 郭府大院）→ :not_handled" do
       assert :not_handled =
-               Txbw.run(rich_conn(), params("shaolin-shenfa") |> Map.put(:room_id, "wuguan:guofu_dayuan2"))
+               Txbw.run(
+                 rich_conn(),
+                 params("shaolin-shenfa") |> Map.put(:room_id, "wuguan:guofu_dayuan2")
+               )
     end
   end
 

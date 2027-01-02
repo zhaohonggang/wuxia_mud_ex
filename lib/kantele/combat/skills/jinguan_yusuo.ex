@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.JinguanYusuo do
   @moduledoc """
   金刚玉锁（对照 `kungfu/skill/jinguan-yusuo.c`）
-
+  
   内功/锁法载体：`valid_enable("force")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/jinguan_yusuo/`。
-
+  
   核对说明：
   - LPC `valid_learn` 已迁移：taoism>=150 / force>=150 / parry>=150 / max_neili>=1800 /
     force>=jinguan-yusuo / parry>=jinguan-yusuo；
@@ -111,7 +111,8 @@ defmodule Kantele.Combat.Skills.JinguanYusuo do
       character.meta.vitals.neili < 100 ->
         {:error, "你的内力不够了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -119,7 +120,7 @@ defmodule Kantele.Combat.Skills.JinguanYusuo do
   @parry_msgs [
     "却见$n双手轮转，护住周身，顿时将$N的招数全全封锁。\n",
     "但是$n身形急变，内劲迸发，将$N的攻势阻隔开来。\n",
-    "但是$n身子微侧，双手同时一拨，已将$N的招数卸于无形。\n",
+    "但是$n身子微侧，双手同时一拨，已将$N的招数卸于无形。\n"
   ]
 
   @impl true

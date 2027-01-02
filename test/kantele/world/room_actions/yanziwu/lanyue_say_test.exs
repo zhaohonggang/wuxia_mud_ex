@@ -36,7 +36,6 @@ defmodule Kantele.World.RoomActions.Yanziwu.Lanyue.SayTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.Yanziwu.Lanyue.SayTest do
   @moduledoc """
   P5-6 收尾：揽月居暗语谜题 `do_say`（whisper）移植测试。
@@ -65,10 +64,12 @@ defmodule Kantele.World.RoomActions.Yanziwu.Lanyue.SayTest do
   setup_all do
     :global.unregister_name({Kalevala.World.Room, @room})
     {:ok, _pid} = FakeRoom.start_link({@room, []})
+
     on_exit(fn ->
       pid = :global.whereis_name({Kalevala.World.Room, @room})
       if Process.alive?(pid), do: GenServer.stop(pid)
     end)
+
     :ok
   end
 
@@ -161,5 +162,3 @@ defmodule Kantele.World.RoomActions.Yanziwu.Lanyue.SayTest do
     }
   end
 end
-
-

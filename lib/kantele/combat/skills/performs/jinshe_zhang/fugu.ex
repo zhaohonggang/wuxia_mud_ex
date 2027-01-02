@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.JinsheZhang.Fugu do
   @moduledoc """
   perform「附骨缠身」（source jinshe-zhang/fugu.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 主手无武器 →
   金蛇掌>=100 → 真气>=300 → 准备 strike 为金蛇掌 → 目标存活。
   （`.c` 无 `can_perform`。）
@@ -9,7 +9,7 @@ defmodule Kantele.Combat.Skills.Performs.JinsheZhang.Fugu do
   命中则（若目标不忙乱）令目标忙乱 1、连出 3 击、攻击方扣 150 真气 / 忙乱 2，
   播报「在「附骨缠身」下，一时竟然无法还手！」；
   未命中则攻击方忙乱 2，播报「识破了这一招…摆脱了对方控制」。
-
+  
   核对说明：
   - `.c` 无 `can_perform` 门槛，故不设「已知此招」检查（调用点由
     `perform_command.ex` 的 `perform_list` 放行）；
@@ -179,7 +179,9 @@ defmodule Kantele.Combat.Skills.Performs.JinsheZhang.Fugu do
 
     if hit do
       # LPC: if (! target->is_busy()) target->start_busy(1);
-      combat = if busy?, do: character.meta.combat, else: Combat.start_busy(character.meta.combat, 1)
+      combat =
+        if busy?, do: character.meta.combat, else: Combat.start_busy(character.meta.combat, 1)
+
       character = %{character | meta: %{character.meta | combat: combat}}
 
       # LPC: me->add("neili", -150); me->start_busy(2);
@@ -221,12 +223,11 @@ defmodule Kantele.Combat.Skills.Performs.JinsheZhang.Fugu do
       Performs.feedback(attacker, 0, 2)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p识破了$P这一招，手肘一送，摆脱了对方控制。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p识破了$P这一招，手肘一送，摆脱了对方控制。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // fugu.c 金蛇游身掌-附骨缠身
   # 

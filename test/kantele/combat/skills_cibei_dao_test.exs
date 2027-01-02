@@ -22,12 +22,19 @@ defmodule Kantele.Combat.SkillsCibeiDaoTest do
   alias Kantele.Combat.Skills.CibeiDao
   alias Kantele.Combat.Engine
 
-  defp rng, do: fn _ -> 1 end  # NewRandom 取最靠前可用招式（索引 0）
+  # NewRandom 取最靠前可用招式（索引 0）
+  defp rng, do: fn _ -> 1 end
 
   @expected_lvls [0, 10, 30, 50, 80, 100, 120, 150]
   @expected_names [
-    "停车问路", "童子挂画", "推窗望月", "开门见山",
-    "临溪观鱼", "张弓望的", "风送轻舟", "停车问路"
+    "停车问路",
+    "童子挂画",
+    "推窗望月",
+    "开门见山",
+    "临溪观鱼",
+    "张弓望的",
+    "风送轻舟",
+    "停车问路"
   ]
   @expected_damage_types ["割伤", "割伤", "割伤", "割伤", "割伤", "割伤", "割伤", "割伤"]
 
@@ -95,7 +102,7 @@ defmodule Kantele.Combat.SkillsCibeiDaoTest do
 
       for _ <- 1..20 do
         assert CibeiDao.query_action(300, rng(), attacker) ==
-               CibeiDao.query_action(300, rng())
+                 CibeiDao.query_action(300, rng())
       end
     end
 

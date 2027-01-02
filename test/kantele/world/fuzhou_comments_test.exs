@@ -9,8 +9,19 @@ defmodule Kantele.World.FuzhouCommentsTest do
   alias Kalevala.Character
   alias Kalevala.Event
   alias Kantele.Character.{Combat, PlayerMeta, Stats, Vitals}
-  alias Kantele.World.{ExitVetoContext, ItemActionHandlers, Items, Loader, LpcCondition, Room,
-                       RoomActionHandlers, RoomItemInit, RoomLeaveHandlers}
+
+  alias Kantele.World.{
+    ExitVetoContext,
+    ItemActionHandlers,
+    Items,
+    Loader,
+    LpcCondition,
+    Room,
+    RoomActionHandlers,
+    RoomItemInit,
+    RoomLeaveHandlers
+  }
+
   alias Kantele.World.ItemActions.{FuzhouJiasha, FuzhouTiexiang}
   alias Kantele.World.NpcGreeting
   alias Kantele.World.RoomActions.Fuzhou.Mishi.Jump
@@ -64,15 +75,19 @@ defmodule Kantele.World.FuzhouCommentsTest do
 
   defp room(world, key), do: Enum.find(world.rooms, &(&1.id == "fuzhou:#{key}"))
   defp item(world, key), do: Enum.find(world.items, &(&1.id == "fuzhou:#{key}"))
+
   defp npc(world, room_id, name),
     do: Enum.find(world.characters, &(&1.room_id == room_id and &1.name == name))
 
   defp veto_check(veto, dir, me, context \\ %{}, room \\ nil) do
-    LpcCondition.check(veto, ExitVetoContext.build(dir: dir, me: me, room: room, context: context))
+    LpcCondition.check(
+      veto,
+      ExitVetoContext.build(dir: dir, me: me, room: room, context: context)
+    )
   end
 
   setup_all do
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for item <- world.items do
       Items.put(item.id, item)
@@ -106,16 +121,20 @@ defmodule Kantele.World.FuzhouCommentsTest do
 
     assert ItemActionHandlers.lookup("do_climb_tiexiang") ==
              {:ok, {FuzhouTiexiang, :run}}
+
     assert ItemActionHandlers.lookup("do_move_jiasha") ==
              {:ok, {FuzhouJiasha, :run}}
+
     assert RoomActionHandlers.registered?("fuzhou:mishi", "do_jump")
     assert RoomActionHandlers.registered?("fuzhou:houyuan", "do_break")
     assert RoomActionHandlers.registered?("fuzhou:laozhai", "do_break")
 
     assert item(world, "tiexiang").meta.actions ==
              [%{verb: "climb", handler: "do_climb_tiexiang"}]
+
     assert item(world, "jiasha").meta.actions ==
              [%{verb: "move", handler: "do_move_jiasha"}]
+
     assert item(world, "fotiaoqiang").meta.food_remaining == 10
     assert item(world, "yadan").meta.food_remaining == 1
     assert item(world, "zongzi").meta.food_remaining == 3
@@ -123,12 +142,9 @@ defmodule Kantele.World.FuzhouCommentsTest do
     assert item(world, "jiuping").meta.liquid.remaining == 15
     assert item(world, "xiuhua").meta.messages.wield =~ "从鬓间拈出一根"
 
-    assert LpcCondition.enforceable?(
-             "! me->query_temp('rent_paid') && dir == 'up'"
-           )
-    assert LpcCondition.enforceable?(
-             "me->query_temp('rent_paid') && dir == 'west'"
-           )
+    assert LpcCondition.enforceable?("! me->query_temp('rent_paid') && dir == 'up'")
+    assert LpcCondition.enforceable?("me->query_temp('rent_paid') && dir == 'west'")
+
     assert LpcCondition.enforceable?(
              "objectp(ob = present('ge shiha',environment(me))) && dir != 'east' && living(ob)"
            )
@@ -139,13 +155,16 @@ defmodule Kantele.World.FuzhouCommentsTest do
     conn = conn(character)
     jiasha = item(world, "jiasha")
 
-    conn1 = RoomItemInit.on_enter(conn, "fuzhou:liang", fn _room_id, keyword ->
-      keyword == "jia sha" and jiasha != nil
-    end)
+    conn1 =
+      RoomItemInit.on_enter(conn, "fuzhou:liang", fn _room_id, keyword ->
+        keyword == "jia sha" and jiasha != nil
+      end)
 
     updated = current(conn1)
     assert PlayerMeta.get_temp(updated.meta, "skybook/xiaoao/baodian") == nil
-    assert Kantele.Util.TreeMap.query(updated.meta.env || %{}, ["skybook", "xiaoao", "baodian"]) == 1
+
+    assert Kantele.Util.TreeMap.query(updated.meta.env || %{}, ["skybook", "xiaoao", "baodian"]) ==
+             1
 
     stats = updated.meta.stats
     assert stats.combat_exp >= 11_000 and stats.combat_exp <= 13_999
@@ -156,8 +175,10 @@ defmodule Kantele.World.FuzhouCommentsTest do
     assert text(conn1) =~ "点潜\n能以及"
 
     conn2 = RoomItemInit.on_enter(conn1, "fuzhou:liang", fn _room_id, _keyword -> true end)
+
     assert String.replace(text(conn2), text(conn1), "") ==
              "\n你刚跃上房梁，顿时发现一件袈裟摆放其中。\n\n"
+
     assert current(conn2).meta.stats.combat_exp == stats.combat_exp
 
     conn3 = RoomItemInit.on_enter(conn, "fuzhou:liang", fn _room_id, _keyword -> false end)
@@ -165,9 +186,11 @@ defmodule Kantele.World.FuzhouCommentsTest do
   end
 
   test "mishi valid_leave：任意方向清 marks/辟1、marks/辟2；rongcheng2 out 清 rent_paid" do
-    character = player(%{
-      temp: %{"marks/辟1" => 1, "marks/辟2" => 1, "rent_paid" => 1}
-    })
+    character =
+      player(%{
+        temp: %{"marks/辟1" => 1, "marks/辟2" => 1, "rent_paid" => 1}
+      })
+
     conn = conn(character)
 
     conn = RoomLeaveHandlers.run(conn, "fuzhou:mishi", "down")
@@ -189,8 +212,7 @@ defmodule Kantele.World.FuzhouCommentsTest do
              {:block, "店小二一下挡在楼梯前，白眼一翻：怎麽着，想白住啊！"}
 
     assert veto_check(west_veto, "west", player(%{temp: %{"rent_paid" => 1}})) ==
-             {:block,
-              "店小二跑到门边拦住：客官已经付了银子，怎麽不住店就走了呢！ 旁人还以为小店伺候不周呢！"}
+             {:block, "店小二跑到门边拦住：客官已经付了银子，怎麽不住店就走了呢！ 旁人还以为小店伺候不周呢！"}
 
     assert veto_check(up_veto, "up", player(%{temp: %{"rent_paid" => 1}})) == :allow
 
@@ -201,6 +223,7 @@ defmodule Kantele.World.FuzhouCommentsTest do
 
     assert veto_check(yamen_veto, "north", player(%{}), context, yamen) ==
              {:block, "戈什哈喝道：“施大人已去校场阅兵，你来何干？”"}
+
     assert veto_check(yamen_veto, "east", player(%{}), context, yamen) == :allow
     assert veto_check(yamen_veto, "north", player(%{}), %{characters: []}, yamen) == :allow
   end
@@ -214,6 +237,7 @@ defmodule Kantele.World.FuzhouCommentsTest do
     assert text(Jump.run(conn_no_mark, %{trailing: "liang", room_id: "fuzhou:mishi"})) == "什么？\n"
 
     conn_low = conn(player(%{stats: %{Stats.new() | dex: 39}, temp: %{"marks/辟2" => 1}}))
+
     assert text(Jump.run(conn_low, %{trailing: "liang", room_id: "fuzhou:mishi"})) =~
              "无奈身法不够敏捷"
 
@@ -226,8 +250,10 @@ defmodule Kantele.World.FuzhouCommentsTest do
 
   test "xiaofan greeting：男性吆喝大力丸，女性不吆喝", %{world: world} do
     xiaofan = npc(world, "fuzhou:nandajie", "小贩")
+
     assert NpcGreeting.greet(xiaofan, player(%{env: %{"gender" => "男性"}})) ==
              {:say, ["小贩吆喝道：大力丸，大力丸，一夜管睡百姑娘！"]}
+
     assert NpcGreeting.greet(xiaofan, player(%{env: %{"gender" => "女性"}})) == :skip
   end
 
@@ -251,15 +277,31 @@ defmodule Kantele.World.FuzhouCommentsTest do
 
     c = conn(player([]))
     data = %{reply_to: self(), from_id: "player:fuzhou"}
-    :ok = Kantele.World.FuzhouXiaoerAccept.handle(c, xiaoer, %{id: "i1", item_id: "test:fuzhou_gold_low"}, data, "测试玩家")
+
+    :ok =
+      Kantele.World.FuzhouXiaoerAccept.handle(
+        c,
+        xiaoer,
+        %{id: "i1", item_id: "test:fuzhou_gold_low"},
+        data,
+        "测试玩家"
+      )
+
     refute_received %Event{topic: "give_character_object/result"}
 
-    :ok = Kantele.World.FuzhouXiaoerAccept.handle(c, xiaoer, %{id: "i2", item_id: "test:fuzhou_gold_ok"}, data, "测试玩家")
+    :ok =
+      Kantele.World.FuzhouXiaoerAccept.handle(
+        c,
+        xiaoer,
+        %{id: "i2", item_id: "test:fuzhou_gold_ok"},
+        data,
+        "测试玩家"
+      )
 
     assert_received %Event{
-                      topic: "give_character_object/result",
-                      data: %{ok: true, temp_set: %{"rent_paid" => 1}, message: msg}
-                    }
+      topic: "give_character_object/result",
+      data: %{ok: true, temp_set: %{"rent_paid" => 1}, message: msg}
+    }
 
     assert msg =~ "多谢您老，客官请上楼歇息。"
   end
@@ -269,20 +311,33 @@ defmodule Kantele.World.FuzhouCommentsTest do
     conn = conn(player(%{room_id: "fuzhou:houyuan"}))
 
     assert FuzhouTiexiang.run(conn, %{
-             verb: "climb", trailing: "other", room_id: "fuzhou:houyuan", item: tiexiang
+             verb: "climb",
+             trailing: "other",
+             room_id: "fuzhou:houyuan",
+             item: tiexiang
            })
            |> text() == "你要往哪儿爬？\n"
 
-    conn1 = FuzhouTiexiang.run(conn, %{
-              verb: "climb", trailing: "tie xiang", room_id: "fuzhou:houyuan", item: tiexiang
-            })
+    conn1 =
+      FuzhouTiexiang.run(conn, %{
+        verb: "climb",
+        trailing: "tie xiang",
+        room_id: "fuzhou:houyuan",
+        item: tiexiang
+      })
+
     assert text(conn1) == "你爬上箱子。\n"
     assert channel_text(conn1) =~ "测试玩家爬上箱子。\n"
     assert PlayerMeta.get_temp(current(conn1).meta, "marks/跳1") == 1
 
-    conn2 = FuzhouTiexiang.run(conn1, %{
-              verb: "climb", trailing: "xiang", room_id: "fuzhou:houyuan", item: tiexiang
-            })
+    conn2 =
+      FuzhouTiexiang.run(conn1, %{
+        verb: "climb",
+        trailing: "xiang",
+        room_id: "fuzhou:houyuan",
+        item: tiexiang
+      })
+
     assert String.ends_with?(text(conn2), "你怎么爬个没完没了？\n")
   end
 
@@ -292,18 +347,31 @@ defmodule Kantele.World.FuzhouCommentsTest do
     conn_user = conn(player(%{room_id: "fuzhou:liang"}))
 
     assert FuzhouJiasha.run(conn_wiz, %{
-             verb: "move", trailing: "other", room_id: "fuzhou:liang", item: jiasha
+             verb: "move",
+             trailing: "other",
+             room_id: "fuzhou:liang",
+             item: jiasha
            }) == :not_handled
 
-    conn_sneeze = FuzhouJiasha.run(conn_wiz, %{
-                    verb: "move", trailing: "jia sha", room_id: "fuzhou:liang", item: jiasha
-                  })
+    conn_sneeze =
+      FuzhouJiasha.run(conn_wiz, %{
+        verb: "move",
+        trailing: "jia sha",
+        room_id: "fuzhou:liang",
+        item: jiasha
+      })
+
     assert channel_text(conn_sneeze) =~ "呛得{npc}直打喷嚏"
     assert current(conn_sneeze).meta.vitals.qi > 0
 
-    conn_die = FuzhouJiasha.run(conn_user, %{
-                 verb: "move", trailing: "jia sha", room_id: "fuzhou:liang", item: jiasha
-               })
+    conn_die =
+      FuzhouJiasha.run(conn_user, %{
+        verb: "move",
+        trailing: "jia sha",
+        room_id: "fuzhou:liang",
+        item: jiasha
+      })
+
     assert channel_text(conn_die) =~ "冒出一股毒气，钻进{npc}的鼻子中"
     assert current(conn_die).meta.vitals.qi == 1
     assert current(conn_die).meta.damage.ghost == true

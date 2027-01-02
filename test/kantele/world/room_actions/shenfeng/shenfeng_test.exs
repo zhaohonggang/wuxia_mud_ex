@@ -41,7 +41,6 @@ defmodule Kantele.World.RoomActions.ShenfengShenfengTest.FakeRoom do
   end
 end
 
-
 defmodule Kantele.World.RoomActions.ShenfengShenfengTest do
   @moduledoc """
   P5-4ap：`shenfeng:shenfeng` 的 `move sand` + `push gate` 移植测试。
@@ -296,4 +295,3 @@ defmodule Kantele.World.RoomActions.ShenfengShenfengTest do
       )
   end
 end
-

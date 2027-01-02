@@ -21,7 +21,6 @@ defmodule Kantele.Combat.Skills.SanwuShou do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N单手一扬，一招「无孔不入」，手中$w抖得笔直，对准$n当头罩下",
@@ -95,8 +94,6 @@ defmodule Kantele.Combat.Skills.SanwuShou do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 三无三不手之极意",
     "lvl" => 300,
@@ -134,7 +131,8 @@ defmodule Kantele.Combat.Skills.SanwuShou do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够练三无三不手。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -227,6 +225,7 @@ defmodule Kantele.Combat.Skills.SanwuShou do
     parry = Skill.skill_of(attacker, "parry")
     whip = Skill.skill_of(attacker, "whip")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(whip, 4) + r.(div(whip, 2)),
@@ -235,5 +234,4 @@ defmodule Kantele.Combat.Skills.SanwuShou do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

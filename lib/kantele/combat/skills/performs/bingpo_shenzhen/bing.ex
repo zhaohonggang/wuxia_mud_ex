@@ -313,6 +313,7 @@ defmodule Kantele.Combat.Skills.Performs.BingpoShenzhen.Bing do
       |> Combat.put_ahinfo("只感伤口处透处阵阵寒意，顿觉全身软弱无力。\n")
 
     character = %{character | meta: %{character.meta | vitals: vitals, combat: combat}}
+
     # 先把更新后的角色（带 ahinfo）写入 conn，以便 Broadcast.publish 能读取到 ahinfo
     conn = put_character(conn, character)
     schedule_expire(buff, 2 + Engine.rand(rng, max(div(skill, 15), 1)))

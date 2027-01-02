@@ -103,6 +103,7 @@ defmodule Kantele.Character.Commands.ChangeuserCommandTest do
 
       refute text =~ "未建模"
       refute text =~ "W3 对象系统"
+
       assert text =~ "这个玩家不在线上" or text =~ "没有这位使用者" or text =~ "暂时不可用" or
                text =~ "成功的修改了"
     end

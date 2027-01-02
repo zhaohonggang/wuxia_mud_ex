@@ -61,16 +61,18 @@ defmodule Kantele.World.GuanwaiFamuTest do
       pid: self(),
       room_id: @room_id,
       meta: %PlayerMeta{
-        stats: Keyword.get(
-          opts,
-          :stats,
-          %Stats{combat_exp: 10_000_000, str: 50, dex: 50}
-        ),
-        vitals: Keyword.get(
-          opts,
-          :vitals,
-          %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300}
-        ),
+        stats:
+          Keyword.get(
+            opts,
+            :stats,
+            %Stats{combat_exp: 10_000_000, str: 50, dex: 50}
+          ),
+        vitals:
+          Keyword.get(
+            opts,
+            :vitals,
+            %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300}
+          ),
         temp: Keyword.get(opts, :temp, %{})
       }
     }
@@ -83,16 +85,18 @@ defmodule Kantele.World.GuanwaiFamuTest do
       pid: self(),
       room_id: @room_id,
       meta: %PlayerMeta{
-        stats: Keyword.get(
-          opts,
-          :stats,
-          %Stats{combat_exp: 10_000_000, str: 50, dex: 50}
-        ),
-        vitals: Keyword.get(
-          opts,
-          :vitals,
-          %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300}
-        ),
+        stats:
+          Keyword.get(
+            opts,
+            :stats,
+            %Stats{combat_exp: 10_000_000, str: 50, dex: 50}
+          ),
+        vitals:
+          Keyword.get(
+            opts,
+            :vitals,
+            %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300}
+          ),
         temp: Keyword.get(opts, :temp, %{})
       }
     }
@@ -105,16 +109,18 @@ defmodule Kantele.World.GuanwaiFamuTest do
       pid: self(),
       room_id: @room_id,
       meta: %PlayerMeta{
-        stats: Keyword.get(
-          opts,
-          :stats,
-          %Stats{combat_exp: 10_000_000, str: 50, dex: 50}
-        ),
-        vitals: Keyword.get(
-          opts,
-          :vitals,
-          %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300}
-        ),
+        stats:
+          Keyword.get(
+            opts,
+            :stats,
+            %Stats{combat_exp: 10_000_000, str: 50, dex: 50}
+          ),
+        vitals:
+          Keyword.get(
+            opts,
+            :vitals,
+            %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300}
+          ),
         temp: Keyword.get(opts, :temp, %{}),
         combat: Combat.start_busy(%Combat{}, 10)
       }
@@ -128,16 +134,18 @@ defmodule Kantele.World.GuanwaiFamuTest do
       pid: self(),
       room_id: @room_id,
       meta: %PlayerMeta{
-        stats: Keyword.get(
-          opts,
-          :stats,
-          %Stats{combat_exp: 10_000_000, str: 50, dex: 50}
-        ),
-        vitals: Keyword.get(
-          opts,
-          :vitals,
-          %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300}
-        ),
+        stats:
+          Keyword.get(
+            opts,
+            :stats,
+            %Stats{combat_exp: 10_000_000, str: 50, dex: 50}
+          ),
+        vitals:
+          Keyword.get(
+            opts,
+            :vitals,
+            %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300}
+          ),
         temp: Keyword.get(opts, :temp, %{}),
         combat: %Combat{enemies: [%{id: "enemy", pid: self(), name: "敌人", room_id: @room_id}]}
       }
@@ -152,7 +160,14 @@ defmodule Kantele.World.GuanwaiFamuTest do
       room_id: @room_id,
       meta: %PlayerMeta{
         stats: %Stats{combat_exp: 10_000_000, str: 50, dex: 50},
-        vitals: %Vitals{qi: 300, max_qi: 300, jing: 300, max_jing: 300, neili: 300, max_neili: 300},
+        vitals: %Vitals{
+          qi: 300,
+          max_qi: 300,
+          jing: 300,
+          max_jing: 300,
+          neili: 300,
+          max_neili: 300
+        },
         temp: Keyword.get(opts, :temp, %{}),
         combat: %Combat{dead: true}
       }
@@ -188,7 +203,7 @@ defmodule Kantele.World.GuanwaiFamuTest do
   end
 
   defp with_axe(character) do
-    combat = (character.meta.combat || %Combat{})
+    combat = character.meta.combat || %Combat{}
     combat = %{combat | equipped: %{weapon: %{skill_type: "axe"}}}
     meta = %{character.meta | combat: combat}
     %{character | meta: meta}
@@ -196,13 +211,19 @@ defmodule Kantele.World.GuanwaiFamuTest do
 
   defp output_text(conn) do
     conn.output
-    |> Enum.map(fn %Conn.Text{data: data} -> data; _ -> "" end)
+    |> Enum.map(fn
+      %Conn.Text{data: data} -> data
+      _ -> ""
+    end)
     |> Enum.join("")
   end
 
   defp vision_text(conn) do
     conn.private.channel_changes
-    |> Enum.map(fn {:publish, _channel, %Event{data: %{text: text}}, _opts, _fun} -> text; _ -> "" end)
+    |> Enum.map(fn
+      {:publish, _channel, %Event{data: %{text: text}}, _opts, _fun} -> text
+      _ -> ""
+    end)
     |> Enum.join("")
   end
 
@@ -420,8 +441,7 @@ defmodule Kantele.World.GuanwaiFamuTest do
 
   describe "安全降级" do
     test "别的房间 → :not_handled" do
-      assert :not_handled =
-               Famu.run(handler_conn(), params(room_id: "city:kedian"))
+      assert :not_handled = Famu.run(handler_conn(), params(room_id: "city:kedian"))
     end
 
     test "别的动词 → :not_handled" do

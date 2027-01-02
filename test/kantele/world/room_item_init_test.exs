@@ -49,7 +49,11 @@ defmodule Kantele.World.RoomItemInitTest do
   end
 
   test "毒性累加：已有 10 点变 40 点" do
-    conn = conn() |> Kalevala.Character.Conn.put_session("conditions", %{"flower_poison" => %{"duration" => 10}})
+    conn =
+      conn()
+      |> Kalevala.Character.Conn.put_session("conditions", %{
+        "flower_poison" => %{"duration" => 10}
+      })
 
     conn = RoomItemInit.on_enter(conn, @caoping, present(true))
 

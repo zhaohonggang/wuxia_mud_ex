@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.DragonStrike.Lei do
   @moduledoc """
   perform「雷霆一击」（source dragon-strike/lei.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 空手 → 内功>=250 →
   内力上限>=2500 → 降龙十八掌>=180 → 激发 strike 为降龙十八掌 → 准备降龙十八掌 →
   真气>=600 → 目标存活。
   攻击方忙乱 3，并广播起手式后以 `ap = strike + str*10`、目标 `dp = dodge + dex*10`
   判定 `ap/2 + random(ap) > dp`：命中则 `damage = ap + random(ap/2)`、按 70% 计
   qi 伤，并扣 400 真气；未命中则仅落空文案。
-
+  
   核对说明：
   - `do_damage(..., UNARMED_ATTACK, damage, 70, ...)` 折算为
     `Vitals.damage(:qi, damage)` / `Vitals.wound(:qi, div(damage * 70, 100))`；
@@ -237,9 +237,7 @@ defmodule Kantele.Combat.Skills.Performs.DragonStrike.Lei do
     else
       # LPC: msg += HIG "可是$p" HIG "看破了$P" HIG "的企图，没有受到迷惑，闪在了一边。\n" NOR;
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p看破了$P的企图，没有受到迷惑，闪在了一边。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p看破了$P的企图，没有受到迷惑，闪在了一边。\n", bindings))
     end
   end
 

@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.DafumoQuan do
   @moduledoc """
   武学实装「dafumo-quan」（源 dafumo-quan.c，由 translate_skill.exs 生成）
-
+  
   **已迁移**：武学实装已包含静态招式、valid_enable、practice_cost 等基础实装。
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
@@ -124,7 +124,8 @@ defmodule Kantele.Combat.Skills.DafumoQuan do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不够了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -156,7 +157,7 @@ defmodule Kantele.Combat.Skills.DafumoQuan do
   @doc "招式名 -> 招式数据（供 score/look 展示）"
   @doc """
   学习门槛（对照 `dafumo-quan.c` valid_learn）
-
+  
   - 必须空手（`query_temp("weapon") || query_temp("secondary_weapon")`）→ 拒绝
   - `me->query("str") < 32` → 臂力（派生根骨，Stats.query_str）
   - `me->query("max_neili") < 1500` → vitals（需 arity-2）

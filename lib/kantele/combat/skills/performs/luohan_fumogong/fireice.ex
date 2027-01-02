@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.LuohanFumogong.Fireice do
   @moduledoc """
   exert「冰火九重天」（source luohan-fumogong/fireice.c，inherit F_CLEAN_UP）
-
+  
   自身增益：门槛（按 .c 顺序）→ 喝过玄冰碧火酒（未建模，暂免检）→ 仅自身 →
   未在施展中（`fireice`）→ 罗汉伏魔功>=180 → 内力上限>=4000 → 真气>=500。
   广播后按 skill 给 `apply/unarmed_damage`、`apply/damage`（各 `skill/5`）与
   `apply/armor`（`skill*2/5`）临时加成，置 `fireice` 标记，扣真气 300；
   持续 `skill` 秒后由 `remove_effect` 回收（本引擎以 buff 到期回执承担）；
   战斗中忙乱 3 轮。
-
+  
   核对说明：
   - `.c` 的 `target != me` 在 exert 语境下恒为自身，`check_target/1` 恒 `:ok`，仅保留文案；
   - `.c` 的 `userp(me) && ! me->query("skybook/item/xuanbingjiu")`（喝过玄冰碧火酒）

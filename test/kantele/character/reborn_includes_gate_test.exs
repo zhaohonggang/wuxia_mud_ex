@@ -132,7 +132,8 @@ defmodule Kantele.Character.RebornIncludesGateTest do
 
       restored =
         reborn
-        |> put_in([Access.key(:meta), Access.key(:stats), Access.key(:skills)],
+        |> put_in(
+          [Access.key(:meta), Access.key(:stats), Access.key(:skills)],
           %{"force" => 60, "unarmed" => 60}
         )
         |> put_in([Access.key(:meta), Access.key(:vitals), Access.key(:max_neili)], 600)
@@ -145,15 +146,24 @@ defmodule Kantele.Character.RebornIncludesGateTest do
       chars = [
         {XiantianGong,
          gate_char(%{
-           stats: %{int: 35, con: 35, skills: %{"taoism" => 200, "force" => 200, "unarmed" => 200}},
+           stats: %{
+             int: 35,
+             con: 35,
+             skills: %{"taoism" => 200, "force" => 200, "unarmed" => 200}
+           },
            max_neili: 4000
          })},
         {DaojianGuizhen,
          gate_char(%{
-           stats: %{int: 36, dex: 26, skills: %{"martial-cognize" => 250, "sword" => 250, "blade" => 250}},
+           stats: %{
+             int: 36,
+             dex: 26,
+             skills: %{"martial-cognize" => 250, "sword" => 250, "blade" => 250}
+           },
            max_neili: 5000
          })},
-        {SanwuShou, gate_char(%{stats: %{skills: %{"force" => 130, "whip" => 110}}, max_neili: 1000})},
+        {SanwuShou,
+         gate_char(%{stats: %{skills: %{"force" => 130, "whip" => 110}}, max_neili: 1000})},
         {WudoumiShengong,
          gate_char(%{stats: %{con: 25, skills: %{"force" => 60, "unarmed" => 60}}, max_neili: 600})}
       ]

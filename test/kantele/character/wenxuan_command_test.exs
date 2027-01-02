@@ -185,7 +185,10 @@ defmodule Kantele.Character.WenxuanCommandTest do
       assert text =~ "乙正文"
 
       read_map = get_in(conn.private.update_character.meta.env, [:analecta_last_read]) || %{}
-      second_time = AnalectaService.add_time(Enum.at(AnalectaService.query_analecta_list(2024), 1))
+
+      second_time =
+        AnalectaService.add_time(Enum.at(AnalectaService.query_analecta_list(2024), 1))
+
       assert read_map[2024] == second_time
     end
 

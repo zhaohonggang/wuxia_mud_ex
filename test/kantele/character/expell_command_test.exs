@@ -138,6 +138,7 @@ defmodule Kantele.Character.ExpellCommandTest do
 
     test "不是自己的弟子则拒绝" do
       master = player(family: master_family())
+
       other =
         player(
           id: "player:other",
@@ -154,6 +155,7 @@ defmodule Kantele.Character.ExpellCommandTest do
 
     test "弟子已 pending/detach 时用痛心文案，且只投递一次惩罚事件" do
       master = player(family: master_family())
+
       student =
         player(
           id: "player:student",
@@ -181,6 +183,7 @@ defmodule Kantele.Character.ExpellCommandTest do
 
     test "普通逐出用师父门派名文案，旁观者看到双方姓名" do
       master = player(family: %{name: "武当派", master_id: "wudang:zhang", master_name: "张三丰"})
+
       student =
         player(
           id: "player:student",
@@ -188,6 +191,7 @@ defmodule Kantele.Character.ExpellCommandTest do
           pid: spawn(fn -> :ok end),
           family: student_family()
         )
+
       observer =
         player(
           id: "player:observer",

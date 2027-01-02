@@ -1,12 +1,12 @@
 defmodule Kantele.Combat.Skills.Performs.PoguangDao.Bing do
   @moduledoc """
   寒冰环「bing」（对照 `kungfu/skill/poguang-dao/bing.c`）
-
+  
   破光刀法绝技：需持刀、破光刀法>=100、激发 blade 为破光刀法、轻功>=150、
   真气>=200、目标未忙乱且存活。起手引子后扣 120 真气；命中判定
   `sword*2/3 + random(sword) > 目标dodge`：命中令目标忙乱
   `2 + random(sword/24)` 轮、攻击方忙乱 `random(2)`；未命中攻击方忙乱 2。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `target->is_busy()` 取引用快照（`%{id,pid,name,room_id}`）的 meta，缺 meta 时按「非忙」处理；

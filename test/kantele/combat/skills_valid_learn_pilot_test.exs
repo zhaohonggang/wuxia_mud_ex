@@ -87,30 +87,46 @@ defmodule Kantele.Combat.SkillsValidLearnPilotTest do
   # ---- huashan-sword：arity-2（max_neili + 必须持剑 + 剑法等级） ----
 
   test "huashan-sword：max_neili < 100 → 拦" do
-    assert_error("huashan-sword", stats(%{"sword" => 200, "huashan-sword" => 10}),
+    assert_error(
+      "huashan-sword",
+      stats(%{"sword" => 200, "huashan-sword" => 10}),
       char(max_neili: 50, equipped: %{weapon: %{skill_type: "sword"}}),
-      "你的内力不够，没有办法练华山剑法")
+      "你的内力不够，没有办法练华山剑法"
+    )
   end
 
   test "huashan-sword：未持武器 → 拦" do
-    assert_error("huashan-sword", stats(%{"sword" => 200, "huashan-sword" => 10}),
-      char(equipped: %{}), "你必须先找一把剑才能学习剑法")
+    assert_error(
+      "huashan-sword",
+      stats(%{"sword" => 200, "huashan-sword" => 10}),
+      char(equipped: %{}),
+      "你必须先找一把剑才能学习剑法"
+    )
   end
 
   test "huashan-sword：持非剑武器 → 拦" do
-    assert_error("huashan-sword", stats(%{"sword" => 200, "huashan-sword" => 10}),
-      char(equipped: %{weapon: %{skill_type: "blade"}}), "你必须先找一把剑才能学习剑法")
+    assert_error(
+      "huashan-sword",
+      stats(%{"sword" => 200, "huashan-sword" => 10}),
+      char(equipped: %{weapon: %{skill_type: "blade"}}),
+      "你必须先找一把剑才能学习剑法"
+    )
   end
 
   test "huashan-sword：持剑但剑法 < 本门等级 → 拦" do
-    assert_error("huashan-sword", stats(%{"sword" => 5, "huashan-sword" => 10}),
+    assert_error(
+      "huashan-sword",
+      stats(%{"sword" => 5, "huashan-sword" => 10}),
       char(equipped: %{weapon: %{skill_type: "sword"}}),
-      "你的基本剑法火候有限，无法领会更高深的华山剑法")
+      "你的基本剑法火候有限，无法领会更高深的华山剑法"
+    )
   end
 
   test "huashan-sword：持剑 + 剑法达标 → :ok" do
     assert :ok =
-             learn("huashan-sword", stats(%{"sword" => 200, "huashan-sword" => 10}),
+             learn(
+               "huashan-sword",
+               stats(%{"sword" => 200, "huashan-sword" => 10}),
                char(equipped: %{weapon: %{skill_type: "sword"}})
              )
   end
@@ -118,34 +134,55 @@ defmodule Kantele.Combat.SkillsValidLearnPilotTest do
   # ---- wuxing-quan：arity-2（空手 + force + max_neili + 拳脚） ----
 
   test "wuxing-quan：持武器（非空手）→ 拦" do
-    assert_error("wuxing-quan", stats(%{"force" => 200, "unarmed" => 200, "wuxing-quan" => 10}),
-      char(equipped: %{weapon: %{}}), "练五行拳必须空手")
+    assert_error(
+      "wuxing-quan",
+      stats(%{"force" => 200, "unarmed" => 200, "wuxing-quan" => 10}),
+      char(equipped: %{weapon: %{}}),
+      "练五行拳必须空手"
+    )
   end
 
   test "wuxing-quan：force < 100 → 拦" do
-    assert_error("wuxing-quan", stats(%{"unarmed" => 200, "wuxing-quan" => 10}),
-      char(), "你的内功火候不够，无法学五行拳")
+    assert_error(
+      "wuxing-quan",
+      stats(%{"unarmed" => 200, "wuxing-quan" => 10}),
+      char(),
+      "你的内功火候不够，无法学五行拳"
+    )
   end
 
   test "wuxing-quan：max_neili < 800 → 拦" do
-    assert_error("wuxing-quan", stats(%{"force" => 200, "unarmed" => 200, "wuxing-quan" => 10}),
-      char(max_neili: 500), "你的内力太弱，无法练五行拳")
+    assert_error(
+      "wuxing-quan",
+      stats(%{"force" => 200, "unarmed" => 200, "wuxing-quan" => 10}),
+      char(max_neili: 500),
+      "你的内力太弱，无法练五行拳"
+    )
   end
 
   test "wuxing-quan：unarmed < 100 → 拦" do
-    assert_error("wuxing-quan", stats(%{"force" => 200, "unarmed" => 50, "wuxing-quan" => 10}),
-      char(), "你的拳脚根基有限，无法体会五行拳要诣")
+    assert_error(
+      "wuxing-quan",
+      stats(%{"force" => 200, "unarmed" => 50, "wuxing-quan" => 10}),
+      char(),
+      "你的拳脚根基有限，无法体会五行拳要诣"
+    )
   end
 
   test "wuxing-quan：unarmed < 本门等级 → 拦" do
     # unarmed=150 已过 <100 门，但仍 < wuxing-quan(200) 等级门
-    assert_error("wuxing-quan", stats(%{"force" => 200, "unarmed" => 150, "wuxing-quan" => 200}),
-      char(), "你的拳脚根基火候不足，无法领会更高深的五行拳")
+    assert_error(
+      "wuxing-quan",
+      stats(%{"force" => 200, "unarmed" => 150, "wuxing-quan" => 200}),
+      char(),
+      "你的拳脚根基火候不足，无法领会更高深的五行拳"
+    )
   end
 
   test "wuxing-quan：全部达标（空手）→ :ok" do
     assert :ok =
-             learn("wuxing-quan",
+             learn(
+               "wuxing-quan",
                stats(%{"force" => 200, "unarmed" => 200, "wuxing-quan" => 10}),
                char()
              )

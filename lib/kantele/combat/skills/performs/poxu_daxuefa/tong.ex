@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.PoxuDaxuefa.Tong do
   @moduledoc """
   perform「破元通虚」（对照 `kungfu/skill/poxu-daxuefa/tong.c`）
-
+  
   门槛（按 .c 顺序）：已学此招 → 战斗中的对手 → 破虚打穴法>=120 →
   武器为 dagger 或无武器 → 持械时激发 dagger 为破虚打穴法、空手时准备
   finger 为破虚打穴法 → 真气>=200 → 目标存活 → **目标真气未受阻滞**。
@@ -11,7 +11,7 @@ defmodule Kantele.Combat.Skills.Performs.PoxuDaxuefa.Tong do
   命中则 `damage = ap + random(ap)`、外伤比例 50（`do_damage(REMOTE_ATTACK, …)`）、
   攻击方扣 100 真气并忙乱 3，且目标真气受阻（`no_exert`，
   `10 + random(ap/25)` 秒后恢复）；否则攻击方扣 50 真气并忙乱 4。
-
+  
   核对说明：
   - 「目标真气受阻滞」门槛（`target->query_temp("no_exert")`）在攻击方不可得，
     故移到目标侧 `resolve_incoming` 判定，以 `Combat.buff_active?/2` 检查本招
@@ -329,6 +329,7 @@ defmodule Kantele.Combat.Skills.Performs.PoxuDaxuefa.Tong do
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

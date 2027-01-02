@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.ShenkongXing do
   @moduledoc """
   武学实装「shenkong-xing」（源 shenkong-xing.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
@@ -28,7 +28,8 @@ defmodule Kantele.Combat.Skills.ShenkongXing do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力太差了，不能练身空行。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -40,7 +41,7 @@ defmodule Kantele.Combat.Skills.ShenkongXing do
     "$n使出一招「莲空」，身形一变，滑至$N身后。\n",
     "$n大吼一声，使出一招「大安空」，从$N头顶越过。\n",
     "$n使出一招「佛空」，如轻鸿般飘去，瞬间又闪至$N面前。\n",
-    "$n使出一招「金刚空」，顿时$N周围都是$n的身影。\n",
+    "$n使出一招「金刚空」，顿时$N周围都是$n的身影。\n"
   ]
 
   @impl true

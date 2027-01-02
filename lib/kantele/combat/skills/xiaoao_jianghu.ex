@@ -51,7 +51,8 @@ defmodule Kantele.Combat.Skills.XiaoaoJianghu do
       character.meta.vitals.qi < 50 ->
         {:error, "你现在实在是太累了，练不动了。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -59,10 +60,11 @@ defmodule Kantele.Combat.Skills.XiaoaoJianghu do
   @impl true
   def valid_learn(stats, _character) do
     cond do
-      (Stats.skill(stats, "tanqin-jifa") < 50) and (Stats.skill(stats, "chuixiao-jifa") < 50) ->
+      Stats.skill(stats, "tanqin-jifa") < 50 and Stats.skill(stats, "chuixiao-jifa") < 50 ->
         {:error, "你的吹萧和弹琴的技法水平都太差，还是先练好再说吧！\n"}
 
-      (Stats.skill(stats, "tanqin-jifa") < Stats.skill(stats, "qingxin-pushan")) and (Stats.skill(stats, "cuhixiao-jifa") < Stats.skill(stats, "qingxin-pushan")) ->
+      Stats.skill(stats, "tanqin-jifa") < Stats.skill(stats, "qingxin-pushan") and
+          Stats.skill(stats, "cuhixiao-jifa") < Stats.skill(stats, "qingxin-pushan") ->
         {:error, "在掌握更娴熟的吹萧技法或弹琴技法之前，你无法领会更精妙的笑傲江湖曲。\n"}
 
       true ->

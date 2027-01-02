@@ -264,6 +264,7 @@ defmodule Kantele.Character.EquipmentTest do
       event = vision_publish(conn)
       assert event != nil
       assert event.data.type == "vision"
+
       # {name}（物品名，与观看者无关）已替换；{npc} 留给 VisionView 按接收者渲染
       assert event.data.text == "{npc}「唰」的一声抖出一柄游龙剑 Youlongjian握在手中。"
 

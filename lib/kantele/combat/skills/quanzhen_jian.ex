@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.QuanzhenJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N使一式「探海屠龙」，手中$w由左至右横扫向向$n的$l",
@@ -137,8 +136,6 @@ defmodule Kantele.Combat.Skills.QuanzhenJian do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 全真剑法之极意",
     "lvl" => 300,
@@ -196,7 +193,8 @@ defmodule Kantele.Combat.Skills.QuanzhenJian do
       character.meta.vitals.neili < 60 ->
         {:error, "你的内力不够练全真剑法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -226,6 +224,7 @@ defmodule Kantele.Combat.Skills.QuanzhenJian do
       "lian" => Kantele.Combat.Skills.Performs.QuanzhenJian.Lian
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
@@ -238,6 +237,7 @@ defmodule Kantele.Combat.Skills.QuanzhenJian do
     parry = Skill.skill_of(attacker, "parry")
     sword = Skill.skill_of(attacker, "sword")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(sword, 4) + r.(div(sword, 2)),
@@ -246,5 +246,4 @@ defmodule Kantele.Combat.Skills.QuanzhenJian do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

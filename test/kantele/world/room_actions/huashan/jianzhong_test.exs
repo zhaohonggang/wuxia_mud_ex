@@ -2,7 +2,9 @@ defmodule Kantele.World.RoomActions.Huashan.JianzhongTest.FakeRoom do
   use GenServer
 
   def start_link({room_id, opts}) do
-    GenServer.start_link(__MODULE__, {room_id, opts}, name: {:global, {Kalevala.World.Room, room_id}})
+    GenServer.start_link(__MODULE__, {room_id, opts},
+      name: {:global, {Kalevala.World.Room, room_id}}
+    )
   end
 
   @impl true
@@ -17,7 +19,6 @@ defmodule Kantele.World.RoomActions.Huashan.JianzhongTest.FakeRoom do
      }}
   end
 end
-
 
 defmodule Kantele.World.RoomActions.Huashan.JianzhongTest do
   @moduledoc """
@@ -50,16 +51,30 @@ defmodule Kantele.World.RoomActions.Huashan.JianzhongTest do
   @fen_config %{
     "kind" => "room_state_tiers",
     "tiers" => [
-      %{"match" => %{"moved" => 0, "xuantie_taken" => 0, "noname_taken" => 0},
-        "text" => "想必这就是剑魔独孤求败埋剑的地方，上面堆满了大石（big stone）。"},
-      %{"match" => %{"moved" => 1, "xuantie_taken" => 0, "noname_taken" => 0},
-        "text" => "剑冢下露出并列着的三柄长剑。在第一（fir sword）、第二（sec sword）把剑之间，另有一块长条石片（piece）。三柄剑和石片并列於一块大青石之上。"},
-      %{"match" => %{"moved" => 1, "xuantie_taken" => 1, "noname_taken" => 0},
-        "text" => "剑冢下露出并列着的两柄长剑，在第一（fir sword）的右边另有一块长条石片（piece）。而第二把剑已不知去向，只留下石片（sec piece）上所刻的小字。两柄剑和石片并列於一块大青石之上。"},
-      %{"match" => %{"moved" => 1, "xuantie_taken" => 0, "noname_taken" => 1},
-        "text" => "剑冢下露出并列着的两柄长剑。在第一（fir sword）、第二（sec sword）把剑之间，另有一块长条石片（piece）。而最右首的剑已不知去向，只留下石片（thi piece）上所刻的小字。两柄剑和石片并列於一块大青石之上。"},
-      %{"match" => %{"moved" => 1, "xuantie_taken" => 1, "noname_taken" => 1},
-        "text" => "剑冢下露出并列着的一柄长剑，在第一（fir sword）的右边另有一块长条石片（piece）。其余的两把剑已不知去向，只留下石片（sec piece、thi piece）上所刻的小字。这柄剑和石片并列於一块大青石之上。"}
+      %{
+        "match" => %{"moved" => 0, "xuantie_taken" => 0, "noname_taken" => 0},
+        "text" => "想必这就是剑魔独孤求败埋剑的地方，上面堆满了大石（big stone）。"
+      },
+      %{
+        "match" => %{"moved" => 1, "xuantie_taken" => 0, "noname_taken" => 0},
+        "text" =>
+          "剑冢下露出并列着的三柄长剑。在第一（fir sword）、第二（sec sword）把剑之间，另有一块长条石片（piece）。三柄剑和石片并列於一块大青石之上。"
+      },
+      %{
+        "match" => %{"moved" => 1, "xuantie_taken" => 1, "noname_taken" => 0},
+        "text" =>
+          "剑冢下露出并列着的两柄长剑，在第一（fir sword）的右边另有一块长条石片（piece）。而第二把剑已不知去向，只留下石片（sec piece）上所刻的小字。两柄剑和石片并列於一块大青石之上。"
+      },
+      %{
+        "match" => %{"moved" => 1, "xuantie_taken" => 0, "noname_taken" => 1},
+        "text" =>
+          "剑冢下露出并列着的两柄长剑。在第一（fir sword）、第二（sec sword）把剑之间，另有一块长条石片（piece）。而最右首的剑已不知去向，只留下石片（thi piece）上所刻的小字。两柄剑和石片并列於一块大青石之上。"
+      },
+      %{
+        "match" => %{"moved" => 1, "xuantie_taken" => 1, "noname_taken" => 1},
+        "text" =>
+          "剑冢下露出并列着的一柄长剑，在第一（fir sword）的右边另有一块长条石片（piece）。其余的两把剑已不知去向，只留下石片（sec piece、thi piece）上所刻的小字。这柄剑和石片并列於一块大青石之上。"
+      }
     ]
   }
 
@@ -70,7 +85,11 @@ defmodule Kantele.World.RoomActions.Huashan.JianzhongTest do
   end
 
   defp put_item(item_id, meta) do
-    Items.put(item_id, %Kalevala.World.Item{id: item_id, name: Map.get(meta, "name"), meta: %{"value" => 100, "unit" => "把"}})
+    Items.put(item_id, %Kalevala.World.Item{
+      id: item_id,
+      name: Map.get(meta, "name"),
+      meta: %{"value" => 100, "unit" => "把"}
+    })
   end
 
   # ---- 注册 ----
@@ -192,7 +211,7 @@ defmodule Kantele.World.RoomActions.Huashan.JianzhongTest do
 
       result = pick("sec sword", room_id)
 
-      assert output(result) == "" 
+      assert output(result) == ""
       assert published(result) == ["{npc}将玄铁重剑提了起来。\n"]
       assert Room.get_state_by_id(room_id, "xuantie_taken") == 1
       assert [%{item_id: "clone_lib:xuantiejian"}] = character_of(result).inventory
@@ -328,4 +347,3 @@ defmodule Kantele.World.RoomActions.Huashan.JianzhongTest do
     Enum.map_join(output, fn {_pid, %{data: data}} -> data end)
   end
 end
-

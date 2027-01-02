@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.XixingDafa.Suck do
   @moduledoc """
   exert「suck」（source xixing-dafa/suck.c，由 translate_perform.py 生成，inherit F_SSERVER）
-
+  
   门槛/资源消耗由提取器机械生成；攻击/命中/伤害/影响/回调等语义需人工按原始源码补齐（见文末参考注释）。
   """
 
@@ -258,13 +258,18 @@ defmodule Kantele.Combat.Skills.Performs.XixingDafa.Suck do
   end
 
   defp do_resolve_incoming(conn, character, attacker, _data) do
-    character = %{character | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}}
+    character = %{
+      character
+      | meta: %{character.meta | combat: Combat.kill_ob(character.meta.combat, attacker)}
+    }
+
     conn |> put_character(character)
   end
 
   defp ref(character) do
     %{id: character.id, pid: character.pid, name: character.name, room_id: character.room_id}
   end
+
   # 核对说明 原始抽取事实（供核对；完成后删除）：
   #   %{"add_costs": [{"neili", "-10"}], "assign_refs": [{"amount", "xixing-dafa"}, {"dp", "force"}, {"sp", "force"}], "busy_lines": ["me->start_busy(4 + random(4));", "if (! target->is_busy()) target->start_busy(2);", "me->start_busy(7);"], "level_gates": [{"xixing-dafa", "200"}], "remote_damage": false, "resource_gates": [{"max_neili", "1"}, {"max_neili", "100"}, {"neili", "100"}], "set_flags": [{"max_neili", "0"}], "temp_set": ["sucked"]}
 

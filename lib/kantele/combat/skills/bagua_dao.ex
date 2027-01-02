@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.BaguaDao do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N脚踏八卦方位，盘身驻地，一招「削耳撩腮」，手中$w由上至下向$n砍去",
@@ -130,8 +129,6 @@ defmodule Kantele.Combat.Skills.BaguaDao do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 八卦刀法之极意",
     "lvl" => 300,
@@ -221,6 +218,7 @@ defmodule Kantele.Combat.Skills.BaguaDao do
       "tian" => Kantele.Combat.Skills.Performs.BaguaDao.Tian
     }
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
@@ -233,6 +231,7 @@ defmodule Kantele.Combat.Skills.BaguaDao do
     force = Skill.skill_of(attacker, "force")
     parry = Skill.skill_of(attacker, "parry")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(blade, 4) + r.(div(blade, 2)),
@@ -241,5 +240,4 @@ defmodule Kantele.Combat.Skills.BaguaDao do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

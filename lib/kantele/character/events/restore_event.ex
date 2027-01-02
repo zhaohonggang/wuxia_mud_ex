@@ -16,7 +16,12 @@ defmodule Kantele.Character.RestoreEvent do
   def run(conn, %{data: _data}) do
     case Records.load(conn.character.name) do
       {:ok, metadata, wiz_level} ->
-        conn = put_character(conn, Records.apply_to_character(conn.character, {:ok, metadata}, wiz_level))
+        conn =
+          put_character(
+            conn,
+            Records.apply_to_character(conn.character, {:ok, metadata}, wiz_level)
+          )
+
         reply(conn, "已从数据库存档恢复你的角色状态。\n")
 
       :error ->

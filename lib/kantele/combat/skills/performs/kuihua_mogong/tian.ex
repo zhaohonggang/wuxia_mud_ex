@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Tian do
   @moduledoc """
   perform「无法无天」（source kuihua-mogong/tian.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已知此招 → 目标为战斗中的对手 → 内力>=340 →
   葵花魔功>=220 → 激发 force 为葵花魔功 → 内力上限>=3400 →
   武器须为剑/针（空手则须准备 unarmed 为葵花魔功）→ 有武器则须激发 sword、
   空手则须准备 unarmed 为葵花魔功 → 目标存活。
   连击数 i = 6 + random(5)（固定 6~10 连），攻击方扣 i*30 内力。
   命中判定：lvl*11/20 + random(lvl) > 目标 dodge（决定分支文案）。
-
+  
   核对说明：
   - LPC 的 i 次 `COMBAT_D->do_attack(me, target, weapon, 0)`（完整 AP/DP/招架/
     伤害管线）折算为每击 `lvl/15` 基础伤害 + 命中判定 `lvl/2 + random(lvl)` vs
@@ -201,7 +201,8 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Tian do
     |> Broadcast.publish(
       Messages.interpolate(
         "$N默运葵花魔功，身形变得奇快无比，接连从不同的方位向$n攻出数招！\n",
-        [n1: character.name, n2: target.name]
+        n1: character.name,
+        n2: target.name
       )
     )
     |> put_character(character)
@@ -294,6 +295,7 @@ defmodule Kantele.Combat.Skills.Performs.KuihuaMogong.Tian do
     conn
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // wu.c 无法无天
   # // 武器或者空手，手里拿剑或者针都可以

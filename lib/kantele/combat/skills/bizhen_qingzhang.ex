@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.BizhenQingzhang do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N身形急晃，一跃而至$n跟前，右掌带着切骨之劲砍向$n的$l",
@@ -131,7 +130,7 @@ defmodule Kantele.Combat.Skills.BizhenQingzhang do
     max_neili = max_neili_of(character)
 
     cond do
-      (Skill.wielding?(character)) or (Skill.secondary_wielding?(character)) ->
+      Skill.wielding?(character) or Skill.secondary_wielding?(character) ->
         {:error, "练碧针清掌必须空手。\n"}
 
       Stats.skill(stats, "force") < 200 ->
@@ -163,6 +162,6 @@ defmodule Kantele.Combat.Skills.BizhenQingzhang do
   def perform_list() do
     %{"pengpai" => Kantele.Combat.Skills.Performs.BizhenQingzhang.Pengpai}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

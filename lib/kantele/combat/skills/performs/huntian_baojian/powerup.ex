@@ -1,15 +1,15 @@
 defmodule Kantele.Combat.Skills.Performs.HuntianBaojian.Powerup do
   @moduledoc """
   exert「powerup」（source huntian-baojian/powerup.c，inherit F_CLEAN_UP）
-
+  
   门槛（按 `.c` 顺序）：目标为自身 → 真气>=150 → 未在运功。
   扣 100 真气；`attack`=`defense`=**基本内功/2**；持续 基本内功 秒；
   战斗中忙乱 3 轮；到期回收加成。
-
+  
   前置广播里的「心法名」取自 `.c` 的 `force_name` 数组（4 选 1），插在
   「浑天宝鉴之「…」心法」中间——按仓库约定拆成 `"…之「" <> name <> "」心法…"`
   两段字面量，与 `.c` 的 `+ name +` 拼接逐段对齐。
-
+  
   核对说明：
   - `.c` 的 `target != me` 门槛在 exert 语境下恒真，此处仅保留文案以对齐 `.c`；
   - `apply/attack`、`apply/defense` 与 `set_temp("powerup")` 由引擎 buff 机制承担

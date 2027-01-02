@@ -57,8 +57,7 @@ defmodule Kantele.Combat.Skills.QingyunBian do
       "damage_type" => "淤伤"
     },
     %{
-      "action" =>
-        "$N往前一纵, 但见$N身形一转，一招 移电 ，手中$w如鬼魅一般，神不知鬼不觉地袭向$n的$l！",
+      "action" => "$N往前一纵, 但见$N身形一转，一招 移电 ，手中$w如鬼魅一般，神不知鬼不觉地袭向$n的$l！",
       "dodge" => -10,
       "lvl" => 0,
       "skill_name" => "移电",
@@ -72,8 +71,7 @@ defmodule Kantele.Combat.Skills.QingyunBian do
       "skill_name" => "剪虹"
     },
     %{
-      "action" =>
-        "$N左手虚晃，右脚突然向前迈出，一招 止风 ，右手$w如同鬼魅一般无声无息的刺向$n!",
+      "action" => "$N左手虚晃，右脚突然向前迈出，一招 止风 ，右手$w如同鬼魅一般无声无息的刺向$n!",
       "dodge" => 0,
       "lvl" => 0,
       "skill_name" => "止风",
@@ -122,7 +120,8 @@ defmodule Kantele.Combat.Skills.QingyunBian do
       character.meta.vitals.qi < 50 ->
         {:error, "你的体力不够练青云鞭法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 

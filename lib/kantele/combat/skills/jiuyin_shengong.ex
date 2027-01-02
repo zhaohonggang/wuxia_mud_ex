@@ -27,7 +27,6 @@ defmodule Kantele.Combat.Skills.JiuyinShengong do
   @impl true
   def main_skill, do: "jiuyin-shengong"
 
-
   alias Kantele.Character.Stats
 
   @actions [
@@ -90,7 +89,7 @@ defmodule Kantele.Combat.Skills.JiuyinShengong do
       "damage" => 280,
       "lvl" => 0,
       "damage_type" => "刺伤"
-    },
+    }
   ]
 
   @actions_weapon [
@@ -143,7 +142,7 @@ defmodule Kantele.Combat.Skills.JiuyinShengong do
       "damage" => 260,
       "lvl" => 0,
       "damage_type" => "刺伤"
-    },
+    }
   ]
 
   @impl true
@@ -302,7 +301,7 @@ defmodule Kantele.Combat.Skills.JiuyinShengong do
     "$n动也不动，把$N震到一边。\n",
     "$n身形微微一抖，将$N迫退。\n",
     "$n手足忽的一晃，$N竟然无法进击，只能自保。\n",
-    "$n轻轻一格，将天下所有进攻招数全部封死。\n",
+    "$n轻轻一格，将天下所有进攻招数全部封死。\n"
   ]
 
   @impl true

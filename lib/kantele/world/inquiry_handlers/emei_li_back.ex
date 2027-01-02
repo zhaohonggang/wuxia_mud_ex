@@ -130,6 +130,7 @@ defmodule Kantele.World.InquiryHandlers.EmeiLiBack do
     case Map.get(config, "startroom") do
       start when is_binary(start) and start != "" ->
         room_id != start
+
       _ ->
         true
     end
@@ -141,6 +142,7 @@ defmodule Kantele.World.InquiryHandlers.EmeiLiBack do
     case Map.get(config, "family") do
       family when is_binary(family) and family != "" ->
         Helpers.family_name(character) != family
+
       _ ->
         false
     end
@@ -210,6 +212,7 @@ defmodule Kantele.World.InquiryHandlers.EmeiLiBack do
         case Map.get(config, "startroom") do
           startroom when is_binary(startroom) ->
             delay = Map.get(config, "back_delay", 5)
+
             CallOut.schedule(
               %{pid: pid},
               __MODULE__,
@@ -217,6 +220,7 @@ defmodule Kantele.World.InquiryHandlers.EmeiLiBack do
               delay,
               [startroom, back_vision_a_text(config), back_vision_b_text(config)]
             )
+
           _ ->
             :ok
         end
@@ -307,7 +311,9 @@ defmodule Kantele.World.InquiryHandlers.EmeiLiBack do
 
   defp player_age(character) do
     case Map.get(character.attributes || %{}, "age") do
-      age when is_integer(age) -> age
+      age when is_integer(age) ->
+        age
+
       _ ->
         case Map.get(Map.get(character.meta, :env) || %{}, :age) do
           age when is_integer(age) -> age

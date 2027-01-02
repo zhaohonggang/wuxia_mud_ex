@@ -1,7 +1,7 @@
 defmodule Kantele.Combat.Skills.Performs.Hamagong.Tui do
   @moduledoc """
   exert「tui」（source hamagong/tui.c，inherit F_SSERVER）
-
+  
   门槛（按 `.c` 顺序）：目标在战斗中 → 蛤蟆功>=240 → 内力上限>=4000 →
   真气>=1000 → 目标存活。
   起手广播「…平推而出…奔向$n」；以 `force*15 + 内力上限`（攻击方）对
@@ -10,7 +10,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tui do
     上限伤 60%，攻击方扣 300 真气、忙乱 2；
   - 目标会一阳指：攻击方忙乱 2、扣 200 真气；
   - 其余：攻击方扣 200 真气、忙乱 3，目标忙乱 1、扣 200 真气（不足则清零）。
-
+  
   核对说明：
   - `.c` 的 `COMBAT_D->do_damage(..., REMOTE_ATTACK, damage, 60, 文案)` 折算为
     目标侧 `Vitals.damage(:qi, damage)` + `Vitals.wound(:qi, damage*60/100)`；
@@ -210,6 +210,7 @@ defmodule Kantele.Combat.Skills.Performs.Hamagong.Tui do
         |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // tui.c 推
   # 

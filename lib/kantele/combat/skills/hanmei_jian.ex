@@ -18,7 +18,6 @@ defmodule Kantele.Combat.Skills.HanmeiJian do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N纵身跃起手中$w轻挥，一招「踏雪寻梅」，斩向$n后颈",
@@ -130,9 +129,9 @@ defmodule Kantele.Combat.Skills.HanmeiJian do
   def perform_list() do
     %{"leng" => Kantele.Combat.Skills.Performs.HanmeiJian.Leng}
   end
+
   def actions(), do: @actions
 
   @doc "当前等级对应的最高招式名（query_skill_name）"
   def query_skill_name(level), do: Kantele.Combat.Skill.skill_name_from(actions(), level)
-
 end

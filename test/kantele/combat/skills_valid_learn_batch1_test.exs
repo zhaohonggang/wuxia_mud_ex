@@ -101,7 +101,12 @@ defmodule Kantele.Combat.SkillsValidLearnBatch1Test do
       "你的基本刀法水平有限"
     )
 
-    assert :ok = learn("biyan-dao", stats(%{"force" => 50, "blade" => 30, "biyan-dao" => 30}), char(max_neili: 350))
+    assert :ok =
+             learn(
+               "biyan-dao",
+               stats(%{"force" => 50, "blade" => 30, "biyan-dao" => 30}),
+               char(max_neili: 350)
+             )
   end
 
   test "luohan-jian：复合条件 (fumo<80 && qingliang<80) 只要一门达标即放行" do
@@ -128,7 +133,11 @@ defmodule Kantele.Combat.SkillsValidLearnBatch1Test do
     no_sword = stats(%{"fumo-jian" => 80, "hunyuan-yiqi" => 120}, %{int: 22})
     assert_error("luohan-jian", no_sword, char(max_neili: 650), "你的基本剑法不够。")
 
-    low_self = stats(%{"fumo-jian" => 80, "sword" => 100, "hunyuan-yiqi" => 120, "luohan-jian" => 120}, %{int: 22})
+    low_self =
+      stats(%{"fumo-jian" => 80, "sword" => 100, "hunyuan-yiqi" => 120, "luohan-jian" => 120}, %{
+        int: 22
+      })
+
     assert_error("luohan-jian", low_self, char(max_neili: 650), "你的基本剑法水平有限")
     assert :ok = learn("luohan-jian", ok, char(max_neili: 650))
   end
@@ -138,7 +147,14 @@ defmodule Kantele.Combat.SkillsValidLearnBatch1Test do
     assert_error("dragon-strike", stats(), c, "就你这身子骨还练降龙十八掌")
     assert_error("dragon-strike", stats(%{}, %{str: 31}), c, "算了吧，你先天根骨不好")
     assert_error("dragon-strike", stats(%{}, %{str: 31, con: 24}), c, "你的内功火候不够")
-    assert_error("dragon-strike", stats(%{"force" => 150}, %{str: 31, con: 24}), char(max_neili: 1499), "你的内力这么差")
+
+    assert_error(
+      "dragon-strike",
+      stats(%{"force" => 150}, %{str: 31, con: 24}),
+      char(max_neili: 1499),
+      "你的内力这么差"
+    )
+
     assert_error("dragon-strike", stats(%{"force" => 150}, %{str: 31, con: 24}), c, "你的基本掌法火候不够")
 
     ok = stats(%{"force" => 150, "strike" => 30}, %{str: 31, con: 24})
@@ -147,7 +163,14 @@ defmodule Kantele.Combat.SkillsValidLearnBatch1Test do
 
   test "calligraphy / mathematics / liandan-shu：literate|medical 常量门 + 不得低于本门" do
     assert_error("calligraphy", stats(), char(), "你连读书写字都没学好")
-    assert_error("calligraphy", stats(%{"literate" => 100, "calligraphy" => 101}), char(), "你的读书写字水平有限")
+
+    assert_error(
+      "calligraphy",
+      stats(%{"literate" => 100, "calligraphy" => 101}),
+      char(),
+      "你的读书写字水平有限"
+    )
+
     assert :ok = learn("calligraphy", stats(%{"literate" => 100, "calligraphy" => 100}), char())
 
     assert_error("mathematics", stats(%{"literate" => 99}), char(), "你连读书写字都没学好")
@@ -169,8 +192,19 @@ defmodule Kantele.Combat.SkillsValidLearnBatch1Test do
     # dex 20 + dodge 100/10 = 30 >= 23 → 通过
     assert :ok = learn("juemen-gun", stats(%{"dodge" => 100}, %{dex: 20}), char(max_neili: 200))
     # 派生值不足 23 才拦
-    assert_error("juemen-gun", stats(%{"dodge" => 20}, %{dex: 20}), char(max_neili: 200), "你的身法不够灵活")
-    assert_error("juemen-gun", stats(%{"dodge" => 100}, %{dex: 20}), char(max_neili: 199), "你的内力太弱")
+    assert_error(
+      "juemen-gun",
+      stats(%{"dodge" => 20}, %{dex: 20}),
+      char(max_neili: 200),
+      "你的身法不够灵活"
+    )
+
+    assert_error(
+      "juemen-gun",
+      stats(%{"dodge" => 100}, %{dex: 20}),
+      char(max_neili: 199),
+      "你的内力太弱"
+    )
   end
 
   # ---- shen / gender ----
@@ -192,24 +226,55 @@ defmodule Kantele.Combat.SkillsValidLearnBatch1Test do
   test "longxiang：force 门先于性别门（顺序保真）" do
     # force 不足时先报内功，即使性别也不符
     assert_error("longxiang", stats(%{"longxiang" => 60}), char(gender: "无性"), "你的基本内功火候还不够")
-    assert_error("longxiang", stats(%{"force" => 70, "longxiang" => 50}), char(gender: "无性"), "你无根无性")
-    assert :ok = learn("longxiang", stats(%{"force" => 70, "longxiang" => 49}, %{str: 30}), char(gender: "无性"))
+
+    assert_error(
+      "longxiang",
+      stats(%{"force" => 70, "longxiang" => 50}),
+      char(gender: "无性"),
+      "你无根无性"
+    )
+
+    assert :ok =
+             learn(
+               "longxiang",
+               stats(%{"force" => 70, "longxiang" => 49}, %{str: 30}),
+               char(gender: "无性")
+             )
+
     assert_error("longxiang", stats(%{"force" => 70}, %{str: 29}), char(), "你先天膂力不足")
   end
 
   test "guoshi-xinfa：性别门阈值 49，且 force 门在其后" do
     assert_error("guoshi-xinfa", stats(%{"guoshi-xinfa" => 50}), char(gender: "无性"), "你无根无性")
-    assert :ok = learn("guoshi-xinfa", stats(%{"guoshi-xinfa" => 49, "force" => 10}), char(gender: "无性"))
+
+    assert :ok =
+             learn(
+               "guoshi-xinfa",
+               stats(%{"guoshi-xinfa" => 49, "force" => 10}),
+               char(gender: "无性")
+             )
+
     assert_error("guoshi-xinfa", stats(%{"force" => 9}), char(), "你的基本内功火候还不够")
   end
 
   # ---- neili（当前内力，vitals）----
 
   test "siji-jianfa / shenmen-jian：neili 读的是 vitals 当前值而非上限" do
-    assert_error("siji-jianfa", stats(%{"sword" => 100, "force" => 30}), char(neili: 199), "你的内力太差")
+    assert_error(
+      "siji-jianfa",
+      stats(%{"sword" => 100, "force" => 30}),
+      char(neili: 199),
+      "你的内力太差"
+    )
+
     assert :ok = learn("siji-jianfa", stats(%{"sword" => 100, "force" => 30}), char(neili: 200))
     # 上限够但当前内力不够 → 依然拦
-    assert_error("siji-jianfa", stats(%{"sword" => 100, "force" => 30}), char(max_neili: 20_000, neili: 10), "你的内力太差")
+    assert_error(
+      "siji-jianfa",
+      stats(%{"sword" => 100, "force" => 30}),
+      char(max_neili: 20_000, neili: 10),
+      "你的内力太差"
+    )
 
     assert_error("shenmen-jian", stats(%{"force" => 60}), char(neili: 299), "你的内力太差")
     assert :ok = learn("shenmen-jian", stats(%{"force" => 60}), char(neili: 300))
@@ -219,7 +284,14 @@ defmodule Kantele.Combat.SkillsValidLearnBatch1Test do
 
   test "martial-cognize / persuading：源内无条件 notify_fail → 恒不可学" do
     assert_error("martial-cognize", stats(), char(), "无法通过简单学习获得提升")
-    assert_error("martial-cognize", stats(%{"martial-cognize" => 999}), char(max_neili: 99_999), "无法通过简单学习获得提升")
+
+    assert_error(
+      "martial-cognize",
+      stats(%{"martial-cognize" => 999}),
+      char(max_neili: 99_999),
+      "无法通过简单学习获得提升"
+    )
+
     assert_error("persuading", stats(), char(), "渡世济人要在实践中提高")
   end
 

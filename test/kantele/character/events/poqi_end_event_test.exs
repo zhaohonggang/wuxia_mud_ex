@@ -23,7 +23,7 @@ defmodule Kantele.Character.PoqiEndEventTest do
         vitals: Keyword.get(opts, :vitals, %Vitals{}),
         stats: %Stats{}
       }
-    |> maybe_put_no_exert(Keyword.get(opts, :no_exert, false))
+      |> maybe_put_no_exert(Keyword.get(opts, :no_exert, false))
 
     %Conn{
       character: %Character{

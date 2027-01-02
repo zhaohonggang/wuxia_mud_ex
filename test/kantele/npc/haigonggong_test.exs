@@ -60,7 +60,7 @@ defmodule Kantele.NPC.HaigonggongTest do
 
   describe "UCL 接线与 ask_for_zigong" do
     test "海公公挂 Haigonggong" do
-      chars = Loader.load().characters |> Enum.filter(&(&1.name == "海公公"))
+      chars = Kantele.World.TestWorld.load().characters |> Enum.filter(&(&1.name == "海公公"))
       assert chars != []
       assert Enum.any?(chars, &(&1.meta.ask_handler == "Kantele.NPC.Haigonggong"))
     end

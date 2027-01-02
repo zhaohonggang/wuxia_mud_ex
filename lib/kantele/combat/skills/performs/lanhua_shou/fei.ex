@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.Performs.LanhuaShou.Fei do
   @moduledoc """
   perform「影落飞花」（source lanhua-shou/fei.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：已学此招 → 目标在战斗中 → 未持兵器 → 兰花拂穴手>=140 →
   激发 hand 为兰花拂穴手 → 准备兰花拂穴手 → 真气>=300 → 目标存活。
   前置广播后攻击方扣 150 真气；命中判定 `random(自身招架+手法)` > 目标招架，
   命中则 apply/attack 的 lvl/5 加成折入每击伤害；连续 `do_attack` 6 击，
   收招忙乱 `random(3)`。
-
+  
   核对说明：
   - LPC 的 6 次 `COMBAT_D->do_attack`（完整 AP/DP/招架/伤害管线）折算为每击
     `level/15`（命中分支另加 lvl/5）基础伤害 + 命中判定 `level/2 + random(level)`
@@ -231,6 +231,7 @@ defmodule Kantele.Combat.Skills.Performs.LanhuaShou.Fei do
     |> Broadcast.publish(msg, n1: attacker.name, n2: character.name)
     |> put_character(character)
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # #include <ansi.h>
   # #include <combat.h>

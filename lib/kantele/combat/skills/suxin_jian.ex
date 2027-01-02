@@ -1,11 +1,11 @@
 defmodule Kantele.Combat.Skills.SuxinJian do
   @moduledoc """
   素心剑法（对照 `kungfu/skill/suxin-jian.c`）
-
+  
   剑法载体：`valid_enable("sword")` / `valid_enable("parry")`。
-
+  
   绝招实现见 `lib/kantele/combat/skills/performs/suxin_jian/`。
-
+  
   学习门槛 `valid_learn/2`（gender=="女性" / int>=28 / force>=100 / sword>=100 / max_neili>=2000 / sword>=suxin-jian）与
   练招消耗 `practice_cost`（LPC 扣 qi 60 / neili 60，须持剑）已按 LPC 迁移（2026-10-30）。
   LPC 的「玉女素心剑只有女性能练」性别门走 `meta.env[:gender]`（缺省为"男性"）；
@@ -17,7 +17,6 @@ defmodule Kantele.Combat.Skills.SuxinJian do
   alias Kantele.Combat.Skill
 
   alias Kantele.Character.Stats
-
 
   @actions [
     %{
@@ -281,8 +280,6 @@ defmodule Kantele.Combat.Skills.SuxinJian do
     }
   ]
 
-
-
   @ultimate %{
     "action" => "$N凝神静气，使出极招 玉女素心剑之极意",
     "lvl" => 250,
@@ -322,7 +319,8 @@ defmodule Kantele.Combat.Skills.SuxinJian do
       character.meta.vitals.neili < 70 ->
         {:error, "你的内力不足以练玉女素心剑。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -384,6 +382,7 @@ defmodule Kantele.Combat.Skills.SuxinJian do
       "lian" => Kantele.Combat.Skills.Performs.SuxinJian.Lian
     }
   end
+
   def actions(), do: @actions
 
   defp ultimate_values(attacker, rng) do
@@ -392,6 +391,7 @@ defmodule Kantele.Combat.Skills.SuxinJian do
     parry = Skill.skill_of(attacker, "parry")
     sword = Skill.skill_of(attacker, "sword")
     r = &Skill.lpc_random(rng, &1)
+
     %{
       "force" => div(force, 2) + r.(force),
       "attack" => div(sword, 4) + r.(div(sword, 2)),
@@ -400,5 +400,4 @@ defmodule Kantele.Combat.Skills.SuxinJian do
       "damage" => div(force, 4) + r.(div(force, 2))
     }
   end
-
 end

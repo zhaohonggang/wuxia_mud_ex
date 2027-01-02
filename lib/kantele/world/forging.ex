@@ -69,15 +69,43 @@ defmodule Kantele.World.Forging do
     "斧" => %{type: "weapon", stype: "axe", unit: "把", weight: 220, point: 100, prop: 0},
     "鞭" => %{type: "weapon", stype: "whip", unit: "根", weight: 150, point: 100, prop: 0},
     "短兵" => %{type: "weapon", stype: "dagger", unit: "支", weight: 30, point: 100, prop: 0},
-    "护甲" => %{type: "armor", stype: "armor", unit: "张", weight: 150, point: 80, prop: "armor_prop"},
+    "护甲" => %{
+      type: "armor",
+      stype: "armor",
+      unit: "张",
+      weight: 150,
+      point: 80,
+      prop: "armor_prop"
+    },
     "战衣" => %{type: "armor", stype: "cloth", unit: "件", weight: 200, point: 100, prop: 0},
     "靴子" => %{type: "armor", stype: "boots", unit: "双", weight: 60, point: 40, prop: "armor_prop"},
     "头盔" => %{type: "armor", stype: "head", unit: "顶", weight: 75, point: 50, prop: 0},
     "腰带" => %{type: "armor", stype: "waist", unit: "条", weight: 80, point: 40, prop: 0},
-    "护腕" => %{type: "armor", stype: "wrists", unit: "对", weight: 50, point: 25, prop: "armor_prop"},
+    "护腕" => %{
+      type: "armor",
+      stype: "wrists",
+      unit: "对",
+      weight: 50,
+      point: 25,
+      prop: "armor_prop"
+    },
     "箫" => %{type: "weapon", stype: "xsword", unit: "支", weight: 30, point: 100, prop: 0},
-    "铁掌" => %{type: "armor", stype: "hands", unit: "双", weight: 45, point: 100, prop: "armor_prop"},
-    "指套" => %{type: "armor", stype: "hands", unit: "套", weight: 35, point: 100, prop: "armor_prop"}
+    "铁掌" => %{
+      type: "armor",
+      stype: "hands",
+      unit: "双",
+      weight: 45,
+      point: 100,
+      prop: "armor_prop"
+    },
+    "指套" => %{
+      type: "armor",
+      stype: "hands",
+      unit: "套",
+      weight: 35,
+      point: 100,
+      prop: "armor_prop"
+    }
   }
 
   @doc "类型表所有中文 ctype 键。"

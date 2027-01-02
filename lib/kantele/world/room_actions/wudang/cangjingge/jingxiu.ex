@@ -87,8 +87,7 @@ defmodule Kantele.World.RoomActions.Wudang.Cangjingge.Jingxiu do
   defp do_jingxiu(conn, character, vitals, stats, arg) do
     cost = parse_cost(arg)
 
-    potential_available =
-      potential_available?(character)
+    potential_available = potential_available?(character)
 
     cond do
       cost < @min_cost ->
@@ -104,8 +103,12 @@ defmodule Kantele.World.RoomActions.Wudang.Cangjingge.Jingxiu do
 
   defp parse_cost(arg) do
     case arg do
-      nil -> @default_cost
-      "" -> @default_cost
+      nil ->
+        @default_cost
+
+      "" ->
+        @default_cost
+
       s ->
         case Integer.parse(String.trim(s)) do
           {cost, _} -> cost
@@ -159,5 +162,4 @@ defmodule Kantele.World.RoomActions.Wudang.Cangjingge.Jingxiu do
     new_combat = %{combat | busy: max(combat.busy, rounds)}
     %{character | meta: %{character.meta | combat: new_combat}}
   end
-
 end

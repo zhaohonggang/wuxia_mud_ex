@@ -16,7 +16,6 @@ defmodule Kantele.Combat.Skills.NingxueZhang do
 
   alias Kantele.Character.Stats
 
-
   @actions [
     %{
       "action" => "$N纵步上前，手中$w自下而上，沉猛无比地向$n的小腹挑去",
@@ -98,7 +97,9 @@ defmodule Kantele.Combat.Skills.NingxueZhang do
   @impl true
   def valid_enable(usage), do: usage in ["strike", "parry", "staff"]
 
-  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili), do: max_neili
+  defp max_neili_of(%{meta: %{vitals: %{max_neili: max_neili}}}) when is_integer(max_neili),
+    do: max_neili
+
   defp max_neili_of(_), do: nil
 
   @doc "练招消耗：LPC practice_skill 扣 qi 75 / neili 78（须持杖，由 practice 流程把关）"
@@ -118,7 +119,8 @@ defmodule Kantele.Combat.Skills.NingxueZhang do
       character.meta.vitals.neili < 80 ->
         {:error, "你的内力不够练凝雪杖法。\n"}
 
-      true -> :ok
+      true ->
+        :ok
     end
   end
 
@@ -161,6 +163,6 @@ defmodule Kantele.Combat.Skills.NingxueZhang do
   def perform_list() do
     %{"xue" => Kantele.Combat.Skills.Performs.NingxueZhang.Xue}
   end
-  def actions(), do: @actions
 
+  def actions(), do: @actions
 end

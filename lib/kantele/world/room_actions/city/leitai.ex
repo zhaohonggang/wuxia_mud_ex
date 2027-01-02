@@ -88,8 +88,12 @@ defmodule Kantele.World.RoomActions.City.Leitai do
       {:handled, Helpers.render_to_player(conn, "只有巫师可以关闭擂台。\n")}
     else
       Arena.close(room_id, player)
-      Room.tell_room(%Room{id: room_id},
-        "#{player.name}宣布：本擂台现在暂时关闭，组织比武，闲杂人等勿要喧哗。\n")
+
+      Room.tell_room(
+        %Room{id: room_id},
+        "#{player.name}宣布：本擂台现在暂时关闭，组织比武，闲杂人等勿要喧哗。\n"
+      )
+
       {:handled, conn}
     end
   end
@@ -101,8 +105,12 @@ defmodule Kantele.World.RoomActions.City.Leitai do
       {:handled, Helpers.render_to_player(conn, "只有巫师可以开放擂台。\n")}
     else
       Arena.open(room_id)
-      Room.tell_room(%Room{id: room_id},
-        "#{player.name}宣布：本擂台现在自由开放，如有兴趣自行比武，失手伤人致命，概不负责。\n")
+
+      Room.tell_room(
+        %Room{id: room_id},
+        "#{player.name}宣布：本擂台现在自由开放，如有兴趣自行比武，失手伤人致命，概不负责。\n"
+      )
+
       {:handled, conn}
     end
   end

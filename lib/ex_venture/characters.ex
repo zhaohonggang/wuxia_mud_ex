@@ -182,7 +182,8 @@ defmodule ExVenture.Characters do
   so the calling command never crashes.
   """
   def remove_brother(name, brother_id) when is_binary(name) and is_binary(brother_id) do
-    with %Character{} = character <- Repo.one(from c in Character, where: c.name == ^name, limit: 1),
+    with %Character{} = character <-
+           Repo.one(from c in Character, where: c.name == ^name, limit: 1),
          %Metadata{} = metadata <- Repo.get_by(Metadata, character_id: character.id) do
       new_brothers =
         Enum.reject(metadata.brothers || [], fn brother ->
@@ -197,11 +198,17 @@ defmodule ExVenture.Characters do
     end
   rescue
     e ->
-      Logger.warn("remove_brother failed for #{inspect(name)}/#{inspect(brother_id)}: #{Exception.message(e)}")
+      Logger.warn(
+        "remove_brother failed for #{inspect(name)}/#{inspect(brother_id)}: #{Exception.message(e)}"
+      )
+
       {:error, :db_unavailable}
   catch
     :exit, reason ->
-      Logger.warn("remove_brother exited for #{inspect(name)}/#{inspect(brother_id)}: #{inspect(reason)}")
+      Logger.warn(
+        "remove_brother exited for #{inspect(name)}/#{inspect(brother_id)}: #{inspect(reason)}"
+      )
+
       {:error, :db_unavailable}
   end
 

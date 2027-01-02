@@ -13,7 +13,6 @@ defmodule Kantele.World.NpcActions.KneelTest do
 
   # ---- 假房间（供陈家洛在场判定：`Room.npc_characters_by_id/1` 读全局房间进程）----
 
-
   defmodule FakeRoom do
     use GenServer
 

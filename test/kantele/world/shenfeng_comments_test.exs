@@ -153,7 +153,7 @@ defmodule Kantele.World.ShenfengCommentsTest do
         pid
       end
 
-    world = Loader.load()
+    world = Kantele.World.TestWorld.load()
 
     for item <- world.items do
       Items.put(item.id, item)

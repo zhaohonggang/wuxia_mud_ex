@@ -73,5 +73,4 @@ defmodule Kantele.World.RoomActions.Lingxiao.Car.Take do
     family = char.meta.env["family/family_name"] || char.meta.family
     family == "凌霄城"
   end
-
 end

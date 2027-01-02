@@ -129,9 +129,10 @@ defmodule Kantele.World.InquiryHandlers.BookGrant do
 
   defp reply_success(conn, character, config, item) do
     text =
-      Map.get(config, "success") || "拿去吧。"
-      |> String.replace("{item_name}", item.name || "")
-      |> render_respect(character)
+      Map.get(config, "success") ||
+        "拿去吧。"
+        |> String.replace("{item_name}", item.name || "")
+        |> render_respect(character)
 
     reply(conn, text)
   end

@@ -1,13 +1,13 @@
 defmodule Kantele.Combat.Skills.WudoumiShengong do
   @moduledoc """
   武学实装「wudoumi-shengong」（源 wudoumi-shengong.c，由 translate_skill.exs 生成）
-
+  
   核对说明：
   - 动态招式 0 式（值含 this_player/query_skill/random，
     需在拿到出招属性后用公式复现，参照 lib/kantele/combat/skills/huashan_jian.ex）。
   - 源码钩子/条件：difficult_level, exert_function_file, perform_action_file, practice_skill, skill_improved, valid_force（valid_learn 已迁移）
   - perform/exert 路由骨架见 tmp/perf_out/wudoumi_shengong/
-
+  
   **valid_learn**：性格门（须「心狠手辣」或「国士无双」，源里由 `阴险奸诈` 改来以配合
   九阴九阳解反噬）读 `meta.character`；末门 `can_perform/wudoumi-shengong/gui`
   习得后追加「基本拳脚 >= 本技能等级」的要求，走 `Skill.mark?/2` 读 `meta.marks`。
@@ -74,7 +74,7 @@ defmodule Kantele.Combat.Skills.WudoumiShengong do
     personality = personality_of(character)
 
     cond do
-      (personality != "心狠手辣") and (personality != "国士无双") ->
+      personality != "心狠手辣" and personality != "国士无双" ->
         {:error, "你暗想这五斗米神功损人不利己，修来何用？\n"}
 
       Stats.con(stats) < 24 ->
@@ -140,8 +140,7 @@ defmodule Kantele.Combat.Skills.WudoumiShengong do
     new_marks = Map.put(marks, "exception/wudoumi-count", count)
     character = %{character | meta: %{character.meta | marks: new_marks}}
 
-    should_delete =
-      Map.get(character.meta.vitals, :max_neili, 0) >= 3000 and count > 1000
+    should_delete = Map.get(character.meta.vitals, :max_neili, 0) >= 3000 and count > 1000
 
     conditions =
       if should_delete do

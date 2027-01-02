@@ -35,7 +35,11 @@ defmodule Kantele.Character.InteractionFixtures do
       )
 
     env = Keyword.get(opts, :env, %{born: "扬州人氏", registered: true})
-    combat = if Keyword.get(opts, :busy, false), do: Combat.start_busy(Combat.new(), 2), else: Combat.new()
+
+    combat =
+      if Keyword.get(opts, :busy, false),
+        do: Combat.start_busy(Combat.new(), 2),
+        else: Combat.new()
 
     %Kalevala.Character{
       id: Keyword.get(opts, :id, "player-1"),

@@ -1,14 +1,14 @@
 defmodule Kantele.Combat.Skills.Performs.HuaguMianzhang.Hua do
   @moduledoc """
   perform「化骨掌」（source huagu-mianzhang/hua.c，inherit F_SSERVER）
-
+  
   门槛（按 .c 顺序）：目标为战斗中的对手 → 基本内功>=150 → 化骨绵掌>=100 →
   真气>=300 → 激发 strike 为化骨绵掌 → 目标存活。
   攻击方恒扣 100 真气；命中判定 `ap/2 + random(ap)` vs 目标 `force`
   （`ap = 化骨绵掌/2*3`）：命中则伤害 `ap/3 + random(ap/2)`（qi 伤 + 40% 外伤）、
   附加 huagu 毒（`level = jiali + random(jiali)`，`duration = ap/60 + random(ap/60)`）、
   攻击方忙乱 2；未命中攻击方忙乱 3。
-
+  
   核对说明：
   - `.c` 的 `living(target)` 门槛由目标侧 `combat/perform-incoming` 的死亡检查兜底；
   - `do_damage(..., 40, (: final, me, target, damage :))` 的 `final` 回调折算为
@@ -225,12 +225,11 @@ defmodule Kantele.Combat.Skills.Performs.HuaguMianzhang.Hua do
       Performs.feedback(attacker, 0, 3)
 
       conn
-      |> Broadcast.publish(
-        Messages.interpolate("可是$p急忙闪在一旁，躲了开去。\n", bindings)
-      )
+      |> Broadcast.publish(Messages.interpolate("可是$p急忙闪在一旁，躲了开去。\n", bindings))
       |> put_character(character)
     end
   end
+
   # ===== 原始 LPC 源码（逐行保留，禁止丢失信息；核对/移植后删除）=====
   # // hua.c 化骨绵掌
   # 

@@ -210,7 +210,13 @@ defmodule Kantele.Combat.Skills.Performs.DuomingJinhua.Hua do
 
     if hit? do
       # LPC: target->receive_wound("qi", skill / 2 + random(skill / 3), me);
-      vitals = Vitals.wound(character.meta.vitals, :qi, div(skill, 2) + Engine.rand(rng, max(div(skill, 3), 1)))
+      vitals =
+        Vitals.wound(
+          character.meta.vitals,
+          :qi,
+          div(skill, 2) + Engine.rand(rng, max(div(skill, 3), 1))
+        )
+
       character = %{character | meta: %{character.meta | vitals: vitals}}
 
       # LPC: msg += HIR "结果$p" HIR "反应不及，中了$P" HIR +

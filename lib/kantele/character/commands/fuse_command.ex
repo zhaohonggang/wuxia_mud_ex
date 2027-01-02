@@ -179,7 +179,12 @@ defmodule Kantele.Character.FuseCommand do
   defp add_magic_points(conn, mp) do
     character = cur(conn)
     new_mp = (character.attributes["magic_points"] || 0) + mp
-    new_character = %{character | attributes: Map.put(character.attributes, "magic_points", new_mp)}
+
+    new_character = %{
+      character
+      | attributes: Map.put(character.attributes, "magic_points", new_mp)
+    }
+
     conn = put_character(conn, new_character)
     Records.save(new_character)
     conn
