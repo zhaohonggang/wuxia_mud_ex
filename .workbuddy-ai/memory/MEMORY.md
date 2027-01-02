@@ -26,6 +26,13 @@
 - **`scripts/run_full_regression.py` 已升级（2026-12-31）**：扫描整个 `test/`（排除 `test_helper.exs`），按「加权行数(6000，含 `Loader.load()` 文件 ×3) + 文件数(40) + Loader 密度(≤4/批)」三预算分片，>=5000 行大文件独立成批；`combat` 与 `character/commands` 移出固定基础批次。`--verify-only` 验证 **74 批覆盖全部 1048 个 `.exs`**，无重复遗漏。
 - **`test/kantele/world/room_actions_test.exs` 已按地区拆分**（2026-12-31）：12,921 行单文件拆分为 `test/kantele/world/room_actions/` 下的 41 个小文件（13 个地区子目录 + 18 个 shared 处理器类型文件）。原文件已 `git rm`。`knock_pull_test.exs` 6 个 failures 已修复（FakeRoom 经 `Loader.load()` 加载真实 UCL `action_config`）；`mix compile` 通过。
 - **`test/kantele/world/npc_actions_test.exs` 已按 NPC 地区拆分**（2026-12-31）：5,157 行 / 30 模块拆分为 `test/kantele/world/npc_actions/` 下 31 个 `.exs`（19 个地区文件 + 3 个顶层共享 + 9 个 `shared/` 跨地区）。两个 `FakeRoom` 合并进 `hangzhou/kneel_test.exs` 和 `tulong/yitian_test.exs` 保持嵌套；原文件已 `git rm`，清理 5 个残留重复/截断文件。全部 LF-only，`mix compile --force` 通过、0 redefining warnings，`mix test test/kantele/world/npc_actions/` → 466 tests, 0 failures。
+- **ETS 缓存 Loader.load()（提交 `4aa107d5`，已推送 `kalevala`）**：
+  - `test/support/test_world.ex`：`Kantele.World.TestWorld.load()` 经 ETS 表 `:kantele_test_world` 缓存 world 数据，整个测试会话仅加载一次（~500 MB BEAM），避免多次 `Loader.load()` 导致 Docker 容器 OOM（exit 137）。
+  - `test/test_helper.exs`：`ExUnit.start()` 前创建 `:kantele_test_world` ETS 表（`[:named_table, :public]`，OTP 25 不支持 `:read_concurrency`）。
+  - 批量替换测试文件 `Loader.load()` → `Kantele.World.TestWorld.load()`（258 处，`loader_test.exs` 除外）；修复重复前缀 `Kantele.World.Kantele.World.TestWorld.load()`（73 处，57 个文件）。
+  - `mix.exs`：临时移除 `test` 别名（Ecto URL 间歇不可用）；`db_available = false` 临时绕过。
+  - 定向验证：`inquiry_sect_masters_test_3_part1.exs` 8/0、`lingxiao_teaching_test_part1/2/3` + `loader_test.exs` 27/0、`mix compile --warnings-as-errors` 通过、`mix format --check-formatted` 通过。
+  - **待授权**：全量回归待用户明确指示，按 `docs/待全量回归清单.zh-CN.md` 执行（§0.4，不自行执行）。
 
 ## 开发坑（最新）
 - Elixir 1.13.4 formatter 不接受 `test "name",` 换行 `do ... end`；用 `test "name" do`。
