@@ -79,12 +79,16 @@ BASE_BATCHES: List[str] = [
 
 TEST_ROOT = REPO_ROOT / "test"
 EXCLUDED_TEST_FILES = {"test/test_helper.exs"}  # 辅助脚本，非测试文件
-LOADER_MARKER = b"Loader.load("                  # 触发完整 UCL 世界加载的调用
-MAX_LINES_PER_BATCH = 6000        # 普通分片加权行数上限（16GB Docker 实测保守值）
-MAX_FILES_PER_BATCH = 40          # 普通分片文件数上限
+# 触发完整 UCL 世界加载的调用标记：Loader.load()（loader_test 直接测试）和
+# TestWorld.load()（其余测试文件经 ETS 缓存复用，但单进程内仍只加载一次）。
+# run_full_regression.py 按文件扫描，无法跨进程感知 ETS 缓存，故把两者都
+# 视为 Loader 文件，受 MAX_LOADER_FILES_PER_BATCH 限制，压低单批峰值内存。
+LOADER_MARKERS = (b"Loader.load(", b"TestWorld.load(", b"Kantele.World.TestWorld.load(")
+MAX_LINES_PER_BATCH = 4000        # 普通分片加权行数上限（降低以压低单批内存峰值）
+MAX_FILES_PER_BATCH = 20          # 普通分片文件数上限（从 40 降至 20）
 LARGE_FILE_LINE_THRESHOLD = 5000  # 单文件超此物理行数即独立成批，避免并发编译 OOM
-LOADER_LINE_WEIGHT = 3            # 含 Loader.load() 的文件按 3 倍行数计入预算
-MAX_LOADER_FILES_PER_BATCH = 4    # 每批最多 4 个全量世界加载文件，压低峰值内存
+LOADER_LINE_WEIGHT = 3            # 含 Loader.load()/TestWorld.load() 的文件按 3 倍行数计入预算
+MAX_LOADER_FILES_PER_BATCH = 2    # 每批最多 2 个全量世界加载文件，压低峰值内存
 
 
 def safe_print(text: str, file=sys.stdout) -> None:
@@ -107,9 +111,10 @@ def file_line_count(path: Path) -> int:
 
 
 def file_has_loader(path: Path) -> bool:
-    """判断测试是否调用 Loader.load()（完整加载 4410 rooms / 3438 chars）。"""
+    """判断测试是否会触发完整 UCL 世界加载（Loader.load() 或 TestWorld.load()）。"""
     try:
-        return LOADER_MARKER in path.read_bytes()
+        data = path.read_bytes()
+        return any(marker in data for marker in LOADER_MARKERS)
     except OSError:
         return False
 
